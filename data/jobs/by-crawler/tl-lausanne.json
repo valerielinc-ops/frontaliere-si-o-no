@@ -1,7 +1,7 @@
 {
   "crawlerKey": "tl-lausanne",
-  "assembledAt": "2026-12-21T09:26:34.597Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-21T21:14:50.982Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "tl-lausanne-0464c436b597",
@@ -35,7 +35,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Conductrices-et-conducteurs-de-bus-et-trolleybus-confirm%C3%A9_es-%28permis-D%29/1453382633/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:29.530Z",
+      "crawledAt": "2026-12-21T21:14:43.435Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T09:26:29.530Z",
+      "validThrough": "2027-01-31T21:14:43.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Technicien%C2%B7ne-maintenance-route-%28M%C3%A9catronicien%C2%B7ne-M%C3%A9canicien%C2%B7ne%29-CDM-12-mois/1464180733/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:29.214Z",
+      "crawledAt": "2026-12-21T21:14:43.065Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -171,7 +171,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T09:26:29.214Z",
+      "validThrough": "2027-03-08T21:14:43.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Directeur%C2%B7trice-Route-&-immobilier/1465114933/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:28.846Z",
+      "crawledAt": "2026-12-21T21:14:42.712Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -260,7 +260,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T09:26:28.846Z",
+      "validThrough": "2027-03-10T21:14:42.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -294,7 +294,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7e-agent%C2%B7e-d'exploitation/1428728233/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:28.533Z",
+      "crawledAt": "2026-12-21T21:14:42.351Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -331,17 +331,6 @@
         ]
       },
       "firstSeenAt": "2026-08-31T22:21:32.114Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "apprenti-e-agent-e-d-exploitation-tl-lausanne-lausanne": "VD"
-        },
-        "en": {
-          "apprentices-holding-agents-tl-transports-publics-de-la-region-lausannoise-lausanne": "VD"
-        },
-        "de": {
-          "lehrlings-betriebskrafte-tl-transports-publics-de-la-region-lausannoise-lausanne": "VD"
-        }
-      },
       "salaryMin": 43500,
       "salaryMax": 80000,
       "salarySource": "estimated",
@@ -356,7 +345,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:26:28.533Z",
+      "validThrough": "2027-01-20T21:14:42.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -391,7 +380,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7es-m%C3%A9catronicien%C2%B7nes-d'automobiles-v%C3%A9hicules-utilitaires-%28%C3%A9galement-RAC-3%C3%A8me%29/1428720633/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:28.212Z",
+      "crawledAt": "2026-12-21T21:14:41.996Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -420,11 +409,6 @@
         ]
       },
       "firstSeenAt": "2026-08-31T22:21:31.575Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "apprenti-es-mecatronicien-nes-d-automobiles-vehicules-utilitaires-egalement-rac-3eme-tl": "VD"
-        }
-      },
       "salaryMin": 51000,
       "salaryMax": 94500,
       "salarySource": "estimated",
@@ -439,7 +423,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:26:28.212Z",
+      "validThrough": "2027-01-20T21:14:41.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +458,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7es-automaticien%C2%B7nes/1428782833/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:27.872Z",
+      "crawledAt": "2026-12-21T21:14:41.643Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -525,7 +509,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:26:27.872Z",
+      "validThrough": "2027-01-20T21:14:41.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +544,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7es-m%C3%A9canicien%C2%B7nes-en-maintenance-automobiles-v%C3%A9hicules-utilitaires/1428715533/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:27.503Z",
+      "crawledAt": "2026-12-21T21:14:41.285Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -603,7 +587,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:26:27.503Z",
+      "validThrough": "2027-01-20T21:14:41.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -638,7 +622,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7e-vernisseur%C2%B7euse-industriel/1428725433/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:27.167Z",
+      "crawledAt": "2026-12-21T21:14:40.901Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -685,7 +669,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:26:27.167Z",
+      "validThrough": "2027-01-20T21:14:40.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -720,7 +704,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7es-agent%C2%B7es-de-transports-publics/1429059433/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:26.853Z",
+      "crawledAt": "2026-12-21T21:14:40.526Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -767,7 +751,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:26:26.853Z",
+      "validThrough": "2027-01-20T21:14:40.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -802,7 +786,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Stage-pratique-RH-dans-les-projets-d'am%C3%A9nagement-et-de-qualit%C3%A9-de-vie-au-travail-%2860-100%29/1454574233/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:26.537Z",
+      "crawledAt": "2026-12-21T21:14:40.173Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -837,17 +821,6 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:24:34.500Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl": "VD"
-        },
-        "en": {
-          "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl": "VD"
-        },
-        "de": {
-          "stage-pratique-rh-dans-les-projets-d-amenagement-et-de-qualite-de-vie-au-travail-60-100-tl": "VD"
-        }
-      },
       "salaryMin": 43500,
       "salaryMax": 80000,
       "salarySource": "estimated",
@@ -862,8 +835,80 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T09:26:26.537Z",
+      "validThrough": "2027-02-03T21:14:40.173Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "tl-lausanne-fcfdc5cadee0",
+      "slug": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne",
+      "slugByLocale": {
+        "fr": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne",
+        "it": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne",
+        "en": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne",
+        "de": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne"
+      },
+      "company": "tl (Transports publics de la région lausannoise)",
+      "companyKey": "tl-lausanne",
+      "companyDomain": "t-l.ch",
+      "title": "Responsable domaine projets et expertises Bâtiments et Immobilier",
+      "titleByLocale": {
+        "fr": "Responsable domaine projets et expertises Bâtiments et Immobilier",
+        "it": "Responsable domaine projets et expertises Bâtiments et Immobilier",
+        "en": "Responsable domaine projets et expertises Bâtiments et Immobilier",
+        "de": "Responsable domaine projets et expertises Bâtiments et Immobilier"
+      },
+      "description": "Acteur de référence en matière de transports publics, les tl transportent chaque client·e en faisant battre le cœur de la région lausannoise par un engagement pour une mobilité simple, innovante et durable.\n\nPour renforcer nos équipes, et contribuer vous aussi, à cette expérience, rejoignez-nous.\n\nDevenez notre futur∙e\n\nResponsable domaine projets et expertises Bâtiments et Immobilier\n\n• Votre mission\n\nRattaché·e au·à la responsable de l’entité Bâtiments & Immobilier, vous pilotez et développez le domaine Projets et Expertises. Vous encadrez une équipe de chef·fe·s de projet et de spécialistes afin d’accompagner le maintien, le renouvellement et le développement du patrimoine bâtiment et immobilier des tl.\n\nVous contribuez à la définition et à la priorisation du portefeuille de projets, en collaboration avec les gestionnaires d’actifs. Vous planifiez et répartissez les ressources internes et externes en fonction des enjeux dans les projets des équipes concernées.\n\nVous assurez le suivi consolidé des activités en matière de coûts, de délais, de risques et de qualité. Vous contribuez à l’élaboration et au suivi des budgets et accompagnez les équipes dans les arbitrages complexes.\n\nDans une posture de maîtrise d’ouvrage, vous définissez avec les achats et les équipes concernées les modalités de réalisation et de contractualisation. Vous mobilisez les prestations externes adaptées et concentrez les ressources internes sur le pilotage, la coordination et l’expertise.\n\nEn lien avec l’exploitation, la maintenance et les gestionnaires d’actifs, vous veillez à intégrer les besoins métiers ainsi que les exigences de sécurité, de maintenabilité et de durabilité dès les premières phases des projets. Vous veillez également à la qualité des remises d’ouvrages, de la documentation et des transferts d’informations.\n\nVous faites évoluer les méthodes et les standards du domaine. Vous assurez la conduite de votre équipe et accompagnez le développement de ses compétences ainsi que les évolutions de l’organisation, en favorisant la collaboration et le résultat collectif.\n\n• Votre profil\n\nVous êtes titulaire d’une formation supérieure HES, EPF ou universitaire en ingénierie, architecture, infrastructures, construction ou d’une formation équivalente.\n\nVous justifiez d’au moins sept ans d’expérience dans la conduite de projets complexes, les infrastructures, les expertises techniques ou la gestion d’actifs, incluant la coordination d’équipes multidisciplinaires, ainsi que d’une expérience en management.\n\nUne formation complémentaire en gestion de projets, gestion d’actifs ou management constitue un atout.\n\nVous maîtrisez les outils de gestion de projets et de pilotage d’activités, et connaissez les enjeux de gestion d’actifs, de maintenance et d’exploitation ainsi que les normes et réglementations applicables.\n\nVous savez mobiliser une équipe, fixer les priorités et résoudre des situations complexes. Votre capacité d’analyse et votre aisance relationnelle vous permettent de coordonner des interlocuteur·rice·s varié·e·s et d’accompagner le changement.\n\nVous maîtrisez le français à l’oral et à l’écrit. Une bonne maîtrise de l’allemand et/ou de l’anglais constitue un atout.\n\nDélai de postulation: 10 janvier 2027",
+      "descriptionByLocale": {
+        "fr": "Acteur de référence en matière de transports publics, les tl transportent chaque client·e en faisant battre le cœur de la région lausannoise par un engagement pour une mobilité simple, innovante et durable.\n\nPour renforcer nos équipes, et contribuer vous aussi, à cette expérience, rejoignez-nous.\n\nDevenez notre futur∙e\n\nResponsable domaine projets et expertises Bâtiments et Immobilier\n\n• Votre mission\n\nRattaché·e au·à la responsable de l’entité Bâtiments & Immobilier, vous pilotez et développez le domaine Projets et Expertises. Vous encadrez une équipe de chef·fe·s de projet et de spécialistes afin d’accompagner le maintien, le renouvellement et le développement du patrimoine bâtiment et immobilier des tl.\n\nVous contribuez à la définition et à la priorisation du portefeuille de projets, en collaboration avec les gestionnaires d’actifs. Vous planifiez et répartissez les ressources internes et externes en fonction des enjeux dans les projets des équipes concernées.\n\nVous assurez le suivi consolidé des activités en matière de coûts, de délais, de risques et de qualité. Vous contribuez à l’élaboration et au suivi des budgets et accompagnez les équipes dans les arbitrages complexes.\n\nDans une posture de maîtrise d’ouvrage, vous définissez avec les achats et les équipes concernées les modalités de réalisation et de contractualisation. Vous mobilisez les prestations externes adaptées et concentrez les ressources internes sur le pilotage, la coordination et l’expertise.\n\nEn lien avec l’exploitation, la maintenance et les gestionnaires d’actifs, vous veillez à intégrer les besoins métiers ainsi que les exigences de sécurité, de maintenabilité et de durabilité dès les premières phases des projets. Vous veillez également à la qualité des remises d’ouvrages, de la documentation et des transferts d’informations.\n\nVous faites évoluer les méthodes et les standards du domaine. Vous assurez la conduite de votre équipe et accompagnez le développement de ses compétences ainsi que les évolutions de l’organisation, en favorisant la collaboration et le résultat collectif.\n\n• Votre profil\n\nVous êtes titulaire d’une formation supérieure HES, EPF ou universitaire en ingénierie, architecture, infrastructures, construction ou d’une formation équivalente.\n\nVous justifiez d’au moins sept ans d’expérience dans la conduite de projets complexes, les infrastructures, les expertises techniques ou la gestion d’actifs, incluant la coordination d’équipes multidisciplinaires, ainsi que d’une expérience en management.\n\nUne formation complémentaire en gestion de projets, gestion d’actifs ou management constitue un atout.\n\nVous maîtrisez les outils de gestion de projets et de pilotage d’activités, et connaissez les enjeux de gestion d’actifs, de maintenance et d’exploitation ainsi que les normes et réglementations applicables.\n\nVous savez mobiliser une équipe, fixer les priorités et résoudre des situations complexes. Votre capacité d’analyse et votre aisance relationnelle vous permettent de coordonner des interlocuteur·rice·s varié·e·s et d’accompagner le changement.\n\nVous maîtrisez le français à l’oral et à l’écrit. Une bonne maîtrise de l’allemand et/ou de l’anglais constitue un atout.\n\nDélai de postulation: 10 janvier 2027",
+        "it": "Acteur de référence en matière de transports publics, les tl transportent chaque client·e en faisant battre le cœur de la région lausannoise par un engagement pour une mobilité simple, innovante et durable.\n\nPour renforcer nos équipes, et contribuer vous aussi, à cette expérience, rejoignez-nous.\n\nDevenez notre futur∙e\n\nResponsable domaine projets et expertises Bâtiments et Immobilier\n\n• Votre mission\n\nRattaché·e au·à la responsable de l’entité Bâtiments & Immobilier, vous pilotez et développez le domaine Projets et Expertises. Vous encadrez une équipe de chef·fe·s de projet et de spécialistes afin d’accompagner le maintien, le renouvellement et le développement du patrimoine bâtiment et immobilier des tl.\n\nVous contribuez à la définition et à la priorisation du portefeuille de projets, en collaboration avec les gestionnaires d’actifs. Vous planifiez et répartissez les ressources internes et externes en fonction des enjeux dans les projets des équipes concernées.\n\nVous assurez le suivi consolidé des activités en matière de coûts, de délais, de risques et de qualité. Vous contribuez à l’élaboration et au suivi des budgets et accompagnez les équipes dans les arbitrages complexes.\n\nDans une posture de maîtrise d’ouvrage, vous définissez avec les achats et les équipes concernées les modalités de réalisation et de contractualisation. Vous mobilisez les prestations externes adaptées et concentrez les ressources internes sur le pilotage, la coordination et l’expertise.\n\nEn lien avec l’exploitation, la maintenance et les gestionnaires d’actifs, vous veillez à intégrer les besoins métiers ainsi que les exigences de sécurité, de maintenabilité et de durabilité dès les premières phases des projets. Vous veillez également à la qualité des remises d’ouvrages, de la documentation et des transferts d’informations.\n\nVous faites évoluer les méthodes et les standards du domaine. Vous assurez la conduite de votre équipe et accompagnez le développement de ses compétences ainsi que les évolutions de l’organisation, en favorisant la collaboration et le résultat collectif.\n\n• Votre profil\n\nVous êtes titulaire d’une formation supérieure HES, EPF ou universitaire en ingénierie, architecture, infrastructures, construction ou d’une formation équivalente.\n\nVous justifiez d’au moins sept ans d’expérience dans la conduite de projets complexes, les infrastructures, les expertises techniques ou la gestion d’actifs, incluant la coordination d’équipes multidisciplinaires, ainsi que d’une expérience en management.\n\nUne formation complémentaire en gestion de projets, gestion d’actifs ou management constitue un atout.\n\nVous maîtrisez les outils de gestion de projets et de pilotage d’activités, et connaissez les enjeux de gestion d’actifs, de maintenance et d’exploitation ainsi que les normes et réglementations applicables.\n\nVous savez mobiliser une équipe, fixer les priorités et résoudre des situations complexes. Votre capacité d’analyse et votre aisance relationnelle vous permettent de coordonner des interlocuteur·rice·s varié·e·s et d’accompagner le changement.\n\nVous maîtrisez le français à l’oral et à l’écrit. Une bonne maîtrise de l’allemand et/ou de l’anglais constitue un atout.\n\nDélai de postulation: 10 janvier 2027",
+        "en": "Acteur de référence en matière de transports publics, les tl transportent chaque client·e en faisant battre le cœur de la région lausannoise par un engagement pour une mobilité simple, innovante et durable.\n\nPour renforcer nos équipes, et contribuer vous aussi, à cette expérience, rejoignez-nous.\n\nDevenez notre futur∙e\n\nResponsable domaine projets et expertises Bâtiments et Immobilier\n\n• Votre mission\n\nRattaché·e au·à la responsable de l’entité Bâtiments & Immobilier, vous pilotez et développez le domaine Projets et Expertises. Vous encadrez une équipe de chef·fe·s de projet et de spécialistes afin d’accompagner le maintien, le renouvellement et le développement du patrimoine bâtiment et immobilier des tl.\n\nVous contribuez à la définition et à la priorisation du portefeuille de projets, en collaboration avec les gestionnaires d’actifs. Vous planifiez et répartissez les ressources internes et externes en fonction des enjeux dans les projets des équipes concernées.\n\nVous assurez le suivi consolidé des activités en matière de coûts, de délais, de risques et de qualité. Vous contribuez à l’élaboration et au suivi des budgets et accompagnez les équipes dans les arbitrages complexes.\n\nDans une posture de maîtrise d’ouvrage, vous définissez avec les achats et les équipes concernées les modalités de réalisation et de contractualisation. Vous mobilisez les prestations externes adaptées et concentrez les ressources internes sur le pilotage, la coordination et l’expertise.\n\nEn lien avec l’exploitation, la maintenance et les gestionnaires d’actifs, vous veillez à intégrer les besoins métiers ainsi que les exigences de sécurité, de maintenabilité et de durabilité dès les premières phases des projets. Vous veillez également à la qualité des remises d’ouvrages, de la documentation et des transferts d’informations.\n\nVous faites évoluer les méthodes et les standards du domaine. Vous assurez la conduite de votre équipe et accompagnez le développement de ses compétences ainsi que les évolutions de l’organisation, en favorisant la collaboration et le résultat collectif.\n\n• Votre profil\n\nVous êtes titulaire d’une formation supérieure HES, EPF ou universitaire en ingénierie, architecture, infrastructures, construction ou d’une formation équivalente.\n\nVous justifiez d’au moins sept ans d’expérience dans la conduite de projets complexes, les infrastructures, les expertises techniques ou la gestion d’actifs, incluant la coordination d’équipes multidisciplinaires, ainsi que d’une expérience en management.\n\nUne formation complémentaire en gestion de projets, gestion d’actifs ou management constitue un atout.\n\nVous maîtrisez les outils de gestion de projets et de pilotage d’activités, et connaissez les enjeux de gestion d’actifs, de maintenance et d’exploitation ainsi que les normes et réglementations applicables.\n\nVous savez mobiliser une équipe, fixer les priorités et résoudre des situations complexes. Votre capacité d’analyse et votre aisance relationnelle vous permettent de coordonner des interlocuteur·rice·s varié·e·s et d’accompagner le changement.\n\nVous maîtrisez le français à l’oral et à l’écrit. Une bonne maîtrise de l’allemand et/ou de l’anglais constitue un atout.\n\nDélai de postulation: 10 janvier 2027",
+        "de": "Acteur de référence en matière de transports publics, les tl transportent chaque client·e en faisant battre le cœur de la région lausannoise par un engagement pour une mobilité simple, innovante et durable.\n\nPour renforcer nos équipes, et contribuer vous aussi, à cette expérience, rejoignez-nous.\n\nDevenez notre futur∙e\n\nResponsable domaine projets et expertises Bâtiments et Immobilier\n\n• Votre mission\n\nRattaché·e au·à la responsable de l’entité Bâtiments & Immobilier, vous pilotez et développez le domaine Projets et Expertises. Vous encadrez une équipe de chef·fe·s de projet et de spécialistes afin d’accompagner le maintien, le renouvellement et le développement du patrimoine bâtiment et immobilier des tl.\n\nVous contribuez à la définition et à la priorisation du portefeuille de projets, en collaboration avec les gestionnaires d’actifs. Vous planifiez et répartissez les ressources internes et externes en fonction des enjeux dans les projets des équipes concernées.\n\nVous assurez le suivi consolidé des activités en matière de coûts, de délais, de risques et de qualité. Vous contribuez à l’élaboration et au suivi des budgets et accompagnez les équipes dans les arbitrages complexes.\n\nDans une posture de maîtrise d’ouvrage, vous définissez avec les achats et les équipes concernées les modalités de réalisation et de contractualisation. Vous mobilisez les prestations externes adaptées et concentrez les ressources internes sur le pilotage, la coordination et l’expertise.\n\nEn lien avec l’exploitation, la maintenance et les gestionnaires d’actifs, vous veillez à intégrer les besoins métiers ainsi que les exigences de sécurité, de maintenabilité et de durabilité dès les premières phases des projets. Vous veillez également à la qualité des remises d’ouvrages, de la documentation et des transferts d’informations.\n\nVous faites évoluer les méthodes et les standards du domaine. Vous assurez la conduite de votre équipe et accompagnez le développement de ses compétences ainsi que les évolutions de l’organisation, en favorisant la collaboration et le résultat collectif.\n\n• Votre profil\n\nVous êtes titulaire d’une formation supérieure HES, EPF ou universitaire en ingénierie, architecture, infrastructures, construction ou d’une formation équivalente.\n\nVous justifiez d’au moins sept ans d’expérience dans la conduite de projets complexes, les infrastructures, les expertises techniques ou la gestion d’actifs, incluant la coordination d’équipes multidisciplinaires, ainsi que d’une expérience en management.\n\nUne formation complémentaire en gestion de projets, gestion d’actifs ou management constitue un atout.\n\nVous maîtrisez les outils de gestion de projets et de pilotage d’activités, et connaissez les enjeux de gestion d’actifs, de maintenance et d’exploitation ainsi que les normes et réglementations applicables.\n\nVous savez mobiliser une équipe, fixer les priorités et résoudre des situations complexes. Votre capacité d’analyse et votre aisance relationnelle vous permettent de coordonner des interlocuteur·rice·s varié·e·s et d’accompagner le changement.\n\nVous maîtrisez le français à l’oral et à l’écrit. Une bonne maîtrise de l’allemand et/ou de l’anglais constitue un atout.\n\nDélai de postulation: 10 janvier 2027"
+      },
+      "needsRetranslation": true,
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://carrieres.t-l.ch/job/Lausanne-Responsable-domaine-projets-et-expertises-B%C3%A2timents-et-Immobilier/1468160833/",
+      "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-21T21:14:39.813Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "category": "Trasporto pubblico urbano (TPL)",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Trasporto pubblico urbano (TPL)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-21T00:00:00Z",
+      "postedDate": "2026-12-21T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://carrieres.t-l.ch/talentcommunity/apply/1468160833/?locale=fr_FR",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "streetAddress": "Chemin du Closel 15-17",
+      "salaryMin": 60500,
+      "salaryMax": 91500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 60500,
+          "maxValue": 91500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-21T21:14:39.813Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-21T21:14:39.813Z"
     },
     {
       "id": "tl-lausanne-89a5b0ee385c",
@@ -897,7 +942,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Conductrices-et-conducteurs-de-bus-et-trolleybus/1281245901/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:26:26.181Z",
+      "crawledAt": "2026-12-21T21:14:39.417Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -968,7 +1013,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:26:26.181Z",
+      "validThrough": "2027-01-20T21:14:39.417Z",
       "validThroughSource": "last-observed-window"
     }
   ]

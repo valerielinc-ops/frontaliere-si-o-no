@@ -109,6 +109,25 @@ describe('shared social publish reservations', () => {
     expect([jobs[0].reason, articles[0].reason]).toContain('daily-cap');
   });
 
+  it('isola il tetto video e lo risemina dal ledger dedicato', async () => {
+    const repoRoot = makeRepoRoot();
+    const { db } = memoryFirestore();
+    const sha = 'a'.repeat(64);
+    writeLedger(repoRoot, 'facebook-video-posted.json', [{ sha256: sha, publishedAt: '2026-12-21T12:00:00Z' }]);
+    const base = { db, platform: 'facebook', accountId: 'page', repoRoot, now: '2026-12-21T12:30:00Z' };
+    const key = socialPublishReservationKey('facebook', 'video', 'b'.repeat(64));
+    await expect(reserveSocialPublishBatch({
+      ...base, capGroup: 'video', reservations: [{ key }],
+    })).resolves.toMatchObject([{ allowed: false, reason: 'daily-cap' }]);
+    await expect(reserveSocialPublishBatch({
+      ...base, reservations: [{ key: socialPublishReservationKey('facebook', 'article', 'article') }],
+    })).resolves.toMatchObject([{ allowed: true }]);
+    await expect(reserveSocialPublishBatch({
+      ...base, platform: 'youtube', capGroup: 'video',
+      reservations: [{ key: socialPublishReservationKey('youtube', 'video', 'c'.repeat(64)) }],
+    })).resolves.toMatchObject([{ allowed: true }]);
+  });
+
   it('distinguishes a missing reservation entry from a missing reservation document', async () => {
     const root = makeRepoRoot();
     const { db } = memoryFirestore();

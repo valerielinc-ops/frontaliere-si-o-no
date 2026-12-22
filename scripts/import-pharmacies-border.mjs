@@ -1257,6 +1257,9 @@ async function main() {
       googleApiKey: process.env.PHARMACY_SKIP_GOOGLE_PLACES === '1'
         ? undefined
         : process.env.GOOGLE_MAPS_API_KEY,
+      googleReservationMonth: process.env.PHARMACY_GOOGLE_PLACES_IDS_JSON === undefined
+        ? undefined
+        : process.env.PHARMACY_GOOGLE_PLACES_RESERVATION_MONTH ?? '',
       facebookPageId: process.env.PHARMACY_FACEBOOK_PAGE_ID,
       facebookAccessToken: process.env.PHARMACY_FACEBOOK_PAGE_ACCESS_TOKEN,
       facebookPublicDiscovery: facebookDiscovery,

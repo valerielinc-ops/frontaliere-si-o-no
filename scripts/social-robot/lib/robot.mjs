@@ -84,7 +84,8 @@ const STORY_PRESSED_STEP = 'Share è stato premuto nel compositore storie di Bus
 
 const NEXT_STEP = {
   'login-required': 'Il proprietario apre il profilo e fa il login: `node scripts/social-robot/run.mjs --login --platform=<piattaforma>` sul Mac host agenti.',
-  'account-mismatch': 'Il profilo Chrome TikTok è autenticato con un account diverso da quello configurato. Il proprietario apre il profilo corretto e completa il login con `node scripts/social-robot/run.mjs --login --platform=tiktok` sul Mac host agenti; il robot non cambia account né pubblica finché l’handle atteso non è visibile.',
+  'account-mismatch:tiktok': 'Il profilo Chrome TikTok è autenticato con un account diverso da quello configurato. Il proprietario apre il profilo corretto e completa il login con `node scripts/social-robot/run.mjs --login --platform=tiktok` sul Mac host agenti; il robot non cambia account né pubblica finché l’handle atteso non è visibile.',
+  'account-mismatch': 'Il robot non ha potuto verificare l’account atteso. Aprire il profilo della piattaforma interessata sul Mac host agenti e controllare la sessione. La pubblicazione resta ferma finché il profilo atteso non è verificabile.',
   challenge: 'Il proprietario apre il profilo (`node scripts/social-robot/run.mjs --login`) e supera la verifica della piattaforma. Il robot resta in pausa sulla piattaforma per 12 ore.',
   'confirmation-missing': 'Controllare a mano sul profilo se il post è online. Se sì, registrarlo con `gh workflow run social-robot-confirm.yml` (input del journal); se no, aggiungere `resolvedAt` alla riga `unconfirmed` del journal del robot (o cancellarla). Il robot non ripubblica questo post da solo e resta fermo su questa piattaforma finché la riga non è risolta.',
   'selector-missing': 'Confrontare screenshot e HTML della diagnosi con i selettori di `scripts/social-robot/lib/flows.mjs`, aggiornarli e coprirli in `scripts/social-robot/robot-e2e.mjs`.',
@@ -134,7 +135,7 @@ export function buildIssueDescription({ channel, error, entry, diagnostics, mode
     '',
     `**Prossimo passo:** ${channel === STORY_CHANNEL && error.pressed
       ? STORY_PRESSED_STEP
-      : (error.pressed && error.errorClass !== 'confirmation-missing' ? `${NEXT_STEP_AFTER_PRESS} ` : '') + (NEXT_STEP[error.errorClass] || 'Leggere la diagnosi e il log del robot (`~/Library/Logs/frontaliere/social-robot.log`).')}`,
+      : (error.pressed && error.errorClass !== 'confirmation-missing' ? `${NEXT_STEP_AFTER_PRESS} ` : '') + (NEXT_STEP[`${error.errorClass}:${channel}`] || NEXT_STEP[error.errorClass] || 'Leggere la diagnosi e il log del robot (`~/Library/Logs/frontaliere/social-robot.log`).')}`,
   ].join('\n');
 }
 
@@ -568,6 +569,7 @@ export async function runRobot(deps) {
           evidence: res.evidence || '',
           ledgerEntries: [],
           confirmDispatched: false,
+          ...(res.storyId ? { storyId: res.storyId } : {}),
           source,
         };
         journal.attempts.push(row);
@@ -815,6 +817,7 @@ export async function runRobot(deps) {
             evidence: res.evidence || '',
             ledgerEntries: entry.ledgerEntries,
             confirmDispatched: false,
+            ...(res.mediaId ? { mediaId: res.mediaId } : {}),
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),

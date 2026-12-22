@@ -168,7 +168,10 @@
       "vendeur-vendeuse-denner-2-4d741473",
       "vendeur-vendeuse-denner-3",
       "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-2"
+      "vendeur-vendeuse-denner-2",
+      "vendeur-vendeuse-denner-959e945b",
+      "vendeur-vendeuse-denner-3-676ecd4d",
+      "vendeur-vendeuse-denner-2-aa954b16"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -193,6 +196,8 @@
         "vendeur-vendeuse-denner-2-4e66617e",
         "vendeur-vendeuse-denner-5656ef82",
         "vendeur-vendeuse-denner-2",
+        "vendeur-vendeuse-denner-959e945b",
+        "vendeur-vendeuse-denner-3-676ecd4d",
         "vendeur-vendeuse-denner",
         "vendeur-vendeuse-denner-3"
       ],
@@ -210,6 +215,8 @@
         "vendeur-vendeuse-denner-5656ef82",
         "vendeur-vendeuse-denner-2-4e66617e",
         "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-3-676ecd4d",
+        "vendeur-vendeuse-denner-2-aa954b16",
         "vendeur-vendeuse-denner-3",
         "vendeur-vendeuse-denner-2"
       ],
@@ -227,6 +234,8 @@
         "vendeur-vendeuse-denner-5656ef82",
         "vendeur-vendeuse-denner-2-4e66617e",
         "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-3-676ecd4d",
+        "vendeur-vendeuse-denner-2-aa954b16",
         "vendeur-vendeuse-denner-3",
         "vendeur-vendeuse-denner-2"
       ],
@@ -242,6 +251,8 @@
         "vendeur-vendeuse-denner-2-4d741473",
         "vendeur-vendeuse-denner-epalinges-d6b06850",
         "vendeur-vendeuse-denner-5656ef82",
+        "vendeur-vendeuse-denner-2-aa954b16",
+        "vendeur-vendeuse-denner-959e945b",
         "vendeur-vendeuse-denner-2"
       ]
     },
@@ -395,7 +406,9 @@
         "vendeur-vendeuse-denner-3-bd94dcbf": "VD",
         "vendeur-vendeuse-denner-2-e70bb345": "VS",
         "vendeur-vendeuse-denner-5656ef82": "VD",
-        "vendeur-vendeuse-denner-2-4e66617e": "VD"
+        "vendeur-vendeuse-denner-2-4e66617e": "VD",
+        "vendeur-vendeuse-denner-959e945b": "VD",
+        "vendeur-vendeuse-denner-3-676ecd4d": "VD"
       },
       "en": {
         "seller-seller-denner-avry-centre-fr": "FR",
@@ -408,7 +421,9 @@
         "vendeur-vendeuse-denner-3-bd94dcbf": "VD",
         "vendeur-vendeuse-denner-2-e70bb345": "VS",
         "vendeur-vendeuse-denner-5656ef82": "VD",
-        "vendeur-vendeuse-denner-2-4e66617e": "VD"
+        "vendeur-vendeuse-denner-2-4e66617e": "VD",
+        "vendeur-vendeuse-denner-3-676ecd4d": "VD",
+        "vendeur-vendeuse-denner-2-aa954b16": "VD"
       },
       "de": {
         "verkaufer-verkaufer-denner-avry-centre-fr": "FR",
@@ -421,7 +436,9 @@
         "vendeur-vendeuse-denner-3-bd94dcbf": "VD",
         "vendeur-vendeuse-denner-2-e70bb345": "VS",
         "vendeur-vendeuse-denner-5656ef82": "VD",
-        "vendeur-vendeuse-denner-2-4e66617e": "VD"
+        "vendeur-vendeuse-denner-2-4e66617e": "VD",
+        "vendeur-vendeuse-denner-3-676ecd4d": "VD",
+        "vendeur-vendeuse-denner-2-aa954b16": "VD"
       },
       "fr": {
         "vendeur-vendeuse-denner-fully": "VS",
@@ -433,7 +450,9 @@
         "vendeur-vendeuse-denner-peseux": "VD",
         "vendeur-vendeuse-denner-0fab5cac": "VD",
         "vendeur-vendeuse-denner-5656ef82": "VD",
-        "vendeur-vendeuse-denner-2-4d741473": "VD"
+        "vendeur-vendeuse-denner-2-4d741473": "VD",
+        "vendeur-vendeuse-denner-2-aa954b16": "VD",
+        "vendeur-vendeuse-denner-959e945b": "VD"
       }
     },
     "canton": "VD"
@@ -1036,7 +1055,6 @@
       "verkaufer-in-denner-ag-hasle-b",
       "seller-denner-ag-hasle-b",
       "vendeur-denner-ag-hasle-b",
-      "verkaufer-in-denner",
       "venditore-denner-ag-thun",
       "verkaufer-in-denner-ag-thun",
       "seller-denner-ag-thun",
@@ -1046,7 +1064,9 @@
       "seller-denner-ag-ibach",
       "verkaufer-in-denner-ibach",
       "salesperson-denner-ibach",
-      "vendeur-denner-ag-ibach"
+      "vendeur-denner-ag-ibach",
+      "verkaufer-in-denner",
+      "verkaufer-in-denner-51bd5f39"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1706,10 +1726,11 @@
         "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h",
         "verkaufer-in-denner-landquart",
         "verkaufer-in-denner-grenchen",
-        "verkaufer-in-denner",
+        "verkaufer-in-denner-51bd5f39",
         "seller-denner-ag-ibach",
         "verkaufer-in-denner-ibach",
-        "salesperson-denner-ibach"
+        "salesperson-denner-ibach",
+        "verkaufer-in-denner"
       ],
       "fr": [
         "verkaufer-in-denner-5ef873bd",
@@ -1935,9 +1956,10 @@
         "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h",
         "verkaufer-in-denner-landquart",
         "verkaufer-in-denner-grenchen",
-        "verkaufer-in-denner",
+        "verkaufer-in-denner-51bd5f39",
         "vendeur-denner-ag-ibach",
-        "verkaufer-in-denner-ibach"
+        "verkaufer-in-denner-ibach",
+        "verkaufer-in-denner"
       ]
     },
     "postalCode": "3004",
@@ -3262,7 +3284,8 @@
         "seller-denner-ag-hasle-b": "BE",
         "verkaufer-in-denner-ag-hasle-b-3fw79h": "BE",
         "verkaufer-in-denner-ag-hasle-b": "BE",
-        "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE"
+        "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE",
+        "verkaufer-in-denner-51bd5f39": "BE"
       },
       "de": {
         "verkaufer-in-denner-w0gyz7": "GR",
@@ -3670,7 +3693,8 @@
         "vendeur-denner-ag-hasle-b": "BE",
         "verkaufer-in-denner-ag-hasle-b-3fw79h": "BE",
         "verkaufer-in-denner-ag-hasle-b": "BE",
-        "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE"
+        "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE",
+        "verkaufer-in-denner-51bd5f39": "BE"
       }
     },
     "canton": "BE"
@@ -3867,7 +3891,6 @@
       "stv-filialleiter-in-denner-bremgarten-ag",
       "deputy-branch-manager-denner-emmenbrucke",
       "directeur-trice-adjoint-e-de-succursale-denner-emmenbrucke",
-      "vice-direttore-di-filiale-denner-ag-schaffhausen-8cfca5",
       "stv-filialleiter-in-denner-7a7471c6",
       "stv-filialleiter-in-denner-10e17b43",
       "stv-filialleiter-in-denner-5864658d",
@@ -3876,6 +3899,10 @@
       "stv-filialleiter-in-denner-55b96d43",
       "stv-filialleiter-in-denner-e1abb2c2",
       "stv-filialleiter-in-denner-c446b0bb",
+      "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
+      "stv-branch-manager-in-denner-ag-einsiedeln",
+      "directeur-de-succursale-stv-denner-ag-einsiedeln",
+      "vice-direttore-di-filiale-denner-ag-schaffhausen-8cfca5",
       "stv-branch-manager-in-denner-ag-schaffhausen",
       "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4",
       "directeur-de-succursale-stv-in-denner-ag-schaffhausen",
@@ -3919,14 +3946,11 @@
       "stv-filialleiter-in-denner-ag-rothenburg-228b88",
       "vice-direttore-di-filiale-denner-ag-einsiedeln",
       "stv-filialleiter-in-denner-ag-einsiedeln",
-      "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
       "stv-filialleiter-in-denner-einsiedeln",
       "vice-direttore-di-filiale-in-formazione-denner-ag-oensingen",
-      "stv-branch-manager-in-denner-ag-einsiedeln",
       "stv-branch-manager-in-denner-einsiedeln",
       "gestore-ramo-denner-einsiedeln",
       "directeur-de-succursale-stv-denner-ag-rothenburg",
-      "directeur-de-succursale-stv-denner-ag-einsiedeln",
       "stv-filialleiter-in-denner"
     ],
     "previousSlugsByLocale": {
@@ -4051,6 +4075,22 @@
         "vice-responsabile-di-filiale-denner-weinfelden",
         "stv-filialleiter-in-denner-weinfelden",
         "stv-filialleiter-in-denner-bremgarten-ag",
+        "stv-filialleiter-in-denner-7a7471c6",
+        "stv-filialleiter-in-denner-10e17b43",
+        "stv-filialleiter-in-denner-5864658d",
+        "stv-filialleiter-in-denner-08ca8681",
+        "stv-filialleiter-in-denner-a82d17b1",
+        "stv-filialleiter-in-denner-55b96d43",
+        "stv-filialleiter-in-denner-e1abb2c2",
+        "stv-filialleiter-in-denner-c446b0bb",
+        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
+        "vice-direttore-di-filiale-denner-ag-einsiedeln",
+        "stv-filialleiter-in-denner-ag-einsiedeln",
+        "stv-filialleiter-in-denner-einsiedeln",
+        "vice-direttore-di-filiale-in-formazione-denner-ag-oensingen",
+        "stv-branch-manager-in-denner-einsiedeln",
+        "gestore-ramo-denner-einsiedeln",
+        "stv-filialleiter-in-denner-21eff75c",
         "stv-filialleiter-in-denner-ag-rothenburg-228b88",
         "stv-filialleiter-in-denner-ag-richterswil-xb78n5",
         "stv-filialleiter-in-denner-abadc262",
@@ -4065,16 +4105,7 @@
         "stv-filialleiter-in-denner-ag-zurich-z8lf10",
         "stv-filialleiter-in-denner-dd2ywz",
         "stv-filialleiter-in-denner-3",
-        "stv-filialleiter-in-denner-7a7471c6",
-        "stv-filialleiter-in-denner-10e17b43",
-        "stv-filialleiter-in-denner-5864658d",
-        "stv-filialleiter-in-denner-08ca8681",
-        "stv-filialleiter-in-denner-a82d17b1",
-        "stv-filialleiter-in-denner-55b96d43",
-        "stv-filialleiter-in-denner-e1abb2c2",
-        "stv-filialleiter-in-denner-c446b0bb",
-        "stv-branch-manager-in-denner-ag-rothenburg",
-        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n"
+        "stv-branch-manager-in-denner-ag-rothenburg"
       ],
       "en": [
         "deputy-branch-manager-denner-hochdorf",
@@ -4185,6 +4216,8 @@
         "stv-filialleiter-in-denner-weinfelden",
         "deputy-branch-manager-denner-emmenbrucke",
         "stv-filialleiter-in-denner-bremgarten-ag",
+        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
+        "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-ag-rothenburg-228b88",
         "stv-branch-manager-in-denner-ag-schaffhausen",
         "stv-filialleiter-in-denner-ag-richterswil-xb78n5",
@@ -4192,8 +4225,7 @@
         "stv-filialleiter-in-denner-cham",
         "stv-filialleiter-in-denner-luzern-7ltn3x",
         "stv-filialleiter-in-denner-emmenbrucke",
-        "stv-branch-manager-in-denner-ag-rothenburg",
-        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n"
+        "stv-branch-manager-in-denner-ag-rothenburg"
       ],
       "de": [
         "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4-d63633c6",
@@ -4286,6 +4318,15 @@
         "stv-branch-manager-in-denner-ag-basel",
         "directeur-de-succursale-stv-in-denner-ag-basel",
         "stv-filialleiter-in-denner-21eff75c",
+        "stv-filialleiter-in-denner-7a7471c6",
+        "stv-filialleiter-in-denner-10e17b43",
+        "stv-filialleiter-in-denner-5864658d",
+        "stv-filialleiter-in-denner-08ca8681",
+        "stv-filialleiter-in-denner-a82d17b1",
+        "stv-filialleiter-in-denner-55b96d43",
+        "stv-filialleiter-in-denner-e1abb2c2",
+        "stv-filialleiter-in-denner-c446b0bb",
+        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
         "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4",
         "stv-filialleiter-in-denner-ag-richterswil-xb78n5",
         "stv-filialleiter-in-denner-abadc262",
@@ -4301,16 +4342,7 @@
         "stv-filialleiter-in-denner-luzern",
         "stv-filialleiter-in-denner-luzern-7ltn3x",
         "stv-filialleiter-in-denner-emmenbrucke",
-        "stv-filialleiter-in-denner-7a7471c6",
-        "stv-filialleiter-in-denner-10e17b43",
-        "stv-filialleiter-in-denner-5864658d",
-        "stv-filialleiter-in-denner-08ca8681",
-        "stv-filialleiter-in-denner-a82d17b1",
-        "stv-filialleiter-in-denner-55b96d43",
-        "stv-filialleiter-in-denner-e1abb2c2",
-        "stv-filialleiter-in-denner-c446b0bb",
         "stv-filialleiter-in-denner-ag-rothenburg-228b88",
-        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
         "stv-filialleiter-in-denner"
       ],
       "fr": [
@@ -4421,6 +4453,9 @@
         "stv-filialleiter-in-denner-weinfelden",
         "directeur-trice-adjoint-e-de-succursale-denner-emmenbrucke",
         "stv-filialleiter-in-denner-bremgarten-ag",
+        "directeur-de-succursale-stv-denner-ag-einsiedeln",
+        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
+        "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-ag-rothenburg-228b88",
         "directeur-de-succursale-stv-in-denner-ag-schaffhausen",
         "directeur-de-succursale-stv-denner-ag-richterswil",
@@ -4433,9 +4468,7 @@
         "directeur-trice-adjoint-e-de-succursale-denner-luzern",
         "stv-filialleiter-in-denner-luzern",
         "stv-filialleiter-in-denner-emmenbrucke",
-        "directeur-de-succursale-stv-denner-ag-rothenburg",
-        "directeur-de-succursale-stv-denner-ag-einsiedeln",
-        "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n"
+        "directeur-de-succursale-stv-denner-ag-rothenburg"
       ]
     },
     "postalCode": "6280",
@@ -4965,7 +4998,8 @@
         "directeur-adjoint-de-succursale-denner-ag-meilen": "GR",
         "vice-responsabile-di-filiale-denner-weinfelden": "TG",
         "stv-filialleiter-in-denner-weinfelden": "TG",
-        "stv-filialleiter-in-denner-bremgarten-ag": "AG"
+        "stv-filialleiter-in-denner-bremgarten-ag": "AG",
+        "stv-filialleiter-in-denner-21eff75c": "LU"
       },
       "en": {
         "stv-branch-manager-in-denner-kreuzlingen": "TG",
@@ -12250,11 +12284,11 @@
       "verkaufer-in-denner-6",
       "verkaufer-in-denner-5",
       "verkaufer-in-denner-4",
-      "verkaufer-in-denner-3",
       "verkaufer-in-denner-20",
       "verkaufer-in-denner-zumikon",
       "vendeur-denner-ag-zumikon",
-      "verkaufer-in-denner-2"
+      "verkaufer-in-denner-2",
+      "verkaufer-in-denner-3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -12522,9 +12556,9 @@
         "verkaufer-in-denner-zumikon-f0c353a7cc",
         "verkaufer-in-denner-5",
         "verkaufer-in-denner-4",
-        "verkaufer-in-denner-3",
         "verkaufer-in-denner-2",
-        "verkaufer-in-denner-20"
+        "verkaufer-in-denner-20",
+        "verkaufer-in-denner-3"
       ],
       "en": [
         "verkaufer-in-denner-biel-bienne-be3953b6",
@@ -12657,13 +12691,13 @@
         "commesso-a-denner-zumikon-574f20ba39",
         "verkaufer-in-denner-zumikon-f0c353a7cc",
         "verkaufer-in-denner-6",
-        "verkaufer-in-denner-3",
         "verkaufer-in-denner-20",
         "salesperson-denner-zumikon",
         "seller-denner-ag-zumikon",
         "verkaufer-in-denner-5",
         "verkaufer-in-denner-4",
-        "verkaufer-in-denner-zumikon"
+        "verkaufer-in-denner-zumikon",
+        "verkaufer-in-denner-3"
       ],
       "de": [
         "verkaufer-in-denner-biel-bienne-hscp0z",
@@ -12780,11 +12814,11 @@
         "seller-denner-ag-zumikon",
         "verkaufer-in-denner-4ccea9f5",
         "verkaufer-in-denner-6",
-        "verkaufer-in-denner-3",
         "verkaufer-in-denner-20",
         "verkaufer-in-denner-5",
         "verkaufer-in-denner-4",
-        "verkaufer-in-denner-zumikon"
+        "verkaufer-in-denner-zumikon",
+        "verkaufer-in-denner-3"
       ],
       "fr": [
         "verkaufer-in-denner-biel-bienne-be3953b6",
@@ -12918,12 +12952,12 @@
         "salesperson-denner-zumikon",
         "seller-denner-ag-zumikon",
         "verkaufer-in-denner-6",
-        "verkaufer-in-denner-3",
         "verkaufer-in-denner-20",
         "verkaufer-in-denner-5",
         "verkaufer-in-denner-4",
         "vendeur-denner-ag-zumikon",
-        "verkaufer-in-denner-zumikon"
+        "verkaufer-in-denner-zumikon",
+        "verkaufer-in-denner-3"
       ]
     },
     "postalCode": "2502",
@@ -15809,6 +15843,7 @@
       "verkaufer-in-denner-d0aa8bcd",
       "verkaufer-in-denner-ag-basel-j9jhrv",
       "verkaufer-in-denner-19",
+      "verkaufer-in-denner-basel",
       "verkaufer-in-denner-basel-j9jhrv",
       "seller-denner-ag-basel-66c0e2",
       "shop-assistant-denner-basel",
@@ -15816,7 +15851,6 @@
       "vendeur-denner-ag-basel-25bcd4",
       "seller-denner-ag-basel-129873",
       "vendeur-denner-ag-basel",
-      "verkaufer-in-denner-basel",
       "vendeur-denner-ag-basel-66c0e2"
     ],
     "previousSlugsByLocale": {
@@ -16041,11 +16075,11 @@
         "vendeur-denner-ag-basel-66c0e2",
         "verkaufer-in-denner-d0aa8bcd",
         "verkaufer-in-denner-ag-basel-j9jhrv",
+        "verkaufer-in-denner-basel",
         "seller-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel-25bcd4",
         "seller-denner-ag-basel-129873",
-        "vendeur-denner-ag-basel",
-        "verkaufer-in-denner-basel"
+        "vendeur-denner-ag-basel"
       ],
       "it": [
         "verkaufer-in-denner-db263197",
@@ -16278,12 +16312,12 @@
         "verkaufer-in-denner-d0aa8bcd",
         "verkaufer-in-denner-ag-basel-j9jhrv",
         "verkaufer-in-denner-19",
-        "verkaufer-in-denner-basel-j9jhrv",
         "verkaufer-in-denner-basel",
         "seller-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel-25bcd4",
         "seller-denner-ag-basel-129873",
-        "vendeur-denner-ag-basel"
+        "vendeur-denner-ag-basel",
+        "verkaufer-in-denner-basel-j9jhrv"
       ],
       "en": [
         "seller-denner-ag-basel-66c0e2-bfdcfb0d",
@@ -16523,11 +16557,11 @@
         "verkaufer-in-denner-basel-j9jhrv-ea5e2086",
         "vendeur-denner-ag-basel-66c0e2",
         "verkaufer-in-denner-ag-basel-j9jhrv",
+        "verkaufer-in-denner-basel",
         "seller-denner-ag-basel-66c0e2",
         "seller-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel",
-        "verkaufer-in-denner-basel",
         "shop-assistant-denner-basel",
         "seller-denner-ag-basel-129873"
       ],
@@ -16743,11 +16777,11 @@
         "seller-denner-ag-basel-66c0e2",
         "verkaufer-in-denner-ag-basel-j9jhrv",
         "vendeur-denner-ag-basel-66c0e2-96a134a1",
+        "verkaufer-in-denner-basel",
         "seller-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel-25bcd4",
         "seller-denner-ag-basel-129873",
         "vendeur-denner-ag-basel",
-        "verkaufer-in-denner-basel",
         "vendeur-denner-ag-basel-66c0e2"
       ]
     },
@@ -35627,8 +35661,8 @@
       "verkaufer-in-denner-8-c64582cd",
       "verkaufer-in-denner-4-12da8c14",
       "verkaufer-in-denner-14",
-      "verkaufer-in-denner-7",
-      "verkaufer-in-denner-12"
+      "verkaufer-in-denner-12",
+      "verkaufer-in-denner-7"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -65141,7 +65175,8 @@
         "responsabile-negozio-denner-ag-sursee": "LU",
         "store-manager-denner-ag-sursee": "LU",
         "filialleiter-in-denner-ag-sursee": "LU",
-        "gestionnaire-de-magasin-denner-ag-sursee": "LU"
+        "gestionnaire-de-magasin-denner-ag-sursee": "LU",
+        "stv-filialleiter-in-denner-5-ef0cf87d": "LU"
       },
       "en": {
         "stv-filialleiter-in-denner-ag-sursee-whvjnl": "LU",
@@ -81400,7 +81435,8 @@
       "vendeur-vendeuse-denner-lausanne-3f55e22156",
       "vendeur-vendeuse-denner-b91faa04",
       "vendeur-vendeuse-denner-e7d8c08e",
-      "vendeur-vendeuse-denner"
+      "vendeur-vendeuse-denner",
+      "vendeur-vendeuse-denner-47c3d3a9"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -81414,6 +81450,7 @@
         "seller-seller-denner-lausanne",
         "verkaufer-verkaufer-denner-lausanne",
         "vendeur-vendeuse-denner-lausanne-3f55e22156",
+        "vendeur-vendeuse-denner-47c3d3a9",
         "vendeur-vendeuse-denner"
       ],
       "en": [
@@ -81437,6 +81474,7 @@
       "fr": [
         "vendeur-vendeuse-denner-lausanne",
         "vendeur-vendeuse-denner-e7d8c08e",
+        "vendeur-vendeuse-denner-47c3d3a9",
         "vendeur-vendeuse-denner"
       ]
     },
@@ -81582,7 +81620,8 @@
         "vendeur-vendeuse-denner-632ad8d6": "VD",
         "vendeur-vendeuse-denner-73f9d0c9": "VD",
         "vendeur-vendeuse-denner-9a279278": "VD",
-        "vendeur-vendeuse-denner-b91faa04": "VD"
+        "vendeur-vendeuse-denner-b91faa04": "VD",
+        "vendeur-vendeuse-denner-47c3d3a9": "VD"
       },
       "en": {
         "vendeur-vendeuse-denner-b7017d67": "VD",
@@ -81602,7 +81641,8 @@
       },
       "fr": {
         "vendeur-vendeuse-denner-lausanne": "VD",
-        "vendeur-vendeuse-denner-e7d8c08e": "VD"
+        "vendeur-vendeuse-denner-e7d8c08e": "VD",
+        "vendeur-vendeuse-denner-47c3d3a9": "VD"
       }
     }
   },
@@ -175245,7 +175285,9 @@
         "vendeur-denner-ag-wetzikon-8e6f7a-f08cf0d2",
         "vendeur-denner-ag-basel-f7da01-5b997ed5",
         "venditore-denner-ag-wetzikon-41cdc814",
-        "verkaufer-in-denner-winterthur"
+        "verkaufer-in-denner-winterthur",
+        "verkaufer-in-denner-luzern-2b89992b",
+        "verkaufer-in-denner-interlaken"
       ],
       "it": [
         "venditore-denner-ag-wetzikon-e6382f-2976f330",
@@ -175656,7 +175698,9 @@
         "seller-denner-ag-wetzikon-8256103e",
         "venditore-denner-ag-wetzikon-41cdc814",
         "verkaufer-in-denner-kappel-am-albis",
-        "verkaufer-in-denner-winterthur"
+        "verkaufer-in-denner-winterthur",
+        "verkaufer-in-denner-luzern-2b89992b",
+        "verkaufer-in-denner-interlaken"
       ],
       "fr": [
         "vendeur-denner-interlaken",
@@ -175933,7 +175977,9 @@
         "vendeur-denner-ag-wetzikon-0566ff3b",
         "venditore-denner-ag-wetzikon-41cdc814",
         "verkaufer-in-denner-kappel-am-albis",
-        "verkaufer-in-denner-winterthur"
+        "verkaufer-in-denner-winterthur",
+        "verkaufer-in-denner-luzern-2b89992b",
+        "verkaufer-in-denner-interlaken"
       ]
     },
     "postalCode": "4153",
@@ -207055,7 +207101,8 @@
       "verkaufer-in-im-stundenlohn-denner-rossruti-753a5fa3",
       "verkaufer-in-im-stundenlohn-denner-15-61854293",
       "verkaufer-in-denner-burgdorf",
-      "verkaufer-in-im-stundenlohn-denner-30"
+      "verkaufer-in-im-stundenlohn-denner-30",
+      "verkaufer-in-im-stundenlohn-denner-11"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -292009,7 +292056,8 @@
         "verkaufer-verkauferin-denner-champlan",
         "verkaufer-in-denner-geneve",
         "verkaufer-verkaufer-denner-nyon-4f2f85bf",
-        "verkaufer-verkaufer-denner-epalinges"
+        "verkaufer-verkaufer-denner-epalinges",
+        "vendeur-vendeuse-denner-epalinges"
       ]
     },
     "postalCode": "1028",
@@ -292505,7 +292553,8 @@
         "vendeur-vendeuse-denner-47c0785a": "VD",
         "vendeur-vendeuse-denner-geneve-4491782d": "VD",
         "vendeur-vendeuse-denner-5fee4c70": "VD",
-        "vendeur-vendeuse-denner-epalinges-d6b06850": "VD"
+        "vendeur-vendeuse-denner-epalinges-d6b06850": "VD",
+        "vendeur-vendeuse-denner-epalinges-a35e2547": "VD"
       },
       "en": {
         "vendeur-vendeuse-denner-preverenges": "VD",

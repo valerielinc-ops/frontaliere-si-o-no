@@ -119,8 +119,8 @@ is eligible. The scheduled workflow opens the promotion PR automatically;
 the source-change push trigger also bootstraps the first pack without a manual
 dispatch. Manual dispatch promotes a valid pack by default; `promote=false`
 remains available for a generation-only preview.
-TikTok delivery is held by a policy guard, while its content preview and
-read-only measurement stay separate. Existing publisher controls,
+The TikTok browser robot can publish eligible videos with the required
+approval and live mode. Its content preview and read-only measurement stay separate. Existing publisher controls,
 deduplication, browser confirmation, and platform readiness checks remain in
 force for the other channels.
 
@@ -143,7 +143,7 @@ remain fail-closed.
 | Channel | Delivery state | Integrated formats | Existing delivery path |
 |---|---|---|---|
 | Instagram | `live` | existing feed schedule: at most two feed posts/Reels per day; at most six follow-up Stories per day | Reels use Graph API and record Meta's returned media ID. Carousels use Graph API when ready; browser queueing, publishing, Insights, and community access each fail closed behind a separate Meta-permission flag. As of 2026-11-06, `INSTAGRAM_ACCESS_TOKEN` is absent from Remote Config, so `live` does not mean Graph-ready or that the scheduled workflow published a post; see residual item 32. |
-| TikTok | `draft-only` | daily article/job carousels and weekly border content | automated delivery is held pending an eligible, policy-compliant use case; read-only native measurement remains separate |
+| TikTok | `live` with owner approval and browser policy gate | vertical article, job and border videos | TikTok Studio browser robot; a navigation timeout can retry once in a fresh tab before upload. A press without proof stays unconfirmed and is reconciled before any future delivery. |
 | Facebook | `live` | articles, events/digests, scheduled jobs | existing Graph API schedulers |
 | LinkedIn member | `live` | member-profile article/job posts | member token and Posts API share an atomic 2/day member cap |
 | LinkedIn Company Page | `blocked` | article copy reuses the member pack | organization-social permission is currently denied |
@@ -718,8 +718,7 @@ Default operating objective, with no per-post or per-experiment owner approval:
 grow net followers per channel, with qualified social-attributed sessions as a
 separate secondary outcome. This primary metric is not yet measurable for
 Instagram or Facebook until their private daily snapshots qualify a baseline;
-TikTok remains held for its use-case eligibility and has no approved follower
-history. The LinkedIn collector now requests
+TikTok has no approved follower history in this collector. The LinkedIn collector now requests
 `memberFollowersCount?q=dateRange` for daily channel-level follower gains when
 the profile-analytics grant works; this is distinct from the lifetime audience
 snapshot and from `follower_gained_from_content`, which is attributed to an
@@ -1000,7 +999,7 @@ was migrated and removed from the current branch; its old Git history remains
 public. The minimal posted ledger stays tracked for publisher deduplication and
 browser confirmation, but does not contain Insights metrics.
 
-The current implementation keeps TikTok held and Instagram Insights private;
+The current implementation keeps Instagram Insights private;
 collects audience, post, and GA4 outcome snapshots; reports community response
 and Instagram carousel-robot delivery; compiles native Instagram carousels and
 Graph API Reels from the weekly Codex pack; and emits weekly source-freshness

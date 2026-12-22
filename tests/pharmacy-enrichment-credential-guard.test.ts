@@ -32,6 +32,7 @@ describe('pharmacy enrichment credential guards', () => {
       },
     }, {
       checkedAt,
+      now: () => Date.parse(checkedAt),
       googleApiKey: 'owner-kept-key',
       fetchJson: async () => {
         requestCount += 1;

@@ -1,0 +1,203 @@
+name: Social Video Publish
+
+on:
+  workflow_run:
+    workflows: [Social Explainer Video]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Canale da processare
+        default: both
+        type: choice
+        options: [both, facebook, linkedinMember, youtube]
+      execute:
+        description: Esegui il giro nella modalità configurata in Remote Config
+        default: false
+        type: boolean
+
+      recovery_account:
+        description: Account atteso per il solo recupero dry
+        type: string
+      recovery_sha:
+        description: SHA-256 del video del tentativo dry da recuperare
+        type: string
+      recovery_fingerprint:
+        description: Impronta del checkpoint dry da recuperare
+        type: string
+
+concurrency:
+  group: social-video-publish
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  upstream:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    permissions:
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      live: ${{ steps.queue.outputs.live }}
+    steps:
+      - name: Verify the live queue step of the upstream run attempt
+        id: queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          UPSTREAM_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$UPSTREAM_RUN_ID" =~ ^[1-9][0-9]*$ || ! "$UPSTREAM_ATTEMPT" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Identità del tentativo upstream assente o non valida"
+            exit 1
+          fi
+          if ! live=$(gh api --method GET --paginate --slurp \
+            "repos/$GH_REPO/actions/runs/$UPSTREAM_RUN_ID/attempts/$UPSTREAM_ATTEMPT/jobs?per_page=100" |
+            jq -er '
+              if type != "array" or length == 0 or any(.[]; (.jobs | type) != "array")
+              then error("Risposta GitHub Jobs API non valida")
+              else any(.[].jobs[] | .steps[]?;
+                .name == "Commit the queue entries" and .status == "completed" and .conclusion == "success")
+              end | tostring'); then
+            echo "::error::Impossibile verificare il passo live del tentativo upstream"
+            exit 1
+          fi
+          printf 'live=%s\n' "$live" >> "$GITHUB_OUTPUT"
+          if [ "$live" != "true" ]; then
+            echo "Il tentativo upstream non ha completato il passo live della coda"
+          fi
+
+  publish:
+    needs: upstream
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_run' && needs.upstream.result == 'success' && needs.upstream.outputs.live == 'true') ||
+      (github.event_name == 'workflow_dispatch' && inputs.execute == true))
+    permissions:
+      contents: write
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOCIAL_VIDEO_MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+      SOCIAL_VIDEO_RECOVERY_ACCOUNT: ${{ inputs.recovery_account }}
+      SOCIAL_VIDEO_RECOVERY_SHA: ${{ inputs.recovery_sha }}
+      SOCIAL_VIDEO_RECOVERY_FINGERPRINT: ${{ inputs.recovery_fingerprint }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Validate the manual dry recovery inputs
+        env:
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SOCIAL_VIDEO_RECOVERY_ACCOUNT}${SOCIAL_VIDEO_RECOVERY_SHA}${SOCIAL_VIDEO_RECOVERY_FINGERPRINT}" ]]; then
+            exit 0
+          fi
+          if [[ "$SOCIAL_VIDEO_MANUAL" != true || ( "$CHANNEL" != facebook && "$CHANNEL" != linkedinMember ) ||
+                -z "$SOCIAL_VIDEO_RECOVERY_ACCOUNT" || ! "$SOCIAL_VIDEO_RECOVERY_SHA" =~ ^[a-f0-9]{64}$ ||
+                ! "$SOCIAL_VIDEO_RECOVERY_FINGERPRINT" =~ ^[a-f0-9]{64}$ ]]; then
+            echo "::error::Richiesta di recupero dry non valida"
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Prepare Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/social-video-sa.json"
+          printf 'GOOGLE_APPLICATION_CREDENTIALS=%s\n' "$RUNNER_TEMP/social-video-sa.json" >> "$GITHUB_ENV"
+      - name: Load Remote Config
+        run: >-
+          node scripts/load-rc-env.mjs
+          --only-env=SOCIAL_VIDEO_FACEBOOK_MODE,SOCIAL_VIDEO_LINKEDIN_MODE,SOCIAL_VIDEO_YOUTUBE_MODE,SOCIAL_AI_LABEL_MODE,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,LINKEDIN_MEMBER_ACCESS_TOKEN,LINKEDIN_MEMBER_URN,LINKEDIN_MEMBER_CLIENT_ID,LINKEDIN_MEMBER_CLIENT_SECRET,LINKEDIN_MEMBER_REFRESH_TOKEN
+      - name: Process Facebook Reels
+        id: facebook
+        if: github.event_name == 'workflow_run' || inputs.channel == 'both' || inputs.channel == 'facebook'
+        continue-on-error: true
+        run: node scripts/social-video-publish/run.mjs facebook
+      - name: Process LinkedIn member video
+        id: linkedin
+        if: github.event_name == 'workflow_run' || inputs.channel == 'both' || inputs.channel == 'linkedinMember'
+        continue-on-error: true
+        run: node scripts/social-video-publish/run.mjs linkedinMember
+      - name: Load YouTube credentials for live publishing
+        if: env.SOCIAL_VIDEO_YOUTUBE_MODE == 'live' && (github.event_name == 'workflow_run' || inputs.channel == 'youtube')
+        run: >-
+          node scripts/load-rc-env.mjs
+          --only-env=YOUTUBE_CLIENT_ID,SERVER_YOUTUBE_CLIENT_SECRET,SERVER_YOUTUBE_REFRESH_TOKEN,SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY
+      - name: Process YouTube Shorts
+        id: youtube
+        if: github.event_name == 'workflow_run' || inputs.channel == 'youtube'
+        continue-on-error: true
+        run: node scripts/social-video-publish/run.mjs youtube
+      - name: Persist posted ledgers
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          for ledger in data/facebook-video-posted.json data/linkedin-video-posted.json data/youtube-video-posted.json; do
+            if [ -f "$ledger" ]; then git add "$ledger"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(social): registra gli ID dei video pubblicati [skip ci]"
+          rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=GITHUB_PAT)"
+          eval "$rc_exports"
+          bash scripts/lib/git-push-with-retry.sh --max-attempts 8
+      - name: Report expiry of the LinkedIn member token
+        if: always() && !cancelled() && steps.linkedin.outputs.token_status == 'expiring'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TOKEN_DAYS_LEFT: ${{ steps.linkedin.outputs.token_days_left }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Robot social: token LinkedIn personale in scadenza" --exact-title \
+            --description "Il token personale scade tra $TOKEN_DAYS_LEFT giorni interi. Rinnova il consenso LinkedIn. Run: $RUN_URL" \
+            --priority 2 --label Bug --workflow "Social Video Publish"
+      - name: Resolve LinkedIn token expiry warning
+        if: always() && !cancelled() && steps.linkedin.outputs.token_status == 'valid'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs --resolve \
+            --title "Robot social: token LinkedIn personale in scadenza" --exact-title \
+            --reason completed --workflow "Social Video Publish" --run-url "$RUN_URL"
+      - name: Fail if a video channel could not complete
+        if: steps.facebook.outcome == 'failure' || steps.linkedin.outcome == 'failure' || steps.youtube.outcome == 'failure'
+        run: exit 1
+      - name: Report failed video publication
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Robot social: pubblicazione video non completata" --exact-title \
+            --description "Controlla il giro $RUN_URL e le ricevute del canale. Con esito ambiguo il pubblicatore conserva la prenotazione e cerca la conferma nativa senza ripetere l'invio." \
+            --priority 2 --label Bug --workflow "Social Video Publish"
+      - name: Resolve the publication alarm after recovery
+        if: >-
+          success() &&
+          steps.facebook.outcome == 'success' && steps.linkedin.outcome == 'success' &&
+          steps.facebook.outputs.mode != 'off' && steps.linkedin.outputs.mode != 'off'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs --resolve \
+            --title "Robot social: pubblicazione video non completata" --exact-title \
+            --reason completed --workflow "Social Video Publish" --run-url "$RUN_URL"

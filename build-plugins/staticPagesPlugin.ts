@@ -6027,7 +6027,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const guideDossierH1BySlug: Record<string, Record<'it' | 'en' | 'de' | 'fr', string>> = {
  'tassa-salute-frontalieri': {
   it: 'Contributo sanitario dei frontalieri: cosa sapere',
-  en: 'Swiss health contribution for cross-border workers',
+  en: 'Italy’s health contribution for cross-border workers',
   de: 'Gesundheitsabgabe für Grenzgänger: wichtige Regeln',
   fr: 'Contribution santé des frontaliers : règles et démarches',
  },
@@ -6039,7 +6039,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  },
  'cross-border-health-contribution': {
   it: 'Contributo sanitario dei frontalieri: cosa sapere',
-  en: 'Swiss health contribution for cross-border workers',
+  en: 'Italy’s health contribution for cross-border workers',
   de: 'Gesundheitsabgabe für Grenzgänger: wichtige Regeln',
   fr: 'Contribution santé des frontaliers : règles et démarches',
  },
@@ -6051,7 +6051,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  },
  'gesundheitsabgabe-grenzgaenger': {
   it: 'Contributo sanitario dei frontalieri: cosa sapere',
-  en: 'Swiss health contribution for cross-border workers',
+  en: 'Italy’s health contribution for cross-border workers',
   de: 'Gesundheitsabgabe für Grenzgänger: wichtige Regeln',
   fr: 'Contribution santé des frontaliers : règles et démarches',
  },
@@ -6063,7 +6063,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  },
  'contribution-sante-frontaliers': {
   it: 'Contributo sanitario dei frontalieri: cosa sapere',
-  en: 'Swiss health contribution for cross-border workers',
+  en: 'Italy’s health contribution for cross-border workers',
   de: 'Gesundheitsabgabe für Grenzgänger: wichtige Regeln',
   fr: 'Contribution santé des frontaliers : règles et démarches',
  },

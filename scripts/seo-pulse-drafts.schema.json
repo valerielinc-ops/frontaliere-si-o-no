@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "title": { "type": "string" },
+    "body": { "type": "string" },
+    "sourceUrls": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["title", "body", "sourceUrls"],
+  "additionalProperties": false
+}

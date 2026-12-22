@@ -1691,8 +1691,10 @@ export function estimateFastBatchPages(candidates, pageCountForId, planHubUpdate
     planHubUpdates(candidates.map(({ job }) => job)).length;
 }
 
-export function selectBatch(candidates, pageCountForId, planHubUpdates) {
+export async function selectBatch(candidates, pageCountForId, planHubUpdates, history = null) {
   const selected = [];
+  const skippedShards = new Set();
+  let skippedOffers = 0;
   for (const candidate of candidates) {
     if (selected.length >= MAX_OFFERS_PER_RUN) break;
     const candidatePageCount = pageCountForId(candidate.id);
@@ -1705,6 +1707,16 @@ export function selectBatch(candidates, pageCountForId, planHubUpdates) {
     // update its affected hubs and the publisher can reconcile old sitemap
     // paths, while the full-build allowlist protects routes another job owns.
     if (candidatePageCount < 1 && !sitemapOnlyOwnershipChange) continue;
+    if (history) {
+      const blocked = await findFastShardsAtHistoryCap(
+        history.routesForCandidate(candidate), history.scopeForRoute, history,
+      );
+      if (blocked.size > 0) {
+        skippedOffers++;
+        for (const shard of blocked) skippedShards.add(shard);
+        continue;
+      }
+    }
     const expectedPageCount = estimateFastBatchPages(
       [...selected, candidate], pageCountForId, planHubUpdates,
     );
@@ -1713,6 +1725,10 @@ export function selectBatch(candidates, pageCountForId, planHubUpdates) {
     // that retry set without dropping durable work from this publish.
     if (expectedPageCount > MAX_PAGES_PER_RUN) break;
     selected.push(candidate);
+  }
+  if (history) {
+    const shards = [...skippedShards].sort().map((key) => key.replace(":", "-"));
+    console.log(`[jobs-fast] skipped-at-selection offers=${skippedOffers} reason=shard-history-cap shards=${shards.join(",")}`);
   }
   return selected;
 }
@@ -1868,14 +1884,20 @@ async function readFastShardHistory({ section, locale }, request = fetch) {
   return Math.max(count, Number(counter));
 }
 
-export async function deferFastShardHistoryCap(receipt, scopeForRoute, {
-  readHistory = readFastShardHistory,
-  cap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50),
-} = {}) {
+export function cacheFastShardHistory(readHistory = readFastShardHistory) {
+  const reads = new Map();
+  return (scope) => {
+    const key = scopeKey(scope);
+    if (!reads.has(key)) reads.set(key, readHistory(scope));
+    return reads.get(key);
+  };
+}
+
+async function findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, cap }) {
   if (!Number.isSafeInteger(cap) || cap < 1)
     throw new Error("[jobs-fast] invalid SHARD_HISTORY_CAP");
   const scopes = new Map();
-  for (const { path: route } of [...receipt.pages, ...(receipt.hubUpdates || [])]) {
+  for (const route of routes) {
     const scope = scopeForRoute(route);
     scopes.set(scopeKey(scope), scope);
   }
@@ -1883,6 +1905,15 @@ export async function deferFastShardHistoryCap(receipt, scopeForRoute, {
   for (const [key, scope] of scopes) {
     if (await readHistory(scope) + 1 >= cap) blocked.add(key);
   }
+  return blocked;
+}
+
+export async function deferFastShardHistoryCap(receipt, scopeForRoute, {
+  readHistory = readFastShardHistory,
+  cap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50),
+} = {}) {
+  const routes = [...receipt.pages, ...(receipt.hubUpdates || [])].map(({ path }) => path);
+  const blocked = await findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, cap });
   const plan = selectFastLaneWritableBatch(receipt, blocked, scopeForRoute);
   if (blocked.size > 0) {
     const shards = [...blocked].sort().map((key) => key.replace(":", "-"));
@@ -2221,7 +2252,34 @@ export async function runJobsFastPublish({
   });
   const plannedHubs = (jobs) => planFastLaneHubUpdates(jobs, retryHubs);
   const detailPagesForId = (id) => discoveredPagePlan.pagesById.get(id)?.length || 0;
-  let candidates = selectBatch(publishableDiscovered, detailPagesForId, plannedHubs);
+  const slugToSection = new Map();
+  const sectionSlugs = JSON.parse(
+    fs.readFileSync(
+      path.join(rootDir, "scripts/lib/section-shard-slugs.json"),
+      "utf8",
+    ),
+  );
+  for (const [section, locales] of Object.entries(sectionSlugs)) {
+    if (section.startsWith("articoli")) continue;
+    for (const slug of Object.values(locales))
+      slugToSection.set(slug, section);
+  }
+  const scopeForRoute = (route) => ({
+    section: sectionForRoute(route, slugToSection),
+    locale: localeForRoute(route),
+  });
+  const historyCap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50);
+  const readHistory = cacheFastShardHistory();
+  let candidates = await selectBatch(publishableDiscovered, detailPagesForId, plannedHubs, {
+    cap: historyCap,
+    readHistory,
+    scopeForRoute,
+    // Independent hub retries are planned for the run and do not block an offer.
+    routesForCandidate: ({ id, job }) => [
+      ...(discoveredPagePlan.pagesById.get(id) || []),
+      ...planFastLaneHubUpdates([job]),
+    ].map(({ path }) => path),
+  });
   discovered.length = 0;
   let paritySample = null;
   if (dryRun) {
@@ -2401,18 +2459,6 @@ export async function runJobsFastPublish({
     if (!dryRun && !sitemapOnly && candidates.length === 0)
       return { outcome: "assets-deferred", offers: 0, pages: 0 };
 
-    const slugToSection = new Map();
-    const sectionSlugs = JSON.parse(
-      fs.readFileSync(
-        path.join(rootDir, "scripts/lib/section-shard-slugs.json"),
-        "utf8",
-      ),
-    );
-    for (const [section, locales] of Object.entries(sectionSlugs)) {
-      if (section.startsWith("articoli")) continue;
-      for (const slug of Object.values(locales))
-        slugToSection.set(slug, section);
-    }
     let scopePlan;
     const prepareSitemaps = (liveXml) => prepareSitemapUpdates(
       receipt, tempDir, candidates.flatMap((candidate) => candidate.previousPaths || []),
@@ -2491,10 +2537,6 @@ export async function runJobsFastPublish({
       throw new Error(
         "[jobs-fast] flag changed after command admission; refusing to publish",
       );
-    const scopeForRoute = (route) => ({
-      section: sectionForRoute(route, slugToSection),
-      locale: localeForRoute(route),
-    });
     const admission = await acquireFastLaneWritableBatch(receipt, scopeForRoute, {
       allowSitemapOnly: candidates.some(({ id, ownershipChangePending }) =>
         ownershipChangePending && !receipt.pages.some((page) => page.id === id)),
@@ -2510,8 +2552,8 @@ export async function runJobsFastPublish({
       receipt = admission.receipt;
       outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
       assertPublishPrerequisites(rootDir, leaseSet.locks);
-      const historyCap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50);
-      const history = await deferFastShardHistoryCap(receipt, scopeForRoute, { cap: historyCap });
+      // Check actual output too. The shard writer rechecks live history before pushing.
+      const history = await deferFastShardHistoryCap(receipt, scopeForRoute, { cap: historyCap, readHistory });
       heartbeat.assertHealthy();
       retainSitemapPathsAndPruneLinks(history.receipt, history.deferredIds);
       receipt = history.receipt;

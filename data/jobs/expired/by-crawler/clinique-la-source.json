@@ -855,15 +855,13 @@
       "it": "assistente-medico-per-la-nostra-consulenza-preanestetica-clinique-de-la-source-lausanne",
       "en": "medical-assistant-for-our-pre-anesthetic-consultation-clinique-de-la-source-lausanne",
       "de": "medizinische-assistenz-fur-unsere-praanasthetische-beratung-clinique-de-la-source-lausanne",
-      "fr": "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne"
+      "fr": "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-09-30T23:33:30.520Z",
-    "previousSlugs": [
-      "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84",
         "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne"
       ],
       "en": [
@@ -871,6 +869,9 @@
       ],
       "de": [
         "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne"
+      ],
+      "fr": [
+        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84"
       ]
     },
     "postalCode": "1004",
@@ -883,15 +884,21 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne": "VD"
+        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84": "VD"
       },
       "en": {
         "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne": "VD"
       },
       "de": {
         "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne": "VD"
+      },
+      "fr": {
+        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84": "VD"
       }
-    }
+    },
+    "previousSlugs": [
+      "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne"
+    ]
   },
   {
     "slug": "infermiere-anestetiche-clinique-de-la-source-lausanne",

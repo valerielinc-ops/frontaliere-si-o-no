@@ -193,10 +193,38 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
   expect(`${JSON.stringify(dataset, null, 2)}\n`).toBe(expected);
   const rows = Object.values(dataset.records);
   expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(11);
-  expect(rows.filter(row => row.status === 'verified' && row.method === 'algorithmic')).toHaveLength(5);
-  expect(rows.filter(row => row.status === 'candidate')).toHaveLength(28);
+  expect(rows.filter(row => row.status === 'verified' && row.method === 'algorithmic')).toHaveLength(7);
+  expect(rows.filter(row => row.status === 'candidate')).toHaveLength(26);
   expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(116);
   expect(rows.filter(row => row.manualReview)).toHaveLength(26);
+
+  const schaffhausen = [
+    {
+      slug: 'hilzingen-thayngen-schlattergasse',
+      border: [8.7015234, 47.7604957],
+      crossingWay: { id: 271083790, version: 5, orientation: 1 },
+      identityWay: { id: 987350010, version: 4 },
+    },
+    {
+      slug: 'hilzingen-thayngen-barzheimer-strasse',
+      border: [8.7118048, 47.7647848],
+      crossingWay: { id: 87215872, version: 11, orientation: -1 },
+      identityWay: { id: 112569264, version: 4 },
+    },
+  ];
+  for (const { slug, border, crossingWay, identityWay } of schaffhausen) {
+    const row = dataset.records[slug];
+    expect(row).toMatchObject({ status: 'verified', method: 'algorithmic' });
+    expect(review[slug].identityWays).toEqual([identityWay.id]);
+    expect(row.toSwitzerland).toMatchObject({ border, distanceMeters: 1000, boundaryWays: [70039687] });
+    expect(row.fromSwitzerland).toMatchObject({ border, distanceMeters: 1000, boundaryWays: [70039687] });
+    expect(row.toSwitzerland.origin).toEqual(row.fromSwitzerland.destination);
+    expect(row.toSwitzerland.destination).toEqual(row.fromSwitzerland.origin);
+    expect(row.toSwitzerland.ways).toContainEqual(crossingWay);
+    expect(row.fromSwitzerland.ways).toContainEqual({ ...crossingWay, orientation: -crossingWay.orientation });
+    expect(row.toSwitzerland.ways).toContainEqual(expect.objectContaining(identityWay));
+    expect(row.fromSwitzerland.ways).toContainEqual(expect.objectContaining(identityWay));
+  }
   expect(rows.filter(row => row.status !== 'verified' && ('toSwitzerland' in row || 'fromSwitzerland' in row)))
     .toHaveLength(0);
 });

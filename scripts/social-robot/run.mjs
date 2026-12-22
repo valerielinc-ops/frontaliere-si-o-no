@@ -75,11 +75,13 @@ import {
   isInstagramBrowserInsightsApproved,
   isInstagramBrowserPublishingApproved,
   isTikTokBrowserPublishingApproved,
+  isTikTokStudioBrowserInsightsApproved,
   partitionAutomatedDeliveryChannels,
 } from '../lib/social-automation-policy.mjs';
 import {
   loadPrivateSocialNativeInsights,
   mergePrivateInstagramStoryState,
+  mergePrivateTikTokStudioSnapshots,
   toInstagramBrowserSnapshotDocument,
   updatePrivateSocialNativeInsights,
 } from '../lib/social-native-insights-store.mjs';
@@ -88,6 +90,8 @@ import { START_JITTER_MAX_MS, fileJournalStore, randomBetween } from './lib/cade
 import { instagramStoryFlow, resolveStoryMode, STORY_CHANNEL } from './lib/instagram-story.mjs';
 import { DEFAULT_TIKTOK_USERNAME, FLOWS, aiLabelOptions, INSTAGRAM_HOME, captureDiagnostics, classifyError, findTikTokPublishedPost, resolveTikTokMusicVariant, stepTracker } from './lib/flows.mjs';
 import { SITE_REPO, downloadEntryFiles, ghConfirmDispatcher, gitMainReader, runRobot } from './lib/robot.mjs';
+import { withSingleFlightLockAsync } from '../lib/single-flight-lock.mjs';
+import { collectTikTokStudioSnapshots } from './lib/tiktok-studio-insights.mjs';
 import { configureSocialRobotRuntime } from './lib/runtime.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -111,7 +115,7 @@ export function parseArgs(argv) {
 
 const stamp = (at) => new Date(at).toISOString().replace(/[:.]/g, '-');
 
-export function runHasErrors({ results = [], confirmationRetries = [], community = null, insights = null, deliveryTelemetry = null } = {}) {
+export function runHasErrors({ results = [], confirmationRetries = [], community = null, insights = null, tiktokStudioInsights = null, deliveryTelemetry = null } = {}) {
   return (Array.isArray(results) && results.some((r) => r.outcome === 'error' || r.outcome === 'unconfirmed'))
     || (Array.isArray(confirmationRetries) && confirmationRetries.some((retry) => retry.confirmDispatched !== true))
     || deliveryTelemetry?.status === 'write-failed'
@@ -123,7 +127,8 @@ export function runHasErrors({ results = [], confirmationRetries = [], community
     || community?.outcomesPersisted === false
     || insights?.status === 'api-error'
     || insights?.status === 'login-required'
-    || insights?.status === 'page-error';
+    || insights?.status === 'page-error'
+    || ['page-error', 'partial', 'login-required', 'challenge'].includes(tiktokStudioInsights?.status);
 }
 
 export function filterAutomatedDeliveryPlatforms(platforms, env = process.env) {
@@ -142,11 +147,33 @@ function readLocalJson(file) {
   }
 }
 
-function writeJsonAtomically(file, value) {
+function writeJsonAtomically(file, value, options = 'utf8') {
   mkdirSync(path.dirname(file), { recursive: true });
   const temporary = `${file}.tmp-${process.pid}`;
-  writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+  writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, options);
   renameSync(temporary, file);
+}
+
+async function runTikTokStudioInsights({ context, reader, stateDir }) {
+  const localPath = path.join(stateDir, 'tiktok-studio-insights.json');
+  const page = await context.newPage();
+  try {
+    const result = await collectTikTokStudioSnapshots({ page, ledger: reader.readLedger('tiktok') });
+    if (result.snapshots.length) {
+      const saved = await withSingleFlightLockAsync(`${localPath}.persist.lock`, async () => {
+        const existing = readLocalJson(localPath)?.snapshots;
+        const snapshots = mergePrivateTikTokStudioSnapshots(existing, result.snapshots);
+        writeJsonAtomically(localPath, { snapshots }, { encoding: 'utf8', mode: 0o600 });
+      });
+      if (!saved.acquired) return { status: 'partial', candidates: result.candidates, additions: 0 };
+    }
+    return { status: result.status, candidates: result.candidates, exactLedgerMatches: result.exactLedgerMatches, additions: result.snapshots.length };
+  } catch (error) {
+    const code = error?.errorClass;
+    return { status: ['login-required', 'challenge'].includes(code) ? code : 'page-error' };
+  } finally {
+    await page.close().catch(() => {});
+  }
 }
 
 function resolveInsightsSource(env = process.env) {
@@ -333,7 +360,7 @@ async function main() {
         publishWith: async (channel, entry, files, { dryRun, human, diagnosticsDir: dir }) => {
           const p = await page();
           const step = stepTracker();
-          const snap = (label) => captureDiagnostics(p, dir, label, { channel, queueId: entry.id, step: step.get() });
+          const snap = (label, tab = p) => captureDiagnostics(tab, dir, label, { channel, queueId: entry.id, step: step.get() });
           try {
             if (channel === STORY_CHANNEL) {
               return await instagramStoryFlow({
@@ -506,8 +533,17 @@ async function main() {
           insights.reason = 'Meta express permission for browser-based Insights collection is unverified';
         }
       }
-      console.log(JSON.stringify({ results, community, insights, deliveryTelemetry }));
-      return runHasErrors({ results, confirmationRetries, community, insights, deliveryTelemetry }) ? 1 : 0;
+      let tiktokStudioInsights = null;
+      if (requestedPlatforms.includes('tiktok') && rcMode !== 'off' && isTikTokStudioBrowserInsightsApproved()) {
+        try {
+          context ||= await openProfile({ stateDir, launch });
+          tiktokStudioInsights = await runTikTokStudioInsights({ context, reader, stateDir });
+        } catch {
+          tiktokStudioInsights = { status: 'page-error' };
+        }
+      }
+      console.log(JSON.stringify({ results, community, insights, tiktokStudioInsights, deliveryTelemetry }));
+      return runHasErrors({ results, confirmationRetries, community, insights, tiktokStudioInsights, deliveryTelemetry }) ? 1 : 0;
     } finally {
       if (context) await context.close().catch(() => {});
     }

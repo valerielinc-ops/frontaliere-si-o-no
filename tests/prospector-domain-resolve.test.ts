@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { politeFetch } = vi.hoisted(() => ({ politeFetch: vi.fn() }));
+const { politeFetch, openOvertureIndex } = vi.hoisted(() => ({
+  politeFetch: vi.fn(),
+  openOvertureIndex: vi.fn(),
+}));
+vi.mock('../scripts/lib/prospector/sources/overture-index.mjs', () => ({ openOvertureIndex }));
 
 vi.mock('../scripts/lib/prospector/polite-fetch.mjs', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../scripts/lib/prospector/polite-fetch.mjs')>()),
@@ -13,6 +17,7 @@ import {
   nameTokens,
   resolveDomain,
   verifyOwnership,
+  withOvertureObservation,
 } from '../scripts/lib/prospector/domain-resolve.mjs';
 
 const everyHostExists = async () => [{ address: '203.0.113.10', family: 4 }];
@@ -270,4 +275,132 @@ describe('Prospector domain verification', () => {
     expect(verifyOwnership(`<html><body>${text}</body></html>`, { name: 'Iride.ch SA' }).evidence)
       .not.toContain('tokens:1/2');
   });
+});
+
+describe('TRACE Overture prepared index observation', () => {
+  const employer = { name: 'Impianti Esempio SA', city: 'Lugano', zip: '6900', country: 'CH', category: 'manufacturer' };
+  const domain = 'directory-esempio.invalid';
+
+  beforeEach(() => {
+    politeFetch.mockReset();
+    openOvertureIndex.mockReset();
+  });
+
+  it('does not open an absent path and continues on a corrupt index', async () => {
+    const run = vi.fn(async () => 42);
+    await expect(withOvertureObservation(undefined, run)).resolves.toEqual({ result: 42, metrics: null });
+    expect(openOvertureIndex).not.toHaveBeenCalled();
+    openOvertureIndex.mockImplementationOnce(() => { throw new Error('corrupt SQLite'); });
+    await expect(withOvertureObservation('corrotto.sqlite', run)).resolves.toMatchObject({
+      result: 42, metrics: { state: 'index_unavailable', proposed: 0, confirmed: 0 },
+    });
+    expect(run.mock.calls).toEqual([[undefined], [undefined]]);
+  });
+
+  it('counts one exact proposal before Places without attributing the POI domain', async () => {
+    const order: string[] = [];
+    const findByIdentity = vi.fn(() => {
+      order.push('overture');
+      return [{ domain }];
+    });
+    const close = vi.fn();
+    openOvertureIndex.mockReturnValue({ source: { generation: '101' }, findByIdentity, close });
+    const outcome = await withOvertureObservation('ready.sqlite', async observeOverture => resolveDomain(employer, {
+      observeOverture,
+      lookupImpl: onlyHosts() as never,
+      googlePlaces: {
+        apiKey: 'synthetic-key',
+        budget: { reserve: () => true },
+        fetchJson: async () => { order.push('places'); return { places: [] }; },
+      },
+    }));
+    expect(order).toEqual(['overture', 'places']);
+    expect(outcome).toMatchObject({
+      result: { domain: null, googlePlaces: { outcome: 'no_place' } },
+      metrics: { generation: '101', state: 'ready', proposed: 1, confirmed: 0 },
+    });
+    expect(JSON.stringify(outcome)).not.toContain(domain);
+    expect(openOvertureIndex).toHaveBeenCalledExactlyOnceWith('ready.sqlite');
+    expect(findByIdentity).toHaveBeenCalledExactlyOnceWith({
+      name: employer.name, locality: 'Lugano', postcode: '6900', country: 'CH', category: 'manufacturer',
+    });
+    expect(politeFetch).not.toHaveBeenCalled();
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the preceding verified free source and closes when the batch throws', async () => {
+    const findByIdentity = vi.fn();
+    const close = vi.fn();
+    openOvertureIndex.mockReturnValue({ source: { generation: '101' }, findByIdentity, close });
+    const free = 'impiantiesempio.ch';
+    politeFetch.mockResolvedValue(page(`https://${free}/`, 'Impianti Esempio SA · 6900 Lugano · Svizzera'));
+    await expect(withOvertureObservation('ready.sqlite', async observeOverture => {
+      await expect(resolveDomain({ ...employer, domainHints: [free] }, {
+        observeOverture, lookupImpl: onlyHosts(free) as never,
+      })).resolves.toMatchObject({ domain: free });
+      throw new Error('synthetic batch failure');
+    })).rejects.toThrow('synthetic batch failure');
+    expect(findByIdentity).not.toHaveBeenCalled();
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses incomplete identity, wrong postcode, ambiguous or saturated matches and incompatible domains', async () => {
+    const findByIdentity = vi.fn()
+      .mockReturnValueOnce([])
+      .mockReturnValueOnce([{ domain }, { domain }])
+      .mockReturnValueOnce(Array.from({ length: 21 }, () => ({ domain })))
+      .mockReturnValueOnce([{ domain: 'https://directory-esempio.invalid/another-seat/' }])
+      .mockReturnValueOnce([{ domain: 'randstad.ch' }])
+      .mockImplementationOnce(() => { throw new Error('synthetic corrupt table read'); });
+    const close = vi.fn();
+    openOvertureIndex.mockReturnValue({ source: { generation: '101' }, findByIdentity, close });
+    const outcome = await withOvertureObservation('ready.sqlite', async observe => {
+      observe?.({ ...employer, country: undefined });
+      observe?.({ ...employer, zip: 'invalid' });
+      observe?.({ ...employer, zip: '6500' }); // Registered seat differs from the POI.
+      for (let i = 0; i < 5; i++) observe?.(employer);
+    });
+    expect(outcome.metrics).toMatchObject({
+      missing_identity: 2, no_match: 1, ambiguous: 1, saturated: 1, incompatible_domain: 2, query_error: 1,
+      proposed: 0, confirmed: 0,
+    });
+    expect(findByIdentity).toHaveBeenCalledTimes(6);
+    expect(findByIdentity).toHaveBeenNthCalledWith(1, expect.objectContaining({ postcode: '6500' }));
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it('counts cardinality without category and never reads a candidate domain', async () => {
+    const unseen = { get domain() { throw new Error('domain must remain unread'); } };
+    const findByIdentity = vi.fn()
+      .mockReturnValueOnce([])
+      .mockReturnValueOnce([unseen])
+      .mockReturnValueOnce([unseen, unseen])
+      .mockReturnValueOnce(Array.from({ length: 21 }, () => unseen))
+      .mockImplementationOnce(() => { throw new Error('synthetic unavailable row'); });
+    const close = vi.fn();
+    openOvertureIndex.mockReturnValue({ source: { generation: '101' }, findByIdentity, close });
+    const { category: _category, ...company } = employer;
+    const { result, metrics } = await withOvertureObservation('ready.sqlite', async observeOverture => {
+      observeOverture?.({ ...company, zip: '69000' });
+      observeOverture?.({ ...company, country: undefined });
+      observeOverture?.(company);
+      const resolution = await resolveDomain(company, { observeOverture, lookupImpl: onlyHosts() as never });
+      observeOverture?.({ ...company, category: ' ' });
+      observeOverture?.(company);
+      observeOverture?.(company);
+      return resolution;
+    });
+    expect(result.domain).toBeNull();
+    expect(metrics).toMatchObject({
+      missing_identity: 2, proposed: 0, confirmed: 0, no_match: 0, ambiguous: 0, saturated: 0,
+      query_error: 0,
+      without_category: { no_match: 1, single: 1, ambiguous: 1, saturated: 1, query_error: 1 },
+    });
+    expect(findByIdentity.mock.calls).toEqual(Array.from({ length: 5 }, () => [{
+      name: company.name, locality: company.city, postcode: company.zip, country: 'CH', category: '',
+    }]));
+    expect(politeFetch).not.toHaveBeenCalled();
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
 });

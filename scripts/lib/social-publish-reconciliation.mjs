@@ -10,19 +10,22 @@ function validTimestamp(value) {
   return Number.isFinite(parsed) ? new Date(parsed).toISOString() : null;
 }
 
-async function readJson(url, { accessToken, headers = {}, fetchImpl = fetch } = {}) {
+async function readJson(url, { accessToken, headers = {}, fetchImpl = fetch, strictHost = false } = {}) {
   let response;
   let body;
   try {
     response = await fetchImpl(url, {
       headers: { ...headers, Authorization: `Bearer ${accessToken}` },
+      ...(strictHost ? { redirect: 'error' } : {}),
       signal: AbortSignal.timeout(12_000),
     });
     body = await response.json().catch(() => null);
   } catch (error) {
     throw new Error(error?.name === 'TimeoutError' ? 'native API read timed out' : 'native API read failed');
   }
-  if (!response.ok || body?.error) throw new Error(`native API read was not authoritative (HTTP ${response.status})`);
+  if (!response.ok || body?.error) {
+    throw Object.assign(new Error(`native API read was not authoritative (HTTP ${response.status})`), { status: response.status });
+  }
   return body;
 }
 
@@ -32,6 +35,7 @@ export async function verifyExactSocialPublishedPost({
   capGroup = 'feed',
   accountId,
   nativePostId,
+  expectedMediaId,
   accessToken,
   apiBase = GRAPH_API,
   fetchImpl = fetch,
@@ -62,6 +66,22 @@ export async function verifyExactSocialPublishedPost({
     };
   }
 
+  if (platform === 'facebook' && capGroup === 'video') {
+    const url = new URL(`${GRAPH_API}/${encodeURIComponent(postId)}`);
+    url.searchParams.set('fields', 'id,from,created_time,published,status,description');
+    const body = await readJson(url, { accessToken: token, fetchImpl, strictHost: true });
+    const publishedAt = validTimestamp(body?.created_time);
+    if (body?.id !== postId || String(body?.from?.id || '') !== account
+      || body?.published !== true || body?.status?.publishing_phase?.status !== 'complete' || !publishedAt) {
+      throw new Error('Meta did not confirm this exact Facebook Reel and Page as published');
+    }
+    return {
+      provider: 'facebook-graph',
+      publishedAt,
+      nativeContentFingerprint: socialPublishContentFingerprint('facebook', { message: body?.description }),
+    };
+  }
+
   if (platform === 'instagram' && ['feed', 'story'].includes(capGroup)) {
     if (![GRAPH_API, INSTAGRAM_LOGIN_GRAPH_API].includes(apiBase)) {
       throw new Error('Instagram Graph API host is not supported for exact-post verification');
@@ -88,10 +108,11 @@ export async function verifyExactSocialPublishedPost({
     };
   }
 
-  if (platform === 'linkedinMember' && capGroup === 'feed') {
+  if (platform === 'linkedinMember' && ['feed', 'video'].includes(capGroup)) {
     const url = `${LINKEDIN_POSTS_API}/${encodeURIComponent(postId)}`;
     const body = await readJson(url, {
       accessToken: token,
+      strictHost: capGroup === 'video',
       headers: {
         'LinkedIn-Version': LINKEDIN_REST_VERSION,
         'X-Restli-Protocol-Version': '2.0.0',
@@ -104,6 +125,9 @@ export async function verifyExactSocialPublishedPost({
       : null;
     if (body?.id !== postId || body?.author !== account || body?.lifecycleState !== 'PUBLISHED' || !publishedAt) {
       throw new Error('LinkedIn did not confirm this exact member post as published by the configured author');
+    }
+    if (capGroup === 'video' && (!expectedMediaId || body?.content?.media?.id !== expectedMediaId)) {
+      throw new Error('LinkedIn did not confirm the expected video attachment');
     }
     return {
       provider: 'linkedin-posts',

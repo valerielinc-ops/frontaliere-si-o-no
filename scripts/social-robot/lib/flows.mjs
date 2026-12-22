@@ -27,10 +27,10 @@ export const INSTAGRAM_HOME = 'https://www.instagram.com/';
 export const TIKTOK_UPLOAD = 'https://www.tiktok.com/tiktokstudio/upload';
 export const TIKTOK_CONTENT = 'https://www.tiktok.com/tiktokstudio/content';
 export const TIKTOK_CONTENT_LOOKUP_MS = 30_000;
-const TIKTOK_POST_LIST_API = /\/tiktok\/creator\/manage\/item_list\//;
+export const TIKTOK_POST_LIST_API = /\/tiktok\/creator\/manage\/item_list\//;
 // Values read from Studio on 2026-10-31, on every published public post.
-const TIKTOK_POST_STATUS_PUBLISHED = 102;
-const TIKTOK_POST_VISIBILITY_PUBLIC = 1;
+export const TIKTOK_POST_STATUS_PUBLISHED = 102;
+export const TIKTOK_POST_VISIBILITY_PUBLIC = 1;
 // A literal, not an import: the launchd snapshot copies only scripts/social-robot.
 const TIKTOK_SPOKEN_CREATIVES = new Set(['answer-voice-v1', 'explainer-v1']);
 // Creatives whose voice and images are synthetic: the platform's «AI-generated
@@ -1618,6 +1618,82 @@ export async function ensureInstagramReelOriginalCrop({ page, dialog, step, snap
 }
 
 /** Publish one video through Instagram's Reel composer. */
+const INSTAGRAM_PROFILE_LABEL = /^(profile|profilo|profil|perfil)$/i;
+
+async function ensureInstagramAccount(page, startUrl, step, guard, timeout) {
+  const origin = new URL(startUrl).origin;
+  const profile = await findFirst([page.getByRole('link', { name: INSTAGRAM_PROFILE_LABEL })], {
+    guard, timeout, unique: true,
+  });
+  const href = await profile?.getAttribute('href');
+  const target = href ? new URL(href, origin) : null;
+  const cookies = (await page.context().cookies(page.url())).filter(({ name }) => name === 'ds_user_id');
+  if (new URL(page.url()).origin !== origin || target?.origin !== origin
+      || !/^\/frontaliereticino\/?$/i.test(target.pathname) || cookies.length !== 1
+      || !/^\d+$/.test(cookies[0].value)) {
+    throw new RobotError('account-mismatch', 'the authenticated Instagram profile could not be verified', { step: step.get() });
+  }
+  return cookies[0].value;
+}
+
+function instagramConfigureMedia(payload, account, captions) {
+  const media = payload?.media;
+  const id = typeof media?.pk === 'string' ? media.pk : '';
+  if (payload?.status !== 'ok' || !/^\d+$/.test(id)
+      || String(media.user?.pk ?? '') !== account || typeof media.caption?.text !== 'string'
+      || !captions.has(instagramCaptionText(media.caption.text))) return null;
+  return id;
+}
+
+function instagramCaptionText(value) {
+  return String(value).replace(/\r\n/g, '\n').trim();
+}
+
+/** Observe only the request attributable to the account and caption being sent. */
+async function pressInstagramShare({ page, share, editor, caption, account, step, snap, guard, timeout, label }) {
+  return pressed(async (markPressed) => {
+    await dismissKnownInterstitials({ page, platform: 'instagram', step, snap, timeout: 0 });
+    // The contenteditable may serialize blank lines differently from the
+    // queued caption. Both strings are read before Share and compared exactly.
+    const renderedCaption = await editor.innerText();
+    if (normalize(renderedCaption) !== normalize(caption)) {
+      throw new RobotError('selector-missing', 'the Instagram caption changed before Share', { step: step.get() });
+    }
+    const captions = new Set([instagramCaptionText(caption), instagramCaptionText(renderedCaption)]);
+    const matches = new Set();
+    const pending = [];
+    const listen = (response) => {
+      const url = new URL(response.url());
+      if (url.origin !== new URL(page.url()).origin
+          || !/^\/api\/v1\/media\/configure(?:_to_clips)?\/$/.test(url.pathname)
+          || response.request().method() !== 'POST' || response.status() !== 200) return;
+      pending.push(response.json().then((body) => {
+        const id = instagramConfigureMedia(body, account, captions);
+        if (id) matches.add(id);
+      }).catch(() => {}));
+    };
+    page.on('response', listen);
+    try {
+      await clickChecked(page, share, { step, snap, platform: 'instagram', label });
+      markPressed();
+      step.set('confirmation');
+      const confirmation = await findFirst([page.getByText(RX.igConfirm)], { timeout, guard });
+      if (!confirmation) {
+        throw new RobotError('confirmation-missing', 'Share was pressed but Instagram showed no confirmation', { step: 'confirmation', pressed: true });
+      }
+      const evidence = normalize(await confirmation.innerText().catch(() => 'confirmation visible'));
+      // Only a bounded observation after visible confirmation, with no second click.
+      await sleep(Math.min(1_000, timeout));
+      page.off('response', listen);
+      await Promise.race([Promise.all(pending), sleep(Math.min(1_000, timeout))]);
+      await snap('confirmed');
+      return { status: 'published', evidence, ...(matches.size === 1 ? { mediaId: [...matches][0] } : {}) };
+    } finally {
+      page.off('response', listen);
+    }
+  });
+}
+
 async function instagramReelFlow({ page, files, caption, video, dryRun, human, snap, startUrl = INSTAGRAM_HOME, aiLabelRequired = false, aiLabelMode = 'on', timeouts = {}, step = stepTracker() }) {
   const t = { ...DEFAULT_TIMEOUTS, ...timeouts };
   const guard = instagramGuard(page, step);
@@ -1628,6 +1704,7 @@ async function instagramReelFlow({ page, files, caption, video, dryRun, human, s
   await human.pause();
   await dismissKnownInterstitials({ page, platform: 'instagram', step, snap, timeout: t.optional });
 
+  const account = await ensureInstagramAccount(page, startUrl, step, guard, t.ui);
   const create = await required(step, 'create', [
     page.getByRole('link', { name: RX.igCreate }),
     page.getByRole('button', { name: RX.igCreate }),
@@ -1730,24 +1807,15 @@ async function instagramReelFlow({ page, files, caption, video, dryRun, human, s
   if (dryRun) return { status: 'dry-run', step: 'reel-share-button', crop, ...(aiLabel ? { aiLabel } : {}) };
 
   step.set('publish');
-  return pressed(async (markPressed) => {
-    await dismissKnownInterstitials({ page, platform: 'instagram', step, snap, timeout: 0 });
-    await clickChecked(page, share, { step, snap, platform: 'instagram', label: 'Instagram Reel Share control' });
-    markPressed();
-    step.set('confirmation');
-    const confirmation = await findFirst([page.getByText(RX.igConfirm)], { timeout: t.confirm, guard });
-    if (!confirmation) {
-      throw new RobotError('confirmation-missing', 'Share was pressed but Instagram showed no Reel confirmation', { step: 'confirmation', pressed: true });
-    }
-    const evidence = normalize(await confirmation.innerText().catch(() => 'Reel confirmation visible'));
-    await snap('confirmed');
-    return {
-      status: 'published',
-      evidence: `${evidence}; crop=${crop}${aiLabel ? `; ${aiLabelEvidence(aiLabel)}` : ''}`,
-      crop,
-      ...(aiLabel ? { aiLabel, creativeVariant: video?.creativeVariant } : {}),
-    };
+  const result = await pressInstagramShare({
+    page, share, editor, caption, account, step, snap, guard, timeout: t.confirm, label: 'Instagram Reel Share control',
   });
+  return {
+    ...result,
+    evidence: `${result.evidence}; crop=${crop}${aiLabel ? `; ${aiLabelEvidence(aiLabel)}` : ''}`,
+    crop,
+    ...(aiLabel ? { aiLabel, creativeVariant: video?.creativeVariant } : {}),
+  };
 }
 
 /**
@@ -1771,6 +1839,7 @@ async function instagramPostFlow({ page, files, caption, dryRun, human, snap, st
   await human.pause();
   await dismissKnownInterstitials({ page, platform: 'instagram', step, snap, timeout: t.optional });
 
+  const account = await ensureInstagramAccount(page, startUrl, step, guard, t.ui);
   const create = await required(step, 'create', [
     page.getByRole('link', { name: RX.igCreate }),
     page.getByRole('button', { name: RX.igCreate }),
@@ -1829,31 +1898,42 @@ async function instagramPostFlow({ page, files, caption, dryRun, human, snap, st
   if (dryRun) return { status: 'dry-run', step: 'share-button' };
 
   step.set('publish');
-  return pressed(async (markPressed) => {
-    await dismissKnownInterstitials({ page, platform: 'instagram', step, snap, timeout: 0 });
-    await clickChecked(page, share, { step, snap, platform: 'instagram', label: 'Instagram Share control' });
-    markPressed();
-    step.set('confirmation');
-    const confirmation = await findFirst([page.getByText(RX.igConfirm)], { timeout: t.confirm, guard });
-    if (!confirmation) {
-      throw new RobotError('confirmation-missing', 'Share was pressed but Instagram showed no confirmation', { step: 'confirmation', pressed: true });
-    }
-    const evidence = normalize(await confirmation.innerText().catch(() => 'confirmation visible'));
-    await snap('confirmed');
-    return { status: 'published', evidence };
+  return pressInstagramShare({
+    page, share, editor, caption, account, step, snap, guard, timeout: t.confirm, label: 'Instagram Share control',
   });
 }
 
 /** Same contract as instagramFlow. */
-export async function tiktokFlow({ page, files, caption, video, dryRun, human, snap, targetUsername = DEFAULT_TIKTOK_USERNAME, musicVariant = 'control', aiLabelRequired = true, aiLabelMode = 'on', startUrl = TIKTOK_UPLOAD, timeouts = {}, step = stepTracker() }) {
+export async function tiktokFlow(opts) {
+  const { page, startUrl = TIKTOK_UPLOAD, snap, timeouts = {}, step = stepTracker() } = opts;
+  step.set('open');
+  const open = (tab) => tab.goto(startUrl, { waitUntil: 'domcontentloaded', timeout: timeouts.navigation ?? 30_000 });
+  diagnosticMetadata.delete(page);
+  try {
+    await open(page);
+  } catch (error) {
+    if (error?.name !== 'TimeoutError') throw error;
+    // Retire a pending navigation before another tab opens the same URL.
+    await page.goto('about:blank', { waitUntil: 'commit', timeout: 5_000 }).catch(() => {});
+    const retry = await page.context().newPage();
+    try {
+      await open(retry);
+      addDiagnosticMetadata(retry, { tiktokOpenRetry: true });
+      return await tiktokUploadFlow({ ...opts, page: retry, step, snap: (label) => snap(label, retry) });
+    } catch (retryError) {
+      await snap('retry-tab-error', retry).catch(() => {});
+      throw retryError;
+    } finally {
+      await retry.close().catch(() => {});
+    }
+  }
+  return tiktokUploadFlow({ ...opts, step });
+}
+
+async function tiktokUploadFlow({ page, files, caption, video, dryRun, human, snap, targetUsername = DEFAULT_TIKTOK_USERNAME, musicVariant = 'control', aiLabelRequired = true, aiLabelMode = 'on', timeouts = {}, step = stepTracker() }) {
   const baseTimeouts = { ...DEFAULT_TIMEOUTS, ...timeouts };
   const t = { ...baseTimeouts, upload: timeoutForTikTokVideo(video, baseTimeouts.upload) };
   const guard = tiktokGuard(page, step);
-  // A shared browser page can run several queue entries; diagnostics from a
-  // previous entry must not leak into a later TikTok failure.
-  diagnosticMetadata.delete(page);
-  step.set('open');
-  await page.goto(startUrl, { waitUntil: 'domcontentloaded' });
   await guard();
   await human.pause();
 

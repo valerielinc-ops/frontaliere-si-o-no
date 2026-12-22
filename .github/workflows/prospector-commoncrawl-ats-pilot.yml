@@ -1,0 +1,43 @@
+name: Prospector Common Crawl ATS pilot
+on:
+  workflow_dispatch:
+    inputs:
+      locator_run:
+        description: Verified locator run for the two-group pilot
+        required: true
+        type: choice
+        options:
+          - '50923451028'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prospector-commoncrawl-ats
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/lib/prospector/
+            /tests/test_commoncrawl_parquet_slice.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.14'
+      - name: Install verified wheels
+        run: |
+          python -m pip install --require-hashes --only-binary :all: -r scripts/lib/prospector/requirements-commoncrawl-parquet-slice.txt
+      - name: Verify offline projection and filters
+        run: python -B -m unittest discover -s tests -p test_commoncrawl_parquet_slice.py -v
+      - name: Probe the pinned row groups
+        env:
+          LOCATOR_RUN: ${{ inputs.locator_run }}
+        run: timeout 420s python -B scripts/lib/prospector/commoncrawl_parquet_pilot.py --locator-run "$LOCATOR_RUN"

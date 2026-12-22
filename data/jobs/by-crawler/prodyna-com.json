@@ -1,14 +1,14 @@
 {
   "crawlerKey": "prodyna-com",
-  "assembledAt": "2026-12-21T10:44:33.218Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-21T23:26:44.281Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "prodyna-com-2ce1771155cb",
       "slug": "full-stack-software-ingegnere-all-genders-prodyna-schweiz-ag-basel",
       "slugByLocale": {
         "it": "full-stack-software-ingegnere-all-genders-prodyna-schweiz-ag-basel",
-        "en": "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-basel",
+        "en": "full-stack-software-engineer-all-genders-basel-prodyna-com-ch",
         "de": "full-stack-software-ingenieur-all-genders-prodyna-schweiz-ag-basel",
         "fr": "full-stack-software-ingenieur-all-genders-prodyna-schweiz-ag-basel"
       },
@@ -34,7 +34,7 @@
       "url": "https://www.prodyna.com/jobs/basel-software-engineer",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.849Z",
+      "crawledAt": "2026-12-21T23:26:37.205Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -54,12 +54,11 @@
       "applyUrl": "https://www.prodyna.com/jobs/basel-software-engineer",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-20T23:24:18.774Z",
       "previousSlugsByLocale": {
-        "it": [
-          "full-stack-software-engineer-all-genders-basel-prodyna-com-ch"
-        ],
         "en": [
+          "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-basel"
+        ],
+        "it": [
           "full-stack-software-engineer-all-genders-basel-prodyna-com-ch"
         ],
         "de": [
@@ -70,8 +69,10 @@
         ]
       },
       "previousSlugs": [
-        "full-stack-software-engineer-all-genders-basel-prodyna-com-ch"
+        "full-stack-software-engineer-all-genders-basel-prodyna-com-ch",
+        "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-basel"
       ],
+      "firstSeenAt": "2026-12-20T23:24:18.774Z",
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -86,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.849Z",
+      "validThrough": "2027-03-20T23:26:37.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -94,7 +95,7 @@
       "slug": "full-stack-software-ingegnere-all-genders-prodyna-schweiz-ag-bern",
       "slugByLocale": {
         "it": "full-stack-software-ingegnere-all-genders-prodyna-schweiz-ag-bern",
-        "en": "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-bern",
+        "en": "full-stack-software-engineer-all-genders-bern-prodyna-com-ch",
         "de": "full-stack-software-ingenieur-all-genders-prodyna-schweiz-ag-bern",
         "fr": "full-stack-software-ingenieur-all-genders-prodyna-schweiz-ag-bern"
       },
@@ -120,7 +121,7 @@
       "url": "https://www.prodyna.com/jobs/bern-full-stack",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.848Z",
+      "crawledAt": "2026-12-21T23:26:37.200Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -140,12 +141,11 @@
       "applyUrl": "https://www.prodyna.com/jobs/bern-full-stack",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-20T23:24:18.769Z",
       "previousSlugsByLocale": {
-        "it": [
-          "full-stack-software-engineer-all-genders-bern-prodyna-com-ch"
-        ],
         "en": [
+          "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-bern"
+        ],
+        "it": [
           "full-stack-software-engineer-all-genders-bern-prodyna-com-ch"
         ],
         "de": [
@@ -156,8 +156,10 @@
         ]
       },
       "previousSlugs": [
-        "full-stack-software-engineer-all-genders-bern-prodyna-com-ch"
+        "full-stack-software-engineer-all-genders-bern-prodyna-com-ch",
+        "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-bern"
       ],
+      "firstSeenAt": "2026-12-20T23:24:18.769Z",
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -172,7 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.848Z",
+      "validThrough": "2027-03-20T23:26:37.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -180,7 +182,7 @@
       "slug": "full-stack-software-ingegnere-all-genders-prodyna-schweiz-ag-zurich",
       "slugByLocale": {
         "it": "full-stack-software-ingegnere-all-genders-prodyna-schweiz-ag-zurich",
-        "en": "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-zurich",
+        "en": "full-stack-software-engineer-all-genders-zurich-prodyna-com-ch",
         "de": "full-stack-software-ingenieur-all-genders-prodyna-schweiz-ag-zurich",
         "fr": "full-stack-software-ingenieur-all-genders-prodyna-schweiz-ag-zurich"
       },
@@ -206,7 +208,7 @@
       "url": "https://www.prodyna.com/jobs/zurich-full-stack",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.843Z",
+      "crawledAt": "2026-12-21T23:26:37.198Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -226,12 +228,11 @@
       "applyUrl": "https://www.prodyna.com/jobs/zurich-full-stack",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-20T23:24:18.768Z",
       "previousSlugsByLocale": {
-        "it": [
-          "full-stack-software-engineer-all-genders-zurich-prodyna-com-ch"
-        ],
         "en": [
+          "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-zurich"
+        ],
+        "it": [
           "full-stack-software-engineer-all-genders-zurich-prodyna-com-ch"
         ],
         "de": [
@@ -242,8 +243,10 @@
         ]
       },
       "previousSlugs": [
-        "full-stack-software-engineer-all-genders-zurich-prodyna-com-ch"
+        "full-stack-software-engineer-all-genders-zurich-prodyna-com-ch",
+        "full-stack-software-engineer-all-genders-prodyna-schweiz-ag-zurich"
       ],
+      "firstSeenAt": "2026-12-20T23:24:18.768Z",
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -258,7 +261,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.843Z",
+      "validThrough": "2027-03-20T23:26:37.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -266,7 +269,7 @@
       "slug": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-zurich",
       "slugByLocale": {
         "it": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-zurich",
-        "en": "azure-platform-engineer-all-genders-prodyna-schweiz-ag-zurich",
+        "en": "azure-platform-engineer-all-genders-zurich-prodyna-com-ch",
         "de": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-zurich",
         "fr": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-zurich"
       },
@@ -292,7 +295,7 @@
       "url": "https://www.prodyna.com/jobs/zurich-azure-platform-engineer",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.840Z",
+      "crawledAt": "2026-12-21T23:26:37.193Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -312,12 +315,11 @@
       "applyUrl": "https://www.prodyna.com/jobs/zurich-azure-platform-engineer",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-20T23:24:18.762Z",
       "previousSlugsByLocale": {
-        "it": [
-          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
-        ],
         "en": [
+          "azure-platform-engineer-all-genders-prodyna-schweiz-ag-zurich"
+        ],
+        "it": [
           "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
         ],
         "de": [
@@ -328,8 +330,10 @@
         ]
       },
       "previousSlugs": [
-        "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
+        "azure-platform-engineer-all-genders-zurich-prodyna-com-ch",
+        "azure-platform-engineer-all-genders-prodyna-schweiz-ag-zurich"
       ],
+      "firstSeenAt": "2026-12-20T23:24:18.762Z",
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -344,7 +348,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.840Z",
+      "validThrough": "2027-03-20T23:26:37.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -352,7 +356,7 @@
       "slug": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-bern",
       "slugByLocale": {
         "it": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-bern",
-        "en": "azure-platform-engineer-all-genders-prodyna-schweiz-ag-bern",
+        "en": "azure-platform-engineer-all-genders-bern-prodyna-com-ch",
         "de": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-bern",
         "fr": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-bern"
       },
@@ -378,7 +382,7 @@
       "url": "https://www.prodyna.com/jobs/bern-azure-platform-engineer",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.839Z",
+      "crawledAt": "2026-12-21T23:26:37.191Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -398,12 +402,11 @@
       "applyUrl": "https://www.prodyna.com/jobs/bern-azure-platform-engineer",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-20T23:24:18.760Z",
       "previousSlugsByLocale": {
-        "it": [
-          "azure-platform-engineer-all-genders-bern-prodyna-com-ch"
-        ],
         "en": [
+          "azure-platform-engineer-all-genders-prodyna-schweiz-ag-bern"
+        ],
+        "it": [
           "azure-platform-engineer-all-genders-bern-prodyna-com-ch"
         ],
         "de": [
@@ -414,8 +417,10 @@
         ]
       },
       "previousSlugs": [
-        "azure-platform-engineer-all-genders-bern-prodyna-com-ch"
+        "azure-platform-engineer-all-genders-bern-prodyna-com-ch",
+        "azure-platform-engineer-all-genders-prodyna-schweiz-ag-bern"
       ],
+      "firstSeenAt": "2026-12-20T23:24:18.760Z",
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -430,7 +435,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.839Z",
+      "validThrough": "2027-03-20T23:26:37.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -438,7 +443,7 @@
       "slug": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-basel",
       "slugByLocale": {
         "it": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-basel",
-        "en": "azure-platform-engineer-all-genders-prodyna-schweiz-ag-basel",
+        "en": "azure-platform-engineer-all-genders-basel-prodyna-com-ch",
         "de": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-basel",
         "fr": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-basel"
       },
@@ -464,7 +469,7 @@
       "url": "https://www.prodyna.com/jobs/basel-azure-platform-engineer",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.838Z",
+      "crawledAt": "2026-12-21T23:26:37.189Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -484,12 +489,11 @@
       "applyUrl": "https://www.prodyna.com/jobs/basel-azure-platform-engineer",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-20T23:24:18.758Z",
       "previousSlugsByLocale": {
-        "it": [
-          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
-        ],
         "en": [
+          "azure-platform-engineer-all-genders-prodyna-schweiz-ag-basel"
+        ],
+        "it": [
           "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
         ],
         "de": [
@@ -500,8 +504,10 @@
         ]
       },
       "previousSlugs": [
-        "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+        "azure-platform-engineer-all-genders-basel-prodyna-com-ch",
+        "azure-platform-engineer-all-genders-prodyna-schweiz-ag-basel"
       ],
+      "firstSeenAt": "2026-12-20T23:24:18.758Z",
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -516,15 +522,15 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.838Z",
+      "validThrough": "2027-03-20T23:26:37.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "prodyna-com-68ae993050f2",
       "slug": "cloud-architetto-all-genders-prodyna-schweiz-ag-basel",
       "slugByLocale": {
-        "en": "cloud-architect-all-genders-prodyna-schweiz-ag-basel",
         "it": "cloud-architetto-all-genders-prodyna-schweiz-ag-basel",
+        "en": "cloud-architect-all-genders-basel-prodyna-com-ch",
         "de": "cloud-architect-alle-geschlechter-prodyna-schweiz-ag-basel",
         "fr": "cloud-architecte-all-genders-prodyna-schweiz-ag-basel"
       },
@@ -533,15 +539,15 @@
       "companyDomain": "prodyna.com",
       "title": "Cloud Architect (all genders)",
       "titleByLocale": {
-        "en": "Cloud Architect (all genders)",
         "it": "Cloud Architetto (all genders)",
+        "en": "Cloud Architect (all genders)",
         "de": "Cloud Architect (alle Geschlechter)",
         "fr": "Cloud Architecte (all genders)"
       },
       "description": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
       "descriptionByLocale": {
-        "en": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
         "it": "Stai cercando un posto dove la positività di un atteggiamento can-do e l'incredibile spirito di squadra sono valori chiave del tuo ambiente circostante? Convalida e implementa nuove tecnologie e creiamo soluzioni su misura per i nostri clienti. Ci impegniamo a una cultura dell'innovazione e ad abbracciare le tecnologie emergenti. Siamo coraggiosi in piedi per la soluzione migliore e di essere onesti con il nostro cliente o colleghi. Apprezziamo il lavoro di squadra e la collaborazione, e crediamo che gli sforzi collettivi di noi siano essenziali per raggiungere i nostri obiettivi e i nostri obiettivi. Unisciti al nostro team e creiamo insieme il futuro!\nI tuoi compiti\n- Progetta e implementa soluzioni cloud-native dinamicamente scalabili, altamente disponibili e sicure.\n- Si consiglia ai clienti noti sulle trasformazioni cloud e progetti software agili.\n- Sei responsabile della migrazione delle applicazioni esistenti al cloud utilizzando gli approcci Lift & Shift / Lift & Reshape.\n- Sei attivamente coinvolto nello sviluppo in corso del nostro portafoglio tecnologico e sarai responsabile della consulenza e della formazione dei nostri clienti in tecnologie e metodi.\n- Sosteni le attività di presales nel contesto di presentazioni, piazzole e complesse richieste dei clienti.\n- Sei una persona di contatto importante per i nostri clienti e team di sviluppo agile.\nIl tuo profilo\n- Hai diversi anni di esperienza professionale nella consulenza IT con una conoscenza approfondita nell'ambiente operativo o architettonico in uno dei principali fornitori di cloud (preferibilmente Azure).\n- Conosci i concetti di Azure Landing Zones e Cloud Adoption Framework.\n- Si mantiene anche una buona conoscenza di lavoro di Kubernetes e hanno esperienza con altri progetti open source CNCF.\n- Hai una vasta esperienza in Linux, networking e best practice di sicurezza.\n- Sei un giocatore di squadra, proattivo e piace lavorare in modo indipendente e orientato alla soluzione.\n- Molto buone competenze tedesche e inglesi (almeno C1) per lavorare in team internazionali e comunicare con i clienti di lingua tedesca.\nPerché PRODYNA\n- Per gli appassionati di tecnologia: pile di tecnologia Diverse, progetti e TechTalks\n- Scelta gratuita di hardware: Disponibile anche per uso personale\n- PRODYNA Academy: Formazione e certificazioni, iniziative cloud, o un programma di formazione dell'architetto software vi aspetta\n- Lavoro di squadra: gerarchie piatte, team di progetto mutevoli e regolari eventi di team building\n- Tempo per te: 25 giorni di vacanza, orari di lavoro flessibili e lavoro remoto\n- Località: I nostri uffici a Basilea, Zurigo e Berna sono in posizione centrale e moderna\n- Gli appassionati di sport: sfide sportive interne, allenamenti con il nostro Health Manager, o bouldering dopo il lavoro\n- Hai fame? Frutta fresca e verdura vi aspettano ogni giorno\n- Rete internazionale: collaborazione con diversi paesi, culture e lingue\n- Siamo dove sei: la tua PRODYNA Home Base può essere a Basilea, Zurigo o Berna\n- Non abbastanza? Quindi fai parte del nostro scambio tecnologico, ispirati ai nostri giorni di esperienza, o vai a fare escursioni, sciare o navigare con noi.\nNon vediamo l'ora di accogliervi!",
+        "en": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
         "de": "Suchen Sie einen Ort, an dem die Positivität einer Can-Do-Haltung & der unglaubliche Teamgeist Schlüsselwerte Ihrer Umgebung sind? Wir validieren und implementieren neue Technologien und erstellen maßgeschneiderte Lösungen für unsere Kunden. Wir verpflichten uns zu einer Kultur der Innovation und der Nutzung neuer Technologien. Wir sind mutig, uns für die beste Lösung einzusetzen und ehrlich zu unseren Kunden oder Kollegen zu sein. Wir schätzen Teamwork und Zusammenarbeit und glauben, dass gemeinsame Anstrengungen von uns für die Erreichung unserer und der Kundenziele unerlässlich sind. Schließen Sie sich unserem Team an und lassen Sie uns gemeinsam die Zukunft gestalten!\nIhre Aufgaben\n- Sie entwerfen und implementieren dynamisch skalierbare, hochverfügbare und sichere Cloud- sowie Cloud-native Lösungen.\n- Sie beraten namhafte Kunden bei Cloud-Transformationen und agilen Softwareprojekten.\n- Sie sind für die Migration bestehender Anwendungen in die Cloud mit Lift & Shift / Lift & Reshape Ansätzen verantwortlich.\n- Sie sind aktiv an der Weiterentwicklung unseres Technologieportfolios beteiligt und verantworten die Beratung sowie die Schulung unserer Kunden in Technologien und Methoden.\n- Sie unterstützen Presales-Aktivitäten im Rahmen von Präsentationen, Pitches und komplexen Kundenanfragen.\n- Sie sind ein wichtiger Ansprechpartner für unsere Kunden und agilen Entwicklungsteams.\nDein Profil\n- Sie verfügen über mehrjährige Berufserfahrung in der IT-Beratung mit fundierten Kenntnissen im operativen oder architektonischen Umfeld bei einem der führenden Cloud-Anbieter (vorzugsweise Azure).\n- Sie kennen die Konzepte von Azure Landing Zones und dem Cloud Adoption Framework.\n- Sie haben auch gute Kenntnisse über Kubernetes und haben Erfahrung mit anderen CNCF Open Source Projekten.\n- Sie verfügen über umfangreiche Erfahrung in den Bereichen Linux, Networking und Security Best Practices.\n- Du bist Teamplayer, proaktiv und arbeitest gerne selbstständig und lösungsorientiert.\n- Sehr gute Deutsch- und Englischkenntnisse (mindestens C1) für die Arbeit in internationalen Teams und die Kommunikation mit deutschsprachigen Kunden.\nWarum PRODYNA\n- Für Tech-Enthusiasten: Vielfältige Technologie-Stacks, Projekte und TechTalks\n- Freie Wahl der Hardware: Auch für den persönlichen Gebrauch verfügbar\n- PRODYNA Academy: Schulungen und Zertifizierungen, Cloud-Initiativen oder ein Software-Architekten-Trainingsprogramm erwarten Sie\n- Teamwork: Flache Hierarchien, wechselnde Projektteams und regelmäßige Teambuilding-Events\n- Zeit für sich selbst: 25 Tage Urlaub, flexible Arbeitszeiten und Remote-Arbeit\n- Standorte: Unsere Büros in Basel, Zürich und Bern sind zentral gelegen und modern\n- Sportbegeisterte: Inhouse-Sportherausforderungen, Workouts mit unserem Health Manager oder Bouldern nach der Arbeit\n- Hunger? Frisches Obst und Gemüse erwarten Sie jeden Tag\n- Internationales Netzwerk: Zusammenarbeit mit verschiedenen Ländern, Kulturen und Sprachen\n- Wir sind da, wo Sie sind: Ihre PRODYNA Home Base kann in Basel, Zürich oder Bern sein\n- Noch nicht genug? Dann nehmen Sie an unserem Technologieaustausch teil, lassen Sie sich bei unseren Experience Days inspirieren oder gehen Sie mit uns Wandern, Skifahren oder Segeln.\nWir freuen uns, Sie begrüßen zu dürfen!",
         "fr": "Cherchez-vous un endroit où le positif d'une attitude de candeur et l'incroyable esprit d'équipe sont des valeurs clés de votre environnement environnant ? Nous confirmons et mettons en œuvre de nouvelles technologies et créons des solutions sur mesure pour nos clients. Nous nous engageons dans une culture d'innovation et d'adoption des technologies émergentes. Nous sommes courageux de défendre la meilleure solution et d'être honnêtes avec notre client ou nos collègues. Nous apprécions le travail d'équipe et la collaboration, et nous croyons que les efforts collectifs de nous sont essentiels pour atteindre nos objectifs et ceux de nos clients. Rejoignez notre équipe et créons l'avenir ensemble !\nVos tâches\n- Vous concevez et implémentez des solutions cloud évolutives, hautement disponibles et sécurisées ainsi que des solutions cloud-native.\n- Vous conseillez des clients bien connus sur les transformations cloud et les projets logiciels agiles.\n- Vous êtes responsable de la migration des applications existantes vers le cloud en utilisant les approches Lift & Shift / Lift & Reshape.\n- Vous participez activement au développement continu de notre portefeuille de technologies et serez responsable de la consultation et de la formation de nos clients en technologies et méthodes.\n- Vous soutenez les activités de prévente dans le cadre de présentations, d'emplacements et de demandes complexes de clients.\n- Vous êtes une personne de contact importante pour nos clients et équipes de développement agile.\nVotre profil\n- Vous avez plusieurs années d'expérience professionnelle en conseil informatique avec des connaissances approfondies dans l'environnement opérationnel ou architectural chez l'un des principaux fournisseurs de cloud (de préférence Azure).\n- Vous connaissez les concepts des zones d'atterrissage d'Azure et le cadre d'adoption des nuages.\n- Vous conservez également une bonne connaissance pratique de Kubernetes et avez de l'expérience avec d'autres projets open source du CNCF.\n- Vous avez une vaste expérience en Linux, en réseau et en sécurité.\n- Vous êtes un joueur d'équipe, proactif et aimez travailler de manière indépendante et orientée vers la solution.\n- Très bonnes compétences en allemand et en anglais (au moins C1) pour travailler en équipe internationale et communiquer avec les clients germanophones.\nPourquoi PRODYNA\n- Pour les passionnés de technologie: piles, projets et TechTalks\n- Libre choix du matériel: également disponible pour un usage personnel\n- PRODYNA Academy: Formation et certifications, initiatives en nuage, ou un programme de formation d'architecte de logiciels vous attendent\n- Travail d'équipe: Hiérarchies plates, équipes de projet changeantes et réunions régulières de renforcement d'équipes\n- Temps pour vous : 25 jours de vacances, horaires de travail flexibles et travail à distance\n- Lieux: Nos bureaux à Bâle, Zurich et Berne sont situés au centre et modernes\n- Amateurs de sport : défis sportifs internes, séances d'entraînement avec notre responsable de la santé, ou bloctage après le travail\n- Faim ? Des fruits et légumes frais vous attendent tous les jours\n- Réseau international: Collaboration avec différents pays, cultures et langues\n- Nous sommes là où vous êtes: Votre base PRODYNA Home Base peut être à Bâle, Zurich, ou Berne\n- Pas encore assez ? Faites ensuite partie de notre échange technologique, inspirez-vous lors de nos journées d'expérience ou partez à la randonnée, au ski ou à la voile avec nous.\nNous sommes impatients de vous accueillir!"
       },
@@ -550,7 +556,7 @@
       "url": "https://www.prodyna.com/jobs/cloud-architect-basel",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.837Z",
+      "crawledAt": "2026-12-21T23:26:37.187Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -570,6 +576,25 @@
       "applyUrl": "https://www.prodyna.com/jobs/cloud-architect-basel",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "en": [
+          "cloud-architect-all-genders-prodyna-schweiz-ag-basel"
+        ],
+        "it": [
+          "cloud-architect-all-genders-basel-prodyna-com-ch"
+        ],
+        "de": [
+          "cloud-architect-all-genders-basel-prodyna-com-ch"
+        ],
+        "fr": [
+          "cloud-architect-all-genders-basel-prodyna-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "cloud-architect-all-genders-basel-prodyna-com-ch",
+        "cloud-architect-all-genders-prodyna-schweiz-ag-basel"
+      ],
+      "firstSeenAt": "2026-12-20T23:24:18.750Z",
       "salaryMin": 64500,
       "salaryMax": 110000,
       "salarySource": "estimated",
@@ -584,33 +609,15 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.837Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:24:18.750Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "cloud-architect-all-genders-basel-prodyna-com-ch"
-        ],
-        "it": [
-          "cloud-architect-all-genders-basel-prodyna-com-ch"
-        ],
-        "en": [
-          "cloud-architect-all-genders-basel-prodyna-com-ch"
-        ],
-        "fr": [
-          "cloud-architect-all-genders-basel-prodyna-com-ch"
-        ]
-      },
-      "previousSlugs": [
-        "cloud-architect-all-genders-basel-prodyna-com-ch"
-      ]
+      "validThrough": "2027-03-20T23:26:37.187Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "prodyna-com-c4b1cf7c8c0d",
       "slug": "cloud-architetto-all-genders-prodyna-schweiz-ag-zurich",
       "slugByLocale": {
-        "en": "cloud-architect-all-genders-prodyna-schweiz-ag-zurich",
         "it": "cloud-architetto-all-genders-prodyna-schweiz-ag-zurich",
+        "en": "cloud-architect-all-genders-zurich-prodyna-com-ch",
         "de": "cloud-architect-alle-geschlechter-prodyna-schweiz-ag-zurich",
         "fr": "cloud-architecte-all-genders-prodyna-schweiz-ag-zurich"
       },
@@ -619,15 +626,15 @@
       "companyDomain": "prodyna.com",
       "title": "Cloud Architect (all genders)",
       "titleByLocale": {
-        "en": "Cloud Architect (all genders)",
         "it": "Cloud Architetto (all genders)",
+        "en": "Cloud Architect (all genders)",
         "de": "Cloud Architect (alle Geschlechter)",
         "fr": "Cloud Architecte (all genders)"
       },
       "description": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
       "descriptionByLocale": {
-        "en": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
         "it": "Stai cercando un posto dove la positività di un atteggiamento can-do e l'incredibile spirito di squadra sono valori chiave del tuo ambiente circostante? Convalida e implementa nuove tecnologie e creiamo soluzioni su misura per i nostri clienti. Ci impegniamo a una cultura dell'innovazione e ad abbracciare le tecnologie emergenti. Siamo coraggiosi in piedi per la soluzione migliore e di essere onesti con il nostro cliente o colleghi. Apprezziamo il lavoro di squadra e la collaborazione, e crediamo che gli sforzi collettivi di noi siano essenziali per raggiungere i nostri obiettivi e i nostri obiettivi. Unisciti al nostro team e creiamo insieme il futuro!\nI tuoi compiti\n- Progetta e implementa soluzioni cloud-native dinamicamente scalabili, altamente disponibili e sicure.\n- Si consiglia ai clienti noti sulle trasformazioni cloud e progetti software agili.\n- Sei responsabile della migrazione delle applicazioni esistenti al cloud utilizzando gli approcci Lift & Shift / Lift & Reshape.\n- Sei attivamente coinvolto nello sviluppo in corso del nostro portafoglio tecnologico e sarai responsabile della consulenza e della formazione dei nostri clienti in tecnologie e metodi.\n- Sosteni le attività di presales nel contesto di presentazioni, piazzole e complesse richieste dei clienti.\n- Sei una persona di contatto importante per i nostri clienti e team di sviluppo agile.\nIl tuo profilo\n- Hai diversi anni di esperienza professionale nella consulenza IT con una conoscenza approfondita nell'ambiente operativo o architettonico in uno dei principali fornitori di cloud (preferibilmente Azure).\n- Conosci i concetti di Azure Landing Zones e Cloud Adoption Framework.\n- Si mantiene anche una buona conoscenza di lavoro di Kubernetes e hanno esperienza con altri progetti open source CNCF.\n- Hai una vasta esperienza in Linux, networking e best practice di sicurezza.\n- Sei un giocatore di squadra, proattivo e piace lavorare in modo indipendente e orientato alla soluzione.\n- Molto buone competenze tedesche e inglesi (almeno C1) per lavorare in team internazionali e comunicare con i clienti di lingua tedesca.\nPerché PRODYNA\n- Per gli appassionati di tecnologia: pile di tecnologia Diverse, progetti e TechTalks\n- Scelta gratuita di hardware: Disponibile anche per uso personale\n- PRODYNA Academy: Formazione e certificazioni, iniziative cloud, o un programma di formazione dell'architetto software vi aspetta\n- Lavoro di squadra: gerarchie piatte, team di progetto mutevoli e regolari eventi di team building\n- Tempo per te: 25 giorni di vacanza, orari di lavoro flessibili e lavoro remoto\n- Località: I nostri uffici a Basilea, Zurigo e Berna sono in posizione centrale e moderna\n- Gli appassionati di sport: sfide sportive interne, allenamenti con il nostro Health Manager, o bouldering dopo il lavoro\n- Hai fame? Frutta fresca e verdura vi aspettano ogni giorno\n- Rete internazionale: collaborazione con diversi paesi, culture e lingue\n- Siamo dove sei: la tua PRODYNA Home Base può essere a Basilea, Zurigo o Berna\n- Non abbastanza? Quindi fai parte del nostro scambio tecnologico, ispirati ai nostri giorni di esperienza, o vai a fare escursioni, sciare o navigare con noi.\nNon vediamo l'ora di accogliervi!",
+        "en": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
         "de": "Suchen Sie einen Ort, an dem die Positivität einer Can-Do-Haltung & der unglaubliche Teamgeist Schlüsselwerte Ihrer Umgebung sind? Wir validieren und implementieren neue Technologien und erstellen maßgeschneiderte Lösungen für unsere Kunden. Wir verpflichten uns zu einer Kultur der Innovation und der Nutzung neuer Technologien. Wir sind mutig, uns für die beste Lösung einzusetzen und ehrlich zu unseren Kunden oder Kollegen zu sein. Wir schätzen Teamwork und Zusammenarbeit und glauben, dass gemeinsame Anstrengungen von uns für die Erreichung unserer und der Kundenziele unerlässlich sind. Schließen Sie sich unserem Team an und lassen Sie uns gemeinsam die Zukunft gestalten!\nIhre Aufgaben\n- Sie entwerfen und implementieren dynamisch skalierbare, hochverfügbare und sichere Cloud- sowie Cloud-native Lösungen.\n- Sie beraten namhafte Kunden bei Cloud-Transformationen und agilen Softwareprojekten.\n- Sie sind für die Migration bestehender Anwendungen in die Cloud mit Lift & Shift / Lift & Reshape Ansätzen verantwortlich.\n- Sie sind aktiv an der Weiterentwicklung unseres Technologieportfolios beteiligt und verantworten die Beratung sowie die Schulung unserer Kunden in Technologien und Methoden.\n- Sie unterstützen Presales-Aktivitäten im Rahmen von Präsentationen, Pitches und komplexen Kundenanfragen.\n- Sie sind ein wichtiger Ansprechpartner für unsere Kunden und agilen Entwicklungsteams.\nDein Profil\n- Sie verfügen über mehrjährige Berufserfahrung in der IT-Beratung mit fundierten Kenntnissen im operativen oder architektonischen Umfeld bei einem der führenden Cloud-Anbieter (vorzugsweise Azure).\n- Sie kennen die Konzepte von Azure Landing Zones und dem Cloud Adoption Framework.\n- Sie haben auch gute Kenntnisse über Kubernetes und haben Erfahrung mit anderen CNCF Open Source Projekten.\n- Sie verfügen über umfangreiche Erfahrung in den Bereichen Linux, Networking und Security Best Practices.\n- Du bist Teamplayer, proaktiv und arbeitest gerne selbstständig und lösungsorientiert.\n- Sehr gute Deutsch- und Englischkenntnisse (mindestens C1) für die Arbeit in internationalen Teams und die Kommunikation mit deutschsprachigen Kunden.\nWarum PRODYNA\n- Für Tech-Enthusiasten: Vielfältige Technologie-Stacks, Projekte und TechTalks\n- Freie Wahl der Hardware: Auch für den persönlichen Gebrauch verfügbar\n- PRODYNA Academy: Schulungen und Zertifizierungen, Cloud-Initiativen oder ein Software-Architekten-Trainingsprogramm erwarten Sie\n- Teamwork: Flache Hierarchien, wechselnde Projektteams und regelmäßige Teambuilding-Events\n- Zeit für sich selbst: 25 Tage Urlaub, flexible Arbeitszeiten und Remote-Arbeit\n- Standorte: Unsere Büros in Basel, Zürich und Bern sind zentral gelegen und modern\n- Sportbegeisterte: Inhouse-Sportherausforderungen, Workouts mit unserem Health Manager oder Bouldern nach der Arbeit\n- Hunger? Frisches Obst und Gemüse erwarten Sie jeden Tag\n- Internationales Netzwerk: Zusammenarbeit mit verschiedenen Ländern, Kulturen und Sprachen\n- Wir sind da, wo Sie sind: Ihre PRODYNA Home Base kann in Basel, Zürich oder Bern sein\n- Noch nicht genug? Dann nehmen Sie an unserem Technologieaustausch teil, lassen Sie sich bei unseren Experience Days inspirieren oder gehen Sie mit uns Wandern, Skifahren oder Segeln.\nWir freuen uns, Sie begrüßen zu dürfen!",
         "fr": "Cherchez-vous un endroit où le positif d'une attitude de candeur et l'incroyable esprit d'équipe sont des valeurs clés de votre environnement environnant ? Nous confirmons et mettons en œuvre de nouvelles technologies et créons des solutions sur mesure pour nos clients. Nous nous engageons dans une culture d'innovation et d'adoption des technologies émergentes. Nous sommes courageux de défendre la meilleure solution et d'être honnêtes avec notre client ou nos collègues. Nous apprécions le travail d'équipe et la collaboration, et nous croyons que les efforts collectifs de nous sont essentiels pour atteindre nos objectifs et ceux de nos clients. Rejoignez notre équipe et créons l'avenir ensemble !\nVos tâches\n- Vous concevez et implémentez des solutions cloud évolutives, hautement disponibles et sécurisées ainsi que des solutions cloud-native.\n- Vous conseillez des clients bien connus sur les transformations cloud et les projets logiciels agiles.\n- Vous êtes responsable de la migration des applications existantes vers le cloud en utilisant les approches Lift & Shift / Lift & Reshape.\n- Vous participez activement au développement continu de notre portefeuille de technologies et serez responsable de la consultation et de la formation de nos clients en technologies et méthodes.\n- Vous soutenez les activités de prévente dans le cadre de présentations, d'emplacements et de demandes complexes de clients.\n- Vous êtes une personne de contact importante pour nos clients et équipes de développement agile.\nVotre profil\n- Vous avez plusieurs années d'expérience professionnelle en conseil informatique avec des connaissances approfondies dans l'environnement opérationnel ou architectural chez l'un des principaux fournisseurs de cloud (de préférence Azure).\n- Vous connaissez les concepts des zones d'atterrissage d'Azure et le cadre d'adoption des nuages.\n- Vous conservez également une bonne connaissance pratique de Kubernetes et avez de l'expérience avec d'autres projets open source du CNCF.\n- Vous avez une vaste expérience en Linux, en réseau et en sécurité.\n- Vous êtes un joueur d'équipe, proactif et aimez travailler de manière indépendante et orientée vers la solution.\n- Très bonnes compétences en allemand et en anglais (au moins C1) pour travailler en équipe internationale et communiquer avec les clients germanophones.\nPourquoi PRODYNA\n- Pour les passionnés de technologie: piles, projets et TechTalks\n- Libre choix du matériel: également disponible pour un usage personnel\n- PRODYNA Academy: Formation et certifications, initiatives en nuage, ou un programme de formation d'architecte de logiciels vous attendent\n- Travail d'équipe: Hiérarchies plates, équipes de projet changeantes et réunions régulières de renforcement d'équipes\n- Temps pour vous : 25 jours de vacances, horaires de travail flexibles et travail à distance\n- Lieux: Nos bureaux à Bâle, Zurich et Berne sont situés au centre et modernes\n- Amateurs de sport : défis sportifs internes, séances d'entraînement avec notre responsable de la santé, ou bloctage après le travail\n- Faim ? Des fruits et légumes frais vous attendent tous les jours\n- Réseau international: Collaboration avec différents pays, cultures et langues\n- Nous sommes là où vous êtes: Votre base PRODYNA Home Base peut être à Bâle, Zurich, ou Berne\n- Pas encore assez ? Faites ensuite partie de notre échange technologique, inspirez-vous lors de nos journées d'expérience ou partez à la randonnée, au ski ou à la voile avec nous.\nNous sommes impatients de vous accueillir!"
       },
@@ -636,7 +643,7 @@
       "url": "https://www.prodyna.com/jobs/cloud-architect-zurich",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.835Z",
+      "crawledAt": "2026-12-21T23:26:37.181Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -656,6 +663,25 @@
       "applyUrl": "https://www.prodyna.com/jobs/cloud-architect-zurich",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "en": [
+          "cloud-architect-all-genders-prodyna-schweiz-ag-zurich"
+        ],
+        "it": [
+          "cloud-architect-all-genders-zurich-prodyna-com-ch"
+        ],
+        "de": [
+          "cloud-architect-all-genders-zurich-prodyna-com-ch"
+        ],
+        "fr": [
+          "cloud-architect-all-genders-zurich-prodyna-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "cloud-architect-all-genders-zurich-prodyna-com-ch",
+        "cloud-architect-all-genders-prodyna-schweiz-ag-zurich"
+      ],
+      "firstSeenAt": "2026-12-20T23:24:18.747Z",
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -670,33 +696,15 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.835Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:24:18.747Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "cloud-architect-all-genders-zurich-prodyna-com-ch"
-        ],
-        "it": [
-          "cloud-architect-all-genders-zurich-prodyna-com-ch"
-        ],
-        "en": [
-          "cloud-architect-all-genders-zurich-prodyna-com-ch"
-        ],
-        "fr": [
-          "cloud-architect-all-genders-zurich-prodyna-com-ch"
-        ]
-      },
-      "previousSlugs": [
-        "cloud-architect-all-genders-zurich-prodyna-com-ch"
-      ]
+      "validThrough": "2027-03-20T23:26:37.181Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "prodyna-com-f5f5ab6d7814",
       "slug": "cloud-architetto-all-genders-prodyna-schweiz-ag-bern",
       "slugByLocale": {
-        "en": "cloud-architect-all-genders-prodyna-schweiz-ag-bern",
         "it": "cloud-architetto-all-genders-prodyna-schweiz-ag-bern",
+        "en": "cloud-architect-all-genders-bern-prodyna-com-ch",
         "de": "cloud-architect-alle-geschlechter-prodyna-schweiz-ag-bern",
         "fr": "cloud-architecte-all-genders-prodyna-schweiz-ag-bern"
       },
@@ -705,15 +713,15 @@
       "companyDomain": "prodyna.com",
       "title": "Cloud Architect (all genders)",
       "titleByLocale": {
-        "en": "Cloud Architect (all genders)",
         "it": "Cloud Architetto (all genders)",
+        "en": "Cloud Architect (all genders)",
         "de": "Cloud Architect (alle Geschlechter)",
         "fr": "Cloud Architecte (all genders)"
       },
       "description": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
       "descriptionByLocale": {
-        "en": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
         "it": "Stai cercando un posto dove la positività di un atteggiamento can-do e l'incredibile spirito di squadra sono valori chiave del tuo ambiente circostante? Convalida e implementa nuove tecnologie e creiamo soluzioni su misura per i nostri clienti. Ci impegniamo a una cultura dell'innovazione e ad abbracciare le tecnologie emergenti. Siamo coraggiosi in piedi per la soluzione migliore e di essere onesti con il nostro cliente o colleghi. Apprezziamo il lavoro di squadra e la collaborazione, e crediamo che gli sforzi collettivi di noi siano essenziali per raggiungere i nostri obiettivi e i nostri obiettivi. Unisciti al nostro team e creiamo insieme il futuro!\nI tuoi compiti\n- Progetta e implementa soluzioni cloud-native dinamicamente scalabili, altamente disponibili e sicure.\n- Si consiglia ai clienti noti sulle trasformazioni cloud e progetti software agili.\n- Sei responsabile della migrazione delle applicazioni esistenti al cloud utilizzando gli approcci Lift & Shift / Lift & Reshape.\n- Sei attivamente coinvolto nello sviluppo in corso del nostro portafoglio tecnologico e sarai responsabile della consulenza e della formazione dei nostri clienti in tecnologie e metodi.\n- Sosteni le attività di presales nel contesto di presentazioni, piazzole e complesse richieste dei clienti.\n- Sei una persona di contatto importante per i nostri clienti e team di sviluppo agile.\nIl tuo profilo\n- Hai diversi anni di esperienza professionale nella consulenza IT con una conoscenza approfondita nell'ambiente operativo o architettonico in uno dei principali fornitori di cloud (preferibilmente Azure).\n- Conosci i concetti di Azure Landing Zones e Cloud Adoption Framework.\n- Si mantiene anche una buona conoscenza di lavoro di Kubernetes e hanno esperienza con altri progetti open source CNCF.\n- Hai una vasta esperienza in Linux, networking e best practice di sicurezza.\n- Sei un giocatore di squadra, proattivo e piace lavorare in modo indipendente e orientato alla soluzione.\n- Molto buone competenze tedesche e inglesi (almeno C1) per lavorare in team internazionali e comunicare con i clienti di lingua tedesca.\nPerché PRODYNA\n- Per gli appassionati di tecnologia: pile di tecnologia Diverse, progetti e TechTalks\n- Scelta gratuita di hardware: Disponibile anche per uso personale\n- PRODYNA Academy: Formazione e certificazioni, iniziative cloud, o un programma di formazione dell'architetto software vi aspetta\n- Lavoro di squadra: gerarchie piatte, team di progetto mutevoli e regolari eventi di team building\n- Tempo per te: 25 giorni di vacanza, orari di lavoro flessibili e lavoro remoto\n- Località: I nostri uffici a Basilea, Zurigo e Berna sono in posizione centrale e moderna\n- Gli appassionati di sport: sfide sportive interne, allenamenti con il nostro Health Manager, o bouldering dopo il lavoro\n- Hai fame? Frutta fresca e verdura vi aspettano ogni giorno\n- Rete internazionale: collaborazione con diversi paesi, culture e lingue\n- Siamo dove sei: la tua PRODYNA Home Base può essere a Basilea, Zurigo o Berna\n- Non abbastanza? Quindi fai parte del nostro scambio tecnologico, ispirati ai nostri giorni di esperienza, o vai a fare escursioni, sciare o navigare con noi.\nNon vediamo l'ora di accogliervi!",
+        "en": "Are you looking for a place, where the positiveness of a can-do attitude & the unbelievable team spirit are key values of your surrounding environment? We validate and implement new technologies and create tailored solutions for our customers. We commit to a culture of innovation and embracing emerging technologies. We are brave in standing up for the best solution and being honest with our client or colleagues. We value teamwork and collaboration, and we believe that collective efforts of us are essential for achieving our and the client goals. Join our team and let's create the future together!\nYour tasks\n- You design and implement dynamically scalable, highly available and secure cloud as well as cloud-native solutions.\n- You advise well-known customers on cloud transformations and agile software projects.\n- You are responsible for the migration of existing applications to the cloud using Lift & Shift / Lift & Reshape approaches.\n- You are actively involved in the on going development of our technology portfolio and will be responsible for consulting as well as training our customers in technologies and methods.\n- You support presales activities in the context of presentations, pitches and complex customer inquiries.\n- You are an important contact person for our customers and agile development teams.\nYour profile\n- You have several years of professional experience in IT consulting with in-depth knowledge in the operational or architectural environment at one of the leading cloud providers (preferably Azure).\n- You are familiar with the concepts of Azure Landing Zones and the Cloud Adoption Framework.\n- You also maintain a good working knowledge of Kubernetes and have experience with other CNCF open source projects.\n- You have extensive experience in Linux, networking and security best practices.\n- You are a team player, proactive and like to work independently and solution-oriented.\n- Very good German and English skills (at least C1) for working in international teams and communicating with German-speaking customers.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
         "de": "Suchen Sie einen Ort, an dem die Positivität einer Can-Do-Haltung & der unglaubliche Teamgeist Schlüsselwerte Ihrer Umgebung sind? Wir validieren und implementieren neue Technologien und erstellen maßgeschneiderte Lösungen für unsere Kunden. Wir verpflichten uns zu einer Kultur der Innovation und der Nutzung neuer Technologien. Wir sind mutig, uns für die beste Lösung einzusetzen und ehrlich zu unseren Kunden oder Kollegen zu sein. Wir schätzen Teamwork und Zusammenarbeit und glauben, dass gemeinsame Anstrengungen von uns für die Erreichung unserer und der Kundenziele unerlässlich sind. Schließen Sie sich unserem Team an und lassen Sie uns gemeinsam die Zukunft gestalten!\nIhre Aufgaben\n- Sie entwerfen und implementieren dynamisch skalierbare, hochverfügbare und sichere Cloud- sowie Cloud-native Lösungen.\n- Sie beraten namhafte Kunden bei Cloud-Transformationen und agilen Softwareprojekten.\n- Sie sind für die Migration bestehender Anwendungen in die Cloud mit Lift & Shift / Lift & Reshape Ansätzen verantwortlich.\n- Sie sind aktiv an der Weiterentwicklung unseres Technologieportfolios beteiligt und verantworten die Beratung sowie die Schulung unserer Kunden in Technologien und Methoden.\n- Sie unterstützen Presales-Aktivitäten im Rahmen von Präsentationen, Pitches und komplexen Kundenanfragen.\n- Sie sind ein wichtiger Ansprechpartner für unsere Kunden und agilen Entwicklungsteams.\nDein Profil\n- Sie verfügen über mehrjährige Berufserfahrung in der IT-Beratung mit fundierten Kenntnissen im operativen oder architektonischen Umfeld bei einem der führenden Cloud-Anbieter (vorzugsweise Azure).\n- Sie kennen die Konzepte von Azure Landing Zones und dem Cloud Adoption Framework.\n- Sie haben auch gute Kenntnisse über Kubernetes und haben Erfahrung mit anderen CNCF Open Source Projekten.\n- Sie verfügen über umfangreiche Erfahrung in den Bereichen Linux, Networking und Security Best Practices.\n- Du bist Teamplayer, proaktiv und arbeitest gerne selbstständig und lösungsorientiert.\n- Sehr gute Deutsch- und Englischkenntnisse (mindestens C1) für die Arbeit in internationalen Teams und die Kommunikation mit deutschsprachigen Kunden.\nWarum PRODYNA\n- Für Tech-Enthusiasten: Vielfältige Technologie-Stacks, Projekte und TechTalks\n- Freie Wahl der Hardware: Auch für den persönlichen Gebrauch verfügbar\n- PRODYNA Academy: Schulungen und Zertifizierungen, Cloud-Initiativen oder ein Software-Architekten-Trainingsprogramm erwarten Sie\n- Teamwork: Flache Hierarchien, wechselnde Projektteams und regelmäßige Teambuilding-Events\n- Zeit für sich selbst: 25 Tage Urlaub, flexible Arbeitszeiten und Remote-Arbeit\n- Standorte: Unsere Büros in Basel, Zürich und Bern sind zentral gelegen und modern\n- Sportbegeisterte: Inhouse-Sportherausforderungen, Workouts mit unserem Health Manager oder Bouldern nach der Arbeit\n- Hunger? Frisches Obst und Gemüse erwarten Sie jeden Tag\n- Internationales Netzwerk: Zusammenarbeit mit verschiedenen Ländern, Kulturen und Sprachen\n- Wir sind da, wo Sie sind: Ihre PRODYNA Home Base kann in Basel, Zürich oder Bern sein\n- Noch nicht genug? Dann nehmen Sie an unserem Technologieaustausch teil, lassen Sie sich bei unseren Experience Days inspirieren oder gehen Sie mit uns Wandern, Skifahren oder Segeln.\nWir freuen uns, Sie begrüßen zu dürfen!",
         "fr": "Cherchez-vous un endroit où le positif d'une attitude de candeur et l'incroyable esprit d'équipe sont des valeurs clés de votre environnement environnant ? Nous confirmons et mettons en œuvre de nouvelles technologies et créons des solutions sur mesure pour nos clients. Nous nous engageons dans une culture d'innovation et d'adoption des technologies émergentes. Nous sommes courageux de défendre la meilleure solution et d'être honnêtes avec notre client ou nos collègues. Nous apprécions le travail d'équipe et la collaboration, et nous croyons que les efforts collectifs de nous sont essentiels pour atteindre nos objectifs et ceux de nos clients. Rejoignez notre équipe et créons l'avenir ensemble !\nVos tâches\n- Vous concevez et implémentez des solutions cloud évolutives, hautement disponibles et sécurisées ainsi que des solutions cloud-native.\n- Vous conseillez des clients bien connus sur les transformations cloud et les projets logiciels agiles.\n- Vous êtes responsable de la migration des applications existantes vers le cloud en utilisant les approches Lift & Shift / Lift & Reshape.\n- Vous participez activement au développement continu de notre portefeuille de technologies et serez responsable de la consultation et de la formation de nos clients en technologies et méthodes.\n- Vous soutenez les activités de prévente dans le cadre de présentations, d'emplacements et de demandes complexes de clients.\n- Vous êtes une personne de contact importante pour nos clients et équipes de développement agile.\nVotre profil\n- Vous avez plusieurs années d'expérience professionnelle en conseil informatique avec des connaissances approfondies dans l'environnement opérationnel ou architectural chez l'un des principaux fournisseurs de cloud (de préférence Azure).\n- Vous connaissez les concepts des zones d'atterrissage d'Azure et le cadre d'adoption des nuages.\n- Vous conservez également une bonne connaissance pratique de Kubernetes et avez de l'expérience avec d'autres projets open source du CNCF.\n- Vous avez une vaste expérience en Linux, en réseau et en sécurité.\n- Vous êtes un joueur d'équipe, proactif et aimez travailler de manière indépendante et orientée vers la solution.\n- Très bonnes compétences en allemand et en anglais (au moins C1) pour travailler en équipe internationale et communiquer avec les clients germanophones.\nPourquoi PRODYNA\n- Pour les passionnés de technologie: piles, projets et TechTalks\n- Libre choix du matériel: également disponible pour un usage personnel\n- PRODYNA Academy: Formation et certifications, initiatives en nuage, ou un programme de formation d'architecte de logiciels vous attendent\n- Travail d'équipe: Hiérarchies plates, équipes de projet changeantes et réunions régulières de renforcement d'équipes\n- Temps pour vous : 25 jours de vacances, horaires de travail flexibles et travail à distance\n- Lieux: Nos bureaux à Bâle, Zurich et Berne sont situés au centre et modernes\n- Amateurs de sport : défis sportifs internes, séances d'entraînement avec notre responsable de la santé, ou bloctage après le travail\n- Faim ? Des fruits et légumes frais vous attendent tous les jours\n- Réseau international: Collaboration avec différents pays, cultures et langues\n- Nous sommes là où vous êtes: Votre base PRODYNA Home Base peut être à Bâle, Zurich, ou Berne\n- Pas encore assez ? Faites ensuite partie de notre échange technologique, inspirez-vous lors de nos journées d'expérience ou partez à la randonnée, au ski ou à la voile avec nous.\nNous sommes impatients de vous accueillir!"
       },
@@ -722,7 +730,7 @@
       "url": "https://www.prodyna.com/jobs/cloud-architect-bern",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:43:45.832Z",
+      "crawledAt": "2026-12-21T23:26:37.177Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -742,6 +750,25 @@
       "applyUrl": "https://www.prodyna.com/jobs/cloud-architect-bern",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "en": [
+          "cloud-architect-all-genders-prodyna-schweiz-ag-bern"
+        ],
+        "it": [
+          "cloud-architect-all-genders-bern-prodyna-com-ch"
+        ],
+        "de": [
+          "cloud-architect-all-genders-bern-prodyna-com-ch"
+        ],
+        "fr": [
+          "cloud-architect-all-genders-bern-prodyna-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "cloud-architect-all-genders-bern-prodyna-com-ch",
+        "cloud-architect-all-genders-prodyna-schweiz-ag-bern"
+      ],
+      "firstSeenAt": "2026-12-20T23:24:18.743Z",
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -756,202 +783,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:43:45.832Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:24:18.743Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "cloud-architect-all-genders-bern-prodyna-com-ch"
-        ],
-        "it": [
-          "cloud-architect-all-genders-bern-prodyna-com-ch"
-        ],
-        "en": [
-          "cloud-architect-all-genders-bern-prodyna-com-ch"
-        ],
-        "fr": [
-          "cloud-architect-all-genders-bern-prodyna-com-ch"
-        ]
-      },
-      "previousSlugs": [
-        "cloud-architect-all-genders-bern-prodyna-com-ch"
-      ]
-    },
-    {
-      "id": "prodyna-com-227cd4ac5dec",
-      "slug": "senior-data-ingegnere-all-genders-prodyna-schweiz-ag-basel",
-      "slugByLocale": {
-        "it": "senior-data-ingegnere-all-genders-prodyna-schweiz-ag-basel",
-        "en": "senior-data-engineer-all-genders-prodyna-schweiz-ag-basel",
-        "de": "senior-data-ingenieur-all-genders-prodyna-schweiz-ag-basel",
-        "fr": "senior-data-ingenieur-all-genders-prodyna-schweiz-ag-basel"
-      },
-      "company": "PRODYNA (Schweiz) AG",
-      "companyKey": "prodyna-com",
-      "companyDomain": "prodyna.com",
-      "title": "Senior Data Engineer (all genders)",
-      "titleByLocale": {
-        "it": "Senior Data Ingegnere (all genders)",
-        "en": "Senior Data Engineer (all genders)",
-        "de": "Senior Data Ingenieur (all genders)",
-        "fr": "Senior Data Ingénieur (all genders)"
-      },
-      "description": "At PRODYNA, we design, implement, and operate modern cloud-native software and data platforms for mid- to large-sized enterprises. We help our customers unlock the value of their data through scalable architectures, advanced analytics, and cloud technologies while delivering future-proof solutions built on Microsoft Azure.\nAs part of our growing Data Engineering team in Athens, you will design and build enterprise-grade data platforms, modern Lakehouse architectures, and high-performance data pipelines that power analytics and AI workloads. Working closely with architects, software engineers, and cloud specialists, you'll help customers transform complex business requirements into reliable, scalable, and secure data solutions.\nYour tasks\n- Design, build and maintain scalable batch and streaming data pipelines using Python, Apache Spark and Azure Databricks. Design, build and maintain scalable batch and streaming data pipelines using Python, Apache Spark and Azure Databricks.\n- Develop modern ETL/ELT architectures capable of processing large-scale enterprise datasets.\n- Design and implement Lakehouse solutions using Delta Lake and other modern table formats.\n- Build robust APIs and data services for internal and external consumers.\n- Optimize Spark applications through performance tuning, partitioning strategies and bottleneck analysis.\n- Implement dimensional data models, Slowly Changing Dimensions (SCD), schema evolution and data quality controls.\n- Develop real-time streaming solutions using Spark Structured Streaming.\n- Collaborate with Cloud Architects and Software Engineers to design end-to-end Azure-based data platforms.\n- Build Infrastructure as Code using Terraform/Terragrunt and support CI/CD automation.\n- Ensure observability through logging, monitoring and operational metrics.\n- Apply security best practices including encryption, secrets management and protection of sensitive data.\n- Participate in customer workshops, architecture discussions and technical consulting activities.\nYour profile\n- 6+ years of professional experience in Data Engineering.\n- Proven experience designing enterprise-scale data platforms.\n- Deep expertise in Spark performance optimization.\n- Strong experience with streaming architectures and Spark Structured Streaming.\n- Experience with Lakehouse technologies such as Delta Lake, Apache Iceberg or Apache Hudi.\n- Advanced knowledge of data modeling, schema evolution and enterprise data architecture.\n- Experience implementing Infrastructure as Code using Terraform/Terragrunt.\n- Knowledge of observability, monitoring and production operations.\n- Strong understanding of security, encryption, key management and GDPR/PII handling.\n- Ability to mentor engineers and provide technical leadership.\n- Experience working directly with enterprise customers and stakeholders.\n- Fluency in English.\nWhy PRODYNA\n- Continuous learning & professional development with a dedicated budget\n- 25 vacation days with a permanent contract from day one\n- Free hardware selection\n- Private health & life insurance\n- Health & wellbeing initiatives, from marathon participation to wellness challenges that keep us active and motivated\n- Team events & social activities, from our global Christmas party to team hikes and other memorable experiences\n- Global network: Collaborate with international clients and colleagues across countries and cultures\n- Office refreshments: Enjoy lunch, snacks, and fresh fruit in the office\n- Employee referral bonus: Recommend great talent, grow our team, and earn a bonus for successful referrals",
-      "descriptionByLocale": {
-        "it": "A PRODYNA, progettiamo, implementiamo e operiamo piattaforme software e dati cloud-native moderne per le aziende di medie e grandi dimensioni. Aiutiamo i nostri clienti a sbloccare il valore dei loro dati attraverso architetture scalabili, analisi avanzate e tecnologie cloud, fornendo soluzioni a prova di futuro costruite su Microsoft Azure.\nNell'ambito del nostro crescente team di Data Engineering di Atene, progetta e costruisce piattaforme dati di livello enterprise, moderne architetture Lakehouse e datadotti ad alte prestazioni che alimentano analisi e carichi di lavoro AI. Lavorando a stretto contatto con architetti, ingegneri software e specialisti cloud, aiuterai i clienti a trasformare i requisiti aziendali complessi in soluzioni dati affidabili, scalabili e sicure.\nI tuoi compiti\n- Progettare, costruire e mantenere le pipeline di dati scalabili in batch e streaming utilizzando Python, Apache Spark e Azure Databricks. Progettare, costruire e mantenere le pipeline di dati scalabili in batch e streaming utilizzando Python, Apache Spark e Azure Databricks.\n- Sviluppare moderne architetture ETL/ELT in grado di elaborare set di dati aziendali su larga scala.\n- Progettare e implementare soluzioni Lakehouse utilizzando Delta Lake e altri moderni formati da tavolo.\n- Costruisci API e servizi dati robusti per i consumatori interni ed esterni.\n- Ottimizzare le applicazioni Spark attraverso l'ottimizzazione delle prestazioni, le strategie di partizionamento e l'analisi del collo di bottiglia.\n- Implementare modelli di dati dimensionali, Lentamente Cambiare Dimensioni (SCD), l'evoluzione dello schema e i controlli di qualità dei dati.\n- Sviluppare soluzioni di streaming in tempo reale utilizzando Spark Structured Streaming.\n- Collabora con Cloud Architects e Software Engineers per progettare piattaforme dati basate su Azure end-to-end.\n- Costruire le infrastrutture come codice utilizzando Terraform/Terragrunt e supportare l'automazione CI/CD.\n- Assicurare l'osservanza attraverso logging, monitoraggio e metriche operative.\n- Applicare le migliori pratiche di sicurezza tra cui la crittografia, la gestione dei segreti e la protezione dei dati sensibili.\n- Partecipa a workshop di cliente, discussioni di architettura e attività di consulenza tecnica.\nIl tuo profilo\n- 6+ anni di esperienza professionale in Ingegneria dei dati.\n- Provata esperienza nella progettazione di piattaforme di dati su scala aziendale.\n- Profonda competenza nell'ottimizzazione delle prestazioni Spark.\n- Forte esperienza con architetture di streaming e Spark Structured Streaming.\n- Esperienza con tecnologie Lakehouse come Delta Lake, Apache Iceberg o Apache Hudi.\n- Conoscenza avanzata della modellazione dei dati, dell'evoluzione degli schemi e dell'architettura dei dati aziendali.\n- Esperienza di applicazione Infrastrutture come Codice utilizzando Terraform/Terragrunt.\n- Conoscenza delle operazioni di osservazione, monitoraggio e produzione.\n- Forte comprensione della sicurezza, della crittografia, della gestione delle chiavi e della gestione GDPR/PII.\n- Capacità di mentore ingegneri e fornire leadership tecnica.\n- Esperienza di lavoro direttamente con i clienti aziendali e le parti interessate.\n- Fluency in inglese.\nPerché PRODYNA\n- Formazione continua e sviluppo professionale con un budget dedicato\n- 25 giorni di vacanza con un contratto permanente dal primo giorno\n- Selezione hardware gratuita\n- Assicurazione salute e vita privata\n- Iniziative di salute e benessere, dalla partecipazione alla maratona alle sfide del benessere che ci tengono attivi e motivati\n- Eventi di squadra & attività sociali, dal nostro partito di Natale globale alle escursioni di squadra e altre esperienze memorabili\n- Rete globale: collaborare con clienti e colleghi internazionali in tutti i paesi e culture\n- Ristorazione dell'ufficio: pranzo, snack e frutta fresca in ufficio\n- Bonus di riferimento dei dipendenti: Consiglia grande talento, crescere il nostro team, e guadagnare un bonus per i rinvii di successo",
-        "en": "At PRODYNA, we design, implement, and operate modern cloud-native software and data platforms for mid- to large-sized enterprises. We help our customers unlock the value of their data through scalable architectures, advanced analytics, and cloud technologies while delivering future-proof solutions built on Microsoft Azure.\nAs part of our growing Data Engineering team in Athens, you will design and build enterprise-grade data platforms, modern Lakehouse architectures, and high-performance data pipelines that power analytics and AI workloads. Working closely with architects, software engineers, and cloud specialists, you'll help customers transform complex business requirements into reliable, scalable, and secure data solutions.\nYour tasks\n- Design, build and maintain scalable batch and streaming data pipelines using Python, Apache Spark and Azure Databricks. Design, build and maintain scalable batch and streaming data pipelines using Python, Apache Spark and Azure Databricks.\n- Develop modern ETL/ELT architectures capable of processing large-scale enterprise datasets.\n- Design and implement Lakehouse solutions using Delta Lake and other modern table formats.\n- Build robust APIs and data services for internal and external consumers.\n- Optimize Spark applications through performance tuning, partitioning strategies and bottleneck analysis.\n- Implement dimensional data models, Slowly Changing Dimensions (SCD), schema evolution and data quality controls.\n- Develop real-time streaming solutions using Spark Structured Streaming.\n- Collaborate with Cloud Architects and Software Engineers to design end-to-end Azure-based data platforms.\n- Build Infrastructure as Code using Terraform/Terragrunt and support CI/CD automation.\n- Ensure observability through logging, monitoring and operational metrics.\n- Apply security best practices including encryption, secrets management and protection of sensitive data.\n- Participate in customer workshops, architecture discussions and technical consulting activities.\nYour profile\n- 6+ years of professional experience in Data Engineering.\n- Proven experience designing enterprise-scale data platforms.\n- Deep expertise in Spark performance optimization.\n- Strong experience with streaming architectures and Spark Structured Streaming.\n- Experience with Lakehouse technologies such as Delta Lake, Apache Iceberg or Apache Hudi.\n- Advanced knowledge of data modeling, schema evolution and enterprise data architecture.\n- Experience implementing Infrastructure as Code using Terraform/Terragrunt.\n- Knowledge of observability, monitoring and production operations.\n- Strong understanding of security, encryption, key management and GDPR/PII handling.\n- Ability to mentor engineers and provide technical leadership.\n- Experience working directly with enterprise customers and stakeholders.\n- Fluency in English.\nWhy PRODYNA\n- Continuous learning & professional development with a dedicated budget\n- 25 vacation days with a permanent contract from day one\n- Free hardware selection\n- Private health & life insurance\n- Health & wellbeing initiatives, from marathon participation to wellness challenges that keep us active and motivated\n- Team events & social activities, from our global Christmas party to team hikes and other memorable experiences\n- Global network: Collaborate with international clients and colleagues across countries and cultures\n- Office refreshments: Enjoy lunch, snacks, and fresh fruit in the office\n- Employee referral bonus: Recommend great talent, grow our team, and earn a bonus for successful referrals",
-        "de": "Bei PRODYNA entwerfen, implementieren und betreiben wir moderne Cloud-native Software und Datenplattformen für mittelständische bis große Unternehmen. Wir helfen unseren Kunden, den Wert ihrer Daten durch skalierbare Architekturen, fortschrittliche Analysen und Cloud-Technologien zu erschließen und gleichzeitig zukunftssichere Lösungen auf Basis von Microsoft Azure bereitzustellen.\nAls Teil unseres wachsenden Data Engineering-Teams in Athen entwerfen und bauen Sie Datenplattformen für Unternehmen, moderne Lakehouse-Architekturen und leistungsstarke Datenpipelines, die Analysen und KI-Workloads ermöglichen. In enger Zusammenarbeit mit Architekten, Software-Ingenieuren und Cloud-Spezialisten unterstützen Sie Kunden dabei, komplexe Geschäftsanforderungen in zuverlässige, skalierbare und sichere Datenlösungen umzuwandeln.\nIhre Aufgaben\n- Entwerfen, erstellen und pflegen Sie skalierbare Batch- und Streaming-Datenpipelines mit Python, Apache Spark und Azure Databricks. Entwerfen, erstellen und pflegen Sie skalierbare Batch- und Streaming-Datenpipelines mit Python, Apache Spark und Azure Databricks.\n- Entwicklung moderner ETL/ELT-Architekturen, die große Unternehmensdatensätze verarbeiten können.\n- Entwerfen und implementieren Sie Lakehouse-Lösungen mit Delta Lake und anderen modernen Tischformaten.\n- Erstellen Sie robuste APIs und Datendienste für interne und externe Verbraucher.\n- Optimieren Sie Spark-Anwendungen durch Performance-Tuning, Partitionierungsstrategien und Engpassanalyse.\n- Implementieren Sie dimensionale Datenmodelle, langsam wechselnde Dimensionen (SCD), Schemaentwicklung und Datenqualitätskontrollen.\n- Entwickeln Sie Echtzeit-Streaming-Lösungen mit Spark Structured Streaming.\n- Arbeiten Sie mit Cloud Architects und Software Engineers zusammen, um durchgängige Azure-basierte Datenplattformen zu entwerfen.\n- Erstellen Sie Infrastructure as Code mit Terraform/Terragrunt und unterstützen Sie die CI/CD-Automatisierung.\n- Gewährleistung der Beobachtbarkeit durch Protokollierung, Überwachung und operative Metriken.\n- Anwendung bewährter Sicherheitspraktiken, einschließlich Verschlüsselung, Geheimhaltung und Schutz sensibler Daten.\n- Nehmen Sie an Kundenworkshops, Architekturdiskussionen und technischen Beratungsaktivitäten teil.\nDein Profil\n- 6+ Jahre Berufserfahrung im Data Engineering.\n- Bewährte Erfahrung beim Entwerfen von Datenplattformen im Unternehmensmaßstab.\n- Tiefe Expertise in der Spark Performance Optimierung.\n- Große Erfahrung mit Streaming-Architekturen und Spark Structured Streaming.\n- Erfahrung mit Lakehouse Technologien wie Delta Lake, Apache Iceberg oder Apache Hudi.\n- Fortgeschrittenes Wissen über Datenmodellierung, Schemaentwicklung und Unternehmensdatenarchitektur.\n- Erleben Sie die Implementierung von Infrastructure as Code mit Terraform/Terragrunt.\n- Kenntnis der Beobachtbarkeit, Überwachung und Produktionsvorgänge.\n- Starkes Verständnis von Sicherheit, Verschlüsselung, Schlüsselmanagement und DSGVO/PII-Handling.\n- Fähigkeit, Ingenieure zu betreuen und technische Führung zu bieten.\n- Erfahrung in der direkten Zusammenarbeit mit Unternehmenskunden und Stakeholdern.\n- Fließend in Englisch.\nWarum PRODYNA\n- Kontinuierliches Lernen & berufliche Entwicklung mit einem dedizierten Budget\n- 25 Urlaubstage mit unbefristetem Vertrag ab dem ersten Tag\n- Freie Hardware Auswahl\n- Private Kranken- und Lebensversicherung\n- Initiativen für Gesundheit und Wohlbefinden, von der Marathon-Teilnahme bis hin zu Wellness-Herausforderungen, die uns aktiv und motiviert halten\n- Teamevents & soziale Aktivitäten, von unserer globalen Weihnachtsfeier bis hin zu Teamwanderungen und anderen unvergesslichen Erlebnissen\n- Globales Netzwerk: Zusammenarbeit mit internationalen Kunden und Kollegen in Ländern und Kulturen\n- Büro Erfrischungen: Genießen Sie Mittagessen, Snacks und frisches Obst im Büro\n- Empfehlungsbonus für Mitarbeiter: Empfehlen Sie große Talente, erweitern Sie unser Team und verdienen Sie einen Bonus für erfolgreiche Empfehlungen",
-        "fr": "Chez PRODYNA, nous concevons, implémentons et exploitons des logiciels numériques modernes et des plates-formes de données pour les moyennes et grandes entreprises. Nous aidons nos clients à déverrouiller la valeur de leurs données grâce à des architectures évolutives, des analyses avancées et des technologies cloud tout en fournissant des solutions à l'épreuve de l'avenir basées sur Microsoft Azure.\nDans le cadre de notre équipe en pleine croissance de Data Engineering à Athènes, vous concevez et construisez des plates-formes de données de qualité entreprise, des architectures modernes de Lakehouse et des pipelines de données haute performance qui alimentent l'analyse et la charge de travail en AI. En étroite collaboration avec les architectes, les ingénieurs en logiciels et les spécialistes du cloud, vous aiderez les clients à transformer des exigences opérationnelles complexes en solutions de données fiables, évolutives et sécurisées.\nVos tâches\n- Concevoir, construire et maintenir des pipelines de données en continu et en lots évolutives en utilisant Python, Apache Spark et Azure Databricks. Concevoir, construire et maintenir des pipelines de données en continu et en lots évolutives en utilisant Python, Apache Spark et Azure Databricks.\n- Développer des architectures modernes ETL/ELT capables de traiter des ensembles de données d'entreprise à grande échelle.\n- Concevoir et mettre en œuvre des solutions Lakehouse en utilisant Delta Lake et d'autres formats de table modernes.\n- Construire des API et des services de données robustes pour les consommateurs internes et externes.\n- Optimiser les applications Spark grâce au réglage des performances, aux stratégies de cloisonnement et à l'analyse des goulots d'étranglement.\n- Mettre en œuvre des modèles de données dimensionnelles, des dimensions en évolution lente, l'évolution des schémas et des contrôles de la qualité des données.\n- Développer des solutions de streaming en temps réel en utilisant Spark Structured Streaming.\n- Collaborer avec Cloud Architects et Software Engineers pour concevoir des plateformes de données de bout en bout basées sur Azure.\n- Construire l'infrastructure comme code en utilisant Terraform/Terragrunt et soutenir l'automatisation CI/CD.\n- Assurer l'observation par l'exploitation forestière, la surveillance et les mesures opérationnelles.\n- Appliquer les meilleures pratiques de sécurité, y compris le chiffrement, la gestion des secrets et la protection des données sensibles.\n- Participer à des ateliers clients, des discussions sur l'architecture et des activités de consultation technique.\nVotre profil\n- 6+ ans d'expérience professionnelle en Data Engineering.\n- Expérience éprouvée dans la conception de plateformes de données à l'échelle de l'entreprise.\n- Expertise approfondie en optimisation des performances Spark.\n- Forte expérience avec les architectures de streaming et Spark Structured Streaming.\n- Expérience des technologies Lakehouse comme Delta Lake, Apache Iceberg ou Apache Hudi.\n- Connaissance avancée de la modélisation des données, de l'évolution des schémas et de l'architecture des données d'entreprise.\n- Expérience de la mise en oeuvre de l'infrastructure comme code en utilisant Terraform/Terragrunt.\n- Connaissance de l'observation, du suivi et des opérations de production.\n- Bonne compréhension de la sécurité, du chiffrement, de la gestion des clés et de la gestion RGPD/PI.\n- Capacité d'encadrement des ingénieurs et de leadership technique.\n- Expérience en travaillant directement avec les clients et les parties prenantes de l'entreprise.\n- Connaissance de l'anglais.\nPourquoi PRODYNA\n- Apprentissage continu & développement professionnel avec un budget dédié\n- 25 jours de vacances avec un contrat permanent à partir du premier jour\n- Sélection de matériel gratuit\n- Assurance vie et santé privée\n- Initiatives de santé et de bien-être, de la participation au marathon aux défis de bien-être qui nous maintiennent actifs et motivés\n- Événements d'équipe et activités sociales, de notre fête de Noël mondiale aux randonnées en équipe et autres expériences mémorables\n- Réseau mondial : Collaborer avec des clients et collègues internationaux à travers les pays et les cultures\n- Rafraîchissements au bureau : dégustez le déjeuner, les collations et les fruits frais au bureau\n- Prime d'aiguillage des employés: Recommandez un grand talent, développez notre équipe, et gagnez un bonus pour les références réussies"
-      },
-      "location": "4052 Basel",
-      "canton": "BS",
-      "url": "https://www.prodyna.com/jobs/senior-data-engineer-athens",
-      "source": "PRODYNA (Schweiz) AG Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:36:55.210Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4001",
-      "streetAddress": "Basel",
-      "category": "Ingegneria",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.prodyna.com/jobs/senior-data-engineer-athens",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
-        ],
-        "en": [
-          "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
-        ],
-        "de": [
-          "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
-        ],
-        "fr": [
-          "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-10T22:03:29.808Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:36:55.210Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T23:24:18.786Z"
-    },
-    {
-      "id": "prodyna-com-ea85f758c491",
-      "slug": "senior-java-sviluppatore-all-genders-prodyna-schweiz-ag-basel",
-      "slugByLocale": {
-        "it": "senior-java-sviluppatore-all-genders-prodyna-schweiz-ag-basel",
-        "en": "senior-java-developer-all-genders-prodyna-schweiz-ag-basel",
-        "de": "senior-java-entwickler-all-genders-prodyna-schweiz-ag-basel",
-        "fr": "senior-java-developpeur-all-genders-prodyna-schweiz-ag-basel"
-      },
-      "company": "PRODYNA (Schweiz) AG",
-      "companyKey": "prodyna-com",
-      "companyDomain": "prodyna.com",
-      "title": "Senior Java Developer (all genders)",
-      "titleByLocale": {
-        "it": "Senior Java Sviluppatore (all genders)",
-        "en": "Senior Java Developer (all genders)",
-        "de": "Senior Java Entwickler (all genders)",
-        "fr": "Senior Java Développeur (all genders)"
-      },
-      "description": "Are you looking for a place where a can-do attitude, strong team spirit, and innovation define the way you work? We validate and implement cutting-edge technologies, creating tailored solutions that help our customers succeed. We foster a culture of innovation, continuously embracing emerging technologies and challenging ourselves to find better ways forward. We have the courage to stand up for the best solution and the honesty to speak openly with our clients and colleagues. We believe that collaboration is our greatest strength, because achieving exceptional results takes collective effort. Join our team and help us shape the future together.\nYour tasks\n- Design, develop and maintain Java-based web applications for front-office insurance systems, applying object-oriented programming principles and modern web technologies and frameworks. The software you deliver is readable, maintainable and aligned with established coding standards, and is supported by automated unit, integration and end-to-end tests.\n- Define technical specifications by understanding business requirements, breaking down problems, assessing impacted system components and identifying dependencies with other systems.\n- Provide effort estimates for development tasks, taking into account complexity, risk and areas of uncertainty. Planning is carried out based on business priorities and team estimations.\n- Identify and propose new technologies and tools that address business and technical challenges. You communicate ideas effectively within the team, present them clearly and help stakeholders understand their value and impact. You actively share knowledge within the team and across the organization.\n- Create developer documentation and guidelines and contribute to user documentation when required. You maintain appropriate code comments, produce design documentation where necessary and develop training materials for fellow software engineers.\n- Create and maintain build scripts that prepare software releases for test and production environments, and you author deployment plans to be executed by IT Operations.\nYour profile\n- BSc or MSc in Computing/Mathematics/Engineering.\n- Experience in Java web development using frameworks such as JSP, JSF, Apache Struts, GWT or Apache Wicket.\n- Preferably more than 5 years of working experience in software engineering.\n- Excellent programming and software design skills.\n- Solid understanding of distributed systems architecture.\n- Solid working knowledge of web technologies, such as JavaScript, HTML and CSS.\n- Basic knowledge of Agile/Scrum way of working.\n- Strong analytical thinking.\n- Experience in creating technical documentation, developer guidelines or training material.\n- Strong teamwork and collaboration skills.\n- Excellent knowledge of English language and German language is a super plus.\nWhy PRODYNA\n- Continuous learning & professional development with a dedicated budget\n- 25 vacation days with a permanent contract from day one\n- Free hardware selection\n- Private health & life insurance\n- Health & wellbeing initiatives, from marathon participation to wellness challenges that keep us active and motivated\n- Team events & social activities, from our global Christmas party to team hikes and other memorable experiences\n- Global network: Collaborate with international clients and colleagues across countries and cultures\n- Office refreshments: Enjoy lunch, snacks, and fresh fruit in the office\n- Employee referral bonus: Recommend great talent, grow our team, and earn a bonus for successful referrals",
-      "descriptionByLocale": {
-        "it": "Stai cercando un posto in cui un atteggiamento in grado di fare, forte spirito di squadra e innovazione definiscono il modo in cui lavori? Convalida e implementa tecnologie all'avanguardia, creando soluzioni su misura che aiutano i nostri clienti ad avere successo. Promuoviamo una cultura dell'innovazione, abbracciando continuamente le tecnologie emergenti e sfidandoci a trovare modi migliori in avanti. Abbiamo il coraggio di alzarci per la soluzione migliore e l'onestà di parlare apertamente con i nostri clienti e colleghi. Crediamo che la collaborazione sia la nostra massima forza, perché ottenere risultati eccezionali richiede uno sforzo collettivo. Unisciti al nostro team e aiutaci a plasmare il futuro insieme.\nI tuoi compiti\n- Progettare, sviluppare e mantenere applicazioni web basate su Java per sistemi di assicurazione front-office, applicando principi di programmazione orientati agli oggetti e moderne tecnologie web e framework. Il software che fornisci è leggibile, manutenbile e allineato con standard consolidati di codifica, ed è supportato da unità automatizzata, integrazione e test end-to-end.\n- Definire le specifiche tecniche comprendendo i requisiti aziendali, abbattendo i problemi, valutando i componenti del sistema e identificando le dipendenze con altri sistemi.\n- Fornire stime di sforzo per i compiti di sviluppo, tenendo conto della complessità, del rischio e delle aree di incertezza. La pianificazione è effettuata in base alle priorità aziendali e alle stime del team.\n- Identificare e proporre nuove tecnologie e strumenti che affrontano le sfide aziendali e tecniche. Comunichi le idee in modo efficace all'interno del team, le presenti chiaramente e aiuti gli stakeholder a comprendere il loro valore e impatto. Condividi attivamente la conoscenza all'interno del team e in tutta l'organizzazione.\n- Crea documentazione e linee guida dello sviluppatore e contribuisci alla documentazione dell'utente quando necessario. Mantenere i commenti di codice appropriati, produrre documentazione di progettazione se necessario e sviluppare materiali di formazione per i colleghi ingegneri del software.\n- Creare e mantenere script di costruzione che preparano le versioni software per gli ambienti di prova e di produzione, e si autorizzano i piani di implementazione da eseguire da IT Operations.\nIl tuo profilo\n- BSc o MSc in Computing/Matematica/Engineering.\n- Esperienza nello sviluppo web Java utilizzando framework come JSP, JSF, Apache Struts, GWT o Apache Wicket.\n- Preferibilmente più di 5 anni di esperienza lavorativa nell'ingegneria del software.\n- Eccellente capacità di programmazione e progettazione software.\n- Solida comprensione dell'architettura dei sistemi distribuiti.\n- Conoscenze di lavoro solide delle tecnologie web, come JavaScript, HTML e CSS.\n- Conoscenza di base di Agile/Scrum modo di lavorare.\n- Forte pensiero analitico.\n- Esperienza nella creazione di documentazione tecnica, linee guida degli sviluppatori o materiale formativo.\n- Forte lavoro di squadra e competenze di collaborazione.\n- Ottima conoscenza della lingua inglese e della lingua tedesca è un super plus.\nPerché PRODYNA\n- Formazione continua e sviluppo professionale con un budget dedicato\n- 25 giorni di vacanza con un contratto permanente dal primo giorno\n- Selezione hardware gratuita\n- Assicurazione salute e vita privata\n- Iniziative di salute e benessere, dalla partecipazione alla maratona alle sfide del benessere che ci tengono attivi e motivati\n- Eventi di squadra & attività sociali, dal nostro partito di Natale globale alle escursioni di squadra e altre esperienze memorabili\n- Rete globale: collaborare con clienti e colleghi internazionali in tutti i paesi e culture\n- Ristorazione dell'ufficio: pranzo, snack e frutta fresca in ufficio\n- Bonus di riferimento dei dipendenti: Consiglia grande talento, crescere il nostro team, e guadagnare un bonus per i rinvii di successo",
-        "en": "Are you looking for a place where a can-do attitude, strong team spirit, and innovation define the way you work? We validate and implement cutting-edge technologies, creating tailored solutions that help our customers succeed. We foster a culture of innovation, continuously embracing emerging technologies and challenging ourselves to find better ways forward. We have the courage to stand up for the best solution and the honesty to speak openly with our clients and colleagues. We believe that collaboration is our greatest strength, because achieving exceptional results takes collective effort. Join our team and help us shape the future together.\nYour tasks\n- Design, develop and maintain Java-based web applications for front-office insurance systems, applying object-oriented programming principles and modern web technologies and frameworks. The software you deliver is readable, maintainable and aligned with established coding standards, and is supported by automated unit, integration and end-to-end tests.\n- Define technical specifications by understanding business requirements, breaking down problems, assessing impacted system components and identifying dependencies with other systems.\n- Provide effort estimates for development tasks, taking into account complexity, risk and areas of uncertainty. Planning is carried out based on business priorities and team estimations.\n- Identify and propose new technologies and tools that address business and technical challenges. You communicate ideas effectively within the team, present them clearly and help stakeholders understand their value and impact. You actively share knowledge within the team and across the organization.\n- Create developer documentation and guidelines and contribute to user documentation when required. You maintain appropriate code comments, produce design documentation where necessary and develop training materials for fellow software engineers.\n- Create and maintain build scripts that prepare software releases for test and production environments, and you author deployment plans to be executed by IT Operations.\nYour profile\n- BSc or MSc in Computing/Mathematics/Engineering.\n- Experience in Java web development using frameworks such as JSP, JSF, Apache Struts, GWT or Apache Wicket.\n- Preferably more than 5 years of working experience in software engineering.\n- Excellent programming and software design skills.\n- Solid understanding of distributed systems architecture.\n- Solid working knowledge of web technologies, such as JavaScript, HTML and CSS.\n- Basic knowledge of Agile/Scrum way of working.\n- Strong analytical thinking.\n- Experience in creating technical documentation, developer guidelines or training material.\n- Strong teamwork and collaboration skills.\n- Excellent knowledge of English language and German language is a super plus.\nWhy PRODYNA\n- Continuous learning & professional development with a dedicated budget\n- 25 vacation days with a permanent contract from day one\n- Free hardware selection\n- Private health & life insurance\n- Health & wellbeing initiatives, from marathon participation to wellness challenges that keep us active and motivated\n- Team events & social activities, from our global Christmas party to team hikes and other memorable experiences\n- Global network: Collaborate with international clients and colleagues across countries and cultures\n- Office refreshments: Enjoy lunch, snacks, and fresh fruit in the office\n- Employee referral bonus: Recommend great talent, grow our team, and earn a bonus for successful referrals",
-        "de": "Sind Sie auf der Suche nach einem Ort, an dem eine Can-Do-Haltung, ein starker Teamgeist und Innovationen Ihre Arbeitsweise definieren? Wir validieren und implementieren modernste Technologien und schaffen maßgeschneiderte Lösungen, die unseren Kunden zum Erfolg verhelfen. Wir fördern eine Innovationskultur, setzen uns kontinuierlich für neue Technologien ein und fordern uns heraus, bessere Wege zu finden. Wir haben den Mut, für die beste Lösung einzustehen und die Ehrlichkeit, offen mit unseren Kunden und Kollegen zu sprechen. Wir glauben, dass Zusammenarbeit unsere größte Stärke ist, denn außergewöhnliche Ergebnisse zu erzielen, erfordert gemeinsame Anstrengungen. Schließen Sie sich unserem Team an und helfen Sie uns, die Zukunft gemeinsam zu gestalten.\nIhre Aufgaben\n- Design, Entwicklung und Pflege von Java-basierten Web-Anwendungen für Front-Office-Versicherungssysteme unter Anwendung objektorientierter Programmierprinzipien und moderner Web-Technologien und Frameworks. Die von Ihnen gelieferte Software ist lesbar, wartbar und auf etablierte Kodierungsstandards ausgerichtet und wird durch automatisierte Einheiten-, Integrations- und End-to-End-Tests unterstützt.\n- Definieren Sie technische Spezifikationen, indem Sie Geschäftsanforderungen verstehen, Probleme aufschlüsseln, betroffene Systemkomponenten bewerten und Abhängigkeiten mit anderen Systemen identifizieren.\n- Bereitstellung von Aufwandsschätzungen für Entwicklungsaufgaben unter Berücksichtigung von Komplexität, Risiko und Unsicherheitsbereichen. Die Planung basiert auf Geschäftsprioritäten und Teamschätzungen.\n- Identifizieren und schlagen Sie neue Technologien und Werkzeuge vor, die sich mit geschäftlichen und technischen Herausforderungen befassen. Sie kommunizieren Ideen effektiv im Team, präsentieren sie klar und helfen den Stakeholdern, ihren Wert und ihre Auswirkungen zu verstehen. Sie teilen aktiv Wissen innerhalb des Teams und in der gesamten Organisation.\n- Erstellen Sie Entwicklerdokumentation und Richtlinien und tragen Sie bei Bedarf zur Benutzerdokumentation bei. Sie pflegen entsprechende Codekommentare, erstellen bei Bedarf Designdokumentation und entwickeln Schulungsmaterialien für andere Software-Ingenieure.\n- Erstellen und pflegen Sie Build-Scripts, die Software-Releases für Test- und Produktionsumgebungen vorbereiten, und Sie erstellen Bereitstellungspläne, die von IT Operations ausgeführt werden sollen.\nDein Profil\n- BSc oder MSc in Computing / Mathematik / Engineering.\n- Erfahrung in Java Webentwicklung mit Frameworks wie JSP, JSF, Apache Struts, GWT oder Apache Wicket.\n- Vorzugsweise mehr als 5 Jahre Berufserfahrung im Software Engineering.\n- Hervorragende Programmier- und Software-Designfähigkeiten.\n- Solides Verständnis der Architektur verteilter Systeme.\n- Solide Kenntnisse in Webtechnologien wie JavaScript, HTML und CSS.\n- Grundkenntnisse der Agile/Scrum Arbeitsweise.\n- Starkes analytisches Denken.\n- Erfahrung in der Erstellung von technischen Dokumentationen, Entwicklerrichtlinien oder Schulungsmaterial.\n- Starke Teamarbeit und Kollaborationsfähigkeiten.\n- Ausgezeichnete Kenntnisse der englischen Sprache und der deutschen Sprache sind ein super Plus.\nWarum PRODYNA\n- Kontinuierliches Lernen & berufliche Entwicklung mit einem dedizierten Budget\n- 25 Urlaubstage mit unbefristetem Vertrag ab dem ersten Tag\n- Freie Hardware Auswahl\n- Private Kranken- und Lebensversicherung\n- Initiativen für Gesundheit und Wohlbefinden, von der Marathon-Teilnahme bis hin zu Wellness-Herausforderungen, die uns aktiv und motiviert halten\n- Teamevents & soziale Aktivitäten, von unserer globalen Weihnachtsfeier bis hin zu Teamwanderungen und anderen unvergesslichen Erlebnissen\n- Globales Netzwerk: Zusammenarbeit mit internationalen Kunden und Kollegen in Ländern und Kulturen\n- Büro Erfrischungen: Genießen Sie Mittagessen, Snacks und frisches Obst im Büro\n- Empfehlungsbonus für Mitarbeiter: Empfehlen Sie große Talente, erweitern Sie unser Team und verdienen Sie einen Bonus für erfolgreiche Empfehlungen",
-        "fr": "Cherchez-vous un endroit où une attitude de candeur, un esprit d'équipe fort et l'innovation définissent votre façon de travailler? Nous confirmons et mettons en œuvre des technologies de pointe, créant des solutions sur mesure qui aident nos clients à réussir. Nous favorisons une culture de l'innovation, nous embrassons continuellement les technologies émergentes et nous demandons de trouver de meilleurs moyens d'aller de l'avant. Nous avons le courage de défendre la meilleure solution et l'honnêteté de parler ouvertement avec nos clients et collègues. Nous croyons que la collaboration est notre plus grande force, car obtenir des résultats exceptionnels exige des efforts collectifs. Rejoignez notre équipe et aidez-nous à façonner l'avenir ensemble.\nVos tâches\n- Concevoir, développer et entretenir des applications Web basées sur Java pour les systèmes d'assurance de première ligne, en appliquant des principes de programmation orientés objet et des technologies et cadres Web modernes. Le logiciel que vous livrez est lisible, entretenu et aligné avec les normes de codage établies, et est supporté par l'unité automatisée, l'intégration et les tests de bout en bout.\n- Définir les spécifications techniques en comprenant les exigences opérationnelles, en éliminant les problèmes, en évaluant les composants du système touchés et en identifiant les dépendances avec d'autres systèmes.\n- Fournir des estimations des efforts pour les tâches de développement, en tenant compte de la complexité, des risques et des zones d'incertitude. La planification est effectuée en fonction des priorités opérationnelles et des estimations de l'équipe.\n- Identifier et proposer de nouvelles technologies et outils qui répondent aux défis commerciaux et techniques. Vous communiquez efficacement des idées au sein de l'équipe, les présentez clairement et aidez les intervenants à comprendre leur valeur et leur impact. Vous partagez activement vos connaissances au sein de l'équipe et dans toute l'organisation.\n- Créer la documentation du développeur et des lignes directrices et contribuer à la documentation de l'utilisateur au besoin. Vous maintenez les commentaires de code appropriés, produisez la documentation de conception au besoin et développez du matériel de formation pour les autres ingénieurs logiciels.\n- Créez et maintenez des scripts de construction qui préparent les versions de logiciels pour les environnements de test et de production, et vous avez des plans de déploiement d'auteur à exécuter par les Opérations IT.\nVotre profil\n- BSc ou MSc en informatique/mathématique/ingénierie.\n- Expérience dans le développement web Java en utilisant des cadres tels que JSP, JSF, Apache Struts, GTW ou Apache Wicket.\n- De préférence plus de 5 ans d'expérience en génie logiciel.\n- Excellentes compétences en programmation et conception de logiciels.\n- Compréhension solide de l'architecture des systèmes distribués.\n- Bonne connaissance des technologies Web, comme JavaScript, HTML et CSS.\n- Connaissance de base du mode de travail Agile/Scrum.\n- Forte réflexion analytique.\n- Expérience dans la création de documentation technique, de directives de développement ou de matériel de formation.\n- Travail d'équipe et collaboration.\n- Excellente connaissance de la langue anglaise et de l'allemand est un super plus.\nPourquoi PRODYNA\n- Apprentissage continu & développement professionnel avec un budget dédié\n- 25 jours de vacances avec un contrat permanent à partir du premier jour\n- Sélection de matériel gratuit\n- Assurance vie et santé privée\n- Initiatives de santé et de bien-être, de la participation au marathon aux défis de bien-être qui nous maintiennent actifs et motivés\n- Événements d'équipe et activités sociales, de notre fête de Noël mondiale aux randonnées en équipe et autres expériences mémorables\n- Réseau mondial : Collaborer avec des clients et collègues internationaux à travers les pays et les cultures\n- Rafraîchissements au bureau : dégustez le déjeuner, les collations et les fruits frais au bureau\n- Prime d'aiguillage des employés: Recommandez un grand talent, développez notre équipe, et gagnez un bonus pour les références réussies"
-      },
-      "location": "4052 Basel",
-      "canton": "BS",
-      "url": "https://www.prodyna.com/jobs/senior-java-developer-athens",
-      "source": "PRODYNA (Schweiz) AG Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:36:55.201Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4001",
-      "streetAddress": "Basel",
-      "category": "IT",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.prodyna.com/jobs/senior-java-developer-athens",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
-        ],
-        "en": [
-          "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
-        ],
-        "de": [
-          "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
-        ],
-        "fr": [
-          "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-10T22:03:29.802Z",
-      "salaryMin": 99500,
-      "salaryMax": 169500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 169500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:36:55.201Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-20T23:24:18.786Z"
+      "validThrough": "2027-03-20T23:26:37.177Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

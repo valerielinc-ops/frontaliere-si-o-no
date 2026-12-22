@@ -1,7 +1,7 @@
 {
   "crawlerKey": "privatklinik-obach",
-  "assembledAt": "2026-12-20T23:12:45.322Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T22:37:21.533Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "privatklinik-obach-6c5a6f2d6c81",
@@ -37,7 +37,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000133075633-lagerungspfleger-in-60-100-",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:11:36.372Z",
+      "crawledAt": "2026-12-21T22:37:14.540Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:11:36.372Z",
+      "validThrough": "2027-01-20T22:37:14.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000154931979-dipl-pflegefachperson-mit-berufsbildner-funktion",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:11:36.234Z",
+      "crawledAt": "2026-12-21T22:37:14.538Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -162,7 +162,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:11:36.234Z",
+      "validThrough": "2027-01-20T22:37:14.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -171,7 +171,7 @@
       "slugByLocale": {
         "it": "professionista-hf-privatklinik-obach-solothurn",
         "en": "care-professional-hf-privatklinik-obach-solothurn",
-        "de": "pflegefachperson-hf-privatklinik-obach-solothurn",
+        "de": "pflegefachperson-hf-privatklinik-obach",
         "fr": "soins-professionnels-hf-privatklinik-obach-solothurn"
       },
       "company": "Privatklinik Obach",
@@ -199,7 +199,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162224969-pflegefachperson-hf",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:11:35.975Z",
+      "crawledAt": "2026-12-21T22:37:14.536Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -219,7 +219,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-privatklinik-obach"
+          "pflegefachperson-hf-privatklinik-obach-solothurn"
         ],
         "it": [
           "pflegefachperson-hf-privatklinik-obach",
@@ -251,7 +251,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T23:11:35.975Z",
+      "validThrough": "2027-02-16T22:37:14.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -288,7 +288,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163254359-dipl-expertin-experte-anasthesiepflege-hf-40-100-",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:11:35.894Z",
+      "crawledAt": "2026-12-21T22:37:14.533Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -335,7 +335,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T23:11:35.894Z",
+      "validThrough": "2027-02-21T22:37:14.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -372,7 +372,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163469144-dipl-fachperson-operationstechnik-hf",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:11:35.788Z",
+      "crawledAt": "2026-12-21T22:37:14.527Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -419,7 +419,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T23:11:35.788Z",
+      "validThrough": "2027-02-22T22:37:14.527Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -761,7 +761,7 @@ export function runIsPublishable(collected, errors) {
  * @param {string} label collection path, for the operator-facing log line
  * @returns {Promise<boolean>} whether the snapshot was written
  */
-async function persistIfPublishable(results, errors, label) {
+async function persistIfPublishable(results, errors, label, onBatchCommitted) {
  if (results.length === 0) return false;
  if (!runIsPublishable(results.length, errors)) {
   console.error(
@@ -771,7 +771,7 @@ async function persistIfPublishable(results, errors, label) {
   );
   return false;
  }
- await saveTrafficToFirestore(results);
+ await saveTrafficToFirestore(results, onBatchCommitted);
  return true;
 }
 
@@ -918,7 +918,7 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
    crossings: routingGeometryCounts,
   }));
  }
- const persisted = await persistIfPublishable(results, errors, 'provider-mesh');
+ const persisted = await persistIfPublishable(results, errors, 'provider-mesh', options.onBatchCommitted);
  console.log(
   `✅ Provider-mesh collection done – ${results.length}/${BORDER_CROSSINGS.length} crossings OK, `
   + `${errors} crossings with no usable data`,
@@ -956,7 +956,7 @@ export async function runTrafficCollection(options = {}) {
  * - trafficCurrent/{slug} → latest state (overwrite)
  * - trafficHistory/{slug}/snapshots/{snapshotId} → historical append-only
  */
-export async function saveTrafficToFirestore(crossingResults) {
+export async function saveTrafficToFirestore(crossingResults, onBatchCommitted) {
  ensureAdminApp();
  const db = getFirestore();
  const now = Timestamp.now();
@@ -971,9 +971,11 @@ export async function saveTrafficToFirestore(crossingResults) {
  // Two writes per crossing remain well within Firestore's 500-operation batch
  // limit for the current crossing catalog.
  const batch = db.batch();
+ const slugs = [];
 
  for (const result of crossingResults) {
  const slug = slugifyCrossingName(result.crossingName);
+ if (onBatchCommitted) slugs.push(slug);
  const { webcamBaselineObservations, webcamDiagnostic, flowDiagnostic, ...publishedResult } = result;
  const docData = {
  ...publishedResult,
@@ -1003,7 +1005,12 @@ export async function saveTrafficToFirestore(crossingResults) {
  });
  }
 
- await batch.commit();
+ const writes = await batch.commit();
+ if (onBatchCommitted) {
+  // Each current write immediately precedes its history write in the batch.
+  const writeTimes = new Map(slugs.map((slug, index) => [slug, writes?.[index * 2]?.writeTime]));
+  onBatchCommitted({ lastUpdate: now.toDate().toISOString(), writeTimes });
+ }
  console.log(`✅ Saved traffic snapshot for ${crossingResults.length} crossings (snapshotId=${snapshotId})`);
 }
 
@@ -1071,7 +1078,7 @@ export async function runWebcamOnlyCollection(options = {}) {
  );
  }
 
- const persisted = await persistIfPublishable(results, errors, 'webcam-only');
+ const persisted = await persistIfPublishable(results, errors, 'webcam-only', options.onBatchCommitted);
 
  console.log(
   `✅ Webcam-only collection done – ${results.length} crossings OK, `

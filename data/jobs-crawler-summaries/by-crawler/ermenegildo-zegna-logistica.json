@@ -1,21 +1,20 @@
 {
   "key": "ermenegildo-zegna-logistica",
   "label": "Zegna",
-  "generatedAt": "2026-12-21T10:27:50.189Z",
-  "total": 2,
+  "generatedAt": "2026-12-21T23:18:03.473Z",
+  "total": 1,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 12141,
-  "avgDurationMs": 12141,
+  "removedCount": 1,
+  "unchangedCount": 1,
+  "durationMs": 10041,
+  "avgDurationMs": 10041,
   "durationHistory": [
-    12141
+    10041
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "url": "https://careers.zegnagroup.com/jobs/job-details?JobID=275981362&Team=231361275",
       "applyUrl": "https://careers.zegnagroup.com/jobs/job-details?JobID=275981362&Team=231361275",
@@ -43,7 +42,7 @@
         "location": "Stabio"
       },
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:27:44.760Z",
+      "crawledAt": "2026-12-20T21:59:41.451Z",
       "id": "ermenegildo-zegna-logistica-0293238593f2",
       "salaryMin": 85500,
       "salaryMax": 150000,
@@ -56,7 +55,7 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:27:44.760Z",
+      "validThrough": "2027-01-19T21:59:41.451Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 88,
       "_qualityBreakdown": {
@@ -65,7 +64,9 @@
         "translation": 25,
         "completeness": 20
       }
-    },
+    }
+  ],
+  "unchangedJobs": [
     {
       "url": "https://careers.zegnagroup.com/jobs/job-details?JobID=280476573&Team=231361275",
       "applyUrl": "https://careers.zegnagroup.com/jobs/job-details?JobID=280476573&Team=231361275",
@@ -84,7 +85,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-21T10:27:40.911Z",
+      "crawledAt": "2026-12-21T23:17:56.468Z",
       "source": "zegna-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -104,7 +105,7 @@
       "streetAddress": "Via Lugano 13",
       "postalCode": "6855",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T10:27:40.911Z",
+      "validThrough": "2027-02-21T23:17:56.468Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:56.973Z",
       "sourceIdentity": "url:https://careers.zegnagroup.com/jobs/job-details?jobid=280476573&team=231361275",
@@ -117,5 +118,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }

@@ -1,8 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 import pages from '../../services/seo/seo-pages';
+import { staticPagesPlugin } from '../../build-plugins/staticPagesPlugin';
 import {
   buildTitleWithBrand,
   META_DESCRIPTION_MAX_CHARS,
@@ -60,7 +62,7 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
   });
 
   it('keeps every localized guide sibling intent-specific in static metadata', () => {
-    expect(GUIDE_LOCALE_SEO_SOURCE_PATHS).toHaveLength(9);
+    expect(GUIDE_LOCALE_SEO_SOURCE_PATHS).toHaveLength(10);
 
     for (const locale of ['en', 'de', 'fr']) {
       for (const sourcePath of GUIDE_LOCALE_SEO_SOURCE_PATHS) {
@@ -80,6 +82,56 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
       .toMatchObject({ title: 'Unemployment: Switzerland and Italy' });
     expect(resolveGuideLocaleSeoByPath('/guida-frontaliere/trasferire-auto-svizzera/', 'en'))
       .toMatchObject({ title: 'Transfer Your Car to Switzerland' });
+  });
+
+  it('emits localized health-contribution metadata and canonical URLs on three guide routes', async () => {
+    const base = 'https://frontaliereticino.ch';
+    const sourcePath = '/guida-frontaliere/tassa-salute-frontalieri/';
+    const sitemap = readFileSync(path.resolve(__dirname, '../../public/sitemap-pages.xml'), 'utf-8');
+    const urlBlock = sitemap.match(/<url>[\s\S]*?<\/url>/g)
+      ?.find(block => block.includes(`<loc>${base}${sourcePath}</loc>`));
+    expect(urlBlock).toBeDefined();
+
+    const root = mkdtempSync(path.join(tmpdir(), 'health-guide-head-'));
+    try {
+      mkdirSync(path.join(root, 'public'));
+      mkdirSync(path.join(root, 'services/seo'), { recursive: true });
+      writeFileSync(path.join(root, 'public/sitemap-pages.xml'), `<urlset>${urlBlock}</urlset>`);
+      copyFileSync(path.resolve(__dirname, '../../services/seo/seo-pages.ts'), path.join(root, 'services/seo/seo-pages.ts'));
+      const closeBundle = staticPagesPlugin(root).closeBundle as () => Promise<void>;
+      await closeBundle();
+
+      const descriptions = {
+        en: /Italy’s.+published decree.+proposed changes.+2027/,
+        de: /Italienische.+veröffentlichtes Dekret.+Vorschlag.+2027/,
+        fr: /italienne.+décret publié.+changements proposés.+2027/,
+      };
+      for (const locale of ['en', 'de', 'fr'] as const) {
+        const canonical = urlBlock!.match(new RegExp(`hreflang="${locale}" href="([^"]+)"`))?.[1];
+        expect(canonical).toBeDefined();
+        const html = readFileSync(path.join(root, 'dist', new URL(canonical!).pathname, 'index.html'), 'utf-8');
+        const head = html.match(/<head>[\s\S]*?<\/head>/)?.[0] ?? '';
+        const copy = resolveGuideLocaleSeoByPath(sourcePath, locale)!;
+        const title = buildTitleWithBrand(copy.title);
+        expect(head).toContain(`<title>${title}</title>`);
+        expect(head).toContain(`<meta property="og:title" content="${title}">`);
+        expect(head).toContain(`<meta name="description" content="${copy.description}">`);
+        expect(head).toContain(`<meta property="og:description" content="${copy.description}">`);
+        expect(head).toContain(`<link rel="canonical" href="${canonical}">`);
+        expect(copy.description).toMatch(descriptions[locale]);
+        // The static shell emits JSON-LD immediately inside the body.
+        const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+          .map(([, json]) => JSON.parse(json))
+          .find(node => node['@type'] === 'Article');
+        expect(schema, `${locale} Article JSON-LD`).toMatchObject({
+          description: copy.description,
+          inLanguage: locale,
+          mainEntityOfPage: canonical,
+        });
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('keeps calculator metadata grammatical and within the description budget', () => {

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import {
   mkdtempSync,
@@ -72,6 +73,8 @@ const {
     now?: Date;
     repoRoot?: string;
     fetchImpl?: typeof fetch;
+    corpusFetchImpl?: typeof fetch;
+    loadArticlesImpl?: (fetchImpl: typeof fetch, log: (...a: unknown[]) => void) => ArticleLike[];
     socialCopyPack?: any;
     selectSocialCopyForPublishImpl?: (options: object) => Promise<Record<string, unknown> | null>;
     releaseSocialCopyAssignmentImpl?: (copy: object) => Promise<boolean>;
@@ -94,6 +97,7 @@ const allowAllSocialPublishReservations = {
 };
 const run = (opts: Parameters<typeof runImpl>[0]) => runImpl({
   ...opts,
+  loadArticlesImpl: (_fetch, log) => loadArticles(opts.repoRoot!, log),
   socialPublishReservations: allowAllSocialPublishReservations,
 });
 
@@ -372,6 +376,71 @@ describe('run()', () => {
 
   const NOW = new Date(Date.UTC(2026, 5, 12, 12, 0, 0));
 
+  function snapshotFetch(mode?: 'timeout' | 'hash' | 'missing') {
+    const commit = 'a'.repeat(40);
+    const front = [
+      { id: 'a1', date: '2026-06-12' }, { id: 'a2', date: '2026-06-11' },
+      { id: 'a3', date: '2026-06-10T18:00:00Z' }, { id: 'a4', date: '2026-06-01' }, { id: 'undated', date: '' },
+    ];
+    const swiss = [{ id: 'b1', date: '2026-06-11' }];
+    const slugsFor = (entries: typeof front) => Object.fromEntries(entries.map(({ id }) => [id, { it: `${id}-slug` }]));
+    const metaFor = (entries: typeof front) => Object.fromEntries(entries.map(({ id }) => [`blog.article.${id}.title`, `Titolo ${id}`]));
+    const artifacts: Record<string, unknown> = {
+      'articles.json': front, 'swiss-articles.json': swiss,
+      'slugs.json': { commit, blog: slugsFor(front), swiss: slugsFor(swiss) },
+      'meta-it.json': metaFor(front), 'meta-ch-it.json': mode === 'missing' ? {} : metaFor(swiss),
+    };
+    const files = Object.fromEntries(Object.entries(artifacts).map(([path, payload]) => [path, JSON.stringify(payload)]));
+    files['manifest.json'] = JSON.stringify({
+      commit, schema: 1, counts: { articles: front.length, swissArticles: swiss.length },
+      files: Object.fromEntries(Object.entries(files).map(([path, payload]) => [path, Buffer.byteLength(payload)])),
+      fileHashes: Object.fromEntries(Object.entries(files).map(([path, payload]) => [
+        path, createHash('sha256').update(payload).digest('hex'),
+      ])),
+    });
+    return vi.fn<typeof fetch>(async (url, init) => {
+      expect(init?.redirect).toBe('error');
+      expect(init?.signal).toBeInstanceOf(AbortSignal);
+      const path = String(url).split('/').at(-1)!;
+      if (path === 'meta-ch-it.json' && mode === 'timeout') throw new DOMException('Timeout', 'TimeoutError');
+      const payload = files[path];
+      return new Response(path === 'meta-ch-it.json' && mode === 'hash' ? payload.replace('Titolo', 'Titoli') : payload);
+    });
+  }
+
+  it('selects both sections from one hashed corpus snapshot in dry mode, with unchanged dedup and cap', async () => {
+    const tmp = setupRepo({ articles: [], posted: ['a2'] });
+    const corpusFetchImpl = snapshotFetch();
+    const facebookFetch = vi.fn<typeof fetch>();
+    const result = await runImpl({
+      env: { DRY_RUN: '1', FB_ARTICLE_VOLUME: '2' }, now: NOW, repoRoot: tmp,
+      corpusFetchImpl, fetchImpl: facebookFetch, log: () => {}, warn: () => {},
+    });
+    expect(result.payloads.map(({ articleId, section }) => [articleId, section])).toEqual([
+      ['a1', 'frontaliere'], ['b1', 'svizzera'],
+    ]);
+    expect(corpusFetchImpl).toHaveBeenCalledTimes(6);
+    expect(facebookFetch).not.toHaveBeenCalled();
+    expect(loadPosted(tmp).posted.map(({ id }) => id)).toEqual(['a2']);
+  });
+
+  it.each(['timeout', 'hash', 'missing'] as const)('fails closed on a corpus %s', async (mode) => {
+    const tmp = setupRepo({ articles: [], posted: ['a2'] });
+    const facebookFetch = vi.fn<typeof fetch>();
+    const reserveBatch = vi.fn(async () => []);
+    const selectSocialCopyForPublishImpl = vi.fn(async () => null);
+    await expect(runImpl({
+      env: { FB_PAGE_ID: 'pid', FB_PAGE_ACCESS_TOKEN: 'tok' }, now: NOW, repoRoot: tmp,
+      corpusFetchImpl: snapshotFetch(mode), fetchImpl: facebookFetch, log: () => {}, warn: () => {},
+      socialPublishReservations: { ...allowAllSocialPublishReservations, reserveBatch },
+      selectSocialCopyForPublishImpl,
+    })).rejects.toMatchObject({ code: 'FB_ARTICLE_CORPUS_SOURCE' });
+    expect(facebookFetch).not.toHaveBeenCalled();
+    expect(reserveBatch).not.toHaveBeenCalled();
+    expect(selectSocialCopyForPublishImpl).not.toHaveBeenCalled();
+    expect(loadPosted(tmp).posted.map(({ id }) => id)).toEqual(['a2']);
+  });
+
   it('DRY_RUN: no fetch, payloads for recent unposted articles', async () => {
     const tmp = setupRepo({ articles: [{ id: 'a1', date: '2026-06-12' }, { id: 'a2', date: '2026-06-01' }] });
     const fetchSpy = vi.fn<typeof fetch>();
@@ -442,6 +511,7 @@ describe('run()', () => {
       env: { FB_ARTICLE_MAX_AGE_DAYS: '2', FB_PAGE_ID: 'pid', FB_PAGE_ACCESS_TOKEN: 'tok' },
       now: NOW,
       repoRoot: tmp,
+      loadArticlesImpl: () => loadArticles(tmp),
       fetchImpl: fetchSpy as unknown as typeof fetch,
       socialPublishReservations,
       log: () => {},
@@ -474,6 +544,7 @@ describe('run()', () => {
       env: { FB_ARTICLE_MAX_AGE_DAYS: '2', FB_PAGE_ID: 'pid', FB_PAGE_ACCESS_TOKEN: 'tok' },
       now: NOW,
       repoRoot: tmp,
+      loadArticlesImpl: () => loadArticles(tmp),
       fetchImpl: fetchSpy as unknown as typeof fetch,
       socialPublishReservations,
       log: () => {},

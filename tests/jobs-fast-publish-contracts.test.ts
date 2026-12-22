@@ -10,6 +10,7 @@ import {
   buildFastLaneExpectedPagePlan,
   buildFastLaneRequestHeaders,
   buildFastLaneHubVisibleJobIdsByLocale,
+  cacheFastShardHistory,
   canonicalPathsForFastLaneJob,
   extractFirstPartyAssetUrls,
   filterAssetDeferredOffers,
@@ -703,9 +704,46 @@ describe("jobs fast-publish HTML asset contract", () => {
     ]);
   });
 
-  it("schedules zero-page ownership losses for sitemap cleanup only", () => {
+  it("skips old offers on shards at the history cap and fills the page budget", async () => {
+    const blocked = Array.from({ length: 30 }, (_, i) => ({
+      id: `blocked-${i}`, job: { section: "vallese" },
+    }));
+    const free = Array.from({ length: 30 }, (_, i) => ({
+      id: `free-${i}`, job: { section: "ticino" },
+    }));
+    const readHistory = vi.fn(async ({ section }: { section: string }) => section === "vallese" ? 49 : 48);
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const pagesPerOffer = 4;
+      const hubPages = Array.from({ length: 88 }, (_, i) => `hub-${i}`);
+      const selected = await selectBatch(
+        [...blocked, ...free],
+        () => pagesPerOffer,
+        () => hubPages,
+        {
+          cap: 50,
+          readHistory: cacheFastShardHistory(readHistory),
+          routesForCandidate: ({ job }: (typeof free)[number]) => [job.section],
+          scopeForRoute: (section: string) => ({ section, locale: "de" }),
+        },
+      );
+      expect(selected).toEqual(free.slice(0, 28));
+      expect(selected.length * pagesPerOffer + hubPages.length).toBe(200);
+      expect(readHistory.mock.calls).toEqual([
+        [{ section: "vallese", locale: "de" }],
+        [{ section: "ticino", locale: "de" }],
+      ]);
+      expect(log).toHaveBeenCalledWith(
+        "[jobs-fast] skipped-at-selection offers=30 reason=shard-history-cap shards=vallese-de",
+      );
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it("schedules zero-page ownership losses for sitemap cleanup only", async () => {
     const stalePath = "/cerca-lavoro-ticino/previous-owner/";
-    const selected = selectBatch(
+    const selected = await selectBatch(
       [
         {
           id: "owner-loss",
@@ -734,7 +772,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     ).toEqual([stalePath]);
   });
 
-  it("admits pending hub retries inside the same 200-page budget as active jobs", () => {
+  it("admits pending hub retries inside the same 200-page budget as active jobs", async () => {
     const retryCantons = ALL_CANTON_CODES.filter((canton) => canton !== "TI").slice(0, 12);
     const retryHubs = retryCantons
       .flatMap((canton) =>
@@ -747,7 +785,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       previousPaths: [],
     }));
 
-    const selected = selectBatch(
+    const selected = await selectBatch(
       candidates,
       () => 4,
       (jobs) => planFastLaneHubUpdates(jobs, retryHubs),
@@ -772,10 +810,10 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(batch.at(-1)).toBe(pending[199]);
   });
 
-  it("does not charge retry paths twice when their canton is already in the batch", () => {
+  it("does not charge retry paths twice when their canton is already in the batch", async () => {
     const sameCantonRetries = planFastLaneHubUpdates([{ canton: "TI" }])
       .filter((hub) => hub.canton === "TI");
-    const selected = selectBatch(
+    const selected = await selectBatch(
       Array.from({ length: 50 }, (_, index) => ({
         id: `job-${index}`,
         job: { canton: "TI" },
@@ -788,8 +826,8 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(selected).toHaveLength(48);
   });
 
-  it("does not admit the first active job when fixed hub retries exceed the page cap", () => {
-    const selected = selectBatch(
+  it("does not admit the first active job when fixed hub retries exceed the page cap", async () => {
+    const selected = await selectBatch(
       [{ id: "active", job: { canton: "TI" }, previousPaths: [] }],
       () => 4,
       () => Array.from({ length: 197 }, (_, index) => ({ path: `/retry-${index}/` })),

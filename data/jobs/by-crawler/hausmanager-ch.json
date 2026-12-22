@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hausmanager-ch",
-  "assembledAt": "2026-12-20T23:17:19.713Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T22:47:16.585Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "hausmanager-ch-c31a28a5926b",
@@ -34,7 +34,7 @@
       "url": "https://hausmanager.ch/job/fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:17:12.872Z",
+      "crawledAt": "2026-12-21T22:47:11.613Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -54,10 +54,13 @@
       "applyUrl": "https://hausmanager.ch/job/fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
+        "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+        "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
+        "operatore-trice-specializzato-a-in-pulizia-di-manutenzione-speciale-20-100-m-f-d-paul-hegglin-gmbh-fur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
-        ],
         "it": [
           "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
           "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
@@ -66,16 +69,13 @@
         "en": [
           "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
         ],
+        "de": [
+          "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
+        ],
         "fr": [
           "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
         ]
       },
-      "previousSlugs": [
-        "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
-        "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
-        "operatore-trice-specializzato-a-in-pulizia-di-manutenzione-speciale-20-100-m-f-d-paul-hegglin-gmbh-fur"
-      ],
       "firstSeenAt": "2026-12-16T22:30:22.548Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -91,7 +91,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:17:12.872Z",
+      "validThrough": "2027-03-16T22:47:11.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -100,7 +100,7 @@
       "slugByLocale": {
         "it": "specialista-manutenzione-specialistica-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
         "en": "specialist-specialist-maintenance-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "de": "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+        "de": "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
         "fr": "specialiste-maintenance-specialisee-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen"
       },
       "company": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
@@ -125,7 +125,7 @@
       "url": "https://hausmanager.ch/job/fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:17:12.870Z",
+      "crawledAt": "2026-12-21T22:47:11.612Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -147,7 +147,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch"
+          "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen"
         ],
         "it": [
           "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
@@ -185,7 +185,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:17:12.870Z",
+      "validThrough": "2027-03-16T22:47:11.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +219,7 @@
       "url": "https://hausmanager.ch/job/mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:17:12.869Z",
+      "crawledAt": "2026-12-21T22:47:11.610Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -239,10 +239,14 @@
       "applyUrl": "https://hausmanager.ch/job/mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
+        "collaboratore-trice-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+        "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
+        "addetto-a-alla-manutenzione-dei-giardini-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
+        "garden-maintenance-employee-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
-        ],
         "it": [
           "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
           "collaboratore-trice-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
@@ -252,17 +256,13 @@
           "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
           "garden-maintenance-employee-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
         ],
+        "de": [
+          "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
+        ],
         "fr": [
           "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
-        "collaboratore-trice-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
-        "addetto-a-alla-manutenzione-dei-giardini-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
-        "garden-maintenance-employee-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
-      ],
       "firstSeenAt": "2026-12-16T22:30:22.543Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -278,7 +278,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:17:12.869Z",
+      "validThrough": "2027-03-16T22:47:11.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -312,7 +312,7 @@
       "url": "https://hausmanager.ch/job/fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:17:12.867Z",
+      "crawledAt": "2026-12-21T22:47:11.608Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -332,10 +332,13 @@
       "applyUrl": "https://hausmanager.ch/job/fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager",
+        "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+        "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
+        "specialista-della-manutenzione-aziendale-servizi-tecnici-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
-        ],
         "it": [
           "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager",
           "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
@@ -344,16 +347,13 @@
         "en": [
           "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
         ],
+        "de": [
+          "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
+        ],
         "fr": [
           "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und"
         ]
       },
-      "previousSlugs": [
-        "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-6060-sarnen-hausmanager",
-        "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und",
-        "specialista-della-manutenzione-aziendale-servizi-tecnici-ow-nw-lu-80-100-m-f-d-paul-hegglin-gmbh-fur"
-      ],
       "firstSeenAt": "2026-12-16T22:30:22.536Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -369,7 +369,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:17:12.867Z",
+      "validThrough": "2027-03-16T22:47:11.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +403,7 @@
       "url": "https://hausmanager.ch/job/fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:17:12.864Z",
+      "crawledAt": "2026-12-21T22:47:11.605Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -423,10 +423,13 @@
       "applyUrl": "https://hausmanager.ch/job/fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-6060-sarnen-hausmanager-ch-ch",
+        "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+        "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
+        "collaboratore-trice-specializzato-a-nelle-pulizie-di-manutenzione-40-80-m-f-d-paul-hegglin-gmbh-fur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
-        ],
         "it": [
           "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-6060-sarnen-hausmanager-ch-ch",
           "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
@@ -435,16 +438,13 @@
         "en": [
           "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
         ],
+        "de": [
+          "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
+        ],
         "fr": [
           "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen"
         ]
       },
-      "previousSlugs": [
-        "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-6060-sarnen-hausmanager-ch-ch",
-        "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen",
-        "collaboratore-trice-specializzato-a-nelle-pulizie-di-manutenzione-40-80-m-f-d-paul-hegglin-gmbh-fur"
-      ],
       "firstSeenAt": "2026-12-16T22:30:22.530Z",
       "salaryMin": 55600,
       "salaryMax": 84800,
@@ -460,7 +460,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:17:12.864Z",
+      "validThrough": "2027-03-16T22:47:11.605Z",
       "validThroughSource": "last-observed-window"
     }
   ]

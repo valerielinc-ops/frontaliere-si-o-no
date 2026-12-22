@@ -21,11 +21,8 @@ import { realpathSync } from 'node:fs';
  * `FB_ARTICLE_VOLUME` (default 4) caps posts per run, so even the very first
  * run can't flood the Page. Old articles are intentionally never back-filled.
  *
- * Metadata is read from the persisted source-of-truth files (no TS evaluation):
- *   - id / category / date  → data/{blog,swiss}-articles-data.ts registries
- *   - IT URL slug           → services/router{Blog,Swiss}Data.ts
- *   - og title / excerpt    → services/locales/blog-meta{,-ch}-it.ts via the
- *     shared static TypeScript translation reader.
+ * Article registries, Italian slugs and metadata come from one manifest-verified
+ * snapshot of the public corpus API. The ledger remains in the site checkout.
  *
  * Usage:
  *   FB_PAGE_ID=… FB_PAGE_ACCESS_TOKEN=… node scripts/schedule-fb-articles-daily.mjs
@@ -36,11 +33,11 @@ import { realpathSync } from 'node:fs';
  *   FB_ARTICLE_MAX_AGE_DAYS=N — only consider articles dated within N days, default 2.
  *   DRY_RUN=1                — log payloads, no API call.
  *
- * Soft-fail: every error path logs and the CLI `process.exit(0)`s. The
- * workflow's commit step is gated on the ledger mutating, so a no-op run
- * leaves git untouched.
+ * A corpus snapshot error fails the workflow before any publication. The
+ * ledger commit step leaves git untouched when there are no changes.
  */
 
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,6 +66,7 @@ import {
   socialPublishContentFingerprint,
   socialPublishReservationKey,
 } from './lib/social-publish-reservations.mjs';
+import { DEFAULT_ARTICLES_API_BASE } from './lib/articles-api-default-base.mjs';
 import { isAmbiguousSocialPublishResponse } from './lib/social-publish-outcome.mjs';
 
 export { buildArticleUrl, buildArticleCaption } from './lib/social-post-utils.mjs';
@@ -234,6 +232,87 @@ export function loadArticles(repoRoot, log = () => {}) {
 
 // ── Selection (exported for tests) ──────────────────────────
 
+
+const ARTICLE_SNAPSHOT_SECTIONS = [
+  { section: 'frontaliere', registry: 'articles.json', slugs: 'blog', meta: 'meta-it.json', count: 'articles' },
+  { section: 'svizzera', registry: 'swiss-articles.json', slugs: 'swiss', meta: 'meta-ch-it.json', count: 'swissArticles' },
+];
+const ARTICLE_SNAPSHOT_FILES = [
+  'slugs.json',
+  ...ARTICLE_SNAPSHOT_SECTIONS.flatMap(({ registry, meta }) => [registry, meta]),
+];
+const ARTICLE_SNAPSHOT_TIMEOUT_MS = 15_000;
+const corpusRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+async function loadCorpusArticles(fetchImpl, log) {
+  const signal = AbortSignal.timeout(ARTICLE_SNAPSHOT_TIMEOUT_MS);
+  const read = async (file) => {
+    const response = await fetchImpl(`${DEFAULT_ARTICLES_API_BASE}/${file}`, { redirect: 'error', signal });
+    if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+    return Buffer.from(await response.arrayBuffer());
+  };
+
+  try {
+    const manifest = JSON.parse(await read('manifest.json'));
+    if (!corpusRecord(manifest) || manifest.schema !== 1 ||
+        !/^[a-f0-9]{40}$/u.test(manifest.commit ?? '') ||
+        !corpusRecord(manifest.files) || !corpusRecord(manifest.fileHashes) || !corpusRecord(manifest.counts)) {
+      throw new Error('manifest.json: schema non valido');
+    }
+    const snapshot = Object.fromEntries(await Promise.all(ARTICLE_SNAPSHOT_FILES.map(async (file) => {
+      const bytes = await read(file);
+      if (bytes.length !== manifest.files[file] ||
+          createHash('sha256').update(bytes).digest('hex') !== manifest.fileHashes[file]) {
+        throw new Error(`${file}: impronta o lunghezza diversa dal manifest`);
+      }
+      return [file, JSON.parse(bytes)];
+    })));
+    const slugIndex = snapshot['slugs.json'];
+    if (!corpusRecord(slugIndex) || slugIndex.commit !== manifest.commit) {
+      throw new Error('slugs.json: commit diverso dal manifest');
+    }
+
+    const articles = [];
+    for (const cfg of ARTICLE_SNAPSHOT_SECTIONS) {
+      const entries = snapshot[cfg.registry];
+      const slugs = slugIndex[cfg.slugs];
+      const metadata = snapshot[cfg.meta];
+      if (!Array.isArray(entries) || entries.length === 0 || entries.length !== manifest.counts[cfg.count] ||
+          !corpusRecord(slugs) || Object.keys(slugs).length === 0 ||
+          !corpusRecord(metadata) || Object.keys(metadata).length === 0) {
+        throw new Error(`${cfg.section}: registro, slug o metadati incompleti`);
+      }
+      const start = articles.length;
+      for (const entry of entries) {
+        if (!corpusRecord(entry) || typeof entry.id !== 'string' || !entry.id ||
+            typeof entry.date !== 'string') {
+          throw new Error(`${cfg.registry}: voce non valida`);
+        }
+        const slugIt = Object.hasOwn(slugs, entry.id) ? slugs[entry.id]?.it : undefined;
+        const prefix = `blog.article.${entry.id}`;
+        const ogTitle = metadata[`${prefix}.title`];
+        const ogDescription = metadata[`${prefix}.excerpt`];
+        if (typeof slugIt !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(slugIt) ||
+            typeof ogTitle !== 'string' || !ogTitle.trim()) continue;
+        articles.push({
+          id: entry.id, section: cfg.section, category: entry.category, date: entry.date,
+          url: buildArticleUrl(cfg.section, slugIt), ogTitle,
+          ogDescription: typeof ogDescription === 'string' ? ogDescription : '',
+        });
+      }
+      if (articles.length === start) throw new Error(`${cfg.section}: nessuna voce con slug e titolo`);
+      log('ℹ️', `section ${cfg.section}: ${articles.length - start}/${entries.length} articles with slug+title`);
+    }
+    log('ℹ️', `corpus snapshot: ${manifest.commit}`);
+    return articles;
+  } catch (error) {
+    const detail = error instanceof SyntaxError ? 'JSON non valido' : error?.message;
+    throw Object.assign(new Error(`Corpus Facebook non utilizzabile nel pubblicatore articoli: ${detail}`), {
+      code: 'FB_ARTICLE_CORPUS_SOURCE',
+    });
+  }
+}
+
 /**
  * Pick never-posted articles dated within `maxAgeDays` of `now`, most-recent
  * first, capped at `limit`. The recency window is the primary anti-flood guard
@@ -280,6 +359,8 @@ export function appendPosted(repoRoot, entries) {
  * @param {Record<string, string|undefined>} [opts.env]
  * @param {Date} [opts.now]
  * @param {typeof fetch} [opts.fetchImpl]
+ * @param {typeof fetch} [opts.corpusFetchImpl]
+ * @param {typeof loadCorpusArticles} [opts.loadArticlesImpl]
  * @param {string} [opts.repoRoot]
  * @param {(...a: unknown[]) => void} [opts.log]
  * @param {(...a: unknown[]) => void} [opts.warn]
@@ -314,7 +395,7 @@ export async function run(opts = {}) {
   log('🗓️', `FB articles scheduler — limit=${limit}, maxAgeDays=${maxAgeDays}, dry=${dryRun}`);
 
   // 1. Load articles + ledger
-  const articles = loadArticles(repoRoot, log);
+  const articles = await (opts.loadArticlesImpl || loadCorpusArticles)(opts.corpusFetchImpl || globalThis.fetch, log);
   if (articles.length === 0) {
     log('ℹ️', 'no articles available, exiting');
     return { ok: true, posted: 0, dryRun, payloads: [] };
@@ -567,7 +648,7 @@ if (isDirectInvocation) {
     (result) => process.exit(result?.uncertain > 0 ? 1 : 0),
     (err) => {
       console.error('⚠️ scheduler crashed:', err?.message || err);
-      process.exit(err?.code === 'SOCIAL_PUBLISH_RESERVATION_REQUIRED' ? 1 : 0); // quota gate fails closed; other legacy errors remain soft
+      process.exit(['SOCIAL_PUBLISH_RESERVATION_REQUIRED', 'FB_ARTICLE_CORPUS_SOURCE'].includes(err?.code) ? 1 : 0);
     },
   );
 }

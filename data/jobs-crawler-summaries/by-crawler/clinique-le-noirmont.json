@@ -1,7 +1,7 @@
 {
   "key": "clinique-le-noirmont",
   "label": "Clinique Le Noirmont",
-  "generatedAt": "2026-12-21T09:12:48.635Z",
+  "generatedAt": "2026-12-21T22:03:06.351Z",
   "total": 7,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 2256,
-  "avgDurationMs": 2256,
+  "durationMs": 2759,
+  "avgDurationMs": 2759,
   "durationHistory": [
-    2256
+    2759
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,7 +42,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-16T09:12:47.899Z",
+      "validThrough": "2027-03-15T22:03:05.375Z",
       "_meta": {
         "sourceIdentifier": "dl:1073"
       },
@@ -52,7 +52,7 @@
       "salaryMax": 129600,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-21T09:12:47.899Z",
+      "crawledAt": "2026-12-21T22:03:05.375Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -89,7 +89,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-11T09:12:47.899Z",
+      "validThrough": "2027-02-10T22:03:05.375Z",
       "_meta": {
         "sourceIdentifier": "dl:1060"
       },
@@ -99,54 +99,7 @@
       "salaryMax": 72000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-21T09:12:47.899Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Le Noirmont",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 91,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 23
-      }
-    },
-    {
-      "title": "Infirmier (F/H) 70%",
-      "slug": "infermiera-m-f-70-clinique-le-noirmont-le-noirmont",
-      "url": "https://www.cliniquelenoirmont.ch/FileDownload/Download/1059",
-      "applyUrl": "https://www.cliniquelenoirmont.ch/La-clinique/Offres-demploi",
-      "company": "Clinique Le Noirmont",
-      "companyKey": "clinique-le-noirmont",
-      "companyDomain": "cliniquelenoirmont.ch",
-      "location": "Le Noirmont",
-      "addressLocality": "Le Noirmont",
-      "addressRegion": "JU",
-      "postalCode": "2340",
-      "addressCountry": "CH",
-      "canton": "JU",
-      "country": "CH",
-      "category": "health",
-      "sector": "Réadaptation cardiovasculaire et médecine interne",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "source": "clinique-le-noirmont-dedicated-crawler",
-      "sourceLang": "fr",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "validThrough": "2027-02-09T09:12:47.899Z",
-      "_meta": {
-        "sourceIdentifier": "dl:1059"
-      },
-      "id": "clinique-le-noirmont-3c593d56b691",
-      "firstSeenAt": "2026-11-10T21:45:19.781Z",
-      "salaryMin": 60200,
-      "salaryMax": 84000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "crawledAt": "2026-12-21T09:12:47.899Z",
+      "crawledAt": "2026-12-21T22:03:05.375Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -183,7 +136,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-04T09:12:47.899Z",
+      "validThrough": "2027-02-03T22:03:05.375Z",
       "_meta": {
         "sourceIdentifier": "dl:1054"
       },
@@ -193,7 +146,7 @@
       "salaryMax": 108000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-21T09:12:47.899Z",
+      "crawledAt": "2026-12-21T22:03:05.375Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -230,7 +183,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-29T09:12:47.899Z",
+      "validThrough": "2027-01-28T22:03:05.375Z",
       "_meta": {
         "sourceIdentifier": "dl:1053"
       },
@@ -240,7 +193,7 @@
       "salaryMax": 120000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-21T09:12:47.899Z",
+      "crawledAt": "2026-12-21T22:03:05.375Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -277,7 +230,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-20T09:12:47.899Z",
+      "validThrough": "2027-01-20T22:03:05.375Z",
       "_meta": {
         "sourceIdentifier": "dl:1046"
       },
@@ -287,7 +240,7 @@
       "salaryMax": 162000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-21T09:12:47.899Z",
+      "crawledAt": "2026-12-21T22:03:05.375Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -324,7 +277,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-20T09:12:47.899Z",
+      "validThrough": "2027-01-20T22:03:05.375Z",
       "_meta": {
         "sourceIdentifier": "dl:1061"
       },
@@ -334,7 +287,7 @@
       "salaryMax": 120000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-21T09:12:47.899Z",
+      "crawledAt": "2026-12-21T22:03:05.375Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -346,7 +299,56 @@
         "translation": 25,
         "completeness": 23
       }
+    },
+    {
+      "title": "Infirmier (F/H) 70%",
+      "slug": "infermiera-m-f-70-clinique-le-noirmont-le-noirmont",
+      "url": "https://www.cliniquelenoirmont.ch/FileDownload/Download/1059",
+      "applyUrl": "https://www.cliniquelenoirmont.ch/La-clinique/Offres-demploi",
+      "company": "Clinique Le Noirmont",
+      "companyKey": "clinique-le-noirmont",
+      "companyDomain": "cliniquelenoirmont.ch",
+      "location": "Le Noirmont",
+      "addressLocality": "Le Noirmont",
+      "addressRegion": "JU",
+      "postalCode": "2340",
+      "addressCountry": "CH",
+      "canton": "JU",
+      "country": "CH",
+      "category": "health",
+      "sector": "Réadaptation cardiovasculaire et médecine interne",
+      "employmentType": "full-time",
+      "contractType": "full-time",
+      "source": "clinique-le-noirmont-dedicated-crawler",
+      "sourceLang": "fr",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-02-08T22:24:39.293Z",
+      "_meta": {
+        "sourceIdentifier": "dl:1059"
+      },
+      "id": "clinique-le-noirmont-3c593d56b691",
+      "firstSeenAt": "2026-11-10T21:45:19.781Z",
+      "salaryMin": 60200,
+      "salaryMax": 84000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "crawledAt": "2026-12-20T22:24:39.293Z",
+      "crawledAtSource": "slice-writer",
+      "streetAddress": "Le Noirmont",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-21T22:03:04.350Z",
+      "_qualityScore": 91,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 25,
+        "completeness": 23
+      }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }

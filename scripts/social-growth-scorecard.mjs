@@ -15,6 +15,11 @@ import {
   updatePrivateSocialNativeInsights,
 } from './lib/social-native-insights-store.mjs';
 
+import {
+  TIKTOK_PUBLIC_COUNTERS_FLAG,
+  publicTikTokWeeklyPanel,
+} from './lib/tiktok-public-counters.mjs';
+
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLICATION_LEDGER_PATHS = Object.freeze({
   instagram: path.join(REPO_ROOT, 'data', 'instagram-posted.json'),
@@ -104,7 +109,8 @@ export async function createScorecard(asOf, {
     : privateSiteOutcomeSnapshots.filter((row) => row?.channel !== 'tiktok');
   const visibleSiteOutcomeBaselines = (Array.isArray(nativeInsights?.siteOutcomeBaselines) ? nativeInsights.siteOutcomeBaselines : [])
     .filter((row) => tiktokDisplayAnalyticsApproved || row?.channel !== 'tiktok');
-  return buildSocialGrowthScorecard({
+  const publicationLedgers = loadSocialPublicationLedgers();
+  const scorecard = buildSocialGrowthScorecard({
     instagramInsights: {
       posts: privatePosts.filter((row) => row.channel === 'instagram')
         .map((row) => ({ ...row, mediaId: row.postId, ...row.metrics })),
@@ -119,7 +125,7 @@ export async function createScorecard(asOf, {
       posts: privatePosts.filter((row) => row.channel !== 'instagram'
         && (row.channel !== 'tiktok' || tiktokDisplayAnalyticsApproved)),
     },
-    publicationLedgers: loadSocialPublicationLedgers(),
+    publicationLedgers,
     audienceSnapshots: visibleAudienceSnapshots,
     sources: {
       ...nativeInsights?.sources,
@@ -133,6 +139,34 @@ export async function createScorecard(asOf, {
     },
     asOf,
   });
+  if (env[TIKTOK_PUBLIC_COUNTERS_FLAG] === 'true') {
+    scorecard.tiktokPublicCounters = publicTikTokWeeklyPanel({
+      counters: nativeInsights?.tiktokPublicCounters,
+      studio: nativeInsights?.tiktokStudioSnapshots,
+      ledger: publicationLedgers.tiktok.posts,
+      asOf,
+    });
+  }
+  return scorecard;
+}
+
+function renderPublicCounters(panel) {
+  if (!panel) return '';
+  const text = (value) => String(value ?? '—').replace(/[|\r\n]/gu, ' ').slice(0, 80);
+  const mean = (metric, scale = 1) => metric.n ? `${(metric.mean / scale).toFixed(1)} (n=${metric.n})` : '—';
+  return [
+    '', '## TikTok, contatori pubblici', '',
+    `Views nella finestra [48, 72) ore: ${panel.measuredViews}/${panel.eligible} video eleggibili con ID noto (censurate: ${panel.censoredViews}).`,
+    ...(panel.observedAgeHours ? [`Età effettiva delle osservazioni: ${panel.observedAgeHours.min.toFixed(1)}–${panel.observedAgeHours.max.toFixed(1)} ore.`] : []),
+    'La copertura è riferita al campione osservabile. Il listing pubblico non attesta tutti i video del profilo.',
+    '', '| Canale | Gancio | Tema | Voce | Profilo | Video | Views medie | Condivisioni medie | Ricerca % media |',
+    '|---|---|---|---|---|---:|---:|---:|---:|',
+    ...panel.groups.map((row) => `| ${[
+      text(row.channel), text(row.hook), text(row.theme), text(row.voice), text(row.profile), row.videos,
+      mean(row.views), mean(row.shares), mean(row.searchBasisPoints, 100),
+    ].join(' | ')} |`),
+    '',
+  ].join('\n');
 }
 
 async function main() {
@@ -168,7 +202,7 @@ async function main() {
       '',
     ].join('\n')
     : '';
-  const markdown = `${renderSocialGrowthScorecard(scorecard)}${healthMarkdown}`;
+  const markdown = `${renderSocialGrowthScorecard(scorecard)}${renderPublicCounters(scorecard.tiktokPublicCounters)}${healthMarkdown}`;
   if (options.summary && process.env.GITHUB_STEP_SUMMARY) {
     writeFileSync(process.env.GITHUB_STEP_SUMMARY, markdown, { flag: 'a' });
   }

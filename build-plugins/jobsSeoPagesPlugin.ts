@@ -14332,8 +14332,8 @@ ${staticAnalyticsHtml}
  });
  // Keep translated aliases as redirect evidence even when the broken leaf
  // has lost its municipality. Only the clean destination can supply content.
- const observeArchive = (job: any, slug: string): void => {
-  previousAliasOwnership.observeArchive(job, slug);
+ const observeArchive = (job: any, slug: string, slugClaims?: Parameters<typeof previousAliasOwnership.observeArchive>[2]): void => {
+  previousAliasOwnership.observeArchive(job, slug, slugClaims);
   if (hasOffensiveTerm(slug)) expiredArchiveOwners.observeRedirectClaim(job, slug);
  };
  function* includeOffensiveRedirectTargets(jobs: Iterable<any>): Generator<any> {

@@ -1,8 +1,65 @@
 {
   "crawlerKey": "ferrovia-retica",
-  "assembledAt": "2026-12-20T22:42:38.884Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-21T21:46:10.072Z",
+  "runId": "179788682629964780",
   "jobs": [
+    {
+      "title": "Gleismonteur/in (80-100%)",
+      "company": "Ferrovia Retica (RhB)",
+      "companyKey": "ferrovia-retica",
+      "url": "https://www.rhb.ch/it/job/gleismonteur-in-80-100_2026-2325/",
+      "location": "Chur",
+      "canton": "GR",
+      "country": "CH",
+      "postalCode": "7000",
+      "streetAddress": "Bahnhofstrasse 25, 7001 Chur",
+      "employmentType": "FULL_TIME",
+      "category": "engineering",
+      "description": "Ti piace lavorare all’aperto, vuoi dare una mano e ti piace lavorare in squadra? Come addetto/a alla manutenzione dei binari presso la RhB ti occuperai della manutenzione della nostra rete ferroviaria – immersi nella natura grigionese, con tecnologie moderne e un vero spirito di squadra.\n\nCosa puoi fare\n• Mitarbeit im Gleisunterhalt und Gleisbau (Um- und Neubauten)\n\n• Unterhaltsarbeiten im Gleisumfeld und an Kunstbauten sowie Durchlässen, Böschungspflege, Forstarbeiten, etc.\n\n• Schneeräumungsarbeiten / Winterdienst\n\n• Sicherheitsfunktionen, Streckenbegehungen und Zustandskontrollen\n\n• Ausbildung und Einsatz als Führer von Triebfahrzeugen (Kat. B100)\n Ecco perché sei la persona giusta\n• Handwerklicher Berufsabschluss (EFZ)\n\n• Freude an körperlicher Arbeit im Freien\n\n• Bereitschaft für Nachteinsätze und Pikettdienst\n\n• Führerausweis Kat. B\n\n• Gute Deutschkenntnisse\n\nCosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB",
+      "descriptionByLocale": {
+        "de": "Ti piace lavorare all’aperto, vuoi dare una mano e ti piace lavorare in squadra? Come addetto/a alla manutenzione dei binari presso la RhB ti occuperai della manutenzione della nostra rete ferroviaria – immersi nella natura grigionese, con tecnologie moderne e un vero spirito di squadra.\n\nCosa puoi fare\n• Mitarbeit im Gleisunterhalt und Gleisbau (Um- und Neubauten)\n\n• Unterhaltsarbeiten im Gleisumfeld und an Kunstbauten sowie Durchlässen, Böschungspflege, Forstarbeiten, etc.\n\n• Schneeräumungsarbeiten / Winterdienst\n\n• Sicherheitsfunktionen, Streckenbegehungen und Zustandskontrollen\n\n• Ausbildung und Einsatz als Führer von Triebfahrzeugen (Kat. B100)\n Ecco perché sei la persona giusta\n• Handwerklicher Berufsabschluss (EFZ)\n\n• Freude an körperlicher Arbeit im Freien\n\n• Bereitschaft für Nachteinsätze und Pikettdienst\n\n• Führerausweis Kat. B\n\n• Gute Deutschkenntnisse\n\nCosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB"
+      },
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
+      "source": "company-website",
+      "sourceLang": "de",
+      "slug": "gleismonteur-in-80-100-ferrovia-retica-rhb-chur",
+      "slugByLocale": {
+        "it": "gleismonteur-in-80-100-ferrovia-retica-rhb-chur",
+        "en": "gleismonteur-in-80-100-ferrovia-retica-rhb-chur",
+        "de": "gleismonteur-in-80-100-ferrovia-retica-rhb-chur",
+        "fr": "gleismonteur-in-80-100-ferrovia-retica-rhb-chur"
+      },
+      "titleByLocale": {
+        "de": "Gleismonteur/in (80-100%)"
+      },
+      "percentage": "80-100%",
+      "needsRetranslation": true,
+      "experienceLevel": "junior",
+      "applyUrl": "https://www.rhb.ch/it/job/gleismonteur-in-80-100_2026-2325/",
+      "addressLocality": "Chur",
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-20T21:46:09.500Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 67000,
+      "salaryMax": 102000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 102000,
+          "unitText": "YEAR"
+        }
+      },
+      "firstSeenAt": "2026-09-19T22:49:26.880Z"
+    },
     {
       "title": "Ereignismanager/in Betriebszentrale (50-100%)",
       "company": "Ferrovia Retica (RhB)",
@@ -25,7 +82,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "event-manager-in-sede-operativa-50-100-ferrovia-retica-rhb-chur",
@@ -60,7 +117,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:42:38.524Z",
+      "validThrough": "2027-01-20T21:46:09.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -101,7 +158,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "kranfuhrer-in-50-100-ferrovia-retica-rhb-chur",
@@ -122,7 +179,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:42:38.524Z",
+      "validThrough": "2027-03-19T21:46:09.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -174,7 +231,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "rangiermitarbeiter-in-autoverlad-sagliains-50-100-ferrovia-retica-rhb-chur",
@@ -195,7 +252,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:42:38.524Z",
+      "validThrough": "2027-03-19T21:46:09.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -244,7 +301,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "praktikant-in-produktmanagement-bernina-express-und-freizeitverkehr-80-100-ferrovia-retica-rhb-bernina",
@@ -265,7 +322,7 @@
       "addressLocality": "Bernina",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:42:38.524Z",
+      "validThrough": "2027-03-19T21:46:09.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 54000,
       "salaryMax": 91500,
@@ -317,7 +374,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "specialista-dialogo-clienti-50-60-ferrovia-retica-rhb-chur",
@@ -363,7 +420,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:42:38.524Z",
+      "validThrough": "2027-03-15T21:46:09.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 36000,
       "salaryMax": 61200,
@@ -417,7 +474,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur-c01df05c91",
@@ -475,7 +532,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:42:38.524Z",
+      "validThrough": "2027-02-10T21:46:09.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -516,7 +573,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-disentis",
@@ -571,7 +628,7 @@
       "addressLocality": "Disentis",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:42:38.524Z",
+      "validThrough": "2027-01-20T21:46:09.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -612,7 +669,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
+      "crawledAt": "2026-12-21T21:46:09.500Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "architetto-a-soluzioni-it-con-specializzazione-in-dati-50-100-ferrovia-retica-rhb-chur",
@@ -656,7 +713,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:42:38.524Z",
+      "validThrough": "2027-03-15T21:46:09.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -687,178 +744,6 @@
       "previousSlugs": [
         "it-solution-architekt-in-mit-vertiefung-daten-50-100-ferrovia-retica-rhb-chur"
       ]
-    },
-    {
-      "title": "IT Applikationsmanager/in M365 (50-100%)",
-      "company": "Ferrovia Retica (RhB)",
-      "companyKey": "ferrovia-retica",
-      "url": "https://www.rhb.ch/it/job/it-applikationsmanager-in-m365-50-100_2026-2316/",
-      "location": "Chur",
-      "canton": "GR",
-      "country": "CH",
-      "postalCode": "7000",
-      "streetAddress": "Bahnhofstrasse 25, 7001 Chur",
-      "employmentType": "PART_TIME",
-      "category": "technology",
-      "description": "Cosa puoi fare\n• Verantwortlich für den Betrieb und Weiterentwicklung der M365 und Atlassian Services entlang der Unternehmensbedürfnisse\n\n• Aufnahme von Kundenbedürfnissen sowie Analyse und Priorisierung von Anforderungen\n\n• Aktive Beratung und Befähigung der Mitarbeitenden zur optimalen Nutzung von M365, Jira und Confluence, um die digitale Zusammenarbeit und Produktivität zu fördern\n\n• Aktive Pflege der Produkt-Roadmap sowie Bewertung neuer Funktionen und Ableitung von Empfehlungen für deren Einsatz\n\n• Verantwortung für den stabilen Betrieb und die Koordination von für Change und Release Managements der zugewiesenen Fachapplikationen.\n Ecco perché sei la persona giusta\n• Abgeschlossene Ausbildung im Bereich Informatik, Wirtschaftsinformatik oder einem verwandten Fachgebiet (HF, FH oder Universität)\n\n• Mehrjährige Erfahrung mit der M365-Plattform sowie Jira und Confluence (als Administrator von Vorteil)\n\n• Mehrjährige Erfahrung im Applikationsmanagement\n\n• Kenntnisse mit IT Service Management (ITIL)\n\n• Offene, dienstleistungsorientierte Person mit Freude an der Zusammenarbeit mit unterschiedlichen Anspruchsgruppen\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\n Ulteriori informazioni Dass du mit uns etwas bewegen willst, ist für uns die grösste Motivation. Darum verzichten wir bei dieser Stelle auf ein Motivationsschreiben. Falls du uns deine Motivation dennoch mitteilen möchtest, hast du in unserem Bewerbungstool nach wie vor die Möglichkeit dazu.",
-      "descriptionByLocale": {
-        "it": "Cosa puoi fare\n• Responsabile per l'operazione e l'ulteriore sviluppo dei servizi M365 e Atlassian secondo le esigenze dell'azienda\n\n• Comprese le esigenze del cliente e analisi e priorità requisiti\n\n• Consulenza attiva e responsabilizzazione dei dipendenti per sfruttare al meglio M365, Jira e Confluence per promuovere la collaborazione digitale e la produttività\n\n• Manutenzione attiva della roadmap del prodotto e valutazione di nuove funzioni e derivazione di raccomandazioni per il loro utilizzo\n\n• Responsabilità per il funzionamento stabile e il coordinamento del cambiamento e della gestione del rilascio delle applicazioni specialistiche assegnate.\nEcco perché sei la persona giusta\n• Formazione completa in informatica, informatica aziendale o in un campo relativo (HF, FH o università)\n\n• Diversi anni di esperienza con la piattaforma M365 così come Jira e Confluence (vantaggiosa come amministratore)\n\n• Diversi anni di esperienza nella gestione delle applicazioni\n\n• Conoscenza della gestione dei servizi IT (ITIL)\n\n• Persona aperta e orientata al servizio con piacere nel lavorare con diversi stakeholder\nCosa ti aspetta\n• 2. Abbonamento generale di classe\n\n• Biglietti e sconti gratuiti su viaggi ferroviari all'estero\n\n• Telefono e abbonamento a pagamento per affari e uso privato\n\n• Modelli part-time flessibili\n\n• Prestazioni sociali interessanti e fondo pensionistico con benefici molto buoni\n\n• Ulteriori acquisti di vacanze\n\n• Possibilità di formazione interna ed esterna con sostegno finanziario di RhB\nUlteriori informazioni Che tu voglia fare la differenza con noi è la più grande motivazione per noi. Pertanto, ci asteniamo da una lettera di motivazione a questo punto. Se volete ancora dirci la vostra motivazione, avete ancora la possibilità di farlo nel nostro strumento di applicazione.",
-        "en": "Cosa puoi fare\n• Responsible for the operation and further development of the M365 and Atlassian services according to the company needs\n\n• Including customer needs and analysing and prioritizing requirements\n\n• Active advice and empowerment of employees to make the best use of M365, Jira and Confluence to promote digital collaboration and productivity\n\n• Active maintenance of the product roadmap as well as evaluation of new functions and derivation of recommendations for their use\n\n• Responsibility for the stable operation and the coordination of change and release management of the assigned specialist applications.\nEcco perché sei la persona giusta’\n• Completed training in computer science, business informatics or a related field (HF, FH or university)\n\n• Several years of experience with the M365 platform as well as Jira and Confluence (advantageous as administrator)\n\n• Several years of experience in application management\n\n• Knowledge of IT Service Management (ITIL)\n\n• Open, service-oriented person with pleasure in working with different stakeholders\nCosa ti offriamo’\n• 2. Class General Subscription\n\n• Free tickets and discounts on rail travel abroad\n\n• Paid mobile phone and subscription for business and private use\n\n• Flexible part-time models\n\n• Attractive social benefits and pension fund with very good benefits\n\n• Additional purchase of holidays\n\n• Possibility for internal and external training with financial support from RhB\nUlteriori informazioni That you want to make a difference with us is the greatest motivation for us. Therefore, we refrain from a letter of motivation at this point. If you still want to tell us your motivation, you still have the opportunity to do so in our application tool.",
-        "de": "Cosa puoi fare\n• Verantwortlich für den Betrieb und Weiterentwicklung der M365 und Atlassian Services entlang der Unternehmensbedürfnisse\n\n• Aufnahme von Kundenbedürfnissen sowie Analyse und Priorisierung von Anforderungen\n\n• Aktive Beratung und Befähigung der Mitarbeitenden zur optimalen Nutzung von M365, Jira und Confluence, um die digitale Zusammenarbeit und Produktivität zu fördern\n\n• Aktive Pflege der Produkt-Roadmap sowie Bewertung neuer Funktionen und Ableitung von Empfehlungen für deren Einsatz\n\n• Verantwortung für den stabilen Betrieb und die Koordination von für Change und Release Managements der zugewiesenen Fachapplikationen.\nEcco perché sei la persona giusta\n• Abgeschlossene Ausbildung im Bereich Informatik, Wirtschaftsinformatik oder einem verwandten Fachgebiet (HF, FH oder Universität)\n\n• Mehrjährige Erfahrung mit der M365-Plattform sowie Jira und Confluence (als Administrator von Vorteil)\n\n• Mehrjährige Erfahrung im Applikationsmanagement\n\n• Kenntnisse mit IT Service Management (ITIL)\n\n• Offene, dienstleistungsorientierte Person mit Freude an der Zusammenarbeit mit unterschiedlichen Anspruchsgruppen\nCosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\nUlteriori informazioni Dass du mit uns etwas bewegen willst, ist für uns die grösste Motivation. Darum verzichten wir bei dieser Stelle auf ein Motivationsschreiben. Falls du uns deine Motivation dennoch mitteilen möchtest, hast du in unserem Bewerbungstool nach wie vor die Möglichkeit dazu.",
-        "fr": "Tarif Cosa puoi\n• Responsable de l'exploitation et du développement des services M365 et Atlassian selon les besoins de l'entreprise\n\n• Inclure les besoins des clients et analyser et hiérarchiser les exigences\n\n• Conseil actif et autonomisation des employés pour tirer le meilleur parti de M365, Jira et Confluence pour promouvoir la collaboration et la productivité numériques\n\n• Maintenance active de la feuille de route du produit ainsi que l'évaluation de nouvelles fonctions et l'élaboration de recommandations pour leur utilisation\n\n• Responsabilité du fonctionnement stable et de la coordination du changement et de la gestion des rejets des applications spécialisées attribuées.\nEcco perché sei la persona giusta\n• Formation complète en informatique, en informatique des affaires ou dans un domaine connexe (HF, FH ou université)\n\n• Plusieurs années d'expérience avec la plateforme M365 ainsi que Jira et Confluence (avantageuse en tant qu'administrateur)\n\n• Plusieurs années d'expérience en gestion des applications\n\n• Connaissance de la gestion des services informatiques (ITIL)\n\n• Personne ouverte et orientée vers le service avec plaisir à travailler avec différentes parties prenantes\nCosa ti offriamo\n• 2. Abonnement général\n\n• Billets gratuits et rabais sur les voyages ferroviaires à l'étranger\n\n• Téléphone mobile payant et abonnement pour les entreprises et les particuliers\n\n• Modèles flexibles à temps partiel\n\n• Prestations sociales attractives et fonds de pension avec de très bonnes prestations\n\n• Achat supplémentaire de vacances\n\n• Possibilité de formation interne et externe avec le soutien financier de RHB\nUlteriori informazioni Que vous voulez faire une différence avec nous est la plus grande motivation pour nous. Nous nous abstiendrons donc d'une lettre de motivation à ce stade. Si vous voulez encore nous dire votre motivation, vous avez encore la possibilité de le faire dans notre outil d'application."
-      },
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
-      "source": "company-website",
-      "sourceLang": "de",
-      "slug": "it-applikationsmanager-in-m365-50-100-ferrovia-retica-rhb-chur",
-      "slugByLocale": {
-        "it": "it-application-manager-m365-50-100-ferrovia-retica-rhb-chur",
-        "en": "it-applikationsmanager-in-m365-50-100-ferrovia-retica-rhb-chur",
-        "de": "it-applikationsmanager-in-m365-50-100-ferrovia-retica-rhb-chur",
-        "fr": "gestionnaire-des-applications-de-ti-m365-50-100-ferrovia-retica-rhb-chur"
-      },
-      "titleByLocale": {
-        "it": "IT Application Manager M365 (50-100%)",
-        "en": "IT Application Manager M365 (50-100%)",
-        "de": "IT Applikationsmanager/in M365 (50-100%)",
-        "fr": "Gestionnaire des applications de TI M365 (50-100%)"
-      },
-      "percentage": "50-100%",
-      "applyUrl": "https://www.rhb.ch/it/job/it-applikationsmanager-in-m365-50-100_2026-2316/",
-      "addressLocality": "Chur",
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:42:38.524Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
-      "currency": "CHF",
-      "salarySource": "reported",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "firstSeenAt": "2026-12-18T23:43:36.065Z",
-      "experienceLevel": "mid",
-      "previousSlugsByLocale": {
-        "fr": [
-          "it-applikationsmanager-in-m365-50-100-ferrovia-retica-rhb-chur"
-        ]
-      },
-      "previousSlugs": [
-        "it-applikationsmanager-in-m365-50-100-ferrovia-retica-rhb-chur"
-      ]
-    },
-    {
-      "title": "Informatiker/in mit Schwerpunkt Lehrlingsbetreuung (50-80%)",
-      "company": "Ferrovia Retica (RhB)",
-      "companyKey": "ferrovia-retica",
-      "url": "https://www.rhb.ch/it/job/informatiker-in-mit-schwerpunkt-lehrlingsbetreuung-50-80_2026-2314/",
-      "location": "Chur",
-      "canton": "GR",
-      "country": "CH",
-      "postalCode": "7000",
-      "streetAddress": "Bahnhofstrasse 25, 7001 Chur",
-      "employmentType": "PART_TIME",
-      "category": "technology",
-      "description": "Cosa puoi fare\n• Persönliche und fachliche Betreuung von ca. 6 Lernenden mit unterschiedlicher Ausrichtung (ICT Fachmann/Fachfrau, Informatiker/in Plattformentwicklung und Entwickler/in digitales Business) gemäss Bildungsplan inkl. Vorbereitung der Lernenden auf Teil- und Abschlussprüfungen\n\n• Sicherstellung einer optimalen Integration der Lernenden in die IT-Organisation mit dem Ziel einen optimalen Ausgleich zwischen Ausbildung und Wertbeitrag in den Prozessen zu erlangen\n\n• Aktive Mitwirkung und Unterstützung des Teams «Digitaler Arbeitsplatz» in IT-Betriebsprozessen (Support, Behebung von Störungen, Erstellung von Benutzeranleitungen, Planung und Durchführung von IT-Schulungen, Weiterentwicklung von Systemen und Prozessen)\n\n• Mitarbeit in Projekten\n Ecco perché sei la persona giusta\n• Abgeschlossene Informatikausbildung resp. Weiterbildung im Bereich Informatik und mehrjährige Berufserfahrung im Bereich Informatik, vorzugsweise im Bereich Support und Betrieb von Informatiksystemen\n\n• Freude am direkten Kontakt mit Anwenderinnen und Anwendern sowie an der aktiven Mitarbeit im IT-Support\n\n• Erfahrung in der Lehrlingsbetreuung inkl. Berufsbildnerkurs für Informatiker/innen (ICT) oder die Bereitschaft, diesen zu erlangen\n\n• Offene, engagierte und serviceorientierte Persönlichkeit mit hoher Selbstverantwortung und Selbständigkeit\n\n• Hohe Motivation, Jugendliche in die Berufswelt der ICT einzuführen und sie auf ihrem Ausbildungsweg zu begleiten\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und gesunde Pensionskasse\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\n Ulteriori informazioni Dass du mit uns etwas bewegen willst, ist für uns die grösste Motivation. Darum verzichten wir bei dieser Stelle auf ein Motivationsschreiben. Falls du uns deine Motivation dennoch mitteilen möchtest, hast du in unserem Bewerbungstool nach wie vor die Möglichkeit dazu.",
-      "descriptionByLocale": {
-        "it": "Cosa puoi fare\n\n- Accompagnamento personale e professionale di ca. 6 apprendisti con orientamenti diversi (tecnico/a ICT, informatore/informatrice sviluppo piattaforme e sviluppatore/executive business digitale) secondo il piano di formazione, incl. la preparazione degli apprendisti agli esami parziali e finali\n- Garantire un'integrazione ottimale degli apprendisti nell'organizzazione IT con l'obiettivo di raggiungere un equilibrio ottimale tra formazione e contributo di valore nei processi\n- Partecipazione attiva e sostegno del team «Postazione di lavoro digitale» nei processi operativi IT (supporto, eliminazione di malfunzionamenti, creazione di manuali per gli utenti, pianificazione ed erogazione di formazioni IT, ulteriore sviluppo di sistemi e processi)\n- Collaborazione in progetti\n\nEcco perché sei la persona giusta\n\n- Formazione informatica completata resp. formazione continua nel campo dell'informatica e pluriennale esperienza professionale nel campo dell'informatica, preferibilmente nel campo del supporto e dell'esercizio di sistemi informatici\n- Piacere per il contatto diretto con gli utenti e per la collaborazione attiva nel supporto IT\n- Esperienza nell'accompagnamento di apprendisti incl. il corso per formatori professionali per informatici (ICT) oppure la disponibilità a conseguire questo corso\n- Personalità aperta, impegnata e orientata al servizio con elevata responsabilità personale e autonomia\n- Alta motivazione a introdurre i giovani nel mondo professionale dell'ICT e ad accompagnarli lungo il loro percorso di formazione\n\nCosa ti offriamo\n\n- Abbonamento generale di 2ª classe\n- Telefono cellulare e abbonamento pagati per l'uso professionale e privato\n- Modelli di lavoro a tempo parziale flessibili\n- Prestazioni sociali accessibili e cassa pensione sana\n- Acquisto aggiuntivo di vacanze\n- Possibilità di formazione interna ed esterna con sostegno finanziario delle Ferrovie Retiche (RhB)\n\nUlteriori informazioni\n\nChe tu voglia con noi fare qualcosa di importante è per noi la più grande motivazione. Per questo motivo, per questa posizione rinunciamo alla lettera di motivazione. Se nevertheless desideri comunicarci la tua motivazione, hai tuttora la possibilità di farlo nel nostro strumento di candidatura.",
-        "en": "What you can do\n\n- Personal and professional supervision of approx. 6 apprentices with different profiles (ICT specialist, computer scientist platform development and digital business developer) in accordance with the training plan, incl. preparing the apprentices for the partial and final exams\n- Ensuring an optimal integration of the apprentices into the IT organisation with the aim of achieving an optimal balance between training and value contribution in the processes\n- Active participation in and support of the \"Digital Workplace\" team in IT operational processes (support, fault resolution, creating user manuals, planning and delivering IT training, further development of systems and processes)\n- Participation in projects\n\nWhy you are the right person\n\n- Completed IT training or further education in the field of IT and several years of professional experience in the field of IT, preferably in the support and operation of IT systems\n- Enjoyment of direct contact with users as well as active participation in IT support\n- Experience in supervising apprentices incl. the vocational trainer course for IT specialists (ICT) or the willingness to obtain it\n- An open, committed and service-oriented personality with a high sense of personal responsibility and independence\n- High motivation to introduce young people to the professional world of ICT and to accompany them along their training path\n\nWhat we offer\n\n- 2nd class General Abonnement (general travel pass)\n- Paid mobile phone and subscription for business and private use\n- Flexible part-time models\n- Attractive social benefits and a healthy pension fund\n- Additional purchase of holiday\n- Opportunity for internal and external training with financial support from the RhB\n\nAdditional information\n\nThe fact that you want to make a difference together with us is our greatest motivation. That is why we are doing without a cover letter for this position. If you would still like to tell us about your motivation, you can still do so in our application tool.",
-        "de": "Cosa puoi fare\n• Persönliche und fachliche Betreuung von ca. 6 Lernenden mit unterschiedlicher Ausrichtung (ICT Fachmann/Fachfrau, Informatiker/in Plattformentwicklung und Entwickler/in digitales Business) gemäss Bildungsplan inkl. Vorbereitung der Lernenden auf Teil- und Abschlussprüfungen\n\n• Sicherstellung einer optimalen Integration der Lernenden in die IT-Organisation mit dem Ziel einen optimalen Ausgleich zwischen Ausbildung und Wertbeitrag in den Prozessen zu erlangen\n\n• Aktive Mitwirkung und Unterstützung des Teams «Digitaler Arbeitsplatz» in IT-Betriebsprozessen (Support, Behebung von Störungen, Erstellung von Benutzeranleitungen, Planung und Durchführung von IT-Schulungen, Weiterentwicklung von Systemen und Prozessen)\n\n• Mitarbeit in Projekten\nEcco perché sei la persona giusta\n• Abgeschlossene Informatikausbildung resp. Weiterbildung im Bereich Informatik und mehrjährige Berufserfahrung im Bereich Informatik, vorzugsweise im Bereich Support und Betrieb von Informatiksystemen\n\n• Freude am direkten Kontakt mit Anwenderinnen und Anwendern sowie an der aktiven Mitarbeit im IT-Support\n\n• Erfahrung in der Lehrlingsbetreuung inkl. Berufsbildnerkurs für Informatiker/innen (ICT) oder die Bereitschaft, diesen zu erlangen\n\n• Offene, engagierte und serviceorientierte Persönlichkeit mit hoher Selbstverantwortung und Selbständigkeit\n\n• Hohe Motivation, Jugendliche in die Berufswelt der ICT einzuführen und sie auf ihrem Ausbildungsweg zu begleiten\nCosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und gesunde Pensionskasse\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\nUlteriori informazioni Dass du mit uns etwas bewegen willst, ist für uns die grösste Motivation. Darum verzichten wir bei dieser Stelle auf ein Motivationsschreiben. Falls du uns deine Motivation dennoch mitteilen möchtest, hast du in unserem Bewerbungstool nach wie vor die Möglichkeit dazu.",
-        "fr": "Ce que tu peux faire\n\n- Accompagnement personnel et professionnel d'environ 6 apprentis présentant des orientations différentes (technicien/ne ICT, informaticien/ne développement de plateformes et développeur/se de business digital) selon le plan de formation, incl. la préparation des apprentis aux examens partiels et finaux\n- Assurer une intégration optimale des apprentis dans l'organisation IT dans le but d'obtenir un équilibre optimal entre la formation et la contribution de valeur dans les processus\n- Participation active et soutien de l'équipe « Poste de travail numérique » dans les processus opérationnels IT (support, élimination des pannes, création de manuels d'utilisation, planification et réalisation de formations IT, développement continu de systèmes et de processus)\n- Collaboration à des projets\n\nPourquoi tu es la bonne personne\n\n- Formation en informatique achevée resp. formation continue dans le domaine de l'informatique et plusieurs années d'expérience professionnelle dans le domaine de l'informatique, de préférence dans le domaine du support et de l'exploitation de systèmes informatiques\n- Plaisir du contact direct avec les utilisatrices et les utilisateurs ainsi que de la collaboration active dans le support IT\n- Expérience dans l'accompagnement d'apprentis incl. le cours de formateur/trice professionnel(le) pour informaticiens (ICT) ou la volonté de le suivre\n- Personnalité ouverte, engagée et orientée service avec une grande responsabilité personnelle et autonomie\n- Grande motivation à introduire les jeunes dans le monde professionnel de l'ICT et à les accompagner dans leur parcours de formation\n\nCe que nous t'offrons\n\n- Abonnement général 2e classe\n- Téléphone mobile et abonnement payés pour un usage professionnel et privé\n- Modèles de travail à temps partiel flexibles\n- Prestations sociales attrayantes et caisse de pension saine\n- Achat supplémentaire de vacances\n- Possibilité de formation interne et externe avec soutien financier des RhB\n\nInformations supplémentaires\n\nLe fait que tu veuilles faire bouger les choses avec nous est notre plus grande motivation. C'est pourquoi nous renonçons, pour ce poste, à une lettre de motivation. Si tu souhaites néanmoins nous communiquer ta motivation, tu as toujours la possibilité de le faire dans notre outil de candidature."
-      },
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-20T22:42:38.524Z",
-      "source": "company-website",
-      "sourceLang": "de",
-      "slug": "informatore-informatrice-con-focus-sull-accompagnamento-degli-apprendisti-50-80-ferrovia-retica-rhb-chur",
-      "slugByLocale": {
-        "it": "informatore-informatrice-con-focus-sull-accompagnamento-degli-apprendisti-50-80-ferrovia-retica-rhb-chur",
-        "en": "it-specialist-with-a-focus-on-apprentice-supervision-50-80-ferrovia-retica-rhb-chur",
-        "de": "informatiker-in-mit-schwerpunkt-lehrlingsbetreuung-50-80-ferrovia-retica-rhb-chur",
-        "fr": "informaticien-ne-axe-e-sur-l-accompagnement-des-apprentis-50-80-ferrovia-retica-rhb-chur"
-      },
-      "titleByLocale": {
-        "it": "Informatore/informatrice con focus sull'accompagnamento degli apprendisti (50-80%)",
-        "en": "IT Specialist with a Focus on Apprentice Supervision (50-80%)",
-        "de": "Informatiker/in mit Schwerpunkt Lehrlingsbetreuung (50-80%)",
-        "fr": "Informaticien/ne axé/e sur l'accompagnement des apprentis (50-80%)"
-      },
-      "percentage": "50-80%",
-      "requirementsByLocale": {
-        "it": [
-          "Formazione informatica completata o formazione continua nel campo dell'informatica",
-          "Piacere per il contatto diretto con gli utenti e per la collaborazione attiva nel supporto IT",
-          "Personalità aperta, impegnata e orientata al servizio",
-          "Elevata responsabilità personale e autonomia",
-          "Alta motivazione a introdurre i giovani nel mondo dell'ICT e ad accompagnarli nel percorso di formazione"
-        ],
-        "en": [
-          "Completed IT training or further education in the field of IT",
-          "Several years of professional experience in IT, preferably in support and operation of IT systems",
-          "Enjoyment of direct contact with users and active participation in IT support",
-          "Experience in supervising apprentices incl. vocational trainer course (ICT) or willingness to obtain it",
-          "Open, committed and service-oriented personality",
-          "High sense of personal responsibility and independence",
-          "High motivation to introduce young people to the ICT world and accompany them through their training"
-        ],
-        "fr": [
-          "Formation en informatique achevée ou formation continue dans le domaine de l'informatique",
-          "Plaisir du contact direct avec les utilisateurs et de la collaboration active dans le support IT",
-          "Expérience dans l'accompagnement d'apprentis incl. cours de formateur professionnel (ICT) ou volonté de le suivre",
-          "Personnalité ouverte, engagée et orientée service",
-          "Grande responsabilité personnelle et autonomie",
-          "Grande motivation à introduire les jeunes dans le monde de l'ICT et à les accompagner dans leur formation"
-        ]
-      },
-      "applyUrl": "https://www.rhb.ch/it/job/informatiker-in-mit-schwerpunkt-lehrlingsbetreuung-50-80_2026-2314/",
-      "addressLocality": "Chur",
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:42:38.524Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 43200,
-      "salaryMax": 73200,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 43200,
-          "maxValue": 73200,
-          "unitText": "YEAR"
-        }
-      },
-      "firstSeenAt": "2026-12-15T05:43:35.140Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "informatiker-in-mit-schwerpunkt-lehrlingsbetreuung-50-80-ferrovia-retica-rhb-chur"
-        ],
-        "fr": [
-          "informatiker-in-mit-schwerpunkt-lehrlingsbetreuung-50-80-ferrovia-retica-rhb-chur"
-        ],
-        "it": [
-          "informatiker-in-mit-schwerpunkt-lehrlingsbetreuung-50-80-ferrovia-retica-rhb-chur"
-        ]
-      },
-      "previousSlugs": [
-        "informatiker-in-mit-schwerpunkt-lehrlingsbetreuung-50-80-ferrovia-retica-rhb-chur"
-      ],
-      "experienceLevel": "mid"
     }
   ]
 }

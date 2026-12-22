@@ -19,7 +19,8 @@ export type GuideSeoSection =
   | 'carTransfer'
   | 'car-cost'
   | 'permit-compare'
-  | 'border-map';
+  | 'border-map'
+  | 'tassa-salute-frontalieri';
 
 export interface GuideLocaleSeo {
   title: string;
@@ -28,6 +29,10 @@ export interface GuideLocaleSeo {
 
 const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLocaleSeo>> = {
   en: {
+    'tassa-salute-frontalieri': {
+      title: 'Italy’s Health Contribution for Cross-Border Workers',
+      description: 'Italy’s health contribution for cross-border workers: the published decree, regional rules and proposed changes in the 2027 budget bill.',
+    },
     guide: {
       title: 'Complete Cross-Border Guide',
       description: 'Complete guide for cross-border workers: everything you need to know to work in Switzerland from Italy in 2026.',
@@ -66,6 +71,10 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
   },
   de: {
+    'tassa-salute-frontalieri': {
+      title: 'Italienische Gesundheitsabgabe für Grenzgänger',
+      description: 'Italienische Gesundheitsabgabe für Grenzgänger: veröffentlichtes Dekret, regionale Umsetzung und Vorschlag im Haushaltsentwurf 2027.',
+    },
     guide: {
       title: 'Vollständiger Grenzgänger-Leitfaden',
       description: 'Kompletter Leitfaden für Grenzgänger: alles Wissenswerte zum Arbeiten in der Schweiz aus Italien im Jahr 2026.',
@@ -104,6 +113,10 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
   },
   fr: {
+    'tassa-salute-frontalieri': {
+      title: 'Contribution santé italienne des frontaliers',
+      description: 'Contribution santé italienne des frontaliers : décret publié, mise en œuvre régionale et changements proposés dans le projet de budget 2027.',
+    },
     guide: {
       title: 'Guide complet du frontalier',
       description: 'Guide complet pour frontaliers : tout ce qu\'il faut savoir pour travailler en Suisse depuis l\'Italie en 2026.',
@@ -153,6 +166,7 @@ const GUIDE_SOURCE_PATH_TO_SECTION: Record<string, GuideSeoSection> = {
   '/guida-frontaliere/costo-auto-pendolare/': 'car-cost',
   '/guida-frontaliere/confronta-permesso-g-vs-b/': 'permit-compare',
   '/guida-frontaliere/mappa-confine/': 'border-map',
+  '/guida-frontaliere/tassa-salute-frontalieri/': 'tassa-salute-frontalieri',
 };
 
 export function resolveGuideLocaleSeo(section: string, locale: string): GuideLocaleSeo | null {

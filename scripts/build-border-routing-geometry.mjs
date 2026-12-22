@@ -215,7 +215,9 @@ function indexBoundary(boundary) {
   return { lines, byCell };
 }
 
-export function buildDirection(snapshot, chain, toSwitzerland, boundary = indexBoundary(snapshot.boundary)) {
+export function buildDirection(
+  snapshot, chain, toSwitzerland, boundary = indexBoundary(snapshot.boundary), { includeCoordinates = false } = {},
+) {
   const { legs, length } = makeLegs(chain, snapshot.roads);
   const crossings = [];
   for (const leg of legs) {
@@ -258,6 +260,10 @@ export function buildDirection(snapshot, chain, toSwitzerland, boundary = indexB
     distanceMeters: OFFSET_METERS,
     ways,
     boundaryWays: [...boundaryWays].sort((a, b) => a - b),
+    ...(includeCoordinates ? {
+      coordinates: [origin, ...used.filter(leg => leg.start + leg.size < after).map(leg => leg.b), destination]
+        .map(rounded),
+    } : {}),
   };
 }
 

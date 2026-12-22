@@ -46,7 +46,7 @@ max_log_lines=4000
 # for every run. The installed copy can be one run behind while it refreshes.
 # tests/social-robot.test.ts checks that it covers every relative import of
 # run.mjs and of the loader, so a new import cannot silently break the Mac host.
-snapshot_paths="scripts/social-robot scripts/ci/guard-main-tree-shrink.mjs scripts/lib/source-comments.mjs scripts/lib/inline-comment-marker.mjs scripts/lib/is-invoked-directly.mjs scripts/lib/git-fetch-target.mjs scripts/lib/main-push-guard.mjs scripts/lib/single-flight-lock.mjs scripts/lib/stale-fetch-pack-sweep.mjs scripts/lib/social-publish-queue.mjs scripts/lib/social-publish-reservations.mjs scripts/lib/social-publish-outcome.mjs scripts/lib/social-automation-policy.mjs scripts/lib/social-robot-delivery-health.mjs scripts/lib/instagram-engagement.mjs scripts/lib/instagram-community-automation.mjs scripts/lib/instagram-community-topics.mjs scripts/lib/instagram-community-browser.mjs scripts/lib/instagram-community-outcomes.mjs scripts/lib/instagram-insights-browser.mjs scripts/lib/instagram-insights-snapshot.mjs scripts/lib/instagram-media-matching.mjs scripts/lib/instagram-graph-constants.mjs scripts/lib/ga4-service-account.mjs scripts/lib/analytics-settled-window.mjs scripts/lib/social-carousel-video.mjs scripts/lib/github-issue-creator.mjs scripts/load-rc-env.mjs scripts/lib/fetch-with-ref-timeout.mjs scripts/lib/remote-config-template-url.mjs scripts/lib/google-service-account-token.mjs scripts/lib/firestore-admin.mjs scripts/lib/cloud-run-credentials.mjs scripts/lib/social-native-insights-store.mjs scripts/lib/social-native-insights-schema.mjs scripts/lib/social-ga4-contract.mjs scripts/lib/social-channel-attribution.mjs scripts/lib/social-copy-revision.mjs scripts/lib/social-copy-mode.mjs scripts/lib/instagram-story-contract.mjs"
+snapshot_paths="scripts/social-robot scripts/ci/guard-main-tree-shrink.mjs scripts/lib/source-comments.mjs scripts/lib/inline-comment-marker.mjs scripts/lib/is-invoked-directly.mjs scripts/lib/git-fetch-target.mjs scripts/lib/main-push-guard.mjs scripts/lib/single-flight-lock.mjs scripts/lib/stale-fetch-pack-sweep.mjs scripts/lib/social-publish-queue.mjs scripts/lib/social-publish-reservations.mjs scripts/lib/social-publish-outcome.mjs scripts/lib/social-automation-policy.mjs scripts/lib/social-robot-delivery-health.mjs scripts/lib/instagram-engagement.mjs scripts/lib/instagram-community-automation.mjs scripts/lib/instagram-community-topics.mjs scripts/lib/instagram-community-browser.mjs scripts/lib/instagram-community-outcomes.mjs scripts/lib/instagram-insights-browser.mjs scripts/lib/instagram-insights-snapshot.mjs scripts/lib/instagram-media-matching.mjs scripts/lib/instagram-graph-constants.mjs scripts/lib/ga4-service-account.mjs scripts/lib/analytics-settled-window.mjs scripts/lib/social-carousel-video.mjs scripts/lib/github-issue-creator.mjs scripts/load-rc-env.mjs scripts/lib/fetch-with-ref-timeout.mjs scripts/lib/remote-config-template-url.mjs scripts/lib/google-service-account-token.mjs scripts/lib/firestore-admin.mjs scripts/lib/cloud-run-credentials.mjs scripts/lib/social-native-insights-store.mjs scripts/lib/social-native-insights-schema.mjs scripts/lib/social-ga4-contract.mjs scripts/lib/social-channel-attribution.mjs scripts/lib/social-copy-revision.mjs scripts/lib/social-copy-mode.mjs scripts/lib/instagram-story-contract.mjs scripts/lib/tiktok-studio-contract.mjs scripts/lib/tiktok-public-counters.mjs"
 social_robot_issue_title='Social robot Mac host failure'
 
 script_dir=$(CDPATH="" cd -- "$(dirname -- "$0")" && pwd -P) || exit 1
@@ -236,7 +236,7 @@ load_rc_environment() {
   runner=$1
   [ -f "$sa_file" ] || { log "service account missing ($sa_file): Remote Config unavailable, dry run"; return 0; }
   rc_exports=$(GOOGLE_APPLICATION_CREDENTIALS="$sa_file" node "$runner/scripts/load-rc-env.mjs" \
-    --only-env=SOCIAL_AI_LABEL_MODE,SOCIAL_ROBOT_PUBLISHING_MODE,SOCIAL_ROBOT_MODE,SOCIAL_STORY_MODE,SOCIAL_ROBOT_INSIGHTS_SOURCE,SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED,SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED,META_INSTAGRAM_BROWSER_PUBLISHING_APPROVED,META_INSTAGRAM_BROWSER_INSIGHTS_APPROVED,META_INSTAGRAM_BROWSER_COMMUNITY_APPROVED,INSTAGRAM_ACCESS_TOKEN,INSTAGRAM_BUSINESS_ACCOUNT_ID,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,INSTAGRAM_INSIGHTS_WINDOWS \
+    --only-env=TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED,SOCIAL_AI_LABEL_MODE,SOCIAL_ROBOT_PUBLISHING_MODE,SOCIAL_ROBOT_MODE,SOCIAL_STORY_MODE,SOCIAL_ROBOT_INSIGHTS_SOURCE,SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED,SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED,META_INSTAGRAM_BROWSER_PUBLISHING_APPROVED,META_INSTAGRAM_BROWSER_INSIGHTS_APPROVED,META_INSTAGRAM_BROWSER_COMMUNITY_APPROVED,INSTAGRAM_ACCESS_TOKEN,INSTAGRAM_BUSINESS_ACCOUNT_ID,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,INSTAGRAM_INSIGHTS_WINDOWS \
     2>/dev/null) || rc_exports=''
   [ -n "$rc_exports" ] || return 0
   eval "$rc_exports"
@@ -271,8 +271,14 @@ cmd_run() {
       --snapshot "$state_dir/instagram-insights.json" >>"$log_file" 2>&1 || insights_status=$?
     [ "$insights_status" -eq 0 ] || log "browser Insights persistence failed (exit $insights_status)"
   fi
+  tiktok_insights_status=0
+  if [ "$mode" != 'off' ] && [ "${TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED:-}" = 'true' ] && [ -f "$state_dir/tiktok-studio-insights.json" ]; then
+    GOOGLE_APPLICATION_CREDENTIALS="$sa_file" node "$runner/scripts/social-robot/persist-browser-insights.mjs" \
+      --platform=tiktok --snapshot "$state_dir/tiktok-studio-insights.json" >>"$log_file" 2>&1 || tiktok_insights_status=$?
+    [ "$tiktok_insights_status" -eq 0 ] || log "TikTok Studio persistence failed (exit $tiktok_insights_status)"
+  fi
   log "exit $run_status"
-  [ "$run_status" -eq 0 ] && [ "$insights_status" -eq 0 ] || alarm_issue
+  [ "$run_status" -eq 0 ] && [ "$insights_status" -eq 0 ] && [ "$tiktok_insights_status" -eq 0 ] || alarm_issue
   trim_log
   return 0
 }

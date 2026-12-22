@@ -1,7 +1,7 @@
 {
   "crawlerKey": "davos-klosters-bergbahnen",
-  "assembledAt": "2026-12-21T10:47:22.586Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-21T22:54:27.626Z",
+  "runId": "179788682629964780",
   "jobs": [
     {
       "id": "davos-klosters-bergbahnen-708b780574e3",
@@ -46,7 +46,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Service-Restaurant-Bolgen-Plaza-100_j_3958627",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:47:17.758Z",
+      "crawledAt": "2026-12-21T22:54:20.677Z",
       "previousSlugs": [
         "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos"
       ],
@@ -75,7 +75,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:47:17.758Z",
+      "validThrough": "2027-01-20T22:54:20.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Seilbahnmechatroniker-in-Parsenn-100_j_3958639",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:47:17.670Z",
+      "crawledAt": "2026-12-21T22:54:20.582Z",
       "previousSlugs": [
         "seilbahnmechatroniker-in-parsenn-100-davos-klosters-bergbahnen-davos",
         "meccatronico-funiviario-a-parsenn-100-davos-klosters-bergbahnen-ag-davos-761809",
@@ -187,7 +187,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:47:17.670Z",
+      "validThrough": "2027-01-20T22:54:20.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -233,7 +233,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Mitarbeiter-in-Skilift-Rinerhorn-100_j_4048053",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:47:17.429Z",
+      "crawledAt": "2026-12-21T22:54:20.494Z",
       "previousSlugs": [
         "mitarbeiter-in-skilift-rinerhorn-100-davos-klosters-bergbahnen-davos"
       ],
@@ -267,7 +267,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T10:47:17.429Z",
+      "validThrough": "2027-02-01T22:54:20.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -313,7 +313,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebselektriker-in-Immobilienunterhalt-100_j_3958640",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:47:17.189Z",
+      "crawledAt": "2026-12-21T22:54:20.458Z",
       "previousSlugs": [
         "betriebselektriker-in-immobilienunterhalt-100-davos-klosters-bergbahnen-davos",
         "industrial-electrician-realestate-maintenance-100-davos-klosters-bergbahnen-ag-davos",
@@ -361,7 +361,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:47:17.189Z",
+      "validThrough": "2027-01-20T22:54:20.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -407,7 +407,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebs-Mechaniker-in-Parsenn-100_j_3958638",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:47:17.093Z",
+      "crawledAt": "2026-12-21T22:54:20.361Z",
       "previousSlugs": [
         "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos",
         "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-7038e2eb",
@@ -437,7 +437,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "operating-mechanic-in-parsenn-100-davos-klosters-bergbahnen-ag-davos",
           "operations-mechanic-parsenn-100-davos-klosters-bergbahnen-ag-davos-21bde3",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-62761b6b",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-cb875572",
@@ -456,9 +455,11 @@
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-33bf99f4",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-ae4b587e",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-213287be",
-          "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-0bea5454"
+          "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-0bea5454",
+          "operating-mechanic-in-parsenn-100-davos-klosters-bergbahnen-ag-davos"
         ],
         "en": [
+          "operating-mechanic-in-parsenn-100-davos-klosters-bergbahnen-ag-davos",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-0bea5454",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-213287be",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-ae4b587e",
@@ -478,6 +479,7 @@
           "operating-mechanic-in-parsenn-100-davos-klosters-bergbahnen-ag-davos-9dbd11"
         ],
         "de": [
+          "operating-mechanic-in-parsenn-100-davos-klosters-bergbahnen-ag-davos",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-0bea5454",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-213287be",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-ae4b587e",
@@ -495,6 +497,7 @@
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-cb875572"
         ],
         "fr": [
+          "operating-mechanic-in-parsenn-100-davos-klosters-bergbahnen-ag-davos",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-0bea5454",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-213287be",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-ae4b587e",
@@ -533,7 +536,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:47:17.093Z",
+      "validThrough": "2027-01-20T22:54:20.361Z",
       "validThroughSource": "last-observed-window"
     }
   ]

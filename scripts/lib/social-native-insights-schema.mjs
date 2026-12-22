@@ -1,3 +1,5 @@
+import { validatePublicTikTokCounters } from './tiktok-public-counters.mjs';
+import { validateTikTokStudioSnapshots } from './tiktok-studio-contract.mjs';
 import {
   SOCIAL_GA4_ACTION_EVENT_NAMES,
   SOCIAL_GA4_CHANNELS,
@@ -30,7 +32,7 @@ const SOURCE_NAMES = new Set([
   'instagramAudience', 'tiktokAudience', 'facebookAudience', 'linkedinAudience',
   'telegramAudience', 'youtubeShortsAudience', 'threadsAudience', 'socialRobotDelivery',
   'socialSiteOutcomes', 'linkedinFollowerGains',
-  'instagramPostInsights', 'instagramStoryInsights',
+  'instagramPostInsights', 'instagramStoryInsights', 'tiktokStudioInsights',
 ]);
 const HEALTH_SIGNAL_SOURCES = new Set([
   'instagramPostInsights', 'tiktokPostInsights', 'facebookPostInsights', 'linkedinMemberPostInsights',
@@ -623,6 +625,8 @@ export function validateSocialNativeInsightsDocument(document, { asOf = new Date
   validateCommunityOutcomes(document.communityOutcomes, nowMs);
   validateSocialRobotDelivery(document.robotDelivery, nowMs);
   validateInstagramStoryRows(document, nowMs);
+  validateTikTokStudioSnapshots(document.tiktokStudioSnapshots ?? [], nowMs);
+  validatePublicTikTokCounters(document.tiktokPublicCounters ?? [], nowMs);
   const audienceRows = document.audienceSnapshots === undefined ? [] : document.audienceSnapshots;
   if (!Array.isArray(audienceRows)) throw new Error('social audience snapshots must be an array');
   const audienceSeen = new Set();

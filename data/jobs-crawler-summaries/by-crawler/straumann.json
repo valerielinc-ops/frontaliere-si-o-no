@@ -1,7 +1,7 @@
 {
   "key": "straumann",
   "label": "Straumann",
-  "generatedAt": "2026-12-21T10:50:01.062Z",
+  "generatedAt": "2026-12-21T23:12:09.965Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 6992,
-  "avgDurationMs": 6992,
+  "durationMs": 9360,
+  "avgDurationMs": 9360,
   "durationHistory": [
-    6992
+    9360
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "straumann-5f31e06a741e",
-      "slug": "apu-manager-straumann-ch",
+      "slug": "responsabile-apu-straumann-villeret",
       "company": "Straumann",
       "companyKey": "straumann",
       "companyDomain": "straumann.com",
@@ -35,7 +36,7 @@
       "url": "https://careers.straumann.com/global/en/job/22797/apu-manager",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:49:55.844Z",
+      "crawledAt": "2026-12-21T23:12:02.046Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "postalCode": "2613",
@@ -53,24 +54,23 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://careers.straumann.com/global/en/job/22797/apu-manager",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-21T10:49:55.844Z",
       "salaryMin": 105500,
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:49:55.844Z",
+      "validThrough": "2027-03-21T23:12:02.046Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:49:55.844Z",
-      "_qualityScore": 84,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 23,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -85,7 +85,7 @@
       "url": "https://careers.straumann.com/global/en/job/22927/head-of-global-health-safety-operations-m-f-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:49:55.549Z",
+      "crawledAt": "2026-12-21T23:12:01.872Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:49:55.549Z",
+      "validThrough": "2027-03-19T23:12:01.872Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://careers.straumann.com/global/en/job/22497/cdc-operations-manager-m-f-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:49:55.341Z",
+      "crawledAt": "2026-12-21T23:12:01.641Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -153,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:49:55.341Z",
+      "validThrough": "2027-02-03T23:12:01.641Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -175,7 +175,7 @@
       "url": "https://careers.straumann.com/global/en/job/22795/mecanicien-de-maintenance-machines-speciales",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:49:55.069Z",
+      "crawledAt": "2026-12-21T23:12:01.446Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "postalCode": "2613",
@@ -198,7 +198,7 @@
       "salarySource": "estimated",
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:49:55.069Z",
+      "validThrough": "2027-03-02T23:12:01.446Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -220,7 +220,7 @@
       "url": "https://careers.straumann.com/global/en/job/22479/zahntechniker-design-digital-cad-w-m-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:54.879Z",
+      "crawledAt": "2026-12-21T23:12:01.256Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -242,7 +242,7 @@
       "postalCode": "4310",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:49:54.879Z",
+      "validThrough": "2027-03-21T23:12:01.256Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -264,7 +264,7 @@
       "url": "https://careers.straumann.com/global/en/job/21681/global-medical-education-life-cycle-and-demo-materials-manager",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:49:54.693Z",
+      "crawledAt": "2026-12-21T23:12:01.087Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -287,7 +287,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:49:54.693Z",
+      "validThrough": "2027-01-20T23:12:01.087Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -309,7 +309,7 @@
       "url": "https://careers.straumann.com/global/en/job/19026/apprentissage-mecanicien-de-production-et-polymecanicien-cfc",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:49:54.482Z",
+      "crawledAt": "2026-12-21T23:12:00.880Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
       "postalCode": "2613",
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:49:54.482Z",
+      "validThrough": "2027-01-20T23:12:00.880Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -343,5 +343,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }

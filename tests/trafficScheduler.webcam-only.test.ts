@@ -40,20 +40,27 @@ const { adminState, firestore, Timestamp } = vi.hoisted(() => {
     budgetDoc: undefined as { month?: string; count?: number } | undefined,
     trafficBudgets: new Map<string, { month?: string; period?: string; count?: number | string }>(),
   };
-  const Timestamp = { now: () => ({ __ts: Date.now() }) };
+  const Timestamp = { now: () => {
+    const now = new Date();
+    return { __ts: now.getTime(), toDate: () => now };
+  } };
   const firestore = {
       // saveTrafficToFirestore: db.batch() then batch.set(currentRef|historyRef)
-      batch: () => ({
-        set: (ref: { __collection?: string }, data: Record<string, unknown>) => {
-          if (ref && ref.__collection === 'trafficCurrent') {
-            adminState.savedCurrent.push(data);
-          }
-          if (ref && ref.__collection === 'trafficHistorySnapshot') {
-            adminState.savedHistory.push(data);
-          }
-        },
-        commit: async () => {},
-      }),
+      batch: () => {
+        const writes: { writeTime: string }[] = [];
+        return {
+          set: (ref: { __collection?: string; __id?: string }, data: Record<string, unknown>) => {
+            writes.push({ writeTime: ref.__collection + '/' + ref.__id });
+            if (ref.__collection === 'trafficCurrent') {
+              adminState.savedCurrent.push(data);
+            }
+            if (ref.__collection === 'trafficHistorySnapshot') {
+              adminState.savedHistory.push(data);
+            }
+          },
+          commit: async () => writes,
+        };
+      },
       // reserveHereTransactionBudget: db.collection('meta').doc(...).
       // saveTrafficToFirestore: db.collection('trafficCurrent'|'trafficHistory').
       collection: (name: string) => ({
@@ -177,6 +184,23 @@ afterEach(() => {
 });
 
 describe('saveTrafficToFirestore shadow history', () => {
+  it('pairs the receipt only with the corresponding current writes', async () => {
+    const { saveTrafficToFirestore } = await import('../functions/src/trafficSchedulerCore.js');
+    const onBatchCommitted = vi.fn();
+    await saveTrafficToFirestore([
+      { crossingName: 'Chiasso-Brogeda' },
+      { crossingName: 'Gaggiolo' },
+    ], onBatchCommitted);
+    expect(onBatchCommitted).toHaveBeenCalledTimes(1);
+    expect(onBatchCommitted).toHaveBeenCalledWith({
+      lastUpdate: expect.any(String),
+      writeTimes: new Map([
+        ['chiasso-brogeda', 'trafficCurrent/chiasso-brogeda'],
+        ['gaggiolo', 'trafficCurrent/gaggiolo'],
+      ]),
+    });
+  });
+
   it('keeps baseline observations out of the current public document', async () => {
     const { saveTrafficToFirestore } = (await import(
       '../functions/src/trafficSchedulerCore.js'
@@ -733,9 +757,11 @@ describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
       expect(provisional).toBeDefined();
       const { lat, lng } = provisional!;
       expect(routes.some(({ pathname }) => pathname.includes(`/${lat},${lng}:${lat + 0.01},${lng}/json`))).toBe(true);
+      const verified = BORDER_CROSSINGS.filter(({ name }) =>
+        routingGeometries.get(slugifyCrossingName(name))?.status === 'verified').length;
       const line = log.mock.calls.find(([tag]) => String(tag).includes('Traffic request geometry:'));
       expect(JSON.parse(String(line?.[1]))).toMatchObject({
-        direction, preflight: 'verified', crossings: { verified: 16, provisionalOffset: 125 },
+        direction, preflight: 'verified', crossings: { verified, provisionalOffset: BORDER_CROSSINGS.length - verified },
       });
       expect(adminState.savedCurrent[0]).toMatchObject({ waitTimeMinutes: 0, waitQuality: 'live' });
       expect(adminState.savedCurrent[0]).not.toHaveProperty('routingGeometries');

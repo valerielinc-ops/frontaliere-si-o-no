@@ -52,6 +52,42 @@ export const RELEASES: Release[] = [
     ],
   },
   {
+    version: '3.103.4',
+    date: '2026-12-22',
+    titleKey: 'whatsNew.v31034.title',
+    items: [
+      {
+        type: 'fix',
+        titleKey: 'whatsNew.v31034.healthContribution.title',
+        descKey: 'whatsNew.v31034.healthContribution.desc',
+      },
+    ],
+  },
+  {
+    version: '3.103.3',
+    date: '2026-12-21',
+    titleKey: 'whatsNew.v31033.title',
+    items: [
+      {
+        type: 'fix',
+        titleKey: 'whatsNew.v31033.eoc.title',
+        descKey: 'whatsNew.v31033.eoc.desc',
+      },
+    ],
+  },
+  {
+    version: '3.103.2',
+    date: '2026-12-21',
+    titleKey: 'whatsNew.v31032.title',
+    items: [
+      {
+        type: 'fix',
+        titleKey: 'whatsNew.v31032.exchange.title',
+        descKey: 'whatsNew.v31032.exchange.desc',
+      },
+    ],
+  },
+  {
     version: '3.103.1',
     date: '2026-12-21',
     titleKey: 'whatsNew.v31031.title',

@@ -780,7 +780,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "ListItem", "position": 1, "name": "Permessi di Lavoro G e B", "url": `${BASE_URL}/guida-frontaliere/permessi-di-lavoro/` },
  { "@type": "ListItem", "position": 2, "name": "Tempi Attesa Dogana", "url": `${BASE_URL}/traffico-dogane/` },
  { "@type": "ListItem", "position": 3, "name": "Primo Giorno di Lavoro", "url": `${BASE_URL}/guida-frontaliere/primo-giorno-lavoro/` },
- { "@type": "ListItem", "position": 4, "name": "Tassa Salute Frontalieri 2026", "url": `${BASE_URL}/guida-frontaliere/tassa-salute-frontalieri/` },
+ { "@type": "ListItem", "position": 4, "name": "Tassa salute frontalieri", "url": `${BASE_URL}/guida-frontaliere/tassa-salute-frontalieri/` },
  { "@type": "ListItem", "position": 5, "name": "LAMal Frontalieri — Guida Pillar", "url": `${BASE_URL}/guida-frontaliere/lamal-frontalieri/` },
  { "@type": "ListItem", "position": 6, "name": "Trasferire Auto in Svizzera", "url": `${BASE_URL}/guida-frontaliere/trasferire-auto-svizzera/` },
  { "@type": "ListItem", "position": 7, "name": "Disoccupazione Transfrontaliera", "url": `${BASE_URL}/guida-frontaliere/disoccupazione-transfrontaliera/` },
@@ -6831,23 +6831,23 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // ───────────────────────────────────────────────────────────────
 
  'tassa-salute-frontalieri': {
- title: 'Tassa Salute Frontalieri 2026: Importo, Chi Paga e Regole',
- h1: 'Tassa salute frontalieri 2026 — importo, chi paga, Lombardia e Piemonte',
- description: 'Tassa salute frontalieri 2026: contributo SSN, calcolo del 3–6% sul salario netto e stato in Lombardia e Piemonte.',
+ title: 'Tassa salute frontalieri: contributo SSN e proposta 2027',
+ h1: 'Tassa salute frontalieri: decreto, regioni e proposta 2027',
+ description: 'Tassa salute frontalieri: contributo SSN sul salario netto, attuazione regionale e proposta di bilancio 2027.',
  keywords: 'tassa salute frontalieri, contributo sanitario SSN, vecchi frontalieri, salario netto, quota regionale',
- ogTitle: 'Tassa Salute Frontalieri 2026 — Importo e Chi Paga',
- ogDescription: 'Contributo SSN per frontalieri: chi è interessato, importo 3–6%, diritto d’opzione e attuazione regionale.',
+ ogTitle: 'Tassa salute frontalieri: contributo SSN e proposta 2027',
+ ogDescription: 'Il decreto sul contributo SSN, l’attuazione regionale e le modifiche proposte nel bilancio 2027.',
  canonicalPath: '/guida-frontaliere/tassa-salute-frontalieri/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Tassa salute frontalieri 2026: importo, esenzioni e funzionamento",
- "description": "Contributo sanitario previsto dalla legge italiana 213/2023 e dal decreto 14 novembre 2025: condizioni, quota sul netto e competenze regionali.",
+ "headline": "Tassa salute frontalieri: decreto, regioni e proposta 2027",
+ "description": "Contributo SSN previsto dal decreto 14 novembre 2025, competenze regionali e modifiche proposte nel bilancio 2027.",
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "datePublished": "2026-04-22",
- "dateModified": "2026-10-31",
+ "dateModified": "2026-12-22",
  "inLanguage": "it",
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/tassa-salute-frontalieri/`,
  "speakable": SPEAKABLE_SECTION

@@ -1,0 +1,57 @@
+import { isAmbiguousSocialPublishResponse } from '../lib/social-publish-outcome.mjs';
+
+const PHASES = new Map([
+  ['Apri sessione Reel Facebook', 'fb-start'],
+  ['ID Reel Facebook mancante', 'fb-media-id'],
+  ['Endpoint di upload Reel Facebook inatteso', 'fb-upload-endpoint'],
+  ['Carica Reel Facebook', 'fb-upload'],
+  ['Upload Reel Facebook non confermato', 'fb-upload'],
+  ['Completa Reel Facebook', 'fb-finish'],
+  ['Completamento Reel Facebook non confermato', 'fb-finish'],
+  ['Leggi bozza Facebook', 'fb-read'],
+  ['Apri sessione video LinkedIn', 'li-start'],
+  ['URN video LinkedIn mancante', 'li-media-id'],
+  ['Intervalli LinkedIn mancanti', 'li-parts'],
+  ['Intervalli LinkedIn discontinui o fuori dal file', 'li-parts'],
+  ['Intervalli LinkedIn incompleti', 'li-parts'],
+  ['Endpoint di upload LinkedIn inatteso', 'li-upload-endpoint'],
+  ['Carica parte video LinkedIn', 'li-upload'],
+  ['ETag della parte LinkedIn mancante', 'li-etag'],
+  ['Completa upload LinkedIn', 'li-finalize'],
+  ['Leggi video LinkedIn', 'li-read'],
+  ['LinkedIn non ha confermato il completamento del media', 'li-read'],
+]);
+
+export class VideoApiError extends Error {
+  constructor(operation, response, reason = 'validation') {
+    super(`${operation}: risposta API non conclusiva o negativa${response ? ` (HTTP ${response.status})` : ''}`);
+    this.phase = PHASES.get(operation);
+    this.reason = reason;
+    this.status = response?.status ?? null;
+    this.ambiguous = !response || response.ok || isAmbiguousSocialPublishResponse(response);
+  }
+}
+
+export async function apiRequest(fetchImpl, operation, url, options = {}) {
+  let response;
+  try {
+    response = await fetchImpl(url, {
+      ...options,
+      redirect: 'error',
+      signal: AbortSignal.timeout(60_000),
+    });
+  } catch {
+    throw new VideoApiError(operation, undefined, 'transport');
+  }
+  if (!response.ok) throw new VideoApiError(operation, response, 'status');
+  return response;
+}
+
+export async function apiJson(fetchImpl, operation, url, options) {
+  const response = await apiRequest(fetchImpl, operation, url, options);
+  const result = await response.json().catch(() => null);
+  if (!result || result.error) throw new VideoApiError(operation, response, 'json');
+  return result;
+}
+
+export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
