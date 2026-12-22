@@ -92,7 +92,7 @@ import { ARTICLE_HUB_CARD_LIMIT, renderArticleHubCards, renderArticleHubGridBloc
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries.ts';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
-import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata';
+import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
 import { renderSpaTabEditorial, resolveSpaTabStaticPage, spaTabLocaleSeo } from './shared/spaTabStaticContent';
 import { isPasteLinkStaticPage, renderPasteLinkEditorial } from './shared/pasteLinkStaticContent';

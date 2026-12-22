@@ -9,7 +9,7 @@
 
 import { FISCAL_PARAMS_UPDATED_AT } from '../contentDates';
 import type { SEOMetadata } from '../seoService';
-import { EXCHANGE_METADATA } from './exchangeMetadata';
+import { EXCHANGE_METADATA } from './exchangeMetadata.mjs';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
 

@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -8,7 +9,9 @@ import deCore from '../services/locales/de-core';
 import enCore from '../services/locales/en-core';
 import frCore from '../services/locales/fr-core';
 import itCore from '../services/locales/it-core';
-import { EXCHANGE_COMPARATOR_PATH } from '../services/seo/exchangeMetadata';
+import { EXCHANGE_COMPARATOR_PATH } from '../services/seo/exchangeMetadata.mjs';
+import { parseSeoEntries } from '../scripts/lib/llms-txt-generator.mjs';
+import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 
 const site = 'https://frontaliereticino.ch';
 const routes = [
@@ -47,4 +50,17 @@ it('publishes the SPA exchange metadata and the reference table on all four stat
   } finally {
     rmSync(destination, { recursive: true, force: true });
   }
+});
+
+it('publishes the exchange copy in llms.txt without changing the adjacent mobile entry', () => {
+  const entries = parseSeoEntries(process.cwd(), fs);
+  expect(entries.get(EXCHANGE_COMPARATOR_PATH.slice(0, -1))).toEqual({
+    title: itCore['seo.exchange.title'],
+    desc: itCore['seo.exchange.description'].slice(0, 160),
+  });
+  const mobile = SEO_PAGES_METADATA.mobile;
+  expect(entries.get(mobile.canonicalPath!.slice(0, -1))).toEqual({
+    title: mobile.title.replace(/\s*\|\s*Frontaliere Ticino$/, ''),
+    desc: mobile.description.slice(0, 160),
+  });
 });

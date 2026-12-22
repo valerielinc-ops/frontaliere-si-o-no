@@ -1,4 +1,4 @@
-import { EXCHANGE_METADATA } from '../seo/exchangeMetadata';
+import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
 // Italian translations — core page chunk
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 const translations: Record<string, string> = {

@@ -17,4 +17,4 @@ export const EXCHANGE_METADATA = {
   title: "Change CHF en EUR : cours de référence et frais",
   description: "Convertissez des francs suisses en euros au cours de référence daté. Consultez l’historique et estimez le résultat avec des frais en CHF ou en EUR.",
  },
-} as const;
+};

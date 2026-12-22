@@ -1,4 +1,4 @@
-import { EXCHANGE_METADATA } from '../seo/exchangeMetadata';
+import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
 const frCore: Record<string, string> = {
