@@ -1,6 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { gunzipSync } from 'node:zlib';
-import { boundedBody, openRangeRelay } from './overture.mjs';
+import { boundedBody, digest, openRangeRelay } from './overture.mjs';
 
 const CATALOG = 'https://index.commoncrawl.org/collinfo.json';
 const ARCHIVE = 'https://data.commoncrawl.org';
@@ -20,6 +20,16 @@ export const LOCATOR_CRAWL = 'CC-MAIN-2026-51';
 export const LOCATOR_SHARDS = 300;
 export const LOCATOR_MAX_BYTES = 16 * 1024 ** 2;
 export const LOCATOR_EXPECTED_BYTES = Object.freeze({ 'personio.com': 20_767_527, 'refline.ch': 20_407_691 });
+const LOCATOR_REFERENCES = Object.freeze({
+  [LOCATOR_CRAWL]: LOCATOR_EXPECTED_BYTES,
+  'CC-MAIN-2026-47': Object.freeze({ 'personio.com': 23_231_491, 'refline.ch': 20_395_639 }),
+});
+
+export function locatorReference(crawl) {
+  if (!Object.hasOwn(LOCATOR_REFERENCES, crawl)) throw new Error('Raccolta locator non supportata');
+  return LOCATOR_REFERENCES[crawl];
+}
+
 const FULL_USER_AGENT = 'FrontalieriTicino-Prospector-Metadata/1 (https://frontaliereticino.ch/)';
 
 const PROVIDERS = [
@@ -101,9 +111,10 @@ export async function selectCommonCrawlShards(signal, fetcher = fetch, {
   const collections = [];
   for (const crawl of crawls) {
     const manifest = ARCHIVE + '/crawl-data/' + crawl + '/cc-index-table.paths.gz';
-    const lines = gunzipSync(await load(manifest), { maxOutputLength: MAX_CATALOG_MANIFEST_BYTES });
+    const compressedManifest = await load(manifest);
+    const lines = gunzipSync(compressedManifest, { maxOutputLength: MAX_CATALOG_MANIFEST_BYTES });
     const paths = warcShards(lines.toString('utf8'), crawl);
-    collections.push({ crawl, manifest, paths });
+    collections.push({ crawl, manifest, paths, manifestSha256: digest(compressedManifest) });
   }
   return { catalog: CATALOG, catalogManifestBytes, collections };
 }
@@ -379,8 +390,9 @@ function aggregateFullShard(aggregate, report) {
 
 export async function runFullMetadata({
   signal, inspect, fetcher = fetch, intervalMs = FULL_MIN_REQUEST_INTERVAL_MS,
-  locator = false, byteLimit = locator ? LOCATOR_MAX_BYTES : FULL_MAX_METADATA_BYTES,
+  locator = false, locatorCrawl = LOCATOR_CRAWL, byteLimit = locator ? LOCATOR_MAX_BYTES : FULL_MAX_METADATA_BYTES,
 }) {
+  const expectedByProvider = locator ? locatorReference(locatorCrawl) : null;
   const shardLimit = locator ? LOCATOR_SHARDS : FULL_MAX_SHARDS;
   const rangeRequestLimit = locator ? LOCATOR_SHARDS * 3 : FULL_MAX_RANGE_REQUESTS;
   const requestLimit = locator ? rangeRequestLimit + 1 : FULL_MAX_REQUESTS;
@@ -424,11 +436,11 @@ export async function runFullMetadata({
     const inventory = await selectCommonCrawlShards(signal, request, {
       onBytes: bytes => { catalogManifestBytes += bytes; },
       limit: Math.min(exactByteLimit, MAX_CATALOG_MANIFEST_BYTES),
-      pinnedCrawl: locator ? LOCATOR_CRAWL : null,
+      pinnedCrawl: locator ? locatorCrawl : null,
     });
     plannedShards = inventory.collections.reduce((total, collection) => total + collection.paths.length, 0);
-    for (const { crawl, manifest, paths } of inventory.collections) {
-      summaries.push({ crawl, manifest, plannedShards: paths.length, validatedShards: 0,
+    for (const { crawl, manifest, paths, manifestSha256 } of inventory.collections) {
+      summaries.push({ crawl, manifest, ...(locator && { manifestSha256 }), plannedShards: paths.length, validatedShards: 0,
         groups: 0, excluded: 0, overlapping: 0, unknown: 0, projectionUnknown: 0,
         compressedBytes: {}, statistics: {}, byProvider: {} });
     }
@@ -461,7 +473,7 @@ export async function runFullMetadata({
     stopReason = signal.aborted ? 'duration-cap' : error instanceof MetadataStop ? error.message : 'catalog-or-source-error';
   }
 
-  const locatorResult = locator && Object.fromEntries(Object.entries(LOCATOR_EXPECTED_BYTES).map(([domain, expectedBytes]) => {
+  const locatorResult = expectedByProvider && Object.fromEntries(Object.entries(expectedByProvider).map(([domain, expectedBytes]) => {
     const counts = summaries[0]?.byProvider[domain];
     const match = matches.get(domain);
     const verified = stopReason === null && counts?.overlapping === 1 && counts.unknown === 0
