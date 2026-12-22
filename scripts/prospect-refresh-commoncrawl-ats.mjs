@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import {
   FULL_MAX_METADATA_BYTES, FULL_MAX_RANGE_REQUESTS, FULL_MAX_REQUESTS, FULL_MAX_SHARDS, FULL_MIN_REQUEST_INTERVAL_MS,
-  LOCATOR_CRAWL, LOCATOR_EXPECTED_BYTES, LOCATOR_MAX_BYTES, LOCATOR_SHARDS,
+  LOCATOR_CRAWL, LOCATOR_MAX_BYTES, LOCATOR_SHARDS, locatorReference,
   MAX_CATALOG_MANIFEST_BYTES, MAX_DATA_RANGE_BYTES, MAX_PARQUET_REQUESTS, MAX_SHARDS_PER_CRAWL,
   MAX_TOTAL_METADATA_BYTES, PROJECTED_COLUMNS, readParquetMetadata, registryCoverage, runFullMetadata, selectCommonCrawlShards, summarizeRowGroups,
 } from './lib/prospector/sources/commoncrawl-ats.mjs';
@@ -68,19 +68,22 @@ async function inspectFooter(file, signal, providers, locate) {
 
 async function main() {
   const mode = process.argv[2];
-  if (process.argv.length !== 3 || !['--dry-run', '--full-metadata', '--locator'].includes(mode)) {
-    throw new Error('Uso: node scripts/prospect-refresh-commoncrawl-ats.mjs --dry-run|--full-metadata|--locator');
+  const locator = mode === '--locator';
+  const locatorCrawl = process.argv[3] ?? LOCATOR_CRAWL;
+  if (!['--dry-run', '--full-metadata', '--locator'].includes(mode)
+      || (process.argv.length !== 3 && !(locator && process.argv.length === 4))) {
+    throw new Error('Uso: node scripts/prospect-refresh-commoncrawl-ats.mjs --dry-run|--full-metadata|--locator [raccolta]');
   }
   const full = mode === '--full-metadata';
-  const locator = mode === '--locator';
+  const expectedByProvider = locator ? locatorReference(locatorCrawl) : null;
   const started = performance.now();
   const signal = AbortSignal.timeout(locator ? LOCATOR_TIMEOUT_MS : full ? FULL_TIMEOUT_MS : TIMEOUT_MS);
   const registryPath = new URL('../data/prospector/platforms.json', import.meta.url);
   const registry = JSON.parse(await readFile(registryPath, { signal, encoding: 'utf8' }));
   const coverage = registryCoverage(registry);
-  const providers = locator ? coverage.filter(({ domain }) => Object.hasOwn(LOCATOR_EXPECTED_BYTES, domain)) : coverage;
+  const providers = expectedByProvider ? coverage.filter(({ domain }) => Object.hasOwn(expectedByProvider, domain)) : coverage;
   const measurable = providers.filter(provider => provider.intervals.length > 0);
-  if (!measurable.length || (locator && measurable.length !== Object.keys(LOCATOR_EXPECTED_BYTES).length)) {
+  if (!measurable.length || (expectedByProvider && measurable.length !== Object.keys(expectedByProvider).length)) {
     throw new Error('Registro senza piattaforme misurabili per il modo richiesto');
   }
   const directory = await mkdtemp(join(tmpdir(), 'prospector-commoncrawl-ats-'));
@@ -92,11 +95,11 @@ async function main() {
       return inspectFooter(footer, signal, providers, locator);
     }
     if (locator) {
-      const result = await runFullMetadata({ signal, inspect, locator });
+      const result = await runFullMetadata({ signal, inspect, locator, locatorCrawl });
       const matchesReference = Object.values(result.locatorsByProvider)
         .every(provider => provider.comparison === 'matches-reference');
       console.log(JSON.stringify({
-        mode: 'locator', ...result, crawl: LOCATOR_CRAWL, matchesReference,
+        mode: 'locator', ...result, crawl: locatorCrawl, matchesReference,
         durationMs: Math.round(performance.now() - started), projectedColumns: PROJECTED_COLUMNS,
         scope: 'footer estimates only; locator does not prove ATS paths, tenants or jobs',
         caps: { shards: LOCATOR_SHARDS, rangeRequests: LOCATOR_SHARDS * 3, totalRequests: LOCATOR_SHARDS * 3 + 1,

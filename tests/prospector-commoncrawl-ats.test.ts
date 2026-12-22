@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import {
@@ -232,15 +233,17 @@ describe('Common Crawl ATS metadata', () => {
       validatedShards: 0, metadataRange: { requests: 1, requestedBytes: 8 } });
   });
 
-  function locatorFixture(mode = 'ok') {
+  function locatorFixture(mode = 'ok', crawl = recent) {
     const shardCount = mode === 'short-manifest' ? 299 : 300;
     const manifest = Array.from({ length: shardCount }, (_, n) =>
-      path(recent, 'warc', String(n).padStart(5, '0'))).join('\n');
-    const source = 'https://data.commoncrawl.org/crawl-data/' + recent + '/cc-index-table.paths.gz';
+      path(crawl, 'warc', String(n).padStart(5, '0'))).join('\n');
+    const compressedManifest = gzipSync(manifest);
+    const manifestSha256 = createHash('sha256').update(compressedManifest).digest('hex');
+    const source = 'https://data.commoncrawl.org/crawl-data/' + crawl + '/cc-index-table.paths.gz';
     const fetcher = async (resource: string | URL | Request, request?: RequestInit) => {
       const url = String(resource);
-      if (url === source) return new Response(gzipSync(manifest));
-      expect(url).toContain('crawl=' + recent + '/subset=warc/');
+      if (url === source) return new Response(compressedManifest);
+      expect(url).toContain('crawl=' + crawl + '/subset=warc/');
       const headers = new Headers(request?.headers);
       const range = headers.get('range');
       expect(fullRanges).toContain(range);
@@ -265,17 +268,19 @@ describe('Common Crawl ATS metadata', () => {
       const group = (row_group_id: number, bound: string, projected_bytes: number) => ({
         row_group_id, min: bound, max: bound, projected_bytes, projected_columns: 3, compressed_bytes: 30_000_000,
       });
-      const personio = group(0, 'com,personio,tenant)/suppressed', LOCATOR_EXPECTED_BYTES['personio.com']);
-      const refline = group(mode === 'invalid-ordinal' ? 4 : 1, 'ch,refline,apply)/3142', LOCATOR_EXPECTED_BYTES['refline.ch']);
+      const personioBytes = crawl === prior && mode !== 'wrong-projection' ? 23_231_491 : LOCATOR_EXPECTED_BYTES['personio.com'];
+      const reflineBytes = crawl === prior ? 20_395_639 : LOCATOR_EXPECTED_BYTES['refline.ch'];
+      const personio = group(0, 'com,personio,tenant)/suppressed', personioBytes);
+      const refline = group(mode === 'invalid-ordinal' ? 4 : 1, 'ch,refline,apply)/3142', reflineBytes);
       const groups = first ? [personio, refline] : [group(0, 'aa,a)/', 10)];
       if (first && mode === 'discordant') groups.push({ ...personio, row_group_id: 2 });
       return summarizeRowGroups(schema, groups, locatorProviders, true);
     };
-    return { locator: true, signal: AbortSignal.timeout(5000), fetcher, inspect, intervalMs: 0 };
+    return { options: { locator: true, signal: AbortSignal.timeout(5000), fetcher, inspect, intervalMs: 0 }, manifestSha256 };
   }
 
   it('locates both pinned-reference groups across exactly 300 shards and exports no raw bounds', async () => {
-    const result = await runFullMetadata(locatorFixture());
+    const result = await runFullMetadata(locatorFixture().options);
     expect(result).toMatchObject({
       coverage: 'complete', plannedShards: 300, validatedShards: 300, totalRequests: 901,
       metadataRange: { requests: 900 }, observedDataRangeBytes: 0,
@@ -290,8 +295,46 @@ describe('Common Crawl ATS metadata', () => {
     expect(JSON.stringify(result)).not.toMatch(/suppressed|3142|com,personio/u);
   });
 
+  it('locates the older collection using its own projections and hashes the compressed manifest once', async () => {
+    const { options, manifestSha256 } = locatorFixture('ok', prior);
+    const result = await runFullMetadata({ ...options, locatorCrawl: prior });
+    expect(result).toMatchObject({
+      coverage: 'complete', plannedShards: 300, validatedShards: 300, totalRequests: 901,
+      metadataRange: { requests: 900 }, observedDataRangeBytes: 0,
+      collections: [{ crawl: prior, manifestSha256 }],
+      locatorsByProvider: {
+        'personio.com': { comparison: 'matches-reference', locator: {
+          manifestEntry: path(prior), etag: '"pinned"', rowGroup: 0, fileBytes: 81, projectedCompressedBytes: 23_231_491,
+        } },
+        'refline.ch': { comparison: 'matches-reference', locator: {
+          manifestEntry: path(prior), etag: '"pinned"', rowGroup: 1, fileBytes: 81, projectedCompressedBytes: 20_395_639,
+        } },
+      },
+    });
+    expect(result.catalogManifestBytes + result.metadataRange.requestedBytes).toBeLessThanOrEqual(16 * 1024 ** 2);
+  });
+
+  it('withholds an older locator with a discordant projection despite an exact overlap count', async () => {
+    const { options } = locatorFixture('wrong-projection', prior);
+    const result = await runFullMetadata({ ...options, locatorCrawl: prior });
+    expect(result.locatorsByProvider).toMatchObject({
+      'personio.com': { comparison: 'discordant', observedOverlap: 1, locator: null },
+      'refline.ch': { comparison: 'matches-reference' },
+    });
+  });
+
+  it('rejects an unsupported locator collection before any request', async () => {
+    const { options } = locatorFixture();
+    let calls = 0;
+    await expect(runFullMetadata({ ...options, locatorCrawl: 'CC-MAIN-2025-51', fetcher: async () => {
+      calls++;
+      throw new Error('Unexpected fetch');
+    } })).rejects.toThrow('Raccolta locator non supportata');
+    expect(calls).toBe(0);
+  });
+
   it('reports a discordant count without exporting a locator for that provider', async () => {
-    const result = await runFullMetadata(locatorFixture('discordant'));
+    const result = await runFullMetadata(locatorFixture('discordant').options);
     expect(result).toMatchObject({ coverage: 'complete', locatorsByProvider: {
       'personio.com': { comparison: 'discordant', observedOverlap: 2, locator: null },
       'refline.ch': { comparison: 'matches-reference' },
@@ -303,7 +346,7 @@ describe('Common Crawl ATS metadata', () => {
     ['changed-etag', 'etag-missing-or-changed', 2],
     ['invalid-ordinal', 'duckdb-footer-decode', 3],
   ] as const)('withholds locators for incomplete inventory (%s)', async (mode, stopReason, requests) => {
-    expect(await runFullMetadata(locatorFixture(mode))).toMatchObject({
+    expect(await runFullMetadata(locatorFixture(mode).options)).toMatchObject({
       coverage: 'partial', stopReason, validatedShards: 0, metadataRange: { requests },
       locatorsByProvider: { 'personio.com': { comparison: 'partial', locator: null },
         'refline.ch': { comparison: 'partial', locator: null } },
