@@ -30,6 +30,9 @@ import {
   buildArticleSource,
   checkArticleScript,
   checkHooks,
+  repairDiscovery,
+  DISCOVERY_OUTRO,
+  SOURCE_MAX_CHARS,
   loadArticlePrompt,
   parseModelScript,
 } from '../scripts/lib/social-explainer-script-article.mjs';
@@ -38,6 +41,7 @@ import {
   buildJobScript,
   describeJob,
   reportedYearlySalary,
+  MIN_SPOKEN_YEARLY_CHF,
   rotationIndex,
 } from '../scripts/lib/social-explainer-script-job.mjs';
 import { VIDEO_LIMITS, scriptEnvelope, scriptWordCount, validateScriptStructure } from '../scripts/lib/social-explainer-script.mjs';
@@ -56,6 +60,8 @@ function promptExample() {
 
 const envelope = (day = '2026-12-16') => scriptEnvelope({ kind: 'article', day, sourceUrl: 'https://frontaliereticino.ch/articoli-frontaliere/x/', sourceLabel: 'x' });
 const scriptOf = (model: { scenes: object[] }) => ({ ...envelope(), scenes: model.scenes });
+
+import { TICINO_MIN_ANNUAL_CHF } from '../build-plugins/shared/salaryDefaults';
 
 describe('article prompt', () => {
   const { prompt } = promptExample();
@@ -695,6 +701,14 @@ describe('job script', () => {
     expect(ALL_TEXT(script)).not.toMatch(/stipendio|franchi|CHF/i);
   });
 
+  it('never speaks a figure below the yearly floor: a monthly pay marked as yearly', () => {
+    const yearly = (minValue: number, maxValue: number) => jobRecord(1, { salarySource: 'reported', baseSalary: { currency: 'CHF', value: { unitText: 'YEAR', minValue, maxValue } } });
+    expect(MIN_SPOKEN_YEARLY_CHF).toBe(TICINO_MIN_ANNUAL_CHF);
+    expect(reportedYearlySalary(yearly(5000, 5000))).toBeNull();
+    expect(reportedYearlySalary(yearly(4200, 64000))).toBeNull();
+    expect(reportedYearlySalary(yearly(TICINO_MIN_ANNUAL_CHF, 64000))).toEqual({ min: TICINO_MIN_ANNUAL_CHF, max: 64000 });
+  });
+
   it('a reported salary is the hook: rounded DOWN to the thousand and always «fino a»', () => {
     const salaried = describeAll((n) => (n === 2 ? { salarySource: 'reported', baseSalary: { currency: 'CHF', value: { unitText: 'YEAR', minValue: 41834, maxValue: 64005 } } } : {}));
     const built = buildJobScript({ items: salaried, day: '2026-12-16', viewsSource: 'ga4-yesterday' });
@@ -1045,4 +1059,27 @@ it('carries the border question through both captions without GSC attribution', 
   expectDiscovery(built.script, built.script.searchKeyword, 'domanda');
   expect(validateScriptStructure(built.script).errors).toEqual([]);
   expect(validateScriptFacts(built.script, built.factsSheet, { allowedNumbers: built.allowedNumbers }).errors).toEqual([]);
+});
+
+describe('discovery rules repaired in code', () => {
+  const scenes = [
+    { type: 'hook', say: 'Quanto costa?', show: { title: 'Quanto costa?', options: ['a', 'b'], wrong: [1] } },
+    { type: 'outro', say: 'Scrivilo nei commenti.', show: { question: 'Che ne pensi?', cta: 'Link in bio' } },
+  ];
+
+  it('drops the quiz fields of a hook that is not a quiz and fixes the closing card', () => {
+    const [hook, outro] = repairDiscovery(scenes, 'domanda');
+    expect(hook.show).toEqual({ title: 'Quanto costa?' });
+    expect(outro.say).toBe(DISCOVERY_OUTRO.say);
+    expect(outro.show).toEqual({ question: DISCOVERY_OUTRO.question, cta: 'Link in bio' });
+  });
+
+  it('keeps a quiz and a closing card that already sends the video on', () => {
+    const own = [scenes[0], { type: 'outro', say: 'Mandalo a un collega.', show: { question: 'Mandalo a un collega' } }];
+    expect(repairDiscovery(own, 'quiz')).toEqual(own);
+  });
+
+  it('leaves room for a correction round under the free models ceiling', () => {
+    expect(SOURCE_MAX_CHARS).toBeLessThanOrEqual(9500);
+  });
 });

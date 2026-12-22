@@ -192,6 +192,8 @@ jobs:
       # onnxruntime), the model manifest (revision + SHA-256), the Praat manifest and
       # the transcription manifest (Parakeet + Whisper): a cache saved before
       # Parakeet existed has a different key, so an exact hit can never skip it.
+      # Whisper: only the models. The whisper.cpp binary is compiled for the CPU
+      # of the runner that built it and can crash on another one.
       - name: Restore Chrome and model cache
         id: video_cache
         if: env.SOCIAL_EXPLAINER_RUN == 'true'
@@ -203,7 +205,7 @@ jobs:
             ~/.cache/hyperframes/chrome
             ~/.cache/hyperframes/parakeet
             ~/.cache/hyperframes/optional
-            ~/.cache/hyperframes/whisper
+            ~/.cache/hyperframes/whisper/models
             scripts/social-video/.cache
           key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json', 'scripts/social-video/lib/asr-manifest.json') }}
           restore-keys: |
@@ -352,7 +354,7 @@ jobs:
             ~/.cache/hyperframes/chrome
             ~/.cache/hyperframes/parakeet
             ~/.cache/hyperframes/optional
-            ~/.cache/hyperframes/whisper
+            ~/.cache/hyperframes/whisper/models
             scripts/social-video/.cache
           key: social-video-assets-${{ runner.os }}-${{ hashFiles('scripts/social-video/package-lock.json', 'scripts/social-video/lib/tts-providers/supertonic/model-manifest.json', 'scripts/social-video/lib/tts-providers/supertonic/praat-manifest.json', 'scripts/social-video/lib/asr-manifest.json') }}
 

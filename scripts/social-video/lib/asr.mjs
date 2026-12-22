@@ -23,7 +23,7 @@ export async function transcribeDetailed(file, { dir, language = 'it', env, engi
   const t0 = Date.now();
   const r = await run(args, { cwd: dir, env, timeoutMs });
   const start = r.stdout.indexOf('{');
-  if (r.code !== 0 || start < 0) throw new Error(`hyperframes transcribe (${engine}) ha fallito (exit ${r.code}): ${(r.stderr || r.stdout).slice(-400)}`);
+  if (r.code !== 0 || start < 0) throw new Error(`hyperframes transcribe (${engine}) ha fallito (exit ${r.code}): ${[r.stdout, r.stderr].map((out) => String(out ?? '').trim().slice(-400)).filter(Boolean).join(' | ')}`);
   const meta = JSON.parse(r.stdout.slice(start));
   if (!meta.ok || !meta.transcriptPath) throw new Error(`trascrizione (${engine}) non riuscita: ${r.stdout.slice(0, 300)}`);
   // il motore usato deve essere quello chiesto: HyperFrames può passare a Whisper senza dirlo altrove

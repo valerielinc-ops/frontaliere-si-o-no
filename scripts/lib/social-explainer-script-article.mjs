@@ -61,8 +61,11 @@ export const MAX_REVIEW_RETRIES = 1;
  * review reply counts too.
  */
 export const MAX_MODEL_CALLS = MAX_ARTICLES * (MAX_CORRECTION_ROUNDS + 1) * 2;
-/** The model sees at most this many characters of the article (the router refuses prompts above ~8000 tokens). */
-export const SOURCE_MAX_CHARS = 11_000;
+/**
+ * The model sees at most this many characters of the article: the free models refuse prompts above ~8000 tokens, and a
+ * correction round adds the previous answer and its errors to the first prompt (8296–8306 tokens with 11.000, 2026-12-22).
+ */
+export const SOURCE_MAX_CHARS = 9_500;
 const SITE_URL = 'https://frontaliereticino.ch';
 
 export class ExplainerScriptError extends Error {
@@ -510,6 +513,27 @@ export function checkArticleScript(script, source, { hooks, hookChoice, today = 
   };
 }
 
+/** Closing card of an article video when the model did not write its own «Mandalo a». */
+export const DISCOVERY_OUTRO = Object.freeze({ question: 'Mandalo a chi fa il frontaliere', say: 'Mandalo a chi fa il frontaliere. Trovi l’articolo sul sito.' });
+const SENDS_ON = /\bmandalo a\s/iu;
+
+/**
+ * The discovery rules a program can satisfy on its own: the free models fail them round after round.
+ * Quiz fields leave a hook that is not a quiz; a closing card without «Mandalo a» gets the fixed one.
+ */
+export function repairDiscovery(scenes, hookFamily) {
+  return scenes.map((scene, i) => {
+    if (i === 0 && hookFamily !== 'quiz') {
+      const { options, wrong, ...show } = scene.show ?? {};
+      return { ...scene, show };
+    }
+    if (i === scenes.length - 1 && !(/^mandalo a\s/iu.test(scene.show?.question ?? '') && SENDS_ON.test(scene.say ?? ''))) {
+      return { ...scene, say: DISCOVERY_OUTRO.say, show: { ...scene.show, question: DISCOVERY_OUTRO.question } };
+    }
+    return scene;
+  });
+}
+
 function checkDiscovery(script) {
   const errors = [];
   const hook = script.scenes[0];
@@ -686,6 +710,8 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
       log(`↩️  ${pick.slug} giro ${round}: ${roundErrors(errors)}`);
       continue;
     }
+    const tidied = copyChosenHook({ ...parsed.value, scenes: tidyForVoice(parsed.value.scenes) }).scenes
+      .map((scene) => ({ ...scene, show: tidyForDisplay(scene.show) }));
     const script = {
       ...scriptEnvelope({
         kind: 'article',
@@ -694,8 +720,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
         sourceLabel: shortLabel(source.title || pick.title),
       }),
       ...(profile === 'long' ? { profile } : {}),
-      scenes: copyChosenHook({ ...parsed.value, scenes: tidyForVoice(parsed.value.scenes) }).scenes
-        .map((scene) => ({ ...scene, show: tidyForDisplay(scene.show) })),
+      scenes: search ? repairDiscovery(tidied, DISCOVERY_FAMILIES[parsed.value.hookChoice]) : tidied,
       summary: String(parsed.value.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160),
       ...(search ? {
         searchKeyword: search.keyword ?? spokenSentences(parsed.value.scenes[0]?.say)[0] ?? '',
