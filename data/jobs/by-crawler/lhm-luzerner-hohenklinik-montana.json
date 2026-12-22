@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lhm-luzerner-hohenklinik-montana",
-  "assembledAt": "2026-12-21T23:23:41.831Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:42:21.743Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "lhm-luzerner-hohenklinik-montana-4be678959842",
@@ -35,7 +35,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/fachaerztin-arzt-allgemeine-innere-medizin",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:23:32.986Z",
+      "crawledAt": "2026-12-22T11:42:17.589Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -60,6 +60,12 @@
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-allgemeine-innere-medizin-lhm-luzerner-hohenklinik-montana-crans"
+        ],
+        "en": [
+          "facharztin-facharzt-allgemeine-innere-medizin-lhm-luzerner-hohenklinik-montana-crans"
+        ],
+        "fr": [
+          "facharztin-facharzt-allgemeine-innere-medizin-lhm-luzerner-hohenklinik-montana-crans"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:25.756Z",
@@ -78,7 +84,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:23:32.986Z",
+      "validThrough": "2027-01-21T11:42:17.589Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +118,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/assistenzaerztin-assistenzarzt",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:23:32.687Z",
+      "crawledAt": "2026-12-22T11:42:17.317Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -168,6 +174,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-lhm-luzerner-hohenklinik-montana-crans-montana"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-lhm-luzerner-hohenklinik-montana-crans-montana"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-lhm-luzerner-hohenklinik-montana-crans-montana"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:27.000Z",
@@ -186,7 +198,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:23:32.687Z",
+      "validThrough": "2027-01-21T11:42:17.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +233,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/oberaerztin-oberarzt-oder-stv",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:23:32.383Z",
+      "crawledAt": "2026-12-22T11:42:17.036Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -246,6 +258,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-oder-stv-lhm-luzerner-hohenklinik-montana-crans-montana"
+        ],
+        "en": [
+          "oberarztin-oberarzt-oder-stv-lhm-luzerner-hohenklinik-montana-crans-montana"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-oder-stv-lhm-luzerner-hohenklinik-montana-crans-montana"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:26.172Z",
@@ -264,7 +282,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:23:32.383Z",
+      "validThrough": "2027-01-21T11:42:17.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +317,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/infirmier-praticien-formateur",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:23:32.103Z",
+      "crawledAt": "2026-12-22T11:42:16.764Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -328,6 +346,12 @@
           "infermiera-practitioner-trainer-luzerner-hohenklinik-montana-crans-montana",
           "infirmier-ere-praticien-ne-formateur-trice-luzerner-hohenklinik-montana-crans-montana",
           "infirmier-ere-praticien-ne-formateur-trice-lhm-luzerner-hohenklinik-montana-crans-montana"
+        ],
+        "en": [
+          "infirmier-ere-praticien-ne-formateur-trice-lhm-luzerner-hohenklinik-montana-crans-montana"
+        ],
+        "de": [
+          "infirmier-ere-praticien-ne-formateur-trice-lhm-luzerner-hohenklinik-montana-crans-montana"
         ]
       },
       "firstSeenAt": "2026-08-03T12:55:30.005Z",
@@ -346,7 +370,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:23:32.103Z",
+      "validThrough": "2027-01-21T11:42:16.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -381,7 +405,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/pflegefachfrau-pflegefachmann-hf-fh-stationsleiterin",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:23:31.811Z",
+      "crawledAt": "2026-12-22T11:42:16.474Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -448,13 +472,15 @@
           "infirmier-infirmiere-hf-fh-luzerner-hohenklinik-montana-crans-montana"
         ],
         "en": [
-          "registered-nurse-hf-fh-luzerner-hohenklinik-montana-crans-montana"
+          "registered-nurse-hf-fh-luzerner-hohenklinik-montana-crans-montana",
+          "pflegefachmann-frau-stationsleiterin-lhm-luzerner-hohenklinik-montana-crans-montana"
         ],
         "de": [
           "praktizierende-n-pflegefachmann-frau-mit-ausbildungsbefugnis-lhm-luzerner-hohenklinik"
         ],
         "fr": [
-          "infirmier-infirmiere-chef-de-service-luzerner-hohenklinik-montana-crans-montana"
+          "infirmier-infirmiere-chef-de-service-luzerner-hohenklinik-montana-crans-montana",
+          "pflegefachmann-frau-stationsleiterin-lhm-luzerner-hohenklinik-montana-crans-montana"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:25.338Z",
@@ -473,7 +499,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:23:31.811Z",
+      "validThrough": "2027-01-21T11:42:16.474Z",
       "validThroughSource": "last-observed-window"
     }
   ]

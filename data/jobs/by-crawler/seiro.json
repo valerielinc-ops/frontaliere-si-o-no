@@ -1,7 +1,7 @@
 {
   "crawlerKey": "seiro",
-  "assembledAt": "2026-12-21T23:28:25.816Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:45:21.387Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "seiro-f8cf87b18f09",
@@ -58,7 +58,8 @@
       "previousSlugsByLocale": {
         "en": [
           "oberarztin-oberarzt-konsiliar-e-liaisonpsychiatrie-winterthur-seiro-gmbh-winterthur",
-          "oberarztin-oberarzt-konsiliar-und-liaisonpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+          "oberarztin-oberarzt-konsiliar-und-liaisonpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
+          "senior-physician-senior-physician-consultant-and-liaison-psychiatry-winterthur-seiro-seiro-gmbh-winterthur"
         ],
         "fr": [
           "oberarztin-oberarzt-konsiliar-e-liaisonpsychiatrie-winterthur-seiro-gmbh-winterthur",
@@ -75,11 +76,12 @@
       "previousSlugs": [
         "oberarztin-oberarzt-konsiliar-e-liaisonpsychiatrie-winterthur-seiro-gmbh-winterthur",
         "oberarztin-oberarzt-konsiliar-und-liaisonpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
-        "oberarztin-oberarzt-konsiliar-und-liaisonpsychiatrie-winterthur-seiro-winterthur-zurich"
+        "oberarztin-oberarzt-konsiliar-und-liaisonpsychiatrie-winterthur-seiro-winterthur-zurich",
+        "senior-physician-senior-physician-consultant-and-liaison-psychiatry-winterthur-seiro-seiro-gmbh-winterthur"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
-      "salarySource": "estimated",
+      "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
@@ -94,7 +96,9 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T23:27:25.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-15T09:29:16.368Z"
+      "firstSeenAt": "2026-11-15T09:29:16.368Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T11:44:21.465Z"
     },
     {
       "id": "seiro-d06037249ec1",
@@ -177,7 +181,9 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T23:27:25.243Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T11:44:21.465Z"
     },
     {
       "id": "seiro-2de550bee839",
@@ -210,7 +216,7 @@
       "url": "https://seiro.ch/jobs/oberarztin-oberarzt-allgemeine-innere-medizin-davos-4829-b",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.242Z",
+      "crawledAt": "2026-12-22T11:44:21.454Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -253,7 +259,7 @@
       },
       "streetAddress": "Davos Platz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.242Z",
+      "validThrough": "2027-02-22T11:44:21.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +293,7 @@
       "url": "https://seiro.ch/jobs/leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-4379-b",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.241Z",
+      "crawledAt": "2026-12-22T11:44:21.444Z",
       "addressLocality": "Reichenburg",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -341,7 +347,7 @@
       },
       "streetAddress": "Reichenburg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.241Z",
+      "validThrough": "2027-02-22T11:44:21.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +381,7 @@
       "url": "https://seiro.ch/jobs/facharztin-facharzt-psychiatrie-rorschach-2908-c",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.240Z",
+      "crawledAt": "2026-12-22T11:44:21.452Z",
       "addressLocality": "Rorschach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -418,7 +424,7 @@
       },
       "streetAddress": "Rorschach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.240Z",
+      "validThrough": "2027-02-22T11:44:21.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -452,7 +458,7 @@
       "url": "https://seiro.ch/jobs/facharztin-facharzt-allgemeine-innere-medizin-telemedizin-zurich-3420-b",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.239Z",
+      "crawledAt": "2026-12-22T11:44:21.445Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -526,7 +532,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.239Z",
+      "validThrough": "2027-02-22T11:44:21.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +566,7 @@
       "url": "https://seiro.ch/jobs/facharztin-facharzt-hausarztmedizin-wolfhausen-zh-4378-b",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.238Z",
+      "crawledAt": "2026-12-22T11:44:21.447Z",
       "addressLocality": "Bubikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -614,7 +620,7 @@
       },
       "streetAddress": "Bubikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.238Z",
+      "validThrough": "2027-02-22T11:44:21.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -648,7 +654,7 @@
       "url": "https://seiro.ch/jobs/facharztin-facharzt-hausarztmedizin-olten-4316-b",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.237Z",
+      "crawledAt": "2026-12-22T11:44:21.446Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -702,7 +708,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.237Z",
+      "validThrough": "2027-02-22T11:44:21.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -736,7 +742,7 @@
       "url": "https://seiro.ch/jobs/oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-3550-c",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.236Z",
+      "crawledAt": "2026-12-22T11:44:21.449Z",
       "addressLocality": "Muri",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -783,7 +789,7 @@
       },
       "streetAddress": "Muri",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.236Z",
+      "validThrough": "2027-02-22T11:44:21.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -817,7 +823,7 @@
       "url": "https://seiro.ch/jobs/hautarztin-hautarzt-dermatologie-privatklinik-zurich-3423-b",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.235Z",
+      "crawledAt": "2026-12-22T11:44:21.453Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -893,7 +899,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.235Z",
+      "validThrough": "2027-02-22T11:44:21.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -927,7 +933,7 @@
       "url": "https://seiro.ch/jobs/oberarztin-oberarzt-medizinische-genetik-bern-3612-c",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.234Z",
+      "crawledAt": "2026-12-22T11:44:21.451Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -970,7 +976,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.234Z",
+      "validThrough": "2027-02-22T11:44:21.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1004,7 +1010,7 @@
       "url": "https://seiro.ch/jobs/augenarztin-augenarzt-ophthalmologie-bern-3549-c",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.233Z",
+      "crawledAt": "2026-12-22T11:44:21.443Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1047,7 +1053,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:27:25.233Z",
+      "validThrough": "2027-03-01T11:44:21.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1081,7 +1087,7 @@
       "url": "https://seiro.ch/jobs/oberarztin-oberarzt-radiologie-msk-diagnostik-2938-c",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.233Z",
+      "crawledAt": "2026-12-22T11:44:21.450Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1132,7 +1138,7 @@
       },
       "streetAddress": "Münchenstein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:27:25.233Z",
+      "validThrough": "2027-02-22T11:44:21.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1166,7 +1172,7 @@
       "url": "https://seiro.ch/jobs/oberarztin-oberarzt-notfallmedizin-zurich-283-b",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.232Z",
+      "crawledAt": "2026-12-22T11:44:21.441Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1215,7 +1221,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:27:25.232Z",
+      "validThrough": "2027-03-01T11:44:21.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1249,7 +1255,7 @@
       "url": "https://seiro.ch/jobs/oberarztin-oberarzt-kinderpsychiatrie-winterthur-3643-a",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.230Z",
+      "crawledAt": "2026-12-22T11:44:21.442Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1278,13 +1284,15 @@
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
         ],
         "en": [
-          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch"
         ],
         "de": [
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
         ],
         "fr": [
-          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:50.004Z",
@@ -1303,7 +1311,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:27:25.230Z",
+      "validThrough": "2027-03-01T11:44:21.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1337,7 +1345,7 @@
       "url": "https://seiro.ch/jobs/facharztin-facharzt-heimarztpraxis-aargau-1658-c",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.228Z",
+      "crawledAt": "2026-12-22T11:44:21.440Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1380,7 +1388,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:27:25.228Z",
+      "validThrough": "2027-03-01T11:44:21.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1414,7 +1422,7 @@
       "url": "https://seiro.ch/jobs/oberarztin-oberarzt-geriatrie-rehabilitation-thurgau-5050-c",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.226Z",
+      "crawledAt": "2026-12-22T11:44:21.438Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1463,7 +1471,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:27:25.226Z",
+      "validThrough": "2027-03-03T11:44:21.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1497,7 +1505,7 @@
       "url": "https://seiro.ch/jobs/psychiaterin-psychiater-praxis-zurich-oerlikon-3580-c",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.224Z",
+      "crawledAt": "2026-12-22T11:44:21.436Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1553,6 +1561,12 @@
       "previousSlugsByLocale": {
         "it": [
           "psychiaterin-psychiater-praxis-zurich-oerlikon-seiro-zurich-zurich-seiro-ch"
+        ],
+        "en": [
+          "psychiaterin-psychiater-praxis-zurich-oerlikon-seiro-zurich-zurich-seiro-ch"
+        ],
+        "fr": [
+          "psychiaterin-psychiater-praxis-zurich-oerlikon-seiro-zurich-zurich-seiro-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T09:15:07.197Z",
@@ -1571,7 +1585,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T23:27:25.224Z",
+      "validThrough": "2027-03-13T11:44:21.436Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1605,7 +1619,7 @@
       "url": "https://seiro.ch/jobs/facharztin-facharzt-psychiatrie-ambulatorium-uster-3195-b",
       "source": "SEIRO GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:27:25.222Z",
+      "crawledAt": "2026-12-22T11:44:21.433Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1652,7 +1666,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:27:25.222Z",
+      "validThrough": "2027-03-17T11:44:21.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1823,6 +1837,158 @@
       },
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-21T23:27:25.253Z"
+    },
+    {
+      "id": "seiro-21307175a1e8",
+      "slug": "oberarztin-oberarzt-radiologie-brustbildgebung-zurich-seiro-zurich-zurich-seiro-ch",
+      "slugByLocale": {
+        "de": "oberarztin-oberarzt-radiologie-brustbildgebung-zurich-seiro-zurich-zurich-seiro-ch",
+        "it": "oberarztin-oberarzt-radiologie-brustbildgebung-zurich-seiro-zurich-zurich-seiro-ch",
+        "en": "oberarztin-oberarzt-radiologie-brustbildgebung-zurich-seiro-zurich-zurich-seiro-ch",
+        "fr": "oberarztin-oberarzt-radiologie-brustbildgebung-zurich-seiro-zurich-zurich-seiro-ch"
+      },
+      "company": "SEIRO GmbH",
+      "companyKey": "seiro",
+      "companyDomain": "seiro.ch",
+      "title": "Oberärztin Oberarzt Radiologie Brustbildgebung Zürich | SEIRO",
+      "titleByLocale": {
+        "de": "Oberärztin Oberarzt Radiologie Brustbildgebung Zürich | SEIRO",
+        "it": "Oberärztin Oberarzt Radiologie Brustbildgebung Zürich | SEIRO",
+        "en": "Oberärztin Oberarzt Radiologie Brustbildgebung Zürich | SEIRO",
+        "fr": "Oberärztin Oberarzt Radiologie Brustbildgebung Zürich | SEIRO"
+      },
+      "description": "Für ein modernes, standortübergreifend organisiertes Institut für Radiologie und Nuklearmedizin in der Stadt Zürich suchen wir per 1. September 2026 oder nach Vereinbarung eine engagierte Oberärztin oder einen engagierten Oberarzt Radiologie mit Schwerpunkt Brustbildgebung, 80–100 %. Das Institut zählt mit rund 200'000 Untersuchungen und Interventionen jährlich zu den grössten Spitalradiologien im Kanton Zürich.\nDas erwartet Sie bei dieser herausfordernden Aufgabe\n- Sie verstärken mit Ihrer Fachexpertise das Team in der Brustbildgebung und übernehmen eine wichtige Rolle in einem klinisch relevanten Schwerpunktbereich\n- Sie arbeiten eng mit dem Leiter der Mamma-Bildgebung zusammen und gestalten die Weiterentwicklung der Brustbildgebung aktiv mit\n- Sie sind tätig in der klinisch angebundenen Brustkrebsfrüherkennung sowie in der diagnostischen Abklärung und bioptischen Sicherung auffälliger Befunde\n- Sie pflegen eine enge interdisziplinäre Zusammenarbeit mit Gynäkologie, Onkologie, Tumorboards und externen Zuweisenden\n- Sie bleiben allgemeinradiologisch breit eingebunden, beteiligen sich am klinischen Betrieb inkl. Notfallradiologie und entwickeln bei Interesse weitere Schwerpunkte, insbesondere im Bereich Female Imaging, mit\n- Sie engagieren sich mit Freude in der Weiterbildung der Assistenzärzt*innen\nDas bringen Sie mit\n- Eidgenössischer oder in der Schweiz anerkannter Facharzttitel für Radiologie\n- Erfahrung in der Brustbildgebung oder klares Interesse, sich in diesem Bereich gezielt zu spezialisieren\n- Breite allgemeinradiologische Fachkompetenz und Freude an der Arbeit in einem klinisch vielseitigen Zentrumsspital\n- Kenntnisse in der radiologischen Abklärung des weiblichen Beckens oder Interesse an Female Imaging von Vorteil\nDas zeichnet Sie aus\n- Sorgfältige, patient*innenorientierte Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Klare, verbindliche und wertschätzende Kommunikation\n- Ausgeprägte Teamorientierung sowie Freude an Gestaltung, Entwicklung und Verantwortung\n- Der Wunsch, einen Bereich mit Zukunft aktiv mitzuprägen\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Fachlich attraktive, entwicklungsfähige Position in einem Institut der Weiterbildungskategorie A für Radiologie\n- Perspektive zur Weiterentwicklung Richtung Leitungsfunktion in der Brustbildgebung bei entsprechender Passung\n- Kollegiales, familiäres Arbeitsklima mit offener Du-Kultur\n- 13. Monatslohn nach transparentem städtischem Lohnsystem, faire und diskriminierungsfreie Entlöhnung\n- Überdurchschnittliche Pensionskassenleistungen\n- Grosszügige Elternzeitregelung sowie städtisch geführte Kindertagesstätten\n- Zentrumsspital unter den Top 10 der Schweizer Spitäler\nKontakt & Bewerbung\nWenn Sie Ihre medizinische Expertise in einem flexiblen und patientennahen Umfeld einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 1 bis 2 Jahren\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre",
+      "descriptionByLocale": {
+        "de": "Für ein modernes, standortübergreifend organisiertes Institut für Radiologie und Nuklearmedizin in der Stadt Zürich suchen wir per 1. September 2026 oder nach Vereinbarung eine engagierte Oberärztin oder einen engagierten Oberarzt Radiologie mit Schwerpunkt Brustbildgebung, 80–100 %. Das Institut zählt mit rund 200'000 Untersuchungen und Interventionen jährlich zu den grössten Spitalradiologien im Kanton Zürich.\nDas erwartet Sie bei dieser herausfordernden Aufgabe\n- Sie verstärken mit Ihrer Fachexpertise das Team in der Brustbildgebung und übernehmen eine wichtige Rolle in einem klinisch relevanten Schwerpunktbereich\n- Sie arbeiten eng mit dem Leiter der Mamma-Bildgebung zusammen und gestalten die Weiterentwicklung der Brustbildgebung aktiv mit\n- Sie sind tätig in der klinisch angebundenen Brustkrebsfrüherkennung sowie in der diagnostischen Abklärung und bioptischen Sicherung auffälliger Befunde\n- Sie pflegen eine enge interdisziplinäre Zusammenarbeit mit Gynäkologie, Onkologie, Tumorboards und externen Zuweisenden\n- Sie bleiben allgemeinradiologisch breit eingebunden, beteiligen sich am klinischen Betrieb inkl. Notfallradiologie und entwickeln bei Interesse weitere Schwerpunkte, insbesondere im Bereich Female Imaging, mit\n- Sie engagieren sich mit Freude in der Weiterbildung der Assistenzärzt*innen\nDas bringen Sie mit\n- Eidgenössischer oder in der Schweiz anerkannter Facharzttitel für Radiologie\n- Erfahrung in der Brustbildgebung oder klares Interesse, sich in diesem Bereich gezielt zu spezialisieren\n- Breite allgemeinradiologische Fachkompetenz und Freude an der Arbeit in einem klinisch vielseitigen Zentrumsspital\n- Kenntnisse in der radiologischen Abklärung des weiblichen Beckens oder Interesse an Female Imaging von Vorteil\nDas zeichnet Sie aus\n- Sorgfältige, patient*innenorientierte Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Klare, verbindliche und wertschätzende Kommunikation\n- Ausgeprägte Teamorientierung sowie Freude an Gestaltung, Entwicklung und Verantwortung\n- Der Wunsch, einen Bereich mit Zukunft aktiv mitzuprägen\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Fachlich attraktive, entwicklungsfähige Position in einem Institut der Weiterbildungskategorie A für Radiologie\n- Perspektive zur Weiterentwicklung Richtung Leitungsfunktion in der Brustbildgebung bei entsprechender Passung\n- Kollegiales, familiäres Arbeitsklima mit offener Du-Kultur\n- 13. Monatslohn nach transparentem städtischem Lohnsystem, faire und diskriminierungsfreie Entlöhnung\n- Überdurchschnittliche Pensionskassenleistungen\n- Grosszügige Elternzeitregelung sowie städtisch geführte Kindertagesstätten\n- Zentrumsspital unter den Top 10 der Schweizer Spitäler\nKontakt & Bewerbung\nWenn Sie Ihre medizinische Expertise in einem flexiblen und patientennahen Umfeld einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 1 bis 2 Jahren\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre",
+        "it": "Für ein modernes, standortübergreifend organisiertes Institut für Radiologie und Nuklearmedizin in der Stadt Zürich suchen wir per 1. September 2026 oder nach Vereinbarung eine engagierte Oberärztin oder einen engagierten Oberarzt Radiologie mit Schwerpunkt Brustbildgebung, 80–100 %. Das Institut zählt mit rund 200'000 Untersuchungen und Interventionen jährlich zu den grössten Spitalradiologien im Kanton Zürich.\nDas erwartet Sie bei dieser herausfordernden Aufgabe\n- Sie verstärken mit Ihrer Fachexpertise das Team in der Brustbildgebung und übernehmen eine wichtige Rolle in einem klinisch relevanten Schwerpunktbereich\n- Sie arbeiten eng mit dem Leiter der Mamma-Bildgebung zusammen und gestalten die Weiterentwicklung der Brustbildgebung aktiv mit\n- Sie sind tätig in der klinisch angebundenen Brustkrebsfrüherkennung sowie in der diagnostischen Abklärung und bioptischen Sicherung auffälliger Befunde\n- Sie pflegen eine enge interdisziplinäre Zusammenarbeit mit Gynäkologie, Onkologie, Tumorboards und externen Zuweisenden\n- Sie bleiben allgemeinradiologisch breit eingebunden, beteiligen sich am klinischen Betrieb inkl. Notfallradiologie und entwickeln bei Interesse weitere Schwerpunkte, insbesondere im Bereich Female Imaging, mit\n- Sie engagieren sich mit Freude in der Weiterbildung der Assistenzärzt*innen\nDas bringen Sie mit\n- Eidgenössischer oder in der Schweiz anerkannter Facharzttitel für Radiologie\n- Erfahrung in der Brustbildgebung oder klares Interesse, sich in diesem Bereich gezielt zu spezialisieren\n- Breite allgemeinradiologische Fachkompetenz und Freude an der Arbeit in einem klinisch vielseitigen Zentrumsspital\n- Kenntnisse in der radiologischen Abklärung des weiblichen Beckens oder Interesse an Female Imaging von Vorteil\nDas zeichnet Sie aus\n- Sorgfältige, patient*innenorientierte Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Klare, verbindliche und wertschätzende Kommunikation\n- Ausgeprägte Teamorientierung sowie Freude an Gestaltung, Entwicklung und Verantwortung\n- Der Wunsch, einen Bereich mit Zukunft aktiv mitzuprägen\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Fachlich attraktive, entwicklungsfähige Position in einem Institut der Weiterbildungskategorie A für Radiologie\n- Perspektive zur Weiterentwicklung Richtung Leitungsfunktion in der Brustbildgebung bei entsprechender Passung\n- Kollegiales, familiäres Arbeitsklima mit offener Du-Kultur\n- 13. Monatslohn nach transparentem städtischem Lohnsystem, faire und diskriminierungsfreie Entlöhnung\n- Überdurchschnittliche Pensionskassenleistungen\n- Grosszügige Elternzeitregelung sowie städtisch geführte Kindertagesstätten\n- Zentrumsspital unter den Top 10 der Schweizer Spitäler\nKontakt & Bewerbung\nWenn Sie Ihre medizinische Expertise in einem flexiblen und patientennahen Umfeld einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 1 bis 2 Jahren\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre",
+        "en": "Für ein modernes, standortübergreifend organisiertes Institut für Radiologie und Nuklearmedizin in der Stadt Zürich suchen wir per 1. September 2026 oder nach Vereinbarung eine engagierte Oberärztin oder einen engagierten Oberarzt Radiologie mit Schwerpunkt Brustbildgebung, 80–100 %. Das Institut zählt mit rund 200'000 Untersuchungen und Interventionen jährlich zu den grössten Spitalradiologien im Kanton Zürich.\nDas erwartet Sie bei dieser herausfordernden Aufgabe\n- Sie verstärken mit Ihrer Fachexpertise das Team in der Brustbildgebung und übernehmen eine wichtige Rolle in einem klinisch relevanten Schwerpunktbereich\n- Sie arbeiten eng mit dem Leiter der Mamma-Bildgebung zusammen und gestalten die Weiterentwicklung der Brustbildgebung aktiv mit\n- Sie sind tätig in der klinisch angebundenen Brustkrebsfrüherkennung sowie in der diagnostischen Abklärung und bioptischen Sicherung auffälliger Befunde\n- Sie pflegen eine enge interdisziplinäre Zusammenarbeit mit Gynäkologie, Onkologie, Tumorboards und externen Zuweisenden\n- Sie bleiben allgemeinradiologisch breit eingebunden, beteiligen sich am klinischen Betrieb inkl. Notfallradiologie und entwickeln bei Interesse weitere Schwerpunkte, insbesondere im Bereich Female Imaging, mit\n- Sie engagieren sich mit Freude in der Weiterbildung der Assistenzärzt*innen\nDas bringen Sie mit\n- Eidgenössischer oder in der Schweiz anerkannter Facharzttitel für Radiologie\n- Erfahrung in der Brustbildgebung oder klares Interesse, sich in diesem Bereich gezielt zu spezialisieren\n- Breite allgemeinradiologische Fachkompetenz und Freude an der Arbeit in einem klinisch vielseitigen Zentrumsspital\n- Kenntnisse in der radiologischen Abklärung des weiblichen Beckens oder Interesse an Female Imaging von Vorteil\nDas zeichnet Sie aus\n- Sorgfältige, patient*innenorientierte Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Klare, verbindliche und wertschätzende Kommunikation\n- Ausgeprägte Teamorientierung sowie Freude an Gestaltung, Entwicklung und Verantwortung\n- Der Wunsch, einen Bereich mit Zukunft aktiv mitzuprägen\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Fachlich attraktive, entwicklungsfähige Position in einem Institut der Weiterbildungskategorie A für Radiologie\n- Perspektive zur Weiterentwicklung Richtung Leitungsfunktion in der Brustbildgebung bei entsprechender Passung\n- Kollegiales, familiäres Arbeitsklima mit offener Du-Kultur\n- 13. Monatslohn nach transparentem städtischem Lohnsystem, faire und diskriminierungsfreie Entlöhnung\n- Überdurchschnittliche Pensionskassenleistungen\n- Grosszügige Elternzeitregelung sowie städtisch geführte Kindertagesstätten\n- Zentrumsspital unter den Top 10 der Schweizer Spitäler\nKontakt & Bewerbung\nWenn Sie Ihre medizinische Expertise in einem flexiblen und patientennahen Umfeld einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 1 bis 2 Jahren\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre",
+        "fr": "Für ein modernes, standortübergreifend organisiertes Institut für Radiologie und Nuklearmedizin in der Stadt Zürich suchen wir per 1. September 2026 oder nach Vereinbarung eine engagierte Oberärztin oder einen engagierten Oberarzt Radiologie mit Schwerpunkt Brustbildgebung, 80–100 %. Das Institut zählt mit rund 200'000 Untersuchungen und Interventionen jährlich zu den grössten Spitalradiologien im Kanton Zürich.\nDas erwartet Sie bei dieser herausfordernden Aufgabe\n- Sie verstärken mit Ihrer Fachexpertise das Team in der Brustbildgebung und übernehmen eine wichtige Rolle in einem klinisch relevanten Schwerpunktbereich\n- Sie arbeiten eng mit dem Leiter der Mamma-Bildgebung zusammen und gestalten die Weiterentwicklung der Brustbildgebung aktiv mit\n- Sie sind tätig in der klinisch angebundenen Brustkrebsfrüherkennung sowie in der diagnostischen Abklärung und bioptischen Sicherung auffälliger Befunde\n- Sie pflegen eine enge interdisziplinäre Zusammenarbeit mit Gynäkologie, Onkologie, Tumorboards und externen Zuweisenden\n- Sie bleiben allgemeinradiologisch breit eingebunden, beteiligen sich am klinischen Betrieb inkl. Notfallradiologie und entwickeln bei Interesse weitere Schwerpunkte, insbesondere im Bereich Female Imaging, mit\n- Sie engagieren sich mit Freude in der Weiterbildung der Assistenzärzt*innen\nDas bringen Sie mit\n- Eidgenössischer oder in der Schweiz anerkannter Facharzttitel für Radiologie\n- Erfahrung in der Brustbildgebung oder klares Interesse, sich in diesem Bereich gezielt zu spezialisieren\n- Breite allgemeinradiologische Fachkompetenz und Freude an der Arbeit in einem klinisch vielseitigen Zentrumsspital\n- Kenntnisse in der radiologischen Abklärung des weiblichen Beckens oder Interesse an Female Imaging von Vorteil\nDas zeichnet Sie aus\n- Sorgfältige, patient*innenorientierte Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Klare, verbindliche und wertschätzende Kommunikation\n- Ausgeprägte Teamorientierung sowie Freude an Gestaltung, Entwicklung und Verantwortung\n- Der Wunsch, einen Bereich mit Zukunft aktiv mitzuprägen\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Fachlich attraktive, entwicklungsfähige Position in einem Institut der Weiterbildungskategorie A für Radiologie\n- Perspektive zur Weiterentwicklung Richtung Leitungsfunktion in der Brustbildgebung bei entsprechender Passung\n- Kollegiales, familiäres Arbeitsklima mit offener Du-Kultur\n- 13. Monatslohn nach transparentem städtischem Lohnsystem, faire und diskriminierungsfreie Entlöhnung\n- Überdurchschnittliche Pensionskassenleistungen\n- Grosszügige Elternzeitregelung sowie städtisch geführte Kindertagesstätten\n- Zentrumsspital unter den Top 10 der Schweizer Spitäler\nKontakt & Bewerbung\nWenn Sie Ihre medizinische Expertise in einem flexiblen und patientennahen Umfeld einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 1 bis 2 Jahren\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre"
+      },
+      "location": "Zürich, Zürich",
+      "canton": "ZH",
+      "url": "https://seiro.ch/jobs/oberarztin-oberarzt-radiologie-brustbildgebung-zurich-2906-c",
+      "source": "SEIRO GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:44:21.456Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-18",
+      "postedDate": "2026-11-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://seiro.ch/jobs/oberarztin-oberarzt-radiologie-brustbildgebung-zurich-2906-c",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-16T11:44:21.456Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-06T21:55:35.004Z"
+    },
+    {
+      "id": "seiro-b5324468aed0",
+      "slug": "hautarztin-hautarzt-dermatologie-e-asthetik-luzern-seiro-gmbh-kriens",
+      "slugByLocale": {
+        "de": "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch",
+        "it": "hautarztin-hautarzt-dermatologie-e-asthetik-luzern-seiro-gmbh-kriens",
+        "en": "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch",
+        "fr": "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch"
+      },
+      "company": "SEIRO GmbH",
+      "companyKey": "seiro",
+      "companyDomain": "seiro.ch",
+      "title": "Hautärztin / Hautarzt Dermatologie und Ästhetik Luzern | SEIRO",
+      "titleByLocale": {
+        "de": "Hautärztin / Hautarzt Dermatologie und Ästhetik Luzern | SEIRO",
+        "it": "Hautärztin / Hautarzt Dermatologie e Ästhetik Luzern | SEIRO",
+        "en": "Hautärztin / Hautarzt Dermatologie und Ästhetik Luzern | SEIRO",
+        "fr": "Hautärztin / Hautarzt Dermatologie und Ästhetik Luzern | SEIRO"
+      },
+      "description": "Dermatologie und ästhetische Medizin unter einem Dach, in einer der führenden privaten Klinikgruppen der Schweiz. In Luzern suchen wir per sofort oder nach Vereinbarung eine Fachärztin oder einen Facharzt für Dermatologie im Pensum von 60 – 100 %. In einer etablierten Klinikgruppe für Dermatologie sowie ästhetische und plastische Chirurgie mit rund 700 Patientinnen und Patienten täglich erwartet Sie ein dynamisches Ärzteteam, moderne Infrastruktur und ein breites dermatologisches Spektrum im ambulanten Setting.\nDas erwartet Sie bei dieser verantwortungsvollen Aufgabe\n- Sie betreuen dermatologische Patientinnen und Patienten eigenverantwortlich im ambulanten Setting\n- Sie decken das gesamte Spektrum der klassischen Dermatologie ab und behandeln bei Interesse auch ästhetisch\n- Sie verfassen die Patientendokumentation und pflegen die Korrespondenz mit zuweisenden Ärzt*innen\n- Sie arbeiten im kollegialen Austausch mit einem Ärzteteam aus rund 30 Fachärzt*innen\n- Sie gestalten die fachliche Weiterentwicklung der Dermatologie am Standort aktiv mit\nDas bringen Sie mit\n- Facharzttitel für Dermatologie und Venerologie; abgeschlossene Facharztausbildung\n- Anerkennung für die Schweiz bei ausländischen Diplomen. Vorausgesetzt werden mindestens drei Jahre Tätigkeit an einer anerkannten Schweizer Weiterbildungsstätte\n- Sehr gute Deutschkenntnisse in Wort und Schrift\nDas zeichnet Sie aus\n- Selbstständige, verantwortungsbewusste Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Ausgeprägte Sozial- und Kommunikationskompetenz im Umgang mit Patientinnen, Zuweisenden und Kolleginnen\n- Freude an interdisziplinärer Zusammenarbeit in einem wachsenden Team\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Tätigkeit in einer der führenden privaten Klinikgruppen für Dermatologie sowie ästhetische und plastische Chirurgie der Schweiz\n- Kollegialer Austausch in einem Ärzteteam von rund 30 Fachärzt*innen und rund 110 Mitarbeitenden\n- Sehr moderne Infrastruktur\n- Möglichkeit zum Einsatz an mehreren Standorten in der Deutschschweiz\n- Wertschätzende Unternehmenskultur mit dem Anspruch, gemeinsam zu wachsen\nZusätzlich für Bewerbende aus der EU\n- Unterstützung bei der MEBEKO-Anerkennung Ihres Diploms\n- Unterstützung bei der Organisation Ihrer Anreise in die Schweiz\n- Unterstützung bei der Unterkunftssuche durch unsere interne Mietabteilung\nKontakt & Bewerbung\nWenn Sie Ihre dermatologische Expertise in einer führenden, wachstumsstarken Klinikgruppe einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre",
+      "descriptionByLocale": {
+        "de": "Dermatologie und ästhetische Medizin unter einem Dach, in einer der führenden privaten Klinikgruppen der Schweiz. In Luzern suchen wir per sofort oder nach Vereinbarung eine Fachärztin oder einen Facharzt für Dermatologie im Pensum von 60 – 100 %. In einer etablierten Klinikgruppe für Dermatologie sowie ästhetische und plastische Chirurgie mit rund 700 Patientinnen und Patienten täglich erwartet Sie ein dynamisches Ärzteteam, moderne Infrastruktur und ein breites dermatologisches Spektrum im ambulanten Setting.\nDas erwartet Sie bei dieser verantwortungsvollen Aufgabe\n- Sie betreuen dermatologische Patientinnen und Patienten eigenverantwortlich im ambulanten Setting\n- Sie decken das gesamte Spektrum der klassischen Dermatologie ab und behandeln bei Interesse auch ästhetisch\n- Sie verfassen die Patientendokumentation und pflegen die Korrespondenz mit zuweisenden Ärzt*innen\n- Sie arbeiten im kollegialen Austausch mit einem Ärzteteam aus rund 30 Fachärzt*innen\n- Sie gestalten die fachliche Weiterentwicklung der Dermatologie am Standort aktiv mit\nDas bringen Sie mit\n- Facharzttitel für Dermatologie und Venerologie; abgeschlossene Facharztausbildung\n- Anerkennung für die Schweiz bei ausländischen Diplomen. Vorausgesetzt werden mindestens drei Jahre Tätigkeit an einer anerkannten Schweizer Weiterbildungsstätte\n- Sehr gute Deutschkenntnisse in Wort und Schrift\nDas zeichnet Sie aus\n- Selbstständige, verantwortungsbewusste Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Ausgeprägte Sozial- und Kommunikationskompetenz im Umgang mit Patientinnen, Zuweisenden und Kolleginnen\n- Freude an interdisziplinärer Zusammenarbeit in einem wachsenden Team\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Tätigkeit in einer der führenden privaten Klinikgruppen für Dermatologie sowie ästhetische und plastische Chirurgie der Schweiz\n- Kollegialer Austausch in einem Ärzteteam von rund 30 Fachärzt*innen und rund 110 Mitarbeitenden\n- Sehr moderne Infrastruktur\n- Möglichkeit zum Einsatz an mehreren Standorten in der Deutschschweiz\n- Wertschätzende Unternehmenskultur mit dem Anspruch, gemeinsam zu wachsen\nZusätzlich für Bewerbende aus der EU\n- Unterstützung bei der MEBEKO-Anerkennung Ihres Diploms\n- Unterstützung bei der Organisation Ihrer Anreise in die Schweiz\n- Unterstützung bei der Unterkunftssuche durch unsere interne Mietabteilung\nKontakt & Bewerbung\nWenn Sie Ihre dermatologische Expertise in einer führenden, wachstumsstarken Klinikgruppe einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre",
+        "it": "Dermatologie und ästhetische Medizin unter einem Dach, in einer der führenden privaten Klinikgruppen der Schweiz. In Luzern suchen wir per sofort oder nach Vereinbarung eine Fachärztin oder einen Facharzt für Dermatologie im Pensum von 60 – 100 %. In einer etablierten Klinikgruppe für Dermatologie sowie ästhetische und plastische Chirurgie mit rund 700 Patientinnen und Patienten täglich erwartet Sie ein dynamisches Ärzteteam, moderne Infrastruktur und ein breites dermatologisches Spektrum im ambulanten Setting.\nDas erwartet Sie bei dieser verantwortungsvollen Aufgabe\n- Sie betreuen dermatologische Patientinnen und Patienten eigenverantwortlich im ambulanten Setting\n- Sie decken das gesamte Spektrum der klassischen Dermatologie ab und behandeln bei Interesse auch ästhetisch\n- Sie verfassen die Patientendokumentation und pflegen die Korrespondenz mit zuweisenden Ärzt*innen\n- Sie arbeiten im kollegialen Austausch mit einem Ärzteteam aus rund 30 Fachärzt*innen\n- Sie gestalten die fachliche Weiterentwicklung der Dermatologie am Standort aktiv mit\nDas bringen Sie mit\n- Facharzttitel für Dermatologie und Venerologie; abgeschlossene Facharztausbildung\n- Anerkennung für die Schweiz bei ausländischen Diplomen. Vorausgesetzt werden mindestens drei Jahre Tätigkeit an einer anerkannten Schweizer Weiterbildungsstätte\n- Sehr gute Deutschkenntnisse in Wort und Schrift\nDas zeichnet Sie aus\n- Selbstständige, verantwortungsbewusste Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Ausgeprägte Sozial- und Kommunikationskompetenz im Umgang mit Patientinnen, Zuweisenden und Kolleginnen\n- Freude an interdisziplinärer Zusammenarbeit in einem wachsenden Team\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Tätigkeit in einer der führenden privaten Klinikgruppen für Dermatologie sowie ästhetische und plastische Chirurgie der Schweiz\n- Kollegialer Austausch in einem Ärzteteam von rund 30 Fachärzt*innen und rund 110 Mitarbeitenden\n- Sehr moderne Infrastruktur\n- Möglichkeit zum Einsatz an mehreren Standorten in der Deutschschweiz\n- Wertschätzende Unternehmenskultur mit dem Anspruch, gemeinsam zu wachsen\nZusätzlich für Bewerbende aus der EU\n- Unterstützung bei der MEBEKO-Anerkennung Ihres Diploms\n- Unterstützung bei der Organisation Ihrer Anreise in die Schweiz\n- Unterstützung bei der Unterkunftssuche durch unsere interne Mietabteilung\nKontakt & Bewerbung\nWenn Sie Ihre dermatologische Expertise in einer führenden, wachstumsstarken Klinikgruppe einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre",
+        "en": "Dermatologie und ästhetische Medizin unter einem Dach, in einer der führenden privaten Klinikgruppen der Schweiz. In Luzern suchen wir per sofort oder nach Vereinbarung eine Fachärztin oder einen Facharzt für Dermatologie im Pensum von 60 – 100 %. In einer etablierten Klinikgruppe für Dermatologie sowie ästhetische und plastische Chirurgie mit rund 700 Patientinnen und Patienten täglich erwartet Sie ein dynamisches Ärzteteam, moderne Infrastruktur und ein breites dermatologisches Spektrum im ambulanten Setting.\nDas erwartet Sie bei dieser verantwortungsvollen Aufgabe\n- Sie betreuen dermatologische Patientinnen und Patienten eigenverantwortlich im ambulanten Setting\n- Sie decken das gesamte Spektrum der klassischen Dermatologie ab und behandeln bei Interesse auch ästhetisch\n- Sie verfassen die Patientendokumentation und pflegen die Korrespondenz mit zuweisenden Ärzt*innen\n- Sie arbeiten im kollegialen Austausch mit einem Ärzteteam aus rund 30 Fachärzt*innen\n- Sie gestalten die fachliche Weiterentwicklung der Dermatologie am Standort aktiv mit\nDas bringen Sie mit\n- Facharzttitel für Dermatologie und Venerologie; abgeschlossene Facharztausbildung\n- Anerkennung für die Schweiz bei ausländischen Diplomen. Vorausgesetzt werden mindestens drei Jahre Tätigkeit an einer anerkannten Schweizer Weiterbildungsstätte\n- Sehr gute Deutschkenntnisse in Wort und Schrift\nDas zeichnet Sie aus\n- Selbstständige, verantwortungsbewusste Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Ausgeprägte Sozial- und Kommunikationskompetenz im Umgang mit Patientinnen, Zuweisenden und Kolleginnen\n- Freude an interdisziplinärer Zusammenarbeit in einem wachsenden Team\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Tätigkeit in einer der führenden privaten Klinikgruppen für Dermatologie sowie ästhetische und plastische Chirurgie der Schweiz\n- Kollegialer Austausch in einem Ärzteteam von rund 30 Fachärzt*innen und rund 110 Mitarbeitenden\n- Sehr moderne Infrastruktur\n- Möglichkeit zum Einsatz an mehreren Standorten in der Deutschschweiz\n- Wertschätzende Unternehmenskultur mit dem Anspruch, gemeinsam zu wachsen\nZusätzlich für Bewerbende aus der EU\n- Unterstützung bei der MEBEKO-Anerkennung Ihres Diploms\n- Unterstützung bei der Organisation Ihrer Anreise in die Schweiz\n- Unterstützung bei der Unterkunftssuche durch unsere interne Mietabteilung\nKontakt & Bewerbung\nWenn Sie Ihre dermatologische Expertise in einer führenden, wachstumsstarken Klinikgruppe einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre",
+        "fr": "Dermatologie und ästhetische Medizin unter einem Dach, in einer der führenden privaten Klinikgruppen der Schweiz. In Luzern suchen wir per sofort oder nach Vereinbarung eine Fachärztin oder einen Facharzt für Dermatologie im Pensum von 60 – 100 %. In einer etablierten Klinikgruppe für Dermatologie sowie ästhetische und plastische Chirurgie mit rund 700 Patientinnen und Patienten täglich erwartet Sie ein dynamisches Ärzteteam, moderne Infrastruktur und ein breites dermatologisches Spektrum im ambulanten Setting.\nDas erwartet Sie bei dieser verantwortungsvollen Aufgabe\n- Sie betreuen dermatologische Patientinnen und Patienten eigenverantwortlich im ambulanten Setting\n- Sie decken das gesamte Spektrum der klassischen Dermatologie ab und behandeln bei Interesse auch ästhetisch\n- Sie verfassen die Patientendokumentation und pflegen die Korrespondenz mit zuweisenden Ärzt*innen\n- Sie arbeiten im kollegialen Austausch mit einem Ärzteteam aus rund 30 Fachärzt*innen\n- Sie gestalten die fachliche Weiterentwicklung der Dermatologie am Standort aktiv mit\nDas bringen Sie mit\n- Facharzttitel für Dermatologie und Venerologie; abgeschlossene Facharztausbildung\n- Anerkennung für die Schweiz bei ausländischen Diplomen. Vorausgesetzt werden mindestens drei Jahre Tätigkeit an einer anerkannten Schweizer Weiterbildungsstätte\n- Sehr gute Deutschkenntnisse in Wort und Schrift\nDas zeichnet Sie aus\n- Selbstständige, verantwortungsbewusste Arbeitsweise mit hohem fachlichem Qualitätsanspruch\n- Ausgeprägte Sozial- und Kommunikationskompetenz im Umgang mit Patientinnen, Zuweisenden und Kolleginnen\n- Freude an interdisziplinärer Zusammenarbeit in einem wachsenden Team\nDas bietet Ihnen Ihr zukünftiger Arbeitgeber\n- Tätigkeit in einer der führenden privaten Klinikgruppen für Dermatologie sowie ästhetische und plastische Chirurgie der Schweiz\n- Kollegialer Austausch in einem Ärzteteam von rund 30 Fachärzt*innen und rund 110 Mitarbeitenden\n- Sehr moderne Infrastruktur\n- Möglichkeit zum Einsatz an mehreren Standorten in der Deutschschweiz\n- Wertschätzende Unternehmenskultur mit dem Anspruch, gemeinsam zu wachsen\nZusätzlich für Bewerbende aus der EU\n- Unterstützung bei der MEBEKO-Anerkennung Ihres Diploms\n- Unterstützung bei der Organisation Ihrer Anreise in die Schweiz\n- Unterstützung bei der Unterkunftssuche durch unsere interne Mietabteilung\nKontakt & Bewerbung\nWenn Sie Ihre dermatologische Expertise in einer führenden, wachstumsstarken Klinikgruppe einsetzen möchten, freuen wir uns darauf, Sie kennenzulernen.\n👤 Kontaktperson: Nicole Seiler-Witt, Head of Sales and Talent Acquisition\n📧 E-Mail: talents@seiro.ch\n📞 Telefon: +41 41 553 01 65\n💬 WhatsApp: +41 76 361 88 70 (Erstkontakt unkompliziert per WhatsApp möglich)\n🌐 Website: seiro.ch\nDoktorat (PhD)\nVon 2 bis 5 Jahren\nVon 5 bis 10 Jahren\nMehr als 10 Jahre"
+      },
+      "location": "Kriens, Luzern",
+      "canton": "LU",
+      "url": "https://seiro.ch/jobs/hautarztin-hautarzt-dermatologie-und-asthetik-luzern-3388-b",
+      "source": "SEIRO GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:44:21.455Z",
+      "addressLocality": "Kriens",
+      "addressRegion": "LU",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6010",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-18",
+      "postedDate": "2026-11-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://seiro.ch/jobs/hautarztin-hautarzt-dermatologie-und-asthetik-luzern-3388-b",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch"
+        ]
+      },
+      "previousSlugs": [
+        "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch"
+      ],
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Kriens",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-16T11:44:21.455Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-21T21:30:27.879Z"
     }
   ]
 }

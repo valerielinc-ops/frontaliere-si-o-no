@@ -1,7 +1,7 @@
 {
   "crawlerKey": "abbott",
-  "assembledAt": "2026-12-21T23:27:10.352Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:44:08.326Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "abbott-0d986f0672be",
@@ -35,7 +35,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Zurich/EHS-Specialist_31155192",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:03.656Z",
+      "crawledAt": "2026-12-22T11:44:03.599Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,6 +60,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ehs-specialist-abbott-ch"
+        ],
+        "de": [
+          "ehs-specialist-abbott-ch"
+        ],
+        "fr": [
+          "ehs-specialist-abbott-ch"
         ]
       },
       "firstSeenAt": "2026-07-07T12:02:27.288Z",
@@ -79,7 +85,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:27:03.656Z",
+      "validThrough": "2027-01-21T11:44:03.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +120,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Baar/Commercial-Training-Manager-Austria---Switzerland--m-f-d-_31158062",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:03.237Z",
+      "crawledAt": "2026-12-22T11:44:03.173Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -139,6 +145,12 @@
       "previousSlugsByLocale": {
         "it": [
           "commercial-training-manager-austria-switzerland-m-f-d-abbott-ch"
+        ],
+        "de": [
+          "commercial-training-manager-austria-switzerland-m-f-d-abbott-ch"
+        ],
+        "fr": [
+          "commercial-training-manager-austria-switzerland-m-f-d-abbott-ch"
         ]
       },
       "firstSeenAt": "2026-08-05T11:28:06.215Z",
@@ -158,7 +170,7 @@
       "postalCode": "6340",
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:27:03.237Z",
+      "validThrough": "2027-01-21T11:44:03.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -192,7 +204,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Basel/EPD-Product-Flows-Expert_31163022",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:02.825Z",
+      "crawledAt": "2026-12-22T11:44:02.766Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -217,6 +229,12 @@
       "previousSlugsByLocale": {
         "it": [
           "epd-product-flows-expert-abbott-ch"
+        ],
+        "de": [
+          "epd-product-flows-expert-abbott-ch"
+        ],
+        "fr": [
+          "epd-product-flows-expert-abbott-ch"
         ]
       },
       "firstSeenAt": "2026-10-01T21:22:18.073Z",
@@ -236,7 +254,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:27:02.825Z",
+      "validThrough": "2027-01-21T11:44:02.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -270,7 +288,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Baar/Marketing-Manager-Diabetes-Care--Switzerland_31164209",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:02.415Z",
+      "crawledAt": "2026-12-22T11:44:02.357Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -298,6 +316,9 @@
         ],
         "de": [
           "marketing-manager-diabetes-care-switzerland-abbott-ch"
+        ],
+        "fr": [
+          "marketing-manager-diabetes-care-switzerland-abbott-ch"
         ]
       },
       "firstSeenAt": "2026-10-15T21:24:28.763Z",
@@ -317,7 +338,7 @@
       "postalCode": "6340",
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:27:02.415Z",
+      "validThrough": "2027-01-21T11:44:02.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -351,7 +372,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Basel/Global-Medical-Manager---Cardiometabolics_31164717",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:02.002Z",
+      "crawledAt": "2026-12-22T11:44:01.948Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -401,7 +422,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:27:02.002Z",
+      "validThrough": "2027-01-21T11:44:01.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -436,7 +457,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Basel/Senior-Product-Owner-Advanced-Analytics_31165509",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:01.593Z",
+      "crawledAt": "2026-12-22T11:44:01.540Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -486,7 +507,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:27:01.593Z",
+      "validThrough": "2027-01-21T11:44:01.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -520,7 +541,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Basel/Financial-Analyst_31165142",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:01.182Z",
+      "crawledAt": "2026-12-22T11:44:01.133Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -552,10 +573,12 @@
           "financial-analyst-abbott-ch"
         ],
         "de": [
-          "financial-analyst-abbott-ch"
+          "financial-analyst-abbott-ch",
+          "finance-systems-analyst-abbott-ch"
         ],
         "fr": [
-          "financial-analyst-abbott-ch"
+          "financial-analyst-abbott-ch",
+          "finance-systems-analyst-abbott-ch"
         ]
       },
       "firstSeenAt": "2026-10-06T21:27:52.337Z",
@@ -575,7 +598,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:27:01.182Z",
+      "validThrough": "2027-01-21T11:44:01.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -609,7 +632,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Zurich/Senior-NPI-Engineer_31154974-1",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:00.771Z",
+      "crawledAt": "2026-12-22T11:44:00.726Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -637,6 +660,12 @@
           "senior-npi-engineer-abbott-ch",
           "senior-technical-specialist-process-engineering-abbott-ch",
           "senior-technical-specialist-process-validation-abbott-ch"
+        ],
+        "de": [
+          "senior-technical-specialist-process-validation-abbott-ch"
+        ],
+        "fr": [
+          "senior-technical-specialist-process-validation-abbott-ch"
         ]
       },
       "previousSlugs": [
@@ -661,7 +690,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:27:00.771Z",
+      "validThrough": "2027-01-21T11:44:00.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -695,7 +724,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Basel/Global-Medical-Manager-Oncology---Biosimilars_31167334",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:27:00.315Z",
+      "crawledAt": "2026-12-22T11:44:00.289Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -745,7 +774,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:27:00.315Z",
+      "validThrough": "2027-02-14T11:44:00.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -779,7 +808,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Basel/Global-Pricing-Lead--Global-Pricing---Innovative-Contracting_31167315",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:26:59.905Z",
+      "crawledAt": "2026-12-22T11:43:59.882Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -829,7 +858,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:26:59.905Z",
+      "validThrough": "2027-02-18T11:43:59.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -864,7 +893,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Basel/Internship--m-f-d--Future-Talent-Program_31169498",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:26:59.491Z",
+      "crawledAt": "2026-12-22T11:43:59.473Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -914,7 +943,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:26:59.491Z",
+      "validThrough": "2027-03-09T11:43:59.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -949,7 +978,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Zug---Zug/Assistant-Controller-FP-A-International-Markets_31169848",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:26:59.085Z",
+      "crawledAt": "2026-12-22T11:43:59.067Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -999,7 +1028,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:26:59.085Z",
+      "validThrough": "2027-03-15T11:43:59.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1033,7 +1062,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Zrich---Zrich/Sales---Clinical-Consultant-Vessel-Closure--m-w-d-_31169175",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:26:58.671Z",
+      "crawledAt": "2026-12-22T11:43:58.655Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1083,7 +1112,7 @@
       "postalCode": "6340",
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:26:58.671Z",
+      "validThrough": "2027-03-15T11:43:58.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1118,7 +1147,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Baar/Territory-Manager-Neuromodulation---Region-Westschweiz_31169957",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:26:58.237Z",
+      "crawledAt": "2026-12-22T11:43:58.232Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1165,7 +1194,7 @@
       "postalCode": "6340",
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:26:58.237Z",
+      "validThrough": "2027-03-15T11:43:58.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1200,7 +1229,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Baar/Country-Manager-Structural-Heart-Switzerland_31170153",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:26:57.822Z",
+      "crawledAt": "2026-12-22T11:43:57.821Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1250,7 +1279,7 @@
       "postalCode": "6340",
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:26:57.822Z",
+      "validThrough": "2027-03-17T11:43:57.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1284,7 +1313,7 @@
       "url": "https://abbott.wd5.myworkdayjobs.com/en-US/abbottcareers/job/Switzerland---Zrich---Zrich/Regional-Sales-Manager-Cardiac-Rhythm-Management---Region-Zrich--Ostschweiz-und-Tessin_31169205",
       "source": "Abbott Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:26:57.401Z",
+      "crawledAt": "2026-12-22T11:43:57.407Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1336,7 +1365,7 @@
       "postalCode": "6340",
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:26:57.401Z",
+      "validThrough": "2027-03-18T11:43:57.407Z",
       "validThroughSource": "last-observed-window"
     },
     {

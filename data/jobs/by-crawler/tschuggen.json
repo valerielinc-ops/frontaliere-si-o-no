@@ -1,7 +1,7 @@
 {
   "crawlerKey": "tschuggen",
-  "assembledAt": "2026-12-21T23:21:29.269Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:41:29.457Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "tschuggen-56a9c7f49cb6",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1109/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:10.024Z",
+      "crawledAt": "2026-12-22T11:41:21.518Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:21:10.024Z",
+      "validThrough": "2027-02-04T11:41:21.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1409/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:09.291Z",
+      "crawledAt": "2026-12-22T11:41:20.803Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -190,7 +190,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:21:09.291Z",
+      "validThrough": "2027-02-17T11:41:20.803Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -224,7 +224,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1406/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:08.581Z",
+      "crawledAt": "2026-12-22T11:41:20.078Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -254,7 +254,14 @@
           "front-office-agent-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "fr": [
-          "front-office-agent-m-w-d-tschuggen-ch"
+          "front-office-agent-m-w-d-tschuggen-ch",
+          "front-office-agent-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "en": [
+          "front-office-agent-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "de": [
+          "front-office-agent-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
       "firstSeenAt": "2026-11-19T21:40:50.415Z",
@@ -274,7 +281,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:21:08.581Z",
+      "validThrough": "2027-02-18T11:41:20.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +290,7 @@
       "slugByLocale": {
         "it": "assistente-di-pulizia-m-f-d-tschuggen-collection-ascona",
         "en": "housekeeping-attendant-m-f-d-tschuggen-collection-ascona",
-        "de": "housekeeping-attendant-m-w-d-tschuggen-collection-ascona",
+        "de": "housekeeping-attendant-m-w-d-tschuggen-ch",
         "fr": "agent-de-menage-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -308,7 +315,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1407/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:07.843Z",
+      "crawledAt": "2026-12-22T11:41:19.313Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -330,7 +337,7 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "housekeeping-attendant-m-w-d-tschuggen-ch"
+          "housekeeping-attendant-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
@@ -343,7 +350,8 @@
         ]
       },
       "previousSlugs": [
-        "housekeeping-attendant-m-w-d-tschuggen-ch"
+        "housekeeping-attendant-m-w-d-tschuggen-ch",
+        "housekeeping-attendant-m-w-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-11-19T21:40:49.739Z",
       "salaryMin": 53500,
@@ -362,7 +370,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:21:07.843Z",
+      "validThrough": "2027-02-18T11:41:19.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -396,7 +404,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1405/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:07.131Z",
+      "crawledAt": "2026-12-22T11:41:18.531Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -448,7 +456,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:21:07.131Z",
+      "validThrough": "2027-02-22T11:41:18.531Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -482,7 +490,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1410/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:06.379Z",
+      "crawledAt": "2026-12-22T11:41:17.795Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -512,13 +520,15 @@
           "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "en": [
-          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "de": [
           "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "fr": [
-          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
       "firstSeenAt": "2026-11-23T21:22:33.775Z",
@@ -538,7 +548,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:21:06.379Z",
+      "validThrough": "2027-02-22T11:41:17.795Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -572,7 +582,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1408/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:05.676Z",
+      "crawledAt": "2026-12-22T11:41:17.074Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -623,7 +633,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:21:05.676Z",
+      "validThrough": "2027-02-22T11:41:17.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -657,7 +667,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1413/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:04.936Z",
+      "crawledAt": "2026-12-22T11:41:16.333Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -708,7 +718,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:21:04.936Z",
+      "validThrough": "2027-02-24T11:41:16.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -742,7 +752,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1414/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:04.214Z",
+      "crawledAt": "2026-12-22T11:41:15.606Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -793,7 +803,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:21:04.214Z",
+      "validThrough": "2027-02-24T11:41:15.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +837,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1415/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:03.514Z",
+      "crawledAt": "2026-12-22T11:41:14.889Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -878,7 +888,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:21:03.514Z",
+      "validThrough": "2027-02-24T11:41:14.889Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -887,7 +897,7 @@
       "slugByLocale": {
         "it": "fiorista-all-80-con-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "florist-80-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+        "de": "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
         "fr": "fleuriste-a-80-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -912,7 +922,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1404/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:02.821Z",
+      "crawledAt": "2026-12-22T11:41:14.163Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -936,17 +946,19 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "de": [
-          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "en": [
-          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "fr": [
-          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
       "previousSlugs": [
@@ -970,7 +982,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T23:21:02.821Z",
+      "validThrough": "2027-02-26T11:41:14.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -979,7 +991,7 @@
       "slugByLocale": {
         "it": "tecnico-nella-stagione-m-f-d-tschuggen-collection-ascona",
         "en": "technician-in-season-m-f-d-tschuggen-collection-ascona",
-        "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+        "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
         "fr": "technicien-en-saison-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1004,7 +1016,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1418/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:02.106Z",
+      "crawledAt": "2026-12-22T11:41:13.455Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1025,17 +1037,19 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "en": [
-          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "fr": [
-          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
       "previousSlugs": [
@@ -1059,7 +1073,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:21:02.106Z",
+      "validThrough": "2027-03-03T11:41:13.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1093,7 +1107,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1419/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:01.357Z",
+      "crawledAt": "2026-12-22T11:41:12.727Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1144,7 +1158,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:21:01.357Z",
+      "validThrough": "2027-03-03T11:41:12.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1153,7 +1167,7 @@
       "slugByLocale": {
         "it": "responsabile-ristorante-m-f-d-tschuggen-collection-ascona",
         "en": "restaurant-manager-m-f-d-tschuggen-collection-ascona",
-        "de": "restaurant-manager-m-w-d-tschuggen-collection-ascona",
+        "de": "restaurant-manager-m-w-d-tschuggen-ch",
         "fr": "gestionnaire-de-restaurant-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1178,7 +1192,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1420/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:21:00.637Z",
+      "crawledAt": "2026-12-22T11:41:12.019Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1200,7 +1214,7 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "restaurant-manager-m-w-d-tschuggen-ch"
+          "restaurant-manager-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "restaurant-manager-m-w-d-tschuggen-ch"
@@ -1213,7 +1227,8 @@
         ]
       },
       "previousSlugs": [
-        "restaurant-manager-m-w-d-tschuggen-ch"
+        "restaurant-manager-m-w-d-tschuggen-ch",
+        "restaurant-manager-m-w-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-12-07T21:31:58.349Z",
       "salaryMin": 72000,
@@ -1232,7 +1247,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:21:00.637Z",
+      "validThrough": "2027-03-08T11:41:12.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1266,7 +1281,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1423/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:59.914Z",
+      "crawledAt": "2026-12-22T11:41:11.298Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1317,7 +1332,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:20:59.914Z",
+      "validThrough": "2027-03-09T11:41:11.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1351,7 +1366,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1425/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:59.208Z",
+      "crawledAt": "2026-12-22T11:41:10.581Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1404,6 +1419,12 @@
         "it": [
           "demi-chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch",
           "demi-chef-de-rang-ristorante-marina-con-impiego-stagionale-m-f-d-tschuggen-collection-ascona"
+        ],
+        "en": [
+          "demi-chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "fr": [
+          "demi-chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T09:12:52.356Z",
@@ -1423,7 +1444,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:20:59.208Z",
+      "validThrough": "2027-03-15T11:41:10.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1457,7 +1478,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1402/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:58.121Z",
+      "crawledAt": "2026-12-22T11:41:09.510Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -1482,6 +1503,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "concierge-ablose-night-audit-m-w-d-wintersaison-2026-2027-tschuggen-ch"
+        ],
+        "en": [
+          "concierge-ablose-night-audit-m-w-d-wintersaison-2026-2027-tschuggen-ch"
+        ],
+        "fr": [
           "concierge-ablose-night-audit-m-w-d-wintersaison-2026-2027-tschuggen-ch"
         ]
       },
@@ -1516,7 +1543,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T23:20:58.121Z",
+      "validThrough": "2027-02-09T11:41:09.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1550,7 +1577,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1427/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:57.373Z",
+      "crawledAt": "2026-12-22T11:41:08.767Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -1607,6 +1634,12 @@
         "it": [
           "night-auditor-m-w-d-40-60-wintersaison-2026-2027-tschuggen-ch",
           "revisore-notturno-m-f-d-40-60-stagione-invernale-2026-2027-tschuggen-collection-arosa"
+        ],
+        "en": [
+          "night-auditor-m-w-d-40-60-wintersaison-2026-2027-tschuggen-ch"
+        ],
+        "fr": [
+          "night-auditor-m-w-d-40-60-wintersaison-2026-2027-tschuggen-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T09:12:49.977Z",
@@ -1640,7 +1673,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T23:20:57.373Z",
+      "validThrough": "2027-03-15T11:41:08.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1674,7 +1707,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1428/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:56.642Z",
+      "crawledAt": "2026-12-22T11:41:08.049Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1727,6 +1760,12 @@
         "it": [
           "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch",
           "booking-revenue-manager-m-f-d-in-posizione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona"
+        ],
+        "en": [
+          "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch"
+        ],
+        "fr": [
+          "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T09:12:49.311Z",
@@ -1746,7 +1785,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:20:56.642Z",
+      "validThrough": "2027-03-15T11:41:08.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1755,7 +1794,7 @@
       "slugByLocale": {
         "it": "cacciatore-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "chasseur-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+        "de": "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch",
         "fr": "chasseur-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1780,7 +1819,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1431/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:55.914Z",
+      "crawledAt": "2026-12-22T11:41:07.255Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1802,14 +1841,21 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "en": [
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "fr": [
           "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
       "previousSlugs": [
-        "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-12-15T09:12:48.837Z",
       "salaryMin": 53500,
@@ -1828,7 +1874,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:20:55.914Z",
+      "validThrough": "2027-03-15T11:41:07.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1837,7 +1883,7 @@
       "slugByLocale": {
         "it": "bagarino-m-f-d-tschuggen-collection-ascona",
         "en": "lifeguard-m-f-d-tschuggen-collection-ascona",
-        "de": "bademeister-m-w-d-tschuggen-collection-ascona",
+        "de": "bademeister-m-w-d-tschuggen-ch",
         "fr": "maitre-nageur-m-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1862,7 +1908,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1430/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:55.093Z",
+      "crawledAt": "2026-12-22T11:41:06.483Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1906,20 +1952,25 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "de": [
-          "bademeister-m-w-d-tschuggen-ch"
+          "bademeister-m-w-d-tschuggen-collection-ascona"
         ],
         "it": [
           "bademeister-m-w-d-tschuggen-ch",
           "bagnino-m-f-d-tschuggen-collection-ascona"
         ],
         "fr": [
-          "sauveteur-h-f-d-tschuggen-collection-ascona"
+          "sauveteur-h-f-d-tschuggen-collection-ascona",
+          "bademeister-m-w-d-tschuggen-ch"
+        ],
+        "en": [
+          "bademeister-m-w-d-tschuggen-ch"
         ]
       },
       "previousSlugs": [
         "bademeister-m-w-d-tschuggen-ch",
         "bagnino-m-f-d-tschuggen-collection-ascona",
-        "sauveteur-h-f-d-tschuggen-collection-ascona"
+        "sauveteur-h-f-d-tschuggen-collection-ascona",
+        "bademeister-m-w-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-12-15T09:12:48.127Z",
       "salaryMin": 53500,
@@ -1938,7 +1989,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:20:55.093Z",
+      "validThrough": "2027-03-15T11:41:06.483Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "daler-hopital",
-  "assembledAt": "2026-12-21T23:25:14.803Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:43:10.364Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "daler-hopital-f47975cfc241",
@@ -35,7 +35,7 @@
       "url": "https://daler.ch/emplois#offer/4529/apprentissage-cuisinierere-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:25:05.129Z",
+      "crawledAt": "2026-12-22T11:43:06.240Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -63,6 +63,12 @@
         "it": [
           "apprentissage-cuisinier-ere-cfc-hopital-daler-fribourg",
           "apprentissage-cuisinier-ere-cfc-daler-hopital-fribourg"
+        ],
+        "en": [
+          "apprentissage-cuisinier-ere-cfc-daler-hopital-fribourg"
+        ],
+        "de": [
+          "apprentissage-cuisinier-ere-cfc-daler-hopital-fribourg"
         ]
       },
       "firstSeenAt": "2026-09-09T13:55:25.746Z",
@@ -81,7 +87,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:25:05.129Z",
+      "validThrough": "2027-01-21T11:43:06.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +122,7 @@
       "url": "https://daler.ch/emplois#offer/4528/apprentissage-gestionnaire-en-hotellerie-intendance-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:25:04.655Z",
+      "crawledAt": "2026-12-22T11:43:05.758Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -144,6 +150,12 @@
         "it": [
           "apprentissage-gestionnaire-en-hotellerie-intendance-cfc-hopital-daler-fribourg",
           "apprentissage-gestionnaire-en-hotellerie-intendance-cfc-daler-hopital-fribourg"
+        ],
+        "en": [
+          "apprentissage-gestionnaire-en-hotellerie-intendance-cfc-daler-hopital-fribourg"
+        ],
+        "de": [
+          "apprentissage-gestionnaire-en-hotellerie-intendance-cfc-daler-hopital-fribourg"
         ]
       },
       "firstSeenAt": "2026-09-09T13:55:25.175Z",
@@ -162,7 +174,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:25:04.655Z",
+      "validThrough": "2027-01-21T11:43:05.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +208,7 @@
       "url": "https://daler.ch/emplois#offer/4526/apprentissage-agente-dexploitation-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:25:04.192Z",
+      "crawledAt": "2026-12-22T11:43:05.287Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -224,6 +236,12 @@
         "it": [
           "apprentissage-agent-e-d-exploitation-cfc-hopital-daler-fribourg",
           "apprentissage-agent-e-d-exploitation-cfc-daler-hopital-fribourg"
+        ],
+        "en": [
+          "apprentissage-agent-e-d-exploitation-cfc-daler-hopital-fribourg"
+        ],
+        "de": [
+          "apprentissage-agent-e-d-exploitation-cfc-daler-hopital-fribourg"
         ]
       },
       "firstSeenAt": "2026-09-09T13:55:24.595Z",
@@ -242,7 +260,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:25:04.192Z",
+      "validThrough": "2027-01-21T11:43:05.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,7 +295,7 @@
       "url": "https://daler.ch/emplois#offer/4990/technicienne-en-salle-doperation-tso",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:25:03.695Z",
+      "crawledAt": "2026-12-22T11:43:04.829Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -327,7 +345,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:25:03.695Z",
+      "validThrough": "2027-03-03T11:43:04.829Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +380,7 @@
       "url": "https://daler.ch/emplois#offer/4999/logisticien-dhopital-bloc-operatoire-et-magasin-central",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:25:03.222Z",
+      "crawledAt": "2026-12-22T11:43:04.375Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -412,7 +430,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:25:03.222Z",
+      "validThrough": "2027-03-04T11:43:04.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -446,7 +464,7 @@
       "url": "https://daler.ch/emplois#offer/4231/gestionnaire-en-intendance",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:25:02.685Z",
+      "crawledAt": "2026-12-22T11:43:03.914Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -498,7 +516,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:25:02.685Z",
+      "validThrough": "2027-01-21T11:43:03.914Z",
       "validThroughSource": "last-observed-window"
     }
   ]

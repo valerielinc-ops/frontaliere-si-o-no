@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spruengli",
-  "assembledAt": "2026-12-21T23:22:40.351Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:41:54.278Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "spruengli-2a0c4052a630",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/116352/1292/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.645Z",
+      "crawledAt": "2026-12-22T11:41:05.738Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -67,10 +67,12 @@
           "abteilungsleiter-in-teige-e-geback-100-confiserie-sprungli-ag-dietikon"
         ],
         "en": [
-          "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
+          "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon",
+          "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon"
         ],
         "fr": [
-          "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
+          "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon",
+          "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon"
         ]
       },
       "firstSeenAt": "2026-12-21T10:37:14.070Z",
@@ -88,7 +90,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:20:54.645Z",
+      "validThrough": "2027-03-15T11:41:05.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -98,7 +100,7 @@
         "it": "vice-responsabile-di-filiale-60-ginevra-citta-confiserie-sprungli-ag-genf",
         "en": "deputy-branch-manager-60-city-of-geneva-confiserie-sprungli-ag-genf",
         "de": "stellvertretende-r-filialleiter-in-60-stadt-genf-confiserie-sprungli-ag-genf",
-        "fr": "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
+        "fr": "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
       },
       "company": "Confiserie Sprüngli AG",
       "companyKey": "spruengli",
@@ -122,7 +124,7 @@
       "url": "https://apply.refline.ch/116352/1294/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:20:54.642Z",
+      "crawledAt": "2026-12-22T11:41:05.737Z",
       "addressLocality": "Genf",
       "addressRegion": "GE",
       "streetAddress": "34rue du Marché",
@@ -146,7 +148,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
+          "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
         ],
         "it": [
           "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf",
@@ -178,7 +180,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:20:54.642Z",
+      "validThrough": "2027-03-18T11:41:05.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +214,7 @@
       "url": "https://apply.refline.ch/116352/1272/pub/7/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.638Z",
+      "crawledAt": "2026-12-22T11:41:05.735Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Bahnhofplatz",
@@ -261,6 +263,12 @@
         "it": [
           "verkaufsberater-in-50-zug-bahnhof-spruengli-zug",
           "verkaufsberater-in-50-100-zug-bahnhof-spruengli-zug"
+        ],
+        "en": [
+          "verkaufsberater-in-50-100-zug-bahnhof-spruengli-zug"
+        ],
+        "fr": [
+          "verkaufsberater-in-50-100-zug-bahnhof-spruengli-zug"
         ]
       },
       "previousSlugs": [
@@ -282,7 +290,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.638Z",
+      "validThrough": "2027-01-21T11:41:05.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -316,7 +324,7 @@
       "url": "https://apply.refline.ch/116352/1064/pub/91/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.635Z",
+      "crawledAt": "2026-12-22T11:41:05.734Z",
       "addressLocality": "Zermatt",
       "addressRegion": "VS",
       "streetAddress": "Bahnhofstrasse 9",
@@ -349,7 +357,11 @@
           "consulente-di-vendita-60-100-zermatt-confiserie-sprungli-ag-zermatt"
         ],
         "fr": [
-          "conseiller-ere-de-vente-60-100-zermatt-confiserie-sprungli-ag-zermatt"
+          "conseiller-ere-de-vente-60-100-zermatt-confiserie-sprungli-ag-zermatt",
+          "verkaufsberater-in-60-100-zermatt-spruengli-zermatt"
+        ],
+        "en": [
+          "verkaufsberater-in-60-100-zermatt-spruengli-zermatt"
         ]
       },
       "firstSeenAt": "2026-09-01T14:17:28.133Z",
@@ -367,7 +379,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.635Z",
+      "validThrough": "2027-01-21T11:41:05.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +413,7 @@
       "url": "https://apply.refline.ch/116352/1207/pub/46/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.633Z",
+      "crawledAt": "2026-12-22T11:41:05.733Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -429,6 +441,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-reinigung-30-spruengli-dietikon"
+        ],
+        "en": [
+          "mitarbeiter-in-reinigung-30-spruengli-dietikon"
+        ],
+        "fr": [
+          "mitarbeiter-in-reinigung-30-spruengli-dietikon"
         ]
       },
       "firstSeenAt": "2026-10-05T21:35:24.003Z",
@@ -446,7 +464,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.633Z",
+      "validThrough": "2027-01-21T11:41:05.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -480,7 +498,7 @@
       "url": "https://apply.refline.ch/116352/1289/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.626Z",
+      "crawledAt": "2026-12-22T11:41:05.732Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -531,7 +549,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:20:54.626Z",
+      "validThrough": "2027-03-03T11:41:05.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -565,7 +583,7 @@
       "url": "https://apply.refline.ch/116352/1275/pub/5/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.623Z",
+      "crawledAt": "2026-12-22T11:41:05.731Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Steinenberg 14",
@@ -605,13 +623,15 @@
           "consulente-di-vendita-presso-la-stazione-di-basilea-60-80-confiserie-sprungli-ag-basel-93aef058b7"
         ],
         "en": [
-          "verkaufsberater-in-bahnhof-basel-60-80-confiserie-sprungli-ag-basel"
+          "verkaufsberater-in-bahnhof-basel-60-80-confiserie-sprungli-ag-basel",
+          "verkaufsberater-in-60-80-basel-barfusserplatz-spruengli-basel"
         ],
         "de": [
           "verkaufsberater-in-bahnhof-basel-60-80-spruengli-basel"
         ],
         "fr": [
-          "verkaufsberater-in-bahnhof-basel-60-80-confiserie-sprungli-ag-basel"
+          "verkaufsberater-in-bahnhof-basel-60-80-confiserie-sprungli-ag-basel",
+          "verkaufsberater-in-60-80-basel-barfusserplatz-spruengli-basel"
         ]
       },
       "firstSeenAt": "2026-10-22T09:31:38.830Z",
@@ -629,7 +649,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.623Z",
+      "validThrough": "2027-01-21T11:41:05.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -663,7 +683,7 @@
       "url": "https://apply.refline.ch/116352/1247/pub/13/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.620Z",
+      "crawledAt": "2026-12-22T11:41:05.730Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -722,6 +742,12 @@
         "it": [
           "servicemitarbeiter-in-80-100-paradeplatz-zurich-spruengli-zurich",
           "servicemitarbeiter-in-80-100-paradeplatz-zurich-confiserie-sprungli-ag-zurich"
+        ],
+        "en": [
+          "servicemitarbeiter-in-80-100-paradeplatz-zurich-spruengli-zurich"
+        ],
+        "fr": [
+          "servicemitarbeiter-in-80-100-paradeplatz-zurich-spruengli-zurich"
         ]
       },
       "firstSeenAt": "2026-09-02T13:44:42.471Z",
@@ -739,7 +765,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.620Z",
+      "validThrough": "2027-01-21T11:41:05.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -773,7 +799,7 @@
       "url": "https://apply.refline.ch/116352/1112/pub/18/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.617Z",
+      "crawledAt": "2026-12-22T11:41:05.728Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -844,7 +870,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.617Z",
+      "validThrough": "2027-01-21T11:41:05.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -878,7 +904,7 @@
       "url": "https://apply.refline.ch/116352/1257/pub/12/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.614Z",
+      "crawledAt": "2026-12-22T11:41:05.727Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "streetAddress": "Postfach 1462",
@@ -915,11 +941,13 @@
         ],
         "en": [
           "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
-          "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich"
+          "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich",
+          "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich"
         ],
         "fr": [
           "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
-          "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich"
+          "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich",
+          "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich"
         ]
       },
       "firstSeenAt": "2026-09-03T13:43:43.445Z",
@@ -937,7 +965,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.614Z",
+      "validThrough": "2027-01-21T11:41:05.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -971,7 +999,7 @@
       "url": "https://apply.refline.ch/116352/1237/pub/24/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.610Z",
+      "crawledAt": "2026-12-22T11:41:05.726Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1003,10 +1031,12 @@
           "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon"
         ],
         "en": [
-          "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon"
+          "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon",
+          "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-spruengli"
         ],
         "fr": [
-          "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon"
+          "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon",
+          "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-spruengli"
         ]
       },
       "firstSeenAt": "2026-09-01T00:41:48.693Z",
@@ -1024,7 +1054,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.610Z",
+      "validThrough": "2027-01-21T11:41:05.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1058,7 +1088,7 @@
       "url": "https://apply.refline.ch/116352/0015/pub/94/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.607Z",
+      "crawledAt": "2026-12-22T11:41:05.723Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1121,7 +1151,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.607Z",
+      "validThrough": "2027-01-21T11:41:05.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1155,7 +1185,7 @@
       "url": "https://apply.refline.ch/116352/1190/pub/51/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.602Z",
+      "crawledAt": "2026-12-22T11:41:05.722Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1210,7 +1240,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.602Z",
+      "validThrough": "2027-01-21T11:41:05.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1244,7 +1274,7 @@
       "url": "https://apply.refline.ch/116352/1260/pub/11/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.598Z",
+      "crawledAt": "2026-12-22T11:41:05.720Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1299,7 +1329,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.598Z",
+      "validThrough": "2027-01-21T11:41:05.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1333,7 +1363,7 @@
       "url": "https://apply.refline.ch/116352/1282/pub/4/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.589Z",
+      "crawledAt": "2026-12-22T11:41:05.719Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1396,7 +1426,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T23:20:54.589Z",
+      "validThrough": "2027-02-07T11:41:05.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1430,7 +1460,7 @@
       "url": "https://apply.refline.ch/116352/1286/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.579Z",
+      "crawledAt": "2026-12-22T11:41:05.717Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1485,7 +1515,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:20:54.579Z",
+      "validThrough": "2027-02-26T11:41:05.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1519,7 +1549,7 @@
       "url": "https://apply.refline.ch/116352/1287/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.572Z",
+      "crawledAt": "2026-12-22T11:41:05.714Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1574,7 +1604,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:20:54.572Z",
+      "validThrough": "2027-02-26T11:41:05.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1608,7 +1638,7 @@
       "url": "https://apply.refline.ch/116352/1285/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.558Z",
+      "crawledAt": "2026-12-22T11:41:05.713Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Hertensteinstrasse 62",
@@ -1640,10 +1670,12 @@
           "verkaufsberater-in-80-luzern-stadt-confiserie-sprungli-ag-luzern"
         ],
         "en": [
-          "verkaufsberater-in-80-luzern-stadt-confiserie-sprungli-ag-luzern"
+          "verkaufsberater-in-80-luzern-stadt-confiserie-sprungli-ag-luzern",
+          "verkaufsberater-in-80-luzern-stadt-spruengli-luzern"
         ],
         "fr": [
-          "verkaufsberater-in-80-luzern-stadt-confiserie-sprungli-ag-luzern"
+          "verkaufsberater-in-80-luzern-stadt-confiserie-sprungli-ag-luzern",
+          "verkaufsberater-in-80-luzern-stadt-spruengli-luzern"
         ]
       },
       "firstSeenAt": "2026-11-17T06:49:47.955Z",
@@ -1661,7 +1693,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T23:20:54.558Z",
+      "validThrough": "2027-02-15T11:41:05.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1695,7 +1727,7 @@
       "url": "https://apply.refline.ch/116352/1271/pub/5/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.553Z",
+      "crawledAt": "2026-12-22T11:41:05.712Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Stadelhoferstrasse 8",
@@ -1733,10 +1765,15 @@
           "verkaufsberater-in-60-100-bahnhof-stadelhofen-spruengli-zurich"
         ],
         "en": [
-          "verkaufsberater-in-60-bahnhof-stadelhofen-confiserie-sprungli-ag-zurich"
+          "verkaufsberater-in-60-bahnhof-stadelhofen-confiserie-sprungli-ag-zurich",
+          "verkaufsberater-in-60-100-bahnhof-stadelhofen-spruengli-zurich"
         ],
         "fr": [
-          "verkaufsberater-in-60-bahnhof-stadelhofen-confiserie-sprungli-ag-zurich"
+          "verkaufsberater-in-60-bahnhof-stadelhofen-confiserie-sprungli-ag-zurich",
+          "verkaufsberater-in-60-100-bahnhof-stadelhofen-spruengli-zurich"
+        ],
+        "de": [
+          "verkaufsberater-in-60-100-bahnhof-stadelhofen-spruengli-zurich"
         ]
       },
       "firstSeenAt": "2026-10-15T21:22:10.109Z",
@@ -1754,7 +1791,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.553Z",
+      "validThrough": "2027-01-21T11:41:05.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1788,7 +1825,7 @@
       "url": "https://apply.refline.ch/116352/1267/pub/2/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.547Z",
+      "crawledAt": "2026-12-22T11:41:05.711Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1837,14 +1874,16 @@
         ],
         "en": [
           "schnuppertag-detailhandel-berufserkundung-confiserie-sprungli-ag-zurich",
-          "taster-day-in-retail-career-exploration-confiserie-sprungli-ag-zurich"
+          "taster-day-in-retail-career-exploration-confiserie-sprungli-ag-zurich",
+          "schnuppertag-detailhandel-berufserkundung-spruengli-zurich"
         ],
         "de": [
           "schnuppertag-detailhandel-berufserkundung-spruengli-zurich-8d8f0610"
         ],
         "fr": [
           "schnuppertag-detailhandel-berufserkundung-confiserie-sprungli-ag-zurich",
-          "journee-decouverte-dans-le-commerce-de-detail-exploration-professionnelle-confiserie-sprungli-ag-zurich"
+          "journee-decouverte-dans-le-commerce-de-detail-exploration-professionnelle-confiserie-sprungli-ag-zurich",
+          "schnuppertag-detailhandel-berufserkundung-spruengli-zurich"
         ]
       },
       "firstSeenAt": "2026-10-09T09:20:47.646Z",
@@ -1862,7 +1901,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.547Z",
+      "validThrough": "2027-01-21T11:41:05.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1896,7 +1935,7 @@
       "url": "https://apply.refline.ch/116352/1039/pub/69/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:54.538Z",
+      "crawledAt": "2026-12-22T11:41:05.708Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1933,14 +1972,17 @@
           "apprendistato-impiegato-a-del-commercio-al-dettaglio-cfc-zurich-basel-e-wallisellen-per-2027-confiserie-sprungli-ag-zurich"
         ],
         "en": [
-          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-basel-und-wallisellen-fur-2027-confiserie-sprungli-ag-zurich"
+          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-basel-und-wallisellen-fur-2027-confiserie-sprungli-ag-zurich",
+          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-zug-und-basel-fur-2027-spruengli-zurich"
         ],
         "de": [
           "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-basel-und-wallisellen-fur-2027-confiserie-sprungli-ag-zurich",
-          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-basel-und-wallisellen-fur-2027-spruengli"
+          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-basel-und-wallisellen-fur-2027-spruengli",
+          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-zug-und-basel-fur-2027-spruengli-zurich"
         ],
         "fr": [
-          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-basel-und-wallisellen-fur-2027-confiserie-sprungli-ag-zurich"
+          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-basel-und-wallisellen-fur-2027-confiserie-sprungli-ag-zurich",
+          "lehrstelle-detailhandelsfachfrau-mann-efz-zurich-zug-und-basel-fur-2027-spruengli-zurich"
         ]
       },
       "firstSeenAt": "2026-08-12T22:16:16.792Z",
@@ -1958,7 +2000,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:20:54.538Z",
+      "validThrough": "2027-01-21T11:41:05.708Z",
       "validThroughSource": "last-observed-window"
     }
   ]
