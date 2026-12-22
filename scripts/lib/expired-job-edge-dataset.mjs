@@ -4,7 +4,9 @@ export const EXPIRED_JOB_EDGE_SCHEMA_VERSION = 1;
  * IT build has about 1.39 million expired pages: at roughly 3 KB each, 128
  * shards would weigh 34 MB (181 ms just to parse), 2,048 weigh 2 MB (8 ms).
  * More shards would cost R2 writes: four locales at four builds a day already
- * make about one million a month.
+ * make about one million a month. A record of a requested section also carries
+ * the whole job (description and seed payload), so its shard is several times
+ * larger: estimated 3-4 MB, to be measured before a large section is enabled.
  */
 export const EXPIRED_JOB_EDGE_SHARD_COUNT = 2048;
 export const EXPIRED_JOB_EDGE_SHARD_ID_RE = /^[0-9a-f]{3}$/;
@@ -162,6 +164,9 @@ export function renderExpiredJobEdgeHtml(template, page, locale, adSnippetHtml =
     + `<h1>${escapeHtml(title)}${employer ? ` — ${escapeHtml(employer)}` : ''}</h1>`
     + `${expiredMessage ? `<p class="ft-expired-status"><strong>${escapeHtml(expiredMessage)}</strong></p>` : ''}`
     + '</header>'
+    // Description and facts composed by the build (`composeExpiredJobCoreParts`),
+    // already escaped there.
+    + (typeof page.contentHtml === 'string' ? page.contentHtml : '')
     + renderSimilarJobs(page.similarActiveJobs, locale, similarHeading, boardUrl)
     + '</div>';
 
@@ -194,7 +199,8 @@ export function renderExpiredJobEdgeHtml(template, page, locale, adSnippetHtml =
     },
   ].map((schema) => `<script type="application/ld+json">${safeJsonForScript(schema)}</script>`).join('\n');
 
-  const seeded = {
+  // The same payload the static page seeds, so the hydrated view shows the same job.
+  const seeded = page.payload && typeof page.payload === 'object' && !Array.isArray(page.payload) ? page.payload : {
     slug: String(page.slug ?? ''),
     title,
     titleByLocale: page.titleByLocale && typeof page.titleByLocale === 'object' ? page.titleByLocale : { [locale]: title },
@@ -219,7 +225,8 @@ export function renderExpiredJobEdgeHtml(template, page, locale, adSnippetHtml =
   ]);
 
   let html = template;
-  for (const [token, value] of replacements) html = html.replaceAll(token, value);
+  // A replacer function: `$&` or `$$` inside a job description stay literal.
+  for (const [token, value] of replacements) html = html.replaceAll(token, () => value);
   if (html.includes('__FT_EDGE_')
     || !/<meta\s+name=["']robots["']\s+content=["']noindex\s*,\s*follow["']/i.test(html)
     || /"@type"\s*:\s*"JobPosting"/i.test(html)) return null;

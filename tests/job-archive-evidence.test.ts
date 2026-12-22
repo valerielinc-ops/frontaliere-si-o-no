@@ -352,8 +352,9 @@ describe('recorded versus URL-inferred job identity', () => {
   it('keeps unverified facts out of the schema while retaining the closed archive contract', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     expect(source).toContain("const expiredAt = hasRealTitle ? ejData?.expiredAt || '' : ''");
-    expect(source).toContain('if (hasRealTitle && jobDatePosted) detailItems.push(');
-    expect(source).toContain('if (hasRealTitle && jobExpiredAt) detailItems.push(');
+    const composer = fs.readFileSync('build-plugins/shared/expiredJobCoreHtml.ts', 'utf8');
+    expect(composer).toContain('if (hasRealTitle && input.jobDatePosted) item(labels.posted, ');
+    expect(composer).toContain('if (hasRealTitle && input.jobExpiredAt) item(labels.expired, ');
     const start = source.indexOf('const getCurrentJobPostingLd = ');
     const end = source.indexOf('const jobPostingLd = getCurrentJobPostingLd();', start);
     expect(start).toBeGreaterThan(-1);
