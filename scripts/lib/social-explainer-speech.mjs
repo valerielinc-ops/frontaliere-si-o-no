@@ -190,7 +190,7 @@ function lowerFirst(word, rest) {
 }
 
 const WORKLOAD_NOTE = /\b(?:grado|impiego|tempo|pensum|occupazione|ore)\b/iu;
-const QUALIFICATION = /^(?:con|per|in|nel|nella|nei|nelle|dello|della|dei|delle)(?!\p{L})/iu;
+const QUALIFICATION = /^con\s+(?:esperienza|conoscenza|laurea|diploma|patente|attestato|formazione)(?!\p{L})/iu;
 
 /**
  * The job as a short role, or null when the posting is not a real vacancy.

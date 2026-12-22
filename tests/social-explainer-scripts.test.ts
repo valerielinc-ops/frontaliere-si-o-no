@@ -1109,6 +1109,7 @@ describe('spoken job role', () => {
     expect(shortJobRole('Impiegata (di 40 ore settimanali di sera e weekend)')?.role).toBe('impiegata');
     const trade = shortJobRole('Addetto (alla produzione di componenti elettronici per l’automotive)')?.role;
     expect(trade).toContain('produzione');
+    expect(shortJobRole('Ingegnere (per la progettazione meccanica e elettrica')?.role).toContain('progettazione');
     expect(shortJobRole('Tecnico (elettricista di manutenzione industriale e automazione')?.role).toContain('elettricista');
     expect(trade).not.toContain('(');
   });
