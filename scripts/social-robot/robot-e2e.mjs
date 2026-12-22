@@ -86,7 +86,7 @@ function instagramPage({ railPost = false, collapsedRail = false, confirm = true
   <div id="share-step" hidden><div id="caption" contenteditable="true" role="textbox" aria-label="Scrivi una didascalia..."></div>${igAiMarkup}<div role="button" tabindex="0" id="share">Condividi</div></div>
   <div id="done" hidden><img alt="" src="data:,"><span>${confirmText || `Il tuo ${reel ? 'reel' : 'post'} è stato condiviso.`}</span></div>`;
   const dialogLoadingContent = '<div id="upload-loading" role="progressbar" aria-label="Loading">Loading…</div>';
-  const dialogMarkup = createMenu
+  const dialogMarkup = createMenu || railPost
     ? '<div id="dialog" role="dialog" hidden></div>'
     : `<div id="dialog" role="dialog" hidden>${dialogContent}</div>`;
   const externalPostMarkup = externalPost
@@ -125,7 +125,7 @@ ${createMenuMarkup}
 ${dialogMarkup}${noticeMarkup}${discardPromptMarkup}${unsavedPostMarkup}${metaAccountReadyMarkup}`, `
 const $ = (id) => document.getElementById(id);
 let count = 0;
-$('create').onclick = (e) => { e.preventDefault(); ${createAction} };
+if ($('create')) $('create').onclick = (e) => { e.preventDefault(); ${railPost ? "fetch('/api/ig/rail-post', { method: 'POST', body: '{}' }); " : ''}${createAction} };
 ${postAction}
 ${videoReelNotice ? "$('video-reel-notice-ok').onclick = () => { $('video-reel-notice').hidden = true; $('dialog').removeAttribute('aria-hidden'); };" : ''}
 ${discardPromptBeforeCaption || discardPromptOutsideDialog || discardPromptMissingSafeAction ? "$('keep-editing')?.addEventListener('click', async () => { await fetch('/api/ig/keep-editing', { method: 'POST', body: '{}' }); $('discard-post-confirmation').hidden = true; }); $('discard-post').onclick = async () => { await fetch('/api/ig/discard-post', { method: 'POST', body: '{}' }); $('discard-post-confirmation').hidden = true; };" : ''}
@@ -152,7 +152,7 @@ function bindDialog() {
     ${afterShare ? `location.href = '${afterShare}';` : confirm ? "$('done').hidden = false;" : ''}
   };
 }
-${createMenu ? '' : 'bindDialog();'}`);
+${createMenu || railPost ? '' : 'bindDialog();'}`);
 }
 
 const instagramLogin = () => page('Login • Instagram', '<form><input name="username" aria-label="Username"><input name="password" type="password" aria-label="Password"><button>Accedi</button></form>');
@@ -362,7 +362,7 @@ const tiktokUploadShell = () => page('TikTok Studio', `
 <main><div aria-label="Loading">TikTok Studio</div><script id="__Creator_Center_Context__" type="application/json">${JSON.stringify({ user: { uniqueId: 'frontaliereticino' } })}</script></main>`);
 
 function fakePlatforms() {
-  const state = { ttOpenAttempts: 0, igShares: [], igReels: [], igKeepEditingClicks: 0, igDiscardClicks: 0, ttPosts: [], story: storyState() };
+  const state = { ttOpenAttempts: 0, igShares: [], igReels: [], igKeepEditingClicks: 0, igDiscardClicks: 0, igRailPostClicks: 0, ttPosts: [], story: storyState() };
   let shellRetryPending = true;
   const server = http.createServer((req, res) => {
     const send = (status, body, type = 'text/html; charset=utf-8', headers = {}) => {
@@ -383,6 +383,7 @@ function fakePlatforms() {
         }
         if (req.url === '/api/ig/keep-editing') state.igKeepEditingClicks += 1;
         if (req.url === '/api/ig/discard-post') state.igDiscardClicks += 1;
+        if (req.url === '/api/ig/rail-post') state.igRailPostClicks += 1;
         if (req.url === '/api/tt/post') state.ttPosts.push(data);
         storyPost(req.url, data, state.story);
         send(200, '{}', 'application/json');
@@ -408,6 +409,7 @@ function fakePlatforms() {
       case '/ig-direct/': return send(200, instagramPage({ createMenu: false }));
       case '/ig-rail-post/': return send(200, instagramPage({ createMenu: false, collapsedRail: true, railPost: true }));
       case '/ig-rail-post-reel/': return send(200, instagramPage({ createMenu: false, collapsedRail: true, railPost: true, reel: true }));
+      case '/ig-feed-post-icon/': return send(200, page('Instagram', `<nav><a href="/frontaliereticino/" aria-label="Profilo">Profilo</a></nav><main><article><a href="#"><svg aria-label="Post" role="img" width="24" height="24"></svg></a></article></main>`));
       case '/ig-svg-fallback/': return send(200, instagramPage({ createMenu: false, fallbackCreate: true }));
       case '/ig-roleless-create-menu/': return send(200, instagramPage({ rolelessCreateMenu: true, externalPost: true }));
       case '/ig-roleless-create-menu-no-upload/': return send(200, instagramPage({ rolelessCreateMenu: true, missingUpload: true, externalPost: true }));
@@ -554,8 +556,13 @@ async function main() {
     r = await run('instagram', `${base}/ig-direct/`, { dryRun: true, label: 'ig-direct-dry' });
     check(r.result?.status === 'dry-run', `legacy direct dialog remains supported (${r.error?.message || 'ok'})`);
 
+    let railClicks = state.igRailPostClicks;
     r = await run('instagram', `${base}/ig-rail-post/`, { dryRun: true, label: 'ig-rail-post' });
     check(r.result?.status === 'dry-run', `the rail's own Post entry opens the composer (${r.error?.message || 'ok'})`);
+    check(state.igRailPostClicks === railClicks + 1, `the rail Post entry is clicked exactly once (${state.igRailPostClicks - railClicks})`);
+
+    r = await run('instagram', `${base}/ig-feed-post-icon/`, { dryRun: true, label: 'ig-feed-post-icon' });
+    check(r.error?.errorClass === 'selector-missing' && r.error.pressed === false, `a Post icon in the feed is not the create control (${r.error?.errorClass || r.result?.status})`);
 
     r = await run('instagram', `${base}/ig-svg-fallback/`, { dryRun: true, label: 'ig-svg-fallback' });
     check(r.result?.status === 'dry-run', `an SVG-only create fallback clicks through its button parent (${r.error?.message || 'ok'})`);
@@ -626,8 +633,10 @@ async function main() {
     r = await run('instagram', `${base}/ig-reel-direct/`, { dryRun: true, label: 'ig-reel-direct', reel: true });
     check(r.result?.status === 'dry-run', `a Reel layout with a direct upload dialog remains supported (${r.error?.message || 'ok'})`);
 
+    railClicks = state.igRailPostClicks;
     r = await run('instagram', `${base}/ig-rail-post-reel/`, { dryRun: true, label: 'ig-rail-post-reel', reel: true });
     check(r.result?.status === 'dry-run', `a Reel opens from the rail's own Post entry without a menu (${r.error?.message || 'ok'})`);
+    check(state.igRailPostClicks === railClicks + 1, `the rail Post entry is clicked exactly once for a Reel (${state.igRailPostClicks - railClicks})`);
 
     r = await run('instagram', `${base}/ig-reel-slow-preview/`, { dryRun: true, label: 'ig-reel-slow-preview', reel: true, flowTimeouts: { ...timeouts, ui: 50, upload: 1_000 } });
     check(r.result?.status === 'dry-run', `a delayed Reel preview uses the bounded upload wait (${r.error?.message || 'ok'})`);

@@ -366,7 +366,8 @@ function instagramPostMenuCandidates(page) {
     menu.getByRole('img', { name: RX.igPostMenu }),
     // The current desktop popover is rendered as a roleless div without a
     // menu/data-popover attribute. Its icon is still an accessible image;
-    // keep this fallback global because the navigation has no Post icon.
+    // keep this fallback global. Where the rail has its own Post icon the
+    // menu is never looked up: openInstagramCreate reports `direct`.
     page.locator('svg[aria-label="Post"]:visible').locator('..'),
     page.getByRole('img', { name: RX.igPostMenu }).locator('..'),
   ];
@@ -1720,7 +1721,7 @@ async function pressInstagramShare({ page, share, editor, caption, account, step
 // Since December 2026 the rail has no «Crea»: «Post», «Video in diretta» and «Inserzione» sit in it as entries of their
 // own. The anchor is outside the feed and any dialog, so a post in the feed never stands in for it.
 const INSTAGRAM_RAIL_POST_SELECTOR = ['Post', 'Beitrag', 'Publication']
-  .map((label) => `a[href="#"]:not(main a):not([role="dialog"] a):has(svg[aria-label="${label}"])`)
+  .map((label) => `a[href="#"]:not(main a):not([role="main"] a):not(article a):not([role="dialog"] a):has(svg[aria-label="${label}"])`)
   .join(', ');
 
 /** Open the composer. `direct` means the rail's own «Post» entry was used: there is no menu to choose from. */
