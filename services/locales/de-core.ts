@@ -1,3 +1,4 @@
+import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
 const deCore: Record<string, string> = {
@@ -484,7 +485,7 @@ const deCore: Record<string, string> = {
  'exchange.hack5': '⚡ Vermeiden Sie Freitagnachmittag — höhere Spreads vor dem Wochenende',
  'exchange.hack6': '🔔 Richten Sie Alerts auf Wise für Ihren Zielkurs ein — verpassen Sie nicht den richtigen Moment',
  'exchange.methodology.title': 'Datenquellen:',
- 'exchange.methodology.description': 'CHF/EUR Wechselkurs in Echtzeit von TwelveData (EZB-Mittelkurs). Providergebühren und Spreads aktualisiert April 2026. Tatsächliche Kosten können je nach Abo und Betrag variieren.',
+ 'exchange.methodology.description': "Der Referenzkurs stammt aus dem oben angezeigten Datenstand. Geben Sie Ihre Gebühr für eine Schätzung ein. Der tatsächlich angewendete Kurs und die Gutschrift hängen vom Angebot des Anbieters ab.",
  'traffic.refresh': 'Aktualisieren',
  'traffic.map': 'Karte',
  'traffic.list': 'Liste',
@@ -3441,7 +3442,8 @@ Regeln:
 
  // SEO section descriptions
  'seo.health.description': 'KVG-Krankenkassenvergleich für Grenzgänger im Kanton Tessin: Prämien, Modelle, Franchisen und Einsparungen 2026.',
- 'seo.exchange.description': 'CHF/EUR-Wechselkurs live für Grenzgänger: historische Daten, Prognosen und Nettolohn nach Währungsumrechnung.',
+ 'seo.exchange.title': EXCHANGE_METADATA.de.title,
+ 'seo.exchange.description': EXCHANGE_METADATA.de.description,
  'seo.traffic.description': 'Grenzverkehr Tessin-Italien live: Chiasso, Brogeda, Stabio, Ponte Tresa — Wartezeiten und Stau-Informationen.',
  'seo.pension.description': 'AHV/BVG-Rentenrechner für Grenzgänger: Berechnen Sie Ihre Schweizer Rente, INPS-Koordination und Vorsorgestrategien.',
  'seo.pillar3.description': 'Säule 3a für Grenzgänger: Steuerabzüge, Grenzen 2026, beste Anbieter und Vorsorge-Sparstrategien.',

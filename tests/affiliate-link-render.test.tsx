@@ -1,13 +1,15 @@
 import React from 'react';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Analytics } from '@/services/analytics';
 import AffiliateLink from '@/components/shared/AffiliateLink';
+import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import CurrencyExchange from '@/components/comparators/CurrencyExchange';
 import BankComparison from '@/components/comparators/BankComparison';
 import MobileOperators from '@/components/comparators/MobileOperators';
 
+vi.mock('@/data/exchange-rate-snapshot.json', () => ({ currentRate: 1.078, rateDate: '2026-12-21', source: 'firestore', default: { currentRate: 1.078, rateDate: '2026-12-21', source: 'firestore' } }));
 vi.mock('@/services/i18n', () => ({ useTranslation: () => ({ t: (key: string) => key, locale: 'it' }), getLocale: () => 'it' }));
 vi.mock('@/services/exchangeRateService', () => ({ useExchangeRate: () => ({ rate: 1.05, loading: false, lastUpdate: null, refresh: vi.fn() }), fetchExchangeHistory: async () => [] }));
 vi.mock('@/components/shared/DataFreshness', () => ({ default: () => null }));
@@ -61,9 +63,14 @@ describe('referral CTA rendered contract', () => {
   expect(observed).toHaveLength(0);
  });
 
- it('preserves sponsored attributes and placement ids after exchange amount rerenders', async () => {
+ it('preserves the twelve exchange providers and neutral sponsored links after amount changes', async () => {
   const user = userEvent.setup();
   const view = render(<CurrencyExchange />);
+  const providerNames = () => screen.getAllByRole('heading', { level: 3 }).map(heading => heading.textContent);
+  const names = providerNames();
+  expect(names).toHaveLength(12);
+  expect(names).toContain('Cambiavalute.ch');
+
   const assertLinks = () => {
    const links = Array.from(view.container.querySelectorAll('a[href*="/go/"]'));
    expect(links.length).toBeGreaterThan(5);
@@ -73,21 +80,50 @@ describe('referral CTA rendered contract', () => {
    }
   };
   assertLinks();
-  const input = view.container.querySelector('input[type="number"]')!;
-  await user.clear(input); await user.type(input, '5000');
+  fireEvent.change(screen.getByLabelText('currency.amount_to_convert'), { target: { value: '5000' } });
   assertLinks();
-  const bestOffer = view.container.querySelector('a[aria-label^="currency.best_offer_cta"]')!;
-  expect(bestOffer.textContent).toContain('currency.total_cost');
-  expect(bestOffer.textContent).toContain('affiliate.conditions.exchange');
-  expect(input.compareDocumentPosition(bestOffer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(providerNames()).toEqual(names);
+
+  const wise = screen.getByRole('link', { name: 'Wise (TransferWise) — currency.visit_provider' });
+  expect(wise.getAttribute('href')).toMatch(/\/go\/wise\//);
+  expect(screen.getByRole('link', { name: 'Come si finanzia il sito' }).getAttribute('href')).toBe('/chi-siamo/#finanziamento');
+  expect(wise.closest('article')?.textContent).toContain('affiliate.referralDisclosure');
+  await user.click(wise);
+  expect(Analytics.trackExternalLink).toHaveBeenCalledWith(wise.getAttribute('href'), 'Wise (TransferWise)');
+  expect(Analytics.trackAffiliateClick).toHaveBeenCalledWith('wise', 'exchange', expect.objectContaining({ surface: 'web' }));
+  expect(view.container.textContent).not.toMatch(/currency.best_offer|affiliate\.wise\.(?:tagline|description)/);
  });
 
- it('keeps Wise first when its displayed net ties Cambiavalute', () => {
-  const view = render(<CurrencyExchange />);
-  const providerNames = Array.from(view.container.querySelectorAll('h3')).map((heading) => heading.textContent);
+ it('keeps the default offer details for callers that do not opt out', () => {
+  const view = render(<PartnerRecommendations context="exchange" />);
+  expect(view.container.textContent).toContain('affiliate.wise.tagline');
+  expect(view.container.textContent).toContain('affiliate.wise.description');
+ });
 
-  expect(providerNames[0]).toBe('Wise (TransferWise)');
-  expect(providerNames).toContain('Cambiavalute.ch');
+ it('distinguishes reference, blank fee, explicit zero and invalid fee', () => {
+  render(<CurrencyExchange />);
+  const amount = screen.getByLabelText('currency.amount_to_convert');
+  const fee = screen.getByLabelText('currency.optional_fee');
+  const currency = screen.getByLabelText('currency.fee_currency');
+  const money = (value: number) => new Intl.NumberFormat('it', { style: 'currency', currency: 'EUR' }).format(value);
+  const estimate = () => screen.queryByText('currency.estimated_amount')?.nextElementSibling;
+  expect(screen.getByText('currency.reference_amount').nextElementSibling?.textContent).toBe(money(1078));
+  expect(estimate()).toBeUndefined();
+  fireEvent.change(fee, { target: { value: '5' } });
+  expect(estimate()?.textContent).toBe(money(1072.61));
+  fireEvent.change(currency, { target: { value: 'EUR' } });
+  fireEvent.change(fee, { target: { value: '5.39' } });
+  expect(estimate()?.textContent).toBe(money(1072.61));
+  fireEvent.change(fee, { target: { value: '0' } });
+  expect(estimate()?.textContent).toBe(money(1078));
+  for (const value of ['1080', '-1']) {
+   fireEvent.change(fee, { target: { value } });
+   expect(estimate()).toBeUndefined();
+   expect(screen.getByText('currency.invalid_fee')).toBeTruthy();
+  }
+  fireEvent.change(amount, { target: { value: '-1' } });
+  expect(screen.queryByText('currency.reference_amount')).toBeNull();
+  expect(screen.getByText('currency.invalid_amount')).toBeTruthy();
  });
 
  it('keeps sponsored bank CTAs separate from the neutral ordering and tariffs', async () => {

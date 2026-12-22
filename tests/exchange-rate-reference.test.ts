@@ -2,13 +2,15 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 
 // Il tasso vero cambia ogni giorno: qui conta che la costante segua il file.
-vi.mock('../data/exchange-rate-snapshot.json', () => ({ currentRate: 1.0777, rateDate: '2026-10-30' }));
+vi.mock('../data/exchange-rate-snapshot.json', () => ({ currentRate: 1.0777, rateDate: '2026-10-30', default: { currentRate: 1.0777, rateDate: '2026-10-30' } }));
 
 import { SECTION_EDITORIAL } from '../build-plugins/editorialContent';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE, DEFAULT_INPUTS } from '../constants';
 import { calculateSimulation } from '../services/calculationService';
 import { buildSpreadExample } from '../services/spreadExample';
 import { buildReferenceNetScenario } from '../services/referenceNetScenario';
+import SEO_PAGES_METADATA from '../services/seo/seo-pages';
+import { getFaqTranslation } from '../services/seo/faq-translations';
 
 const read = (rel: string) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
@@ -22,6 +24,35 @@ describe('tasso CHF/EUR di riferimento', () => {
     const source = read('components/comparators/CurrencyExchange.tsx');
     expect(source).not.toContain('useExchangeRate');
     expect(source).toContain('const realRate = DEFAULT_EXCHANGE_RATE;');
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('mantiene le FAQ e i metadati del cambio senza tariffe nominative in %s', (locale) => {
+    const exchange = SEO_PAGES_METADATA.exchange;
+    const faq = (exchange.structuredData as Array<{ '@type': string; mainEntity?: Array<{ name: string; acceptedAnswer: { text: string } }> }>)
+      .find(item => item['@type'] === 'FAQPage')?.mainEntity ?? [];
+    expect(faq.map(item => item.name)).toEqual(expect.arrayContaining([
+      'Come si calcola il controvalore di riferimento?',
+      'Come si calcola la stima dopo la commissione?',
+      'Come confronto due preventivi di cambio?',
+      'Che cosa mostra lo storico del cambio?',
+    ]));
+    const translations = faq.map(item => locale === 'it'
+      ? { q: item.name, a: item.acceptedAnswer.text }
+      : getFaqTranslation(item.name, locale));
+    for (const [index, item] of faq.entries()) {
+      expect(translations[index], item.name).toMatchObject({
+        q: expect.stringMatching(/\S/),
+        a: expect.stringMatching(/\S/),
+      });
+    }
+    expect(JSON.stringify({ exchange, translations })).not.toMatch(/Wise|Revolut|PostFinance|exchangeRateSpread/);
+    const copy = read(`services/locales/${locale}-core.ts`).split('\n').filter(line => /'(?:seo\.exchange\.(?:title|description)|exchange\.methodology\.description)'/.test(line));
+    expect(copy).toEqual(expect.arrayContaining([
+      expect.stringContaining("'seo.exchange.title':"),
+      expect.stringContaining("'seo.exchange.description':"),
+      expect.stringContaining("'exchange.methodology.description':"),
+    ]));
+    expect(copy.join(' ')).not.toMatch(/Wise|Revolut|PostFinance|tempo reale|real.time|Echtzeit|temps réel/i);
   });
 
   it('le pagine non ripetono il cambio rovesciato 0,94', () => {

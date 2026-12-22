@@ -743,6 +743,7 @@ const getIsoWeekKey = (date: Date): string => {
 };
 
 const WeeklyExchangeAlert: React.FC<{ currentRate: number; historyData: Array<{ date: string; rate: number }> }> = ({ currentRate, historyData }) => {
+ const { t } = useTranslation();
  const defaultPrefs: WeeklyExchangeAlertPrefs = {
  enabled: false,
  targetRate: Number((currentRate + 0.005).toFixed(4)),
@@ -852,7 +853,7 @@ const WeeklyExchangeAlert: React.FC<{ currentRate: number; historyData: Array<{ 
  </div>
 
  <div className="flex flex-wrap items-center gap-2 text-xs text-subtle">
- <span className="px-2 py-1 rounded bg-surface-raised">Tasso attuale: {currentRate.toFixed(4)}</span>
+ <span className="px-2 py-1 rounded bg-surface-raised">{t('currency.current_rate')}: {currentRate.toFixed(4)}</span>
  <span className="px-2 py-1 rounded bg-surface-raised">Percentile: {percentile.toFixed(0)}%</span>
  <button
  type="button"

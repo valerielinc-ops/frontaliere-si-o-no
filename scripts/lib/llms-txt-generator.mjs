@@ -26,6 +26,7 @@ import { readJsonFile } from './read-large-json.mjs';
 import { isJobBoardSectionPath } from './jobBoardSections.mjs';
 import { discoverSitemapFiles } from '../../build-plugins/sitemapAliasPlugin.ts';
 import { authorSeoPageEntries } from '../../services/seo/authorProfileMetadata.ts';
+import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../../services/seo/exchangeMetadata.mjs';
 import {
   articleCountMeasurement,
   formatArticleCountEvidence,
@@ -194,6 +195,15 @@ export function parseSeoEntries(rootDir, fs) {
 
   for (let i = 0; i < matches.length; i++) {
     const { cp, idx } = matches[i];
+    // The exchange page shares its copy with the SPA and the static renderer.
+    if (cp === EXCHANGE_COMPARATOR_PATH) {
+      const exchange = EXCHANGE_METADATA.it;
+      map.set(cp.replace(/\/+$/, ''), {
+        title: exchange.title.replace(/\s*\|\s*Frontaliere Ticino$/, '').trim(),
+        desc: exchange.description.trim().slice(0, 160),
+      });
+      continue;
+    }
     // Block boundaries: from the previous entry's canonicalPath (or 1500 chars before)
     // to the next entry's canonicalPath (or 1500 chars after)
     const blockStart = i > 0 ? matches[i - 1].idx : Math.max(0, idx - 1500);

@@ -92,6 +92,7 @@ import { ARTICLE_HUB_CARD_LIMIT, renderArticleHubCards, renderArticleHubGridBloc
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries.ts';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
+import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
 import { renderSpaTabEditorial, resolveSpaTabStaticPage, spaTabLocaleSeo } from './shared/spaTabStaticContent';
 import { isPasteLinkStaticPage, renderPasteLinkEditorial } from './shared/pasteLinkStaticContent';
@@ -3332,11 +3333,12 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
     return m?.[1]?.replace(/\\(.)/g, (_: string, c: string) => c === 'n' ? ' ' : c === 'r' ? '' : c === 't' ? ' ' : c) ?? '';
  };
 
- const title = matchStr('title');
- const desc = matchStr('description');
- const ogT = matchStr('ogTitle') || title;
- const ogD = matchStr('ogDescription') || desc;
- const h1 = matchStr('h1'); // H.6: optional H1 override
+ const exchangeMeta = cp === EXCHANGE_COMPARATOR_PATH ? EXCHANGE_METADATA.it : null;
+ const title = exchangeMeta?.title ?? matchStr('title');
+ const desc = exchangeMeta?.description ?? matchStr('description');
+ const ogT = exchangeMeta?.title ?? (matchStr('ogTitle') || title);
+ const ogD = exchangeMeta?.description ?? (matchStr('ogDescription') || desc);
+ const h1 = exchangeMeta?.title ?? matchStr('h1'); // H.6: optional H1 override
 
  if (title) {
  // Extract structuredData if present in this entry block
@@ -3613,6 +3615,11 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const pathSegs = ['en', 'de', 'fr'].includes(segs[0]) ? segs.slice(1) : segs;
  const sourcePath = italianPath ?? locPath;
  const sourceCanonicalPath = withTrailingSlash(sourcePath);
+ if (sourceCanonicalPath === EXCHANGE_COMPARATOR_PATH && (locale === 'en' || locale === 'de' || locale === 'fr')) {
+  const { title, description } = EXCHANGE_METADATA[locale];
+  const brandedTitle = buildTitleWithBrand(title);
+  return { title: brandedTitle, desc: description, ogT: brandedTitle, ogD: description, h1: title, sd: italianSeo.sd };
+ }
  if (isBankComparisonSourcePath(sourceCanonicalPath)) {
   const { title, description } = getBankComparisonMetadata(locale);
   const brandedTitle = buildTitleWithBrand(title);
