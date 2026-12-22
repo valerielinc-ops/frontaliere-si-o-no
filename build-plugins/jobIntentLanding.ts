@@ -202,6 +202,9 @@ const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|fa
 const APPLICATION_DEADLINE = /\b(?:apply|application|postul\w*|candidatur\w*|bewerb\w*)\b/;
 const DEADLINE_PREPOSITION = /\b(?:by|before|avant|bis|entro)\s*$/;
 const SCHEDULE_LINK = /\b(?:da concordare|days are|rotate|im wechsel|werktags|en rotation)\b/g;
+// These words describe when the work takes place or how often it recurs.
+const SCHEDULE_OCCURRENCE = /\b(?:si svolg(?:e|ono)|si (?:tiene|tengono)|includ(?:e[sd]?|ono)|comprend(?:e|ono)|find(?:et|en)|prevu(?:e|s|es)?)\b/g;
+const SCHEDULE_FREQUENCY = /\b(?:ogni|alcun[ei]|alternat[ei]|every|some|alternating|jede[nsrm]?|manch(?:e|en|em|er|es)|chaque|certains?|certaines)\b/g;
 const SHIFT_SERVICE_LOCATION = /^\s+(?:office|help desk|desk)\b/;
 const WEEKEND_SIGNAL_DISTANCE = 55;
 const WEEKEND_CONTEXT_DISTANCE = 80;
@@ -284,9 +287,11 @@ function matchesWeekendClause(clause: string): boolean {
       }
       if (/^shifts?$/.test(signal[0]) && SHIFT_SERVICE_LOCATION.test(text.slice(signal.index + signal[0].length))) return false;
       const gap = gapToDay(signal);
-      return gap.length <= WEEKEND_SIGNAL_DISTANCE
-        && staysInSchedule(signal, gap)
-        && isDayList(gap.replace(SHIFT_MODIFIERS, ' ').replace(SHIFT_DURATION, ' ').replace(SCHEDULE_LINK, ' '));
+      if (gap.length > WEEKEND_SIGNAL_DISTANCE || !staysInSchedule(signal, gap)) return false;
+      const scheduleGap = gap.replace(SHIFT_MODIFIERS, ' ');
+      if (hasOtherAvailability) return DIRECT_TIME_LINK.test(scheduleGap);
+      return isDayList(scheduleGap.replace(SHIFT_DURATION, ' ').replace(SCHEDULE_LINK, ' ')
+        .replace(SCHEDULE_OCCURRENCE, ' ').replace(SCHEDULE_FREQUENCY, ' '));
     }) || (!hasOtherAvailability && availabilitySignals.some((signal) => {
       const gap = gapToDay(signal);
       if (signal.index > day.index && gap.includes(',')) return false;

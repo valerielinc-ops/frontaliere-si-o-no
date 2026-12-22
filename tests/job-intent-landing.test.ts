@@ -178,6 +178,11 @@ describe('job intent landings', () => {
     'Weekly shifts will be posted on Sunday.',
     'Postulez avant dimanche pour travailler du lundi au vendredi.',
     'Bis Sonntag bewerben für Schichten von Montag bis Freitag.',
+    'Gli orari dei turni si pubblicano anche il sabato.',
+    'Shifts are advertised on some Saturdays.',
+    'Applications for shifts are accepted on alternating weekends.',
+    'Die Schichten werden auch samstags veröffentlicht.',
+    'Le planning de travail est publié chaque samedi.',
     'Opening hours Monday–Friday, weekend shifts not required.',
     'Non si lavora nei fine settimana, si richiede disponibilità per il colloquio di sabato.',
     'Il turno è feriale; disponibilità di parcheggio anche il sabato.',
@@ -247,6 +252,18 @@ describe('job intent landings', () => {
     'Working days are Friday, Saturday and Sunday.',
     'Disponibilità nel lavorare a turni, giorni domenicali e festivi compresi.',
   ])('keeps a comma followed by a list of scheduled days: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'I turni si svolgono anche il sabato.',
+    'I turni includono il sabato e la domenica.',
+    'Shifts include Saturdays and Sundays.',
+    'Die Schichten finden auch samstags statt.',
+    'Travail prévu le samedi.',
+    'You will work alternating weekends.',
+    'You will work on some Saturdays.',
+  ])('keeps weekend work expressed with occurrence and frequency: %s', (description) => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
   });
 
