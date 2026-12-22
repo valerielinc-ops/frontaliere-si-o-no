@@ -40,7 +40,7 @@ interface Release {
 export const RELEASES: Release[] = [
   {
     version: '3.104.0',
-    date: '2026-12-21',
+    date: '2026-12-22',
     titleKey: 'whatsNew.v31040.title',
     items: [
       {
