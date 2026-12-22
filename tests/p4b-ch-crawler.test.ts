@@ -2,128 +2,175 @@ import { describe, it, expect } from 'vitest';
 import {
   P4B_CH_KEY,
   P4B_CH_COMPANY_NAME,
+  fetchAllP4bChJobs,
   isP4bChJob,
   isTrustedDomain,
 } from '../scripts/lib/p4b-ch-job-parser.mjs';
-import { slugify } from '../scripts/lib/crawler-template.mjs';
+
+const ORIGIN = 'https://www.p4b.ch';
+const START = 'Ab sofort oder nach Vereinbarung';
+
+type Page = { title: string; facts?: string[]; teaser?: string; ogTitle?: string; footer?: string };
+
+const BODY = Array.from({ length: 12 }, (_, i) => (
+  `<li><p class="norm">Aufgabe ${i + 1}: du begleitest Kundinnen und Kunden im Alltag</p></li>`)).join('');
+const FOOTER = `<footer class="section--footer"><div class="vcard" itemscope itemtype="http://schema.org/Localbusiness">
+  <address class="adr" itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
+    <span class="name" itemprop="name">p4b ag</span><br>
+    <span class="street" itemprop="streetAddress">Waldeggstrasse 47</span><br>
+    <span class="postal-code" itemprop="postalCode">3097 </span>
+    <span class="locality" itemprop="addressLocality">Liebefeld b. Bern</span>
+  </address></div></footer>`;
+
+/** The source page structure with invented vacancies. */
+function detailHtml({ title, facts = [], teaser = '', ogTitle, footer = FOOTER }: Page) {
+  const list = facts.map((fact) => `<li><p class="norm">${fact}</p></li>`).join('');
+  return `<html lang="de"><head><title>p4b - ${title}</title>
+    <meta property="og:title" content="${ogTitle || title}"/></head><body><main>
+    <div id="head"><h1>${title}</h1></div>
+    <p class="cbDynamicContent__element teaserText">${teaser}</p>
+    <ul class="list list--bullet">${list}</ul>
+    <h2>Dein Job</h2><ul class="list list--bullet">${BODY}</ul></main>${footer}</body></html>`;
+}
+
+/** Run the real parser and the real prospector runtime over an offline site. */
+async function crawl(pages: Record<string, Page>) {
+  const listing = `<html><body><main>${Object.entries(pages).map(([slug, page]) => (
+    `<a class="ns-teaser" href="${ORIGIN}/jobs/${slug}"><h5>${page.title}</h5></a>`)).join('')}</main></body></html>`;
+  const requested: string[] = [];
+  const jobs = await fetchAllP4bChJobs({
+    fetchImpl: async (input: string | URL | Request) => {
+      const url = new URL(input instanceof Request ? input.url : String(input));
+      requested.push(url.pathname);
+      if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /');
+      const page = pages[url.pathname.replace('/jobs/', '')];
+      const body = url.pathname === '/jobs' ? listing : page && detailHtml(page);
+      return body
+        ? new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8' } })
+        : new Response('not found', { status: 404 });
+    },
+    lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+    sleepImpl: async () => {},
+  });
+  return { jobs: jobs as Array<Record<string, any>> & Record<string, any>, requested };
+}
+
+const ANCHOR: Page = { title: 'Kundenberater:in 100%', facts: ['Thun', START, '100%', 'Unbefristet'] };
 
 describe('p4b ag crawler parser', () => {
-  // ── Constants ──
   it('exports valid company key and name', () => {
     expect(P4B_CH_KEY).toBe('p4b-ch');
     expect(P4B_CH_COMPANY_NAME).toBe('p4b ag');
   });
 
-  // ── isCompanyJob ──
-  describe('isP4bChJob', () => {
-    it('matches by companyKey', () => {
-      expect(isP4bChJob({ companyKey: 'p4b-ch' })).toBe(true);
-    });
-
-    it('matches by company name', () => {
-      expect(isP4bChJob({ company: 'p4b ag' })).toBe(true);
-    });
-
-    it('matches by URL domain', () => {
-      expect(isP4bChJob({ url: 'https://p4b.ch/jobs/123' })).toBe(true);
-    });
-
-    it('rejects unrelated jobs', () => {
-      expect(isP4bChJob({ companyKey: 'other-company', company: 'Other', url: 'https://other.com/jobs' })).toBe(false);
-    });
-
-    it('handles null/undefined gracefully', () => {
-      expect(isP4bChJob(null)).toBe(false);
-      expect(isP4bChJob(undefined)).toBe(false);
-      expect(isP4bChJob({})).toBe(false);
-    });
+  it('matches its own jobs by key, name or domain, and nothing else', () => {
+    expect([
+      { companyKey: 'p4b-ch' },
+      { company: 'p4b ag' },
+      { url: `${ORIGIN}/jobs/123` },
+    ].map(isP4bChJob)).toEqual([true, true, true]);
+    expect([
+      null, undefined, {},
+      { companyKey: 'other-company', company: 'Other', url: 'https://other.com/jobs' },
+      { companyKey: 'p4b-ch-partner', url: 'https://partner.example/job' },
+      { company: 'Jobs at p4b ag partner', url: 'https://partner.example/job' },
+      { company: 'Other', url: 'https://partner.example/opening?next=p4b.ch' },
+    ].map(isP4bChJob)).toEqual(Array(7).fill(false));
   });
 
-  // ── isTrustedDomain ──
-  describe('isTrustedDomain', () => {
-    it('trusts primary domain', () => {
-      expect(isTrustedDomain('https://p4b.ch/careers/job-123')).toBe(true);
-    });
-
-    it('trusts subdomains', () => {
-      expect(isTrustedDomain('https://careers.p4b.ch/job/456')).toBe(true);
-    });
-
-    it('rejects other domains', () => {
-      expect(isTrustedDomain('https://example.com/jobs')).toBe(false);
-    });
-
-    it('handles invalid URLs', () => {
-      expect(isTrustedDomain('')).toBe(false);
-      expect(isTrustedDomain('not-a-url')).toBe(false);
-    });
+  it('trusts only its own domain', () => {
+    expect(['https://p4b.ch/jobs/a', `${ORIGIN}/jobs/a`].map(isTrustedDomain)).toEqual([true, true]);
+    expect(['https://example.com/jobs', '', 'not-a-url'].map(isTrustedDomain)).toEqual([false, false, false]);
   });
 
-  // ── slugify (imported from crawler-template) ──
-  describe('slugify', () => {
-    it('converts title to URL-safe slug', () => {
-      const slug = slugify('Software Engineer (m/f/d)');
-      expect(slug).toBe('software-engineer-m-f-d');
+  describe('fetchAllP4bChJobs', () => {
+    it('publishes the place stated in the key facts, not the footer address', async () => {
+      const { jobs } = await crawl({
+        city: { title: 'Kundenberater:in &amp; Coach 80–100%', facts: ['Exklusiv bei p4b', 'Thun', START, '80–100%', 'Unbefristet'], teaser: '<strong>Bern</strong> - Du berätst gerne.' },
+        stadt: { title: 'Projektleiter:in 100%', facts: ['Exklusiv bei p4b', 'Stadt Bern &amp; ganze Schweiz', START, '100%'] },
+        ville: { title: 'Chef de projet 100%', facts: ['Ville de Berne &amp; toute la Suisse', 'Dès que possible ou selon entente', '100%'] },
+        region: { title: 'Analyst:in 60%', facts: ['Region Bern', START, '60%'] },
+      });
+      expect(jobs.map((job) => [job.title, job.location, job.addressLocality, job.canton])).toEqual([
+        ['Kundenberater:in & Coach 80–100%', 'Thun', 'Thun', 'BE'],
+        ['Projektleiter:in 100%', 'Bern', 'Bern', 'BE'],
+        ['Chef de projet 100%', 'Bern', 'Bern', 'BE'],
+        ['Analyst:in 60%', 'Region Bern', 'Bern', 'BE'],
+      ]);
+      expect(jobs.map((job) => job.employmentType)).toEqual(['FULL_TIME', 'FULL_TIME', 'FULL_TIME', 'PART_TIME']);
+      expect(jobs.some((job) => job.streetAddress === 'Waldeggstrasse 47')).toBe(false);
     });
 
-    it('strips diacritics', () => {
-      expect(slugify('Ingénieur qualité')).toBe('ingenieur-qualite');
-    });
-
-    it('builds slug with company suffix inline', () => {
-      expect(slugify('Developer p4b-ch ch')).toBe('developer-p4b-ch-ch');
-    });
-
-    it('respects max length', () => {
-      const long = 'a'.repeat(200);
-      expect(slugify(long).length).toBeLessThanOrEqual(90);
-    });
-  });
-
-  // ── Job Shape Validation ──
-  describe('job shape', () => {
-    // A minimal valid job for reference
-    const validJob = {
-      id: 'p4b-ch-abc123',
-      slug: 'test-position-p4b-ch-ch',
-      slugByLocale: { de: 'test-position-p4b-ch-ch' },
-      company: 'p4b ag',
-      companyKey: 'p4b-ch',
-      title: 'Test Position',
-      titleByLocale: { de: 'Test Position' },
-      description: 'A test job description for validation.',
-      descriptionByLocale: { de: 'A test job description for validation.' },
-      location: 'Lugano',
-      canton: 'TI',
-      url: 'https://p4b.ch/jobs/test',
-      source: 'p4b ag Dedicated Parser',
-      sourceLang: 'de',
-      crawledAt: new Date().toISOString(),
-    };
-
-    it('has all required fields', () => {
-      const required = [
-        'id', 'slug', 'slugByLocale', 'company', 'companyKey',
-        'title', 'titleByLocale', 'description', 'descriptionByLocale',
-        'location', 'canton', 'url', 'source', 'sourceLang', 'crawledAt',
-      ];
-      for (const field of required) {
-        expect(validJob).toHaveProperty(field);
+    it('keeps a region without inventing a commune, and reads the place from the teaser prose', async () => {
+      const { jobs } = await crawl({
+        seeland: { title: 'Teamleiter:in 100%', facts: ['Region Berner Seeland', START, '100%'] },
+        // "Mittelland" spans several cantons: the teaser names the city.
+        mittelland: { title: 'Prozessberater:in 100%', facts: ['Region Mittelland', START, '100%'], teaser: '<strong>Bern</strong> - Du willst mitwirken?' },
+        prose: { title: 'Sachbearbeiter:in 100%', facts: [START, '100%'], teaser: '<strong>Kanton Bern</strong> - Für neugierige Köpfe' },
+      });
+      expect(jobs.map((job) => [job.location, job.canton])).toEqual([
+        ['Region Berner Seeland', 'BE'], ['Bern', 'BE'], ['Kanton Bern', 'BE'],
+      ]);
+      for (const area of [jobs[0], jobs[2]]) {
+        expect(area.addressRegion).toBe('BE');
+        for (const field of ['addressLocality', 'postalCode', 'streetAddress']) expect(area).not.toHaveProperty(field);
       }
     });
 
-    it('slug only contains source locale', () => {
-      const locales = Object.keys(validJob.slugByLocale);
-      expect(locales).toHaveLength(1);
-      expect(locales[0]).toBe(validJob.sourceLang);
+    it('falls back to the employer address only when the vacancy names no place', async () => {
+      const { jobs, requested } = await crawl({
+        silent: { title: 'Assistent:in 100%', facts: ['Exklusiv bei p4b', START, '100%'], teaser: 'Neugierig - dann passt diese Aufgabe zu dir.' },
+      });
+      expect(jobs).toHaveLength(1);
+      expect(jobs[0]).toMatchObject({
+        location: 'Liebefeld', addressLocality: 'Liebefeld', canton: 'BE', postalCode: '3097', streetAddress: 'Waldeggstrasse 47',
+      });
+      // The imprint also lists the web agency's addresses: it is never a source.
+      expect(requested).not.toContain('/impressum');
     });
 
-    it('id starts with company key', () => {
-      expect(validJob.id).toMatch(/^p4b-ch-/);
+    it('drops a vacancy whose stated place is unresolved, and one with no place anywhere', async () => {
+      const { jobs } = await crawl({
+        anchor: ANCHOR,
+        broad: { title: 'Consultant 100%', facts: ['Region Mittelland', START, '100%'], teaser: 'Du willst mitwirken?' },
+        nowhere: { title: 'Trainer:in 100%', facts: [START, '100%'], footer: '' },
+      });
+      expect(jobs.map((job) => job.location)).toEqual(['Thun']);
+      expect(jobs.detailDrop).toMatchObject({ rejected: 2 });
     });
 
-    it('slug is URL-safe', () => {
-      expect(validJob.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
+    it('excludes the agency service page and the spontaneous application, even with a stale og:title', async () => {
+      const { jobs } = await crawl({
+        anchor: ANCHOR,
+        'jobsuche-im-urlaub': { title: 'Jobsuche im Urlaub', facts: ['Weltreise, Sabbatical, Auszeit.'] },
+        spontanbewerbung: { title: 'Spontanbewerbung Informatiker:in', ogTitle: 'p4b - Teamleiter:in 80-100%', facts: ['Region Bern', START, '60–100%'] },
+      });
+      expect(jobs.map((job) => job.title)).toEqual(['Kundenberater:in 100%']);
+      expect(jobs.expectedFilterCount).toBe(2);
+    });
+
+    it('fails closed when the key-facts markup disappears from the source', async () => {
+      const pages = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`stelle-${i}`, { title: `Berater:in ${i}` }]));
+      await expect(crawl(pages)).rejects.toThrow(/detail snapshot incompleto/);
+    });
+
+    it('does not file operations or operative roles under production', async () => {
+      const { jobs } = await crawl({
+        data: { ...ANCHOR, title: 'Teamleiter:in Data &amp; Digital Operations 80–100%' },
+        projects: { ...ANCHOR, title: 'Projektleiter:in operative Projekte 100%' },
+      });
+      expect(jobs.map((job) => job.category)).toEqual(['IT', 'Altro']);
+    });
+
+    it('emits a complete job in the source locale only', async () => {
+      const { jobs: [job] } = await crawl({ anchor: ANCHOR });
+      expect(job).toMatchObject({
+        company: 'p4b ag', companyKey: 'p4b-ch', sourceLang: 'de', url: `${ORIGIN}/jobs/anchor`, contract: 'full-time',
+      });
+      expect(job.id).toMatch(/^p4b-ch-[0-9a-f]{12}$/);
+      expect(job.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
+      expect(Object.keys(job.slugByLocale)).toEqual(['de']);
+      expect(job.description).toContain('Aufgabe 12');
     });
   });
 });

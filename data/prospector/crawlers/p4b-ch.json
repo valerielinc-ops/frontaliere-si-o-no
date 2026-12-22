@@ -10,7 +10,7 @@
   ],
   "detailTemplate": "/jobs/*",
   "detailEnrichment": true,
-  "employerSiteLocationFallback": true,
+  "employerSiteLocationFallback": false,
   "detailFetchWorkers": 4,
   "sampleVacancyCount": 19,
   "sampleTitles": [

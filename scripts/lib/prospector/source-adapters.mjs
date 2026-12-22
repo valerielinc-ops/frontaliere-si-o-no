@@ -9,6 +9,7 @@ import {
 import { isGmoExpectedDetailFilter } from '../gmo-job-parser.mjs';
 import { isMedimeoExpectedDetailFilter } from '../medimeo-job-parser.mjs';
 import { isMedimeoChExpectedDetailFilter } from '../medimeo-ch-job-parser.mjs';
+import { extractP4bChDetailFields, isP4bChExpectedDetailFilter } from '../p4b-ch-job-parser.mjs';
 import { extractApleonaDetailFields } from '../apleona-schweiz-ag-job-parser.mjs';
 import { extractOpaccSoftwareAgDetailFields } from '../opacc-software-ag-job-parser.mjs';
 import { fetchAllRecruitingapp2649Jobs, isRecruitingapp2649ExpectedDetailFilter } from '../recruitingapp-2649-job-parser.mjs';
@@ -91,6 +92,10 @@ const PRODUCTION_RUNTIME_OPTIONS = Object.freeze({
   gmo: Object.freeze({ isExpectedDetailFilter: isGmoExpectedDetailFilter }),
   medimeo: Object.freeze({ isExpectedDetailFilter: isMedimeoExpectedDetailFilter }),
   'medimeo-ch': Object.freeze({ isExpectedDetailFilter: isMedimeoChExpectedDetailFilter }),
+  'p4b-ch': Object.freeze({
+    detailExtractor: extractP4bChDetailFields,
+    isExpectedDetailFilter: isP4bChExpectedDetailFilter,
+  }),
   'proman-fleurier': Object.freeze({
     listingExtractor: extractPromanFleurierListingCandidates,
     detailExtractor: extractPromanFleurierDetailFields,
