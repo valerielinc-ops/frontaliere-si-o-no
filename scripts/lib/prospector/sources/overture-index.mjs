@@ -5,6 +5,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { Readable, Transform, Writable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip } from 'node:zlib';
+import { resolveSwissLocalityCanton } from '../../swiss-locality-directory.mjs';
+import { NON_PLATFORM_HOSTS } from '../config.mjs';
+import { verifiedEmployerDomain } from '../platform-registry.mjs';
 import { normalizeCompanyName } from '../coverage.mjs';
 import { parseDiscoveryWebsite } from '../registrable.mjs';
 import { BBOX, IT_REGIONS, MAX_PAYLOAD_BYTES, PREFIX, digest } from './overture.mjs';
@@ -14,6 +17,19 @@ const MAX_DATABASE = 256 * 1024 ** 2;
 const MAX_TOTAL_PAYLOAD = 256 * 1024 ** 2;
 const MAX_LINE = 512 * 1024;
 const INDEX_VERSION = 1;
+const DISCOVER_CATEGORIES = ['hotel', 'hospital'];
+const TICINO_REGIONS = ['CH-TI', 'TI', 'TICINO'];
+const DISCOVER_ROW_LIMIT = 100;
+const DISCOVER_DOMAIN_LIMIT = 10;
+export const OVERTURE_DISCOVER_QUERIES = Object.freeze(Object.fromEntries(DISCOVER_CATEGORIES.map(category => [
+  category,
+  `
+    SELECT domain, locality, postcode
+    FROM places INDEXED BY place_discover_${category}
+    WHERE country = 'CH' AND category = '${category}' AND region = ?
+    ORDER BY rowid LIMIT ?
+  `,
+])));
 const HASH = /^[0-9a-f]{64}$/u;
 
 class InvalidOverture extends Error {}
@@ -152,6 +168,10 @@ async function buildDatabase(db, loadBody, manifest, limits) {
   db.prepare('INSERT INTO source VALUES (?, ?, ?, ?)').run(manifest.release, manifest.schema, manifest.payloadGeneration, manifest.sha256);
   db.exec(`
     CREATE INDEX place_identity ON places(country, name_key, postcode, locality_key, category);
+    ${DISCOVER_CATEGORIES.map(category => `
+      CREATE INDEX place_discover_${category} ON places(region)
+        WHERE country = 'CH' AND category = '${category}';
+    `).join('')}
     COMMIT;
   `);
   return { rows, indexed, compressed, unpacked };
@@ -250,10 +270,90 @@ export function openOvertureIndex(path) {
         const categoryKey = fold(category);
         return query.all(country, normalizeCompanyName(name), String(postcode).trim(), fold(locality), categoryKey, categoryKey);
       },
+      readDiscoverPartition(region, category, remainingRows) {
+        return db.prepare(OVERTURE_DISCOVER_QUERIES[category]).iterate(region, Math.min(DISCOVER_ROW_LIMIT, remainingRows));
+      },
       close: () => db.close(),
     };
   } catch (error) {
     db.close();
     throw error;
+  }
+}
+
+
+/** Read the prepared generation in bounded partitions and return aggregates only. */
+export function observeOvertureDiscover(path, { store, coverage, platforms, webDomains, webOutcome }) {
+  const p6Records = store.employerRegistry?.records;
+  const report = {
+    state: path ? 'index_unavailable' : 'index_absent',
+    generation: null,
+    coverage: {
+      candidates: true,
+      crawlers: 'checkout',
+      web: webOutcome,
+      p6CachedDomains: Boolean(p6Records),
+      regions: TICINO_REGIONS,
+    },
+    categories: {},
+    confirmed: 0,
+    filed: 0,
+  };
+  if (!path) return report;
+
+  let index;
+  try {
+    index = openOvertureIndex(path);
+    const generation = index.source.generation;
+    if (!/^\d{1,30}$/u.test(generation)) return report;
+
+    const known = new Set();
+    const addKnown = (value) => {
+      const domain = verifiedEmployerDomain(value);
+      if (domain) known.add(domain);
+    };
+    for (const candidate of Object.values(store.candidates)) addKnown(candidate.domain);
+    for (const domain of coverage.domains) addKnown(domain);
+    for (const host of coverage.hosts) addKnown(host);
+    for (const domain of webDomains) addKnown(domain);
+    for (const record of Object.values(p6Records || {})) addKnown(record?.positive?.result?.domain);
+    const shared = new Set(NON_PLATFORM_HOSTS);
+    for (const [key, platform] of Object.entries(platforms)) {
+      if (platform?.status === 'rejected') continue;
+      const domain = verifiedEmployerDomain(platform?.domain || key);
+      if (domain) shared.add(domain);
+    }
+
+    const categories = {};
+    for (const category of DISCOVER_CATEGORIES) {
+      const counts = { scanned: 0, invalidGeography: 0, excludedDomain: 0, alreadyKnown: 0, potentiallyNew: 0, capReached: false };
+      for (const region of TICINO_REGIONS) {
+        for (const row of index.readDiscoverPartition(region, category, DISCOVER_ROW_LIMIT - counts.scanned)) {
+          counts.scanned++;
+          const domain = verifiedEmployerDomain(row.domain);
+          if (resolveSwissLocalityCanton(row.locality, { postalCode: row.postcode, exactPostalCode: true }) !== 'TI') {
+            counts.invalidGeography++;
+          } else if (!domain || shared.has(domain)) {
+            counts.excludedDomain++;
+          } else if (known.has(domain)) {
+            counts.alreadyKnown++;
+          } else {
+            known.add(domain);
+            counts.potentiallyNew++;
+          }
+          if (counts.scanned === DISCOVER_ROW_LIMIT || counts.potentiallyNew === DISCOVER_DOMAIN_LIMIT) {
+            counts.capReached = true;
+            break;
+          }
+        }
+        if (counts.capReached) break;
+      }
+      categories[category] = counts;
+    }
+    return { ...report, state: 'ready', generation, categories };
+  } catch {
+    return { ...report, state: index ? 'index_incompatible' : 'index_unavailable' };
+  } finally {
+    index?.close();
   }
 }
