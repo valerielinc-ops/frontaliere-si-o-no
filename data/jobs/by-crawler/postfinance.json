@@ -1,7 +1,7 @@
 {
   "crawlerKey": "postfinance",
-  "assembledAt": "2026-12-22T09:09:32.645Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T21:13:48.587Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "url": "https://jobs.postfinance.ch/job/Architecture-Owner-%28wmd%29/75191-de_DE",
@@ -29,7 +29,7 @@
       "slugByLocale": {
         "it": "proprietario-dell-architettura-m-f-d-postfinance-bern",
         "en": "architecture-owner-m-f-d-postfinance-bern",
-        "de": "architecture-owner-w-m-d-postfinance",
+        "de": "architecture-owner-w-m-d-postfinance-bern",
         "fr": "proprietaire-de-l-architecture-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
@@ -42,8 +42,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:24.131Z",
-      "validThrough": "2027-02-22T09:09:24.131Z",
+      "crawledAt": "2026-12-22T21:11:21.520Z",
+      "validThrough": "2027-02-21T21:11:21.520Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -55,8 +55,7 @@
       },
       "id": "postfinance-db3ae37bd0a1",
       "previousSlugs": [
-        "architecture-owner-w-m-d-postfinance",
-        "architecture-owner-w-m-d-postfinance-bern"
+        "architecture-owner-w-m-d-postfinance"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -66,7 +65,7 @@
           "architecture-owner-w-m-d-postfinance"
         ],
         "de": [
-          "architecture-owner-w-m-d-postfinance-bern"
+          "architecture-owner-w-m-d-postfinance"
         ],
         "fr": [
           "architecture-owner-w-m-d-postfinance"
@@ -133,8 +132,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:23.550Z",
-      "validThrough": "2027-01-21T09:09:23.550Z",
+      "crawledAt": "2026-12-22T21:11:20.965Z",
+      "validThrough": "2027-01-21T21:11:20.965Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -220,8 +219,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:23.046Z",
-      "validThrough": "2027-03-03T09:09:23.046Z",
+      "crawledAt": "2026-12-22T21:11:20.451Z",
+      "validThrough": "2027-03-02T21:11:20.451Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -307,8 +306,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:22.508Z",
-      "validThrough": "2027-03-03T09:09:22.508Z",
+      "crawledAt": "2026-12-22T21:11:19.939Z",
+      "validThrough": "2027-03-02T21:11:19.939Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "junior",
@@ -381,7 +380,7 @@
       "slugByLocale": {
         "it": "consulente-alla-clientela-postfinance-corner-postfinance-baden",
         "en": "customer-advisor-postfinance-corner-postfinance-baden",
-        "de": "kundenberater-in-postfinance-corner-postfinance",
+        "de": "kundenberater-in-postfinance-corner-postfinance-baden",
         "fr": "conseiller-ere-a-la-clientele-postfinance-corner-postfinance-baden"
       },
       "sourceLang": "de",
@@ -394,8 +393,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:21.986Z",
-      "validThrough": "2027-02-04T09:09:21.986Z",
+      "crawledAt": "2026-12-22T21:11:19.432Z",
+      "validThrough": "2027-02-04T21:11:19.432Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -406,10 +405,11 @@
         "location": "Baden"
       },
       "id": "postfinance-50df3386614a",
+      "previousSlugs": [
+        "kundenberater-in-postfinance-corner-postfinance",
+        "kundenberater-in-postfinance-corner-postfinance-baden"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "kundenberater-in-postfinance-corner-postfinance-baden"
-        ],
         "it": [
           "kundenberater-in-postfinance-corner-postfinance",
           "kundenberater-in-postfinance-corner-postfinance-baden"
@@ -418,15 +418,14 @@
           "kundenberater-in-postfinance-corner-postfinance-baden",
           "kundenberater-in-postfinance-corner-postfinance"
         ],
+        "de": [
+          "kundenberater-in-postfinance-corner-postfinance"
+        ],
         "fr": [
           "kundenberater-in-postfinance-corner-postfinance-baden",
           "kundenberater-in-postfinance-corner-postfinance"
         ]
       },
-      "previousSlugs": [
-        "kundenberater-in-postfinance-corner-postfinance",
-        "kundenberater-in-postfinance-corner-postfinance-baden"
-      ],
       "firstSeenAt": "2026-11-05T21:49:38.040Z",
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -488,7 +487,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:21.413Z",
+      "crawledAt": "2026-12-22T21:11:18.903Z",
       "validThrough": "2027-01-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -562,7 +561,7 @@
       "slugByLocale": {
         "it": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
         "en": "corporate-account-manager-postfinance-zurich-oerlikon",
-        "de": "accountmanager-in-firmenkunden-postfinance",
+        "de": "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon",
         "fr": "gestionnaire-de-comptes-clients-entreprises-postfinance-zurich-oerlikon"
       },
       "sourceLang": "de",
@@ -575,8 +574,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:20.808Z",
-      "validThrough": "2027-03-04T09:09:20.808Z",
+      "crawledAt": "2026-12-22T21:11:18.424Z",
+      "validThrough": "2027-03-04T21:11:18.424Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -587,24 +586,23 @@
         "location": "Zürich-Oerlikon"
       },
       "id": "postfinance-057b318c04d5",
+      "previousSlugs": [
+        "accountmanager-in-firmenkunden-postfinance"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
-        ],
         "it": [
           "accountmanager-in-firmenkunden-postfinance"
         ],
         "en": [
           "accountmanager-in-firmenkunden-postfinance"
         ],
+        "de": [
+          "accountmanager-in-firmenkunden-postfinance"
+        ],
         "fr": [
           "accountmanager-in-firmenkunden-postfinance"
         ]
       },
-      "previousSlugs": [
-        "accountmanager-in-firmenkunden-postfinance",
-        "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
-      ],
       "firstSeenAt": "2026-12-03T21:40:53.772Z",
       "salaryMin": 117000,
       "salaryMax": 180000,
@@ -666,7 +664,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:20.269Z",
+      "crawledAt": "2026-12-22T21:11:17.985Z",
       "validThrough": "2027-07-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -685,10 +683,10 @@
         "it": [
           "kundenbetreuer-in-customer-center-zofingen-postfinance"
         ],
-        "de": [
+        "en": [
           "kundenbetreuer-in-customer-center-zofingen-postfinance"
         ],
-        "en": [
+        "de": [
           "kundenbetreuer-in-customer-center-zofingen-postfinance"
         ],
         "fr": [
@@ -743,7 +741,7 @@
       "slugByLocale": {
         "it": "consulente-clienti-per-i-finanziamenti-postfinance-aarau",
         "en": "financing-advisor-postfinance-aarau",
-        "de": "kundenberater-in-finanzieren-postfinance",
+        "de": "kundenberater-in-finanzieren-postfinance-aarau",
         "fr": "conseiller-ere-clientele-en-financement-postfinance-aarau"
       },
       "sourceLang": "de",
@@ -756,8 +754,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:19.651Z",
-      "validThrough": "2027-03-09T09:09:19.651Z",
+      "crawledAt": "2026-12-22T21:11:17.554Z",
+      "validThrough": "2027-03-09T21:11:17.554Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -768,10 +766,11 @@
         "location": "Aarau"
       },
       "id": "postfinance-475f6ba7d7b2",
+      "previousSlugs": [
+        "kundenberater-in-finanzieren-postfinance",
+        "kundenberater-in-finanzieren-postfinance-aarau"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "kundenberater-in-finanzieren-postfinance-aarau"
-        ],
         "it": [
           "kundenberater-in-finanzieren-postfinance",
           "kundenberater-in-finanzieren-postfinance-aarau"
@@ -780,15 +779,14 @@
           "kundenberater-in-finanzieren-postfinance-aarau",
           "kundenberater-in-finanzieren-postfinance"
         ],
+        "de": [
+          "kundenberater-in-finanzieren-postfinance"
+        ],
         "fr": [
           "kundenberater-in-finanzieren-postfinance-aarau",
           "kundenberater-in-finanzieren-postfinance"
         ]
       },
-      "previousSlugs": [
-        "kundenberater-in-finanzieren-postfinance",
-        "kundenberater-in-finanzieren-postfinance-aarau"
-      ],
       "firstSeenAt": "2026-12-08T22:01:08.502Z",
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -850,7 +848,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:18.980Z",
+      "crawledAt": "2026-12-22T21:11:17.128Z",
       "validThrough": "2027-05-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -937,7 +935,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:18.365Z",
+      "crawledAt": "2026-12-22T21:11:16.685Z",
       "validThrough": "2027-08-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1026,7 +1024,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:17.797Z",
+      "crawledAt": "2026-12-22T21:11:16.148Z",
       "validThrough": "2027-08-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1100,7 +1098,7 @@
       "slugByLocale": {
         "it": "security-ingegnere-postfinance-bern",
         "en": "security-engineer-postfinance",
-        "de": "security-engineer-postfinance",
+        "de": "security-engineer-postfinance-bern",
         "fr": "security-ingenieur-postfinance-bern"
       },
       "sourceLang": "de",
@@ -1113,7 +1111,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:17.200Z",
+      "crawledAt": "2026-12-22T21:11:15.709Z",
       "validThrough": "2027-08-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1125,21 +1123,20 @@
         "location": "Bern"
       },
       "id": "postfinance-63b72555a402",
+      "previousSlugs": [
+        "security-engineer-postfinance"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "security-engineer-postfinance-bern"
-        ],
         "it": [
+          "security-engineer-postfinance"
+        ],
+        "de": [
           "security-engineer-postfinance"
         ],
         "fr": [
           "security-engineer-postfinance"
         ]
       },
-      "previousSlugs": [
-        "security-engineer-postfinance",
-        "security-engineer-postfinance-bern"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-15T19:04:03.063Z",
       "salaryMin": 73000,
@@ -1202,7 +1199,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:16.532Z",
+      "crawledAt": "2026-12-22T21:11:15.225Z",
       "validThrough": "2027-11-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1276,7 +1273,7 @@
       "slugByLocale": {
         "it": "responsabile-della-compliance-postfinance-bern",
         "en": "compliance-officer-postfinance",
-        "de": "compliance-officer-postfinance",
+        "de": "compliance-officer-postfinance-bern",
         "fr": "responsable-de-la-conformite-postfinance-bern"
       },
       "sourceLang": "de",
@@ -1289,7 +1286,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:15.997Z",
+      "crawledAt": "2026-12-22T21:11:14.811Z",
       "validThrough": "2027-11-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -1301,21 +1298,20 @@
         "location": "Bern"
       },
       "id": "postfinance-099c7b9b5d21",
+      "previousSlugs": [
+        "compliance-officer-postfinance"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "compliance-officer-postfinance-bern"
-        ],
         "it": [
+          "compliance-officer-postfinance"
+        ],
+        "de": [
           "compliance-officer-postfinance"
         ],
         "fr": [
           "compliance-officer-postfinance"
         ]
       },
-      "previousSlugs": [
-        "compliance-officer-postfinance",
-        "compliance-officer-postfinance-bern"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-15T19:04:01.775Z",
       "salaryMin": 94500,
@@ -1378,8 +1374,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:15.478Z",
-      "validThrough": "2027-03-16T09:09:15.478Z",
+      "crawledAt": "2026-12-22T21:11:14.401Z",
+      "validThrough": "2027-03-15T21:11:14.401Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1465,8 +1461,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:14.958Z",
-      "validThrough": "2027-03-18T09:09:14.958Z",
+      "crawledAt": "2026-12-22T21:11:13.992Z",
+      "validThrough": "2027-03-17T21:11:13.992Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -1552,8 +1548,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T09:09:14.353Z",
-      "validThrough": "2027-03-19T09:09:14.353Z",
+      "crawledAt": "2026-12-22T21:11:13.540Z",
+      "validThrough": "2027-03-19T21:11:13.540Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",

@@ -1,7 +1,7 @@
 {
   "key": "artificialy",
   "label": "Artificialy",
-  "generatedAt": "2026-12-22T09:02:37.080Z",
+  "generatedAt": "2026-12-22T21:02:21.931Z",
   "total": 5,
   "discovered": 5,
   "parsed": 5,
@@ -12,10 +12,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 9836,
-  "avgDurationMs": 9836,
+  "durationMs": 13422,
+  "avgDurationMs": 13422,
   "durationHistory": [
-    9836
+    13422
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,7 +42,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-21T09:02:35.233Z",
+      "validThrough": "2027-01-21T21:02:19.561Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-cc62dec90064",
@@ -51,7 +51,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-22T09:02:35.233Z",
+      "crawledAt": "2026-12-22T21:02:19.561Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -101,7 +101,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-21T09:02:35.233Z",
+      "validThrough": "2027-01-21T21:02:19.561Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-51234b30de5f",
@@ -110,7 +110,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-22T09:02:35.233Z",
+      "crawledAt": "2026-12-22T21:02:19.561Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -160,7 +160,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-21T09:02:35.233Z",
+      "validThrough": "2027-01-21T21:02:19.561Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-70f1806e6f9a",
@@ -169,7 +169,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-22T09:02:35.233Z",
+      "crawledAt": "2026-12-22T21:02:19.561Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -219,7 +219,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-21T09:02:35.233Z",
+      "validThrough": "2027-01-21T21:02:19.561Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-00baff19b90e",
@@ -228,7 +228,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-22T09:02:35.233Z",
+      "crawledAt": "2026-12-22T21:02:19.561Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -277,7 +277,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-21T09:02:35.233Z",
+      "validThrough": "2027-01-21T21:02:19.561Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-14f53746272f",
@@ -286,7 +286,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-22T09:02:35.233Z",
+      "crawledAt": "2026-12-22T21:02:19.561Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -315,5 +315,5 @@
       }
     }
   ],
-  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
+  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
 }
