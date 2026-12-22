@@ -602,7 +602,8 @@
       ],
       "fr": [
         "service-mitarbeiter-in-fruhstuck-80-zfv-unternehmungen-zurich"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -843,14 +844,17 @@
       ],
       "en": [
         "head-of-sous-zfv-unternehmungen-zurich-e39335-c39ecc0b",
+        "sous-chef-in-zfv-unternehmungen-zurich-3c847743",
         "sous-chef-in-zfv-unternehmungen-zurich"
       ],
       "fr": [
         "capo-di-sous-zfv-unternehmungen-zurich-e39335",
-        "head-of-sous-zfv-unternehmungen-zurich-e39335"
+        "head-of-sous-zfv-unternehmungen-zurich-e39335",
+        "sous-chef-in-zfv-unternehmungen-zurich-3c847743"
       ],
       "de": [
-        "head-of-sous-zfv-unternehmungen-zurich-e39335"
+        "head-of-sous-zfv-unternehmungen-zurich-e39335",
+        "sous-chef-in-zfv-unternehmungen-zurich-3c847743"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2260,6 +2264,9 @@
       "fr": [
         "kochin-koch-efz-lehrstelle-2027-zfv-unternehmungen-basel-415b3ddc",
         "kochin-koch-efz-lehrstelle-2027-zfv-unternehmungen-basel"
+      ],
+      "de": [
+        "kochin-koch-efz-lehrstelle-2027-zfv-unternehmungen-basel-415b3ddc"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2393,6 +2400,9 @@
       "fr": [
         "systemgastronomiefachfrau-mann-efz-lehrstelle-2027-zfv-unternehmungen-basel-3f7b5096",
         "systemgastronomiefachfrau-mann-efz-lehrstelle-2027-zfv-unternehmungen-basel"
+      ],
+      "de": [
+        "systemgastronomiefachfrau-mann-efz-lehrstelle-2027-zfv-unternehmungen-basel-3f7b5096"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -6596,15 +6606,17 @@
     },
     "slugByLocale": {
       "it": "capo-zfv-unternehmungen-lausanne-ecublens-a28c39c1",
-      "en": "deputy-head-zfv-unternehmungen-lausanne-ecublens",
-      "de": "stellvertretender-leiter-zfv-unternehmungen-lausanne-ecublens",
+      "en": "deputy-head-zfv-unternehmungen-lausanne-ecublens-34a05386",
+      "de": "stellvertretender-leiter-zfv-unternehmungen-lausanne-ecublens-87b9fcdb",
       "fr": "sous-chef-zfv-unternehmungen-ecublens"
     },
     "sector": "Ospitalità / Ristorazione",
     "expiredAt": "2026-11-02T13:17:37.910Z",
     "previousSlugs": [
       "sous-chef-zfv-unternehmungen-ecublens",
-      "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d"
+      "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d",
+      "deputy-head-zfv-unternehmungen-lausanne-ecublens",
+      "stellvertretender-leiter-zfv-unternehmungen-lausanne-ecublens"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6613,6 +6625,12 @@
       ],
       "fr": [
         "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d"
+      ],
+      "en": [
+        "deputy-head-zfv-unternehmungen-lausanne-ecublens"
+      ],
+      "de": [
+        "stellvertretender-leiter-zfv-unternehmungen-lausanne-ecublens"
       ]
     },
     "postalCode": "1024",
@@ -6643,10 +6661,12 @@
         "capo-zfv-unternehmungen-lausanne-ecublens-a28c39c1": "VD"
       },
       "en": {
-        "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d": "VD"
+        "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d": "VD",
+        "deputy-head-zfv-unternehmungen-lausanne-ecublens-34a05386": "VD"
       },
       "de": {
-        "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d": "VD"
+        "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d": "VD",
+        "stellvertretender-leiter-zfv-unternehmungen-lausanne-ecublens-87b9fcdb": "VD"
       },
       "fr": {
         "sous-chef-zfv-unternehmungen-lausanne-ecublens-7affd80d": "VD"
@@ -6828,6 +6848,7 @@
         "sous-chef-in-zfv-unternehmungen-zurich-0a33bb1f",
         "head-of-sous-zfv-unternehmungen-zurich-433787ce",
         "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a",
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813",
         "head-of-sous-zfv-unternehmungen-zurich-e39335"
       ],
       "de": [

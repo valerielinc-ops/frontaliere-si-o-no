@@ -1,5 +1,77 @@
 [
   {
+    "id": "sophia-genetics-e06aeafbd4fa",
+    "slug": "stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+    "title": "Junior Security Canary Services Analyst Intern",
+    "titleByLocale": {
+      "it": "Stagista analista junior dei servizi di sicurezza delle Canarie",
+      "en": "Junior Security Canary Services Analyst Intern",
+      "de": "Junior Security Canary Services Analyst Praktikant",
+      "fr": "Stagiaire analyste junior des services canariens en sécurité"
+    },
+    "company": "SOPHiA GENETICS",
+    "companyKey": "sophia-genetics",
+    "location": "Rolle",
+    "canton": "VD",
+    "addressLocality": "Rolle",
+    "descriptionByLocale": {
+      "it": "A SOPHiA GENETICS, stiamo costruendo il futuro della medicina guidata dall'IA e guidata dai dati. La nostra tecnologia aiuta i professionisti sanitari a comprendere dati complessi, con l'obiettivo di migliorare gli esiti per i pazienti con cancro e malattie rare.\nProteggere i nostri sistemi, le nostre infrastrutture e le nostre informazioni è una parte importante di ciò che facciamo.\nUnisciti al nostro team di Cybersecurity a Rolle, Svizzera, e acquisisci esperienza diretta nello sviluppo di una soluzione di rilevamento della sicurezza che aiuti a identificare potenziali minacce prima che peggiorino.\nSu cosa lavorerai:\nIl tuo progetto principale si concentrerà sulla progettazione e sullo sviluppo di un servizio Canary, una soluzione di sicurezza informatica che utilizza sistemi e token esca per rilevare accessi non autorizzati e attività sospette.\nLavorando a fianco del nostro team di sicurezza informatica, potrai:\n\n• Progettare e sviluppare l'architettura del servizio Canary, inclusi server e token esca.\n\n• Distribuisci e configura servizi in ambienti cloud e di test utilizzando Docker e Linux.\n\n• Implementa funzionalità di logging e allerta e integrale con strumenti di monitoraggio della sicurezza (SIEM).\n\n• Sviluppare test unitari e di integrazione e contribuire alle pipeline CI/CD.\n\n• Testare gli scenari di rilevamento e migliorare l'accuratezza degli avvisi per ridurre i falsi positivi.\n\n• Documenta la tua soluzione e presenta i tuoi risultati al team.\nAvrai l'opportunità di seguire un progetto di ingegneria della sicurezza dalla progettazione iniziale fino allo sviluppo, al test e all'implementazione.",
+      "en": "At SOPHiA GENETICS, we are building the future of AI-assisted, data-driven medicine. Our technology helps healthcare professionals make sense of complex data, with the ambition of improving outcomes for patients with cancer and rare diseases.\nProtecting our systems, infrastructure and information is an important part of what we do.\nJoin our Cybersecurity team in Rolle, Switzerland, and gain hands-on experience developing a security detection solution that helps identify potential threats before they escalate.\nWhat you will work on:\nYour main project will focus on designing and developing a Canary service - a cybersecurity solution that uses decoy systems and tokens to detect unauthorized access and suspicious activity.\nWorking alongside our Cybersecurity team, you will:\n\n• Design and develop the architecture of the Canary service, including decoy servers and tokens.\n\n• Deploy and configure services in test and cloud environments using Docker and Linux.\n\n• Implement logging and alerting functionalities and integrate them with security monitoring tools (SIEM).\n\n• Develop unit and integration tests and contribute to CI/CD pipelines.\n\n• Test detection scenarios and improve alert accuracy to reduce false positives.\n\n• Document your solution and present your findings to the team.\nYou'll have the opportunity to follow a security engineering project from initial design through development, testing and deployment.",
+      "de": "Bei SOPHiA GENETICS bauen wir die Zukunft der KI-gestützten, datengetriebenen Medizin auf. Unsere Technologie hilft Gesundheitsfachkräften, komplexe Daten zu verstehen, mit dem Ziel, die Ergebnisse für Patienten mit Krebs und seltenen Krankheiten zu verbessern.\nDer Schutz unserer Systeme, Infrastruktur und Informationen ist ein wichtiger Teil dessen, was wir tun.\nTreten Sie unserem Cybersicherheitsteam in Rolle, Schweiz, bei und sammeln Sie praktische Erfahrungen bei der Entwicklung einer Sicherheitserkennungslösung, die dabei hilft, potenzielle Bedrohungen zu erkennen, bevor sie eskalieren.\nWoran Sie arbeiten werden:\nIhr Hauptprojekt wird sich auf die Gestaltung und Entwicklung eines Canary-Dienstes konzentrieren – einer Cybersicherheitslösung, die Täuschungssysteme und Token verwendet, um unbefugten Zugriff und verdächtige Aktivitäten zu erkennen.\nIn Zusammenarbeit mit unserem Cybersicherheitsteam werden Sie:\n\n• Entwerfen und entwickeln Sie die Architektur des Canary-Dienstes, einschließlich Täuschungsservern und Token.\n\n• Stellen Sie Dienste in Test- und Cloud-Umgebungen mit Docker und Linux bereit und konfigurieren Sie sie.\n\n• Implementieren Sie Protokollierungs- und Alarmfunktionen und integrieren Sie diese mit Sicherheitsüberwachungstools (SIEM).\n\n• Entwickeln Sie Unit- und Integrationstests und tragen Sie zu CI/CD-Pipelines bei.\n\n• Testen Sie Erkennungsszenarien und verbessern Sie die Alarmgenauigkeit, um Fehlalarme zu reduzieren.\n\n• Dokumentieren Sie Ihre Lösung und präsentieren Sie Ihre Ergebnisse dem Team.\nSie haben die Möglichkeit, ein Security Engineering-Projekt vom ersten Design über Entwicklung, Tests bis zur Bereitstellung zu begleiten.",
+      "fr": "Chez SOPHiA GENETICS, nous construisons l'avenir de la médecine assistée par l'IA et guidée par les données. Notre technologie aide les professionnels de santé à comprendre des données complexes, avec pour ambition d'améliorer les résultats pour les patients atteints de cancer et de maladies rares.\nProtéger nos systèmes, nos infrastructures et nos informations est une partie importante de ce que nous faisons.\nRejoignez notre équipe de cybersécurité à Rolle, en Suisse, et acquérez une expérience pratique en développant une solution de détection de sécurité qui permet d'identifier les menaces potentielles avant qu'elles ne s'aggravent.\nCe sur quoi vous travaillerez :\nVotre projet principal se concentrera sur la conception et le développement d'un service Canary - une solution de cybersécurité qui utilise des systèmes leurres et des jetons pour détecter les accès non autorisés et les activités suspectes.\nEn collaboration avec notre équipe Cybersécurité, vous :\n\n• Concevoir et développer l'architecture du service Canary, y compris les serveurs leurres et les jetons.\n\n• Déployez et configurez des services dans des environnements de test et cloud à l'aide de Docker et Linux.\n\n• Implémentez des fonctionnalités de journalisation et d'alerte et intégrez-les aux outils de surveillance de la sécurité (SIEM).\n\n• Développer des tests unitaires et d'intégration et contribuer aux pipelines CI/CD.\n\n• Testez les scénarios de détection et améliorez la précision des alertes pour réduire les faux positifs.\n\n• Documentez votre solution et présentez vos conclusions à l'équipe.\nVous aurez la possibilité de suivre un projet d'ingénierie de sécurité depuis la conception initiale jusqu'au développement, aux tests et au déploiement."
+    },
+    "slugByLocale": {
+      "it": "stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+      "en": "junior-security-canary-services-analyst-intern-sophia-genetics-rolle",
+      "de": "junior-security-canary-services-analyst-intern-sophia-genetics-rolle",
+      "fr": "stagiaire-analyste-junior-des-services-canariens-en-securite-sophia-genetics-rolle"
+    },
+    "sector": "Health-Tech / Genomica",
+    "expiredAt": "2026-12-22T21:03:46.948Z",
+    "previousSlugs": [
+      "junior-security-canary-services-analyst-intern-sophia-genetics-rolle"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "junior-security-canary-services-analyst-intern-sophia-genetics-rolle"
+      ]
+    },
+    "postalCode": "1180",
+    "streetAddress": "La Pièce 12",
+    "salaryMin": 55000,
+    "salaryMax": 94500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://apply.workable.com/sophia-genetics/j/0865763833",
+    "firstSeenAt": "2026-12-15T09:42:18.168Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+        "path": "/cerca-lavoro-ticino/stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+        "path": "/en/find-jobs-vaud/stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+        "path": "/de/jobs-in-der-waadt/stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+        "path": "/fr/trouver-emploi-vaud/stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+        "canton": "VD"
+      }
+    ]
+  },
+  {
     "slug": "compliance-specialist-temporary-6-months-sophia-genetics-rolle",
     "title": "Compliance Specialist - Temporary 6 months",
     "titleByLocale": {
