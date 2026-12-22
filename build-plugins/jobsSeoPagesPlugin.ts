@@ -140,6 +140,7 @@ import {
 } from './shared/expiredArchiveOwner';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
 import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
+import { withArchivedCanton } from './shared/archivedRecordCanton';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
@@ -14342,7 +14343,9 @@ ${staticAnalyticsHtml}
  try {
  expiredJobsData = readJsonFile(expiredJobsPath);
  if (!Array.isArray(expiredJobsData)) expiredJobsData = [];
- expiredJobsData = filterRetiredJobPostings(expiredJobsData);
+ // Claims and emission need an explicit canton: fill it here, once, when the
+ // recorded place proves it. The rows stored in data/ are not touched.
+ expiredJobsData = filterRetiredJobPostings(expiredJobsData).map(withArchivedCanton);
  } catch { /* no expired data */ }
  // Recency breaks ties between versions of the same assembled identity.
  // Exact current routes and conflicting identities are resolved across both tiers.
@@ -14410,7 +14413,8 @@ ${staticAnalyticsHtml}
  for (const sliceFile of listJobsSeoExpiredSliceFiles(expiredSlicesDir)) {
  try {
  for (const row of iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile))) {
-  if (!isRetiredJobPosting(row)) yield row;
+  // Same as above; the disk overflow serializes the filled row.
+  if (!isRetiredJobPosting(row)) yield withArchivedCanton(row);
  }
  } catch { continue; }
  }

@@ -1,7 +1,7 @@
 import {
   hasSinglePostingToken, ownPostingIdentities, postingIdentityRouteKey,
 } from '../../scripts/lib/single-posting-identity.mjs';
-import { ARCHIVE_ROUTE_CLAIM_OPTIONS, jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import { localizedActiveJobSlug } from './activeJobPageSelection';
 import { verifiedExpiredArchiveRoute, type ExpiredArchiveRecord } from './expiredArchiveOwner';
 import {
@@ -70,7 +70,7 @@ export function createPreviousJobAliasOwnership(
       const hasLocalizedClaim = record.slugByLocale?.[locale] === slug
         || (Array.isArray(history) && history.includes(slug));
       if (!hasLocalizedClaim && record.slug !== slug) continue;
-      ownClaims ??= jobDetailOwnershipRouteClaimsFor(record, ARCHIVE_ROUTE_CLAIM_OPTIONS)
+      ownClaims ??= jobDetailOwnershipRouteClaimsFor(record, { expired: true })
         .filter((claim) => claim.slug === slug);
       if (!verifiedExpiredArchiveRoute(record, slug, locale, false, ownClaims)) continue;
       if (owner === undefined) owner = primaryPosting(record);

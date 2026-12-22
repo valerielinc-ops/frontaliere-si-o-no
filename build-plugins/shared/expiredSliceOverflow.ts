@@ -11,7 +11,7 @@ import {
 } from './expiredArchiveOwner';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import { identityUrlKey } from '../../scripts/lib/job-url-key.mjs';
-import { ARCHIVE_ROUTE_CLAIM_OPTIONS, jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 
 type Entry = { offset: number; length: number; recency: number };
 
@@ -298,7 +298,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     for (const entry of this.routeClaimMemo) if (entry.job === job) return entry.bySlug;
     // Same claims, same per-slug order as filtering the full list each time.
     const bySlug = new Map<string, RouteClaim[]>();
-    for (const claim of jobDetailOwnershipRouteClaimsFor(job, ARCHIVE_ROUTE_CLAIM_OPTIONS)) {
+    for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: true })) {
       const claims = bySlug.get(claim.slug);
       if (claims) claims.push(claim);
       else bySlug.set(claim.slug, [claim]);
@@ -519,7 +519,7 @@ export class ExpiredSweepRouteClaims {
 
   constructor(
     private readonly claimBudget: number,
-    private readonly derive: (job: object) => readonly RouteClaim[] = (job) => jobDetailOwnershipRouteClaimsFor(job, ARCHIVE_ROUTE_CLAIM_OPTIONS),
+    private readonly derive: (job: object) => readonly RouteClaim[] = (job) => jobDetailOwnershipRouteClaimsFor(job, { expired: true }),
   ) {}
 
   /** Count one more sweep task that will read `key`. */

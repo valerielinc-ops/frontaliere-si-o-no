@@ -5,7 +5,7 @@ import { introducesOffensiveTerm, jobOffensiveSourceTitle } from '../../scripts/
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
-import { ARCHIVE_ROUTE_CLAIM_OPTIONS, jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import type { ExpiredArchiveRouteClaims } from './expiredArchiveRoute';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
 import type { JobInput } from './jobPostingSchema';
@@ -83,6 +83,9 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
   const leaf = slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
   const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
   const locations = new Set([locality, normalizeCitySlug(city), normalizeCitySlug(raw)]);
+  // "Wil SG, St. Gallen" names its canton twice and is reduced to "Wil", while
+  // the published leaf ends in "wil-sg": the same place in the same canton.
+  if (location.canton) locations.add(normalizeCitySlug(`${city} ${location.canton}`));
   if ([...locations].some((candidate) => endsWith(leaf, candidate))) return true;
   const companySlugs = [
     normalizeCitySlug(job.companyKey || ''),
@@ -115,7 +118,7 @@ export function hasExplicitExpiredRouteOwner(
   job: ExpiredArchiveRecord | undefined, slug: string, locale: string, routeClaims?: ExpiredArchiveRouteClaims,
 ): boolean {
   if (!job) return false;
-  return (routeClaims ?? jobDetailOwnershipRouteClaimsFor(job, ARCHIVE_ROUTE_CLAIM_OPTIONS)).some((claim) => (
+  return (routeClaims ?? jobDetailOwnershipRouteClaimsFor(job, { expired: true })).some((claim) => (
     claim.resolved && claim.routeOwner === true
     && claim.locale === locale && claim.slug === slug
   ));

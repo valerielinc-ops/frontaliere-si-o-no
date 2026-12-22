@@ -194,15 +194,13 @@ export function jobDetailPathsFor(locale, slug, job = null) {
  * @param {{ expired?: boolean }} [options]
  * @returns {{ canton: string, paths: string[] } | null}
  */
-export function jobDetailOwnershipPathsFor(
-  locale, slug, job = null, { expired = false, cantonFromLocation = false } = {},
-) {
+export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired = false } = {}) {
   if (!job || typeof job !== 'object' || !['it', 'en', 'de', 'fr'].includes(locale)) return null;
 
   const resolvers = cantonResolvers();
   const resolveOwnedCanton = (record) => {
     const explicit = record?.canton;
-    if (typeof explicit !== 'string' || !explicit.trim()) return cantonFromLocation ? resolvers.resolveKnownJobCanton(record) : null;
+    if (typeof explicit !== 'string' || !explicit.trim()) return null;
     // Ownership evidence must be explicit. The active renderer can fall back
     // to location/TI, but an ownership check cannot claim that guessed route.
     return resolvers.resolveKnownJobCanton({ canton: explicit });
@@ -339,17 +337,7 @@ export function explicitExpiredRouteOwnersFor(job) {
  * @param {{ expired?: boolean | null }} [options]
  * @returns {Array<{locale: string, slug: string, routeKey: string, path: string | null, canton: string | null, resolved: boolean, routeOwner?: boolean}>}
  */
-/**
- * Options the site build uses for expired-archive claims. Most archive rows
- * carry only `location`, and the page was emitted from that location: without
- * the fallback 4,407 of 6,980 Coop rows claimed no route and lost their text.
- * Crawler guards keep the default (explicit `canton` only, fail closed).
- */
-export const ARCHIVE_ROUTE_CLAIM_OPTIONS = Object.freeze({ expired: true, cantonFromLocation: true });
-
-export function jobDetailOwnershipRouteClaimsFor(
-  job = null, { expired = null, cantonFromLocation = false } = {},
-) {
+export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } = {}) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return [];
   let isExpired = expired;
   if (isExpired === null) {
@@ -394,7 +382,7 @@ export function jobDetailOwnershipRouteClaimsFor(
 
     for (const slug of slugs) {
       const ownership = typeof isExpired === 'boolean'
-        ? jobDetailOwnershipPathsFor(locale, slug, job, { expired: isExpired, cantonFromLocation })
+        ? jobDetailOwnershipPathsFor(locale, slug, job, { expired: isExpired })
         : null;
       if (!ownership) {
         const routeKey = `unresolved:${JSON.stringify([locale, slug])}`;
