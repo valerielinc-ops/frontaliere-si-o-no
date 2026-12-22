@@ -109,6 +109,8 @@ function formatReport(report) {
   return { ...report, collections: [...report.collections].sort((a, b) => a.crawl < b.crawl ? -1 : 1) };
 }
 
+export { formatReport as validateHistoricalAtsReport };
+
 function parse(bytes) {
   try {
     return JSON.parse(bytes.toString('utf8'));
