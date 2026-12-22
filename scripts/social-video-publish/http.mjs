@@ -23,7 +23,7 @@ const PHASES = new Map([
 ]);
 
 // Solo le parti fisse di un percorso di upload, e quelle di al massimo tre lettere: ogni altro segmento è un identificativo.
-const KNOWN_SEGMENT = /^(?:dms-uploads|uploadedVideo|video-upload|v\d+(?:\.\d+)?|[a-z]{0,3})$/u;
+const KNOWN_SEGMENT = /^(?:dms-uploads|uploadedVideo|video-upload|v\d{1,3}(?:\.\d{1,3})?|[a-z]{0,3})$/u;
 
 /** Forma di un URL di upload per la diagnostica: niente query, niente identificativi. */
 export function urlShape(value) {
