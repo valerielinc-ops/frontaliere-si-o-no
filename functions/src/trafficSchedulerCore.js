@@ -38,6 +38,7 @@ import {
 // Re-export so callers that previously imported from this module keep working.
 export { slugifyCrossingName, BORDER_CROSSINGS };
 
+const preflightCrossing = Symbol('preflightCrossing');
 const TOMTOM_CALCULATE_ROUTE_URL = 'https://api.tomtom.com/routing/1/calculateRoute';
 const HERE_ROUTER_URL = 'https://router.hereapi.com/v8/routes';
 const TT_FLOW_URL = 'https://api.tomtom.com/traffic/services/4/flowSegmentData/relative0';
@@ -540,8 +541,17 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
  // traffic-aware provider fails and fallback selects a static router, a
  // parallel approach request would spend a second static-provider route for
  // the same crossing even though it cannot provide a traffic delay.
+ const preflight = options[preflightCrossing];
+ // A transient probe refusal can leave a higher-priority provider eligible.
+ const firstEligibleProvider = preflight && providerChain.find(
+  ({ id }) => !options.providerRuntime.disabled.has(id),
+ );
  const [crossingResult] = await Promise.allSettled([
-  segmentFetcher(...segments.crossing),
+  preflight
+   && preflight.value.provider === firstEligibleProvider?.id
+   && segments.crossing.every((coordinate, index) => coordinate === preflight.segment[index])
+   ? preflight.value
+   : segmentFetcher(...segments.crossing),
  ]);
  const selectedCrossingProvider = crossingResult.status === 'fulfilled'
   ? crossingResult.value.provider
@@ -843,6 +853,7 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
  const runtime = createProviderMeshRuntime(providerChain);
  const probe = resolveRoutingSegments(BORDER_CROSSINGS[0], options);
  let selectedProvider = null;
+ let crossingMeasurement = null;
 
  // Probe in preference order. This catches account-wide 401/403/429 states
  // before the large batch, while per-segment rotation below still handles a
@@ -851,11 +862,14 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
   const providerId = spec.id;
   if (!(await runtime.ensureProvider(providerId))) continue;
   try {
-   await getSegmentTravelTimes(
+   const value = await getSegmentTravelTimes(
     ...probe.crossing,
     { ...options, providerRuntime: runtime, providerOverride: providerId },
    );
    selectedProvider = providerId;
+   if (measuredSegmentDelay({ status: 'fulfilled', value }) !== null) {
+    crossingMeasurement = { segment: probe.crossing, value: { ...value, provider: providerId } };
+   }
    break;
   } catch (error) {
    // Same rule as the per-segment rotation: a transient reservation refusal
@@ -894,7 +908,12 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
  const batchDelayMs = selectedSpec?.batchDelayMs ?? 250;
  for (let i = 0; i < BORDER_CROSSINGS.length; i += batchSize) {
   const chunk = BORDER_CROSSINGS.slice(i, i + batchSize);
-  const settled = await Promise.allSettled(chunk.map((crossing) => fetchCrossingTraffic(crossing, effectiveOptions)));
+  const settled = await Promise.allSettled(chunk.map((crossing, index) => fetchCrossingTraffic(
+   crossing,
+   i === 0 && index === 0 && crossingMeasurement
+    ? { ...effectiveOptions, [preflightCrossing]: crossingMeasurement }
+    : effectiveOptions,
+  )));
   for (let j = 0; j < settled.length; j++) {
    const result = settled[j];
    if (result.status === 'fulfilled') results.push(result.value);
