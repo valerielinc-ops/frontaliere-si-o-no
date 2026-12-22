@@ -22,8 +22,10 @@ interface Company {
  employees: number;
  /** Assente quando nessuna fonte dice la sede: non si sostituisce con un default. */
  city?: string;
- /** Cantone del registro crawler; le voci curate in questo file sono ticinesi. */
+ /** Assente quando la fonte non lo dice: nel JSON-LD la regione allora manca. */
  canton?: string;
+ /** Dal dato; senza, un cantone noto implica `CH`. */
+ country?: string;
  /** Assente insieme a `city`: senza sede non c'è marker sulla mappa. */
  coordinates?: [number, number];
  website?: string;
@@ -53,192 +55,193 @@ const SECTORS = [
  'Altro',
 ] as const;
 
-const companies: Company[] = [
+// `canton` è obbligatorio per le voci curate: non tutte sono ticinesi.
+const companies: (Company & { canton: string })[] = [
  // Finanza & Banking
- { name: 'UBS', sector: 'Finanza & Banking', employees: 2500, city: 'Lugano', coordinates: [46.0037, 8.9511], website: 'https://www.ubs.com', description: 'Banca globale, sede regionale Ticino' },
- { name: 'Banca dello Stato del Canton Ticino', sector: 'Finanza & Banking', employees: 850, city: 'Bellinzona', coordinates: [46.1946, 9.0236], website: 'https://www.bancastato.ch', description: 'Banca cantonale ticinese' },
- { name: 'BSI (ora EFG)', sector: 'Finanza & Banking', employees: 600, city: 'Lugano', coordinates: [46.0050, 8.9480], website: 'https://www.efginternational.com', description: 'Private banking e gestione patrimoniale' },
- { name: 'Cornèr Banca', sector: 'Finanza & Banking', employees: 500, city: 'Lugano', coordinates: [46.0020, 8.9530], website: 'https://www.corner.ch', description: 'Banca privata, carte di credito, trading' },
- { name: 'Banca Raiffeisen', sector: 'Finanza & Banking', employees: 400, city: 'Lugano', coordinates: [46.0055, 8.9550], description: 'Banca cooperativa, rete capillare' },
- { name: 'Julius Baer', sector: 'Finanza & Banking', employees: 300, city: 'Lugano', coordinates: [46.0042, 8.9525], website: 'https://www.juliusbaer.com', description: 'Wealth management, private banking internazionale' },
- { name: 'Credit Suisse (ora UBS)', sector: 'Finanza & Banking', employees: 450, city: 'Lugano', coordinates: [46.0035, 8.9505], website: 'https://www.ubs.com', description: 'Ex sede CS, ora integrata in UBS' },
- { name: 'PostFinance', sector: 'Finanza & Banking', employees: 200, city: 'Bellinzona', coordinates: [46.1950, 9.0220], website: 'https://www.postfinance.ch', description: 'Servizi finanziari postali, pagamenti' },
- { name: 'Banca Migros', sector: 'Finanza & Banking', employees: 150, city: 'Lugano', coordinates: [46.0048, 8.9540], website: 'https://www.bancamigros.ch', description: 'Banca retail cooperativa, ipoteche' },
- { name: 'BancaStato Advisory', sector: 'Finanza & Banking', employees: 120, city: 'Lugano', coordinates: [46.0025, 8.9515], description: 'Consulenza finanziaria e gestione portafogli' },
- { name: 'Piguet Galland', sector: 'Finanza & Banking', employees: 80, city: 'Lugano', coordinates: [46.0032, 8.9495], website: 'https://www.pfrpartners.ch', description: 'Private banking, gestione patrimoniale' },
+ { name: 'UBS', sector: 'Finanza & Banking', employees: 2500, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9511], website: 'https://www.ubs.com', description: 'Banca globale, sede regionale Ticino' },
+ { name: 'Banca dello Stato del Canton Ticino', sector: 'Finanza & Banking', employees: 850, city: 'Bellinzona', canton: 'TI', coordinates: [46.1946, 9.0236], website: 'https://www.bancastato.ch', description: 'Banca cantonale ticinese' },
+ { name: 'BSI (ora EFG)', sector: 'Finanza & Banking', employees: 600, city: 'Lugano', canton: 'TI', coordinates: [46.0050, 8.9480], website: 'https://www.efginternational.com', description: 'Private banking e gestione patrimoniale' },
+ { name: 'Cornèr Banca', sector: 'Finanza & Banking', employees: 500, city: 'Lugano', canton: 'TI', coordinates: [46.0020, 8.9530], website: 'https://www.corner.ch', description: 'Banca privata, carte di credito, trading' },
+ { name: 'Banca Raiffeisen', sector: 'Finanza & Banking', employees: 400, city: 'Lugano', canton: 'TI', coordinates: [46.0055, 8.9550], description: 'Banca cooperativa, rete capillare' },
+ { name: 'Julius Baer', sector: 'Finanza & Banking', employees: 300, city: 'Lugano', canton: 'TI', coordinates: [46.0042, 8.9525], website: 'https://www.juliusbaer.com', description: 'Wealth management, private banking internazionale' },
+ { name: 'Credit Suisse (ora UBS)', sector: 'Finanza & Banking', employees: 450, city: 'Lugano', canton: 'TI', coordinates: [46.0035, 8.9505], website: 'https://www.ubs.com', description: 'Ex sede CS, ora integrata in UBS' },
+ { name: 'PostFinance', sector: 'Finanza & Banking', employees: 200, city: 'Bellinzona', canton: 'TI', coordinates: [46.1950, 9.0220], website: 'https://www.postfinance.ch', description: 'Servizi finanziari postali, pagamenti' },
+ { name: 'Banca Migros', sector: 'Finanza & Banking', employees: 150, city: 'Lugano', canton: 'TI', coordinates: [46.0048, 8.9540], website: 'https://www.bancamigros.ch', description: 'Banca retail cooperativa, ipoteche' },
+ { name: 'BancaStato Advisory', sector: 'Finanza & Banking', employees: 120, city: 'Lugano', canton: 'TI', coordinates: [46.0025, 8.9515], description: 'Consulenza finanziaria e gestione portafogli' },
+ { name: 'Piguet Galland', sector: 'Finanza & Banking', employees: 80, city: 'Lugano', canton: 'TI', coordinates: [46.0032, 8.9495], website: 'https://www.pfrpartners.ch', description: 'Private banking, gestione patrimoniale' },
 
  // Tecnologia & IT
- { name: 'Swiss IT Security', sector: 'Tecnologia & IT', employees: 200, city: 'Manno', coordinates: [46.0340, 8.9210], description: 'Cybersecurity e servizi IT' },
- { name: 'Doodle (parte)', sector: 'Tecnologia & IT', employees: 80, city: 'Lugano', coordinates: [46.0045, 8.9520], website: 'https://doodle.com', description: 'Pianificazione meeting e scheduling' },
- { name: 'Novalung / USI Hub', sector: 'Tecnologia & IT', employees: 150, city: 'Lugano', coordinates: [46.0100, 8.9600], description: 'Startup e innovazione tech USI campus' },
- { name: 'TIO SA', sector: 'Tecnologia & IT', employees: 120, city: 'Muzzano', coordinates: [45.9920, 8.9220], website: 'https://www.tio.ch', description: 'Media digitale, notizie online' },
- { name: 'SUPSI / DTI', sector: 'Tecnologia & IT', employees: 400, city: 'Manno', coordinates: [46.0350, 8.9200], website: 'https://www.supsi.ch', description: 'Scuola universitaria, dipartimento tecnologie innovative' },
- { name: 'Ated ICT Ticino', sector: 'Tecnologia & IT', employees: 50, city: 'Lugano', coordinates: [46.0065, 8.9510], website: 'https://www.ated.ch', description: 'Associazione ticinese evoluzione digitale' },
- { name: 'Board International', sector: 'Tecnologia & IT', employees: 300, city: 'Chiasso', coordinates: [45.8333, 9.0319], website: 'https://www.board.com', careersUrl: 'https://www.board.com/open-positions?locations%5B%5D=56', description: 'Intelligent Planning Platform con hub prodotto, design e engineering a Chiasso.' },
- { name: 'Skyguide', sector: 'Logistica', employees: 120, city: 'Lugano Agno', coordinates: [46.0047, 8.9105], website: 'https://www.skyguide.ch', careersUrl: 'https://jobs.skyguide.ch/search/?createNewAlert=false&q=&locationsearch=&optionsFacetsDD_department=&optionsFacetsDD_location=Lugano+Agno%2C+CH', description: 'Servizi di navigazione aerea e formazione per controllori del traffico aereo con opportunità aperte a Locarno e Lugano Agno.' },
- { name: 'Avaloq', sector: 'Tecnologia & IT', employees: 700, city: 'Bioggio', coordinates: [46.0148, 8.9111], website: 'https://www.avaloq.com', careersUrl: 'https://www.avaloq.com/careers/job-openings', description: 'Wealth management technology e core banking software con sede operativa ticinese a Bioggio e numerose posizioni tra engineering, operations e apprendistati.' },
- { name: 'GOLINE SA', sector: 'Tecnologia & IT', employees: 40, city: 'Stabio', coordinates: [45.8517, 8.9347], website: 'https://www.goline.ch', careersUrl: 'https://www.goline.ch/opportunities/', description: 'Software house ticinese specializzata in sviluppo web full stack, integrazioni backend e soluzioni digitali operative con sede a Stabio.' },
- { name: 'ti&m', sector: 'Tecnologia & IT', employees: 100, city: 'Lugano', coordinates: [46.0070, 8.9540], website: 'https://www.ti8m.ch', description: 'Software engineering, sviluppo web & mobile' },
- { name: 'InvestGlass', sector: 'Tecnologia & IT', employees: 40, city: 'Lugano', coordinates: [46.0028, 8.9490], website: 'https://www.investglass.com', description: 'CRM fintech per wealth management' },
- { name: 'Quantumvis', sector: 'Tecnologia & IT', employees: 30, city: 'Manno', coordinates: [46.0330, 8.9230], description: 'Soluzioni AI e machine learning per industria' },
- { name: 'Delvitech SA', sector: 'Tecnologia & IT', employees: 80, city: 'Mendrisio', coordinates: [45.8698, 8.9860], website: 'https://legacy.delvi.tech', careersUrl: 'https://legacy.delvi.tech/career/', description: 'Automated Optical Inspection con AI per elettronica e manifattura avanzata, con headquarters a Mendrisio.' },
- { name: 'Fincons Group', sector: 'Tecnologia & IT', employees: 300, city: 'Lugano', coordinates: [46.0037, 8.9511], website: 'https://www.finconsgroup.com', careersUrl: 'https://ita.finconsgroup.com/culture-and-careers/job-offers/sedi/lugano.kl', description: 'Consulenza IT, system integration e software engineering con hub di recruiting e delivery a Lugano.' },
- { name: 'Zucchetti Switzerland SA', sector: 'Tecnologia & IT', employees: 120, city: 'Mendrisio', coordinates: [45.8695, 8.9848], website: 'https://www.zucchetti.com', careersUrl: 'https://www.zucchetti.com/de/careers.html', description: 'Software aziendale, ERP, HR e soluzioni POS con team di sviluppo e prodotto a Mendrisio.' },
+ { name: 'Swiss IT Security', sector: 'Tecnologia & IT', employees: 200, city: 'Manno', canton: 'TI', coordinates: [46.0340, 8.9210], description: 'Cybersecurity e servizi IT' },
+ { name: 'Doodle (parte)', sector: 'Tecnologia & IT', employees: 80, city: 'Lugano', canton: 'TI', coordinates: [46.0045, 8.9520], website: 'https://doodle.com', description: 'Pianificazione meeting e scheduling' },
+ { name: 'Novalung / USI Hub', sector: 'Tecnologia & IT', employees: 150, city: 'Lugano', canton: 'TI', coordinates: [46.0100, 8.9600], description: 'Startup e innovazione tech USI campus' },
+ { name: 'TIO SA', sector: 'Tecnologia & IT', employees: 120, city: 'Muzzano', canton: 'TI', coordinates: [45.9920, 8.9220], website: 'https://www.tio.ch', description: 'Media digitale, notizie online' },
+ { name: 'SUPSI / DTI', sector: 'Tecnologia & IT', employees: 400, city: 'Manno', canton: 'TI', coordinates: [46.0350, 8.9200], website: 'https://www.supsi.ch', description: 'Scuola universitaria, dipartimento tecnologie innovative' },
+ { name: 'Ated ICT Ticino', sector: 'Tecnologia & IT', employees: 50, city: 'Lugano', canton: 'TI', coordinates: [46.0065, 8.9510], website: 'https://www.ated.ch', description: 'Associazione ticinese evoluzione digitale' },
+ { name: 'Board International', sector: 'Tecnologia & IT', employees: 300, city: 'Chiasso', canton: 'TI', coordinates: [45.8333, 9.0319], website: 'https://www.board.com', careersUrl: 'https://www.board.com/open-positions?locations%5B%5D=56', description: 'Intelligent Planning Platform con hub prodotto, design e engineering a Chiasso.' },
+ { name: 'Skyguide', sector: 'Logistica', employees: 120, city: 'Lugano Agno', canton: 'TI', coordinates: [46.0047, 8.9105], website: 'https://www.skyguide.ch', careersUrl: 'https://jobs.skyguide.ch/search/?createNewAlert=false&q=&locationsearch=&optionsFacetsDD_department=&optionsFacetsDD_location=Lugano+Agno%2C+CH', description: 'Servizi di navigazione aerea e formazione per controllori del traffico aereo con opportunità aperte a Locarno e Lugano Agno.' },
+ { name: 'Avaloq', sector: 'Tecnologia & IT', employees: 700, city: 'Bioggio', canton: 'TI', coordinates: [46.0148, 8.9111], website: 'https://www.avaloq.com', careersUrl: 'https://www.avaloq.com/careers/job-openings', description: 'Wealth management technology e core banking software con sede operativa ticinese a Bioggio e numerose posizioni tra engineering, operations e apprendistati.' },
+ { name: 'GOLINE SA', sector: 'Tecnologia & IT', employees: 40, city: 'Stabio', canton: 'TI', coordinates: [45.8517, 8.9347], website: 'https://www.goline.ch', careersUrl: 'https://www.goline.ch/opportunities/', description: 'Software house ticinese specializzata in sviluppo web full stack, integrazioni backend e soluzioni digitali operative con sede a Stabio.' },
+ { name: 'ti&m', sector: 'Tecnologia & IT', employees: 100, city: 'Lugano', canton: 'TI', coordinates: [46.0070, 8.9540], website: 'https://www.ti8m.ch', description: 'Software engineering, sviluppo web & mobile' },
+ { name: 'InvestGlass', sector: 'Tecnologia & IT', employees: 40, city: 'Lugano', canton: 'TI', coordinates: [46.0028, 8.9490], website: 'https://www.investglass.com', description: 'CRM fintech per wealth management' },
+ { name: 'Quantumvis', sector: 'Tecnologia & IT', employees: 30, city: 'Manno', canton: 'TI', coordinates: [46.0330, 8.9230], description: 'Soluzioni AI e machine learning per industria' },
+ { name: 'Delvitech SA', sector: 'Tecnologia & IT', employees: 80, city: 'Mendrisio', canton: 'TI', coordinates: [45.8698, 8.9860], website: 'https://legacy.delvi.tech', careersUrl: 'https://legacy.delvi.tech/career/', description: 'Automated Optical Inspection con AI per elettronica e manifattura avanzata, con headquarters a Mendrisio.' },
+ { name: 'Fincons Group', sector: 'Tecnologia & IT', employees: 300, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9511], website: 'https://www.finconsgroup.com', careersUrl: 'https://ita.finconsgroup.com/culture-and-careers/job-offers/sedi/lugano.kl', description: 'Consulenza IT, system integration e software engineering con hub di recruiting e delivery a Lugano.' },
+ { name: 'Zucchetti Switzerland SA', sector: 'Tecnologia & IT', employees: 120, city: 'Mendrisio', canton: 'TI', coordinates: [45.8695, 8.9848], website: 'https://www.zucchetti.com', careersUrl: 'https://www.zucchetti.com/de/careers.html', description: 'Software aziendale, ERP, HR e soluzioni POS con team di sviluppo e prodotto a Mendrisio.' },
 
  // Farmaceutico & Chimico
- { name: 'Helsinn', sector: 'Farmaceutico & Chimico', employees: 700, city: 'Lugano', coordinates: [46.0180, 8.9480], website: 'https://www.helsinn.com', description: 'Farmaceutica, oncologia e cure palliative' },
- { name: 'IBSA Institut Biochimique', sector: 'Farmaceutico & Chimico', employees: 500, city: 'Lugano', coordinates: [46.0150, 8.9420], website: 'https://www.ibsa.ch', description: 'Farmaceutica, dermatologia, endocrinologia, fertilità' },
- { name: 'Zambon', sector: 'Farmaceutico & Chimico', employees: 200, city: 'Cadempino', coordinates: [46.0380, 8.9350], website: 'https://www.zambon.com', description: 'Farmaceutica, prodotti respiratori' },
- { name: 'Humabs BioMed (Vir)', sector: 'Farmaceutico & Chimico', employees: 150, city: 'Bellinzona', coordinates: [46.1900, 9.0200], description: 'Biotech, anticorpi monoclonali' },
- { name: 'Istituto di Ricerca in Biomedicina (IRB)', sector: 'Farmaceutico & Chimico', employees: 180, city: 'Bellinzona', coordinates: [46.1910, 9.0180], website: 'https://www.irb.usi.ch', description: 'Ricerca immunologia e biologia cellulare' },
- { name: 'Laboratorio cantonale', sector: 'Farmaceutico & Chimico', employees: 100, city: 'Bellinzona', coordinates: [46.1930, 9.0210], description: 'Controllo qualità alimenti e acque' },
- { name: 'Sintetica', sector: 'Farmaceutico & Chimico', employees: 250, city: 'Mendrisio', coordinates: [45.8700, 8.9820], website: 'https://www.sintetica.com', description: 'Anestetici locali iniettabili, produzione sterile' },
- { name: 'Doppel Farmaceutici', sector: 'Farmaceutico & Chimico', employees: 80, city: 'Lugano', coordinates: [46.0110, 8.9450], description: 'Distribuzione farmaceutica, integratori' },
+ { name: 'Helsinn', sector: 'Farmaceutico & Chimico', employees: 700, city: 'Lugano', canton: 'TI', coordinates: [46.0180, 8.9480], website: 'https://www.helsinn.com', description: 'Farmaceutica, oncologia e cure palliative' },
+ { name: 'IBSA Institut Biochimique', sector: 'Farmaceutico & Chimico', employees: 500, city: 'Lugano', canton: 'TI', coordinates: [46.0150, 8.9420], website: 'https://www.ibsa.ch', description: 'Farmaceutica, dermatologia, endocrinologia, fertilità' },
+ { name: 'Zambon', sector: 'Farmaceutico & Chimico', employees: 200, city: 'Cadempino', canton: 'TI', coordinates: [46.0380, 8.9350], website: 'https://www.zambon.com', description: 'Farmaceutica, prodotti respiratori' },
+ { name: 'Humabs BioMed (Vir)', sector: 'Farmaceutico & Chimico', employees: 150, city: 'Bellinzona', canton: 'TI', coordinates: [46.1900, 9.0200], description: 'Biotech, anticorpi monoclonali' },
+ { name: 'Istituto di Ricerca in Biomedicina (IRB)', sector: 'Farmaceutico & Chimico', employees: 180, city: 'Bellinzona', canton: 'TI', coordinates: [46.1910, 9.0180], website: 'https://www.irb.usi.ch', description: 'Ricerca immunologia e biologia cellulare' },
+ { name: 'Laboratorio cantonale', sector: 'Farmaceutico & Chimico', employees: 100, city: 'Bellinzona', canton: 'TI', coordinates: [46.1930, 9.0210], description: 'Controllo qualità alimenti e acque' },
+ { name: 'Sintetica', sector: 'Farmaceutico & Chimico', employees: 250, city: 'Mendrisio', canton: 'TI', coordinates: [45.8700, 8.9820], website: 'https://www.sintetica.com', description: 'Anestetici locali iniettabili, produzione sterile' },
+ { name: 'Doppel Farmaceutici', sector: 'Farmaceutico & Chimico', employees: 80, city: 'Lugano', canton: 'TI', coordinates: [46.0110, 8.9450], description: 'Distribuzione farmaceutica, integratori' },
 
  // Lusso & Moda
- { name: 'VF International (The North Face, Timberland)', sector: 'Lusso & Moda', employees: 1200, city: 'Stabio', coordinates: [45.8520, 8.9350], website: 'https://www.vfc.com', description: 'Abbigliamento sportivo e outdoor, sede EMEA' },
- { name: 'Hugo Boss Ticino', sector: 'Lusso & Moda', employees: 350, city: 'Coldrerio', coordinates: [45.8490, 9.0050], website: 'https://www.hugoboss.com', description: 'Moda di lusso, logistica regionale' },
- { name: 'Guess Europe Sagl', sector: 'Lusso & Moda', employees: 300, city: 'Bioggio', coordinates: [46.0139, 8.9119], website: 'https://www.guess.eu', careersUrl: 'https://www.guess.eu/it-ch/career-page.html', description: 'Moda e lifestyle, hub Ticino tra Bioggio e Stabio' },
- { name: 'ALTEN Switzerland', sector: 'IT & Engineering Consulting', employees: 450, city: 'Chiasso', coordinates: [45.8320, 9.0312], website: 'https://www.alten.ch', careersUrl: 'https://www.alten.ch/career/jobs/?pagenum=1&per_page=100', description: 'Consulenza IT e ingegneristica con hiring office indicato a Chiasso per le vacancy tecnologiche in Ticino' },
- { name: 'Damiani Group', sector: 'Lusso & Moda', employees: 220, city: 'Mendrisio', coordinates: [45.8714, 8.9863], website: 'https://www.damianigroup.com', careersUrl: 'https://careers.damianigroup.com/search/?locale=it_IT', description: 'Alta gioielleria e customer operations con base a Mendrisio per il gruppo Damiani' },
- { name: 'Bally', sector: 'Lusso & Moda', employees: 400, city: 'Caslano', coordinates: [45.9670, 8.8720], website: 'https://www.bally.com', description: 'Calzature e accessori di lusso, sede storica svizzera' },
- { name: 'Philipp Plein', sector: 'Lusso & Moda', employees: 200, city: 'Lugano', coordinates: [46.0080, 8.9560], website: 'https://www.plein.com', description: 'Moda di lusso, sede internazionale' },
- { name: 'Diesel (OTB)', sector: 'Lusso & Moda', employees: 150, city: 'Stabio', coordinates: [45.8530, 8.9340], website: 'https://www.diesel.com', description: 'Moda casual, logistica distribuzione' },
- { name: 'Ermenegildo Zegna (logistica)', sector: 'Lusso & Moda', employees: 180, city: 'Stabio', coordinates: [45.8510, 8.9360], website: 'https://www.zegna.com', careersUrl: 'https://careers.zegnagroup.com/?FreeSearch=&Location=177940409', description: 'Lusso maschile, centro logistico' },
- { name: 'Bulgari (logistica)', sector: 'Lusso & Moda', employees: 120, city: 'Mendrisio', coordinates: [45.8710, 8.9810], website: 'https://www.bulgari.com', description: 'Gioielleria di lusso LVMH, hub logistico' },
- { name: 'Bottega Veneta (logistica)', sector: 'Lusso & Moda', employees: 100, city: 'Mendrisio', coordinates: [45.8690, 8.9830], website: 'https://www.bottegaveneta.com', description: 'Pelletteria di lusso Kering, distribuzione' },
+ { name: 'VF International (The North Face, Timberland)', sector: 'Lusso & Moda', employees: 1200, city: 'Stabio', canton: 'TI', coordinates: [45.8520, 8.9350], website: 'https://www.vfc.com', description: 'Abbigliamento sportivo e outdoor, sede EMEA' },
+ { name: 'Hugo Boss Ticino', sector: 'Lusso & Moda', employees: 350, city: 'Coldrerio', canton: 'TI', coordinates: [45.8490, 9.0050], website: 'https://www.hugoboss.com', description: 'Moda di lusso, logistica regionale' },
+ { name: 'Guess Europe Sagl', sector: 'Lusso & Moda', employees: 300, city: 'Bioggio', canton: 'TI', coordinates: [46.0139, 8.9119], website: 'https://www.guess.eu', careersUrl: 'https://www.guess.eu/it-ch/career-page.html', description: 'Moda e lifestyle, hub Ticino tra Bioggio e Stabio' },
+ { name: 'ALTEN Switzerland', sector: 'IT & Engineering Consulting', employees: 450, city: 'Chiasso', canton: 'TI', coordinates: [45.8320, 9.0312], website: 'https://www.alten.ch', careersUrl: 'https://www.alten.ch/career/jobs/?pagenum=1&per_page=100', description: 'Consulenza IT e ingegneristica con hiring office indicato a Chiasso per le vacancy tecnologiche in Ticino' },
+ { name: 'Damiani Group', sector: 'Lusso & Moda', employees: 220, city: 'Mendrisio', canton: 'TI', coordinates: [45.8714, 8.9863], website: 'https://www.damianigroup.com', careersUrl: 'https://careers.damianigroup.com/search/?locale=it_IT', description: 'Alta gioielleria e customer operations con base a Mendrisio per il gruppo Damiani' },
+ { name: 'Bally', sector: 'Lusso & Moda', employees: 400, city: 'Caslano', canton: 'TI', coordinates: [45.9670, 8.8720], website: 'https://www.bally.com', description: 'Calzature e accessori di lusso, sede storica svizzera' },
+ { name: 'Philipp Plein', sector: 'Lusso & Moda', employees: 200, city: 'Lugano', canton: 'TI', coordinates: [46.0080, 8.9560], website: 'https://www.plein.com', description: 'Moda di lusso, sede internazionale' },
+ { name: 'Diesel (OTB)', sector: 'Lusso & Moda', employees: 150, city: 'Stabio', canton: 'TI', coordinates: [45.8530, 8.9340], website: 'https://www.diesel.com', description: 'Moda casual, logistica distribuzione' },
+ { name: 'Ermenegildo Zegna (logistica)', sector: 'Lusso & Moda', employees: 180, city: 'Stabio', canton: 'TI', coordinates: [45.8510, 8.9360], website: 'https://www.zegna.com', careersUrl: 'https://careers.zegnagroup.com/?FreeSearch=&Location=177940409', description: 'Lusso maschile, centro logistico' },
+ { name: 'Bulgari (logistica)', sector: 'Lusso & Moda', employees: 120, city: 'Mendrisio', canton: 'TI', coordinates: [45.8710, 8.9810], website: 'https://www.bulgari.com', description: 'Gioielleria di lusso LVMH, hub logistico' },
+ { name: 'Bottega Veneta (logistica)', sector: 'Lusso & Moda', employees: 100, city: 'Mendrisio', canton: 'TI', coordinates: [45.8690, 8.9830], website: 'https://www.bottegaveneta.com', description: 'Pelletteria di lusso Kering, distribuzione' },
 
  // Alimentare
- { name: 'Rapelli', sector: 'Alimentare', employees: 400, city: 'Stabio', coordinates: [45.8540, 8.9310], website: 'https://www.rapelli.ch', description: 'Salumi e prodotti carnei svizzeri' },
- { name: 'Chocolat Stella', sector: 'Alimentare', employees: 120, city: 'Giubiasco', coordinates: [46.1740, 9.0050], website: 'https://www.chocolat-stella.ch', description: 'Cioccolato svizzero artigianale dal 1930' },
- { name: 'Migros Ticino', sector: 'Alimentare', employees: 2200, city: 'S. Antonino', coordinates: [46.1530, 8.9700], website: 'https://www.migros.ch', description: 'Grande distribuzione, supermercati e centri commerciali' },
- { name: 'Coop Ticino', sector: 'Alimentare', employees: 1800, city: 'Mezzovico', coordinates: [46.0900, 8.9550], website: 'https://www.coop.ch', description: 'Grande distribuzione, sede regionale' },
- { name: 'Aldi Suisse (logistica)', sector: 'Alimentare', employees: 300, city: 'Cadenazzo', coordinates: [46.1490, 8.9460], website: 'https://www.aldi-suisse.ch', description: 'Discount alimentare, centro distribuzione' },
- { name: 'Caffè Chicco d\'Oro', sector: 'Alimentare', employees: 100, city: 'Balerna', coordinates: [45.8530, 9.0140], website: 'https://www.chiccodoro.ch', description: 'Torrefazione caffè svizzero premium' },
+ { name: 'Rapelli', sector: 'Alimentare', employees: 400, city: 'Stabio', canton: 'TI', coordinates: [45.8540, 8.9310], website: 'https://www.rapelli.ch', description: 'Salumi e prodotti carnei svizzeri' },
+ { name: 'Chocolat Stella', sector: 'Alimentare', employees: 120, city: 'Giubiasco', canton: 'TI', coordinates: [46.1740, 9.0050], website: 'https://www.chocolat-stella.ch', description: 'Cioccolato svizzero artigianale dal 1930' },
+ { name: 'Migros Ticino', sector: 'Alimentare', employees: 2200, city: 'S. Antonino', canton: 'TI', coordinates: [46.1530, 8.9700], website: 'https://www.migros.ch', description: 'Grande distribuzione, supermercati e centri commerciali' },
+ { name: 'Coop Ticino', sector: 'Alimentare', employees: 1800, city: 'Mezzovico', canton: 'TI', coordinates: [46.0900, 8.9550], website: 'https://www.coop.ch', description: 'Grande distribuzione, sede regionale' },
+ { name: 'Aldi Suisse (logistica)', sector: 'Alimentare', employees: 300, city: 'Cadenazzo', canton: 'TI', coordinates: [46.1490, 8.9460], website: 'https://www.aldi-suisse.ch', description: 'Discount alimentare, centro distribuzione' },
+ { name: 'Caffè Chicco d\'Oro', sector: 'Alimentare', employees: 100, city: 'Balerna', canton: 'TI', coordinates: [45.8530, 9.0140], website: 'https://www.chiccodoro.ch', description: 'Torrefazione caffè svizzero premium' },
 
  // Assicurazioni
- { name: 'Generali Svizzera', sector: 'Assicurazioni', employees: 350, city: 'Lugano', coordinates: [46.0030, 8.9560], website: 'https://www.generali.ch', description: 'Assicurazioni vita e danni' },
- { name: 'Zurich Insurance (sede Ticino)', sector: 'Assicurazioni', employees: 200, city: 'Lugano', coordinates: [46.0045, 8.9535], website: 'https://www.zurich.ch', description: 'Assicurazioni generali, sede regionale' },
- { name: 'Helvetia (sede Ticino)', sector: 'Assicurazioni', employees: 150, city: 'Lugano', coordinates: [46.0038, 8.9545], website: 'https://www.helvetia.ch', description: 'Assicurazioni e previdenza' },
- { name: 'CSS Assicurazione', sector: 'Assicurazioni', employees: 100, city: 'Bellinzona', coordinates: [46.1960, 9.0240], website: 'https://www.css.ch', description: 'Assicurazione malattia, sede regionale' },
- { name: 'SUVA (sede Ticino)', sector: 'Assicurazioni', employees: 180, city: 'Bellinzona', coordinates: [46.1940, 9.0230], website: 'https://www.suva.ch', description: 'Assicurazione infortuni, sede regionale' },
+ { name: 'Generali Svizzera', sector: 'Assicurazioni', employees: 350, city: 'Lugano', canton: 'TI', coordinates: [46.0030, 8.9560], website: 'https://www.generali.ch', description: 'Assicurazioni vita e danni' },
+ { name: 'Zurich Insurance (sede Ticino)', sector: 'Assicurazioni', employees: 200, city: 'Lugano', canton: 'TI', coordinates: [46.0045, 8.9535], website: 'https://www.zurich.ch', description: 'Assicurazioni generali, sede regionale' },
+ { name: 'Helvetia (sede Ticino)', sector: 'Assicurazioni', employees: 150, city: 'Lugano', canton: 'TI', coordinates: [46.0038, 8.9545], website: 'https://www.helvetia.ch', description: 'Assicurazioni e previdenza' },
+ { name: 'CSS Assicurazione', sector: 'Assicurazioni', employees: 100, city: 'Bellinzona', canton: 'TI', coordinates: [46.1960, 9.0240], website: 'https://www.css.ch', description: 'Assicurazione malattia, sede regionale' },
+ { name: 'SUVA (sede Ticino)', sector: 'Assicurazioni', employees: 180, city: 'Bellinzona', canton: 'TI', coordinates: [46.1940, 9.0230], website: 'https://www.suva.ch', description: 'Assicurazione infortuni, sede regionale' },
 
  // Logistica
- { name: 'Planzer', sector: 'Logistica', employees: 250, city: 'Cadenazzo', coordinates: [46.1500, 8.9480], website: 'https://www.planzer.ch', description: 'Trasporti e logistica' },
- { name: 'Posta Svizzera Centro Regionale', sector: 'Logistica', employees: 600, city: 'Cadenazzo', coordinates: [46.1520, 8.9500], careersUrl: 'https://www.post.ch/en/jobs/jobs?canton=1085914&jobsCategory=professionals&workload-maximum=1&workload-minimum=0', description: 'Centro pacchi e logistica' },
- { name: 'FFS Officine (Ferrovie Federali)', sector: 'Logistica', employees: 800, city: 'Bellinzona', coordinates: [46.1980, 9.0250], website: 'https://company.sbb.ch/it/', description: 'Officine di manutenzione treni, centro industriale' },
- { name: 'DHL Express Ticino', sector: 'Logistica', employees: 100, city: 'Mezzovico', coordinates: [46.0910, 8.9540], website: 'https://www.dhl.ch', description: 'Spedizioni espresse internazionali' },
- { name: 'Kuehne + Nagel', sector: 'Logistica', employees: 120, city: 'Chiasso', coordinates: [45.8350, 9.0280], website: 'https://www.kuehne-nagel.com', description: 'Logistica internazionale, spedizioni doganali' },
- { name: 'Gondrand', sector: 'Logistica', employees: 80, city: 'Chiasso', coordinates: [45.8360, 9.0260], description: 'Spedizioni internazionali, sdoganamento' },
+ { name: 'Planzer', sector: 'Logistica', employees: 250, city: 'Cadenazzo', canton: 'TI', coordinates: [46.1500, 8.9480], website: 'https://www.planzer.ch', description: 'Trasporti e logistica' },
+ { name: 'Posta Svizzera Centro Regionale', sector: 'Logistica', employees: 600, city: 'Cadenazzo', canton: 'TI', coordinates: [46.1520, 8.9500], careersUrl: 'https://www.post.ch/en/jobs/jobs?canton=1085914&jobsCategory=professionals&workload-maximum=1&workload-minimum=0', description: 'Centro pacchi e logistica' },
+ { name: 'FFS Officine (Ferrovie Federali)', sector: 'Logistica', employees: 800, city: 'Bellinzona', canton: 'TI', coordinates: [46.1980, 9.0250], website: 'https://company.sbb.ch/it/', description: 'Officine di manutenzione treni, centro industriale' },
+ { name: 'DHL Express Ticino', sector: 'Logistica', employees: 100, city: 'Mezzovico', canton: 'TI', coordinates: [46.0910, 8.9540], website: 'https://www.dhl.ch', description: 'Spedizioni espresse internazionali' },
+ { name: 'Kuehne + Nagel', sector: 'Logistica', employees: 120, city: 'Chiasso', canton: 'TI', coordinates: [45.8350, 9.0280], website: 'https://www.kuehne-nagel.com', description: 'Logistica internazionale, spedizioni doganali' },
+ { name: 'Gondrand', sector: 'Logistica', employees: 80, city: 'Chiasso', canton: 'TI', coordinates: [45.8360, 9.0260], description: 'Spedizioni internazionali, sdoganamento' },
 
  // Consulenza
- { name: 'Deloitte Ticino', sector: 'Consulenza', employees: 150, city: 'Lugano', coordinates: [46.0070, 8.9530], website: 'https://www.deloitte.ch', description: 'Audit, consulenza, tax' },
- { name: 'KPMG Lugano', sector: 'Consulenza', employees: 100, city: 'Lugano', coordinates: [46.0040, 8.9570], website: 'https://www.kpmg.ch', description: 'Revisione e consulenza aziendale' },
- { name: 'PwC Lugano', sector: 'Consulenza', employees: 130, city: 'Lugano', coordinates: [46.0052, 8.9555], website: 'https://www.pwc.ch', description: 'Revisione, fiscalità, consulenza strategica' },
- { name: 'EY Lugano', sector: 'Consulenza', employees: 80, city: 'Lugano', coordinates: [46.0058, 8.9515], website: 'https://www.ey.com', description: 'Audit, advisory, tax e transaction' },
- { name: 'BDO Ticino', sector: 'Consulenza', employees: 60, city: 'Lugano', coordinates: [46.0046, 8.9522], website: 'https://www.bdo.ch', description: 'Audit, fiduciaria, consulenza PMI' },
- { name: 'LWP Ledermann Wieting & Partners', sector: 'Consulenza', employees: 35, city: 'Lugano', coordinates: [46.0061, 8.9518], website: 'https://www.lwphr.ch', careersUrl: 'https://www.lwphr.ch/opportunita-opportunities.html', description: 'Executive search, recruiting e consulenza HR con base a Lugano e portale opportunità Ticino in PDF' },
- { name: 'TSMG', sector: 'Tecnologia & IT', employees: 250, city: 'Lugano', coordinates: [46.0037, 8.9511], website: 'https://tsmg.co', careersUrl: 'https://jobs.lever.co/tsmg', description: 'Field data collection, speech data e progetti AI con ruoli operativi in Ticino e Grigioni.' },
+ { name: 'Deloitte Ticino', sector: 'Consulenza', employees: 150, city: 'Lugano', canton: 'TI', coordinates: [46.0070, 8.9530], website: 'https://www.deloitte.ch', description: 'Audit, consulenza, tax' },
+ { name: 'KPMG Lugano', sector: 'Consulenza', employees: 100, city: 'Lugano', canton: 'TI', coordinates: [46.0040, 8.9570], website: 'https://www.kpmg.ch', description: 'Revisione e consulenza aziendale' },
+ { name: 'PwC Lugano', sector: 'Consulenza', employees: 130, city: 'Lugano', canton: 'TI', coordinates: [46.0052, 8.9555], website: 'https://www.pwc.ch', description: 'Revisione, fiscalità, consulenza strategica' },
+ { name: 'EY Lugano', sector: 'Consulenza', employees: 80, city: 'Lugano', canton: 'TI', coordinates: [46.0058, 8.9515], website: 'https://www.ey.com', description: 'Audit, advisory, tax e transaction' },
+ { name: 'BDO Ticino', sector: 'Consulenza', employees: 60, city: 'Lugano', canton: 'TI', coordinates: [46.0046, 8.9522], website: 'https://www.bdo.ch', description: 'Audit, fiduciaria, consulenza PMI' },
+ { name: 'LWP Ledermann Wieting & Partners', sector: 'Consulenza', employees: 35, city: 'Lugano', canton: 'TI', coordinates: [46.0061, 8.9518], website: 'https://www.lwphr.ch', careersUrl: 'https://www.lwphr.ch/opportunita-opportunities.html', description: 'Executive search, recruiting e consulenza HR con base a Lugano e portale opportunità Ticino in PDF' },
+ { name: 'TSMG', sector: 'Tecnologia & IT', employees: 250, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9511], website: 'https://tsmg.co', careersUrl: 'https://jobs.lever.co/tsmg', description: 'Field data collection, speech data e progetti AI con ruoli operativi in Ticino e Grigioni.' },
 
  // Energia
- { name: 'AET (Azienda Elettrica Ticinese)', sector: 'Energia', employees: 300, city: 'Bellinzona', coordinates: [46.1965, 9.0215], website: 'https://www.aet.ch', description: 'Produzione e distribuzione energia elettrica' },
- { name: 'AIL (Aziende Industriali Lugano)', sector: 'Energia', employees: 250, city: 'Lugano', coordinates: [46.0015, 8.9500], website: 'https://www.ail.ch', description: 'Gas, acqua, energia per Lugano e regione' },
- { name: 'Ariston Group', sector: 'Energia', employees: 120, city: 'Bedano', coordinates: [46.0440, 8.9228], website: 'https://www.aristongroup.com', careersUrl: 'https://careers.aristongroup.com/search/?createNewAlert=false&q=&optionsFacetsDD_country=CH&optionsFacetsDD_department=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield2=', description: 'Soluzioni per riscaldamento e comfort termico con service center ELCO a Bedano' },
- { name: 'Artisa Group', sector: 'Altro', employees: 120, city: 'Manno', coordinates: [46.0297, 8.9189], website: 'https://artisagroup.com', careersUrl: 'https://artisagroup.com/carriera', description: 'Gruppo immobiliare, architettura e real estate con opportunità aperte tra Lugano e Manno.' },
- { name: 'Bosch Thermotechnik AG', sector: 'Energia', employees: 90, city: 'Rivera', coordinates: [46.1248, 8.9237], website: 'https://www.bosch.ch', careersUrl: 'https://jobs.bosch.com/en/?country=ch', description: 'Assistenza tecnica e soluzioni termotecniche Bosch/Buderus con sede operativa a Rivera per il Ticino' },
- { name: 'RUAG AG', sector: 'Altro', employees: 140, city: 'Lodrino', coordinates: [46.3004, 8.9924], website: 'https://www.ruag.ch', careersUrl: 'https://www.ruag.ch/en/working-us/job-portal?f%5B0%5D=job_facet_workplace%3A310', description: 'Tecnologie aerospaziali e manutenzione con opportunità tecniche e apprendistati presso il sito RUAG di Lodrino.' },
- { name: 'Rittmeyer AG', sector: 'Energia', employees: 80, city: 'Camorino', coordinates: [46.1633, 9.0227], website: 'https://www.rittmeyer.com', careersUrl: 'https://karriere.rittmeyer.com/offene-stellen/?suche=&location=23&country=1', description: 'Automazione, misurazione e controllo per reti idriche ed energetiche con presenza operativa in Ticino' },
- { name: 'SES (Società Elettrica Sopracenerina)', sector: 'Energia', employees: 120, city: 'Locarno', coordinates: [46.1700, 8.7980], website: 'https://www.ses.ch', description: 'Distribuzione energia elettrica Sopraceneri' },
+ { name: 'AET (Azienda Elettrica Ticinese)', sector: 'Energia', employees: 300, city: 'Bellinzona', canton: 'TI', coordinates: [46.1965, 9.0215], website: 'https://www.aet.ch', description: 'Produzione e distribuzione energia elettrica' },
+ { name: 'AIL (Aziende Industriali Lugano)', sector: 'Energia', employees: 250, city: 'Lugano', canton: 'TI', coordinates: [46.0015, 8.9500], website: 'https://www.ail.ch', description: 'Gas, acqua, energia per Lugano e regione' },
+ { name: 'Ariston Group', sector: 'Energia', employees: 120, city: 'Bedano', canton: 'TI', coordinates: [46.0440, 8.9228], website: 'https://www.aristongroup.com', careersUrl: 'https://careers.aristongroup.com/search/?createNewAlert=false&q=&optionsFacetsDD_country=CH&optionsFacetsDD_department=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield2=', description: 'Soluzioni per riscaldamento e comfort termico con service center ELCO a Bedano' },
+ { name: 'Artisa Group', sector: 'Altro', employees: 120, city: 'Manno', canton: 'TI', coordinates: [46.0297, 8.9189], website: 'https://artisagroup.com', careersUrl: 'https://artisagroup.com/carriera', description: 'Gruppo immobiliare, architettura e real estate con opportunità aperte tra Lugano e Manno.' },
+ { name: 'Bosch Thermotechnik AG', sector: 'Energia', employees: 90, city: 'Rivera', canton: 'TI', coordinates: [46.1248, 8.9237], website: 'https://www.bosch.ch', careersUrl: 'https://jobs.bosch.com/en/?country=ch', description: 'Assistenza tecnica e soluzioni termotecniche Bosch/Buderus con sede operativa a Rivera per il Ticino' },
+ { name: 'RUAG AG', sector: 'Altro', employees: 140, city: 'Lodrino', canton: 'TI', coordinates: [46.3004, 8.9924], website: 'https://www.ruag.ch', careersUrl: 'https://www.ruag.ch/en/working-us/job-portal?f%5B0%5D=job_facet_workplace%3A310', description: 'Tecnologie aerospaziali e manutenzione con opportunità tecniche e apprendistati presso il sito RUAG di Lodrino.' },
+ { name: 'Rittmeyer AG', sector: 'Energia', employees: 80, city: 'Camorino', canton: 'TI', coordinates: [46.1633, 9.0227], website: 'https://www.rittmeyer.com', careersUrl: 'https://karriere.rittmeyer.com/offene-stellen/?suche=&location=23&country=1', description: 'Automazione, misurazione e controllo per reti idriche ed energetiche con presenza operativa in Ticino' },
+ { name: 'SES (Società Elettrica Sopracenerina)', sector: 'Energia', employees: 120, city: 'Locarno', canton: 'TI', coordinates: [46.1700, 8.7980], website: 'https://www.ses.ch', description: 'Distribuzione energia elettrica Sopraceneri' },
 
  // Altro - Industria & Manifattura
- { name: 'Mikron Group', sector: 'Altro', employees: 300, city: 'Agno', coordinates: [45.9950, 8.9010], website: 'https://www.mikron.com', description: 'Automazione industriale e precision manufacturing' },
- { name: 'Swatch Group Assembly', sector: 'Lusso & Moda', employees: 250, city: 'Manno', coordinates: [46.0335, 8.9220], website: 'https://www.swatchgroup.com', description: 'Assemblaggio orologi, componentistica orologiera' },
- { name: 'ETA SA (Swatch Group)', sector: 'Lusso & Moda', employees: 180, city: 'Stabio', coordinates: [45.8545, 8.9380], website: 'https://www.eta.ch', description: 'Produzione movimenti orologieri, calibri meccanici e quarzo' },
- { name: 'Swiss Timing (Swatch Group)', sector: 'Tecnologia & IT', employees: 100, city: 'Corgémont', coordinates: [45.8550, 8.9320], website: 'https://www.swisstiming.com', description: 'Cronometraggio sportivo ufficiale, Olimpiadi e Formula 1' },
- { name: 'Nivarox (Swatch Group)', sector: 'Lusso & Moda', employees: 80, city: 'Stabio', coordinates: [45.8555, 8.9370], website: 'https://www.swatchgroup.com', description: 'Produzione spirali e componenti di precisione per orologi' },
- { name: 'Comadur (Swatch Group)', sector: 'Lusso & Moda', employees: 60, city: 'Stabio', coordinates: [45.8535, 8.9390], website: 'https://www.swatchgroup.com', description: 'Materiali high-tech: zaffiro, ceramica e carburo di tungsteno per orologi' },
- { name: 'Ente Ospedaliero Cantonale (EOC)', sector: 'Altro', employees: 5000, city: 'Bellinzona', coordinates: [46.1955, 9.0225], website: 'https://www.eoc.ch', description: 'Ospedali pubblici ticinesi, maggior datore di lavoro cantonale' },
- { name: 'Gruppo Fidinam', sector: 'Altro', employees: 350, city: 'Lugano', coordinates: [46.0062, 8.9508], website: 'https://www.fidinam.ch', description: 'Fiduciaria, fiscalità internazionale, corporate services' },
- { name: 'Tamedia / 20 Minuti', sector: 'Altro', employees: 100, city: 'Lugano', coordinates: [46.0055, 8.9500], website: 'https://www.20min.ch', description: 'Media, editoria digitale, notizie gratuite' },
- { name: 'RSI (Radiotelevisione Svizzera)', sector: 'Altro', employees: 800, city: 'Lugano-Besso', coordinates: [46.0130, 8.9430], website: 'https://www.rsi.ch', description: 'Servizio pubblico radiotelevisivo in lingua italiana' },
- { name: 'USI (Università della Svizzera Italiana)', sector: 'Altro', employees: 600, city: 'Lugano', coordinates: [46.0105, 8.9610], website: 'https://www.usi.ch', description: 'Università pubblica, informatica, economia, comunicazione' },
- { name: 'Amministrazione cantonale TI', sector: 'Altro', employees: 3500, city: 'Bellinzona', coordinates: [46.1942, 9.0228], website: 'https://www.ti.ch', description: 'Amministrazione pubblica del Canton Ticino' },
- { name: 'Città di Lugano', sector: 'Altro', employees: 1500, city: 'Lugano', coordinates: [46.0037, 8.9511], website: 'https://www.lugano.ch', description: 'Amministrazione comunale, servizi pubblici' },
- { name: 'ABB Svizzera (sede Ticino)', sector: 'Altro', employees: 180, city: 'Manno', coordinates: [46.0325, 8.9215], website: 'https://www.abb.ch', description: 'Tecnologie energetiche e automazione industriale' },
- { name: 'Benteler (Argor-Heraeus)', sector: 'Altro', employees: 220, city: 'Mendrisio', coordinates: [45.8720, 8.9800], website: 'https://www.argor.com', description: 'Raffinazione metalli preziosi, certificazione' },
- { name: 'Interroll', sector: 'Altro', employees: 350, city: 'S. Antonino', coordinates: [46.1540, 8.9710], website: 'https://www.interroll.com', description: 'Intralogistica, rulli e convogliatori industriali' },
- { name: 'Medacta International', sector: 'Altro', employees: 600, city: 'Castel S. Pietro', coordinates: [45.8600, 9.0080], website: 'https://www.medacta.com', description: 'Dispositivi medici ortopedici, protesi articolari' },
- { name: 'Precicast SA', sector: 'Altro', employees: 250, city: 'Novazzano', coordinates: [45.8470, 8.9780], website: 'https://www.precicast.com', description: 'Microfusione di precisione per aeronautica' },
- { name: 'Ferriere Cattaneo', sector: 'Altro', employees: 150, city: 'Giubiasco', coordinates: [46.1720, 9.0060], website: 'https://www.ferrierecattaneo.ch', description: 'Costruzioni metalliche, carpenteria' },
- { name: 'Riri Group', sector: 'Altro', employees: 200, city: 'Mendrisio', coordinates: [45.8680, 8.9840], website: 'https://www.ririgroup.com', description: 'Chiusure lampo e bottoni di lusso per fashion' },
- { name: 'Ticino Turismo', sector: 'Altro', employees: 50, city: 'Bellinzona', coordinates: [46.1935, 9.0232], website: 'https://www.ticino.ch', description: 'Promozione turistica del Canton Ticino' },
- { name: 'TILO (Treni Regionali Ticino Lombardia)', sector: 'Logistica', employees: 200, city: 'Chiasso', coordinates: [45.8340, 9.0290], website: 'https://www.tilo.ch', description: 'Treni regionali transfrontalieri TI-Lombardia' },
- { name: 'Hupac', sector: 'Logistica', employees: 700, city: 'Chiasso', coordinates: [45.8330, 9.0270], website: 'https://www.hupac.com', description: 'Trasporto intermodale ferroviario internazionale' },
+ { name: 'Mikron Group', sector: 'Altro', employees: 300, city: 'Agno', canton: 'TI', coordinates: [45.9950, 8.9010], website: 'https://www.mikron.com', description: 'Automazione industriale e precision manufacturing' },
+ { name: 'Swatch Group Assembly', sector: 'Lusso & Moda', employees: 250, city: 'Manno', canton: 'TI', coordinates: [46.0335, 8.9220], website: 'https://www.swatchgroup.com', description: 'Assemblaggio orologi, componentistica orologiera' },
+ { name: 'ETA SA (Swatch Group)', sector: 'Lusso & Moda', employees: 180, city: 'Stabio', canton: 'TI', coordinates: [45.8545, 8.9380], website: 'https://www.eta.ch', description: 'Produzione movimenti orologieri, calibri meccanici e quarzo' },
+ { name: 'Swiss Timing (Swatch Group)', sector: 'Tecnologia & IT', employees: 100, city: 'Corgémont', canton: 'BE', coordinates: [45.8550, 8.9320], website: 'https://www.swisstiming.com', description: 'Cronometraggio sportivo ufficiale, Olimpiadi e Formula 1' },
+ { name: 'Nivarox (Swatch Group)', sector: 'Lusso & Moda', employees: 80, city: 'Stabio', canton: 'TI', coordinates: [45.8555, 8.9370], website: 'https://www.swatchgroup.com', description: 'Produzione spirali e componenti di precisione per orologi' },
+ { name: 'Comadur (Swatch Group)', sector: 'Lusso & Moda', employees: 60, city: 'Stabio', canton: 'TI', coordinates: [45.8535, 8.9390], website: 'https://www.swatchgroup.com', description: 'Materiali high-tech: zaffiro, ceramica e carburo di tungsteno per orologi' },
+ { name: 'Ente Ospedaliero Cantonale (EOC)', sector: 'Altro', employees: 5000, city: 'Bellinzona', canton: 'TI', coordinates: [46.1955, 9.0225], website: 'https://www.eoc.ch', description: 'Ospedali pubblici ticinesi, maggior datore di lavoro cantonale' },
+ { name: 'Gruppo Fidinam', sector: 'Altro', employees: 350, city: 'Lugano', canton: 'TI', coordinates: [46.0062, 8.9508], website: 'https://www.fidinam.ch', description: 'Fiduciaria, fiscalità internazionale, corporate services' },
+ { name: 'Tamedia / 20 Minuti', sector: 'Altro', employees: 100, city: 'Lugano', canton: 'TI', coordinates: [46.0055, 8.9500], website: 'https://www.20min.ch', description: 'Media, editoria digitale, notizie gratuite' },
+ { name: 'RSI (Radiotelevisione Svizzera)', sector: 'Altro', employees: 800, city: 'Lugano-Besso', canton: 'TI', coordinates: [46.0130, 8.9430], website: 'https://www.rsi.ch', description: 'Servizio pubblico radiotelevisivo in lingua italiana' },
+ { name: 'USI (Università della Svizzera Italiana)', sector: 'Altro', employees: 600, city: 'Lugano', canton: 'TI', coordinates: [46.0105, 8.9610], website: 'https://www.usi.ch', description: 'Università pubblica, informatica, economia, comunicazione' },
+ { name: 'Amministrazione cantonale TI', sector: 'Altro', employees: 3500, city: 'Bellinzona', canton: 'TI', coordinates: [46.1942, 9.0228], website: 'https://www.ti.ch', description: 'Amministrazione pubblica del Canton Ticino' },
+ { name: 'Città di Lugano', sector: 'Altro', employees: 1500, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9511], website: 'https://www.lugano.ch', description: 'Amministrazione comunale, servizi pubblici' },
+ { name: 'ABB Svizzera (sede Ticino)', sector: 'Altro', employees: 180, city: 'Manno', canton: 'TI', coordinates: [46.0325, 8.9215], website: 'https://www.abb.ch', description: 'Tecnologie energetiche e automazione industriale' },
+ { name: 'Benteler (Argor-Heraeus)', sector: 'Altro', employees: 220, city: 'Mendrisio', canton: 'TI', coordinates: [45.8720, 8.9800], website: 'https://www.argor.com', description: 'Raffinazione metalli preziosi, certificazione' },
+ { name: 'Interroll', sector: 'Altro', employees: 350, city: 'S. Antonino', canton: 'TI', coordinates: [46.1540, 8.9710], website: 'https://www.interroll.com', description: 'Intralogistica, rulli e convogliatori industriali' },
+ { name: 'Medacta International', sector: 'Altro', employees: 600, city: 'Castel S. Pietro', canton: 'TI', coordinates: [45.8600, 9.0080], website: 'https://www.medacta.com', description: 'Dispositivi medici ortopedici, protesi articolari' },
+ { name: 'Precicast SA', sector: 'Altro', employees: 250, city: 'Novazzano', canton: 'TI', coordinates: [45.8470, 8.9780], website: 'https://www.precicast.com', description: 'Microfusione di precisione per aeronautica' },
+ { name: 'Ferriere Cattaneo', sector: 'Altro', employees: 150, city: 'Giubiasco', canton: 'TI', coordinates: [46.1720, 9.0060], website: 'https://www.ferrierecattaneo.ch', description: 'Costruzioni metalliche, carpenteria' },
+ { name: 'Riri Group', sector: 'Altro', employees: 200, city: 'Mendrisio', canton: 'TI', coordinates: [45.8680, 8.9840], website: 'https://www.ririgroup.com', description: 'Chiusure lampo e bottoni di lusso per fashion' },
+ { name: 'Ticino Turismo', sector: 'Altro', employees: 50, city: 'Bellinzona', canton: 'TI', coordinates: [46.1935, 9.0232], website: 'https://www.ticino.ch', description: 'Promozione turistica del Canton Ticino' },
+ { name: 'TILO (Treni Regionali Ticino Lombardia)', sector: 'Logistica', employees: 200, city: 'Chiasso', canton: 'TI', coordinates: [45.8340, 9.0290], website: 'https://www.tilo.ch', description: 'Treni regionali transfrontalieri TI-Lombardia' },
+ { name: 'Hupac', sector: 'Logistica', employees: 700, city: 'Chiasso', canton: 'TI', coordinates: [45.8330, 9.0270], website: 'https://www.hupac.com', description: 'Trasporto intermodale ferroviario internazionale' },
 
  // Industria & Manifattura aggiuntive
- { name: 'PAMP SA', sector: 'Altro', employees: 300, city: 'Castel S. Pietro', coordinates: [45.8580, 9.0100], website: 'https://www.pamp.com', description: 'Raffineria metalli preziosi, lingotti oro e argento certificati LBMA' },
- { name: 'Gucci (logistica)', sector: 'Lusso & Moda', employees: 150, city: 'Stabio', coordinates: [45.8525, 8.9355], website: 'https://www.gucci.com', description: 'Centro logistico e distribuzione moda di lusso Kering' },
- { name: 'Moncler (logistica)', sector: 'Lusso & Moda', employees: 100, city: 'Stabio', coordinates: [45.8515, 8.9345], website: 'https://www.moncler.com', description: 'Abbigliamento luxury outerwear, hub logistico' },
- { name: 'Giorgio Armani Operations', sector: 'Lusso & Moda', employees: 200, city: 'Mendrisio', coordinates: [45.8695, 8.9815], website: 'https://www.armani.com', description: 'Operazioni e logistica moda lusso italiana' },
- { name: 'The Living Circle', sector: 'Lusso & Moda', employees: 350, city: 'Ascona', coordinates: [46.1549, 8.7741], website: 'https://www.thelivingcircle.ch', careersUrl: 'https://jobs.thelivingcircle.ch/#jobs:location=%5B%22Ascona%22%5D', description: 'Gruppo hospitality di lusso con Castello del Sole, Cantina alla Maggia e attività alberghiere ed enogastronomiche ad Ascona.' },
- { name: 'Globus / Magazine zum Globus', sector: 'Lusso & Moda', employees: 100, city: 'Lugano', coordinates: [46.0033, 8.9508], website: 'https://www.globus.ch', description: 'Grande magazzino di lusso svizzero' },
- { name: 'Manor', sector: 'Alimentare', employees: 250, city: 'Lugano', coordinates: [46.0040, 8.9550], website: 'https://www.manor.ch', description: 'Grande magazzino e supermercato, sede regionale' },
- { name: 'Lidl Svizzera', sector: 'Alimentare', employees: 200, city: 'Bioggio', coordinates: [46.0100, 8.9050], website: 'https://www.lidl.ch', description: 'Discount alimentare, centro distribuzione regionale' },
- { name: 'lastminute.com', sector: 'Tecnologia & IT', employees: 250, city: 'Chiasso', coordinates: [45.8342, 9.0314], website: 'https://corporate.lastminute.com', description: 'Travel-tech e prenotazioni digitali, hub prodotto e engineering a Chiasso' },
- { name: 'Cardis Sotheby\'s International Realty', sector: 'Consulenza', employees: 50, city: 'Lugano', coordinates: [46.0030, 8.9520], website: 'https://www.cardis.ch', description: 'Immobiliare di lusso, proprietà esclusive Ticino' },
- { name: 'Bentley Lugano (Auto di lusso)', sector: 'Lusso & Moda', employees: 30, city: 'Noranco', coordinates: [45.9980, 8.9480], description: 'Concessionaria auto di lusso, servizi premium' },
- { name: 'Swisscom (sede Ticino)', sector: 'Tecnologia & IT', employees: 200, city: 'Bellinzona', coordinates: [46.1938, 9.0222], website: 'https://www.swisscom.ch', description: 'Telecomunicazioni, rete mobile e fibra ottica' },
- { name: 'Sunrise Communications AG', sector: 'Tecnologia & IT', employees: 80, city: 'Manno', coordinates: [46.0300, 8.9200], website: 'https://careers.sunrise.ch/it/it/search-results', description: 'Telecomunicazioni, mobile, fibra e servizi digitali in Svizzera' },
- { name: 'Carlo Benteler (Turck Duotec)', sector: 'Tecnologia & IT', employees: 150, city: 'Novazzano', coordinates: [45.8480, 8.9770], website: 'https://www.turck-duotec.com', description: 'Microelettronica e sensori industriali' },
- { name: 'Emmi Svizzera (Latteria Lugano)', sector: 'Alimentare', employees: 80, city: 'Lugano', coordinates: [46.0020, 8.9470], website: 'https://www.emmi.com', description: 'Latticini e formaggi svizzeri di qualità' },
+ { name: 'PAMP SA', sector: 'Altro', employees: 300, city: 'Castel S. Pietro', canton: 'TI', coordinates: [45.8580, 9.0100], website: 'https://www.pamp.com', description: 'Raffineria metalli preziosi, lingotti oro e argento certificati LBMA' },
+ { name: 'Gucci (logistica)', sector: 'Lusso & Moda', employees: 150, city: 'Stabio', canton: 'TI', coordinates: [45.8525, 8.9355], website: 'https://www.gucci.com', description: 'Centro logistico e distribuzione moda di lusso Kering' },
+ { name: 'Moncler (logistica)', sector: 'Lusso & Moda', employees: 100, city: 'Stabio', canton: 'TI', coordinates: [45.8515, 8.9345], website: 'https://www.moncler.com', description: 'Abbigliamento luxury outerwear, hub logistico' },
+ { name: 'Giorgio Armani Operations', sector: 'Lusso & Moda', employees: 200, city: 'Mendrisio', canton: 'TI', coordinates: [45.8695, 8.9815], website: 'https://www.armani.com', description: 'Operazioni e logistica moda lusso italiana' },
+ { name: 'The Living Circle', sector: 'Lusso & Moda', employees: 350, city: 'Ascona', canton: 'TI', coordinates: [46.1549, 8.7741], website: 'https://www.thelivingcircle.ch', careersUrl: 'https://jobs.thelivingcircle.ch/#jobs:location=%5B%22Ascona%22%5D', description: 'Gruppo hospitality di lusso con Castello del Sole, Cantina alla Maggia e attività alberghiere ed enogastronomiche ad Ascona.' },
+ { name: 'Globus / Magazine zum Globus', sector: 'Lusso & Moda', employees: 100, city: 'Lugano', canton: 'TI', coordinates: [46.0033, 8.9508], website: 'https://www.globus.ch', description: 'Grande magazzino di lusso svizzero' },
+ { name: 'Manor', sector: 'Alimentare', employees: 250, city: 'Lugano', canton: 'TI', coordinates: [46.0040, 8.9550], website: 'https://www.manor.ch', description: 'Grande magazzino e supermercato, sede regionale' },
+ { name: 'Lidl Svizzera', sector: 'Alimentare', employees: 200, city: 'Bioggio', canton: 'TI', coordinates: [46.0100, 8.9050], website: 'https://www.lidl.ch', description: 'Discount alimentare, centro distribuzione regionale' },
+ { name: 'lastminute.com', sector: 'Tecnologia & IT', employees: 250, city: 'Chiasso', canton: 'TI', coordinates: [45.8342, 9.0314], website: 'https://corporate.lastminute.com', description: 'Travel-tech e prenotazioni digitali, hub prodotto e engineering a Chiasso' },
+ { name: 'Cardis Sotheby\'s International Realty', sector: 'Consulenza', employees: 50, city: 'Lugano', canton: 'TI', coordinates: [46.0030, 8.9520], website: 'https://www.cardis.ch', description: 'Immobiliare di lusso, proprietà esclusive Ticino' },
+ { name: 'Bentley Lugano (Auto di lusso)', sector: 'Lusso & Moda', employees: 30, city: 'Noranco', canton: 'TI', coordinates: [45.9980, 8.9480], description: 'Concessionaria auto di lusso, servizi premium' },
+ { name: 'Swisscom (sede Ticino)', sector: 'Tecnologia & IT', employees: 200, city: 'Bellinzona', canton: 'TI', coordinates: [46.1938, 9.0222], website: 'https://www.swisscom.ch', description: 'Telecomunicazioni, rete mobile e fibra ottica' },
+ { name: 'Sunrise Communications AG', sector: 'Tecnologia & IT', employees: 80, city: 'Manno', canton: 'TI', coordinates: [46.0300, 8.9200], website: 'https://careers.sunrise.ch/it/it/search-results', description: 'Telecomunicazioni, mobile, fibra e servizi digitali in Svizzera' },
+ { name: 'Carlo Benteler (Turck Duotec)', sector: 'Tecnologia & IT', employees: 150, city: 'Novazzano', canton: 'TI', coordinates: [45.8480, 8.9770], website: 'https://www.turck-duotec.com', description: 'Microelettronica e sensori industriali' },
+ { name: 'Emmi Svizzera (Latteria Lugano)', sector: 'Alimentare', employees: 80, city: 'Lugano', canton: 'TI', coordinates: [46.0020, 8.9470], website: 'https://www.emmi.com', description: 'Latticini e formaggi svizzeri di qualità' },
 
  // Startup & Tech - Blockchain, Crypto, Fintech
- { name: 'Tether (USDT)', sector: 'Tecnologia & IT', employees: 80, city: 'Lugano', coordinates: [46.0039, 8.9518], website: 'https://tether.to', description: 'Stablecoin più usata al mondo, sede operativa a Lugano' },
- { name: 'Bitcoin Suisse', sector: 'Finanza & Banking', employees: 50, city: 'Lugano', coordinates: [46.0043, 8.9528], website: 'https://www.bitcoinsuisse.com', description: 'Broker crypto e servizi blockchain per istituzionali' },
- { name: 'Polygon Labs (sede Lugano)', sector: 'Tecnologia & IT', employees: 30, city: 'Lugano', coordinates: [46.0047, 8.9505], website: 'https://polygon.technology', description: 'Infrastruttura blockchain Layer 2 per Ethereum' },
- { name: 'Plan₿ Forum Lugano', sector: 'Tecnologia & IT', employees: 20, city: 'Lugano', coordinates: [46.0035, 8.9510], website: 'https://planb.lugano.ch', description: 'Hub Bitcoin, pagamenti crypto nella città di Lugano' },
- { name: 'Fetch.ai (sede CH)', sector: 'Tecnologia & IT', employees: 25, city: 'Lugano', coordinates: [46.0050, 8.9495], website: 'https://fetch.ai', description: 'AI decentralizzata e agenti autonomi blockchain' },
- { name: 'Lykke', sector: 'Tecnologia & IT', employees: 40, city: 'Lugano', coordinates: [46.0042, 8.9530], website: 'https://www.lykke.com', description: 'Exchange crypto e piattaforma trading' },
+ { name: 'Tether (USDT)', sector: 'Tecnologia & IT', employees: 80, city: 'Lugano', canton: 'TI', coordinates: [46.0039, 8.9518], website: 'https://tether.to', description: 'Stablecoin più usata al mondo, sede operativa a Lugano' },
+ { name: 'Bitcoin Suisse', sector: 'Finanza & Banking', employees: 50, city: 'Lugano', canton: 'TI', coordinates: [46.0043, 8.9528], website: 'https://www.bitcoinsuisse.com', description: 'Broker crypto e servizi blockchain per istituzionali' },
+ { name: 'Polygon Labs (sede Lugano)', sector: 'Tecnologia & IT', employees: 30, city: 'Lugano', canton: 'TI', coordinates: [46.0047, 8.9505], website: 'https://polygon.technology', description: 'Infrastruttura blockchain Layer 2 per Ethereum' },
+ { name: 'Plan₿ Forum Lugano', sector: 'Tecnologia & IT', employees: 20, city: 'Lugano', canton: 'TI', coordinates: [46.0035, 8.9510], website: 'https://planb.lugano.ch', description: 'Hub Bitcoin, pagamenti crypto nella città di Lugano' },
+ { name: 'Fetch.ai (sede CH)', sector: 'Tecnologia & IT', employees: 25, city: 'Lugano', canton: 'TI', coordinates: [46.0050, 8.9495], website: 'https://fetch.ai', description: 'AI decentralizzata e agenti autonomi blockchain' },
+ { name: 'Lykke', sector: 'Tecnologia & IT', employees: 40, city: 'Lugano', canton: 'TI', coordinates: [46.0042, 8.9530], website: 'https://www.lykke.com', description: 'Exchange crypto e piattaforma trading' },
 
  // Biotech & Medtech
- { name: 'ADC Therapeutics', sector: 'Farmaceutico & Chimico', employees: 120, city: 'Lugano', coordinates: [46.0060, 8.9500], website: 'https://www.adctherapeutics.com', description: 'Biotecnologia oncologica, anticorpi coniugati (Nasdaq: ADCT)' },
- { name: 'STA Pharmaceutical (WuXi)', sector: 'Farmaceutico & Chimico', employees: 100, city: 'Lugano', coordinates: [46.0055, 8.9510], website: 'https://www.wuxiapptec.com', description: 'Sviluppo e produzione farmaceutica su contratto' },
+ { name: 'ADC Therapeutics', sector: 'Farmaceutico & Chimico', employees: 120, city: 'Lugano', canton: 'TI', coordinates: [46.0060, 8.9500], website: 'https://www.adctherapeutics.com', description: 'Biotecnologia oncologica, anticorpi coniugati (Nasdaq: ADCT)' },
+ { name: 'STA Pharmaceutical (WuXi)', sector: 'Farmaceutico & Chimico', employees: 100, city: 'Lugano', canton: 'TI', coordinates: [46.0055, 8.9510], website: 'https://www.wuxiapptec.com', description: 'Sviluppo e produzione farmaceutica su contratto' },
 
  // Startup innovative
- { name: 'NetComm Suisse', sector: 'Tecnologia & IT', employees: 15, city: 'Lugano', coordinates: [46.0045, 8.9550], website: 'https://www.netcommsuisse.ch', description: 'Associazione e-commerce e digital transformation svizzera' },
- { name: 'Artificialy', sector: 'Tecnologia & IT', employees: 20, city: 'Manno', coordinates: [46.0342, 8.9215], website: 'https://www.artificialy.com', description: 'Startup AI, automazione processi industriali' },
- { name: 'Supercomputing Systems (sede TI)', sector: 'Tecnologia & IT', employees: 30, city: 'Manno', coordinates: [46.0348, 8.9205], description: 'Soluzioni embedded e software ad alte prestazioni' },
- { name: 'Varnish Software (sede TI)', sector: 'Tecnologia & IT', employees: 15, city: 'Lugano', coordinates: [46.0058, 8.9522], description: 'Content delivery, web performance e edge computing' },
- { name: 'Nexthink (sede TI)', sector: 'Tecnologia & IT', employees: 25, city: 'Lugano', coordinates: [46.0062, 8.9535], website: 'https://www.nexthink.com', description: 'Digital employee experience, monitoraggio IT aziendale' },
+ { name: 'NetComm Suisse', sector: 'Tecnologia & IT', employees: 15, city: 'Lugano', canton: 'TI', coordinates: [46.0045, 8.9550], website: 'https://www.netcommsuisse.ch', description: 'Associazione e-commerce e digital transformation svizzera' },
+ { name: 'Artificialy', sector: 'Tecnologia & IT', employees: 20, city: 'Manno', canton: 'TI', coordinates: [46.0342, 8.9215], website: 'https://www.artificialy.com', description: 'Startup AI, automazione processi industriali' },
+ { name: 'Supercomputing Systems (sede TI)', sector: 'Tecnologia & IT', employees: 30, city: 'Manno', canton: 'TI', coordinates: [46.0348, 8.9205], description: 'Soluzioni embedded e software ad alte prestazioni' },
+ { name: 'Varnish Software (sede TI)', sector: 'Tecnologia & IT', employees: 15, city: 'Lugano', canton: 'TI', coordinates: [46.0058, 8.9522], description: 'Content delivery, web performance e edge computing' },
+ { name: 'Nexthink (sede TI)', sector: 'Tecnologia & IT', employees: 25, city: 'Lugano', canton: 'TI', coordinates: [46.0062, 8.9535], website: 'https://www.nexthink.com', description: 'Digital employee experience, monitoraggio IT aziendale' },
 
  // Industria & Manifattura
- { name: 'Tenconi SA', sector: 'Altro', employees: 80, city: 'Lugano', coordinates: [46.0025, 8.9485], website: 'https://www.tenconi.ch', description: 'Costruzioni, edilizia e immobiliare Ticino' },
- { name: 'Benteler International', sector: 'Altro', employees: 180, city: 'Mendrisio', coordinates: [45.8705, 8.9825], website: 'https://www.benteler.com', description: 'Componenti automotive e acciaio, sede regionale' },
- { name: 'Quadroni SA', sector: 'Altro', employees: 60, city: 'Giubiasco', coordinates: [46.1730, 9.0040], description: 'Packaging industriale e soluzioni logistiche' },
+ { name: 'Tenconi SA', sector: 'Altro', employees: 80, city: 'Lugano', canton: 'TI', coordinates: [46.0025, 8.9485], website: 'https://www.tenconi.ch', description: 'Costruzioni, edilizia e immobiliare Ticino' },
+ { name: 'Benteler International', sector: 'Altro', employees: 180, city: 'Mendrisio', canton: 'TI', coordinates: [45.8705, 8.9825], website: 'https://www.benteler.com', description: 'Componenti automotive e acciaio, sede regionale' },
+ { name: 'Quadroni SA', sector: 'Altro', employees: 60, city: 'Giubiasco', canton: 'TI', coordinates: [46.1730, 9.0040], description: 'Packaging industriale e soluzioni logistiche' },
 
  // Gaming & Entertainment
- { name: 'Playlogic', sector: 'Tecnologia & IT', employees: 15, city: 'Lugano', coordinates: [46.0068, 8.9545], description: 'Sviluppo videogiochi e app interattive' },
+ { name: 'Playlogic', sector: 'Tecnologia & IT', employees: 15, city: 'Lugano', canton: 'TI', coordinates: [46.0068, 8.9545], description: 'Sviluppo videogiochi e app interattive' },
 
  // Nuove startup e scaleup
- { name: 'SARDI Innovation', sector: 'Tecnologia & IT', employees: 10, city: 'Manno', coordinates: [46.0345, 8.9225], description: 'Smart augmented reality per industria e chirurgia' },
- { name: 'Cellestia Biotech', sector: 'Farmaceutico & Chimico', employees: 15, city: 'Bellinzona', coordinates: [46.1905, 9.0190], description: 'Biotech oncologica, terapie innovative contro il cancro' },
- { name: 'Wyss Zurich (polo TI)', sector: 'Farmaceutico & Chimico', employees: 20, city: 'Bellinzona', coordinates: [46.1915, 9.0195], description: 'Centro ricerca traslazionale e medicina rigenerativa' },
- { name: 'Tecnopolo Ticino', sector: 'Tecnologia & IT', employees: 10, city: 'Manno', coordinates: [46.0338, 8.9218], website: 'https://www.tecnopolo.ch', description: 'Incubatore startup, hub innovazione SUPSI-USI' },
- { name: 'Kendrion (sede Ticino)', sector: 'Altro', employees: 90, city: 'Stabio', coordinates: [45.8518, 8.9365], website: 'https://www.kendrion.com', description: 'Componenti elettromagnetici per automotive e industria' },
- { name: 'Glas Trösch (sede TI)', sector: 'Altro', employees: 70, city: 'Bodio', coordinates: [46.3500, 8.9130], website: 'https://www.glastroesch.ch', description: 'Lavorazione vetro industriale e isolante' },
- { name: 'Agire Invest', sector: 'Finanza & Banking', employees: 10, city: 'Manno', coordinates: [46.0355, 8.9195], website: 'https://www.agire.ch', description: 'Fondazione per innovazione tecnologica in Ticino' },
+ { name: 'SARDI Innovation', sector: 'Tecnologia & IT', employees: 10, city: 'Manno', canton: 'TI', coordinates: [46.0345, 8.9225], description: 'Smart augmented reality per industria e chirurgia' },
+ { name: 'Cellestia Biotech', sector: 'Farmaceutico & Chimico', employees: 15, city: 'Bellinzona', canton: 'TI', coordinates: [46.1905, 9.0190], description: 'Biotech oncologica, terapie innovative contro il cancro' },
+ { name: 'Wyss Zurich (polo TI)', sector: 'Farmaceutico & Chimico', employees: 20, city: 'Bellinzona', canton: 'TI', coordinates: [46.1915, 9.0195], description: 'Centro ricerca traslazionale e medicina rigenerativa' },
+ { name: 'Tecnopolo Ticino', sector: 'Tecnologia & IT', employees: 10, city: 'Manno', canton: 'TI', coordinates: [46.0338, 8.9218], website: 'https://www.tecnopolo.ch', description: 'Incubatore startup, hub innovazione SUPSI-USI' },
+ { name: 'Kendrion (sede Ticino)', sector: 'Altro', employees: 90, city: 'Stabio', canton: 'TI', coordinates: [45.8518, 8.9365], website: 'https://www.kendrion.com', description: 'Componenti elettromagnetici per automotive e industria' },
+ { name: 'Glas Trösch (sede TI)', sector: 'Altro', employees: 70, city: 'Bodio', canton: 'TI', coordinates: [46.3500, 8.9130], website: 'https://www.glastroesch.ch', description: 'Lavorazione vetro industriale e isolante' },
+ { name: 'Agire Invest', sector: 'Finanza & Banking', employees: 10, city: 'Manno', canton: 'TI', coordinates: [46.0355, 8.9195], website: 'https://www.agire.ch', description: 'Fondazione per innovazione tecnologica in Ticino' },
  // Nuove aziende — Ticino
- { name: 'Pini Group SA', sector: 'Altro', employees: 700, city: 'Lugano', coordinates: [46.0037, 8.9511], website: 'https://www.pinigroup.com', description: 'Ingegneria infrastrutturale, tunnel, ponti e grandi opere' },
- { name: 'Prada Group', sector: 'Lusso & Moda', employees: 200, city: 'Mendrisio', coordinates: [45.8750, 8.9800], website: 'https://www.pradagroup.com', careersUrl: 'https://jobs.pradagroup.com/search/?q=&locationsearch=switzerland', description: 'Moda e lusso, outlet FoxTown e uffici regionali' },
- { name: 'Salt Mobile SA', sector: 'Tecnologia & IT', employees: 150, city: 'Lugano', coordinates: [46.0037, 8.9500], website: 'https://www.salt.ch', careersUrl: 'https://www.salt.ch/it/about-us/careers', description: 'Terzo operatore mobile svizzero, rete e servizi digitali' },
- { name: 'Mabetex Group', sector: 'Altro', employees: 300, city: 'Lugano', coordinates: [46.0037, 8.9511], website: 'https://www.mabetex.com', description: 'Gruppo costruzioni ed engineering internazionale' },
- { name: 'Otis SA', sector: 'Altro', employees: 200, city: 'Ticino', coordinates: [46.0037, 8.9500], website: 'https://www.otis.com', careersUrl: 'https://otis.wd5.myworkdayjobs.com/REC_Ext_Gateway', description: 'Leader mondiale ascensori, scale mobili e manutenzione' },
- { name: 'Unilabs', sector: 'Farmaceutico & Chimico', employees: 60, city: 'Manno', coordinates: [46.0300, 8.9200], website: 'https://www.unilabs.com', description: 'Diagnostica di laboratorio medico, analisi cliniche' },
+ { name: 'Pini Group SA', sector: 'Altro', employees: 700, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9511], website: 'https://www.pinigroup.com', description: 'Ingegneria infrastrutturale, tunnel, ponti e grandi opere' },
+ { name: 'Prada Group', sector: 'Lusso & Moda', employees: 200, city: 'Mendrisio', canton: 'TI', coordinates: [45.8750, 8.9800], website: 'https://www.pradagroup.com', careersUrl: 'https://jobs.pradagroup.com/search/?q=&locationsearch=switzerland', description: 'Moda e lusso, outlet FoxTown e uffici regionali' },
+ { name: 'Salt Mobile SA', sector: 'Tecnologia & IT', employees: 150, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9500], website: 'https://www.salt.ch', careersUrl: 'https://www.salt.ch/it/about-us/careers', description: 'Terzo operatore mobile svizzero, rete e servizi digitali' },
+ { name: 'Mabetex Group', sector: 'Altro', employees: 300, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9511], website: 'https://www.mabetex.com', description: 'Gruppo costruzioni ed engineering internazionale' },
+ { name: 'Otis SA', sector: 'Altro', employees: 200, city: 'Ticino', canton: 'TI', coordinates: [46.0037, 8.9500], website: 'https://www.otis.com', careersUrl: 'https://otis.wd5.myworkdayjobs.com/REC_Ext_Gateway', description: 'Leader mondiale ascensori, scale mobili e manutenzione' },
+ { name: 'Unilabs', sector: 'Farmaceutico & Chimico', employees: 60, city: 'Manno', canton: 'TI', coordinates: [46.0300, 8.9200], website: 'https://www.unilabs.com', description: 'Diagnostica di laboratorio medico, analisi cliniche' },
  // Nuove aziende — Grigioni
- { name: 'Läderach (Schweiz) AG', sector: 'Alimentare', employees: 1000, city: 'Ennenda', coordinates: [46.8508, 9.5319], website: 'https://www.laderach.com', careersUrl: 'https://laderach.career.softgarden.de/jobs/', description: 'Cioccolato svizzero premium, produzione e retail' },
- { name: 'Hilcona AG (Bell Food Group)', sector: 'Alimentare', employees: 500, city: 'Landquart', coordinates: [46.9686, 9.5520], website: 'https://www.hilcona.com', careersUrl: 'https://career.bellfoodgroup.com/de/offene-stellen', description: 'Alimentare convenience, produzione e logistica' },
- { name: 'CEDES AG', sector: 'Tecnologia & IT', employees: 200, city: 'Landquart', coordinates: [46.9668, 9.5481], website: 'https://www.cedes.com', careersUrl: 'https://www.cedes.com/en/career/jobs/', description: 'Sensori industriali e di sicurezza, elettronica ottica' },
- { name: 'Davos Klosters Bergbahnen AG', sector: 'Altro', employees: 300, city: 'Davos', coordinates: [46.8027, 9.8360], website: 'https://www.davosklostersmountains.ch', careersUrl: 'https://www.davosklostersmountains.ch/de/mountains/stellenangebote/jobs-berge', description: 'Impianti di risalita, infrastrutture turistiche e gastronomia' },
+ { name: 'Läderach (Schweiz) AG', sector: 'Alimentare', employees: 1000, city: 'Ennenda', canton: 'GL', coordinates: [46.8508, 9.5319], website: 'https://www.laderach.com', careersUrl: 'https://laderach.career.softgarden.de/jobs/', description: 'Cioccolato svizzero premium, produzione e retail' },
+ { name: 'Hilcona AG (Bell Food Group)', sector: 'Alimentare', employees: 500, city: 'Landquart', canton: 'GR', coordinates: [46.9686, 9.5520], website: 'https://www.hilcona.com', careersUrl: 'https://career.bellfoodgroup.com/de/offene-stellen', description: 'Alimentare convenience, produzione e logistica' },
+ { name: 'CEDES AG', sector: 'Tecnologia & IT', employees: 200, city: 'Landquart', canton: 'GR', coordinates: [46.9668, 9.5481], website: 'https://www.cedes.com', careersUrl: 'https://www.cedes.com/en/career/jobs/', description: 'Sensori industriali e di sicurezza, elettronica ottica' },
+ { name: 'Davos Klosters Bergbahnen AG', sector: 'Altro', employees: 300, city: 'Davos', canton: 'GR', coordinates: [46.8027, 9.8360], website: 'https://www.davosklostersmountains.ch', careersUrl: 'https://www.davosklostersmountains.ch/de/mountains/stellenangebote/jobs-berge', description: 'Impianti di risalita, infrastrutture turistiche e gastronomia' },
 ];
 
 type ExternalCompanyRaw = {
@@ -247,6 +250,7 @@ type ExternalCompanyRaw = {
  employees?: number;
  city?: string;
  canton?: string;
+ country?: string;
  website?: string;
  description?: string;
  coordinates?: [number, number];
@@ -303,6 +307,7 @@ const toCompany = (raw: ExternalCompanyRaw): Company | null => {
  if (!name) return null;
  const city = String(raw?.city || '').trim() || undefined;
  const canton = String(raw?.canton || '').trim() || undefined;
+ const country = String(raw?.country || '').trim() || undefined;
  const sector = String(raw?.sector || inferSector(name, raw?.website || '')).trim();
  const employees = Number.isFinite(raw?.employees) && Number(raw?.employees) > 0 ? Number(raw?.employees) : 50;
  const coordinates =
@@ -316,7 +321,7 @@ const toCompany = (raw: ExternalCompanyRaw): Company | null => {
  String(raw?.description || '').trim() ||
  `${name} è un'azienda con presenza in Ticino.`;
 
- return { name, sector, employees, city, canton, coordinates, website, description };
+ return { name, sector, employees, city, canton, country, coordinates, website, description };
 };
 
 const externalCompaniesRaw: ExternalCompanyRaw[] = [
@@ -665,10 +670,9 @@ const TicinoCompanies: React.FC = () => {
  description: company.description,
  address: {
  '@type': 'PostalAddress',
- ...(company.city
- ? { addressLocality: company.city, addressRegion: company.canton || 'TI' }
- : {}),
- addressCountry: 'CH',
+ addressLocality: company.city,
+ addressRegion: company.canton,
+ addressCountry: company.country || (company.canton ? 'CH' : undefined),
  },
  numberOfEmployees: {
  '@type': 'QuantitativeValue',

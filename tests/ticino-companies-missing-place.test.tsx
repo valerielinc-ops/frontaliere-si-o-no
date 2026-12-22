@@ -12,11 +12,17 @@ import TicinoCompanies from '@/components/vita/TicinoCompanies';
 
 vi.mock('@/data/crawler-companies-auto.json', () => ({
   default: [
-    { key: 'prova-ignota', name: 'Prova Ignota' },
-    { key: 'prova-bernese', name: 'Prova Bernese', city: 'Liebefeld', canton: 'BE' },
+    { key: 'prova-ignota', name: 'Prova Ignota', country: 'CH' },
+    { key: 'prova-bernese', name: 'Prova Bernese', city: 'Liebefeld', canton: 'BE', country: 'CH' },
   ],
 }));
-vi.mock('@/data/ticino-companies-extra.json', () => ({ default: [] }));
+vi.mock('@/data/ticino-companies-extra.json', () => ({
+  default: [
+    { name: 'Prova Ambigua', city: 'Lengnau', country: 'CH' },
+    { name: 'Prova Estera', city: 'Parma', canton: '', country: 'IT' },
+    { name: 'Prova Argoviese', city: 'Baden', canton: 'AG' },
+  ],
+}));
 vi.mock('@/services/i18n', () => {
   // Identita' stabile: `t` e' una dipendenza degli effect del componente.
   const t = (key: string) => key;
@@ -69,5 +75,19 @@ describe('TicinoCompanies con una voce senza sede', () => {
       addressLocality: 'Liebefeld',
       addressRegion: 'BE',
     });
+  });
+
+  it.each([
+    ['Prova Ambigua', { addressLocality: 'Lengnau', addressCountry: 'CH' }],
+    ['Prova Estera', { addressLocality: 'Parma', addressCountry: 'IT' }],
+    ['Prova Argoviese', { addressLocality: 'Baden', addressRegion: 'AG', addressCountry: 'CH' }],
+  ])('%s: regione e paese vengono dal dato, senza cantone la regione manca', (name, address) => {
+    render(<TicinoCompanies />);
+    expect(organization(name).address).toEqual({ '@type': 'PostalAddress', ...address });
+  });
+
+  it('una voce curata fuori dal Ticino dichiara il proprio cantone', () => {
+    render(<TicinoCompanies />);
+    expect(organization('CEDES AG').address).toMatchObject({ addressLocality: 'Landquart', addressRegion: 'GR' });
   });
 });
