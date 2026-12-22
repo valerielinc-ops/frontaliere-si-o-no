@@ -33,6 +33,8 @@ const PAGES: Record<string, string[]> = {
 const EMITTER_V1 = Object.fromEntries(JOBS_SEO_EMITTER_KINDS.map((kind: string) => [kind, `${kind}@render-v1`]));
 
 type Manifest = {
+  /** Moves every input hash, i.e. the pages' own data. */
+  inputSalt?: string;
   emitterFingerprint?: Record<string, string> | null;
   templateVersions?: Record<string, string>;
 };
@@ -59,7 +61,7 @@ function workspace(): string {
   return root;
 }
 
-function writeManifest(file: string, { emitterFingerprint = EMITTER_V1, templateVersions = {} }: Manifest = {}): void {
+function writeManifest(file: string, { emitterFingerprint = EMITTER_V1, templateVersions = {}, inputSalt = '' }: Manifest = {}): void {
   const counts = Object.fromEntries(PAGE_KINDS.map((kind: string) => [kind, PAGES[kind]?.length ?? 0]));
   const lines = [JSON.stringify({ type: 'header', manifestVersion: MANIFEST_VERSION, format: 'jsonl', locale: 'it' })];
   for (const kind of PAGE_KINDS as readonly string[]) {
@@ -72,8 +74,8 @@ function writeManifest(file: string, { emitterFingerprint = EMITTER_V1, template
       state: 'live',
     }));
     for (const page of PAGES[kind]) {
-      // Same input hash in every manifest: only the renderer can move.
-      lines.push(JSON.stringify({ path: `${SCOPE}/${page}/`, hash: sha(`input:${page}`) }));
+      // Same input hash unless `inputSalt` says so: only the renderer can move.
+      lines.push(JSON.stringify({ path: `${SCOPE}/${page}/`, hash: sha(`input:${inputSalt}${page}`) }));
     }
   }
   lines.push(JSON.stringify({
@@ -103,7 +105,12 @@ function runTool(root: string, args: string[], out: string) {
 }
 
 /** Publish `previous` (the sidecar the next push reads), then plan `current` against it. */
-function plan(previous: Manifest, current: Manifest, editSidecar?: (footer: Record<string, unknown>) => void) {
+function plan(
+  previous: Manifest,
+  current: Manifest,
+  editSidecar?: (footer: Record<string, unknown>) => void,
+  extraArgs: string[] = [],
+) {
   const root = workspace();
   writeManifest(join(root, 'previous.jsonl'), previous);
   const published = runTool(root, [`--current=${join(root, 'previous.jsonl')}`, '--snapshot-only'], join(root, 'publish'));
@@ -115,6 +122,7 @@ function plan(previous: Manifest, current: Manifest, editSidecar?: (footer: Reco
   return runTool(root, [
     `--current=${join(root, 'current.jsonl')}`,
     `--previous=${sidecar}`,
+    ...extraArgs,
   ], join(root, 'plan'));
 }
 
@@ -154,6 +162,23 @@ describe('shard-manifest-delta: fingerprint del renderer per kind', () => {
     const result = plan({}, {}, (footer) => { delete footer.renderFingerprint; });
     expect(result.changed).toEqual(ALL);
     expect(Object.keys(result.summary.renderStale).sort()).toEqual(Object.keys(PAGES).sort());
+  });
+
+  it('solo il renderer cambiato: piano full-rewrite, ma niente scrittura di tutti i blob', () => {
+    const result = plan({}, {
+      emitterFingerprint: Object.fromEntries(Object.keys(EMITTER_V1).map((kind) => [kind, `${kind}@render-v2`])) as typeof EMITTER_V1,
+    }, undefined, ['--full-rewrite-threshold=0.9']);
+    expect(result.summary.fullRewrite).toBe(true);
+    expect(result.summary.dataChanged).toBe(0);
+    expect(result.summary.writeAll).toBe(false);
+    expect(result.log).toContain('write-all=0');
+  });
+
+  it('dati cambiati quasi ovunque: full-rewrite scrive tutti i blob subito', () => {
+    const result = plan({}, { inputSalt: 'v2:' }, undefined, ['--full-rewrite-threshold=0.9']);
+    expect(result.summary.fullRewrite).toBe(true);
+    expect(result.summary.writeAll).toBe(true);
+    expect(result.log).toContain('write-all=1');
   });
 
   it('tratta come assente un renderFingerprint malformato', () => {

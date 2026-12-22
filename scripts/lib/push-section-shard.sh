@@ -466,7 +466,7 @@ push_section_shard() {
             "$stage" "$stage_src/dist/$sub" "$sub" \
             "$delta_output/changed-files.txt" \
             "$delta_output/unmanifested-files.txt" \
-            "$delta_output/payload-files.txt" "$SHARD_DELTA_FULL_REWRITE" "$delta_path_layout"; then
+            "$delta_output/payload-files.txt" "$SHARD_DELTA_WRITE_ALL" "$delta_path_layout"; then
           delta_apply_ok=0
           delta_fallback_reason='delta source application failed'
         fi
