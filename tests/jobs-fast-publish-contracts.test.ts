@@ -1015,9 +1015,8 @@ describe("jobs fast-publish HTML asset contract", () => {
     expect(workerSlugMapGate).toBeGreaterThan(fastLaneExit);
     expect(expiredPhase).toBeGreaterThan(fastLaneExit);
     expect(renderer.slice(fastLaneExit, expiredPhase)).toMatch(/resolveJobsSeoPagesFlushed\(\);\s*return;/);
-    expect(renderer).toContain(
-      "if (!options.fastLane && locale !== 'it' && perLocaleSlug[locale] !== job.slug)",
-    );
+    expect(renderer).toContain('activeJobEmittedRouteSlugsForLocale(job, locale)');
+    expect(renderer).toContain('if (!options.fastLane && legacySlugBridge)');
     expect(renderer).toContain(
       "if (!options.fastLane && jobCanton !== 'TI' && !isCompanyHubNamespaceSlug(job.slug, locale))",
     );

@@ -18,6 +18,7 @@ import {
   copyListingIdentityProof,
   hasReliableListingIdentity,
 } from '../../scripts/lib/listing-inventory-identity.mjs';
+import { activeJobPersistedSlugForLocale } from '../../scripts/lib/active-job-route-slug.mjs';
 import { jobDescriptionPreview } from '../../services/jobs/descriptionPreview';
 
 /** Fields included in the slim index file (listing + filtering + routing + the
@@ -123,7 +124,7 @@ export function buildLocaleJob(job: JobEntry, locale: string): Record<string, un
     description,
     descriptionPreview: jobDescriptionPreview(description),
     requirements: requirementsByLocale?.[locale] || job.requirements || [],
-    slug: slugByLocale?.[locale] || job.slug || '',
+    slug: activeJobPersistedSlugForLocale({ slug: job.slug, slugByLocale }, locale),
     ...(strippedCanonical ? { canonicalContent: strippedCanonical } : {}),
   };
   return copyListingIdentityProof(job, localeJob);

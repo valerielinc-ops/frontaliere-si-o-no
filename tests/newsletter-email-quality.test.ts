@@ -13,6 +13,7 @@ const {
   buildSubjectPrompt,
   buildBriefingPrompt,
   loadDashboardMetrics,
+  matchJobsForSubscriber,
 } = await import('@/services/newsletter-content.mjs');
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
@@ -115,6 +116,50 @@ describe('buildNewsletter links are localized', () => {
     // (totalJobs counts every canton), so it resolves to the Switzerland-wide
     // aggregate board, not the TI-only one.
     expect(html).toContain('/cerca-lavoro-svizzera');
+  });
+});
+
+describe('newsletter job links use the active renderer canonical slug', () => {
+  it.each([
+    ['en', 'find-jobs-ticino'],
+    ['de', 'jobs-im-tessin'],
+    ['fr', 'trouver-emploi-tessin'],
+  ] as const)('%s falls back to the master when its locale slug is absent', (locale, boardPath) => {
+    const matched = matchJobsForSubscriber({}, [{
+      id: `newsletter-${locale}-master-fallback`,
+      title: 'Software Engineer',
+      company: 'Example AG',
+      companyKey: 'example-ag',
+      location: 'Lugano',
+      canton: 'TI',
+      slug: 'master-job-route',
+      slugByLocale: { it: 'italian-canonical-route', [locale]: '  ' },
+    }], 1, locale);
+
+    expect(matched).toHaveLength(1);
+    expect(matched[0].url).toMatch(new RegExp(`/${boardPath}/master-job-route/$`));
+    expect(matched[0].url).not.toContain('/italian-canonical-route/');
+  });
+
+  it.each([
+    ['en', 'find-jobs-ticino'],
+    ['de', 'jobs-im-tessin'],
+    ['fr', 'trouver-emploi-tessin'],
+  ] as const)('%s falls back to the master when its locale slug is missing', (locale, boardPath) => {
+    const matched = matchJobsForSubscriber({}, [{
+      id: `newsletter-${locale}-master-fallback-missing`,
+      title: 'Software Engineer',
+      company: 'Example AG',
+      companyKey: 'example-ag',
+      location: 'Lugano',
+      canton: 'TI',
+      slug: 'master-job-route',
+      slugByLocale: { it: 'italian-canonical-route' },
+    }], 1, locale);
+
+    expect(matched).toHaveLength(1);
+    expect(matched[0].url).toMatch(new RegExp(`/${boardPath}/master-job-route/$`));
+    expect(matched[0].url).not.toContain('/italian-canonical-route/');
   });
 });
 

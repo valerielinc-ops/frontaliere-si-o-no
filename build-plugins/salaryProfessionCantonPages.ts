@@ -53,6 +53,7 @@ import {
   type Grossregion,
 } from './shared/cantonSalaryIndex';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import { buildJobListEntry } from './shared/jobListEntry';
 import { renderJobCardListHtml, type JobCardJob, type JobCardListItem } from './shared/jobCardHtml';
 import {
@@ -435,7 +436,7 @@ function featuredToJobCard(job: FeaturedJob): JobCardJob {
 /** Canonical detail-page URL for a featured job in the target locale. */
 function jobDetailUrl(job: FeaturedJob, locale: ProfessionLocale, cantonKey: string): string {
   const resolvedCanton = normalizeCantonCode(job.canton) || factorCode(cantonKey);
-  const slug = job.slugByLocale[locale] ?? job.slug;
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return `${BASE_URL}${buildCanonicalJobDetailPath(locale, resolvedCanton, slug)}`;
 }
 

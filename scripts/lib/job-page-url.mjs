@@ -16,6 +16,7 @@
 // Pura: nessuna lettura di file. Chi la chiama passa i due JSON dei cantoni.
 
 import { createCantonResolvers } from '../../build-plugins/shared/cantonResolvers.mjs';
+import { activeJobPersistedSlugForLocale } from './active-job-route-slug.mjs';
 
 /**
  * @param {object} options
@@ -31,7 +32,7 @@ export function createJobPageUrlResolver({ cantonSlugFile, municipalitiesFile, b
     const cantonCode = resolveJobCanton({ canton: job.canton, location: job.location });
     const jobBoardPath = resolveCantonSection(locale, cantonCode);
     const localizedJobBoardPath = `${localePathPrefix(locale)}/${jobBoardPath}`;
-    const slug = job.slugByLocale?.[locale] || job.slugByLocale?.it || job.slug || '';
+    const slug = activeJobPersistedSlugForLocale(job, locale);
     return slug ? `${baseUrl}${localizedJobBoardPath}/${slug}/` : null;
   };
 }

@@ -36,6 +36,7 @@ import {
   PERSONAL_APPLICATION_INTENT_BOOST,
 } from './applicationIntentRanking.mjs';
 import { selectLiveListingInventoryInSourceOrder } from '../scripts/lib/active-job-liveness.mjs';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -904,7 +905,7 @@ export function matchJobsForSubscriber(subscriber, jobs, limit = 3, locale = 'it
   // state, otherwise a card can link to a route that was never built.
   const fallbackBoardPath = JOB_BOARD_PATH[locale] || JOB_BOARD_PATH.it;
   return finalJobs.slice(0, limit).map((job, index) => {
-    const slug = job.slugByLocale?.[locale] || job.slugByLocale?.it || job.slug;
+    const slug = activeJobPersistedSlugForLocale(job, locale);
     const resolvedCanton = context.resolvers ? context.resolvers.resolveJobCanton(job) : '';
     const boardPath = context.resolvers
       ? context.resolvers.resolveCantonSection(locale, resolvedCanton)

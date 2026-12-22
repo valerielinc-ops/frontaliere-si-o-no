@@ -205,6 +205,33 @@ describe('measureRetiredArchiveCoverage()', () => {
     expect(result.activeLocaleSlugLost).toEqual([]);
   });
 
+  it('tracks EN/DE/FR master bridges and fallback routes when locale slugs are blank or absent', () => {
+    const base = job('old-master', {
+      slugByLocale: { it: 'it-stable', en: 'english-canonical', de: '' },
+      canton: 'ZH',
+    });
+    const head = job('new-master', {
+      slugByLocale: { it: 'it-stable', en: 'english-canonical', de: '' },
+      canton: 'ZH',
+    });
+    const result = measureRetiredArchiveCoverage({
+      baseActive: map({ a: [base] }),
+      baseExpired: map({}),
+      headActive: map({ a: [head] }),
+      headExpired: map({}),
+    });
+
+    const lostMasterRoutes = result.activeLocaleSlugLost
+      .filter(({ locale, slug }) => ['en', 'de', 'fr'].includes(locale) && slug === 'old-master');
+    expect(lostMasterRoutes.map(({ locale }) => locale).sort()).toEqual(['de', 'en', 'fr']);
+    expect(lostMasterRoutes.find(({ locale }) => locale === 'en')?.path).toContain('/en/');
+    expect(lostMasterRoutes.find(({ locale }) => locale === 'de')?.path).toContain('/de/');
+    expect(lostMasterRoutes.find(({ locale }) => locale === 'fr')?.path).toContain('/fr/');
+    expect(result.activeLocaleSlugLost.some(({ locale, slug }) => (
+      locale === 'en' && slug === 'english-canonical'
+    ))).toBe(false);
+  });
+
   it('covers locale-specific history only in its locale and flat legacy history in every locale', () => {
     const result = measureRetiredArchiveCoverage({
       baseActive: map({
@@ -265,7 +292,7 @@ describe('measureRetiredArchiveCoverage()', () => {
           slug: 'current-canonical',
           slugByLocale: { en: 'current-en' },
           previousSlugsByLocale: { it: ['it-old'], de: ['de-old'] },
-          previousSlugs: ['de-old', 'legacy-shared'],
+          previousSlugs: ['base-canonical', 'de-old', 'legacy-shared'],
           title: 'Archived',
           canton: 'TI',
         }],
@@ -287,11 +314,21 @@ describe('measureRetiredArchiveCoverage()', () => {
         ],
       }),
       baseExpired: map({}),
-      headActive: map({ b: [job('different-id', { slugByLocale: { de: 'shared-route' }, canton: 'TI' })] }),
-      headExpired: map({ c: [job('archived', { slugByLocale: { fr: 'expired-route' }, canton: 'ZH' })] }),
+      headActive: map({
+        b: [
+          job('row-one', { id: 'different-id', slugByLocale: { de: 'shared-route' }, canton: 'TI' }),
+          job('row-two', { canton: 'ZH' }),
+        ],
+      }),
+      headExpired: map({ c: [job('archived', {
+        slugByLocale: { fr: 'expired-route' },
+        previousSlugs: ['row-three'],
+        canton: 'ZH',
+      })] }),
     });
 
     expect(result.activeLocaleSlugLost.map(({ baseSlug, locale, slug }) => [baseSlug, locale, slug])).toEqual([
+      ['row-three', 'it', 'row-three'],
       ['row-two', 'de', 'shared-route'],
     ]);
   });
@@ -322,8 +359,14 @@ describe('measureRetiredArchiveCoverage()', () => {
       headExpired: map({}),
     });
 
-    expect(first.activeLocaleSlugLost).toHaveLength(2);
-    expect(first.activeLocaleSlugLost.map(({ locale }) => locale).sort()).toEqual(['de', 'it']);
+    expect(first.activeLocaleSlugLost).toHaveLength(5);
+    expect(first.activeLocaleSlugLost.map(({ locale, slug }) => `${locale}:${slug}`).sort()).toEqual([
+      'de:canonical',
+      'de:same-route',
+      'en:canonical',
+      'fr:canonical',
+      'it:same-route',
+    ]);
     expect(first.activeLocaleSlugLost).toEqual(reversed.activeLocaleSlugLost);
     expect(first.activeLocaleSlugLost.every(({ crawlerKey, baseIdentifier }) => crawlerKey === 'a' && baseIdentifier === 'row-a')).toBe(true);
   });

@@ -491,6 +491,20 @@ describe('expired route evidence', () => {
 });
 
 describe('transferSlugHistory flat-only attribution', () => {
+  it('does not store the survivor master bridge as its own expired alias', () => {
+    const survivor: Record<string, unknown> = {
+      slug: 'shared-master',
+      slugByLocale: { it: 'shared-master', de: 'localized-de' },
+      canton: 'TI',
+    };
+
+    transferSlugHistory(survivor, structuredClone(survivor), 'self-route-test');
+
+    expect(survivor.previousSlugsByLocale).toBeUndefined();
+    expect(localeRouteKeys(survivor, { expired: false })
+      .has(emittedRoutePath('de', 'TI', 'shared-master'))).toBe(true);
+  });
+
   it.each([false, true])('transfers a flat slug whose only bucket is unsupported (preserveAll=%s)', (preserveAllExpiredRoutes) => {
     const survivor: Record<string, unknown> = { slug: 'ruolo-superstite', canton: 'TI' };
     transferSlugHistory(survivor, {

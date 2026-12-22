@@ -252,6 +252,38 @@ describe('saved-jobs digest — activated by a save, stopped by its own link', (
     expect(jobs.has('expired-only-job')).toBe(false);
   });
 
+  it.each(['en', 'de', 'fr'] as const)(
+    '%s saved-job link uses the master when the locale slug is blank and Italian differs',
+    (locale) => {
+      const url = jobPageUrl({
+        id: `saved-job-${locale}-master-fallback`,
+        slug: 'master-job-route',
+        slugByLocale: { it: 'italian-canonical-route', [locale]: '  ' },
+        canton: 'TI',
+        location: 'Lugano',
+      }, locale);
+
+      expect(url.endsWith('/master-job-route/')).toBe(true);
+      expect(url).not.toContain('/italian-canonical-route/');
+    },
+  );
+
+  it.each(['en', 'de', 'fr'] as const)(
+    '%s saved-job link uses the master when the locale slug is missing and Italian differs',
+    (locale) => {
+      const url = jobPageUrl({
+        id: `saved-job-${locale}-master-fallback`,
+        slug: 'master-job-route',
+        slugByLocale: { it: 'italian-canonical-route' },
+        canton: 'TI',
+        location: 'Lugano',
+      }, locale);
+
+      expect(url.endsWith('/master-job-route/')).toBe(true);
+      expect(url).not.toContain('/italian-canonical-route/');
+    },
+  );
+
   it('a saved-job document alone is not an activation (no backfill)', async () => {
     const { db, docs } = seededFirestore();
     docs.set(`users/${UID}/savedJobs/job-1`, { title: 'Job job-1', company: 'ACME SA', savedAt: 1 });

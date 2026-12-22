@@ -51,6 +51,7 @@ import {
   HEALTHCARE_ASSISTANT_TITLE_ADDITIONS,
 } from './shared/jobRoleTitleSignals';
 import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -728,10 +729,10 @@ const JOB_BOARD_BASE_PATH: Record<ProfessionLocale, string> = SECTION_LEGACY_TI_
 
 /**
  * Build the canonical detail-page URL for a featured job in the target locale.
- * Falls back to the IT slug when the locale-specific one is missing.
+ * Falls back to the master slug when the locale-specific slug is missing or blank.
  */
 export function buildFeaturedJobUrl(job: FeaturedJob, locale: ProfessionLocale): string {
-  const slug = job.slugByLocale[locale] ?? job.slug;
+  const slug = activeJobPersistedSlugForLocale(job, locale);
   return `${JOB_BOARD_BASE_PATH[locale]}/${slug}/`;
 }
 

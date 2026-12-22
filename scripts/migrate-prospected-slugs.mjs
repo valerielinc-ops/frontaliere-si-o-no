@@ -23,6 +23,7 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { buildSlug } from './lib/regenerate-slugs-helpers.mjs';
+import { activeJobEmittedRouteSlugsForLocale } from './lib/active-job-route-slug.mjs';
 import { jobDetailOwnershipPathsFor } from './lib/published-slug-stability.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -161,12 +162,14 @@ function registryOwner(job) {
 }
 
 function activeSlugsByLocale(job, locale) {
-  const values = locale === 'it'
-    ? [job?.slug, job?.slugByLocale?.it]
-    : [job?.slugByLocale?.[locale]];
-  return values
-    .map((slug) => String(slug || '').trim())
-    .filter(Boolean);
+  const slugs = activeJobEmittedRouteSlugsForLocale(job, locale).map(({ slug }) => slug);
+  // The Italian master route is an additional active compatibility route and
+  // is deliberately outside the EN/DE/FR route descriptors.
+  if (locale === 'it') {
+    const masterSlug = String(job?.slug || '').trim();
+    if (masterSlug) slugs.push(masterSlug);
+  }
+  return [...new Set(slugs)];
 }
 
 function unresolvedActiveRouteKey(locale, slug) {

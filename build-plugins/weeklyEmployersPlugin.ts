@@ -97,6 +97,7 @@ import {
   activeJobLivenessExclusionReason,
   selectLiveListingInventory,
 } from '../scripts/lib/active-job-liveness.mjs';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import {
   activeJobDetailInventoryExclusionReason,
   isActiveJobDetailLocaleRouteOwner,
@@ -1064,9 +1065,7 @@ function localizedJobSlug(
   job: WeeklyCountableJob,
   locale: WeeklyEmployersLocale,
 ): string {
-  const byLocale = job.slugByLocale?.[locale];
-  if (byLocale && typeof byLocale === 'string' && byLocale.length > 0) return byLocale;
-  return String(job.slug || '');
+  return activeJobPersistedSlugForLocale(job, locale);
 }
 
 function buildJobDetailPath(

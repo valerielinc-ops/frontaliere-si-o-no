@@ -36,6 +36,7 @@ import { hasUsableJobId } from './lib/job-match-key.mjs';
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
 import { buildStableJobIdentity } from './lib/job-identity.mjs';
 import { SECTION_LEGACY_TI as SECTION_BY_LOCALE } from '../build-plugins/shared/cantonResolvers.mjs';
+import { preserveActiveRouteOwnersInExpiredEntry } from './lib/published-slug-stability.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -419,6 +420,7 @@ export function buildBackfillExpiredEntry(job, expiredAt, overrideSlug = null) {
   if (Array.isArray(job?.sourceIdentityHistory) && job.sourceIdentityHistory.length > 0) {
     entry.sourceIdentityHistory = JSON.parse(JSON.stringify(job.sourceIdentityHistory));
   }
+  preserveActiveRouteOwnersInExpiredEntry(entry, job);
   return entry;
 }
 

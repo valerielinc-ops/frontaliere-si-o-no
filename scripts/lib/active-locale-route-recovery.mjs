@@ -1,4 +1,5 @@
 import { addPreviousSlugForLocale } from './dedicated-crawler-common.mjs';
+import { activeJobPersistedSlugForLocale } from './active-job-route-slug.mjs';
 
 export const JOB_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
 export const DEFAULT_LOCALE_HISTORY_CAP = 20;
@@ -42,10 +43,8 @@ function addOwner(ownersByRoute, routePath, ownerId) {
 }
 
 function servedSlug(job, locale, includeDerivedActiveSlug) {
-  const explicit = String(job?.slugByLocale?.[locale] || '').trim();
-  if (explicit) return explicit;
-  const canonical = String(job?.slug || '').trim();
-  if (canonical) return canonical;
+  const persisted = activeJobPersistedSlugForLocale(job, locale);
+  if (persisted) return persisted;
   if (!includeDerivedActiveSlug) return '';
   const source = String(job?.titleByLocale?.[locale] || job?.title || '');
   const suffix = [job?.company, job?.location].filter(nonblank).join(' ');

@@ -134,7 +134,7 @@ function survivorSliceKey(job) {
 export function inheritPrunedRoutes(survivor, pruned) {
   const candidate = structuredClone(survivor);
   try {
-    transferSlugHistory(candidate, pruned, 'prune-dedup-from-slices');
+    transferSlugHistory(candidate, pruned, 'prune-dedup-from-slices', { preserveActivePaths: true });
   } catch (error) {
     if (isLegacyRouteCapRefusal(error)) return false;
     if (isDistinctRouteOwnershipRefusal(error)) return false;

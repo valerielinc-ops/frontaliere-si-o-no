@@ -37,7 +37,10 @@ import {
   normalizeExpiredEntryTitles,
   normalizeExpiredAtEntries,
 } from './lib/expired-jobs-archive.mjs';
-import { explicitExpiredRouteOwnersFor } from './lib/published-slug-stability.mjs';
+import {
+  explicitExpiredRouteOwnersFor,
+  preserveActiveRouteOwnersInExpiredEntry,
+} from './lib/published-slug-stability.mjs';
 import { isSliceFile, listSliceFilePaths } from './lib/crawler-slice-files.mjs';
 import { readExpiredSliceShards, writeExpiredSliceRows } from './lib/expired-slice-store.mjs';
 
@@ -356,6 +359,7 @@ function buildExpiredEntry(job) {
         : undefined,
   };
   normalizeExpiredEntryTitles(entry);
+  preserveActiveRouteOwnersInExpiredEntry(entry, job);
   // Clean up empty fields
   if (!entry.postalCode) delete entry.postalCode;
   if (!entry.streetAddress) delete entry.streetAddress;

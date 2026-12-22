@@ -14,6 +14,7 @@ import os from 'node:os';
 
 // We test captureLostSlugs directly — it's the core of slug preservation
 const COMMON_PATH = path.resolve(process.cwd(), 'scripts/lib/dedicated-crawler-common.mjs');
+const ORIGINAL_URL_FIRST_SEEN_OVERRIDE = process.env.URL_FIRST_SEEN_PATH_OVERRIDE;
 
 describe('captureLostSlugs', () => {
   let captureLostSlugs;
@@ -39,6 +40,32 @@ describe('captureLostSlugs', () => {
     expect(lost).toContain('old-slug-en');
     expect(job.previousSlugs).toContain('old-master-slug');
     expect(job.previousSlugs).toContain('old-slug-it');
+  });
+
+  it('captures a renamed master in every non-Italian locale where its emitted route disappears', () => {
+    const job = {
+      slug: 'new-master-route',
+      slugByLocale: {
+        it: 'new-italian-route',
+        en: 'old-master-route',
+        de: '   ',
+        fr: 'new-french-route',
+      },
+      previousSlugs: [],
+    };
+
+    captureLostSlugs(job, {
+      it: 'old-italian-route',
+      en: 'old-english-route',
+      de: '',
+      fr: 'old-french-route',
+    }, 'old-master-route');
+
+    expect(job.previousSlugsByLocale.it).toContain('old-master-route');
+    expect(job.previousSlugsByLocale.en).toContain('old-english-route');
+    expect(job.previousSlugsByLocale.en).not.toContain('old-master-route');
+    expect(job.previousSlugsByLocale.de).toContain('old-master-route');
+    expect(job.previousSlugsByLocale.fr).toContain('old-master-route');
   });
 
   it('should NOT capture slugs that are still active in slugByLocale', () => {
@@ -116,11 +143,17 @@ describe('hardenJobLocaleFields — idempotency', () => {
 
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'slug-test-'));
     tmpFile = path.join(tmpDir, 'jobs.json');
+    // This test verifies hardening cache idempotence, not the production URL
+    // ledger. Use a unique absent ledger path so it does not parse the full
+    // repository first-seen shards for a one-row fixture.
+    process.env.URL_FIRST_SEEN_PATH_OVERRIDE = path.join(tmpDir, 'url-first-seen.json');
   });
 
   afterEach(() => {
     resetHardenCache();
     fs.rmSync(tmpDir, { recursive: true, force: true });
+    if (ORIGINAL_URL_FIRST_SEEN_OVERRIDE === undefined) delete process.env.URL_FIRST_SEEN_PATH_OVERRIDE;
+    else process.env.URL_FIRST_SEEN_PATH_OVERRIDE = ORIGINAL_URL_FIRST_SEEN_OVERRIDE;
   });
 
   it('second call in the same process should be a no-op', () => {

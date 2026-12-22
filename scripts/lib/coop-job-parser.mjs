@@ -563,24 +563,23 @@ export function composeCoopFamilyDescription(markdown = '', page = null) {
 /**
  * Move the routes of a collapsed repost onto the record that replaces it.
  * Two reposts of one ad usually share their freshly built slug (same title,
- * same place): a slug the keeper already serves is not a route to bridge, and
- * handing it to `transferSlugHistory` would record the keeper's own URL as its
- * previous slug. A legacy-route cap refusal leaves both live records separate:
- * the duplicate cannot be removed unless every indexed route can be bridged.
+ * same place). Keep every route until `transferSlugHistory` compares its exact
+ * locale and emitted path: a slug string owned in one locale can still name a
+ * distinct indexed route in another. A legacy-route cap refusal leaves both
+ * live records separate: the duplicate cannot be removed unless every indexed
+ * route can be bridged.
  */
 function absorbRepublishedRoutes(keeper, removed) {
-  const active = new Set([keeper?.slug, ...Object.values(keeper?.slugByLocale || {})].filter(Boolean));
-  const foreign = (slug) => Boolean(slug) && !active.has(slug);
   const entriesOf = (map) => Object.entries(map && typeof map === 'object' && !Array.isArray(map) ? map : {});
   const routes = {
     canton: removed?.canton,
     location: removed?.location,
     addressLocality: removed?.addressLocality,
-    slug: foreign(removed?.slug) ? removed.slug : '',
-    slugByLocale: Object.fromEntries(entriesOf(removed?.slugByLocale).filter(([, slug]) => foreign(slug))),
-    previousSlugs: (Array.isArray(removed?.previousSlugs) ? removed.previousSlugs : []).filter(foreign),
+    slug: removed?.slug || '',
+    slugByLocale: Object.fromEntries(entriesOf(removed?.slugByLocale)),
+    previousSlugs: Array.isArray(removed?.previousSlugs) ? removed.previousSlugs : [],
     previousSlugsByLocale: Object.fromEntries(entriesOf(removed?.previousSlugsByLocale)
-      .map(([locale, slugs]) => [locale, (Array.isArray(slugs) ? slugs : []).filter(foreign)])
+      .map(([locale, slugs]) => [locale, Array.isArray(slugs) ? slugs : []])
       .filter(([, slugs]) => slugs.length > 0)),
     previousSlugCantonByLocale: removed?.previousSlugCantonByLocale,
     routeOwners: removed?.routeOwners,

@@ -324,10 +324,10 @@ const DIFFERENTIAL_SEEDS = Array.from({ length: 96 }, (_, index) => index + 1);
 
 describe('collapseDuplicateRouteEntries — canton-aware byte-level regression', () => {
   it.each([
-    ['production', '1cc9ae3594a0bedb3f5a8dd522c4ee0c1a2afd6fb015eb462310e8336812f0a2'],
-    ['default', '8d630283cf55051f4cb7f030d1326f6b5eddceb5f1fd63e6cc9d5bdc084783bf'],
+    ['production', '1e02c2b0227dc6fb9476f792c3f0a49f482b3bd156d6612176ecbea64e1cca38'],
+    ['default', '84fff724bdc78d571002a7e988f58cc86131fd9887c4ed357677a8767bb5c241'],
     ['sharedIdentity', 'cfabc0161bff4fc0d50e98eb7d6c9804021337d390bde02cc0a5aa496fadc038'],
-    ['sourceIdentityOnly', '1b49cf828ed2baad1b5d82d0514a66868f79834d2ce8b6f3ca58170a161181c4'],
+    ['sourceIdentityOnly', 'f15767f8c99abedf7d840de4e726ade13a6d7569d43f10bf1c8f70f914687323'],
   ])('keeps results, mutations, exceptions and journal events byte-identical (%s)', (name, golden) => {
     const hash = createHash('sha256');
     for (const seed of DIFFERENTIAL_SEEDS) {

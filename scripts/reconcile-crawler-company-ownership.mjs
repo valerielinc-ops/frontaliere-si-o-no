@@ -125,26 +125,26 @@ function readSliceFrom(dir, key) {
   return { file, payload, jobs: jobsOf(payload) };
 }
 
-function readSlice(key) {
-  return readSliceFrom(SLICES_DIR, key);
+function readSlice(key, dir = SLICES_DIR) {
+  return readSliceFrom(dir, key);
 }
 
 /**
  * A crawler's whole expired archive — monolith + `<key>.shard-NNN.json`
  * (scripts/lib/expired-slice-store.mjs) — or null when it has no file.
  */
-function readExpiredSlice(key) {
-  const shards = readExpiredSliceShards(key, { dir: EXPIRED_SLICES_DIR });
+function readExpiredSlice(key, dir = EXPIRED_SLICES_DIR) {
+  const shards = readExpiredSliceShards(key, { dir });
   if (shards.length === 0) return null;
   return { key, expired: true, shards, jobs: shards.flatMap((shard) => shard.rows) };
 }
 
 let activeRollbackJournal = null;
 
-function writeSlice(slice) {
+function writeSlice(slice, { expiredSlicesDir = EXPIRED_SLICES_DIR } = {}) {
   if (slice.expired) {
     writeExpiredSliceRows(slice.key, slice.jobs, {
-      dir: EXPIRED_SLICES_DIR,
+      dir: expiredSlicesDir,
       existing: slice.shards,
       onBeforeWrite: (file) => activeRollbackJournal?.capture(file),
     });
@@ -154,9 +154,9 @@ function writeSlice(slice) {
   writeJsonAtomic(slice.file, withJobs(slice.payload, slice.jobs));
 }
 
-function deleteExpiredSliceIfPresent(key) {
+function deleteExpiredSliceIfPresent(key, dir = EXPIRED_SLICES_DIR) {
   return deleteExpiredSlice(key, {
-    dir: EXPIRED_SLICES_DIR,
+    dir,
     onBeforeDelete: (file) => activeRollbackJournal?.capture(file),
   }).length > 0;
 }
@@ -770,12 +770,16 @@ export function sweepExpiredArchiveSlices({
   };
 }
 
-function reconcile({ apply = false } = {}) {
+function reconcile({
+  apply = false,
+  slicesDir = SLICES_DIR,
+  expiredSlicesDir = EXPIRED_SLICES_DIR,
+} = {}) {
   const report = [];
 
   for (const item of RETIREMENTS) {
-    const canonical = readSlice(item.canonical);
-    const retired = readSlice(item.retired);
+    const canonical = readSlice(item.canonical, slicesDir);
+    const retired = readSlice(item.retired, slicesDir);
     let activeResult = { skipped: 'retired active slice already absent' };
     if (retired) {
       if (!canonical) {
@@ -789,15 +793,15 @@ function reconcile({ apply = false } = {}) {
         // Write the survivor first. A crash before the unlink leaves a duplicate
         // that the next idempotent run can retry; unlinking first could lose the
         // only copy of an alias-only job and its indexed routes.
-        writeSlice(canonical);
-        if (!deleteSliceIfPresent(SLICES_DIR, item.retired)) {
+        writeSlice(canonical, { expiredSlicesDir });
+        if (!deleteSliceIfPresent(slicesDir, item.retired)) {
           throw new Error(`${item.retired}->${item.canonical}: retired slice was not deleted after merge`);
         }
       }
     }
 
-    const canonicalExpired = readExpiredSlice(item.canonical);
-    const retiredExpired = readExpiredSlice(item.retired);
+    const canonicalExpired = readExpiredSlice(item.canonical, expiredSlicesDir);
+    const retiredExpired = readExpiredSlice(item.retired, expiredSlicesDir);
     let archiveResult = { skipped: 'retired expired slice already absent; canonical archive already deduplicated' };
     if (retiredExpired && !canonicalExpired) {
       throw new Error(`${item.retired}->${item.canonical}: canonical expired slice absent; refusing to delete retired archive`);
@@ -822,8 +826,8 @@ function reconcile({ apply = false } = {}) {
         // Archive soft landings are route state. Persist and re-read the
         // canonical target before unlinking the alias so a partial write can
         // only leave duplicates, never erase history.
-        writeSlice(canonicalExpired);
-        const persisted = readExpiredSlice(item.canonical);
+        writeSlice(canonicalExpired, { expiredSlicesDir });
+        const persisted = readExpiredSlice(item.canonical, expiredSlicesDir);
         if (!persisted) {
           throw new Error(`${item.retired}->${item.canonical}: canonical expired slice missing after write`);
         }
@@ -835,7 +839,7 @@ function reconcile({ apply = false } = {}) {
         if (persisted.jobs.some((job) => job.companyKey !== item.canonical)) {
           throw new Error(`${item.retired}->${item.canonical}: non-canonical companyKey remained after archive write`);
         }
-        if (retiredExpired && !deleteExpiredSliceIfPresent(item.retired)) {
+        if (retiredExpired && !deleteExpiredSliceIfPresent(item.retired, expiredSlicesDir)) {
           throw new Error(`${item.retired}->${item.canonical}: retired expired slice was not deleted after merge`);
         }
       }
@@ -848,8 +852,8 @@ function reconcile({ apply = false } = {}) {
   }
 
   for (const item of [...SHARED_BOARD_TRANSFERS, ...ISSUE_6797_SHARED_BOARD_TRANSFERS]) {
-    const source = readSlice(item.broad);
-    const target = readSlice(item.dedicated);
+    const source = readSlice(item.broad, slicesDir);
+    const target = readSlice(item.dedicated, slicesDir);
     if (!source || !target) {
       report.push({ ...item, skipped: 'slice absent' });
       continue;
@@ -878,16 +882,16 @@ function reconcile({ apply = false } = {}) {
       assertNoOverlappingJobs(source.jobs, target.jobs, `${item.broad}->${item.dedicated}`);
     }
     if (apply) {
-      writeSlice(source);
-      writeSlice(target);
+      writeSlice(source, { expiredSlicesDir });
+      writeSlice(target, { expiredSlicesDir });
     }
     report.push({ ...item, moved: result.moved, rehomed: result.rehomed || 0, slugsTransferred: result.slugsTransferred });
   }
 
   // The OSC slice also contained four general-administration jobs. Run the
   // inverse transfer after the explicit OSC jobs have left the broad slice.
-  const osc = readSlice('canton-ticino-osc');
-  const administration = readSlice('amministrazione-cantonale-ti');
+  const osc = readSlice('canton-ticino-osc', slicesDir);
+  const administration = readSlice('amministrazione-cantonale-ti', slicesDir);
   if (!osc || !administration) return report;
   const inverse = transferOverlappingJobs(
     osc.jobs,
@@ -897,8 +901,8 @@ function reconcile({ apply = false } = {}) {
   osc.jobs = inverse.sourceJobs;
   administration.jobs = inverse.targetJobs;
   if (apply) {
-    writeSlice(osc);
-    writeSlice(administration);
+    writeSlice(osc, { expiredSlicesDir });
+    writeSlice(administration, { expiredSlicesDir });
   }
   report.push({ broad: 'canton-ticino-osc', dedicated: 'amministrazione-cantonale-ti', correction: 'inverse', moved: inverse.moved, slugsTransferred: inverse.slugsTransferred });
 
@@ -925,12 +929,17 @@ export function withFileRollback(operation) {
   }
 }
 
-export function run({ apply = false, expiredSweep = false } = {}) {
+export function run({
+  apply = false,
+  expiredSweep = false,
+  slicesDir = SLICES_DIR,
+  expiredSlicesDir = EXPIRED_SLICES_DIR,
+} = {}) {
   const operation = () => {
-    if (!expiredSweep) return reconcile({ apply });
+    if (!expiredSweep) return reconcile({ apply, slicesDir, expiredSlicesDir });
     return {
-      ownership: reconcile({ apply }),
-      expiredSweep: sweepExpiredArchiveSlices({ apply }),
+      ownership: reconcile({ apply, slicesDir, expiredSlicesDir }),
+      expiredSweep: sweepExpiredArchiveSlices({ apply, dir: expiredSlicesDir }),
     };
   };
   return apply ? withFileRollback(operation) : operation();

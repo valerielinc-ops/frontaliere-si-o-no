@@ -49,6 +49,9 @@ import { fileURLToPath } from 'node:url';
 import { readJsonFile } from './read-large-json.mjs';
 import { JOB_BOARD_COMPANY_HUB_PATH_RX } from './jobBoardCompanyHubPath.mjs';
 import { slugify, slugTokenSet } from './regenerate-slugs-helpers.mjs';
+import {
+  activeJobEmittedRouteSlugsForLocale,
+} from './active-job-route-slug.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { loadFirstSeen, urlFirstSeenStorePaths } from './url-first-seen-store.mjs';
 import {
@@ -355,14 +358,18 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
 
   const claims = new Map();
   for (const locale of locales) {
-    const current = job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
-    const slugs = new Set();
-    if (typeof current === 'string' && current.trim()) slugs.add(current);
-    // A live renderer emits a localized job's old Italian master as a bridge
-    // at its canton route (and the legacy-TI mirror for non-TI jobs). Expired
-    // rows have no such implicit bridge: the master is served only when the
-    // archive stores it as an Italian history alias, added by the alias loops
-    // below.
+    const activeCurrentRoutes = isExpired === false
+      ? activeJobEmittedRouteSlugsForLocale(job, locale)
+      : [];
+    const current = isExpired === false
+      ? activeCurrentRoutes.find((route) => route.kind === 'canonical')?.slug || ''
+      : job.slugByLocale?.[locale] || (locale === 'it' ? job.slug : '');
+    const slugs = new Set(activeCurrentRoutes.map((route) => route.slug));
+    if (isExpired !== false && typeof current === 'string' && current.trim()) slugs.add(current);
+    // The active renderer falls back to the master and emits a distinct master
+    // bridge in EN/DE/FR. Expired rows claim only their stored locale leaves;
+    // live-only fallback and bridge paths survive expiry through exact
+    // routeOwners captured when the archive entry is created.
     if (isExpired === false && locale === 'it' && typeof job.slug === 'string'
       && job.slug.trim() && current !== job.slug) {
       slugs.add(job.slug);

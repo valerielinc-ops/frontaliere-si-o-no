@@ -263,7 +263,12 @@ describe('Talent.com employer reconciliation', () => {
       .toHaveLength(1);
     expect(corrected).toMatchObject({
       canton: 'ZH', location: 'Zürich',
-      routeOwners: [{ locale: 'it', slug: foreign.slug, path: legacyTiMirror, canton: 'TI' }],
+      routeOwners: [
+        { locale: 'it', slug: foreign.slug, path: legacyTiMirror, canton: 'TI' },
+        { locale: 'en', slug: foreign.slug, path: `/en/find-jobs-zurich/${foreign.slug}`, canton: 'ZH' },
+        { locale: 'de', slug: foreign.slug, path: `/de/jobs-in-zurich/${foreign.slug}`, canton: 'ZH' },
+        { locale: 'fr', slug: foreign.slug, path: `/fr/trouver-emploi-zurich/${foreign.slug}`, canton: 'ZH' },
+      ],
     });
     const overflow = new ExpiredSliceOverflow();
     try {
@@ -272,6 +277,9 @@ describe('Talent.com employer reconciliation', () => {
       expect(owners.pathScopedRoutes(foreign.slug).map(({ path }) => path).sort()).toEqual([
         'cerca-lavoro-ticino/archived-vacancy-zuerich-2',
         'cerca-lavoro-zurigo/archived-vacancy-zuerich-2',
+        'de/jobs-in-zurich/archived-vacancy-zuerich-2',
+        'en/find-jobs-zurich/archived-vacancy-zuerich-2',
+        'fr/trouver-emploi-zurich/archived-vacancy-zuerich-2',
       ]);
       expect(new Set(owners.pathScopedRoutes(foreign.slug).map(({ job }) => job)).size).toBe(1);
     } finally { overflow.close(); }

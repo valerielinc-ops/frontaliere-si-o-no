@@ -454,6 +454,70 @@ describe('buildCompanyCityStats — gate + aggregation', () => {
       '/en/find-jobs-ticino/nurse-eoc-lugano-en/',
     );
   });
+
+  it.each(['en', 'de', 'fr'] as const)(
+    'uses the master route in company cards and ItemList when %s slug is missing or blank',
+    (locale) => {
+      const masterSlug = 'master-weekly-route';
+      const companySlug = 'eoc-ente-ospedaliero-cantonale';
+      const expectedPath = {
+        en: `/en/find-jobs-ticino/${masterSlug}/`,
+        de: `/de/jobs-im-tessin/${masterSlug}/`,
+        fr: `/fr/trouver-emploi-tessin/${masterSlug}/`,
+      }[locale];
+
+      for (const slugByLocale of [{}, { [locale]: '   ' }]) {
+        const jobs = [
+          makeJob({
+            slug: masterSlug,
+            slugByLocale,
+            company: 'EOC - Ente Ospedaliero Cantonale',
+            companyKey: companySlug,
+            postedDate: daysAgo(1),
+          }),
+          makeJob({
+            slug: 'master-weekly-route-secondary',
+            company: 'EOC - Ente Ospedaliero Cantonale',
+            companyKey: companySlug,
+            postedDate: daysAgo(2),
+          }),
+          makeJob({
+            slug: 'master-weekly-route-tertiary',
+            company: 'EOC - Ente Ospedaliero Cantonale',
+            companyKey: companySlug,
+            postedDate: daysAgo(3),
+          }),
+        ];
+        const stats = buildCompanyCityStats({
+          city: 'lugano',
+          companySlug,
+          employerKey: companySlug,
+          locale,
+          jobs,
+          previousSnapshot: null,
+        });
+        expect(stats).not.toBeNull();
+        if (!stats) return;
+        expect(stats.activeJobs.some((job) => job.detailPath === expectedPath)).toBe(true);
+
+        const html = renderCompanyCityPage({
+          locale,
+          city: 'lugano',
+          companySlug,
+          variant: 'current',
+          weekNum: 1,
+          year: new Date().getUTCFullYear(),
+          stats,
+          hasHistoricalDelta: false,
+          canonicalPath: buildCompanyCityCurrentPath(locale, 'lugano', companySlug),
+          today: new Date(),
+          indexable: true,
+        });
+
+        expect(html.split(expectedPath).length).toBeGreaterThanOrEqual(3);
+      }
+    },
+  );
 });
 
 // ── enumerateCompanyCityPairs ───────────────────────────────────

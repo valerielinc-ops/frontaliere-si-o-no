@@ -288,6 +288,16 @@ describe('buildDailyJobsDigest', () => {
     expect(text).toContain('utm_content=hub');
   });
 
+  it('uses the master slug when the persisted Italian slug is missing or whitespace-only', () => {
+    for (const slugByLocale of [{}, { it: '   ' }]) {
+      const { text, count } = buildDailyJobsDigest([
+        { ...JOB_A, slug: 'master-social-route', slugByLocale },
+      ]);
+      expect(count).toBe(1);
+      expect(text).toContain('to=%2Fcerca-lavoro-ticino%2Fmaster-social-route%2F');
+    }
+  });
+
   it('uses generated hook and CTA while preserving the canonical destination', () => {
     const { text } = buildDailyJobsDigest([JOB_A], {
       socialCopy: {

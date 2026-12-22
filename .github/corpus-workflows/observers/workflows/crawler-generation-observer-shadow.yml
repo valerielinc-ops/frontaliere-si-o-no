@@ -113,6 +113,7 @@ jobs:
             /scripts/ci/crawler-generation-roster.json
             /scripts/crawler-generation-observer.mjs
             /scripts/lib/accumulator-byte-floor-guard.mjs
+            /scripts/lib/active-job-route-slug.mjs
             /scripts/lib/ai-meta-response.mjs
             /scripts/lib/ai-output-fidelity.mjs
             /scripts/lib/atomic-shard-write.mjs
@@ -486,6 +487,7 @@ jobs:
             /scripts/ci/crawler-generation-roster.json
             /scripts/crawler-generation-observer.mjs
             /scripts/lib/accumulator-byte-floor-guard.mjs
+            /scripts/lib/active-job-route-slug.mjs
             /scripts/lib/ai-meta-response.mjs
             /scripts/lib/ai-output-fidelity.mjs
             /scripts/lib/atomic-shard-write.mjs
@@ -633,6 +635,7 @@ jobs:
             /scripts/ci/crawler-generation-roster.json
             /scripts/crawler-generation-observer.mjs
             /scripts/lib/accumulator-byte-floor-guard.mjs
+            /scripts/lib/active-job-route-slug.mjs
             /scripts/lib/ai-meta-response.mjs
             /scripts/lib/ai-output-fidelity.mjs
             /scripts/lib/atomic-shard-write.mjs

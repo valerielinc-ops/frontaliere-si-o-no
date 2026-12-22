@@ -40,6 +40,7 @@ import { isFixtureJob } from './fixture-data-filter.mjs';
 import { activeJobLivenessExclusionReason } from './active-job-liveness.mjs';
 import { appendSlugDisambiguator, stableSlugHash } from './dedicated-crawler-common.mjs';
 import { recordSlugMutation } from './slug-history-journal.mjs';
+import { activeJobPersistedSlugForLocale } from './active-job-route-slug.mjs';
 
 /** Italian is settled by the Italian slug dedup (I5); the claims cover the rest. */
 export const ROUTE_OWNER_LOCALES = Object.freeze(['en', 'de', 'fr']);
@@ -235,7 +236,7 @@ export function applyLocaleSlugRouteClaims(jobs, { owners, updatedAt, resolveCan
     if (!claimantId(job)) continue;
     const canton = resolveCanton(job);
     for (const locale of ROUTE_OWNER_LOCALES) {
-      const slug = String(job.slugByLocale?.[locale] || job.slug || '').trim();
+      const slug = activeJobPersistedSlugForLocale(job, locale);
       if (!slug) continue;
       const key = routeOwnerKey(locale, canton, slug);
       reserved.add(key);

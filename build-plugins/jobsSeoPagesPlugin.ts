@@ -107,6 +107,7 @@ import { normalizeListingIdentity, selectJobBoardInventory } from '../services/j
 import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 import { iterateCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
+import { activeJobEmittedRouteSlugsForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
 import { readOrphanEnriched } from '../scripts/lib/orphan-enriched-store.mjs';
 import { keywordPageMatcher } from '../scripts/lib/keyword-page-match.mjs';
@@ -5946,9 +5947,11 @@ ${staticAnalyticsHtml}
  // Activejob guard: if another job's canonical in this locale already
  // claimed this exact path (cross-job IT-slug = locale-slug collision —
  // rare, but possible for short generic slugs), leave it alone.
- if (!options.fastLane && locale !== 'it' && perLocaleSlug[locale] !== job.slug) {
+ const legacySlugBridge = activeJobEmittedRouteSlugsForLocale(job, locale)
+  .find((route) => route.kind === 'master-slug-bridge')?.slug || null;
+ if (!options.fastLane && legacySlugBridge) {
  const __tLegacyBridge = startTimer();
- const legacyPath = buildCanonicalJobDetailPath(locale, job, job.slug, jobCanton);
+ const legacyPath = buildCanonicalJobDetailPath(locale, job, legacySlugBridge, jobCanton);
  const legacyRel = legacyPath.replace(/^\/+|\/+$/g, '');
  if (sourceOwners?.admitsPhysicalBridge(legacyPath, job) !== false && !activeJobDirs.has(legacyRel)) {
  const legacyReuseInput = incrementalManifests
@@ -5959,7 +5962,7 @@ ${staticAnalyticsHtml}
    jobId: stableJobId(job),
    sourcePath: canonicalPath,
    targetPath: legacyRel,
-   legacySlug: job.slug,
+   legacySlug: legacySlugBridge,
   }
   : null;
  const legacyReuse = jobsSeoReuse?.lookup(

@@ -1582,7 +1582,7 @@ describe('CTA on the static company hubs /cerca-lavoro-.../ (#8105)', () => {
     expect(readRepoFile('build-plugins/shared/buildSignals.ts'))
       .toContain('readonly companyKey: string | null;');
     expect(readRepoFile('build-plugins/employerProfilePagesPlugin.ts'))
-      .toContain('companyKey: liveProfile.companyKey ?? null');
+      .toContain('companyKey: eocIdentity?.companyKey ?? liveProfile.companyKey ?? null');
   });
 
   it('keeps hub/profile slugs aligned and falls back to the canonical hub slug', () => {
