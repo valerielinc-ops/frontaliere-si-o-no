@@ -346,10 +346,11 @@ describe('articleBodyPartsFromStaticArticle', () => {
         return outline(wrapper);
       }
 
-      const recovered = articleBodyPartsFromStaticArticle(article);
-      expect(recovered).toEqual(controlParts);
       const context = { section: 'frontaliere', path: '/articoli-frontaliere/x1-parity/', locale: 'it', id: 'x1-parity' } as const;
       visit(context.path);
+      stashStaticArticleFallback(document.querySelector('main.seo-static-content')!, context.path);
+      const recovered = articleBodyPartsFromStaticArticle(article);
+      expect(recovered).toEqual(controlParts);
       expect(publishRuntimeArticleBody(context.id, context.locale, recovered, context)).toBe(2);
       const levels = recoveredArticleSummaryLevels(context, 0, recovered[0]);
       expect(levels).toBeDefined();
@@ -420,6 +421,7 @@ describe('articleBodyPartsFromStaticArticle', () => {
     root.setAttribute('data-ft-article-layout-deadline', '60');
     try {
       new Function('document', 'performance', commit.textContent!)(document, { now: () => 59 });
+      stashStaticArticleFallback(document.querySelector('main.seo-static-content')!, context.path);
       const parts = articleBodyPartsFromStaticArticle(article);
       const [recovered] = parts;
       expect(recovered).toBe(legacy);
@@ -427,6 +429,54 @@ describe('articleBodyPartsFromStaticArticle', () => {
       const levels = recoveredArticleSummaryLevels(context, 0, recovered);
       expect(levels).toBeDefined();
       expect(slots(recovered, true, levels)).toEqual(slots(legacy, true));
+    } finally {
+      Reflect.deleteProperty(document, 'currentScript');
+      for (const name of ['preview', 'applied', 'deadline']) root.removeAttribute(`data-ft-article-layout-${name}`);
+    }
+  });
+
+  it.each([
+    ['cross-section collision', 'svizzera', '/articoli-svizzera/same-slug/', true, false],
+    ['different path in the same section', 'frontaliere', '/articoli-frontaliere/archivio/same-slug/', true, false],
+    ['direct article without a stashed path', 'frontaliere', '/articoli-frontaliere/same-slug/', false, false],
+    ['direct article with a matching stashed path', 'frontaliere', '/articoli-frontaliere/same-slug/', true, true],
+  ] as const)('binds the recovered outline to the snapshot path: %s', async (scenario, section, path, stash, hasOutline) => {
+    const slug = 'same-slug';
+    const id = scenario.replaceAll(' ', '-');
+    const sourcePath = pathFor(slug);
+    const [summary] = cleanupArticleBodySections([{
+      key: 'body1', text: '### In breve\n\nRiepilogo della fonte.\n\n#### Vincoli\n\n##### Dettagli',
+    }]);
+    document.body.innerHTML = `<main class="seo-static-content"><article class="ft-blog-article" data-ft-layout-static>
+      <div data-ft-layout-opening><div data-ft-layout-header><h1>Titolo</h1></div></div>
+      <section><div data-ft-layout-summary-source>${summary.html}</div>${renderArticleLayoutPrefixCommit()}</section>
+      </article></main>`;
+    const commit = staticArticle()!.querySelector('script[data-ft-layout-prefix-commit]')!;
+    const root = document.documentElement;
+    Object.defineProperty(document, 'currentScript', { configurable: true, value: commit });
+    root.setAttribute('data-ft-article-layout-preview', 'pending');
+    root.setAttribute('data-ft-article-layout-deadline', '60');
+    visit(sourcePath);
+    try {
+      new Function('document', 'performance', commit.textContent!)(document, { now: () => 59 });
+      const [markdown] = articleBodyPartsFromStaticArticle(staticArticle());
+      if (stash) stashStaticArticleFallback(document.querySelector('main.seo-static-content')!, sourcePath);
+      visit(path);
+      const map = { [id]: { it: slug } };
+      const reverse = { it: { [slug]: id } };
+      stubFetch(url => {
+        if (url.includes('/slugs.json')) return { body: { blog: map, blogReverse: reverse, swiss: map, swissReverse: reverse } };
+        if (url.includes(`/data/blog-index-${section}-it.json`)) {
+          return { body: { total: 1, articles: [{ id, title: 'Titolo', date: '2026-08-05', category: 'pratico' }] } };
+        }
+        return { ok: false, status: 404 };
+      });
+      const adopted = await adoptRuntimeArticle(section, 'it', slug, { path });
+      expect(adopted).toMatchObject({ id, renderable: true });
+      expect(t(`blog.article.${id}.body1`)).toBe(markdown);
+      const levels = recoveredArticleSummaryLevels({ section, path, locale: 'it', id }, 0, markdown);
+      if (hasOutline) expect(levels).toBeDefined();
+      else expect(levels).toBeUndefined();
     } finally {
       Reflect.deleteProperty(document, 'currentScript');
       for (const name of ['preview', 'applied', 'deadline']) root.removeAttribute(`data-ft-article-layout-${name}`);

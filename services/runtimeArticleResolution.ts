@@ -501,7 +501,7 @@ function blockMarkdown(
 }
 
 type SummaryVisualLevel = 2 | 3 | 4 | 5 | 6;
-type RecoveredSummary = { segmentIndex: number; levels: ReadonlyMap<number, SummaryVisualLevel> };
+type RecoveredSummary = { sourcePath: string; segmentIndex: number; levels: ReadonlyMap<number, SummaryVisualLevel> };
 type RecoveredSummaryContext = { section: OverlaySection; path: string };
 const summaryByRecoveredParts = new WeakMap<string[], RecoveredSummary>();
 let publishedSummary: (RecoveredSummaryContext & RecoveredSummary & {
@@ -574,7 +574,11 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
     const text = blocks.join('\n\n').trim();
     if (text) parts.push(text);
   }
-  if (movedOrigins === 1 && movedSummaries.length === 1 && movedHeadings.length > 0) {
+  // The legacy slug lookup can recover across sections. Only the snapshot's
+  // own pathname can authorize using its visual outline.
+  const sourcePath = staticArticleFallbackPath();
+  if (movedOrigins === 1 && movedSummaries.length === 1 && movedHeadings.length > 0
+    && sourcePath && staticArticleElement(sourcePath) === article) {
     const summary = extractArticleEditorialSummary(parts);
     if (summary?.segmentIndex === summarySegment) {
       const levels = new Map<number, SummaryVisualLevel>();
@@ -585,7 +589,7 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
         if (heading?.line === block.split('\n')[0]) levels.set(summary.startBlock + index, heading.level);
       });
       if (levels.size === movedHeadings.length && position === movedHeadings.length) {
-        summaryByRecoveredParts.set(parts, { segmentIndex: summarySegment, levels });
+        summaryByRecoveredParts.set(parts, { sourcePath, segmentIndex: summarySegment, levels });
       }
     }
   }
@@ -775,7 +779,7 @@ export function publishRuntimeArticleBody(
   parts.forEach((part, i) => { translations[`blog.article.${id}.body${i + 1}`] = part; });
   const summary = context && summaryByRecoveredParts.get(parts);
   const path = context && normalizeArticlePath(context.path);
-  let added = mergeRecoveredArticleBody(locale, id, parts, summary && path && context
+  let added = mergeRecoveredArticleBody(locale, id, parts, summary && summary.sourcePath === path && context
     ? index => {
       if (index !== summary.segmentIndex || getLocale() !== locale || path !== normalizeArticlePath(currentPathname())) return;
       publishedSummary = {
