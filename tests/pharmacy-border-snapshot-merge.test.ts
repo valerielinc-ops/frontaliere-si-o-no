@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import {
+  buildTicinoCatalogueWithIdentityRecovery,
   readPreviousTicinoSnapshots,
   reconcileTicinoDutyReferences,
   repairTicinoCatalogueIdentityCollisions,
@@ -81,6 +82,70 @@ describe('Ticino previous snapshot merge', () => {
     expect(duties.duties.map((duty) => duty.pharmacyId)).toEqual([legacyEden.id, legacyStation.id]);
     expect(catalogue.pharmacies.find(({ id }) => id === legacyStation.id)).toMatchObject(legacyStation);
     expect(catalogue.pharmacies.find(({ id }) => id === legacyStation.id)).not.toHaveProperty('latitude');
+  });
+
+  describe('documented two-site recovery', () => {
+    const sourceUrl = TICINO_SECONDARY_SOURCE_URLS[0];
+    const fetchedAt = '2026-12-22T00:00:00.000Z';
+    const owner = { id: 'ti-owner', names: ['Farmacia Esempio Centro'], address: 'Via Fittizia 1' };
+    const displaced = { id: 'ti-displaced', names: ['Farmacia Esempio Nord'], address: 'Via Fittizia 80' };
+    const pair = {
+      city: 'Città Esempio', sourceUrl, postalCode: '6900', cantonPostalCode: '6904',
+      cantonName: 'Farmacia Esempio', owner, displaced,
+    };
+    const regionalRows = [owner, displaced].map((site) => ({
+      name: site.names[0], city: pair.city, address: site.address, postalCode: pair.postalCode, sourceUrl,
+    }));
+    const legacyRows = [owner, displaced].map((site, index) => ({
+      id: site.id, slug: 'legacy-' + site.id, ...regionalRows[index], sourceType: 'official',
+    }));
+    const legacy = { pharmacies: legacyRows };
+    const canton = {
+      ...legacyRows[0], name: pair.cantonName, sourceUrl: TICINO_PHARMACY_PDF_URL,
+      postalCode: pair.cantonPostalCode, slug: 'owner-public-slug',
+    };
+    const corrupted = { ...legacyRows[1], ...regionalRows[0], latitude: 46, longitude: 8 };
+    const unaffected = Array.from({ length: 198 }, (_, i) => ({
+      id: 'unrelated-' + i, slug: 'unrelated-' + i, name: 'Sede fittizia ' + i,
+      address: 'Via Altra ' + i, city: 'Altra città', postalCode: '6999',
+    }));
+    const previous = { pharmacies: [canton, corrupted, ...unaffected] };
+    const complete = [canton, { ...legacyRows[1], sourceUrl: TICINO_PHARMACY_PDF_URL }, ...unaffected];
+    const staged = { duties: [{
+      id: 'duty-owner', pharmacyId: owner.id, _sourceIdentity: regionalRows[0], fetchedAt, status: 'verified',
+    }] };
+
+    it.each([['PDF completo', complete], ['preservato', []]] as const)('preserva i due ID nel ramo %s', (_mode, rows) => {
+      const result = buildTicinoCatalogueWithIdentityRecovery({ parsed: { rows: [...rows] }, previous, fetchedAt },
+        legacy, [...regionalRows, regionalRows[0]], pair);
+      expect(result.pharmacies).toHaveLength(200);
+      expect(result.pharmacies.find(({ id }) => id === owner.id)).toMatchObject({
+        ...regionalRows[0], slug: canton.slug,
+      });
+      const recovered = result.pharmacies.find(({ id }) => id === displaced.id);
+      expect(recovered).toMatchObject(legacyRows[1]);
+      expect(recovered).not.toHaveProperty('latitude');
+      expect(result.pharmacies.map(({ id }) => id).sort()).toEqual(previous.pharmacies.map(({ id }) => id).sort());
+      expect(reconcileTicinoDutyReferences(result, staged).duties.duties[0].pharmacyId).toBe(owner.id);
+      const next = buildTicinoCatalogueWithIdentityRecovery({ parsed: { rows: complete }, previous: result, fetchedAt },
+        legacy, regionalRows, pair);
+      expect(next.pharmacies.find(({ id }) => id === owner.id)).toMatchObject(regionalRows[0]);
+      expect(reconcileTicinoDutyReferences(next, staged).duties.duties[0].pharmacyId).toBe(owner.id);
+    });
+
+    it('arresta il recupero per evidenza mancante, terzo titolare o profilo discordante', () => {
+      const run = (pharmacies = previous.pharmacies, proofs = regionalRows) =>
+        buildTicinoCatalogueWithIdentityRecovery({ parsed: { rows: [] }, previous: { pharmacies }, fetchedAt },
+          legacy, proofs, pair);
+      for (const altered of [[], [{ ...regionalRows[1], address: 'Via Fittizia 8' }],
+        [{ ...regionalRows[1], city: 'Altra città' }]]) {
+        expect(() => run(previous.pharmacies, [regionalRows[0], ...altered])).toThrow('ambiguous catalogue identity');
+      }
+      expect(() => run([...previous.pharmacies, { ...canton, id: 'third' }])).toThrow('ambiguous catalogue identity');
+      expect(() => run([canton, { ...corrupted, name: 'Farmacia Estranea' }, ...unaffected]))
+        .toThrow('ambiguous catalogue identity');
+      expect(previous.pharmacies[1]).toBe(corrupted);
+    });
   });
 
   it('allocates a supplemental collision slug before adding the new pharmacy record', () => {

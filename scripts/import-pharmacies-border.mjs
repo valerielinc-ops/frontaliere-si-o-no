@@ -1037,6 +1037,107 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
   return { ...previous, pharmacies };
 }
 
+const LUGANESE_COLLISION = {
+  city: 'Lugano',
+  sourceUrl: 'https://www.ofct.ch/luganese/',
+  postalCode: '6900',
+  cantonPostalCode: '6904',
+  cantonName: 'Farmacia Contrada dei Patrizi',
+  owner: {
+    id: 'ti-farmacia-contrada-dei-patrizi-molino-nuovo-lugano',
+    names: ['Farmacia Contrada dei Patrizi Molino Nuovo'],
+    address: 'Via Trevano 1',
+  },
+  displaced: {
+    id: 'ti-farmacia-stella-lugano',
+    names: ['Farmacia Stella', 'Farmacia Stella SA'],
+    address: 'Via Trevano 80',
+  },
+};
+
+/** Keep the #21523 repair bounded to the two independently verified sites. */
+export function buildTicinoCatalogueWithIdentityRecovery(options, legacy, regionalRows, pair = LUGANESE_COLLISION) {
+  const original = options.previous.pharmacies;
+  const build = (previous) => buildTicinoCatalogueSnapshot({ ...options, previous });
+  const normallyRepaired = legacy
+    ? repairTicinoCatalogueIdentityCollisions(options.previous, legacy, regionalRows, options.fetchedAt)
+    : options.previous;
+  const { owner, displaced, postalCode, sourceUrl } = pair;
+  const norm = slugifyPharmacy;
+  const samePlace = (row, site) => norm(row.city) === norm(pair.city) && norm(row.address) === norm(site.address);
+  const matchesProfile = (row, site) => samePlace(row, site) && row.postalCode === postalCode
+    && row.sourceUrl === sourceUrl && site.names.some((name) => norm(row.name) === norm(name));
+  const [currentOwner] = original.filter(({ id }) => id === owner.id);
+  const [currentDisplaced] = original.filter(({ id }) => id === displaced.id);
+  const cantonOwner = currentOwner?.sourceType === 'official' && isTicinoPharmacyPdfUrl(currentOwner.sourceUrl)
+    && currentOwner.postalCode === pair.cantonPostalCode && norm(currentOwner.name) === norm(pair.cantonName)
+    && samePlace(currentOwner, owner);
+  const regionalOwner = currentOwner?.sourceType === 'official' && matchesProfile(currentOwner, owner);
+  const borrowedSite = currentDisplaced && samePlace(currentDisplaced, owner);
+  const restoredSites = regionalOwner && currentDisplaced?.sourceType === 'official' && matchesProfile(currentDisplaced, displaced);
+  if (!borrowedSite && !restoredSites) return build(normallyRepaired);
+
+  const fail = () => {
+    throw new Error('Ticino Luganese: ambiguous catalogue identity in documented two-site recovery');
+  };
+  if (!legacy || (borrowedSite
+    && (!cantonOwner || currentDisplaced.sourceType !== 'official' || !matchesProfile(currentDisplaced, owner)))) fail();
+
+  const sites = [owner, displaced];
+  const ids = new Set(sites.map(({ id }) => id));
+  const hasOtherOccupant = (rows) => rows.some((row) => !ids.has(row.id)
+    && sites.some((site) => samePlace(row, site)));
+  if (hasOtherOccupant(original) || hasOtherOccupant(legacy.pharmacies)) fail();
+
+  const replacements = new Map();
+  for (const site of sites) {
+    const current = original.filter(({ id }) => id === site.id);
+    const historical = legacy.pharmacies.filter(({ id }) => id === site.id);
+    const candidates = regionalRows.filter((row) => samePlace(row, site)
+      || (norm(row.city) === norm(pair.city) && site.names.some((name) => norm(row.name) === norm(name))));
+    // The same OFCT row can arrive via both import and duty staging.
+    const distinct = new Map(candidates.map((row) => [
+      JSON.stringify([norm(row.name), norm(row.address), row.postalCode, row.sourceUrl, row.phone ?? '']),
+      row,
+    ]));
+    const [regional] = distinct.values();
+    if (current.length !== 1 || !current[0].slug || historical.length !== 1
+      || historical[0].sourceType !== 'official' || !matchesProfile(historical[0], site)
+      || distinct.size !== 1 || !matchesProfile(regional, site)) fail();
+
+    // Use only the independently corroborated historical profile as the seed.
+    const [restored] = buildTicinoCompleteRecords([regional], {
+      previous: [{ ...historical[0], slug: current[0].slug }],
+      fetchedAt: options.fetchedAt,
+    });
+    if (restored.id !== site.id || restored.slug !== current[0].slug) fail();
+    replacements.set(site.id, restored);
+  }
+
+  const apply = (pharmacies) => pharmacies.map((row) => replacements.get(row.id) ?? row);
+  const catalogue = build({ ...normallyRepaired, pharmacies: apply(normallyRepaired.pharmacies) });
+  if (hasOtherOccupant(catalogue.pharmacies)) fail();
+  for (const site of sites) {
+    const built = catalogue.pharmacies.filter(({ id }) => id === site.id);
+    const restored = replacements.get(site.id);
+    if (built.length !== 1) fail();
+    const [record] = built;
+    const pdfNames = site === owner ? [...site.names, pair.cantonName] : site.names;
+    const matchesPdf = isTicinoPharmacyPdfUrl(record.sourceUrl)
+      && (record.postalCode === postalCode || (site === owner && record.postalCode === pair.cantonPostalCode))
+      && pdfNames.some((name) => norm(record.name) === norm(name));
+    if (!samePlace(record, site) || record.slug !== restored.slug || record.sourceType !== 'official'
+      || (!matchesProfile(record, site) && !matchesPdf)
+      || catalogue.pharmacies.filter(({ slug }) => slug === restored.slug).length !== 1) fail();
+  }
+  // The complete PDF may have supplied the old postcode for the verified owner.
+  return {
+    ...catalogue,
+    _sourceSecondary: [...new Set([...(catalogue._sourceSecondary ?? []), sourceUrl])],
+    pharmacies: apply(catalogue.pharmacies),
+  };
+}
+
 /**
  * Pure reconciliation entry point used by the importer and its supplemental
  * slug-collision regression tests; it does not read or write snapshot files.
@@ -1180,12 +1281,9 @@ async function main() {
     const legacy = regionalRows.length > 0
       ? await readPreviousSnapshot(TICINO_CURRENT_PATH, 'Ticino legacy')
       : null;
-    const previousTicino = legacy
-      ? repairTicinoCatalogueIdentityCollisions(previous, legacy, regionalRows, fetchedAt)
-      : previous;
-    ticinoOutput = buildTicinoCatalogueSnapshot({
+    ticinoOutput = buildTicinoCatalogueWithIdentityRecovery({
       parsed: ticinoParsed,
-      previous: previousTicino,
+      previous,
       fetchedAt,
       osmElements: osm.elements,
       requiredIds: dutyPharmacyIds,
@@ -1197,7 +1295,7 @@ async function main() {
       secondarySourceRegions,
       secondarySourceUrls,
       secondaryWarnings,
-    });
+    }, legacy, regionalRows);
     ({ catalogue: ticinoOutput, duties: dutiesSnapshot } = reconcileTicinoDutyReferences(ticinoOutput, dutiesSnapshot));
   }
   const ticinoPharmacies = ticinoOutput.pharmacies;
