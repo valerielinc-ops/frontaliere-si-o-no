@@ -35,7 +35,12 @@ permissions: {}
 
 jobs:
   upstream:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    # Il builder chiude in rosso anche quando un solo contenuto non nasce: gli altri sono accodati lo stesso.
+    # Un rosso vale però solo nell'ultimo giro di recupero (dalle 12 UTC): prima, il contenuto mancante può ancora
+    # nascere e il tetto è di un video al giorno. Il passo qui sotto verifica anche che la coda sia stata scritta.
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' &&
+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
     permissions:
       actions: read
     runs-on: ubuntu-latest
@@ -50,6 +55,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
           UPSTREAM_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          UPSTREAM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           set -euo pipefail
           if [[ ! "$UPSTREAM_RUN_ID" =~ ^[1-9][0-9]*$ || ! "$UPSTREAM_ATTEMPT" =~ ^[1-9][0-9]*$ ]]; then
@@ -66,6 +72,10 @@ jobs:
               end | tostring'); then
             echo "::error::Impossibile verificare il passo live del tentativo upstream"
             exit 1
+          fi
+          if [ "$live" = "true" ] && [ "$UPSTREAM_CONCLUSION" != "success" ] && [ "$(date -u +%H)" -lt 12 ]; then
+            echo "Builder rosso prima dell'ultimo recupero: si aspetta il contenuto mancante"
+            live=false
           fi
           printf 'live=%s\n' "$live" >> "$GITHUB_OUTPUT"
           if [ "$live" != "true" ]; then
