@@ -15704,8 +15704,7 @@ ${staticAnalyticsHtml}
  // keep only a bounded chunk of HTML in memory. Once a chunk is flushed, its
  // cache entries are read back from dist/ by the later reconciliation pass.
  const EXPIRED_HTML_CACHE_CHUNK_SIZE = 512;
- // One sampled-only memory line every 64 chunks (~32k slugs, ~20 per leg):
- // the sweep runs ~40 min and had no milestone between its two ends.
+ // One sampled-only memory and timing line every 64 chunks (32,768 tasks).
  const EXPIRED_MEM_MILESTONE_EVERY_CHUNKS = 64;
  const expiredHtmlCacheOnDisk = new Set<string>();
  const expiredHtmlCachePaths = new Map<string, string>();
@@ -15740,26 +15739,90 @@ ${staticAnalyticsHtml}
  let progressiveExpiredBySlugEntriesReleased = 0;
  let progressiveExpiredOrphanEntriesReleased = 0;
  let progressiveExpiredTrackingRowsReleased = 0;
+ // Window-local aggregates. Render includes locale preparation and reuse;
+ // writer measures awaited backpressure and any chunk acknowledgement work.
+ const newExpiredSweepTiming = () => ({
+  startedAt: performance.now(),
+  overflowMissesAtStart: archiveOverflow.cacheMissCount,
+  overflowReadsAtStart: archiveOverflow.diskReadCount,
+  overflowMs: 0, overflowCount: 0,
+  claimsMs: 0, claimsCount: 0,
+  renderMs: 0, renderCount: 0, renderBodyCount: 0,
+  reuseLookupMs: 0, reuseLookupCount: 0, reuseHitCount: 0,
+  writerMs: 0, writerCount: 0,
+  writerBufferedEntriesPeak: 0, writerPendingFlushPeak: 0, cachePendingEntriesPeak: 0,
+  gcMs: 0, gcCount: 0,
+ });
+ // Start at the sweep, after archive restoration and demand owner indexing.
+ let expiredSweepTiming: ReturnType<typeof newExpiredSweepTiming>;
+ const expiredSweepTimingDetails = () => ({
+  sweepWindowMs: Math.round(performance.now() - expiredSweepTiming.startedAt),
+  overflowMs: Math.round(expiredSweepTiming.overflowMs),
+  overflowCount: expiredSweepTiming.overflowCount,
+  overflowCacheMissCount: archiveOverflow.cacheMissCount - expiredSweepTiming.overflowMissesAtStart,
+  overflowDiskReadCount: archiveOverflow.diskReadCount - expiredSweepTiming.overflowReadsAtStart,
+  claimsMs: Math.round(expiredSweepTiming.claimsMs),
+  claimsCount: expiredSweepTiming.claimsCount,
+  renderMs: Math.round(expiredSweepTiming.renderMs),
+  renderCount: expiredSweepTiming.renderCount,
+  renderBodyCount: expiredSweepTiming.renderBodyCount,
+  reuseLookupMs: Math.round(expiredSweepTiming.reuseLookupMs),
+  reuseLookupCount: expiredSweepTiming.reuseLookupCount,
+  reuseHitCount: expiredSweepTiming.reuseHitCount,
+  writerMs: Math.round(expiredSweepTiming.writerMs),
+  writerCount: expiredSweepTiming.writerCount,
+  writerBufferedEntriesPeak: expiredSweepTiming.writerBufferedEntriesPeak,
+  writerPendingFlushPeak: expiredSweepTiming.writerPendingFlushPeak,
+  cachePendingEntriesPeak: expiredSweepTiming.cachePendingEntriesPeak,
+  gcMs: Math.round(expiredSweepTiming.gcMs),
+  gcCount: expiredSweepTiming.gcCount,
+ });
+ const logExpiredSweepProgress = (scanned: number, sampleOnly = false): void => {
+  if (scanned % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) !== 0) return;
+  const details = {
+   expiredSlugIndex: scanned,
+   expiredSlugs: expiredSweepTasks.length,
+   expiredCount,
+   expiredHtmlCacheChunks,
+   jobsSeoHtmlGcRuns,
+   progressiveExpiredArchiveRowsReleased,
+   progressiveExpiredArchiveRowsCompacted,
+   progressiveExpiredArchiveRowsRemoved,
+   progressiveExpiredArchiveFieldsReleased,
+   progressiveExpiredBySlugEntriesReleased,
+   progressiveExpiredOrphanEntriesReleased,
+   progressiveExpiredTrackingRowsReleased,
+   ...expiredSweepTimingDetails(),
+  };
+  // An empty slot used to bypass the memory marker as well as the drain.
+  // Preserve that slot's GC cadence even under JOBS_SEO_MEM_GC=1.
+  if (sampleOnly) {
+   logBuildMem('jobsSeoPages: expired-sweep-progress', collector, jobsSeoMemDetails(details), { forceGc: false });
+  } else {
+   logJobsSeoMem('expired-sweep-progress', details);
+  }
+  expiredSweepTiming = newExpiredSweepTiming();
+ };
  const drainExpiredSweepSlot = async (expiredSlugIndex: number): Promise<void> => {
+  const writerStartedAt = performance.now();
+  expiredSweepTiming.writerBufferedEntriesPeak = Math.max(expiredSweepTiming.writerBufferedEntriesPeak, collector.count);
+  expiredSweepTiming.writerPendingFlushPeak = Math.max(expiredSweepTiming.writerPendingFlushPeak, collector.pendingFlushCount);
+  expiredSweepTiming.cachePendingEntriesPeak = Math.max(expiredSweepTiming.cachePendingEntriesPeak, expiredHtmlCacheOnDisk.size);
   await collector.awaitDrainSlot(2);
-  if ((expiredSlugIndex + 1) % EXPIRED_HTML_CACHE_CHUNK_SIZE !== 0) return;
-  await releaseExpiredHtmlCacheChunk();
-  maybeForceJobsSeoHtmlGc();
-  if ((expiredSlugIndex + 1) % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) === 0) {
-   logJobsSeoMem('expired-sweep-progress', {
-    expiredSlugIndex: expiredSlugIndex + 1,
-    expiredSlugs: expiredSweepTasks.length,
-    expiredCount,
-    expiredHtmlCacheChunks,
-    jobsSeoHtmlGcRuns,
-    progressiveExpiredArchiveRowsReleased,
-    progressiveExpiredArchiveRowsCompacted,
-    progressiveExpiredArchiveRowsRemoved,
-    progressiveExpiredArchiveFieldsReleased,
-    progressiveExpiredBySlugEntriesReleased,
-    progressiveExpiredOrphanEntriesReleased,
-    progressiveExpiredTrackingRowsReleased,
-   });
+  const scanned = expiredSlugIndex + 1;
+  const chunkComplete = scanned % EXPIRED_HTML_CACHE_CHUNK_SIZE === 0;
+  if (chunkComplete) await releaseExpiredHtmlCacheChunk();
+  expiredSweepTiming.writerMs += performance.now() - writerStartedAt;
+  expiredSweepTiming.writerCount++;
+  if (chunkComplete) {
+   const gcRunsBefore = jobsSeoHtmlGcRuns;
+   const gcStartedAt = performance.now();
+   maybeForceJobsSeoHtmlGc();
+   if (jobsSeoHtmlGcRuns !== gcRunsBefore) {
+    expiredSweepTiming.gcMs += performance.now() - gcStartedAt;
+    expiredSweepTiming.gcCount++;
+   }
+   logExpiredSweepProgress(scanned);
   }
  };
  const progressiveExpiredReleaseEnabled = process.env.JOBS_SEO_PROGRESSIVE_RELEASE !== '0';
@@ -16084,16 +16147,28 @@ ${staticAnalyticsHtml}
   const canton = resolveCantonFromSection(locale as CantonLocale, section);
   return canton !== null && canton !== AGGREGATE_KEY;
  };
+ expiredSweepTiming = newExpiredSweepTiming();
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
  const sweepTask = expiredSweepTasks[expiredSlugIndex];
  const slug = sweepTask.slug;
- if (!slug) continue;
+ if (!slug) {
+  logExpiredSweepProgress(expiredSlugIndex + 1, true);
+  continue;
+ }
  if (sweepTask.blocked) {
   expiredSweepTasks[expiredSlugIndex].slug = '';
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
+ const looksUpOverflow = sweepTask.owner == null && !sweepTask.pathScoped;
+ const overflowStartedAt = looksUpOverflow ? performance.now() : 0;
  const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));
+ if (looksUpOverflow) {
+  expiredSweepTiming.overflowMs += performance.now() - overflowStartedAt;
+  expiredSweepTiming.overflowCount++;
+ }
+ // Resolve the task's candidate routes, even if every locale is rejected.
+ const claimsStartedAt = performance.now();
  // The task queue has no further readers of this payload after dispatch.
  sweepTask.owner = undefined;
  const trackedPaths = tracking[slug];
@@ -16166,7 +16241,10 @@ ${staticAnalyticsHtml}
   }
   delete paths[locale];
  }
- if (!localeList.some((locale) => paths[locale])) {
+ const hasCandidateRoute = localeList.some((locale) => paths[locale]);
+ expiredSweepTiming.claimsMs += performance.now() - claimsStartedAt;
+ expiredSweepTiming.claimsCount++;
+ if (!hasCandidateRoute) {
   releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
@@ -16197,7 +16275,10 @@ ${staticAnalyticsHtml}
  // surviving siblings point at another canton's live, non-reciprocal
  // pages. Such a cluster must NOT be treated as full — force zero hreflang
  // so the audit-hreflang invariants (esp. #4) never see the mismatched set.
+ const clusterClaimStartedAt = performance.now();
  const expiredClusterClaim = resolveLocaleClusterClaim(paths, claimedJobPaths);
+ expiredSweepTiming.claimsMs += performance.now() - clusterClaimStartedAt;
+ expiredSweepTiming.claimsCount++;
  const expiredClusterHasHreflang = !cantonDriftCompatSlugs.has(slug)
   && expiredClusterClaim.hasUnclaimedCluster;
  const hreflangLinks = expiredClusterHasHreflang
@@ -16439,6 +16520,8 @@ ${staticAnalyticsHtml}
  // The IT verdict a language shard needs for its archive (see archiveItAnchorNeeded).
  const decideItAnchorForArchive = !localeOwned && locale === 'it' && archiveItAnchorNeeded;
  if (!localeOwned && !decideSiblingIndexability && !decideItAnchorForArchive) continue;
+ const renderStartedAt = performance.now();
+ expiredSweepTiming.renderCount++;
  const __tExpiredSoftLanding = startTimer();
  const __tEjpTitle = phaseTimer();
  const selfUrl = `${BASE_URL}${withSlash(relPath)}`;
@@ -16744,6 +16827,7 @@ ${staticAnalyticsHtml}
   // enter the expired sitemap; skip its full body, cache entry and shard write.
   recordEmit('expired-job-edge-static-skip', __tExpiredSoftLanding);
   expiredCount++;
+  expiredSweepTiming.renderMs += performance.now() - renderStartedAt;
   retainUnclaimedArchiveRoutes(slug, expiredRouteOwner);
   continue;
  }
@@ -16855,6 +16939,7 @@ ${staticAnalyticsHtml}
    : '';
   return currentJobPostingLd;
  };
+ const reuseLookupStartedAt = performance.now();
  const softLandingReuse = localeOwned ? jobsSeoReuse?.lookup(
   locale,
   relPath,
@@ -16869,9 +16954,15 @@ ${staticAnalyticsHtml}
    },
   },
  ) : null;
+ if (localeOwned && jobsSeoReuse) {
+  expiredSweepTiming.reuseLookupMs += performance.now() - reuseLookupStartedAt;
+  expiredSweepTiming.reuseLookupCount++;
+  if (softLandingReuse?.hit) expiredSweepTiming.reuseHitCount++;
+ }
  let softLandingHtml: string;
  let expiredRobotsTag: string;
  if (!softLandingReuse?.hit || jobsSeoReuse?.shouldRender(softLandingReuse)) {
+ expiredSweepTiming.renderBodyCount++;
  const __tEjpBody = phaseTimer();
  // FRO-320: Generate static body content so Google sees real text, not an empty SPA shell.
  // Enriched template ensures >100 words per page for every expired job.
@@ -17072,6 +17163,7 @@ ${staticAnalyticsHtml}
  if (!localeOwned) {
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
   recordEmit('expired-sitemap-indexability', __tExpiredSoftLanding);
+  expiredSweepTiming.renderMs += performance.now() - renderStartedAt;
   continue;
  }
 
@@ -17144,6 +17236,7 @@ ${staticAnalyticsHtml}
   softLandingFullCount++;
  }
  jobsSeoReuse?.finish(softLandingReuse, softLandingHtml);
+ expiredSweepTiming.renderMs += performance.now() - renderStartedAt;
 
  const __tEjpWrite = phaseTimer();
  const canonicalEdgePath = normalizeExpiredJobEdgePath(relPath);
@@ -17294,6 +17387,9 @@ ${staticAnalyticsHtml}
 
  // Release the final partial chunk before the retained-set checkpoint. The
  // cross-locale pass below will read these pages from disk as needed.
+ const finalExpiredSweepTiming = expiredSweepTasks.length % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) !== 0
+  ? expiredSweepTimingDetails()
+  : {};
  await releaseExpiredHtmlCacheChunk();
  maybeForceJobsSeoHtmlGc();
  if (expiredArchiveOverflowPopulation > 0) {
@@ -17313,6 +17409,9 @@ ${staticAnalyticsHtml}
 
  jobsSeoMemContext.sitemap.expiredEntries = expiredSitemapEntryCount;
  logJobsSeoMem('after-expired-cache-population', {
+  ...finalExpiredSweepTiming,
+  expiredSlugIndex: expiredSweepTasks.length,
+  expiredSlugs: expiredSweepTasks.length,
   expiredCount,
   jobsSeoHtmlGcRuns,
   expiredCacheKeys: expiredCacheKeys.size,

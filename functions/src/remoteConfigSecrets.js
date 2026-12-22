@@ -19,8 +19,7 @@ const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 const CACHE_MAX_STALE_MS = 60 * 60 * 1000; // 60 minutes
 const REMOTE_CONFIG_FETCH_TIMEOUT_MS = 8 * 1000; // 8 seconds
 const REMOTE_CONFIG_FETCH_TIMEOUT_CODE = 'REMOTE_CONFIG_FETCH_TIMEOUT';
-let cachedTemplate = null;
-let cacheTimestamp = 0;
+let cachedSnapshot = null;
 
 // In-flight getTemplate() promise, coalesced across concurrent callers on a
 // cold/too-old cache and across stale-while-revalidate refreshes (#5766).
@@ -57,9 +56,8 @@ function startTemplateFetch() {
  });
  const attempt = Promise.race([remoteConfigPromise, timeoutPromise])
  .then((template) => {
- cachedTemplate = template;
- cacheTimestamp = Date.now();
- return template;
+ cachedSnapshot = { template, fetchedAt: Date.now() };
+ return cachedSnapshot;
  })
  .finally(() => {
  clearTimeout(timeoutId);
@@ -73,11 +71,9 @@ function getTemplatePromise() {
  return fetchPromise || startTemplateFetch();
 }
 
-/** Return the cached server-side template without exposing it to the browser. */
-export async function getRemoteConfigTemplate() {
+async function getRemoteConfigSnapshot() {
  const now = Date.now();
- const hasCachedTemplate = cachedTemplate !== null;
- if (!hasCachedTemplate) {
+ if (cachedSnapshot === null) {
  try {
  await getTemplatePromise();
  } catch (error) {
@@ -90,7 +86,7 @@ export async function getRemoteConfigTemplate() {
  throw wrapped;
  }
  } else {
- const age = now - cacheTimestamp;
+ const age = now - cachedSnapshot.fetchedAt;
  if (age > CACHE_TTL_MS && age <= CACHE_MAX_STALE_MS) {
  if (!fetchPromise) {
  const refreshPromise = startTemplateFetch();
@@ -110,15 +106,20 @@ export async function getRemoteConfigTemplate() {
  }
  }
  }
- return cachedTemplate;
+ return cachedSnapshot;
+}
+
+/** Return the cached server-side template without exposing it to the browser. */
+export async function getRemoteConfigTemplate() {
+ return (await getRemoteConfigSnapshot()).template;
 }
 
 /**
  * Fetch a Remote Config parameter value by key.
  * Returns empty string if the key doesn't exist.
  */
-function cachedRemoteConfigValue(key) {
- const param = cachedTemplate.parameters?.[key];
+function remoteConfigDefaultValue(template, key) {
+ const param = template.parameters?.[key];
  if (!param) return '';
 
  // defaultValue can be { value: 'string' } or { useInAppDefault: true }
@@ -153,8 +154,14 @@ export async function getRemoteConfigValue(key) {
   if (LOOP_CLOCK_CORPUS_PAUSED) throw new Error('corpus_account_paused');
   return readCorpusGitHubPat();
  }
- await getRemoteConfigTemplate();
- return cachedRemoteConfigValue(key);
+ const { template } = await getRemoteConfigSnapshot();
+ return remoteConfigDefaultValue(template, key);
+}
+
+/** Keep the public layout flag and its freshness bound to the same template. */
+export async function getArticleLayoutConfigValue() {
+ const { template, fetchedAt } = await getRemoteConfigSnapshot();
+ return { value: remoteConfigDefaultValue(template, 'ARTICLE_DETAIL_LAYOUT_ENABLED'), fetchedAt };
 }
 
 /** Read a feature-control value only while its cached template is within the stale limit. */
@@ -162,12 +169,12 @@ export async function getRemoteConfigValueWithinMaxStaleAge(key) {
   if (key === CORPUS_GITHUB_PAT_KEY && LOOP_CLOCK_CORPUS_PAUSED) {
     throw new Error('corpus_account_paused');
   }
-  await getRemoteConfigTemplate();
-  if (Date.now() - cacheTimestamp > CACHE_MAX_STALE_MS) {
+  const { template, fetchedAt } = await getRemoteConfigSnapshot();
+  if (Date.now() - fetchedAt > CACHE_MAX_STALE_MS) {
     throw new Error('Remote Config template exceeds the maximum stale age');
   }
 
-  return cachedRemoteConfigValue(key);
+  return remoteConfigDefaultValue(template, key);
 }
 
 /**

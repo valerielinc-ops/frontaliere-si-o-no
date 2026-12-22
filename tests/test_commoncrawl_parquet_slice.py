@@ -294,6 +294,9 @@ class PilotTest(unittest.TestCase):
 
 class HistoricalCensusTest(unittest.TestCase):
     def setUp(self):
+        self.prepare_collections(("CC-MAIN-2026-51", "CC-MAIN-2026-47"))
+
+    def prepare_collections(self, crawls):
         from contextlib import contextmanager
         import gzip
         from hashlib import sha256
@@ -305,7 +308,7 @@ class HistoricalCensusTest(unittest.TestCase):
         self.shards = {}
         self.reads = []
         self.receipts = []
-        for index, crawl in enumerate(("CC-MAIN-2026-51", "CC-MAIN-2026-47")):
+        for index, crawl in enumerate(crawls):
             duplicate = "alpha.jobs.personio.com"
             distinct = f"fixture-{index}.jobs.personio.com"
             hosts = [duplicate, distinct, "apply.refline.ch", "apply.refline.ch"]
@@ -444,6 +447,14 @@ class HistoricalCensusTest(unittest.TestCase):
         return json.dumps({"version": 1, "receipts": rows}).encode()
 
     def test_dry_uses_pinned_https_transport_and_emits_only_aggregates(self):
+        self.assert_dry_aggregates("CC-MAIN-2026-47")
+
+    def test_dry_accepts_the_attested_monthly_pair(self):
+        pair = ("CC-MAIN-2027-04", "CC-MAIN-2026-51")
+        self.prepare_collections(pair)
+        self.assert_dry_aggregates(pair[-1], expected_crawls=pair)
+
+    def assert_dry_aggregates(self, last_crawl, **options):
         from hashlib import sha256
         from unittest.mock import Mock
 
@@ -472,12 +483,12 @@ class HistoricalCensusTest(unittest.TestCase):
             connection.request.side_effect = request
             return connection
 
-        result = run_dry(io.BytesIO(payload), digest, connect=connect, clock=lambda: clock, wait=wait)
+        result = run_dry(io.BytesIO(payload), digest, connect=connect, clock=lambda: clock, wait=wait, **options)
         self.assertEqual(result["receipt_sha256"], digest)
         self.assertGreater(result["peak_rss_bytes"], 0)
         self.assertEqual(starts, [i / 2 for i in range(26)])
         self.assertEqual(result["report"]["providers"]["personio.com"]["historical_tenants"], 3)
-        self.assertEqual(result["groups_by_provider_and_collection"]["CC-MAIN-2026-47"],
+        self.assertEqual(result["groups_by_provider_and_collection"][last_crawl],
                          {"personio.com": 1, "refline.ch": 1})
         for private_field in ("fixture-", "alpha", ETAG, "https://"):
             self.assertNotIn(private_field, repr(result))
@@ -503,6 +514,9 @@ class HistoricalCensusTest(unittest.TestCase):
         for candidate, checksum in cases:
             with self.subTest(length=len(candidate)), self.assertRaises(SliceError):
                 run_dry(io.BytesIO(candidate), checksum or sha256(candidate).hexdigest(), connect=connect)
+        with self.assertRaisesRegex(SliceError, "unexpected collection pair"):
+            run_dry(io.BytesIO(payload), sha256(payload).hexdigest(),
+                    expected_crawls=("CC-MAIN-2026-47", "CC-MAIN-2027-04"), connect=connect)
         connect.assert_not_called()
 
     def test_census_inventory_excludes_non_parquet_entries(self):

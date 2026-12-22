@@ -53,6 +53,7 @@ import {
  ARTICLE_DETAIL_ATF_TREATMENT_VARIANT,
  resolveArticleDetailAtfAdVariant,
 } from './shared/articleAtfAdExperiment';
+import { renderArticleLayoutPreviewBootstrap } from './shared/articleLayoutExperiment';
 import { createImageCreditReader, imageObjectCreditFields, renderImageCreditHtml } from './shared/imageCredits.mjs';
 import { computeSectionTopicAssignment } from './articleHubPagesPlugin';
 import { TOPIC_CLUSTERS, TOPIC_HUB_SEGMENT, type TopicLocale } from './topicTaxonomy';
@@ -2035,6 +2036,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
 
  const headTags = ` <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ ${isEvent ? '' : renderArticleLayoutPreviewBootstrap()}
  ${FAVICON_LINKS}
  <title>${esc(htmlPageTitle)}</title>
  <meta name="description" content="${esc(metaDescription)}">

@@ -22,11 +22,15 @@ export class ExpiredSliceOverflow<T> {
   private fd?: number;
   private end = 0;
   private cached?: { entry: Entry; job: T };
+  private cacheMisses = 0;
+  private diskReads = 0;
   private closed = false;
 
   constructor(private readonly tempRoot = os.tmpdir()) {}
 
   get size(): number { return this.entries.size; }
+  get cacheMissCount(): number { return this.cacheMisses; }
+  get diskReadCount(): number { return this.diskReads; }
   /** Enumerate retained aliases without reading any spilled job record. */
   keys(): IterableIterator<string> { return this.entries.keys(); }
   has(slug: string): boolean { return this.entries.has(slug); }
@@ -70,10 +74,12 @@ export class ExpiredSliceOverflow<T> {
     if (!entry) return undefined;
     if (this.cached?.entry === entry) return this.cached.job;
     if (this.fd === undefined) throw new Error('Expired slice overflow is unavailable');
+    this.cacheMisses++;
     const bytes = Buffer.allocUnsafe(entry.length);
     let read = 0;
     while (read < bytes.length) {
       const count = fs.readSync(this.fd, bytes, read, bytes.length - read, entry.offset + read);
+      this.diskReads++;
       if (count === 0) throw new Error('Incomplete expired slice overflow read');
       read += count;
     }

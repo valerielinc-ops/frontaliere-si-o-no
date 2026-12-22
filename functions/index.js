@@ -60,7 +60,7 @@ import { shouldAttemptWelcome } from './src/lib/welcomeTriggerEligibility.js';
 import { handleOutreachReplyTrack } from './src/outreachReplyTrack.js';
 import { handleEmployerInsights } from './src/employerInsights.js';
 import { handleRecaptchaVerification } from './src/recaptchaVerification.js';
-import { getPublicConfigValues } from './src/publicConfig.js';
+import { servePublicConfig } from './src/publicConfig.js';
 import { resolveHouseAdCreativeAssignment } from './src/houseAdCreativeAssignment.js';
 import { getPublicTrafficCurrent, publicTrafficCacheSeconds } from './src/publicTrafficCurrent.js';
 import { getPublicTrafficHistory } from './src/publicTrafficHistory.js';
@@ -683,18 +683,7 @@ export const getPublicConfig = onRequest(
  timeoutSeconds: 30,
  cors: true,
  },
- async (req, res) => {
- try {
- const config = await getPublicConfigValues();
- res.set('Cache-Control', 'public, max-age=300, s-maxage=300');
- res.status(200).json(config);
- } catch (error) {
- console.error('[getPublicConfig]', error instanceof Error ? error.message : String(error));
- // Fail open: empty object → client uses its built-in defaults.
- res.set('Cache-Control', 'no-store');
- res.status(200).json({});
- }
- },
+ servePublicConfig,
 );
 
 // Evaluates creative assignment against Firebase's server Remote Config
