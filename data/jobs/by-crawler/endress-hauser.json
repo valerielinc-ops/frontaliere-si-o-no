@@ -1,7 +1,7 @@
 {
   "crawlerKey": "endress-hauser",
-  "assembledAt": "2026-12-22T11:52:49.452Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T22:15:24.735Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "endress-hauser-90074fc5aed8",
@@ -35,7 +35,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Maschinenf%C3%BChrerin-Rohrfertigung-%28wmd%29-4153/1460167633/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:52:02.151Z",
+      "crawledAt": "2026-12-22T22:12:46.653Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:52:02.151Z",
+      "validThrough": "2027-02-22T22:12:46.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Mitarbeiterin-Elektronikproduktion-in-Dauernachtschicht-%28wmd%29-4153/1460105233/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:52:01.324Z",
+      "crawledAt": "2026-12-22T22:12:46.157Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -151,11 +151,11 @@
           "mitarbeiter-in-elektronikproduktion-w-m-d-endress-hauser-reinach",
           "mitarbeiter-in-elektronikproduktion-in-dauernachtschicht-w-m-d-endress-hauser-reinach"
         ],
-        "fr": [
-          "mitarbeiter-in-elektronikproduktion-w-m-d-endress-hauser-reinach",
+        "de": [
           "mitarbeiter-in-elektronikproduktion-in-dauernachtschicht-w-m-d-endress-hauser-reinach"
         ],
-        "de": [
+        "fr": [
+          "mitarbeiter-in-elektronikproduktion-w-m-d-endress-hauser-reinach",
           "mitarbeiter-in-elektronikproduktion-in-dauernachtschicht-w-m-d-endress-hauser-reinach"
         ]
       },
@@ -175,7 +175,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:52:01.324Z",
+      "validThrough": "2027-02-22T22:12:46.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Productmanager-Level-&-Pressure-%28fmd%29-100-4153/1459840833/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:52:00.926Z",
+      "crawledAt": "2026-12-22T22:12:45.772Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -255,7 +255,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:52:00.926Z",
+      "validThrough": "2027-02-21T22:12:45.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Projektleiter-Instrumentierungs-&-L%C3%B6sungsprojekte-%28fmd%29-100-4153/1459831833/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:52:00.187Z",
+      "crawledAt": "2026-12-22T22:12:45.329Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -338,7 +338,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:52:00.187Z",
+      "validThrough": "2027-02-21T22:12:45.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -372,7 +372,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Project-Manager-Gas-Measurement-CEMS-%28fmd%29-100-4153/1458520933/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:59.713Z",
+      "crawledAt": "2026-12-22T22:12:44.827Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -395,14 +395,14 @@
         "de": [
           "project-manager-gas-measurement-cems-f-m-d-100-endress-hauser-reinach"
         ],
+        "en": [
+          "project-manager-gas-measurement-cems-f-m-d-100-endress-hauser-reinach"
+        ],
         "fr": [
           "project-manager-applications-f-m-d-100-endress-hauser-reinach",
           "project-manager-gas-measurement-cems-f-m-d-100-endress-hauser-reinach"
         ],
         "it": [
-          "project-manager-gas-measurement-cems-f-m-d-100-endress-hauser-reinach"
-        ],
-        "en": [
           "project-manager-gas-measurement-cems-f-m-d-100-endress-hauser-reinach"
         ]
       },
@@ -426,7 +426,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T11:51:59.713Z",
+      "validThrough": "2027-02-16T22:12:44.827Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +461,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Flow-Training-Manager-%28mwd%29-4153/1404371533/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:58.726Z",
+      "crawledAt": "2026-12-22T22:12:44.404Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -507,7 +507,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-06T11:51:58.726Z",
+      "validThrough": "2027-03-06T22:12:44.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -542,7 +542,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Projektleiterin-und-Projektportfoliomanagerin-Elektronik-Produktion-80-100-%28wmd%29-4153/1429325033/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:58.304Z",
+      "crawledAt": "2026-12-22T22:12:44.025Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -591,7 +591,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T11:51:58.304Z",
+      "validThrough": "2027-02-17T22:12:44.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -626,7 +626,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Schnuppertage-Elektronikerin-4153/1426016233/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:57.453Z",
+      "crawledAt": "2026-12-22T22:12:43.606Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -675,7 +675,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:57.453Z",
+      "validThrough": "2027-01-21T22:12:43.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -710,7 +710,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Abteilungsleiterin-Qualit%C3%A4tsvorausplanung-%28fmd%29-4153/1427304933/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:57.099Z",
+      "crawledAt": "2026-12-22T22:12:43.210Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -759,7 +759,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:57.099Z",
+      "validThrough": "2027-01-21T22:12:43.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -793,7 +793,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Schnuppertag-Konstrukteurin-4153/1426016933/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:56.522Z",
+      "crawledAt": "2026-12-22T22:12:42.803Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -842,7 +842,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:56.522Z",
+      "validThrough": "2027-01-21T22:12:42.803Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -877,7 +877,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Schnuppertage-Informatikerin-4153/1426016433/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:56.141Z",
+      "crawledAt": "2026-12-22T22:12:42.418Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -928,7 +928,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:56.141Z",
+      "validThrough": "2027-01-21T22:12:42.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -963,7 +963,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Group-Controlling-Spezialistin-%28wmd%29%2C-80-100-4153/1451704733/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:55.400Z",
+      "crawledAt": "2026-12-22T22:12:41.986Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1009,7 +1009,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:51:55.400Z",
+      "validThrough": "2027-01-25T22:12:41.986Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1044,7 +1044,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Schnuppertag-Logistikerin-4153/1441029433/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:54.139Z",
+      "crawledAt": "2026-12-22T22:12:41.499Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1093,7 +1093,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:54.139Z",
+      "validThrough": "2027-01-21T22:12:41.499Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1127,7 +1127,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Lernender-Anlagef%C3%BChrerin-EFZ-2027-4153/1418186333/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:53.716Z",
+      "crawledAt": "2026-12-22T22:12:41.107Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1181,7 +1181,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:53.716Z",
+      "validThrough": "2027-01-21T22:12:41.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1216,7 +1216,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Strategic-Buyer-Electronics-Components-%28wmd%29-4153/1415399933/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:53.103Z",
+      "crawledAt": "2026-12-22T22:12:40.715Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1242,10 +1242,10 @@
         "it": [
           "strategic-buyer-electronics-components-w-m-d-endress-hauser-reinach"
         ],
-        "de": [
+        "en": [
           "strategic-buyer-electronics-components-w-m-d-endress-hauser-reinach"
         ],
-        "en": [
+        "de": [
           "strategic-buyer-electronics-components-w-m-d-endress-hauser-reinach"
         ],
         "fr": [
@@ -1268,7 +1268,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T11:51:53.103Z",
+      "validThrough": "2027-03-13T22:12:40.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1303,7 +1303,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Project-Administrator-80-100-%28mwd%29-4153/1466587333/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:52.718Z",
+      "crawledAt": "2026-12-22T22:12:40.327Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1349,7 +1349,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:51:52.718Z",
+      "validThrough": "2027-03-16T22:12:40.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1383,7 +1383,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Lernender-Produktionsmechanikerin-EFZ-2027-4153/1418183533/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:52.321Z",
+      "crawledAt": "2026-12-22T22:12:39.924Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1432,7 +1432,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:52.321Z",
+      "validThrough": "2027-01-21T22:12:39.924Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1466,7 +1466,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Lernender-Polymechanikerin-EFZ-2027-4153/1418182733/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:51.614Z",
+      "crawledAt": "2026-12-22T22:12:39.506Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1515,7 +1515,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:51.614Z",
+      "validThrough": "2027-01-21T22:12:39.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1544,12 +1544,13 @@
         "de": "Bei Endress+Hauser geschieht Fortschritt durch Zusammenarbeit. Als weltweit führender Anbieter von Messgeräten gestalten unsere über 18.000 Mitarbeitenden die Zukunft im Bereich der Prozessautomatisierung. Ob bei der Innovation und Umsetzung neuer Technologien im Team, der Zusammenarbeit in der Entwicklung neuer Geräte oder der Stärkung wichtiger Beziehungen zu verschiedenen globalen Industrien: Unsere Arbeit basiert darauf, vertrauensvolle Beziehungen aufzubauen, die allen zum Erfolg verhelfen. Als familiengeführtes Unternehmen schauen wir über kurzfristige Ziele hinaus und arbeiten daran, eine zukunftsorientierte Vision für unsere Mitarbeitenden, unsere Kundinnen und Kunden und die Welt im Allgemeinen zu schaffen.\n\nWir suchen eine*n Engineer Technical Change Management, um unser Team zu ergänzen und technische Änderungsprozesse entlang des gesamten Produktlebenszyklus aktiv zu gestalten. In dieser Rolle leisten Sie einen wichtigen Beitrag dazu, dass Produkt-, Prozess- und Dokumentationsänderungen effizient, transparent und nachhaltig umgesetzt werden. Sie arbeiten in einem dynamischen Umfeld, das Innovation, Qualität und kontinuierliche Verbesserung in den Mittelpunkt stellt. Gemeinsam mit internen Partnern treiben Sie Veränderungen voran und schaffen die Grundlage für langfristigen Produkterfolg.\n\nWorum geht es in der Stelle?\n\nMöchten Sie technische Veränderungen mit Weitblick steuern und nachhaltige Lösungen schaffen?\n\nBegeistert es Sie, komplexe Änderungsprozesse über verschiedene Fachbereiche hinweg erfolgreich zu koordinieren?\n\nArbeiten Sie gerne mit unterschiedlichen Stakeholdern zusammen, um Qualität, Effizienz und Kundennutzen miteinander zu verbinden?\n\nDann erwartet Sie eine Schlüsselrolle im Technical Change Management. In enger Zusammenarbeit mit Entwicklung, Produktion, Qualitätsmanagement und weiteren Fachbereichen sorgen Sie dafür, dass technische Änderungen strukturiert, nachvollziehbar und termingerecht umgesetzt werden. Die Funktion ist innerhalb der Organisation als bereichsübergreifende Engineering-Funktion angesiedelt und bietet Ihnen die Möglichkeit, Prozesse aktiv mitzugestalten und kontinuierlich weiterzuentwickeln.\n\nWelche Aufgaben werden Sie übernehmen?\n\nSie werden:\n\n• Komplexe Engineering Change Requests steuern und deren Umsetzung bereichsübergreifend koordinieren.\n\n• Produkt-, Prozess- und Dokumentationsänderungen unter Berücksichtigung von Qualität, Kosten, Terminen und regulatorischen Anforderungen umsetzen.\n\n• Kennzahlen, Durchlaufzeiten und bestehende Change-Prozesse analysieren sowie Verbesserungspotenziale identifizieren und vorantreiben.\n\n• Mit verschiedenen Fachabteilungen und Kolleginnen und Kollegen innerhalb der Endress+Hauser Gruppe interdisziplinär zusammenarbeiten.\n\n• Transparenz über laufende technische Änderungen schaffen und einen reibungslosen Informationsfluss zwischen allen Beteiligten sicherstellen.\n\n• Zur kontinuierlichen Weiterentwicklung von Change-Management-Prozessen beitragen und Best Practices etablieren.\n\nWas erwarten wir von Ihnen?\n\nSie:\n\n• Verfügen über ein abgeschlossenes Studium im Ingenieurwesen, beispielsweise im Maschinenbau, in der Elektrotechnik oder in einem vergleichbaren Fachgebiet.\n\n• Bringen mindestens fünf Jahre Erfahrung in der Steuerung komplexer und bereichsübergreifender technischer Änderungsprozesse mit.\n\n• Besitzen ein tiefes Verständnis von Produktentwicklungsprozessen, Produktstrukturen und Engineering Workflows.\n\n• Denken ganzheitlich über den gesamten Produktlebenszyklus hinweg und verfügen über ausgeprägte Fähigkeiten im Stakeholdermanagement.\n\n• Überzeugen durch eine umsetzungsstarke, teamorientierte und kundenfokussierte Arbeitsweise.\n\n• Kommunizieren und moderieren sicher in Deutsch und Englisch.\n\nWas können Sie von uns erwarten?\n\n• Wir sind ein familiengeführtes Unternehmen mit großem Engagement und einer nachhaltigen Vision.\n\n• Wir fördern lebenslanges Lernen durch vielfältige Aus- und Weiterbildungsmöglichkeiten, internen Wissenstransfer und E-Learning.\n\n• Wir legen Wert auf eine ausgewogene Work-Life-Balance und bieten flexible Arbeitsmodelle.\n\n• Wir bieten Ihnen ein internationales Arbeitsumfeld mit kurzen Entscheidungswegen und einer offenen, wertschätzenden Unternehmenskultur.\n\n• Wir ermöglichen Ihnen, Verantwortung zu übernehmen und Veränderungen aktiv mitzugestalten.\n\n• Wir schaffen moderne Arbeitsbedingungen und unterstützen Ihre fachliche sowie persönliche Weiterentwicklung.\n\nWie bewerben Sie sich?\n\nUm sich zu bewerben, bitten wir Sie, Ihre Unterlagen auf unserer Karriereseite hochzuladen.\n\nBewerbungen, die uns per E-Mail erreichen, können aus Datenschutzgründen leider nicht berücksichtigt werden.\n\nAgenturen, Personaldienstleister oder ähnliche Unternehmen werden gebeten, von der unaufgeforderten Übermittlung von Profilen und Anfragen zu einer möglichen Zusammenarbeit abzusehen. Derzeit arbeiten wir für diese Stelle nicht mit externen Dienstleistern zusammen. Alle unaufgeforderten Bewerbungen von Dienstleistern werden nicht berücksichtigt und ohne weitere Prüfung gelöscht. Wir bedanken uns für Ihr Verständnis.",
         "fr": "Description\n\nChez Endress+Hauser, le progrès naît de la collaboration. En tant que leader mondial dans le domaine des instruments de mesure, nos plus de 18 000 collaboratrices et collaborateurs façonnent l’avenir de l’automatisation des procédés. Qu’il s’agisse d’innover et de mettre en œuvre de nouvelles technologies en équipe, de collaborer au développement de nouveaux appareils ou de renforcer des relations essentielles avec différents secteurs industriels à travers le monde, notre travail repose sur la création de relations de confiance qui contribuent à la réussite de toutes et tous. En tant qu’entreprise familiale, nous voyons au-delà des objectifs à court terme et œuvrons à la création d’une vision tournée vers l’avenir pour nos collaboratrices et collaborateurs, nos clientes et clients et le monde dans son ensemble.\n\nNous recherchons un·e ingénieur·e en gestion des changements techniques afin de renforcer notre équipe et de contribuer activement à la conception des processus de modification technique tout au long du cycle de vie des produits. Dans ce rôle, vous contribuerez de manière importante à la mise en œuvre efficace, transparente et durable des modifications apportées aux produits, aux processus et à la documentation. Vous travaillerez dans un environnement dynamique qui place l’innovation, la qualité et l’amélioration continue au centre de ses priorités. En collaboration avec des partenaires internes, vous ferez avancer les changements et poserez les bases de la réussite à long terme des produits.\n\nEn quoi consiste le poste ?\n\nSouhaitez-vous piloter les changements techniques avec une vision à long terme et créer des solutions durables ?\n\nAimez-vous coordonner avec succès des processus de modification complexes entre différents domaines d’expertise ?\n\nAimez-vous travailler avec différentes parties prenantes afin de concilier qualité, efficacité et avantages pour la clientèle ?\n\nUn rôle clé dans la gestion des changements techniques vous attend. En étroite collaboration avec les équipes de développement, de production, de gestion de la qualité et d’autres domaines d’expertise, vous veillerez à la mise en œuvre structurée, traçable et dans les délais des modifications techniques. La fonction est intégrée à l’organisation en tant que fonction d’ingénierie transversale et vous offre la possibilité de contribuer activement à la conception des processus et de les faire évoluer en continu.\n\nQuelles seront vos responsabilités ?\n\nVous serez amené·e à :\n\n- Piloter des demandes complexes de modification technique et coordonner leur mise en œuvre dans l’ensemble des domaines concernés.\n- Mettre en œuvre des modifications de produits, de processus et de documentation en tenant compte de la qualité, des coûts, des délais et des exigences réglementaires.\n- Analyser les indicateurs, les délais de traitement et les processus de gestion des changements existants, ainsi qu’identifier et promouvoir des pistes d’amélioration.\n- Collaborer de manière interdisciplinaire avec différents services et collègues au sein du groupe Endress+Hauser.\n- Garantir la transparence concernant les modifications techniques en cours et assurer une circulation fluide de l’information entre toutes les personnes concernées.\n- Contribuer à l’évolution continue des processus de gestion des changements et établir des bonnes pratiques.\n\nQu’attendons-nous de vous ?\n\nVous :\n\n- Êtes titulaire d’un diplôme universitaire en ingénierie, par exemple en génie mécanique, en génie électrique ou dans un domaine comparable.\n- Justifiez d’au moins cinq ans d’expérience dans le pilotage de processus de modification technique complexes et transversaux.\n- Possédez une connaissance approfondie des processus de développement de produits, des structures de produits et des flux de travail d’ingénierie.\n- Avez une vision globale de l’ensemble du cycle de vie des produits et de solides compétences en gestion des parties prenantes.\n- Vous distinguez par votre capacité à concrétiser les projets, votre esprit d’équipe et votre orientation vers la clientèle.\n- Communiquez et animez des échanges avec assurance en allemand et en anglais.\n\nQue pouvez-vous attendre de nous ?\n\n- Nous sommes une entreprise familiale fortement engagée, dotée d’une vision durable.\n- Nous encourageons l’apprentissage tout au long de la vie grâce à diverses possibilités de formation et de perfectionnement, au transfert interne des connaissances et à la formation en ligne.\n- Nous accordons de l’importance à l’équilibre entre vie professionnelle et vie privée et proposons des modèles de travail flexibles.\n- Nous vous offrons un environnement de travail international, des circuits décisionnels courts et une culture d’entreprise ouverte et respectueuse.\n- Nous vous donnons la possibilité d’assumer des responsabilités et de contribuer activement aux changements.\n- Nous proposons des conditions de travail modernes et soutenons votre développement professionnel et personnel.\n\nComment postuler ?\n\nPour postuler, nous vous invitons à téléverser votre dossier de candidature sur notre site Carrières.\n\nPour des raisons de protection des données, nous ne pouvons malheureusement pas prendre en compte les candidatures reçues par courriel.\n\nNous prions les agences, les prestataires de services de recrutement et les entreprises similaires de s’abstenir de nous envoyer spontanément des profils et des demandes concernant une éventuelle collaboration. À l’heure actuelle, nous ne faisons pas appel à des prestataires externes pour ce poste. Toutes les candidatures spontanées envoyées par des prestataires ne seront pas prises en compte et seront supprimées sans autre examen. Nous vous remercions de votre compréhension."
       },
+      "needsRetranslation": true,
       "location": "Reinach",
       "canton": "BL",
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Engineer-Technical-Change-Management-%28wmd%29-4153/1438451533/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:51.255Z",
+      "crawledAt": "2026-12-22T22:12:39.091Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1587,9 +1588,8 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:51.255Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-21T22:12:39.091Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "endress-hauser-d8b6fb9174a3",
@@ -1623,7 +1623,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Lernender-Mechanikpraktikerin-EBA-2027-4153/1418181433/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:50.265Z",
+      "crawledAt": "2026-12-22T22:12:38.683Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1672,7 +1672,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:50.265Z",
+      "validThrough": "2027-01-21T22:12:38.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1707,7 +1707,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Head-of-Department-Sourcing-Indirect-100-%28wmd%29-4153/1292107701/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:49.909Z",
+      "crawledAt": "2026-12-22T22:12:38.261Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1742,7 +1742,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T11:51:49.909Z",
+      "validThrough": "2027-02-24T22:12:38.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1771,12 +1771,13 @@
         "de": "Bei Endress+Hauser geschieht Fortschritt durch Zusammenarbeit. Als weltweit führender Anbieter von Messgeräten gestalten unsere über 18.000 Mitarbeitenden die Zukunft im Bereich der Prozessautomatisierung. Ob bei der Innovation und Umsetzung neuer Technologien im Team, der Zusammenarbeit in der Entwicklung neuer Geräte oder der Stärkung wichtiger Beziehungen zu verschiedenen globalen Industrien: Unsere Arbeit basiert darauf, vertrauensvolle Beziehungen aufzubauen, die allen zum Erfolg verhelfen. Als familiengeführtes Unternehmen schauen wir über kurzfristige Ziele hinaus und arbeiten daran, eine zukunftsorientierte Vision für unsere Mitarbeitenden, unsere Kundinnen und Kunden und die Welt im Allgemeinen zu schaffen.\n\nWir suchen eine*n Project Manager*in Supply Chain, um unsere globalen Lieferketten aktiv weiterzuentwickeln und zukunftsfähig zu gestalten. Unser kontinuierliches Wachstum bietet die Chance, bestehende Prozesse neu zu denken und unsere internationale Supply Chain nachhaltig zu stärken. In dieser Rolle treiben Sie vielfältige internationale Projekte voran, optimieren Prozesse und schaffen durch Digitalisierung und Automatisierung nachhaltige Verbesserungen.\n\nBei Endress+Hauser Flow in Reinach entwickeln und produzieren wir innovative Durchflussmesstechnik für unterschiedlichste industrielle Anwendungen. Als Teil der internationalen Endress+Hauser Gruppe arbeiten wir eng mit unseren weltweiten Standorten Frankreich, China, Indien, USA und Brasilien zusammen, um effiziente und leistungsfähige Prozesse sicherzustellen.\n\nWorum geht es in der Stelle?\n\nBegeistern Sie sich dafür, komplexe und vielseitige Projekte von der ersten Idee bis zur erfolgreichen Umsetzung zu führen? Möchten Sie globale Supply-Chain-Prozesse durch innovative Lösungen und moderne Technologien verbessern? Arbeiten Sie gerne mit Menschen aus unterschiedlichen Fachbereichen und Ländern zusammen, um gemeinsam Veränderungen voranzutreiben?\n\nDann bietet Ihnen diese Position die Möglichkeit, unsere internationale Supply Chain aktiv mitzugestalten. Als Teil unseres Supply-Chain-Teams bei Endress+Hauser Flow arbeiten Sie eng mit den Bereichen Einkauf, Logistik, Produktion und IT sowie mit unseren internationalen Produktionsstandorten zusammen. Dabei verbinden Sie strategische Ziele mitpraxisnahen Lösungen und sorgen für deren erfolgreiche Umsetzung.\n\nWelche Aufgaben werden Sie übernehmen?\n\nSie werden:\n\n• Komplexe, internationale Supply-Chain-Projekte von der Konzeption bis zur erfolgreichen Implementierung eigenverantwortlich leiten und dabei Planung, Ressourcen, Reporting sowie Risiko- und Eskalationsmanagement verantworten.\n\n• Transformations-, Digitalisierungs- und Automatisierungsprojekte gestalten und umsetzen sowie Geschäftsanforderungen, Prozesse und moderne IT-Lösungen miteinander verbinden.\n\n• Globale Supply-Chain-Prozesse in Einkauf, Logistik und Produktion gemeinsam mit den Fachbereichen weiterentwickeln und hinsichtlich Standardisierung, Effizienz und Gesamtkosten optimieren.\n\n• Daten eigenständig analysieren, Verbesserungspotenziale identifizieren und fundierte Entscheidungsgrundlagen für die Weiterentwicklung unserer Prozesse schaffen.\n\n• Interdisziplinäre und internationale Projektteams koordinieren, relevante Stakeholder einbinden und Veränderungen durch gezieltes Change Management begleiten.\n\nWas erwarten wir von Ihnen?\n\nSie:\n\n• Verfügen über ein abgeschlossenes Studium in Wirtschaftsingenieurwesen, Supply Chain Management, Betriebswirtschaft, Ingenieurwissenschaften oder einer vergleichbaren Fachrichtung (FH/Uni).\n\n• Bringen Erfahrung in der Leitung komplexer Projekte mit, idealerweise im internationalen Supply-Chain-, Einkaufs-, Logistik- oder Produktionsumfeld, insbesondere in der Prozessoptimierung und Digitalisierung.\n\n• Überzeugen durch ausgeprägte analytische und konzeptionelle Fähigkeiten sowie eine strukturierte, lösungs- und ergebnisorientierte Arbeitsweise.\n\n• Kommunizieren klar und überzeugend, moderieren unterschiedliche Interessen und arbeiten gerne eigeninitiativ mit internationalen und bereichsübergreifenden Teams zusammen.\n\n• Beherrschen Deutsch und Englisch gut und sind bereit, für internationale Projekte gelegentlich zu reisen.\n\n• Verfügen idealerweise über Kenntnisse in SAP S/4HANA und digitalen Supply-Chain-Lösungen.\n\nWas können Sie von uns erwarten?\n\n• Wir sind ein familiengeführtes Unternehmen mit grossem Engagement und einer nachhaltigen Vision.\n\n• Wir fördern lebenslanges Lernen durch vielfältige Aus- und Weiterbildungsmöglichkeiten, internen Wissenstransfer und E-Learning.\n\n• Wir bieten Ihnen die Möglichkeit, internationale Projekte aktiv mitzugestalten, Verantwortung zu übernehmen und nachhaltige Verbesserungen in unserer globalen Supply Chain zu bewirken.\n\n• Wir legen Wert auf eine ausgewogene Work-Life-Balance und unterstützen flexible Arbeitsmodelle, die berufliche und persönliche Bedürfnisse miteinander verbinden.\n\n• Wir fördern eine offene und wertschätzende Zusammenarbeit, in der unterschiedliche Perspektiven willkommen sind und gemeinsame Erfolge zählen.\n\n• Wir bieten ein internationales Arbeitsumfeld mit spannenden Entwicklungsmöglichkeiten und Raum für eigene Ideen und neue Lösungsansätze.\n\nWie bewerben Sie sich?\n\nUm sich zu bewerben, bitten wir Sie, Ihre Unterlagen auf unserer Karriereseite hochzuladen.\n\nBewerbungen, die uns per E-Mail erreichen, können aus Datenschutzgründen leider nicht berücksichtigt werden.\n\nAgenturen, Personaldienstleister oder ähnliche Unternehmen werden gebeten, von der unaufgeforderten Übermittlung von Profilen und Anfragen zu einer möglichen Zusammenarbeit abzusehen. Derzeit arbeiten wir für diese Stelle nicht mit externen Dienstleistern zusammen. Alle unaufgeforderten Bewerbungen von Dienstleistern werden nicht berücksichtigt und ohne weitere Prüfung gelöscht. Wir bedanken uns für Ihr Verständnis.\n\n#LI-LP2",
         "fr": "Description\n\nChez Endress+Hauser, le progrès passe par la collaboration. En tant que fournisseur mondial de premier plan d’instruments de mesure, nos plus de 18 000 collaborateurs façonnent l’avenir de l’automatisation des procédés. Qu’il s’agisse d’innover et de mettre en œuvre de nouvelles technologies en équipe, de collaborer au développement de nouveaux appareils ou de renforcer des relations importantes avec diverses industries à l’échelle mondiale, notre travail repose sur la création de relations de confiance qui permettent à chacun de réussir. En tant qu’entreprise familiale, nous voyons au-delà des objectifs à court terme et œuvrons à créer une vision tournée vers l’avenir pour nos collaborateurs, nos clientes et clients et le monde en général.\n\nNous recherchons\n\nUn·e chef·fe de projet en chaîne d’approvisionnement pour contribuer activement au développement de nos chaînes d’approvisionnement mondiales et les rendre pérennes. Notre croissance continue nous offre l’occasion de repenser les processus existants et de renforcer durablement notre chaîne d’approvisionnement internationale. Dans ce rôle, vous faites avancer divers projets internationaux, optimisez les processus et apportez des améliorations durables grâce à la numérisation et à l’automatisation.\n\nChez Endress+Hauser Flow, à Reinach, nous développons et produisons des technologies innovantes de mesure de débit pour les applications industrielles les plus diverses. En tant que membre du groupe international Endress+Hauser, nous collaborons étroitement avec nos sites dans le monde entier, en France, en Chine, en Inde, aux USA et au Brésil, afin de garantir des processus efficaces et performants.\n\nEn quoi consiste le poste ?\n\n* Vous passionnez-vous pour le pilotage de projets complexes et variés, de la première idée à leur mise en œuvre réussie ?\n* Souhaitez-vous améliorer les processus mondiaux de la chaîne d’approvisionnement grâce à des solutions innovantes et à des technologies modernes ?\n* Aimez-vous travailler avec des personnes issues de différents domaines et pays afin de faire avancer les changements ensemble ?\n\nCe poste vous offre alors la possibilité de contribuer activement à façonner notre chaîne d’approvisionnement internationale. Au sein de notre équipe de la chaîne d’approvisionnement chez Endress+Hauser Flow, vous travaillez en étroite collaboration avec les services des achats, de la logistique, de la production et de l’IT, ainsi qu’avec nos sites de production internationaux. Vous reliez ainsi les objectifs stratégiques à des solutions concrètes et veillez à leur mise en œuvre réussie.\n\nQuelles seront vos missions ?\n\n- Diriger de manière autonome des projets complexes et internationaux liés à la chaîne d’approvisionnement, de leur conception à leur mise en œuvre réussie, et assumer la responsabilité de la planification, des ressources, du reporting, ainsi que de la gestion des risques et des escalades.\n- Concevoir et mettre en œuvre des projets de transformation, de numérisation et d’automatisation, et relier les exigences métier, les processus et les solutions IT modernes.\n- Faire évoluer les processus mondiaux de la chaîne d’approvisionnement dans les achats, la logistique et la production avec les services concernés, et les optimiser en matière de standardisation, d’efficacité et de coûts totaux.\n- Analyser les données de manière autonome, identifier les possibilités d’amélioration et établir des bases décisionnelles solides pour faire évoluer nos processus.\n- Coordonner des équipes de projet interdisciplinaires et internationales, impliquer les parties prenantes concernées et accompagner les changements au moyen d’une gestion du changement ciblée.\n\nQu’attendons-nous de vous ?\n\n- Vous êtes titulaire d’un diplôme en ingénierie de gestion, en Supply Chain Management, en gestion d’entreprise, en sciences de l’ingénieur ou dans une discipline comparable (FH/Uni).\n- Vous avez de l’expérience dans la direction de projets complexes, idéalement dans un contexte international lié à la chaîne d’approvisionnement, aux achats, à la logistique ou à la production, notamment en matière d’optimisation des processus et de numérisation.\n- Vous vous distinguez par de solides capacités d’analyse et de conception, ainsi que par une méthode de travail structurée, axée sur les solutions et les résultats.\n- Vous communiquez avec clarté et conviction, savez concilier des intérêts divergents et aimez travailler de votre propre initiative avec des équipes internationales et transversales.\n- Vous maîtrisez bien l’allemand et l’anglais et êtes disposé·e à effectuer des déplacements occasionnels dans le cadre de projets internationaux.\n- Vous avez idéalement des connaissances de SAP S/4HANA et des solutions numériques de chaîne d’approvisionnement.\n\nQue pouvez-vous attendre de nous ?\n\n- Nous sommes une entreprise familiale, portée par un fort engagement et une vision durable.\n- Nous encourageons l’apprentissage tout au long de la vie grâce à de nombreuses possibilités de formation et de perfectionnement, au transfert interne des connaissances et à l’E-Learning.\n- Nous vous offrons la possibilité de contribuer activement à des projets internationaux, d’assumer des responsabilités et d’apporter des améliorations durables à notre chaîne d’approvisionnement mondiale.\n- Nous accordons de l’importance à un équilibre harmonieux entre vie professionnelle et vie privée et favorisons des modèles de travail flexibles conciliant les besoins professionnels et personnels.\n- Nous encourageons une collaboration ouverte et respectueuse, où les différentes perspectives sont les bienvenues et où les réussites collectives comptent.\n- Nous proposons un environnement de travail international offrant des perspectives d’évolution stimulantes et une place pour vos propres idées et de nouvelles approches.\n\nComment postuler ?\n\nPour postuler, nous vous invitons à téléverser votre dossier sur notre page carrières.\n\nPour des raisons de protection des données, nous ne pouvons malheureusement pas prendre en compte les candidatures reçues par e-mail.\n\nNous prions les agences, les prestataires de services de personnel et les entreprises similaires de s’abstenir de nous transmettre spontanément des profils ou des demandes concernant une éventuelle collaboration. Nous ne travaillons actuellement avec aucun prestataire externe pour ce poste. Toutes les candidatures spontanées envoyées par des prestataires ne seront pas prises en compte et seront supprimées sans examen complémentaire. Nous vous remercions de votre compréhension."
       },
+      "needsRetranslation": true,
       "location": "Reinach",
       "canton": "BL",
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Project-Managerin-Supply-Chain-%28wmd%29-4153/1466369533/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:49.018Z",
+      "crawledAt": "2026-12-22T22:12:37.832Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1825,9 +1826,8 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:51:49.018Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-15T22:12:37.832Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "endress-hauser-c3a8fa3d7df2",
@@ -1861,7 +1861,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Schichtleiterin-Elektronikfertigung-%28mwd%29-4153/1460749533/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:48.046Z",
+      "crawledAt": "2026-12-22T22:12:37.414Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1910,7 +1910,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T11:51:48.046Z",
+      "validThrough": "2027-02-23T22:12:37.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1945,7 +1945,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Ingenieurin-industrielle-Mess-und-Pr%C3%BCftechnik-%28wmd%29-4153/1461876533/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:47.459Z",
+      "crawledAt": "2026-12-22T22:12:36.999Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1994,7 +1994,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T11:51:47.459Z",
+      "validThrough": "2027-02-28T22:12:36.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2028,7 +2028,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Mitarbeiterin-Sensorfertigung-%28wmd%29-4153/1457723333/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:46.863Z",
+      "crawledAt": "2026-12-22T22:12:36.554Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2079,7 +2079,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T11:51:46.863Z",
+      "validThrough": "2027-02-14T22:12:36.554Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2113,7 +2113,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-ITOT-Service-Manager-%28mwd%29-4153/1274773301/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:46.020Z",
+      "crawledAt": "2026-12-22T22:12:36.131Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2148,7 +2148,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:46.020Z",
+      "validThrough": "2027-01-21T22:12:36.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2183,7 +2183,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Schnuppertag-FachmannFachfrau-Betriebsunterhalt-4153/1426014433/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:45.581Z",
+      "crawledAt": "2026-12-22T22:12:35.725Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2232,7 +2232,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:45.581Z",
+      "validThrough": "2027-01-21T22:12:35.725Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2267,7 +2267,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-HR-Expertin-Talent-Acquisition-%28wmd%29-4153/1450678733/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:45.220Z",
+      "crawledAt": "2026-12-22T22:12:35.319Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2302,7 +2302,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T11:51:45.220Z",
+      "validThrough": "2027-02-19T22:12:35.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2336,7 +2336,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Produkt-Manager-Coriolis-%28wmd%29-4153/1448095833/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:44.844Z",
+      "crawledAt": "2026-12-22T22:12:34.927Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2371,7 +2371,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:44.844Z",
+      "validThrough": "2027-01-21T22:12:34.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2406,7 +2406,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Schnuppertag-Anlagenf%C3%BChrerin-4153/1426013833/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:44.479Z",
+      "crawledAt": "2026-12-22T22:12:34.523Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2455,7 +2455,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:44.479Z",
+      "validThrough": "2027-01-21T22:12:34.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2490,7 +2490,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Schnuppertage-Poly-Produktionsmechanikerin-4153/1426013533/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:44.091Z",
+      "crawledAt": "2026-12-22T22:12:12.436Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2539,7 +2539,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:44.091Z",
+      "validThrough": "2027-01-21T22:12:12.436Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2573,7 +2573,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Principal-Expert-Produktmanager-&-Business-Driver-Ultraschall-Flow-%28wmd%29-4153/1449858833/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:51:43.727Z",
+      "crawledAt": "2026-12-22T22:12:12.051Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2622,8 +2622,80 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:43.727Z",
+      "validThrough": "2027-01-21T22:12:12.051Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "endress-hauser-ed8e2a0f8519",
+      "slug": "team-lead-digitalization-integration-projects-m-f-d-endress-hauser-reinach",
+      "slugByLocale": {
+        "en": "team-lead-digitalization-integration-projects-m-f-d-endress-hauser-reinach",
+        "de": "teamleiter-digitalization-integration-projects-m-f-d-endress-hauser-reinach",
+        "fr": "chef-d-equipe-digitalization-integration-projects-m-f-d-endress-hauser-reinach",
+        "it": "team-lead-digitalization-integration-projects-m-f-d-endress-hauser-reinach"
+      },
+      "company": "Endress+Hauser",
+      "companyKey": "endress-hauser",
+      "companyDomain": "endress.com",
+      "title": "Team Lead, Digitalization & Integration Projects - m/f/d",
+      "titleByLocale": {
+        "en": "Team Lead, Digitalization & Integration Projects - m/f/d",
+        "it": "Capo Team, Digitalization & Integration Projects - m/f/d",
+        "de": "Teamleiter, Digitalization & Integration Projects - m/f/d",
+        "fr": "Chef d'équipe, Digitalization & Integration Projects - m/f/d"
+      },
+      "description": "At Endress+Hauser, progress happens by working together. As the global leader in measurement instrumentation, with over 18,000 employees, we shape the future in the field of process automation. Whether developing and realizing new technology as a team, collaborating to build instrumentation, or strengthening vital relationships with countless global industries, we work to create trusted relationships that help everyone thrive. As a family-owned company, we look beyond short-term moves and work to create a vision that is forward-thinking for our people, our clients, and the world at large.\n\nWe are looking for a Team Lead, Digitalization & Integration Projects to join Endress+Hauser Digital Solutions and lead a team of five professionals in delivering digitalization and integration projects that create tangible value for our customers. Based in Reinach, Switzerland, Digital Solutions is Endress+Hauser Group’s Product Center for Industrial Internet of Things, digitalization, digital communication, integration, Plant Asset Management and digital solutions, helping process industries unlock the value of connected technologies and data.\n\nWhat is the role about?\n\nAre you an experienced leader who enjoys combining technology, customer needs and commercial opportunities? Do you have the drive to turn digital solutions into successful customer projects? Can you build strong relationships across Sales Centers, Product Centers and Business Development while developing a high-performing team?\n\nAs Team Lead, Digitalization & Integration Projects, you will lead a team of five professionals and take responsibility for the technical, commercial and operational direction of project-based Digital Solutions offerings. You will help identify new opportunities, strengthen collaboration across the Endress+Hauser Group and develop scalable ways of delivering digital solutions. This is a hands-on leadership role where your ability to combine project expertise, business understanding and people leadership will contribute directly to the growth of Digital Solutions.\n\nWhich tasks will you perform?\n\nYou will:\n\n• Lead and develop a team of five professionals, coaching project leaders and fostering a culture of accountability, collaboration, continuous learning and professional growth.\n\n• Build trusted relationships with Sales Centers, Product Centers, Business Development and other internal stakeholders to align customer needs, opportunities and project execution.\n\n• Drive commercial growth by managing the project pipeline, supporting acquisitions and quotations, and contributing to order intake and strategic customer opportunities.\n\n• Own the technical and commercial direction of project-based Digital Solutions offerings, ensuring solutions are customer-focused, scalable, profitable and aligned with business strategy.\n\n• Identify opportunities to expand repeatable solution offerings by addressing portfolio gaps and developing reusable frameworks, templates and delivery models.\n\n• Drive operational excellence by improving processes, establishing clear ways of working and using relevant KPIs to increase efficiency, transparency and delivery quality.\n\nWhat do we expect from you?\n\nYou:\n\n• Bring proven experience in leading, coaching and developing high-performing teams in project management, business development, digital solutions or a comparable environment.\n\n• Have a strong understanding of Industrial IoT solutions, digital architectures and process automation technologies, including technologies such as HART, PROFIBUS, PROFINET, WirelessHART and APL.\n\n• Combine technical understanding with strong commercial and solution-oriented business acumen, connecting customer needs, technical decisions, project execution and business objectives.\n\n• Are entrepreneurial and growth-oriented, with a hands-on approach and a strong drive to identify opportunities and deliver measurable business impact.\n\n• Build effective relationships and communicate confidently across functions, cultures and decision levels within an international and global matrix organization.\n\n• Are adaptable and resilient, comfortable navigating complexity and change while remaining focused on delivering results and continuously developing your knowledge.\n\n• Have experience with sales enablement and project management tools such as Salesforce and Planview.\n\n• Have strong English skills; additional languages are an advantage, and you are willing to travel as required by the role.\n\nWhat can you expect from us?\n\n• A dynamic and innovative work environment at the forefront of digital transformation.\n\n• A flexible and family-friendly work culture that supports work-life balance.\n\n• Competitive salary and benefits package, including health and wellness programs.\n\n• The security and prospects of an international, family-owned company that supports sustainability and diversity and has a long-term vision.\n\n• We promote lifelong learning and provide opportunities to develop your expertise, share knowledge and grow professionally.\n\n• You will work in an international environment where collaboration across teams, products and locations is central to how we develop technology.\n\n• You will have the opportunity to influence our technology direction and help build the capabilities, standards and ways of working that support sustainable growth.\n\nHow do you apply?\n\nTo apply we kindly ask you to upload your documents on our career page. Applications sent to us by E-Mail can unfortunately not be considered due to Data Privacy Considerations.\n\nAgencies, HR service providers, or similar entities are kindly requested to refrain from unsolicited submission of profiles and inquiries regarding potential collaboration. Currently, we do not engage with external service providers for this role. Any unsolicited applications will be disregarded and deleted without further consideration. We appreciate your understanding.\n\n#LI-DL1",
+      "descriptionByLocale": {
+        "en": "At Endress+Hauser, progress happens by working together. As the global leader in measurement instrumentation, with over 18,000 employees, we shape the future in the field of process automation. Whether developing and realizing new technology as a team, collaborating to build instrumentation, or strengthening vital relationships with countless global industries, we work to create trusted relationships that help everyone thrive. As a family-owned company, we look beyond short-term moves and work to create a vision that is forward-thinking for our people, our clients, and the world at large.\n\nWe are looking for a Team Lead, Digitalization & Integration Projects to join Endress+Hauser Digital Solutions and lead a team of five professionals in delivering digitalization and integration projects that create tangible value for our customers. Based in Reinach, Switzerland, Digital Solutions is Endress+Hauser Group’s Product Center for Industrial Internet of Things, digitalization, digital communication, integration, Plant Asset Management and digital solutions, helping process industries unlock the value of connected technologies and data.\n\nWhat is the role about?\n\nAre you an experienced leader who enjoys combining technology, customer needs and commercial opportunities? Do you have the drive to turn digital solutions into successful customer projects? Can you build strong relationships across Sales Centers, Product Centers and Business Development while developing a high-performing team?\n\nAs Team Lead, Digitalization & Integration Projects, you will lead a team of five professionals and take responsibility for the technical, commercial and operational direction of project-based Digital Solutions offerings. You will help identify new opportunities, strengthen collaboration across the Endress+Hauser Group and develop scalable ways of delivering digital solutions. This is a hands-on leadership role where your ability to combine project expertise, business understanding and people leadership will contribute directly to the growth of Digital Solutions.\n\nWhich tasks will you perform?\n\nYou will:\n\n• Lead and develop a team of five professionals, coaching project leaders and fostering a culture of accountability, collaboration, continuous learning and professional growth.\n\n• Build trusted relationships with Sales Centers, Product Centers, Business Development and other internal stakeholders to align customer needs, opportunities and project execution.\n\n• Drive commercial growth by managing the project pipeline, supporting acquisitions and quotations, and contributing to order intake and strategic customer opportunities.\n\n• Own the technical and commercial direction of project-based Digital Solutions offerings, ensuring solutions are customer-focused, scalable, profitable and aligned with business strategy.\n\n• Identify opportunities to expand repeatable solution offerings by addressing portfolio gaps and developing reusable frameworks, templates and delivery models.\n\n• Drive operational excellence by improving processes, establishing clear ways of working and using relevant KPIs to increase efficiency, transparency and delivery quality.\n\nWhat do we expect from you?\n\nYou:\n\n• Bring proven experience in leading, coaching and developing high-performing teams in project management, business development, digital solutions or a comparable environment.\n\n• Have a strong understanding of Industrial IoT solutions, digital architectures and process automation technologies, including technologies such as HART, PROFIBUS, PROFINET, WirelessHART and APL.\n\n• Combine technical understanding with strong commercial and solution-oriented business acumen, connecting customer needs, technical decisions, project execution and business objectives.\n\n• Are entrepreneurial and growth-oriented, with a hands-on approach and a strong drive to identify opportunities and deliver measurable business impact.\n\n• Build effective relationships and communicate confidently across functions, cultures and decision levels within an international and global matrix organization.\n\n• Are adaptable and resilient, comfortable navigating complexity and change while remaining focused on delivering results and continuously developing your knowledge.\n\n• Have experience with sales enablement and project management tools such as Salesforce and Planview.\n\n• Have strong English skills; additional languages are an advantage, and you are willing to travel as required by the role.\n\nWhat can you expect from us?\n\n• A dynamic and innovative work environment at the forefront of digital transformation.\n\n• A flexible and family-friendly work culture that supports work-life balance.\n\n• Competitive salary and benefits package, including health and wellness programs.\n\n• The security and prospects of an international, family-owned company that supports sustainability and diversity and has a long-term vision.\n\n• We promote lifelong learning and provide opportunities to develop your expertise, share knowledge and grow professionally.\n\n• You will work in an international environment where collaboration across teams, products and locations is central to how we develop technology.\n\n• You will have the opportunity to influence our technology direction and help build the capabilities, standards and ways of working that support sustainable growth.\n\nHow do you apply?\n\nTo apply we kindly ask you to upload your documents on our career page. Applications sent to us by E-Mail can unfortunately not be considered due to Data Privacy Considerations.\n\nAgencies, HR service providers, or similar entities are kindly requested to refrain from unsolicited submission of profiles and inquiries regarding potential collaboration. Currently, we do not engage with external service providers for this role. Any unsolicited applications will be disregarded and deleted without further consideration. We appreciate your understanding.\n\n#LI-DL1",
+        "it": "At Endress+Hauser, progress happens by working together. As the global leader in measurement instrumentation, with over 18,000 employees, we shape the future in the field of process automation. Whether developing and realizing new technology as a team, collaborating to build instrumentation, or strengthening vital relationships with countless global industries, we work to create trusted relationships that help everyone thrive. As a family-owned company, we look beyond short-term moves and work to create a vision that is forward-thinking for our people, our clients, and the world at large.\n\nWe are looking for a Team Lead, Digitalization & Integration Projects to join Endress+Hauser Digital Solutions and lead a team of five professionals in delivering digitalization and integration projects that create tangible value for our customers. Based in Reinach, Switzerland, Digital Solutions is Endress+Hauser Group’s Product Center for Industrial Internet of Things, digitalization, digital communication, integration, Plant Asset Management and digital solutions, helping process industries unlock the value of connected technologies and data.\n\nWhat is the role about?\n\nAre you an experienced leader who enjoys combining technology, customer needs and commercial opportunities? Do you have the drive to turn digital solutions into successful customer projects? Can you build strong relationships across Sales Centers, Product Centers and Business Development while developing a high-performing team?\n\nAs Team Lead, Digitalization & Integration Projects, you will lead a team of five professionals and take responsibility for the technical, commercial and operational direction of project-based Digital Solutions offerings. You will help identify new opportunities, strengthen collaboration across the Endress+Hauser Group and develop scalable ways of delivering digital solutions. This is a hands-on leadership role where your ability to combine project expertise, business understanding and people leadership will contribute directly to the growth of Digital Solutions.\n\nWhich tasks will you perform?\n\nYou will:\n\n• Lead and develop a team of five professionals, coaching project leaders and fostering a culture of accountability, collaboration, continuous learning and professional growth.\n\n• Build trusted relationships with Sales Centers, Product Centers, Business Development and other internal stakeholders to align customer needs, opportunities and project execution.\n\n• Drive commercial growth by managing the project pipeline, supporting acquisitions and quotations, and contributing to order intake and strategic customer opportunities.\n\n• Own the technical and commercial direction of project-based Digital Solutions offerings, ensuring solutions are customer-focused, scalable, profitable and aligned with business strategy.\n\n• Identify opportunities to expand repeatable solution offerings by addressing portfolio gaps and developing reusable frameworks, templates and delivery models.\n\n• Drive operational excellence by improving processes, establishing clear ways of working and using relevant KPIs to increase efficiency, transparency and delivery quality.\n\nWhat do we expect from you?\n\nYou:\n\n• Bring proven experience in leading, coaching and developing high-performing teams in project management, business development, digital solutions or a comparable environment.\n\n• Have a strong understanding of Industrial IoT solutions, digital architectures and process automation technologies, including technologies such as HART, PROFIBUS, PROFINET, WirelessHART and APL.\n\n• Combine technical understanding with strong commercial and solution-oriented business acumen, connecting customer needs, technical decisions, project execution and business objectives.\n\n• Are entrepreneurial and growth-oriented, with a hands-on approach and a strong drive to identify opportunities and deliver measurable business impact.\n\n• Build effective relationships and communicate confidently across functions, cultures and decision levels within an international and global matrix organization.\n\n• Are adaptable and resilient, comfortable navigating complexity and change while remaining focused on delivering results and continuously developing your knowledge.\n\n• Have experience with sales enablement and project management tools such as Salesforce and Planview.\n\n• Have strong English skills; additional languages are an advantage, and you are willing to travel as required by the role.\n\nWhat can you expect from us?\n\n• A dynamic and innovative work environment at the forefront of digital transformation.\n\n• A flexible and family-friendly work culture that supports work-life balance.\n\n• Competitive salary and benefits package, including health and wellness programs.\n\n• The security and prospects of an international, family-owned company that supports sustainability and diversity and has a long-term vision.\n\n• We promote lifelong learning and provide opportunities to develop your expertise, share knowledge and grow professionally.\n\n• You will work in an international environment where collaboration across teams, products and locations is central to how we develop technology.\n\n• You will have the opportunity to influence our technology direction and help build the capabilities, standards and ways of working that support sustainable growth.\n\nHow do you apply?\n\nTo apply we kindly ask you to upload your documents on our career page. Applications sent to us by E-Mail can unfortunately not be considered due to Data Privacy Considerations.\n\nAgencies, HR service providers, or similar entities are kindly requested to refrain from unsolicited submission of profiles and inquiries regarding potential collaboration. Currently, we do not engage with external service providers for this role. Any unsolicited applications will be disregarded and deleted without further consideration. We appreciate your understanding.\n\n#LI-DL1",
+        "de": "At Endress+Hauser, progress happens by working together. As the global leader in measurement instrumentation, with over 18,000 employees, we shape the future in the field of process automation. Whether developing and realizing new technology as a team, collaborating to build instrumentation, or strengthening vital relationships with countless global industries, we work to create trusted relationships that help everyone thrive. As a family-owned company, we look beyond short-term moves and work to create a vision that is forward-thinking for our people, our clients, and the world at large.\n\nWe are looking for a Team Lead, Digitalization & Integration Projects to join Endress+Hauser Digital Solutions and lead a team of five professionals in delivering digitalization and integration projects that create tangible value for our customers. Based in Reinach, Switzerland, Digital Solutions is Endress+Hauser Group’s Product Center for Industrial Internet of Things, digitalization, digital communication, integration, Plant Asset Management and digital solutions, helping process industries unlock the value of connected technologies and data.\n\nWhat is the role about?\n\nAre you an experienced leader who enjoys combining technology, customer needs and commercial opportunities? Do you have the drive to turn digital solutions into successful customer projects? Can you build strong relationships across Sales Centers, Product Centers and Business Development while developing a high-performing team?\n\nAs Team Lead, Digitalization & Integration Projects, you will lead a team of five professionals and take responsibility for the technical, commercial and operational direction of project-based Digital Solutions offerings. You will help identify new opportunities, strengthen collaboration across the Endress+Hauser Group and develop scalable ways of delivering digital solutions. This is a hands-on leadership role where your ability to combine project expertise, business understanding and people leadership will contribute directly to the growth of Digital Solutions.\n\nWhich tasks will you perform?\n\nYou will:\n\n• Lead and develop a team of five professionals, coaching project leaders and fostering a culture of accountability, collaboration, continuous learning and professional growth.\n\n• Build trusted relationships with Sales Centers, Product Centers, Business Development and other internal stakeholders to align customer needs, opportunities and project execution.\n\n• Drive commercial growth by managing the project pipeline, supporting acquisitions and quotations, and contributing to order intake and strategic customer opportunities.\n\n• Own the technical and commercial direction of project-based Digital Solutions offerings, ensuring solutions are customer-focused, scalable, profitable and aligned with business strategy.\n\n• Identify opportunities to expand repeatable solution offerings by addressing portfolio gaps and developing reusable frameworks, templates and delivery models.\n\n• Drive operational excellence by improving processes, establishing clear ways of working and using relevant KPIs to increase efficiency, transparency and delivery quality.\n\nWhat do we expect from you?\n\nYou:\n\n• Bring proven experience in leading, coaching and developing high-performing teams in project management, business development, digital solutions or a comparable environment.\n\n• Have a strong understanding of Industrial IoT solutions, digital architectures and process automation technologies, including technologies such as HART, PROFIBUS, PROFINET, WirelessHART and APL.\n\n• Combine technical understanding with strong commercial and solution-oriented business acumen, connecting customer needs, technical decisions, project execution and business objectives.\n\n• Are entrepreneurial and growth-oriented, with a hands-on approach and a strong drive to identify opportunities and deliver measurable business impact.\n\n• Build effective relationships and communicate confidently across functions, cultures and decision levels within an international and global matrix organization.\n\n• Are adaptable and resilient, comfortable navigating complexity and change while remaining focused on delivering results and continuously developing your knowledge.\n\n• Have experience with sales enablement and project management tools such as Salesforce and Planview.\n\n• Have strong English skills; additional languages are an advantage, and you are willing to travel as required by the role.\n\nWhat can you expect from us?\n\n• A dynamic and innovative work environment at the forefront of digital transformation.\n\n• A flexible and family-friendly work culture that supports work-life balance.\n\n• Competitive salary and benefits package, including health and wellness programs.\n\n• The security and prospects of an international, family-owned company that supports sustainability and diversity and has a long-term vision.\n\n• We promote lifelong learning and provide opportunities to develop your expertise, share knowledge and grow professionally.\n\n• You will work in an international environment where collaboration across teams, products and locations is central to how we develop technology.\n\n• You will have the opportunity to influence our technology direction and help build the capabilities, standards and ways of working that support sustainable growth.\n\nHow do you apply?\n\nTo apply we kindly ask you to upload your documents on our career page. Applications sent to us by E-Mail can unfortunately not be considered due to Data Privacy Considerations.\n\nAgencies, HR service providers, or similar entities are kindly requested to refrain from unsolicited submission of profiles and inquiries regarding potential collaboration. Currently, we do not engage with external service providers for this role. Any unsolicited applications will be disregarded and deleted without further consideration. We appreciate your understanding.\n\n#LI-DL1",
+        "fr": "At Endress+Hauser, progress happens by working together. As the global leader in measurement instrumentation, with over 18,000 employees, we shape the future in the field of process automation. Whether developing and realizing new technology as a team, collaborating to build instrumentation, or strengthening vital relationships with countless global industries, we work to create trusted relationships that help everyone thrive. As a family-owned company, we look beyond short-term moves and work to create a vision that is forward-thinking for our people, our clients, and the world at large.\n\nWe are looking for a Team Lead, Digitalization & Integration Projects to join Endress+Hauser Digital Solutions and lead a team of five professionals in delivering digitalization and integration projects that create tangible value for our customers. Based in Reinach, Switzerland, Digital Solutions is Endress+Hauser Group’s Product Center for Industrial Internet of Things, digitalization, digital communication, integration, Plant Asset Management and digital solutions, helping process industries unlock the value of connected technologies and data.\n\nWhat is the role about?\n\nAre you an experienced leader who enjoys combining technology, customer needs and commercial opportunities? Do you have the drive to turn digital solutions into successful customer projects? Can you build strong relationships across Sales Centers, Product Centers and Business Development while developing a high-performing team?\n\nAs Team Lead, Digitalization & Integration Projects, you will lead a team of five professionals and take responsibility for the technical, commercial and operational direction of project-based Digital Solutions offerings. You will help identify new opportunities, strengthen collaboration across the Endress+Hauser Group and develop scalable ways of delivering digital solutions. This is a hands-on leadership role where your ability to combine project expertise, business understanding and people leadership will contribute directly to the growth of Digital Solutions.\n\nWhich tasks will you perform?\n\nYou will:\n\n• Lead and develop a team of five professionals, coaching project leaders and fostering a culture of accountability, collaboration, continuous learning and professional growth.\n\n• Build trusted relationships with Sales Centers, Product Centers, Business Development and other internal stakeholders to align customer needs, opportunities and project execution.\n\n• Drive commercial growth by managing the project pipeline, supporting acquisitions and quotations, and contributing to order intake and strategic customer opportunities.\n\n• Own the technical and commercial direction of project-based Digital Solutions offerings, ensuring solutions are customer-focused, scalable, profitable and aligned with business strategy.\n\n• Identify opportunities to expand repeatable solution offerings by addressing portfolio gaps and developing reusable frameworks, templates and delivery models.\n\n• Drive operational excellence by improving processes, establishing clear ways of working and using relevant KPIs to increase efficiency, transparency and delivery quality.\n\nWhat do we expect from you?\n\nYou:\n\n• Bring proven experience in leading, coaching and developing high-performing teams in project management, business development, digital solutions or a comparable environment.\n\n• Have a strong understanding of Industrial IoT solutions, digital architectures and process automation technologies, including technologies such as HART, PROFIBUS, PROFINET, WirelessHART and APL.\n\n• Combine technical understanding with strong commercial and solution-oriented business acumen, connecting customer needs, technical decisions, project execution and business objectives.\n\n• Are entrepreneurial and growth-oriented, with a hands-on approach and a strong drive to identify opportunities and deliver measurable business impact.\n\n• Build effective relationships and communicate confidently across functions, cultures and decision levels within an international and global matrix organization.\n\n• Are adaptable and resilient, comfortable navigating complexity and change while remaining focused on delivering results and continuously developing your knowledge.\n\n• Have experience with sales enablement and project management tools such as Salesforce and Planview.\n\n• Have strong English skills; additional languages are an advantage, and you are willing to travel as required by the role.\n\nWhat can you expect from us?\n\n• A dynamic and innovative work environment at the forefront of digital transformation.\n\n• A flexible and family-friendly work culture that supports work-life balance.\n\n• Competitive salary and benefits package, including health and wellness programs.\n\n• The security and prospects of an international, family-owned company that supports sustainability and diversity and has a long-term vision.\n\n• We promote lifelong learning and provide opportunities to develop your expertise, share knowledge and grow professionally.\n\n• You will work in an international environment where collaboration across teams, products and locations is central to how we develop technology.\n\n• You will have the opportunity to influence our technology direction and help build the capabilities, standards and ways of working that support sustainable growth.\n\nHow do you apply?\n\nTo apply we kindly ask you to upload your documents on our career page. Applications sent to us by E-Mail can unfortunately not be considered due to Data Privacy Considerations.\n\nAgencies, HR service providers, or similar entities are kindly requested to refrain from unsolicited submission of profiles and inquiries regarding potential collaboration. Currently, we do not engage with external service providers for this role. Any unsolicited applications will be disregarded and deleted without further consideration. We appreciate your understanding.\n\n#LI-DL1"
+      },
+      "needsRetranslation": true,
+      "location": "Reinach",
+      "canton": "BL",
+      "url": "https://careers.endress.com/Switzerland/job/Reinach-Team-Lead%2C-Digitalization-&-Integration-Projects-mfd-4153/1432301933/",
+      "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-22T22:12:11.624Z",
+      "addressLocality": "Reinach",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4153",
+      "category": "Strumentazione industriale / Automazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Strumentazione industriale / Automazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-27",
+      "postedDate": "2026-11-27",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.endress.com/talentcommunity/apply/1432301933/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "salaryMin": 99500,
+      "salaryMax": 151000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 99500,
+          "maxValue": 151000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Reinach",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-25T22:12:11.624Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-01T10:19:51.264Z"
     },
     {
       "id": "endress-hauser-08edfc6e6e55",
@@ -2657,7 +2729,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Head-of-Portfolio-&-Product-Management-%28mfd%29-4153/1463444533/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:51:43.338Z",
+      "crawledAt": "2026-12-22T22:12:11.238Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2692,7 +2764,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:51:43.338Z",
+      "validThrough": "2027-03-04T22:12:11.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2727,7 +2799,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Head-of-Corporate-Taxes-%28fmd%29-4153/1465047733/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:51:42.773Z",
+      "crawledAt": "2026-12-22T22:12:10.810Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2776,7 +2848,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T11:51:42.773Z",
+      "validThrough": "2027-03-10T22:12:10.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2811,7 +2883,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Strategic-Buyer-Electronics-Components-%28fmd%29-80-100-4153/1415400033/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:51:42.327Z",
+      "crawledAt": "2026-12-22T22:12:10.422Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2860,7 +2932,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T11:51:42.327Z",
+      "validThrough": "2027-03-13T22:12:10.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2895,7 +2967,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Technology-Manager-Industrial-Networks-&-IIoT-%28mfd%29-4153/1233467501/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:51:41.709Z",
+      "crawledAt": "2026-12-22T22:12:09.345Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2944,7 +3016,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:51:41.709Z",
+      "validThrough": "2027-01-21T22:12:09.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2979,7 +3051,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Head-of-Department-Sourcing-Indirect-%28fmd%29-4153/1293184901/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:51:41.149Z",
+      "crawledAt": "2026-12-22T22:12:08.953Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3014,7 +3086,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T11:51:41.149Z",
+      "validThrough": "2027-02-24T22:12:08.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3049,7 +3121,7 @@
       "url": "https://careers.endress.com/Switzerland/job/Reinach-Assistant-Corporate-Projects-&-Solutions-%28fmd%29-4153/1462847133/",
       "source": "Endress+Hauser Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:51:40.584Z",
+      "crawledAt": "2026-12-22T22:12:08.409Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3095,7 +3167,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:51:40.584Z",
+      "validThrough": "2027-03-03T22:12:08.409Z",
       "validThroughSource": "last-observed-window"
     }
   ]
