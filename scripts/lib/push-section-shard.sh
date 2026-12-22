@@ -612,13 +612,10 @@ push_section_shard() {
           shard_orphan_init "$stage"
           dcount=0
           prev_n=0
+        # The fast overlay may take the last slot (dcount reaches the cap): the
+        # threshold that stops it must be the one that makes a full push flatten.
         elif [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ] \
           && [ "$dcount" -ge "$SHARD_HISTORY_CAP" ]; then
-          mark_jobs_fast_history_cap_recovery
-          echo "::error::$section-$loc shard: fast overlay reached history cap; refusing orphan flatten" >&2
-          exit 1
-        elif [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ] \
-          && [ "$((dcount + 1))" -ge "$SHARD_HISTORY_CAP" ]; then
           mark_jobs_fast_history_cap_recovery
           echo "::error::$section-$loc shard: fast overlay reached history cap; refusing orphan flatten" >&2
           exit 1

@@ -1903,7 +1903,9 @@ async function findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, 
   }
   const blocked = new Set();
   for (const [key, scope] of scopes) {
-    if (await readHistory(scope) + 1 >= cap) blocked.add(key);
+    // Same threshold as the full deploy's flatten: a shard deferred below the cap
+    // would take one more full push before it is flattened.
+    if (await readHistory(scope) >= cap) blocked.add(key);
   }
   return blocked;
 }
