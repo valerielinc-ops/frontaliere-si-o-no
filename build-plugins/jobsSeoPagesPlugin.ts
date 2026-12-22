@@ -7245,9 +7245,8 @@ ${companyFollowHtml}
  // SPA-matching cards via the shared renderer. Editorial models now carry
  // the full enrichment payload (salary, contract, posted-date, logo,
  // canton, featured) so we forward every field to the renderer. Missing
- // fields gracefully hide the corresponding chip. Pass `locale='it'`
- // since these editorial landing pages render IT copy regardless of the
- // route locale.
+ // fields hide the corresponding chip. Editorial callers without a
+ // locale keep their existing Italian card rendering.
  const renderJobList = (
    items: Array<{
      title: string;
@@ -7271,6 +7270,7 @@ ${companyFollowHtml}
      slug?: string;
      category?: string;
    }>,
+   locale: JobCardLocale = 'it',
  ) => {
    if (items.length === 0) {
      return '<p class="s-heE-6f">—</p>';
@@ -7300,7 +7300,7 @@ ${companyFollowHtml}
        };
        return { job, href: item.href };
      }),
-     { locale: 'it' },
+     { locale },
    );
  };
 
@@ -8358,6 +8358,7 @@ ${staticAnalyticsHtml}
  ],
  items: [...model.feed.jobs, ...model.latestJobs],
  });
+ const cardLocale = intentKey === 'weekend' ? locale : undefined;
  const intentHtml = `<!doctype html>
 <html lang="${locale}">
  <head>
@@ -8410,11 +8411,11 @@ ${staticAnalyticsHtml}
  <h2 class="s-CqexyJ">${esc(model.feed.label)}</h2>
  <a class="s-YszcPD" href="${sectionRootUrl}">${esc(model.openAllLabel)}</a>
  </div>
- ${renderJobList(model.feed.jobs)}
+ ${renderJobList(model.feed.jobs, cardLocale)}
  </section>
  ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
- ${renderJobList(model.latestJobs)}
+ ${renderJobList(model.latestJobs, cardLocale)}
  </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(model.relatedLabel)}</h2>

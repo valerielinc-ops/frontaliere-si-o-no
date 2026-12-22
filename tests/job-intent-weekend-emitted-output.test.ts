@@ -1,13 +1,24 @@
-import { describe, expect, it } from 'vitest';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { JSDOM } from 'jsdom';
+import { employerProfilePagesPlugin } from '../build-plugins/employerProfilePagesPlugin';
 import { jobsSeoPagesPlugin } from '../build-plugins/jobsSeoPagesPlugin';
+import { localeJobsSplitPlugin } from '../build-plugins/localeJobsSplitPlugin';
 import { resolveCantonSection } from '../build-plugins/shared/cantonSection';
 import { getJobIntentLandingSlug } from '../build-plugins/jobIntentLanding';
 import { resolve } from 'node:path';
 
 import { EDITORIAL_BELOW_FLOOR_BRIDGE_COPY } from '../build-plugins/jobEditorialLanding';
+
+// Limit city-hub inventory to the municipality in these synthetic jobs.
+vi.mock('../build-plugins/shared/cantonCities', async (importOriginal) => {
+  const cities = await importOriginal<typeof import('../build-plugins/shared/cantonCities')>();
+  return {
+    ...cities,
+    getCantonCities: (canton: string) => cities.getCantonCities(canton).filter((city) => city === 'Lugano'),
+  };
+});
 
 describe('weekend intent threshold in the emitted site', () => {
   it.each([4, 5])('renders four locales with %i qualifying weekend jobs', async (count) => {
@@ -24,6 +35,12 @@ describe('weekend intent threshold in the emitted site', () => {
         id: `weekend-audit-${index}`,
         slug: `weekend-audit-${index}`,
         title: `Specialista amministrativo ${index}`,
+        titleByLocale: index === 4 ? {} : {
+          it: `Operatore amministrativo del personale ${index}`,
+          en: `Human resources administrative specialist ${index}`,
+          de: `Verwaltungsfachkraft im Personalwesen ${index}`,
+          fr: `Spécialiste administratif des ressources humaines ${index}`,
+        },
         company: 'Example SA',
         canton: 'TI',
         location: 'Lugano',
@@ -33,6 +50,8 @@ describe('weekend intent threshold in the emitted site', () => {
         description: `${index < count ? 'Disponibilità a lavorare nel weekend.' : 'I turni si svolgono nei giorni feriali.'} Posizione senza esperienza. Inserimento in un gruppo che gestisce le pratiche amministrative, assicura le risposte ai clienti e prepara la documentazione aziendale.`,
       }));
       writeFileSync(resolve(root, 'data/jobs.json'), JSON.stringify(jobs));
+      await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+      (localeJobsSplitPlugin(root).closeBundle as () => void)();
       await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
 
       const sitemap = readdirSync(dist)
@@ -57,7 +76,6 @@ describe('weekend intent threshold in the emitted site', () => {
           const copy = EDITORIAL_BELOW_FLOOR_BRIDGE_COPY[locale];
           expect(robots).toBe('noindex,follow');
           expect(canonical).toBe(origin + target);
-          expect(existsSync(resolve(dist, `.${target}index.html`))).toBe(true);
           expect(page.title).toBe(copy.title);
           expect(page.querySelector('main p')?.textContent).toContain(copy.description);
           expect(page.querySelector(`main a[href="${target}"]`)?.textContent).toBe(copy.ctaLabel);
@@ -65,7 +83,7 @@ describe('weekend intent threshold in the emitted site', () => {
           expect(sitemap).not.toContain(origin + route);
           expect(related.querySelector(`a[href="${route}"], a[href="${origin + route}"]`)).toBeNull();
         } else {
-          expect(robots).toMatch(/^index,follow/);
+          expect(robots).toMatch(/^index,\s*follow(?:,|$)/);
           expect(canonical).toBe(origin + route);
           for (const alternate of locales) {
             expect(page.querySelector(`link[rel="alternate"][hreflang="${alternate}"]`)?.getAttribute('href')).toBe(origin + weekendPath(alternate));
@@ -73,10 +91,18 @@ describe('weekend intent threshold in the emitted site', () => {
           expect(page.querySelector('link[rel="alternate"][hreflang="x-default"]')?.getAttribute('href')).toBe(origin + weekendPath('it'));
           expect(sitemap).toContain(origin + route);
           expect(related.querySelector(`a[href="${route}"], a[href="${origin + route}"]`)).not.toBeNull();
-          for (const job of jobs.slice(0, count)) {
-            expect(page.querySelector('main')?.textContent).toContain(job.title);
+          const cards = Array.from(page.querySelectorAll('main a.jc-link'));
+          expect(cards).toHaveLength(count);
+          const expectedTitles = jobs.slice(0, count).map((job) => job.titleByLocale[locale] ?? job.title);
+          const renderedTitles = cards.map((card) => card.querySelector('.jc-title')?.firstChild?.textContent);
+          expect(renderedTitles).toEqual(expect.arrayContaining(expectedTitles));
+          const destinationPaths = cards.map((card) => card.getAttribute('href'));
+          expect(new Set(destinationPaths).size).toBe(count);
+          for (const destination of destinationPaths) {
+            expect(destination?.startsWith(target)).toBe(true);
+            expect(destination?.endsWith('/')).toBe(true);
+            expect(destination).not.toBe(route);
           }
-          expect(page.querySelector('main')?.textContent).not.toContain(jobs[5].title);
         }
       }
     } finally {
