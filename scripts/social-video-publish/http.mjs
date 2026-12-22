@@ -47,8 +47,9 @@ export class VideoApiError extends Error {
   }
 }
 
-// 4xx che dicono «questo contenuto no»: ripetere lo stesso video non serve. Gli altri 4xx (accesso, ritmo) sì.
-const CONTENT_REFUSALS = new Set([400, 409, 413, 415, 422]);
+// 4xx che dicono «questo contenuto no»: ripetere lo stesso video non serve. Gli altri 4xx sì, 400 compreso:
+// Graph lo usa anche per un token scaduto e per il limite di richieste.
+const CONTENT_REFUSALS = new Set([409, 413, 415, 422]);
 
 /**
  * Da usare sul solo POST pubblico: se il rifiuto è certo il post non è nato, quindi la prenotazione si può

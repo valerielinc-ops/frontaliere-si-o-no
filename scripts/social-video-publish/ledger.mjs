@@ -50,9 +50,10 @@ export function videoProgress(db, platform, accountId, mode) {
       if (!supportsRecovery) return ref.delete();
       if (!SHA.test(sha256 ?? '')) throw new Error('SHA video non valido');
       await db.runTransaction(async (transaction) => {
-        const current = (await transaction.get(ref)).data();
-        if (current?.sha256 !== sha256) throw new Error('Il checkpoint di pubblicazione video è già cambiato');
-        transaction.set(exclusions.doc(sha256), { rejected: mode });
+        const marker = exclusions.doc(sha256);
+        const [current, prior] = await Promise.all([transaction.get(ref), transaction.get(marker)]);
+        if (current.data()?.sha256 !== sha256) throw new Error('Il checkpoint di pubblicazione video è già cambiato');
+        if (!prior.exists) transaction.create(marker, { rejected: mode });
         transaction.delete(ref);
       });
     },

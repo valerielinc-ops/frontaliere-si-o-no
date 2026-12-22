@@ -56,6 +56,19 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
     if (upload.success !== true) throw new VideoApiError('Upload Reel Facebook non confermato');
   }
 
+  // Un 4xx sul `finish` vale come rifiuto solo se la risorsa dice che la pubblicazione non è mai partita.
+  async function confirmRefusal(error, mediaId) {
+    if (!markRefusal(error).refused) return error;
+    try {
+      const draft = await apiJson(fetchImpl, 'Leggi bozza Facebook', `${GRAPH_API}/${mediaId}?fields=id,published,status`, { headers: auth });
+      if (draft.id === mediaId && draft.published === false && draft.status?.publishing_phase?.status === 'not_started') return error;
+    } catch {
+      // Senza risposta l'esito resta incerto.
+    }
+    delete error.refused;
+    return error;
+  }
+
   async function finish({ mode, mediaId, caption, checkpoint }) {
     if (mode === 'live') {
       await checkpoint(
@@ -72,7 +85,7 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
         video_state: mode === 'dry' ? 'DRAFT' : 'PUBLISHED',
         description: caption,
       }),
-    }).catch((error) => { throw markRefusal(error); });
+    }).catch(async (error) => { throw mode === 'live' ? await confirmRefusal(error, mediaId) : error; });
     if (finished.success !== true) throw new VideoApiError('Completamento Reel Facebook non confermato');
     let last;
     for (let attempt = 0; attempt < 6; attempt++) {

@@ -1,3 +1,4 @@
+import { isMissingSocialPublishReservationEntryError } from '../lib/social-publish-reservations.mjs';
 import { videoCaption } from './manifest.mjs';
 import { VideoApiError } from './http.mjs';
 import { dryCanArchive, dryFingerprint } from './ledger.mjs';
@@ -61,12 +62,31 @@ export async function publishVideo({
   }
 
   // Un rifiuto certo non lascia nulla da riconciliare: si libera la prenotazione e, se è il contenuto a non
-  // andare, lo SHA non si riprova. La run resta rossa. Prima la prenotazione: a metà si torna allo stato di prima.
+  // andare, lo SHA non si riprova. La decisione si salva per prima: un guasto a metà riparte da qui.
+  async function settle() {
+    try {
+      await reservations.release(state);
+    } catch (error) {
+      if (!isMissingSocialPublishReservationEntryError(error)) throw error;
+    }
+    if (state.refused === 'content' && progress.reject) await progress.reject(state.sha256);
+    else await progress.remove();
+  }
+
+  // La run resta rossa con l'errore del rifiuto: un guasto della chiusura si ripara al giro dopo.
   async function settleRefusal(error) {
     if (mode !== 'live' || !error?.refused) return;
-    await reservations.release(state);
-    if (error.refused === 'content' && progress.reject) await progress.reject(state.sha256);
-    else await progress.remove();
+    try {
+      await checkpoint({ refused: error.refused });
+      await settle();
+    } catch {
+      console.warn(`${platform}: rifiuto non ancora chiuso, si riprende al prossimo giro`);
+    }
+  }
+
+  if (mode === 'live' && state?.refused) {
+    await settle();
+    state = null;
   }
 
   if (state?.proof && mode === 'live') {
