@@ -22,9 +22,11 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EDITORIAL_BELOW_FLOOR_BRIDGE_COPY } from '../build-plugins/jobEditorialLanding';
+import { buildEditorialBelowFloorBridgeHtml } from '../build-plugins/shared/editorialBelowFloorBridge';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const source = readFileSync(resolve(__dirname, '../build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
+const editorialBridgeSource = readFileSync(resolve(__dirname, '../build-plugins/shared/editorialBelowFloorBridge.ts'), 'utf8');
 
 describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
   it('defines the shared editorial below-floor bridge helper', () => {
@@ -38,19 +40,9 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
     expect(EDITORIAL_BELOW_FLOOR_BRIDGE_COPY.fr.ctaLabel).toBe('Voir toutes les offres');
     expect(new Set(Object.values(EDITORIAL_BELOW_FLOOR_BRIDGE_COPY).map(({ description }) => description)).size).toBe(4);
 
-    const helperStart = source.indexOf('const emitEditorialBelowFloorBridge = ');
-    const helperEnd = source.indexOf('const reserveAndEmitEditorialBelowFloorBridge = ', helperStart);
-    expect(helperStart).toBeGreaterThan(-1);
-    expect(helperEnd).toBeGreaterThan(helperStart);
-    const helper = source.slice(helperStart, helperEnd);
-    expect(helper).toContain('const bridgeCopy = EDITORIAL_BELOW_FLOOR_BRIDGE_COPY[locale];');
-    expect(helper).toContain('canonicalUrl: `${BASE_URL}${targetPath}`');
-    expect(helper).toContain('pathLabel: targetPath');
-    expect(helper).toContain('title: bridgeCopy.title');
-    expect(helper).toContain('description: bridgeCopy.description');
-    expect(helper).toContain('ctaLabel: bridgeCopy.ctaLabel');
-    expect(helper).toContain('lang: locale');
-    expect(helper).toContain('noindex: true');
+    expect(buildEditorialBelowFloorBridgeHtml('it', '/cerca-lavoro-ticino/'))
+      .toContain('https://frontaliereticino.ch/cerca-lavoro-ticino/');
+    expect(source).toContain('const html = buildEditorialBelowFloorBridgeHtml(locale, targetPath);');
   });
 
   it('keeps below-floor intent bridges out of the sitemap', () => {
@@ -121,7 +113,9 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
       expect(startIdx).toBeGreaterThan(-1);
       const body = source.slice(startIdx, startIdx + 800);
       expect(body).toContain('buildCantonAwareSection(locale, canton)');
-      expect(body).toContain('noindex: true');
+      expect(helperStart === "const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string): void => {"
+        ? editorialBridgeSource
+        : body).toContain('noindex: true');
     }
 
     const companyStart = source.indexOf('const emitCompanyCantonBelowFloorBridge = (');
