@@ -1080,7 +1080,9 @@ export function alignTicinoCivicSuffix(previous, pdfRows, regionalRows) {
     const phone = ticinoPhoneDigits(record.phone);
     if (street(record.address) !== street(pdf.address)
       || slugifyPharmacy(record.address) !== slugifyPharmacy(ofct.address)
-      || !phone || phone !== ticinoPhoneDigits(ofct.phone)) return record;
+      || !phone || phone !== ticinoPhoneDigits(ofct.phone)
+      // Il PDF non sempre estrae il telefono; quando c'e', deve coincidere.
+      || (ticinoPhoneDigits(pdf.phone) && phone !== ticinoPhoneDigits(pdf.phone))) return record;
     return { ...record, address: pdf.address };
   });
   return { ...previous, pharmacies };

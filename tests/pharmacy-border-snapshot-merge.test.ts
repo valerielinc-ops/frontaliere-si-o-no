@@ -194,6 +194,7 @@ describe('Ticino previous snapshot merge', () => {
       ['two different letters', { previousAddress: 'Viale Fittizio 21A' }],
       ['another street', { pdfRows: [{ ...pdf, address: 'Via Diversa 21B' }] }],
       ['another phone', { ofctRows: [{ ...ofct, phone: '+41 91 765 43 21' }] }],
+      ['another phone in the PDF', { pdfRows: [{ ...pdf, phone: '+41 91 765 43 21' }] }],
       ['two PDF sites with the name', { pdfRows: [pdf, { ...pdf, address: 'Viale Fittizio 40' }] }],
     ])('leaves the stored civic alone for %s', (_label, altered: {
       pdfRows?: object[]; ofctRows?: object[]; previousAddress?: string;
