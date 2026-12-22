@@ -11,7 +11,7 @@ on:
         description: Canale da processare
         default: both
         type: choice
-        options: [both, facebook, linkedinMember, youtube]
+        options: [both, facebook, linkedinMember, youtube, threads]
       execute:
         description: Esegui il giro nella modalità configurata in Remote Config
         default: false
@@ -125,7 +125,7 @@ jobs:
       - name: Load Remote Config
         run: >-
           node scripts/load-rc-env.mjs
-          --only-env=SOCIAL_VIDEO_FACEBOOK_MODE,SOCIAL_VIDEO_LINKEDIN_MODE,SOCIAL_VIDEO_YOUTUBE_MODE,SOCIAL_AI_LABEL_MODE,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,LINKEDIN_MEMBER_ACCESS_TOKEN,LINKEDIN_MEMBER_URN,LINKEDIN_MEMBER_CLIENT_ID,LINKEDIN_MEMBER_CLIENT_SECRET,LINKEDIN_MEMBER_REFRESH_TOKEN
+          --only-env=SOCIAL_VIDEO_FACEBOOK_MODE,SOCIAL_VIDEO_LINKEDIN_MODE,SOCIAL_VIDEO_YOUTUBE_MODE,SOCIAL_VIDEO_THREADS_MODE,SOCIAL_AI_LABEL_MODE,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,LINKEDIN_MEMBER_ACCESS_TOKEN,LINKEDIN_MEMBER_URN,LINKEDIN_MEMBER_CLIENT_ID,LINKEDIN_MEMBER_CLIENT_SECRET,LINKEDIN_MEMBER_REFRESH_TOKEN
       - name: Process Facebook Reels
         id: facebook
         if: github.event_name == 'workflow_run' || inputs.channel == 'both' || inputs.channel == 'facebook'
@@ -146,11 +146,22 @@ jobs:
         if: github.event_name == 'workflow_run' || inputs.channel == 'youtube'
         continue-on-error: true
         run: node scripts/social-video-publish/run.mjs youtube
+      - name: Load Threads credentials for enabled publishing
+        if: >-
+          (github.event_name == 'workflow_run' || inputs.channel == 'threads') &&
+          (env.SOCIAL_VIDEO_THREADS_MODE == 'live' ||
+           (github.event_name == 'workflow_dispatch' && env.SOCIAL_VIDEO_THREADS_MODE == 'dry'))
+        run: node scripts/load-rc-env.mjs --only-env=SERVER_THREADS_ACCESS_TOKEN
+      - name: Process Threads videos
+        id: threads
+        if: github.event_name == 'workflow_run' || inputs.channel == 'threads'
+        continue-on-error: true
+        run: node scripts/social-video-publish/run.mjs threads
       - name: Persist posted ledgers
         if: always() && !cancelled()
         run: |
           set -euo pipefail
-          for ledger in data/facebook-video-posted.json data/linkedin-video-posted.json data/youtube-video-posted.json; do
+          for ledger in data/facebook-video-posted.json data/linkedin-video-posted.json data/youtube-video-posted.json data/threads-video-posted.json; do
             if [ -f "$ledger" ]; then git add "$ledger"; fi
           done
           if git diff --cached --quiet; then exit 0; fi
@@ -179,7 +190,7 @@ jobs:
             --title "Robot social: token LinkedIn personale in scadenza" --exact-title \
             --reason completed --workflow "Social Video Publish" --run-url "$RUN_URL"
       - name: Fail if a video channel could not complete
-        if: steps.facebook.outcome == 'failure' || steps.linkedin.outcome == 'failure' || steps.youtube.outcome == 'failure'
+        if: steps.facebook.outcome == 'failure' || steps.linkedin.outcome == 'failure' || steps.youtube.outcome == 'failure' || steps.threads.outcome == 'failure'
         run: exit 1
       - name: Report failed video publication
         if: failure()

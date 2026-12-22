@@ -15,6 +15,8 @@ import { linkedinMemberVideo, linkedinTokenStatus } from './linkedin.mjs';
 import { readVerifiedVideo, selectManifest, videoMode } from './manifest.mjs';
 import { publishVideo, recoverDryVideo } from './publish.mjs';
 import { VideoApiError } from './http.mjs';
+import { threadsProfile } from './threads-oauth.mjs';
+import { threadsVideo } from './threads.mjs';
 import { youtubeAccessToken } from './youtube-oauth.mjs';
 import { youtubeShorts } from './youtube.mjs';
 
@@ -22,6 +24,7 @@ const MODE_KEYS = Object.freeze({
   facebook: 'SOCIAL_VIDEO_FACEBOOK_MODE',
   linkedinMember: 'SOCIAL_VIDEO_LINKEDIN_MODE',
   youtube: 'SOCIAL_VIDEO_YOUTUBE_MODE',
+  threads: 'SOCIAL_VIDEO_THREADS_MODE',
 });
 
 const platform = process.argv[2];
@@ -55,6 +58,10 @@ async function run() {
   let adapter;
   if (platform === 'facebook') {
     adapter = facebookReels({ accountId: env.FB_PAGE_ID, token: env.FB_PAGE_ACCESS_TOKEN });
+  } else if (platform === 'threads') {
+    const token = env.SERVER_THREADS_ACCESS_TOKEN;
+    const { id: accountId } = await threadsProfile(token);
+    adapter = threadsVideo({ accountId, token });
   } else if (platform === 'youtube') {
     if (mode === 'live' && !env.SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY) throw new Error('Chiave checkpoint YouTube assente');
     adapter = youtubeShorts({
@@ -89,7 +96,7 @@ async function run() {
     mode,
     adapter,
     progress,
-    requireDryProof: isK,
+    requireDryProof: isK || platform === 'threads',
     previousDry: videoProgress(db, platform, adapter.accountId, 'dry'),
     reservations: {
       async claim(state) {
