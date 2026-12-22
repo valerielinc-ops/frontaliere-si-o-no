@@ -922,6 +922,10 @@ export function buildTicinoCatalogueSnapshot({
   };
 }
 
+function ticinoPhoneDigits(value) {
+  return (value || '').replace(/\D/g, '');
+}
+
 function ofctIdentityKey({ name, postalCode, city }) {
   const normalizedName = slugifyPharmacy(name);
   const normalizedCity = slugifyPharmacy(city);
@@ -991,12 +995,11 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
     // The canton PDF may spell out "Farmacia" and omit a street's given name.
     // Require the civic and official phone as independent corroboration.
     const name = (value) => slugifyPharmacy(value).replace(/^farmacia-/, '');
-    const phone = (value) => (value || '').replace(/\D/g, '');
     const street = (value) => slugifyPharmacy(value).replace(/-\d+(?:-?[a-z])?$/, '');
     const civic = ticinoCivic(owner.address);
     const ownerStreet = street(owner.address);
     const [streetType, ...streetName] = ownerStreet.split('-');
-    const ownerPhone = phone(owner.phone);
+    const ownerPhone = ticinoPhoneDigits(owner.phone);
     if (!civic || !streetName.length || !ownerPhone) return false;
 
     const matches = [...regionalByIdentity.values()].flat().filter((row) => {
@@ -1005,7 +1008,7 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
         && slugifyPharmacy(owner.city) === slugifyPharmacy(row.city)
         && name(owner.name) === name(row.name)
         && civic === ticinoCivic(row.address)
-        && ownerPhone === phone(row.phone)
+        && ownerPhone === ticinoPhoneDigits(row.phone)
         && (ownerStreet === regionalStreet
           || (regionalStreet.startsWith(`${streetType}-`) && regionalStreet.endsWith(`-${streetName.join('-')}`)));
     });
@@ -1097,7 +1100,7 @@ export function buildTicinoCatalogueWithIdentityRecovery(options, legacy, region
       || (norm(row.city) === norm(pair.city) && site.names.some((name) => norm(row.name) === norm(name))));
     // The same OFCT row can arrive via both import and duty staging.
     const distinct = new Map(candidates.map((row) => [
-      JSON.stringify([norm(row.name), norm(row.address), row.postalCode, row.sourceUrl, row.phone ?? '']),
+      JSON.stringify([norm(row.name), norm(row.address), row.postalCode, row.sourceUrl, ticinoPhoneDigits(row.phone)]),
       row,
     ]));
     const [regional] = distinct.values();

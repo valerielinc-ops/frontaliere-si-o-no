@@ -116,8 +116,9 @@ describe('Ticino previous snapshot merge', () => {
     }] };
 
     it.each([['PDF completo', complete], ['preservato', []]] as const)('preserva i due ID nel ramo %s', (_mode, rows) => {
+      const regionalDisplaced = { ...regionalRows[1], phone: '+41 91 123 45 67' };
       const result = buildTicinoCatalogueWithIdentityRecovery({ parsed: { rows: [...rows] }, previous, fetchedAt },
-        legacy, [...regionalRows, regionalRows[0]], pair);
+        legacy, [regionalRows[0], regionalDisplaced, { ...regionalDisplaced, phone: '+41 (91) 123-45-67' }], pair);
       expect(result.pharmacies).toHaveLength(200);
       expect(result.pharmacies.find(({ id }) => id === owner.id)).toMatchObject({
         ...regionalRows[0], slug: canton.slug,
@@ -145,6 +146,13 @@ describe('Ticino previous snapshot merge', () => {
       expect(() => run([canton, { ...corrupted, name: 'Farmacia Estranea' }, ...unaffected]))
         .toThrow('ambiguous catalogue identity');
       expect(previous.pharmacies[1]).toBe(corrupted);
+    });
+
+    it('arresta il recupero quando la stessa sede ha due numeri distinti', () => {
+      const proof = { ...regionalRows[1], phone: '+41 91 123 45 67' };
+      expect(() => buildTicinoCatalogueWithIdentityRecovery({ parsed: { rows: [] }, previous, fetchedAt },
+        legacy, [regionalRows[0], proof, { ...proof, phone: '+41 91 123 45 68' }], pair))
+        .toThrow('ambiguous catalogue identity');
     });
   });
 
