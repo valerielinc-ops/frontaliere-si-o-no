@@ -504,19 +504,33 @@ export async function startCodexBroker({ env = process.env, log }) {
 // ── Remote Config ───────────────────────────────────────────────────────────
 
 /** The workflow's «Load RC secrets» step, for this process: variables returned, never printed. */
-export async function loadRemoteConfigEnv({ repoRoot = REPO_ROOT, env = process.env } = {}) {
+export async function loadRemoteConfigEnv({ repoRoot = REPO_ROOT, env = process.env, only = null } = {}) {
   const childEnv = { ...env };
   delete childEnv.GITHUB_ENV;
   delete childEnv.GITHUB_ACTIONS;
   delete childEnv.CI;
-  const result = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'load-rc-env.mjs')], {
+  if (only) delete childEnv[only];
+  const args = only ? [`--only-env=${only}`] : [];
+  const result = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'load-rc-env.mjs'), ...args], {
     cwd: repoRoot, env: childEnv, encoding: 'utf8', timeout: 5 * 60 * 1000, maxBuffer: 64 * 1024 * 1024,
   });
   const rcEnv = parseExportLines(result.stdout);
-  if (result.status !== 0 || !rcEnv.ASSISTED_APPLICATION_RUN_KEY) {
+  if (result.status !== 0 || !rcEnv[only || 'ASSISTED_APPLICATION_RUN_KEY']) {
     throw Object.assign(new Error('remote_config_unavailable'), { code: 'remote_config_unavailable' });
   }
   return rcEnv;
+}
+
+export async function loadRunnerContactsFlag({ log = console.warn, ...options } = {}) {
+  try {
+    const { APPLICATION_CONTACTS } = await loadRemoteConfigEnv({ ...options, only: 'APPLICATION_CONTACTS' });
+    const mode = APPLICATION_CONTACTS.trim().toLowerCase();
+    if (['on', 'shadow', 'off'].includes(mode)) return mode;
+  } catch {
+    // A failed loader can also return success without exporting the requested key.
+  }
+  log('contacts_remote_config_unavailable');
+  return 'off';
 }
 
 // ── Portal stop report ──────────────────────────────────────────────────────
@@ -870,9 +884,7 @@ async function main(argv = process.argv.slice(2)) {
   try {
     const runnerId = runnerIdFor({ dir });
     const { db } = await initializeSwissRunnerRuntime({ repoRoot: REPO_ROOT, runnerId, version: checkoutVersion() });
-    let contactsCursor = null;
     let contactsInFlight = null;
-    let nextContactsSweep = 0;
     do {
       // The doctor's summary for the heartbeat: the checks run at most every 30 minutes (and open the issue of a
       // long blocker); a doctor that fails leaves the heartbeat as it was.
@@ -890,13 +902,11 @@ async function main(argv = process.argv.slice(2)) {
         checkStorageUpload: (options) => probeSwissRunnerStorageUpload({ stateRoot: swissRunnerDependencyHome(), ...options }),
         runAgent: (args) => runAgentLocally(args),
       });
-      if (result.eligible && !result.leased && !contactsInFlight && Date.now() >= nextContactsSweep) {
-        nextContactsSweep = Date.now() + 5 * 60_000;
+      if (result.eligible && !result.leased && !contactsInFlight) {
         contactsInFlight = (async () => {
-          const { sweepSubmittedContacts } = await import('./lib/contacts-sweep.mjs');
-          const { getRemoteConfigValueWithinMaxStaleAge } = await import('../../functions/src/remoteConfigSecrets.js');
-          contactsCursor = await sweepSubmittedContacts({
-            db, cursor: contactsCursor, readConfig: getRemoteConfigValueWithinMaxStaleAge,
+          const { runContactsSweep } = await import('./lib/contacts-sweep.mjs');
+          await runContactsSweep({
+            db, dir, readConfig: () => loadRunnerContactsFlag(),
             startBroker: () => startCodexBroker({ log: { push() {} } }),
           });
         })().catch(() => {

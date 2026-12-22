@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
+
 // This suite exercises runner routing, not the separately tested PDF packet renderer.
 vi.mock('../functions/src/assistedApplicationPostalPacket.js', () => ({ postalPacketReadiness: vi.fn(() => ({ ready: true })) }));
 import { applyAutomationEvent, handleRunnerEvent, runAutomationSweep } from '../functions/src/assistedApplicationAutomation.js';
@@ -31,6 +32,7 @@ import {
   createLogMasker,
   egressVerdict,
   initializeSwissRunnerRuntime,
+  loadRunnerContactsFlag,
   parseExportLines,
   resolveSwissRunnerServiceAccountPath,
   readEgressCountry,
@@ -96,6 +98,26 @@ const safeRunnerPreflight = {
   checkEntryPoint: entryPointReady,
   checkStorageUpload: storageReady,
 };
+
+it('reads the contacts flag through the runner loader without an initialized Firebase app', async () => {
+  const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'swiss-runner-rc-test-'));
+  try {
+    const scripts = path.join(repoRoot, 'scripts');
+    fs.mkdirSync(scripts);
+    fs.writeFileSync(path.join(scripts, 'load-rc-env.mjs'), `
+      if (process.argv[2] !== '--only-env=APPLICATION_CONTACTS' || process.env.APPLICATION_CONTACTS) process.exit(1);
+      if (!process.env.TEST_CONTACTS_RC_FAILURE) console.log("export APPLICATION_CONTACTS='shadow'");
+    `);
+    const log = vi.fn();
+    const env = { ...process.env, APPLICATION_CONTACTS: 'off' };
+    expect(await loadRunnerContactsFlag({ repoRoot, env, log })).toBe('shadow');
+    expect(log).not.toHaveBeenCalled();
+    expect(await loadRunnerContactsFlag({ repoRoot, env: { ...env, TEST_CONTACTS_RC_FAILURE: '1' }, log })).toBe('off');
+    expect(log.mock.calls).toEqual([['contacts_remote_config_unavailable']]);
+  } finally {
+    fs.rmSync(repoRoot, { recursive: true, force: true });
+  }
+});
 
 describe('Swiss egress mark', () => {
   it('a regional notice marks the order with its proof, and the mark survives every later transition', () => {

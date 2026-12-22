@@ -1,3 +1,7 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Timestamp } from 'firebase-admin/firestore';
 import { describe, expect, it, vi } from 'vitest';
 import { exclusionKey } from '../functions/src/applicationContactsCore.js';
 import {
@@ -10,7 +14,7 @@ import {
 } from '../functions/src/applicationContactsStore.js';
 import { researchContacts, verifyProposals } from '../functions/src/applicationContactsResearch.js';
 import { requestCodexAgentJson, findContactsAfterSend, messageWriter, parseProposals, publicContactEvidence, resolveEmployerDomain, searchPeopleWithCodex, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
-import { sweepSubmittedContacts } from '../scripts/assisted-application/lib/contacts-sweep.mjs';
+import { runContactsSweep, sweepSubmittedContacts } from '../scripts/assisted-application/lib/contacts-sweep.mjs';
 import { measureCoverage } from '../scripts/assisted-application/contacts-coverage.mjs';
 
 // Invented company and people only.
@@ -336,9 +340,9 @@ describe('recovery on the Swiss runner', () => {
   it('picks eligible orders once, with a cutoff and at most two searches per cycle', async () => {
     const db = memoryDb();
     const since = Date.now() - 60_000;
-    const sent = { ...ORDER, submissionStatus: 'submitted', paymentStatus: 'paid', submittedAt: new Date(since) };
+    const sent = { ...ORDER, submissionStatus: 'submitted', paymentStatus: 'paid', submittedAt: Timestamp.fromMillis(since) };
     const orders = {
-      old: { ...sent, submittedAt: new Date(since - 1) },
+      old: { ...sent, submittedAt: Timestamp.fromMillis(since - 1) },
       withdrawn: { ...sent, submissionStatus: 'withdrawn' },
       refunded: { ...sent, paymentStatus: 'refunded' },
       unpaid: { ...sent, paymentStatus: 'authorized' },
@@ -356,13 +360,16 @@ describe('recovery on the Swiss runner', () => {
     });
     const where = vi.fn((field, op, date: Date) => {
       expect([field, op]).toEqual(['submittedAt', '>=']);
-      let docs = rows.filter((row) => row.data().submittedAt >= date);
+      let docs = rows.filter((row) => row.data().submittedAt.toMillis() >= +date);
       const query = {
         orderBy: () => query,
         select: () => query,
-        startAfter: (cursor: typeof rows[number]) => { docs = docs.slice(docs.indexOf(cursor) + 1); return query; },
-        limit: () => query,
-        get: async () => ({ docs }),
+        startAfter: (time: Timestamp, id: string) => {
+          expect(time.isEqual(sent.submittedAt)).toBe(true);
+          docs = docs.slice(docs.findIndex((row) => row.id === id) + 1);
+          return query;
+        },
+        limit: (limit: number) => ({ get: async () => ({ docs: docs.slice(0, limit) }) }),
       };
       return query;
     });
@@ -388,6 +395,35 @@ describe('recovery on the Swiss runner', () => {
     expect((await contactsRefFor(db, 'manual').get()).data()).toEqual(expect.objectContaining({
       status: 'none', finalOutcome: { status: 'no_source_proposed', source: 'broker' }, contacts: [], attempts: 1,
     }));
+    // All 25 rows share a timestamp. Each invocation reads only the persisted state.
+    rows.splice(0, rows.length, ...Array.from({ length: 24 }, (_, index) => ({
+      id: `earlier-${String(index).padStart(2, '0')}`,
+      ref: collection('assisted_applications').doc('unused'),
+      data: () => ({ ...sent, submissionStatus: 'withdrawn' }),
+    })));
+    const last = collection('assisted_applications').doc('zz-last');
+    db.store.set(last.path, sent);
+    rows.push({ id: 'zz-last', ref: last, data: () => sent });
+    where.mockClear();
+    find.mockClear();
+    startBroker.mockRejectedValueOnce(new Error('broker unavailable'));
+    const dir = mkdtempSync(join(tmpdir(), 'contacts-once-'));
+    const once = (elapsed: number) => runContactsSweep({ ...options, dir, nowMs: since + elapsed });
+    try {
+      await once(0);
+      await once(120_000);
+      expect(where).toHaveBeenCalledTimes(1);
+      await expect(once(360_000)).rejects.toThrow('broker unavailable');
+      await once(480_000);
+      expect(where).toHaveBeenCalledTimes(2);
+      await once(720_000);
+      expect(find.mock.calls.map(([args]) => args.orderId)).toEqual(['zz-last']);
+      await once(1_080_000);
+      expect(where).toHaveBeenCalledTimes(4);
+      expect(find).toHaveBeenCalledTimes(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 
