@@ -115,8 +115,8 @@ describe('expired sweep route claims', () => {
     // record used to cost several derivations each (+704 before the fix).
     expect(long.calls - short.calls).toBeLessThanOrEqual(8);
     // Two records, (1 + 24) × 4 = 100 alias tasks each: one derivation per record.
-    expect(long.stats).toMatchObject({ derivations: 2, evictions: 0, leftover: 0 });
-    expect(short.stats).toMatchObject({ derivations: 2, evictions: 0, leftover: 0 });
+    expect(long.stats).toMatchObject({ derivations: 2, evictions: 0, oversized: 0, leftover: 0, pendingRecords: 0 });
+    expect(short.stats).toMatchObject({ derivations: 2, evictions: 0, oversized: 0, leftover: 0, pendingRecords: 0 });
   }, 600_000);
 });
 
@@ -167,6 +167,33 @@ describe('ExpiredSweepRouteClaims', () => {
     expect(derive).toHaveBeenCalledTimes(3);
     memo.claimsOf(second, {}, 'a');
     expect(derive).toHaveBeenCalledTimes(4);
+  });
+
+  it('never retains a record whose claims alone exceed the budget', () => {
+    const derive = vi.fn(claimsOf(['a', 'b', 'c']));
+    const memo = new ExpiredSweepRouteClaims(2, derive);
+    const [small, big] = [{}, {}];
+    const smallDerive = vi.fn(claimsOf(['a']));
+    const smallMemo = new ExpiredSweepRouteClaims(2, smallDerive);
+    smallMemo.claimsOf(small, {}, 'a');
+    expect(smallMemo.size).toBe(1);
+    // Every read still answers, from a fresh derivation.
+    expect(memo.claimsOf(big, {}, 'b').map((claim) => claim.routeKey)).toEqual(['de/x/b']);
+    expect(memo.claimsOf(big, {}, 'c')).toHaveLength(1);
+    expect(derive).toHaveBeenCalledTimes(2);
+    expect(memo.size).toBe(0);
+    expect(memo.stats).toMatchObject({ oversized: 2, evictions: 0 });
+    expect(memo.stats.peakRetainedClaims).toBeLessThanOrEqual(2);
+  });
+
+  it('keeps the retained claims within the budget after every derivation', () => {
+    const sizes = [1, 3, 2, 1, 2, 3, 1];
+    const memo = new ExpiredSweepRouteClaims(3, (job) => claimsOf(Array.from({ length: (job as { n: number }).n }, (_, i) => `s${i}`))());
+    for (const n of sizes) {
+      memo.claimsOf({}, { n }, 's0');
+      expect(memo.stats.peakRetainedClaims).toBeLessThanOrEqual(3);
+    }
+    expect(memo.stats.oversized).toBe(0);
   });
 
   it('drops a compacted row before its last expected task', () => {

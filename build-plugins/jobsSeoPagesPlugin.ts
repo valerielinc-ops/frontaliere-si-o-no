@@ -17407,7 +17407,12 @@ ${staticAnalyticsHtml}
  await drainExpiredSweepSlot(expiredSlugIndex);
  }
 
- const expiredSweepClaimStats = { ...expiredSweepRouteClaims.stats, leftover: expiredSweepRouteClaims.size };
+ const expiredSweepClaimStats = {
+  ...expiredSweepRouteClaims.stats,
+  claimBudget: expiredSweepRouteClaims.budget,
+  leftover: expiredSweepRouteClaims.size,
+  pendingRecords: expiredSweepRouteClaims.pendingRecords,
+ };
  expiredSweepRouteClaims.clear();
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sweep route claims: ${JSON.stringify(expiredSweepClaimStats)}`);
 

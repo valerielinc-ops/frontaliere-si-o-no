@@ -503,7 +503,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
  * ordered by recency and then by slug, so a record's claims stay here from its
  * first task to its last (`expect` counts the tasks, `finish` closes one). A
  * budget on the retained claims bounds memory whatever the order: past it the
- * least recently used records are dropped and, if read again, re-derived.
+ * least recently used records are dropped and, if read again, re-derived. A
+ * record whose claims alone exceed the budget is never retained: each read
+ * derives it again (counted in `stats.oversized`).
  *
  * `key` is the in-memory row itself, or ExpiredSliceOverflow.recordKey() for a
  * disk record. A row must not change between its first and last task; the
@@ -513,7 +515,7 @@ export class ExpiredSweepRouteClaims {
   private records = new Map<object, { bySlug: Map<string, RouteClaim[]>; claims: number }>();
   private pending = new Map<object, number>();
   private retainedClaims = 0;
-  readonly stats = { derivations: 0, evictions: 0, peakRetainedClaims: 0, peakRecords: 0 };
+  readonly stats = { derivations: 0, evictions: 0, oversized: 0, peakRetainedClaims: 0, peakRecords: 0 };
 
   constructor(
     private readonly claimBudget: number,
@@ -546,10 +548,16 @@ export class ExpiredSweepRouteClaims {
       else bySlug.set(claim.slug, [claim]);
       claims++;
     }
+    if (claims > this.claimBudget) {
+      // Retaining it would break the budget on its own; the caller still gets it.
+      this.stats.oversized++;
+      return bySlug;
+    }
     this.records.set(key, { bySlug, claims });
     this.retainedClaims += claims;
+    // The new record is last and fits the budget alone, so this stops before it.
     for (const [oldest, entry] of this.records) {
-      if (this.retainedClaims <= this.claimBudget || oldest === key) break;
+      if (this.retainedClaims <= this.claimBudget) break;
       this.records.delete(oldest);
       this.retainedClaims -= entry.claims;
       this.stats.evictions++;
@@ -579,6 +587,9 @@ export class ExpiredSweepRouteClaims {
   }
 
   get size(): number { return this.records.size; }
+  /** Records still expecting a task: 0 after a complete sweep. */
+  get pendingRecords(): number { return this.pending.size; }
+  get budget(): number { return this.claimBudget; }
 
   clear(): void {
     this.records.clear();
