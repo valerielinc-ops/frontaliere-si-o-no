@@ -21,6 +21,7 @@ import {
  hasLiveTrafficData,
  type TrafficData,
 } from '../services/trafficService';
+import borderWaitCurrent from '../data/border-wait-current.json';
 
 // ─── Helpers ─────────────────────────────────────────────────────
 
@@ -148,11 +149,37 @@ describe('trafficService mock fallback', () => {
     }
   });
 
-  it('mock items are detected as non-live by hasLiveTrafficData', async () => {
-    mockFetch.mockResolvedValueOnce(publicTrafficResponse([]));
+  // The committed snapshot is refreshed every hour with attested readings, and a
+  // reading younger than two hours counts as live whatever its source (#22749).
+  // Pin the clock past that window, otherwise the result depends on when the
+  // suite runs.
+  it('stale committed-snapshot readings are not reported as live', async () => {
+    const newest = Math.max(
+      ...Object.values(borderWaitCurrent.perCrossing as Record<string, { lastUpdate?: string }>)
+        .map((entry) => Date.parse(entry.lastUpdate ?? borderWaitCurrent.updatedAt)),
+    );
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(newest + 3 * 60 * 60 * 1000);
+      mockFetch.mockResolvedValueOnce(publicTrafficResponse([]));
 
-    const data = await trafficService.getTrafficData();
-    expect(hasLiveTrafficData(data)).toBe(false);
+      const data = await trafficService.getTrafficData();
+      expect(data.length).toBeGreaterThan(0);
+      expect(hasLiveTrafficData(data)).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a fresh attested reading counts as live even when it comes from the fallback', () => {
+    const reading = buildFallbackTrafficData('Fresh crossing', {
+      waitTimeMinutes: 9,
+      waitQuality: 'live',
+      crossingProvider: 'tomtom',
+      lastUpdate: new Date().toISOString(),
+    });
+    expect(reading?.source).toBe('mock');
+    expect(hasLiveTrafficData(reading ? [reading] : [])).toBe(true);
   });
 
   it('keeps notices but withholds stale public readings', async () => {
