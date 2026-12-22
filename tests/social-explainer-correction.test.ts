@@ -83,7 +83,8 @@ describe('the prompt is built from the constants the validator reads', () => {
       buildArticleMessages({ prompt: long, source, previous: '{}', errors: ['scena 5: frase troppo lunga'], patchScenes: [5] }),
     ]) {
       const system = messages[0].content;
-      expect(system).toContain('11 scene e punta a 215–225 parole');
+      expect(system).toContain('11 scene e punta a 200–202 parole');
+      expect(system).toContain('Il controllo accetta 200-235 parole');
       expect(system).toContain('due frasi brevi, con un punto tra loro');
       expect(system).toContain(`al massimo ${ARTICLE_EDITORIAL.sentenceMaxWords} parole per frase`);
       expect(system).toContain('Dopo un ritocco riconta ogni frase cambiata e il totale del copione');
@@ -329,6 +330,25 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
     expect(seen[1]).toContain('due scene: la 7 e 8');
     expect(seen[1]).toContain('scena 7: massimo 17 parole');
     expect(seen[1]).toContain('scena 8: massimo 22 parole');
+  });
+
+  it('distingue il bersaglio redazionale long dal taglio minimo obbligatorio nel ritocco', async () => {
+    const tenWords = 'Controlla i documenti prima di presentare la domanda di bonus.';
+    const scenes = model.scenes.map((s: object, index: number) => index === 0
+      ? s
+      : { ...s, say: Array(3).fill(tenWords).join(' ') });
+    const seen: string[] = [];
+    const generate = async (messages: { content: string }[]) => {
+      seen.push(messages.at(-1)!.content);
+      return JSON.stringify({ ...model, scenes });
+    };
+    await expect(buildArticleScript({
+      candidates, recent: new Set(), day: '2026-12-16', fetchSource: async () => source,
+      generate, verify, profile: 'long', maxCorrections: 1,
+    })).rejects.toThrow();
+    expect(seen).toHaveLength(2);
+    expect(seen[1]).toContain('il parlato deve avere da 200 a 235 parole (ora 250)');
+    expect(seen[1]).toContain('toglierne almeno 15, obiettivo indicativo 200–202');
   });
 
   it('quotes the entire long sentence and asks to split it', async () => {

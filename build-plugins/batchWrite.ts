@@ -556,6 +556,7 @@ export class WriteCollector {
 
  /** Pending in-memory writes not yet flushed (legacy semantic — same as before). */
  get count() { return this.writes.size + (this._deferredFlush?.length ?? 0); }
+ get pendingFlushCount() { return this._pendingFlushes.size; }
  get skippedByHash() { return this._skippedByHash; }
  /** Number of add() calls dropped because the path's locale is not in the
   * active BUILD_LOCALE shard set. Always 0 in the default (all-locale) build. */

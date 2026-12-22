@@ -724,6 +724,27 @@ describe('expired slice overflow', () => {
     } finally { read.mockRestore(); index.close(); }
   });
 
+  it('counts spill cache misses and read calls separately from hits and absent aliases', () => {
+    const index = new ExpiredSliceOverflow<{ title: string }>();
+    const read = vi.spyOn(fs, 'readSync');
+    try {
+      const job = { title: 'Spilled' };
+      index.add(['first', 'second'], job, 0);
+      expect(index.get('missing')).toBeUndefined();
+      expect(index.cacheMissCount).toBe(0);
+      expect(index.diskReadCount).toBe(0);
+      expect(index.get('first')).toEqual(job);
+      expect(index.get('second')).toEqual(job);
+      expect(index.cacheMissCount).toBe(1);
+      expect(index.diskReadCount).toBe(read.mock.calls.length);
+      index.delete('first');
+      expect(index.get('second')).toEqual(job);
+      expect(index.cacheMissCount).toBe(2);
+      expect(index.diskReadCount).toBe(read.mock.calls.length);
+      expect(index.diskReadCount).toBeGreaterThanOrEqual(2);
+    } finally { read.mockRestore(); index.close(); }
+  });
+
   it('sorts using metadata without any record IO', () => {
     const index = new ExpiredSliceOverflow();
     try {
