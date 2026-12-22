@@ -1,7 +1,7 @@
 {
   "key": "rehaklinik-hasliberg",
   "label": "Rehaklinik Hasliberg",
-  "generatedAt": "2026-12-21T22:48:54.972Z",
+  "generatedAt": "2026-12-22T11:45:10.694Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 10903,
-  "avgDurationMs": 10903,
+  "durationMs": 7226,
+  "avgDurationMs": 7226,
   "durationHistory": [
-    10903
+    7226
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://my.jobalino.ch/job/53ff50726a1e24bc7c44745ab07a30a4/assistenzaerztin-assistenzarzt-psychosomatische-medizin-muskuloskelettale-rehabilitation-oder-innere-medizin",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:48:45.204Z",
+      "crawledAt": "2026-12-22T11:45:04.852Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -65,7 +65,7 @@
       "salarySource": "estimated",
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:48:45.204Z",
+      "validThrough": "2027-01-21T11:45:04.852Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -88,7 +88,7 @@
       "url": "https://my.jobalino.ch/job/0798fc0f23c3efe03549d0b768bf7c59/fachaerztin-facharzt-allgemeine-innere-medizin-mit-schwerpunkt-psychosomatische-und-psychosoziale-medizin-fuer-das-zentr",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:48:44.848Z",
+      "crawledAt": "2026-12-22T11:45:04.558Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -114,7 +114,7 @@
       "salarySource": "estimated",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:48:44.848Z",
+      "validThrough": "2027-01-21T11:45:04.558Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -137,7 +137,7 @@
       "url": "https://my.jobalino.ch/job/94c876ec822c2a7b70de4943e26ad1c0/fachaerztin-facharzt-psychiatrie-und-psychotherapie-mit-schwerpunkt-psychosomatische-und-psychosoziale-medizin-fuer-das-",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:48:44.547Z",
+      "crawledAt": "2026-12-22T11:45:04.266Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       "salarySource": "estimated",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:48:44.547Z",
+      "validThrough": "2027-01-21T11:45:04.266Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -185,7 +185,7 @@
       "url": "https://my.jobalino.ch/job/ed48f951d00e4632c942a146cff54532/sommer-2027-lehrstelle-fachperson-gesundheit-efz-versorgungsbereich-rehabilitation",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:48:44.261Z",
+      "crawledAt": "2026-12-22T11:45:03.974Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -210,7 +210,7 @@
       "salarySource": "estimated",
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:48:44.261Z",
+      "validThrough": "2027-01-21T11:45:03.974Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -232,7 +232,7 @@
       "url": "https://my.jobalino.ch/job/611a40b073396ed9ea3b6db4e77091d5/physiotherapeut-in",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:48:43.969Z",
+      "crawledAt": "2026-12-22T11:45:03.678Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -258,7 +258,7 @@
       "salarySource": "estimated",
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:48:43.969Z",
+      "validThrough": "2027-01-21T11:45:03.678Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -280,7 +280,7 @@
       "url": "https://my.jobalino.ch/job/7f88938b74161e93abe97023bf98d031/assistent-in-der-geschaeftsleitung_1151",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:48:43.652Z",
+      "crawledAt": "2026-12-22T11:45:03.367Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -306,7 +306,7 @@
       "salarySource": "estimated",
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:48:43.652Z",
+      "validThrough": "2027-02-15T11:45:03.367Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -317,5 +317,5 @@
       }
     }
   ],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

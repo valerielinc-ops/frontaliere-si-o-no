@@ -1,7 +1,7 @@
 {
   "key": "fhgr",
   "label": "Fachhochschule Graubünden",
-  "generatedAt": "2026-12-21T22:53:32.297Z",
+  "generatedAt": "2026-12-22T11:48:10.224Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 4,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 18267,
-  "avgDurationMs": 18267,
+  "durationMs": 12851,
+  "avgDurationMs": 12851,
   "durationHistory": [
-    18267
+    12851
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -36,7 +36,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/805/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:53:16.477Z",
+      "crawledAt": "2026-12-22T11:47:59.476Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -72,7 +72,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T22:53:16.477Z",
+      "validThrough": "2027-02-01T11:47:59.476Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -94,7 +94,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/831/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:53:15.679Z",
+      "crawledAt": "2026-12-22T11:47:58.754Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressCountry": "CH",
@@ -118,7 +118,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:53:15.679Z",
+      "validThrough": "2027-03-22T11:47:58.754Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -140,7 +140,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/823/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:53:14.873Z",
+      "crawledAt": "2026-12-22T11:47:57.958Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -176,7 +176,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T22:53:14.873Z",
+      "validThrough": "2027-03-09T11:47:57.958Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -198,7 +198,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/824/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:53:14.300Z",
+      "crawledAt": "2026-12-22T11:47:57.429Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -234,7 +234,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:53:14.300Z",
+      "validThrough": "2027-03-15T11:47:57.429Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -259,7 +259,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/749/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:53:17.310Z",
+      "crawledAt": "2026-12-22T11:48:00.294Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -295,7 +295,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:53:17.310Z",
+      "validThrough": "2027-01-21T11:48:00.294Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -306,5 +306,5 @@
       }
     }
   ],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

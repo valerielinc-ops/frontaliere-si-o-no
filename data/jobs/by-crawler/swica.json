@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swica",
-  "assembledAt": "2026-12-21T22:53:17.396Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:48:39.739Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "swica-c77bbc77017c",
@@ -35,7 +35,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/leiter-agentur-alle/7d81878c-e2d8-4eba-9819-013813722c42",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:41.778Z",
+      "crawledAt": "2026-12-22T11:47:13.993Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "streetAddress": "Bahnhofstrasse 8",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:51:41.778Z",
+      "validThrough": "2027-01-21T11:47:13.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/sachbearbeiter-leistungen-ausland-alle/0f0ca9a5-8730-47fb-97c8-4ef72ddd5cb1",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:41.463Z",
+      "crawledAt": "2026-12-22T11:47:13.539Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Aeschenvorstadt 56",
@@ -183,7 +183,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:51:41.463Z",
+      "validThrough": "2027-01-21T11:47:13.539Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/underwriter-unternehmensgeschaeft-alle/f9ff186b-22fa-48a3-888f-4409cd056563",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:41.142Z",
+      "crawledAt": "2026-12-22T11:47:13.238Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -267,7 +267,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:51:41.142Z",
+      "validThrough": "2027-01-21T11:47:13.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +302,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/2aa8a610-024b-48e3-b95b-7355e65404c0",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:40.847Z",
+      "crawledAt": "2026-12-22T11:47:12.900Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "streetAddress": "Poststrasse 19",
@@ -351,7 +351,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:51:40.847Z",
+      "validThrough": "2027-01-21T11:47:12.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +386,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/e359d94a-74c5-4318-b4d6-384af4898864",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:40.567Z",
+      "crawledAt": "2026-12-22T11:47:12.629Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Teufener Strasse 5",
@@ -435,91 +435,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:51:40.567Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "swica-9ec8a148213b",
-      "slug": "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel",
-      "slugByLocale": {
-        "it": "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel",
-        "en": "customer-consultant-field-service-cross-entry-possible-all-swica-gesundheitsorganisation-biel",
-        "de": "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel",
-        "fr": "possibilite-d-entree-sur-le-terrain-toutes-swica-gesundheitsorganisation-biel"
-      },
-      "company": "SWICA Gesundheitsorganisation",
-      "companyKey": "swica",
-      "companyDomain": "swica.ch",
-      "title": "Kundenberater Aussendienst Quereinstieg möglich (alle)",
-      "titleByLocale": {
-        "it": "Consulente clienti servizio esterno, possibile ingresso laterale (tutti)",
-        "en": "Customer consultant field service cross-entry possible (all)",
-        "de": "Kundenberater Aussendienst Quereinstieg möglich (alle)",
-        "fr": "Possibilité d ' entrée sur le terrain (toutes)"
-      },
-      "description": "Du arbeitest gerne mit Menschen, möchtest beruflich den nächsten Schritt machen und bist bereit, Verantwortung für deinen Erfolg zu übernehmen? Dann bist du bei SWICA genau richtig.\nFür unser Verkaufsteam in der Region Biel suchen wir motivierte Persönlichkeiten mit Freude am Kundenkontakt und dem Ehrgeiz, sich weiterzuentwickeln. Versicherungswissen musst du nicht mitbringen. Viel wichtiger sind Eigeninitiative, Fleiss und die Motivation, täglich etwas zu bewegen.\nBei SWICA profitierst du von einer fundierten Ausbildung, persönlicher Unterstützung durch erfahrene Kolleginnen und Kollegen sowie auch einem professionellen Support bei der Kundengewinnung. So kannst du dich auf das konzentrieren, was wirklich zählt: Menschen beraten, langfristige Beziehungen aufbauen und mit passenden Lösungen für Kundinnen und Kunden einen wichtigen Beitrag zu ihrer gesundheitlichen Zukunft und einer hohen Kundenzufriedenheit leisten. Wer Verantwortung übernimmt, Einsatz zeigt und Kunden begeistert, findet bei SWICA attraktive Entwicklungs- und Erfolgsperspektiven.\nOb du heute in der Gastronomie, im Detailhandel, im Handwerk, Gartenbau, in einer Dienstleistungsbranche oder im Verkauf tätig bist: Wenn du gerne auf Menschen zugehst und etwas erreichen möchtest, freuen wir uns darauf, dich kennenzulernen.\n So gestaltest du Gesundheit mit\n\n• Beratung von Privat- und Geschäftskunden zu Gesundheitsfragen sowie bei der Wahl von Versicherungslösungen, die sie heute und in Zukunft optimal begleiten\n• Betreuung von Interessenten und Kunden, welche über unser Telemarketing, Marketingaktivitäten sowie eigene Marktbearbeitung gewonnen werden\n• Aufbau und Weiterentwicklung eines eigenen Kundenportfolios im Privat- und Geschäftskundenbereich\n• Pflege langfristiger Kundenbeziehungen sowie Sicherstellung einer hohen Kundenzufriedenheit\n• Aktiver Aufbau und Pflege von Kontakten sowie Networking im Einzugsgebiet Biel/Seeland und Berner Jura\n• Aktive Mitarbeit bei Verkaufsaktivitäten, Partnerschaften und regionalen Events\n Das zeichnet dich aus\n\n• Erfolgsorientierte Persönlichkeit mit hoher Eigenmotivation und Leistungsbereitschaft\n• Freude daran, Verantwortung zu übernehmen und selbstständig zu arbeiten\n• Ausgeprägte Kontaktfreude sowie die Fähigkeit, Beziehungen aufzubauen\n• Abgeschlossene Grundausbildung sowie einige Jahre Berufserfahrung\n• Kommunikationsstarke Persönlichkeit mit stilsicherem Deutsch sowie guten bis verhandlungssicheren Französischkenntnissen\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n• Du musst kein Versicherungsprofi sein. Die erforderlichen Zertifizierungen für die Kundenberatung erwirbst du mit unserer Unterstützung während deiner Einarbeitung.\n• Idealerweise verfügst du über Kontakte oder ein Netzwerk in der Region\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und der Möglichkeit für Ferienzukauf nimmst du dir Auszeiten, wann du sie brauchst.\n• Wir schätzen deine Arbeit und honorieren sie – mit Flottenrabatten bei verschiedenen Autoherstellern, einer Jahrespauschale und grosszügiger Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Sabina Ille, gibt dir gerne Auskunft.",
-      "descriptionByLocale": {
-        "it": "Ti piace lavorare con le persone, vuoi fare il passo successivo professionalmente e sei pronto a prenderti la responsabilità del tuo successo? Allora sei esattamente alla SWICA.\nPer il nostro team di vendita nella regione di Biel, stiamo cercando personalità motivate con piacere nel contatto con i clienti e l'ambizione di sviluppare ulteriormente. Non è necessario portare le conoscenze di assicurazione. Molto più importanti sono l'iniziativa, la diligenza e la motivazione a fare la differenza ogni giorno.\nA SWICA, si beneficia di una formazione approfondita, supporto personale da colleghi esperti e assistenza clienti professionale. Ciò consente di concentrarsi su ciò che conta davvero: consigliare le persone, costruire relazioni a lungo termine e dare un importante contributo alla loro salute futura e alla soddisfazione del cliente con soluzioni adatte per i clienti. Coloro che si assumono responsabilità, mostrano impegno e ispirano i clienti troveranno interessanti prospettive di sviluppo e di successo a SWICA.\nChe tu stia lavorando nella ristorazione, nella vendita al dettaglio, nell'artigianato, nell'orticoltura, nell'industria dei servizi o nelle vendite di oggi: Se ti piace avvicinarti e raggiungere qualcosa, non vediamo l'ora di conoscerti.\nQuesto è il modo in cui si forma la salute\n\n• Consultare i clienti privati e commerciali su questioni sanitarie e sulla scelta di soluzioni assicurative che li accompagnano in modo ottimale oggi e in futuro\n• Cura delle parti interessate e dei clienti, che vengono acquisiti attraverso il nostro telemarketing, attività di marketing e sviluppo del proprio mercato\n• Stabilimento e sviluppo di un portafoglio clienti nel settore privato e commerciale\n• Mantenere relazioni a lungo termine con i clienti e garantire un'elevata soddisfazione dei clienti\n• Sviluppo attivo e manutenzione di contatti e networking nelle aree di cattura Biel/Seeland e Bern Jura\n• Partecipazione attiva alle attività di vendita, alle partnership e agli eventi regionali\nQuesto ti fa a pezzi\n\n• Personalità orientata al successo con elevata automotivazione e volontà di eseguire\n• Divertiti a prendere la responsabilità e a lavorare in modo indipendente\n• Pronunciato amore di contatto e la capacità di costruire relazioni\n• Formazione di base completa e diversi anni di esperienza professionale\n• Forte personalità di comunicazione con elegante tedesco e buono per negoziare la conoscenza del francese\n• personalità vincente, resiliente e orientata al cliente\n• Non devi essere un professionista di assicurazione. Si acquisiscono le certificazioni necessarie per la consulenza clienti con il nostro supporto durante la vostra formazione.\n• Idealmente, hai contatti o una rete nella regione\nPerché SWICA\n\n• Costruiamo sull'umanità. Ecco perché ci concentriamo sull'apertura, il rispetto e la fiducia nel nostro lavoro quotidiano. Lo affrontiamo, ci prendiamo la responsabilità e pensiamo in termini di soluzioni – insieme, per i nostri clienti. Questo è anche il motivo per cui siamo stati il numero 1 nella soddisfazione del cliente per molti anni.\n• Ci fidiamo di te e ti diamo spazio. Con orari di lavoro annuali, almeno 5 settimane di vacanza e la possibilità di acquisto di vacanza, si prende il tempo libero quando ne hai bisogno.\n• Apprezziamo il vostro lavoro e lo premiamo – con sconti della flotta a vari produttori di auto, una somma forfettaria annuale e una partecipazione generosa all'assicurazione di base e aggiuntiva per voi e la vostra famiglia.\n• Vi offriamo prospettive. Con un generoso regolamento di formazione, sosteniamo il vostro sviluppo professionale e personale – per il vostro ruolo oggi e per i vostri obiettivi di domani.\n• Perché la salute è tutto. Con la nostra gestione della salute aziendale e le offerte specifiche per la regione, ci occupiamo del vostro benessere. E se si tratta altrimenti: 100% salario netto continuato pagamento.\n• Pensiamo a lungo termine. Con tre piani di risparmio, deduzione di coordinamento pensum-dipendente e benefici ben al di sopra del minimo legale, si garantisce bene per il vostro futuro.\nSabina Ille è felice di darvi informazioni.",
-        "en": "You enjoy working with people, want to take the next step professionally and are ready to take responsibility for your success? Then you are exactly right at SWICA.\nFor our sales team in the Biel region, we are looking for motivated personalities with pleasure in customer contact and the ambition to develop further. You don’t have to bring insurance knowledge. Much more important are initiative, diligence and the motivation to make a difference every day.\nAt SWICA, you benefit from in-depth training, personal support from experienced colleagues and professional customer support. This allows you to focus on what really counts: advising people, building long-term relationships and making an important contribution to their future health and customer satisfaction with suitable solutions for customers. Those who take responsibility, show commitment and inspire customers will find attractive development and success prospects at SWICA.\nWhether you are working in catering, retail, crafts, horticulture, a service industry or in sales today: If you like to approach people and achieve something, we look forward to getting to know you.\nThis is how you shape health\n\n• Advising private and business customers on health issues as well as on the choice of insurance solutions that optimally accompany them today and in the future\n• Care of interested parties and customers, which are gained via our telemarketing, marketing activities and own market development\n• Establishment and further development of an own customer portfolio in the private and business customer sector\n• Maintaining long-term customer relationships and ensuring high customer satisfaction\n• Active development and maintenance of contacts and networking in the Biel/Seeland and Bern Jura catchment areas\n• Active participation in sales activities, partnerships and regional events\nThis sets you apart\n\n• Success-oriented personality with high self-motivation and willingness to perform\n• Enjoy taking responsibility and working independently\n• Pronounced love of contact and the ability to build relationships\n• Completed basic training and several years of professional experience\n• Strong communication personality with stylish German as well as good to negotiating knowledge of French\n• Winning, resilient and customer-oriented personality\n• You don’t have to be an insurance professional. You acquire the necessary certifications for customer advice with our support during your training.\n• Ideally, you have contacts or a network in the region\nWhy SWICA\n\n• We build on humanity. That is why we focus on openness, respect and trust in our everyday work. We tackle this, take responsibility and think in terms of solutions – together, for our customers. This is also why we have been number 1 in customer satisfaction for many years.\n• We trust you and give you space. With annual working hours, at least 5 weeks of vacation and the possibility of holiday purchase, you take time off when you need it.\n• We value your work and reward it – with fleet discounts at various car manufacturers, an annual lump sum and generous participation in the basic and additional insurance for you and your family.\n• We offer you prospects. With a generous training regulations, we support your professional and personal development – for your role today and for your goals of tomorrow.\n• Because health is everything. With our company health management and region-specific offers, we take care of your well-being. And if it comes otherwise: 100% net wage continued payment.\n• We think long term. With three savings plans, pensum-dependent coordination deduction and benefits well above the legal minimum, you ensure good for your future.\nSabina Ille is happy to give you information.",
-        "de": "Du arbeitest gerne mit Menschen, möchtest beruflich den nächsten Schritt machen und bist bereit, Verantwortung für deinen Erfolg zu übernehmen? Dann bist du bei SWICA genau richtig.\nFür unser Verkaufsteam in der Region Biel suchen wir motivierte Persönlichkeiten mit Freude am Kundenkontakt und dem Ehrgeiz, sich weiterzuentwickeln. Versicherungswissen musst du nicht mitbringen. Viel wichtiger sind Eigeninitiative, Fleiss und die Motivation, täglich etwas zu bewegen.\nBei SWICA profitierst du von einer fundierten Ausbildung, persönlicher Unterstützung durch erfahrene Kolleginnen und Kollegen sowie auch einem professionellen Support bei der Kundengewinnung. So kannst du dich auf das konzentrieren, was wirklich zählt: Menschen beraten, langfristige Beziehungen aufbauen und mit passenden Lösungen für Kundinnen und Kunden einen wichtigen Beitrag zu ihrer gesundheitlichen Zukunft und einer hohen Kundenzufriedenheit leisten. Wer Verantwortung übernimmt, Einsatz zeigt und Kunden begeistert, findet bei SWICA attraktive Entwicklungs- und Erfolgsperspektiven.\nOb du heute in der Gastronomie, im Detailhandel, im Handwerk, Gartenbau, in einer Dienstleistungsbranche oder im Verkauf tätig bist: Wenn du gerne auf Menschen zugehst und etwas erreichen möchtest, freuen wir uns darauf, dich kennenzulernen.\nSo gestaltest du Gesundheit mit\n\n• Beratung von Privat- und Geschäftskunden zu Gesundheitsfragen sowie bei der Wahl von Versicherungslösungen, die sie heute und in Zukunft optimal begleiten\n• Betreuung von Interessenten und Kunden, welche über unser Telemarketing, Marketingaktivitäten sowie eigene Marktbearbeitung gewonnen werden\n• Aufbau und Weiterentwicklung eines eigenen Kundenportfolios im Privat- und Geschäftskundenbereich\n• Pflege langfristiger Kundenbeziehungen sowie Sicherstellung einer hohen Kundenzufriedenheit\n• Aktiver Aufbau und Pflege von Kontakten sowie Networking im Einzugsgebiet Biel/Seeland und Berner Jura\n• Aktive Mitarbeit bei Verkaufsaktivitäten, Partnerschaften und regionalen Events\nDas zeichnet dich aus\n\n• Erfolgsorientierte Persönlichkeit mit hoher Eigenmotivation und Leistungsbereitschaft\n• Freude daran, Verantwortung zu übernehmen und selbstständig zu arbeiten\n• Ausgeprägte Kontaktfreude sowie die Fähigkeit, Beziehungen aufzubauen\n• Abgeschlossene Grundausbildung sowie einige Jahre Berufserfahrung\n• Kommunikationsstarke Persönlichkeit mit stilsicherem Deutsch sowie guten bis verhandlungssicheren Französischkenntnissen\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n• Du musst kein Versicherungsprofi sein. Die erforderlichen Zertifizierungen für die Kundenberatung erwirbst du mit unserer Unterstützung während deiner Einarbeitung.\n• Idealerweise verfügst du über Kontakte oder ein Netzwerk in der Region\nWarum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und der Möglichkeit für Ferienzukauf nimmst du dir Auszeiten, wann du sie brauchst.\n• Wir schätzen deine Arbeit und honorieren sie – mit Flottenrabatten bei verschiedenen Autoherstellern, einer Jahrespauschale und grosszügiger Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\nSabina Ille, gibt dir gerne Auskunft.",
-        "fr": "Vous aimez travailler avec les gens, voulez prendre la prochaine étape professionnellement et êtes prêt à prendre la responsabilité de votre succès? Alors vous êtes exactement à SWICA.\nPour notre équipe commerciale dans la région de Biel, nous recherchons des personnalités motivées avec plaisir dans le contact avec les clients et l'ambition de se développer davantage. Vous n'avez pas à apporter des connaissances en assurance. L'initiative, la diligence et la motivation sont beaucoup plus importantes.\nChez SWICA, vous bénéficiez d'une formation approfondie, d'un soutien personnel de collègues expérimentés et d'un soutien professionnel à la clientèle. Cela vous permet de vous concentrer sur ce qui compte vraiment : conseiller les gens, établir des relations à long terme et apporter une contribution importante à leur santé future et la satisfaction des clients avec des solutions appropriées pour les clients. Ceux qui prennent des responsabilités, montrent de l'engagement et inspirent les clients trouveront des perspectives de développement et de succès attrayants chez SWICA.\nQue vous travailliez dans la restauration, le commerce de détail, l'artisanat, l'horticulture, une industrie de services ou dans la vente aujourd'hui: Si vous aimez approcher les gens et réaliser quelque chose, nous sommes impatients de vous connaître.\nVoilà comment vous façonnez la santé\n\n• Conseiller les clients privés et professionnels sur les questions de santé ainsi que sur le choix des solutions d'assurance qui les accompagnent de manière optimale aujourd'hui et à l'avenir\n• Prise en charge des parties intéressées et des clients, qui sont gagnés par le télémarketing, les activités de marketing et le développement propre du marché\n• Établissement et développement d'un portefeuille de clients dans le secteur privé et celui des entreprises\n• Maintenir des relations avec la clientèle à long terme et assurer une satisfaction élevée de la clientèle\n• Développement actif et maintien de contacts et de réseaux dans les bassins versants de Biel/Seeland et de Bern Jura\n• Participation active aux activités de vente, partenariats et manifestations régionales\nCela vous distingue\n\n• Personnalité orientée vers le succès avec une forte motivation personnelle et la volonté de réaliser\n• Profitez de la prise de responsabilité et de travail indépendant\n• Prononcé amour du contact et la capacité de construire des relations\n• Formation de base terminée et plusieurs années d'expérience professionnelle\n• Personnalité de communication forte avec l'allemand stylé ainsi que bon à négocier la connaissance du français\n• Personnalité gagnante, résiliente et orientée vers le client\n• Vous n'avez pas à être un professionnel de l'assurance. Vous acquérez les certifications nécessaires pour des conseils clients avec notre support pendant votre formation.\n• Idéalement, vous avez des contacts ou un réseau dans la région\nPourquoi SWICA\n\n• Nous bâtissons sur l'humanité. C'est pourquoi nous nous concentrons sur l'ouverture, le respect et la confiance dans notre travail quotidien. Nous nous attaquons à cela, prenons des responsabilités et pensons en termes de solutions – ensemble, pour nos clients. C'est aussi la raison pour laquelle nous sommes le numéro 1 de la satisfaction des clients depuis de nombreuses années.\n• Nous vous faisons confiance et vous donnons de l'espace. Avec des heures de travail annuelles, au moins 5 semaines de vacances et la possibilité d'acheter des vacances, vous prenez un congé lorsque vous en avez besoin.\n• Nous apprécions votre travail et le récompensons – avec des rabais sur la flotte dans divers constructeurs automobiles, une somme forfaitaire annuelle et une participation généreuse à l'assurance de base et supplémentaire pour vous et votre famille.\n• Nous vous offrons des perspectives. Avec une réglementation de formation généreuse, nous soutenons votre développement professionnel et personnel – pour votre rôle aujourd'hui et pour vos objectifs de demain.\n• Parce que la santé est tout. Avec notre entreprise de gestion de la santé et des offres régionales spécifiques, nous prenons soin de votre bien-être. Et s'il en est autrement: 100% salaire net continue paiement.\n• Nous pensons à long terme. Avec trois régimes d'épargne, la déduction de coordination dépendant de la somme et les avantages bien au-dessus du minimum légal, vous assurez bon pour votre avenir.\nSabina Ille est heureuse de vous donner des informations."
-      },
-      "needsRetranslation": false,
-      "location": "Biel",
-      "canton": "BE",
-      "url": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/428da041-2223-40bb-a917-97fd8591b987",
-      "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:40.270Z",
-      "addressLocality": "Biel",
-      "addressRegion": "BE",
-      "streetAddress": "Aarbergstrasse 121",
-      "postalCode": "2502",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Servizio Clienti",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-21",
-      "postedDate": "2026-10-21",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/428da041-2223-40bb-a917-97fd8591b987",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel"
-        ],
-        "en": [
-          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel"
-        ],
-        "fr": [
-          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel"
-        ]
-      },
-      "firstSeenAt": "2026-10-21T09:23:02.029Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:51:40.270Z",
+      "validThrough": "2027-01-21T11:47:12.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -554,7 +470,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/2c8577d6-f377-4610-8b8f-5d4c017936a0",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:39.985Z",
+      "crawledAt": "2026-12-22T11:47:12.342Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -609,7 +525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:51:39.985Z",
+      "validThrough": "2027-01-21T11:47:12.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +560,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/vertrauensarzt-alle/95012dfb-7904-4391-8b15-75bd962c2194",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:39.692Z",
+      "crawledAt": "2026-12-22T11:47:12.043Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -693,7 +609,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T22:51:39.692Z",
+      "validThrough": "2027-02-11T11:47:12.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -728,7 +644,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/gesundheitsberater-mit-sehr-guten-deutsch-und-italienischkenntnissen-alle/52be5189-9535-4a84-997e-ec20c07be956",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:39.390Z",
+      "crawledAt": "2026-12-22T11:47:11.742Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -777,7 +693,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T22:51:39.390Z",
+      "validThrough": "2027-02-14T11:47:11.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -811,7 +727,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/lehre-als-kauffrau-kaufmann-efz-kranken-und-sozialversicherungen-2027/7edac4ae-8a36-4d07-acb7-482d4bb66657",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:39.069Z",
+      "crawledAt": "2026-12-22T11:47:11.424Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Hirschengraben 8",
@@ -892,7 +808,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:51:39.069Z",
+      "validThrough": "2027-03-01T11:47:11.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -926,7 +842,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/lehre-als-kauffrau-kaufmann-efz-kranken-und-sozialversicherungen-2027/1e97a654-4f8a-404c-ac7c-a27410f2c446",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:38.787Z",
+      "crawledAt": "2026-12-22T11:47:11.128Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Aeschenvorstadt 56",
@@ -1009,7 +925,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:51:38.787Z",
+      "validThrough": "2027-03-01T11:47:11.128Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1018,7 +934,7 @@
       "slugByLocale": {
         "it": "psicologo-senior-tutti-sante24-winterthur",
         "en": "senior-psychologist-all-sante24-winterthur",
-        "de": "oberpsychologin-oberpsychologe-alle-sante24-winterthur",
+        "de": "oberpsychologin-oberpsychologe-alle-swica-winterthur",
         "fr": "psychologue-principal-tous-sante24-winterthur"
       },
       "company": "santé24",
@@ -1043,7 +959,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/oberpsychologin-oberpsychologe-alle/145e4098-141a-4e62-8729-6cc699104999",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:38.513Z",
+      "crawledAt": "2026-12-22T11:47:10.837Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -1065,17 +981,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "oberpsychologin-oberpsychologe-alle-swica-winterthur"
+          "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
         ],
         "it": [
           "oberpsychologin-oberpsychologe-alle-swica-winterthur",
           "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
         ],
         "en": [
-          "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
+          "oberpsychologin-oberpsychologe-alle-sante24-winterthur",
+          "oberpsychologin-oberpsychologe-alle-swica-winterthur"
         ],
         "fr": [
-          "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
+          "oberpsychologin-oberpsychologe-alle-sante24-winterthur",
+          "oberpsychologin-oberpsychologe-alle-swica-winterthur"
         ]
       },
       "previousSlugs": [
@@ -1097,7 +1015,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:51:38.513Z",
+      "validThrough": "2027-03-04T11:47:10.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1132,7 +1050,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/bf74c189-1dac-40c5-83c0-a99efc73fa3f",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:38.201Z",
+      "crawledAt": "2026-12-22T11:47:10.516Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "streetAddress": "Hauptstrasse 63",
@@ -1181,7 +1099,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:51:38.201Z",
+      "validThrough": "2027-03-04T11:47:10.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1215,7 +1133,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/gestionnaire-sante-ambulatoire-tous/6ad22a73-7ac1-4e72-bad7-56c4723c26cc",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:51:37.904Z",
+      "crawledAt": "2026-12-22T11:47:10.244Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Boulevard de Grancy 39",
@@ -1266,7 +1184,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:51:37.904Z",
+      "validThrough": "2027-03-07T11:47:10.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1300,7 +1218,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/gestionnaire-sante-stationnaire-tous/c92dc608-74cb-4efb-abb8-5d438b8fac42",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:51:37.595Z",
+      "crawledAt": "2026-12-22T11:47:09.899Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Boulevard de Grancy 39",
@@ -1345,7 +1263,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:51:37.595Z",
+      "validThrough": "2027-03-07T11:47:09.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1380,7 +1298,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/sachbearbeiter-fallmanagement-krankentaggeld-alle/c9d6deb6-0230-440e-8ee5-65217a7b9b64",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:37.281Z",
+      "crawledAt": "2026-12-22T11:47:09.536Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Teufener Strasse 5",
@@ -1446,7 +1364,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:51:37.281Z",
+      "validThrough": "2027-03-10T11:47:09.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1481,7 +1399,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenbetreuer-alle/b50ca7ed-a682-47aa-b37e-34772a103ff5",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:36.977Z",
+      "crawledAt": "2026-12-22T11:47:09.214Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zollstrasse 42",
@@ -1549,7 +1467,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T22:51:36.977Z",
+      "validThrough": "2027-03-12T11:47:09.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1584,7 +1502,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/038210e7-f73d-4312-a6a0-ad5ab9cd94f2",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:36.702Z",
+      "crawledAt": "2026-12-22T11:47:08.937Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "streetAddress": "Aarbergstrasse 121",
@@ -1641,6 +1559,12 @@
       "previousSlugsByLocale": {
         "it": [
           "kundenberater-alle-swica-biel"
+        ],
+        "en": [
+          "kundenberater-alle-swica-biel"
+        ],
+        "fr": [
+          "kundenberater-alle-swica-biel"
         ]
       },
       "firstSeenAt": "2026-12-15T10:52:07.720Z",
@@ -1658,7 +1582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:51:36.702Z",
+      "validThrough": "2027-03-14T11:47:08.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1693,7 +1617,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/apprendistato-come-impiegata-impiegato-di-commercio-afc-assicurazioni-sociali-e-malattia-2027/c0f262bc-ccb6-4b52-b5f4-ae8987c2fc63",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T22:51:36.393Z",
+      "crawledAt": "2026-12-22T11:47:08.625Z",
       "addressLocality": "Bellinzona",
       "addressRegion": "TI",
       "streetAddress": "Viale Stazione 28a",
@@ -1750,7 +1674,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:51:36.393Z",
+      "validThrough": "2027-03-14T11:47:08.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1785,7 +1709,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/55b1e6d0-26fb-4f62-a19f-7afd6da687dd",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:36.021Z",
+      "crawledAt": "2026-12-22T11:47:08.266Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Hirschengraben",
@@ -1834,7 +1758,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:51:36.021Z",
+      "validThrough": "2027-03-16T11:47:08.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1868,7 +1792,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-retention-vertriebsunterstuetzung-alle/54e506a9-fe54-4d8d-9873-321e82311fe6",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:51:35.696Z",
+      "crawledAt": "2026-12-22T11:47:07.944Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Aeschenplatz",
@@ -1888,6 +1812,9 @@
       "applyUrl": "https://jobs.swica.ch/offene-stellen/kundenberater-retention-vertriebsunterstuetzung-alle/54e506a9-fe54-4d8d-9873-321e82311fe6",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "kundenberater-retention-amp-vertriebsunterstutzung-alle-swica-basel"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kundenberater-retention-amp-vertriebsunterstutzung-alle-swica-basel"
@@ -1899,9 +1826,6 @@
           "kundenberater-retention-amp-vertriebsunterstutzung-alle-swica-basel"
         ]
       },
-      "previousSlugs": [
-        "kundenberater-retention-amp-vertriebsunterstutzung-alle-swica-basel"
-      ],
       "firstSeenAt": "2026-12-21T10:45:29.614Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1917,8 +1841,264 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:35.696Z",
+      "validThrough": "2027-03-21T11:47:07.944Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "swica-4e1bd86d0601",
+      "slug": "arzt-arztin-telemedizin-alle-swica-winterthur",
+      "slugByLocale": {
+        "de": "arzt-arztin-telemedizin-alle-swica-winterthur",
+        "it": "arzt-arztin-telemedizin-alle-swica-winterthur",
+        "en": "arzt-arztin-telemedizin-alle-swica-winterthur",
+        "fr": "arzt-arztin-telemedizin-alle-swica-winterthur"
+      },
+      "company": "santé24",
+      "companyKey": "swica",
+      "companyDomain": "swica.ch",
+      "title": "Arzt/Ärztin Telemedizin (alle)",
+      "titleByLocale": {
+        "de": "Arzt/Ärztin Telemedizin (alle)",
+        "it": "Arzt/Ärztin Telemedizin (alle)",
+        "en": "Arzt/Ärztin Telemedizin (alle)",
+        "fr": "Arzt/Ärztin Telemedizin (alle)"
+      },
+      "description": "Telemedizin ist keine Zukunftsvision mehr – sie ist Alltag. Und santé24 gehört zu den etablierten Playern in der Schweiz. Mit einem grossen interdisziplinären Angebot im Bereich Prävention, Lifestyle(Change) und Patientenbegleitung ergänzen wir unsere ärztliche Grundversorgung. Bei santé24, der Onlinepraxis von SWICA stellst Du Diagnosen, behandelst und berätst Versicherte mit echten allgemeinmedizinischen Anliegen: telefonisch, strukturiert, mit klinischer Tiefe. Du arbeitest in planbaren Schichten und weisst immer, wann deine Schicht verlässlich endet. Dabei bist du eingebettet in ein interdisziplinäres Team verschiedener Gesundheitsfachpersonen und in ein interdisziplinäres Ärzteteam – ohne eigenes Praxisrisiko, ohne Patientenadministration auf eigene Rechnung.\n So gestaltest du Gesundheit mit\n\n• Telefonische Konsultationen: Diagnose, Therapie, Triage – nach internen Leitlinien\n• Rezepte, AUF-Zeugnisse, Physiotherapieverordnungen, Laboranordnungen\n• Digitale Dokumentation im Patienteninformationssystem (immer auf Deutsch)\n• Interdisziplinäre Zusammenarbeit mit internen Fachpersonen aus Pflege, Pharmazie, Psychologie, Ernährungsberatung, Bewegungscoaching, Physiotherapie u.a.\n• Schichtbetrieb: 4-, 6- oder 8-Stunden-Schichten, auch an Wochenenden\n• Ca. 2 Pflicht-Präsenztage pro Monat am Standort, restliche Tage im Home-Office (nach einer vierwöchigen Einarbeitungszeit vor Ort in Winterthur und/oder Basel)\n• Mehr spannende Informationen und ein Video rund um die Tätigkeit als Ärztin/Arzt bei santé24 findest du auf unserer Karriereseite\n Das zeichnet dich aus\n\n• Erfahrung in der Allgemein- oder Inneren Medizin\n• Arbeitserfahrung im Schweizer Gesundheitssystem\n• FMH Allgemeine Innere Medizin bevorzugt – andere Facharzttitel bei hoher allgemeinmedizinischer Beratungssicherheit willkommen (z.B. praktischer Arzt, Orthopädie, Rheumatologie, Gynäkologie, Kinder- und Jugendmedizin, Notfallmedizin, Dermatologie)\n• Sicherer Umgang mit und Freude an digitalen Arbeitsmitteln\n• Deutsch und Englisch auf C1-Niveau; weitere Landessprache auf C1-Niveau von Vorteil\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Andri Kömeter, HR Recruiting, gibt dir gerne Auskunft.",
+      "descriptionByLocale": {
+        "de": "Telemedizin ist keine Zukunftsvision mehr – sie ist Alltag. Und santé24 gehört zu den etablierten Playern in der Schweiz. Mit einem grossen interdisziplinären Angebot im Bereich Prävention, Lifestyle(Change) und Patientenbegleitung ergänzen wir unsere ärztliche Grundversorgung. Bei santé24, der Onlinepraxis von SWICA stellst Du Diagnosen, behandelst und berätst Versicherte mit echten allgemeinmedizinischen Anliegen: telefonisch, strukturiert, mit klinischer Tiefe. Du arbeitest in planbaren Schichten und weisst immer, wann deine Schicht verlässlich endet. Dabei bist du eingebettet in ein interdisziplinäres Team verschiedener Gesundheitsfachpersonen und in ein interdisziplinäres Ärzteteam – ohne eigenes Praxisrisiko, ohne Patientenadministration auf eigene Rechnung.\n So gestaltest du Gesundheit mit\n\n• Telefonische Konsultationen: Diagnose, Therapie, Triage – nach internen Leitlinien\n• Rezepte, AUF-Zeugnisse, Physiotherapieverordnungen, Laboranordnungen\n• Digitale Dokumentation im Patienteninformationssystem (immer auf Deutsch)\n• Interdisziplinäre Zusammenarbeit mit internen Fachpersonen aus Pflege, Pharmazie, Psychologie, Ernährungsberatung, Bewegungscoaching, Physiotherapie u.a.\n• Schichtbetrieb: 4-, 6- oder 8-Stunden-Schichten, auch an Wochenenden\n• Ca. 2 Pflicht-Präsenztage pro Monat am Standort, restliche Tage im Home-Office (nach einer vierwöchigen Einarbeitungszeit vor Ort in Winterthur und/oder Basel)\n• Mehr spannende Informationen und ein Video rund um die Tätigkeit als Ärztin/Arzt bei santé24 findest du auf unserer Karriereseite\n Das zeichnet dich aus\n\n• Erfahrung in der Allgemein- oder Inneren Medizin\n• Arbeitserfahrung im Schweizer Gesundheitssystem\n• FMH Allgemeine Innere Medizin bevorzugt – andere Facharzttitel bei hoher allgemeinmedizinischer Beratungssicherheit willkommen (z.B. praktischer Arzt, Orthopädie, Rheumatologie, Gynäkologie, Kinder- und Jugendmedizin, Notfallmedizin, Dermatologie)\n• Sicherer Umgang mit und Freude an digitalen Arbeitsmitteln\n• Deutsch und Englisch auf C1-Niveau; weitere Landessprache auf C1-Niveau von Vorteil\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Andri Kömeter, HR Recruiting, gibt dir gerne Auskunft.",
+        "it": "Telemedizin ist keine Zukunftsvision mehr – sie ist Alltag. Und santé24 gehört zu den etablierten Playern in der Schweiz. Mit einem grossen interdisziplinären Angebot im Bereich Prävention, Lifestyle(Change) und Patientenbegleitung ergänzen wir unsere ärztliche Grundversorgung. Bei santé24, der Onlinepraxis von SWICA stellst Du Diagnosen, behandelst und berätst Versicherte mit echten allgemeinmedizinischen Anliegen: telefonisch, strukturiert, mit klinischer Tiefe. Du arbeitest in planbaren Schichten und weisst immer, wann deine Schicht verlässlich endet. Dabei bist du eingebettet in ein interdisziplinäres Team verschiedener Gesundheitsfachpersonen und in ein interdisziplinäres Ärzteteam – ohne eigenes Praxisrisiko, ohne Patientenadministration auf eigene Rechnung.\n So gestaltest du Gesundheit mit\n\n• Telefonische Konsultationen: Diagnose, Therapie, Triage – nach internen Leitlinien\n• Rezepte, AUF-Zeugnisse, Physiotherapieverordnungen, Laboranordnungen\n• Digitale Dokumentation im Patienteninformationssystem (immer auf Deutsch)\n• Interdisziplinäre Zusammenarbeit mit internen Fachpersonen aus Pflege, Pharmazie, Psychologie, Ernährungsberatung, Bewegungscoaching, Physiotherapie u.a.\n• Schichtbetrieb: 4-, 6- oder 8-Stunden-Schichten, auch an Wochenenden\n• Ca. 2 Pflicht-Präsenztage pro Monat am Standort, restliche Tage im Home-Office (nach einer vierwöchigen Einarbeitungszeit vor Ort in Winterthur und/oder Basel)\n• Mehr spannende Informationen und ein Video rund um die Tätigkeit als Ärztin/Arzt bei santé24 findest du auf unserer Karriereseite\n Das zeichnet dich aus\n\n• Erfahrung in der Allgemein- oder Inneren Medizin\n• Arbeitserfahrung im Schweizer Gesundheitssystem\n• FMH Allgemeine Innere Medizin bevorzugt – andere Facharzttitel bei hoher allgemeinmedizinischer Beratungssicherheit willkommen (z.B. praktischer Arzt, Orthopädie, Rheumatologie, Gynäkologie, Kinder- und Jugendmedizin, Notfallmedizin, Dermatologie)\n• Sicherer Umgang mit und Freude an digitalen Arbeitsmitteln\n• Deutsch und Englisch auf C1-Niveau; weitere Landessprache auf C1-Niveau von Vorteil\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Andri Kömeter, HR Recruiting, gibt dir gerne Auskunft.",
+        "en": "Telemedizin ist keine Zukunftsvision mehr – sie ist Alltag. Und santé24 gehört zu den etablierten Playern in der Schweiz. Mit einem grossen interdisziplinären Angebot im Bereich Prävention, Lifestyle(Change) und Patientenbegleitung ergänzen wir unsere ärztliche Grundversorgung. Bei santé24, der Onlinepraxis von SWICA stellst Du Diagnosen, behandelst und berätst Versicherte mit echten allgemeinmedizinischen Anliegen: telefonisch, strukturiert, mit klinischer Tiefe. Du arbeitest in planbaren Schichten und weisst immer, wann deine Schicht verlässlich endet. Dabei bist du eingebettet in ein interdisziplinäres Team verschiedener Gesundheitsfachpersonen und in ein interdisziplinäres Ärzteteam – ohne eigenes Praxisrisiko, ohne Patientenadministration auf eigene Rechnung.\n So gestaltest du Gesundheit mit\n\n• Telefonische Konsultationen: Diagnose, Therapie, Triage – nach internen Leitlinien\n• Rezepte, AUF-Zeugnisse, Physiotherapieverordnungen, Laboranordnungen\n• Digitale Dokumentation im Patienteninformationssystem (immer auf Deutsch)\n• Interdisziplinäre Zusammenarbeit mit internen Fachpersonen aus Pflege, Pharmazie, Psychologie, Ernährungsberatung, Bewegungscoaching, Physiotherapie u.a.\n• Schichtbetrieb: 4-, 6- oder 8-Stunden-Schichten, auch an Wochenenden\n• Ca. 2 Pflicht-Präsenztage pro Monat am Standort, restliche Tage im Home-Office (nach einer vierwöchigen Einarbeitungszeit vor Ort in Winterthur und/oder Basel)\n• Mehr spannende Informationen und ein Video rund um die Tätigkeit als Ärztin/Arzt bei santé24 findest du auf unserer Karriereseite\n Das zeichnet dich aus\n\n• Erfahrung in der Allgemein- oder Inneren Medizin\n• Arbeitserfahrung im Schweizer Gesundheitssystem\n• FMH Allgemeine Innere Medizin bevorzugt – andere Facharzttitel bei hoher allgemeinmedizinischer Beratungssicherheit willkommen (z.B. praktischer Arzt, Orthopädie, Rheumatologie, Gynäkologie, Kinder- und Jugendmedizin, Notfallmedizin, Dermatologie)\n• Sicherer Umgang mit und Freude an digitalen Arbeitsmitteln\n• Deutsch und Englisch auf C1-Niveau; weitere Landessprache auf C1-Niveau von Vorteil\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Andri Kömeter, HR Recruiting, gibt dir gerne Auskunft.",
+        "fr": "Telemedizin ist keine Zukunftsvision mehr – sie ist Alltag. Und santé24 gehört zu den etablierten Playern in der Schweiz. Mit einem grossen interdisziplinären Angebot im Bereich Prävention, Lifestyle(Change) und Patientenbegleitung ergänzen wir unsere ärztliche Grundversorgung. Bei santé24, der Onlinepraxis von SWICA stellst Du Diagnosen, behandelst und berätst Versicherte mit echten allgemeinmedizinischen Anliegen: telefonisch, strukturiert, mit klinischer Tiefe. Du arbeitest in planbaren Schichten und weisst immer, wann deine Schicht verlässlich endet. Dabei bist du eingebettet in ein interdisziplinäres Team verschiedener Gesundheitsfachpersonen und in ein interdisziplinäres Ärzteteam – ohne eigenes Praxisrisiko, ohne Patientenadministration auf eigene Rechnung.\n So gestaltest du Gesundheit mit\n\n• Telefonische Konsultationen: Diagnose, Therapie, Triage – nach internen Leitlinien\n• Rezepte, AUF-Zeugnisse, Physiotherapieverordnungen, Laboranordnungen\n• Digitale Dokumentation im Patienteninformationssystem (immer auf Deutsch)\n• Interdisziplinäre Zusammenarbeit mit internen Fachpersonen aus Pflege, Pharmazie, Psychologie, Ernährungsberatung, Bewegungscoaching, Physiotherapie u.a.\n• Schichtbetrieb: 4-, 6- oder 8-Stunden-Schichten, auch an Wochenenden\n• Ca. 2 Pflicht-Präsenztage pro Monat am Standort, restliche Tage im Home-Office (nach einer vierwöchigen Einarbeitungszeit vor Ort in Winterthur und/oder Basel)\n• Mehr spannende Informationen und ein Video rund um die Tätigkeit als Ärztin/Arzt bei santé24 findest du auf unserer Karriereseite\n Das zeichnet dich aus\n\n• Erfahrung in der Allgemein- oder Inneren Medizin\n• Arbeitserfahrung im Schweizer Gesundheitssystem\n• FMH Allgemeine Innere Medizin bevorzugt – andere Facharzttitel bei hoher allgemeinmedizinischer Beratungssicherheit willkommen (z.B. praktischer Arzt, Orthopädie, Rheumatologie, Gynäkologie, Kinder- und Jugendmedizin, Notfallmedizin, Dermatologie)\n• Sicherer Umgang mit und Freude an digitalen Arbeitsmitteln\n• Deutsch und Englisch auf C1-Niveau; weitere Landessprache auf C1-Niveau von Vorteil\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Andri Kömeter, HR Recruiting, gibt dir gerne Auskunft."
+      },
+      "needsRetranslation": true,
+      "location": "Winterthur",
+      "canton": "ZH",
+      "url": "https://jobs.swica.ch/offene-stellen/arzt-aerztin-telemedizin-alle/1425ce57-700e-457d-9d2f-12c43314fe3d",
+      "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:47:07.613Z",
+      "addressLocality": "Winterthur",
+      "addressRegion": "ZH",
+      "streetAddress": "Zürcherstrasse 31",
+      "postalCode": "8400",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.swica.ch/offene-stellen/arzt-aerztin-telemedizin-alle/1425ce57-700e-457d-9d2f-12c43314fe3d",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T11:47:07.613Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T11:47:07.613Z"
+    },
+    {
+      "id": "swica-d34a68ca6d80",
+      "slug": "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel-dcd9cc6955",
+      "slugByLocale": {
+        "de": "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel",
+        "it": "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel-dcd9cc6955",
+        "en": "customer-consultant-field-service-cross-entry-possible-all-swica-gesundheitsorganisation-biel",
+        "fr": "possibilite-d-entree-sur-le-terrain-toutes-swica-gesundheitsorganisation-biel"
+      },
+      "company": "SWICA Gesundheitsorganisation",
+      "companyKey": "swica",
+      "companyDomain": "swica.ch",
+      "title": "Kundenberater Aussendienst Quereinstieg möglich (alle)",
+      "titleByLocale": {
+        "it": "Consulente clienti servizio esterno, possibile ingresso laterale (tutti)",
+        "en": "Customer consultant field service cross-entry possible (all)",
+        "de": "Kundenberater Aussendienst Quereinstieg möglich (alle)",
+        "fr": "Possibilité d ' entrée sur le terrain (toutes)"
+      },
+      "description": "Du arbeitest gerne mit Menschen, möchtest beruflich den nächsten Schritt machen und bist bereit, Verantwortung für deinen Erfolg zu übernehmen? Dann bist du bei SWICA genau richtig.\nFür unser Verkaufsteam in der Region Biel suchen wir motivierte Persönlichkeiten mit Freude am Kundenkontakt und dem Ehrgeiz, sich weiterzuentwickeln. Versicherungswissen musst du nicht mitbringen. Viel wichtiger sind Eigeninitiative, Fleiss und die Motivation, täglich etwas zu bewegen.\nBei SWICA profitierst du von einer fundierten Ausbildung, persönlicher Unterstützung durch erfahrene Kolleginnen und Kollegen sowie auch einem professionellen Support bei der Kundengewinnung. So kannst du dich auf das konzentrieren, was wirklich zählt: Menschen beraten, langfristige Beziehungen aufbauen und mit passenden Lösungen für Kundinnen und Kunden einen wichtigen Beitrag zu ihrer gesundheitlichen Zukunft und einer hohen Kundenzufriedenheit leisten. Wer Verantwortung übernimmt, Einsatz zeigt und Kunden begeistert, findet bei SWICA attraktive Entwicklungs- und Erfolgsperspektiven.\nOb du heute in der Gastronomie, im Detailhandel, im Handwerk, Gartenbau, in einer Dienstleistungsbranche oder im Verkauf tätig bist: Wenn du gerne auf Menschen zugehst und etwas erreichen möchtest, freuen wir uns darauf, dich kennenzulernen.\n So gestaltest du Gesundheit mit\n\n• Beratung von Privat- und Geschäftskunden zu Gesundheitsfragen sowie bei der Wahl von Versicherungslösungen, die sie heute und in Zukunft optimal begleiten\n• Betreuung von Interessenten und Kunden, welche über unser Telemarketing, Marketingaktivitäten sowie eigene Marktbearbeitung gewonnen werden\n• Aufbau und Weiterentwicklung eines eigenen Kundenportfolios im Privat- und Geschäftskundenbereich\n• Pflege langfristiger Kundenbeziehungen sowie Sicherstellung einer hohen Kundenzufriedenheit\n• Aktiver Aufbau und Pflege von Kontakten sowie Networking im Einzugsgebiet Biel/Seeland und Berner Jura\n• Aktive Mitarbeit bei Verkaufsaktivitäten, Partnerschaften und regionalen Events\n Das zeichnet dich aus\n\n• Erfolgsorientierte Persönlichkeit mit hoher Eigenmotivation und Leistungsbereitschaft\n• Freude daran, Verantwortung zu übernehmen und selbstständig zu arbeiten\n• Ausgeprägte Kontaktfreude sowie die Fähigkeit, Beziehungen aufzubauen\n• Abgeschlossene Grundausbildung sowie einige Jahre Berufserfahrung\n• Kommunikationsstarke Persönlichkeit mit stilsicherem Deutsch sowie guten bis verhandlungssicheren Französischkenntnissen\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n• Du musst kein Versicherungsprofi sein. Die erforderlichen Zertifizierungen für die Kundenberatung erwirbst du mit unserer Unterstützung während deiner Einarbeitung.\n• Idealerweise verfügst du über Kontakte oder ein Netzwerk in der Region\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und der Möglichkeit für Ferienzukauf nimmst du dir Auszeiten, wann du sie brauchst.\n• Wir schätzen deine Arbeit und honorieren sie – mit Flottenrabatten bei verschiedenen Autoherstellern, einer Jahrespauschale und grosszügiger Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Sabina Ille, gibt dir gerne Auskunft.",
+      "descriptionByLocale": {
+        "it": "Ti piace lavorare con le persone, vuoi fare il passo successivo professionalmente e sei pronto a prenderti la responsabilità del tuo successo? Allora sei esattamente alla SWICA.\nPer il nostro team di vendita nella regione di Biel, stiamo cercando personalità motivate con piacere nel contatto con i clienti e l'ambizione di sviluppare ulteriormente. Non è necessario portare le conoscenze di assicurazione. Molto più importanti sono l'iniziativa, la diligenza e la motivazione a fare la differenza ogni giorno.\nA SWICA, si beneficia di una formazione approfondita, supporto personale da colleghi esperti e assistenza clienti professionale. Ciò consente di concentrarsi su ciò che conta davvero: consigliare le persone, costruire relazioni a lungo termine e dare un importante contributo alla loro salute futura e alla soddisfazione del cliente con soluzioni adatte per i clienti. Coloro che si assumono responsabilità, mostrano impegno e ispirano i clienti troveranno interessanti prospettive di sviluppo e di successo a SWICA.\nChe tu stia lavorando nella ristorazione, nella vendita al dettaglio, nell'artigianato, nell'orticoltura, nell'industria dei servizi o nelle vendite di oggi: Se ti piace avvicinarti e raggiungere qualcosa, non vediamo l'ora di conoscerti.\nQuesto è il modo in cui si forma la salute\n\n• Consultare i clienti privati e commerciali su questioni sanitarie e sulla scelta di soluzioni assicurative che li accompagnano in modo ottimale oggi e in futuro\n• Cura delle parti interessate e dei clienti, che vengono acquisiti attraverso il nostro telemarketing, attività di marketing e sviluppo del proprio mercato\n• Stabilimento e sviluppo di un portafoglio clienti nel settore privato e commerciale\n• Mantenere relazioni a lungo termine con i clienti e garantire un'elevata soddisfazione dei clienti\n• Sviluppo attivo e manutenzione di contatti e networking nelle aree di cattura Biel/Seeland e Bern Jura\n• Partecipazione attiva alle attività di vendita, alle partnership e agli eventi regionali\nQuesto ti fa a pezzi\n\n• Personalità orientata al successo con elevata automotivazione e volontà di eseguire\n• Divertiti a prendere la responsabilità e a lavorare in modo indipendente\n• Pronunciato amore di contatto e la capacità di costruire relazioni\n• Formazione di base completa e diversi anni di esperienza professionale\n• Forte personalità di comunicazione con elegante tedesco e buono per negoziare la conoscenza del francese\n• personalità vincente, resiliente e orientata al cliente\n• Non devi essere un professionista di assicurazione. Si acquisiscono le certificazioni necessarie per la consulenza clienti con il nostro supporto durante la vostra formazione.\n• Idealmente, hai contatti o una rete nella regione\nPerché SWICA\n\n• Costruiamo sull'umanità. Ecco perché ci concentriamo sull'apertura, il rispetto e la fiducia nel nostro lavoro quotidiano. Lo affrontiamo, ci prendiamo la responsabilità e pensiamo in termini di soluzioni – insieme, per i nostri clienti. Questo è anche il motivo per cui siamo stati il numero 1 nella soddisfazione del cliente per molti anni.\n• Ci fidiamo di te e ti diamo spazio. Con orari di lavoro annuali, almeno 5 settimane di vacanza e la possibilità di acquisto di vacanza, si prende il tempo libero quando ne hai bisogno.\n• Apprezziamo il vostro lavoro e lo premiamo – con sconti della flotta a vari produttori di auto, una somma forfettaria annuale e una partecipazione generosa all'assicurazione di base e aggiuntiva per voi e la vostra famiglia.\n• Vi offriamo prospettive. Con un generoso regolamento di formazione, sosteniamo il vostro sviluppo professionale e personale – per il vostro ruolo oggi e per i vostri obiettivi di domani.\n• Perché la salute è tutto. Con la nostra gestione della salute aziendale e le offerte specifiche per la regione, ci occupiamo del vostro benessere. E se si tratta altrimenti: 100% salario netto continuato pagamento.\n• Pensiamo a lungo termine. Con tre piani di risparmio, deduzione di coordinamento pensum-dipendente e benefici ben al di sopra del minimo legale, si garantisce bene per il vostro futuro.\nSabina Ille è felice di darvi informazioni.",
+        "en": "You enjoy working with people, want to take the next step professionally and are ready to take responsibility for your success? Then you are exactly right at SWICA.\nFor our sales team in the Biel region, we are looking for motivated personalities with pleasure in customer contact and the ambition to develop further. You don’t have to bring insurance knowledge. Much more important are initiative, diligence and the motivation to make a difference every day.\nAt SWICA, you benefit from in-depth training, personal support from experienced colleagues and professional customer support. This allows you to focus on what really counts: advising people, building long-term relationships and making an important contribution to their future health and customer satisfaction with suitable solutions for customers. Those who take responsibility, show commitment and inspire customers will find attractive development and success prospects at SWICA.\nWhether you are working in catering, retail, crafts, horticulture, a service industry or in sales today: If you like to approach people and achieve something, we look forward to getting to know you.\nThis is how you shape health\n\n• Advising private and business customers on health issues as well as on the choice of insurance solutions that optimally accompany them today and in the future\n• Care of interested parties and customers, which are gained via our telemarketing, marketing activities and own market development\n• Establishment and further development of an own customer portfolio in the private and business customer sector\n• Maintaining long-term customer relationships and ensuring high customer satisfaction\n• Active development and maintenance of contacts and networking in the Biel/Seeland and Bern Jura catchment areas\n• Active participation in sales activities, partnerships and regional events\nThis sets you apart\n\n• Success-oriented personality with high self-motivation and willingness to perform\n• Enjoy taking responsibility and working independently\n• Pronounced love of contact and the ability to build relationships\n• Completed basic training and several years of professional experience\n• Strong communication personality with stylish German as well as good to negotiating knowledge of French\n• Winning, resilient and customer-oriented personality\n• You don’t have to be an insurance professional. You acquire the necessary certifications for customer advice with our support during your training.\n• Ideally, you have contacts or a network in the region\nWhy SWICA\n\n• We build on humanity. That is why we focus on openness, respect and trust in our everyday work. We tackle this, take responsibility and think in terms of solutions – together, for our customers. This is also why we have been number 1 in customer satisfaction for many years.\n• We trust you and give you space. With annual working hours, at least 5 weeks of vacation and the possibility of holiday purchase, you take time off when you need it.\n• We value your work and reward it – with fleet discounts at various car manufacturers, an annual lump sum and generous participation in the basic and additional insurance for you and your family.\n• We offer you prospects. With a generous training regulations, we support your professional and personal development – for your role today and for your goals of tomorrow.\n• Because health is everything. With our company health management and region-specific offers, we take care of your well-being. And if it comes otherwise: 100% net wage continued payment.\n• We think long term. With three savings plans, pensum-dependent coordination deduction and benefits well above the legal minimum, you ensure good for your future.\nSabina Ille is happy to give you information.",
+        "de": "Du arbeitest gerne mit Menschen, möchtest beruflich den nächsten Schritt machen und bist bereit, Verantwortung für deinen Erfolg zu übernehmen? Dann bist du bei SWICA genau richtig.\nFür unser Verkaufsteam in der Region Biel suchen wir motivierte Persönlichkeiten mit Freude am Kundenkontakt und dem Ehrgeiz, sich weiterzuentwickeln. Versicherungswissen musst du nicht mitbringen. Viel wichtiger sind Eigeninitiative, Fleiss und die Motivation, täglich etwas zu bewegen.\nBei SWICA profitierst du von einer fundierten Ausbildung, persönlicher Unterstützung durch erfahrene Kolleginnen und Kollegen sowie auch einem professionellen Support bei der Kundengewinnung. So kannst du dich auf das konzentrieren, was wirklich zählt: Menschen beraten, langfristige Beziehungen aufbauen und mit passenden Lösungen für Kundinnen und Kunden einen wichtigen Beitrag zu ihrer gesundheitlichen Zukunft und einer hohen Kundenzufriedenheit leisten. Wer Verantwortung übernimmt, Einsatz zeigt und Kunden begeistert, findet bei SWICA attraktive Entwicklungs- und Erfolgsperspektiven.\nOb du heute in der Gastronomie, im Detailhandel, im Handwerk, Gartenbau, in einer Dienstleistungsbranche oder im Verkauf tätig bist: Wenn du gerne auf Menschen zugehst und etwas erreichen möchtest, freuen wir uns darauf, dich kennenzulernen.\nSo gestaltest du Gesundheit mit\n\n• Beratung von Privat- und Geschäftskunden zu Gesundheitsfragen sowie bei der Wahl von Versicherungslösungen, die sie heute und in Zukunft optimal begleiten\n• Betreuung von Interessenten und Kunden, welche über unser Telemarketing, Marketingaktivitäten sowie eigene Marktbearbeitung gewonnen werden\n• Aufbau und Weiterentwicklung eines eigenen Kundenportfolios im Privat- und Geschäftskundenbereich\n• Pflege langfristiger Kundenbeziehungen sowie Sicherstellung einer hohen Kundenzufriedenheit\n• Aktiver Aufbau und Pflege von Kontakten sowie Networking im Einzugsgebiet Biel/Seeland und Berner Jura\n• Aktive Mitarbeit bei Verkaufsaktivitäten, Partnerschaften und regionalen Events\nDas zeichnet dich aus\n\n• Erfolgsorientierte Persönlichkeit mit hoher Eigenmotivation und Leistungsbereitschaft\n• Freude daran, Verantwortung zu übernehmen und selbstständig zu arbeiten\n• Ausgeprägte Kontaktfreude sowie die Fähigkeit, Beziehungen aufzubauen\n• Abgeschlossene Grundausbildung sowie einige Jahre Berufserfahrung\n• Kommunikationsstarke Persönlichkeit mit stilsicherem Deutsch sowie guten bis verhandlungssicheren Französischkenntnissen\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n• Du musst kein Versicherungsprofi sein. Die erforderlichen Zertifizierungen für die Kundenberatung erwirbst du mit unserer Unterstützung während deiner Einarbeitung.\n• Idealerweise verfügst du über Kontakte oder ein Netzwerk in der Region\nWarum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und der Möglichkeit für Ferienzukauf nimmst du dir Auszeiten, wann du sie brauchst.\n• Wir schätzen deine Arbeit und honorieren sie – mit Flottenrabatten bei verschiedenen Autoherstellern, einer Jahrespauschale und grosszügiger Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\nSabina Ille, gibt dir gerne Auskunft.",
+        "fr": "Vous aimez travailler avec les gens, voulez prendre la prochaine étape professionnellement et êtes prêt à prendre la responsabilité de votre succès? Alors vous êtes exactement à SWICA.\nPour notre équipe commerciale dans la région de Biel, nous recherchons des personnalités motivées avec plaisir dans le contact avec les clients et l'ambition de se développer davantage. Vous n'avez pas à apporter des connaissances en assurance. L'initiative, la diligence et la motivation sont beaucoup plus importantes.\nChez SWICA, vous bénéficiez d'une formation approfondie, d'un soutien personnel de collègues expérimentés et d'un soutien professionnel à la clientèle. Cela vous permet de vous concentrer sur ce qui compte vraiment : conseiller les gens, établir des relations à long terme et apporter une contribution importante à leur santé future et la satisfaction des clients avec des solutions appropriées pour les clients. Ceux qui prennent des responsabilités, montrent de l'engagement et inspirent les clients trouveront des perspectives de développement et de succès attrayants chez SWICA.\nQue vous travailliez dans la restauration, le commerce de détail, l'artisanat, l'horticulture, une industrie de services ou dans la vente aujourd'hui: Si vous aimez approcher les gens et réaliser quelque chose, nous sommes impatients de vous connaître.\nVoilà comment vous façonnez la santé\n\n• Conseiller les clients privés et professionnels sur les questions de santé ainsi que sur le choix des solutions d'assurance qui les accompagnent de manière optimale aujourd'hui et à l'avenir\n• Prise en charge des parties intéressées et des clients, qui sont gagnés par le télémarketing, les activités de marketing et le développement propre du marché\n• Établissement et développement d'un portefeuille de clients dans le secteur privé et celui des entreprises\n• Maintenir des relations avec la clientèle à long terme et assurer une satisfaction élevée de la clientèle\n• Développement actif et maintien de contacts et de réseaux dans les bassins versants de Biel/Seeland et de Bern Jura\n• Participation active aux activités de vente, partenariats et manifestations régionales\nCela vous distingue\n\n• Personnalité orientée vers le succès avec une forte motivation personnelle et la volonté de réaliser\n• Profitez de la prise de responsabilité et de travail indépendant\n• Prononcé amour du contact et la capacité de construire des relations\n• Formation de base terminée et plusieurs années d'expérience professionnelle\n• Personnalité de communication forte avec l'allemand stylé ainsi que bon à négocier la connaissance du français\n• Personnalité gagnante, résiliente et orientée vers le client\n• Vous n'avez pas à être un professionnel de l'assurance. Vous acquérez les certifications nécessaires pour des conseils clients avec notre support pendant votre formation.\n• Idéalement, vous avez des contacts ou un réseau dans la région\nPourquoi SWICA\n\n• Nous bâtissons sur l'humanité. C'est pourquoi nous nous concentrons sur l'ouverture, le respect et la confiance dans notre travail quotidien. Nous nous attaquons à cela, prenons des responsabilités et pensons en termes de solutions – ensemble, pour nos clients. C'est aussi la raison pour laquelle nous sommes le numéro 1 de la satisfaction des clients depuis de nombreuses années.\n• Nous vous faisons confiance et vous donnons de l'espace. Avec des heures de travail annuelles, au moins 5 semaines de vacances et la possibilité d'acheter des vacances, vous prenez un congé lorsque vous en avez besoin.\n• Nous apprécions votre travail et le récompensons – avec des rabais sur la flotte dans divers constructeurs automobiles, une somme forfaitaire annuelle et une participation généreuse à l'assurance de base et supplémentaire pour vous et votre famille.\n• Nous vous offrons des perspectives. Avec une réglementation de formation généreuse, nous soutenons votre développement professionnel et personnel – pour votre rôle aujourd'hui et pour vos objectifs de demain.\n• Parce que la santé est tout. Avec notre entreprise de gestion de la santé et des offres régionales spécifiques, nous prenons soin de votre bien-être. Et s'il en est autrement: 100% salaire net continue paiement.\n• Nous pensons à long terme. Avec trois régimes d'épargne, la déduction de coordination dépendant de la somme et les avantages bien au-dessus du minimum légal, vous assurez bon pour votre avenir.\nSabina Ille est heureuse de vous donner des informations."
+      },
+      "needsRetranslation": true,
+      "location": "Biel",
+      "canton": "BE",
+      "url": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/19f9b876-b657-4af6-a4f2-8c2783e59533",
+      "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:47:07.276Z",
+      "addressLocality": "Biel",
+      "addressRegion": "BE",
+      "streetAddress": "Aarbergstrasse 121",
+      "postalCode": "2502",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Servizio Clienti",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/19f9b876-b657-4af6-a4f2-8c2783e59533",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel",
+          "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel"
+        ],
+        "en": [
+          "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel",
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel"
+        ],
+        "fr": [
+          "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel",
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel"
+        ],
+        "de": [
+          "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel",
+        "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel"
+      ],
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T11:47:07.276Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-21T09:23:02.029Z"
+    },
+    {
+      "id": "swica-9ec8a148213b",
+      "slug": "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel-87f3cedb5c",
+      "slugByLocale": {
+        "it": "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel-87f3cedb5c",
+        "en": "customer-consultant-field-service-cross-entry-possible-all-swica-gesundheitsorganisation-biel",
+        "de": "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel",
+        "fr": "possibilite-d-entree-sur-le-terrain-toutes-swica-gesundheitsorganisation-biel"
+      },
+      "company": "SWICA Gesundheitsorganisation",
+      "companyKey": "swica",
+      "companyDomain": "swica.ch",
+      "title": "Kundenberater Aussendienst Quereinstieg möglich (alle)",
+      "titleByLocale": {
+        "it": "Consulente clienti servizio esterno, possibile ingresso laterale (tutti)",
+        "en": "Customer consultant field service cross-entry possible (all)",
+        "de": "Kundenberater Aussendienst Quereinstieg möglich (alle)",
+        "fr": "Possibilité d ' entrée sur le terrain (toutes)"
+      },
+      "description": "Du arbeitest gerne mit Menschen, möchtest beruflich den nächsten Schritt machen und bist bereit, Verantwortung für deinen Erfolg zu übernehmen? Dann bist du bei SWICA genau richtig.\nFür unser Verkaufsteam in der Region Biel suchen wir motivierte Persönlichkeiten mit Freude am Kundenkontakt und dem Ehrgeiz, sich weiterzuentwickeln. Versicherungswissen musst du nicht mitbringen. Viel wichtiger sind Eigeninitiative, Fleiss und die Motivation, täglich etwas zu bewegen.\nBei SWICA profitierst du von einer fundierten Ausbildung, persönlicher Unterstützung durch erfahrene Kolleginnen und Kollegen sowie auch einem professionellen Support bei der Kundengewinnung. So kannst du dich auf das konzentrieren, was wirklich zählt: Menschen beraten, langfristige Beziehungen aufbauen und mit passenden Lösungen für Kundinnen und Kunden einen wichtigen Beitrag zu ihrer gesundheitlichen Zukunft und einer hohen Kundenzufriedenheit leisten. Wer Verantwortung übernimmt, Einsatz zeigt und Kunden begeistert, findet bei SWICA attraktive Entwicklungs- und Erfolgsperspektiven.\nOb du heute in der Gastronomie, im Detailhandel, im Handwerk, Gartenbau, in einer Dienstleistungsbranche oder im Verkauf tätig bist: Wenn du gerne auf Menschen zugehst und etwas erreichen möchtest, freuen wir uns darauf, dich kennenzulernen.\n So gestaltest du Gesundheit mit\n\n• Beratung von Privat- und Geschäftskunden zu Gesundheitsfragen sowie bei der Wahl von Versicherungslösungen, die sie heute und in Zukunft optimal begleiten\n• Betreuung von Interessenten und Kunden, welche über unser Telemarketing, Marketingaktivitäten sowie eigene Marktbearbeitung gewonnen werden\n• Aufbau und Weiterentwicklung eines eigenen Kundenportfolios im Privat- und Geschäftskundenbereich\n• Pflege langfristiger Kundenbeziehungen sowie Sicherstellung einer hohen Kundenzufriedenheit\n• Aktiver Aufbau und Pflege von Kontakten sowie Networking im Einzugsgebiet Biel/Seeland und Berner Jura\n• Aktive Mitarbeit bei Verkaufsaktivitäten, Partnerschaften und regionalen Events\n Das zeichnet dich aus\n\n• Erfolgsorientierte Persönlichkeit mit hoher Eigenmotivation und Leistungsbereitschaft\n• Freude daran, Verantwortung zu übernehmen und selbstständig zu arbeiten\n• Ausgeprägte Kontaktfreude sowie die Fähigkeit, Beziehungen aufzubauen\n• Abgeschlossene Grundausbildung sowie einige Jahre Berufserfahrung\n• Kommunikationsstarke Persönlichkeit mit stilsicherem Deutsch sowie guten bis verhandlungssicheren Französischkenntnissen\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n• Du musst kein Versicherungsprofi sein. Die erforderlichen Zertifizierungen für die Kundenberatung erwirbst du mit unserer Unterstützung während deiner Einarbeitung.\n• Idealerweise verfügst du über Kontakte oder ein Netzwerk in der Region\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und der Möglichkeit für Ferienzukauf nimmst du dir Auszeiten, wann du sie brauchst.\n• Wir schätzen deine Arbeit und honorieren sie – mit Flottenrabatten bei verschiedenen Autoherstellern, einer Jahrespauschale und grosszügiger Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Sabina Ille, gibt dir gerne Auskunft.",
+      "descriptionByLocale": {
+        "it": "Ti piace lavorare con le persone, vuoi fare il passo successivo professionalmente e sei pronto a prenderti la responsabilità del tuo successo? Allora sei esattamente alla SWICA.\nPer il nostro team di vendita nella regione di Biel, stiamo cercando personalità motivate con piacere nel contatto con i clienti e l'ambizione di sviluppare ulteriormente. Non è necessario portare le conoscenze di assicurazione. Molto più importanti sono l'iniziativa, la diligenza e la motivazione a fare la differenza ogni giorno.\nA SWICA, si beneficia di una formazione approfondita, supporto personale da colleghi esperti e assistenza clienti professionale. Ciò consente di concentrarsi su ciò che conta davvero: consigliare le persone, costruire relazioni a lungo termine e dare un importante contributo alla loro salute futura e alla soddisfazione del cliente con soluzioni adatte per i clienti. Coloro che si assumono responsabilità, mostrano impegno e ispirano i clienti troveranno interessanti prospettive di sviluppo e di successo a SWICA.\nChe tu stia lavorando nella ristorazione, nella vendita al dettaglio, nell'artigianato, nell'orticoltura, nell'industria dei servizi o nelle vendite di oggi: Se ti piace avvicinarti e raggiungere qualcosa, non vediamo l'ora di conoscerti.\nQuesto è il modo in cui si forma la salute\n\n• Consultare i clienti privati e commerciali su questioni sanitarie e sulla scelta di soluzioni assicurative che li accompagnano in modo ottimale oggi e in futuro\n• Cura delle parti interessate e dei clienti, che vengono acquisiti attraverso il nostro telemarketing, attività di marketing e sviluppo del proprio mercato\n• Stabilimento e sviluppo di un portafoglio clienti nel settore privato e commerciale\n• Mantenere relazioni a lungo termine con i clienti e garantire un'elevata soddisfazione dei clienti\n• Sviluppo attivo e manutenzione di contatti e networking nelle aree di cattura Biel/Seeland e Bern Jura\n• Partecipazione attiva alle attività di vendita, alle partnership e agli eventi regionali\nQuesto ti fa a pezzi\n\n• Personalità orientata al successo con elevata automotivazione e volontà di eseguire\n• Divertiti a prendere la responsabilità e a lavorare in modo indipendente\n• Pronunciato amore di contatto e la capacità di costruire relazioni\n• Formazione di base completa e diversi anni di esperienza professionale\n• Forte personalità di comunicazione con elegante tedesco e buono per negoziare la conoscenza del francese\n• personalità vincente, resiliente e orientata al cliente\n• Non devi essere un professionista di assicurazione. Si acquisiscono le certificazioni necessarie per la consulenza clienti con il nostro supporto durante la vostra formazione.\n• Idealmente, hai contatti o una rete nella regione\nPerché SWICA\n\n• Costruiamo sull'umanità. Ecco perché ci concentriamo sull'apertura, il rispetto e la fiducia nel nostro lavoro quotidiano. Lo affrontiamo, ci prendiamo la responsabilità e pensiamo in termini di soluzioni – insieme, per i nostri clienti. Questo è anche il motivo per cui siamo stati il numero 1 nella soddisfazione del cliente per molti anni.\n• Ci fidiamo di te e ti diamo spazio. Con orari di lavoro annuali, almeno 5 settimane di vacanza e la possibilità di acquisto di vacanza, si prende il tempo libero quando ne hai bisogno.\n• Apprezziamo il vostro lavoro e lo premiamo – con sconti della flotta a vari produttori di auto, una somma forfettaria annuale e una partecipazione generosa all'assicurazione di base e aggiuntiva per voi e la vostra famiglia.\n• Vi offriamo prospettive. Con un generoso regolamento di formazione, sosteniamo il vostro sviluppo professionale e personale – per il vostro ruolo oggi e per i vostri obiettivi di domani.\n• Perché la salute è tutto. Con la nostra gestione della salute aziendale e le offerte specifiche per la regione, ci occupiamo del vostro benessere. E se si tratta altrimenti: 100% salario netto continuato pagamento.\n• Pensiamo a lungo termine. Con tre piani di risparmio, deduzione di coordinamento pensum-dipendente e benefici ben al di sopra del minimo legale, si garantisce bene per il vostro futuro.\nSabina Ille è felice di darvi informazioni.",
+        "en": "You enjoy working with people, want to take the next step professionally and are ready to take responsibility for your success? Then you are exactly right at SWICA.\nFor our sales team in the Biel region, we are looking for motivated personalities with pleasure in customer contact and the ambition to develop further. You don’t have to bring insurance knowledge. Much more important are initiative, diligence and the motivation to make a difference every day.\nAt SWICA, you benefit from in-depth training, personal support from experienced colleagues and professional customer support. This allows you to focus on what really counts: advising people, building long-term relationships and making an important contribution to their future health and customer satisfaction with suitable solutions for customers. Those who take responsibility, show commitment and inspire customers will find attractive development and success prospects at SWICA.\nWhether you are working in catering, retail, crafts, horticulture, a service industry or in sales today: If you like to approach people and achieve something, we look forward to getting to know you.\nThis is how you shape health\n\n• Advising private and business customers on health issues as well as on the choice of insurance solutions that optimally accompany them today and in the future\n• Care of interested parties and customers, which are gained via our telemarketing, marketing activities and own market development\n• Establishment and further development of an own customer portfolio in the private and business customer sector\n• Maintaining long-term customer relationships and ensuring high customer satisfaction\n• Active development and maintenance of contacts and networking in the Biel/Seeland and Bern Jura catchment areas\n• Active participation in sales activities, partnerships and regional events\nThis sets you apart\n\n• Success-oriented personality with high self-motivation and willingness to perform\n• Enjoy taking responsibility and working independently\n• Pronounced love of contact and the ability to build relationships\n• Completed basic training and several years of professional experience\n• Strong communication personality with stylish German as well as good to negotiating knowledge of French\n• Winning, resilient and customer-oriented personality\n• You don’t have to be an insurance professional. You acquire the necessary certifications for customer advice with our support during your training.\n• Ideally, you have contacts or a network in the region\nWhy SWICA\n\n• We build on humanity. That is why we focus on openness, respect and trust in our everyday work. We tackle this, take responsibility and think in terms of solutions – together, for our customers. This is also why we have been number 1 in customer satisfaction for many years.\n• We trust you and give you space. With annual working hours, at least 5 weeks of vacation and the possibility of holiday purchase, you take time off when you need it.\n• We value your work and reward it – with fleet discounts at various car manufacturers, an annual lump sum and generous participation in the basic and additional insurance for you and your family.\n• We offer you prospects. With a generous training regulations, we support your professional and personal development – for your role today and for your goals of tomorrow.\n• Because health is everything. With our company health management and region-specific offers, we take care of your well-being. And if it comes otherwise: 100% net wage continued payment.\n• We think long term. With three savings plans, pensum-dependent coordination deduction and benefits well above the legal minimum, you ensure good for your future.\nSabina Ille is happy to give you information.",
+        "de": "Du arbeitest gerne mit Menschen, möchtest beruflich den nächsten Schritt machen und bist bereit, Verantwortung für deinen Erfolg zu übernehmen? Dann bist du bei SWICA genau richtig.\nFür unser Verkaufsteam in der Region Biel suchen wir motivierte Persönlichkeiten mit Freude am Kundenkontakt und dem Ehrgeiz, sich weiterzuentwickeln. Versicherungswissen musst du nicht mitbringen. Viel wichtiger sind Eigeninitiative, Fleiss und die Motivation, täglich etwas zu bewegen.\nBei SWICA profitierst du von einer fundierten Ausbildung, persönlicher Unterstützung durch erfahrene Kolleginnen und Kollegen sowie auch einem professionellen Support bei der Kundengewinnung. So kannst du dich auf das konzentrieren, was wirklich zählt: Menschen beraten, langfristige Beziehungen aufbauen und mit passenden Lösungen für Kundinnen und Kunden einen wichtigen Beitrag zu ihrer gesundheitlichen Zukunft und einer hohen Kundenzufriedenheit leisten. Wer Verantwortung übernimmt, Einsatz zeigt und Kunden begeistert, findet bei SWICA attraktive Entwicklungs- und Erfolgsperspektiven.\nOb du heute in der Gastronomie, im Detailhandel, im Handwerk, Gartenbau, in einer Dienstleistungsbranche oder im Verkauf tätig bist: Wenn du gerne auf Menschen zugehst und etwas erreichen möchtest, freuen wir uns darauf, dich kennenzulernen.\nSo gestaltest du Gesundheit mit\n\n• Beratung von Privat- und Geschäftskunden zu Gesundheitsfragen sowie bei der Wahl von Versicherungslösungen, die sie heute und in Zukunft optimal begleiten\n• Betreuung von Interessenten und Kunden, welche über unser Telemarketing, Marketingaktivitäten sowie eigene Marktbearbeitung gewonnen werden\n• Aufbau und Weiterentwicklung eines eigenen Kundenportfolios im Privat- und Geschäftskundenbereich\n• Pflege langfristiger Kundenbeziehungen sowie Sicherstellung einer hohen Kundenzufriedenheit\n• Aktiver Aufbau und Pflege von Kontakten sowie Networking im Einzugsgebiet Biel/Seeland und Berner Jura\n• Aktive Mitarbeit bei Verkaufsaktivitäten, Partnerschaften und regionalen Events\nDas zeichnet dich aus\n\n• Erfolgsorientierte Persönlichkeit mit hoher Eigenmotivation und Leistungsbereitschaft\n• Freude daran, Verantwortung zu übernehmen und selbstständig zu arbeiten\n• Ausgeprägte Kontaktfreude sowie die Fähigkeit, Beziehungen aufzubauen\n• Abgeschlossene Grundausbildung sowie einige Jahre Berufserfahrung\n• Kommunikationsstarke Persönlichkeit mit stilsicherem Deutsch sowie guten bis verhandlungssicheren Französischkenntnissen\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n• Du musst kein Versicherungsprofi sein. Die erforderlichen Zertifizierungen für die Kundenberatung erwirbst du mit unserer Unterstützung während deiner Einarbeitung.\n• Idealerweise verfügst du über Kontakte oder ein Netzwerk in der Region\nWarum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und der Möglichkeit für Ferienzukauf nimmst du dir Auszeiten, wann du sie brauchst.\n• Wir schätzen deine Arbeit und honorieren sie – mit Flottenrabatten bei verschiedenen Autoherstellern, einer Jahrespauschale und grosszügiger Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\nSabina Ille, gibt dir gerne Auskunft.",
+        "fr": "Vous aimez travailler avec les gens, voulez prendre la prochaine étape professionnellement et êtes prêt à prendre la responsabilité de votre succès? Alors vous êtes exactement à SWICA.\nPour notre équipe commerciale dans la région de Biel, nous recherchons des personnalités motivées avec plaisir dans le contact avec les clients et l'ambition de se développer davantage. Vous n'avez pas à apporter des connaissances en assurance. L'initiative, la diligence et la motivation sont beaucoup plus importantes.\nChez SWICA, vous bénéficiez d'une formation approfondie, d'un soutien personnel de collègues expérimentés et d'un soutien professionnel à la clientèle. Cela vous permet de vous concentrer sur ce qui compte vraiment : conseiller les gens, établir des relations à long terme et apporter une contribution importante à leur santé future et la satisfaction des clients avec des solutions appropriées pour les clients. Ceux qui prennent des responsabilités, montrent de l'engagement et inspirent les clients trouveront des perspectives de développement et de succès attrayants chez SWICA.\nQue vous travailliez dans la restauration, le commerce de détail, l'artisanat, l'horticulture, une industrie de services ou dans la vente aujourd'hui: Si vous aimez approcher les gens et réaliser quelque chose, nous sommes impatients de vous connaître.\nVoilà comment vous façonnez la santé\n\n• Conseiller les clients privés et professionnels sur les questions de santé ainsi que sur le choix des solutions d'assurance qui les accompagnent de manière optimale aujourd'hui et à l'avenir\n• Prise en charge des parties intéressées et des clients, qui sont gagnés par le télémarketing, les activités de marketing et le développement propre du marché\n• Établissement et développement d'un portefeuille de clients dans le secteur privé et celui des entreprises\n• Maintenir des relations avec la clientèle à long terme et assurer une satisfaction élevée de la clientèle\n• Développement actif et maintien de contacts et de réseaux dans les bassins versants de Biel/Seeland et de Bern Jura\n• Participation active aux activités de vente, partenariats et manifestations régionales\nCela vous distingue\n\n• Personnalité orientée vers le succès avec une forte motivation personnelle et la volonté de réaliser\n• Profitez de la prise de responsabilité et de travail indépendant\n• Prononcé amour du contact et la capacité de construire des relations\n• Formation de base terminée et plusieurs années d'expérience professionnelle\n• Personnalité de communication forte avec l'allemand stylé ainsi que bon à négocier la connaissance du français\n• Personnalité gagnante, résiliente et orientée vers le client\n• Vous n'avez pas à être un professionnel de l'assurance. Vous acquérez les certifications nécessaires pour des conseils clients avec notre support pendant votre formation.\n• Idéalement, vous avez des contacts ou un réseau dans la région\nPourquoi SWICA\n\n• Nous bâtissons sur l'humanité. C'est pourquoi nous nous concentrons sur l'ouverture, le respect et la confiance dans notre travail quotidien. Nous nous attaquons à cela, prenons des responsabilités et pensons en termes de solutions – ensemble, pour nos clients. C'est aussi la raison pour laquelle nous sommes le numéro 1 de la satisfaction des clients depuis de nombreuses années.\n• Nous vous faisons confiance et vous donnons de l'espace. Avec des heures de travail annuelles, au moins 5 semaines de vacances et la possibilité d'acheter des vacances, vous prenez un congé lorsque vous en avez besoin.\n• Nous apprécions votre travail et le récompensons – avec des rabais sur la flotte dans divers constructeurs automobiles, une somme forfaitaire annuelle et une participation généreuse à l'assurance de base et supplémentaire pour vous et votre famille.\n• Nous vous offrons des perspectives. Avec une réglementation de formation généreuse, nous soutenons votre développement professionnel et personnel – pour votre rôle aujourd'hui et pour vos objectifs de demain.\n• Parce que la santé est tout. Avec notre entreprise de gestion de la santé et des offres régionales spécifiques, nous prenons soin de votre bien-être. Et s'il en est autrement: 100% salaire net continue paiement.\n• Nous pensons à long terme. Avec trois régimes d'épargne, la déduction de coordination dépendant de la somme et les avantages bien au-dessus du minimum légal, vous assurez bon pour votre avenir.\nSabina Ille est heureuse de vous donner des informations."
+      },
+      "needsRetranslation": false,
+      "location": "Biel",
+      "canton": "BE",
+      "url": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/428da041-2223-40bb-a917-97fd8591b987",
+      "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T22:51:40.270Z",
+      "addressLocality": "Biel",
+      "addressRegion": "BE",
+      "streetAddress": "Aarbergstrasse 121",
+      "postalCode": "2502",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Servizio Clienti",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-21",
+      "postedDate": "2026-10-21",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/428da041-2223-40bb-a917-97fd8591b987",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel",
+        "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel",
+          "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel"
+        ],
+        "en": [
+          "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel",
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel"
+        ],
+        "fr": [
+          "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel",
+          "kundenberater-aussendienst-quereinstieg-moglich-alle-swica-biel"
+        ],
+        "de": [
+          "consulente-clienti-servizio-esterno-possibile-ingresso-laterale-tutti-swica-gesundheitsorganisation-biel"
+        ]
+      },
+      "firstSeenAt": "2026-10-21T09:23:02.029Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-20T22:51:40.270Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T11:47:14.214Z"
     },
     {
       "id": "swica-3f5901aa7b45",
@@ -2005,7 +2185,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:51:35.387Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:51:35.387Z"
+      "firstSeenAt": "2026-12-21T22:51:35.387Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T11:47:14.214Z"
     },
     {
       "id": "swica-9a63fc78de79",

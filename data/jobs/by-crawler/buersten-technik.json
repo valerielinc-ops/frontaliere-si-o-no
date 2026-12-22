@@ -1,7 +1,7 @@
 {
   "crawlerKey": "buersten-technik",
-  "assembledAt": "2026-12-21T10:48:30.226Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T11:50:13.701Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "buersten-technik-df7d9ce5b245",
@@ -34,7 +34,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473240-kaufmann-frau-kv-efz-dienstleistung-und-administration-da-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:48:26.436Z",
+      "crawledAt": "2026-12-22T11:50:07.581Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-20T22:18:16.295Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:26.436Z",
+      "validThrough": "2027-03-21T11:50:07.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12779894-anlagenfuehrer-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:48:26.433Z",
+      "crawledAt": "2026-12-22T11:50:07.578Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -156,7 +156,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-20T22:18:16.291Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:26.433Z",
+      "validThrough": "2027-03-21T11:50:07.578Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -190,7 +190,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:48:26.430Z",
+      "crawledAt": "2026-12-22T11:50:07.573Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -236,11 +236,17 @@
         ],
         "de": [
           "lehrstelle-als-produktionsmechaniker-in-efz-wattwil-sg-buersten-technik-ch"
+        ],
+        "en": [
+          "lehrstelle-bei-a-b-bursten-technik-ag-in-wattwil-als-produktionsmechaniker-in-efz-9630"
+        ],
+        "fr": [
+          "lehrstelle-bei-a-b-bursten-technik-ag-in-wattwil-als-produktionsmechaniker-in-efz-9630"
         ]
       },
       "firstSeenAt": "2026-09-19T23:08:27.837Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:48:26.430Z",
+      "validThrough": "2027-01-21T11:50:07.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -274,7 +280,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473241-logistiker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:48:26.413Z",
+      "crawledAt": "2026-12-22T11:50:07.543Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -318,7 +324,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-20T22:18:16.260Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:26.413Z",
+      "validThrough": "2027-03-21T11:50:07.543Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ghol",
-  "assembledAt": "2026-12-21T22:54:41.030Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:49:30.104Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "ghol-52354c0ae92c",
@@ -50,7 +50,7 @@
       "applyUrl": "https://app.beehire.com/invite/Ya8SgPnfs",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.815Z",
+      "crawledAt": "2026-12-22T11:49:21.422Z",
       "needsRetranslation": false,
       "requirementsByLocale": {
         "it": [
@@ -88,10 +88,12 @@
           "cuisinier-ere-en-dietetique-groupement-hospitalier-de-l-ouest-lemanique-nyon"
         ],
         "en": [
-          "dietary-cooking-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+          "dietary-cooking-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+          "cuisinier-ere-en-dietetique-groupement-hospitalier-de-l-ouest-lemanique-nyon"
         ],
         "de": [
-          "diatkuche-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+          "diatkuche-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+          "cuisinier-ere-en-dietetique-groupement-hospitalier-de-l-ouest-lemanique-nyon"
         ]
       },
       "firstSeenAt": "2026-05-20T05:15:42.711Z",
@@ -110,7 +112,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:54:31.815Z",
+      "validThrough": "2027-01-21T11:49:21.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -160,13 +162,19 @@
       "applyUrl": "https://app.beehire.com/invite/FbUuocJWF",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.814Z",
+      "crawledAt": "2026-12-22T11:49:21.421Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "assc-pour-le-service-de-medecine-et-unite-neurovasculaire-groupement-hospitalier-de-l"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "assc-pour-le-service-de-medecine-et-unite-neurovasculaire-groupement-hospitalier-de-l"
+        ],
+        "en": [
+          "assc-pour-le-service-de-medecine-et-unite-neurovasculaire-groupement-hospitalier-de-l"
+        ],
+        "de": [
           "assc-pour-le-service-de-medecine-et-unite-neurovasculaire-groupement-hospitalier-de-l"
         ]
       },
@@ -186,7 +194,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:54:31.814Z",
+      "validThrough": "2027-01-21T11:49:21.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -236,7 +244,7 @@
       "applyUrl": "https://app.beehire.com/invite/tGAb_cui0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.813Z",
+      "crawledAt": "2026-12-22T11:49:21.420Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-chef-fe-des-urgences-adultes-groupement-hospitalier-de-l-ouest-lemanique"
@@ -268,7 +276,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:54:31.813Z",
+      "validThrough": "2027-01-21T11:49:21.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,12 +326,18 @@
       "applyUrl": "https://app.beehire.com/invite/I_TEMIvLa",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.812Z",
+      "crawledAt": "2026-12-22T11:49:21.416Z",
       "previousSlugs": [
         "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
+        ],
+        "en": [
+          "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
+        ],
+        "de": [
           "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
         ]
       },
@@ -343,7 +357,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:54:31.812Z",
+      "validThrough": "2027-01-21T11:49:21.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +407,7 @@
       "applyUrl": "https://app.beehire.com/invite/NVFf6OQjf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.811Z",
+      "crawledAt": "2026-12-22T11:49:21.415Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "stagiaire-maturite-professionnelle-commerciale-3-1-groupement-hospitalier-de-l-ouest"
@@ -425,7 +439,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:54:31.811Z",
+      "validThrough": "2027-01-21T11:49:21.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -475,7 +489,7 @@
       "applyUrl": "https://app.beehire.com/invite/z7t0fy8gS",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.810Z",
+      "crawledAt": "2026-12-22T11:49:21.414Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
@@ -507,7 +521,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:54:31.810Z",
+      "validThrough": "2027-02-15T11:49:21.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -557,7 +571,7 @@
       "applyUrl": "https://app.beehire.com/invite/Vom0mKPyO",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.810Z",
+      "crawledAt": "2026-12-22T11:49:21.414Z",
       "previousSlugs": [
         "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
         "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
@@ -568,10 +582,12 @@
           "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
         ],
         "en": [
-          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
+          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
+          "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
         ],
         "de": [
-          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
+          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
+          "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
         ],
         "fr": [
           "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
@@ -593,7 +609,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:54:31.810Z",
+      "validThrough": "2027-02-09T11:49:21.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +659,7 @@
       "applyUrl": "https://app.beehire.com/invite/6NMbh5sJz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.809Z",
+      "crawledAt": "2026-12-22T11:49:21.410Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -674,7 +690,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:54:31.809Z",
+      "validThrough": "2027-02-15T11:49:21.410Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -724,7 +740,7 @@
       "applyUrl": "https://app.beehire.com/invite/mINV-Y_jl",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.808Z",
+      "crawledAt": "2026-12-22T11:49:21.408Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -755,7 +771,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:54:31.808Z",
+      "validThrough": "2027-02-15T11:49:21.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -805,7 +821,7 @@
       "applyUrl": "https://app.beehire.com/invite/giDi1CNGz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.807Z",
+      "crawledAt": "2026-12-22T11:49:21.407Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "referent-e-de-secretariat-des-consultations-specialisees-groupement-hospitalier-de-l-ouest"
@@ -837,7 +853,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:54:31.807Z",
+      "validThrough": "2027-02-16T11:49:21.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -887,7 +903,7 @@
       "applyUrl": "https://app.beehire.com/invite/jvwZTe1y0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.806Z",
+      "crawledAt": "2026-12-22T11:49:21.403Z",
       "previousSlugs": [
         "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
       ],
@@ -918,7 +934,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:54:31.806Z",
+      "validThrough": "2027-01-21T11:49:21.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -968,7 +984,7 @@
       "applyUrl": "https://app.beehire.com/invite/Wb8tM3ocj",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.804Z",
+      "crawledAt": "2026-12-22T11:49:21.402Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-rolle"
       ],
@@ -999,7 +1015,7 @@
       },
       "streetAddress": "Rolle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:54:31.804Z",
+      "validThrough": "2027-03-08T11:49:21.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1049,7 +1065,7 @@
       "applyUrl": "https://app.beehire.com/invite/gu7S1rOmC",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.803Z",
+      "crawledAt": "2026-12-22T11:49:21.391Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
@@ -1081,7 +1097,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:54:31.803Z",
+      "validThrough": "2027-03-09T11:49:21.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1131,7 +1147,7 @@
       "applyUrl": "https://app.beehire.com/invite/uAyLYfJfg",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.799Z",
+      "crawledAt": "2026-12-22T11:49:21.390Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T02:28:55.370Z",
       "salaryMin": 60500,
@@ -1149,7 +1165,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:54:31.799Z",
+      "validThrough": "2027-03-18T11:49:21.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1199,7 +1215,7 @@
       "applyUrl": "https://app.beehire.com/invite/manQmgmAn",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.797Z",
+      "crawledAt": "2026-12-22T11:49:21.385Z",
       "previousSlugs": [
         "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -1230,34 +1246,34 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:54:31.797Z",
+      "validThrough": "2027-01-25T11:49:21.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ghol-130ec521106e",
       "slug": "coordinatore-qualita-groupement-hospitalier-de-l-ouest-lemanique-nyon",
       "slugByLocale": {
-        "fr": "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon",
         "it": "coordinatore-qualita-groupement-hospitalier-de-l-ouest-lemanique-nyon",
         "en": "coordinator-quality-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "koordinator-qualitat-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        "de": "koordinator-qualitat-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "fr": "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       },
       "company": "Groupement Hospitalier de l'Ouest Lémanique",
       "companyKey": "ghol",
       "companyDomain": "ghol.ch",
       "title": "Coordinateur(trice) Qualité",
       "titleByLocale": {
-        "fr": "Coordinateur(trice) Qualité",
         "it": "Coordinatore Qualità",
         "en": "Coordinator Quality",
-        "de": "Koordinator Qualität"
+        "de": "Koordinator Qualität",
+        "fr": "Coordinateur(trice) Qualité"
       },
       "description": "Le/La Coordinateur(trice) Qualité Santé est rattaché(e) au Responsable Qualité et travaille en étroite collaboration avec les équipes soignantes, les cadres, les médecins et les services supports.\n La coordinatrice qualité contribue au développement et à l’amélioration continue de la qualité et de la sécurité des soins au sein de l’établissement. Elle assure la coordination et l’analyse des événements indésirables, accompagne les équipes cliniques dans les démarches d’analyse et d’amélioration, et participe au développement de la culture de sécurité institutionnelle.\n Description du poste :\n Gestion et analyse des événements indésirables\n\n• Assurer le suivi et l'analyse des déclarations d'incidents et d'événements indésirables, notamment les chutes.\n\n• Identifier les tendances, les facteurs contributifs et les risques récurrents.\n\n• Assurer le suivi des mesures correctives et préventives.\n Accompagnement des répondants cliniques\n\n• Accompagner les répondants cliniques dans les analyses d'événements indésirables.\n\n• Apporter un soutien méthodologique dans l'identification des causes et des facteurs contributifs.\n\n• Soutenir les équipes dans la définition et le suivi des mesures d'amélioration.\n Analyses systémiques\n\n• Conduire et accompagner des analyses approfondies selon la méthodologie du London Protocol.\n\n• Animer les séances d'analyse avec les professionnels concernés.\n\n• Rédiger les rapports d'analyse et suivre les plans d'action.\n Audits internes et amélioration continue\n\n• Participer à l'organisation et à la réalisation des audits internes.\n\n• Participer à l’analyse des résultats et identifier les axes d'amélioration.\n\n• Accompagner les secteurs dans la mise en œuvre des mesures correctives.\n Participation institutionnelle\n\n• Participer à la mise en œuvre et au suivi du système de management de la qualité.\n\n• Participer aux commissions et groupes de travail en lien avec la qualité et la sécurité des patients.\n\n• Contribuer aux projets institutionnels d'amélioration continue.\n\n• Participer à la préparation des certifications, évaluations externes et visites de conformité.\n\n• Contribuer à la gestion de la documentation institutionnelle.\n\n• Contribuer à la sensibilisation et à la formation des professionnels aux démarches qualité.\n Niveau de formation:\n\n• Bachelor of Science HES-SO en soins infirmiers ou titre jugé équivalent reconnu par la Croix-Rouge suisse avec une expérience d’au moins 5 ans en milieu hospitalier et/ou EMS\n ou\n\n• DAS ou CAS en qualité et sécurité des soins ou diplôme en management de la qualité avec expérience professionnel en milieu hospitalier et/ou EMS d’au moins 2 ans.\n Profil requis :\n\n• Motivation à développer une culture de l'amélioration continue\n\n• Bonnes capacités rédactionnelles, d'analyse et de synthèse\n\n• Maîtrise du français oral et écrit\n\n• Sens de l'organisation, rigueur et autonomie et discrétion\n\n• Esprit d'équipe, sens de l'écoute et de la communication\n\n• Maîtrise des outils bureautiques (Microsoft Office)\n\n• Déplacements entre les différents sites selon les besoins de l'établissement\n Avantages :\n\n• Un poste en CDI à 80-100 %, au sein d’une petite équipe engagée, partageant des valeurs de respect, d’entraide et de coopération\n\n• Un environnement stimulant favorisant l’innovation, la collaboration interprofessionnelle et le développement des compétences.\n\n• Des possibilités de formation continue et de développement professionnel.\n\n• Les avantages d’une structure privée reconnue d’intérêt public, offrant des conditions de travail régies par la CCT du secteur parapublic de la santé.",
       "descriptionByLocale": {
-        "fr": "Le/La Coordinateur(trice) Qualité Santé est rattaché(e) au Responsable Qualité et travaille en étroite collaboration avec les équipes soignantes, les cadres, les médecins et les services supports.\n La coordinatrice qualité contribue au développement et à l’amélioration continue de la qualité et de la sécurité des soins au sein de l’établissement. Elle assure la coordination et l’analyse des événements indésirables, accompagne les équipes cliniques dans les démarches d’analyse et d’amélioration, et participe au développement de la culture de sécurité institutionnelle.\n Description du poste :\n Gestion et analyse des événements indésirables\n\n• Assurer le suivi et l'analyse des déclarations d'incidents et d'événements indésirables, notamment les chutes.\n\n• Identifier les tendances, les facteurs contributifs et les risques récurrents.\n\n• Assurer le suivi des mesures correctives et préventives.\n Accompagnement des répondants cliniques\n\n• Accompagner les répondants cliniques dans les analyses d'événements indésirables.\n\n• Apporter un soutien méthodologique dans l'identification des causes et des facteurs contributifs.\n\n• Soutenir les équipes dans la définition et le suivi des mesures d'amélioration.\n Analyses systémiques\n\n• Conduire et accompagner des analyses approfondies selon la méthodologie du London Protocol.\n\n• Animer les séances d'analyse avec les professionnels concernés.\n\n• Rédiger les rapports d'analyse et suivre les plans d'action.\n Audits internes et amélioration continue\n\n• Participer à l'organisation et à la réalisation des audits internes.\n\n• Participer à l’analyse des résultats et identifier les axes d'amélioration.\n\n• Accompagner les secteurs dans la mise en œuvre des mesures correctives.\n Participation institutionnelle\n\n• Participer à la mise en œuvre et au suivi du système de management de la qualité.\n\n• Participer aux commissions et groupes de travail en lien avec la qualité et la sécurité des patients.\n\n• Contribuer aux projets institutionnels d'amélioration continue.\n\n• Participer à la préparation des certifications, évaluations externes et visites de conformité.\n\n• Contribuer à la gestion de la documentation institutionnelle.\n\n• Contribuer à la sensibilisation et à la formation des professionnels aux démarches qualité.\n Niveau de formation:\n\n• Bachelor of Science HES-SO en soins infirmiers ou titre jugé équivalent reconnu par la Croix-Rouge suisse avec une expérience d’au moins 5 ans en milieu hospitalier et/ou EMS\n ou\n\n• DAS ou CAS en qualité et sécurité des soins ou diplôme en management de la qualité avec expérience professionnel en milieu hospitalier et/ou EMS d’au moins 2 ans.\n Profil requis :\n\n• Motivation à développer une culture de l'amélioration continue\n\n• Bonnes capacités rédactionnelles, d'analyse et de synthèse\n\n• Maîtrise du français oral et écrit\n\n• Sens de l'organisation, rigueur et autonomie et discrétion\n\n• Esprit d'équipe, sens de l'écoute et de la communication\n\n• Maîtrise des outils bureautiques (Microsoft Office)\n\n• Déplacements entre les différents sites selon les besoins de l'établissement\n Avantages :\n\n• Un poste en CDI à 80-100 %, au sein d’une petite équipe engagée, partageant des valeurs de respect, d’entraide et de coopération\n\n• Un environnement stimulant favorisant l’innovation, la collaboration interprofessionnelle et le développement des compétences.\n\n• Des possibilités de formation continue et de développement professionnel.\n\n• Les avantages d’une structure privée reconnue d’intérêt public, offrant des conditions de travail régies par la CCT du secteur parapublic de la santé.",
-        "it": "Il Coordinatore della Salute di Qualità è attaccato al Responsabile della Qualità e lavora a stretto contatto con team di assistenza sanitaria, manager, medici e servizi di supporto.\n Il Coordinatore della Qualità contribuisce allo sviluppo e al miglioramento continuo della qualità e della sicurezza della cura all'interno dell'istituzione. Coordina e analizza eventi avversi, assiste i team clinici nel processo di analisi e miglioramento e contribuisce allo sviluppo della cultura della sicurezza istituzionale.\n Descrizione della posizione:\n Gestione e analisi degli eventi avversi\n\n• Monitorare e analizzare i rapporti di incidenti e eventi avversi, comprese le cadute.\n\n• Identificare le tendenze, contribuire fattori e rischi ricorrenti.\n\n• Seguire le misure correttive e preventive.\n Accompagnamento degli intervistati clinici\n\n• Accompagna gli intervistati clinici nelle analisi avverse degli eventi.\n\n• Fornire supporto metodologico nell'identificazione delle cause e dei fattori che contribuiscono.\n\n• Squadre di supporto per definire e monitorare le misure di miglioramento.\n Analisi sistemiche\n\n• Condurre e accompagnare analisi approfondite secondo la metodologia del Protocollo di Londra.\n\n• Condurre sessioni di analisi con professionisti rilevanti.\n\n• Scrivere report di analisi e seguire i piani di azione.\n Controllo interno e miglioramento continuo\n\n• Partecipa all'organizzazione e alla conduzione di audit interni.\n\n• Partecipare all'analisi dei risultati e identificare le aree di miglioramento.\n\n• Settori di sostegno nell'attuazione di misure correttive.\n Partecipazione istituzionale\n\n• Partecipa all'implementazione e al monitoraggio del sistema di gestione della qualità.\n\n• Partecipa a comitati e gruppi di lavoro relativi alla qualità e alla sicurezza dei pazienti.\n\n• Contribuire a progetti istituzionali per un miglioramento continuo.\n\n• Partecipa alla preparazione di certificazioni, valutazioni esterne e visite di conformità.\n\n• Contribuire alla gestione della documentazione istituzionale.\n\n• contribuire alla consapevolezza e alla formazione dei professionisti in approcci di qualità.\n Livello di formazione:\n\n• Bachelor of Science HES-SO in stato di allattamento o equivalente riconosciuto dalla Croce Rossa svizzera con almeno 5 anni di esperienza in ospedale e/o SME\n o\n\n• DAS o CAS in qualità e sicurezza della cura o del diploma nella gestione della qualità con esperienza professionale in ospedale e/o SME di almeno 2 anni.\n Profilo richiesto:\n\n• Motivazione per sviluppare una cultura del miglioramento continuo\n\n• Buone competenze editoriali, analitiche e di sintesi\n\n• Masterizzazione di francese orale e scritto\n\n• Senso organizzativo, rigore e autonomia e discrezione\n\n• Spirito di squadra, ascolto e comunicazione\n\n• Mastery di strumenti di ufficio (Microsoft Office)\n\n• Viaggiare tra diversi siti in base alle esigenze dell'istituzione\n Vantaggi:\n\n• Una posizione 80-100% CDI in un piccolo team impegnato, condivisione dei valori di rispetto, assistenza reciproca e cooperazione\n\n• Un ambiente stimolante per l'innovazione, la collaborazione interprofessionale e lo sviluppo delle competenze.\n\n• Opportunità di formazione continua e sviluppo professionale.\n\n• I benefici di una struttura privata riconosciuta nell'interesse pubblico, fornendo condizioni di lavoro disciplinate dal CTC del settore sanitario parapubblico.",
-        "en": "The Quality Health Coordinator is attached to the Quality Manager and works closely with health care teams, managers, physicians and support services.\n The Quality Coordinator contributes to the development and continuous improvement of the quality and safety of care within the institution. It coordinates and analyses adverse events, assists clinical teams in the analysis and improvement process, and contributes to the development of the culture of institutional security.\n Description of position:\n Adverse event management and analysis\n\n• Monitor and analyze reports of incidents and adverse events, including falls.\n\n• Identify trends, contributing factors and recurring risks.\n\n• Follow up on corrective and preventive measures.\n Accompaniment of clinical respondents\n\n• Accompany clinical respondents in adverse event analyses.\n\n• Provide methodological support in identifying causes and contributing factors.\n\n• Support teams in defining and monitoring improvement measures.\n Systemic analyses\n\n• Conduct and accompany in-depth analyses according to the London Protocol methodology.\n\n• Conduct analysis sessions with relevant professionals.\n\n• Write analysis reports and follow action plans.\n Internal audits and continuous improvement\n\n• Participate in the organization and conduct of internal audits.\n\n• Participate in the analysis of results and identify areas for improvement.\n\n• Support sectors in the implementation of corrective measures.\n Institutional participation\n\n• Participate in the implementation and monitoring of the quality management system.\n\n• Participate in committees and working groups related to patient quality and safety.\n\n• Contribute to institutional projects for continuous improvement.\n\n• Participate in the preparation of certifications, external evaluations and compliance visits.\n\n• Contribute to the management of institutional documentation.\n\n• To contribute to the awareness and training of professionals in quality approaches.\n Level of training:\n\n• Bachelor of Science HES-SO in nursing or equivalent status recognized by the Swiss Red Cross with at least 5 years of experience in hospital and/or EMS\n or\n\n• DAS or CAS in quality and safety of care or diploma in quality management with professional experience in hospital and/or EMS of at least 2 years.\n Profile required:\n\n• Motivation to develop a culture of continuous improvement\n\n• Good editorial, analytical and synthesis skills\n\n• Mastery of oral and written French\n\n• Organizational sense, rigour and autonomy and discretion\n\n• Team spirit, listening and communication\n\n• Mastery of office tools (Microsoft Office)\n\n• Travel between different sites according to the needs of the establishment\n Benefits:\n\n• One 80-100% CDI position in a small committed team, sharing values of respect, mutual assistance and cooperation\n\n• A stimulating environment for innovation, interprofessional collaboration and skills development.\n\n• Opportunities for continuing training and professional development.\n\n• The benefits of a private structure recognized in the public interest, providing working conditions governed by the CTC of the parapublic health sector.",
-        "de": "Der Quality Health Coordinator ist dem Quality Manager angeschlossen und arbeitet eng mit Gesundheitsteams, Managern, Ärzten und Support-Services zusammen.\n Der Qualitätskoordinator trägt zur Entwicklung und kontinuierlichen Verbesserung der Qualität und Sicherheit der Versorgung innerhalb der Institution bei. Es koordiniert und analysiert unerwünschte Ereignisse, unterstützt klinische Teams im Analyse- und Verbesserungsprozess und trägt zur Entwicklung der Kultur der institutionellen Sicherheit bei.\n Beschreibung der Position:\n Adverse Event Management und Analyse\n\n• Überwachen und analysieren Sie Berichte über Vorfälle und unerwünschte Ereignisse, einschließlich Stürze.\n\n• Identifizieren Sie Trends, beitragende Faktoren und wiederkehrende Risiken.\n\n• Weiterverfolgung von Korrektur- und Präventivmaßnahmen.\n Begleitung der klinischen Befragten\n\n• Begleiten Sie die klinischen Befragten in unerwünschten Ereignisanalysen.\n\n• Methodische Unterstützung bei der Identifizierung von Ursachen und beitragenden Faktoren.\n\n• Unterstützung der Teams bei der Festlegung und Überwachung von Verbesserungsmaßnahmen.\n Systemische Analysen\n\n• Durchführung und Begleitung eingehender Analysen nach der Methodik des Londoner Protokolls.\n\n• Führen Sie Analysesitzungen mit relevanten Fachleuten durch.\n\n• Schreiben Sie Analyseberichte und folgen Sie Aktionsplänen.\n Interne Audits und kontinuierliche Verbesserung\n\n• Beteiligen Sie sich an der Organisation und Durchführung interner Audits.\n\n• Beteiligen Sie sich an der Analyse der Ergebnisse und identifizieren Sie Verbesserungsbereiche.\n\n• Unterstützung der Sektoren bei der Durchführung von Korrekturmaßnahmen.\n Institutionelle Beteiligung\n\n• Beteiligen Sie sich an der Umsetzung und Überwachung des Qualitätsmanagementsystems.\n\n• Nehmen Sie an Ausschüssen und Arbeitsgruppen teil, die sich mit Patientenqualität und -sicherheit befassen.\n\n• Beitrag zu institutionellen Projekten zur kontinuierlichen Verbesserung.\n\n• Beteiligen Sie sich an der Vorbereitung von Zertifizierungen, externen Bewertungen und Compliance-Besuchen.\n\n• Beitrag zur Verwaltung der institutionellen Dokumentation.\n\n• Beitrag zur Sensibilisierung und Schulung von Fachleuten in Qualitätsansätzen.\n Ausbildungsniveau:\n\n• Bachelor of Science HES-SO in Pflege oder gleichwertiger Status vom Schweizerischen Roten Kreuz mit mindestens 5 Jahren Erfahrung im Krankenhaus und / oder EMS anerkannt\n oder\n\n• DAS oder CAS in Qualität und Sicherheit der Pflege oder Diplom in Qualitätsmanagement mit Berufserfahrung im Krankenhaus und / oder EMS von mindestens 2 Jahren.\n Profil erforderlich:\n\n• Motivation zur Entwicklung einer Kultur der kontinuierlichen Verbesserung\n\n• Gute redaktionelle, analytische und Synthesefähigkeiten\n\n• Beherrschung von mündlichem und schriftlichem Französisch\n\n• Organisatorischer Sinn, Strenge und Autonomie und Diskretion\n\n• Teamgeist, Zuhören und Kommunikation\n\n• Beherrschung von Office-Tools (Microsoft Office)\n\n• Reisen zwischen verschiedenen Standorten nach den Bedürfnissen der Einrichtung\n Leistungen:\n\n• Eine 80-100% CDI-Position in einem kleinen engagierten Team, das Werte wie Respekt, gegenseitige Hilfe und Zusammenarbeit teilt\n\n• Ein stimulierendes Umfeld für Innovation, interprofessionelle Zusammenarbeit und Kompetenzentwicklung.\n\n• Möglichkeiten zur Weiterbildung und beruflichen Weiterentwicklung.\n\n• Die Vorteile einer privaten Struktur, die im öffentlichen Interesse anerkannt ist und Arbeitsbedingungen bietet, die von der CTC des paraöffentlichen Gesundheitssektors geregelt werden."
+        "it": "Il Coordinatore della Salute di Qualità è attaccato al Responsabile della Qualità e lavora a stretto contatto con team di assistenza sanitaria, manager, medici e servizi di supporto.\nIl Coordinatore della Qualità contribuisce allo sviluppo e al miglioramento continuo della qualità e della sicurezza della cura all'interno dell'istituzione. Coordina e analizza eventi avversi, assiste i team clinici nel processo di analisi e miglioramento e contribuisce allo sviluppo della cultura della sicurezza istituzionale.\nDescrizione della posizione:\nGestione e analisi degli eventi avversi\n\n• Monitorare e analizzare i rapporti di incidenti e eventi avversi, comprese le cadute.\n\n• Identificare le tendenze, contribuire fattori e rischi ricorrenti.\n\n• Seguire le misure correttive e preventive.\nAccompagnamento degli intervistati clinici\n\n• Accompagna gli intervistati clinici nelle analisi avverse degli eventi.\n\n• Fornire supporto metodologico nell'identificazione delle cause e dei fattori che contribuiscono.\n\n• Squadre di supporto per definire e monitorare le misure di miglioramento.\nAnalisi sistemiche\n\n• Condurre e accompagnare analisi approfondite secondo la metodologia del Protocollo di Londra.\n\n• Condurre sessioni di analisi con professionisti rilevanti.\n\n• Scrivere report di analisi e seguire i piani di azione.\nControllo interno e miglioramento continuo\n\n• Partecipa all'organizzazione e alla conduzione di audit interni.\n\n• Partecipare all'analisi dei risultati e identificare le aree di miglioramento.\n\n• Settori di sostegno nell'attuazione di misure correttive.\nPartecipazione istituzionale\n\n• Partecipa all'implementazione e al monitoraggio del sistema di gestione della qualità.\n\n• Partecipa a comitati e gruppi di lavoro relativi alla qualità e alla sicurezza dei pazienti.\n\n• Contribuire a progetti istituzionali per un miglioramento continuo.\n\n• Partecipa alla preparazione di certificazioni, valutazioni esterne e visite di conformità.\n\n• Contribuire alla gestione della documentazione istituzionale.\n\n• contribuire alla consapevolezza e alla formazione dei professionisti in approcci di qualità.\nLivello di formazione:\n\n• Bachelor of Science HES-SO in stato di allattamento o equivalente riconosciuto dalla Croce Rossa svizzera con almeno 5 anni di esperienza in ospedale e/o SME\no\n\n• DAS o CAS in qualità e sicurezza della cura o del diploma nella gestione della qualità con esperienza professionale in ospedale e/o SME di almeno 2 anni.\nProfilo richiesto:\n\n• Motivazione per sviluppare una cultura del miglioramento continuo\n\n• Buone competenze editoriali, analitiche e di sintesi\n\n• Masterizzazione di francese orale e scritto\n\n• Senso organizzativo, rigore e autonomia e discrezione\n\n• Spirito di squadra, ascolto e comunicazione\n\n• Mastery di strumenti di ufficio (Microsoft Office)\n\n• Viaggiare tra diversi siti in base alle esigenze dell'istituzione\nVantaggi:\n\n• Una posizione 80-100% CDI in un piccolo team impegnato, condivisione dei valori di rispetto, assistenza reciproca e cooperazione\n\n• Un ambiente stimolante per l'innovazione, la collaborazione interprofessionale e lo sviluppo delle competenze.\n\n• Opportunità di formazione continua e sviluppo professionale.\n\n• I benefici di una struttura privata riconosciuta nell'interesse pubblico, fornendo condizioni di lavoro disciplinate dal CTC del settore sanitario parapubblico.",
+        "en": "The Quality Health Coordinator is attached to the Quality Manager and works closely with health care teams, managers, physicians and support services.\nThe Quality Coordinator contributes to the development and continuous improvement of the quality and safety of care within the institution. It coordinates and analyses adverse events, assists clinical teams in the analysis and improvement process, and contributes to the development of the culture of institutional security.\nDescription of position:\nAdverse event management and analysis\n\n• Monitor and analyze reports of incidents and adverse events, including falls.\n\n• Identify trends, contributing factors and recurring risks.\n\n• Follow up on corrective and preventive measures.\nAccompaniment of clinical respondents\n\n• Accompany clinical respondents in adverse event analyses.\n\n• Provide methodological support in identifying causes and contributing factors.\n\n• Support teams in defining and monitoring improvement measures.\nSystemic analyses\n\n• Conduct and accompany in-depth analyses according to the London Protocol methodology.\n\n• Conduct analysis sessions with relevant professionals.\n\n• Write analysis reports and follow action plans.\nInternal audits and continuous improvement\n\n• Participate in the organization and conduct of internal audits.\n\n• Participate in the analysis of results and identify areas for improvement.\n\n• Support sectors in the implementation of corrective measures.\nInstitutional participation\n\n• Participate in the implementation and monitoring of the quality management system.\n\n• Participate in committees and working groups related to patient quality and safety.\n\n• Contribute to institutional projects for continuous improvement.\n\n• Participate in the preparation of certifications, external evaluations and compliance visits.\n\n• Contribute to the management of institutional documentation.\n\n• To contribute to the awareness and training of professionals in quality approaches.\nLevel of training:\n\n• Bachelor of Science HES-SO in nursing or equivalent status recognized by the Swiss Red Cross with at least 5 years of experience in hospital and/or EMS\nor\n\n• DAS or CAS in quality and safety of care or diploma in quality management with professional experience in hospital and/or EMS of at least 2 years.\nProfile required:\n\n• Motivation to develop a culture of continuous improvement\n\n• Good editorial, analytical and synthesis skills\n\n• Mastery of oral and written French\n\n• Organizational sense, rigour and autonomy and discretion\n\n• Team spirit, listening and communication\n\n• Mastery of office tools (Microsoft Office)\n\n• Travel between different sites according to the needs of the establishment\nBenefits:\n\n• One 80-100% CDI position in a small committed team, sharing values of respect, mutual assistance and cooperation\n\n• A stimulating environment for innovation, interprofessional collaboration and skills development.\n\n• Opportunities for continuing training and professional development.\n\n• The benefits of a private structure recognized in the public interest, providing working conditions governed by the CTC of the parapublic health sector.",
+        "de": "Der Quality Health Coordinator ist dem Quality Manager angeschlossen und arbeitet eng mit Gesundheitsteams, Managern, Ärzten und Support-Services zusammen.\nDer Qualitätskoordinator trägt zur Entwicklung und kontinuierlichen Verbesserung der Qualität und Sicherheit der Versorgung innerhalb der Institution bei. Es koordiniert und analysiert unerwünschte Ereignisse, unterstützt klinische Teams im Analyse- und Verbesserungsprozess und trägt zur Entwicklung der Kultur der institutionellen Sicherheit bei.\nBeschreibung der Position:\nAdverse Event Management und Analyse\n\n• Überwachen und analysieren Sie Berichte über Vorfälle und unerwünschte Ereignisse, einschließlich Stürze.\n\n• Identifizieren Sie Trends, beitragende Faktoren und wiederkehrende Risiken.\n\n• Weiterverfolgung von Korrektur- und Präventivmaßnahmen.\nBegleitung der klinischen Befragten\n\n• Begleiten Sie die klinischen Befragten in unerwünschten Ereignisanalysen.\n\n• Methodische Unterstützung bei der Identifizierung von Ursachen und beitragenden Faktoren.\n\n• Unterstützung der Teams bei der Festlegung und Überwachung von Verbesserungsmaßnahmen.\nSystemische Analysen\n\n• Durchführung und Begleitung eingehender Analysen nach der Methodik des Londoner Protokolls.\n\n• Führen Sie Analysesitzungen mit relevanten Fachleuten durch.\n\n• Schreiben Sie Analyseberichte und folgen Sie Aktionsplänen.\nInterne Audits und kontinuierliche Verbesserung\n\n• Beteiligen Sie sich an der Organisation und Durchführung interner Audits.\n\n• Beteiligen Sie sich an der Analyse der Ergebnisse und identifizieren Sie Verbesserungsbereiche.\n\n• Unterstützung der Sektoren bei der Durchführung von Korrekturmaßnahmen.\nInstitutionelle Beteiligung\n\n• Beteiligen Sie sich an der Umsetzung und Überwachung des Qualitätsmanagementsystems.\n\n• Nehmen Sie an Ausschüssen und Arbeitsgruppen teil, die sich mit Patientenqualität und -sicherheit befassen.\n\n• Beitrag zu institutionellen Projekten zur kontinuierlichen Verbesserung.\n\n• Beteiligen Sie sich an der Vorbereitung von Zertifizierungen, externen Bewertungen und Compliance-Besuchen.\n\n• Beitrag zur Verwaltung der institutionellen Dokumentation.\n\n• Beitrag zur Sensibilisierung und Schulung von Fachleuten in Qualitätsansätzen.\nAusbildungsniveau:\n\n• Bachelor of Science HES-SO in Pflege oder gleichwertiger Status vom Schweizerischen Roten Kreuz mit mindestens 5 Jahren Erfahrung im Krankenhaus und / oder EMS anerkannt\noder\n\n• DAS oder CAS in Qualität und Sicherheit der Pflege oder Diplom in Qualitätsmanagement mit Berufserfahrung im Krankenhaus und / oder EMS von mindestens 2 Jahren.\nProfil erforderlich:\n\n• Motivation zur Entwicklung einer Kultur der kontinuierlichen Verbesserung\n\n• Gute redaktionelle, analytische und Synthesefähigkeiten\n\n• Beherrschung von mündlichem und schriftlichem Französisch\n\n• Organisatorischer Sinn, Strenge und Autonomie und Diskretion\n\n• Teamgeist, Zuhören und Kommunikation\n\n• Beherrschung von Office-Tools (Microsoft Office)\n\n• Reisen zwischen verschiedenen Standorten nach den Bedürfnissen der Einrichtung\nLeistungen:\n\n• Eine 80-100% CDI-Position in einem kleinen engagierten Team, das Werte wie Respekt, gegenseitige Hilfe und Zusammenarbeit teilt\n\n• Ein stimulierendes Umfeld für Innovation, interprofessionelle Zusammenarbeit und Kompetenzentwicklung.\n\n• Möglichkeiten zur Weiterbildung und beruflichen Weiterentwicklung.\n\n• Die Vorteile einer privaten Struktur, die im öffentlichen Interesse anerkannt ist und Arbeitsbedingungen bietet, die von der CTC des paraöffentlichen Gesundheitssektors geregelt werden.",
+        "fr": "Le/La Coordinateur(trice) Qualité Santé est rattaché(e) au Responsable Qualité et travaille en étroite collaboration avec les équipes soignantes, les cadres, les médecins et les services supports.\nLa coordinatrice qualité contribue au développement et à l’amélioration continue de la qualité et de la sécurité des soins au sein de l’établissement. Elle assure la coordination et l’analyse des événements indésirables, accompagne les équipes cliniques dans les démarches d’analyse et d’amélioration, et participe au développement de la culture de sécurité institutionnelle.\nDescription du poste :\nGestion et analyse des événements indésirables\n\n• Assurer le suivi et l'analyse des déclarations d'incidents et d'événements indésirables, notamment les chutes.\n\n• Identifier les tendances, les facteurs contributifs et les risques récurrents.\n\n• Assurer le suivi des mesures correctives et préventives.\nAccompagnement des répondants cliniques\n\n• Accompagner les répondants cliniques dans les analyses d'événements indésirables.\n\n• Apporter un soutien méthodologique dans l'identification des causes et des facteurs contributifs.\n\n• Soutenir les équipes dans la définition et le suivi des mesures d'amélioration.\nAnalyses systémiques\n\n• Conduire et accompagner des analyses approfondies selon la méthodologie du London Protocol.\n\n• Animer les séances d'analyse avec les professionnels concernés.\n\n• Rédiger les rapports d'analyse et suivre les plans d'action.\nAudits internes et amélioration continue\n\n• Participer à l'organisation et à la réalisation des audits internes.\n\n• Participer à l’analyse des résultats et identifier les axes d'amélioration.\n\n• Accompagner les secteurs dans la mise en œuvre des mesures correctives.\nParticipation institutionnelle\n\n• Participer à la mise en œuvre et au suivi du système de management de la qualité.\n\n• Participer aux commissions et groupes de travail en lien avec la qualité et la sécurité des patients.\n\n• Contribuer aux projets institutionnels d'amélioration continue.\n\n• Participer à la préparation des certifications, évaluations externes et visites de conformité.\n\n• Contribuer à la gestion de la documentation institutionnelle.\n\n• Contribuer à la sensibilisation et à la formation des professionnels aux démarches qualité.\nNiveau de formation:\n\n• Bachelor of Science HES-SO en soins infirmiers ou titre jugé équivalent reconnu par la Croix-Rouge suisse avec une expérience d’au moins 5 ans en milieu hospitalier et/ou EMS\nou\n\n• DAS ou CAS en qualité et sécurité des soins ou diplôme en management de la qualité avec expérience professionnel en milieu hospitalier et/ou EMS d’au moins 2 ans.\nProfil requis :\n\n• Motivation à développer une culture de l'amélioration continue\n\n• Bonnes capacités rédactionnelles, d'analyse et de synthèse\n\n• Maîtrise du français oral et écrit\n\n• Sens de l'organisation, rigueur et autonomie et discrétion\n\n• Esprit d'équipe, sens de l'écoute et de la communication\n\n• Maîtrise des outils bureautiques (Microsoft Office)\n\n• Déplacements entre les différents sites selon les besoins de l'établissement\nAvantages :\n\n• Un poste en CDI à 80-100 %, au sein d’une petite équipe engagée, partageant des valeurs de respect, d’entraide et de coopération\n\n• Un environnement stimulant favorisant l’innovation, la collaboration interprofessionnelle et le développement des compétences.\n\n• Des possibilités de formation continue et de développement professionnel.\n\n• Les avantages d’une structure privée reconnue d’intérêt public, offrant des conditions de travail régies par la CCT du secteur parapublic de la santé."
       },
       "location": "Nyon",
       "canton": "VD",
@@ -1280,7 +1296,23 @@
       "applyUrl": "https://app.beehire.com/invite/wRxs1PzTf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:54:31.796Z",
+      "crawledAt": "2026-12-22T11:49:21.380Z",
+      "needsRetranslation": false,
+      "previousSlugsByLocale": {
+        "it": [
+          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ],
+        "en": [
+          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ],
+        "de": [
+          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ]
+      },
+      "previousSlugs": [
+        "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+      ],
+      "firstSeenAt": "2026-12-21T22:54:31.796Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -1296,20 +1328,8 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:54:31.796Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:54:31.796Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-        ],
-        "en": [
-          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-        ],
-        "de": [
-          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-        ]
-      }
+      "validThrough": "2027-03-22T11:49:21.380Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

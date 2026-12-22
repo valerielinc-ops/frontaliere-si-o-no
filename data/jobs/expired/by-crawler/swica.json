@@ -515,22 +515,38 @@
     "slugByLocale": {
       "it": "dottor-telemedicina-tutti-sante24-winterthur",
       "en": "doctor-telemedicine-all-sante24-winterthur",
-      "de": "arzt-arztin-telemedizin-alle-swica-winterthur",
+      "de": "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96",
       "fr": "docteur-telemedecine-tous-sante24-winterthur"
     },
     "sector": "Assicurazioni",
     "expiredAt": "2026-12-18T02:27:06.886Z",
-    "previousSlugs": [
-      "arzt-arztin-telemedizin-alle-swica-winterthur"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96",
         "arzt-arztin-telemedizin-alle-swica-winterthur"
+      ],
+      "en": [
+        "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96"
+      ],
+      "de": [
+        "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96"
+      ],
+      "fr": [
+        "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "arzt-arztin-telemedizin-alle-swica-winterthur": "ZH"
+        "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96": "ZH"
+      },
+      "de": {
+        "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96": "ZH"
+      },
+      "en": {
+        "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96": "ZH"
+      },
+      "fr": {
+        "arzt-arztin-telemedizin-alle-swica-winterthur-5581ad96": "ZH"
       }
     },
     "postalCode": "8400",
@@ -540,7 +556,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.swica.ch/offene-stellen/arzt-aerztin-telemedizin-alle/9da38688-bf7d-4445-b502-f9dda02c3529",
-    "firstSeenAt": "2026-09-03T23:20:16.455Z"
+    "firstSeenAt": "2026-09-03T23:20:16.455Z",
+    "previousSlugs": [
+      "arzt-arztin-telemedizin-alle-swica-winterthur"
+    ]
   },
   {
     "id": "swica-c1b94079f61d",
@@ -897,6 +916,9 @@
       "fr": [
         "sachbearbeiter-fallmanagement-krankentaggeld-alle-swica-st-gallen-ae90937e",
         "sachbearbeiter-fallmanagement-krankentaggeld-alle-swica-st-gallen"
+      ],
+      "de": [
+        "sachbearbeiter-fallmanagement-krankentaggeld-alle-swica-st-gallen-ae90937e"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2547,6 +2569,9 @@
       "fr": [
         "kundenbetreuer-alle-swica-zurich-554ebca8",
         "kundenbetreuer-alle-swica-zurich"
+      ],
+      "de": [
+        "kundenbetreuer-alle-swica-zurich-554ebca8"
       ]
     },
     "postalCode": "8001",
