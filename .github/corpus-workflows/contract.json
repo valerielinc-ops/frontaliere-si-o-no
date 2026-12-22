@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "68e4df77669a0ad9a9d7ada98cbd35a62aee51a2",
-  "sourceCommitVerified": true,
+  "sourceCommit": "a2533dab75bea9c2b6ea7251424fb72ae5626609",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "68e4df77669a0ad9a9d7ada98cbd35a62aee51a2"
+    "sourceCommit": "a2533dab75bea9c2b6ea7251424fb72ae5626609"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 763,
+  "crawlerCount": 764,
   "crawlerRosterCardinality": {
-    "sourceCommit": "68e4df77669a0ad9a9d7ada98cbd35a62aee51a2",
+    "sourceCommit": "a2533dab75bea9c2b6ea7251424fb72ae5626609",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 763
+    "crawlerCount": 764
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:b31e046ddb02f3f363dbb5d850cbdb97ceb6f99e55c5d1b9cefc1481e9767da7",
+    "rosterDigest": "sha256:a68075d307def5a28a6375093602b6348496177a50104e95fc6d6aacc03858c2",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -529,6 +529,7 @@
     "scripts/update-oscam-castelrotto-jobs.mjs",
     "scripts/update-ottos-jobs.mjs",
     "scripts/update-p3b-ch-jobs.mjs",
+    "scripts/update-p4b-ch-jobs.mjs",
     "scripts/update-pallas-kliniken-jobs.mjs",
     "scripts/update-palliativklinik-jobs.mjs",
     "scripts/update-pantr-ch-jobs.mjs",
@@ -1254,8 +1255,8 @@
     {
       "file": "crawler-group-12.yml",
       "sourceLogic": "crawler-group-12-logic.yml",
-      "sourceSha256": "05dd509054f02ef82d9cdf663fe65ffd8bb02f1bdac8878b96eeb7627857d58e",
-      "artifactSha256": "903e626ff163dacade069f1c04f34995d6758353ee59ffbf875105b252bebe60",
+      "sourceSha256": "9c017e961ef941b3332a12c0988cf2f5651a1701910bde387a7ddfd23ea49840",
+      "artifactSha256": "c75846911c2f399aa6fe7b02ab50c0d252a1c4943d5379e08213e10d464f73a9",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "klinik-sgm",
@@ -1290,7 +1291,8 @@
         "servicekuhn-ch",
         "heini-ch-heini-ch",
         "hausmanager-ch",
-        "dionea"
+        "dionea",
+        "p4b-ch"
       ]
     },
     {

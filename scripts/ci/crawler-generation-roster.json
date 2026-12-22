@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 763,
+  "crawlerCount": 764,
   "groups": {
     "10": [
       "atec-personal",
@@ -97,6 +97,7 @@
       "lindt-spruengli",
       "manor",
       "nvidia-zurich",
+      "p4b-ch",
       "privatklinik-obach",
       "raiffeisen",
       "sanatorium-kilchberg",
@@ -1326,6 +1327,7 @@
     "otis": "data/jobs/by-crawler/otis.json",
     "ottos": "data/jobs/by-crawler/ottos.json",
     "p3b-ch": "data/jobs/by-crawler/p3b-ch.json",
+    "p4b-ch": "data/jobs/by-crawler/p4b-ch.json",
     "pallas-kliniken": "data/jobs/by-crawler/pallas-kliniken.json",
     "palliativklinik": "data/jobs/by-crawler/palliativklinik.json",
     "pantr-ch": "data/jobs/by-crawler/pantr-ch.json",
@@ -1582,5 +1584,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:b31e046ddb02f3f363dbb5d850cbdb97ceb6f99e55c5d1b9cefc1481e9767da7"
+  "digest": "sha256:a68075d307def5a28a6375093602b6348496177a50104e95fc6d6aacc03858c2"
 }
