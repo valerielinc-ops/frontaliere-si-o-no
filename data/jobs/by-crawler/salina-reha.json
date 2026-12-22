@@ -1,7 +1,7 @@
 {
   "crawlerKey": "salina-reha",
-  "assembledAt": "2026-12-20T22:11:16.675Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:59:19.976Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "salina-reha-faa86d7f81ae",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/mitarbeiter-in-technischer-dienst/msbpp6odv00cqa9il39bv6b9i306zzmlwnkyj4rqrizm0jisf2qded5yco2kcsb8",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:09.959Z",
+      "crawledAt": "2026-12-22T09:59:15.477Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -61,6 +61,12 @@
         "it": [
           "mitarbeiter-in-technischer-dienst-salina-rheinfelden",
           "collaboratore-trice-del-servizio-tecnico-salina-rehaklinik-rheinfelden-rheinfelden"
+        ],
+        "en": [
+          "mitarbeiter-in-technischer-dienst-salina-rheinfelden"
+        ],
+        "fr": [
+          "mitarbeiter-in-technischer-dienst-salina-rheinfelden"
         ]
       },
       "firstSeenAt": "2026-11-05T21:14:07.686Z",
@@ -79,7 +85,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:11:09.959Z",
+      "validThrough": "2027-02-04T09:59:15.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +119,7 @@
       "url": "https://link.ostendis.com/publication/physiotherapeut-in-stationaer/g6wckeprdbkl28epaic6dqysaunbxphfh42npqi06nubiz36a5o3eru4h40nujkj",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:09.147Z",
+      "crawledAt": "2026-12-22T09:59:14.723Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -163,7 +169,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:11:09.147Z",
+      "validThrough": "2027-01-21T09:59:14.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -197,7 +203,7 @@
       "url": "https://link.ostendis.com/publication/facharzt-aerztin-dermatologie/ndcmis5jbkwlmmyh6nj6w25ymykch9ut7bmtvh8ezvsqm3lmdqincv7brsfqjadl",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:08.382Z",
+      "crawledAt": "2026-12-22T09:59:13.997Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -247,7 +253,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:11:08.382Z",
+      "validThrough": "2027-02-17T09:59:13.997Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +287,7 @@
       "url": "https://link.ostendis.com/publication/pflegefachperson-hf-inhouse-spitex-pool/l2xrmwc8znoqzxjxlua8ghdt87wxcf02326qktur4ceej3dxse41uwqnut2qelkt",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:07.612Z",
+      "crawledAt": "2026-12-22T09:59:13.289Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -330,7 +336,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:11:07.612Z",
+      "validThrough": "2027-02-24T09:59:13.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +370,7 @@
       "url": "https://link.ostendis.com/publication/med-praxisassistenz/tvmeqiyi73ovrob3hxq33bqeeg660hg0fqe5wzrl7xsiy11ypdqpsgdxs6oqi6pr",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:06.857Z",
+      "crawledAt": "2026-12-22T09:59:12.543Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -414,7 +420,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:11:06.857Z",
+      "validThrough": "2027-02-25T09:59:12.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -448,7 +454,7 @@
       "url": "https://link.ostendis.com/publication/psychotherapeut-in/busy2qktsvis75ecdf8xwhe1tpdb7bg3ejrbltowe83y40uy5nylbe38wthkei25",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:06.078Z",
+      "crawledAt": "2026-12-22T09:59:11.830Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -513,7 +519,11 @@
         "en": [
           "psychotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden",
           "psychotherapist-salina-rehaklinik-rheinfelden-rheinfelden",
-          "psychotherapists-salina-rehaklinik-rheinfelden-rheinfelden"
+          "psychotherapists-salina-rehaklinik-rheinfelden-rheinfelden",
+          "psychotherapeut-in-salina-rheinfelden"
+        ],
+        "fr": [
+          "psychotherapeut-in-salina-rheinfelden"
         ]
       },
       "firstSeenAt": "2026-05-20T06:03:59.544Z",
@@ -532,7 +542,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:11:06.078Z",
+      "validThrough": "2027-01-21T09:59:11.830Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -566,7 +576,7 @@
       "url": "https://link.ostendis.com/publication/pflegehilfe-assistenz-gesundheit-und-soziales-pool/rz5q7ciu6k7y7wj6wdezxnwi6uz4ts79qab1rfoe8wf2n7warsnxp4568rzqq2q8",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:05.325Z",
+      "crawledAt": "2026-12-22T09:59:11.107Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -618,7 +628,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:11:05.325Z",
+      "validThrough": "2027-03-03T09:59:11.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -652,7 +662,7 @@
       "url": "https://link.ostendis.com/publication/ergotherapeut-in/ghmo1nji3nkcy0ey1p3pwmnh8o0kqsokzywheisp4yu41agpp0jlx30lhsdseoep",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:04.540Z",
+      "crawledAt": "2026-12-22T09:59:10.391Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -671,24 +681,24 @@
       "applyUrl": "https://link.ostendis.com/publication/ergotherapeut-in/ghmo1nji3nkcy0ey1p3pwmnh8o0kqsokzywheisp4yu41agpp0jlx30lhsdseoep",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ergotherapeut-in-salina-rheinfelden",
+        "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
-        ],
         "it": [
           "ergotherapeut-in-salina-rheinfelden"
         ],
         "en": [
           "ergotherapeut-in-salina-rheinfelden"
         ],
+        "de": [
+          "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
+        ],
         "fr": [
           "ergotherapeut-in-salina-rheinfelden"
         ]
       },
-      "previousSlugs": [
-        "ergotherapeut-in-salina-rheinfelden",
-        "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
-      ],
       "firstSeenAt": "2026-12-03T09:17:47.353Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -705,7 +715,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:11:04.540Z",
+      "validThrough": "2027-03-03T09:59:10.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -739,7 +749,7 @@
       "url": "https://link.ostendis.com/publication/fachfrau-mann-gesundheit-efz/ysarqnqrdjk3lih20bz7oh3eb2quh7tc5ire3wotguptfismoefz0uptc4om424n",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:11:03.750Z",
+      "crawledAt": "2026-12-22T09:59:09.675Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -790,7 +800,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:11:03.750Z",
+      "validThrough": "2027-03-17T09:59:09.675Z",
       "validThroughSource": "last-observed-window"
     }
   ]

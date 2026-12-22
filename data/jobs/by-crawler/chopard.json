@@ -1,7 +1,7 @@
 {
   "crawlerKey": "chopard",
-  "assembledAt": "2026-12-20T22:18:51.432Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T10:05:19.253Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "chopard-cbc25eff9178",
@@ -34,7 +34,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2607?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.441Z",
+      "crawledAt": "2026-12-22T10:05:13.829Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -65,7 +65,14 @@
           "communication-executive-assistant-h-f-50-chopard-meyrin"
         ],
         "de": [
-          "communication-executive-assistant-h-f-chopard-meyrin"
+          "communication-executive-assistant-h-f-chopard-meyrin",
+          "communication-executive-assistant-h-f-50-chopard-meyrin"
+        ],
+        "en": [
+          "communication-executive-assistant-h-f-50-chopard-meyrin"
+        ],
+        "fr": [
+          "communication-executive-assistant-h-f-50-chopard-meyrin"
         ]
       },
       "firstSeenAt": "2026-09-29T21:11:42.946Z",
@@ -83,7 +90,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:18:44.441Z",
+      "validThrough": "2027-01-21T10:05:13.829Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +124,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.440Z",
+      "crawledAt": "2026-12-22T10:05:13.828Z",
       "addressLocality": "Fleurier",
       "addressRegion": "Genève",
       "streetAddress": "Fleurier",
@@ -153,91 +160,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:18:44.440Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-fe9c0dc7d197",
-      "slug": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
-      "slugByLocale": {
-        "it": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
-        "en": "apprenticeship-jewellery-joaillier-cfc-chopard-meyrin",
-        "de": "lehrling-schmuck-joaillier-cfc-chopard-meyrin",
-        "fr": "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC",
-      "titleByLocale": {
-        "it": "Apprendistato Gioielli-Joaillier CFC",
-        "en": "Apprenticeship Jewellery-Joaillier CFC",
-        "de": "Lehrling Schmuck-Joaillier CFC",
-        "fr": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC"
-      },
-      "description": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®",
-      "descriptionByLocale": {
-        "it": "Informazioni importanti in anticipo: Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento?\n• Offriamo la formazione nel seguente commercio: Gioielli/CWC Gioielli Il lavoro di gioiellieri/gioielli riunisce diverse sfaccettature dalla creazione di oggetti alla creazione di gioielli. Il loro lavoro è fatto utilizzando disegni e/o disegni tecnici. Oltre a comprovate capacità tecniche, la creatività è un elemento chiave di questa professione, permettendo di abbellire l'oggetto lavorato con finezza ed eleganza. Un video esplicativo del mestiere è presentato attraverso il link qui sotto: Apprenti artigiani in gioielli di lusso - Benjamin - Chopard®",
-        "en": "Important information in advance: Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training?\n• We offer training in the following trade: Jewellery/CWC Jewellery The work of jewellers/jewelers brings together different facets from the creation of objects to the creation of jewellery. Their work is done using drawings and/or technical drawings. In addition to proven technical skills, creativity is a key element of this profession, allowing to embellish the object worked with finesse and elegance. An explanatory video of the trade is presented via the link below: Apprenti artisan in luxury jewellery - Benjamin - Chopard®",
-        "de": "Wichtige Informationen vorab: Die Kommunikation über die Nachverfolgung Ihrer Datei erfolgt im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung?\n• Wir bieten Schulungen in folgenden Berufen an: Schmuck / CWC Schmuck Die Arbeit von Juwelieren / Juwelieren vereint verschiedene Facetten von der Schaffung von Objekten bis zur Schaffung von Schmuck. Ihre Arbeit erfolgt unter Verwendung von Zeichnungen und/oder technischen Zeichnungen. Neben bewährten technischen Fähigkeiten ist Kreativität ein Schlüsselelement dieses Berufes, so dass das Objekt mit Finesse und Eleganz verschönert werden kann. Ein erklärendes Video des Handels wird über den folgenden Link präsentiert: Auszubildender in Luxusschmuck - Benjamin - Chopard®",
-        "fr": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®"
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.385Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Produzione / Manifattura",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-13",
-      "postedDate": "2026-10-13",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
-      "jobReqId": "2583",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ],
-        "en": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ],
-        "de": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-10-13T21:17:23.966Z",
-      "salaryMin": 51100,
-      "salaryMax": 77500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 77500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:18:44.385Z",
+      "validThrough": "2027-01-21T10:05:13.828Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -271,7 +194,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.383Z",
+      "crawledAt": "2026-12-22T10:05:13.797Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -321,7 +244,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:18:44.383Z",
+      "validThrough": "2027-01-21T10:05:13.797Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-fe9c0dc7d197",
+      "slug": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
+      "slugByLocale": {
+        "it": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
+        "en": "apprenticeship-jewellery-joaillier-cfc-chopard-meyrin",
+        "de": "lehrling-schmuck-joaillier-cfc-chopard-meyrin",
+        "fr": "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC",
+      "titleByLocale": {
+        "it": "Apprendistato Gioielli-Joaillier CFC",
+        "en": "Apprenticeship Jewellery-Joaillier CFC",
+        "de": "Lehrling Schmuck-Joaillier CFC",
+        "fr": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC"
+      },
+      "description": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®",
+      "descriptionByLocale": {
+        "it": "Informazioni importanti in anticipo: Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento?\n• Offriamo la formazione nel seguente commercio: Gioielli/CWC Gioielli Il lavoro di gioiellieri/gioielli riunisce diverse sfaccettature dalla creazione di oggetti alla creazione di gioielli. Il loro lavoro è fatto utilizzando disegni e/o disegni tecnici. Oltre a comprovate capacità tecniche, la creatività è un elemento chiave di questa professione, permettendo di abbellire l'oggetto lavorato con finezza ed eleganza. Un video esplicativo del mestiere è presentato attraverso il link qui sotto: Apprenti artigiani in gioielli di lusso - Benjamin - Chopard®",
+        "en": "Important information in advance: Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training?\n• We offer training in the following trade: Jewellery/CWC Jewellery The work of jewellers/jewelers brings together different facets from the creation of objects to the creation of jewellery. Their work is done using drawings and/or technical drawings. In addition to proven technical skills, creativity is a key element of this profession, allowing to embellish the object worked with finesse and elegance. An explanatory video of the trade is presented via the link below: Apprenti artisan in luxury jewellery - Benjamin - Chopard®",
+        "de": "Wichtige Informationen vorab: Die Kommunikation über die Nachverfolgung Ihrer Datei erfolgt im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung?\n• Wir bieten Schulungen in folgenden Berufen an: Schmuck / CWC Schmuck Die Arbeit von Juwelieren / Juwelieren vereint verschiedene Facetten von der Schaffung von Objekten bis zur Schaffung von Schmuck. Ihre Arbeit erfolgt unter Verwendung von Zeichnungen und/oder technischen Zeichnungen. Neben bewährten technischen Fähigkeiten ist Kreativität ein Schlüsselelement dieses Berufes, so dass das Objekt mit Finesse und Eleganz verschönert werden kann. Ein erklärendes Video des Handels wird über den folgenden Link präsentiert: Auszubildender in Luxusschmuck - Benjamin - Chopard®",
+        "fr": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T10:05:13.797Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Produzione / Manifattura",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-13",
+      "postedDate": "2026-10-13",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
+      "jobReqId": "2583",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+        ],
+        "en": [
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+        ],
+        "de": [
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-10-13T21:17:23.966Z",
+      "salaryMin": 51100,
+      "salaryMax": 77500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51100,
+          "maxValue": 77500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-21T10:05:13.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -355,7 +362,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.379Z",
+      "crawledAt": "2026-12-22T10:05:13.794Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -405,7 +412,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:18:44.379Z",
+      "validThrough": "2027-01-21T10:05:13.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +446,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.377Z",
+      "crawledAt": "2026-12-22T10:05:13.793Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -483,7 +490,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:18:44.377Z",
+      "validThrough": "2027-01-25T10:05:13.793Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -517,7 +524,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.374Z",
+      "crawledAt": "2026-12-22T10:05:13.792Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -567,7 +574,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T22:18:44.374Z",
+      "validThrough": "2027-02-07T10:05:13.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -601,7 +608,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.371Z",
+      "crawledAt": "2026-12-22T10:05:13.791Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -651,7 +658,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:18:44.371Z",
+      "validThrough": "2027-02-21T10:05:13.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -685,7 +692,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.369Z",
+      "crawledAt": "2026-12-22T10:05:13.790Z",
       "addressLocality": "Fleurier",
       "addressRegion": "Genève",
       "streetAddress": "Fleurier",
@@ -735,7 +742,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:18:44.369Z",
+      "validThrough": "2027-02-22T10:05:13.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -769,7 +776,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2769?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.301Z",
+      "crawledAt": "2026-12-22T10:05:13.749Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -827,6 +834,12 @@
       "previousSlugsByLocale": {
         "it": [
           "prototypiste-conventionnel-h-f-d-chopard-meyrin"
+        ],
+        "en": [
+          "prototypiste-conventionnel-h-f-d-chopard-meyrin"
+        ],
+        "de": [
+          "prototypiste-conventionnel-h-f-d-chopard-meyrin"
         ]
       },
       "firstSeenAt": "2026-12-15T07:58:13.776Z",
@@ -844,7 +857,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:18:44.301Z",
+      "validThrough": "2027-03-09T10:05:13.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -878,7 +891,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T22:18:44.300Z",
+      "crawledAt": "2026-12-22T10:05:13.747Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -928,7 +941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:18:44.300Z",
+      "validThrough": "2027-03-17T10:05:13.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -962,7 +975,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2767?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.297Z",
+      "crawledAt": "2026-12-22T10:05:13.745Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1009,7 +1022,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:18:44.297Z",
+      "validThrough": "2027-03-18T10:05:13.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1043,7 +1056,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2772?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:18:44.292Z",
+      "crawledAt": "2026-12-22T10:05:13.740Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1090,7 +1103,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:18:44.292Z",
+      "validThrough": "2027-03-18T10:05:13.740Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-schoenberg",
-  "assembledAt": "2026-12-20T22:17:36.834Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T10:04:01.382Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "klinik-schoenberg-ce0c4d120a1f",
@@ -35,7 +35,7 @@
       "url": "https://my.jobalino.ch/job/a16ce66f550cacf4f12a8e90df158121/berufswahl-schnupperpraktikant-in-w-m-d",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:17:28.527Z",
+      "crawledAt": "2026-12-22T10:03:55.798Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -90,13 +90,15 @@
           "berufswahl-schnupperpraktikant-in-w-m-d-klinik-schoenberg-gunten"
         ],
         "en": [
-          "juveso-intern-w-m-d-100-klinik-schonberg-ag-gunten"
+          "juveso-intern-w-m-d-100-klinik-schonberg-ag-gunten",
+          "berufswahl-schnupperpraktikant-in-w-m-d-100-klinik-schoenberg-gunten"
         ],
         "de": [
           "juveso-praktikant-in-w-m-d-100-klinik-schoenberg-gunten"
         ],
         "fr": [
-          "stagiaire-juveso-w-m-d-100-klinik-schonberg-ag-gunten"
+          "stagiaire-juveso-w-m-d-100-klinik-schonberg-ag-gunten",
+          "berufswahl-schnupperpraktikant-in-w-m-d-100-klinik-schoenberg-gunten"
         ]
       },
       "firstSeenAt": "2026-05-20T06:08:36.255Z",
@@ -126,7 +128,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:17:28.527Z",
+      "validThrough": "2027-01-21T10:03:55.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -161,7 +163,7 @@
       "url": "https://my.jobalino.ch/job/ad9827b92dcdcf1fdd96bf6bb8cc6c02/lehrstelle-2027-praktiker-in-hotellerie-hauswirtschaft-eba",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:17:28.235Z",
+      "crawledAt": "2026-12-22T10:03:55.503Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -242,7 +244,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:17:28.235Z",
+      "validThrough": "2027-01-21T10:03:55.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -276,7 +278,7 @@
       "url": "https://my.jobalino.ch/job/73659d11d66726d34baa1203b951e13a/lehrstelle-2027-fachfrau-mann-hotellerie-hauswirtschaft-efz",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:17:27.927Z",
+      "crawledAt": "2026-12-22T10:03:55.202Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -357,7 +359,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:17:27.927Z",
+      "validThrough": "2027-01-21T10:03:55.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -391,7 +393,7 @@
       "url": "https://my.jobalino.ch/job/d377ec5e3dcd50e041dee7135160a127/medizinische-r-masseur-in-w-m-d_316",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:17:27.621Z",
+      "crawledAt": "2026-12-22T10:03:54.903Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -412,10 +414,12 @@
       "requirementsByLocale": {},
       "externalId": "d377ec5e3dcd50e041dee7135160a127",
       "contractDuration": "permanent",
+      "previousSlugs": [
+        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten",
+        "medizinische-r-masseur-in-w-m-d-klinik-schoenberg-gunten",
+        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
-        ],
         "it": [
           "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten",
           "medizinische-r-masseur-in-w-m-d-klinik-schoenberg-gunten"
@@ -423,15 +427,13 @@
         "en": [
           "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten"
         ],
+        "de": [
+          "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
+        ],
         "fr": [
           "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten"
         ]
       },
-      "previousSlugs": [
-        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten",
-        "medizinische-r-masseur-in-w-m-d-klinik-schoenberg-gunten",
-        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
-      ],
       "firstSeenAt": "2026-09-28T21:17:21.023Z",
       "salaryMin": 68000,
       "salaryMax": 95200,
@@ -459,7 +461,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:17:27.621Z",
+      "validThrough": "2027-01-21T10:03:54.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -493,7 +495,7 @@
       "url": "https://my.jobalino.ch/job/3f66235529d03d74b963b722b286e802/lehrstelle-2027-koch-koechin-efz_3782",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:17:27.323Z",
+      "crawledAt": "2026-12-22T10:03:54.597Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -548,6 +550,12 @@
         "it": [
           "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten",
           "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31"
+        ],
+        "en": [
+          "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten"
+        ],
+        "fr": [
+          "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten"
         ]
       },
       "previousSlugs": [
@@ -581,7 +589,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-14T22:17:27.323Z",
+      "validThrough": "2027-03-14T10:03:54.597Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -615,7 +623,7 @@
       "url": "https://my.jobalino.ch/job/80e424e55beb9566fa7b9d166549929e/dipl-pflegefachperson-hf-fh-w-m-d",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:17:27.025Z",
+      "crawledAt": "2026-12-22T10:03:54.295Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -677,10 +685,14 @@
         ],
         "en": [
           "diplomierte-pflegefachperson-hf-fh-w-m-d-80-100-klinik-schoenberg-gunten",
-          "diplomierte-pflegefachperson-hf-fh-w-m-d-80-100-klinik-schonberg-ag-gunten"
+          "diplomierte-pflegefachperson-hf-fh-w-m-d-80-100-klinik-schonberg-ag-gunten",
+          "dipl-pflegefachperson-hf-fh-w-m-d-80-100-klinik-schoenberg-gunten"
         ],
         "de": [
           "diplomierte-pflegefachperson-hf-fh-w-m-d-80-100-klinik-schoenberg-gunten"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-w-m-d-80-100-klinik-schoenberg-gunten"
         ]
       },
       "firstSeenAt": "2026-05-20T06:08:37.913Z",
@@ -710,7 +722,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:17:27.025Z",
+      "validThrough": "2027-01-21T10:03:54.295Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -745,7 +757,7 @@
       "url": "https://my.jobalino.ch/job/e7485250903f75718f577817aa1a483a/fachperson-gesundheit-fage-w-m-d_227",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:17:26.640Z",
+      "crawledAt": "2026-12-22T10:03:53.953Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -809,7 +821,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:17:26.640Z",
+      "validThrough": "2027-01-21T10:03:53.953Z",
       "validThroughSource": "last-observed-window"
     }
   ]

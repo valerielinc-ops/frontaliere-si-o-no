@@ -1,16 +1,16 @@
 {
   "key": "hes-so-valais",
   "label": "HES-SO Valais-Wallis",
-  "generatedAt": "2026-12-21T21:45:39.083Z",
+  "generatedAt": "2026-12-22T10:04:19.931Z",
   "total": 3,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 8746,
-  "avgDurationMs": 8746,
+  "durationMs": 7208,
+  "avgDurationMs": 7208,
   "durationHistory": [
-    8746
+    7208
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -99,7 +99,7 @@
       },
       "id": "hes-so-valais-2834fe556d78",
       "firstSeenAt": "2026-12-19T00:07:52.825Z",
-      "crawledAt": "2026-12-21T21:45:38.220Z",
+      "crawledAt": "2026-12-22T10:04:19.397Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
       "currency": "CHF",
@@ -108,7 +108,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:45:38.220Z",
+      "validThrough": "2027-03-19T10:04:19.397Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -150,7 +150,7 @@
       },
       "id": "hes-so-valais-d7f85c7f5103",
       "firstSeenAt": "2026-12-02T14:55:40.948Z",
-      "crawledAt": "2026-12-21T21:45:38.220Z",
+      "crawledAt": "2026-12-22T10:04:19.397Z",
       "salaryMin": 51000,
       "salaryMax": 94500,
       "currency": "CHF",
@@ -159,7 +159,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:45:38.220Z",
+      "validThrough": "2027-03-03T10:04:19.397Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -170,5 +170,5 @@
       }
     }
   ],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

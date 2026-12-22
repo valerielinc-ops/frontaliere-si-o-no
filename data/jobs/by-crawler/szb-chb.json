@@ -1,7 +1,7 @@
 {
   "crawlerKey": "szb-chb",
-  "assembledAt": "2026-12-21T21:45:54.211Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:05:09.759Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "szb-chb-219d1c4efef4",
@@ -35,7 +35,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/3799/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:45.181Z",
+      "crawledAt": "2026-12-22T10:05:01.725Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -65,10 +65,12 @@
           "dipl-physiotherapeutin-en-team-innere-medizin-40-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-physiotherapeutin-en-team-innere-medizin-40-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:12.070Z",
@@ -87,7 +89,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:45.181Z",
+      "validThrough": "2027-01-21T10:05:01.725Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +123,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/2738/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:44.629Z",
+      "crawledAt": "2026-12-22T10:05:01.190Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -147,6 +149,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-angiologie-60-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "oberarztin-oberarzt-angiologie-60-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-angiologie-60-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:11.231Z",
@@ -165,7 +173,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:44.629Z",
+      "validThrough": "2027-01-21T10:05:01.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +207,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/3673/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:44.087Z",
+      "crawledAt": "2026-12-22T10:05:00.621Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -227,6 +235,12 @@
         "it": [
           "dipl-pflegefachfrau-mann-hf-fh-pool-pflege-szb-chb-biel-bienne",
           "dipl-pflegefachfrau-mann-hf-fh-pool-pflege-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-pool-pflege-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-fh-pool-pflege-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:10.417Z",
@@ -245,7 +259,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:44.087Z",
+      "validThrough": "2027-01-21T10:05:00.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +294,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4190/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:43.486Z",
+      "crawledAt": "2026-12-22T10:05:00.108Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -308,6 +322,12 @@
         "it": [
           "facharzt-arztin-allg-o-innere-medizin-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
           "facharzt-arztin-allg-oder-innere-medizin-40-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "facharzt-arztin-allg-oder-innere-medizin-40-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "facharzt-arztin-allg-oder-innere-medizin-40-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:09.748Z",
@@ -326,7 +346,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:43.486Z",
+      "validThrough": "2027-01-21T10:05:00.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -360,7 +380,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/3696/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:42.892Z",
+      "crawledAt": "2026-12-22T10:04:59.556Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -390,10 +410,12 @@
           "dipl-physiotherapeutin-en-team-geriatrie-60-80-szb-chb-biel-bienne"
         ],
         "en": [
-          "dipl-physiotherapeutin-en-team-geriatrie-60-80-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-physiotherapeutin-en-team-geriatrie-60-80-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-physiotherapeutin-en-team-geriatrie-60-80-szb-chb-biel-bienne"
         ],
         "fr": [
-          "dipl-physiotherapeutin-en-team-geriatrie-60-80-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-physiotherapeutin-en-team-geriatrie-60-80-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-physiotherapeutin-en-team-geriatrie-60-80-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:09.102Z",
@@ -412,7 +434,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:42.892Z",
+      "validThrough": "2027-01-21T10:04:59.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -447,7 +469,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4205/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:42.341Z",
+      "crawledAt": "2026-12-22T10:04:59.007Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -475,6 +497,12 @@
         "it": [
           "diplomierten-physiotherapeuten-in-mit-spezialisierung-im-bereich-sport-40-100-spitalzentrum-biel-centre-hospitalier",
           "diplomierten-physiotherapeuten-in-mit-spezialisierung-im-bereich-sport-40-100-szb-chb-biel"
+        ],
+        "en": [
+          "diplomierten-physiotherapeuten-in-mit-spezialisierung-im-bereich-sport-40-100-szb-chb-biel"
+        ],
+        "fr": [
+          "diplomierten-physiotherapeuten-in-mit-spezialisierung-im-bereich-sport-40-100-szb-chb-biel"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:08.423Z",
@@ -493,7 +521,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:42.341Z",
+      "validThrough": "2027-01-21T10:04:59.007Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -528,7 +556,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4193/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:41.748Z",
+      "crawledAt": "2026-12-22T10:04:58.483Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -554,6 +582,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-geriatrie-60-80-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "oberarztin-oberarzt-geriatrie-60-80-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-geriatrie-60-80-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:07.613Z",
@@ -572,7 +606,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:41.748Z",
+      "validThrough": "2027-01-21T10:04:58.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -606,7 +640,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4153/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:41.172Z",
+      "crawledAt": "2026-12-22T10:04:57.972Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -656,7 +690,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:41.172Z",
+      "validThrough": "2027-01-21T10:04:57.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -691,7 +725,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4440/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:40.595Z",
+      "crawledAt": "2026-12-22T10:04:57.446Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -717,6 +751,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufsbildner-in-fachfrau-fachmann-gesundheit-akut-pflege-60-90-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "berufsbildner-in-fachfrau-fachmann-gesundheit-akut-pflege-60-90-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "berufsbildner-in-fachfrau-fachmann-gesundheit-akut-pflege-60-90-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:01.760Z",
@@ -735,7 +775,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:40.595Z",
+      "validThrough": "2027-01-21T10:04:57.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -769,7 +809,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4436/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:40.036Z",
+      "crawledAt": "2026-12-22T10:04:56.917Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -795,6 +835,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leitende-arztin-leitender-arzt-angiologie-60-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-angiologie-60-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-angiologie-60-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:00.874Z",
@@ -813,7 +859,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:40.036Z",
+      "validThrough": "2027-01-21T10:04:56.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -848,7 +894,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4325/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:39.415Z",
+      "crawledAt": "2026-12-22T10:04:56.324Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -878,10 +924,12 @@
           "teamleiter-in-instrumentierende-80-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "teamleiter-in-instrumentierende-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "teamleiter-in-instrumentierende-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "teamleiter-in-instrumentierende-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "teamleiter-in-instrumentierende-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "teamleiter-in-instrumentierende-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "teamleiter-in-instrumentierende-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:12:58.340Z",
@@ -900,7 +948,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:39.415Z",
+      "validThrough": "2027-01-21T10:04:56.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -935,7 +983,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4502/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:38.877Z",
+      "crawledAt": "2026-12-22T10:04:55.753Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -961,6 +1009,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medizinische-r-praxisassistent-in-efz-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-efz-80-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-efz-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:12:54.929Z",
@@ -979,7 +1033,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:38.877Z",
+      "validThrough": "2027-01-21T10:04:55.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1014,7 +1068,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4166/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:38.303Z",
+      "crawledAt": "2026-12-22T10:04:55.229Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1043,10 +1097,12 @@
           "fachfrau-fachmann-gesundheit-80-90-akutmedizin-szb-chb-biel-bienne"
         ],
         "en": [
-          "fachfrau-fachmann-gesundheit-80-90-akutmedizin-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "fachfrau-fachmann-gesundheit-80-90-akutmedizin-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "fachfrau-fachmann-gesundheit-80-90-akutmedizin-szb-chb-biel-bienne"
         ],
         "fr": [
-          "fachfrau-fachmann-gesundheit-80-90-akutmedizin-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "fachfrau-fachmann-gesundheit-80-90-akutmedizin-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "fachfrau-fachmann-gesundheit-80-90-akutmedizin-szb-chb-biel-bienne"
         ]
       },
       "salaryMin": 76500,
@@ -1064,7 +1120,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:45:38.303Z",
+      "validThrough": "2027-03-22T10:04:55.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1099,7 +1155,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/3728/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:37.734Z",
+      "crawledAt": "2026-12-22T10:04:54.702Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1125,6 +1181,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarzt-arztin-interdisziplinare-notfallmedizin-60-90-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "oberarzt-arztin-interdisziplinare-notfallmedizin-60-90-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "oberarzt-arztin-interdisziplinare-notfallmedizin-60-90-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-21T21:21:06.663Z",
@@ -1143,7 +1205,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:45:37.734Z",
+      "validThrough": "2027-02-20T10:04:54.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1178,7 +1240,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4014/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:37.157Z",
+      "crawledAt": "2026-12-22T10:04:54.175Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1204,6 +1266,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-haustechnik-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "leiter-in-haustechnik-80-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "leiter-in-haustechnik-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:12:49.914Z",
@@ -1222,7 +1290,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:37.157Z",
+      "validThrough": "2027-01-21T10:04:54.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1256,7 +1324,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4528/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:36.638Z",
+      "crawledAt": "2026-12-22T10:04:53.606Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1286,10 +1354,12 @@
           "medizinische-n-praxisassistentin-en-frauenklinik-pool-szb-chb-biel-bienne"
         ],
         "en": [
-          "medizinische-n-praxisassistentin-en-frauenklinik-pool-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "medizinische-n-praxisassistentin-en-frauenklinik-pool-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "medizinische-n-praxisassistentin-en-frauenklinik-pool-szb-chb-biel-bienne"
         ],
         "fr": [
-          "medizinische-n-praxisassistentin-en-frauenklinik-pool-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "medizinische-n-praxisassistentin-en-frauenklinik-pool-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "medizinische-n-praxisassistentin-en-frauenklinik-pool-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-21T21:21:05.142Z",
@@ -1308,7 +1378,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:45:36.638Z",
+      "validThrough": "2027-02-20T10:04:53.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1342,7 +1412,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4470/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:35.555Z",
+      "crawledAt": "2026-12-22T10:04:52.454Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1368,6 +1438,12 @@
         ],
         "it": [
           "lehrstelle-logistiker-in-efz-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "lehrstelle-logistiker-in-efz-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "lehrstelle-logistiker-in-efz-szb-chb-biel-bienne"
         ]
       },
       "previousSlugs": [
@@ -1389,7 +1465,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:35.555Z",
+      "validThrough": "2027-01-21T10:04:52.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1423,7 +1499,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4471/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:34.998Z",
+      "crawledAt": "2026-12-22T10:04:51.954Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1449,6 +1525,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-koch-kochin-efz-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "lehrstelle-koch-kochin-efz-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "lehrstelle-koch-kochin-efz-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:12:44.163Z",
@@ -1467,7 +1549,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:34.998Z",
+      "validThrough": "2027-01-21T10:04:51.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1501,7 +1583,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4496/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:34.486Z",
+      "crawledAt": "2026-12-22T10:04:51.413Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1527,6 +1609,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oder-oberarzt-pneumologie-50-100-jobsharing-moglich-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "oberarztin-oder-oberarzt-pneumologie-50-100-jobsharing-moglich-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "oberarztin-oder-oberarzt-pneumologie-50-100-jobsharing-moglich-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:12:42.570Z",
@@ -1545,7 +1633,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:34.486Z",
+      "validThrough": "2027-01-21T10:04:51.413Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1579,7 +1667,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4531/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:33.928Z",
+      "crawledAt": "2026-12-22T10:04:50.841Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1609,6 +1697,15 @@
           "arztsekretar-in-100-szb-chb-biel-bienne",
           "arztsekretar-in-80-100-szb-chb-biel-bienne",
           "arztsekretar-in-frauenklinik-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "arztsekretar-in-frauenklinik-80-100-szb-chb-biel-bienne"
+        ],
+        "de": [
+          "arztsekretar-in-frauenklinik-80-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "arztsekretar-in-frauenklinik-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-05T21:19:38.611Z",
@@ -1627,7 +1724,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:45:33.928Z",
+      "validThrough": "2027-02-04T10:04:50.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1662,7 +1759,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4576/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:33.384Z",
+      "crawledAt": "2026-12-22T10:04:50.321Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1688,6 +1785,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ernahrungsberater-in-fur-adipositaszentrum-40-100-jobsharing-moglich-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "ernahrungsberater-in-fur-adipositaszentrum-40-100-jobsharing-moglich-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "ernahrungsberater-in-fur-adipositaszentrum-40-100-jobsharing-moglich-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-21T21:20:58.957Z",
@@ -1706,7 +1809,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:45:33.384Z",
+      "validThrough": "2027-02-20T10:04:50.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1740,7 +1843,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/3676/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:32.876Z",
+      "crawledAt": "2026-12-22T10:04:49.765Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1770,10 +1873,12 @@
           "fachangestellte-r-gesundheit-fage-pool-pflege-szb-chb-biel-bienne"
         ],
         "en": [
-          "fachangestellte-r-gesundheit-fage-pool-pflege-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "fachangestellte-r-gesundheit-fage-pool-pflege-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "fachangestellte-r-gesundheit-fage-pool-pflege-szb-chb-biel-bienne"
         ],
         "fr": [
-          "fachangestellte-r-gesundheit-fage-pool-pflege-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "fachangestellte-r-gesundheit-fage-pool-pflege-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "fachangestellte-r-gesundheit-fage-pool-pflege-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-21T21:20:57.424Z",
@@ -1792,7 +1897,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:45:32.876Z",
+      "validThrough": "2027-02-20T10:04:49.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1827,7 +1932,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4555/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:32.353Z",
+      "crawledAt": "2026-12-22T10:04:49.196Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1857,10 +1962,12 @@
           "oberarztin-oberarzt-kinderchirurgie-80-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "oberarztin-oberarzt-kinderchirurgie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "oberarztin-oberarzt-kinderchirurgie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "oberarztin-oberarzt-kinderchirurgie-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "oberarztin-oberarzt-kinderchirurgie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "oberarztin-oberarzt-kinderchirurgie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "oberarztin-oberarzt-kinderchirurgie-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-29T21:12:32.059Z",
@@ -1879,7 +1986,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:32.353Z",
+      "validThrough": "2027-01-21T10:04:49.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +2021,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4514/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:31.787Z",
+      "crawledAt": "2026-12-22T10:04:48.664Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1945,10 +2052,12 @@
           "dipl-expertin-experte-anasthesiepflege-nds-hf-als-berufsbildner-in-80-100-szb-chb-biel"
         ],
         "en": [
-          "dipl-expertin-experte-anasthesiepflege-nds-hf-als-berufsbildner-in-80-100-spitalzentrum-biel-centre-hospitalier-bienne"
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-als-berufsbildner-in-80-100-spitalzentrum-biel-centre-hospitalier-bienne",
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-als-berufsbildner-in-80-100-szb-chb-biel"
         ],
         "fr": [
-          "dipl-expertin-experte-anasthesiepflege-nds-hf-als-berufsbildner-in-80-100-spitalzentrum-biel-centre-hospitalier-bienne"
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-als-berufsbildner-in-80-100-spitalzentrum-biel-centre-hospitalier-bienne",
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-als-berufsbildner-in-80-100-szb-chb-biel"
         ]
       },
       "firstSeenAt": "2026-09-29T21:12:30.372Z",
@@ -1967,7 +2076,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:31.787Z",
+      "validThrough": "2027-01-21T10:04:48.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2002,7 +2111,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4486/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:31.183Z",
+      "crawledAt": "2026-12-22T10:04:48.090Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2032,7 +2141,11 @@
           "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-21T21:20:53.448Z",
@@ -2051,7 +2164,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:45:31.183Z",
+      "validThrough": "2027-02-20T10:04:48.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2086,7 +2199,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4593/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:30.583Z",
+      "crawledAt": "2026-12-22T10:04:47.559Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2117,10 +2230,12 @@
           "oberarzt-in-kinder-e-jugendpsychiatrie-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
         ],
         "en": [
-          "oberarzt-in-kinder-und-jugendpsychiatrie-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "oberarzt-in-kinder-und-jugendpsychiatrie-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "oberarzt-in-kinder-und-jugendpsychiatrie-50-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "oberarzt-in-kinder-und-jugendpsychiatrie-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "oberarzt-in-kinder-und-jugendpsychiatrie-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "oberarzt-in-kinder-und-jugendpsychiatrie-50-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-08-31T17:08:33.580Z",
@@ -2139,7 +2254,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:30.583Z",
+      "validThrough": "2027-01-21T10:04:47.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2174,7 +2289,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4592/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:30.037Z",
+      "crawledAt": "2026-12-22T10:04:47.022Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2204,10 +2319,12 @@
           "entwicklungspadiater-in-50-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "entwicklungspadiater-in-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "entwicklungspadiater-in-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "entwicklungspadiater-in-50-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "entwicklungspadiater-in-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "entwicklungspadiater-in-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "entwicklungspadiater-in-50-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-04T13:27:41.208Z",
@@ -2226,7 +2343,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:30.037Z",
+      "validThrough": "2027-01-21T10:04:47.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2261,7 +2378,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4585/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:29.521Z",
+      "crawledAt": "2026-12-22T10:04:46.449Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2289,6 +2406,12 @@
         "it": [
           "dipl-hebamme-pool-station-mutter-e-kind-gynakologie-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
           "dipl-hebamme-pool-station-mutter-und-kind-gynakologie-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "dipl-hebamme-pool-station-mutter-und-kind-gynakologie-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "dipl-hebamme-pool-station-mutter-und-kind-gynakologie-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-07T15:08:05.012Z",
@@ -2307,7 +2430,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:29.521Z",
+      "validThrough": "2027-01-21T10:04:46.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2341,7 +2464,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4536/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:28.927Z",
+      "crawledAt": "2026-12-22T10:04:45.878Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2367,6 +2490,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medizinische-codiererin-medizinischer-codierer-80-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "medizinische-codiererin-medizinischer-codierer-80-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "medizinische-codiererin-medizinischer-codierer-80-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-08T13:38:38.344Z",
@@ -2385,7 +2514,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:28.927Z",
+      "validThrough": "2027-01-21T10:04:45.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2419,7 +2548,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4500/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:28.384Z",
+      "crawledAt": "2026-12-22T10:04:45.294Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2447,6 +2576,12 @@
         "it": [
           "diplomierte-r-pflegefachfrau-mann-hamodialyse-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
           "diplomierte-r-pflegefachfrau-mann-hamodialyse-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "diplomierte-r-pflegefachfrau-mann-hamodialyse-80-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "diplomierte-r-pflegefachfrau-mann-hamodialyse-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-10T23:06:12.301Z",
@@ -2465,7 +2600,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:28.384Z",
+      "validThrough": "2027-01-21T10:04:45.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2500,7 +2635,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4662/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:27.770Z",
+      "crawledAt": "2026-12-22T10:04:44.747Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2530,10 +2665,12 @@
           "medizinische-praxisassistent-innen-mpa-50-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "medizinische-praxisassistent-innen-mpa-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "medizinische-praxisassistent-innen-mpa-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "medizinische-praxisassistent-innen-mpa-50-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "medizinische-praxisassistent-innen-mpa-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "medizinische-praxisassistent-innen-mpa-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "medizinische-praxisassistent-innen-mpa-50-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-11T13:33:20.557Z",
@@ -2552,7 +2689,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:27.770Z",
+      "validThrough": "2027-01-21T10:04:44.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2587,7 +2724,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4669/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:27.182Z",
+      "crawledAt": "2026-12-22T10:04:44.175Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2617,10 +2754,12 @@
           "leitende-r-med-praxiskoordinator-in-80-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "leitende-r-med-praxiskoordinator-in-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "leitende-r-med-praxiskoordinator-in-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "leitende-r-med-praxiskoordinator-in-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "leitende-r-med-praxiskoordinator-in-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "leitende-r-med-praxiskoordinator-in-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "leitende-r-med-praxiskoordinator-in-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-23T19:50:13.220Z",
@@ -2639,7 +2778,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:27.182Z",
+      "validThrough": "2027-01-21T10:04:44.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2674,7 +2813,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/3735/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:26.630Z",
+      "crawledAt": "2026-12-22T10:04:43.663Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2702,6 +2841,12 @@
         "it": [
           "diplomierte-r-pflegefachfrau-mann-60-100-akut-e-palliativcare-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
           "diplomierte-r-pflegefachfrau-mann-60-100-akut-und-palliativcare-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "diplomierte-r-pflegefachfrau-mann-60-100-akut-und-palliativcare-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "diplomierte-r-pflegefachfrau-mann-60-100-akut-und-palliativcare-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-25T14:44:00.567Z",
@@ -2720,7 +2865,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:26.630Z",
+      "validThrough": "2027-01-21T10:04:43.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2754,7 +2899,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4660/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:26.046Z",
+      "crawledAt": "2026-12-22T10:04:43.115Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2782,6 +2927,12 @@
         "it": [
           "leitende-arztin-leitender-arzt-gefasschirurgie-80-100-szb-chb-biel-bienne",
           "leitender-arzt-leitende-arztin-neuropadiatrie-60-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "leitender-arzt-leitende-arztin-neuropadiatrie-60-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "leitender-arzt-leitende-arztin-neuropadiatrie-60-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-19T22:50:46.403Z",
@@ -2800,7 +2951,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:26.046Z",
+      "validThrough": "2027-01-21T10:04:43.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2835,7 +2986,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4673/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:25.495Z",
+      "crawledAt": "2026-12-22T10:04:42.594Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2861,6 +3012,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-radiologie-90-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "oberarztin-oberarzt-radiologie-90-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-radiologie-90-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-26T13:56:19.063Z",
@@ -2879,7 +3036,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:25.495Z",
+      "validThrough": "2027-01-21T10:04:42.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2913,7 +3070,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4559/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:24.967Z",
+      "crawledAt": "2026-12-22T10:04:42.071Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2943,10 +3100,15 @@
           "teamleiterin-teamleiter-stroke-unit-80-100-jobsharing-moglich-szb-chb-biel-bienne"
         ],
         "en": [
-          "teamleiterin-teamleiter-stroke-unit-80-100-szb-chb-biel-bienne"
+          "teamleiterin-teamleiter-stroke-unit-80-100-szb-chb-biel-bienne",
+          "teamleiterin-teamleiter-stroke-unit-80-100-jobsharing-moglich-szb-chb-biel-bienne"
         ],
         "fr": [
-          "teamleiterin-teamleiter-stroke-unit-80-100-szb-chb-biel-bienne"
+          "teamleiterin-teamleiter-stroke-unit-80-100-szb-chb-biel-bienne",
+          "teamleiterin-teamleiter-stroke-unit-80-100-jobsharing-moglich-szb-chb-biel-bienne"
+        ],
+        "de": [
+          "teamleiterin-teamleiter-stroke-unit-80-100-jobsharing-moglich-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-10-07T09:18:46.282Z",
@@ -2965,7 +3127,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:24.967Z",
+      "validThrough": "2027-01-21T10:04:42.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3000,7 +3162,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4718/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:24.354Z",
+      "crawledAt": "2026-12-22T10:04:41.558Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3050,7 +3212,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:24.354Z",
+      "validThrough": "2027-01-21T10:04:41.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3085,7 +3247,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4668/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:23.796Z",
+      "crawledAt": "2026-12-22T10:04:41.039Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3114,6 +3276,9 @@
         ],
         "fr": [
           "ict-system-specialist-vdi-microsoft-cloud-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "ict-system-specialist-vdi-microsoft-cloud-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-10-08T21:22:25.457Z",
@@ -3132,7 +3297,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:23.796Z",
+      "validThrough": "2027-01-21T10:04:41.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3166,7 +3331,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4721/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:23.276Z",
+      "crawledAt": "2026-12-22T10:04:40.533Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3216,7 +3381,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:23.276Z",
+      "validThrough": "2027-01-21T10:04:40.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3250,7 +3415,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4711/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:22.752Z",
+      "crawledAt": "2026-12-22T10:04:39.985Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3280,10 +3445,12 @@
           "gebaudereiniger-in-efz-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
         ],
         "en": [
-          "gebaudereiniger-in-efz-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "gebaudereiniger-in-efz-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "gebaudereiniger-in-efz-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "gebaudereiniger-in-efz-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "gebaudereiniger-in-efz-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "gebaudereiniger-in-efz-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-10-14T09:23:01.686Z",
@@ -3302,7 +3469,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:22.752Z",
+      "validThrough": "2027-01-21T10:04:39.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3337,7 +3504,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4619/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:22.162Z",
+      "crawledAt": "2026-12-22T10:04:39.446Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3389,7 +3556,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:22.162Z",
+      "validThrough": "2027-01-21T10:04:39.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3424,7 +3591,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4761/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:21.591Z",
+      "crawledAt": "2026-12-22T10:04:38.853Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3476,7 +3643,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:45:21.591Z",
+      "validThrough": "2027-01-26T10:04:38.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3511,7 +3678,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4760/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:21.066Z",
+      "crawledAt": "2026-12-22T10:04:38.310Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3563,7 +3730,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:45:21.066Z",
+      "validThrough": "2027-01-28T10:04:38.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3598,7 +3765,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4696/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:20.554Z",
+      "crawledAt": "2026-12-22T10:04:37.720Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3628,10 +3795,12 @@
           "leiter-in-immobilien-entwicklung-miag-80-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "leiter-in-immobilienentwicklung-miag-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "leiter-in-immobilienentwicklung-miag-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "leiter-in-immobilien-entwicklung-miag-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "leiter-in-immobilienentwicklung-miag-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "leiter-in-immobilienentwicklung-miag-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "leiter-in-immobilien-entwicklung-miag-80-100-szb-chb-biel-bienne"
         ]
       },
       "previousSlugs": [
@@ -3656,7 +3825,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:20.554Z",
+      "validThrough": "2027-01-21T10:04:37.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3691,7 +3860,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4776/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:19.956Z",
+      "crawledAt": "2026-12-22T10:04:37.133Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3743,7 +3912,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:45:19.956Z",
+      "validThrough": "2027-01-28T10:04:37.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3778,7 +3947,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4780/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:19.389Z",
+      "crawledAt": "2026-12-22T10:04:36.567Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3808,10 +3977,12 @@
           "assistenzarzte-arztinnen-interdisziplinare-notfallstation-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel"
         ],
         "en": [
-          "assistenzarzte-arztinnen-interdisziplinare-notfallstation-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel"
+          "assistenzarzte-arztinnen-interdisziplinare-notfallstation-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel",
+          "assistenzarzte-arztinnen-interdisziplinare-notfallstation-60-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "assistenzarzte-arztinnen-interdisziplinare-notfallstation-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel"
+          "assistenzarzte-arztinnen-interdisziplinare-notfallstation-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel",
+          "assistenzarzte-arztinnen-interdisziplinare-notfallstation-60-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-01T21:46:42.606Z",
@@ -3830,7 +4001,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:45:19.389Z",
+      "validThrough": "2027-01-31T10:04:36.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3865,7 +4036,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4746/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:18.840Z",
+      "crawledAt": "2026-12-22T10:04:36.044Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3915,7 +4086,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:18.840Z",
+      "validThrough": "2027-01-21T10:04:36.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3950,7 +4121,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4713/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:18.315Z",
+      "crawledAt": "2026-12-22T10:04:35.504Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3980,10 +4151,12 @@
           "dipl-expertin-experte-anasthesiepflege-nds-hf-20-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
         ],
         "en": [
-          "dipl-expertin-experte-anasthesiepflege-nds-hf-20-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-20-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-20-60-szb-chb-biel-bienne"
         ],
         "fr": [
-          "dipl-expertin-experte-anasthesiepflege-nds-hf-20-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-20-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-20-60-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-04T21:26:30.440Z",
@@ -4002,7 +4175,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:45:18.315Z",
+      "validThrough": "2027-02-03T10:04:35.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4037,7 +4210,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4527/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:17.748Z",
+      "crawledAt": "2026-12-22T10:04:34.957Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4067,10 +4240,12 @@
           "dipl-physiotherapeutin-en-team-orthopadie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
         ],
         "en": [
-          "dipl-physiotherapeutin-en-team-orthopadie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-physiotherapeutin-en-team-orthopadie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-physiotherapeutin-en-team-orthopadie-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "dipl-physiotherapeutin-en-team-orthopadie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "dipl-physiotherapeutin-en-team-orthopadie-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "dipl-physiotherapeutin-en-team-orthopadie-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-10-28T20:14:51.897Z",
@@ -4089,7 +4264,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:45:17.748Z",
+      "validThrough": "2027-01-27T10:04:34.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4124,7 +4299,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4772/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:17.188Z",
+      "crawledAt": "2026-12-22T10:04:34.418Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4154,10 +4329,12 @@
           "arztsekretar-in-klinik-anasthesiologie-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
         ],
         "en": [
-          "arztsekretar-in-klinik-anasthesiologie-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "arztsekretar-in-klinik-anasthesiologie-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "arztsekretar-in-klinik-anasthesiologie-40-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "arztsekretar-in-klinik-anasthesiologie-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "arztsekretar-in-klinik-anasthesiologie-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "arztsekretar-in-klinik-anasthesiologie-40-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-05T21:18:59.551Z",
@@ -4176,7 +4353,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:45:17.188Z",
+      "validThrough": "2027-02-04T10:04:34.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4210,7 +4387,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4579/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:16.607Z",
+      "crawledAt": "2026-12-22T10:04:33.859Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4260,7 +4437,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:45:16.607Z",
+      "validThrough": "2027-02-04T10:04:33.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4294,7 +4471,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4766/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:16.019Z",
+      "crawledAt": "2026-12-22T10:04:33.276Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4344,7 +4521,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:45:16.019Z",
+      "validThrough": "2027-01-26T10:04:33.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4379,7 +4556,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4702/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:15.475Z",
+      "crawledAt": "2026-12-22T10:04:32.738Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4429,7 +4606,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:45:15.475Z",
+      "validThrough": "2027-02-16T10:04:32.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4464,7 +4641,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4433/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:14.948Z",
+      "crawledAt": "2026-12-22T10:04:32.186Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4485,8 +4662,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-spitalzentrum-biel-centre-hospitalier-bienne-1b6f82c5",
-        "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-szb-chb-biel-bienne-b9134908",
         "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-e-halbprivatstation-spitalzentrum-biel-85e8e0f7",
         "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-und-halbprivatstation-f0902bf4",
         "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-spitalzentrum-biel-centre-hospitalier-bienne-c3d98b28",
@@ -4565,11 +4740,12 @@
         "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-spitalzentrum-biel-centre-hospitalier-bienne-4d5ac469",
         "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-szb-chb-biel-bienne-cf3bd753",
         "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-e-halbprivatstation-spitalzentrum-biel-de933a62",
-        "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-und-halbprivatstation-23b3db04"
+        "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-und-halbprivatstation-23b3db04",
+        "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-spitalzentrum-biel-centre-hospitalier-bienne-1b6f82c5",
+        "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-szb-chb-biel-bienne-b9134908"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-e-halbprivatstation-spitalzentrum-biel-3f657b21",
           "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-und-halbprivatstation-40c48a09",
           "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-spitalzentrum-biel-centre-hospitalier-bienne-462319c8",
           "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-szb-chb-biel-bienne-7bd0f3e6",
@@ -4588,7 +4764,8 @@
           "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-szb-chb-biel-bienne-9a7c15cf",
           "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-e-halbprivatstation-spitalzentrum-biel-3020a34c",
           "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-und-halbprivatstation-44cc9472",
-          "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-spitalzentrum-biel-centre-hospitalier-bienne-b2b5eb41"
+          "erfahrene-r-diplomierte-pflegefachfrau-mann-akut-pflege-60-100-spitalzentrum-biel-centre-hospitalier-bienne-b2b5eb41",
+          "diplomierte-r-pflegefachfrau-mann-60-100-multi-disziplinare-privat-e-halbprivatstation-spitalzentrum-biel-3f657b21"
         ],
         "en": [
           "certified-nurse-stroke-unit-50-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
@@ -4616,7 +4793,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:14.948Z",
+      "validThrough": "2027-01-21T10:04:32.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4650,7 +4827,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4689/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:14.399Z",
+      "crawledAt": "2026-12-22T10:04:31.670Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4700,7 +4877,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:45:14.399Z",
+      "validThrough": "2027-02-23T10:04:31.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4734,7 +4911,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4775/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:13.802Z",
+      "crawledAt": "2026-12-22T10:04:31.168Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4786,7 +4963,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:45:13.802Z",
+      "validThrough": "2027-01-28T10:04:31.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4821,7 +4998,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4725/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:13.228Z",
+      "crawledAt": "2026-12-22T10:04:30.588Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4847,6 +5024,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-projekte-prozesse-facility-management-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "leiter-in-projekte-prozesse-facility-management-80-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "leiter-in-projekte-prozesse-facility-management-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-10-16T21:21:50.221Z",
@@ -4865,7 +5048,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:13.228Z",
+      "validThrough": "2027-01-21T10:04:30.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4900,7 +5083,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4769/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:12.673Z",
+      "crawledAt": "2026-12-22T10:04:30.014Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4952,7 +5135,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:45:12.673Z",
+      "validThrough": "2027-01-27T10:04:30.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4986,7 +5169,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4827/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:12.146Z",
+      "crawledAt": "2026-12-22T10:04:29.459Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5015,7 +5198,11 @@
           "betriebswirtschafter-in-medin-70-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "betriebswirtschafter-in-medin-70-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "betriebswirtschafter-in-medin-70-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "betriebswirtschafter-in-medin-70-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "betriebswirtschafter-in-medin-70-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-27T09:18:52.923Z",
@@ -5034,7 +5221,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:45:12.146Z",
+      "validThrough": "2027-02-25T10:04:29.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5068,7 +5255,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4770/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:11.607Z",
+      "crawledAt": "2026-12-22T10:04:28.903Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5097,7 +5284,11 @@
           "medizinische-praxisassistentin-60-100-szb-chb-biel-bienne"
         ],
         "en": [
-          "medizinische-praxisassistentin-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "medizinische-praxisassistentin-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "medizinische-praxisassistentin-60-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-60-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:19.970Z",
@@ -5116,7 +5307,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:45:11.607Z",
+      "validThrough": "2027-03-03T10:04:28.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5151,7 +5342,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4488/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:11.070Z",
+      "crawledAt": "2026-12-22T10:04:28.326Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5179,6 +5370,12 @@
         "it": [
           "dipl-radiologiefachfrau-mann-hf-40-100-szb-chb-biel-bienne",
           "dipl-radiologiefachfrau-mann-hf-40-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+        ],
+        "en": [
+          "dipl-radiologiefachfrau-mann-hf-40-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "dipl-radiologiefachfrau-mann-hf-40-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:18.431Z",
@@ -5197,7 +5394,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:45:11.070Z",
+      "validThrough": "2027-03-03T10:04:28.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5232,7 +5429,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4832/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:10.502Z",
+      "crawledAt": "2026-12-22T10:04:27.789Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5258,6 +5455,12 @@
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-efz-eba-mit-fahrertatigkeiten-90-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "logistiker-in-efz-eba-mit-fahrertatigkeiten-90-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "logistiker-in-efz-eba-mit-fahrertatigkeiten-90-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:17.671Z",
@@ -5276,7 +5479,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:45:10.502Z",
+      "validThrough": "2027-03-03T10:04:27.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5311,7 +5514,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4462/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:09.954Z",
+      "crawledAt": "2026-12-22T10:04:27.267Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5337,6 +5540,12 @@
       "previousSlugsByLocale": {
         "it": [
           "diplomierte-r-pflegefachfrau-mann-100-orthopadie-traumatologie-und-wirbelsaulenchirurgie"
+        ],
+        "en": [
+          "diplomierte-r-pflegefachfrau-mann-100-orthopadie-traumatologie-und-wirbelsaulenchirurgie"
+        ],
+        "fr": [
+          "diplomierte-r-pflegefachfrau-mann-100-orthopadie-traumatologie-und-wirbelsaulenchirurgie"
         ]
       },
       "salaryMin": 85000,
@@ -5354,7 +5563,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:45:09.954Z",
+      "validThrough": "2027-03-22T10:04:27.267Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5389,7 +5598,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4380/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:09.361Z",
+      "crawledAt": "2026-12-22T10:04:26.694Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5415,6 +5624,12 @@
         ],
         "it": [
           "fachspezialist-in-inkasso-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "fachspezialist-in-inkasso-80-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "fachspezialist-in-inkasso-80-100-szb-chb-biel-bienne"
         ]
       },
       "previousSlugs": [
@@ -5436,7 +5651,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:09.361Z",
+      "validThrough": "2027-01-21T10:04:26.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5471,7 +5686,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4671/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:08.779Z",
+      "crawledAt": "2026-12-22T10:04:26.160Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5497,6 +5712,12 @@
       "previousSlugsByLocale": {
         "it": [
           "diplomierte-r-pflegefachfrau-mann-60-100-chirurgie-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "diplomierte-r-pflegefachfrau-mann-60-100-chirurgie-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "diplomierte-r-pflegefachfrau-mann-60-100-chirurgie-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-09-19T22:50:44.975Z",
@@ -5515,7 +5736,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:08.779Z",
+      "validThrough": "2027-01-21T10:04:26.160Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5549,7 +5770,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4850/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:08.198Z",
+      "crawledAt": "2026-12-22T10:04:25.624Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5578,7 +5799,11 @@
           "it-business-partner-sap-successfactors-hcm-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne"
+          "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne",
+          "it-business-partner-sap-successfactors-hcm-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "it-business-partner-sap-successfactors-hcm-80-100-szb-chb-biel-bienne"
         ]
       },
       "previousSlugs": [
@@ -5601,7 +5826,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:45:08.198Z",
+      "validThrough": "2027-03-04T10:04:25.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5636,7 +5861,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4845/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:07.682Z",
+      "crawledAt": "2026-12-22T10:04:25.054Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5667,7 +5892,11 @@
           "instandhaltungsfachmann-frau-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
         ],
         "fr": [
-          "professionnel-de-l-entretien-femme-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "professionnel-de-l-entretien-femme-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "instandhaltungsfachmann-frau-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "instandhaltungsfachmann-frau-80-100-szb-chb-biel-bienne"
         ]
       },
       "salaryMin": 85000,
@@ -5685,7 +5914,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:45:07.682Z",
+      "validThrough": "2027-03-22T10:04:25.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5720,7 +5949,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4826/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:07.122Z",
+      "crawledAt": "2026-12-22T10:04:24.514Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5746,6 +5975,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-patienten-hotellerie-50-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "mitarbeiter-in-patienten-hotellerie-50-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "mitarbeiter-in-patienten-hotellerie-50-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-04T21:31:56.097Z",
@@ -5764,7 +5999,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:45:07.122Z",
+      "validThrough": "2027-03-05T10:04:24.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5798,7 +6033,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4866/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:06.548Z",
+      "crawledAt": "2026-12-22T10:04:23.939Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5848,7 +6083,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:45:06.548Z",
+      "validThrough": "2027-03-09T10:04:23.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5883,7 +6118,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4838/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:05.944Z",
+      "crawledAt": "2026-12-22T10:04:23.386Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5933,7 +6168,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:45:05.944Z",
+      "validThrough": "2027-03-08T10:04:23.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5967,7 +6202,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4512/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:05.347Z",
+      "crawledAt": "2026-12-22T10:04:22.857Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6029,7 +6264,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:45:05.347Z",
+      "validThrough": "2027-03-03T10:04:22.857Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6064,7 +6299,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4860/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:04.750Z",
+      "crawledAt": "2026-12-22T10:04:22.268Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6107,6 +6342,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-sozialversicherungen-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "sachbearbeiter-in-sozialversicherungen-80-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "sachbearbeiter-in-sozialversicherungen-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-15T05:57:00.127Z",
@@ -6125,7 +6366,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:45:04.750Z",
+      "validThrough": "2027-03-15T10:04:22.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6160,7 +6401,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4773/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:04.163Z",
+      "crawledAt": "2026-12-22T10:04:21.715Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6192,6 +6433,15 @@
         "it": [
           "administrative-sachbearbeiter-in-patientenaufnahme-80-szb-chb-biel-bienne",
           "administrative-sachbearbeiter-in-patientenaufnahme-60-80-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "administrative-sachbearbeiter-in-patientenaufnahme-60-80-szb-chb-biel-bienne"
+        ],
+        "de": [
+          "administrative-sachbearbeiter-in-patientenaufnahme-60-80-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "administrative-sachbearbeiter-in-patientenaufnahme-60-80-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-11-23T09:25:21.503Z",
@@ -6210,7 +6460,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:45:04.163Z",
+      "validThrough": "2027-02-21T10:04:21.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6244,7 +6494,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4831/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:03.619Z",
+      "crawledAt": "2026-12-22T10:04:21.194Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6273,7 +6523,11 @@
           "oberarztin-oberarzt-palliativmedizin-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
-          "oberarztin-oberarzt-palliativmedizin-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "oberarztin-oberarzt-palliativmedizin-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "oberarztin-oberarzt-palliativmedizin-80-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "oberarztin-oberarzt-palliativmedizin-80-100-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-04T21:31:56.997Z",
@@ -6292,7 +6546,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:45:03.619Z",
+      "validThrough": "2027-03-05T10:04:21.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6326,7 +6580,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4734/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:03.291Z",
+      "crawledAt": "2026-12-22T10:04:20.655Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6373,10 +6627,15 @@
           "medizinische-n-praxisassistentin-en-oder-fachangestellte-r-gesundheit-40-70-szb-chb-biel"
         ],
         "en": [
-          "medizinische-n-praxisassistentin-en-oder-fachangestellte-r-gesundheit-40-spitalzentrum-biel-centre-hospitalier-bienne"
+          "medizinische-n-praxisassistentin-en-oder-fachangestellte-r-gesundheit-40-spitalzentrum-biel-centre-hospitalier-bienne",
+          "medizinische-n-praxisassistentin-en-oder-fachangestellte-r-gesundheit-40-70-szb-chb-biel"
         ],
         "fr": [
-          "medizinische-n-praxisassistentin-en-oder-fachangestellte-r-gesundheit-40-spitalzentrum-biel-centre-hospitalier-bienne"
+          "medizinische-n-praxisassistentin-en-oder-fachangestellte-r-gesundheit-40-spitalzentrum-biel-centre-hospitalier-bienne",
+          "medizinische-n-praxisassistentin-en-oder-fachangestellte-r-gesundheit-40-70-szb-chb-biel"
+        ],
+        "de": [
+          "medizinische-n-praxisassistentin-en-oder-fachangestellte-r-gesundheit-40-70-szb-chb-biel"
         ]
       },
       "firstSeenAt": "2026-11-17T09:32:19.549Z",
@@ -6395,7 +6654,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:45:03.291Z",
+      "validThrough": "2027-02-15T10:04:20.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6430,7 +6689,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4807/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:02.999Z",
+      "crawledAt": "2026-12-22T10:04:20.074Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6472,6 +6731,12 @@
       "previousSlugsByLocale": {
         "it": [
           "spitalfacharztin-spitalfacharzt-oder-leitende-arztin-leitender-arzt-dermatologie-60-100"
+        ],
+        "en": [
+          "spitalfacharztin-spitalfacharzt-oder-leitende-arztin-leitender-arzt-dermatologie-60-100"
+        ],
+        "fr": [
+          "spitalfacharztin-spitalfacharzt-oder-leitende-arztin-leitender-arzt-dermatologie-60-100"
         ]
       },
       "firstSeenAt": "2026-12-15T05:56:57.962Z",
@@ -6490,7 +6755,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:45:02.999Z",
+      "validThrough": "2027-03-15T10:04:20.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6525,7 +6790,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4861/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:02.706Z",
+      "crawledAt": "2026-12-22T10:04:19.533Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6575,7 +6840,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:45:02.706Z",
+      "validThrough": "2027-03-05T10:04:19.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6610,7 +6875,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4818/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:02.416Z",
+      "crawledAt": "2026-12-22T10:04:18.961Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6650,6 +6915,12 @@
       "previousSlugsByLocale": {
         "it": [
           "diplomierte-r-pflegefachfrau-mann-50-neurologie-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "diplomierte-r-pflegefachfrau-mann-50-neurologie-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "diplomierte-r-pflegefachfrau-mann-50-neurologie-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-15T05:56:56.850Z",
@@ -6668,89 +6939,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:45:02.416Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "szb-chb-5c64d3a41082",
-      "slug": "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
-      "slugByLocale": {
-        "it": "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
-        "en": "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
-        "de": "medizinische-r-praxisassistent-in-60-szb-chb-biel-bienne",
-        "fr": "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
-      },
-      "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
-      "companyKey": "szb-chb",
-      "companyDomain": "szb-chb.ch",
-      "title": "Medizinische/r Praxisassistent/in 60%",
-      "titleByLocale": {
-        "it": "Assistente di studio medico 60%",
-        "en": "Medical Practice Assistant 60%",
-        "de": "Medizinische/r Praxisassistent/in 60%",
-        "fr": "Assistant(e) médical(e) en cabinet 60%"
-      },
-      "description": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\n\nEine gynäkologische Praxis behandelt alle wichtigen Kontrollen und Behandlungen im Bereich Frauengesundheit. Vier Sprechzimmer in einer sehr lebhaften Praxis. Eine hohe Dynamik, weiteres Wachstum ab 2027 geplant, was für verschiedene Berufsprofile neue Perspektiven bedeutet. An einem tollen Standort direkt am Bahnhof Biel, ein Frauenteam von 6 MPA, grosse Loyalität und Unterstützung untereinander.\nZur Verstärkung dieses Teams in der Gynäkologischen Praxis am Standort Medin suchen wir per sofort oder nach Vereinbarung eine:\n\nMedizinische/r Praxisassistent/in 60%\n\nDas tust du\n\n• Zusammen mit einem engagierten Team aus MPA, Pflegefachfrauen und GynäkologInnen betreust Du gemeinsam die Patientinnen der Frauenklinik am Standort Medin\n• Typischerweise Aufgaben: Telefonkontakt, Empfang und Terminvereinbarung, Vorbereitung Patient:innen für Sprechstunden mit Gewicht- und Blutdruckabnahmen, Blutentnahmen etc.\n• Administrative Arbeiten wie Berichte registrieren, Patientenverwaltung auch via Email, (KISIM, Synedra) erledigst Du mit Freunde und Effizienz. Strukturiertes Arbeiten ist für dich selbstverständlich\n• Du bist vertraut mit dem Aufgabengebiet einer dynamischen Praxis\n• Der Patientinnen Kontakt und die professionelle Ausführung der behandlungspflegerischen Tätigkeiten steht für dich im Vordergrund\n\nDas zeichnet dich aus\n\n• Abgeschlossene Ausbildung als medizinische Praxisassistentin (bei ausländischen Diplomen SRK-Anerkennung obligatorisch)\n• Berufserfahrung in einem Ambulatorium oder Arztpraxis in der Schweiz zwingend notwendig\n• Sichere EDV-Anwendungskenntnisse (z.B. MS Office, KISIM,etc.)\n• Hohe Sozialkompetenz und Eigenverantwortung sowie Patientenorientierung\n• Teamfähigkeit, Flexibilität, Offenheit und Freude am Menschenkontakt sowie Belastbarkeit\n• Muttersprache Deutsch oder Französisch, mit guten Kenntnissen der anderen Sprache (mind. Niveau B2)\n\nDavon profitierst du\n\n• Sinnvolle Arbeit für eine hohe Patientenzufriedenheit am Puls der regionalen Bevölkerung\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Fort- und Weiterbildung\n• Arbeiten in einem sehr kollegialen und unterstützendem Team\n• Regelmässige Arbeitszeiten (07.45h – 16.40h oder 09.45h-18.10h)\n• Diverse attraktive Benefits",
-      "descriptionByLocale": {
-        "it": "Il Biel Hospital Center è l'ospedale del centro pubblico della regione bilingue Biel-Seeland-Berne Jura. Sei interessato a lavorare insieme ai nostri 2.300 dipendenti per la salute della nostra popolazione?\n\nUna pratica ginecologica copre tutti i controlli e i trattamenti importanti nel settore della salute delle donne. Quattro uffici in una pratica molto vivace. Alto dinamismo, ulteriore crescita prevista dal 2027, che significa nuove prospettive per vari profili professionali. In un'ottima posizione direttamente alla stazione di Biel, un team femminile di 6 MPA, grande fedeltà e supporto tra loro.\nPer rafforzare questa squadra nella pratica ginecologica presso il sito Medin, stiamo cercando un immediato o d'accordo:\n\nAssistente medico/pratico/in 60%\n\nTu lo sai\n\n• Insieme a un team dedicato di MPA, infermieri e ginecologi Insieme i pazienti della clinica femminile presso il sito Medin\n• Tipicamente compiti: contatto telefonico, reception e appuntamento, paziente di preparazione: all'interno per le ore di consultazione con il peso e la pressione sanguigna diminuisce, estrazione del sangue, ecc.\n• Lavoro amministrativo come la registrazione di report, gestione del paziente anche via e-mail, (KISIM, Synedra) si fa con gli amici e l'efficienza. Il lavoro strutturato è una questione naturalmente per voi\n• Conoscete il compito di una pratica dinamica\n• Il contatto paziente e l'esecuzione professionale delle attività di cura è in primo piano per voi\n\nQuesto ti distingue\n\n• Formazione completa come assistente di pratica medica (obbligatorio per i diplomi stranieri riconoscimento SRC)\n• L'esperienza professionale in una pratica ambulatoria o medica in Svizzera è assolutamente necessaria\n• Assicurare la conoscenza delle applicazioni IT (ad esempio MS Office, KISIM, ecc.)\n• Alta competenza sociale e responsabilità personale nonché orientamento paziente\n• Lavoro di squadra, flessibilità, apertura e godimento del contatto umano e resilienza\n• Lingua madre tedesco o francese, con buona conoscenza dell'altra lingua (livello minimo B2)\n\nSi trarrà beneficio da questo\n\n• Lavoro significativo per un'elevata soddisfazione dei pazienti sul polso della popolazione regionale\n• Prospettive professionali diversificate con possibilità di formazione e formazione individuale\n• Lavorare in un team molto collegiale e solidale\n• Ore lavorative regolari (07.45h – 16.40h o 09.45h-18.10h)\n• Vari vantaggi",
-        "en": "The Biel Hospital Center is the public center hospital of the bilingual Biel-Seeland-Berne Jura region. Are you interested in working alongside our 2,300 employees for the health of our population?\n\nA gynecological practice covers all important controls and treatments in the area of women's health. Four offices in a very lively practice. High dynamism, further growth planned from 2027, which means new perspectives for various professional profiles. At a great location directly at the station Biel, a women’s team of 6 MPA, great loyalty and support among each other.\nTo strengthen this team in gynecological practice at the Medin site, we are looking for an immediately or by agreement:\n\nMedical/practical assistant/in 60%\n\nYou do\n\n• Together with a dedicated team of MPA, nurses and gynecologists You together the patients of the women’s clinic at the Medin site\n• Typically tasks: telephone contact, reception and appointment, preparation patient: inside for consultation hours with weight and blood pressure decreases, blood draws, etc.\n• Administrative work such as registering reports, patient management also via email, (KISIM, Synedra) you do with friends and efficiency. Structured work is a matter of course for you\n• You are familiar with the task of a dynamic practice\n• The patient contact and the professional execution of the treatment care activities is in the foreground for you\n\nThis sets you apart\n\n• Completed training as a medical practice assistant (mandatory for foreign diplomas SRC recognition)\n• Professional experience in an ambulatory or medical practice in Switzerland is absolutely necessary\n• Secure IT application knowledge (e.g. MS Office, KISIM, etc.)\n• High social competence and personal responsibility as well as patient orientation\n• Teamwork, flexibility, openness and enjoyment of human contact as well as resilience\n• Mother tongue German or French, with good knowledge of the other language (minor level B2)\n\nYou will benefit from this\n\n• Meaningful work for high patient satisfaction on the pulse of the regional population\n• Varied professional perspectives with the possibility of individual further education and training\n• Working in a very collegial and supportive team\n• Regular working hours (07.45h – 16.40h or 09.45h-18.10h)\n• Various attractive benefits",
-        "de": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\n\nEine gynäkologische Praxis behandelt alle wichtigen Kontrollen und Behandlungen im Bereich Frauengesundheit. Vier Sprechzimmer in einer sehr lebhaften Praxis. Eine hohe Dynamik, weiteres Wachstum ab 2027 geplant, was für verschiedene Berufsprofile neue Perspektiven bedeutet. An einem tollen Standort direkt am Bahnhof Biel, ein Frauenteam von 6 MPA, grosse Loyalität und Unterstützung untereinander.\nZur Verstärkung dieses Teams in der Gynäkologischen Praxis am Standort Medin suchen wir per sofort oder nach Vereinbarung eine:\n\nMedizinische/r Praxisassistent/in 60%\n\nDas tust du\n\n• Zusammen mit einem engagierten Team aus MPA, Pflegefachfrauen und GynäkologInnen betreust Du gemeinsam die Patientinnen der Frauenklinik am Standort Medin\n• Typischerweise Aufgaben: Telefonkontakt, Empfang und Terminvereinbarung, Vorbereitung Patient:innen für Sprechstunden mit Gewicht- und Blutdruckabnahmen, Blutentnahmen etc.\n• Administrative Arbeiten wie Berichte registrieren, Patientenverwaltung auch via Email, (KISIM, Synedra) erledigst Du mit Freunde und Effizienz. Strukturiertes Arbeiten ist für dich selbstverständlich\n• Du bist vertraut mit dem Aufgabengebiet einer dynamischen Praxis\n• Der Patientinnen Kontakt und die professionelle Ausführung der behandlungspflegerischen Tätigkeiten steht für dich im Vordergrund\n\nDas zeichnet dich aus\n\n• Abgeschlossene Ausbildung als medizinische Praxisassistentin (bei ausländischen Diplomen SRK-Anerkennung obligatorisch)\n• Berufserfahrung in einem Ambulatorium oder Arztpraxis in der Schweiz zwingend notwendig\n• Sichere EDV-Anwendungskenntnisse (z.B. MS Office, KISIM,etc.)\n• Hohe Sozialkompetenz und Eigenverantwortung sowie Patientenorientierung\n• Teamfähigkeit, Flexibilität, Offenheit und Freude am Menschenkontakt sowie Belastbarkeit\n• Muttersprache Deutsch oder Französisch, mit guten Kenntnissen der anderen Sprache (mind. Niveau B2)\n\nDavon profitierst du\n\n• Sinnvolle Arbeit für eine hohe Patientenzufriedenheit am Puls der regionalen Bevölkerung\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Fort- und Weiterbildung\n• Arbeiten in einem sehr kollegialen und unterstützendem Team\n• Regelmässige Arbeitszeiten (07.45h – 16.40h oder 09.45h-18.10h)\n• Diverse attraktive Benefits",
-        "fr": "Le centre hospitalier de Biel est le centre hospitalier de la région bilingue du Biel-Seeland-Berne Jura. Êtes-vous intéressé à travailler avec nos 2300 employés pour la santé de notre population?\n\nUne pratique gynécologique couvre tous les contrôles et traitements importants dans le domaine de la santé des femmes. Quatre bureaux dans un cabinet très animé. Un dynamisme élevé, une nouvelle croissance prévue à partir de 2027, ce qui signifie de nouvelles perspectives pour différents profils professionnels. Dans un excellent emplacement directement à la station Biel, une équipe féminine de 6 MPA, une grande loyauté et un soutien entre les deux.\nPour renforcer cette équipe dans la pratique gynécologique sur le site Medin, nous cherchons immédiatement ou d'un commun accord:\n\nAssistant médical/pratique/en 60%\n\nC'est vrai.\n\n• Avec une équipe dédiée de MPA, infirmières et gynécologues Vous êtes ensemble les patients de la clinique pour femmes au site Medin\n• Tâches courantes : contact téléphonique, réception et rendez-vous, préparation du patient : à l'intérieur pour les heures de consultation avec diminution du poids et de la pression artérielle, prélèvement de sang, etc.\n• Travail administratif comme l'enregistrement des rapports, la gestion des patients également par courriel, (KISIM, Synedra) que vous faites avec des amis et l'efficacité. Le travail structuré est une question bien sûr pour vous\n• Vous connaissez la tâche d'une pratique dynamique\n• Le contact patient et l'exécution professionnelle des activités de soins sont au premier plan pour vous\n\nCela vous distingue\n\n• Formation complète comme assistant à la pratique médicale (obligatoire pour les diplômes étrangers reconnaissance SRC)\n• Une expérience professionnelle dans une pratique ambulatoire ou médicale en Suisse est absolument nécessaire\n• Sécuriser les connaissances relatives aux applications informatiques (p. ex., MS Office, KISIM, etc.)\n• Haute compétence sociale, responsabilité personnelle et orientation du patient\n• Travail d'équipe, flexibilité, ouverture et jouissance du contact humain ainsi que de la résilience\n• Langue maternelle Allemand ou français, avec une bonne connaissance de l'autre langue (niveau B2)\n\nVous en bénéficierez\n\n• Travail significatif pour une grande satisfaction des patients sur le pouls de la population régionale\n• Différentes perspectives professionnelles avec la possibilité de poursuivre l'enseignement et la formation individuels\n• Travailler dans une équipe très collégiale et solidaire\n• Heures normales de travail (07,45h – 16,40h ou 09,45h-18,10h)\n• Divers avantages intéressants"
-      },
-      "location": "Biel/Bienne",
-      "canton": "BE",
-      "url": "https://jobs.szb-chb.ch/Vacancies/4868/Description/1",
-      "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:02.125Z",
-      "addressLocality": "Biel/Bienne",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2502",
-      "category": "Sanità / Ospedali",
-      "department": "Gesundheitsberufe",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.szb-chb.ch/Vacancies/4868/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "medizinische-r-praxisassistent-in-60-szb-chb-biel-bienne",
-        "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medizinische-r-praxisassistent-in-60-szb-chb-biel-bienne"
-        ],
-        "de": [
-          "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T21:41:11.172Z",
-      "salaryMin": 51000,
-      "salaryMax": 71400,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 71400,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Biel/Bienne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:45:02.125Z",
+      "validThrough": "2027-03-15T10:04:18.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6784,7 +6973,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4800/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:01.821Z",
+      "crawledAt": "2026-12-22T10:04:18.428Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6810,6 +6999,12 @@
         ],
         "it": [
           "projektleiter-im-project-management-office-60-100-szb-chb-biel-bienne"
+        ],
+        "en": [
+          "projektleiter-im-project-management-office-60-100-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "projektleiter-im-project-management-office-60-100-szb-chb-biel-bienne"
         ]
       },
       "previousSlugs": [
@@ -6831,7 +7026,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:45:01.821Z",
+      "validThrough": "2027-03-17T10:04:18.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6840,7 +7035,7 @@
       "slugByLocale": {
         "it": "operatore-sanitario-60-100-geriatria-acuta-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "en": "healthcare-professional-60-100-acute-geriatrics-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
-        "de": "fachfrau-mann-gesundheit-60-100-akutgeriatrie-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+        "de": "fachfrau-mann-gesundheit-60-100-akutgeriatrie-szb-chb-biel-bienne",
         "fr": "professionnel-de-sante-60-100-geriatrie-aigue-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
@@ -6866,7 +7061,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4631/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:01.504Z",
+      "crawledAt": "2026-12-22T10:04:17.929Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6888,7 +7083,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "fachfrau-mann-gesundheit-60-100-akutgeriatrie-szb-chb-biel-bienne"
+          "fachfrau-mann-gesundheit-60-100-akutgeriatrie-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
         ],
         "it": [
           "fachfrau-mann-gesundheit-60-100-akutgeriatrie-szb-chb-biel-bienne",
@@ -6921,7 +7116,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:45:01.504Z",
+      "validThrough": "2027-03-17T10:04:17.929Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6956,7 +7151,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4856/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:01.209Z",
+      "crawledAt": "2026-12-22T10:04:17.306Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6991,14 +7186,16 @@
         ],
         "en": [
           "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
-          "qualified-nurse-40-50-ambulatory-surgery-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "qualified-nurse-40-50-ambulatory-surgery-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+          "diplomierte-r-pflegefachfrau-mann-40-50-chirurgisches-ambulatorium-szb-chb-biel-bienne"
         ],
         "de": [
           "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
           "diplomierte-r-pflegefachfrau-mann-40-50-chirurgisches-ambulatorium-spitalzentrum-biel-centre-hospitalier-bienne-biel"
         ],
         "fr": [
-          "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne"
+          "infirmi-ere-diplome-e-40-50-chirurgie-ambulatoire-szb-chb-biel-bienne",
+          "diplomierte-r-pflegefachfrau-mann-40-50-chirurgisches-ambulatorium-szb-chb-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-18T01:01:39.487Z",
@@ -7017,7 +7214,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:45:01.209Z",
+      "validThrough": "2027-03-18T10:04:17.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7052,7 +7249,7 @@
       "url": "https://jobs.szb-chb.ch/Vacancies/4884/Description/1",
       "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:45:00.900Z",
+      "crawledAt": "2026-12-22T10:04:16.705Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7104,7 +7301,168 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:45:00.900Z",
+      "validThrough": "2027-03-21T10:04:16.705Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "szb-chb-9dba64d5b403",
+      "slug": "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne",
+      "slugByLocale": {
+        "de": "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne",
+        "it": "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne",
+        "en": "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne",
+        "fr": "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne"
+      },
+      "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
+      "companyKey": "szb-chb",
+      "companyDomain": "szb-chb.ch",
+      "title": "Fachfrau/Fachmann Apotheke (60-100%)",
+      "titleByLocale": {
+        "de": "Fachfrau/Fachmann Apotheke (60-100%)",
+        "it": "Fachfrau/Fachmann Apotheke (60-100%)",
+        "en": "Fachfrau/Fachmann Apotheke (60-100%)",
+        "fr": "Fachfrau/Fachmann Apotheke (60-100%)"
+      },
+      "description": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten.In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.\nSie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie.\n\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten. In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.Sie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie. Für unsere zukünftige Offizinapotheke suchen wir per sofort oder nach Vereinbarung eine/n\n\nFachfrau/Fachmann Apotheke (60-100%)\n\nDas tun Sie\n\n• Mitentwicklung des Leistungsangebotes für die geplante Offizinapotheke im «Maison de la Santé» in enger Zusammenarbeit mit den Leistungserbringern dieses Zentrums\n• Persönliche Beratung und Betreuung der Patientinnen und Patienten auf Deutsch und Französisch\n• Mitarbeit bei der Lagerverwaltung der Medikamente und des Verbandmaterials\n• Mitarbeit beim Aufbau und der Weiterentwicklung eines interdisziplinären Gesundheitsnetzwerks im Raum Biel\n\nDas zeichnet Sie\n\n• Lehrabschluss als Fachfrau/Fachmann Apotheke, Pharma-Assistent/in oder eine vergleichbare Ausbildung\n• Kommunikation fliessend in Deutsch oder Französisch (Wort/Schrift) mit guten Kenntnissen (Wort/Schrift) der jeweils anderen Sprache\n• Gute IT-Anwenderkenntnisse, Kenntnisse von ProPharma und KISIM von Vorteil\n• Freude am direkten Patientenkontakt und Motivation, pharmazeutische Dienstleistungen aktiv anzubieten und weiterzuentwickeln\n• Hohe soziale Kompetenzen und Fähigkeit, sich gewandt in einem interprofessionellen Umfeld zu bewegen\n• Patientenorientiertes Denken, engagierte Persönlichkeit mit selbständiger Arbeitsweise und hohem Verantwortungsbewusstsein\n\nDavon profitieren Sie\n\n• Eine neue Apotheke von Grund auf mitgestalten, mit grossem Gestaltungsspielraum und kurzen Entscheidungswegen\n• Die Pharmazie im Bereich der Schnittstellen, der Grundversorgung und mit spezialisierten Angeboten interprofessionell weiterentwickeln\n• Eine sinnstiftende Aufgabe nah an der Bevölkerung der Region\n• Zusammenarbeit mit zweisprachigen Kolleginnen und Kollegen aus vielen unterschiedlichen Berufen in einem lebhaften Umfeld\n• Fortschrittliche Anstellungsbedingungen mit familienfreundlicher Personalpolitik und firmeneigener Kita\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Weiter- und Fortbildung\n• Zentrale Lage beim Bahnhof Biel, auch mit dem Auto gut erreichbar (Parkplätze vorhanden)",
+      "descriptionByLocale": {
+        "de": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten.In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.\nSie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie.\n\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten. In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.Sie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie. Für unsere zukünftige Offizinapotheke suchen wir per sofort oder nach Vereinbarung eine/n\n\nFachfrau/Fachmann Apotheke (60-100%)\n\nDas tun Sie\n\n• Mitentwicklung des Leistungsangebotes für die geplante Offizinapotheke im «Maison de la Santé» in enger Zusammenarbeit mit den Leistungserbringern dieses Zentrums\n• Persönliche Beratung und Betreuung der Patientinnen und Patienten auf Deutsch und Französisch\n• Mitarbeit bei der Lagerverwaltung der Medikamente und des Verbandmaterials\n• Mitarbeit beim Aufbau und der Weiterentwicklung eines interdisziplinären Gesundheitsnetzwerks im Raum Biel\n\nDas zeichnet Sie\n\n• Lehrabschluss als Fachfrau/Fachmann Apotheke, Pharma-Assistent/in oder eine vergleichbare Ausbildung\n• Kommunikation fliessend in Deutsch oder Französisch (Wort/Schrift) mit guten Kenntnissen (Wort/Schrift) der jeweils anderen Sprache\n• Gute IT-Anwenderkenntnisse, Kenntnisse von ProPharma und KISIM von Vorteil\n• Freude am direkten Patientenkontakt und Motivation, pharmazeutische Dienstleistungen aktiv anzubieten und weiterzuentwickeln\n• Hohe soziale Kompetenzen und Fähigkeit, sich gewandt in einem interprofessionellen Umfeld zu bewegen\n• Patientenorientiertes Denken, engagierte Persönlichkeit mit selbständiger Arbeitsweise und hohem Verantwortungsbewusstsein\n\nDavon profitieren Sie\n\n• Eine neue Apotheke von Grund auf mitgestalten, mit grossem Gestaltungsspielraum und kurzen Entscheidungswegen\n• Die Pharmazie im Bereich der Schnittstellen, der Grundversorgung und mit spezialisierten Angeboten interprofessionell weiterentwickeln\n• Eine sinnstiftende Aufgabe nah an der Bevölkerung der Region\n• Zusammenarbeit mit zweisprachigen Kolleginnen und Kollegen aus vielen unterschiedlichen Berufen in einem lebhaften Umfeld\n• Fortschrittliche Anstellungsbedingungen mit familienfreundlicher Personalpolitik und firmeneigener Kita\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Weiter- und Fortbildung\n• Zentrale Lage beim Bahnhof Biel, auch mit dem Auto gut erreichbar (Parkplätze vorhanden)",
+        "it": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten.In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.\nSie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie.\n\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten. In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.Sie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie. Für unsere zukünftige Offizinapotheke suchen wir per sofort oder nach Vereinbarung eine/n\n\nFachfrau/Fachmann Apotheke (60-100%)\n\nDas tun Sie\n\n• Mitentwicklung des Leistungsangebotes für die geplante Offizinapotheke im «Maison de la Santé» in enger Zusammenarbeit mit den Leistungserbringern dieses Zentrums\n• Persönliche Beratung und Betreuung der Patientinnen und Patienten auf Deutsch und Französisch\n• Mitarbeit bei der Lagerverwaltung der Medikamente und des Verbandmaterials\n• Mitarbeit beim Aufbau und der Weiterentwicklung eines interdisziplinären Gesundheitsnetzwerks im Raum Biel\n\nDas zeichnet Sie\n\n• Lehrabschluss als Fachfrau/Fachmann Apotheke, Pharma-Assistent/in oder eine vergleichbare Ausbildung\n• Kommunikation fliessend in Deutsch oder Französisch (Wort/Schrift) mit guten Kenntnissen (Wort/Schrift) der jeweils anderen Sprache\n• Gute IT-Anwenderkenntnisse, Kenntnisse von ProPharma und KISIM von Vorteil\n• Freude am direkten Patientenkontakt und Motivation, pharmazeutische Dienstleistungen aktiv anzubieten und weiterzuentwickeln\n• Hohe soziale Kompetenzen und Fähigkeit, sich gewandt in einem interprofessionellen Umfeld zu bewegen\n• Patientenorientiertes Denken, engagierte Persönlichkeit mit selbständiger Arbeitsweise und hohem Verantwortungsbewusstsein\n\nDavon profitieren Sie\n\n• Eine neue Apotheke von Grund auf mitgestalten, mit grossem Gestaltungsspielraum und kurzen Entscheidungswegen\n• Die Pharmazie im Bereich der Schnittstellen, der Grundversorgung und mit spezialisierten Angeboten interprofessionell weiterentwickeln\n• Eine sinnstiftende Aufgabe nah an der Bevölkerung der Region\n• Zusammenarbeit mit zweisprachigen Kolleginnen und Kollegen aus vielen unterschiedlichen Berufen in einem lebhaften Umfeld\n• Fortschrittliche Anstellungsbedingungen mit familienfreundlicher Personalpolitik und firmeneigener Kita\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Weiter- und Fortbildung\n• Zentrale Lage beim Bahnhof Biel, auch mit dem Auto gut erreichbar (Parkplätze vorhanden)",
+        "en": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten.In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.\nSie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie.\n\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten. In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.Sie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie. Für unsere zukünftige Offizinapotheke suchen wir per sofort oder nach Vereinbarung eine/n\n\nFachfrau/Fachmann Apotheke (60-100%)\n\nDas tun Sie\n\n• Mitentwicklung des Leistungsangebotes für die geplante Offizinapotheke im «Maison de la Santé» in enger Zusammenarbeit mit den Leistungserbringern dieses Zentrums\n• Persönliche Beratung und Betreuung der Patientinnen und Patienten auf Deutsch und Französisch\n• Mitarbeit bei der Lagerverwaltung der Medikamente und des Verbandmaterials\n• Mitarbeit beim Aufbau und der Weiterentwicklung eines interdisziplinären Gesundheitsnetzwerks im Raum Biel\n\nDas zeichnet Sie\n\n• Lehrabschluss als Fachfrau/Fachmann Apotheke, Pharma-Assistent/in oder eine vergleichbare Ausbildung\n• Kommunikation fliessend in Deutsch oder Französisch (Wort/Schrift) mit guten Kenntnissen (Wort/Schrift) der jeweils anderen Sprache\n• Gute IT-Anwenderkenntnisse, Kenntnisse von ProPharma und KISIM von Vorteil\n• Freude am direkten Patientenkontakt und Motivation, pharmazeutische Dienstleistungen aktiv anzubieten und weiterzuentwickeln\n• Hohe soziale Kompetenzen und Fähigkeit, sich gewandt in einem interprofessionellen Umfeld zu bewegen\n• Patientenorientiertes Denken, engagierte Persönlichkeit mit selbständiger Arbeitsweise und hohem Verantwortungsbewusstsein\n\nDavon profitieren Sie\n\n• Eine neue Apotheke von Grund auf mitgestalten, mit grossem Gestaltungsspielraum und kurzen Entscheidungswegen\n• Die Pharmazie im Bereich der Schnittstellen, der Grundversorgung und mit spezialisierten Angeboten interprofessionell weiterentwickeln\n• Eine sinnstiftende Aufgabe nah an der Bevölkerung der Region\n• Zusammenarbeit mit zweisprachigen Kolleginnen und Kollegen aus vielen unterschiedlichen Berufen in einem lebhaften Umfeld\n• Fortschrittliche Anstellungsbedingungen mit familienfreundlicher Personalpolitik und firmeneigener Kita\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Weiter- und Fortbildung\n• Zentrale Lage beim Bahnhof Biel, auch mit dem Auto gut erreichbar (Parkplätze vorhanden)",
+        "fr": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten.In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.\nSie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie.\n\nDie SZB Apotheke AG ist eine Tochtergesellschaft des Spitalzentrums Biel (SZB), des öffentlichen Zentrumsspitals der zweisprachigen Region Biel-Seeland-Berner Jura. Heute führen wir eine öffentliche Apotheke im Akutspital. Am Standort MEDIN beim Bahnhof Biel vereint das SZB seine Kliniken und Tochtergesellschaften mit ambulanten Angeboten. In unmittelbarer Nähe zum Bahnhof Biel wird 2027 das Gesundheitszentrum «Maison de la Santé» eröffnet, das an einem Ort die chronische ambulante Versorgung am MEDIN zusammenbringt. Im Foyer des Gebäudes und für alle Patient:innen optimal erreichbar wird unsere öffentliche Apotheke einen zweiten Standort erhalten.Sie suchen eine neue Herausforderung, in der Sie als Fachfrau/Fachmann Apotheke Ihre Ideen und Visionen in einem neuen Betrieb einfliessen lassen können? Sie sehen die Apotheke als erste Anlaufstelle für Gesundheitsfragen und möchten Ihre Kompetenz im direkten Kontakt mit Patientinnen und Patienten einbringen? Dann freuen wir uns auf Sie. Für unsere zukünftige Offizinapotheke suchen wir per sofort oder nach Vereinbarung eine/n\n\nFachfrau/Fachmann Apotheke (60-100%)\n\nDas tun Sie\n\n• Mitentwicklung des Leistungsangebotes für die geplante Offizinapotheke im «Maison de la Santé» in enger Zusammenarbeit mit den Leistungserbringern dieses Zentrums\n• Persönliche Beratung und Betreuung der Patientinnen und Patienten auf Deutsch und Französisch\n• Mitarbeit bei der Lagerverwaltung der Medikamente und des Verbandmaterials\n• Mitarbeit beim Aufbau und der Weiterentwicklung eines interdisziplinären Gesundheitsnetzwerks im Raum Biel\n\nDas zeichnet Sie\n\n• Lehrabschluss als Fachfrau/Fachmann Apotheke, Pharma-Assistent/in oder eine vergleichbare Ausbildung\n• Kommunikation fliessend in Deutsch oder Französisch (Wort/Schrift) mit guten Kenntnissen (Wort/Schrift) der jeweils anderen Sprache\n• Gute IT-Anwenderkenntnisse, Kenntnisse von ProPharma und KISIM von Vorteil\n• Freude am direkten Patientenkontakt und Motivation, pharmazeutische Dienstleistungen aktiv anzubieten und weiterzuentwickeln\n• Hohe soziale Kompetenzen und Fähigkeit, sich gewandt in einem interprofessionellen Umfeld zu bewegen\n• Patientenorientiertes Denken, engagierte Persönlichkeit mit selbständiger Arbeitsweise und hohem Verantwortungsbewusstsein\n\nDavon profitieren Sie\n\n• Eine neue Apotheke von Grund auf mitgestalten, mit grossem Gestaltungsspielraum und kurzen Entscheidungswegen\n• Die Pharmazie im Bereich der Schnittstellen, der Grundversorgung und mit spezialisierten Angeboten interprofessionell weiterentwickeln\n• Eine sinnstiftende Aufgabe nah an der Bevölkerung der Region\n• Zusammenarbeit mit zweisprachigen Kolleginnen und Kollegen aus vielen unterschiedlichen Berufen in einem lebhaften Umfeld\n• Fortschrittliche Anstellungsbedingungen mit familienfreundlicher Personalpolitik und firmeneigener Kita\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Weiter- und Fortbildung\n• Zentrale Lage beim Bahnhof Biel, auch mit dem Auto gut erreichbar (Parkplätze vorhanden)"
+      },
+      "needsRetranslation": true,
+      "location": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://jobs.szb-chb.ch/Vacancies/4893/Description/1",
+      "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:04:16.163Z",
+      "addressLocality": "Biel/Bienne",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2502",
+      "category": "Sanità / Ospedali",
+      "department": "Gesundheitsberufe",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.szb-chb.ch/Vacancies/4893/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Biel/Bienne",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:04:16.163Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T10:04:16.163Z"
+    },
+    {
+      "id": "szb-chb-5c64d3a41082",
+      "slug": "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+      "slugByLocale": {
+        "it": "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+        "en": "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+        "de": "medizinische-r-praxisassistent-in-60-szb-chb-biel-bienne",
+        "fr": "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+      },
+      "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
+      "companyKey": "szb-chb",
+      "companyDomain": "szb-chb.ch",
+      "title": "Medizinische/r Praxisassistent/in 60%",
+      "titleByLocale": {
+        "it": "Assistente di studio medico 60%",
+        "en": "Medical Practice Assistant 60%",
+        "de": "Medizinische/r Praxisassistent/in 60%",
+        "fr": "Assistant(e) médical(e) en cabinet 60%"
+      },
+      "description": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\n\nEine gynäkologische Praxis behandelt alle wichtigen Kontrollen und Behandlungen im Bereich Frauengesundheit. Vier Sprechzimmer in einer sehr lebhaften Praxis. Eine hohe Dynamik, weiteres Wachstum ab 2027 geplant, was für verschiedene Berufsprofile neue Perspektiven bedeutet. An einem tollen Standort direkt am Bahnhof Biel, ein Frauenteam von 6 MPA, grosse Loyalität und Unterstützung untereinander.\nZur Verstärkung dieses Teams in der Gynäkologischen Praxis am Standort Medin suchen wir per sofort oder nach Vereinbarung eine:\n\nMedizinische/r Praxisassistent/in 60%\n\nDas tust du\n\n• Zusammen mit einem engagierten Team aus MPA, Pflegefachfrauen und GynäkologInnen betreust Du gemeinsam die Patientinnen der Frauenklinik am Standort Medin\n• Typischerweise Aufgaben: Telefonkontakt, Empfang und Terminvereinbarung, Vorbereitung Patient:innen für Sprechstunden mit Gewicht- und Blutdruckabnahmen, Blutentnahmen etc.\n• Administrative Arbeiten wie Berichte registrieren, Patientenverwaltung auch via Email, (KISIM, Synedra) erledigst Du mit Freunde und Effizienz. Strukturiertes Arbeiten ist für dich selbstverständlich\n• Du bist vertraut mit dem Aufgabengebiet einer dynamischen Praxis\n• Der Patientinnen Kontakt und die professionelle Ausführung der behandlungspflegerischen Tätigkeiten steht für dich im Vordergrund\n\nDas zeichnet dich aus\n\n• Abgeschlossene Ausbildung als medizinische Praxisassistentin (bei ausländischen Diplomen SRK-Anerkennung obligatorisch)\n• Berufserfahrung in einem Ambulatorium oder Arztpraxis in der Schweiz zwingend notwendig\n• Sichere EDV-Anwendungskenntnisse (z.B. MS Office, KISIM,etc.)\n• Hohe Sozialkompetenz und Eigenverantwortung sowie Patientenorientierung\n• Teamfähigkeit, Flexibilität, Offenheit und Freude am Menschenkontakt sowie Belastbarkeit\n• Muttersprache Deutsch oder Französisch, mit guten Kenntnissen der anderen Sprache (mind. Niveau B2)\n\nDavon profitierst du\n\n• Sinnvolle Arbeit für eine hohe Patientenzufriedenheit am Puls der regionalen Bevölkerung\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Fort- und Weiterbildung\n• Arbeiten in einem sehr kollegialen und unterstützendem Team\n• Regelmässige Arbeitszeiten (07.45h – 16.40h oder 09.45h-18.10h)\n• Diverse attraktive Benefits",
+      "descriptionByLocale": {
+        "it": "Il Biel Hospital Center è l'ospedale del centro pubblico della regione bilingue Biel-Seeland-Berne Jura. Sei interessato a lavorare insieme ai nostri 2.300 dipendenti per la salute della nostra popolazione?\n\nUna pratica ginecologica copre tutti i controlli e i trattamenti importanti nel settore della salute delle donne. Quattro uffici in una pratica molto vivace. Alto dinamismo, ulteriore crescita prevista dal 2027, che significa nuove prospettive per vari profili professionali. In un'ottima posizione direttamente alla stazione di Biel, un team femminile di 6 MPA, grande fedeltà e supporto tra loro.\nPer rafforzare questa squadra nella pratica ginecologica presso il sito Medin, stiamo cercando un immediato o d'accordo:\n\nAssistente medico/pratico/in 60%\n\nTu lo sai\n\n• Insieme a un team dedicato di MPA, infermieri e ginecologi Insieme i pazienti della clinica femminile presso il sito Medin\n• Tipicamente compiti: contatto telefonico, reception e appuntamento, paziente di preparazione: all'interno per le ore di consultazione con il peso e la pressione sanguigna diminuisce, estrazione del sangue, ecc.\n• Lavoro amministrativo come la registrazione di report, gestione del paziente anche via e-mail, (KISIM, Synedra) si fa con gli amici e l'efficienza. Il lavoro strutturato è una questione naturalmente per voi\n• Conoscete il compito di una pratica dinamica\n• Il contatto paziente e l'esecuzione professionale delle attività di cura è in primo piano per voi\n\nQuesto ti distingue\n\n• Formazione completa come assistente di pratica medica (obbligatorio per i diplomi stranieri riconoscimento SRC)\n• L'esperienza professionale in una pratica ambulatoria o medica in Svizzera è assolutamente necessaria\n• Assicurare la conoscenza delle applicazioni IT (ad esempio MS Office, KISIM, ecc.)\n• Alta competenza sociale e responsabilità personale nonché orientamento paziente\n• Lavoro di squadra, flessibilità, apertura e godimento del contatto umano e resilienza\n• Lingua madre tedesco o francese, con buona conoscenza dell'altra lingua (livello minimo B2)\n\nSi trarrà beneficio da questo\n\n• Lavoro significativo per un'elevata soddisfazione dei pazienti sul polso della popolazione regionale\n• Prospettive professionali diversificate con possibilità di formazione e formazione individuale\n• Lavorare in un team molto collegiale e solidale\n• Ore lavorative regolari (07.45h – 16.40h o 09.45h-18.10h)\n• Vari vantaggi",
+        "en": "The Biel Hospital Center is the public center hospital of the bilingual Biel-Seeland-Berne Jura region. Are you interested in working alongside our 2,300 employees for the health of our population?\n\nA gynecological practice covers all important controls and treatments in the area of women's health. Four offices in a very lively practice. High dynamism, further growth planned from 2027, which means new perspectives for various professional profiles. At a great location directly at the station Biel, a women’s team of 6 MPA, great loyalty and support among each other.\nTo strengthen this team in gynecological practice at the Medin site, we are looking for an immediately or by agreement:\n\nMedical/practical assistant/in 60%\n\nYou do\n\n• Together with a dedicated team of MPA, nurses and gynecologists You together the patients of the women’s clinic at the Medin site\n• Typically tasks: telephone contact, reception and appointment, preparation patient: inside for consultation hours with weight and blood pressure decreases, blood draws, etc.\n• Administrative work such as registering reports, patient management also via email, (KISIM, Synedra) you do with friends and efficiency. Structured work is a matter of course for you\n• You are familiar with the task of a dynamic practice\n• The patient contact and the professional execution of the treatment care activities is in the foreground for you\n\nThis sets you apart\n\n• Completed training as a medical practice assistant (mandatory for foreign diplomas SRC recognition)\n• Professional experience in an ambulatory or medical practice in Switzerland is absolutely necessary\n• Secure IT application knowledge (e.g. MS Office, KISIM, etc.)\n• High social competence and personal responsibility as well as patient orientation\n• Teamwork, flexibility, openness and enjoyment of human contact as well as resilience\n• Mother tongue German or French, with good knowledge of the other language (minor level B2)\n\nYou will benefit from this\n\n• Meaningful work for high patient satisfaction on the pulse of the regional population\n• Varied professional perspectives with the possibility of individual further education and training\n• Working in a very collegial and supportive team\n• Regular working hours (07.45h – 16.40h or 09.45h-18.10h)\n• Various attractive benefits",
+        "de": "Das Spitalzentrum Biel ist das öffentliche Zentrumsspital der zweisprachigen Region Biel-Seeland-Berner Jura. Bist du interessiert, an der Seite unserer 2'300 Mitarbeitenden für die Gesundheit unserer Bevölkerung tätig zu sein?\n\nEine gynäkologische Praxis behandelt alle wichtigen Kontrollen und Behandlungen im Bereich Frauengesundheit. Vier Sprechzimmer in einer sehr lebhaften Praxis. Eine hohe Dynamik, weiteres Wachstum ab 2027 geplant, was für verschiedene Berufsprofile neue Perspektiven bedeutet. An einem tollen Standort direkt am Bahnhof Biel, ein Frauenteam von 6 MPA, grosse Loyalität und Unterstützung untereinander.\nZur Verstärkung dieses Teams in der Gynäkologischen Praxis am Standort Medin suchen wir per sofort oder nach Vereinbarung eine:\n\nMedizinische/r Praxisassistent/in 60%\n\nDas tust du\n\n• Zusammen mit einem engagierten Team aus MPA, Pflegefachfrauen und GynäkologInnen betreust Du gemeinsam die Patientinnen der Frauenklinik am Standort Medin\n• Typischerweise Aufgaben: Telefonkontakt, Empfang und Terminvereinbarung, Vorbereitung Patient:innen für Sprechstunden mit Gewicht- und Blutdruckabnahmen, Blutentnahmen etc.\n• Administrative Arbeiten wie Berichte registrieren, Patientenverwaltung auch via Email, (KISIM, Synedra) erledigst Du mit Freunde und Effizienz. Strukturiertes Arbeiten ist für dich selbstverständlich\n• Du bist vertraut mit dem Aufgabengebiet einer dynamischen Praxis\n• Der Patientinnen Kontakt und die professionelle Ausführung der behandlungspflegerischen Tätigkeiten steht für dich im Vordergrund\n\nDas zeichnet dich aus\n\n• Abgeschlossene Ausbildung als medizinische Praxisassistentin (bei ausländischen Diplomen SRK-Anerkennung obligatorisch)\n• Berufserfahrung in einem Ambulatorium oder Arztpraxis in der Schweiz zwingend notwendig\n• Sichere EDV-Anwendungskenntnisse (z.B. MS Office, KISIM,etc.)\n• Hohe Sozialkompetenz und Eigenverantwortung sowie Patientenorientierung\n• Teamfähigkeit, Flexibilität, Offenheit und Freude am Menschenkontakt sowie Belastbarkeit\n• Muttersprache Deutsch oder Französisch, mit guten Kenntnissen der anderen Sprache (mind. Niveau B2)\n\nDavon profitierst du\n\n• Sinnvolle Arbeit für eine hohe Patientenzufriedenheit am Puls der regionalen Bevölkerung\n• Vielseitige berufliche Perspektiven mit Möglichkeit zur individuellen Fort- und Weiterbildung\n• Arbeiten in einem sehr kollegialen und unterstützendem Team\n• Regelmässige Arbeitszeiten (07.45h – 16.40h oder 09.45h-18.10h)\n• Diverse attraktive Benefits",
+        "fr": "Le centre hospitalier de Biel est le centre hospitalier de la région bilingue du Biel-Seeland-Berne Jura. Êtes-vous intéressé à travailler avec nos 2300 employés pour la santé de notre population?\n\nUne pratique gynécologique couvre tous les contrôles et traitements importants dans le domaine de la santé des femmes. Quatre bureaux dans un cabinet très animé. Un dynamisme élevé, une nouvelle croissance prévue à partir de 2027, ce qui signifie de nouvelles perspectives pour différents profils professionnels. Dans un excellent emplacement directement à la station Biel, une équipe féminine de 6 MPA, une grande loyauté et un soutien entre les deux.\nPour renforcer cette équipe dans la pratique gynécologique sur le site Medin, nous cherchons immédiatement ou d'un commun accord:\n\nAssistant médical/pratique/en 60%\n\nC'est vrai.\n\n• Avec une équipe dédiée de MPA, infirmières et gynécologues Vous êtes ensemble les patients de la clinique pour femmes au site Medin\n• Tâches courantes : contact téléphonique, réception et rendez-vous, préparation du patient : à l'intérieur pour les heures de consultation avec diminution du poids et de la pression artérielle, prélèvement de sang, etc.\n• Travail administratif comme l'enregistrement des rapports, la gestion des patients également par courriel, (KISIM, Synedra) que vous faites avec des amis et l'efficacité. Le travail structuré est une question bien sûr pour vous\n• Vous connaissez la tâche d'une pratique dynamique\n• Le contact patient et l'exécution professionnelle des activités de soins sont au premier plan pour vous\n\nCela vous distingue\n\n• Formation complète comme assistant à la pratique médicale (obligatoire pour les diplômes étrangers reconnaissance SRC)\n• Une expérience professionnelle dans une pratique ambulatoire ou médicale en Suisse est absolument nécessaire\n• Sécuriser les connaissances relatives aux applications informatiques (p. ex., MS Office, KISIM, etc.)\n• Haute compétence sociale, responsabilité personnelle et orientation du patient\n• Travail d'équipe, flexibilité, ouverture et jouissance du contact humain ainsi que de la résilience\n• Langue maternelle Allemand ou français, avec une bonne connaissance de l'autre langue (niveau B2)\n\nVous en bénéficierez\n\n• Travail significatif pour une grande satisfaction des patients sur le pouls de la population régionale\n• Différentes perspectives professionnelles avec la possibilité de poursuivre l'enseignement et la formation individuels\n• Travailler dans une équipe très collégiale et solidaire\n• Heures normales de travail (07,45h – 16,40h ou 09,45h-18,10h)\n• Divers avantages intéressants"
+      },
+      "location": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://jobs.szb-chb.ch/Vacancies/4868/Description/1",
+      "source": "Spitalzentrum Biel / Centre hospitalier Bienne Dedicated Parser (Umantis listing @ jobs.szb-chb.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:04:15.594Z",
+      "addressLocality": "Biel/Bienne",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2502",
+      "category": "Sanità / Ospedali",
+      "department": "Gesundheitsberufe",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.szb-chb.ch/Vacancies/4868/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "medizinische-r-praxisassistent-in-60-szb-chb-biel-bienne",
+        "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-60-szb-chb-biel-bienne"
+        ],
+        "de": [
+          "medizinische-r-praxisassistent-in-60-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-60-szb-chb-biel-bienne"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-60-szb-chb-biel-bienne"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T21:41:11.172Z",
+      "salaryMin": 51000,
+      "salaryMax": 71400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51000,
+          "maxValue": 71400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Biel/Bienne",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-16T10:04:15.594Z",
       "validThroughSource": "last-observed-window"
     }
   ]
