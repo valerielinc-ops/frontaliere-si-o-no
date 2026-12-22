@@ -4,8 +4,13 @@ import { describe, expect, it } from 'vitest';
 const read = (rel: string) => readFileSync(new URL(`../../${rel}`, import.meta.url), 'utf8');
 
 describe('premi LAMal per i residenti in Italia', () => {
-  it('le pagine citano la tabella UFSP 2026, non i premi del Ticino', () => {
-    expect(read('services/seo/seo-pages.ts')).toContain('CHF 279–487/mese adulti da 26 anni, CHF 41–204 bambini');
+  it('le pagine citano la tabella UFSP per l’Italia, non i premi del Ticino', () => {
+    // La voce del comparatore non fissa più fasce e anno: li espone la tabella
+    // costruita dal mirror UE (tests/health-comparison-contract.test.tsx).
+    const comparator = read('services/seo/seo-pages.ts');
+    expect(comparator).toContain(
+      'non quelli del Cantone di lavoro. Consulta la tabella dei premi UFSP per l’Italia con anno e copertura infortuni.',
+    );
     expect(read('build-plugins/editorialContent.ts')).toContain('CHF 279-487/month');
   });
 
