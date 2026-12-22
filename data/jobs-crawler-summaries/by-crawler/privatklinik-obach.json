@@ -1,7 +1,7 @@
 {
   "key": "privatklinik-obach",
   "label": "Privatklinik Obach",
-  "generatedAt": "2026-12-21T22:37:21.985Z",
+  "generatedAt": "2026-12-22T09:42:17.611Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 98452,
-  "avgDurationMs": 98452,
+  "durationMs": 94280,
+  "avgDurationMs": 94280,
   "durationHistory": [
-    98452
+    94280
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -39,7 +39,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162224969-pflegefachperson-hf",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:37:14.536Z",
+      "crawledAt": "2026-12-22T09:42:11.274Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -60,7 +60,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:37:14.536Z",
+      "validThrough": "2027-02-16T09:42:11.274Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -88,7 +88,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000133075633-lagerungspfleger-in-60-100-",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:37:14.540Z",
+      "crawledAt": "2026-12-22T09:42:11.277Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -109,7 +109,7 @@
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:37:14.540Z",
+      "validThrough": "2027-01-21T09:42:11.277Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -134,7 +134,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000154931979-dipl-pflegefachperson-mit-berufsbildner-funktion",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:37:14.538Z",
+      "crawledAt": "2026-12-22T09:42:11.275Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -155,7 +155,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:37:14.538Z",
+      "validThrough": "2027-01-21T09:42:11.275Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -180,7 +180,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163254359-dipl-expertin-experte-anasthesiepflege-hf-40-100-",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:37:14.533Z",
+      "crawledAt": "2026-12-22T09:42:11.273Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -201,7 +201,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:37:14.533Z",
+      "validThrough": "2027-02-22T09:42:11.273Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -226,7 +226,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163469144-dipl-fachperson-operationstechnik-hf",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:37:14.527Z",
+      "crawledAt": "2026-12-22T09:42:11.270Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -247,7 +247,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:37:14.527Z",
+      "validThrough": "2027-02-23T09:42:11.270Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -258,5 +258,5 @@
       }
     }
   ],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "canton-ticino-osc",
-  "assembledAt": "2026-12-20T23:16:23.989Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:49:41.836Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "canton-ticino-osc-4099-2e16ac30702b",
@@ -34,7 +34,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4099",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:16:15.852Z",
+      "crawledAt": "2026-12-22T09:49:37.099Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -156,7 +156,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:16:15.852Z",
+      "validThrough": "2027-01-21T09:49:37.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -191,7 +191,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4091",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:16:15.345Z",
+      "crawledAt": "2026-12-22T09:49:36.609Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -305,7 +305,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:16:15.345Z",
+      "validThrough": "2027-01-21T09:49:36.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -340,7 +340,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=112",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:16:13.352Z",
+      "crawledAt": "2026-12-22T09:49:34.150Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -406,7 +406,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:16:13.352Z",
+      "validThrough": "2027-03-16T09:49:34.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -441,7 +441,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4379",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:16:12.844Z",
+      "crawledAt": "2026-12-22T09:49:33.656Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -506,7 +506,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:16:12.844Z",
+      "validThrough": "2027-03-16T09:49:33.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +541,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4368",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:16:09.878Z",
+      "crawledAt": "2026-12-22T09:49:31.199Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -590,7 +590,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:16:09.878Z",
+      "validThrough": "2027-03-04T09:49:31.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -624,7 +624,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4363",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:16:07.380Z",
+      "crawledAt": "2026-12-22T09:49:28.715Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -673,7 +673,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:16:07.380Z",
+      "validThrough": "2027-03-04T09:49:28.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -708,7 +708,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4359",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:16:06.327Z",
+      "crawledAt": "2026-12-22T09:49:27.708Z",
       "addressLocality": "Bellinzona",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -757,7 +757,7 @@
       },
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:16:06.327Z",
+      "validThrough": "2027-03-03T09:49:27.708Z",
       "validThroughSource": "last-observed-window"
     }
   ]
