@@ -537,8 +537,8 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
   );
   const summaryOriginSelector = `template[${ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE}="${ARTICLE_LAYOUT_VERSION}"]`;
   const layoutArticle = article.hasAttribute('data-ft-layout-static');
-  const movedSummaries = layoutArticle
-    ? article.querySelectorAll(':scope > [data-ft-layout-opening] > [data-ft-layout-header] > [data-ft-layout-summary]')
+  const movedSummaries: Element[] = layoutArticle
+    ? Array.from<Element>(article.querySelectorAll(':scope > [data-ft-layout-opening] > [data-ft-layout-header] > [data-ft-layout-summary]'))
     : [];
   const movedSummary = movedSummaries[0];
   const parts: string[] = [];
@@ -559,7 +559,8 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
         movedOrigins++;
         summarySegment = parts.length;
       }
-      for (const element of summary ? Array.from(summary.children) : [child]) {
+      const elements: Element[] = summary ? Array.from<Element>(summary.children) : [child];
+      for (const element of elements) {
         const sourceTag = movedSummaryOrigin
           ? element.getAttribute(ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE) : null;
         const tag = sourceTag && /^H[2-6]$/.test(sourceTag) ? sourceTag : element.tagName;
