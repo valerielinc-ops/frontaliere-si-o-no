@@ -1106,6 +1106,7 @@ describe('spoken job role', () => {
   it('never keeps an open bracket, only the trade it opened', () => {
     expect(shortJobRole('Impiegata amministrativa (grado d’impiego 50%)')?.role).toBe('impiegata amministrativa');
     expect(shortJobRole('Impiegato contabile (con esperienza nel settore fiduciario svizzero)')?.role).toBe('impiegato contabile');
+    expect(shortJobRole('Impiegata (di 40 ore settimanali di sera e weekend)')?.role).toBe('impiegata');
     const trade = shortJobRole('Addetto (alla produzione di componenti elettronici per l’automotive)')?.role;
     expect(trade).toContain('produzione');
     expect(trade).not.toContain('(');
