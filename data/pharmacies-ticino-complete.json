@@ -8,7 +8,7 @@
     "https://www.ofct.ch/biasca-e-valli/"
   ],
   "_sourcePublishedAt": "2026-01-15",
-  "_fetchedAt": "2026-12-22T21:54:00.471Z",
+  "_fetchedAt": "2026-12-22T23:00:43.008Z",
   "_userAgent": "FrontaliereTicino-Bot/1.0 (+https://frontaliereticino.ch/bot)",
   "_pharmacyCount": 220,
   "_errors": [],
@@ -29,7 +29,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -50,7 +50,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -71,7 +71,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -92,7 +92,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -113,7 +113,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -135,7 +135,7 @@
       "phone": "+41 91 829 13 14",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -156,14 +156,29 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
-        "phone": "not_published",
+        "phone": "verified",
         "website": "not_published",
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Arzo",
+          "slug": "della-montagna-arzo"
+        }
+      ],
+      "phone": "+41 91 646 55 61",
+      "fieldSources": {
+        "phone": {
+          "url": "https://www.ofct.ch/mendrisiotto/",
+          "sourceType": "official",
+          "checkedAt": "2026-12-22T22:59:47.411Z"
+        }
       }
     },
     {
@@ -177,7 +192,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -283,7 +298,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -305,7 +320,7 @@
       "phone": "+41 91 780 55 65",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -399,7 +414,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -452,7 +467,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -474,7 +489,7 @@
       "phone": "+41 91 683 24 88",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -496,7 +511,7 @@
       "phone": "+41 91 835 42 68",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -518,7 +533,7 @@
       "phone": "+41 91 825 60 45",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -540,7 +555,7 @@
       "phone": "+41 91 825 25 35",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -572,7 +587,7 @@
       "phone": "+41 91 825 23 20",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -594,7 +609,7 @@
       "phone": "+41 91 825 16 55",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -696,7 +711,7 @@
       "phone": "+41 91 825 17 36",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -737,7 +752,7 @@
       "phone": "+41 91 826 14 14",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -758,7 +773,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -780,7 +795,7 @@
       "phone": "+41 91 825 36 46",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -802,7 +817,7 @@
       "phone": "+41 91 825 33 43",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -824,7 +839,7 @@
       "phone": "+41 91 825 27 33",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -845,14 +860,29 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
-        "phone": "not_published",
+        "phone": "verified",
         "website": "not_published",
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Bellinzona",
+          "slug": "teatro-bellinzona"
+        }
+      ],
+      "phone": "+41 91 825 81 01",
+      "fieldSources": {
+        "phone": {
+          "url": "https://www.ofct.ch/bellinzonese/",
+          "sourceType": "official",
+          "checkedAt": "2026-12-22T22:59:47.411Z"
+        }
       }
     },
     {
@@ -866,7 +896,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -909,7 +939,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -931,7 +961,7 @@
       "phone": "+41 91 862 28 28",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -952,7 +982,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -974,7 +1004,7 @@
       "phone": "+41 91 862 55 00",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -995,7 +1025,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1060,7 +1090,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1081,7 +1111,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1102,7 +1132,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1123,7 +1153,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1154,7 +1184,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1278,7 +1308,7 @@
       "phone": "+41 91 966 35 26",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1300,7 +1330,7 @@
       "phone": "+41 91 967 53 41",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1322,7 +1352,7 @@
       "phone": "+41 91 966 30 25",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1343,7 +1373,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1364,7 +1394,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1385,7 +1415,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1407,7 +1437,7 @@
       "phone": "+41 91 857 54 27",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1428,7 +1458,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1449,7 +1479,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1470,7 +1500,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1491,7 +1521,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1512,7 +1542,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1533,14 +1563,29 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
-        "phone": "not_published",
+        "phone": "verified",
         "website": "not_published",
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Castel San Pietro",
+          "slug": "ronchi-castel-san-pietro"
+        }
+      ],
+      "phone": "+41 91 646 12 28",
+      "fieldSources": {
+        "phone": {
+          "url": "https://www.ofct.ch/mendrisiotto/",
+          "sourceType": "official",
+          "checkedAt": "2026-12-22T22:59:47.411Z"
+        }
       }
     },
     {
@@ -1555,7 +1600,7 @@
       "phone": "+41 91 829 45 40",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1608,7 +1653,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1707,7 +1752,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -1729,7 +1774,7 @@
       "phone": "+41 91 697 63 00",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1751,7 +1796,7 @@
       "phone": "+41 91 682 62 76",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1773,7 +1818,7 @@
       "phone": "+41 91 682 86 43",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1850,7 +1895,7 @@
       "phone": "+41 91 683 69 21",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1872,7 +1917,7 @@
       "phone": "+41 91 690 10 50",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1893,14 +1938,29 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
-        "phone": "not_published",
+        "phone": "verified",
         "website": "not_published",
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Chiasso",
+          "slug": "liver-chiasso"
+        }
+      ],
+      "phone": "+41 91 682 53 22",
+      "fieldSources": {
+        "phone": {
+          "url": "https://www.ofct.ch/mendrisiotto/",
+          "sourceType": "official",
+          "checkedAt": "2026-12-22T22:59:47.411Z"
+        }
       }
     },
     {
@@ -1915,7 +1975,7 @@
       "phone": "+41 91 683 20 29",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1937,7 +1997,7 @@
       "phone": "+41 91 683 78 48",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -1978,7 +2038,7 @@
       "phone": "+41 91 682 86 77",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2081,7 +2141,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2125,7 +2185,7 @@
       "phone": "+41 91 646 49 22",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2156,14 +2216,29 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
-        "phone": "not_published",
+        "phone": "verified",
         "website": "not_published",
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Coldrerio",
+          "slug": "giardino-coldrerio"
+        }
+      ],
+      "phone": "+41 91 646 94 64",
+      "fieldSources": {
+        "phone": {
+          "url": "https://www.ofct.ch/mendrisiotto/",
+          "sourceType": "official",
+          "checkedAt": "2026-12-22T22:59:47.411Z"
+        }
       }
     },
     {
@@ -2177,7 +2252,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2198,7 +2273,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2229,7 +2304,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2250,7 +2325,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2272,7 +2347,7 @@
       "phone": "+41 91 871 18 18",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2315,7 +2390,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2328,7 +2403,7 @@
         "address": {
           "url": "https://www.faido.ch/index.php?id_item=51&lng=1&node=498&rif=aa5e41b3ae&vis=3",
           "sourceType": "official",
-          "checkedAt": "2026-12-22T21:54:00.471Z"
+          "checkedAt": "2026-12-22T23:00:43.008Z"
         }
       }
     },
@@ -2344,7 +2419,7 @@
       "phone": "+41 91 866 12 06",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2366,7 +2441,7 @@
       "phone": "+41 91 857 29 29",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2384,7 +2459,14 @@
           "checkedAt": "2026-12-09T23:19:20.170Z",
           "license": "OpenStreetMap contributors, ODbL 1.0"
         }
-      }
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Giubiasco",
+          "slug": "benu-giubiasco-giubiasco-2"
+        }
+      ]
     },
     {
       "id": "ti-cugini-giubiasco",
@@ -2398,7 +2480,7 @@
       "phone": "+41 91 857 12 51",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2439,7 +2521,7 @@
       "phone": "+41 91 840 28 02",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2461,7 +2543,7 @@
       "phone": "+41 91 857 14 65",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2482,7 +2564,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2503,7 +2585,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2524,7 +2606,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2545,7 +2627,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2566,7 +2648,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2587,7 +2669,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2608,7 +2690,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2630,7 +2712,7 @@
       "phone": "+41 91 630 95 10",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -2651,7 +2733,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2672,7 +2754,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2693,7 +2775,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2787,7 +2869,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2808,7 +2890,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2829,7 +2911,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2850,7 +2932,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2871,7 +2953,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -2949,7 +3031,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3063,7 +3145,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3177,7 +3259,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3198,7 +3280,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3219,7 +3301,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3240,7 +3322,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3261,14 +3343,29 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
-        "phone": "not_published",
+        "phone": "verified",
         "website": "not_published",
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Lodrino",
+          "slug": "riviera-lodrino"
+        }
+      ],
+      "phone": "+41 91 863 44 80",
+      "fieldSources": {
+        "phone": {
+          "url": "https://www.ofct.ch/biasca-e-valli/",
+          "sourceType": "official",
+          "checkedAt": "2026-12-22T22:59:47.411Z"
+        }
       }
     },
     {
@@ -3282,7 +3379,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3360,7 +3457,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3398,7 +3495,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3430,7 +3527,7 @@
       "phone": "+41 91 922 96 22",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3478,7 +3575,7 @@
       "phone": "+41 58 878 28 90",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3517,7 +3614,7 @@
       "phone": "+41 58 878 26 70",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3561,7 +3658,7 @@
       "phone": "+41 91 971 34 44",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3593,7 +3690,7 @@
       "phone": "+41 91 971 25 01",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3627,7 +3724,7 @@
       "phone": "+41 91 923 66 38",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3670,7 +3767,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3692,7 +3789,7 @@
       "phone": "+41 91 922 60 50",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3731,7 +3828,7 @@
       "phone": "+41 91 923 18 49",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3753,7 +3850,7 @@
       "phone": "+41919721272",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3774,7 +3871,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3796,7 +3893,7 @@
       "phone": "+41 91 922 80 30",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3818,7 +3915,7 @@
       "phone": "+41 91 921 34 34",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3839,7 +3936,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3847,7 +3944,14 @@
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
-      }
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Lugano",
+          "slug": "farmacia-della-stazione-lugano-2"
+        }
+      ]
     },
     {
       "id": "ti-farmacia-di-besso-lugano",
@@ -3861,7 +3965,7 @@
       "phone": "+41 91 966 40 83",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3882,7 +3986,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -3890,7 +3994,14 @@
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
-      }
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Breganzona",
+          "slug": "farmacia-di-breganzona-breganzona"
+        }
+      ]
     },
     {
       "id": "ti-farmacia-dr-migliore-lugano",
@@ -3904,7 +4015,7 @@
       "phone": "+41 91 922 28 20",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -3981,7 +4092,7 @@
       "phone": "+41 91 223 34 02",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4003,7 +4114,7 @@
       "phone": "+41 91 923 87 91",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4025,7 +4136,7 @@
       "phone": "+41 91 994 35 65",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4047,7 +4158,7 @@
       "phone": "+41 91 923 11 77",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4069,7 +4180,7 @@
       "phone": "+41 91 922 78 30",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4139,7 +4250,7 @@
       "phone": "+41 91 940 13 13",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4161,7 +4272,7 @@
       "phone": "+41 91 923 29 66",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4183,7 +4294,7 @@
       "phone": "+41 91 923 84 55",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4205,7 +4316,7 @@
       "phone": "+41 91 966 07 22",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4227,7 +4338,7 @@
       "phone": "+41 91 966 26 36",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4249,7 +4360,7 @@
       "phone": "+41 91 923 12 28",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4271,7 +4382,7 @@
       "phone": "+41 91 972 11 33",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4293,7 +4404,7 @@
       "phone": "+41 91 972 10 14",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4315,7 +4426,7 @@
       "phone": "+41 58 878 56 00",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4402,7 +4513,7 @@
       "phone": "+41 58 878 55 90",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4424,7 +4535,7 @@
       "phone": "+41 91 971 72 73",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4446,7 +4557,7 @@
       "phone": "+41 91 972 11 22",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4468,7 +4579,7 @@
       "phone": "+41 91 971 22 51",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4490,7 +4601,7 @@
       "phone": "+41 91 922 94 88",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4511,7 +4622,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -4524,7 +4635,7 @@
         "address": {
           "url": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Farmacie_per_localita_20231204.pdf",
           "sourceType": "official",
-          "checkedAt": "2026-12-22T21:54:00.471Z"
+          "checkedAt": "2026-12-22T23:00:43.008Z"
         }
       }
     },
@@ -4539,7 +4650,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -4560,7 +4671,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -4582,7 +4693,7 @@
       "phone": "+41 91 225 88 28",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:53:03.612Z",
+      "lastVerifiedAt": "2026-12-22T22:59:47.411Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4603,7 +4714,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -4624,7 +4735,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -4645,7 +4756,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -4666,7 +4777,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -4687,7 +4798,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -4774,7 +4885,7 @@
       "phone": "+41 91 646 12 35",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4844,7 +4955,7 @@
       "phone": "+41 91 630 00 88",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -4948,7 +5059,7 @@
       "phone": "+41 58 878 19 90",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5018,7 +5129,7 @@
       "phone": "+41 91 973 34 27",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5040,7 +5151,7 @@
       "phone": "+41 58 878 87 20",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5105,7 +5216,7 @@
       "phone": "+41 91 646 17 40",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5191,7 +5302,7 @@
       "phone": "+41 91 646 15 49",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5256,7 +5367,7 @@
       "phone": "+41 91 630 05 22",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5278,7 +5389,7 @@
       "phone": "+41 91 646 15 74",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5299,7 +5410,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5394,7 +5505,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5415,7 +5526,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5436,7 +5547,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5457,7 +5568,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5478,7 +5589,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5499,7 +5610,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5507,7 +5618,14 @@
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
-      }
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Serfontana",
+          "slug": "amavita-serfontana-serfontana"
+        }
+      ]
     },
     {
       "id": "ti-san-giorgio-morbio-inferiore",
@@ -5521,7 +5639,7 @@
       "phone": "+41 91 695 51 51",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5568,7 +5686,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5632,7 +5750,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5711,7 +5829,7 @@
       "phone": "+41 91 682 03 23",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5732,14 +5850,29 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
-        "phone": "not_published",
+        "phone": "verified",
         "website": "not_published",
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Novazzano",
+          "slug": "san-nicolao-novazzano"
+        }
+      ],
+      "phone": "+41 91 683 53 77",
+      "fieldSources": {
+        "phone": {
+          "url": "https://www.ofct.ch/mendrisiotto/",
+          "sourceType": "official",
+          "checkedAt": "2026-12-22T22:59:47.411Z"
+        }
       }
     },
     {
@@ -5753,7 +5886,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5774,7 +5907,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5796,7 +5929,7 @@
       "phone": "+390362503187",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -5904,7 +6037,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -5926,7 +6059,7 @@
       "phone": "+41 91 994 11 58",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6011,7 +6144,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6032,7 +6165,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6053,7 +6186,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6075,7 +6208,7 @@
       "phone": "+41 91 942 68 21",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6097,7 +6230,7 @@
       "phone": "+41 91 972 12 72",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6119,7 +6252,7 @@
       "phone": "+41 91 972 92 29",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6141,7 +6274,7 @@
       "phone": "+41 91 940 26 26",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6163,7 +6296,7 @@
       "phone": "+41 91 226 39 26",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6184,7 +6317,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6206,7 +6339,7 @@
       "phone": "+41 58 878 34 60",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6237,7 +6370,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6258,7 +6391,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6279,7 +6412,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6300,7 +6433,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6322,7 +6455,7 @@
       "phone": "+41 91 857 62 50",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6417,7 +6550,7 @@
       "phone": "+41 91 857 68 73",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6438,7 +6571,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6459,14 +6592,29 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
-        "phone": "not_published",
+        "phone": "verified",
         "website": "not_published",
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "San Pietro di Stabio",
+          "slug": "montalbano-san-pietro-di-stabio"
+        }
+      ],
+      "phone": "+41 91 640 65 10",
+      "fieldSources": {
+        "phone": {
+          "url": "https://www.ofct.ch/mendrisiotto/",
+          "sourceType": "official",
+          "checkedAt": "2026-12-22T22:59:47.411Z"
+        }
       }
     },
     {
@@ -6481,7 +6629,7 @@
       "phone": "+41 91 647 16 27",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6503,7 +6651,7 @@
       "phone": "+41 91 224 69 98",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6525,7 +6673,7 @@
       "phone": "+41 91 647 39 13",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6546,7 +6694,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6567,7 +6715,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6588,7 +6736,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6609,7 +6757,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6630,7 +6778,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6670,7 +6818,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6691,7 +6839,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6712,7 +6860,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6755,7 +6903,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6793,7 +6941,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6815,7 +6963,7 @@
       "phone": "+41 91 972 11 72",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6892,7 +7040,7 @@
       "phone": "+41 58 878 81 70",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "verified",
@@ -6913,7 +7061,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6921,7 +7069,14 @@
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
-      }
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Lugano",
+          "slug": "farmacia-semper-fidelis-lugano"
+        }
+      ]
     },
     {
       "id": "ti-ofct-6962-farmacia-viganello-viganello",
@@ -6934,7 +7089,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6942,7 +7097,14 @@
         "coordinates": "not_published",
         "openingHours": "not_published",
         "services": "not_published"
-      }
+      },
+      "urlAliases": [
+        {
+          "country": "CH",
+          "city": "Lugano",
+          "slug": "farmacia-viganello-lugano"
+        }
+      ]
     },
     {
       "id": "ti-ofct-6574-farmacia-san-cosimo-sa-vira-gambarogno",
@@ -6955,7 +7117,7 @@
       "country": "CH",
       "sourceUrl": "https://www4.ti.ch/fileadmin/DSS/DSP/UFC/PDF/Elenchi_e_Indirizzi/Lista_Farmacie.pdf",
       "sourceType": "official",
-      "lastVerifiedAt": "2026-12-22T21:54:00.471Z",
+      "lastVerifiedAt": "2026-12-22T23:00:43.008Z",
       "dataAvailability": {
         "address": "verified",
         "phone": "not_published",
@@ -6988,13 +7150,13 @@
     "snapshots": {
       "catalogue": {
         "path": "data/pharmacies-ticino-complete.json",
-        "sha256": "013e2e81ec65dce3fb613c9099a25b3298d7ba62ac8e59de5bfebce43bde186d",
-        "fetchedAt": "2026-12-22T21:54:00.471Z"
+        "sha256": "d356fab6cae137a577399ce6949b53e3ad969fc72123ddb13c215cd233f1d2a4",
+        "fetchedAt": "2026-12-22T23:00:43.008Z"
       },
       "duties": {
         "path": "data/pharmacy-duties-ticino.json",
-        "sha256": "79eebab16a24a0661e20c75495ede5ef74146861ef2b24101efad1cd0b7c16ba",
-        "fetchedAt": "2026-12-22T21:53:03.612Z"
+        "sha256": "1ee66bf88bfd0992012910cce163a95f096dc889b9c5120939c136cc0b8dddbf",
+        "fetchedAt": "2026-12-22T22:59:47.411Z"
       }
     },
     "regions": {
@@ -7002,7 +7164,7 @@
         "name": "Mendrisiotto",
         "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
         "dutyCount": 14,
-        "fetchedAt": "2026-12-22T21:53:03.612Z",
+        "fetchedAt": "2026-12-22T22:59:47.411Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -7012,7 +7174,7 @@
         "name": "Luganese",
         "sourceUrl": "https://www.ofct.ch/luganese/",
         "dutyCount": 12,
-        "fetchedAt": "2026-12-22T21:53:03.612Z",
+        "fetchedAt": "2026-12-22T22:59:47.411Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -7022,7 +7184,7 @@
         "name": "Bellinzonese",
         "sourceUrl": "https://www.ofct.ch/bellinzonese/",
         "dutyCount": 14,
-        "fetchedAt": "2026-12-22T21:53:03.612Z",
+        "fetchedAt": "2026-12-22T22:59:47.411Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -7032,7 +7194,7 @@
         "name": "Biasca e Valli",
         "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
         "dutyCount": 12,
-        "fetchedAt": "2026-12-22T21:53:03.612Z",
+        "fetchedAt": "2026-12-22T22:59:47.411Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -7049,6 +7211,6 @@
         "preserved": true
       }
     },
-    "releaseId": "pharmacy-v1-21b847a60fbbe4d3d5a2c4a3c98c82846265b87e2209b201ba37a9f1b4d4d4b2"
+    "releaseId": "pharmacy-v1-9f8e6ac40d1bb74bf2e81ab19ea82c3f754a078120e0da207da41b52b3f11499"
   }
 }
