@@ -1103,12 +1103,13 @@ describe('discovery rules repaired in code', () => {
 });
 
 describe('spoken job role', () => {
-  it('never keeps an open bracket, only the trade it opened', () => {
+  it('never keeps an open bracket, and never loses the trade with it', () => {
     expect(shortJobRole('Impiegata amministrativa (grado d’impiego 50%)')?.role).toBe('impiegata amministrativa');
     expect(shortJobRole('Impiegato contabile (con esperienza nel settore fiduciario svizzero)')?.role).toBe('impiegato contabile');
     expect(shortJobRole('Impiegata (di 40 ore settimanali di sera e weekend)')?.role).toBe('impiegata');
     const trade = shortJobRole('Addetto (alla produzione di componenti elettronici per l’automotive)')?.role;
     expect(trade).toContain('produzione');
+    expect(shortJobRole('Tecnico (elettricista di manutenzione industriale e automazione')?.role).toContain('elettricista');
     expect(trade).not.toContain('(');
   });
 });
