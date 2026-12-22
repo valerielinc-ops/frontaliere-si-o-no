@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31034.title': "Contribution santé des frontaliers",
+  'whatsNew.v31034.healthContribution.title': "Suivez la contribution santé italienne",
+  'whatsNew.v31034.healthContribution.desc': "Le guide distingue le décret publié, la mise en œuvre régionale et les changements proposés dans le projet de budget 2027.",
   'whatsNew.v31033.title': "Profil de l’EOC",
   'whatsNew.v31033.eoc.title': "Découvrez le réseau hospitalier de l’EOC",
   'whatsNew.v31033.eoc.desc': "Le profil de l’Ente Ospedaliero Cantonale distingue les établissements du réseau des sites avec des annonces actives et renvoie au portail officiel de recrutement.",
