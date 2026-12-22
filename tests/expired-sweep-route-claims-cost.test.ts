@@ -183,7 +183,8 @@ describe('ExpiredSweepRouteClaims', () => {
     expect(derive).toHaveBeenCalledTimes(2);
     expect(memo.size).toBe(0);
     expect(memo.stats).toMatchObject({ oversized: 2, evictions: 0 });
-    expect(memo.stats.peakRetainedClaims).toBeLessThanOrEqual(2);
+    // Never retained: nothing ever counts toward the budget.
+    expect(memo.stats.peakRetainedClaims).toBe(0);
   });
 
   it('keeps the retained claims within the budget after every derivation', () => {

@@ -549,7 +549,9 @@ export class ExpiredSweepRouteClaims {
       claims++;
     }
     if (claims > this.claimBudget) {
-      // Retaining it would break the budget on its own; the caller still gets it.
+      // Never retained: it returns before records.set, so retainedClaims and
+      // peakRetainedClaims cannot exceed the budget by construction. The
+      // caller still gets the claims; each later read derives them again.
       this.stats.oversized++;
       return bySlug;
     }
