@@ -339,6 +339,40 @@ describe("jobs-fast durable state", () => {
     ).toEqual([]);
   });
 
+  it("queues never-published offers of the new-jobs window newest first, then the rest oldest first", async () => {
+    const db = new FakeFirestore();
+    const changed = job("published-then-changed", 0.5);
+    const [seeded] = await discoverFastPublishJobs([changed], { db, now, write: true });
+    await markFastPublishJobsPublished(
+      [{ id: seeded.id, hash: seeded.hash, paths: [] }],
+      { db },
+    );
+    const offers = [
+      job("new-outside-window", 5),
+      job("new-in-window-older", 2),
+      // Declared yesterday by the employer, first seen four days ago: not new
+      // for sitemap-new-jobs, so it does not jump the queue either.
+      job("new-reported-date-only", 4, {
+        postingDateSource: "reported",
+        datePosted: new Date(now - 0.25 * 86_400_000).toISOString(),
+      }),
+      job("new-in-window-newest", 0.05),
+      { ...changed, title: "Titolo aggiornato" },
+    ];
+    const expected = [
+      "new-in-window-newest",
+      "new-in-window-older",
+      "new-outside-window",
+      "published-then-changed",
+      "new-reported-date-only",
+    ];
+
+    for (const write of [false, true]) {
+      const queued = await discoverFastPublishJobs(offers, { db, now, write });
+      expect(queued.map((row) => row.id)).toEqual(expected);
+    }
+  });
+
   it("ignores volatile crawler timestamps without hiding content changes", () => {
     const base = job("same", 1, {
       crawledAt: "2026-11-10T08:00:00.000Z",

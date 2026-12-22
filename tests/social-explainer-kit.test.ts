@@ -2,7 +2,7 @@
 // proporzioni dei grafici, escape del testo e calcoli di QA. Nessuna rete, nessun Chrome,
 // nessun ffmpeg: tutto sui moduli puri. I file di esempio si leggono soltanto.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 import vm from 'node:vm';
 import os from 'node:os';
@@ -25,7 +25,9 @@ import * as qa from '../scripts/social-video/lib/qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { normalizeSpokenValues } from '../scripts/social-video/lib/asr-checks.mjs';
 // @ts-expect-error moduli .mjs senza tipi
-import { renderSfxTrack } from '../scripts/social-video/lib/audio.mjs';
+import { paceCedarLongVoice, renderSfxTrack } from '../scripts/social-video/lib/audio.mjs';
+// @ts-expect-error moduli .mjs senza tipi
+import { writeWav } from '../scripts/social-video/lib/wav.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { sheetTimes, hookTimes } from '../scripts/social-video/tools/contact-sheet.mjs';
 // @ts-expect-error moduli .mjs senza tipi
@@ -48,6 +50,101 @@ const KIT = new URL('../scripts/social-video/', import.meta.url);
 const example = (n: string) => JSON.parse(readFileSync(new URL(`examples/${n}.json`, KIT), 'utf8'));
 const EXAMPLES = ['article-vecchio-o-nuovo', 'job-classifica-15-dicembre', 'border-attese-settimana'];
 
+function longArticle(scenes: number, words: number) {
+  const article = example('article-vecchio-o-nuovo');
+  const body = article.scenes.find((scene: { type: string }) => scene.type === 'compare');
+  const count = Math.floor(words / scenes);
+  return {
+    ...article,
+    profile: 'long',
+    scenes: Array.from({ length: scenes }, (_, index) => ({
+      ...(index === 0 ? article.scenes[0] : index === scenes - 1 ? article.scenes.at(-1) : body),
+      say: Array(count + Number(index < words % scenes)).fill('parola').join(' '),
+    })),
+  };
+}
+
+describe('tempo della singola presa Cedar long', () => {
+  const cedar = { provider: 'openai-realtime', voice: 'cedar', wavPath: 'original.wav', durationMs: 93_750 };
+  const options = { profile: 'long', outPath: 'paced.wav', tailSec: 1.3 };
+
+  it('conserva a 1× una presa già entro finestra e lascia intatti standard e altre voci', async () => {
+    const transcode = vi.fn();
+    const within = { ...cedar, durationMs: 86_400 };
+    expect(await paceCedarLongVoice(within, { ...options, transcode })).toEqual({ voice: within, tempo: 1 });
+    expect(await paceCedarLongVoice(cedar, { ...options, profile: undefined, transcode })).toEqual({ voice: cedar, tempo: null });
+    const other = { ...cedar, provider: 'supertonic', voice: 'M4' };
+    expect(await paceCedarLongVoice(other, { ...options, transcode })).toEqual({ voice: other, tempo: null });
+    expect(transcode).not.toHaveBeenCalled();
+  });
+
+  it('usa atempo circa 1,091×, misura il nuovo WAV e scarta i vecchi tempi parola', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-tempo-'));
+    try {
+      const outPath = path.join(dir, 'paced.wav');
+      const transcode = vi.fn(async () => writeWav(outPath, new Float32Array(85_870), 1000));
+      const voice = { ...cedar, words: [{ text: 'parola', start: 0, end: 0.5 }], diagnostics: { estimatedUsd: 0.0391422 } };
+      const result = await paceCedarLongVoice(voice, { ...options, outPath, transcode });
+      expect(result.tempo).toBeCloseTo(1.09139, 5);
+      expect(transcode).toHaveBeenCalledExactlyOnceWith(['-y', '-i', cedar.wavPath, '-af', 'atempo=1.091385', '-c:a', 'pcm_s16le', outPath]);
+      expect(result.voice).toMatchObject({ wavPath: outPath, durationMs: 85_870, diagnostics: voice.diagnostics });
+      expect(result.voice.words).toBeUndefined();
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('rifiuta una presa da 100 secondi al cap prima di avviare FFmpeg', async () => {
+    const transcode = vi.fn();
+    await expect(paceCedarLongVoice({ ...cedar, durationMs: 100_000 }, { ...options, transcode })).rejects.toThrow(/oltre il cap 1\.10×/);
+    expect(transcode).not.toHaveBeenCalled();
+  });
+
+  it('riallinea il WAV adattato e rifiuta il risultato corto prima della composizione', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-aligned-tempo-'));
+    const work = path.join(dir, 'work');
+    const paced = path.join(work, 'voice-cedar-paced.wav');
+    const padded = path.join(work, 'voice-padded.wav');
+    const script = longArticle(8, 200);
+    const synthesize = vi.fn(async () => ({ ...cedar, words: [{ text: 'tempo originale', start: 0, end: 93 }] }));
+    const transcode = vi.fn(async () => writeWav(paced, new Float32Array(85_900), 1000));
+    const pad = vi.fn(async () => undefined);
+    const transcribe = vi.fn(async () => scriptWords(script.scenes).map((word: { text: string }, index: number) => ({
+      text: word.text, start: 0.3 + index * 0.37, end: 0.5 + index * 0.37,
+    })));
+    vi.resetModules();
+    vi.doMock('../scripts/social-video/lib/audio.mjs', async (importOriginal) => {
+      const audio = await importOriginal<{ paceCedarLongVoice: typeof paceCedarLongVoice }>();
+      return {
+        ...audio,
+        padVoice: pad,
+        paceCedarLongVoice: (voice: typeof cedar, opts: typeof options) => audio.paceCedarLongVoice(voice, { ...opts, transcode }),
+      };
+    });
+    vi.doMock('../scripts/social-video/lib/media.mjs', async (importOriginal) => ({
+      ...await importOriginal<Record<string, unknown>>(), detectSilences: async () => [],
+    }));
+    vi.doMock('../scripts/social-video/lib/asr.mjs', async (importOriginal) => ({
+      ...await importOriginal<Record<string, unknown>>(), transcribe,
+    }));
+    try {
+      // @ts-expect-error modulo .mjs senza tipi
+      const { buildExplainer } = await import('../scripts/social-video/build-explainer.mjs');
+      await expect(buildExplainer(script, { outDir: dir, synthesize })).rejects.toThrow(/voce Cedar long dopo allineamento/);
+      expect(synthesize).toHaveBeenCalledTimes(1);
+      expect(pad).toHaveBeenCalledExactlyOnceWith(paced, padded, { tailSec: 1.5 });
+      expect(transcribe).toHaveBeenCalledExactlyOnceWith(padded, expect.any(Object));
+      expect(fs.existsSync(path.join(work, 'project'))).toBe(false);
+    } finally {
+      vi.doUnmock('../scripts/social-video/lib/audio.mjs');
+      vi.doUnmock('../scripts/social-video/lib/media.mjs');
+      vi.doUnmock('../scripts/social-video/lib/asr.mjs');
+      vi.resetModules();
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 /** Tempi sintetici per parola (nessuna voce): 0,3 s di silenzio, 0,3 s a parola, 0,35 s fra le scene. */
 function fakeAligned(script: any) {
   const sw = scriptWords(script.scenes);
@@ -67,17 +164,7 @@ describe('copione explainer-v1', () => {
     [8, 200, true], [12, 235, true], [8, 199, false], [8, 236, false],
     [7, 200, false], [13, 235, false],
   ])('applica al profilo long %i scene e %i parole (valido: %s)', (scenes, words, ok) => {
-    const article = example('article-vecchio-o-nuovo');
-    const body = article.scenes.find((scene: { type: string }) => scene.type === 'compare');
-    const count = Math.floor(words / scenes);
-    const script = {
-      ...article,
-      profile: 'long',
-      scenes: Array.from({ length: scenes }, (_, index) => ({
-        ...(index === 0 ? article.scenes[0] : index === scenes - 1 ? article.scenes.at(-1) : body),
-        say: Array(count + Number(index < words % scenes)).fill('parola').join(' '),
-      })),
-    };
+    const script = longArticle(scenes, words);
     expect(validateExplainerScript(script).ok).toBe(ok);
     if (ok) {
       expect(validateExplainerScript({ ...script, profile: undefined }).ok).toBe(false);

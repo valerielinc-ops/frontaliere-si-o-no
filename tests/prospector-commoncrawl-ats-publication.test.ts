@@ -8,13 +8,13 @@ import {
 
 const LATEST = 'prospector/commoncrawl-ats/historical/latest.json';
 
-function fixture() {
+function fixture(weeks = [51, 47]) {
   return {
     version: 1,
     mode: 'historical-census',
     partial: true,
     projected_columns: ['url', 'url_host_name', 'fetch_status'],
-    collections: [51, 47].map(week => ({
+    collections: weeks.map(week => ({
       crawl: 'CC-MAIN-2026-' + week, manifest_sha256: String(week).repeat(32),
       inventory_shards: 300, read_shards: 1, groups: 1,
     })),
@@ -60,7 +60,8 @@ describe('pubblicazione storica Common Crawl ATS', () => {
   it('attesta gzip, manifest e generazione, poi non scrive a un replay identico', async () => {
     const store = backend();
     const report = fixture();
-    const key = await publishHistoricalAts(store, report);
+    const { key, outcome } = await publishHistoricalAts(store, report);
+    expect(outcome).toBe('published');
     const state = await currentHistoricalAts(store);
     expect(state.key).toBe(key);
     expect(state.manifest.source).toBe('Common Crawl');
@@ -73,11 +74,11 @@ describe('pubblicazione storica Common Crawl ATS', () => {
     expect(state.manifest.payloadGeneration).toBe(published.generation);
     expect(store.writes).toEqual([state.manifest.payload, key, LATEST]);
     report.collections.reverse();
-    expect(await publishHistoricalAts(store, report)).toBeNull();
+    expect(await publishHistoricalAts(store, report)).toEqual({ outcome: 'unchanged', key });
     expect(store.writes).toHaveLength(3);
   });
 
-  it('riconosce due gzip diversi dello stesso JSON e usa CAS per un report cambiato', async () => {
+  it('riconosce due gzip diversi dello stesso JSON e usa CAS per una coppia nuova', async () => {
     const store = backend();
     const report = fixture();
     await publishHistoricalAts(store, report);
@@ -102,17 +103,34 @@ describe('pubblicazione storica Common Crawl ATS', () => {
     })), 'application/json', original.generation);
     store.writes.length = 0;
 
-    expect(await publishHistoricalAts(store, report)).toBeNull();
+    expect(await publishHistoricalAts(store, report)).toEqual({ outcome: 'unchanged', key: manifestKey });
     expect(store.writes).toEqual([]);
     expect((await currentHistoricalAts(store)).generation).toBe(pointerGeneration);
 
     const write = vi.spyOn(store, 'write');
-    const next = await publishHistoricalAts(store, { ...report, chunk_bytes: 1100, total_http_body_bytes: 1400 });
+    const next = await publishHistoricalAts(store, fixture([51, 48]));
+    expect(next.outcome).toBe('published');
     expect(write).toHaveBeenCalledWith(LATEST, expect.any(Buffer), 'application/json', pointerGeneration);
     expect(JSON.parse(store.objects.get(LATEST)!.bytes.toString())).toEqual({
-      version: 1, current: next, previous: manifestKey,
+      version: 1, current: next.key, previous: manifestKey,
     });
     expect(store.writes).toHaveLength(3);
+  });
+
+  it('ferma le coppie superate o uguali nello stato che ha già osservato l’avanzamento', async () => {
+    const store = backend();
+    const delayed = fixture();
+    await publishHistoricalAts(store, fixture([50, 46]));
+    const newer = fixture([52, 46]);
+    const { key: current } = await publishHistoricalAts(store, newer);
+    store.writes.length = 0;
+    const put = vi.spyOn(store, 'putImmutable');
+    for (const report of [delayed, fixture([52, 45]), { ...newer, chunk_bytes: 1100, total_http_body_bytes: 1400 }]) {
+      expect(await publishHistoricalAts(store, report)).toMatchObject({ outcome: 'not-newer', key: current });
+    }
+    expect(put).not.toHaveBeenCalled();
+    expect(store.writes).toEqual([]);
+    expect((await currentHistoricalAts(store)).key).toBe(current);
   });
 
   it.each([
@@ -134,39 +152,51 @@ describe('pubblicazione storica Common Crawl ATS', () => {
 
   it('lascia il puntatore intatto se il backend altera la generazione del payload', async () => {
     const store = backend();
-    const first = await publishHistoricalAts(store, fixture());
+    const { key: first } = await publishHistoricalAts(store, fixture());
     const original = store.putImmutable;
     store.putImmutable = async (name, bytes, type) => {
       const generation = await original(name, bytes, type);
       return type === 'application/gzip' ? '999' : generation;
     };
-    await expect(publishHistoricalAts(store, { ...fixture(), chunk_bytes: 1100, total_http_body_bytes: 1400 }))
+    await expect(publishHistoricalAts(store, fixture([52, 51])))
       .rejects.toThrow('payload ATS assente o alterato');
     expect((await currentHistoricalAts(store)).key).toBe(first);
     expect(store.writes.filter(name => name === LATEST)).toHaveLength(1);
   });
 
-  it('rende leggibile la versione precedente dopo corruzione della corrente', async () => {
+  it('rende leggibile la versione precedente e ferma le scritture se il manifest corrente è corrotto', async () => {
     const store = backend();
-    const first = await publishHistoricalAts(store, fixture());
-    await publishHistoricalAts(store, { ...fixture(), chunk_bytes: 1100, total_http_body_bytes: 1400 });
-    const { manifest } = await currentHistoricalAts(store);
-    const object = store.objects.get(manifest.payload)!;
+    const { key: first } = await publishHistoricalAts(store, fixture());
+    const current = await publishHistoricalAts(store, fixture([52, 51]));
+    const object = store.objects.get(current.key!)!;
     object.bytes[0] ^= 1;
     expect((await currentHistoricalAts(store)).key).toBe(first);
+    await expect(currentHistoricalAts(store, { requireCurrent: true })).rejects.toThrow('manifest corrente ATS non attestato');
+    store.writes.length = 0;
+    const put = vi.spyOn(store, 'putImmutable');
+    await expect(publishHistoricalAts(store, fixture([53, 52]))).rejects.toThrow('manifest corrente non valido');
+    expect(put).not.toHaveBeenCalled();
+    expect(store.writes).toEqual([]);
   });
 
-  it('fa vincere un solo autore concorrente senza sovrascrivere il puntatore', async () => {
+  it('preserva il puntatore del vincitore se il CAS perde dopo la lettura dello stato', async () => {
     const store = backend();
-    const settled = await Promise.allSettled([
-      publishHistoricalAts(store, fixture()),
-      publishHistoricalAts(store, { ...fixture(), chunk_bytes: 1100, total_http_body_bytes: 1400 }),
-    ]);
-    const success = settled.filter(outcome => outcome.status === 'fulfilled');
-    expect(success).toHaveLength(1);
-    expect(settled).toContainEqual(expect.objectContaining({ status: 'rejected', reason: expect.objectContaining({ status: 412 }) }));
-    expect((await currentHistoricalAts(store)).key).toBe(success[0].value);
-    expect(store.writes.filter(name => name === LATEST)).toHaveLength(1);
+    await publishHistoricalAts(store, fixture([50, 47]));
+    const write = store.write;
+    let winningKey: string | null = null;
+    store.write = async (...args) => {
+      if (args[0] === LATEST) {
+        store.write = write;
+        const winner = await publishHistoricalAts(store, fixture([52, 51]));
+        expect(winner.outcome).toBe('published');
+        winningKey = winner.key;
+      }
+      return write(...args);
+    };
+    await expect(publishHistoricalAts(store, fixture())).rejects.toMatchObject({ status: 412 });
+    expect(winningKey).not.toBeNull();
+    expect((await currentHistoricalAts(store)).key).toBe(winningKey);
+    expect(store.writes.filter(name => name === LATEST)).toHaveLength(2);
   });
 });
 
@@ -229,6 +259,19 @@ describe('pubblicazione dal dry storico attestato', () => {
     expect(await publishObservedHistoricalAts({ gh: transport(), openStore: async () => store }))
       .toEqual({ ...first, result: 'unchanged' });
     expect(store.writes).toHaveLength(3);
+  });
+
+  it('chiude il replay manuale da una coppia superata senza scritture', async () => {
+    const store = checkedBackend();
+    const { key } = await publishHistoricalAts(store, fixture([52, 51]));
+    const { manifest } = await currentHistoricalAts(store);
+    const put = vi.spyOn(store, 'putImmutable');
+    store.writes.length = 0;
+    await expect(publishObservedHistoricalAts({ gh: transport(), openStore: async () => store }))
+      .resolves.toMatchObject({ result: 'not-newer', manifest: key, payloadSha256: manifest.sha256,
+        payloadGeneration: manifest.payloadGeneration });
+    expect(put).not.toHaveBeenCalled();
+    expect(store.writes).toEqual([]);
   });
 
   it.each([

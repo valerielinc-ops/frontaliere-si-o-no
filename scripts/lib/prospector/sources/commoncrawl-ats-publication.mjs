@@ -109,6 +109,8 @@ function formatReport(report) {
   return { ...report, collections: [...report.collections].sort((a, b) => a.crawl < b.crawl ? -1 : 1) };
 }
 
+export { formatReport as validateHistoricalAtsReport };
+
 function parse(bytes) {
   try {
     return JSON.parse(bytes.toString('utf8'));
@@ -143,14 +145,16 @@ async function verifyManifest(store, key) {
 
 async function readHistoricalAts(store) {
   const latest = await store.read(LATEST, OBJECT_LIMIT);
-  if (!latest) return { generation: '0', key: null, manifest: null, canonicalSha256: null };
+  if (!latest) {
+    return { generation: '0', key: null, manifest: null, canonicalSha256: null, fallback: false };
+  }
   const pointer = parse(latest.bytes);
   requireValid(matches(latest.generation, GENERATION) && fields(pointer, ['version', 'current', 'previous'])
     && pointer.version === 1 && isManifestKey(pointer.current)
     && (pointer.previous === null || isManifestKey(pointer.previous)), 'puntatore ATS incompatibile');
   for (const key of [pointer.current, pointer.previous].filter(Boolean)) {
     try {
-      return { generation: latest.generation, key, ...await verifyManifest(store, key) };
+      return { generation: latest.generation, key, fallback: key !== pointer.current, ...await verifyManifest(store, key) };
     } catch (error) {
       if (!(error instanceof InvalidPublication)) throw error;
     }
@@ -158,8 +162,9 @@ async function readHistoricalAts(store) {
   throw new InvalidPublication('nessuna generazione ATS valida nel puntatore');
 }
 
-export async function currentHistoricalAts(store) {
-  const { generation, key, manifest } = await readHistoricalAts(store);
+export async function currentHistoricalAts(store, { requireCurrent = false } = {}) {
+  const { generation, key, manifest, fallback } = await readHistoricalAts(store);
+  requireValid(!requireCurrent || !fallback, 'manifest corrente ATS non attestato');
   return { generation, key, manifest };
 }
 
@@ -169,7 +174,17 @@ export async function publishHistoricalAts(store, input) {
   const report = formatReport(input);
   const reportBytes = jsonBytes(report);
   const state = await readHistoricalAts(store);
-  if (state.canonicalSha256 === digest(reportBytes)) return null;
+  requireValid(!state.fallback, 'pubblicazione ATS sospesa: manifest corrente non valido');
+  if (state.canonicalSha256 === digest(reportBytes)) return { outcome: 'unchanged', key: state.key };
+  if (state.manifest) {
+    // La forma canonica è crescente, ma il pianificatore confronta prima il crawl più recente.
+    const [older, newer] = report.collections;
+    const [currentOlder, currentNewer] = state.manifest.collections;
+    if (newer.crawl < currentNewer.crawl
+      || (newer.crawl === currentNewer.crawl && older.crawl <= currentOlder.crawl)) {
+      return { outcome: 'not-newer', key: state.key, manifest: state.manifest };
+    }
+  }
 
   const bytes = gzipSync(reportBytes);
   const sha256 = digest(bytes);
@@ -185,5 +200,5 @@ export async function publishHistoricalAts(store, input) {
   await verifyManifest(store, key);
   await store.write(LATEST, jsonBytes({ version: 1, current: key, previous: state.key }),
     'application/json', state.generation);
-  return key;
+  return { outcome: 'published', key };
 }
