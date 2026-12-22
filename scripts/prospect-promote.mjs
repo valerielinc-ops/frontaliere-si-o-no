@@ -384,7 +384,7 @@ function printPromotionDiagnosis({ promotable, blocked, capped, blockedSummary }
   if (stale.length) {
     const listed = stale.slice(0, 20)
       .map(({ key, lastValidationAt }) => `${key} (${lastValidationAt ? lastValidationAt.slice(0, 10) : 'mai'})`);
-    console.log(`::warning title=Prospector promoted senza rivalidazione::${stale.length} candidati promoted, fermi per motivi diversi dalla sola stabilita', non hanno una validazione negli ultimi ${STALE_PROMOTED_DAYS} giorni: ${listed.join(', ')}${stale.length > listed.length ? ` e altri ${stale.length - listed.length}` : ''}. Verificare gli slot riservati di VALIDATE.`);
+    console.log(`::warning title=Prospector promoted senza rivalidazione::${stale.length} candidati promoted, fermi per motivi diversi dalla sola stabilita', non hanno una validazione negli ultimi ${STALE_PROMOTED_DAYS} giorni: ${listed.join(', ')}${stale.length > listed.length ? ` e altri ${stale.length - listed.length}` : ''}. Verificare gli slot riservati di VALIDATE e a quale candidato attribuisce la loro spec.`);
   }
   console.log('');
 

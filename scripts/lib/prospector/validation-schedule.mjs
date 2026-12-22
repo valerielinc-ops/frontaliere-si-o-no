@@ -40,7 +40,10 @@ function historyFor(spec, candidate, adapterVersionFor, previousValidationForSpe
   const adapterVersion = String(adapterVersionFor?.(spec) || '').trim()
     || CURRENT_GENERIC_SOURCE_ADAPTER_VERSION;
   const contractVersion = qualityContractVersionOf(spec);
-  const currentContract = history.filter((entry) => qualityContractVersionOf(entry) === contractVersion);
+  // As in the gate: a re-keyed candidate starts over with its new spec.
+  const rekeyedAt = String(candidate?.rekeyedAt || '');
+  const currentContract = history.filter((entry) => qualityContractVersionOf(entry) === contractVersion
+    && (!rekeyedAt || String(entry?.at || '') > rekeyedAt));
   return currentContract.filter((entry) => recordedSourceAdapterVersion(entry) === adapterVersion);
 }
 

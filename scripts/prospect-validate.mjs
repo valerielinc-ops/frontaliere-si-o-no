@@ -28,7 +28,7 @@ import {
   saveCandidates,
   setStatus,
   statusCounts,
-  candidateForKey,
+  specCandidateLookup,
   startLedgerPhase,
   finishLedgerPhase,
 } from './lib/prospector/candidate-store.mjs';
@@ -90,15 +90,7 @@ startLedgerPhase('validate', { dryRun });
 const SPEC_DIR = path.join(PROSPECTOR_DIR, 'crawlers');
 
 const store = loadCandidates();
-/** @type {Map<string, any>} candidate key by crawler key, ogni stato */
-const byCrawlerKey = new Map();
-for (const c of Object.values(store.candidates)) if (c.crawlerKey) byCrawlerKey.set(c.crawlerKey, c);
-
-function candidateForSpec(spec) {
-  return (spec.candidateKey && candidateForKey(store, spec.candidateKey))
-    || byCrawlerKey.get(spec.companyKey)
-    || null;
-}
+const candidateForSpec = specCandidateLookup(store);
 
 function validationScheduleEntry(report) {
   const at = String(report?.at || report?.validationStartedAt || '');
@@ -249,9 +241,11 @@ try {
   process.exit(0);
 }
 // Prima del filtro `--key`: la proprieta' di una spec si legge su tutte.
-const speclessTwins = findSpeclessPromotedTwins(Object.values(store.candidates), specs, candidateForSpec)
-  .filter(({ candidate, ...twin }) => (!onlyKey || twin.crawlerKey === onlyKey)
-    && requeueSpeclessTwinCandidate(store, candidate.key, twin, dryRun ? null : undefined));
+const speclessTwins = findSpeclessPromotedTwins(store, specs)
+  .filter(({ crawlerKey }) => !onlyKey || crawlerKey === onlyKey);
+for (const { candidate, crawlerKey, ownerKey } of speclessTwins) {
+  requeueSpeclessTwinCandidate(store, candidate.key, { crawlerKey, ownerKey }, dryRun ? null : undefined);
+}
 if (onlyKey) specs = specs.filter((s) => s.companyKey === onlyKey);
 
 // Il budget giornaliero e' fisso (`limit`, 40 nel workflow). Senza questo
