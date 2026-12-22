@@ -85,8 +85,8 @@ describe('checkShrinkAck — negative controls', () => {
   });
 
   it('refuses a section with no acknowledgement at all', () => {
-    expect(SHIPPED.zurigo).toBeUndefined();
-    expect(checkShrinkAck({ section: 'zurigo', locale: 'fr', prev: 353163, next: 10, acks: SHIPPED }).acknowledged).toBe(false);
+    expect(SHIPPED['never-acknowledged']).toBeUndefined();
+    expect(checkShrinkAck({ section: 'never-acknowledged', locale: 'fr', prev: 353163, next: 10, acks: SHIPPED }).acknowledged).toBe(false);
   });
 
   it('refuses a locale that was never acknowledged (vallese/fr)', () => {
@@ -167,6 +167,28 @@ describe('shrink-ack-check CLI — exit codes are the shell contract', () => {
     writeFileSync(bad, '{ not json');
     expect(runCli(['--section', 'giura', '--locale', 'fr', '--prev', '4948', '--new', '1259'], bad).code).toBe(1);
     expect(runCli(['--section', 'giura', '--locale', 'fr', '--prev', '4948', '--new', '1259'], join(dir, 'absent.json')).code).toBe(1);
+  });
+});
+
+// The flat `<slug>.html` twins leave de/jobs-in-*: about half of the files.
+describe('checkShrinkAck — flat twins removed from de/jobs-in-*', () => {
+  it('accepts the measured transition and expires after it', () => {
+    expect(checkShrinkAck({ section: 'zurigo', locale: 'de', prev: 798810, next: 398000, acks: SHIPPED }).acknowledged).toBe(true);
+    expect(checkShrinkAck({ section: 'zurigo', locale: 'de', prev: 398000, next: 190000, acks: SHIPPED }).acknowledged).toBe(false);
+  });
+
+  it('refuses a deeper collapse', () => {
+    expect(checkShrinkAck({ section: 'zurigo', locale: 'de', prev: 798810, next: 100000, acks: SHIPPED }).acknowledged).toBe(false);
+  });
+});
+
+describe('push-locale-shard.sh — wiring', () => {
+  const script = readFileSync(resolve('scripts/lib/push-locale-shard.sh'), 'utf8');
+
+  it('consults the pinned acks with the built count and fails closed', () => {
+    expect(script).toMatch(/shrink-ack-check\.mjs" \\\n\s+--section locale-shard --locale "\$loc" --prev "\$prev_n" --new "\$built_n"/);
+    expect(script).toMatch(/shrink_acked=0/);
+    expect(script).not.toMatch(/shrink-ack-check\.mjs[^\n]*\|\|\s*true/);
   });
 });
 

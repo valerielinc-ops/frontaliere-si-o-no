@@ -1,12 +1,18 @@
 {
-  "_comment": "Acknowledged INTENTIONAL section-shard shrinks, pinned to one exact transition. Read by scripts/lib/shrink-ack-check.mjs, which push-section-shard.sh consults ONLY when its shrink guard has already tripped. Why this exists instead of the bare SHARD_SHRINK_GUARD_OVERRIDE_<SECTION>_<LOCALE>=true env var: that boolean disables the guard for as long as it is set, so the run that legitimises one correction also blinds the shard to every later collapse — and nothing forces anyone to take it back out. An entry here is pinned to `from` (the shard's CURRENT .shard-filecount) so it goes inert the moment the acknowledged push lands and the counter moves: the next deploy compares against the NEW baseline and no ack matches. `min_new` is a floor, not a target — an upward drift never needs a new ack (a smaller shrink simply stops tripping the guard), while a genuine collapse to a near-empty tree stays refused. Adding an entry is a claim that a HUMAN verified the shrink against the shard's real content; put the evidence in `reason` and the issue in `issue`. Optional `from_max` turns the exact pin into a band [from, from_max] (from_max <= 2*from, enforced) for a shard whose counter moves on every deploy while the change waits for merge: it still self-expires, because a shrink that trips the guard at prev <= from_max lands below from_max/2 <= from.",
-
+  "_comment": "Acknowledged INTENTIONAL section-shard shrinks, pinned to one exact transition. Read by scripts/lib/shrink-ack-check.mjs, which push-section-shard.sh consults ONLY when its shrink guard has already tripped. Why this exists instead of the bare SHARD_SHRINK_GUARD_OVERRIDE_<SECTION>_<LOCALE>=true env var: that boolean disables the guard for as long as it is set, so the run that legitimises one correction also blinds the shard to every later collapse — and nothing forces anyone to take it back out. An entry here is pinned to `from` (the shard's CURRENT .shard-filecount) so it goes inert the moment the acknowledged push lands and the counter moves: the next deploy compares against the NEW baseline and no ack matches. `min_new` is a floor, not a target — an upward drift never needs a new ack (a smaller shrink simply stops tripping the guard), while a genuine collapse to a near-empty tree stays refused. Adding an entry is a claim that a HUMAN verified the shrink against the shard's real content; put the evidence in `reason` and the issue in `issue`. Optional `from_max` turns the exact pin into a band [from, from_max] (from_max <= 2*from, enforced) for a shard whose counter moves on every deploy while the change waits for merge: it still self-expires, because a shrink that trips the guard at prev <= from_max lands below from_max/2 <= from. The key \"locale-shard\" holds the entries for the main en/de/fr shards, read by push-locale-shard.sh against the BUILT file count.",
   "appenzello": {
     "it": {
       "from": 9707,
       "min_new": 2247,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 9707 -> 3210 files for appenzello-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 12487,
+      "from_max": 20291,
+      "min_new": 6316,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 15609, en 7895. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "friburgo": {
@@ -15,6 +21,13 @@
       "min_new": 7532,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 23857 -> 10760 files for friburgo-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 40812,
+      "from_max": 66320,
+      "min_new": 20772,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 51016, en 25965. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "giura": {
@@ -72,6 +85,13 @@
       "min_new": 4319,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 15786 -> 6171 files for svitto-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 32145,
+      "from_max": 52236,
+      "min_new": 16301,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 40182, en 20377. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "zugo": {
@@ -80,6 +100,13 @@
       "min_new": 6569,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 20582 -> 9385 files for zugo-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 45362,
+      "from_max": 73713,
+      "min_new": 22960,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 56703, en 28701. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "sciaffusa": {
@@ -88,6 +115,13 @@
       "min_new": 4162,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 16085 -> 5947 files for sciaffusa-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 26631,
+      "from_max": 43275,
+      "min_new": 13480,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 33289, en 16851. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "neuchatel": {
@@ -96,6 +130,13 @@
       "min_new": 2358,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 10426 -> 3369 files for neuchatel-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 9192,
+      "from_max": 14938,
+      "min_new": 4744,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 11491, en 5931. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "obvaldo": {
@@ -104,6 +145,13 @@
       "min_new": 2007,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 9584 -> 2868 files for obvaldo-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 12596,
+      "from_max": 20469,
+      "min_new": 6328,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 15746, en 7911. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "nidvaldo": {
@@ -112,6 +160,13 @@
       "min_new": 1838,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 8752 -> 2627 files for nidvaldo-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 10391,
+      "from_max": 16885,
+      "min_new": 5317,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 12989, en 6647. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "uri": {
@@ -120,6 +175,13 @@
       "min_new": 1403,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 7976 -> 2005 files for uri-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 8703,
+      "from_max": 14142,
+      "min_new": 4425,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 10879, en 5532. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "glarona": {
@@ -128,6 +190,13 @@
       "min_new": 857,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 5902 -> 1225 files for glarona-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    },
+    "de": {
+      "from": 4588,
+      "from_max": 7455,
+      "min_new": 2358,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 5735, en 2948. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   },
   "vallese": {
@@ -136,6 +205,87 @@
       "min_new": 8667,
       "issue": 15090,
       "reason": "PR #15036 intentionally stopped emitting expired and canton-moved orphan copies because the locale-router Worker now owns their 301. Deploy 40087494526 measured 26966 -> 12382 files for vallese-it; this one-time pin keeps the shrink guard active for a deeper collapse."
+    }
+  },
+  "zurigo": {
+    "de": {
+      "from": 639048,
+      "from_max": 1038453,
+      "min_new": 322592,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 798810, en 403240. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
+    }
+  },
+  "basilea": {
+    "de": {
+      "from": 149349,
+      "from_max": 242693,
+      "min_new": 74965,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 186687, en 93707. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
+    }
+  },
+  "berna": {
+    "de": {
+      "from": 284148,
+      "from_max": 461740,
+      "min_new": 144140,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 355185, en 180175. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
+    }
+  },
+  "ginevra": {
+    "de": {
+      "from": 48692,
+      "from_max": 79124,
+      "min_new": 25055,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 60865, en 31319. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
+    }
+  },
+  "grigioni": {
+    "de": {
+      "from": 146614,
+      "from_max": 238248,
+      "min_new": 74425,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 183268, en 93032. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
+    }
+  },
+  "lucerna": {
+    "de": {
+      "from": 203844,
+      "from_max": 331247,
+      "min_new": 102863,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 254806, en 128579. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
+    }
+  },
+  "soletta": {
+    "de": {
+      "from": 51300,
+      "from_max": 83363,
+      "min_new": 26040,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 64126, en 32550. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
+    }
+  },
+  "vaud": {
+    "de": {
+      "from": 84144,
+      "from_max": 136734,
+      "min_new": 42660,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 105180, en 53325. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
+    }
+  },
+  "sangallo": {
+    "de": {
+      "from": 111977,
+      "from_max": 181963,
+      "min_new": 56895,
+      "issue": 22898,
+      "reason": "The build stops writing the flat <slug>.html twin of every page under de/jobs-in-*, as it already does in the other locales (the skip rule only knew de/jobs-im-*). Counters read 2026-12-22: de 139972, en 71119. On uri-de 5379 of 10886 files were flat twins, with no GA4 or Search Console traffic."
     }
   }
 }
