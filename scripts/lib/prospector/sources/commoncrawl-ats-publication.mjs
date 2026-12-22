@@ -138,19 +138,19 @@ async function verifyManifest(store, key) {
   const report = formatReport(parse(reportBytes));
   requireValid(jsonBytes(report).equals(reportBytes)
     && jsonBytes(report.collections).equals(jsonBytes(manifest.collections)), 'provenienza ATS incoerente');
-  return manifest;
+  return { manifest, canonicalSha256: digest(reportBytes) };
 }
 
-export async function currentHistoricalAts(store) {
+async function readHistoricalAts(store) {
   const latest = await store.read(LATEST, OBJECT_LIMIT);
-  if (!latest) return { generation: '0', key: null, manifest: null };
+  if (!latest) return { generation: '0', key: null, manifest: null, canonicalSha256: null };
   const pointer = parse(latest.bytes);
   requireValid(matches(latest.generation, GENERATION) && fields(pointer, ['version', 'current', 'previous'])
     && pointer.version === 1 && isManifestKey(pointer.current)
     && (pointer.previous === null || isManifestKey(pointer.previous)), 'puntatore ATS incompatibile');
   for (const key of [pointer.current, pointer.previous].filter(Boolean)) {
     try {
-      return { generation: latest.generation, key, manifest: await verifyManifest(store, key) };
+      return { generation: latest.generation, key, ...await verifyManifest(store, key) };
     } catch (error) {
       if (!(error instanceof InvalidPublication)) throw error;
     }
@@ -158,15 +158,21 @@ export async function currentHistoricalAts(store) {
   throw new InvalidPublication('nessuna generazione ATS valida nel puntatore');
 }
 
+export async function currentHistoricalAts(store) {
+  const { generation, key, manifest } = await readHistoricalAts(store);
+  return { generation, key, manifest };
+}
+
 // Backend storage compatibile con Overture: read(key, limit, generation?),
 // putImmutable(key, bytes, type) e write(key, bytes, type, ifGenerationMatch).
 export async function publishHistoricalAts(store, input) {
   const report = formatReport(input);
-  const bytes = gzipSync(jsonBytes(report));
-  const sha256 = digest(bytes);
-  const state = await currentHistoricalAts(store);
-  if (state.manifest?.sha256 === sha256) return null;
+  const reportBytes = jsonBytes(report);
+  const state = await readHistoricalAts(store);
+  if (state.canonicalSha256 === digest(reportBytes)) return null;
 
+  const bytes = gzipSync(reportBytes);
+  const sha256 = digest(bytes);
   const payload = payloadKey(sha256);
   const payloadGeneration = await store.putImmutable(payload, bytes, 'application/gzip');
   requireValid(matches(payloadGeneration, GENERATION), 'generazione payload ATS incompatibile');
