@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kispi-sg",
-  "assembledAt": "2026-12-22T11:48:41.601Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T23:08:21.491Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "kispi-sg-d183a03863df",
@@ -35,7 +35,7 @@
       "url": "https://www.oks.ch/de/stellen/praktikant/in-pflege-und-betreuung-%28romerhuus%29-3048",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:30.863Z",
+      "crawledAt": "2026-12-22T23:08:14.422Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -54,10 +54,12 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/813/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen",
+        "praktikant-in-pflege-e-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen",
+        "praktikant-in-pflege-und-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "praktikant-in-pflege-und-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen",
           "praktikant-in-pflege-e-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen"
@@ -65,15 +67,13 @@
         "en": [
           "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen"
         ],
+        "de": [
+          "praktikant-in-pflege-und-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen",
-        "praktikant-in-pflege-e-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen",
-        "praktikant-in-pflege-und-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-10-22T09:28:42.206Z",
       "salaryMin": 73000,
       "salaryMax": 102000,
@@ -90,7 +90,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:30.863Z",
+      "validThrough": "2027-01-21T23:08:14.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://www.oks.ch/de/stellen/praktikant/in-pflege-und-betreuung-%2880-100%25%2C-befristet-f%C3%BCr-6-12-monate%29-1247",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:30.385Z",
+      "crawledAt": "2026-12-22T23:08:13.971Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:30.385Z",
+      "validThrough": "2027-01-21T23:08:13.971Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -235,7 +235,7 @@
       "url": "https://www.oks.ch/de/stellen/pflegeexperte/in-praxis-%2880-100%25%29-3067",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:29.906Z",
+      "crawledAt": "2026-12-22T23:08:13.516Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -254,24 +254,24 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/818/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen",
+        "pflegeexperte-in-praxis-80-100-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "pflegeexperte-in-praxis-80-100-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
         ],
         "en": [
           "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
         ],
+        "de": [
+          "pflegeexperte-in-praxis-80-100-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen",
-        "pflegeexperte-in-praxis-80-100-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-11-13T09:39:33.215Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -288,7 +288,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T11:48:29.906Z",
+      "validThrough": "2027-02-11T23:08:13.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -322,7 +322,7 @@
       "url": "https://www.oks.ch/de/stellen/oberassistenz%C3%A4rztin/-arzt-oder-ober%C3%A4rztin/-arzt-p%C3%A4diatrische-nephrologie-%2840---80%25%29-2401",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:29.438Z",
+      "crawledAt": "2026-12-22T23:08:13.058Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -425,7 +425,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:29.438Z",
+      "validThrough": "2027-01-21T23:08:13.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +460,7 @@
       "url": "https://www.oks.ch/de/stellen/ober%C3%A4rztin/oberarzt-neonatologiep%C3%A4diatrische-intensivmedizin-%2880-100%25%29-2884",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:28.982Z",
+      "crawledAt": "2026-12-22T23:08:12.606Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -530,14 +530,14 @@
           "medecin-senior-medecine-intensive-neonatologie-80-100-ostschweizer-kinderspital-st-gallen",
           "oberarztin-oberarzt-neonatologie-padiatrische-intensivmedizin-80-100-kispi-sg-st-gallen"
         ],
-        "fr": [
-          "directrice-directeur-intensiv-pediatrie-et-neonatologie-80-100-ostschweizer-kinderspital-st-gallen",
-          "oberarztin-oberarzt-neonatologie-padiatrische-intensivmedizin-80-100-kispi-sg-st-gallen"
-        ],
         "en": [
           "oberarztin-oberarzt-neonatologie-padiatrische-intensivmedizin-80-100-kispi-sg-st-gallen"
         ],
         "de": [
+          "oberarztin-oberarzt-neonatologie-padiatrische-intensivmedizin-80-100-kispi-sg-st-gallen"
+        ],
+        "fr": [
+          "directrice-directeur-intensiv-pediatrie-et-neonatologie-80-100-ostschweizer-kinderspital-st-gallen",
           "oberarztin-oberarzt-neonatologie-padiatrische-intensivmedizin-80-100-kispi-sg-st-gallen"
         ]
       },
@@ -557,7 +557,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:28.982Z",
+      "validThrough": "2027-01-21T23:08:12.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -592,7 +592,7 @@
       "url": "https://www.oks.ch/de/stellen/ober%C3%A4rztin/oberarzt-kinder--und-jugendmedizin-f%C3%BCr-die-interdisziplin%C3%A4re-kindernotfallstation-%2850-100%25%29-2936",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:28.528Z",
+      "crawledAt": "2026-12-22T23:08:12.144Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -643,7 +643,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:28.528Z",
+      "validThrough": "2027-01-21T23:08:12.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -678,7 +678,7 @@
       "url": "https://www.oks.ch/de/stellen/ober%C3%A4rztinoberarzt-p%C3%A4diatrische-gastroenterologie-und-hepatologie-mit-perspektive-co-leitung-%2860%E2%80%9380-%25%29-3052",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:28.051Z",
+      "crawledAt": "2026-12-22T23:08:11.691Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -729,7 +729,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T11:48:28.051Z",
+      "validThrough": "2027-01-27T23:08:11.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -763,7 +763,7 @@
       "url": "https://www.oks.ch/de/stellen/medizinische-praxisassistenz-mpa-%2830%25%29-3076",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:27.592Z",
+      "crawledAt": "2026-12-22T23:08:11.239Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -782,10 +782,11 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/826/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
+        "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
           "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
@@ -794,15 +795,14 @@
           "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen",
           "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen"
         ],
+        "de": [
+          "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen",
           "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
-        "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-06-11T11:20:38.290Z",
       "salaryMin": 24500,
       "salaryMax": 34200,
@@ -819,7 +819,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:27.592Z",
+      "validThrough": "2027-01-21T23:08:11.239Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -854,7 +854,7 @@
       "url": "https://www.oks.ch/de/stellen/leitung-qualit%C3%A4ts--und-risikomanagement-%2870%25%29-2902",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:27.132Z",
+      "crawledAt": "2026-12-22T23:08:10.788Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -954,7 +954,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-5e910fc7",
           "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-eb1017fc",
           "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-cea69d2d",
           "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-ec112031",
@@ -973,7 +972,8 @@
           "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-c82a57af",
           "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-bbd73f01",
           "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-f893c3c4",
-          "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-0e4e6cb7"
+          "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-0e4e6cb7",
+          "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich-5e910fc7"
         ],
         "en": [
           "leitung-qualitats-und-risikomanagement-70-ostschweizer-kinderspital-st-gallen",
@@ -1000,7 +1000,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:27.132Z",
+      "validThrough": "2027-01-21T23:08:10.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1035,7 +1035,7 @@
       "url": "https://www.oks.ch/de/stellen/fellowausbildungs-stelle-interdisziplin%C3%A4re-kinder-notfallmedizin-%2850-100%25%29-2937",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:26.672Z",
+      "crawledAt": "2026-12-22T23:08:10.336Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1091,7 +1091,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:26.672Z",
+      "validThrough": "2027-01-21T23:08:10.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1126,7 +1126,7 @@
       "url": "https://www.oks.ch/de/stellen/fellowausbildungs-stelle-entwicklungsp%C3%A4diatrie-50-60%25-3106",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:26.208Z",
+      "crawledAt": "2026-12-22T23:08:09.883Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1167,24 +1167,24 @@
           "Le temps partiel est également bienvenu"
         ]
       },
+      "previousSlugs": [
+        "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen",
+        "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
         ],
         "en": [
           "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
         ],
+        "de": [
+          "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen",
-        "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-12-15T13:38:28.205Z",
       "salaryMin": 29100,
       "salaryMax": 53700,
@@ -1201,7 +1201,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:48:26.208Z",
+      "validThrough": "2027-03-15T23:08:09.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1235,7 +1235,7 @@
       "url": "https://www.oks.ch/de/stellen/fachperson-gesundheit-efz-%28fage%29-90-100%25-3104",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:25.747Z",
+      "crawledAt": "2026-12-22T23:08:09.425Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1282,24 +1282,24 @@
           "Expérience dans un hôpital aigu"
         ]
       },
+      "previousSlugs": [
+        "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen",
+        "fachperson-gesundheit-efz-fage-90-100-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachperson-gesundheit-efz-fage-90-100-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
         ],
         "en": [
           "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
         ],
+        "de": [
+          "fachperson-gesundheit-efz-fage-90-100-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen",
-        "fachperson-gesundheit-efz-fage-90-100-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-12-15T13:38:27.725Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1316,7 +1316,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:48:25.747Z",
+      "validThrough": "2027-03-15T23:08:09.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1351,7 +1351,7 @@
       "url": "https://www.oks.ch/de/stellen/fachmitarbeiter/in-patientenabrechnung-%2860-80%25%29-3092",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:25.259Z",
+      "crawledAt": "2026-12-22T23:08:08.977Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1370,10 +1370,11 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/832/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen",
+        "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen",
           "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen"
@@ -1382,15 +1383,14 @@
           "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen",
           "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen"
         ],
+        "de": [
+          "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen",
           "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen",
-        "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-12-08T21:32:01.160Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -1407,7 +1407,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T11:48:25.259Z",
+      "validThrough": "2027-03-08T23:08:08.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1442,7 +1442,7 @@
       "url": "https://www.oks.ch/de/stellen/fachexperte/-in-infektionspr%C3%A4vention-%2860-80%25%29-2924",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:24.786Z",
+      "crawledAt": "2026-12-22T23:08:08.524Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1474,12 +1474,12 @@
           "fachexperte-in-infektionspravention-e-spitalhygiene-60-80-ostschweizer-kinderspital-st-gallen",
           "fachexperte-in-infektionspravention-60-80-kispi-sg-st-gallen"
         ],
+        "en": [
+          "fachexperte-in-infektionspravention-60-80-kispi-sg-st-gallen"
+        ],
         "de": [
           "fachexperte-in-infektionspravention-und-spitalhygiene-60-80-kispi-sg-st-gallen",
           "fachexperte-in-infektionspravention-60-80-ostschweizer-kinderspital-st-gallen"
-        ],
-        "en": [
-          "fachexperte-in-infektionspravention-60-80-kispi-sg-st-gallen"
         ],
         "fr": [
           "fachexperte-in-infektionspravention-60-80-kispi-sg-st-gallen"
@@ -1501,7 +1501,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:24.786Z",
+      "validThrough": "2027-01-21T23:08:08.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1536,7 +1536,7 @@
       "url": "https://www.oks.ch/de/stellen/fach%C3%A4rztinfacharzt-kinder--und-jugendmedizin-%2840-100%25%29-f%C3%BCr-kinderarztpraxis-buchs-2282",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:24.318Z",
+      "crawledAt": "2026-12-22T23:08:08.071Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1615,7 +1615,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:24.318Z",
+      "validThrough": "2027-01-21T23:08:08.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1650,7 +1650,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf/fh-%C3%BCberwachungspflege-p%C3%A4diatrie-3071",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:23.854Z",
+      "crawledAt": "2026-12-22T23:08:07.619Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1669,10 +1669,12 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/824/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen",
+        "dipl-soins-infirmiers-professionnels-de-surveillance-hf-fh-ostschweizer-kinderspital-st-gallen",
+        "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen",
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen"
@@ -1681,17 +1683,15 @@
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "dipl-soins-infirmiers-professionnels-de-surveillance-hf-fh-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen",
-        "dipl-soins-infirmiers-professionnels-de-surveillance-hf-fh-ostschweizer-kinderspital-st-gallen",
-        "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-11-20T09:36:35.179Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1708,7 +1708,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T11:48:23.854Z",
+      "validThrough": "2027-02-18T23:08:07.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1743,7 +1743,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf/fh-80-100%25-f%C3%BCr-die-neonatologische-imc-und-neonatologie-2827",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:23.385Z",
+      "crawledAt": "2026-12-22T23:08:07.171Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1813,7 +1813,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:23.385Z",
+      "validThrough": "2027-01-21T23:08:07.171Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1848,7 +1848,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf/fh-80-100%25-3062",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:22.923Z",
+      "crawledAt": "2026-12-22T23:08:06.707Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1867,24 +1867,24 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/817/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen",
+        "dipl-pflegefachperson-hf-fh-80-100-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-80-100-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-80-100-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen",
-        "dipl-pflegefachperson-hf-fh-80-100-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-11-11T09:37:40.559Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1901,7 +1901,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T11:48:22.923Z",
+      "validThrough": "2027-02-09T23:08:06.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1935,7 +1935,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf/fh-3105",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:22.464Z",
+      "crawledAt": "2026-12-22T23:08:06.243Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1973,24 +1973,24 @@
           "Goût pour le maniement d'appareils médicaux et techniques"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen",
+        "dipl-pflegefachperson-hf-fh-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen",
-        "dipl-pflegefachperson-hf-fh-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-12-15T13:38:24.486Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -2007,7 +2007,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:48:22.464Z",
+      "validThrough": "2027-03-15T23:08:06.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2042,7 +2042,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf-f%C3%BCr-das-nds-hf-intensivpflege-p%C3%A4diatrie-ipp-%2890-100%25%29-1259",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:22.003Z",
+      "crawledAt": "2026-12-22T23:08:05.786Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2127,7 +2127,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:22.003Z",
+      "validThrough": "2027-01-21T23:08:05.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2162,7 +2162,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hffh-springerpool-max.-40%25-3080",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:21.536Z",
+      "crawledAt": "2026-12-22T23:08:05.324Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2181,10 +2181,11 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/827/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen",
+        "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen",
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
@@ -2193,15 +2194,14 @@
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen",
-        "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-12-04T09:40:56.286Z",
       "salaryMin": 32600,
       "salaryMax": 45600,
@@ -2218,7 +2218,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:48:21.536Z",
+      "validThrough": "2027-03-04T23:08:05.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2253,7 +2253,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-expertin/experte-nds-hf-intensivpflege-%2880-100%25%29-2820",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:21.051Z",
+      "crawledAt": "2026-12-22T23:08:04.867Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2302,7 +2302,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T11:48:21.051Z",
+      "validThrough": "2027-02-15T23:08:04.867Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2337,7 +2337,7 @@
       "url": "https://www.oks.ch/de/stellen/ausbildungsstelle-allergologie-und-klinische-immunologie-%2850%25%29-3073",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:20.576Z",
+      "crawledAt": "2026-12-22T23:08:04.403Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2356,10 +2356,12 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/823/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen",
+        "ausbildungsstelle-allergologie-e-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen",
+        "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen"
-        ],
         "it": [
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen",
           "ausbildungsstelle-allergologie-e-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen"
@@ -2368,16 +2370,14 @@
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen",
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen"
         ],
+        "de": [
+          "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen"
+        ],
         "fr": [
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen",
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen",
-        "ausbildungsstelle-allergologie-e-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen",
-        "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-11-22T09:42:08.092Z",
       "salaryMin": 24300,
       "salaryMax": 44800,
@@ -2394,7 +2394,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T11:48:20.576Z",
+      "validThrough": "2027-02-20T23:08:04.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2429,7 +2429,7 @@
       "url": "https://www.oks.ch/de/stellen/ausbildung-zur-dipl.-pflegefachperson-hf-%28100%25%29-2550",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:20.089Z",
+      "crawledAt": "2026-12-22T23:08:03.926Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2488,7 +2488,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:48:20.089Z",
+      "validThrough": "2027-01-21T23:08:03.926Z",
       "validThroughSource": "last-observed-window"
     }
   ]

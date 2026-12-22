@@ -1,7 +1,7 @@
 {
   "key": "csvm-mustair",
   "label": "Center da Sanda Val Müstair (CSVM)",
-  "generatedAt": "2026-12-22T11:49:58.442Z",
+  "generatedAt": "2026-12-22T23:09:29.537Z",
   "total": 8,
   "discovered": null,
   "parsed": 8,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 8,
-  "durationMs": 6906,
-  "avgDurationMs": 6906,
+  "durationMs": 6824,
+  "avgDurationMs": 6824,
   "durationHistory": [
-    6906
+    6824
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/rettungssanitaeter-in-auf-teilzeitbasis.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:52.533Z",
+      "crawledAt": "2026-12-22T23:09:23.382Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:52.533Z",
+      "validThrough": "2027-01-21T23:09:23.382Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/lehrstellen-2027.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:52.442Z",
+      "crawledAt": "2026-12-22T23:09:23.330Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:52.442Z",
+      "validThrough": "2027-01-21T23:09:23.330Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -131,7 +131,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/medizinische-praxisassistentin-efz-60-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:52.364Z",
+      "crawledAt": "2026-12-22T23:09:23.272Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:49:52.364Z",
+      "validThrough": "2027-03-08T23:09:23.272Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -177,7 +177,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:52.276Z",
+      "crawledAt": "2026-12-22T23:09:23.208Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:49:52.276Z",
+      "validThrough": "2027-03-08T23:09:23.208Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -222,7 +222,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:52.198Z",
+      "crawledAt": "2026-12-22T23:09:23.135Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T11:49:52.198Z",
+      "validThrough": "2027-03-10T23:09:23.135Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -268,7 +268,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:52.080Z",
+      "crawledAt": "2026-12-22T23:09:23.055Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -291,7 +291,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:49:52.080Z",
+      "validThrough": "2027-01-28T23:09:23.055Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -313,7 +313,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/dipl-pflegefachperson-hf-50-60.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:51.987Z",
+      "crawledAt": "2026-12-22T23:09:22.992Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -336,7 +336,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T11:49:51.987Z",
+      "validThrough": "2027-03-14T23:09:22.992Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -358,7 +358,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/fachmann-frau-gesundheit-efz-60-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:51.866Z",
+      "crawledAt": "2026-12-22T23:09:22.915Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -381,7 +381,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T11:49:51.866Z",
+      "validThrough": "2027-03-14T23:09:22.915Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -392,5 +392,5 @@
       }
     }
   ],
-  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
+  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
 }

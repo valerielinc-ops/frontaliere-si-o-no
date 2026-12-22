@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ghol",
-  "assembledAt": "2026-12-22T11:49:30.104Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T23:08:54.532Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "ghol-52354c0ae92c",
@@ -50,7 +50,7 @@
       "applyUrl": "https://app.beehire.com/invite/Ya8SgPnfs",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.422Z",
+      "crawledAt": "2026-12-22T23:08:48.378Z",
       "needsRetranslation": false,
       "requirementsByLocale": {
         "it": [
@@ -112,7 +112,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:21.422Z",
+      "validThrough": "2027-01-21T23:08:48.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -162,7 +162,7 @@
       "applyUrl": "https://app.beehire.com/invite/FbUuocJWF",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.421Z",
+      "crawledAt": "2026-12-22T23:08:48.376Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "assc-pour-le-service-de-medecine-et-unite-neurovasculaire-groupement-hospitalier-de-l"
@@ -194,7 +194,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:21.421Z",
+      "validThrough": "2027-01-21T23:08:48.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -244,7 +244,7 @@
       "applyUrl": "https://app.beehire.com/invite/tGAb_cui0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.420Z",
+      "crawledAt": "2026-12-22T23:08:48.375Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-chef-fe-des-urgences-adultes-groupement-hospitalier-de-l-ouest-lemanique"
@@ -276,7 +276,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:21.420Z",
+      "validThrough": "2027-01-21T23:08:48.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -326,7 +326,7 @@
       "applyUrl": "https://app.beehire.com/invite/I_TEMIvLa",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.416Z",
+      "crawledAt": "2026-12-22T23:08:48.374Z",
       "previousSlugs": [
         "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
       ],
@@ -357,7 +357,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:21.416Z",
+      "validThrough": "2027-01-21T23:08:48.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -407,7 +407,7 @@
       "applyUrl": "https://app.beehire.com/invite/NVFf6OQjf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.415Z",
+      "crawledAt": "2026-12-22T23:08:48.373Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "stagiaire-maturite-professionnelle-commerciale-3-1-groupement-hospitalier-de-l-ouest"
@@ -439,89 +439,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:21.415Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ghol-a56d8de8120f",
-      "slug": "chief-medical-officer-servizio-di-emergenza-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-      "slugByLocale": {
-        "it": "chief-medical-officer-servizio-di-emergenza-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "en": "chief-medical-officer-emergency-service-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "chief-medical-officer-notdienst-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "fr": "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-      },
-      "company": "Groupement Hospitalier de l'Ouest Lémanique",
-      "companyKey": "ghol",
-      "companyDomain": "ghol.ch",
-      "title": "Médecin chef·fe de clinique - Service des urgences",
-      "titleByLocale": {
-        "it": "Chief Medical Officer - Servizio di emergenza",
-        "en": "Chief Medical Officer - Emergency Service",
-        "de": "Chief Medical Officer - Notdienst",
-        "fr": "Médecin chef·fe de clinique - Service des urgences"
-      },
-      "description": "Le GHOL est l’hôpital de référence pour l’Ouest lémanique avec ses structures sur Nyon et Rolle. Demain, nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans vos nouvelles missions et en participant au développement du GHOL, au sein de son nouveau bâtiment d’hospitalisation sur le site de Nyon.\n Description du service :\n L’Hôpital de Nyon draine un bassin de population de 100'000 habitantes et habitants, et le service des urgences accueille une patientèle adulte de plus de 25'000 personnes par année, chiffre en augmentation constante.\n Description du poste:\n Dans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patients. Votre rôle consistera notamment à\n\n• Assurer la supervision clinique des médecins assistants pour la prise en charge des patients des urgences\n\n• Contribuer à la gestion de flux des patients des urgences\n\n• Contribuer à la formation pré et post-graduée des stagiaires et médecins assistants des urgences\n\n• Contribuer aux projets de développement du service, notamment la création d’une filière rapide\n Profil requis:\n Nous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre/vos :\n\n• Expérience de chef·fe de clinique ou cadre en milieu universitaire ;\n\n• Excellentes compétences dans les urgences hospitalières médico-chirurgicales ;\n\n• Attrait pour une activité pré-hospitalière ;\n\n• Expérience en ultrasonographie : un atout ;\n\n• Collégialité, sens des responsabilités et de l’organisation ;\n\n• Esprit vif, entrepreneurial, novateur et tourné vers le futur ;\n\n• Fort intérêt pour la formation ;\n\n• Volonté d’intégrer une structure en pleine expansion et de travailler dans un esprit de collégialité et d’interdisciplinarité notamment médico-soignante.\n Niveau de formation:\n\n• Diplôme de médecin suisse ou équivalent\n\n• Titre de spécialiste FMH en médecine interne, ou formation équivalente et titre en voie d’obtention pour les CDC\n\n• Formation approfondie de médecine d’urgence hospitalière SSMUS ou en cours d’obtention pour les CDC\n Avantages:\n\n• Un cadre de travail dynamique dans un service en expansion\n\n• Une casuistique variée\n\n• Un plateau technique performant (soins intensifs, stroke unit, bloc opératoire, maternité, nombreux spécialistes)\n\n• La possibilité d’exercer une activité pré-hospitalière en SMUR\n\n• La possibilité de participer aux projets de développement du service\n Renseignements:\n Dr Sagara Wijayasinghe, Dre Joëlle Hausser, Dre Muriel Abi-Khalil, Dr Gioele Ongaro, médecin-chefs co-responsables du service des urgences, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\n Candidatures:\n Les candidatures doivent comporter un dossier complet, comprenant lettre de motivation, curriculum vitae, diplômes, certificats de formations et lettres de recommandations à l’attention des médecins chefs des urgences",
-      "descriptionByLocale": {
-        "it": "GHOL è l'ospedale di riferimento per l'Occidente tedesco con le sue strutture su Nyon e Rolle. Domani, proponiamo di continuare il vostro sviluppo professionale coinvolgendovi nelle vostre nuove missioni e partecipando allo sviluppo di GHOL, nel suo nuovo edificio ospedaliero presso il sito Nyon.\nDescrizione del servizio:\nL'ospedale di Nyon drena un pool di popolazione di 100.000 abitanti, e il dipartimento di emergenza ospita una donna paziente adulta di oltre 25.000 all'anno, un aumento costante.\nDescrizione della posizione:\nNei vostri nuovi doveri, le vostre missioni hanno un impatto sulla qualità della cura del paziente. Il tuo ruolo includerà:\n\n• supervisione clinica dei medici assistenti per la gestione dei pazienti di emergenza\n\n• Contribuisci alla gestione del flusso dei pazienti di emergenza\n\n• Contribuire alla formazione pre- e post-laurea per tirocinanti e assistenti medici in emergenze\n\n• Contribuire a progetti di sviluppo di servizi, tra cui la creazione di una pista veloce\nProfilo richiesto:\nSiamo convinti del vostro rapido successo nelle vostre funzioni future attraverso il vostro:\n\n• Esperienza come capo della clinica o esecutivo in un ambiente universitario;\n\n• Eccellenti competenze nelle emergenze ospedaliere medico-chirurgiche;\n\n• Attratto per attività pre-ospedale;\n\n• Esperienza di ultrasonografia: un bene;\n\n• Collegialità, senso di responsabilità e organizzazione;\n\n• Uno spirito vivace, imprenditoriale, innovativo e all'avanguardia;\n\n• forte interesse per la formazione;\n\n• Volendo integrare una struttura in espansione e lavorare in uno spirito di collegialità e interdisciplinarità, tra cui la cura medico.\nLivello di formazione:\n\n• Diploma di medico svizzero o equivalente\n\n• Grado FMH in medicina interna, o formazione equivalente e grado nel processo di ottenere per CDC\n\n• Formazione approfondita in medicina di emergenza ospedaliera SSMUS o in corso per CDC\nVantaggi:\n\n• Un ambiente di lavoro dinamico in un servizio in espansione\n\n• Un vario casuistico\n\n• Una piattaforma tecnica ad alte prestazioni (assistenza intensiva, unità di corsa, unità operativa, maternità, molti specialisti)\n\n• La possibilità di attività pre-ospedale in SMUR\n\n• La possibilità di partecipare a progetti di sviluppo dei servizi\nInformazioni:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer del Dipartimento di Emergenza, 022 994 60 98, 022 994 64 47, 022 994 42 61, 022 994 63 44\nApplicazioni:\nLe domande devono includere un dossier completo, tra cui lettera di copertura, curriculum vitae, diplomi, certificati di formazione e lettere di raccomandazione per l'attenzione di medici di emergenza.",
-        "en": "GHOL is the reference hospital for the German West with its structures on Nyon and Rolle. Tomorrow, we propose to continue your professional development by involving you in your new missions and by participating in the development of GHOL, in its new hospital building at the Nyon site.\nDescription of service:\nNyon Hospital drains a population pool of 100,000 inhabitants, and the emergency department hosts an adult patient woman of more than 25,000 per year, a constant increase.\nDescription of position:\nIn your new duties, your missions have an impact on the quality of patient care. Your role will include:\n\n• Clinical supervision of assistant physicians for the management of emergency patients\n\n• Contribute to emergency patient flow management\n\n• Contribute to pre- and post-graduate training for trainees and medical assistants in emergencies\n\n• Contribute to service development projects, including the creation of a fast track\nRequired profile:\nWe are convinced of your rapid success in your future functions through your:\n\n• Experience as head of clinic or executive in a university setting;\n\n• Excellent skills in medical-surgical hospital emergencies;\n\n• Attracted for pre-hospital activity;\n\n• Ultrasonography experience: an asset;\n\n• Collegiality, sense of responsibility and organization;\n\n• A lively, entrepreneurial, innovative and forward-looking spirit;\n\n• Strong interest in training;\n\n• Willing to integrate an expanding structure and work in a spirit of collegiality and interdisciplinarity, including medico-care.\nLevel of training:\n\n• Diploma of Swiss doctor or equivalent\n\n• FMH degree in internal medicine, or equivalent training and degree in the process of obtaining for CDCs\n\n• In-depth training in hospital emergency medicine SSMUS or in progress for CDCs\nBenefits:\n\n• A dynamic working environment in an expanding service\n\n• A varied casuistic\n\n• A high-performance technical platform (intensive care, stroke unit, operating unit, maternity, many specialists)\n\n• The possibility of pre-hospital activity in SMUR\n\n• The possibility of participating in service development projects\nInformation:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer of the Emergency Department, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nApplications:\nApplications must include a complete dossier, including cover letter, curriculum vitae, diplomas, training certificates and letters of recommendation for the attention of emergency medical officers.",
-        "de": "GHOL ist das Referenzkrankenhaus für den deutschen Westen mit seinen Strukturen auf Nyon und Rolle. Morgen schlagen wir vor, Ihre berufliche Entwicklung fortzusetzen, indem wir Sie in Ihre neuen Missionen einbeziehen und an der Entwicklung von GHOL in seinem neuen Krankenhausgebäude am Standort Nyon teilnehmen.\nBeschreibung des Dienstes:\nDas Nyon Hospital entwässert einen Bevölkerungspool von 100.000 Einwohnern, und die Notaufnahme beherbergt eine erwachsene Patientin von mehr als 25.000 pro Jahr, eine konstante Zunahme.\nBeschreibung der Position:\nIn Ihren neuen Aufgaben haben Ihre Missionen einen Einfluss auf die Qualität der Patientenversorgung. Ihre Rolle umfasst:\n\n• Klinische Betreuung von Assistenzärzten für das Management von Notfallpatienten\n\n• Beitrag zum Notfall-Patientenflussmanagement\n\n• Beitrag zur Vor- und Nachschulung von Auszubildenden und medizinischen Assistenten in Notfällen\n\n• Beitrag zu Serviceentwicklungsprojekten, einschließlich der Schaffung eines Fast Tracks\nErforderliches Profil\nWir sind von Ihrem schnellen Erfolg in Ihren zukünftigen Funktionen überzeugt durch Ihre:\n\n• Erfahrung als Leiter der Klinik oder Exekutive in einer Universität;\n\n• Ausgezeichnete Fähigkeiten in medizinisch-chirurgischen Krankenhaus Notfälle;\n\n• Angezogen für vorklinische Aktivitäten;\n\n• Ultraschallerfahrung: ein Vermögenswert;\n\n• Kollegialität, Verantwortungsbewusstsein und Organisation;\n\n• Ein lebendiger, unternehmerischer, innovativer und vorausschauender Geist;\n\n• Starkes Interesse an Ausbildung;\n\n• Bereit, eine expandierende Struktur zu integrieren und im Geiste der Kollegialität und Interdisziplinarität zu arbeiten, einschließlich der medizinischen Versorgung.\nAusbildungsniveau:\n\n• Diplom eines Schweizer Arztes oder Äquivalents\n\n• FMH-Abschluss in Innerer Medizin oder gleichwertige Ausbildung und Grad in den Prozess der Erlangung für CDCs\n\n• Vertiefte Ausbildung in Krankenhaus-Notmedizin SSMUS oder in Vorbereitung für CDCs\nLeistungen:\n\n• Ein dynamisches Arbeitsumfeld in einem expandierenden Service\n\n• Eine abwechslungsreiche Kasuistik\n\n• Eine leistungsstarke technische Plattform (Intensivpflege, Schlaganfalleinheit, Operationseinheit, Mutterschaft, viele Spezialisten)\n\n• Die Möglichkeit der präklinischen Aktivität in SMUR\n\n• Die Möglichkeit, an Dienstleistungsentwicklungsprojekten teilzunehmen\nInformationen:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer der Notaufnahme, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nAnträge:\nDie Anträge müssen ein vollständiges Dossier enthalten, einschließlich Anschreiben, Lebenslauf, Diplome, Ausbildungsnachweise und Empfehlungsschreiben für Notärzte.",
-        "fr": "Le GHOL est l’hôpital de référence pour l’Ouest lémanique avec ses structures sur Nyon et Rolle. Demain, nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans vos nouvelles missions et en participant au développement du GHOL, au sein de son nouveau bâtiment d’hospitalisation sur le site de Nyon.\nDescription du service :\nL’Hôpital de Nyon draine un bassin de population de 100'000 habitantes et habitants, et le service des urgences accueille une patientèle adulte de plus de 25'000 personnes par année, chiffre en augmentation constante.\nDescription du poste:\nDans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patients. Votre rôle consistera notamment à\n\n• Assurer la supervision clinique des médecins assistants pour la prise en charge des patients des urgences\n\n• Contribuer à la gestion de flux des patients des urgences\n\n• Contribuer à la formation pré et post-graduée des stagiaires et médecins assistants des urgences\n\n• Contribuer aux projets de développement du service, notamment la création d’une filière rapide\nProfil requis:\nNous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre/vos :\n\n• Expérience de chef·fe de clinique ou cadre en milieu universitaire ;\n\n• Excellentes compétences dans les urgences hospitalières médico-chirurgicales ;\n\n• Attrait pour une activité pré-hospitalière ;\n\n• Expérience en ultrasonographie : un atout ;\n\n• Collégialité, sens des responsabilités et de l’organisation ;\n\n• Esprit vif, entrepreneurial, novateur et tourné vers le futur ;\n\n• Fort intérêt pour la formation ;\n\n• Volonté d’intégrer une structure en pleine expansion et de travailler dans un esprit de collégialité et d’interdisciplinarité notamment médico-soignante.\nNiveau de formation:\n\n• Diplôme de médecin suisse ou équivalent\n\n• Titre de spécialiste FMH en médecine interne, ou formation équivalente et titre en voie d’obtention pour les CDC\n\n• Formation approfondie de médecine d’urgence hospitalière SSMUS ou en cours d’obtention pour les CDC\nAvantages:\n\n• Un cadre de travail dynamique dans un service en expansion\n\n• Une casuistique variée\n\n• Un plateau technique performant (soins intensifs, stroke unit, bloc opératoire, maternité, nombreux spécialistes)\n\n• La possibilité d’exercer une activité pré-hospitalière en SMUR\n\n• La possibilité de participer aux projets de développement du service\nRenseignements:\nDr Sagara Wijayasinghe, Dre Joëlle Hausser, Dre Muriel Abi-Khalil, Dr Gioele Ongaro, médecin-chefs co-responsables du service des urgences, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nCandidatures:\nLes candidatures doivent comporter un dossier complet, comprenant lettre de motivation, curriculum vitae, diplômes, certificats de formations et lettres de recommandations à l’attention des médecins chefs des urgences"
-      },
-      "location": "Nyon",
-      "canton": "VD",
-      "addressLocality": "Nyon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1260",
-      "category": "healthcare-medical",
-      "sector": "Salute / Ospedale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://app.beehire.com/invite/z7t0fy8gS",
-      "applyUrl": "https://app.beehire.com/invite/z7t0fy8gS",
-      "source": "GHOL Dedicated Parser (Beehire public API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.414Z",
-      "needsRetranslation": false,
-      "previousSlugs": [
-        "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-        ],
-        "en": [
-          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-        ],
-        "de": [
-          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T09:32:21.363Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Nyon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T11:49:21.414Z",
+      "validThrough": "2027-01-21T23:08:48.373Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -571,7 +489,7 @@
       "applyUrl": "https://app.beehire.com/invite/Vom0mKPyO",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.414Z",
+      "crawledAt": "2026-12-22T23:08:48.372Z",
       "previousSlugs": [
         "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
         "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
@@ -609,7 +527,89 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T11:49:21.414Z",
+      "validThrough": "2027-02-08T23:08:48.372Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ghol-a56d8de8120f",
+      "slug": "chief-medical-officer-servizio-di-emergenza-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+      "slugByLocale": {
+        "it": "chief-medical-officer-servizio-di-emergenza-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "chief-medical-officer-emergency-service-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "chief-medical-officer-notdienst-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "fr": "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+      },
+      "company": "Groupement Hospitalier de l'Ouest Lémanique",
+      "companyKey": "ghol",
+      "companyDomain": "ghol.ch",
+      "title": "Médecin chef·fe de clinique - Service des urgences",
+      "titleByLocale": {
+        "it": "Chief Medical Officer - Servizio di emergenza",
+        "en": "Chief Medical Officer - Emergency Service",
+        "de": "Chief Medical Officer - Notdienst",
+        "fr": "Médecin chef·fe de clinique - Service des urgences"
+      },
+      "description": "Le GHOL est l’hôpital de référence pour l’Ouest lémanique avec ses structures sur Nyon et Rolle. Demain, nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans vos nouvelles missions et en participant au développement du GHOL, au sein de son nouveau bâtiment d’hospitalisation sur le site de Nyon.\n Description du service :\n L’Hôpital de Nyon draine un bassin de population de 100'000 habitantes et habitants, et le service des urgences accueille une patientèle adulte de plus de 25'000 personnes par année, chiffre en augmentation constante.\n Description du poste:\n Dans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patients. Votre rôle consistera notamment à\n\n• Assurer la supervision clinique des médecins assistants pour la prise en charge des patients des urgences\n\n• Contribuer à la gestion de flux des patients des urgences\n\n• Contribuer à la formation pré et post-graduée des stagiaires et médecins assistants des urgences\n\n• Contribuer aux projets de développement du service, notamment la création d’une filière rapide\n Profil requis:\n Nous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre/vos :\n\n• Expérience de chef·fe de clinique ou cadre en milieu universitaire ;\n\n• Excellentes compétences dans les urgences hospitalières médico-chirurgicales ;\n\n• Attrait pour une activité pré-hospitalière ;\n\n• Expérience en ultrasonographie : un atout ;\n\n• Collégialité, sens des responsabilités et de l’organisation ;\n\n• Esprit vif, entrepreneurial, novateur et tourné vers le futur ;\n\n• Fort intérêt pour la formation ;\n\n• Volonté d’intégrer une structure en pleine expansion et de travailler dans un esprit de collégialité et d’interdisciplinarité notamment médico-soignante.\n Niveau de formation:\n\n• Diplôme de médecin suisse ou équivalent\n\n• Titre de spécialiste FMH en médecine interne, ou formation équivalente et titre en voie d’obtention pour les CDC\n\n• Formation approfondie de médecine d’urgence hospitalière SSMUS ou en cours d’obtention pour les CDC\n Avantages:\n\n• Un cadre de travail dynamique dans un service en expansion\n\n• Une casuistique variée\n\n• Un plateau technique performant (soins intensifs, stroke unit, bloc opératoire, maternité, nombreux spécialistes)\n\n• La possibilité d’exercer une activité pré-hospitalière en SMUR\n\n• La possibilité de participer aux projets de développement du service\n Renseignements:\n Dr Sagara Wijayasinghe, Dre Joëlle Hausser, Dre Muriel Abi-Khalil, Dr Gioele Ongaro, médecin-chefs co-responsables du service des urgences, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\n Candidatures:\n Les candidatures doivent comporter un dossier complet, comprenant lettre de motivation, curriculum vitae, diplômes, certificats de formations et lettres de recommandations à l’attention des médecins chefs des urgences",
+      "descriptionByLocale": {
+        "it": "GHOL è l'ospedale di riferimento per l'Occidente tedesco con le sue strutture su Nyon e Rolle. Domani, proponiamo di continuare il vostro sviluppo professionale coinvolgendovi nelle vostre nuove missioni e partecipando allo sviluppo di GHOL, nel suo nuovo edificio ospedaliero presso il sito Nyon.\nDescrizione del servizio:\nL'ospedale di Nyon drena un pool di popolazione di 100.000 abitanti, e il dipartimento di emergenza ospita una donna paziente adulta di oltre 25.000 all'anno, un aumento costante.\nDescrizione della posizione:\nNei vostri nuovi doveri, le vostre missioni hanno un impatto sulla qualità della cura del paziente. Il tuo ruolo includerà:\n\n• supervisione clinica dei medici assistenti per la gestione dei pazienti di emergenza\n\n• Contribuisci alla gestione del flusso dei pazienti di emergenza\n\n• Contribuire alla formazione pre- e post-laurea per tirocinanti e assistenti medici in emergenze\n\n• Contribuire a progetti di sviluppo di servizi, tra cui la creazione di una pista veloce\nProfilo richiesto:\nSiamo convinti del vostro rapido successo nelle vostre funzioni future attraverso il vostro:\n\n• Esperienza come capo della clinica o esecutivo in un ambiente universitario;\n\n• Eccellenti competenze nelle emergenze ospedaliere medico-chirurgiche;\n\n• Attratto per attività pre-ospedale;\n\n• Esperienza di ultrasonografia: un bene;\n\n• Collegialità, senso di responsabilità e organizzazione;\n\n• Uno spirito vivace, imprenditoriale, innovativo e all'avanguardia;\n\n• forte interesse per la formazione;\n\n• Volendo integrare una struttura in espansione e lavorare in uno spirito di collegialità e interdisciplinarità, tra cui la cura medico.\nLivello di formazione:\n\n• Diploma di medico svizzero o equivalente\n\n• Grado FMH in medicina interna, o formazione equivalente e grado nel processo di ottenere per CDC\n\n• Formazione approfondita in medicina di emergenza ospedaliera SSMUS o in corso per CDC\nVantaggi:\n\n• Un ambiente di lavoro dinamico in un servizio in espansione\n\n• Un vario casuistico\n\n• Una piattaforma tecnica ad alte prestazioni (assistenza intensiva, unità di corsa, unità operativa, maternità, molti specialisti)\n\n• La possibilità di attività pre-ospedale in SMUR\n\n• La possibilità di partecipare a progetti di sviluppo dei servizi\nInformazioni:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer del Dipartimento di Emergenza, 022 994 60 98, 022 994 64 47, 022 994 42 61, 022 994 63 44\nApplicazioni:\nLe domande devono includere un dossier completo, tra cui lettera di copertura, curriculum vitae, diplomi, certificati di formazione e lettere di raccomandazione per l'attenzione di medici di emergenza.",
+        "en": "GHOL is the reference hospital for the German West with its structures on Nyon and Rolle. Tomorrow, we propose to continue your professional development by involving you in your new missions and by participating in the development of GHOL, in its new hospital building at the Nyon site.\nDescription of service:\nNyon Hospital drains a population pool of 100,000 inhabitants, and the emergency department hosts an adult patient woman of more than 25,000 per year, a constant increase.\nDescription of position:\nIn your new duties, your missions have an impact on the quality of patient care. Your role will include:\n\n• Clinical supervision of assistant physicians for the management of emergency patients\n\n• Contribute to emergency patient flow management\n\n• Contribute to pre- and post-graduate training for trainees and medical assistants in emergencies\n\n• Contribute to service development projects, including the creation of a fast track\nRequired profile:\nWe are convinced of your rapid success in your future functions through your:\n\n• Experience as head of clinic or executive in a university setting;\n\n• Excellent skills in medical-surgical hospital emergencies;\n\n• Attracted for pre-hospital activity;\n\n• Ultrasonography experience: an asset;\n\n• Collegiality, sense of responsibility and organization;\n\n• A lively, entrepreneurial, innovative and forward-looking spirit;\n\n• Strong interest in training;\n\n• Willing to integrate an expanding structure and work in a spirit of collegiality and interdisciplinarity, including medico-care.\nLevel of training:\n\n• Diploma of Swiss doctor or equivalent\n\n• FMH degree in internal medicine, or equivalent training and degree in the process of obtaining for CDCs\n\n• In-depth training in hospital emergency medicine SSMUS or in progress for CDCs\nBenefits:\n\n• A dynamic working environment in an expanding service\n\n• A varied casuistic\n\n• A high-performance technical platform (intensive care, stroke unit, operating unit, maternity, many specialists)\n\n• The possibility of pre-hospital activity in SMUR\n\n• The possibility of participating in service development projects\nInformation:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer of the Emergency Department, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nApplications:\nApplications must include a complete dossier, including cover letter, curriculum vitae, diplomas, training certificates and letters of recommendation for the attention of emergency medical officers.",
+        "de": "GHOL ist das Referenzkrankenhaus für den deutschen Westen mit seinen Strukturen auf Nyon und Rolle. Morgen schlagen wir vor, Ihre berufliche Entwicklung fortzusetzen, indem wir Sie in Ihre neuen Missionen einbeziehen und an der Entwicklung von GHOL in seinem neuen Krankenhausgebäude am Standort Nyon teilnehmen.\nBeschreibung des Dienstes:\nDas Nyon Hospital entwässert einen Bevölkerungspool von 100.000 Einwohnern, und die Notaufnahme beherbergt eine erwachsene Patientin von mehr als 25.000 pro Jahr, eine konstante Zunahme.\nBeschreibung der Position:\nIn Ihren neuen Aufgaben haben Ihre Missionen einen Einfluss auf die Qualität der Patientenversorgung. Ihre Rolle umfasst:\n\n• Klinische Betreuung von Assistenzärzten für das Management von Notfallpatienten\n\n• Beitrag zum Notfall-Patientenflussmanagement\n\n• Beitrag zur Vor- und Nachschulung von Auszubildenden und medizinischen Assistenten in Notfällen\n\n• Beitrag zu Serviceentwicklungsprojekten, einschließlich der Schaffung eines Fast Tracks\nErforderliches Profil\nWir sind von Ihrem schnellen Erfolg in Ihren zukünftigen Funktionen überzeugt durch Ihre:\n\n• Erfahrung als Leiter der Klinik oder Exekutive in einer Universität;\n\n• Ausgezeichnete Fähigkeiten in medizinisch-chirurgischen Krankenhaus Notfälle;\n\n• Angezogen für vorklinische Aktivitäten;\n\n• Ultraschallerfahrung: ein Vermögenswert;\n\n• Kollegialität, Verantwortungsbewusstsein und Organisation;\n\n• Ein lebendiger, unternehmerischer, innovativer und vorausschauender Geist;\n\n• Starkes Interesse an Ausbildung;\n\n• Bereit, eine expandierende Struktur zu integrieren und im Geiste der Kollegialität und Interdisziplinarität zu arbeiten, einschließlich der medizinischen Versorgung.\nAusbildungsniveau:\n\n• Diplom eines Schweizer Arztes oder Äquivalents\n\n• FMH-Abschluss in Innerer Medizin oder gleichwertige Ausbildung und Grad in den Prozess der Erlangung für CDCs\n\n• Vertiefte Ausbildung in Krankenhaus-Notmedizin SSMUS oder in Vorbereitung für CDCs\nLeistungen:\n\n• Ein dynamisches Arbeitsumfeld in einem expandierenden Service\n\n• Eine abwechslungsreiche Kasuistik\n\n• Eine leistungsstarke technische Plattform (Intensivpflege, Schlaganfalleinheit, Operationseinheit, Mutterschaft, viele Spezialisten)\n\n• Die Möglichkeit der präklinischen Aktivität in SMUR\n\n• Die Möglichkeit, an Dienstleistungsentwicklungsprojekten teilzunehmen\nInformationen:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer der Notaufnahme, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nAnträge:\nDie Anträge müssen ein vollständiges Dossier enthalten, einschließlich Anschreiben, Lebenslauf, Diplome, Ausbildungsnachweise und Empfehlungsschreiben für Notärzte.",
+        "fr": "Le GHOL est l’hôpital de référence pour l’Ouest lémanique avec ses structures sur Nyon et Rolle. Demain, nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans vos nouvelles missions et en participant au développement du GHOL, au sein de son nouveau bâtiment d’hospitalisation sur le site de Nyon.\nDescription du service :\nL’Hôpital de Nyon draine un bassin de population de 100'000 habitantes et habitants, et le service des urgences accueille une patientèle adulte de plus de 25'000 personnes par année, chiffre en augmentation constante.\nDescription du poste:\nDans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patients. Votre rôle consistera notamment à\n\n• Assurer la supervision clinique des médecins assistants pour la prise en charge des patients des urgences\n\n• Contribuer à la gestion de flux des patients des urgences\n\n• Contribuer à la formation pré et post-graduée des stagiaires et médecins assistants des urgences\n\n• Contribuer aux projets de développement du service, notamment la création d’une filière rapide\nProfil requis:\nNous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre/vos :\n\n• Expérience de chef·fe de clinique ou cadre en milieu universitaire ;\n\n• Excellentes compétences dans les urgences hospitalières médico-chirurgicales ;\n\n• Attrait pour une activité pré-hospitalière ;\n\n• Expérience en ultrasonographie : un atout ;\n\n• Collégialité, sens des responsabilités et de l’organisation ;\n\n• Esprit vif, entrepreneurial, novateur et tourné vers le futur ;\n\n• Fort intérêt pour la formation ;\n\n• Volonté d’intégrer une structure en pleine expansion et de travailler dans un esprit de collégialité et d’interdisciplinarité notamment médico-soignante.\nNiveau de formation:\n\n• Diplôme de médecin suisse ou équivalent\n\n• Titre de spécialiste FMH en médecine interne, ou formation équivalente et titre en voie d’obtention pour les CDC\n\n• Formation approfondie de médecine d’urgence hospitalière SSMUS ou en cours d’obtention pour les CDC\nAvantages:\n\n• Un cadre de travail dynamique dans un service en expansion\n\n• Une casuistique variée\n\n• Un plateau technique performant (soins intensifs, stroke unit, bloc opératoire, maternité, nombreux spécialistes)\n\n• La possibilité d’exercer une activité pré-hospitalière en SMUR\n\n• La possibilité de participer aux projets de développement du service\nRenseignements:\nDr Sagara Wijayasinghe, Dre Joëlle Hausser, Dre Muriel Abi-Khalil, Dr Gioele Ongaro, médecin-chefs co-responsables du service des urgences, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nCandidatures:\nLes candidatures doivent comporter un dossier complet, comprenant lettre de motivation, curriculum vitae, diplômes, certificats de formations et lettres de recommandations à l’attention des médecins chefs des urgences"
+      },
+      "location": "Nyon",
+      "canton": "VD",
+      "addressLocality": "Nyon",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1260",
+      "category": "healthcare-medical",
+      "sector": "Salute / Ospedale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://app.beehire.com/invite/z7t0fy8gS",
+      "applyUrl": "https://app.beehire.com/invite/z7t0fy8gS",
+      "source": "GHOL Dedicated Parser (Beehire public API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T23:08:48.371Z",
+      "needsRetranslation": false,
+      "previousSlugs": [
+        "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+        ],
+        "en": [
+          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+        ],
+        "de": [
+          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+        ]
+      },
+      "firstSeenAt": "2026-11-17T09:32:21.363Z",
+      "salaryMin": 116500,
+      "salaryMax": 162500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 116500,
+          "maxValue": 162500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Nyon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-15T23:08:48.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -659,7 +659,7 @@
       "applyUrl": "https://app.beehire.com/invite/6NMbh5sJz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.410Z",
+      "crawledAt": "2026-12-22T23:08:48.370Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -690,7 +690,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T11:49:21.410Z",
+      "validThrough": "2027-02-15T23:08:48.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -740,7 +740,7 @@
       "applyUrl": "https://app.beehire.com/invite/mINV-Y_jl",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.408Z",
+      "crawledAt": "2026-12-22T23:08:48.368Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -771,7 +771,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T11:49:21.408Z",
+      "validThrough": "2027-02-15T23:08:48.368Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -821,7 +821,7 @@
       "applyUrl": "https://app.beehire.com/invite/giDi1CNGz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.407Z",
+      "crawledAt": "2026-12-22T23:08:48.366Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "referent-e-de-secretariat-des-consultations-specialisees-groupement-hospitalier-de-l-ouest"
@@ -853,7 +853,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T11:49:21.407Z",
+      "validThrough": "2027-02-15T23:08:48.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -903,7 +903,7 @@
       "applyUrl": "https://app.beehire.com/invite/jvwZTe1y0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.403Z",
+      "crawledAt": "2026-12-22T23:08:48.364Z",
       "previousSlugs": [
         "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
       ],
@@ -934,7 +934,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:21.403Z",
+      "validThrough": "2027-01-21T23:08:48.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -984,7 +984,7 @@
       "applyUrl": "https://app.beehire.com/invite/Wb8tM3ocj",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.402Z",
+      "crawledAt": "2026-12-22T23:08:48.362Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-rolle"
       ],
@@ -1015,7 +1015,7 @@
       },
       "streetAddress": "Rolle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:49:21.402Z",
+      "validThrough": "2027-03-07T23:08:48.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1065,7 +1065,7 @@
       "applyUrl": "https://app.beehire.com/invite/gu7S1rOmC",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.391Z",
+      "crawledAt": "2026-12-22T23:08:48.359Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
@@ -1097,7 +1097,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T11:49:21.391Z",
+      "validThrough": "2027-03-08T23:08:48.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1122,9 +1122,9 @@
       "description": "À propos de nous :\n Notre département RH, constitué d'une dizaine de collaborateurs-trices, œuvre quotidiennement en faveur de nos effectifs afin de favoriser un climat de travail collaboratif et sain. Nous avons à cœur le bien-être et l’épanouissement de notre personnel au service de la performance et de la qualité de prise en charge de la patientèle. Nous cherchons constamment à maintenir des liens de confiance avec nos clients internes.\n Rejoindre notre équipe, c’est intégrer un environnement exigeant, riche en émotions et surtout, pauvre en monotonie.\n Dans le cadre du développement de notre activité, nous créons un poste de HR Business Partner afin de contribuer à mettre en œuvre le partenariat RH. Tu travailleras, de concert avec deux autres HRPB et en lien avec le reste de l’équipe.\n Ta mission :\n En tant que HR Business Partner, tu joues un rôle clé dans l’accompagnement des équipes et des managers en apportant une vision moderne et des solutions RH concrètes et adaptées à ton public.\n Dans ta nouvelle fonction, tu seras en charge des principales missions suivantes :\n\n• Accompagner les responsables dans la gestion de leur équipe (évaluation, formation, performance, développement) et les conseiller sur toutes les thématiques RH (ex : relève, talents, restructuration)\n\n• Soutenir les responsables dans les situations nécessitant ton implication ; intervenir en tant que médiateur dans les situations complexes, favoriser l’éclosion de compromis et assurer leur suivi\n\n• Identifier les axes d’amélioration et proposer des actions concrètes\n\n• Développer le partenariat entre les responsables et les HRBP\n\n• Analyser les cas d’incapacité et mettre en place des actions permettant une reprise progressive de concert avec les spécialistes RH et la médecine du personnel\n\n• Participer au processus de recrutement en partenariat avec les responsables\n\n• Contribuer activement aux projets RH et former les utilisateurs sur les outils internes\n\n• Coordonner les procédures disciplinaires et les licenciements, en conduisant les entretiens associés\n\n• Promouvoir les valeurs de l’institution et veiller à l’application rigoureuse du droit du travail et des conventions collectives\n\n• Participer à l’avancée de projets stratégiques\n\n• Participer au développement de nouvelles compétences, notamment le développement d’un management de proximité\n Profil requis :\n Ton succès est garanti grâce à un/une,\n\n• Formation professionnelle supérieure en RH ou Brevet fédéral\n\n• Expérience confirmée (min. 7 ans) dans une fonction similaire\n\n• Très bonne maîtrise du droit du travail suisse (CO, Ltr, CCT)\n\n• Excellentes compétences relationnelles et sens du service\n\n• Une maitrise de différentes méthodologies de projets ou d’outils d’aide à la décision\n\n• Capacité d’analyse, rigueur et autonomie\n\n• Approche constructive, proactive et orientée solutions\n\n• Ouverture d’esprit, empathie et sens de la confidentialité\n\n• Expérience dans un milieu hospitalier, un véritable atout\n Ton expérience témoigne d’une capacité à décliner un accompagnement des équipes d’encadrement à l’aide de cockpit d’indicateurs favorisant la prise de décision. Reconnu pour tes succès en matière de recherche de solutions, tu es favorable aux remises en question des processus.\n Avec un vrai esprit d'équipe, tu apprécies partager tes expériences et tu prônes la culture du feedback afin de favoriser le partage des connaissances.\n Ce que nous offrons :\n\n• Un environnement RH en modernisation au sein d’une équipe dynamique et bienveillante.\n\n• Une organisation claire et structurée, avec des rôles différenciés (HRBP, SIRH, administration RH), qui te permet de te concentrer sur des missions à forte valeur ajoutée.\n\n• Un cadre de travail flexible.\n\n• De nombreux avantages négociés auprès de partenaires de la région (restaurants, loisirs, activités, etc).\n\n• Et des collègues au top !\n Processus de recrutement :\n\n• Premier appel téléphonique avec notre département des ressources humaines.\n\n• Entretien avec notre Responsable partenariat RH, et notre Directrice des ressources humaines.\n\n• Prise de références.",
       "descriptionByLocale": {
         "it": "Su di noi:\nIl nostro reparto HR, composto da circa dieci dipendenti, lavora quotidianamente a favore della nostra forza lavoro per promuovere un ambiente di lavoro collaborativo e sano. Abbiamo a cuore il benessere e lo sviluppo del nostro staff al servizio delle prestazioni e della qualità della cura del paziente. Cerchiamo costantemente di mantenere la fiducia con i nostri clienti interni.\nUnire il nostro team sta integrando un ambiente esigente, ricco di emozioni e soprattutto povero di monotonia.\nNell'ambito del nostro sviluppo aziendale, creiamo una posizione HR Business Partner per aiutare a implementare il partenariato HR. Potrai lavorare con altri due HRPB e il resto della squadra.\nLa vostra missione:\nCome HR Business Partner, si gioca un ruolo chiave nell'accompagnamento a team e manager, portando una visione moderna e soluzioni HR concrete su misura per il vostro pubblico.\nNella tua nuova posizione, sarai responsabile dei seguenti compiti principali:\n\n• Support manager nella gestione del loro team (valutazione, formazione, performance, sviluppo) e consigliarli su tutti i temi HR (ad esempio successione, talento, ristrutturazione)\n\n• Sostenere i responsabili in situazioni in cui avete bisogno del vostro coinvolgimento; agire come mediatore in situazioni complesse, promuovere l'emergere di compromessi e seguire su di loro\n\n• Identificare le aree di miglioramento e proporre azioni concrete\n\n• Sviluppo di partnership tra manager e HRBP\n\n• Analizzare casi di disabilità e implementare azioni che consentano una ripresa graduale in collaborazione con specialisti HR e medicina del personale\n\n• Partecipa al processo di reclutamento in collaborazione con i manager\n\n• Contribuire attivamente a progetti HR e formare gli utenti su strumenti interni\n\n• Coordinare procedure disciplinari e licenziamenti, condurre colloqui associati\n\n• Promuovere i valori dell'istituzione e garantire la rigorosa applicazione del diritto del lavoro e degli accordi collettivi\n\n• Partecipazione a progetti strategici\n\n• Partecipare allo sviluppo di nuove competenze, tra cui lo sviluppo della gestione comunitaria\nProfilo richiesto:\nIl vostro successo è garantito grazie a uno / uno,\n\n• Avanzato HR o brevetto federale\n\n• Esperienza confermata (min. 7 anni) in una funzione simile\n\n• Ottima conoscenza del diritto del lavoro svizzero (CO, Ltr, CTC)\n\n• Eccellente capacità relazionali e senso del servizio\n\n• padronanza di diverse metodologie di progetto o strumenti di supporto decisionale\n\n• Capacità di analisi, rigore e autonomia\n\n• Approccio costruttivo, proattivo e orientato alla soluzione\n\n• La mente aperta, l'empatia e il senso di riservatezza\n\n• Esperienza in un ambiente ospedaliero, un vero bene\nLa vostra esperienza testimonia la capacità di rifiutare i team di coaching utilizzando indicatori di cockpit che incoraggiano il processo decisionale. Riconosciuto per il vostro successo nel trovare soluzioni, siete a favore di processi impegnativi.\nCon un vero spirito di squadra, ti piace condividere le tue esperienze e promuovere la cultura del feedback per promuovere la condivisione delle conoscenze.\nCosa offriamo:\n\n• Un ambiente HR moderno all'interno di un team dinamico e attento.\n\n• Un'organizzazione chiara e strutturata, con ruoli differenziati (HRBP, HRSI, HR Administration) che consente di concentrarsi sulle missioni con alto valore aggiunto.\n\n• Un ambiente di lavoro flessibile.\n\n• Molti benefici negoziati con i partner regionali (ristoranti, tempo libero, attività, ecc.).\n\n• E colleghi in cima!\nProcesso di reclutamento:\n\n• Prima telefonata con il nostro Dipartimento delle Risorse Umane.\n\n• Intervista con il nostro responsabile del partenariato HR e il nostro direttore delle risorse umane.\n\n• Controllo di riferimento.",
-        "en": "About us:\nOur HR department, made up of ten employees, works on a daily basis to promote a healthy and collaborative working environment. We have at heart the well-being and development of our staff in the service of the performance and quality of patient care. We constantly seek to maintain trust with our internal clients.\nJoining our team is integrating a demanding environment, rich in emotions and, above all, poor in monotony.\n\n## As part of our business development, we create a HR Business Partner position to help implement the HR Partnership. You will work with two other HRBs and in conjunction with the rest of the team.\n\n## Your mission:\nAs HR Business Partner, you play a key role in supporting teams and managers by bringing a modern vision and concrete HR solutions that are tailored to your audience.\nIn your new role, you will be responsible for the following main tasks:\n\n- • Support managers in managing their team (evaluation, training, performance, development) and advise them on all HR themes (e.g. succession, talent, restructuring)\n\n- • Support those responsible in situations where you need your involvement; intervene as mediator in complex situations, promote the emergence of compromises and ensure their follow-up\n\n- • Identify the areas of improvement and propose concrete actions\n\n- • Develop partnership between managers and HRs\n\n- • Analyse cases of disability and implement actions to enable a gradual resumption with HR specialists and staff medicine\n\n- • Participate in the recruitment process in partnership with managers\n\n- • Actively contribute to HR projects and train users on internal tools\n\n- • Coordinate disciplinary procedures and dismissals, conducting associated interviews\n\n- • Promote the values of the institution and ensure the rigorous application of labour law and collective agreements\n\n- • Participate in the progress of strategic projects\n\n- • To participate in the development of new skills, including the development of community management\n\n## Profile required:\nYour success is guaranteed by one/one,\n\n- • Advanced vocational training in HR or Federal Patent\n\n- • Experience confirmed (min. 7 years) in a similar function\n\n- • Very good knowledge of Swiss labour law (CO, Ltr, CCT)\n\n- • Excellent relational skills and sense of service\n\n- • A mastery of different project or d methodologies, tools d, decision support\n\n- • Capacity for analysis, rigour and autonomy\n\n- • Constructive, proactive and solution-oriented approach\n\n- • Open mind, empathy and a sense of confidentiality\n\n- • Experience in a hospital setting, a real asset\n\nYour experience shows that you have a capacity to provide support to teams d, coaching with the help of the Community d, indicators that promote decision-making. Recognized for your success in finding solutions, you are in favour of challenging processes.\nWith a true team spirit, you enjoy sharing your experiences and advocating the culture of the NETWORK to foster knowledge sharing.\n\n## What we offer:\n\n- • A modern HR environment within a dynamic and caring team.\n\n- • A clear and structured organization with differentiated roles (HR-BP, HRSRI, HR administration) that allows you to focus on high-value-added missions.\n\n- • A flexible working environment.\n\n- • Many benefits negotiated with partners in the region (restaurants, leisure, activities, etc.).\n\n- • And colleagues at the top!\n\n## Recruitment process:\n\n- • First phone call with our Human Resources Department.\n\n- • Interview with our HR Partnership Manager, and our Director of Human Resources.\n\n- • Reference taking.",
+        "en": "About us:\nOur HR department, made up of ten employees, works on a daily basis to promote a healthy and collaborative working environment. We have at heart the well-being and development of our staff in the service of the performance and quality of patient care. We constantly seek to maintain trust with our internal clients.\nJoining our team is integrating a demanding environment, rich in emotions and, above all, poor in monotony.\n\n## As part of our business development, we create a HR Business Partner position to help implement the HR Partnership. You will work with two other HRBs and in conjunction with the rest of the team.\n\n## Your mission:\nAs HR Business Partner, you play a key role in supporting teams and managers by bringing a modern vision and concrete HR solutions that are tailored to your audience.\nIn your new role, you will be responsible for the following main tasks:\n\n-\n• Support managers in managing their team (evaluation, training, performance, development) and advise them on all HR themes (e.g. succession, talent, restructuring)\n\n-\n• Support those responsible in situations where you need your involvement; intervene as mediator in complex situations, promote the emergence of compromises and ensure their follow-up\n\n-\n• Identify the areas of improvement and propose concrete actions\n\n-\n• Develop partnership between managers and HRs\n\n-\n• Analyse cases of disability and implement actions to enable a gradual resumption with HR specialists and staff medicine\n\n-\n• Participate in the recruitment process in partnership with managers\n\n-\n• Actively contribute to HR projects and train users on internal tools\n\n-\n• Coordinate disciplinary procedures and dismissals, conducting associated interviews\n\n-\n• Promote the values of the institution and ensure the rigorous application of labour law and collective agreements\n\n-\n• Participate in the progress of strategic projects\n\n-\n• To participate in the development of new skills, including the development of community management\n\n## Profile required:\nYour success is guaranteed by one/one,\n\n-\n• Advanced vocational training in HR or Federal Patent\n\n-\n• Experience confirmed (min. 7 years) in a similar function\n\n-\n• Very good knowledge of Swiss labour law (CO, Ltr, CCT)\n\n-\n• Excellent relational skills and sense of service\n\n-\n• A mastery of different project or d methodologies, tools d, decision support\n\n-\n• Capacity for analysis, rigour and autonomy\n\n-\n• Constructive, proactive and solution-oriented approach\n\n-\n• Open mind, empathy and a sense of confidentiality\n\n-\n• Experience in a hospital setting, a real asset\n\nYour experience shows that you have a capacity to provide support to teams d, coaching with the help of the Community d, indicators that promote decision-making. Recognized for your success in finding solutions, you are in favour of challenging processes.\nWith a true team spirit, you enjoy sharing your experiences and advocating the culture of the NETWORK to foster knowledge sharing.\n\n## What we offer:\n\n-\n• A modern HR environment within a dynamic and caring team.\n\n-\n• A clear and structured organization with differentiated roles (HR-BP, HRSRI, HR administration) that allows you to focus on high-value-added missions.\n\n-\n• A flexible working environment.\n\n-\n• Many benefits negotiated with partners in the region (restaurants, leisure, activities, etc.).\n\n-\n• And colleagues at the top!\n\n## Recruitment process:\n\n-\n• First phone call with our Human Resources Department.\n\n-\n• Interview with our HR Partnership Manager, and our Director of Human Resources.\n\n-\n• Reference taking.",
         "de": "Über uns:\nUnsere Personalabteilung, bestehend aus etwa zehn Mitarbeitern, arbeitet täglich für unsere Mitarbeiter, um ein kollaboratives und gesundes Arbeitsumfeld zu fördern. Uns liegt das Wohlergehen und die Entwicklung unserer Mitarbeiter im Dienste der Leistung und Qualität der Patientenversorgung am Herzen. Wir sind ständig bemüht, das Vertrauen zu unseren internen Kunden zu wahren.\nDer Beitritt zu unserem Team ist die Integration einer anspruchsvollen Umgebung, reich an Emotionen und vor allem arm an Monotonie.\nIm Rahmen unserer Geschäftsentwicklung schaffen wir eine HR Business Partner Position, um die Umsetzung der HR Partnerschaft zu unterstützen. Sie werden mit zwei anderen HRPBs und dem Rest des Teams arbeiten.\nIhre Mission:\nAls HR Business Partner spielen Sie eine Schlüsselrolle bei der Begleitung von Teams und Managern, indem Sie eine moderne Vision und konkrete HR-Lösungen für Ihr Publikum anbieten.\nIn Ihrer neuen Position sind Sie für folgende Hauptaufgaben verantwortlich:\n\n• Unterstützen Sie Führungskräfte beim Management ihres Teams (Evaluation, Training, Performance, Entwicklung) und beraten Sie zu allen HR-Themen (z.B. Nachfolge, Talent, Restrukturierung)\n\n• Unterstützung der Verantwortlichen in Situationen, in denen Sie Ihr Engagement benötigen; Vermittlung in komplexen Situationen, Förderung der Entstehung von Kompromissen und deren Weiterverfolgung\n\n• Verbesserungspotenziale identifizieren und konkrete Maßnahmen vorschlagen\n\n• Entwicklung einer Partnerschaft zwischen Managern und HRBPs\n\n• Analysieren Sie Fälle von Behinderung und implementieren Sie Maßnahmen, die eine schrittweise Wiederaufnahme in Verbindung mit HR-Spezialisten und Personalmedizin ermöglichen\n\n• Teilnahme am Rekrutierungsprozess in Partnerschaft mit Managern\n\n• Aktiv zu HR-Projekten beitragen und Benutzer zu internen Tools schulen\n\n• Koordinierung von Disziplinarverfahren und Entlassungen, Durchführung von entsprechenden Interviews\n\n• Förderung der Werte der Institution und Gewährleistung der strikten Anwendung des Arbeitsrechts und der Tarifverträge\n\n• Teilnahme an strategischen Projekten\n\n• Beteiligen Sie sich an der Entwicklung neuer Fähigkeiten, einschließlich der Entwicklung von Community Management\nProfil erforderlich:\nIhr Erfolg ist garantiert dank one/one,\n\n• Advanced HR oder Bundespatent\n\n• Erfahrung bestätigt (min. 7 Jahre) in einer ähnlichen Funktion\n\n• Sehr gute Kenntnisse des Schweizer Arbeitsrechts (CO, Ltr, CTC)\n\n• Ausgezeichnete relationale Fähigkeiten und Sinn für Service\n\n• Beherrschung verschiedener Projektmethoden oder Entscheidungshilfe-Tools\n\n• Analysekapazität, Strenge und Autonomie\n\n• Konstruktives, proaktives und lösungsorientiertes Vorgehen\n\n• Offener Geist, Empathie und ein Gefühl der Vertraulichkeit\n\n• Erfahrung in einem Krankenhaus, ein echtes Kapital\nIhre Erfahrung zeugt von der Fähigkeit, Coaching-Teams mit Cockpit-Indikatoren abzulehnen, die die Entscheidungsfindung fördern. Anerkannt für Ihren Erfolg bei der Lösungsfindung, sind Sie für anspruchsvolle Prozesse.\nMit einem echten Teamgeist teilen Sie gerne Ihre Erfahrungen und fördern die Feedback-Kultur, um den Wissensaustausch zu fördern.\nWas wir anbieten:\n\n• Eine moderne HR-Umgebung in einem dynamischen und fürsorglichen Team.\n\n• Eine klare und strukturierte Organisation mit differenzierten Rollen (HRBP, HRSI, HR Administration), die es Ihnen ermöglicht, sich auf Missionen mit hohem Mehrwert zu konzentrieren.\n\n• Ein flexibles Arbeitsumfeld.\n\n• Viele Vorteile wurden mit regionalen Partnern ausgehandelt (Restaurants, Freizeit, Aktivitäten usw.).\n\n• Und Kollegen an der Spitze!\nRekrutierungsprozess:\n\n• Erstes Telefonat mit unserer Personalabteilung.\n\n• Interview mit unserem HR Partnership Manager und unserem Human Resources Director.\n\n• Referenzprüfung.",
-        "fr": "## À propos de nous :\nNotre département RH, constitué d'une dizaine de collaborateurs-trices, œuvre quotidiennement en faveur de nos effectifs afin de favoriser un climat de travail collaboratif et sain. Nous avons à cœur le bien-être et l’épanouissement de notre personnel au service de la performance et de la qualité de prise en charge de la patientèle. Nous cherchons constamment à maintenir des liens de confiance avec nos clients internes.\nRejoindre notre équipe, c’est intégrer un environnement exigeant, riche en émotions et surtout, pauvre en monotonie.\n\n## ## Dans le cadre du développement de notre activité, nous créons un poste de HR Business Partner afin de contribuer à mettre en œuvre le partenariat RH. Tu travailleras, de concert avec deux autres HRPB et en lien avec le reste de l’équipe.\n\n## ## Ta mission :\nEn tant que HR Business Partner, tu joues un rôle clé dans l’accompagnement des équipes et des managers en apportant une vision moderne et des solutions RH concrètes et adaptées à ton public.\nDans ta nouvelle fonction, tu seras en charge des principales missions suivantes :\n\n- • Accompagner les responsables dans la gestion de leur équipe (évaluation, formation, performance, développement) et les conseiller sur toutes les thématiques RH (ex : relève, talents, restructuration)\n\n- • Soutenir les responsables dans les situations nécessitant ton implication ; intervenir en tant que médiateur dans les situations complexes, favoriser l’éclosion de compromis et assurer leur suivi\n\n- • Identifier les axes d’amélioration et proposer des actions concrètes\n\n- • Développer le partenariat entre les responsables et les HRBP\n\n- • Analyser les cas d’incapacité et mettre en place des actions permettant une reprise progressive de concert avec les spécialistes RH et la médecine du personnel\n\n- • Participer au processus de recrutement en partenariat avec les responsables\n\n- • Contribuer activement aux projets RH et former les utilisateurs sur les outils internes\n\n- • Coordonner les procédures disciplinaires et les licenciements, en conduisant les entretiens associés\n\n- • Promouvoir les valeurs de l’institution et veiller à l’application rigoureuse du droit du travail et des conventions collectives\n\n- • Participer à l’avancée de projets stratégiques\n\n- • Participer au développement de nouvelles compétences, notamment le développement d’un management de proximité\n\n## ## Profil requis :\nTon succès est garanti grâce à un/une,\n\n- • Formation professionnelle supérieure en RH ou Brevet fédéral\n\n- • Expérience confirmée (min. 7 ans) dans une fonction similaire\n\n- • Très bonne maîtrise du droit du travail suisse (CO, Ltr, CCT)\n\n- • Excellentes compétences relationnelles et sens du service\n\n- • Une maitrise de différentes méthodologies de projets ou d’outils d’aide à la décision\n\n- • Capacité d’analyse, rigueur et autonomie\n\n- • Approche constructive, proactive et orientée solutions\n\n- • Ouverture d’esprit, empathie et sens de la confidentialité\n\n- • Expérience dans un milieu hospitalier, un véritable atout\n\nTon expérience témoigne d’une capacité à décliner un accompagnement des équipes d’encadrement à l’aide de cockpit d’indicateurs favorisant la prise de décision. Reconnu pour tes succès en matière de recherche de solutions, tu es favorable aux remises en question des processus.\nAvec un vrai esprit d'équipe, tu apprécies partager tes expériences et tu prônes la culture du feedback afin de favoriser le partage des connaissances.\n\n## ## Ce que nous offrons :\n\n- • Un environnement RH en modernisation au sein d’une équipe dynamique et bienveillante.\n\n- • Une organisation claire et structurée, avec des rôles différenciés (HRBP, SIRH, administration RH), qui te permet de te concentrer sur des missions à forte valeur ajoutée.\n\n- • Un cadre de travail flexible.\n\n- • De nombreux avantages négociés auprès de partenaires de la région (restaurants, loisirs, activités, etc).\n\n- • Et des collègues au top !\n\n## ## Processus de recrutement :\n\n- • Premier appel téléphonique avec notre département des ressources humaines.\n\n- • Entretien avec notre Responsable partenariat RH, et notre Directrice des ressources humaines.\n\n- • Prise de références."
+        "fr": "À propos de nous :\nNotre département RH, constitué d'une dizaine de collaborateurs-trices, œuvre quotidiennement en faveur de nos effectifs afin de favoriser un climat de travail collaboratif et sain. Nous avons à cœur le bien-être et l’épanouissement de notre personnel au service de la performance et de la qualité de prise en charge de la patientèle. Nous cherchons constamment à maintenir des liens de confiance avec nos clients internes.\nRejoindre notre équipe, c’est intégrer un environnement exigeant, riche en émotions et surtout, pauvre en monotonie.\nDans le cadre du développement de notre activité, nous créons un poste de HR Business Partner afin de contribuer à mettre en œuvre le partenariat RH. Tu travailleras, de concert avec deux autres HRPB et en lien avec le reste de l’équipe.\nTa mission :\nEn tant que HR Business Partner, tu joues un rôle clé dans l’accompagnement des équipes et des managers en apportant une vision moderne et des solutions RH concrètes et adaptées à ton public.\nDans ta nouvelle fonction, tu seras en charge des principales missions suivantes :\n\n• Accompagner les responsables dans la gestion de leur équipe (évaluation, formation, performance, développement) et les conseiller sur toutes les thématiques RH (ex : relève, talents, restructuration)\n\n• Soutenir les responsables dans les situations nécessitant ton implication ; intervenir en tant que médiateur dans les situations complexes, favoriser l’éclosion de compromis et assurer leur suivi\n\n• Identifier les axes d’amélioration et proposer des actions concrètes\n\n• Développer le partenariat entre les responsables et les HRBP\n\n• Analyser les cas d’incapacité et mettre en place des actions permettant une reprise progressive de concert avec les spécialistes RH et la médecine du personnel\n\n• Participer au processus de recrutement en partenariat avec les responsables\n\n• Contribuer activement aux projets RH et former les utilisateurs sur les outils internes\n\n• Coordonner les procédures disciplinaires et les licenciements, en conduisant les entretiens associés\n\n• Promouvoir les valeurs de l’institution et veiller à l’application rigoureuse du droit du travail et des conventions collectives\n\n• Participer à l’avancée de projets stratégiques\n\n• Participer au développement de nouvelles compétences, notamment le développement d’un management de proximité\nProfil requis :\nTon succès est garanti grâce à un/une,\n\n• Formation professionnelle supérieure en RH ou Brevet fédéral\n\n• Expérience confirmée (min. 7 ans) dans une fonction similaire\n\n• Très bonne maîtrise du droit du travail suisse (CO, Ltr, CCT)\n\n• Excellentes compétences relationnelles et sens du service\n\n• Une maitrise de différentes méthodologies de projets ou d’outils d’aide à la décision\n\n• Capacité d’analyse, rigueur et autonomie\n\n• Approche constructive, proactive et orientée solutions\n\n• Ouverture d’esprit, empathie et sens de la confidentialité\n\n• Expérience dans un milieu hospitalier, un véritable atout\nTon expérience témoigne d’une capacité à décliner un accompagnement des équipes d’encadrement à l’aide de cockpit d’indicateurs favorisant la prise de décision. Reconnu pour tes succès en matière de recherche de solutions, tu es favorable aux remises en question des processus.\nAvec un vrai esprit d'équipe, tu apprécies partager tes expériences et tu prônes la culture du feedback afin de favoriser le partage des connaissances.\nCe que nous offrons :\n\n• Un environnement RH en modernisation au sein d’une équipe dynamique et bienveillante.\n\n• Une organisation claire et structurée, avec des rôles différenciés (HRBP, SIRH, administration RH), qui te permet de te concentrer sur des missions à forte valeur ajoutée.\n\n• Un cadre de travail flexible.\n\n• De nombreux avantages négociés auprès de partenaires de la région (restaurants, loisirs, activités, etc).\n\n• Et des collègues au top !\nProcessus de recrutement :\n\n• Premier appel téléphonique avec notre département des ressources humaines.\n\n• Entretien avec notre Responsable partenariat RH, et notre Directrice des ressources humaines.\n\n• Prise de références."
       },
       "location": "Nyon",
       "canton": "VD",
@@ -1147,7 +1147,7 @@
       "applyUrl": "https://app.beehire.com/invite/uAyLYfJfg",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.390Z",
+      "crawledAt": "2026-12-22T23:08:48.358Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T02:28:55.370Z",
       "salaryMin": 60500,
@@ -1165,9 +1165,8 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:49:21.390Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-18T23:08:48.358Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ghol-c90ec440e3ea",
@@ -1216,7 +1215,7 @@
       "applyUrl": "https://app.beehire.com/invite/manQmgmAn",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.385Z",
+      "crawledAt": "2026-12-22T23:08:48.355Z",
       "previousSlugs": [
         "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -1247,7 +1246,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:49:21.385Z",
+      "validThrough": "2027-01-24T23:08:48.355Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1297,8 +1296,11 @@
       "applyUrl": "https://app.beehire.com/invite/wRxs1PzTf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:21.380Z",
+      "crawledAt": "2026-12-22T23:08:48.352Z",
       "needsRetranslation": false,
+      "previousSlugs": [
+        "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
@@ -1310,9 +1312,6 @@
           "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
         ]
       },
-      "previousSlugs": [
-        "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-      ],
       "firstSeenAt": "2026-12-21T22:54:31.796Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -1329,7 +1328,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T11:49:21.380Z",
+      "validThrough": "2027-03-21T23:08:48.352Z",
       "validThroughSource": "last-observed-window"
     }
   ]
