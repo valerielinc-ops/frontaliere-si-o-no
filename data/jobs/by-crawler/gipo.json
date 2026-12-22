@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gipo",
-  "assembledAt": "2026-12-20T22:13:15.277Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T21:26:32.540Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "gipo-d61ceb9f0a2f",
@@ -35,7 +35,7 @@
       "url": "https://gipo.ch/de/offene_stellen/projektleiter-elektro-5b377502/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:13:08.922Z",
+      "crawledAt": "2026-12-22T21:26:28.054Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       "salaryMax": 162500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:13:08.922Z",
+      "validThrough": "2027-01-21T21:26:28.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://gipo.ch/de/offene_stellen/elektrotechniker-hf-automatiker-de7c79b4/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:13:08.915Z",
+      "crawledAt": "2026-12-22T21:26:28.050Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -153,6 +153,9 @@
       "applyUrl": "https://gipo.ch/de/offene_stellen/elektrotechniker-hf-automatiker-de7c79b4/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2"
@@ -164,15 +167,12 @@
           "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2"
         ]
       },
-      "previousSlugs": [
-        "elektrotechniker-hf-automatiker-seedorf-gipo-ch-0aec83e2"
-      ],
       "firstSeenAt": "2026-12-19T21:20:28.173Z",
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:13:08.915Z",
+      "validThrough": "2027-03-19T21:26:28.050Z",
       "validThroughSource": "last-observed-window"
     }
   ]

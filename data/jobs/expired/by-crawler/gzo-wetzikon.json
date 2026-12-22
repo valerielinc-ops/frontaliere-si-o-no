@@ -2388,7 +2388,9 @@
         "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-efaa9681": "ZH",
         "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-73c1aaf9": "ZH",
         "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-c8297e64": "ZH",
-        "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-8fe5be05": "ZH"
+        "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-8fe5be05": "ZH",
+        "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo": "ZH",
+        "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-a2b2fe2b": "ZH"
       },
       "de": {
         "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo": "ZH",
@@ -2424,7 +2426,8 @@
         "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-efaa9681": "ZH",
         "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-73c1aaf9": "ZH",
         "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-c8297e64": "ZH",
-        "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-8fe5be05": "ZH"
+        "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-8fe5be05": "ZH",
+        "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-a2b2fe2b": "ZH"
       },
       "fr": {
         "medecin-senior-medecine-interne-50-100-concevoir-la-medecine-de-demain-avec-nous-gzo-spital-wetzikon-wetzikon": "ZH",
@@ -2460,9 +2463,37 @@
         "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-efaa9681": "ZH",
         "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-73c1aaf9": "ZH",
         "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-c8297e64": "ZH",
-        "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-8fe5be05": "ZH"
+        "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-8fe5be05": "ZH",
+        "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo": "ZH",
+        "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-a2b2fe2b": "ZH"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "medico-internista-senior-medico-internista-senior-50-100-jobsharing-possibile-gzo-spital-wetzikon-wetzikon",
+        "path": "/cerca-lavoro-ticino/medico-internista-senior-medico-internista-senior-50-100-jobsharing-possibile-gzo-spital-wetzikon-wetzikon",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "medico-internista-senior-medico-internista-senior-50-100-jobsharing-possibile-gzo-spital-wetzikon-wetzikon",
+        "path": "/en/find-jobs-zurich/medico-internista-senior-medico-internista-senior-50-100-jobsharing-possibile-gzo-spital-wetzikon-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "medico-internista-senior-medico-internista-senior-50-100-jobsharing-possibile-gzo-spital-wetzikon-wetzikon",
+        "path": "/de/jobs-in-zurich/medico-internista-senior-medico-internista-senior-50-100-jobsharing-possibile-gzo-spital-wetzikon-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "medico-internista-senior-medico-internista-senior-50-100-jobsharing-possibile-gzo-spital-wetzikon-wetzikon",
+        "path": "/fr/trouver-emploi-zurich/medico-internista-senior-medico-internista-senior-50-100-jobsharing-possibile-gzo-spital-wetzikon-wetzikon",
+        "canton": "ZH"
+      }
+    ]
   },
   {
     "slug": "medico-specialista-in-gastroenterologia-80-100-gzo-spital-wetzikon-wetzikon",
@@ -5092,25 +5123,34 @@
       "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch",
       "direktionsassistent-in-executive-assistant-senior-90-100-gzo-spital-wetzikon-wetzikon",
       "executive-assistant-90-100-gzo-spital-wetzikon-wetzikon",
-      "assistant-e-de-direction-90-100-gzo-spital-wetzikon-wetzikon"
+      "assistant-e-de-direction-90-100-gzo-spital-wetzikon-wetzikon",
+      "assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+      "assistant-executif-assistant-executif-senior-90-100-gzo-spital-wetzikon-wetzikon"
     ],
     "previousSlugsByLocale": {
       "it": [
         "direktionsassistent-in-90-100-gzo-wetzikon-ch",
         "assistente-di-direzione-90-100-gzo-spital-wetzikon-wetzikon",
         "direktionsassistent-in-senior-90-100-gzo-wetzikon-ch",
-        "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch"
+        "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch",
+        "assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon"
       ],
       "en": [
         "direktionsassistent-in-90-100-gzo-wetzikon-ch",
         "direktionsassistent-in-executive-assistant-senior-90-100-gzo-spital-wetzikon-wetzikon",
-        "executive-assistant-90-100-gzo-spital-wetzikon-wetzikon"
+        "executive-assistant-90-100-gzo-spital-wetzikon-wetzikon",
+        "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch"
       ],
       "fr": [
         "direktionsassistent-in-90-100-gzo-wetzikon-ch",
         "assistant-de-direction-dans-90-100-gzo-spital-wetzikon-wetzikon",
         "direktionsassistent-in-90-100-gzo-spital-wetzikon-wetzikon",
-        "assistant-e-de-direction-90-100-gzo-spital-wetzikon-wetzikon"
+        "assistant-e-de-direction-90-100-gzo-spital-wetzikon-wetzikon",
+        "assistant-executif-assistant-executif-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch"
+      ],
+      "de": [
+        "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch"
       ]
     },
     "postalCode": "8620",
@@ -5143,15 +5183,47 @@
       "en": {
         "direktionsassistent-in-90-100-gzo-wetzikon-ch": "ZH",
         "direktionsassistent-in-executive-assistant-senior-90-100-gzo-spital-wetzikon-wetzikon": "ZH",
-        "executive-assistant-90-100-gzo-spital-wetzikon-wetzikon": "ZH"
+        "executive-assistant-90-100-gzo-spital-wetzikon-wetzikon": "ZH",
+        "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch": "ZH"
       },
       "fr": {
         "direktionsassistent-in-90-100-gzo-wetzikon-ch": "ZH",
         "assistant-de-direction-dans-90-100-gzo-spital-wetzikon-wetzikon": "ZH",
         "direktionsassistent-in-90-100-gzo-spital-wetzikon-wetzikon": "ZH",
-        "assistant-e-de-direction-90-100-gzo-spital-wetzikon-wetzikon": "ZH"
+        "assistant-e-de-direction-90-100-gzo-spital-wetzikon-wetzikon": "ZH",
+        "assistant-executif-assistant-executif-senior-90-100-gzo-spital-wetzikon-wetzikon": "ZH",
+        "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch": "ZH"
+      },
+      "de": {
+        "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch": "ZH"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "path": "/cerca-lavoro-ticino/assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "path": "/en/find-jobs-zurich/assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "path": "/de/jobs-in-zurich/assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "path": "/fr/trouver-emploi-zurich/assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
+        "canton": "ZH"
+      }
+    ]
   },
   {
     "slug": "collaboratore-trice-in-gastronomie-80-befristet-per-1-jahr-con-option-auf-unbefristete-anstellung-gzo-spital-wetzikon",

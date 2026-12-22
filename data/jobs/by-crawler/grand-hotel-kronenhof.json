@@ -1,7 +1,7 @@
 {
   "crawlerKey": "grand-hotel-kronenhof",
-  "assembledAt": "2026-12-21T09:02:19.026Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T21:02:08.403Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "title": "Accountant (m/w/d)",
@@ -25,7 +25,7 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "jobStartDate": "2027-01-01T00:00:00.000000Z",
-      "validThrough": "2027-03-07T09:02:17.694Z",
+      "validThrough": "2027-03-07T21:02:06.196Z",
       "contract": "permanent",
       "employmentType": "full-time",
       "contractType": "permanent",
@@ -48,7 +48,7 @@
         "de": "buchhalter-m-w-d-kulm-hotel-st-moritz-st-moritz",
         "fr": "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz"
       },
-      "crawledAt": "2026-12-21T09:02:17.694Z",
+      "crawledAt": "2026-12-22T21:02:06.196Z",
       "id": "grand-hotel-kronenhof-06be0a2da9b8",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -78,15 +78,18 @@
         "de": [
           "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742",
           "buchhalter-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082",
-          "accountant-m-w-d-kulm-hotel-st-moritz"
+          "accountant-m-w-d-kulm-hotel-st-moritz",
+          "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz"
         ],
         "fr": [
           "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742",
           "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082",
-          "accountant-m-w-d-kulm-hotel-st-moritz"
+          "accountant-m-w-d-kulm-hotel-st-moritz",
+          "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz"
         ],
         "en": [
-          "accountant-m-w-d-kulm-hotel-st-moritz"
+          "accountant-m-w-d-kulm-hotel-st-moritz",
+          "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz"
         ]
       },
       "previousSlugs": [
@@ -94,7 +97,8 @@
         "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082",
         "accountant-m-w-d-kulm-hotel-st-moritz",
         "buchhalter-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082",
-        "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082"
+        "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz-a23082",
+        "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz"
       ],
       "previousSlugCantonByLocale": {
         "it": {
@@ -116,6 +120,142 @@
           "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
         }
       }
+    },
+    {
+      "title": "Office Employee - Steward (m/w/d)",
+      "slug": "office-employee-steward-m-w-d-grand-hotel-kronenhof-pontresina-762",
+      "url": "https://careers.kronenhof.com/en/vacancies/762",
+      "applyUrl": "https://careers.kronenhof.com/en/vacancies/762",
+      "company": "Grand Hotel Kronenhof",
+      "companyKey": "grand-hotel-kronenhof",
+      "companyDomain": "kronenhof.com",
+      "location": "Pontresina",
+      "addressLocality": "Pontresina",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "canton": "GR",
+      "country": "CH",
+      "category": "Turismo & Ospitalità",
+      "sector": "Hotellerie & Gastronomia",
+      "source": "kronenhof-dedicated-crawler",
+      "sourceLang": "en",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "jobStartDate": "2027-01-01T00:00:00.000000Z",
+      "validThrough": "2027-03-22T21:02:06.198Z",
+      "contract": "seasonal",
+      "employmentType": "full-time",
+      "contractType": "seasonal",
+      "description": "Office Employee - Steward (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: Saisonstelle / Seasonal. Start: 2027-01-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Cleanliness and Organization: You will ensure impeccable cleanliness and order in our high-end kitchen and the restaurant's back office.\n\n• Careful Handling: You will be responsible for the precise handling, cleaning, and storage of porcelain, silverware, glassware, and blackware.\n\n• Coordination and Organization: Ensure smooth operations through efficient organization and coordination of daily tasks.\n\n## This is you\n• Hospitality Experience: You bring solid experience from the hospitality industry, ideally in a high-demand environment.\n\n• Language Skills: You have verbal proficiency in Italian; German and English are advantageous.\n\n• Flexibility and Team Spirit: Your ability to adapt to changing requirements and work effectively within a dynamic team is a key strength.\n\n• Start: immediate or by agreement\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks.",
+      "titleByLocale": {
+        "it": "Office Employee - Steward (m/w/d)",
+        "de": "Office Employee - Steward (m/w/d)",
+        "en": "Office Employee - Steward (m/w/d)",
+        "fr": "Office Employee - Steward (m/w/d)"
+      },
+      "descriptionByLocale": {
+        "en": "Office Employee - Steward (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: Saisonstelle / Seasonal. Start: 2027-01-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Cleanliness and Organization: You will ensure impeccable cleanliness and order in our high-end kitchen and the restaurant's back office.\n\n• Careful Handling: You will be responsible for the precise handling, cleaning, and storage of porcelain, silverware, glassware, and blackware.\n\n• Coordination and Organization: Ensure smooth operations through efficient organization and coordination of daily tasks.\n\n## This is you\n• Hospitality Experience: You bring solid experience from the hospitality industry, ideally in a high-demand environment.\n\n• Language Skills: You have verbal proficiency in Italian; German and English are advantageous.\n\n• Flexibility and Team Spirit: Your ability to adapt to changing requirements and work effectively within a dynamic team is a key strength.\n\n• Start: immediate or by agreement\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks.",
+        "it": "Office Employee - Steward (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: Saisonstelle / Seasonal. Start: 2027-01-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Cleanliness and Organization: You will ensure impeccable cleanliness and order in our high-end kitchen and the restaurant's back office.\n\n• Careful Handling: You will be responsible for the precise handling, cleaning, and storage of porcelain, silverware, glassware, and blackware.\n\n• Coordination and Organization: Ensure smooth operations through efficient organization and coordination of daily tasks.\n\n## This is you\n• Hospitality Experience: You bring solid experience from the hospitality industry, ideally in a high-demand environment.\n\n• Language Skills: You have verbal proficiency in Italian; German and English are advantageous.\n\n• Flexibility and Team Spirit: Your ability to adapt to changing requirements and work effectively within a dynamic team is a key strength.\n\n• Start: immediate or by agreement\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks.",
+        "de": "Office Employee - Steward (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: Saisonstelle / Seasonal. Start: 2027-01-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Cleanliness and Organization: You will ensure impeccable cleanliness and order in our high-end kitchen and the restaurant's back office.\n\n• Careful Handling: You will be responsible for the precise handling, cleaning, and storage of porcelain, silverware, glassware, and blackware.\n\n• Coordination and Organization: Ensure smooth operations through efficient organization and coordination of daily tasks.\n\n## This is you\n• Hospitality Experience: You bring solid experience from the hospitality industry, ideally in a high-demand environment.\n\n• Language Skills: You have verbal proficiency in Italian; German and English are advantageous.\n\n• Flexibility and Team Spirit: Your ability to adapt to changing requirements and work effectively within a dynamic team is a key strength.\n\n• Start: immediate or by agreement\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks.",
+        "fr": "Office Employee - Steward (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: Saisonstelle / Seasonal. Start: 2027-01-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Cleanliness and Organization: You will ensure impeccable cleanliness and order in our high-end kitchen and the restaurant's back office.\n\n• Careful Handling: You will be responsible for the precise handling, cleaning, and storage of porcelain, silverware, glassware, and blackware.\n\n• Coordination and Organization: Ensure smooth operations through efficient organization and coordination of daily tasks.\n\n## This is you\n• Hospitality Experience: You bring solid experience from the hospitality industry, ideally in a high-demand environment.\n\n• Language Skills: You have verbal proficiency in Italian; German and English are advantageous.\n\n• Flexibility and Team Spirit: Your ability to adapt to changing requirements and work effectively within a dynamic team is a key strength.\n\n• Start: immediate or by agreement\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks."
+      },
+      "slugByLocale": {
+        "it": "office-employee-steward-m-w-d-grand-hotel-kronenhof-pontresina-762",
+        "en": "office-employee-steward-m-w-d-grand-hotel-kronenhof-pontresina-762",
+        "de": "office-employee-steward-m-w-d-grand-hotel-kronenhof-pontresina-762",
+        "fr": "office-employee-steward-m-w-d-grand-hotel-kronenhof-pontresina-762"
+      },
+      "crawledAt": "2026-12-22T21:02:06.198Z",
+      "id": "grand-hotel-kronenhof-89df2eaa3225",
+      "needsRetranslation": true,
+      "salaryMin": 62000,
+      "salaryMax": 78000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 78000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Via Maistra",
+      "postalCode": "7504",
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:02:06.198Z"
+    },
+    {
+      "title": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d)",
+      "slug": "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d-grand-hotel-kronenhof",
+      "url": "https://careers.kronenhof.com/en/vacancies/756",
+      "applyUrl": "https://careers.kronenhof.com/en/vacancies/756",
+      "company": "Grand Hotel Kronenhof",
+      "companyKey": "grand-hotel-kronenhof",
+      "companyDomain": "kronenhof.com",
+      "location": "Pontresina",
+      "addressLocality": "Pontresina",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "canton": "GR",
+      "country": "CH",
+      "category": "Turismo & Ospitalità",
+      "sector": "Hotellerie & Gastronomia",
+      "source": "kronenhof-dedicated-crawler",
+      "sourceLang": "en",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "jobStartDate": "2027-01-15T00:00:00.000000Z",
+      "validThrough": "2027-02-05T21:02:06.200Z",
+      "contract": "temporary",
+      "employmentType": "full-time",
+      "contractType": "temporary",
+      "description": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: temporary. Start: 2027-01-15.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Check-ins & Check-outs: Professionally and warmly welcome and bid farewell to our guests.\n\n• Greeting arriving guests: Ensure guests feel comfortable and at home from the very first moment.\n\n• Invoice preparation: Create and manage guest invoices with the utmost precision.\n\n• Weekly program planning: Organize and coordinate weekly programs for our guests.\n\n• Reservations: Handle and process reservations with great attention to detail.\n\n• Internal communication: Ensure seamless communication with other departments for optimal guest service.\n\n## This is you\n• Genuine hospitality & charisma: Your natural warmth and keen understanding of our distinguished guests' needs make you the perfect representative of our hotel.\n\n• Polished appearance & excellent manners: Your well-groomed appearance and refined etiquette leave a lasting impression on our guests.\n\n• Team spirit & communication skills: You enjoy working in a team, are communicative, and display great flexibility.\n\n• Exceptional guest service orientation: As the first point of contact for our high-profile guests, you provide outstanding service and set new standards in guest care.\n\n• Solid education & experience: You have completed vocational training in luxury hospitality and bring at least two years of experience in the 5-star hotel industry, ensuring comprehensive expertise in front office operations.\n\n• Language skills: Fluency in German and English is essential. Additional language skills, particularly in Italian and/or French, are a plus.\n\n• Technical expertise: You are proficient in using Opera Cloud as well as Microsoft Word, Excel, and Outlook.\n\n• A valid driving licence is required.\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks.",
+      "titleByLocale": {
+        "en": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d)",
+        "it": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d)",
+        "de": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d)",
+        "fr": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d)"
+      },
+      "descriptionByLocale": {
+        "en": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: temporary. Start: 2027-01-15.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Check-ins & Check-outs: Professionally and warmly welcome and bid farewell to our guests.\n\n• Greeting arriving guests: Ensure guests feel comfortable and at home from the very first moment.\n\n• Invoice preparation: Create and manage guest invoices with the utmost precision.\n\n• Weekly program planning: Organize and coordinate weekly programs for our guests.\n\n• Reservations: Handle and process reservations with great attention to detail.\n\n• Internal communication: Ensure seamless communication with other departments for optimal guest service.\n\n## This is you\n• Genuine hospitality & charisma: Your natural warmth and keen understanding of our distinguished guests' needs make you the perfect representative of our hotel.\n\n• Polished appearance & excellent manners: Your well-groomed appearance and refined etiquette leave a lasting impression on our guests.\n\n• Team spirit & communication skills: You enjoy working in a team, are communicative, and display great flexibility.\n\n• Exceptional guest service orientation: As the first point of contact for our high-profile guests, you provide outstanding service and set new standards in guest care.\n\n• Solid education & experience: You have completed vocational training in luxury hospitality and bring at least two years of experience in the 5-star hotel industry, ensuring comprehensive expertise in front office operations.\n\n• Language skills: Fluency in German and English is essential. Additional language skills, particularly in Italian and/or French, are a plus.\n\n• Technical expertise: You are proficient in using Opera Cloud as well as Microsoft Word, Excel, and Outlook.\n\n• A valid driving licence is required.\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks.",
+        "it": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: temporary. Start: 2027-01-15.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Check-ins & Check-outs: Professionally and warmly welcome and bid farewell to our guests.\n\n• Greeting arriving guests: Ensure guests feel comfortable and at home from the very first moment.\n\n• Invoice preparation: Create and manage guest invoices with the utmost precision.\n\n• Weekly program planning: Organize and coordinate weekly programs for our guests.\n\n• Reservations: Handle and process reservations with great attention to detail.\n\n• Internal communication: Ensure seamless communication with other departments for optimal guest service.\n\n## This is you\n• Genuine hospitality & charisma: Your natural warmth and keen understanding of our distinguished guests' needs make you the perfect representative of our hotel.\n\n• Polished appearance & excellent manners: Your well-groomed appearance and refined etiquette leave a lasting impression on our guests.\n\n• Team spirit & communication skills: You enjoy working in a team, are communicative, and display great flexibility.\n\n• Exceptional guest service orientation: As the first point of contact for our high-profile guests, you provide outstanding service and set new standards in guest care.\n\n• Solid education & experience: You have completed vocational training in luxury hospitality and bring at least two years of experience in the 5-star hotel industry, ensuring comprehensive expertise in front office operations.\n\n• Language skills: Fluency in German and English is essential. Additional language skills, particularly in Italian and/or French, are a plus.\n\n• Technical expertise: You are proficient in using Opera Cloud as well as Microsoft Word, Excel, and Outlook.\n\n• A valid driving licence is required.\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks.",
+        "de": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: temporary. Start: 2027-01-15.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Check-ins & Check-outs: Professionally and warmly welcome and bid farewell to our guests.\n\n• Greeting arriving guests: Ensure guests feel comfortable and at home from the very first moment.\n\n• Invoice preparation: Create and manage guest invoices with the utmost precision.\n\n• Weekly program planning: Organize and coordinate weekly programs for our guests.\n\n• Reservations: Handle and process reservations with great attention to detail.\n\n• Internal communication: Ensure seamless communication with other departments for optimal guest service.\n\n## This is you\n• Genuine hospitality & charisma: Your natural warmth and keen understanding of our distinguished guests' needs make you the perfect representative of our hotel.\n\n• Polished appearance & excellent manners: Your well-groomed appearance and refined etiquette leave a lasting impression on our guests.\n\n• Team spirit & communication skills: You enjoy working in a team, are communicative, and display great flexibility.\n\n• Exceptional guest service orientation: As the first point of contact for our high-profile guests, you provide outstanding service and set new standards in guest care.\n\n• Solid education & experience: You have completed vocational training in luxury hospitality and bring at least two years of experience in the 5-star hotel industry, ensuring comprehensive expertise in front office operations.\n\n• Language skills: Fluency in German and English is essential. Additional language skills, particularly in Italian and/or French, are a plus.\n\n• Technical expertise: You are proficient in using Opera Cloud as well as Microsoft Word, Excel, and Outlook.\n\n• A valid driving licence is required.\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks.",
+        "fr": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d) — Grand Hotel Kronenhof, Pontresina (Engadin, Graubünden). Workload: 100%. Contract: temporary. Start: 2027-01-15.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture:\n\n## This is what you move with us\n• Check-ins & Check-outs: Professionally and warmly welcome and bid farewell to our guests.\n\n• Greeting arriving guests: Ensure guests feel comfortable and at home from the very first moment.\n\n• Invoice preparation: Create and manage guest invoices with the utmost precision.\n\n• Weekly program planning: Organize and coordinate weekly programs for our guests.\n\n• Reservations: Handle and process reservations with great attention to detail.\n\n• Internal communication: Ensure seamless communication with other departments for optimal guest service.\n\n## This is you\n• Genuine hospitality & charisma: Your natural warmth and keen understanding of our distinguished guests' needs make you the perfect representative of our hotel.\n\n• Polished appearance & excellent manners: Your well-groomed appearance and refined etiquette leave a lasting impression on our guests.\n\n• Team spirit & communication skills: You enjoy working in a team, are communicative, and display great flexibility.\n\n• Exceptional guest service orientation: As the first point of contact for our high-profile guests, you provide outstanding service and set new standards in guest care.\n\n• Solid education & experience: You have completed vocational training in luxury hospitality and bring at least two years of experience in the 5-star hotel industry, ensuring comprehensive expertise in front office operations.\n\n• Language skills: Fluency in German and English is essential. Additional language skills, particularly in Italian and/or French, are a plus.\n\n• Technical expertise: You are proficient in using Opera Cloud as well as Microsoft Word, Excel, and Outlook.\n\n• A valid driving licence is required.\n\n## Benefits\nAt Kulm Group, our employees are the heart of our success. We offer attractive development opportunities, comfortable accommodations, affordable meals in the staff restaurant, and numerous perks."
+      },
+      "slugByLocale": {
+        "it": "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d-grand-hotel-kronenhof",
+        "en": "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d-grand-hotel-kronenhof",
+        "de": "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d-grand-hotel-kronenhof",
+        "fr": "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d-grand-hotel-kronenhof"
+      },
+      "crawledAt": "2026-12-22T21:02:06.200Z",
+      "id": "grand-hotel-kronenhof-cb29ff7653cd",
+      "needsRetranslation": true,
+      "salaryMin": 62000,
+      "salaryMax": 78000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 78000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Via Maistra",
+      "postalCode": "7504",
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:02:06.200Z"
     }
   ]
 }

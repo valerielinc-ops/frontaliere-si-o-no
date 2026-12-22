@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rennbahnklinik",
-  "assembledAt": "2026-12-20T22:03:57.511Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T21:06:53.295Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "rennbahnklinik-56d6e1ef71bf",
@@ -35,7 +35,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/assistenzarzt-aerztin-sport-orthopaedie",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:46.830Z",
+      "crawledAt": "2026-12-22T21:06:46.081Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -94,6 +94,12 @@
         "it": [
           "assistente-medico-sport-ortopedia-100-rennbahnklinik-muttenz",
           "assistenzarzt-arztin-sport-orthopadie-100-rennbahnklinik-muttenz"
+        ],
+        "en": [
+          "assistenzarzt-arztin-sport-orthopadie-100-rennbahnklinik-muttenz"
+        ],
+        "fr": [
+          "assistenzarzt-arztin-sport-orthopadie-100-rennbahnklinik-muttenz"
         ]
       },
       "firstSeenAt": "2026-05-19T20:46:06.876Z",
@@ -111,7 +117,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:03:46.830Z",
+      "validThrough": "2027-01-21T21:06:46.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -145,7 +151,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/pflegefachperson-hf",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:46.172Z",
+      "crawledAt": "2026-12-22T21:06:45.446Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -194,7 +200,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:03:46.172Z",
+      "validThrough": "2027-02-01T21:06:45.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -229,7 +235,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/technische-operationsfachkraft-toa",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:45.522Z",
+      "crawledAt": "2026-12-22T21:06:44.826Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -296,10 +302,15 @@
         ],
         "en": [
           "surgical-operations-technician-toa-80-100-rennbahnklinik-muttenz",
-          "technical-n-operations-specialist-toa-80-100-rennbahnklinik-muttenz"
+          "technical-n-operations-specialist-toa-80-100-rennbahnklinik-muttenz",
+          "technische-r-operationsfachfrau-mann-toa-80-100-rennbahnklinik-muttenz"
         ],
         "fr": [
-          "technicien-ne-en-salle-d-operation-toa-80-100-rennbahnklinik-muttenz"
+          "technicien-ne-en-salle-d-operation-toa-80-100-rennbahnklinik-muttenz",
+          "technische-r-operationsfachfrau-mann-toa-80-100-rennbahnklinik-muttenz"
+        ],
+        "de": [
+          "technische-r-operationsfachfrau-mann-toa-80-100-rennbahnklinik-muttenz"
         ]
       },
       "firstSeenAt": "2026-05-19T20:46:03.110Z",
@@ -317,7 +328,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:03:45.522Z",
+      "validThrough": "2027-01-21T21:06:44.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -351,7 +362,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/unterassistenz",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:44.867Z",
+      "crawledAt": "2026-12-22T21:06:44.206Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -394,7 +405,11 @@
           "unterassistent-in-sport-orthopadie-100-rennbahnklinik-muttenz"
         ],
         "fr": [
-          "assistant-e-en-sport-orthopedie-100-rennbahnklinik-muttenz"
+          "assistant-e-en-sport-orthopedie-100-rennbahnklinik-muttenz",
+          "unterassistent-in-sport-orthopadie-100-rennbahnklinik-muttenz"
+        ],
+        "en": [
+          "unterassistent-in-sport-orthopadie-100-rennbahnklinik-muttenz"
         ]
       },
       "firstSeenAt": "2026-05-19T20:45:59.958Z",
@@ -412,7 +427,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:03:44.867Z",
+      "validThrough": "2027-01-21T21:06:44.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -446,7 +461,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/physiotherapeut-in",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:44.211Z",
+      "crawledAt": "2026-12-22T21:06:43.586Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -495,7 +510,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T22:03:44.211Z",
+      "validThrough": "2027-01-26T21:06:43.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -530,7 +545,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/pflegepraktikum-fuer-medizinstudierende",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:43.545Z",
+      "crawledAt": "2026-12-22T21:06:42.960Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -568,6 +583,12 @@
         "it": [
           "pflegepraktikum-per-medizinstudierende-100-rennbahnklinik-muttenz",
           "pflegepraktikum-fur-medizinstudierende-100-rennbahnklinik-muttenz"
+        ],
+        "en": [
+          "pflegepraktikum-fur-medizinstudierende-100-rennbahnklinik-muttenz"
+        ],
+        "fr": [
+          "pflegepraktikum-fur-medizinstudierende-100-rennbahnklinik-muttenz"
         ]
       },
       "firstSeenAt": "2026-05-19T20:45:57.293Z",
@@ -585,7 +606,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:03:43.545Z",
+      "validThrough": "2027-01-21T21:06:42.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +641,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/medizinische-praxisassistent-in-efz-im-labor",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:42.849Z",
+      "crawledAt": "2026-12-22T21:06:42.339Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -671,7 +692,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T22:03:42.849Z",
+      "validThrough": "2027-01-26T21:06:42.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -706,7 +727,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/fachperson-gesundheit-fage",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:42.201Z",
+      "crawledAt": "2026-12-22T21:06:41.720Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -760,6 +781,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-fage-80-100-rennbahnklinik-muttenz"
+        ],
+        "en": [
+          "fachperson-gesundheit-fage-80-100-rennbahnklinik-muttenz"
+        ],
+        "fr": [
+          "fachperson-gesundheit-fage-80-100-rennbahnklinik-muttenz"
         ]
       },
       "firstSeenAt": "2026-08-10T21:58:09.557Z",
@@ -777,7 +804,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:03:42.201Z",
+      "validThrough": "2027-01-21T21:06:41.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +839,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/dipl-pflegefachperson",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:41.555Z",
+      "crawledAt": "2026-12-22T21:06:41.093Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -842,6 +869,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-hf-mit-nachdiplom-uberwachungspflege-90-rennbahnklinik-muttenz"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-mit-nachdiplom-uberwachungspflege-90-rennbahnklinik-muttenz"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-mit-nachdiplom-uberwachungspflege-90-rennbahnklinik-muttenz"
         ]
       },
       "firstSeenAt": "2026-12-15T10:55:25.777Z",
@@ -859,7 +892,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:03:41.555Z",
+      "validThrough": "2027-03-15T21:06:41.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -894,7 +927,7 @@
       "url": "https://www.rennbahnklinik.ch/jobs/anästhesiepflege",
       "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:03:40.858Z",
+      "crawledAt": "2026-12-22T21:06:40.494Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -945,6 +978,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-experte-expertin-anasthesiepflege-nds-hf-auf-abruf-rennbahnklinik-muttenz"
+        ],
+        "en": [
+          "dipl-experte-expertin-anasthesiepflege-nds-hf-auf-abruf-rennbahnklinik-muttenz"
+        ],
+        "fr": [
+          "dipl-experte-expertin-anasthesiepflege-nds-hf-auf-abruf-rennbahnklinik-muttenz"
         ]
       },
       "firstSeenAt": "2026-12-15T10:55:25.034Z",
@@ -962,8 +1001,88 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:03:40.858Z",
+      "validThrough": "2027-03-15T21:06:40.494Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rennbahnklinik-5702f0947382",
+      "slug": "collaboratore-trice-medizintechnik-technische-infrastruktur-80-100-rennbahnklinik-muttenz",
+      "slugByLocale": {
+        "de": "mitarbeiter-in-medizintechnik-technische-infrastruktur-80-100-rennbahnklinik-muttenz",
+        "it": "collaboratore-trice-medizintechnik-technische-infrastruktur-80-100-rennbahnklinik-muttenz",
+        "en": "mitarbeiter-in-medizintechnik-technische-infrastruktur-80-100-rennbahnklinik-muttenz",
+        "fr": "mitarbeiter-in-medizintechnik-technische-infrastruktur-80-100-rennbahnklinik-muttenz"
+      },
+      "company": "Rennbahnklinik",
+      "companyKey": "rennbahnklinik",
+      "companyDomain": "rennbahnklinik.ch",
+      "title": "Mitarbeiter/in Medizintechnik & technische Infrastruktur 80-100%",
+      "titleByLocale": {
+        "de": "Mitarbeiter/in Medizintechnik & technische Infrastruktur 80-100%",
+        "it": "Collaboratore/trice Medizintechnik & technische Infrastruktur 80-100%",
+        "en": "Mitarbeiter/in Medizintechnik & technische Infrastruktur 80-100%",
+        "fr": "Mitarbeiter/in Medizintechnik & technische Infrastruktur 80-100%"
+      },
+      "description": "Die Rennbahnklinik ist führend in der ganzheitlichen Betreuung aktiver Menschen. Zu den Kernkompetenzen der Klinik gehören Orthopädie, Sportmedizin, Physiotherapie und funktionelle Diagnostik. Seit über 45 Jahren arbeitet das Team mit Athleten und Verbänden verschiedenster Sportarten zusammen und hat dabei höchste Standards entwickelt. Zur Erweiterung unseres Teams suchen wir nach Vereinbarung eine/n:\n\nMitarbeiter/in Medizintechnik & technische Infrastruktur\n\nAls verantwortliche Mitarbeiter/in stellst du den koordinierten, nachvollziehbar dokumentierten und sicheren Betreuung der medizintechnischen Geräte sowie der technischen Infrastruktur sicher. Die Funktion organisiert Wartungen, Prüfungen und Störungsbehebungen, betreut die zugehörigen Daten und Dokumentationen und übernimmt definierte Aufgaben in Arbeitssicherheit und Brandschutz. Deine Aufgaben: Medizintechnik\n• Wartungen, Reparaturen, Störungsbehebungen, Prüfungen (STK) und Qualifizierungen koordinieren, begleiten und dokumentieren.\n• Kontrollrundgänge, Temperatur- und Alarmkontrollen sowie Medizinprodukte-Vigilance sicherstellen. Gebäudetechnik und Anlagenmanagement\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Arbeitssicherheit, Gesundheitsschutz und Brandschutz\n• Übertragene SiBe-Aufgaben wahrnehmen, insbesondere Gefährdungsermittlungen, Schulungen, Löschübungen und Audits.\n• Erforderliche Massnahmen koordinieren, dokumentieren und nachverfolgen. Projekte und Zusammenarbeit\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Du bringst mit:\n• Technische Grundausbildung mit relevanter Berufserfahrung.\n• Erfahrung in Wartungsplanung, Anlagenmanagement und Dienstleisterkoordination.\n• Kenntnisse in Medizintechnik, Arbeitssicherheit/Gesundheitsschutz und Brandschutz oder entsprechende Weiterbildungsbereitschaft.\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise sowie stufengerechte Kommunikationsfähigkeit.\n• Unternehmerisches Denken\n• Sehr gute Deutschkenntnisse in Wort und Schrift Wir bieten an:\n• Interessante, anspruchsvolle und abwechslungsreiche Tätigkeit\n• Modernes, dynamisches Arbeitsumfeld\n• Eigenverantwortliches Arbeiten in einem kleinen engagierten Team\n• Attraktive Anstellungsbedingungen\n• Flache Hierarchien und kurze Entscheidungswege\n• Weiterbildungsmöglichkeiten Du bist fühlst dich diesen anspruchsvollen Herausforderungen gewachsen? Dann sende uns deine vollständigen Bewerbungsunterlagen via untenstehendes Bewerbungsformular. Wir freuen uns auf dich! Jobangaben Seitentitle Pensum Frühester Startzeitpunkt Personalien Vorname Nachname Adresse Postleitzahl Ort Geburtsdatum Nationalität Arbeitsbewilligung (wenn nicht Nationalität CH) E-Mail Telefon Dokumente hochladen Motivationsschreiben Lebenslauf inkl. Foto Diplome, Zeugnisse und andere Dokumente (Empfehlung, Referenz etc.) Ich habe die Datenschutzerklärung gelesen und akzeptiert. Absenden Unsere Kompetenzen Patientinnen und Patienten der Rennbahnklinik profitieren von einer ganzheitlichen Behandlung unter einem Dach. Unsere Spezialisten betreuen und behandeln Sie von der Diagnose, über die Operation bis hin zur Rehabilitation.\n• Orthopädie\n• Sportmedizin\n• Handchirurgie\n• Physiotherapie\n• Leistungsdiagnostik\n• Biomechanik\n• Betriebliches Gesundheitsmanagement\n• Training Unsere Kompetenzen Unser Qualitätsanspruch Unser Qualitätsanspruch Die #1 in der Region :\n• Höchste Qualität der Behandlung\n• Höchste Patientenzufriedenheit\n• Tiefste Kosten Mehr dazu",
+      "descriptionByLocale": {
+        "de": "Die Rennbahnklinik ist führend in der ganzheitlichen Betreuung aktiver Menschen. Zu den Kernkompetenzen der Klinik gehören Orthopädie, Sportmedizin, Physiotherapie und funktionelle Diagnostik. Seit über 45 Jahren arbeitet das Team mit Athleten und Verbänden verschiedenster Sportarten zusammen und hat dabei höchste Standards entwickelt. Zur Erweiterung unseres Teams suchen wir nach Vereinbarung eine/n:\n\nMitarbeiter/in Medizintechnik & technische Infrastruktur\n\nAls verantwortliche Mitarbeiter/in stellst du den koordinierten, nachvollziehbar dokumentierten und sicheren Betreuung der medizintechnischen Geräte sowie der technischen Infrastruktur sicher. Die Funktion organisiert Wartungen, Prüfungen und Störungsbehebungen, betreut die zugehörigen Daten und Dokumentationen und übernimmt definierte Aufgaben in Arbeitssicherheit und Brandschutz. Deine Aufgaben: Medizintechnik\n• Wartungen, Reparaturen, Störungsbehebungen, Prüfungen (STK) und Qualifizierungen koordinieren, begleiten und dokumentieren.\n• Kontrollrundgänge, Temperatur- und Alarmkontrollen sowie Medizinprodukte-Vigilance sicherstellen. Gebäudetechnik und Anlagenmanagement\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Arbeitssicherheit, Gesundheitsschutz und Brandschutz\n• Übertragene SiBe-Aufgaben wahrnehmen, insbesondere Gefährdungsermittlungen, Schulungen, Löschübungen und Audits.\n• Erforderliche Massnahmen koordinieren, dokumentieren und nachverfolgen. Projekte und Zusammenarbeit\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Du bringst mit:\n• Technische Grundausbildung mit relevanter Berufserfahrung.\n• Erfahrung in Wartungsplanung, Anlagenmanagement und Dienstleisterkoordination.\n• Kenntnisse in Medizintechnik, Arbeitssicherheit/Gesundheitsschutz und Brandschutz oder entsprechende Weiterbildungsbereitschaft.\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise sowie stufengerechte Kommunikationsfähigkeit.\n• Unternehmerisches Denken\n• Sehr gute Deutschkenntnisse in Wort und Schrift Wir bieten an:\n• Interessante, anspruchsvolle und abwechslungsreiche Tätigkeit\n• Modernes, dynamisches Arbeitsumfeld\n• Eigenverantwortliches Arbeiten in einem kleinen engagierten Team\n• Attraktive Anstellungsbedingungen\n• Flache Hierarchien und kurze Entscheidungswege\n• Weiterbildungsmöglichkeiten Du bist fühlst dich diesen anspruchsvollen Herausforderungen gewachsen? Dann sende uns deine vollständigen Bewerbungsunterlagen via untenstehendes Bewerbungsformular. Wir freuen uns auf dich! Jobangaben Seitentitle Pensum Frühester Startzeitpunkt Personalien Vorname Nachname Adresse Postleitzahl Ort Geburtsdatum Nationalität Arbeitsbewilligung (wenn nicht Nationalität CH) E-Mail Telefon Dokumente hochladen Motivationsschreiben Lebenslauf inkl. Foto Diplome, Zeugnisse und andere Dokumente (Empfehlung, Referenz etc.) Ich habe die Datenschutzerklärung gelesen und akzeptiert. Absenden Unsere Kompetenzen Patientinnen und Patienten der Rennbahnklinik profitieren von einer ganzheitlichen Behandlung unter einem Dach. Unsere Spezialisten betreuen und behandeln Sie von der Diagnose, über die Operation bis hin zur Rehabilitation.\n• Orthopädie\n• Sportmedizin\n• Handchirurgie\n• Physiotherapie\n• Leistungsdiagnostik\n• Biomechanik\n• Betriebliches Gesundheitsmanagement\n• Training Unsere Kompetenzen Unser Qualitätsanspruch Unser Qualitätsanspruch Die #1 in der Region :\n• Höchste Qualität der Behandlung\n• Höchste Patientenzufriedenheit\n• Tiefste Kosten Mehr dazu",
+        "it": "Die Rennbahnklinik ist führend in der ganzheitlichen Betreuung aktiver Menschen. Zu den Kernkompetenzen der Klinik gehören Orthopädie, Sportmedizin, Physiotherapie und funktionelle Diagnostik. Seit über 45 Jahren arbeitet das Team mit Athleten und Verbänden verschiedenster Sportarten zusammen und hat dabei höchste Standards entwickelt. Zur Erweiterung unseres Teams suchen wir nach Vereinbarung eine/n:\n\nMitarbeiter/in Medizintechnik & technische Infrastruktur\n\nAls verantwortliche Mitarbeiter/in stellst du den koordinierten, nachvollziehbar dokumentierten und sicheren Betreuung der medizintechnischen Geräte sowie der technischen Infrastruktur sicher. Die Funktion organisiert Wartungen, Prüfungen und Störungsbehebungen, betreut die zugehörigen Daten und Dokumentationen und übernimmt definierte Aufgaben in Arbeitssicherheit und Brandschutz. Deine Aufgaben: Medizintechnik\n• Wartungen, Reparaturen, Störungsbehebungen, Prüfungen (STK) und Qualifizierungen koordinieren, begleiten und dokumentieren.\n• Kontrollrundgänge, Temperatur- und Alarmkontrollen sowie Medizinprodukte-Vigilance sicherstellen. Gebäudetechnik und Anlagenmanagement\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Arbeitssicherheit, Gesundheitsschutz und Brandschutz\n• Übertragene SiBe-Aufgaben wahrnehmen, insbesondere Gefährdungsermittlungen, Schulungen, Löschübungen und Audits.\n• Erforderliche Massnahmen koordinieren, dokumentieren und nachverfolgen. Projekte und Zusammenarbeit\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Du bringst mit:\n• Technische Grundausbildung mit relevanter Berufserfahrung.\n• Erfahrung in Wartungsplanung, Anlagenmanagement und Dienstleisterkoordination.\n• Kenntnisse in Medizintechnik, Arbeitssicherheit/Gesundheitsschutz und Brandschutz oder entsprechende Weiterbildungsbereitschaft.\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise sowie stufengerechte Kommunikationsfähigkeit.\n• Unternehmerisches Denken\n• Sehr gute Deutschkenntnisse in Wort und Schrift Wir bieten an:\n• Interessante, anspruchsvolle und abwechslungsreiche Tätigkeit\n• Modernes, dynamisches Arbeitsumfeld\n• Eigenverantwortliches Arbeiten in einem kleinen engagierten Team\n• Attraktive Anstellungsbedingungen\n• Flache Hierarchien und kurze Entscheidungswege\n• Weiterbildungsmöglichkeiten Du bist fühlst dich diesen anspruchsvollen Herausforderungen gewachsen? Dann sende uns deine vollständigen Bewerbungsunterlagen via untenstehendes Bewerbungsformular. Wir freuen uns auf dich! Jobangaben Seitentitle Pensum Frühester Startzeitpunkt Personalien Vorname Nachname Adresse Postleitzahl Ort Geburtsdatum Nationalität Arbeitsbewilligung (wenn nicht Nationalität CH) E-Mail Telefon Dokumente hochladen Motivationsschreiben Lebenslauf inkl. Foto Diplome, Zeugnisse und andere Dokumente (Empfehlung, Referenz etc.) Ich habe die Datenschutzerklärung gelesen und akzeptiert. Absenden Unsere Kompetenzen Patientinnen und Patienten der Rennbahnklinik profitieren von einer ganzheitlichen Behandlung unter einem Dach. Unsere Spezialisten betreuen und behandeln Sie von der Diagnose, über die Operation bis hin zur Rehabilitation.\n• Orthopädie\n• Sportmedizin\n• Handchirurgie\n• Physiotherapie\n• Leistungsdiagnostik\n• Biomechanik\n• Betriebliches Gesundheitsmanagement\n• Training Unsere Kompetenzen Unser Qualitätsanspruch Unser Qualitätsanspruch Die #1 in der Region :\n• Höchste Qualität der Behandlung\n• Höchste Patientenzufriedenheit\n• Tiefste Kosten Mehr dazu",
+        "en": "Die Rennbahnklinik ist führend in der ganzheitlichen Betreuung aktiver Menschen. Zu den Kernkompetenzen der Klinik gehören Orthopädie, Sportmedizin, Physiotherapie und funktionelle Diagnostik. Seit über 45 Jahren arbeitet das Team mit Athleten und Verbänden verschiedenster Sportarten zusammen und hat dabei höchste Standards entwickelt. Zur Erweiterung unseres Teams suchen wir nach Vereinbarung eine/n:\n\nMitarbeiter/in Medizintechnik & technische Infrastruktur\n\nAls verantwortliche Mitarbeiter/in stellst du den koordinierten, nachvollziehbar dokumentierten und sicheren Betreuung der medizintechnischen Geräte sowie der technischen Infrastruktur sicher. Die Funktion organisiert Wartungen, Prüfungen und Störungsbehebungen, betreut die zugehörigen Daten und Dokumentationen und übernimmt definierte Aufgaben in Arbeitssicherheit und Brandschutz. Deine Aufgaben: Medizintechnik\n• Wartungen, Reparaturen, Störungsbehebungen, Prüfungen (STK) und Qualifizierungen koordinieren, begleiten und dokumentieren.\n• Kontrollrundgänge, Temperatur- und Alarmkontrollen sowie Medizinprodukte-Vigilance sicherstellen. Gebäudetechnik und Anlagenmanagement\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Arbeitssicherheit, Gesundheitsschutz und Brandschutz\n• Übertragene SiBe-Aufgaben wahrnehmen, insbesondere Gefährdungsermittlungen, Schulungen, Löschübungen und Audits.\n• Erforderliche Massnahmen koordinieren, dokumentieren und nachverfolgen. Projekte und Zusammenarbeit\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Du bringst mit:\n• Technische Grundausbildung mit relevanter Berufserfahrung.\n• Erfahrung in Wartungsplanung, Anlagenmanagement und Dienstleisterkoordination.\n• Kenntnisse in Medizintechnik, Arbeitssicherheit/Gesundheitsschutz und Brandschutz oder entsprechende Weiterbildungsbereitschaft.\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise sowie stufengerechte Kommunikationsfähigkeit.\n• Unternehmerisches Denken\n• Sehr gute Deutschkenntnisse in Wort und Schrift Wir bieten an:\n• Interessante, anspruchsvolle und abwechslungsreiche Tätigkeit\n• Modernes, dynamisches Arbeitsumfeld\n• Eigenverantwortliches Arbeiten in einem kleinen engagierten Team\n• Attraktive Anstellungsbedingungen\n• Flache Hierarchien und kurze Entscheidungswege\n• Weiterbildungsmöglichkeiten Du bist fühlst dich diesen anspruchsvollen Herausforderungen gewachsen? Dann sende uns deine vollständigen Bewerbungsunterlagen via untenstehendes Bewerbungsformular. Wir freuen uns auf dich! Jobangaben Seitentitle Pensum Frühester Startzeitpunkt Personalien Vorname Nachname Adresse Postleitzahl Ort Geburtsdatum Nationalität Arbeitsbewilligung (wenn nicht Nationalität CH) E-Mail Telefon Dokumente hochladen Motivationsschreiben Lebenslauf inkl. Foto Diplome, Zeugnisse und andere Dokumente (Empfehlung, Referenz etc.) Ich habe die Datenschutzerklärung gelesen und akzeptiert. Absenden Unsere Kompetenzen Patientinnen und Patienten der Rennbahnklinik profitieren von einer ganzheitlichen Behandlung unter einem Dach. Unsere Spezialisten betreuen und behandeln Sie von der Diagnose, über die Operation bis hin zur Rehabilitation.\n• Orthopädie\n• Sportmedizin\n• Handchirurgie\n• Physiotherapie\n• Leistungsdiagnostik\n• Biomechanik\n• Betriebliches Gesundheitsmanagement\n• Training Unsere Kompetenzen Unser Qualitätsanspruch Unser Qualitätsanspruch Die #1 in der Region :\n• Höchste Qualität der Behandlung\n• Höchste Patientenzufriedenheit\n• Tiefste Kosten Mehr dazu",
+        "fr": "Die Rennbahnklinik ist führend in der ganzheitlichen Betreuung aktiver Menschen. Zu den Kernkompetenzen der Klinik gehören Orthopädie, Sportmedizin, Physiotherapie und funktionelle Diagnostik. Seit über 45 Jahren arbeitet das Team mit Athleten und Verbänden verschiedenster Sportarten zusammen und hat dabei höchste Standards entwickelt. Zur Erweiterung unseres Teams suchen wir nach Vereinbarung eine/n:\n\nMitarbeiter/in Medizintechnik & technische Infrastruktur\n\nAls verantwortliche Mitarbeiter/in stellst du den koordinierten, nachvollziehbar dokumentierten und sicheren Betreuung der medizintechnischen Geräte sowie der technischen Infrastruktur sicher. Die Funktion organisiert Wartungen, Prüfungen und Störungsbehebungen, betreut die zugehörigen Daten und Dokumentationen und übernimmt definierte Aufgaben in Arbeitssicherheit und Brandschutz. Deine Aufgaben: Medizintechnik\n• Wartungen, Reparaturen, Störungsbehebungen, Prüfungen (STK) und Qualifizierungen koordinieren, begleiten und dokumentieren.\n• Kontrollrundgänge, Temperatur- und Alarmkontrollen sowie Medizinprodukte-Vigilance sicherstellen. Gebäudetechnik und Anlagenmanagement\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Arbeitssicherheit, Gesundheitsschutz und Brandschutz\n• Übertragene SiBe-Aufgaben wahrnehmen, insbesondere Gefährdungsermittlungen, Schulungen, Löschübungen und Audits.\n• Erforderliche Massnahmen koordinieren, dokumentieren und nachverfolgen. Projekte und Zusammenarbeit\n• Technische Wartungen, Reparaturen, Kontrollen (inkl. NIV) und externe FM-Dienstleister koordinieren und überwachen.\n• Anlagenmanagement (Campos), technische Dokumentationen, Zutrittskontrolle und Schliesssysteme betreuen. Du bringst mit:\n• Technische Grundausbildung mit relevanter Berufserfahrung.\n• Erfahrung in Wartungsplanung, Anlagenmanagement und Dienstleisterkoordination.\n• Kenntnisse in Medizintechnik, Arbeitssicherheit/Gesundheitsschutz und Brandschutz oder entsprechende Weiterbildungsbereitschaft.\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise sowie stufengerechte Kommunikationsfähigkeit.\n• Unternehmerisches Denken\n• Sehr gute Deutschkenntnisse in Wort und Schrift Wir bieten an:\n• Interessante, anspruchsvolle und abwechslungsreiche Tätigkeit\n• Modernes, dynamisches Arbeitsumfeld\n• Eigenverantwortliches Arbeiten in einem kleinen engagierten Team\n• Attraktive Anstellungsbedingungen\n• Flache Hierarchien und kurze Entscheidungswege\n• Weiterbildungsmöglichkeiten Du bist fühlst dich diesen anspruchsvollen Herausforderungen gewachsen? Dann sende uns deine vollständigen Bewerbungsunterlagen via untenstehendes Bewerbungsformular. Wir freuen uns auf dich! Jobangaben Seitentitle Pensum Frühester Startzeitpunkt Personalien Vorname Nachname Adresse Postleitzahl Ort Geburtsdatum Nationalität Arbeitsbewilligung (wenn nicht Nationalität CH) E-Mail Telefon Dokumente hochladen Motivationsschreiben Lebenslauf inkl. Foto Diplome, Zeugnisse und andere Dokumente (Empfehlung, Referenz etc.) Ich habe die Datenschutzerklärung gelesen und akzeptiert. Absenden Unsere Kompetenzen Patientinnen und Patienten der Rennbahnklinik profitieren von einer ganzheitlichen Behandlung unter einem Dach. Unsere Spezialisten betreuen und behandeln Sie von der Diagnose, über die Operation bis hin zur Rehabilitation.\n• Orthopädie\n• Sportmedizin\n• Handchirurgie\n• Physiotherapie\n• Leistungsdiagnostik\n• Biomechanik\n• Betriebliches Gesundheitsmanagement\n• Training Unsere Kompetenzen Unser Qualitätsanspruch Unser Qualitätsanspruch Die #1 in der Region :\n• Höchste Qualität der Behandlung\n• Höchste Patientenzufriedenheit\n• Tiefste Kosten Mehr dazu"
+      },
+      "needsRetranslation": true,
+      "location": "Muttenz",
+      "canton": "BL",
+      "url": "https://www.rennbahnklinik.ch/jobs/mitarbeiter-in-medizintechnik",
+      "source": "Rennbahnklinik Dedicated Parser (custom HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T21:06:39.862Z",
+      "addressLocality": "Muttenz",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4132",
+      "streetAddress": "Kriegackerstrasse 100",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.rennbahnklinik.ch/jobs/mitarbeiter-in-medizintechnik",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-medizintechnik-technische-infrastruktur-80-100-rennbahnklinik-muttenz"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-medizintechnik-technische-infrastruktur-80-100-rennbahnklinik-muttenz"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T21:06:39.862Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:06:39.862Z"
     }
   ]
 }
