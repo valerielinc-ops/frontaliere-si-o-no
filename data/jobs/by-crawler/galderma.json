@@ -1,7 +1,7 @@
 {
   "crawlerKey": "galderma",
-  "assembledAt": "2026-12-20T22:20:49.650Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:08:51.129Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "galderma-80dfba1c11f4",
@@ -35,7 +35,7 @@
       "url": "https://galderma.wd3.myworkdayjobs.com/en-US/External/job/Zug/Head-of-Global-Business-Services--GBS-_JR021691-1",
       "source": "Galderma Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T22:20:43.889Z",
+      "crawledAt": "2026-12-22T09:08:45.897Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -96,7 +96,7 @@
       },
       "streetAddress": "Zählerweg 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T22:20:43.889Z",
+      "validThrough": "2027-02-11T09:08:45.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://galderma.wd3.myworkdayjobs.com/en-US/External/job/Zug/Account-Manager-Aesthetics_JR021955",
       "source": "Galderma Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T22:20:43.518Z",
+      "crawledAt": "2026-12-22T09:08:45.517Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -149,6 +149,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "JR021955",
+      "previousSlugs": [
+        "account-manager-aesthetics-galderma-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "account-manager-aesthetics-galderma-ch"
@@ -157,9 +160,6 @@
           "account-manager-aesthetics-galderma-ch"
         ]
       },
-      "previousSlugs": [
-        "account-manager-aesthetics-galderma-ch"
-      ],
       "firstSeenAt": "2026-12-19T21:17:22.143Z",
       "salaryMin": 110500,
       "salaryMax": 169500,
@@ -188,7 +188,7 @@
       },
       "streetAddress": "Zählerweg 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T22:20:43.518Z",
+      "validThrough": "2027-02-28T09:08:45.517Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "url": "https://galderma.wd3.myworkdayjobs.com/en-US/External/job/Zug/Customer-Service-Specialist_JR021258-1",
       "source": "Galderma Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:20:43.119Z",
+      "crawledAt": "2026-12-22T09:08:45.121Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -288,7 +288,7 @@
       },
       "streetAddress": "Zählerweg 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T22:20:43.119Z",
+      "validThrough": "2027-01-25T09:08:45.121Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "flury-stiftung",
-  "assembledAt": "2026-12-20T22:24:26.535Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:16:51.515Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "flury-stiftung-e3c629d4f6e6",
@@ -34,7 +34,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-02/Lehrstelle%20Fachfperson%20Hotellerie-Hauswirtschaft%202027.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:21.052Z",
+      "crawledAt": "2026-12-22T09:16:46.742Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -75,11 +75,13 @@
         ],
         "en": [
           "apprenticeship-specialist-hotel-industry-housekeeping-efz-from-summer-2027-flury-stiftung-schiers",
-          "apprenticeship-in-the-hotel-industry-home-economics-efz-from-summer-2027-flury-stiftung-schiers"
+          "apprenticeship-in-the-hotel-industry-home-economics-efz-from-summer-2027-flury-stiftung-schiers",
+          "lehrstelle-fachperson-hotellerie-hauswirtschaft-efz-ab-sommer-2027-flury-stiftung-ch"
         ],
         "fr": [
           "apprentissage-specialise-dans-l-hotellerie-entretien-menager-efz-a-partir-de-l-ete-2027-flury-stiftung-schiers",
-          "apprenti-en-hotellerie-et-gestion-de-maison-efz-a-partir-de-l-ete-2027-flury-stiftung-schiers"
+          "apprenti-en-hotellerie-et-gestion-de-maison-efz-a-partir-de-l-ete-2027-flury-stiftung-schiers",
+          "lehrstelle-fachperson-hotellerie-hauswirtschaft-efz-ab-sommer-2027-flury-stiftung-ch"
         ]
       },
       "firstSeenAt": "2026-04-13T10:33:20.234Z",
@@ -110,7 +112,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:21.052Z",
+      "validThrough": "2027-01-21T09:16:46.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -144,7 +146,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-10/MPA_MZK.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:20.687Z",
+      "crawledAt": "2026-12-22T09:16:46.389Z",
       "addressLocality": "Klosters",
       "postalCode": "7250",
       "addressCountry": "CH",
@@ -197,7 +199,7 @@
       "addressRegion": "GR",
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:24:20.687Z",
+      "validThrough": "2027-01-21T09:16:46.389Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +233,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-03/Praxisassistenz%20Hausarztmedizin%2050-100%25.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:20.332Z",
+      "crawledAt": "2026-12-22T09:16:46.045Z",
       "addressLocality": "Klosters",
       "postalCode": "7250",
       "addressCountry": "CH",
@@ -296,7 +298,7 @@
       "addressRegion": "GR",
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:24:20.332Z",
+      "validThrough": "2027-01-21T09:16:46.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -330,7 +332,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-07/Inserat_Dipl_Pflegefachperson_Fachperson%20Gesundheit_80-100_0.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:19.968Z",
+      "crawledAt": "2026-12-22T09:16:45.684Z",
       "addressLocality": "Jenaz",
       "postalCode": "7233",
       "addressCountry": "CH",
@@ -433,7 +435,7 @@
       "addressRegion": "GR",
       "streetAddress": "Jenaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:24:19.968Z",
+      "validThrough": "2027-01-21T09:16:45.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -467,7 +469,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-10/Dipl.%20Pflegefachperson%20HF_FH%20%28w_m%29%2080-100%25%20AHS.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:19.599Z",
+      "crawledAt": "2026-12-22T09:16:45.324Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -531,7 +533,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:19.599Z",
+      "validThrough": "2027-01-21T09:16:45.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -565,7 +567,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/Assistenzperson%20Pflege%2080%25%20Altersheim%20Jenaz.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:19.225Z",
+      "crawledAt": "2026-12-22T09:16:44.956Z",
       "addressLocality": "Jenaz",
       "postalCode": "7233",
       "addressCountry": "CH",
@@ -617,7 +619,7 @@
       "addressRegion": "GR",
       "streetAddress": "Jenaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T22:24:19.225Z",
+      "validThrough": "2027-03-22T09:16:44.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -651,7 +653,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/26_11_06_FAGE%20oder%20HF%2080-100%25%20Altersheim%20Klosters_1.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:18.851Z",
+      "crawledAt": "2026-12-22T09:16:44.582Z",
       "addressLocality": "Klosters",
       "postalCode": "7250",
       "addressCountry": "CH",
@@ -706,7 +708,7 @@
       "addressRegion": "GR",
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:24:18.851Z",
+      "validThrough": "2027-02-05T09:16:44.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -740,7 +742,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/2026_11_06_Inserat%20FaGe%20Nachtwache%2030-50%25_AHK_0.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:18.475Z",
+      "crawledAt": "2026-12-22T09:16:44.200Z",
       "addressLocality": "Klosters",
       "postalCode": "7250",
       "addressCountry": "CH",
@@ -793,7 +795,7 @@
       "addressRegion": "GR",
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:24:18.475Z",
+      "validThrough": "2027-02-05T09:16:44.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +829,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/2026_11_%2006_Inserat%20FaGe%20Nachtwache-Splitting_100%25_AHK-AHS.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:18.100Z",
+      "crawledAt": "2026-12-22T09:16:43.828Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -891,7 +893,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T22:24:18.100Z",
+      "validThrough": "2027-02-05T09:16:43.828Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -925,7 +927,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2022-07/20220719Unterassistenz%20Chirurgie_0.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:17.723Z",
+      "crawledAt": "2026-12-22T09:16:43.463Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -989,7 +991,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:17.723Z",
+      "validThrough": "2027-01-21T09:16:43.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1023,7 +1025,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2023-06/20230426_unterassistenz_innere_medizin.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:17.337Z",
+      "crawledAt": "2026-12-22T09:16:43.092Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1088,7 +1090,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:17.337Z",
+      "validThrough": "2027-01-21T09:16:43.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1122,7 +1124,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-02/20220719%20Unterassistenz%20An%C3%A4sthesie.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:16.979Z",
+      "crawledAt": "2026-12-22T09:16:42.722Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1192,7 +1194,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:16.979Z",
+      "validThrough": "2027-01-21T09:16:42.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1226,7 +1228,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2023-08/assistenzarzt_innere_medizin_m_w_100.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:16.623Z",
+      "crawledAt": "2026-12-22T09:16:42.361Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1260,13 +1262,16 @@
           "assistenzarztin-assistenzarzt-innere-medizin-ab-2028-flury-stiftung-ch"
         ],
         "en": [
-          "assistenzarzt-innere-medizin-m-w-100-flury-stiftung-ch"
+          "assistenzarzt-innere-medizin-m-w-100-flury-stiftung-ch",
+          "assistenzarztin-assistenzarzt-innere-medizin-ab-2028-flury-stiftung-ch"
         ],
         "de": [
-          "assistenzarzt-innere-medizin-m-w-100-flury-stiftung-ch"
+          "assistenzarzt-innere-medizin-m-w-100-flury-stiftung-ch",
+          "assistenzarztin-assistenzarzt-innere-medizin-ab-2028-flury-stiftung-ch"
         ],
         "fr": [
-          "assistenzarzt-innere-medizin-m-w-100-flury-stiftung-ch"
+          "assistenzarzt-innere-medizin-m-w-100-flury-stiftung-ch",
+          "assistenzarztin-assistenzarzt-innere-medizin-ab-2028-flury-stiftung-ch"
         ]
       },
       "firstSeenAt": "2026-04-13T10:33:20.232Z",
@@ -1297,7 +1302,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:16.623Z",
+      "validThrough": "2027-01-21T09:16:42.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1331,7 +1336,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-03/Assistenz%C3%A4rztin_Assistenzarzt%20Chirurgie%20%28w_m%29_Neu_0.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:16.251Z",
+      "crawledAt": "2026-12-22T09:16:41.967Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1375,11 +1380,16 @@
         ],
         "en": [
           "assistenzarztin-assistenzarzt-chirurgie-flury-stiftung-ch",
-          "assistant-physician-surgery-flury-stiftung-schiers"
+          "assistant-physician-surgery-flury-stiftung-schiers",
+          "assistenzarztin-assistenzarzt-chirurgie-ab-2028-flury-stiftung-ch"
         ],
         "fr": [
           "assistenzarztin-assistenzarzt-chirurgie-flury-stiftung-ch",
-          "medecin-assistant-en-chirurgie-flury-stiftung-schiers"
+          "medecin-assistant-en-chirurgie-flury-stiftung-schiers",
+          "assistenzarztin-assistenzarzt-chirurgie-ab-2028-flury-stiftung-ch"
+        ],
+        "de": [
+          "assistenzarztin-assistenzarzt-chirurgie-ab-2028-flury-stiftung-ch"
         ]
       },
       "firstSeenAt": "2026-04-13T10:33:20.232Z",
@@ -1410,7 +1420,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:16.251Z",
+      "validThrough": "2027-01-21T09:16:41.967Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1444,7 +1454,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-10/MPA%20oder%20FaGe%2080%20-%20100%25.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:15.842Z",
+      "crawledAt": "2026-12-22T09:16:41.593Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1502,7 +1512,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T22:24:15.842Z",
+      "validThrough": "2027-01-25T09:16:41.593Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1536,7 +1546,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-07/Radiologiefachperson_MTRA%2080%20-%20100%25%20Radiologie_Angiologie.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:15.457Z",
+      "crawledAt": "2026-12-22T09:16:41.206Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1600,7 +1610,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:15.457Z",
+      "validThrough": "2027-01-21T09:16:41.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1634,7 +1644,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/Dipl.%20Pflegefachperson%2050%25-100%25%20mit%20Zusatzm%C3%B6glichkeiten.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:15.047Z",
+      "crawledAt": "2026-12-22T09:16:40.797Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1700,7 +1710,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T22:24:15.047Z",
+      "validThrough": "2027-02-05T09:16:40.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1734,7 +1744,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/Dipl.%20Pflegefachperson%20HF%20in%20Ausbildung.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:14.644Z",
+      "crawledAt": "2026-12-22T09:16:40.395Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1774,6 +1784,12 @@
           "ausbildungsplatze-dipl-pflegefachperson-hf-mit-direktanstellung-flury-stiftung-ch-6f76116e",
           "training-positions-for-hf-qualified-nursing-assistants-with-direct-employment-flury-stiftung-schiers-5c6861d9",
           "postes-de-formation-pour-auxiliaires-de-soins-diplomes-hf-avec-embauche-directe-flury-stiftung-schiers-00a1da52"
+        ],
+        "en": [
+          "ausbildungsplatze-dipl-pflegefachperson-hf-mit-direktanstellung-flury-stiftung-ch"
+        ],
+        "fr": [
+          "ausbildungsplatze-dipl-pflegefachperson-hf-mit-direktanstellung-flury-stiftung-ch"
         ]
       },
       "firstSeenAt": "2026-04-13T10:33:20.230Z",
@@ -1804,8 +1820,95 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:24:14.644Z",
+      "validThrough": "2027-01-21T09:16:40.395Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "flury-stiftung-72dee60c1f70",
+      "slug": "assistenz-spitex-heime-40-flury-stiftung-ch",
+      "slugByLocale": {
+        "de": "assistenz-spitex-heime-40-flury-stiftung-ch",
+        "it": "assistenz-spitex-heime-40-flury-stiftung-ch",
+        "en": "assistenz-spitex-heime-40-flury-stiftung-ch",
+        "fr": "assistenz-spitex-heime-40-flury-stiftung-ch"
+      },
+      "company": "Flury Stiftung",
+      "companyKey": "flury-stiftung",
+      "companyDomain": "flurystiftung.ch",
+      "title": "Assistenz Spitex & Heime 40%",
+      "titleByLocale": {
+        "de": "Assistenz Spitex & Heime 40%",
+        "it": "Assistenz Spitex & Heime 40%",
+        "en": "Assistenz Spitex & Heime 40%",
+        "fr": "Assistenz Spitex & Heime 40%"
+      },
+      "description": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizinischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters, sicher. Viele Sommer- und Wintersportgebiete, die Bündner Herrschaft, der Walensee oder die Stadt Zürich, sind aus dieser Region innert kürzester Zeit einfach zu erreichen. Zur Unterstützung unserer Spitex Prättigau und unserer drei Altersheime suchen wir per 1. Februar 2027 eine engagierte, zuverlässige und selbstständig arbeitende Persönlichkeit. Assistenz Spitex & Heime 40%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Betreuung des Spitex-Telefons, Erfassung und Weiterleitung von Anliegen sowie Koordination von\n\nKliententerminen\n\n- Administrative und organisatorische Unterstützung des Spitex-Stützpunkts, der Bereichsleitungen und der\n\nDepartementsleitung Heime/APB\n\n- Protokollführung, Archivierung und Dokumentenverwaltung\n\n- Planung und Organisation von Anlässen\n\nIhr Profil:\n\n- Kaufmännische Ausbildung (EFZ) oder gleichwertige Qualifikation\n\n- Sehr gute Deutschkenntnisse und sicherer Umgang mit MS Office und digitalen Anwendungen\n\n- Organisationstalent, Diskretion und Dienstleistungsorientierung\n\n- Freundliches und professionelles Auftreten\n\nWir bieten Ihnen:\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem sinnstiftenden Umfeld\n\n- Eigenverantwortliches Arbeiten mit Gestaltungsspielraum\n\n- Enge Zusammenarbeit mit der Departmentsleitung und Einblick in strategische Themen\n\n- Eine wertschätzende Zusammenarbeit in einem interprofessionellen Team\n\n- Zeitgemässe Anstellungsbedingungen und regelmässige, familienfreundliche Arbeitszeiten\n\n- Individuelle Weiterbildungsmöglichkeiten und eine langfristige berufliche Perspektive bei einer regional\n\nverankerten Arbeitgeberin\n\n- Ein kollegiales Team, das Engagement und Eigenverantwortung schätzt\n\n- Eine betriebseigene Kinderkrippe und weitere attraktive Benefits für Mitarbeitende\n\nIhre Arbeitszeiten:\n\n- Montag bis Donnerstag, jeweils vormittags 3.5 Stunden\n\n- Ergänzend ein bis zwei ganztägige Einsätze pro Monat (Montag) nach Absprache\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre Bewerbung an hr@flurystiftung.ch. Bei Fragen steht Nicole Schneider, Bereichsleitung APB, gerne zur Verfügung: nicole.schneider@flurystiftung.ch oder +41 81 308 08 03. Weitere Informationen zur Flury Stiftung finden Sie im Internet: flurystiftung.ch",
+      "descriptionByLocale": {
+        "de": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizinischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters, sicher. Viele Sommer- und Wintersportgebiete, die Bündner Herrschaft, der Walensee oder die Stadt Zürich, sind aus dieser Region innert kürzester Zeit einfach zu erreichen. Zur Unterstützung unserer Spitex Prättigau und unserer drei Altersheime suchen wir per 1. Februar 2027 eine engagierte, zuverlässige und selbstständig arbeitende Persönlichkeit. Assistenz Spitex & Heime 40%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Betreuung des Spitex-Telefons, Erfassung und Weiterleitung von Anliegen sowie Koordination von\n\nKliententerminen\n\n- Administrative und organisatorische Unterstützung des Spitex-Stützpunkts, der Bereichsleitungen und der\n\nDepartementsleitung Heime/APB\n\n- Protokollführung, Archivierung und Dokumentenverwaltung\n\n- Planung und Organisation von Anlässen\n\nIhr Profil:\n\n- Kaufmännische Ausbildung (EFZ) oder gleichwertige Qualifikation\n\n- Sehr gute Deutschkenntnisse und sicherer Umgang mit MS Office und digitalen Anwendungen\n\n- Organisationstalent, Diskretion und Dienstleistungsorientierung\n\n- Freundliches und professionelles Auftreten\n\nWir bieten Ihnen:\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem sinnstiftenden Umfeld\n\n- Eigenverantwortliches Arbeiten mit Gestaltungsspielraum\n\n- Enge Zusammenarbeit mit der Departmentsleitung und Einblick in strategische Themen\n\n- Eine wertschätzende Zusammenarbeit in einem interprofessionellen Team\n\n- Zeitgemässe Anstellungsbedingungen und regelmässige, familienfreundliche Arbeitszeiten\n\n- Individuelle Weiterbildungsmöglichkeiten und eine langfristige berufliche Perspektive bei einer regional\n\nverankerten Arbeitgeberin\n\n- Ein kollegiales Team, das Engagement und Eigenverantwortung schätzt\n\n- Eine betriebseigene Kinderkrippe und weitere attraktive Benefits für Mitarbeitende\n\nIhre Arbeitszeiten:\n\n- Montag bis Donnerstag, jeweils vormittags 3.5 Stunden\n\n- Ergänzend ein bis zwei ganztägige Einsätze pro Monat (Montag) nach Absprache\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre Bewerbung an hr@flurystiftung.ch. Bei Fragen steht Nicole Schneider, Bereichsleitung APB, gerne zur Verfügung: nicole.schneider@flurystiftung.ch oder +41 81 308 08 03. Weitere Informationen zur Flury Stiftung finden Sie im Internet: flurystiftung.ch",
+        "it": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizinischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters, sicher. Viele Sommer- und Wintersportgebiete, die Bündner Herrschaft, der Walensee oder die Stadt Zürich, sind aus dieser Region innert kürzester Zeit einfach zu erreichen. Zur Unterstützung unserer Spitex Prättigau und unserer drei Altersheime suchen wir per 1. Februar 2027 eine engagierte, zuverlässige und selbstständig arbeitende Persönlichkeit. Assistenz Spitex & Heime 40%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Betreuung des Spitex-Telefons, Erfassung und Weiterleitung von Anliegen sowie Koordination von\n\nKliententerminen\n\n- Administrative und organisatorische Unterstützung des Spitex-Stützpunkts, der Bereichsleitungen und der\n\nDepartementsleitung Heime/APB\n\n- Protokollführung, Archivierung und Dokumentenverwaltung\n\n- Planung und Organisation von Anlässen\n\nIhr Profil:\n\n- Kaufmännische Ausbildung (EFZ) oder gleichwertige Qualifikation\n\n- Sehr gute Deutschkenntnisse und sicherer Umgang mit MS Office und digitalen Anwendungen\n\n- Organisationstalent, Diskretion und Dienstleistungsorientierung\n\n- Freundliches und professionelles Auftreten\n\nWir bieten Ihnen:\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem sinnstiftenden Umfeld\n\n- Eigenverantwortliches Arbeiten mit Gestaltungsspielraum\n\n- Enge Zusammenarbeit mit der Departmentsleitung und Einblick in strategische Themen\n\n- Eine wertschätzende Zusammenarbeit in einem interprofessionellen Team\n\n- Zeitgemässe Anstellungsbedingungen und regelmässige, familienfreundliche Arbeitszeiten\n\n- Individuelle Weiterbildungsmöglichkeiten und eine langfristige berufliche Perspektive bei einer regional\n\nverankerten Arbeitgeberin\n\n- Ein kollegiales Team, das Engagement und Eigenverantwortung schätzt\n\n- Eine betriebseigene Kinderkrippe und weitere attraktive Benefits für Mitarbeitende\n\nIhre Arbeitszeiten:\n\n- Montag bis Donnerstag, jeweils vormittags 3.5 Stunden\n\n- Ergänzend ein bis zwei ganztägige Einsätze pro Monat (Montag) nach Absprache\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre Bewerbung an hr@flurystiftung.ch. Bei Fragen steht Nicole Schneider, Bereichsleitung APB, gerne zur Verfügung: nicole.schneider@flurystiftung.ch oder +41 81 308 08 03. Weitere Informationen zur Flury Stiftung finden Sie im Internet: flurystiftung.ch",
+        "en": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizinischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters, sicher. Viele Sommer- und Wintersportgebiete, die Bündner Herrschaft, der Walensee oder die Stadt Zürich, sind aus dieser Region innert kürzester Zeit einfach zu erreichen. Zur Unterstützung unserer Spitex Prättigau und unserer drei Altersheime suchen wir per 1. Februar 2027 eine engagierte, zuverlässige und selbstständig arbeitende Persönlichkeit. Assistenz Spitex & Heime 40%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Betreuung des Spitex-Telefons, Erfassung und Weiterleitung von Anliegen sowie Koordination von\n\nKliententerminen\n\n- Administrative und organisatorische Unterstützung des Spitex-Stützpunkts, der Bereichsleitungen und der\n\nDepartementsleitung Heime/APB\n\n- Protokollführung, Archivierung und Dokumentenverwaltung\n\n- Planung und Organisation von Anlässen\n\nIhr Profil:\n\n- Kaufmännische Ausbildung (EFZ) oder gleichwertige Qualifikation\n\n- Sehr gute Deutschkenntnisse und sicherer Umgang mit MS Office und digitalen Anwendungen\n\n- Organisationstalent, Diskretion und Dienstleistungsorientierung\n\n- Freundliches und professionelles Auftreten\n\nWir bieten Ihnen:\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem sinnstiftenden Umfeld\n\n- Eigenverantwortliches Arbeiten mit Gestaltungsspielraum\n\n- Enge Zusammenarbeit mit der Departmentsleitung und Einblick in strategische Themen\n\n- Eine wertschätzende Zusammenarbeit in einem interprofessionellen Team\n\n- Zeitgemässe Anstellungsbedingungen und regelmässige, familienfreundliche Arbeitszeiten\n\n- Individuelle Weiterbildungsmöglichkeiten und eine langfristige berufliche Perspektive bei einer regional\n\nverankerten Arbeitgeberin\n\n- Ein kollegiales Team, das Engagement und Eigenverantwortung schätzt\n\n- Eine betriebseigene Kinderkrippe und weitere attraktive Benefits für Mitarbeitende\n\nIhre Arbeitszeiten:\n\n- Montag bis Donnerstag, jeweils vormittags 3.5 Stunden\n\n- Ergänzend ein bis zwei ganztägige Einsätze pro Monat (Montag) nach Absprache\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre Bewerbung an hr@flurystiftung.ch. Bei Fragen steht Nicole Schneider, Bereichsleitung APB, gerne zur Verfügung: nicole.schneider@flurystiftung.ch oder +41 81 308 08 03. Weitere Informationen zur Flury Stiftung finden Sie im Internet: flurystiftung.ch",
+        "fr": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizinischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters, sicher. Viele Sommer- und Wintersportgebiete, die Bündner Herrschaft, der Walensee oder die Stadt Zürich, sind aus dieser Region innert kürzester Zeit einfach zu erreichen. Zur Unterstützung unserer Spitex Prättigau und unserer drei Altersheime suchen wir per 1. Februar 2027 eine engagierte, zuverlässige und selbstständig arbeitende Persönlichkeit. Assistenz Spitex & Heime 40%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Betreuung des Spitex-Telefons, Erfassung und Weiterleitung von Anliegen sowie Koordination von\n\nKliententerminen\n\n- Administrative und organisatorische Unterstützung des Spitex-Stützpunkts, der Bereichsleitungen und der\n\nDepartementsleitung Heime/APB\n\n- Protokollführung, Archivierung und Dokumentenverwaltung\n\n- Planung und Organisation von Anlässen\n\nIhr Profil:\n\n- Kaufmännische Ausbildung (EFZ) oder gleichwertige Qualifikation\n\n- Sehr gute Deutschkenntnisse und sicherer Umgang mit MS Office und digitalen Anwendungen\n\n- Organisationstalent, Diskretion und Dienstleistungsorientierung\n\n- Freundliches und professionelles Auftreten\n\nWir bieten Ihnen:\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem sinnstiftenden Umfeld\n\n- Eigenverantwortliches Arbeiten mit Gestaltungsspielraum\n\n- Enge Zusammenarbeit mit der Departmentsleitung und Einblick in strategische Themen\n\n- Eine wertschätzende Zusammenarbeit in einem interprofessionellen Team\n\n- Zeitgemässe Anstellungsbedingungen und regelmässige, familienfreundliche Arbeitszeiten\n\n- Individuelle Weiterbildungsmöglichkeiten und eine langfristige berufliche Perspektive bei einer regional\n\nverankerten Arbeitgeberin\n\n- Ein kollegiales Team, das Engagement und Eigenverantwortung schätzt\n\n- Eine betriebseigene Kinderkrippe und weitere attraktive Benefits für Mitarbeitende\n\nIhre Arbeitszeiten:\n\n- Montag bis Donnerstag, jeweils vormittags 3.5 Stunden\n\n- Ergänzend ein bis zwei ganztägige Einsätze pro Monat (Montag) nach Absprache\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre Bewerbung an hr@flurystiftung.ch. Bei Fragen steht Nicole Schneider, Bereichsleitung APB, gerne zur Verfügung: nicole.schneider@flurystiftung.ch oder +41 81 308 08 03. Weitere Informationen zur Flury Stiftung finden Sie im Internet: flurystiftung.ch"
+      },
+      "location": "Schiers",
+      "canton": "GR",
+      "url": "https://www.flurystiftung.ch/sites/default/files/2026-12/Assistenz%20Spitex_Heime%2040%25.pdf",
+      "source": "Flury Stiftung Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T09:16:39.982Z",
+      "addressLocality": "Schiers",
+      "postalCode": "7220",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.flurystiftung.ch/sites/default/files/2026-12/Assistenz%20Spitex_Heime%2040%25.pdf",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Flury Stiftung",
+      "pensum": "40%",
+      "pensumMin": 40,
+      "pensumMax": 40,
+      "needsRetranslation": true,
+      "salaryMin": 32600,
+      "salaryMax": 45600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 32600,
+          "maxValue": 45600,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Flury Stiftung",
+        "streetAddress": "Tersierstrasse",
+        "postalCode": "7220",
+        "addressLocality": "Schiers",
+        "addressRegion": "GR",
+        "checkedAt": "2026-10-31T20:48:57.412Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Tersierstrasse",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-22T09:16:39.982Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T09:16:39.982Z"
     },
     {
       "id": "flury-stiftung-bb24240d583d",
@@ -1838,7 +1941,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-12/Mitarbeiter_in%20Finanzen_40-50.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:24:14.194Z",
+      "crawledAt": "2026-12-22T09:16:39.543Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1904,7 +2007,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T22:24:14.194Z",
+      "validThrough": "2027-03-04T09:16:39.543Z",
       "validThroughSource": "last-observed-window"
     }
   ]

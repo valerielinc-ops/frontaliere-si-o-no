@@ -1,7 +1,7 @@
 {
   "crawlerKey": "geberit",
-  "assembledAt": "2026-12-21T22:03:18.838Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:17:17.594Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "geberit-1829",
@@ -34,7 +34,7 @@
       "url": "https://jobs.geberit.com/job-invite/1829/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.179Z",
+      "crawledAt": "2026-12-22T09:17:13.344Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -54,6 +54,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "it-application-analista-plm-cax-a-80-100-geberit-rapperswil-jona",
         "it-application-analyst-plm-cax-a-80-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -61,6 +62,13 @@
           "it-application-analyst-plm-cax-a-80-100-geberit-ch"
         ],
         "en": [
+          "it-application-analyst-plm-cax-a-80-100-geberit-ch"
+        ],
+        "de": [
+          "it-application-analista-plm-cax-a-80-100-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "it-application-analista-plm-cax-a-80-100-geberit-rapperswil-jona",
           "it-application-analyst-plm-cax-a-80-100-geberit-ch"
         ]
       },
@@ -78,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.179Z",
+      "validThrough": "2027-01-21T09:17:13.344Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-07-15T11:30:58.134Z"
     },
@@ -113,7 +121,7 @@
       "url": "https://jobs.geberit.com/job-invite/1968/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.177Z",
+      "crawledAt": "2026-12-22T09:17:13.343Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -133,6 +141,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "apprendista-kunststofftechnologe-a-lehrbeginn-2027-geberit-rapperswil-jona",
         "lernender-kunststofftechnologe-a-lehrbeginn-2027-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -140,10 +149,15 @@
           "lernender-kunststofftechnologe-a-lehrbeginn-2027-geberit-ch"
         ],
         "en": [
+          "apprendista-kunststofftechnologe-a-lehrbeginn-2027-geberit-rapperswil-jona",
           "lernender-kunststofftechnologe-a-lehrbeginn-2027-geberit-ch"
         ],
         "fr": [
+          "apprendista-kunststofftechnologe-a-lehrbeginn-2027-geberit-rapperswil-jona",
           "lernender-kunststofftechnologe-a-lehrbeginn-2027-geberit-ch"
+        ],
+        "de": [
+          "apprendista-kunststofftechnologe-a-lehrbeginn-2027-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 46500,
@@ -160,116 +174,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.177Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-20T09:49:50.662Z"
-    },
-    {
-      "id": "geberit-1969",
-      "slug": "apprendista-operatore-trice-d-impianto-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch",
-        "it": "apprendista-operatore-trice-d-impianto-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
-        "en": "apprentice-plant-operator-a-apprenticeship-start-2027-geberit-rapperswil-jona",
-        "fr": "apprenti-conducteur-d-installations-a-debut-de-l-apprentissage-2027-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Lernender Anlagenführer (a) - Lehrbeginn 2027",
-      "titleByLocale": {
-        "it": "Apprendista operatore/trice d'impianto (a) - Inizio dell'apprendistato 2027",
-        "en": "Apprentice Plant Operator (a) - Apprenticeship start 2027",
-        "de": "Lernender Anlagenführer (a) - Lehrbeginn 2027",
-        "fr": "Apprenti conducteur d’installations (a) - début de l’apprentissage 2027"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nAnlagenführer/-innen sind verantwortlich für ein fehlerfreies Funktionieren von Produktions- und Verpackungsanlagen. Sie kontrollieren den Produktionsprozess und die Produkte und nehmen bei Bedarf Anpassungen vor. Den laufenden Produktionsprozess überwachen sie genau und stellen eine hohe Qualität sicher . Bei kleineren Störungen oder Pannen greifen Anlageführer/-innen rasch und zielgerichtet ein. Kleinere Reparaturen und Wartungen führen sie selbst aus. Dabei bilden Pneumatik-, Hydraulik-, Elektrotechnik- und Mechanikkenntnisse eine wichtige Grundlage. Die Hauptaufgaben sind:\n\n- Programmieren und Inbetriebnahme von Steuerungen\n- Analyse und Behebung von technischen Problemen\n- Montage von Anlagen und Geräten\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Gutes Real- oder Sekundarniveau\n- Begeisterung für Technik\n- Freude am Umgang mit Maschinen und Anlagen\n- Handwerkliches Geschick bzw. praktische Fähigkeiten\n- Genaue und sorgfältige Arbeitsweise\n- Konzentrationsfähigkeit\n- Zuverlässigkeit und Verantwortungsbewusstsein\n- Organisationstalent\n- Teamfähigkeit\n- Belastbarkeit und Bereitschaft zu unregelmässigen Arbeitszeiten (Schichtarbeit)",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nGli operatori di impianti sono responsabili del funzionamento senza errori degli impianti di produzione e confezionamento. Essi controllano il processo di produzione e i prodotti e apportano modifiche secondo le necessità. Monitorano attentamente il processo di produzione in corso e garantiscono alta qualità. In caso di interruzioni o guasti minori, i gestori degli impianti intervengono in modo rapido e mirato. Riparazioni e manutenzione minori sono effettuati da soli. La conoscenza pneumatica, idraulica, elettrica e meccanica costituisce una base importante. I compiti principali sono:\n\n- Programmazione e messa in servizio dei controllori\n- Analisi e risoluzione dei problemi tecnici\n- Installazione di attrezzature e attrezzature\n\n## PROFESSIONALE\n\nLe seguenti caratteristiche e abilità ti distinguono:\n\n- Buon livello reale o secondario\n- Enthusiasm per la tecnologia\n- Sfruttamento di macchine e impianti di movimentazione\n- Artigianato o abilità pratiche\n- Metodi di lavoro precisi e attenti\n- Capacità di concentrazione\n- Affidabilità e responsabilità\n- Talenti organizzativi\n- Lavoro di squadra\n- Resilienza e disponibilità a lavorare ore irregolari (lavoro di turno)",
-        "en": "## MAIN TASKS\n\nPlant operators are responsible for the error-free functioning of production and packaging plants. They control the production process and products and make adjustments as needed. They closely monitor the ongoing production process and ensure high quality. In the event of minor disruptions or breakdowns, plant managers intervene quickly and purposefully. Minor repairs and maintenance are carried out themselves. Pneumatic, hydraulic, electrical and mechanical knowledge forms an important basis. The main tasks are:\n\n- Programming and commissioning of controllers\n- Analysis and resolution of technical problems\n- Installation of equipment and equipment\n\n## PROFILE\n\nThe following characteristics and abilities distinguish you:\n\n- Good real or secondary level\n- Enthusiasm for technology\n- Enjoyment of handling machines and plants\n- Craftsmanship or practical skills\n- Accurate and careful working methods\n- Concentration ability\n- Reliability and responsibility\n- Organisational talent\n- Teamwork\n- Resilience and willingness to work irregular hours (shift work)",
-        "de": "## HAUPTAUFGABEN​\n\nAnlagenführer/-innen sind verantwortlich für ein fehlerfreies Funktionieren von Produktions- und Verpackungsanlagen. Sie kontrollieren den Produktionsprozess und die Produkte und nehmen bei Bedarf Anpassungen vor. Den laufenden Produktionsprozess überwachen sie genau und stellen eine hohe Qualität sicher . Bei kleineren Störungen oder Pannen greifen Anlageführer/-innen rasch und zielgerichtet ein. Kleinere Reparaturen und Wartungen führen sie selbst aus. Dabei bilden Pneumatik-, Hydraulik-, Elektrotechnik- und Mechanikkenntnisse eine wichtige Grundlage. Die Hauptaufgaben sind:\n\n- Programmieren und Inbetriebnahme von Steuerungen\n- Analyse und Behebung von technischen Problemen\n- Montage von Anlagen und Geräten\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Gutes Real- oder Sekundarniveau\n- Begeisterung für Technik\n- Freude am Umgang mit Maschinen und Anlagen\n- Handwerkliches Geschick bzw. praktische Fähigkeiten\n- Genaue und sorgfältige Arbeitsweise\n- Konzentrationsfähigkeit\n- Zuverlässigkeit und Verantwortungsbewusstsein\n- Organisationstalent\n- Teamfähigkeit\n- Belastbarkeit und Bereitschaft zu unregelmässigen Arbeitszeiten (Schichtarbeit)",
-        "fr": "## PRINCIPALES TÂCHES\n\nLes exploitants d'installations sont responsables du fonctionnement sans erreur des installations de production et d'emballage. Ils contrôlent le processus de production et les produits et effectuent les ajustements nécessaires. Ils surveillent de près le processus de production en cours et assurent une qualité élevée. En cas de perturbations ou de pannes mineures, les gestionnaires d'usine interviennent rapidement et délibérément. Des réparations et un entretien mineurs sont effectués eux-mêmes. Les connaissances pneumatiques, hydrauliques, électriques et mécaniques constituent une base importante. Les principales tâches sont les suivantes:\n\n- Programmation et mise en service des contrôleurs\n- Analyse et résolution des problèmes techniques\n- Installation du matériel\n\n## PROFIL\n\nLes caractéristiques et les capacités suivantes vous distinguent :\n\n- Bon niveau réel ou secondaire\n- Enthousiasme pour la technologie\n- Profitez des machines et des installations de manutention\n- Artisanat ou compétences pratiques\n- Méthodes de travail précises et prudentes\n- Capacité de concentration\n- Fiabilité et responsabilité\n- Compétences organisationnelles\n- Travail d'équipe\n- Résilience et volonté de travailler des heures irrégulières (travail posté)"
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/1969/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.176Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.geberit.com/job-invite/1969/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
-        "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
-        "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
-        "apprendista-operatore-impianto-a-inizio-apprendistato-2027-geberit-rapperswil-jona",
-        "learning-plant-operator-a-start-of-apprenticeship-in-2027-geberit-rapperswil-jona",
-        "conducteur-d-installation-apprenant-a-debut-de-l-apprentissage-en-2027-geberit-rapperswil-jona",
-        "apprendista-operatore-di-impianti-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
-        "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-el3wkl",
-        "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-4ea5dbf7",
-        "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-034177e1",
-        "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-8d5c1f36",
-        "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-de4be60f",
-        "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
-          "apprendista-operatore-impianto-a-inizio-apprendistato-2027-geberit-rapperswil-jona",
-          "apprendista-operatore-di-impianti-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
-          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-el3wkl",
-          "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-4ea5dbf7",
-          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-034177e1",
-          "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-8d5c1f36",
-          "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-de4be60f",
-          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
-        ],
-        "en": [
-          "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
-          "learning-plant-operator-a-start-of-apprenticeship-in-2027-geberit-rapperswil-jona",
-          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
-        ],
-        "de": [
-          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-el3wkl"
-        ],
-        "fr": [
-          "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
-          "conducteur-d-installation-apprenant-a-debut-de-l-apprentissage-en-2027-geberit-rapperswil-jona",
-          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
-        ]
-      },
-      "salaryMin": 48000,
-      "salaryMax": 73000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.176Z",
+      "validThrough": "2027-01-21T09:17:13.343Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.662Z"
     },
@@ -304,7 +209,7 @@
       "url": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.174Z",
+      "crawledAt": "2026-12-22T09:17:13.342Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -325,6 +230,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
+        "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
         "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -333,10 +239,15 @@
           "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
         ],
         "en": [
+          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
           "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
         ],
         "fr": [
+          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
           "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+        ],
+        "de": [
+          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 48000,
@@ -353,9 +264,122 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.174Z",
+      "validThrough": "2027-01-21T09:17:13.342Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.659Z"
+    },
+    {
+      "id": "geberit-1969",
+      "slug": "apprendista-operatore-trice-d-impianto-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch",
+        "it": "apprendista-operatore-trice-d-impianto-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
+        "en": "apprentice-plant-operator-a-apprenticeship-start-2027-geberit-rapperswil-jona",
+        "fr": "apprenti-conducteur-d-installations-a-debut-de-l-apprentissage-2027-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Lernender Anlagenführer (a) - Lehrbeginn 2027",
+      "titleByLocale": {
+        "it": "Apprendista operatore/trice d'impianto (a) - Inizio dell'apprendistato 2027",
+        "en": "Apprentice Plant Operator (a) - Apprenticeship start 2027",
+        "de": "Lernender Anlagenführer (a) - Lehrbeginn 2027",
+        "fr": "Apprenti conducteur d’installations (a) - début de l’apprentissage 2027"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nAnlagenführer/-innen sind verantwortlich für ein fehlerfreies Funktionieren von Produktions- und Verpackungsanlagen. Sie kontrollieren den Produktionsprozess und die Produkte und nehmen bei Bedarf Anpassungen vor. Den laufenden Produktionsprozess überwachen sie genau und stellen eine hohe Qualität sicher . Bei kleineren Störungen oder Pannen greifen Anlageführer/-innen rasch und zielgerichtet ein. Kleinere Reparaturen und Wartungen führen sie selbst aus. Dabei bilden Pneumatik-, Hydraulik-, Elektrotechnik- und Mechanikkenntnisse eine wichtige Grundlage. Die Hauptaufgaben sind:\n\n- Programmieren und Inbetriebnahme von Steuerungen\n- Analyse und Behebung von technischen Problemen\n- Montage von Anlagen und Geräten\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Gutes Real- oder Sekundarniveau\n- Begeisterung für Technik\n- Freude am Umgang mit Maschinen und Anlagen\n- Handwerkliches Geschick bzw. praktische Fähigkeiten\n- Genaue und sorgfältige Arbeitsweise\n- Konzentrationsfähigkeit\n- Zuverlässigkeit und Verantwortungsbewusstsein\n- Organisationstalent\n- Teamfähigkeit\n- Belastbarkeit und Bereitschaft zu unregelmässigen Arbeitszeiten (Schichtarbeit)",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nGli operatori di impianti sono responsabili del funzionamento senza errori degli impianti di produzione e confezionamento. Essi controllano il processo di produzione e i prodotti e apportano modifiche secondo le necessità. Monitorano attentamente il processo di produzione in corso e garantiscono alta qualità. In caso di interruzioni o guasti minori, i gestori degli impianti intervengono in modo rapido e mirato. Riparazioni e manutenzione minori sono effettuati da soli. La conoscenza pneumatica, idraulica, elettrica e meccanica costituisce una base importante. I compiti principali sono:\n\n- Programmazione e messa in servizio dei controllori\n- Analisi e risoluzione dei problemi tecnici\n- Installazione di attrezzature e attrezzature\n\n## PROFESSIONALE\n\nLe seguenti caratteristiche e abilità ti distinguono:\n\n- Buon livello reale o secondario\n- Enthusiasm per la tecnologia\n- Sfruttamento di macchine e impianti di movimentazione\n- Artigianato o abilità pratiche\n- Metodi di lavoro precisi e attenti\n- Capacità di concentrazione\n- Affidabilità e responsabilità\n- Talenti organizzativi\n- Lavoro di squadra\n- Resilienza e disponibilità a lavorare ore irregolari (lavoro di turno)",
+        "en": "## MAIN TASKS\n\nPlant operators are responsible for the error-free functioning of production and packaging plants. They control the production process and products and make adjustments as needed. They closely monitor the ongoing production process and ensure high quality. In the event of minor disruptions or breakdowns, plant managers intervene quickly and purposefully. Minor repairs and maintenance are carried out themselves. Pneumatic, hydraulic, electrical and mechanical knowledge forms an important basis. The main tasks are:\n\n- Programming and commissioning of controllers\n- Analysis and resolution of technical problems\n- Installation of equipment and equipment\n\n## PROFILE\n\nThe following characteristics and abilities distinguish you:\n\n- Good real or secondary level\n- Enthusiasm for technology\n- Enjoyment of handling machines and plants\n- Craftsmanship or practical skills\n- Accurate and careful working methods\n- Concentration ability\n- Reliability and responsibility\n- Organisational talent\n- Teamwork\n- Resilience and willingness to work irregular hours (shift work)",
+        "de": "## HAUPTAUFGABEN​\n\nAnlagenführer/-innen sind verantwortlich für ein fehlerfreies Funktionieren von Produktions- und Verpackungsanlagen. Sie kontrollieren den Produktionsprozess und die Produkte und nehmen bei Bedarf Anpassungen vor. Den laufenden Produktionsprozess überwachen sie genau und stellen eine hohe Qualität sicher . Bei kleineren Störungen oder Pannen greifen Anlageführer/-innen rasch und zielgerichtet ein. Kleinere Reparaturen und Wartungen führen sie selbst aus. Dabei bilden Pneumatik-, Hydraulik-, Elektrotechnik- und Mechanikkenntnisse eine wichtige Grundlage. Die Hauptaufgaben sind:\n\n- Programmieren und Inbetriebnahme von Steuerungen\n- Analyse und Behebung von technischen Problemen\n- Montage von Anlagen und Geräten\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Gutes Real- oder Sekundarniveau\n- Begeisterung für Technik\n- Freude am Umgang mit Maschinen und Anlagen\n- Handwerkliches Geschick bzw. praktische Fähigkeiten\n- Genaue und sorgfältige Arbeitsweise\n- Konzentrationsfähigkeit\n- Zuverlässigkeit und Verantwortungsbewusstsein\n- Organisationstalent\n- Teamfähigkeit\n- Belastbarkeit und Bereitschaft zu unregelmässigen Arbeitszeiten (Schichtarbeit)",
+        "fr": "## PRINCIPALES TÂCHES\n\nLes exploitants d'installations sont responsables du fonctionnement sans erreur des installations de production et d'emballage. Ils contrôlent le processus de production et les produits et effectuent les ajustements nécessaires. Ils surveillent de près le processus de production en cours et assurent une qualité élevée. En cas de perturbations ou de pannes mineures, les gestionnaires d'usine interviennent rapidement et délibérément. Des réparations et un entretien mineurs sont effectués eux-mêmes. Les connaissances pneumatiques, hydrauliques, électriques et mécaniques constituent une base importante. Les principales tâches sont les suivantes:\n\n- Programmation et mise en service des contrôleurs\n- Analyse et résolution des problèmes techniques\n- Installation du matériel\n\n## PROFIL\n\nLes caractéristiques et les capacités suivantes vous distinguent :\n\n- Bon niveau réel ou secondaire\n- Enthousiasme pour la technologie\n- Profitez des machines et des installations de manutention\n- Artisanat ou compétences pratiques\n- Méthodes de travail précises et prudentes\n- Capacité de concentration\n- Fiabilité et responsabilité\n- Compétences organisationnelles\n- Travail d'équipe\n- Résilience et volonté de travailler des heures irrégulières (travail posté)"
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/1969/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T09:17:13.342Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Risorse Umane",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/1969/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
+        "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
+        "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
+        "apprendista-operatore-impianto-a-inizio-apprendistato-2027-geberit-rapperswil-jona",
+        "learning-plant-operator-a-start-of-apprenticeship-in-2027-geberit-rapperswil-jona",
+        "conducteur-d-installation-apprenant-a-debut-de-l-apprentissage-en-2027-geberit-rapperswil-jona",
+        "apprendista-operatore-di-impianti-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
+        "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-el3wkl",
+        "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-4ea5dbf7",
+        "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-034177e1",
+        "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-8d5c1f36",
+        "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-de4be60f",
+        "apprendista-operatore-trice-d-impianto-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
+        "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
+          "apprendista-operatore-impianto-a-inizio-apprendistato-2027-geberit-rapperswil-jona",
+          "apprendista-operatore-di-impianti-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
+          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-el3wkl",
+          "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-4ea5dbf7",
+          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-034177e1",
+          "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-8d5c1f36",
+          "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-de4be60f",
+          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
+        ],
+        "en": [
+          "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
+          "learning-plant-operator-a-start-of-apprenticeship-in-2027-geberit-rapperswil-jona",
+          "apprendista-operatore-trice-d-impianto-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
+          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
+        ],
+        "de": [
+          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-el3wkl",
+          "apprendista-operatore-trice-d-impianto-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona",
+          "conducteur-d-installation-apprenant-a-debut-de-l-apprentissage-en-2027-geberit-rapperswil-jona",
+          "apprendista-operatore-trice-d-impianto-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
+          "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
+        ]
+      },
+      "salaryMin": 48000,
+      "salaryMax": 73000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 48000,
+          "maxValue": 73000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-21T09:17:13.342Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-08-20T09:49:50.662Z"
     },
     {
       "id": "geberit-2270",
@@ -388,7 +412,7 @@
       "url": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.172Z",
+      "crawledAt": "2026-12-22T09:17:13.341Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -408,10 +432,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
         "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
+        ],
+        "en": [
+          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
+          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
+        ],
+        "de": [
+          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
           "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
         ]
       },
@@ -429,7 +465,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.172Z",
+      "validThrough": "2027-01-21T09:17:13.341Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-06T09:39:54.630Z"
     },
@@ -464,7 +500,7 @@
       "url": "https://jobs.geberit.com/job-invite/2271/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.170Z",
+      "crawledAt": "2026-12-22T09:17:13.340Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -484,6 +520,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "product-ingegnere-keramik-a-80-100-geberit-rapperswil-jona",
         "product-engineer-keramik-a-80-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -491,10 +528,15 @@
           "product-engineer-keramik-a-80-100-geberit-ch"
         ],
         "en": [
+          "product-ingegnere-keramik-a-80-100-geberit-rapperswil-jona",
           "product-engineer-keramik-a-80-100-geberit-ch"
         ],
         "fr": [
+          "product-ingegnere-keramik-a-80-100-geberit-rapperswil-jona",
           "product-engineer-keramik-a-80-100-geberit-ch"
+        ],
+        "de": [
+          "product-ingegnere-keramik-a-80-100-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 67000,
@@ -511,91 +553,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.170Z",
+      "validThrough": "2027-01-21T09:17:13.340Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-19T09:47:49.153Z"
-    },
-    {
-      "id": "geberit-2172",
-      "slug": "meccanica-strutturale-e-dinamica-fluida-a-100-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch",
-        "it": "meccanica-strutturale-e-dinamica-fluida-a-100-geberit-rapperswil-jona",
-        "en": "computational-engineer-structural-mechanics-fluid-dynamics-a-100-geberit-rapperswil-jona",
-        "fr": "ingenieur-informatique-mecanique-structurelle-et-dynamique-des-fluides-a-100-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Berechnungsingenieur Strukturmechanik & Fluiddynamik (a) 100%",
-      "titleByLocale": {
-        "it": "Meccanica strutturale e dinamica fluida (a) 100%",
-        "en": "Computational Engineer Structural Mechanics & Fluid Dynamics (a) 100%",
-        "de": "Berechnungsingenieur Strukturmechanik & Fluiddynamik (a) 100%",
-        "fr": "Ingénieur informatique Mécanique structurelle et dynamique des fluides (a) 100%"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nDiese Position bietet dir die Möglichkeit, deine Expertise in Simulationen gezielt einzusetzen und weiterzuentwickeln. Neben komplexen strukturmechanischen und fluiddynamischen Fragestellungen arbeitest du an innovativen Vorentwicklungsprojekten und bist verantwortlich für physikalische Simulationsumfänge im Bereich Strukturmechanik und Fluiddynamik. Dies beinhaltet insbesondere folgende Tätigkeiten:\n\n- Unterstützung der Produktentwicklung/-pflege mit validierten Simulationsmethoden\n- Beratung der Produktionswerke und Vertriebsgesellschaften bei strukturmechanischen und fluiddynamischen Fragestellungen\n- Leitung von innovativen Vorentwicklungsprojekten\n- Automatisierung von Simulationstätigkeiten\n- Zusammenarbeit mit externen Partnern sowie Führung von Praktikanten und Masteranden\n\n## PROFIL\n\nDu bringst einen Hochschulabschluss (vorzugsweise promoviert) in Physik, Maschinenbau, Luft- und Raumfahrttechnik oder einer vergleichbaren Fachrichtung mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Umfangreiche Berufserfahrung in der virtuellen Entwicklung (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routiniert in Python, Linux, HPC\n- Vertiefte Erfahrung in der Versuchsmethodik und Datenanalyse\n- Teamplayer mit Freude an interdisziplinärer Zusammenarbeit\n- Ausgeprägte analytische und konzeptionelle Fähigkeiten\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nQuesta posizione ti dà l'opportunità di utilizzare e sviluppare ulteriormente le tue competenze nelle simulazioni. Oltre a complessi problemi di meccanica strutturale e dinamica dei fluidi, si lavorerà su progetti innovativi di pre-sviluppo e sarà responsabile per scopi di simulazione fisica nel campo della meccanica strutturale e della dinamica dei fluidi. Questo include in particolare le seguenti attività:\n\n- Supporto per lo sviluppo/manutenzione dei prodotti con metodi di simulazione convalidati\n- Consulenza impianti di produzione e società di vendita su problemi strutturali di dinamica meccanica e fluida\n- Gestione di progetti innovativi pre-sviluppo\n- Automazione delle attività di simulazione\n- Cooperazione con partner esterni e gestione di tirocinanti e studenti master\n\n## PROFESSIONALE\n\nSi porta una laurea (preferibilmente un dottorato) in fisica, ingegneria meccanica, ingegneria aerospaziale o un campo di studio comparabile. Inoltre, le seguenti caratteristiche e abilità ti caratterizzano:\n\n- Ampia esperienza professionale nello sviluppo virtuale (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routinato in Python, Linux, HPC\n- Esperienza approfondita nella metodologia sperimentale e nell'analisi dei dati\n- Giocatore di squadra con piacere nella cooperazione interdisciplinare\n- Forte capacità analitiche e concettuali\n\n## NOTE ADDIZIONALI\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
-        "en": "## MAIN TASKS\n\nThis position gives you the opportunity to use and further develop your expertise in simulations. In addition to complex structural mechanics and fluid dynamics issues, you will work on innovative pre-development projects and will be responsible for physical simulation scopes in the field of structural mechanics and fluid dynamics. This includes in particular the following activities:\n\n- Support for product development/maintenance with validated simulation methods\n- Advising production plants and sales companies on structural mechanical and fluid dynamics issues\n- Management of innovative pre-development projects\n- Automation of simulation activities\n- Cooperation with external partners as well as management of interns and master students\n\n## PROFILE\n\nYou bring a university degree (preferably a doctorate) in physics, mechanical engineering, aerospace engineering or a comparable field of study. In addition, the following characteristics and abilities characterize you:\n\n- Extensive professional experience in virtual development (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routinated in Python, Linux, HPC\n- In-depth experience in experimental methodology and data analysis\n- Team player with pleasure in interdisciplinary cooperation\n- Strong analytical and conceptual skills\n\n## ADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
-        "de": "## HAUPTAUFGABEN​\n\nDiese Position bietet dir die Möglichkeit, deine Expertise in Simulationen gezielt einzusetzen und weiterzuentwickeln. Neben komplexen strukturmechanischen und fluiddynamischen Fragestellungen arbeitest du an innovativen Vorentwicklungsprojekten und bist verantwortlich für physikalische Simulationsumfänge im Bereich Strukturmechanik und Fluiddynamik. Dies beinhaltet insbesondere folgende Tätigkeiten:\n\n- Unterstützung der Produktentwicklung/-pflege mit validierten Simulationsmethoden\n- Beratung der Produktionswerke und Vertriebsgesellschaften bei strukturmechanischen und fluiddynamischen Fragestellungen\n- Leitung von innovativen Vorentwicklungsprojekten\n- Automatisierung von Simulationstätigkeiten\n- Zusammenarbeit mit externen Partnern sowie Führung von Praktikanten und Masteranden\n\n## PROFIL\n\nDu bringst einen Hochschulabschluss (vorzugsweise promoviert) in Physik, Maschinenbau, Luft- und Raumfahrttechnik oder einer vergleichbaren Fachrichtung mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Umfangreiche Berufserfahrung in der virtuellen Entwicklung (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routiniert in Python, Linux, HPC\n- Vertiefte Erfahrung in der Versuchsmethodik und Datenanalyse\n- Teamplayer mit Freude an interdisziplinärer Zusammenarbeit\n- Ausgeprägte analytische und konzeptionelle Fähigkeiten\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
-        "fr": "## PRINCIPALES TÂCHES\n\nCe poste vous donne l'occasion d'utiliser et de développer votre expertise en simulations. En plus des questions complexes de mécanique structurelle et de dynamique des fluides, vous travaillerez sur des projets innovants de pré-développement et serez responsable des champs de simulation physique dans le domaine de la mécanique structurelle et de la dynamique des fluides. Cela comprend notamment les activités suivantes:\n\n- Soutien au développement/entretien de produits avec des méthodes de simulation validées\n- Conseiller les usines de production et les entreprises de vente sur les questions de dynamique mécanique et fluide structurelle\n- Gestion des projets innovants de prédéveloppement\n- Automatisation des activités de simulation\n- Coopération avec des partenaires extérieurs ainsi que gestion de stagiaires et d'étudiants maîtres\n\n## PROFIL\n\nVous apportez un diplôme universitaire (de préférence un doctorat) en physique, génie mécanique, ingénierie aérospatiale ou un domaine d'études comparable. De plus, les caractéristiques et les capacités suivantes vous caractérisent :\n\n- Expérience professionnelle étendue en développement virtuel (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routiné en Python, Linux, HPC\n- Expérience approfondie de la méthodologie expérimentale et de l'analyse des données\n- Joueur d'équipe avec plaisir dans la coopération interdisciplinaire\n- Fortes compétences analytiques et conceptuelles\n\n## NOTES SUPPLÉMENTAIRES\n\nPour cette position, nous ne considérons que les demandes directes."
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/2172/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.154Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.geberit.com/job-invite/2172/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch"
-        ],
-        "en": [
-          "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch"
-        ],
-        "fr": [
-          "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch"
-        ]
-      },
-      "salaryMin": 67000,
-      "salaryMax": 102000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T22:03:09.154Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:39:48.681Z"
     },
     {
       "id": "geberit-1560",
@@ -628,7 +588,7 @@
       "url": "https://jobs.geberit.com/job-invite/1560/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.152Z",
+      "crawledAt": "2026-12-22T09:17:13.333Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -648,6 +608,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "plastics-technologist-process-engineering-stampaggio-ad-iniezione-a-80-100-geberit-rapperswil-jona",
         "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -655,10 +616,15 @@
           "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
         ],
         "en": [
+          "plastics-technologist-process-engineering-stampaggio-ad-iniezione-a-80-100-geberit-rapperswil-jona",
           "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
         ],
         "fr": [
+          "plastics-technologist-process-engineering-stampaggio-ad-iniezione-a-80-100-geberit-rapperswil-jona",
           "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
+        ],
+        "de": [
+          "plastics-technologist-process-engineering-stampaggio-ad-iniezione-a-80-100-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 67000,
@@ -675,9 +641,97 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.152Z",
+      "validThrough": "2027-01-21T09:17:13.333Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-22T21:40:49.717Z"
+    },
+    {
+      "id": "geberit-2172",
+      "slug": "meccanica-strutturale-e-dinamica-fluida-a-100-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch",
+        "it": "meccanica-strutturale-e-dinamica-fluida-a-100-geberit-rapperswil-jona",
+        "en": "computational-engineer-structural-mechanics-fluid-dynamics-a-100-geberit-rapperswil-jona",
+        "fr": "ingenieur-informatique-mecanique-structurelle-et-dynamique-des-fluides-a-100-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Berechnungsingenieur Strukturmechanik & Fluiddynamik (a) 100%",
+      "titleByLocale": {
+        "it": "Meccanica strutturale e dinamica fluida (a) 100%",
+        "en": "Computational Engineer Structural Mechanics & Fluid Dynamics (a) 100%",
+        "de": "Berechnungsingenieur Strukturmechanik & Fluiddynamik (a) 100%",
+        "fr": "Ingénieur informatique Mécanique structurelle et dynamique des fluides (a) 100%"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nDiese Position bietet dir die Möglichkeit, deine Expertise in Simulationen gezielt einzusetzen und weiterzuentwickeln. Neben komplexen strukturmechanischen und fluiddynamischen Fragestellungen arbeitest du an innovativen Vorentwicklungsprojekten und bist verantwortlich für physikalische Simulationsumfänge im Bereich Strukturmechanik und Fluiddynamik. Dies beinhaltet insbesondere folgende Tätigkeiten:\n\n- Unterstützung der Produktentwicklung/-pflege mit validierten Simulationsmethoden\n- Beratung der Produktionswerke und Vertriebsgesellschaften bei strukturmechanischen und fluiddynamischen Fragestellungen\n- Leitung von innovativen Vorentwicklungsprojekten\n- Automatisierung von Simulationstätigkeiten\n- Zusammenarbeit mit externen Partnern sowie Führung von Praktikanten und Masteranden\n\n## PROFIL\n\nDu bringst einen Hochschulabschluss (vorzugsweise promoviert) in Physik, Maschinenbau, Luft- und Raumfahrttechnik oder einer vergleichbaren Fachrichtung mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Umfangreiche Berufserfahrung in der virtuellen Entwicklung (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routiniert in Python, Linux, HPC\n- Vertiefte Erfahrung in der Versuchsmethodik und Datenanalyse\n- Teamplayer mit Freude an interdisziplinärer Zusammenarbeit\n- Ausgeprägte analytische und konzeptionelle Fähigkeiten\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nQuesta posizione ti dà l'opportunità di utilizzare e sviluppare ulteriormente le tue competenze nelle simulazioni. Oltre a complessi problemi di meccanica strutturale e dinamica dei fluidi, si lavorerà su progetti innovativi di pre-sviluppo e sarà responsabile per scopi di simulazione fisica nel campo della meccanica strutturale e della dinamica dei fluidi. Questo include in particolare le seguenti attività:\n\n- Supporto per lo sviluppo/manutenzione dei prodotti con metodi di simulazione convalidati\n- Consulenza impianti di produzione e società di vendita su problemi strutturali di dinamica meccanica e fluida\n- Gestione di progetti innovativi pre-sviluppo\n- Automazione delle attività di simulazione\n- Cooperazione con partner esterni e gestione di tirocinanti e studenti master\n\n## PROFESSIONALE\n\nSi porta una laurea (preferibilmente un dottorato) in fisica, ingegneria meccanica, ingegneria aerospaziale o un campo di studio comparabile. Inoltre, le seguenti caratteristiche e abilità ti caratterizzano:\n\n- Ampia esperienza professionale nello sviluppo virtuale (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routinato in Python, Linux, HPC\n- Esperienza approfondita nella metodologia sperimentale e nell'analisi dei dati\n- Giocatore di squadra con piacere nella cooperazione interdisciplinare\n- Forte capacità analitiche e concettuali\n\n## NOTE ADDIZIONALI\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
+        "en": "## MAIN TASKS\n\nThis position gives you the opportunity to use and further develop your expertise in simulations. In addition to complex structural mechanics and fluid dynamics issues, you will work on innovative pre-development projects and will be responsible for physical simulation scopes in the field of structural mechanics and fluid dynamics. This includes in particular the following activities:\n\n- Support for product development/maintenance with validated simulation methods\n- Advising production plants and sales companies on structural mechanical and fluid dynamics issues\n- Management of innovative pre-development projects\n- Automation of simulation activities\n- Cooperation with external partners as well as management of interns and master students\n\n## PROFILE\n\nYou bring a university degree (preferably a doctorate) in physics, mechanical engineering, aerospace engineering or a comparable field of study. In addition, the following characteristics and abilities characterize you:\n\n- Extensive professional experience in virtual development (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routinated in Python, Linux, HPC\n- In-depth experience in experimental methodology and data analysis\n- Team player with pleasure in interdisciplinary cooperation\n- Strong analytical and conceptual skills\n\n## ADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
+        "de": "## HAUPTAUFGABEN​\n\nDiese Position bietet dir die Möglichkeit, deine Expertise in Simulationen gezielt einzusetzen und weiterzuentwickeln. Neben komplexen strukturmechanischen und fluiddynamischen Fragestellungen arbeitest du an innovativen Vorentwicklungsprojekten und bist verantwortlich für physikalische Simulationsumfänge im Bereich Strukturmechanik und Fluiddynamik. Dies beinhaltet insbesondere folgende Tätigkeiten:\n\n- Unterstützung der Produktentwicklung/-pflege mit validierten Simulationsmethoden\n- Beratung der Produktionswerke und Vertriebsgesellschaften bei strukturmechanischen und fluiddynamischen Fragestellungen\n- Leitung von innovativen Vorentwicklungsprojekten\n- Automatisierung von Simulationstätigkeiten\n- Zusammenarbeit mit externen Partnern sowie Führung von Praktikanten und Masteranden\n\n## PROFIL\n\nDu bringst einen Hochschulabschluss (vorzugsweise promoviert) in Physik, Maschinenbau, Luft- und Raumfahrttechnik oder einer vergleichbaren Fachrichtung mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Umfangreiche Berufserfahrung in der virtuellen Entwicklung (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routiniert in Python, Linux, HPC\n- Vertiefte Erfahrung in der Versuchsmethodik und Datenanalyse\n- Teamplayer mit Freude an interdisziplinärer Zusammenarbeit\n- Ausgeprägte analytische und konzeptionelle Fähigkeiten\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+        "fr": "## PRINCIPALES TÂCHES\n\nCe poste vous donne l'occasion d'utiliser et de développer votre expertise en simulations. En plus des questions complexes de mécanique structurelle et de dynamique des fluides, vous travaillerez sur des projets innovants de pré-développement et serez responsable des champs de simulation physique dans le domaine de la mécanique structurelle et de la dynamique des fluides. Cela comprend notamment les activités suivantes:\n\n- Soutien au développement/entretien de produits avec des méthodes de simulation validées\n- Conseiller les usines de production et les entreprises de vente sur les questions de dynamique mécanique et fluide structurelle\n- Gestion des projets innovants de prédéveloppement\n- Automatisation des activités de simulation\n- Coopération avec des partenaires extérieurs ainsi que gestion de stagiaires et d'étudiants maîtres\n\n## PROFIL\n\nVous apportez un diplôme universitaire (de préférence un doctorat) en physique, génie mécanique, ingénierie aérospatiale ou un domaine d'études comparable. De plus, les caractéristiques et les capacités suivantes vous caractérisent :\n\n- Expérience professionnelle étendue en développement virtuel (Ansys Mechanical, Ansys Fluent, Ansys CFX)\n- Routiné en Python, Linux, HPC\n- Expérience approfondie de la méthodologie expérimentale et de l'analyse des données\n- Joueur d'équipe avec plaisir dans la coopération interdisciplinaire\n- Fortes compétences analytiques et conceptuelles\n\n## NOTES SUPPLÉMENTAIRES\n\nPour cette position, nous ne considérons que les demandes directes."
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/2172/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T09:17:13.333Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/2172/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "meccanica-strutturale-e-dinamica-fluida-a-100-geberit-rapperswil-jona",
+        "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch"
+        ],
+        "en": [
+          "meccanica-strutturale-e-dinamica-fluida-a-100-geberit-rapperswil-jona",
+          "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch"
+        ],
+        "fr": [
+          "meccanica-strutturale-e-dinamica-fluida-a-100-geberit-rapperswil-jona",
+          "berechnungsingenieur-strukturmechanik-fluiddynamik-a-100-geberit-ch"
+        ],
+        "de": [
+          "meccanica-strutturale-e-dinamica-fluida-a-100-geberit-rapperswil-jona"
+        ]
+      },
+      "salaryMin": 67000,
+      "salaryMax": 102000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 102000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-20T09:17:13.333Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-21T21:39:48.681Z"
     },
     {
       "id": "geberit-2407",
@@ -710,7 +764,7 @@
       "url": "https://jobs.geberit.com/job-invite/2407/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.026Z",
+      "crawledAt": "2026-12-22T09:17:13.289Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -730,6 +784,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "ottimizzazione-della-manutenzione-specialistica-lean-kvp-a-100-geberit-rapperswil-jona",
         "fachspezialist-instandhaltungsoptimierung-lean-kvp-a-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -737,10 +792,15 @@
           "fachspezialist-instandhaltungsoptimierung-lean-kvp-a-100-geberit-ch"
         ],
         "en": [
+          "ottimizzazione-della-manutenzione-specialistica-lean-kvp-a-100-geberit-rapperswil-jona",
           "fachspezialist-instandhaltungsoptimierung-lean-kvp-a-100-geberit-ch"
         ],
         "fr": [
+          "ottimizzazione-della-manutenzione-specialistica-lean-kvp-a-100-geberit-rapperswil-jona",
           "fachspezialist-instandhaltungsoptimierung-lean-kvp-a-100-geberit-ch"
+        ],
+        "de": [
+          "ottimizzazione-della-manutenzione-specialistica-lean-kvp-a-100-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 67000,
@@ -757,7 +817,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.026Z",
+      "validThrough": "2027-01-21T09:17:13.289Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-03T12:35:44.492Z"
     },
@@ -792,7 +852,7 @@
       "url": "https://jobs.geberit.com/job-invite/2201/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.024Z",
+      "crawledAt": "2026-12-22T09:17:13.288Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -812,10 +872,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "manutenzione-meccanica-meccanica-di-precisione-a-100-geberit-rapperswil-jona",
         "mechaniker-instandhaltung-feinmechanik-a-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "mechaniker-instandhaltung-feinmechanik-a-100-geberit-ch"
+        ],
+        "en": [
+          "manutenzione-meccanica-meccanica-di-precisione-a-100-geberit-rapperswil-jona",
+          "mechaniker-instandhaltung-feinmechanik-a-100-geberit-ch"
+        ],
+        "de": [
+          "manutenzione-meccanica-meccanica-di-precisione-a-100-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "manutenzione-meccanica-meccanica-di-precisione-a-100-geberit-rapperswil-jona",
           "mechaniker-instandhaltung-feinmechanik-a-100-geberit-ch"
         ]
       },
@@ -833,7 +905,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:09.024Z",
+      "validThrough": "2027-01-21T09:17:13.288Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:53:23.828Z"
     },
@@ -868,7 +940,7 @@
       "url": "https://jobs.geberit.com/job-invite/2406/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.023Z",
+      "crawledAt": "2026-12-22T09:17:13.287Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "addressRegion": "SG",
@@ -887,6 +959,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona",
         "head-of-enterprise-architecture-m-w-d-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -897,7 +970,11 @@
           "head-of-enterprise-architecture-m-w-d-geberit-ch"
         ],
         "fr": [
+          "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona",
           "head-of-enterprise-architecture-m-w-d-geberit-ch"
+        ],
+        "de": [
+          "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 92000,
@@ -915,7 +992,7 @@
       },
       "streetAddress": "Rapperswil-Jona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:03:09.023Z",
+      "validThrough": "2027-03-08T09:17:13.287Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-07T21:42:41.378Z"
     },
@@ -950,7 +1027,7 @@
       "url": "https://jobs.geberit.com/job-invite/2416/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:09.020Z",
+      "crawledAt": "2026-12-22T09:17:13.286Z",
       "addressLocality": "Givisiez",
       "postalCode": "1762",
       "streetAddress": "Route Jo Siffert 38",
@@ -1002,6 +1079,7 @@
       },
       "needsRetranslation": true,
       "previousSlugs": [
+        "tecnico-di-manutenzione-m-f-geberit-givisiez",
         "technicien-de-maintenance-h-f-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -1010,6 +1088,13 @@
         ],
         "fr": [
           "technicien-de-maintenance-h-f-geberit-ch"
+        ],
+        "en": [
+          "tecnico-di-manutenzione-m-f-geberit-givisiez",
+          "technicien-de-maintenance-h-f-geberit-ch"
+        ],
+        "de": [
+          "tecnico-di-manutenzione-m-f-geberit-givisiez"
         ]
       },
       "salaryMin": 77000,
@@ -1026,7 +1111,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:03:09.020Z",
+      "validThrough": "2027-03-16T09:17:13.286Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-15T14:24:24.387Z"
     },
@@ -1061,7 +1146,7 @@
       "url": "https://jobs.geberit.com/job-invite/2418/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:08.993Z",
+      "crawledAt": "2026-12-22T09:17:13.268Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1089,10 +1174,22 @@
         ]
       },
       "previousSlugs": [
+        "produzione-di-lavoratori-qualificati-flowfit-a-100-geberit-rapperswil-jona",
         "facharbeiter-produktion-flowfit-a-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "facharbeiter-produktion-flowfit-a-100-geberit-ch"
+        ],
+        "en": [
+          "produzione-di-lavoratori-qualificati-flowfit-a-100-geberit-rapperswil-jona",
+          "facharbeiter-produktion-flowfit-a-100-geberit-ch"
+        ],
+        "de": [
+          "produzione-di-lavoratori-qualificati-flowfit-a-100-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "produzione-di-lavoratori-qualificati-flowfit-a-100-geberit-rapperswil-jona",
           "facharbeiter-produktion-flowfit-a-100-geberit-ch"
         ]
       },
@@ -1110,7 +1207,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:08.993Z",
+      "validThrough": "2027-01-21T09:17:13.268Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-03T23:37:18.096Z"
     },
@@ -1145,7 +1242,7 @@
       "url": "https://jobs.geberit.com/job-invite/2425/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:08.991Z",
+      "crawledAt": "2026-12-22T09:17:13.267Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1166,6 +1263,7 @@
       "requirementsByLocale": {},
       "needsRetranslation": true,
       "previousSlugs": [
+        "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
         "lead-buyer-it-it-services-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -1176,7 +1274,11 @@
           "lead-buyer-it-it-services-100-geberit-ch"
         ],
         "fr": [
+          "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
           "lead-buyer-it-it-services-100-geberit-ch"
+        ],
+        "de": [
+          "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 92000,
@@ -1193,7 +1295,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:03:08.991Z",
+      "validThrough": "2027-03-18T09:17:13.267Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T22:44:23.338Z"
     },
@@ -1228,7 +1330,7 @@
       "url": "https://jobs.geberit.com/job-invite/2437/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:08.989Z",
+      "crawledAt": "2026-12-22T09:17:13.266Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1248,6 +1350,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "manager-dell-eccellenza-negli-acquisti-a-80-100-geberit-rapperswil-jona",
         "procurement-excellence-manager-a-80-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -1255,10 +1358,15 @@
           "procurement-excellence-manager-a-80-100-geberit-ch"
         ],
         "en": [
+          "manager-dell-eccellenza-negli-acquisti-a-80-100-geberit-rapperswil-jona",
           "procurement-excellence-manager-a-80-100-geberit-ch"
         ],
         "fr": [
+          "manager-dell-eccellenza-negli-acquisti-a-80-100-geberit-rapperswil-jona",
           "procurement-excellence-manager-a-80-100-geberit-ch"
+        ],
+        "de": [
+          "manager-dell-eccellenza-negli-acquisti-a-80-100-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 79000,
@@ -1275,7 +1383,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:03:08.989Z",
+      "validThrough": "2027-03-18T09:17:13.266Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T22:44:23.336Z"
     },
@@ -1310,7 +1418,7 @@
       "url": "https://jobs.geberit.com/job-invite/2404/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:08.987Z",
+      "crawledAt": "2026-12-22T09:17:13.264Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1356,6 +1464,7 @@
         ]
       },
       "previousSlugs": [
+        "certificazione-del-prodotto-e-standard-a-80-100-geberit-rapperswil-jona",
         "manager-product-certification-and-standards-a-80-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -1366,7 +1475,11 @@
           "manager-product-certification-and-standards-a-80-100-geberit-ch"
         ],
         "fr": [
+          "certificazione-del-prodotto-e-standard-a-80-100-geberit-rapperswil-jona",
           "manager-product-certification-and-standards-a-80-100-geberit-ch"
+        ],
+        "de": [
+          "certificazione-del-prodotto-e-standard-a-80-100-geberit-rapperswil-jona"
         ]
       },
       "needsRetranslation": true,
@@ -1384,7 +1497,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:03:08.987Z",
+      "validThrough": "2027-03-04T09:17:13.264Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T21:38:30.554Z"
     },
@@ -1419,7 +1532,7 @@
       "url": "https://jobs.geberit.com/job-invite/2432/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:08.985Z",
+      "crawledAt": "2026-12-22T09:17:13.263Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1439,6 +1552,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "responsabile-di-ingegneria-virtuale-a-100-geberit-rapperswil-jona",
         "head-virtual-engineering-a-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -1446,10 +1560,15 @@
           "head-virtual-engineering-a-100-geberit-ch"
         ],
         "en": [
+          "responsabile-di-ingegneria-virtuale-a-100-geberit-rapperswil-jona",
           "head-virtual-engineering-a-100-geberit-ch"
         ],
         "fr": [
+          "responsabile-di-ingegneria-virtuale-a-100-geberit-rapperswil-jona",
           "head-virtual-engineering-a-100-geberit-ch"
+        ],
+        "de": [
+          "responsabile-di-ingegneria-virtuale-a-100-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 92000,
@@ -1466,7 +1585,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:03:08.985Z",
+      "validThrough": "2027-03-18T09:17:13.263Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T22:44:23.333Z"
     },
@@ -1501,7 +1620,7 @@
       "url": "https://jobs.geberit.com/job-invite/2430/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:08.982Z",
+      "crawledAt": "2026-12-22T09:17:13.261Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1521,6 +1640,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "capo-turno-3-schicht-a-100-geberit-rapperswil-jona",
         "schichtleiter-3-schicht-a-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
@@ -1528,10 +1648,15 @@
           "schichtleiter-3-schicht-a-100-geberit-ch"
         ],
         "en": [
+          "capo-turno-3-schicht-a-100-geberit-rapperswil-jona",
           "schichtleiter-3-schicht-a-100-geberit-ch"
         ],
         "fr": [
+          "capo-turno-3-schicht-a-100-geberit-rapperswil-jona",
           "schichtleiter-3-schicht-a-100-geberit-ch"
+        ],
+        "de": [
+          "capo-turno-3-schicht-a-100-geberit-rapperswil-jona"
         ]
       },
       "salaryMin": 67000,
@@ -1548,7 +1673,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:03:08.982Z",
+      "validThrough": "2027-03-18T09:17:13.261Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T22:44:23.331Z"
     },
@@ -1583,7 +1708,7 @@
       "url": "https://jobs.geberit.com/job-invite/2148/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:03:08.973Z",
+      "crawledAt": "2026-12-22T09:17:13.254Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1604,10 +1729,22 @@
       "requirementsByLocale": {},
       "needsRetranslation": true,
       "previousSlugs": [
+        "product-manager-international-sistemi-di-installazione-a-80-100-geberit-rapperswil-jona",
         "product-manager-international-installation-systems-a-80-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "product-manager-international-installation-systems-a-80-100-geberit-ch"
+        ],
+        "en": [
+          "product-manager-international-sistemi-di-installazione-a-80-100-geberit-rapperswil-jona",
+          "product-manager-international-installation-systems-a-80-100-geberit-ch"
+        ],
+        "de": [
+          "product-manager-international-sistemi-di-installazione-a-80-100-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "product-manager-international-sistemi-di-installazione-a-80-100-geberit-rapperswil-jona",
           "product-manager-international-installation-systems-a-80-100-geberit-ch"
         ]
       },
@@ -1625,7 +1762,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:03:08.973Z",
+      "validThrough": "2027-01-21T09:17:13.254Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-18T22:16:49.334Z"
     }

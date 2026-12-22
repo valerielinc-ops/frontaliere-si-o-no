@@ -463,10 +463,10 @@
         "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305"
       ],
       "en": [
-        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305",
         "professionista-della-salute-con-visione-waid-stadtspital-zurich-zurich",
         "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich",
-        "professionnels-de-la-sante-avec-vision-waid-stadtspital-zurich-zurich"
+        "professionnels-de-la-sante-avec-vision-waid-stadtspital-zurich-zurich",
+        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305"
       ],
       "de": [
         "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich-87e59301",
@@ -478,10 +478,10 @@
         "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305"
       ],
       "fr": [
-        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305",
         "professionista-della-salute-con-visione-waid-stadtspital-zurich-zurich",
         "health-professional-with-waid-vision-stadtspital-zurich-zurich",
-        "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich"
+        "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich",
+        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -503,17 +503,17 @@
       },
       "en": {
         "health-professional-with-waid-vision-stadtspital-zurich-zurich-d1a3903a": "ZH",
-        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305": "ZH",
         "professionista-della-salute-con-visione-waid-stadtspital-zurich-zurich": "ZH",
         "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich": "ZH",
-        "professionnels-de-la-sante-avec-vision-waid-stadtspital-zurich-zurich": "ZH"
+        "professionnels-de-la-sante-avec-vision-waid-stadtspital-zurich-zurich": "ZH",
+        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305-1c301cea": "ZH"
       },
       "fr": {
         "professionnels-de-la-sante-avec-vision-waid-stadtspital-zurich-zurich-54150ab1": "ZH",
-        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305": "ZH",
         "professionista-della-salute-con-visione-waid-stadtspital-zurich-zurich": "ZH",
         "health-professional-with-waid-vision-stadtspital-zurich-zurich": "ZH",
-        "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich": "ZH"
+        "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich": "ZH",
+        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305-1c301cea": "ZH"
       }
     },
     "postalCode": "8001",
@@ -1445,6 +1445,24 @@
         "slug": "dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
         "path": "/cerca-lavoro-ticino/dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
         "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
+        "path": "/en/find-jobs-zurich/dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
+        "path": "/de/jobs-in-zurich/dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
+        "path": "/fr/trouver-emploi-zurich/dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
+        "canton": "ZH"
       }
     ]
   },

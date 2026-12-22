@@ -1,7 +1,7 @@
 {
   "crawlerKey": "michaelpage",
-  "assembledAt": "2026-12-21T21:59:39.160Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:08:42.553Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "michaelpage-30ad19323615",
@@ -35,7 +35,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeurice-administratifve-financiere/ref/jn-072026-7062316",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:59:33.094Z",
+      "crawledAt": "2026-12-22T09:08:38.043Z",
       "addressLocality": "Vaud",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -59,6 +59,12 @@
       "previousSlugsByLocale": {
         "it": [
           "directeur-ice-administratif-ve-financier-e-michael-page-vaud-switzerland-30ad1932"
+        ],
+        "en": [
+          "directeur-ice-administratif-ve-financier-e-michael-page-vaud-switzerland-30ad1932"
+        ],
+        "de": [
+          "directeur-ice-administratif-ve-financier-e-michael-page-vaud-switzerland-30ad1932"
         ]
       },
       "firstSeenAt": "2026-08-31T23:20:00.827Z",
@@ -78,7 +84,7 @@
       "postalCode": "1003",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:59:33.094Z",
+      "validThrough": "2027-01-21T09:08:38.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +119,7 @@
       "url": "https://www.pageexecutive.com/job-detail/food-beverage-director-luxury-alpine-resort/ref/jn-052026-7015573",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.092Z",
+      "crawledAt": "2026-12-22T09:08:38.039Z",
       "addressLocality": "Valais",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -149,7 +155,7 @@
       "postalCode": "1950",
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:59:33.092Z",
+      "validThrough": "2027-01-21T09:08:38.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -184,7 +190,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeur-ou-directrice-des-soins/ref/jn-032026-6980934",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:59:33.089Z",
+      "crawledAt": "2026-12-22T09:08:38.037Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -208,6 +214,12 @@
       "previousSlugsByLocale": {
         "it": [
           "directeur-ou-directrice-des-soins-michael-page-geneva-switzerland-efd613c2"
+        ],
+        "en": [
+          "directeur-ou-directrice-des-soins-michael-page-geneva-switzerland-efd613c2"
+        ],
+        "de": [
+          "directeur-ou-directrice-des-soins-michael-page-geneva-switzerland-efd613c2"
         ]
       },
       "needsRetranslation": true,
@@ -228,7 +240,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:59:33.089Z",
+      "validThrough": "2027-01-21T09:08:38.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -263,7 +275,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeurice-comptabilit%C3%A9-reporting-consolidation/ref/jn-052026-7014706",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:59:33.087Z",
+      "crawledAt": "2026-12-22T09:08:38.036Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -295,13 +307,16 @@
           "direttore-ice-contabilita-reporting-consolidamento-michael-page-geneve-2bd3f6d8"
         ],
         "en": [
-          "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch"
+          "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch",
+          "directeur-ice-comptabilite-reporting-consolidation-michael-page-geneve-geneva-2bd3f6d8"
         ],
         "de": [
-          "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch"
+          "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch",
+          "directeur-ice-comptabilite-reporting-consolidation-michael-page-geneve-geneva-2bd3f6d8"
         ],
         "fr": [
-          "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch"
+          "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch",
+          "directeur-ice-comptabilite-reporting-consolidation-michael-page-geneve-geneva-2bd3f6d8"
         ]
       },
       "firstSeenAt": "2026-08-31T23:20:01.430Z",
@@ -321,7 +336,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:59:33.087Z",
+      "validThrough": "2027-01-21T09:08:38.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -356,7 +371,7 @@
       "url": "https://www.pageexecutive.com/job-detail/finance-director-finance-business-partner/ref/jn-112026-7146093",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.086Z",
+      "crawledAt": "2026-12-22T09:08:38.034Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -402,7 +417,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:59:33.086Z",
+      "validThrough": "2027-02-14T09:08:38.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -437,7 +452,7 @@
       "url": "https://www.pageexecutive.com/job-detail/senior-private-bankers-swiss-private-bank/ref/jn-082026-7087025",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.085Z",
+      "crawledAt": "2026-12-22T09:08:38.033Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -471,12 +486,14 @@
           "senior-private-banker-s-swiss-private-bank-michaelpage-ch"
         ],
         "de": [
-          "senior-private-banker-s-swiss-private-bank-michaelpage-ch"
+          "senior-private-banker-s-swiss-private-bank-michaelpage-ch",
+          "senior-private-banker-s-swiss-private-bank-michael-page-zurich-zurich-7bdf12fb"
         ],
         "fr": [
           "senior-private-banker-s-swiss-private-bank-michael-page-zurich",
           "senior-private-banker-s-banque-privee-suisse-michael-page-zurich-zurich",
-          "senior-private-banker-s-swiss-private-bank-michael-page-zurich-7bdf12fb"
+          "senior-private-banker-s-swiss-private-bank-michael-page-zurich-7bdf12fb",
+          "senior-private-banker-s-swiss-private-bank-michael-page-zurich-zurich-7bdf12fb"
         ]
       },
       "firstSeenAt": "2026-08-31T23:19:58.112Z",
@@ -496,7 +513,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:59:33.085Z",
+      "validThrough": "2027-01-21T09:08:38.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -531,7 +548,7 @@
       "url": "https://www.pageexecutive.com/job-detail/compliance-director/ref/jn-082026-7087874",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.084Z",
+      "crawledAt": "2026-12-22T09:08:38.032Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -574,7 +591,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:59:33.084Z",
+      "validThrough": "2027-01-21T09:08:38.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -609,7 +626,7 @@
       "url": "https://www.pageexecutive.com/job-detail/managing-director/ref/jn-112026-7144871",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.083Z",
+      "crawledAt": "2026-12-22T09:08:38.031Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -642,10 +659,12 @@
           "managing-director-michael-page-zurich-switzerland-727de1ff"
         ],
         "de": [
-          "managing-director-michael-page-zurich-switzerland-727de1ff"
+          "managing-director-michael-page-zurich-switzerland-727de1ff",
+          "managing-director-michael-page-pfaffikon-zurich-727de1ff"
         ],
         "fr": [
-          "managing-director-michael-page-zurich-switzerland-727de1ff"
+          "managing-director-michael-page-zurich-switzerland-727de1ff",
+          "managing-director-michael-page-pfaffikon-zurich-727de1ff"
         ]
       },
       "firstSeenAt": "2026-11-18T09:59:19.434Z",
@@ -665,7 +684,7 @@
       "postalCode": "8330",
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:59:33.083Z",
+      "validThrough": "2027-02-15T09:08:38.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -700,7 +719,7 @@
       "url": "https://www.pageexecutive.com/job-detail/head-private-banking-zurich/ref/jn-102026-7126910",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.081Z",
+      "crawledAt": "2026-12-22T09:08:38.029Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -749,7 +768,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:59:33.081Z",
+      "validThrough": "2027-01-21T09:08:38.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -784,7 +803,7 @@
       "url": "https://www.pageexecutive.com/job-detail/head-group-financial-planning-analysis/ref/jn-112026-7156237",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.080Z",
+      "crawledAt": "2026-12-22T09:08:38.028Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -819,7 +838,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:59:33.080Z",
+      "validThrough": "2027-03-04T09:08:38.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -854,7 +873,7 @@
       "url": "https://www.pageexecutive.com/job-detail/medical-director/ref/jn-122026-7159735",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.078Z",
+      "crawledAt": "2026-12-22T09:08:38.027Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -903,7 +922,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:59:33.078Z",
+      "validThrough": "2027-03-04T09:08:38.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -938,7 +957,7 @@
       "url": "https://www.pageexecutive.com/job-detail/vp-strategic-ventures-ai/ref/jn-102026-7136619",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.075Z",
+      "crawledAt": "2026-12-22T09:08:38.025Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -971,10 +990,12 @@
           "vp-strategic-ventures-ai-michael-page-lucerne-switzerland-21e4c1ad"
         ],
         "de": [
-          "vp-strategic-ventures-ai-michael-page-lucerne-switzerland-21e4c1ad"
+          "vp-strategic-ventures-ai-michael-page-lucerne-switzerland-21e4c1ad",
+          "vp-strategic-ventures-ai-michael-page-zurich-switzerland-21e4c1ad"
         ],
         "fr": [
-          "vp-strategic-ventures-ai-michael-page-lucerne-switzerland-21e4c1ad"
+          "vp-strategic-ventures-ai-michael-page-lucerne-switzerland-21e4c1ad",
+          "vp-strategic-ventures-ai-michael-page-zurich-switzerland-21e4c1ad"
         ]
       },
       "needsRetranslation": true,
@@ -995,17 +1016,17 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:59:33.075Z",
+      "validThrough": "2027-01-27T09:08:38.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "michaelpage-62c98aca65ee",
       "slug": "direttore-immobiliare-ad-interim-settore-pubblico-michael-page-geneva-switzerland-62c98aca",
       "slugByLocale": {
-        "fr": "directeur-trice-de-l-immobilier-ad-interim-secteur-public-michael-page-geneva-switzerland-62c98aca",
         "it": "direttore-immobiliare-ad-interim-settore-pubblico-michael-page-geneva-switzerland-62c98aca",
         "en": "director-of-real-estate-ad-interim-public-sector-michael-page-geneva-switzerland-62c98aca",
-        "de": "direktor-immobilien-ad-interim-offentlicher-sektor-michael-page-geneva-switzerland-62c98aca"
+        "de": "direktor-immobilien-ad-interim-offentlicher-sektor-michael-page-geneva-switzerland-62c98aca",
+        "fr": "directeur-trice-de-l-immobilier-ad-interim-secteur-public-michael-page-geneva-switzerland-62c98aca"
       },
       "slugDisambiguator": "62c98aca",
       "company": "Michael Page",
@@ -1013,24 +1034,24 @@
       "companyDomain": "pageexecutive.com",
       "title": "Directeur/trice de l'immobilier ad interim - Secteur Public",
       "titleByLocale": {
-        "fr": "Directeur/trice de l'immobilier ad interim - Secteur Public",
         "it": "Direttore immobiliare ad interim - Settore pubblico",
         "en": "Director of real estate ad interim - Public sector",
-        "de": "Direktor Immobilien ad interim - Öffentlicher Sektor"
+        "de": "Direktor Immobilien ad interim - Öffentlicher Sektor",
+        "fr": "Directeur/trice de l'immobilier ad interim - Secteur Public"
       },
       "description": "About Our Client\nNotre client est une organisation publique genevoise qui dispose d'un patrimoine immobilier important et complexe, nécessitant une gestion rigoureuse des infrastructures, des projets de construction et de rénovation ainsi que des activités de maintenance et d'exploitation.\n\nJob Description\nRattaché(e) à la Direction générale, vous aurez pour principales responsabilités de :\n• Assurer la continuité opérationnelle et la stabilité de la Direction de l'immobilier.\n• Encadrer et fédérer les équipes de management en place.\n• Piloter et coordonner les activités immobilières, techniques et opérationnelles.\n• Renforcer l'efficacité de l'organisation, des processus et des interfaces avec les autres directions.\n• Superviser les instances de gouvernance et assurer un reporting régulier auprès de la Direction générale.\n• Identifier et mettre en œuvre les actions prioritaires d'amélioration.\n• Accompagner les équipes dans la conduite du changement et préparer une transition durable à l'issue du mandat.\n\nThe Successful Applicant\n• Formation supérieure en architecture ou ingénierie.\n• Minimum 15 ans d'expérience dans la gestion immobilière et technique d'organisations complexes.\n• Expérience confirmée dans des fonctions de direction et idéalement en management de transition.\n• Solides compétences en management de larges équipes pluridisciplinaires, organisation et optimisation des processus.\n• Bonne compréhension des enjeux liés à la gestion de patrimoines immobiliers importants.\n• Une expérience dans un environnement public complexe constitue un atout.\n• Leadership naturel, pragmatisme, sens du dialogue et forte orientation résultats.\n\nWhat's on Offer\nNotre client vous offre :\n• Un contrat temporaire a partir de mi-janvier 2027 ;\n• Une mission de 6 mois basée à Genève, potentiellement renouvelable.\nSi cette mission de Direction de l'immobilier ad interim correspond à votre parcours, nous vous invitons à transmettre votre candidature.",
       "descriptionByLocale": {
-        "fr": "About Our Client\nNotre client est une organisation publique genevoise qui dispose d'un patrimoine immobilier important et complexe, nécessitant une gestion rigoureuse des infrastructures, des projets de construction et de rénovation ainsi que des activités de maintenance et d'exploitation.\n\nJob Description\nRattaché(e) à la Direction générale, vous aurez pour principales responsabilités de :\n• Assurer la continuité opérationnelle et la stabilité de la Direction de l'immobilier.\n• Encadrer et fédérer les équipes de management en place.\n• Piloter et coordonner les activités immobilières, techniques et opérationnelles.\n• Renforcer l'efficacité de l'organisation, des processus et des interfaces avec les autres directions.\n• Superviser les instances de gouvernance et assurer un reporting régulier auprès de la Direction générale.\n• Identifier et mettre en œuvre les actions prioritaires d'amélioration.\n• Accompagner les équipes dans la conduite du changement et préparer une transition durable à l'issue du mandat.\n\nThe Successful Applicant\n• Formation supérieure en architecture ou ingénierie.\n• Minimum 15 ans d'expérience dans la gestion immobilière et technique d'organisations complexes.\n• Expérience confirmée dans des fonctions de direction et idéalement en management de transition.\n• Solides compétences en management de larges équipes pluridisciplinaires, organisation et optimisation des processus.\n• Bonne compréhension des enjeux liés à la gestion de patrimoines immobiliers importants.\n• Une expérience dans un environnement public complexe constitue un atout.\n• Leadership naturel, pragmatisme, sens du dialogue et forte orientation résultats.\n\nWhat's on Offer\nNotre client vous offre :\n• Un contrat temporaire a partir de mi-janvier 2027 ;\n• Une mission de 6 mois basée à Genève, potentiellement renouvelable.\nSi cette mission de Direction de l'immobilier ad interim correspond à votre parcours, nous vous invitons à transmettre votre candidature.",
         "it": "Informazioni sul nostro cliente\nIl nostro cliente è un'organizzazione pubblica di Ginevra che ha un grande e complesso patrimonio immobiliare, che richiede rigorosi progetti di gestione delle infrastrutture, costruzione e ristrutturazione, nonché attività di manutenzione e funzionamento.\n\nDescrizione del lavoro\nLe principali responsabilità del ramo sono:\n• Assicurare la continuità operativa e la stabilità della Direzione Immobiliare.\n• Per supervisionare e federazione i team di gestione in atto.\n• Pilota e coordina le attività immobiliari, tecniche e operative.\n• Rafforzare l'efficacia dell'organizzazione, processi e interfacce con altri rami.\n• Controllare gli organi di governance e garantire una regolare segnalazione al ramo.\n• Identificare e attuare azioni di miglioramento prioritario.\n• Sostenere i team nel cambiamento principale e prepararsi a una transizione sostenibile alla fine del mandato.\n\nIl candidato di successo\n• Formazione avanzata in architettura o ingegneria.\n• Minimo 15 anni di esperienza in proprietà e gestione tecnica di organizzazioni complesse.\n• Esperienza confermata nelle funzioni di gestione e idealmente nella gestione di transizione.\n• Forte capacità di gestione di grandi team multidisciplinari, organizzazione e ottimizzazione dei processi.\n• Buona comprensione delle questioni relative alla gestione di importanti beni immobiliari.\n• L'esperienza in un ambiente pubblico complesso è un bene.\n• La leadership naturale, il pragmatismo, il senso del dialogo e i risultati di orientamento forti.\n\nCosa c'è in Offerta\nIl nostro cliente ti offre:\n• Un contratto temporaneo da metà gennaio 2027;\n• Una missione di sei mesi con sede a Ginevra, potenzialmente rinnovabile.\nSe questa missione di gestione immobiliare ad interim corrisponde al vostro viaggio, vi invitiamo a presentare la vostra domanda.",
         "en": "About Our Client\nOur client is a Geneva public organization that has a large and complex real estate heritage, requiring rigorous infrastructure management, construction and renovation projects, as well as maintenance and operation activities.\n\nJob Description\nThe main responsibilities of the Branch are:\n• Ensure the operational continuity and stability of the Real Estate Directorate.\n• To supervise and federate the management teams in place.\n• Pilot and coordinate real estate, technical and operational activities.\n• Strengthen the effectiveness of the organization, processes and interfaces with other branches.\n• Oversee governance bodies and ensure regular reporting to the Branch.\n• Identify and implement priority improvement actions.\n• Support teams in leading change and prepare for a sustainable transition at the end of the mandate.\n\nThe Successful Applicant\n• Advanced training in architecture or engineering.\n• Minimum 15 years of experience in property and technical management of complex organizations.\n• Experience confirmed in management functions and ideally in transition management.\n• Strong management skills of large multidisciplinary teams, organization and optimization of processes.\n• Good understanding of issues related to the management of important real property assets.\n• Experience in a complex public environment is an asset.\n• Natural leadership, pragmatism, sense of dialogue and strong orientation results.\n\nWhat's on Offer\nOur customer offers you:\n• A temporary contract from mid-January 2027;\n• A six-month mission based in Geneva, potentially renewable.\nIf this ad interim real estate management mission corresponds to your journey, we invite you to submit your application.",
-        "de": "Über unseren Kunden\nUnser Kunde ist eine öffentliche Organisation in Genf, die über ein großes und komplexes Immobilienerbe verfügt und ein strenges Infrastrukturmanagement, Bau- und Renovierungsprojekte sowie Wartungs- und Betriebsaktivitäten erfordert.\n\nStellenbeschreibung\nDie Hauptzuständigkeiten der Zweigstelle sind:\n• Gewährleistung der operativen Kontinuität und Stabilität der Direktion Immobilien.\n• Überwachung und Zusammenführung der vorhandenen Managementteams.\n• Pilot und koordinieren Immobilien, technische und operative Aktivitäten.\n• Stärkung der Effektivität der Organisation, der Prozesse und der Schnittstellen zu anderen Branchen.\n• Aufsicht über die Leitungsorgane und regelmäßige Berichterstattung an die Zweigstelle.\n• Ermittlung und Umsetzung vorrangiger Verbesserungsmaßnahmen.\n• Unterstützen Sie Teams bei der Führung des Wandels und bereiten Sie sich auf einen nachhaltigen Übergang am Ende des Mandats vor.\n\nDer erfolgreiche Bewerber\n• Fortgeschrittene Ausbildung in Architektur oder Ingenieurwesen.\n• Mindestens 15 Jahre Erfahrung im Immobilien- und technischen Management komplexer Organisationen.\n• Erfahrung bestätigt in Managementfunktionen und idealerweise im Transition Management.\n• Starke Managementfähigkeiten großer multidisziplinärer Teams, Organisation und Optimierung von Prozessen.\n• Gutes Verständnis für Fragen im Zusammenhang mit der Verwaltung wichtiger Immobilienvermögen.\n• Erfahrung in einem komplexen öffentlichen Umfeld ist ein Gewinn.\n• Natürliche Führung, Pragmatismus, Sinn für Dialog und starke Orientierung ergeben sich.\n\nWas ist im Angebot\nUnser Kunde bietet Ihnen:\n• einen befristeten Vertrag ab Mitte Januar 2027;\n• Eine sechsmonatige Mission mit Sitz in Genf, potenziell erneuerbar.\nWenn diese ad interim Immobilienverwaltungsmission Ihrer Reise entspricht, laden wir Sie ein, Ihre Bewerbung einzureichen."
+        "de": "Über unseren Kunden\nUnser Kunde ist eine öffentliche Organisation in Genf, die über ein großes und komplexes Immobilienerbe verfügt und ein strenges Infrastrukturmanagement, Bau- und Renovierungsprojekte sowie Wartungs- und Betriebsaktivitäten erfordert.\n\nStellenbeschreibung\nDie Hauptzuständigkeiten der Zweigstelle sind:\n• Gewährleistung der operativen Kontinuität und Stabilität der Direktion Immobilien.\n• Überwachung und Zusammenführung der vorhandenen Managementteams.\n• Pilot und koordinieren Immobilien, technische und operative Aktivitäten.\n• Stärkung der Effektivität der Organisation, der Prozesse und der Schnittstellen zu anderen Branchen.\n• Aufsicht über die Leitungsorgane und regelmäßige Berichterstattung an die Zweigstelle.\n• Ermittlung und Umsetzung vorrangiger Verbesserungsmaßnahmen.\n• Unterstützen Sie Teams bei der Führung des Wandels und bereiten Sie sich auf einen nachhaltigen Übergang am Ende des Mandats vor.\n\nDer erfolgreiche Bewerber\n• Fortgeschrittene Ausbildung in Architektur oder Ingenieurwesen.\n• Mindestens 15 Jahre Erfahrung im Immobilien- und technischen Management komplexer Organisationen.\n• Erfahrung bestätigt in Managementfunktionen und idealerweise im Transition Management.\n• Starke Managementfähigkeiten großer multidisziplinärer Teams, Organisation und Optimierung von Prozessen.\n• Gutes Verständnis für Fragen im Zusammenhang mit der Verwaltung wichtiger Immobilienvermögen.\n• Erfahrung in einem komplexen öffentlichen Umfeld ist ein Gewinn.\n• Natürliche Führung, Pragmatismus, Sinn für Dialog und starke Orientierung ergeben sich.\n\nWas ist im Angebot\nUnser Kunde bietet Ihnen:\n• einen befristeten Vertrag ab Mitte Januar 2027;\n• Eine sechsmonatige Mission mit Sitz in Genf, potenziell erneuerbar.\nWenn diese ad interim Immobilienverwaltungsmission Ihrer Reise entspricht, laden wir Sie ein, Ihre Bewerbung einzureichen.",
+        "fr": "About Our Client\nNotre client est une organisation publique genevoise qui dispose d'un patrimoine immobilier important et complexe, nécessitant une gestion rigoureuse des infrastructures, des projets de construction et de rénovation ainsi que des activités de maintenance et d'exploitation.\n\nJob Description\nRattaché(e) à la Direction générale, vous aurez pour principales responsabilités de :\n• Assurer la continuité opérationnelle et la stabilité de la Direction de l'immobilier.\n• Encadrer et fédérer les équipes de management en place.\n• Piloter et coordonner les activités immobilières, techniques et opérationnelles.\n• Renforcer l'efficacité de l'organisation, des processus et des interfaces avec les autres directions.\n• Superviser les instances de gouvernance et assurer un reporting régulier auprès de la Direction générale.\n• Identifier et mettre en œuvre les actions prioritaires d'amélioration.\n• Accompagner les équipes dans la conduite du changement et préparer une transition durable à l'issue du mandat.\n\nThe Successful Applicant\n• Formation supérieure en architecture ou ingénierie.\n• Minimum 15 ans d'expérience dans la gestion immobilière et technique d'organisations complexes.\n• Expérience confirmée dans des fonctions de direction et idéalement en management de transition.\n• Solides compétences en management de larges équipes pluridisciplinaires, organisation et optimisation des processus.\n• Bonne compréhension des enjeux liés à la gestion de patrimoines immobiliers importants.\n• Une expérience dans un environnement public complexe constitue un atout.\n• Leadership naturel, pragmatisme, sens du dialogue et forte orientation résultats.\n\nWhat's on Offer\nNotre client vous offre :\n• Un contrat temporaire a partir de mi-janvier 2027 ;\n• Une mission de 6 mois basée à Genève, potentiellement renouvelable.\nSi cette mission de Direction de l'immobilier ad interim correspond à votre parcours, nous vous invitons à transmettre votre candidature."
       },
       "location": "Geneva, Switzerland",
       "canton": "GE",
       "url": "https://www.pageexecutive.com/job-detail/directeurtrice-de-limmobilier-ad-interim-secteur-public/ref/jn-122026-7169224",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:59:33.073Z",
+      "crawledAt": "2026-12-22T09:08:38.023Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1047,28 +1068,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.pageexecutive.com/job-detail/directeurtrice-de-limmobilier-ad-interim-secteur-public/ref/jn-122026-7169224",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:59:33.073Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:59:33.073Z",
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "directeur-trice-de-l-immobilier-ad-interim-secteur-public-michael-page-geneva-switzerland-62c98aca"
@@ -1079,7 +1079,29 @@
         "de": [
           "directeur-trice-de-l-immobilier-ad-interim-secteur-public-michael-page-geneva-switzerland-62c98aca"
         ]
-      }
+      },
+      "previousSlugs": [
+        "directeur-trice-de-l-immobilier-ad-interim-secteur-public-michael-page-geneva-switzerland-62c98aca"
+      ],
+      "firstSeenAt": "2026-12-21T21:59:33.073Z",
+      "salaryMin": 97500,
+      "salaryMax": 148000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 148000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1204",
+      "streetAddress": "Geneva",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-21T09:08:38.023Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "michaelpage-2ebb975c7744",
@@ -1113,7 +1135,7 @@
       "url": "https://www.pageexecutive.com/job-detail/head-private-banking-switzerland-benelux-markets/ref/jn-102026-7132672",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:59:33.071Z",
+      "crawledAt": "2026-12-22T09:08:38.021Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1148,7 +1170,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:59:33.071Z",
+      "validThrough": "2027-01-21T09:08:38.021Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -216,12 +216,14 @@
         "gestore-immobiliare-60-livit-ag-st-gallen-2cbe72ca"
       ],
       "en": [
-        "immobilienbewirtschafter-in-60-livit-st-gallen",
-        "gestore-immobiliare-60-livit-ag-st-gallen"
+        "immobilienbewirtschafter-in-60-livit-st-gallen-428f361e",
+        "gestore-immobiliare-60-livit-ag-st-gallen",
+        "immobilienbewirtschafter-in-60-livit-st-gallen"
       ],
       "fr": [
-        "immobilienbewirtschafter-in-60-livit-st-gallen",
-        "gestore-immobiliare-60-livit-ag-st-gallen"
+        "immobilienbewirtschafter-in-60-livit-st-gallen-428f361e",
+        "gestore-immobiliare-60-livit-ag-st-gallen",
+        "immobilienbewirtschafter-in-60-livit-st-gallen"
       ],
       "de": [
         "gestore-immobiliare-60-livit-ag-st-gallen"
@@ -234,8 +236,8 @@
       },
       "en": {
         "property-manager-60-livit-ag-st-gallen-207c422d": "SG",
-        "immobilienbewirtschafter-in-60-livit-st-gallen": "SG",
-        "gestore-immobiliare-60-livit-ag-st-gallen": "SG"
+        "gestore-immobiliare-60-livit-ag-st-gallen": "SG",
+        "immobilienbewirtschafter-in-60-livit-st-gallen-428f361e": "SG"
       },
       "de": {
         "immobilienbewirtschafter-in-60-livit-st-gallen-428f361e": "SG",
@@ -243,8 +245,8 @@
       },
       "fr": {
         "gestionnaire-immobilier-60-livit-ag-st-gallen-d068d747": "SG",
-        "immobilienbewirtschafter-in-60-livit-st-gallen": "SG",
-        "gestore-immobiliare-60-livit-ag-st-gallen": "SG"
+        "gestore-immobiliare-60-livit-ag-st-gallen": "SG",
+        "immobilienbewirtschafter-in-60-livit-st-gallen-428f361e": "SG"
       }
     },
     "postalCode": "9000",
@@ -254,7 +256,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.livit.ch/offene-stellen/immobilienbewirtschafter-in/b49f169c-0396-4b46-b876-48d03c89e62c",
-    "firstSeenAt": "2026-12-02T15:29:15.183Z"
+    "firstSeenAt": "2026-12-02T15:29:15.183Z",
+    "previousSlugs": [
+      "gestore-immobiliare-60-livit-ag-st-gallen-2cbe72ca",
+      "immobilienbewirtschafter-in-60-livit-st-gallen",
+      "gestore-immobiliare-60-livit-ag-st-gallen"
+    ]
   },
   {
     "id": "livit-4d8c26ce1085",
@@ -623,7 +630,10 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-19T00:02:44.214Z",
     "previousSlugs": [
-      "gerant-e-d-immeubles-commerciaux-livit-ag-lausanne"
+      "gerant-e-d-immeubles-commerciaux-livit-ag-lausanne",
+      "responsabile-degli-edifici-commerciali-livit-ag-lausanne-2a2a38fe",
+      "gerant-e-d-immeubles-commerciaux-livit-lausanne",
+      "responsabile-degli-edifici-commerciali-livit-ag-lausanne"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -632,12 +642,14 @@
         "responsabile-degli-edifici-commerciali-livit-ag-lausanne-2a2a38fe"
       ],
       "en": [
-        "gerant-e-d-immeubles-commerciaux-livit-lausanne",
-        "responsabile-degli-edifici-commerciali-livit-ag-lausanne"
+        "gerant-e-d-immeubles-commerciaux-livit-lausanne-675b0ecc",
+        "responsabile-degli-edifici-commerciali-livit-ag-lausanne",
+        "gerant-e-d-immeubles-commerciaux-livit-lausanne"
       ],
       "de": [
-        "gerant-e-d-immeubles-commerciaux-livit-lausanne",
-        "responsabile-degli-edifici-commerciali-livit-ag-lausanne"
+        "gerant-e-d-immeubles-commerciaux-livit-lausanne-675b0ecc",
+        "responsabile-degli-edifici-commerciali-livit-ag-lausanne",
+        "gerant-e-d-immeubles-commerciaux-livit-lausanne"
       ],
       "fr": [
         "responsabile-degli-edifici-commerciali-livit-ag-lausanne"
@@ -651,13 +663,13 @@
       },
       "en": {
         "manager-of-commercial-buildings-livit-ag-lausanne-16ff6265": "VD",
-        "gerant-e-d-immeubles-commerciaux-livit-lausanne": "VD",
-        "responsabile-degli-edifici-commerciali-livit-ag-lausanne": "VD"
+        "responsabile-degli-edifici-commerciali-livit-ag-lausanne": "VD",
+        "gerant-e-d-immeubles-commerciaux-livit-lausanne-675b0ecc": "VD"
       },
       "de": {
         "verwalter-von-geschaftsgebauden-livit-ag-lausanne-5546d7fd": "VD",
-        "gerant-e-d-immeubles-commerciaux-livit-lausanne": "VD",
-        "responsabile-degli-edifici-commerciali-livit-ag-lausanne": "VD"
+        "responsabile-degli-edifici-commerciali-livit-ag-lausanne": "VD",
+        "gerant-e-d-immeubles-commerciaux-livit-lausanne-675b0ecc": "VD"
       },
       "fr": {
         "gerant-e-d-immeubles-commerciaux-livit-lausanne-675b0ecc": "VD",
@@ -824,7 +836,9 @@
       "project-manager-construction-management-owner-representative-livit-ag-st-gallen",
       "gestionnaire-de-projet-gestion-de-la-construction-representant-du-proprietaire-livit-ag-st-gallen",
       "responsabile-di-progetto-baumanagement-bauherrenvertretung-livit-ag-st-gallen-ab060046",
-      "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d"
+      "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d",
+      "project-manager-construction-management-client-representation-livit-ag-st-gallen",
+      "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -840,23 +854,25 @@
         "project-manager-construction-management-client-representation-livit-ag-st-gallen"
       ],
       "en": [
-        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen",
+        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-8bef63c7",
         "project-manager-baumanagement-bauherrenvertretung-livit-ag-st-gallen",
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-7bc2bbcf",
         "project-manager-construction-management-owner-representative-livit-ag-st-gallen",
-        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d"
+        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d",
+        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen"
       ],
       "de": [
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-7bc2bbcf",
         "project-manager-construction-management-client-representation-livit-ag-st-gallen"
       ],
       "fr": [
-        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen",
+        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-8bef63c7",
         "chef-de-projet-baumanagement-bauherrenvertretung-livit-ag-st-gallen",
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-7bc2bbcf",
         "gestionnaire-de-projet-gestion-de-la-construction-representant-du-proprietaire-livit-ag-st-gallen",
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d",
-        "project-manager-construction-management-client-representation-livit-ag-st-gallen"
+        "project-manager-construction-management-client-representation-livit-ag-st-gallen",
+        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -872,23 +888,23 @@
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d": "SG"
       },
       "en": {
-        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen": "SG",
         "project-manager-baumanagement-bauherrenvertretung-livit-ag-st-gallen": "SG",
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-7bc2bbcf": "SG",
         "project-manager-construction-management-owner-representative-livit-ag-st-gallen": "SG",
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d": "SG",
-        "project-manager-construction-management-client-representation-livit-ag-st-gallen-7c05ad22": "SG"
+        "project-manager-construction-management-client-representation-livit-ag-st-gallen-7c05ad22": "SG",
+        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-8bef63c7": "SG"
       },
       "de": {
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-8bef63c7": "SG",
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-7bc2bbcf": "SG"
       },
       "fr": {
-        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen": "SG",
         "chef-de-projet-baumanagement-bauherrenvertretung-livit-ag-st-gallen": "SG",
         "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-7bc2bbcf": "SG",
         "gestionnaire-de-projet-gestion-de-la-construction-representant-du-proprietaire-livit-ag-st-gallen": "SG",
-        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d": "SG"
+        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-399c5d9d": "SG",
+        "projektleiter-in-baumanagement-bauherrenvertretung-livit-st-gallen-8bef63c7": "SG"
       }
     },
     "postalCode": "9000",
@@ -3142,7 +3158,8 @@
       "mitarbeiter-in-gebaudeservice-glatt-livit-wallisellen-1c0a01b7",
       "addetto-a-ai-servizi-per-edifici-glatt-livit-ag-wallisellen",
       "employee-in-building-services-glatt-livit-ag-wallisellen",
-      "employes-dans-le-batiment-service-glatt-livit-ag-wallisellen"
+      "employes-dans-le-batiment-service-glatt-livit-ag-wallisellen",
+      "addetto-a-ai-servizi-per-edifici-glatt-livit-ag-wallisellen-f6bdc96658"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3240,7 +3257,9 @@
       "real-estate-managers-in-german-speaking-switzerland-80-100-livit-ag-zurich",
       "immobilienbewirtschafter-in-deutschschweiz-80-100-livit-zurich-s8pz9n",
       "directeurs-immobiliers-en-suisse-germanophone-80-100-livit-ag-zurich",
-      "immobilienbewirtschafter-in-deutschschweiz-80-100-livit-zurich-bcfed490"
+      "immobilienbewirtschafter-in-deutschschweiz-80-100-livit-zurich-bcfed490",
+      "gestore-trice-immobiliare-nella-svizzera-tedesca-80-100-livit-ag-zurich-329dd962a3",
+      "gestore-trice-immobiliare-nella-svizzera-tedesca-80-100-livit-ag-zurich-4d068c4a"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3931,7 +3950,10 @@
       "property-manager-in-livit-ag-basel",
       "immobilienbewirtschafter-in-livit-basel-ru76vq",
       "gestionnaires-de-biens-livit-ag-basel",
-      "gestionnaire-immobilier-in-livit-ag-basel"
+      "gestionnaire-immobilier-in-livit-ag-basel",
+      "immobilienbewirtschafter-in-livit-basel-b6a4522d",
+      "gestore-immobiliare-livit-ag-basel-38062867ff",
+      "immobilienbewirtschafter-in-livit-basel"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3956,19 +3978,21 @@
       "en": [
         "property-managers-livit-ag-basel",
         "immobilienbewirtschafter-in-livit-basel-045e3429",
-        "immobilienbewirtschafter-in-livit-basel",
+        "immobilienbewirtschafter-in-livit-basel-b6a4522d",
         "propertymanager-livit-ag-basel-cd791ed7",
         "immobilienbewirtschafter-in-livit-basel-b8ec664b",
-        "property-manager-in-livit-ag-basel"
+        "property-manager-in-livit-ag-basel",
+        "immobilienbewirtschafter-in-livit-basel"
       ],
       "fr": [
         "gestionnaires-de-biens-livit-ag-basel-0f28e5",
         "immobilienbewirtschafter-in-livit-basel-045e3429",
-        "immobilienbewirtschafter-in-livit-basel",
+        "immobilienbewirtschafter-in-livit-basel-b6a4522d",
         "gerant-e-immobilier-e-livit-ag-basel-998d4429",
         "immobilienbewirtschafter-in-livit-basel-b8ec664b",
         "gestionnaires-de-biens-livit-ag-basel",
-        "gestionnaire-immobilier-in-livit-ag-basel"
+        "gestionnaire-immobilier-in-livit-ag-basel",
+        "immobilienbewirtschafter-in-livit-basel"
       ],
       "de": [
         "immobilienbewirtschafter-in-livit-basel-b8ec664b",
@@ -4024,17 +4048,17 @@
         "gestore-immobiliare-livit-ag-basel-e6481113": "BS"
       },
       "en": {
-        "immobilienbewirtschafter-in-livit-basel": "BS",
         "property-managers-livit-ag-basel": "BS",
-        "propertymanager-livit-ag-basel-06e4c238": "BS"
+        "propertymanager-livit-ag-basel-06e4c238": "BS",
+        "immobilienbewirtschafter-in-livit-basel-b6a4522d": "BS"
       },
       "de": {
         "immobilienbewirtschafter-in-livit-basel-b6a4522d": "BS"
       },
       "fr": {
-        "immobilienbewirtschafter-in-livit-basel": "BS",
         "gestionnaires-de-biens-livit-ag-basel-0f28e5": "BS",
-        "gerant-e-immobilier-e-livit-ag-basel-78c4f00e": "BS"
+        "gerant-e-immobilier-e-livit-ag-basel-78c4f00e": "BS",
+        "immobilienbewirtschafter-in-livit-basel-b6a4522d": "BS"
       }
     }
   },
@@ -4139,7 +4163,9 @@
       "immobilienbewirtschafter-in-livit-zurich-71e4f101",
       "immobilienbewirtschafter-in-livit-zurich-66663619",
       "gestore-trice-immobiliare-livit-ag-zurich",
-      "gerant-e-d-immeubles-livit-ag-zurich"
+      "gerant-e-d-immeubles-livit-ag-zurich",
+      "property-manager-livit-ag-zurich",
+      "property-manager-livit-ag-zurich-5b4d2f2c"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6492,7 +6518,9 @@
       "immobilienbewirtschafter-in-livit-bern-3fac00a8",
       "immobilienbewirtschafter-in-livit-bern-6e7549be",
       "amministratore-trice-immobiliare-livit-ag-bern",
-      "gestionnaire-immobilier-livit-ag-bern"
+      "gestionnaire-immobilier-livit-ag-bern",
+      "property-manager-livit-ag-bern",
+      "property-manager-livit-ag-bern-0c82b683"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -12043,7 +12071,10 @@
       "personnel-in-management-livit-ag-luzern",
       "personnel-de-direction-livit-ag-luzern",
       "sachbearbeiter-in-bewirtschaftung-livit-luzern",
-      "sachbearbeiter-in-bewirtschaftung-livit-luzern-27d65387"
+      "sachbearbeiter-in-bewirtschaftung-livit-luzern-27d65387",
+      "impiegato-a-gestione-livit-ag-luzern",
+      "administrative-assistant-property-management-livit-ag-luzern",
+      "collaborateur-trice-administratif-ve-en-gestion-livit-ag-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
