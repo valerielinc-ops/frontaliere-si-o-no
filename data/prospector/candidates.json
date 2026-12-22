@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T14:53:02.315Z",
+  "updatedAt": "2026-12-22T14:54:15.338Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1542545,7 +1542545,7 @@
         "web"
       ],
       "firstSeenAt": "2026-10-19T21:46:32.730Z",
-      "updatedAt": "2026-12-21T15:39:15.456Z",
+      "updatedAt": "2026-12-22T14:54:15.254Z",
       "name": "sintio",
       "domain": "sintio.ch",
       "careersUrl": "https://join.com/companies/sintio/16868238-technische-r-verkaufsberater-in-und-projektleiter-in-e-mobility",
@@ -1542766,7 +1542766,7 @@
       "firstCrawlerOutputStatus": "empty",
       "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": "2026-12-20T23:19:26.277Z",
+      "firstCrawlerOutputAt": "2026-12-21T23:21:49.724Z",
       "firstCrawlerJobCount": 0,
       "firstCrawlerOutputAttentionAt": "2026-11-04T13:55:58.168Z"
     },
@@ -1862605,12 +1862605,12 @@
     },
     "zurcher-consulting@luzern": {
       "key": "zurcher-consulting@luzern",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:26:03.360Z",
-      "updatedAt": "2026-12-21T15:39:55.240Z",
+      "updatedAt": "2026-12-22T14:54:15.269Z",
       "name": "ZÜRCHER Consulting",
       "city": "Luzern",
       "zip": "6004",
@@ -1863384,7 +1863384,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "22727",
-      "promotionBranch": "prospector/promote-2026-12-21"
+      "promotionBranch": "prospector/promote-2026-12-21",
+      "promotedAt": "2026-12-21T16:30:33Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-22T11:06:02.677Z",
+      "firstCrawlerJobCount": 457
     },
     "zurcher-eingliederung": {
       "key": "zurcher-eingliederung",
