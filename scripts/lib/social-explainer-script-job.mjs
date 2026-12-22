@@ -19,6 +19,7 @@
  *    consecutive days differ.
  */
 import { createHash } from 'node:crypto';
+import { decode } from 'html-entities';
 
 import {
   capitalizeFirst,
@@ -124,14 +125,16 @@ function topSalary(items) {
 
 // ── a job pick ─────────────────────────────────────────────────────────────
 
+const plainJobText = (value) => decode(String(value ?? '').replace(/<\/?[a-z][^>]*>/gi, ''), { scope: 'strict' }).replace(/\s+/g, ' ').trim();
+
 /** A job pick enriched with what the script needs, or null when it is not a real, tellable vacancy. */
 export function describeJob(pickInfo, job) {
-  const title = String(job?.titleByLocale?.it || job?.title || '').trim();
-  const role = shortJobRole(title, { company: job?.company });
+  const title = plainJobText(job?.titleByLocale?.it || job?.title);
+  const company = plainJobText(job?.company);
+  const role = shortJobRole(title, { company });
   if (!role) return null;
-  const company = String(job?.company ?? '').replace(/\s+/g, ' ').trim();
   const spokenCompany = speakableCompany(company);
-  const place = speakablePlace(job?.addressLocality || job?.location);
+  const place = speakablePlace(plainJobText(job?.addressLocality || job?.location));
   return {
     slug: pickInfo.slug,
     path: pickInfo.path,

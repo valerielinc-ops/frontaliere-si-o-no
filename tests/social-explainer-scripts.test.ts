@@ -611,6 +611,21 @@ describe('job: a short, neutral role', () => {
 });
 
 describe('job script', () => {
+  it('normalizza il markup delle offerte preservando i fatti', () => {
+    const ranked = describeAll((n) => ({
+      titleByLocale: { it: n === 0 ? '<b>Operatore</b>' : 'Operatore' },
+      ...(n === 0 ? { salarySource: 'reported', baseSalary: { currency: 'CHF', value: { unitText: 'YEAR', minValue: 65000, maxValue: 65000 } } } : {}),
+      ...(n === 4 ? { company: 'Laboratorio Tecnico Specializzato', addressLocality: '<b>Locarno</b>' } : {}),
+    }));
+    const salary = buildJobScript({ items: ranked, day: '2026-12-21', discovery: true });
+    expect(validateExplainerScript(salary.script).errors).toEqual([]);
+    expect(ALL_TEXT(salary.script)).toContain('Locarno');
+    expect(ALL_TEXT(salary.script)).toContain('65');
+    const plain = describeAll((n) => n === 0 ? { company: '<b>Comune</b> di Chiasso', addressLocality: 'Chiasso' } : {});
+    const document = buildJobScript({ items: plain, day: '2026-12-21' });
+    expect(validateExplainerScript(document.script).errors).toEqual([]);
+    expect(ALL_TEXT(document.script)).toContain('Comune di Chiasso');
+  });
   const items = describeAll();
 
   it('validates the municipal employer in the job-2026-12-19 document scene', () => {
