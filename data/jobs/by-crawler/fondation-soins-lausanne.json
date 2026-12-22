@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fondation-soins-lausanne",
-  "assembledAt": "2026-12-21T10:39:38.527Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T22:47:26.992Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "fondation-soins-lausanne-8b762d4bcc06",
@@ -34,7 +34,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/e9e416d7-6cf5-4df1-92a7-7a7c00d545f1/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:38:34.212Z",
+      "crawledAt": "2026-12-22T22:45:28.542Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:38:34.212Z",
+      "validThrough": "2027-03-16T22:45:28.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/af989b10-d253-4094-a47d-584c0c399890/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:38:33.590Z",
+      "crawledAt": "2026-12-22T22:45:27.876Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -165,7 +165,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:38:33.590Z",
+      "validThrough": "2027-01-29T22:45:27.876Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/acaceeb0-5c50-41aa-9a83-1d978f06179b/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:38:32.975Z",
+      "crawledAt": "2026-12-22T22:45:27.230Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -250,7 +250,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:38:32.975Z",
+      "validThrough": "2027-03-16T22:45:27.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/c2417f6c-595e-437a-a56f-91c20582d3ae/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:38:32.322Z",
+      "crawledAt": "2026-12-22T22:45:26.535Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -337,7 +337,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:38:32.322Z",
+      "validThrough": "2027-03-16T22:45:26.535Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -371,7 +371,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/4ae3bb14-2652-4860-99db-17d1395f9cb1/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:38:31.681Z",
+      "crawledAt": "2026-12-22T22:45:25.866Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -419,7 +419,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:38:31.681Z",
+      "validThrough": "2027-03-16T22:45:25.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -453,7 +453,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/b613200b-ad8e-4a37-8f5e-56f85c2cd41b/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:38:31.101Z",
+      "crawledAt": "2026-12-22T22:45:25.245Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -484,6 +484,12 @@
         ],
         "fr": [
           "ergotherapeute-h-f-fondation-soins-lausanne-lausanne"
+        ],
+        "en": [
+          "ergotherapeute-h-f-fondation-soins-lausanne-lausanne"
+        ],
+        "de": [
+          "ergotherapeute-h-f-fondation-soins-lausanne-lausanne"
         ]
       },
       "firstSeenAt": "2026-09-19T22:58:44.477Z",
@@ -502,7 +508,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:38:31.101Z",
+      "validThrough": "2027-03-16T22:45:25.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -537,7 +543,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/139aa8c2-d23c-4426-8abb-52808d7cb652/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:38:30.331Z",
+      "crawledAt": "2026-12-22T22:45:24.604Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -591,7 +597,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:38:30.331Z",
+      "validThrough": "2027-03-16T22:45:24.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -625,7 +631,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/76f18fdd-e148-4da3-89d1-d51cfae0e0f6/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:38:29.726Z",
+      "crawledAt": "2026-12-22T22:45:23.961Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -675,7 +681,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:38:29.726Z",
+      "validThrough": "2027-03-17T22:45:23.961Z",
       "validThroughSource": "last-observed-window"
     }
   ]

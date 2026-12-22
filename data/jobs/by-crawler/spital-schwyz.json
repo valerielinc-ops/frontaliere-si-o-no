@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-schwyz",
-  "assembledAt": "2026-12-22T11:42:05.655Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T22:46:25.605Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "spital-schwyz-fc779ca87d47",
@@ -35,7 +35,7 @@
       "url": "https://jobs.spital-schwyz.ch/Studienplatz-Dipl-Expertin-Intensivpflege-NDS-HF-Herbst-20-de-j574.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:42:01.259Z",
+      "crawledAt": "2026-12-22T22:44:12.870Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:42:01.259Z",
+      "validThrough": "2027-01-21T22:44:12.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://jobs.spital-schwyz.ch/Studienplatz-Dipl-Expertin-Anaesthesiepflege-NDS-HF-Herbst-de-j570.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:42:00.769Z",
+      "crawledAt": "2026-12-22T22:44:12.196Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:42:00.769Z",
+      "validThrough": "2027-01-21T22:44:12.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://jobs.spital-schwyz.ch/Studienplatz-Ausbildung-dipl-Pflegefachperson-HF-Ausbildun-de-j535.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:42:00.323Z",
+      "crawledAt": "2026-12-22T22:44:11.466Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -251,7 +251,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:42:00.323Z",
+      "validThrough": "2027-01-21T22:44:11.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://jobs.spital-schwyz.ch/Studienplatz-Ausbildung-dipl-Pflegefachperson-HF-Ausbildun-de-j557.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:59.899Z",
+      "crawledAt": "2026-12-22T22:44:10.923Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -335,7 +335,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:59.899Z",
+      "validThrough": "2027-01-21T22:44:10.923Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -370,7 +370,7 @@
       "url": "https://jobs.spital-schwyz.ch/Sachbearbeiterin-Patientenabrechnung-80-90-de-j591.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:59.462Z",
+      "crawledAt": "2026-12-22T22:44:10.207Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -419,8 +419,88 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T11:41:59.462Z",
+      "validThrough": "2027-03-07T22:44:10.207Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "spital-schwyz-0455e1abb5e3",
+      "slug": "responsabile-di-progetto-175-jahre-spital-schwyz-40-70-spital-schwyz",
+      "slugByLocale": {
+        "de": "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz",
+        "it": "responsabile-di-progetto-175-jahre-spital-schwyz-40-70-spital-schwyz",
+        "en": "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz",
+        "fr": "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz"
+      },
+      "company": "Spital Schwyz",
+      "companyKey": "spital-schwyz",
+      "companyDomain": "spital-schwyz.ch",
+      "title": "Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %)",
+      "titleByLocale": {
+        "de": "Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %)",
+        "it": "Responsabile di progetto «175 Jahre Spital Schwyz» (40 – 70 %)",
+        "en": "Project Manager «175 Jahre Spital Schwyz» (40 – 70 %)",
+        "fr": "Chef de projet «175 Jahre Spital Schwyz» (40 – 70 %)"
+      },
+      "description": "175 Jahre Geschichte. Ein Projekt mit Zukunft. Im Jahr 2028 feiert das Spital Schwyz sein 175-jähriges Bestehen. Wir wollen dieses Jubiläum nutzen, um unsere Geschichte sichtbar zu machen, unsere regionale Verankerung zu stärken und Impulse für die Zukunft zu setzen. Dafür suchen wir befristet ab ca. März 2027 bis August 2028 eine initiative, umsetzungsstarke und im Schwyzer Talkessel gut verankerte Persönlichkeit als Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %) Sie leiten dieses vielseitige Projekt eigenverantwortlich, halten die Fäden zusammen und haben Freude daran, Menschen und Ideen zusammenzubringen. Sie kennen die lokale Kultur und nutzen Ihr regionales Netzwerk, um das Jubiläum zu einem gemeinsamen Erlebnis für das Spital und die Bevölkerung zu machen. Ihre Aufgaben\n• eigenverantwortliche operative Leitung und Steuerung des Jubiläumsprojekts\n• Koordination sämtlicher Teilprojekte, interner Fachstellen und externer Partner\n• Konzeption und Umsetzung von Jubiläumsaktivitäten und Veranstaltungen\n• proaktives Erkennen von Handlungsbedarf und selbstständige Lösung von Herausforderungen\n• Verantwortung für Projektziele, Termine, Budget und Qualität\n• enge Zusammenarbeit mit der Leitung Marketing und Kommunikation Die Anforderungen\n• mehrjährige Erfahrung in der eigenständigen Leitung komplexer Projekte\n• fundierte Ausbildung und Erfahrung im Projektmanagement, Eventmanagement, Marketing oder einem vergleichbaren Bereich\n• ausgeprägte Organisations- und Problemlösungskompetenz\n• unternehmerisches Denken, Eigeninitiative und Umsetzungsstärke\n• Kommunikationsgeschick, Durchsetzungsvermögen und Verbindlichkeit Unser Angebot Ein aussergewöhnliches, sinnstiftendes Projekt mit hoher regionaler Sichtbarkeit, viel Eigenverantwortung und Gestaltungsspielraum. Für weitere Informationen wenden Sie sich bitte an Frau Regina Stern, Leiterin Marketing und Kommunikation, T 041 818 41 26. Janis Büeler, Personal und Entwicklung, freut sich auf Ihre digitale Bewerbung über unser Jobportal - www.spital-schwyz.ch",
+      "descriptionByLocale": {
+        "de": "175 Jahre Geschichte. Ein Projekt mit Zukunft. Im Jahr 2028 feiert das Spital Schwyz sein 175-jähriges Bestehen. Wir wollen dieses Jubiläum nutzen, um unsere Geschichte sichtbar zu machen, unsere regionale Verankerung zu stärken und Impulse für die Zukunft zu setzen. Dafür suchen wir befristet ab ca. März 2027 bis August 2028 eine initiative, umsetzungsstarke und im Schwyzer Talkessel gut verankerte Persönlichkeit als Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %) Sie leiten dieses vielseitige Projekt eigenverantwortlich, halten die Fäden zusammen und haben Freude daran, Menschen und Ideen zusammenzubringen. Sie kennen die lokale Kultur und nutzen Ihr regionales Netzwerk, um das Jubiläum zu einem gemeinsamen Erlebnis für das Spital und die Bevölkerung zu machen. Ihre Aufgaben\n• eigenverantwortliche operative Leitung und Steuerung des Jubiläumsprojekts\n• Koordination sämtlicher Teilprojekte, interner Fachstellen und externer Partner\n• Konzeption und Umsetzung von Jubiläumsaktivitäten und Veranstaltungen\n• proaktives Erkennen von Handlungsbedarf und selbstständige Lösung von Herausforderungen\n• Verantwortung für Projektziele, Termine, Budget und Qualität\n• enge Zusammenarbeit mit der Leitung Marketing und Kommunikation Die Anforderungen\n• mehrjährige Erfahrung in der eigenständigen Leitung komplexer Projekte\n• fundierte Ausbildung und Erfahrung im Projektmanagement, Eventmanagement, Marketing oder einem vergleichbaren Bereich\n• ausgeprägte Organisations- und Problemlösungskompetenz\n• unternehmerisches Denken, Eigeninitiative und Umsetzungsstärke\n• Kommunikationsgeschick, Durchsetzungsvermögen und Verbindlichkeit Unser Angebot Ein aussergewöhnliches, sinnstiftendes Projekt mit hoher regionaler Sichtbarkeit, viel Eigenverantwortung und Gestaltungsspielraum. Für weitere Informationen wenden Sie sich bitte an Frau Regina Stern, Leiterin Marketing und Kommunikation, T 041 818 41 26. Janis Büeler, Personal und Entwicklung, freut sich auf Ihre digitale Bewerbung über unser Jobportal - www.spital-schwyz.ch",
+        "it": "175 Jahre Geschichte. Ein Projekt mit Zukunft. Im Jahr 2028 feiert das Spital Schwyz sein 175-jähriges Bestehen. Wir wollen dieses Jubiläum nutzen, um unsere Geschichte sichtbar zu machen, unsere regionale Verankerung zu stärken und Impulse für die Zukunft zu setzen. Dafür suchen wir befristet ab ca. März 2027 bis August 2028 eine initiative, umsetzungsstarke und im Schwyzer Talkessel gut verankerte Persönlichkeit als Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %) Sie leiten dieses vielseitige Projekt eigenverantwortlich, halten die Fäden zusammen und haben Freude daran, Menschen und Ideen zusammenzubringen. Sie kennen die lokale Kultur und nutzen Ihr regionales Netzwerk, um das Jubiläum zu einem gemeinsamen Erlebnis für das Spital und die Bevölkerung zu machen. Ihre Aufgaben\n• eigenverantwortliche operative Leitung und Steuerung des Jubiläumsprojekts\n• Koordination sämtlicher Teilprojekte, interner Fachstellen und externer Partner\n• Konzeption und Umsetzung von Jubiläumsaktivitäten und Veranstaltungen\n• proaktives Erkennen von Handlungsbedarf und selbstständige Lösung von Herausforderungen\n• Verantwortung für Projektziele, Termine, Budget und Qualität\n• enge Zusammenarbeit mit der Leitung Marketing und Kommunikation Die Anforderungen\n• mehrjährige Erfahrung in der eigenständigen Leitung komplexer Projekte\n• fundierte Ausbildung und Erfahrung im Projektmanagement, Eventmanagement, Marketing oder einem vergleichbaren Bereich\n• ausgeprägte Organisations- und Problemlösungskompetenz\n• unternehmerisches Denken, Eigeninitiative und Umsetzungsstärke\n• Kommunikationsgeschick, Durchsetzungsvermögen und Verbindlichkeit Unser Angebot Ein aussergewöhnliches, sinnstiftendes Projekt mit hoher regionaler Sichtbarkeit, viel Eigenverantwortung und Gestaltungsspielraum. Für weitere Informationen wenden Sie sich bitte an Frau Regina Stern, Leiterin Marketing und Kommunikation, T 041 818 41 26. Janis Büeler, Personal und Entwicklung, freut sich auf Ihre digitale Bewerbung über unser Jobportal - www.spital-schwyz.ch",
+        "en": "175 Jahre Geschichte. Ein Projekt mit Zukunft. Im Jahr 2028 feiert das Spital Schwyz sein 175-jähriges Bestehen. Wir wollen dieses Jubiläum nutzen, um unsere Geschichte sichtbar zu machen, unsere regionale Verankerung zu stärken und Impulse für die Zukunft zu setzen. Dafür suchen wir befristet ab ca. März 2027 bis August 2028 eine initiative, umsetzungsstarke und im Schwyzer Talkessel gut verankerte Persönlichkeit als Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %) Sie leiten dieses vielseitige Projekt eigenverantwortlich, halten die Fäden zusammen und haben Freude daran, Menschen und Ideen zusammenzubringen. Sie kennen die lokale Kultur und nutzen Ihr regionales Netzwerk, um das Jubiläum zu einem gemeinsamen Erlebnis für das Spital und die Bevölkerung zu machen. Ihre Aufgaben\n• eigenverantwortliche operative Leitung und Steuerung des Jubiläumsprojekts\n• Koordination sämtlicher Teilprojekte, interner Fachstellen und externer Partner\n• Konzeption und Umsetzung von Jubiläumsaktivitäten und Veranstaltungen\n• proaktives Erkennen von Handlungsbedarf und selbstständige Lösung von Herausforderungen\n• Verantwortung für Projektziele, Termine, Budget und Qualität\n• enge Zusammenarbeit mit der Leitung Marketing und Kommunikation Die Anforderungen\n• mehrjährige Erfahrung in der eigenständigen Leitung komplexer Projekte\n• fundierte Ausbildung und Erfahrung im Projektmanagement, Eventmanagement, Marketing oder einem vergleichbaren Bereich\n• ausgeprägte Organisations- und Problemlösungskompetenz\n• unternehmerisches Denken, Eigeninitiative und Umsetzungsstärke\n• Kommunikationsgeschick, Durchsetzungsvermögen und Verbindlichkeit Unser Angebot Ein aussergewöhnliches, sinnstiftendes Projekt mit hoher regionaler Sichtbarkeit, viel Eigenverantwortung und Gestaltungsspielraum. Für weitere Informationen wenden Sie sich bitte an Frau Regina Stern, Leiterin Marketing und Kommunikation, T 041 818 41 26. Janis Büeler, Personal und Entwicklung, freut sich auf Ihre digitale Bewerbung über unser Jobportal - www.spital-schwyz.ch",
+        "fr": "175 Jahre Geschichte. Ein Projekt mit Zukunft. Im Jahr 2028 feiert das Spital Schwyz sein 175-jähriges Bestehen. Wir wollen dieses Jubiläum nutzen, um unsere Geschichte sichtbar zu machen, unsere regionale Verankerung zu stärken und Impulse für die Zukunft zu setzen. Dafür suchen wir befristet ab ca. März 2027 bis August 2028 eine initiative, umsetzungsstarke und im Schwyzer Talkessel gut verankerte Persönlichkeit als Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %) Sie leiten dieses vielseitige Projekt eigenverantwortlich, halten die Fäden zusammen und haben Freude daran, Menschen und Ideen zusammenzubringen. Sie kennen die lokale Kultur und nutzen Ihr regionales Netzwerk, um das Jubiläum zu einem gemeinsamen Erlebnis für das Spital und die Bevölkerung zu machen. Ihre Aufgaben\n• eigenverantwortliche operative Leitung und Steuerung des Jubiläumsprojekts\n• Koordination sämtlicher Teilprojekte, interner Fachstellen und externer Partner\n• Konzeption und Umsetzung von Jubiläumsaktivitäten und Veranstaltungen\n• proaktives Erkennen von Handlungsbedarf und selbstständige Lösung von Herausforderungen\n• Verantwortung für Projektziele, Termine, Budget und Qualität\n• enge Zusammenarbeit mit der Leitung Marketing und Kommunikation Die Anforderungen\n• mehrjährige Erfahrung in der eigenständigen Leitung komplexer Projekte\n• fundierte Ausbildung und Erfahrung im Projektmanagement, Eventmanagement, Marketing oder einem vergleichbaren Bereich\n• ausgeprägte Organisations- und Problemlösungskompetenz\n• unternehmerisches Denken, Eigeninitiative und Umsetzungsstärke\n• Kommunikationsgeschick, Durchsetzungsvermögen und Verbindlichkeit Unser Angebot Ein aussergewöhnliches, sinnstiftendes Projekt mit hoher regionaler Sichtbarkeit, viel Eigenverantwortung und Gestaltungsspielraum. Für weitere Informationen wenden Sie sich bitte an Frau Regina Stern, Leiterin Marketing und Kommunikation, T 041 818 41 26. Janis Büeler, Personal und Entwicklung, freut sich auf Ihre digitale Bewerbung über unser Jobportal - www.spital-schwyz.ch"
+      },
+      "needsRetranslation": true,
+      "location": "Schwyz",
+      "canton": "SZ",
+      "url": "https://jobs.spital-schwyz.ch/Projektleiterin-175-Jahre-Spital-Schwyz-40-70--de-j594.html",
+      "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T22:44:09.689Z",
+      "addressLocality": "Schwyz",
+      "addressRegion": "SZ",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6430",
+      "streetAddress": "Waldeggstrasse 10",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.spital-schwyz.ch/Projektleiterin-175-Jahre-Spital-Schwyz-40-70--de-j594.html",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz"
+        ]
+      },
+      "previousSlugs": [
+        "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz"
+      ],
+      "salaryMin": 81900,
+      "salaryMax": 114100,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81900,
+          "maxValue": 114100,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T22:44:09.689Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:44:09.689Z"
     },
     {
       "id": "spital-schwyz-16b441bee8a3",
@@ -453,7 +533,7 @@
       "url": "https://jobs.spital-schwyz.ch/Physiotherapeutin-80-100-de-j583.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:59.032Z",
+      "crawledAt": "2026-12-22T22:44:09.083Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -502,7 +582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T11:41:59.032Z",
+      "validThrough": "2027-02-03T22:44:09.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -537,7 +617,7 @@
       "url": "https://jobs.spital-schwyz.ch/Pflegefachperson-im-Pflegepool-auf-Abruf-de-j242.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:58.594Z",
+      "crawledAt": "2026-12-22T22:44:08.520Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -586,7 +666,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:58.594Z",
+      "validThrough": "2027-01-21T22:44:08.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -621,7 +701,7 @@
       "url": "https://jobs.spital-schwyz.ch/Mitarbeiterin-Reinigung-auf-Abruf-Aushilfe-de-j561.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:58.175Z",
+      "crawledAt": "2026-12-22T22:44:07.934Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -673,7 +753,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T11:41:58.175Z",
+      "validThrough": "2027-03-16T22:44:07.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +787,7 @@
       "url": "https://jobs.spital-schwyz.ch/Medizinische-Praxisassistentin-Fachperson-Gesundheit-Angio-de-j579.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:57.764Z",
+      "crawledAt": "2026-12-22T22:44:07.253Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -740,11 +820,11 @@
           "medizinische-praxisassistent-in-fachperson-gesundheit-80-angiologie-spital-schwyz-schwyz",
           "medizinische-praxisassistent-in-fachperson-gesundheit-angiologie-80-spital-schwyz-schwyz"
         ],
-        "fr": [
-          "medizinische-praxisassistent-in-fachperson-gesundheit-80-angiologie-spital-schwyz-schwyz",
+        "de": [
           "medizinische-praxisassistent-in-fachperson-gesundheit-angiologie-80-spital-schwyz-schwyz"
         ],
-        "de": [
+        "fr": [
+          "medizinische-praxisassistent-in-fachperson-gesundheit-80-angiologie-spital-schwyz-schwyz",
           "medizinische-praxisassistent-in-fachperson-gesundheit-angiologie-80-spital-schwyz-schwyz"
         ]
       },
@@ -763,7 +843,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:57.764Z",
+      "validThrough": "2027-01-21T22:44:07.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -798,7 +878,7 @@
       "url": "https://jobs.spital-schwyz.ch/Logopaede-Logopaedin-20-40-de-j572.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:57.338Z",
+      "crawledAt": "2026-12-22T22:44:06.622Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -847,7 +927,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:57.338Z",
+      "validThrough": "2027-01-21T22:44:06.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -881,7 +961,7 @@
       "url": "https://jobs.spital-schwyz.ch/Lehrstelle-Fachperson-Betriebsunterhalt-EFZ-2027-de-j548.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:56.910Z",
+      "crawledAt": "2026-12-22T22:44:05.964Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -930,7 +1010,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:56.910Z",
+      "validThrough": "2027-01-21T22:44:05.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -964,7 +1044,7 @@
       "url": "https://jobs.spital-schwyz.ch/HR-Spezialistin-Payroll-Zeitwirtschaft-60-80-de-j587.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:56.471Z",
+      "crawledAt": "2026-12-22T22:44:05.234Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -997,11 +1077,11 @@
           "hr-spezialist-in-payroll-zeitwirtschaft-40-60-spital-schwyz-schwyz",
           "hr-spezialist-in-payroll-zeitwirtschaft-60-80-spital-schwyz-schwyz"
         ],
-        "fr": [
-          "hr-spezialist-in-payroll-zeitwirtschaft-40-60-spital-schwyz-schwyz",
+        "de": [
           "hr-spezialist-in-payroll-zeitwirtschaft-60-80-spital-schwyz-schwyz"
         ],
-        "de": [
+        "fr": [
+          "hr-spezialist-in-payroll-zeitwirtschaft-40-60-spital-schwyz-schwyz",
           "hr-spezialist-in-payroll-zeitwirtschaft-60-80-spital-schwyz-schwyz"
         ]
       },
@@ -1020,7 +1100,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T11:41:56.471Z",
+      "validThrough": "2027-02-08T22:44:05.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1055,7 +1135,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Pflegefachperson-HF-Onkologiepflege-40-60--de-j590.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:56.008Z",
+      "crawledAt": "2026-12-22T22:44:04.590Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1104,7 +1184,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T11:41:56.008Z",
+      "validThrough": "2027-02-18T22:44:04.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1138,7 +1218,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Pflegefachperson-HF-FH-40-80-Dialyse-de-j536.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:55.602Z",
+      "crawledAt": "2026-12-22T22:44:04.061Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1214,7 +1294,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T11:41:55.602Z",
+      "validThrough": "2027-03-14T22:44:04.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1249,7 +1329,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Fachperson-Operationstechnik-HF-oder-Dipl-Pflegefachp-de-j95.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:55.121Z",
+      "crawledAt": "2026-12-22T22:44:03.377Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1281,11 +1361,11 @@
           "dipl-person-operationstechnik-hf-ou-dipl-soins-chirurgicaux-fa-specialises-60-100-spital-schwyz-schwyz",
           "dipl-fachperson-operationstechnik-hf-oder-dipl-pflegefachperson-fa-operationspflege-60-100"
         ],
-        "fr": [
-          "dipl-fachperson-operationstechnik-hf-oder-dipl-pflegefachperson-fa-operationspflege-60-100-spital-schwyz",
+        "en": [
           "dipl-fachperson-operationstechnik-hf-oder-dipl-pflegefachperson-fa-operationspflege-60-100"
         ],
-        "en": [
+        "fr": [
+          "dipl-fachperson-operationstechnik-hf-oder-dipl-pflegefachperson-fa-operationspflege-60-100-spital-schwyz",
           "dipl-fachperson-operationstechnik-hf-oder-dipl-pflegefachperson-fa-operationspflege-60-100"
         ]
       },
@@ -1304,7 +1384,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:55.121Z",
+      "validThrough": "2027-01-21T22:44:03.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1339,7 +1419,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Expertin-Notfallpflege-NDS-HF-40-100--de-j568.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:54.602Z",
+      "crawledAt": "2026-12-22T22:44:02.664Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1388,7 +1468,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:54.602Z",
+      "validThrough": "2027-01-21T22:44:02.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1423,7 +1503,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Expertin-Anaesthesiepflege-NDS-HF-80-100--de-j532.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:54.105Z",
+      "crawledAt": "2026-12-22T22:44:01.808Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1508,7 +1588,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:54.105Z",
+      "validThrough": "2027-01-21T22:44:01.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1542,7 +1622,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Ergotherapeutin-FH-40-100--de-j499.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:53.633Z",
+      "crawledAt": "2026-12-22T22:44:00.991Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1577,11 +1657,11 @@
           "dipl-ergotherapeut-in-fh-60-80-spital-schwyz-schwyz",
           "dipl-ergotherapeut-in-fh-40-100-spital-schwyz-schwyz"
         ],
-        "fr": [
-          "dipl-ergotherapeut-in-fh-60-80-spital-schwyz-schwyz",
+        "de": [
           "dipl-ergotherapeut-in-fh-40-100-spital-schwyz-schwyz"
         ],
-        "de": [
+        "fr": [
+          "dipl-ergotherapeut-in-fh-60-80-spital-schwyz-schwyz",
           "dipl-ergotherapeut-in-fh-40-100-spital-schwyz-schwyz"
         ]
       },
@@ -1600,7 +1680,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:53.633Z",
+      "validThrough": "2027-01-21T22:44:00.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1635,7 +1715,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Pflegefachperson-HF-in-der-Notfallpflege-40-100--de-j511.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:53.179Z",
+      "crawledAt": "2026-12-22T22:44:00.371Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1699,7 +1779,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:41:53.179Z",
+      "validThrough": "2027-01-21T22:44:00.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1733,7 +1813,7 @@
       "url": "https://jobs.spital-schwyz.ch/Diaetkoechin-Diaetkoch-50--de-j559.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:52.712Z",
+      "crawledAt": "2026-12-22T22:43:59.679Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1786,41 +1866,42 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T11:41:52.712Z",
+      "validThrough": "2027-02-11T22:43:59.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-schwyz-fc9b60dd5942",
-      "slug": "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz",
+      "slug": "vice-medico-senior-in-medicina-interna-50-100-spital-schwyz-schwyz",
       "slugByLocale": {
+        "it": "vice-medico-senior-in-medicina-interna-50-100-spital-schwyz-schwyz",
+        "en": "deputy-senior-physician-in-internal-medicine-50-100-spital-schwyz-schwyz",
         "de": "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz",
-        "it": "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz",
-        "en": "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz",
-        "fr": "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
+        "fr": "adjoint-medecin-principal-en-medecine-interne-50-100-spital-schwyz-schwyz"
       },
       "company": "Spital Schwyz",
       "companyKey": "spital-schwyz",
       "companyDomain": "spital-schwyz.ch",
       "title": "(Stv.) Oberärztin / Oberarzt Innere Medizin (50% - 100%)",
       "titleByLocale": {
-        "de": "(Stv.) Oberärztin / Oberarzt Innere Medizin (50% - 100%)",
         "it": "(Vice) Medico Senior in Medicina Interna (50% - 100%)",
         "en": "(Deputy) Senior Physician in Internal Medicine (50% - 100%)",
+        "de": "(Stv.) Oberärztin / Oberarzt Innere Medizin (50% - 100%)",
         "fr": "(Adjoint) Médecin principal en médecine interne (50 % - 100 %)"
       },
       "description": "Willkommen im Spital Schwyz. Gesundheit ist unser höchstes Gut. Deshalb setzen wir Tag für Tag alles daran, Menschen zu helfen – professionell und persönlich. Als regional verankertes Spital liegen uns der direkte Bezug zur Bevölkerung der Region und deren Vertrauen am Herzen. Das umfangreiche medizinische Versorgungsangebot und die moderne Infrastruktur machen das Spital Schwyz für Menschen aus der ganzen Zentralschweiz – und darüber hinaus - attraktiv. Die Klinik für Innere Medizin am Spital Schwyz behandelt ambulante wie auch stationäre Patientinnen und Patienten mit einem breiten Spektrum internistischer Krankheitsbilder und leistet einen wichtigen Beitrag in der erweiterten medizinischen Grundversorgung der Region. Zur Ergänzung des Ärzteteams suchen per sofort oder nach Vereinbarung eine:n (Stv.) Oberärztin/Oberarzt Innere Medizin 50% - 100% Ihre Herausforderung\n• Zusammen mit einem eingespielten Team stellen Sie die ärztliche Versorgung unserer Patientinnen und Patienten sicher\n• Abwechslungsreiche Tätigkeit auf der stationären Abteilung, dem Notfall sowie im internistischen Dienstbetrieb\n• Übernahme von Führungsaufgaben in der Weiterbildung von Assistenzärzten/-ärztinnen (FMH Weiterbildungsanerkennung Kategorie A)\n• Aktive Beteiligung an der Weiterentwicklung der Klinik durch Kreativität und eigenes Engagement\n• Kontinuierliches Streben nach medizinischer Exzellenz Ihr Profil\n• Facharzttitel für Innere Medizin oder kurz vor dem Abschluss (mit oder ohne Subspezialität)\n• Neugierige, lernfreudige Grundhaltung und die Bereitschaft, Vorbild zu sein\n• Einsatzbereitschaft, Belastbarkeit und hohe soziale Kompetenz\n• Freude am interdisziplinären Austausch und Teaching von Assistenzärztinnen und Assistenzärzten Unser Angebot\n• Breite Grundversorgung mit Nähe zu Spezialisten zur optimalen Begleitung Ihrer Entwicklung\n• Möglichkeit zur Teilnahme an der Sonographie-Ausbildung\n• Verantwortungsvolle Tätigkeit in einem hochmotivierten und kollegialen interdisziplinären Team\n• Attraktive Anstellungsbedingungen mit interessanten Fort- und Weiterbildungsmöglichkeiten\n• Arbeitsort mit hoher Lebensqualität und ausgezeichneten Möglichkeiten zur Freizeitgestaltung Interessiert ? Nähere Auskünfte über Ihr künftiges Tätigkeitsfeld erteilt Ihnen gerne Prof. Dr. med. Reto Nüesch, Chefarzt Innere Medizin, T 041 818 43 59 (Sekretariat). Corina Rüst, HR Business Partner / Stv. Leiterin Personal und Entwicklung, freut sich auf Ihre Online-Bewerbung.",
       "descriptionByLocale": {
-        "de": "Willkommen im Spital Schwyz. Gesundheit ist unser höchstes Gut. Deshalb setzen wir Tag für Tag alles daran, Menschen zu helfen – professionell und persönlich. Als regional verankertes Spital liegen uns der direkte Bezug zur Bevölkerung der Region und deren Vertrauen am Herzen. Das umfangreiche medizinische Versorgungsangebot und die moderne Infrastruktur machen das Spital Schwyz für Menschen aus der ganzen Zentralschweiz – und darüber hinaus - attraktiv. Die Klinik für Innere Medizin am Spital Schwyz behandelt ambulante wie auch stationäre Patientinnen und Patienten mit einem breiten Spektrum internistischer Krankheitsbilder und leistet einen wichtigen Beitrag in der erweiterten medizinischen Grundversorgung der Region. Zur Ergänzung des Ärzteteams suchen per sofort oder nach Vereinbarung eine:n (Stv.) Oberärztin/Oberarzt Innere Medizin 50% - 100% Ihre Herausforderung\n• Zusammen mit einem eingespielten Team stellen Sie die ärztliche Versorgung unserer Patientinnen und Patienten sicher\n• Abwechslungsreiche Tätigkeit auf der stationären Abteilung, dem Notfall sowie im internistischen Dienstbetrieb\n• Übernahme von Führungsaufgaben in der Weiterbildung von Assistenzärzten/-ärztinnen (FMH Weiterbildungsanerkennung Kategorie A)\n• Aktive Beteiligung an der Weiterentwicklung der Klinik durch Kreativität und eigenes Engagement\n• Kontinuierliches Streben nach medizinischer Exzellenz Ihr Profil\n• Facharzttitel für Innere Medizin oder kurz vor dem Abschluss (mit oder ohne Subspezialität)\n• Neugierige, lernfreudige Grundhaltung und die Bereitschaft, Vorbild zu sein\n• Einsatzbereitschaft, Belastbarkeit und hohe soziale Kompetenz\n• Freude am interdisziplinären Austausch und Teaching von Assistenzärztinnen und Assistenzärzten Unser Angebot\n• Breite Grundversorgung mit Nähe zu Spezialisten zur optimalen Begleitung Ihrer Entwicklung\n• Möglichkeit zur Teilnahme an der Sonographie-Ausbildung\n• Verantwortungsvolle Tätigkeit in einem hochmotivierten und kollegialen interdisziplinären Team\n• Attraktive Anstellungsbedingungen mit interessanten Fort- und Weiterbildungsmöglichkeiten\n• Arbeitsort mit hoher Lebensqualität und ausgezeichneten Möglichkeiten zur Freizeitgestaltung Interessiert ? Nähere Auskünfte über Ihr künftiges Tätigkeitsfeld erteilt Ihnen gerne Prof. Dr. med. Reto Nüesch, Chefarzt Innere Medizin, T 041 818 43 59 (Sekretariat). Corina Rüst, HR Business Partner / Stv. Leiterin Personal und Entwicklung, freut sich auf Ihre Online-Bewerbung.",
         "it": "Benvenuto all'ospedale Schwyz. La salute è il nostro bene più alto. Ecco perché facciamo tutto ogni giorno per aiutare le persone – professionalmente e personalmente. Come ospedale regionale ancorato, ci preoccupiamo del rapporto diretto con la popolazione della regione e la loro fiducia. La vasta gamma di cure mediche e infrastrutture moderne rendono l'ospedale Schwyz attraente per le persone provenienti da tutta la Svizzera centrale – e oltre. La Clinica per la Medicina Interna presso l'Ospedale Schwyz tratta pazienti ambulatoriali e pazienti affetti da una vasta gamma di malattie internistiche e dà un importante contributo all'assistenza medica di base estesa nella regione. Per completare il team medico, cerca subito o con accordo: n (Stv.) Oberarzttin / Oberarzt Innere Medizin 50% - 100% La tua sfida\n• Insieme a un team esperto, si assicura la cura medica dei nostri pazienti\n• Varie attività nel reparto stazionario, l'emergenza e nel servizio internista\n• Assunzione dei compiti di gestione nell'ulteriore istruzione dei medici assistenti (FMH, categoria di riconoscimento permanente dell'istruzione A)\n• Partecipazione attiva all'ulteriore sviluppo della clinica attraverso la creatività e il proprio impegno\n• Tuta continua di eccellenza medica Il tuo profilo\n• Titolo specialistico per la medicina interna o poco prima della laurea (con o senza subspecialità)\n• Curioso, atteggiamento di apprendimento e la volontà di essere un modello di ruolo\n• Dedicazione, resilienza e alta competenza sociale\n• Il godimento dello scambio interdisciplinare e l'insegnamento dei medici assistenti La nostra offerta\n• Ampia assistenza di base con la prossimità di specialisti per il supporto ottimale del vostro sviluppo\n• Opportunità di partecipare alla formazione della sonografia\n• Lavoro responsabile in un team interdisciplinare altamente motivato e collegiale\n• Condizioni di lavoro interessanti con interessanti opportunità di formazione\n• Posto di lavoro con un'alta qualità della vita e ottime opportunità per le attività ricreative Interessato? Ulteriori informazioni sul vostro futuro campo di attività possono essere ottenute dal Prof. Dr. med. Reto Nüesch, Chief Physician Internal Medicine, T 041 818 43 59 (Segretariato). Corina Rüst, HR Business Partner / Stv. Head of Human Resources and Development, è impaziente della vostra applicazione online.",
         "en": "Welcome to the hospital Schwyz. Health is our highest good. That’s why we do everything every day to help people – professionally and personally. As a regionally anchored hospital, we care about the direct relationship with the population of the region and their trust. The extensive range of medical care and modern infrastructure make the Schwyz Hospital attractive for people from all over Central Switzerland – and beyond. The Clinic for Internal Medicine at the Schwyz Hospital treats both outpatient and inpatient patients with a wide range of internistic diseases and makes an important contribution to the extended basic medical care in the region. To supplement the medical team, look for an immediately or by agreement: n (Stv.) Oberarzttin / Oberarzt Innere Medizin 50% - 100% Your challenge\n• Together with an experienced team, you ensure the medical care of our patients\n• Varied activities in the stationary department, the emergency and in the internist service\n• Assumption of management tasks in the further education of assistant doctors (FMH continuing education recognition category A)\n• Active participation in the further development of the clinic through creativity and own commitment\n• Continuous Pursuit of Medical Excellence Your Profile\n• Specialist title for Internal Medicine or shortly before graduation (with or without subspecialty)\n• Curious, learning attitude and the willingness to be a role model\n• Dedication, resilience and high social competence\n• Enjoyment of the interdisciplinary exchange and teaching of assistant doctors Our offer\n• Broad basic care with proximity to specialists for optimal support of your development\n• Opportunity to participate in sonography training\n• Responsible work in a highly motivated and collegial interdisciplinary team\n• Attractive employment conditions with interesting training opportunities\n• Workplace with a high quality of life and excellent opportunities for leisure activities Interested? Further information about your future field of activity can be obtained from Prof. Dr. med. Reto Nüesch, Chief Physician Internal Medicine, T 041 818 43 59 (Secretariat). Corina Rüst, HR Business Partner / Stv. Head of Human Resources and Development, is looking forward to your online application.",
+        "de": "Willkommen im Spital Schwyz. Gesundheit ist unser höchstes Gut. Deshalb setzen wir Tag für Tag alles daran, Menschen zu helfen – professionell und persönlich. Als regional verankertes Spital liegen uns der direkte Bezug zur Bevölkerung der Region und deren Vertrauen am Herzen. Das umfangreiche medizinische Versorgungsangebot und die moderne Infrastruktur machen das Spital Schwyz für Menschen aus der ganzen Zentralschweiz – und darüber hinaus - attraktiv. Die Klinik für Innere Medizin am Spital Schwyz behandelt ambulante wie auch stationäre Patientinnen und Patienten mit einem breiten Spektrum internistischer Krankheitsbilder und leistet einen wichtigen Beitrag in der erweiterten medizinischen Grundversorgung der Region. Zur Ergänzung des Ärzteteams suchen per sofort oder nach Vereinbarung eine:n (Stv.) Oberärztin/Oberarzt Innere Medizin 50% - 100% Ihre Herausforderung\n• Zusammen mit einem eingespielten Team stellen Sie die ärztliche Versorgung unserer Patientinnen und Patienten sicher\n• Abwechslungsreiche Tätigkeit auf der stationären Abteilung, dem Notfall sowie im internistischen Dienstbetrieb\n• Übernahme von Führungsaufgaben in der Weiterbildung von Assistenzärzten/-ärztinnen (FMH Weiterbildungsanerkennung Kategorie A)\n• Aktive Beteiligung an der Weiterentwicklung der Klinik durch Kreativität und eigenes Engagement\n• Kontinuierliches Streben nach medizinischer Exzellenz Ihr Profil\n• Facharzttitel für Innere Medizin oder kurz vor dem Abschluss (mit oder ohne Subspezialität)\n• Neugierige, lernfreudige Grundhaltung und die Bereitschaft, Vorbild zu sein\n• Einsatzbereitschaft, Belastbarkeit und hohe soziale Kompetenz\n• Freude am interdisziplinären Austausch und Teaching von Assistenzärztinnen und Assistenzärzten Unser Angebot\n• Breite Grundversorgung mit Nähe zu Spezialisten zur optimalen Begleitung Ihrer Entwicklung\n• Möglichkeit zur Teilnahme an der Sonographie-Ausbildung\n• Verantwortungsvolle Tätigkeit in einem hochmotivierten und kollegialen interdisziplinären Team\n• Attraktive Anstellungsbedingungen mit interessanten Fort- und Weiterbildungsmöglichkeiten\n• Arbeitsort mit hoher Lebensqualität und ausgezeichneten Möglichkeiten zur Freizeitgestaltung Interessiert ? Nähere Auskünfte über Ihr künftiges Tätigkeitsfeld erteilt Ihnen gerne Prof. Dr. med. Reto Nüesch, Chefarzt Innere Medizin, T 041 818 43 59 (Sekretariat). Corina Rüst, HR Business Partner / Stv. Leiterin Personal und Entwicklung, freut sich auf Ihre Online-Bewerbung.",
         "fr": "Bienvenue à l'hôpital Schwyz. La santé est notre plus grande qualité. C'est pourquoi nous faisons tout chaque jour pour aider les gens – professionnellement et personnellement. En tant qu'hôpital régional, nous nous soucions de la relation directe avec la population de la région et de sa confiance. La vaste gamme de soins médicaux et d'infrastructures modernes rendent l'hôpital Schwyz attrayant pour les gens de toute la Suisse centrale – et au-delà. La Clinique de médecine interne de l'hôpital de Schwyz traite les patients externes et hospitalisés avec un large éventail de maladies internistes et apporte une contribution importante aux soins médicaux de base étendus dans la région. Pour compléter l'équipe médicale, recherchez immédiatement ou par accord : n (Stv.) Oberarzttin / Oberarzt Innere Medizin 50% - 100% Votre défi\n• Avec une équipe expérimentée, vous assurez les soins médicaux de nos patients\n• Activités variées dans le service stationnaire, l'urgence et le service interne\n• Assomption de tâches de gestion dans la formation continue des médecins adjoints (FMH, reconnaissance de la formation continue, catégorie A)\n• Participation active au développement de la clinique par la créativité et son engagement\n• Poursuite continue de l'excellence médicale Votre profil\n• Titre du spécialiste en médecine interne ou peu avant l'obtention du diplôme (avec ou sans sous-spécialité)\n• Curieuse, attitude d'apprentissage et volonté d'être un modèle\n• Dédicace, résilience et haute compétence sociale\n• Profitez de l'échange interdisciplinaire et de l'enseignement des médecins adjoints Notre offre\n• Soins de base étendus avec proximité des spécialistes pour un soutien optimal de votre développement\n• Possibilité de participer à une formation en sonographie\n• Travail responsable dans une équipe interdisciplinaire hautement motivée et collégiale\n• Des conditions d'emploi attrayantes avec des possibilités de formation intéressantes\n• Milieu de travail offrant une qualité de vie élevée et d'excellentes possibilités d'activités de loisirs Intéressé? De plus amples informations sur votre futur domaine d'activité peuvent être obtenues auprès du Prof. M. Reto Nüesch, médecin en chef en médecine interne, T 041 818 43 59 (Secrétariat). Corina Rüst, HR Business Partner / Stv. Responsable des Ressources Humaines et du Développement, attend avec impatience votre candidature en ligne."
       },
+      "needsRetranslation": false,
       "location": "Schwyz",
       "canton": "SZ",
       "url": "https://jobs.spital-schwyz.ch/Stv-Oberaerztin-Oberarzt-Innere-Medizin-50-100-de-j593.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:41:52.183Z",
+      "crawledAt": "2026-12-22T22:43:58.957Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1839,24 +1920,36 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.spital-schwyz.ch/Stv-Oberaerztin-Oberarzt-Innere-Medizin-50-100-de-j593.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
+        ],
+        "en": [
+          "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
+        ],
+        "fr": [
+          "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
+        ]
       },
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "previousSlugs": [
+        "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
+      ],
+      "salaryMin": 117000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 117000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T11:41:52.183Z",
+      "validThrough": "2027-03-22T22:43:58.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1963,86 +2056,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-22T11:42:01.271Z"
-    },
-    {
-      "id": "spital-schwyz-cf1b010055f8",
-      "slug": "responsabile-del-team-hr-operations-80-100-spital-schwyz-schwyz",
-      "slugByLocale": {
-        "it": "responsabile-del-team-hr-operations-80-100-spital-schwyz-schwyz",
-        "en": "hr-operations-team-leader-80-100-spital-schwyz-schwyz",
-        "de": "teamleiter-in-hr-operations-80-100-spital-schwyz-schwyz",
-        "fr": "chef-d-equipe-dans-les-operations-rh-80-100-spital-schwyz-schwyz"
-      },
-      "company": "Spital Schwyz",
-      "companyKey": "spital-schwyz",
-      "companyDomain": "spital-schwyz.ch",
-      "title": "Teamleiter:in HR Operations (80-100%)",
-      "titleByLocale": {
-        "it": "Responsabile del team HR Operations (80-100%)",
-        "en": "HR Operations Team Leader (80-100%)",
-        "de": "Teamleiter:in HR Operations (80-100%)",
-        "fr": "Chef d'équipe :dans les opérations RH (80-100%)"
-      },
-      "description": "Willkommen im Spital Schwyz! Gesundheit ist unser höchstes Gut. Als modernes Akutspital bieten wir Fachkompetenz und modernste Infrastruktur auf hohem Niveau in der Grund- und Spezialversorgung. Wir arbeiten bereichsübergreifend Hand in Hand, um unsere Patienten optimal zu betreuen und ihre aktuelle Situation mit den auf sie zugeschnittenen Behandlungen zu verbessern. Ihr Wohlergehen ist unsere oberste Priorität. Dafür stehen wir mit kompromissloser Qualität und Menschlichkeit. Sie führen gerne ein Team, denken in Prozessen und haben Freude daran, die operative Personalarbeit aktiv weiterzuentwickeln? Sie verstehen HR als Dienstleister und Sparringspartner für Führungskräfte und Mitarbeitende und möchten effiziente, zukunftsorientierte HR-Abläufe gestalten? Zur Verstärkung unseres HR-Teams suchen wir per sofort oder nach Vereinbarung eine:n Teamleiter:in HR Operations (80-100%) In dieser vielseitigen Funktion übernehmen Sie die personelle und fachliche Führung des operativen HR-Teams. Sie stellen eine professionelle und effiziente Abwicklung der HR-Prozesse sicher, entwickeln diese kontinuierlich weiter und sorgen für eine hohe Servicequalität gegenüber Führungskräften und Mitarbeitenden. Ihre Herausforderung\n• Fachliche und personelle Führung des operativen HR-Teams, Förderung der Mitarbeitenden sowie Sicherstellung einer effizienten Aufgabenverteilung und Zusammenarbeit.\n• Gesamtverantwortung für die operativen HR-Prozesse entlang des Employee Lifecycles – vom Eintritt bis zum Austritt. Sicherstellung einheitlicher Standards, klarer Abläufe und einer hohen Prozessqualität.\n• Analyse und kontinuierliche Weiterentwicklung bestehender HR-Prozesse. Identifikation von Optimierungspotenzialen sowie Initiierung und Umsetzung von Verbesserungen und Digitalisierungsvorhaben.\n• Sicherstellung einer kompetenten und dienstleistungsorientierten Unterstützung von Führungskräften und Mitarbeitenden in sämtlichen operativen HR-Fragestellungen.\n• Aktive Mitarbeit im Tagesgeschäft inklusive Verantwortung für ein Betreuungsbereich.\n• Leitung und Mitarbeit in HR-Projekten sowie enge Zusammenarbeit mit internen Schnittstellen und externen Partnern. Ihr Profil Sie sind eine führungsstarke, initiative Persönlichkeit mit ausgeprägtem Prozessverständnis und Freude an der Weiterentwicklung einer modernen HR-Organisation. Sie verbinden eine strukturierte und lösungsorientierte Arbeitsweise mit einer hohen Dienstleistungsorientierung. Sie bringen folgende Qualifikationen mit:\n• Kaufmännische Grundausbildung mit Weiterbildung im HR-Bereich (z. B. HR-Fachfrau/-mann oder vergleichbar),\n• Mehrjährige Berufserfahrung im operativen HR, idealerweise mit erster Führungserfahrung\n• Fundierte Kenntnisse im Schweizer Arbeits- und Sozialversicherungsrecht\n• Erfahrung in der Optimierung und Weiterentwicklung von HR-Prozessen\n• Ausgeprägtes Prozessverständnis und Affinität zu Digitalisierung und HR-Systemen\n• Führungskompetenz, Kommunikationsstärke und Freude an der Entwicklung von Mitarbeitenden\n• Selbständige, strukturierte und lösungsorientierte Arbeitsweise\n• Hohe Dienstleistungsorientierung, Eigeninitiative und Teamgeist\n• Erfahrung im Gesundheitswesen ist willkommen, aber keine Voraussetzung Unser Angebot Sie erwartet eine verantwortungsvolle Führungsfunktion, in der Sie die operative HR-Arbeit aktiv mitgestalten und weiterentwickeln können.\n• Vielseitiges Aufgabengebiet mit Gestaltungsspielraum und Verantwortung für die Weiterentwicklung der HR-Prozesse\n• Motiviertes, kollegiales Team und enge Zusammenarbeit mit verschiedenen Bereichen des Spitals\n• Eine Organisation mit klaren Strukturen und kurzen Entscheidungswegen\n• Familiäres, interprofessionelles Arbeitsklima\n• Attraktive Anstellungsbedingungen sowie ein Arbeitsort mit viel Lebensqualität Interessiert? Für weitere Informationen wenden Sie sich bitte an Tarek Kälin, Leiter Personal und Entwicklung, T 041 818 40 56. Corina Rüst, HR Business Partner / Stv. Leiterin Personal und Entwicklung, freut sich auf Ihre Online-Bewerbung über unser Jobportal.",
-      "descriptionByLocale": {
-        "it": "Benvenuti all'ospedale Schwyz! La salute è il nostro bene più alto. Come moderno ospedale cura acuta, offriamo competenze e infrastrutture all'avanguardia ad un livello elevato di assistenza di base e speciale. Lavoriamo a portata di mano in tutte le aree al fine di curare in modo ottimale i nostri pazienti e migliorare la loro situazione attuale con i trattamenti su misura per loro. Il loro benessere è la nostra priorità. Siamo in piedi per questo con la qualità senza compromessi e l'umanità. Ti piace guidare un team, pensare nei processi e godersi attivamente lo sviluppo del lavoro del personale operativo? Vedete HR come fornitore di servizi e partner sparring per manager e dipendenti e volete modellare processi HR efficienti e orientati al futuro? Per rafforzare il nostro team HR, siamo alla ricerca di un leader di squadra immediatamente o d'accordo:n Team Leader:in HR Operations (80-100%) In questa versatile funzione, prenderete il controllo del personale e della leadership professionale del team HR operativo. Garantiscono una gestione professionale ed efficiente dei processi HR, li sviluppano continuamente e garantiscono un'alta qualità del servizio a manager e dipendenti. La tua sfida\n• Gestione professionale e personale del team operativo HR, promozione dei dipendenti e garantire una distribuzione efficiente dei compiti e della cooperazione.\n• Responsabilità complessiva dei processi operativi HR lungo il ciclo di vita dei dipendenti – dall'ingresso all'uscita. Assicurare standard uniformi, processi chiari e alta qualità di processo.\n• Analisi e sviluppo continuo dei processi HR esistenti. Identificazione dei potenziali di ottimizzazione, avvio e implementazione di miglioramenti e progetti di digitalizzazione.\n• Garantire un supporto competente e orientato al servizio per manager e dipendenti in tutte le questioni operative HR.\n• Partecipazione attiva al business quotidiano, compresa la responsabilità di un'area di supporto.\n• Gestione e partecipazione a progetti HR e stretta collaborazione con interfacce interne e partner esterni. Sei una personalità di leadership-forte, di iniziativa con una comprensione pronunciata dei processi e il godimento dell'ulteriore sviluppo di un'organizzazione HR moderna. Combinano un metodo di lavoro strutturato e orientato alla soluzione con un elevato orientamento al servizio. Hanno le seguenti qualifiche:\n• Formazione commerciale di base con ulteriore formazione in HR (ad esempio specialista HR o equivalente),\n• Diversi anni di esperienza professionale nelle risorse umane operative, idealmente con la prima esperienza di gestione\n• Conoscenza del diritto svizzero del lavoro e della sicurezza sociale\n• Esperienza nell'ottimizzazione e sviluppo dei processi HR\n• Forte comprensione e affinità dei processi per la digitalizzazione e sistemi HR\n• Competenza di leadership, forza di comunicazione e piacere nello sviluppo dei dipendenti\n• Metodo di lavoro indipendente, strutturato e orientato alla soluzione\n• Alto orientamento al servizio, iniziativa e spirito di squadra\n• L'esperienza nel settore sanitario è benvenuta, ma nessuna esigenza La nostra offerta si aspetta di avere un ruolo di leadership responsabile in cui è possibile plasmare attivamente e sviluppare ulteriormente il lavoro HR operativo.\n• Versatile area di responsabilità con ambito di progettazione e responsabilità per l'ulteriore sviluppo dei processi HR\n• Squadra motivata, collaborativa e stretta collaborazione con diverse aree dell'ospedale\n• Un'organizzazione con strutture chiare e brevi percorsi decisionali\n• Ambiente di lavoro familiare, interprofessionale\n• Condizioni di lavoro attraenti e un luogo di lavoro con un sacco di qualità di vita Interessato? Per ulteriori informazioni, rivolgersi a Tarek Kälin, responsabile del personale e dello sviluppo, T 041 818 40 56. Corina Rüst, HR Business Partner / Stv. Head of Human Resources and Development, non vede l'ora della tua applicazione online tramite il nostro portale di lavoro. Per ulteriori informazioni, rivolgersi a Tarek Kälin, responsabile del personale e dello sviluppo, T 041 818 40 56. Corina Rüst, HR Business Partner / Stv. Head of Human Resources and Development, non vede l'ora della tua applicazione online tramite il nostro portale di lavoro.",
-        "en": "Welcome to the hospital Schwyz! Health is our highest good. As a modern acute care hospital, we offer expertise and state-of-the-art infrastructure at a high level in basic and special care. We work hand in hand across all areas in order to optimally care for our patients and improve their current situation with the treatments tailored to them. Their well-being is our top priority. We stand for this with uncompromising quality and humanity. Do you like to lead a team, think in processes and enjoy actively developing operational personnel work? Do you see HR as a service provider and sparring partner for managers and employees and would like to shape efficient, future-oriented HR processes? To strengthen our HR team, we are looking for a team leader immediately or by agreement:n Team Leader:in HR Operations (80-100%) In this versatile function, you will take over the personnel and professional leadership of the operational HR team. They ensure a professional and efficient handling of HR processes, continuously develop them and ensure a high quality of service to managers and employees. Your challenge\n• Professional and personnel management of the operational HR team, promotion of employees and ensuring an efficient distribution of tasks and cooperation.\n• Overall responsibility for the operational HR processes along the Employee Lifecycle – from entry to exit. Ensure uniform standards, clear processes and high process quality.\n• Analysis and continuous development of existing HR processes. Identification of optimization potentials as well as initiation and implementation of improvements and digitalization projects.\n• Ensuring competent and service-oriented support for managers and employees in all operational HR issues.\n• Active participation in day-to-day business including responsibility for a support area.\n• Management and participation in HR projects as well as close cooperation with internal interfaces and external partners. You are a leadership-strong, initiative personality with a pronounced understanding of processes and enjoyment of the further development of a modern HR organization. They combine a structured and solution-oriented working method with a high service orientation. They have the following qualifications:\n• Basic commercial training with further training in HR (e.g. HR specialist or equivalent),\n• Several years of professional experience in operational HR, ideally with first management experience\n• Sound knowledge of Swiss labour and social security law\n• Experience in the optimization and further development of HR processes\n• Strong process understanding and affinity for digitalization and HR systems\n• Leadership competence, communication strength and pleasure in the development of employees\n• Independent, structured and solution-oriented working method\n• High service orientation, initiative and team spirit\n• Experience in the healthcare sector is welcome, but no requirement Our offer expects you to have a responsible leadership role in which you can actively shape and further develop operational HR work.\n• Versatile area of responsibility with scope for design and responsibility for the further development of HR processes\n• Motivated, collaborative team and close cooperation with different areas of the hospital\n• An organization with clear structures and short decision paths\n• Family, interprofessional working environment\n• Attractive employment conditions and a place of work with a lot of quality of life Interested? For more information, please contact Tarek Kälin, Head of Personnel and Development, T 041 818 40 56. Corina Rüst, HR Business Partner / Stv. Head of Human Resources and Development, is looking forward to your online application via our job portal. For more information, please contact Tarek Kälin, Head of Personnel and Development, T 041 818 40 56. Corina Rüst, HR Business Partner / Stv. Head of Human Resources and Development, is looking forward to your online application via our job portal.",
-        "de": "Willkommen im Spital Schwyz! Gesundheit ist unser höchstes Gut. Als modernes Akutspital bieten wir Fachkompetenz und modernste Infrastruktur auf hohem Niveau in der Grund- und Spezialversorgung. Wir arbeiten bereichsübergreifend Hand in Hand, um unsere Patienten optimal zu betreuen und ihre aktuelle Situation mit den auf sie zugeschnittenen Behandlungen zu verbessern. Ihr Wohlergehen ist unsere oberste Priorität. Dafür stehen wir mit kompromissloser Qualität und Menschlichkeit. Sie führen gerne ein Team, denken in Prozessen und haben Freude daran, die operative Personalarbeit aktiv weiterzuentwickeln? Sie verstehen HR als Dienstleister und Sparringspartner für Führungskräfte und Mitarbeitende und möchten effiziente, zukunftsorientierte HR-Abläufe gestalten? Zur Verstärkung unseres HR-Teams suchen wir per sofort oder nach Vereinbarung eine:n Teamleiter:in HR Operations (80-100%) In dieser vielseitigen Funktion übernehmen Sie die personelle und fachliche Führung des operativen HR-Teams. Sie stellen eine professionelle und effiziente Abwicklung der HR-Prozesse sicher, entwickeln diese kontinuierlich weiter und sorgen für eine hohe Servicequalität gegenüber Führungskräften und Mitarbeitenden. Ihre Herausforderung\n• Fachliche und personelle Führung des operativen HR-Teams, Förderung der Mitarbeitenden sowie Sicherstellung einer effizienten Aufgabenverteilung und Zusammenarbeit.\n• Gesamtverantwortung für die operativen HR-Prozesse entlang des Employee Lifecycles – vom Eintritt bis zum Austritt. Sicherstellung einheitlicher Standards, klarer Abläufe und einer hohen Prozessqualität.\n• Analyse und kontinuierliche Weiterentwicklung bestehender HR-Prozesse. Identifikation von Optimierungspotenzialen sowie Initiierung und Umsetzung von Verbesserungen und Digitalisierungsvorhaben.\n• Sicherstellung einer kompetenten und dienstleistungsorientierten Unterstützung von Führungskräften und Mitarbeitenden in sämtlichen operativen HR-Fragestellungen.\n• Aktive Mitarbeit im Tagesgeschäft inklusive Verantwortung für ein Betreuungsbereich.\n• Leitung und Mitarbeit in HR-Projekten sowie enge Zusammenarbeit mit internen Schnittstellen und externen Partnern. Ihr Profil Sie sind eine führungsstarke, initiative Persönlichkeit mit ausgeprägtem Prozessverständnis und Freude an der Weiterentwicklung einer modernen HR-Organisation. Sie verbinden eine strukturierte und lösungsorientierte Arbeitsweise mit einer hohen Dienstleistungsorientierung. Sie bringen folgende Qualifikationen mit:\n• Kaufmännische Grundausbildung mit Weiterbildung im HR-Bereich (z. B. HR-Fachfrau/-mann oder vergleichbar),\n• Mehrjährige Berufserfahrung im operativen HR, idealerweise mit erster Führungserfahrung\n• Fundierte Kenntnisse im Schweizer Arbeits- und Sozialversicherungsrecht\n• Erfahrung in der Optimierung und Weiterentwicklung von HR-Prozessen\n• Ausgeprägtes Prozessverständnis und Affinität zu Digitalisierung und HR-Systemen\n• Führungskompetenz, Kommunikationsstärke und Freude an der Entwicklung von Mitarbeitenden\n• Selbständige, strukturierte und lösungsorientierte Arbeitsweise\n• Hohe Dienstleistungsorientierung, Eigeninitiative und Teamgeist\n• Erfahrung im Gesundheitswesen ist willkommen, aber keine Voraussetzung Unser Angebot Sie erwartet eine verantwortungsvolle Führungsfunktion, in der Sie die operative HR-Arbeit aktiv mitgestalten und weiterentwickeln können.\n• Vielseitiges Aufgabengebiet mit Gestaltungsspielraum und Verantwortung für die Weiterentwicklung der HR-Prozesse\n• Motiviertes, kollegiales Team und enge Zusammenarbeit mit verschiedenen Bereichen des Spitals\n• Eine Organisation mit klaren Strukturen und kurzen Entscheidungswegen\n• Familiäres, interprofessionelles Arbeitsklima\n• Attraktive Anstellungsbedingungen sowie ein Arbeitsort mit viel Lebensqualität Interessiert? Für weitere Informationen wenden Sie sich bitte an Tarek Kälin, Leiter Personal und Entwicklung, T 041 818 40 56. Corina Rüst, HR Business Partner / Stv. Leiterin Personal und Entwicklung, freut sich auf Ihre Online-Bewerbung über unser Jobportal.",
-        "fr": "Bienvenue à l'hôpital Schwyz! La santé est notre plus haute qualité. En tant qu'hôpital de soins actifs moderne, nous offrons une expertise et une infrastructure de pointe à un haut niveau en soins de base et spéciaux. Nous travaillons main dans la main dans tous les domaines afin de prendre soin au mieux de nos patients et d'améliorer leur situation actuelle avec les traitements adaptés à eux. Leur bien-être est notre priorité absolue. Nous sommes pour cela avec une qualité et une humanité intransigeantes. Aimez-vous diriger une équipe, penser aux processus et profiter du développement actif du personnel opérationnel? Voyez-vous les RH comme un fournisseur de services et un partenaire d'entraide pour les gestionnaires et les employés et aimeriez-vous façonner des processus de RH efficaces et prospectifs? Pour renforcer notre équipe de RH, nous cherchons un chef d'équipe immédiatement ou d'un commun accord :n Chef d'équipe : dans les opérations de RH (80-100%) Dans cette fonction polyvalente, vous prendrez en charge le personnel et le leadership professionnel de l'équipe RH opérationnelle. Ils assurent une gestion professionnelle et efficace des processus de RH, les développent continuellement et assurent un service de haute qualité aux gestionnaires et aux employés. Votre défi\n• Gestion professionnelle et du personnel de l'équipe des RH opérationnelles, promotion des employés et gestion efficace des tâches et coopération.\n• Responsabilité globale des processus opérationnels des RH tout au long du cycle de vie des employés – de l'entrée à la sortie. Assurer des normes uniformes, des processus clairs et une qualité élevée des processus.\n• Analyse et développement continu des processus de RH existants. Identification des potentiels d'optimisation ainsi que lancement et mise en œuvre de projets d'amélioration et de numérisation.\n• Assurer un soutien compétent et axé sur le service aux gestionnaires et aux employés dans toutes les questions de RH opérationnelles.\n• Participation active aux activités quotidiennes, y compris la responsabilité d'un secteur de soutien.\n• Gestion et participation à des projets de RH ainsi qu'une coopération étroite avec les interfaces internes et les partenaires externes. Vous êtes une personnalité d'initiative forte en leadership avec une compréhension prononcée des processus et la jouissance de la poursuite du développement d'une organisation moderne des RH. Ils combinent une méthode de travail structurée et orientée vers la solution avec une orientation de service élevée. Ils possèdent les qualifications suivantes:\n• Formation commerciale de base avec formation continue en RH (p. ex. spécialiste des RH ou équivalent),\n• Plusieurs années d'expérience professionnelle en RH opérationnelles, idéalement avec une première expérience en gestion\n• Bonne connaissance du droit suisse du travail et de la sécurité sociale\n• Expérience dans l'optimisation et le développement des processus RH\n• Compréhension et affinité des processus pour la numérisation et les systèmes RH\n• Compétence en leadership, force de communication et plaisir dans le développement des employés\n• Méthode de travail indépendante, structurée et orientée vers la solution\n• Orientation, initiative et esprit d'équipe\n• L'expérience dans le secteur de la santé est la bienvenue, mais aucune exigence Notre offre vous attend à avoir un rôle de leadership responsable dans lequel vous pouvez façonner et développer activement le travail opérationnel RH.\n• Domaine de responsabilité polyvalent avec possibilité de conception et responsabilité pour la poursuite du développement des processus de RH\n• Équipe motivée, collaborative et étroite coopération avec différents domaines de l'hôpital\n• Une organisation avec des structures claires et des pistes de décision courtes\n• Milieu de travail familial et interprofessionnel\n• Des conditions d'emploi attrayantes et un lieu de travail avec beaucoup de qualité de vie Intéressé? Pour plus d'informations, veuillez contacter Tarek Kälin, chef du personnel et du développement, T 041 818 40 56. Corina Rüst, HR Business Partner / Stv. Responsable des Ressources Humaines et du Développement, attend avec impatience votre candidature en ligne via notre portail d'emploi. Pour plus d'informations, veuillez contacter Tarek Kälin, chef du personnel et du développement, T 041 818 40 56. Corina Rüst, HR Business Partner / Stv. Responsable des Ressources Humaines et du Développement, attend avec impatience votre candidature en ligne via notre portail d'emploi."
-      },
-      "needsRetranslation": false,
-      "location": "Schwyz",
-      "canton": "SZ",
-      "url": "https://jobs.spital-schwyz.ch/Teamleiterin-HR-Operations-80-100-de-j586.html",
-      "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:38:12.858Z",
-      "addressLocality": "Schwyz",
-      "addressRegion": "SZ",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6430",
-      "streetAddress": "Waldeggstrasse 10",
-      "category": "Risorse Umane",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10",
-      "postedDate": "2026-11-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.spital-schwyz.ch/Teamleiterin-HR-Operations-80-100-de-j586.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "teamleiter-in-hr-operations-80-100-spital-schwyz-schwyz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "teamleiter-in-hr-operations-80-100-spital-schwyz-schwyz"
-        ]
-      },
-      "firstSeenAt": "2026-11-10T21:30:51.929Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T10:38:12.858Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T23:22:38.271Z"
     }
   ]
 }
