@@ -935,6 +935,13 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     evidence: 'review',
     reason: 'the data paths are names compared against the tracked-file list (git ls-files, names only) or built in synthetic trees; the only content read from the checkout is the source of scripts under the import closure, never a slice, shard or registry',
   },
+  {
+    file: 'tests/generate-crawler-companies-provenance.test.ts',
+    roots: ['data/jobs/', 'data/prospector/'],
+    since: '2026-12-22',
+    evidence: 'review',
+    reason: 'slices, platforms.json and the previous registry are written under an fs.mkdtempSync root where the generator runs as a child process; the checkout data/jobs, data/prospector and registry are excluded from the links, and the rest of data/ is linked only because the scripts/lib import closure reads static tables such as canton-municipalities.json',
+  },
 ]);
 
 

@@ -51,6 +51,8 @@
     "website": "https://www.amag-group.ch",
     "careersUrl": "https://jobs.amag-group.ch/it",
     "city": "Bioggio",
+    "canton": "TI",
+    "country": "CH",
     "employees": 7300,
     "hasDedicatedCrawler": true,
     "discoveredBy": "manual-or-previous"
@@ -70,6 +72,8 @@
     "name": "Avaloq",
     "website": "https://www.avaloq.com/careers",
     "city": "Bioggio",
+    "canton": "TI",
+    "country": "CH",
     "employees": 350,
     "discoveredBy": "manual-or-previous"
   },
@@ -77,6 +81,8 @@
     "name": "AXA Svizzera",
     "website": "https://jobs.axa.ch/?lang=it",
     "city": "Lugano",
+    "canton": "TI",
+    "country": "CH",
     "employees": 180,
     "discoveredBy": "manual-or-previous"
   },
@@ -98,6 +104,8 @@
     "name": "Banca Cler",
     "website": "https://www.cler.ch/it/banca-cler/jobs-und-karriere/cercare-candidatura/offene-stellen",
     "city": "Bellinzona",
+    "canton": "TI",
+    "country": "CH",
     "employees": 200,
     "discoveredBy": "manual-or-previous"
   },
@@ -119,6 +127,8 @@
     "website": "https://www.boggi.com",
     "careersUrl": "https://boggimilano1.recruitee.com/l/it",
     "city": "Mendrisio",
+    "canton": "TI",
+    "country": "CH",
     "employees": 1500,
     "hasDedicatedCrawler": true,
     "discoveredBy": "manual"
@@ -164,6 +174,8 @@
     "name": "Città di Mendrisio",
     "website": "https://mendrisio.ch/home/lavorare/lavorare-per-la-citta/concorsi-di-lavoro.html",
     "city": "Mendrisio",
+    "canton": "TI",
+    "country": "CH",
     "employees": 500,
     "discoveredBy": "manual-or-previous"
   },
@@ -234,6 +246,8 @@
     "name": "EOC – Ente Ospedaliero Cantonale",
     "website": "https://www.eoc.ch/lavorare-in-eoc/offerte-lavoro.html",
     "city": "Bellinzona",
+    "canton": "TI",
+    "country": "CH",
     "employees": 6500,
     "discoveredBy": "manual-or-previous"
   },
@@ -316,6 +330,8 @@
     "name": "HAS Healthcare Advanced Synthesis",
     "website": "https://e-lavoro.ch/node/104",
     "city": "Biasca",
+    "canton": "TI",
+    "country": "CH",
     "employees": 50,
     "sector": "Farmaceutico / Healthcare",
     "discoveredBy": "manual"
@@ -324,6 +340,8 @@
     "name": "Hitachi Energy",
     "website": "https://www.hitachienergy.com",
     "city": "Baden",
+    "canton": "AG",
+    "country": "CH",
     "employees": "42000+",
     "discoveredBy": "manual",
     "careersUrl": "https://www.hitachienergy.com/careers/open-jobs?filterable587622750-location=Switzerland",
@@ -388,7 +406,7 @@
     "website": "https://www.burkhalter.ch",
     "careersUrl": "https://www.burkhalter.ch/en/jobs-and-careers/vacancies",
     "city": "Zürich",
-    "canton": "GR",
+    "canton": "ZH",
     "country": "CH",
     "employees": 12500,
     "sector": "Impiantistica & Tecnologia Edilizia",
@@ -416,7 +434,7 @@
     "website": "https://www.volg.ch",
     "careersUrl": "https://www.fenaco.com/en/careers/job-vacancies",
     "city": "Winterthur",
-    "canton": "GR",
+    "canton": "ZH",
     "country": "CH",
     "employees": 11400,
     "sector": "Commercio & Dettaglio",
@@ -494,6 +512,8 @@
     "name": "LIS – Lugano Istituti Sociali",
     "website": "https://lugano-lis.ch",
     "city": "Lugano",
+    "canton": "TI",
+    "country": "CH",
     "employees": 800,
     "discoveredBy": "manual-or-previous"
   },
@@ -545,6 +565,8 @@
     "name": "Nozomi Networks",
     "website": "https://www.nozominetworks.com/company/careers/",
     "city": "Mendrisio",
+    "canton": "TI",
+    "country": "CH",
     "employees": 120,
     "discoveredBy": "manual-or-previous"
   },
@@ -575,6 +597,7 @@
     "name": "Rado",
     "website": "https://www.swatchgroup.com/en/job-finder",
     "city": "Lengnau",
+    "country": "CH",
     "employees": 500,
     "discoveredBy": "manual-or-previous"
   },
@@ -592,6 +615,8 @@
     "name": "Schindler",
     "website": "https://job.schindler.com/",
     "city": "Locarno",
+    "canton": "TI",
+    "country": "CH",
     "employees": 500,
     "discoveredBy": "manual-or-previous"
   },
@@ -599,6 +624,8 @@
     "name": "Swatch Group Assembly",
     "website": "https://swatchgroup.com",
     "city": "Manno",
+    "canton": "TI",
+    "country": "CH",
     "employees": 80,
     "discoveredBy": "jobs-crawler"
   },

@@ -46,6 +46,8 @@ interface CompanyEntry {
   key: string;
   website?: string;
   careersUrl?: string;
+  city?: string;
+  canton?: string;
 }
 
 /** Il file dal working tree, o — in sparse checkout — da `HEAD`. */
@@ -269,6 +271,11 @@ describe('data/crawler-companies-auto.json — invarianti della directory', () =
       if (declared !== entry.name) mismatches.push(`${entry.key}: file="${declared}" json="${entry.name}"`);
     }
     expect(mismatches).toEqual([]);
+  });
+
+  it('citta’ e cantone ci sono entrambi o mancano entrambi', () => {
+    const half = companies.filter((e) => Boolean(e.city) !== Boolean(e.canton));
+    expect(half.map((e) => e.key)).toEqual([]);
   });
 
   it('ogni website e’ un https assoluto', () => {
