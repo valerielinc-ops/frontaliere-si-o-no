@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-21T13:51:15.894Z",
+  "assembledAt": "2026-12-22T13:04:49.158Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -291789,6 +291789,452 @@
       },
       "recurring": true,
       "sourceDescriptionHash": "8b63c77e077e2e8d66657e0e450b9d6f8620a7a7d31e0b00dc0b9a47598f15e8"
+    },
+    {
+      "id": "myswitzerland:63b82fbc3da84b80ab7ab927f2100a5b",
+      "title": "Visita guidata pubblica alla mostra permanente",
+      "titleByLocale": {
+        "it": "Visita guidata pubblica alla mostra permanente",
+        "en": "Public guided tour of the permanent exhibition",
+        "de": "Öffentliche Führung durch die Dauerausstellung",
+        "fr": "Visite guidée publique de l'exposition permanente"
+      },
+      "startDate": "2027-04-04",
+      "endDate": "2027-10-03",
+      "category": "Event",
+      "venue": "Ennenda",
+      "comune": "Glarus",
+      "canton": "GL",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/visita-guidata-al-pubblico-della-mostra-permanente/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0373014,
+        "lng": 9.0751717
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "9ead8027f729b07b6784136de92c1aae119115d209336d74028aa857000f6486"
+    },
+    {
+      "id": "myswitzerland:63b0cb4f7f4343239890e7079f9aae98",
+      "title": "Shrek",
+      "titleByLocale": {
+        "it": "Shrek",
+        "en": "Shrek",
+        "de": "Shrek",
+        "fr": "Shrek"
+      },
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/shrek/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5184353,
+        "lng": 6.6356516
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2cc5f753532c1e9d4cc8bd12a06adbf42bc1af0140a0deecaac83644d244669a"
+    },
+    {
+      "id": "myswitzerland:6374c7e24f8247929fc0306a55b5cace",
+      "title": "Gin & Culinary Delights",
+      "titleByLocale": {
+        "it": "Gin & Culinary Delights",
+        "en": "Gin & Culinary Delights",
+        "de": "Gin & Kulinarik",
+        "fr": "Gin et gastronomie"
+      },
+      "startDate": "2027-03-05",
+      "endDate": "2027-03-05",
+      "category": "Event",
+      "venue": "Sörenberg",
+      "comune": "Flühli",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/gin-culinary-delights/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8292774,
+        "lng": 8.0166838
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Barb Grossenbacher von Edelwhite Gin"
+      },
+      "sourceDescriptionHash": "08f5ccf5a9062927f7441d349a59ffd2bed9f0354de23e50c9730be525e56673"
+    },
+    {
+      "id": "myswitzerland:62eab0cf37a147ddb741618c5bf8cda9",
+      "title": "Callas & Cuisine",
+      "titleByLocale": {
+        "it": "Callas & Cuisine",
+        "en": "Callas & Cuisine",
+        "de": "Callas & Cuisine",
+        "fr": "Callas & Cuisine"
+      },
+      "startDate": "2027-07-23",
+      "endDate": "2027-07-23",
+      "category": "Event",
+      "venue": "Sörenberg",
+      "comune": "Flühli",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/callas-cuisine/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8292774,
+        "lng": 8.0166838
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "aeba00926d421f1dcd21de1dd63068f570b6590e51f5ae751d69d4c1c2402652"
+    },
+    {
+      "id": "myswitzerland:6298ceef9a9a4fe5a294582ae42302cd",
+      "title": "Journée des familles gruériennes",
+      "titleByLocale": {
+        "it": "Journée des familles gruériennes",
+        "en": "Journée des familles gruériennes",
+        "de": "Journée des familles gruériennes",
+        "fr": "Journée des familles gruériennes"
+      },
+      "startDate": "2027-02-28",
+      "endDate": "2027-02-28",
+      "category": "Event",
+      "venue": "Bulle",
+      "comune": "Bulle",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/journee-des-familles-grueriennes/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.617528,
+        "lng": 7.057168
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f5ee38a4a3639c38b7b5df3fc8cdd1d55ac5632a95ce0891b918bd207c6d8359"
+    },
+    {
+      "id": "myswitzerland:627113f9bcde48d4941904220ada3d0f",
+      "title": "Apéro de bienvenue",
+      "titleByLocale": {
+        "it": "Apéro de bienvenue",
+        "en": "Wild aperitif",
+        "de": "Ausgelassener Apéro",
+        "fr": "Apéro déchainé"
+      },
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
+      "category": "Event",
+      "venue": "Anzère",
+      "comune": "Ayent",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/apero-de-bienvenue-2/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.297319398216,
+        "lng": 7.39921903914796
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Billy Aydan"
+      },
+      "sourceDescriptionHash": "316869e9d820530224d2270d369ee9649c10d1df598801a93fcc526cb133abad"
+    },
+    {
+      "id": "myswitzerland:626190560f71419cbef885ed0d5741b1",
+      "title": "Italia – 5. Sinfoniekonzert",
+      "titleByLocale": {
+        "it": "Italia – 5. Sinfoniekonzert",
+        "en": "Italia – 5. Sinfoniekonzert",
+        "de": "Italia – 5. Sinfoniekonzert",
+        "fr": "Italia – 5e concert symphonique"
+      },
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "category": "Event",
+      "venue": "Biel",
+      "comune": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/italia-5-sinfoniekonzert/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1340761,
+        "lng": 7.2491993
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c02902dead7c140baaf6aeded62116d9ae6b3a43392fe3615b77a9be7d38bfd0"
+    },
+    {
+      "id": "myswitzerland:61976346199e4aa88714015a3254b01b",
+      "title": "Annual Concert of the Matterhorn Music Society",
+      "titleByLocale": {
+        "it": "Annual Concert of the Matterhorn Music Society",
+        "en": "Annual Concert of the Matterhorn Music Society",
+        "de": "Jahreskonzert der Musikgesellschaft Matterhorn Zermatt",
+        "fr": "Concert annuel de la Société musicale de Matterhorn"
+      },
+      "startDate": "2027-04-24",
+      "endDate": "2027-04-24",
+      "category": "Event",
+      "venue": "Zermatt",
+      "comune": "Zermatt",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/annual-concert-of-the-matterhorn-music-society/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.019817,
+        "lng": 7.7478832
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c3f60f4e1f2eb80e82d2a3309bb5359e61c829a2f618f146e176ad6a2eb4157a"
+    },
+    {
+      "id": "myswitzerland:61815b058db5447c8e2abacf3b2e935b",
+      "title": "Klassik im Rüden: ZWISCHEN OPER, TANZ UND LANDSCHAFT",
+      "titleByLocale": {
+        "it": "Klassik im Rüden: ZWISCHEN OPER, TANZ UND LANDSCHAFT",
+        "en": "Klassik im Rüden: ZWISCHEN OPER, TANZ UND LANDSCHAFT",
+        "de": "Klassik im Rüden: ZWISCHEN OPER, TANZ UND LANDSCHAFT",
+        "fr": "Klassik im Rüden: ZWISCHEN OPER, TANZ UND LANDSCHAFT"
+      },
+      "startDate": "2027-09-26",
+      "endDate": "2027-09-26",
+      "category": "Event",
+      "venue": "Schaffhausen",
+      "comune": "Schaffhausen",
+      "canton": "SH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/klassik-im-rueden-zwischen-oper-tanz-und-landschaft/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.6967601,
+        "lng": 8.632217
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "dda7b93f18a6b0bf26309c00bd534aa72dfd0b8d8c5cd7d1d5a9194d1a18fa03"
+    },
+    {
+      "id": "myswitzerland:614db2858dfe4b78bc7fde2294fc2853",
+      "title": "Arthur Waser Preisträger Konzert",
+      "titleByLocale": {
+        "it": "Arthur Waser Preisträger Konzert",
+        "en": "Arthur Waser Preisträger Konzert",
+        "de": "Arthur Waser Preisträger Konzert",
+        "fr": "Arthur Waser Preisträger Konzert"
+      },
+      "startDate": "2027-04-14",
+      "endDate": "2027-04-15",
+      "category": "Event",
+      "venue": "Lucerne",
+      "comune": "Luzern",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/arthur-waser-preistraeger-konzert/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0501561,
+        "lng": 8.3130727
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Martina Meola"
+      },
+      "sourceDescriptionHash": "e129935b493cf34bb19329d8ab89a0f5fac888095cfff7f14018f56c2432e69f"
+    },
+    {
+      "id": "myswitzerland:61157673228b422ea19b5e674137d1b2",
+      "title": "Bilderbuchgeschichten",
+      "titleByLocale": {
+        "it": "Bilderbuchgeschichten",
+        "en": "Bilderbuchgeschichten",
+        "de": "Bilderbuchgeschichten",
+        "fr": "Bilderbuchgeschichten"
+      },
+      "startDate": "2027-05-12",
+      "endDate": "2027-05-12",
+      "category": "Event",
+      "venue": "Urdorf",
+      "comune": "Urdorf",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/bilderbuchgeschichten-4/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3826029,
+        "lng": 8.4225597
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "989fad7d0596847eed8e94e81a5f307bcaca056ae2e56c464bd8d73381a6fb99"
+    },
+    {
+      "id": "myswitzerland:610fef1a73be4fa6b41f4179522d51ac",
+      "title": "Archaeology of Dreams: Performance with Anita Ekman and Larissa Ye’padiho Mota Duarte (Brazil)",
+      "titleByLocale": {
+        "it": "Archaeology of Dreams: Performance with Anita Ekman and Larissa Ye’padiho Mota Duarte (Brazil)",
+        "en": "Archaeology of Dreams: Performance with Anita Ekman and Larissa Ye’padiho Mota Duarte (Brazil)",
+        "de": "Archaeology of Dreams: Performance with Anita Ekman and Larissa Ye’padiho Mota Duarte (Brazil)",
+        "fr": "Archaeology of Dreams: Performance with Anita Ekman and Larissa Ye’padiho Mota Duarte (Brazil)"
+      },
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/archaeology-of-dreams-performance-with-anita-ekman-and-larissa-yepadiho-mota-duarte-brazil/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3589181,
+        "lng": 8.5300924
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Künstlern"
+      },
+      "sourceDescriptionHash": "5762eb214eaaa2a0dda9bc8fe00f826c96e1916d26a48ea424310df3fdb0a3a0"
+    },
+    {
+      "id": "myswitzerland:60d89fe846004f5cb5ad69ab7a753864",
+      "title": "PLASTIKEN UND FOTOGRAFIE IM DIALOG Kalenka & Photo Allschwil",
+      "titleByLocale": {
+        "it": "PLASTIKEN UND FOTOGRAFIE IM DIALOG Kalenka & Photo Allschwil",
+        "en": "PLASTIKEN UND FOTOGRAFIE IM DIALOG Kalenka & Photo Allschwil",
+        "de": "PLASTIKEN UND FOTOGRAFIE IM DIALOG Kalenka & Photo Allschwil",
+        "fr": "PLASTIKEN UND FOTOGRAFIE IM DIALOG Kalenka & Photo Allschwil"
+      },
+      "startDate": "2027-01-29",
+      "endDate": "2027-03-31",
+      "category": "Event",
+      "venue": "Allschwil",
+      "comune": "Allschwil",
+      "canton": "BL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/plastiken-und-fotografie-im-dialog-kalenka-photo-allschwil/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5557431,
+        "lng": 7.5529011
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Umfeld"
+      },
+      "sourceDescriptionHash": "75e0fda221fa76403ba101bb47d8b23c1a3afaad365e6d654086eb65fd2840e9"
+    },
+    {
+      "id": "myswitzerland:5f63135190b548e0a972f1cef4498189",
+      "title": "Schwafelrunde XI - Gast Gabriel Vetter",
+      "titleByLocale": {
+        "it": "Schwafelrunde XI - Gast Gabriel Vetter",
+        "en": "Schwafelrunde XI - Gast Gabriel Vetter",
+        "de": "Schwafelrunde XI - Gast Gabriel Vetter",
+        "fr": "Schwafelrunde XI - Gast Gabriel Vetter"
+      },
+      "startDate": "2027-02-22",
+      "endDate": "2027-02-22",
+      "category": "Event",
+      "venue": "Solothurn",
+      "comune": "Solothurn",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/schwafelrunde-xi-gast-gabriel-vetter/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2067389,
+        "lng": 7.5375734
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1f6d84ed7726e4d0c4a92a3e9982f517d19bb205de0bdba13a791298de9b2097"
+    },
+    {
+      "id": "myswitzerland:5e90a1cb66d24e68b81cd559ab5f4721",
+      "title": "Jakob Gührig \"Romy, la mer et la musique\"",
+      "titleByLocale": {
+        "it": "Jakob Gührig \"Romy, la mer et la musique\"",
+        "en": "Jakob Gührig \"Romy, la mer et la musique\"",
+        "de": "Jakob Gührig \"Romy, la mer et la musique\"",
+        "fr": "Jakob Gührig \"Romy, la mer et la musique\""
+      },
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "category": "Event",
+      "venue": "Thusis",
+      "comune": "Thusis",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/jakob-guehrig-romy-la-mer-et-la-musique/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.69565,
+        "lng": 9.439016
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Exzellenz"
+      },
+      "sourceDescriptionHash": "466ad45705ddf4b8b835263d770cba5cd6a0642feed339528aa79a05ffe29fc7"
+    },
+    {
+      "id": "myswitzerland:5e7a8951c024491fb6700bd993580594",
+      "title": "The Fridas & Wabi-Sabi",
+      "titleByLocale": {
+        "it": "The Fridas & Wabi-Sabi",
+        "en": "The Fridas & Wabi-Sabi",
+        "de": "The Fridas & Wabi-Sabi",
+        "fr": "The Fridas & Wabi-Sabi"
+      },
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-17",
+      "category": "Event",
+      "venue": "Steckborn",
+      "comune": "Steckborn",
+      "canton": "TG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/the-fridas-wabisabi/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.6645669,
+        "lng": 8.9753382
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "42c469b232ceeb53f77e067bf14ef30dffb3ebeea30992a4e30869162c3f6fc6"
+    },
+    {
+      "id": "myswitzerland:5e63bd7b90e4422fb0c8f8ce0e6cdf74",
+      "title": "Lesung \"Heut habe ich beinahe was erlebt\"",
+      "titleByLocale": {
+        "it": "Lesung \"Heut habe ich beinahe was erlebt\"",
+        "en": "Lesung \"Heut habe ich beinahe was erlebt\"",
+        "de": "Lesung \"Heut habe ich beinahe was erlebt\"",
+        "fr": "Lesung \"Heut habe ich beinahe was erlebt\""
+      },
+      "startDate": "2027-04-03",
+      "endDate": "2027-04-03",
+      "category": "Event",
+      "venue": "Thusis",
+      "comune": "Thusis",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/lesung-heut-habe-ich-beinahe-was-erlebt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.69565,
+        "lng": 9.439016
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Zürich"
+      },
+      "sourceDescriptionHash": "8f4935a49f86d52ea8e2646c1add3a1e0974aff19143d866fc98d97603c95502"
     }
   ]
 }
