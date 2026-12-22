@@ -1852,7 +1852,8 @@
         "pizza-chef-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz-xff7xt",
         "pizza-chef-f-m-j-grand-hotel-des-bains-kempinski-st-moritz-st-moritz",
         "pizza-chef-w-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz"
-      ]
+      ],
+      "en": []
     },
     "postalCode": "7500",
     "streetAddress": "Via Mezdi 27",
@@ -1874,8 +1875,37 @@
       },
       "fr": {
         "chef-de-pizza-f-m-j-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR"
+      },
+      "en": {
+        "pizza-chef-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "pizza-chef-f-m-d-555387",
+        "path": "/cerca-lavoro-ticino/pizza-chef-f-m-d-555387",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "pizza-chef-f-m-d-555387",
+        "path": "/en/find-jobs-graubunden/pizza-chef-f-m-d-555387",
+        "canton": "GR"
+      },
+      {
+        "locale": "de",
+        "slug": "pizza-chef-f-m-d-555387",
+        "path": "/de/jobs-in-graubunden/pizza-chef-f-m-d-555387",
+        "canton": "GR"
+      },
+      {
+        "locale": "fr",
+        "slug": "pizza-chef-f-m-d-555387",
+        "path": "/fr/trouver-emploi-grisons/pizza-chef-f-m-d-555387",
+        "canton": "GR"
+      }
+    ]
   },
   {
     "slug": "capo-cameriere-f-m-d-ristorante-pizzeria-crazy-grand-hotel-des-bains-kempinski-st-moritz-st-moritz",

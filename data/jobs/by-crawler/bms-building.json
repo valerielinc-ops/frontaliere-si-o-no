@@ -1,16 +1,16 @@
 {
   "crawlerKey": "bms-building",
-  "assembledAt": "2026-12-22T11:05:50.279Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T22:51:15.012Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "bms-building-bcf19eabd73a",
       "slug": "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch",
       "slugByLocale": {
         "it": "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch",
-        "en": "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch",
-        "de": "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch",
-        "fr": "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch"
+        "en": "consulente-di-sales-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-materials-bellinzona",
+        "de": "consulente-di-verkauf-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-materials-bellinzona",
+        "fr": "consulente-di-vente-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-materials-bellinzona"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -34,7 +34,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/280-consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m/f/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T11:05:41.508Z",
+      "crawledAt": "2026-12-22T22:48:54.715Z",
       "addressLocality": "Bellinzona",
       "addressCountry": "CH",
       "country": "CH",
@@ -70,22 +70,30 @@
       "requirementsByLocale": {
         "it": [
           "È in possesso di un AFC come impiegato di commercio o un titolo equivalente",
-          "Formazione nel settore dei pavimenti e rivestimenti / arredi interni con ulteriore formazione commerciale (un vantaggio) e / o formazione commerciale con un background tecnico o una grande affinità per gli arredi interni",
-          "Esperienza consolidata nel settore della vendita (esperienza minima 3 anni) e conoscenza dei prodotti (pavimenti e rivestimenti) - requisito indispensabile",
           "Spiccata predisposizione per la vendita",
           "Avere facilità e piacere nel contatto con la clientela",
           "Dimestichezza con i sistemi informatici correnti",
           "Saper lavorare in modo indipendente e capacità di integrarsi facilmente in un team",
           "La conoscenza della lingua tedesca è un requisito preferenziale",
           "Una sfida in seno a un’azienda in piena evoluzione",
-          "Possibilità di sviluppo per mezzo di formazioni interne ed esterne",
-          "Un ambiente di lavoro dinamico basato su scambio e fiducia",
-          "Prospettive di evoluzione legate allo sviluppo delle competenze",
-          "Prestazioni sociali attraenti",
-          "È previsto un intenso programma di inserimento, focalizzato sui prodotti e sui sistemi all'interno dell'azienda",
-          "Disponibilità a lavorare a turni il sabato"
+          "Possibilità di sviluppo per mezzo di formazioni interne ed esterne"
         ]
       },
+      "firstSeenAt": "2026-12-22T11:05:41.508Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch"
+        ],
+        "de": [
+          "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch"
+        ],
+        "fr": [
+          "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch"
+        ]
+      },
+      "previousSlugs": [
+        "consulente-di-vendita-interno-pavimenti-e-rivestimenti-100-m-f-d-bms-building-ch"
+      ],
       "salaryMin": 59000,
       "salaryMax": 90500,
       "salarySource": "estimated",
@@ -102,9 +110,8 @@
       "addressRegion": "TI",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T11:05:41.508Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T11:05:41.508Z"
+      "validThrough": "2027-03-22T22:48:54.715Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bms-building-99be28bf4b8b",
@@ -137,7 +144,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/279-consulente-servizio-interno/backoffice-settore-della-costruzione-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T11:05:40.448Z",
+      "crawledAt": "2026-12-22T22:48:53.572Z",
       "addressLocality": "Bellinzona",
       "addressCountry": "CH",
       "country": "CH",
@@ -177,6 +184,9 @@
           "· Una sfida all'interno di un'azienda in continua evoluzione"
         ]
       },
+      "previousSlugs": [
+        "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
@@ -188,9 +198,6 @@
           "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
         ]
       },
-      "previousSlugs": [
-        "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
-      ],
       "firstSeenAt": "2026-12-18T01:28:14.941Z",
       "salaryMin": 59000,
       "salaryMax": 90500,
@@ -208,7 +215,7 @@
       "addressRegion": "TI",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:05:40.448Z",
+      "validThrough": "2027-03-18T22:48:53.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -242,7 +249,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/278-chauffeur-poids-lourd-grue-a-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:39.342Z",
+      "crawledAt": "2026-12-22T22:48:52.476Z",
       "addressLocality": "Bulle",
       "addressCountry": "CH",
       "country": "CH",
@@ -319,7 +326,7 @@
       "addressRegion": "FR",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:39.342Z",
+      "validThrough": "2027-01-21T22:48:52.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -353,7 +360,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/277-conseiller-de-vente-shop-sanitaire-technique-du-batiment-outillage-springer-a-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:38.371Z",
+      "crawledAt": "2026-12-22T22:48:51.447Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -430,7 +437,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:05:38.371Z",
+      "validThrough": "2027-03-18T22:48:51.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -464,7 +471,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/275-kundenberatung-aussendienst-baustoffe-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:37.391Z",
+      "crawledAt": "2026-12-22T22:48:50.408Z",
       "addressLocality": "Rümlang",
       "addressCountry": "CH",
       "country": "CH",
@@ -557,7 +564,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Rümlang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:37.391Z",
+      "validThrough": "2027-01-21T22:48:50.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -591,7 +598,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/274-sachbearbeitung-innendienst-rohbau-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:36.407Z",
+      "crawledAt": "2026-12-22T22:48:49.206Z",
       "addressLocality": "Hunzenschwil",
       "addressCountry": "CH",
       "country": "CH",
@@ -669,7 +676,7 @@
       "addressRegion": "AG",
       "streetAddress": "Hunzenschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:36.407Z",
+      "validThrough": "2027-01-21T22:48:49.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -703,7 +710,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/273-sales-manager-customer-care-technique-du-batiment-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:35.431Z",
+      "crawledAt": "2026-12-22T22:48:48.037Z",
       "addressLocality": "Saint-Légier-La Chiésaz",
       "addressCountry": "CH",
       "country": "CH",
@@ -780,7 +787,7 @@
       "addressRegion": "VD",
       "streetAddress": "Saint-Légier-La Chiésaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:35.431Z",
+      "validThrough": "2027-01-21T22:48:48.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -814,7 +821,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/272-logistiker-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:34.299Z",
+      "crawledAt": "2026-12-22T22:48:46.828Z",
       "addressLocality": "Kerzers",
       "addressCountry": "CH",
       "country": "CH",
@@ -892,7 +899,7 @@
       "addressRegion": "FR",
       "streetAddress": "Kerzers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:34.299Z",
+      "validThrough": "2027-01-21T22:48:46.828Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -926,7 +933,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/271-logistiker-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:33.227Z",
+      "crawledAt": "2026-12-22T22:48:45.661Z",
       "addressLocality": "Arbon",
       "addressCountry": "CH",
       "country": "CH",
@@ -1009,7 +1016,7 @@
       "addressRegion": "TG",
       "streetAddress": "Arbon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:33.227Z",
+      "validThrough": "2027-01-21T22:48:45.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1043,7 +1050,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/270-kundenberatung-richner-shop-plattenw/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:32.231Z",
+      "crawledAt": "2026-12-22T22:48:44.524Z",
       "addressLocality": "Kriens",
       "addressCountry": "CH",
       "country": "CH",
@@ -1121,7 +1128,7 @@
       "addressRegion": "LU",
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:05:32.231Z",
+      "validThrough": "2027-03-18T22:48:44.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1155,7 +1162,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/269-head-of-it-operations-100-w/m/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:31.194Z",
+      "crawledAt": "2026-12-22T22:48:43.367Z",
       "addressLocality": "Buchs",
       "addressCountry": "CH",
       "country": "CH",
@@ -1240,7 +1247,7 @@
       "addressRegion": "SG",
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:05:31.194Z",
+      "validThrough": "2027-01-25T22:48:43.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1274,7 +1281,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/268-logisticien-bois-massifs-a-100-f/m/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:30.155Z",
+      "crawledAt": "2026-12-22T22:48:42.012Z",
       "addressLocality": "Bulle",
       "addressCountry": "CH",
       "country": "CH",
@@ -1348,7 +1355,7 @@
       "addressRegion": "FR",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:05:30.155Z",
+      "validThrough": "2027-03-18T22:48:42.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1382,7 +1389,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/267-conseiller-de-vente-shop-technique-du-batiment-sanitaire-a-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:29.187Z",
+      "crawledAt": "2026-12-22T22:48:40.875Z",
       "addressLocality": "Sierre",
       "addressCountry": "CH",
       "country": "CH",
@@ -1458,7 +1465,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:29.187Z",
+      "validThrough": "2027-01-21T22:48:40.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1492,7 +1499,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/266-fachberatung-ausstellung-sanitaer-und-platten-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:28.216Z",
+      "crawledAt": "2026-12-22T22:48:39.741Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -1571,7 +1578,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:28.216Z",
+      "validThrough": "2027-01-21T22:48:39.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1605,7 +1612,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/265-head-of-it-operations-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:27.257Z",
+      "crawledAt": "2026-12-22T22:48:38.637Z",
       "addressLocality": "Saint-Légier-La Chiésaz",
       "addressCountry": "CH",
       "country": "CH",
@@ -1677,7 +1684,7 @@
       "addressRegion": "VD",
       "streetAddress": "Saint-Légier-La Chiésaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:05:27.257Z",
+      "validThrough": "2027-01-25T22:48:38.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1711,7 +1718,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/264-fachberatung-ausstellung-sanitaer-und-platten-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:26.246Z",
+      "crawledAt": "2026-12-22T22:48:37.570Z",
       "addressLocality": "St. Gallen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1787,7 +1794,7 @@
       "addressRegion": "SG",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:26.246Z",
+      "validThrough": "2027-01-21T22:48:37.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1821,7 +1828,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/263-back-office-assistant-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:25.267Z",
+      "crawledAt": "2026-12-22T22:48:36.332Z",
       "addressLocality": "Saint-Légier-La Chiésaz",
       "addressCountry": "CH",
       "country": "CH",
@@ -1891,7 +1898,7 @@
       "addressRegion": "VD",
       "streetAddress": "Saint-Légier-La Chiésaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:05:25.267Z",
+      "validThrough": "2027-03-18T22:48:36.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1925,7 +1932,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/262-kundenberatung-im-baubedarf-shop-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:24.269Z",
+      "crawledAt": "2026-12-22T22:48:35.148Z",
       "addressLocality": "Langenthal",
       "addressCountry": "CH",
       "country": "CH",
@@ -2003,7 +2010,7 @@
       "addressRegion": "BE",
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T11:05:24.269Z",
+      "validThrough": "2027-01-31T22:48:35.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2037,7 +2044,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/260-logisticien-debiteur-bois-a-100-f/m/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:23.264Z",
+      "crawledAt": "2026-12-22T22:48:33.881Z",
       "addressLocality": "Nyon",
       "addressCountry": "CH",
       "country": "CH",
@@ -2115,7 +2122,7 @@
       "addressRegion": "VD",
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:05:23.264Z",
+      "validThrough": "2027-03-07T22:48:33.881Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2149,7 +2156,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/259-kundenberatung-aussendienst-sanitaer-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:22.076Z",
+      "crawledAt": "2026-12-22T22:48:32.682Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -2228,7 +2235,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:05:22.076Z",
+      "validThrough": "2027-01-27T22:48:32.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2262,7 +2269,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/258-transportfachfrau/-mann-c/e-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:21.093Z",
+      "crawledAt": "2026-12-22T22:48:31.596Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -2342,7 +2349,7 @@
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:05:21.093Z",
+      "validThrough": "2027-03-03T22:48:31.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2376,7 +2383,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/257-transportfachfrau/-mann-c/e-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:19.997Z",
+      "crawledAt": "2026-12-22T22:48:30.449Z",
       "addressLocality": "Hunzenschwil",
       "addressCountry": "CH",
       "country": "CH",
@@ -2460,7 +2467,7 @@
       "addressRegion": "AG",
       "streetAddress": "Hunzenschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:05:19.997Z",
+      "validThrough": "2027-03-03T22:48:30.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2494,7 +2501,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/256-kundenberatung-aussendienst-platten-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:18.934Z",
+      "crawledAt": "2026-12-22T22:48:29.359Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -2573,7 +2580,7 @@
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:18.934Z",
+      "validThrough": "2027-01-21T22:48:29.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2607,7 +2614,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/255-key-account-management-innenausbau-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:17.904Z",
+      "crawledAt": "2026-12-22T22:48:28.264Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2688,7 +2695,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:17.904Z",
+      "validThrough": "2027-01-21T22:48:28.264Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2722,7 +2729,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/254-logisticien-a-100-f/m/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:16.833Z",
+      "crawledAt": "2026-12-22T22:48:27.131Z",
       "addressLocality": "Payerne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2801,7 +2808,7 @@
       "addressRegion": "VD",
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:05:16.833Z",
+      "validThrough": "2027-03-03T22:48:27.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2835,7 +2842,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/249-software-engineer-w/m/d-80-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:15.805Z",
+      "crawledAt": "2026-12-22T22:48:26.102Z",
       "addressLocality": "Rümlang",
       "addressCountry": "CH",
       "country": "CH",
@@ -2917,7 +2924,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Rümlang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T11:05:15.805Z",
+      "validThrough": "2027-02-11T22:48:26.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2951,7 +2958,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/248-conseiller-de-vente-shop-materiaux-a-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:14.743Z",
+      "crawledAt": "2026-12-22T22:48:24.877Z",
       "addressLocality": "Saint-Légier-La Chiésaz",
       "addressCountry": "CH",
       "country": "CH",
@@ -3027,7 +3034,7 @@
       "addressRegion": "VD",
       "streetAddress": "Saint-Légier-La Chiésaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T11:05:14.743Z",
+      "validThrough": "2027-02-09T22:48:24.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3061,7 +3068,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/247-conseiller-de-vente-interne-bois-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:13.754Z",
+      "crawledAt": "2026-12-22T22:48:23.690Z",
       "addressLocality": "Aigle",
       "addressCountry": "CH",
       "country": "CH",
@@ -3137,7 +3144,7 @@
       "addressRegion": "VD",
       "streetAddress": "Aigle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:13.754Z",
+      "validThrough": "2027-01-21T22:48:23.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3171,7 +3178,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/243-logistiker-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:12.751Z",
+      "crawledAt": "2026-12-22T22:48:22.432Z",
       "addressLocality": "Hunzenschwil",
       "addressCountry": "CH",
       "country": "CH",
@@ -3251,7 +3258,7 @@
       "addressRegion": "AG",
       "streetAddress": "Hunzenschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:12.751Z",
+      "validThrough": "2027-01-21T22:48:22.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3285,7 +3292,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/240-kundenberatung-aussendienst-sanitaer-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:11.784Z",
+      "crawledAt": "2026-12-22T22:48:21.288Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3366,7 +3373,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:05:11.784Z",
+      "validThrough": "2027-01-27T22:48:21.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3400,7 +3407,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/238-verkaufsstellenleitung-sanitaer-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:10.799Z",
+      "crawledAt": "2026-12-22T22:48:20.151Z",
       "addressLocality": "Wil",
       "addressCountry": "CH",
       "country": "CH",
@@ -3477,7 +3484,7 @@
       "addressRegion": "SG",
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T11:05:10.799Z",
+      "validThrough": "2027-01-26T22:48:20.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3511,7 +3518,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/236-transportfachfrau/-mann-mit-stv-disposition-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:09.742Z",
+      "crawledAt": "2026-12-22T22:48:18.819Z",
       "addressLocality": "Wil",
       "addressCountry": "CH",
       "country": "CH",
@@ -3592,7 +3599,7 @@
       "addressRegion": "SG",
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T11:05:09.742Z",
+      "validThrough": "2027-01-25T22:48:18.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3626,7 +3633,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/231-verkaufsberater-innendienst-wand-und-bodenbelaege-100-m/w/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:08.741Z",
+      "crawledAt": "2026-12-22T22:48:17.552Z",
       "addressLocality": "Visp",
       "addressCountry": "CH",
       "country": "CH",
@@ -3703,7 +3710,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:08.741Z",
+      "validThrough": "2027-01-21T22:48:17.552Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3737,7 +3744,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/230-kundenberatung-richner-shop-sanitaer-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:07.706Z",
+      "crawledAt": "2026-12-22T22:48:16.444Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -3813,7 +3820,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:07.706Z",
+      "validThrough": "2027-01-21T22:48:16.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3847,7 +3854,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/228-key-account-management-innenausbau-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:06.679Z",
+      "crawledAt": "2026-12-22T22:48:15.277Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -3927,7 +3934,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:06.679Z",
+      "validThrough": "2027-01-21T22:48:15.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3961,7 +3968,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/225-teamleitung-innendienst-sanitaer-m/w/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:05.636Z",
+      "crawledAt": "2026-12-22T22:48:14.111Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -4038,7 +4045,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:05.636Z",
+      "validThrough": "2027-01-21T22:48:14.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4072,7 +4079,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/224-key-account-manager-second-oeuvre-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:04.607Z",
+      "crawledAt": "2026-12-22T22:48:12.911Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4154,7 +4161,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:04.607Z",
+      "validThrough": "2027-01-21T22:48:12.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4188,7 +4195,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/211-kundenberatung-richner-shop-sanitaer-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:02.537Z",
+      "crawledAt": "2026-12-22T22:48:10.475Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -4265,7 +4272,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:02.537Z",
+      "validThrough": "2027-01-21T22:48:10.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4299,7 +4306,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/204-teamleitung-im-baubedarf-shop-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:01.237Z",
+      "crawledAt": "2026-12-22T22:48:09.244Z",
       "addressLocality": "Grenchen",
       "addressCountry": "CH",
       "country": "CH",
@@ -4379,7 +4386,7 @@
       "addressRegion": "SO",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:01.237Z",
+      "validThrough": "2027-01-21T22:48:09.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4413,7 +4420,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/201-conseiller-de-vente-exposition-sanitaire-et-revetements-sols-murs-f/h/d-a-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:00.200Z",
+      "crawledAt": "2026-12-22T22:48:08.043Z",
       "addressLocality": "Givisiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -4492,7 +4499,7 @@
       "addressRegion": "FR",
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:00.200Z",
+      "validThrough": "2027-01-21T22:48:08.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4526,7 +4533,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/198-logistiker-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:04:59.136Z",
+      "crawledAt": "2026-12-22T22:48:06.848Z",
       "addressLocality": "Fideris",
       "addressCountry": "CH",
       "country": "CH",
@@ -4621,7 +4628,7 @@
       "addressRegion": "GR",
       "streetAddress": "Fideris",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:04:59.136Z",
+      "validThrough": "2027-01-21T22:48:06.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4655,7 +4662,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/184-kundenberatung-shop-sanitaer-mit-springerfunktion-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:04:58.148Z",
+      "crawledAt": "2026-12-22T22:48:05.702Z",
       "addressLocality": "Buchs",
       "addressCountry": "CH",
       "country": "CH",
@@ -4736,7 +4743,7 @@
       "addressRegion": "SG",
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:04:58.148Z",
+      "validThrough": "2027-01-21T22:48:05.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4770,7 +4777,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/150-chauffeur-poids-lourd-grue-a-100-f/h/d/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:04:57.059Z",
+      "crawledAt": "2026-12-22T22:48:04.442Z",
       "addressLocality": "Givisiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -4854,7 +4861,7 @@
       "addressRegion": "FR",
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:04:57.059Z",
+      "validThrough": "2027-01-21T22:48:04.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4888,7 +4895,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/116-sachbearbeitung-innendienst-sanitaer-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:04:56.049Z",
+      "crawledAt": "2026-12-22T22:48:03.119Z",
       "addressLocality": "Kriens",
       "addressCountry": "CH",
       "country": "CH",
@@ -4942,14 +4949,14 @@
           "sachbearbeitung-innendienst-sanitar-offerten-w-m-d-100-bms-building-ch",
           "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch"
         ],
+        "en": [
+          "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch"
+        ],
         "de": [
           "sachbearbeitung-innendienst-sanitar-offerten-w-m-d-100-bms-building-ch"
         ],
         "fr": [
           "sachbearbeitung-servizio-interno-sanitar-offerten-m-w-d-100-bms-building-materials-buchs",
-          "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch"
-        ],
-        "en": [
           "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch"
         ]
       },
@@ -4970,7 +4977,7 @@
       "addressRegion": "LU",
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:04:56.049Z",
+      "validThrough": "2027-01-21T22:48:03.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5004,7 +5011,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/81-sachbearbeitung-innendienst-rohbau-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:04:55.026Z",
+      "crawledAt": "2026-12-22T22:48:01.866Z",
       "addressLocality": "Schmerikon",
       "addressCountry": "CH",
       "country": "CH",
@@ -5060,14 +5067,14 @@
           "teamleitung-innendienst-rohbau-w-m-d-100-bms-building-ch",
           "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
         ],
+        "en": [
+          "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
+        ],
         "de": [
           "teamleitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
         ],
         "fr": [
           "teamleitung-servizio-interno-rohbau-m-w-d-100-bms-building-materials-hunzenschwil",
-          "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
-        ],
-        "en": [
           "sachbearbeitung-innendienst-rohbau-w-m-d-100-bms-building-ch"
         ]
       },
@@ -5088,7 +5095,7 @@
       "addressRegion": "SG",
       "streetAddress": "Schmerikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:04:55.026Z",
+      "validThrough": "2027-01-21T22:48:01.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5122,7 +5129,7 @@
       "url": "https://jobs.bmsuisse.ch/jobs/detail/36-sachbearbeitung-innendienst-sanitaer-w/m/d-100/",
       "source": "BMS Building Materials Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:04:53.986Z",
+      "crawledAt": "2026-12-22T22:48:00.572Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -5174,11 +5181,11 @@
           "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch",
           "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch-u9doqg"
         ],
-        "de": [
-          "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch-u9doqg"
-        ],
         "en": [
           "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch"
+        ],
+        "de": [
+          "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch-u9doqg"
         ],
         "fr": [
           "sachbearbeitung-innendienst-sanitar-w-m-d-100-bms-building-ch"
@@ -5201,117 +5208,8 @@
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:04:53.986Z",
+      "validThrough": "2027-01-21T22:48:00.572Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bms-building-7eed076cc05f",
-      "slug": "materiali-di-costruzione-del-negozio-di-vendita-al-100-m-f-d-bms-building-materials-bulle",
-      "slugByLocale": {
-        "it": "materiali-di-costruzione-del-negozio-di-vendita-al-100-m-f-d-bms-building-materials-bulle",
-        "en": "sales-advisor-shop-construction-materials-at-100-m-f-d-bms-building-materials-bulle",
-        "de": "verkaufsberater-shop-baumaterialien-zu-100-m-w-d-bms-building-materials-bulle",
-        "fr": "conseiller-de-vente-shop-materiaux-de-construction-a-100-f-h-d-bms-building-ch"
-      },
-      "company": "BMS Building Materials",
-      "companyKey": "bms-building",
-      "companyDomain": "bmsuisse.ch",
-      "title": "Conseiller de vente shop matériaux de construction à 100% (f/h/d)",
-      "titleByLocale": {
-        "it": "Materiali di costruzione del negozio di vendita al 100% (m/f/d)",
-        "en": "Sales advisor shop construction materials at 100% (m/f/d)",
-        "de": "Verkaufsberater Shop Baumaterialien zu 100% (m/w/d)",
-        "fr": "Conseiller de vente shop matériaux de construction à 100% (f/h/d)"
-      },
-      "description": "BMS Building Materials Suisse est un grossiste en matériaux de construction pour le gros oeuvre et le second oeuvre. Notre groupe d’entreprises comprend les spécialistes de renom que sont Baubedarf, Richner, Gétaz, Miauton et RegusciReco . Nos spécialistes expérimentés conseillent, soutiennent et inspirent avec beaucoup d’engagement les clients du secteur de la construction et les clients privés sur 110 sites dans toute la Suisse. Proches du quotidien de la construction, nous sommes le partenaire local et fiable pour chaque projet de construction. Rapides, simples et compétents.\n\nPour renforcer notre équipe basée à Bulle, nous recherchons une personnalité entreprenante et motivée à partir du 1er janvier 2027.\n\nMissions\n\n- Accueillir et conseiller nos clients de façon aimable et compétente\n\n- Prodiguer des conseils techniques du domaine du gros œuvre et second œuvre\n\n- Etablissement des bulletins de livraisons\n\n- Gestion de la caisse\n\n- Gestion des articles\n\n- Gestion des stocks\n\n- Arrivages, mise en rayon de la marchandise\n\n- Polyvalence avec le département logistique\n\nVotre Profil\n\n- Posséder un CFC gestionnaire du commerce de détail ou d'une expérience dans le domaine de la construction\n\n- C onnaissances techniques des matériaux de construction\n\n- Goût prononcé pour la vente\n\n- Avoir de l’aisance dans les contacts\n\n- Maîtriser les outils informatiques courants, Microsoft Office, connaissance d’un ERP\n\n- Savoir travailler de manière indépendante tout en s’intégrant facilement dans une équipe soudée\n\n- Permis d’élévateur R1/R2/S2/S3 un atout\n\nNous offrons\n\n- Une activité stimulante, polyvalente et intéressante dans un bon environnement de travail, où l'on valorise la collaboration active tout en encourageant l’autonomie.\n\n- Un programme d’intégration approfondi ; nos nouveaux collègues bénéficient en outre de formations internes sur les produits et les systèmes\n\n- Un soutien au développement professionnel et personnel de nos collaborateurs\n\n- Rabais collaborateurs, divers rabais tels que rabais de flotte, réductions dans des centres de fitness sélectionnés ainsi que de nombreuses offres pour promouvoir leur santé mentale et physique\n\n- Un package salarial attractif combiné à une caisse de pension solide, avec cotisations d’épargne flexibles et une quote-part employeur supérieure à la moyenne\n\n- 5 semaines de vacances (6 semaines à partir de 50 ans) et possibilité d’acheter jusqu’à 10 jours de vacances supplémentaires, ainsi que des prestations complémentaires telles qu’une caisse de pension autonome très avantageusement financée et des réductions sur l’ensemble de notre assortiment de produits ainsi que des avantages de primes externes\n\nNous nous réjouissons de recevoir vos documents de candidature (lettre de motivation, CV, dossier complet) en cliquant sur le lien de postulation ci-dessous.\n\nVous souhaitez en savoir plus sur nous ? Visitez dès maintenant notre page carrières sur https://jobs.bmsuisse.ch/\n\nGétaz-Miauton\n\nCaroline Göhring - Responsable Recrutement Suisse romande\n\nNous répondrons volontiers à tes questions concernant le poste à l’adresse jobs@bmsuisse.ch .\n\nPour des raisons de protection des données, les candidatures spontanées ainsi que les candidatures électroniques par e-mail et/ou envoi postal ne seront pas prises en compte.",
-      "descriptionByLocale": {
-        "it": "BMS Building Materials Svizzera è un grossista di materiali da costruzione per il grande e il secondo lavoro. Il nostro gruppo di aziende comprende noti specialisti come Baubedarf, Richner, Gétaz, Miauton e RegusciReco. I nostri esperti specialisti consigliano, supportano e ispirano clienti edili e clienti privati con un grande impegno su 110 siti in tutta la Svizzera. Vicino alla costruzione quotidiana, siamo il partner locale e affidabile per ogni progetto di costruzione. Veloce, semplice e competente.\n\nPer rafforzare il nostro team Bulle, cerchiamo una personalità imprenditoriale e motivata dal 1° gennaio 2027.\n\nMissioni\n\n- Benvenuto e consiglia i nostri clienti in modo amichevole e competente\n\n- Fornire consigli tecnici nel campo del grande lavoro e del secondo lavoro\n\n- Preparazione dei bollettini di consegna\n\n- Gestione del fondo\n\n- Gestione dell'articolo\n\n- Gestione dell'inventario\n\n- Arrivi, spedizione di merci\n\n- Versatilità con il reparto logistica\n\nIl tuo profilo\n\n- Gestore SWC del commercio al dettaglio o dell'esperienza di costruzione\n\n- Conoscenza tecnica dei materiali da costruzione\n\n- Gusto pronunciato in vendita\n\n- Avere facilità nei contatti\n\n- Mastering comuni strumenti IT, Microsoft Office, conoscenza di un ERP\n\n- Sapere come lavorare in modo indipendente integrandosi facilmente in un team saldato\n\n- Permesso di sollevamento R1/R2/S2/S3 un bene\n\nOffriamo\n\n- Un'attività stimolante, versatile e interessante in un buon ambiente di lavoro, dove la collaborazione attiva è apprezzata e incoraggia l'autonomia.\n\n- Un programma di integrazione completo; i nostri nuovi colleghi beneficiano anche della formazione interna su prodotti e sistemi\n\n- Supporto per lo sviluppo professionale e personale dei nostri dipendenti\n\n- Sconti di collaborazione, vari sconti come sconti della flotta, sconti nei centri fitness selezionati e numerose offerte per promuovere la loro salute mentale e fisica\n\n- Un attraente pacchetto salariale combinato con un forte fondo pensionistico, con contributi di risparmio flessibili e quote di datore di lavoro superiori alla media\n\n- 5 settimane di ferie (6 settimane a partire da 50 anni) e la possibilità di acquistare fino a 10 giorni supplementari di ferie, nonché benefici aggiuntivi come un fondo pensione indipendente altamente finanziato e sconti sulla nostra intera gamma di prodotti, nonché benefici premium esterni\n\nNon vediamo l'ora di ricevere i tuoi documenti di applicazione (lettera di motivazione, CV, file completo) cliccando sul link di applicazione qui sotto.\n\nVuoi saperne di più su di noi? Visita la nostra pagina di carriera all'indirizzo https://jobs.bmsuisse.ch/\n\nGetaz-Miauton\n\nCaroline Göhring - Responsabile del reclutamento in Svizzera occidentale\n\nSaremo lieti di rispondere alle vostre domande sulla posizione a job@bmsuisse.ch .\n\nPer motivi di protezione dei dati, le applicazioni spontanee e le applicazioni elettroniche via e-mail e/o posta non saranno prese in considerazione.",
-        "en": "BMS Building Materials Switzerland is a wholesaler of construction materials for the large and second work. Our group of companies includes renowned specialists such as Baubedarf, Richner, Gétaz, Miauton and RegusciReco. Our experienced specialists advise, support and inspire construction customers and private customers with a great deal of commitment on 110 sites throughout Switzerland. Close to the daily construction, we are the local and reliable partner for every construction project. Fast, simple and competent.\n\nTo strengthen our Bulle-based team, we are looking for an entrepreneurial and motivated personality from 1 January 2027.\n\nMissions\n\n- Welcome and advise our clients in a friendly and competent manner\n\n- Providing technical advice in the field of big work and second work\n\n- Preparation of delivery bulletins\n\n- Management of the fund\n\n- Article management\n\n- Inventory management\n\n- Arrivals, dispatch of goods\n\n- Versatility with the logistics department\n\nYour Profile\n\n- Owning an SWC Manager of Retail Trade or Construction Experience\n\n- Technical knowledge of building materials\n\n- Taste pronounced for sale\n\n- Have ease in contacts\n\n- Mastering common IT tools, Microsoft Office, knowledge of an ERP\n\n- Know how to work independently while easily integrating into a welded team\n\n- Lift permit R1/R2/S2/S3 an asset\n\nWe offer\n\n- A stimulating, versatile and interesting activity in a good working environment, where active collaboration is valued while encouraging autonomy.\n\n- A comprehensive integration programme; our new colleagues also benefit from in-house training on products and systems\n\n- Support for the professional and personal development of our employees\n\n- Collaborating discounts, various discounts such as fleet discounts, discounts in selected fitness centres and numerous offers to promote their mental and physical health\n\n- An attractive wage package combined with a strong pension fund, with flexible savings contributions and above average employer share\n\n- 5 weeks of holidays (6 weeks from 50 years) and the possibility to buy up to 10 additional days of holidays, as well as additional benefits such as a highly funded independent pension fund and discounts on our entire product range as well as external premium benefits\n\nWe look forward to receiving your application documents (motivation letter, CV, full file) by clicking on the application link below.\n\nWant to know more about us? Visit our careers page at https://jobs.bmsuisse.ch/\n\nGetaz-Miauton\n\nCaroline Göhring - Head of recruitment in Western Switzerland\n\nWe will gladly answer your questions about the position at jobs@bmsuisse.ch .\n\nFor data protection reasons, spontaneous applications as well as electronic applications by e-mail and/or mail will not be taken into account.",
-        "de": "BMS Building Materials Switzerland ist ein Großhändler von Baumaterialien für die große und zweite Arbeit. Zu unserer Unternehmensgruppe gehören renommierte Spezialisten wie Baubedarf, Richner, Gétaz, Miauton und RegusciReco. Unsere erfahrenen Spezialisten beraten, unterstützen und begeistern Baukunden und Privatkunden mit viel Engagement an 110 Standorten in der ganzen Schweiz. Nahe dem täglichen Bau sind wir der lokale und zuverlässige Partner für jedes Bauvorhaben. Schnell, einfach und kompetent.\n\nUm unser Bulle-Team zu stärken, suchen wir ab dem 1. Januar 2027 eine unternehmerische und motivierte Persönlichkeit.\n\nDienstreisen\n\n- Begrüßen und beraten Sie unsere Kunden freundlich und kompetent\n\n- Technische Beratung im Bereich Big Work und Second Work\n\n- Vorbereitung von Lieferbulletins\n\n- Verwaltung des Fonds\n\n- Artikelverwaltung\n\n- Bestandsverwaltung\n\n- Ankunft, Versendung von Waren\n\n- Vielseitigkeit mit der Logistikabteilung\n\nIhr Profil\n\n- Besitz eines SWC-Managers für Einzelhandel oder Bauerfahrung\n\n- Technische Kenntnisse der Baustoffe\n\n- Geschmack ausgesprochen zum Verkauf\n\n- Leichtigkeit in Kontakten\n\n- Beherrschung gängiger IT-Tools, Microsoft Office, Kenntnisse eines ERP\n\n- Wissen, wie man unabhängig arbeitet und sich leicht in ein geschweißtes Team integriert\n\n- Lift erlaubt R1/R2/S2/S3 einen Vermögenswert\n\nWir bieten\n\n- Eine anregende, vielseitige und interessante Aktivität in einem guten Arbeitsumfeld, in dem aktive Zusammenarbeit geschätzt und gleichzeitig Autonomie gefördert wird.\n\n- Ein umfassendes Integrationsprogramm; unsere neuen Kollegen profitieren auch von internen Schulungen zu Produkten und Systemen\n\n- Unterstützung der beruflichen und persönlichen Entwicklung unserer Mitarbeiter\n\n- Kooperationsrabatte, verschiedene Rabatte wie Flottenrabatte, Rabatte in ausgewählten Fitnesszentren und zahlreiche Angebote zur Förderung ihrer psychischen und körperlichen Gesundheit\n\n- Ein attraktives Lohnpaket kombiniert mit einer starken Pensionskasse mit flexiblen Sparbeiträgen und überdurchschnittlichem Arbeitgeberanteil\n\n- 5 Wochen Urlaub (6 Wochen ab 50 Jahren) und die Möglichkeit, bis zu 10 zusätzliche Urlaubstage zu kaufen, sowie zusätzliche Leistungen wie eine hochfinanzierte unabhängige Pensionskasse und Rabatte auf unser gesamtes Produktsortiment sowie externe Prämienleistungen\n\nWir freuen uns auf Ihre Bewerbungsunterlagen (Motivationsschreiben, Lebenslauf, vollständige Datei), indem Sie auf den unten stehenden Bewerbungslink klicken.\n\nMöchten Sie mehr über uns erfahren? Besuchen Sie unsere Karriereseite unter https://jobs.bmsuisse.ch/\n\nGetaz-Miauton\n\nCaroline Göhring - Rekrutierungsleiterin Westschweiz\n\nGerne beantworten wir Ihre Fragen zur Stelle unter jobs@bmsuisse.ch.\n\nAus datenschutzrechtlichen Gründen werden spontane Bewerbungen sowie elektronische Bewerbungen per E-Mail und/oder Post nicht berücksichtigt.",
-        "fr": "BMS Building Materials Suisse est un grossiste en matériaux de construction pour le gros oeuvre et le second oeuvre. Notre groupe d’entreprises comprend les spécialistes de renom que sont Baubedarf, Richner, Gétaz, Miauton et RegusciReco . Nos spécialistes expérimentés conseillent, soutiennent et inspirent avec beaucoup d’engagement les clients du secteur de la construction et les clients privés sur 110 sites dans toute la Suisse. Proches du quotidien de la construction, nous sommes le partenaire local et fiable pour chaque projet de construction. Rapides, simples et compétents.\n\nPour renforcer notre équipe basée à Bulle, nous recherchons une personnalité entreprenante et motivée à partir du 1er janvier 2027.\n\nMissions\n\n- Accueillir et conseiller nos clients de façon aimable et compétente\n\n- Prodiguer des conseils techniques du domaine du gros œuvre et second œuvre\n\n- Etablissement des bulletins de livraisons\n\n- Gestion de la caisse\n\n- Gestion des articles\n\n- Gestion des stocks\n\n- Arrivages, mise en rayon de la marchandise\n\n- Polyvalence avec le département logistique\n\nVotre Profil\n\n- Posséder un CFC gestionnaire du commerce de détail ou d'une expérience dans le domaine de la construction\n\n- C onnaissances techniques des matériaux de construction\n\n- Goût prononcé pour la vente\n\n- Avoir de l’aisance dans les contacts\n\n- Maîtriser les outils informatiques courants, Microsoft Office, connaissance d’un ERP\n\n- Savoir travailler de manière indépendante tout en s’intégrant facilement dans une équipe soudée\n\n- Permis d’élévateur R1/R2/S2/S3 un atout\n\nNous offrons\n\n- Une activité stimulante, polyvalente et intéressante dans un bon environnement de travail, où l'on valorise la collaboration active tout en encourageant l’autonomie.\n\n- Un programme d’intégration approfondi ; nos nouveaux collègues bénéficient en outre de formations internes sur les produits et les systèmes\n\n- Un soutien au développement professionnel et personnel de nos collaborateurs\n\n- Rabais collaborateurs, divers rabais tels que rabais de flotte, réductions dans des centres de fitness sélectionnés ainsi que de nombreuses offres pour promouvoir leur santé mentale et physique\n\n- Un package salarial attractif combiné à une caisse de pension solide, avec cotisations d’épargne flexibles et une quote-part employeur supérieure à la moyenne\n\n- 5 semaines de vacances (6 semaines à partir de 50 ans) et possibilité d’acheter jusqu’à 10 jours de vacances supplémentaires, ainsi que des prestations complémentaires telles qu’une caisse de pension autonome très avantageusement financée et des réductions sur l’ensemble de notre assortiment de produits ainsi que des avantages de primes externes\n\nNous nous réjouissons de recevoir vos documents de candidature (lettre de motivation, CV, dossier complet) en cliquant sur le lien de postulation ci-dessous.\n\nVous souhaitez en savoir plus sur nous ? Visitez dès maintenant notre page carrières sur https://jobs.bmsuisse.ch/\n\nGétaz-Miauton\n\nCaroline Göhring - Responsable Recrutement Suisse romande\n\nNous répondrons volontiers à tes questions concernant le poste à l’adresse jobs@bmsuisse.ch .\n\nPour des raisons de protection des données, les candidatures spontanées ainsi que les candidatures électroniques par e-mail et/ou envoi postal ne seront pas prises en compte."
-      },
-      "location": "Bulle",
-      "canton": "FR",
-      "url": "https://jobs.bmsuisse.ch/jobs/detail/213-conseiller-de-vente-shop-materiaux-de-construction-a-100-f/h/d/",
-      "source": "BMS Building Materials Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:51:11.197Z",
-      "addressLocality": "Bulle",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1630",
-      "category": "sales",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Edilizia / Materiali da costruzione",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://bmsuisse.onlyfy.jobs/application/apply/5f4ucp6lpo5arjzsbfkywzrsxdqrej",
-      "requirements": [
-        "Posséder un CFC gestionnaire du commerce de détail ou d'une expérience dans le domaine de la construction",
-        "C onnaissances techniques des matériaux de construction",
-        "Goût prononcé pour la vente",
-        "Avoir de l’aisance dans les contacts",
-        "Maîtriser les outils informatiques courants, Microsoft Office, connaissance d’un ERP",
-        "Savoir travailler de manière indépendante tout en s’intégrant facilement dans une équipe soudée",
-        "Permis d’élévateur R1/R2/S2/S3 un atout",
-        "Une activité stimulante, polyvalente et intéressante dans un bon environnement de travail, où l'on valorise la collaboration active tout en encourageant l’autonomie.",
-        "Un programme d’intégration approfondi ; nos nouveaux collègues bénéficient en outre de formations internes sur les produits et les systèmes",
-        "Un soutien au développement professionnel et personnel de nos collaborateurs",
-        "Rabais collaborateurs, divers rabais tels que rabais de flotte, réductions dans des centres de fitness sélectionnés ainsi que de nombreuses offres pour promouvoir leur santé mentale et physique",
-        "Un package salarial attractif combiné à une caisse de pension solide, avec cotisations d’épargne flexibles et une quote-part employeur supérieure à la moyenne",
-        "5 semaines de vacances (6 semaines à partir de 50 ans) et possibilité d’acheter jusqu’à 10 jours de vacances supplémentaires, ainsi que des prestations complémentaires telles qu’une caisse de pension autonome très avantageusement financée et des réductions sur l’ensemble de notre assortiment de produits ainsi que des avantages de primes externes",
-        "Kontakt",
-        "Impressum",
-        "Datenschutz"
-      ],
-      "requirementsByLocale": {
-        "fr": [
-          "Posséder un CFC gestionnaire du commerce de détail ou d'une expérience dans le domaine de la construction",
-          "C onnaissances techniques des matériaux de construction",
-          "Goût prononcé pour la vente",
-          "Avoir de l’aisance dans les contacts",
-          "Maîtriser les outils informatiques courants, Microsoft Office, connaissance d’un ERP",
-          "Savoir travailler de manière indépendante tout en s’intégrant facilement dans une équipe soudée",
-          "Permis d’élévateur R1/R2/S2/S3 un atout",
-          "Un soutien au développement professionnel et personnel de nos collaborateurs"
-        ]
-      },
-      "previousSlugs": [
-        "conseiller-de-vente-shop-materiaux-de-construction-a-100-f-h-d-bms-building-ch-2",
-        "conseiller-de-vente-shop-materiaux-de-construction-a-100-f-h-d-bms-building-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "conseiller-de-vente-shop-materiaux-de-construction-a-100-f-h-d-bms-building-ch-2",
-          "conseiller-de-vente-shop-materiaux-de-construction-a-100-f-h-d-bms-building-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-09T13:44:41.059Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "FR",
-      "streetAddress": "Bulle",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:51:11.197Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T23:14:27.868Z"
     }
   ]
 }

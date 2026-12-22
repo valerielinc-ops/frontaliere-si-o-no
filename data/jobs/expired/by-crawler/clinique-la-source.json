@@ -853,7 +853,7 @@
     },
     "slugByLocale": {
       "it": "assistente-medico-per-la-nostra-consulenza-preanestetica-clinique-de-la-source-lausanne-4c9b4f87",
-      "en": "medical-assistant-for-our-pre-anesthetic-consultation-clinique-de-la-source-lausanne",
+      "en": "medical-assistant-for-our-pre-anesthetic-consultation-clinique-de-la-source-lausanne-28238fe7",
       "de": "medizinische-assistenz-fur-unsere-praanasthetische-beratung-clinique-de-la-source-lausanne",
       "fr": "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84"
     },
@@ -864,7 +864,8 @@
         "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84"
       ],
       "en": [
-        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84"
+        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84",
+        "medical-assistant-for-our-pre-anesthetic-consultation-clinique-de-la-source-lausanne"
       ],
       "de": [
         "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84"
@@ -884,7 +885,8 @@
         "assistente-medico-per-la-nostra-consulenza-preanestetica-clinique-de-la-source-lausanne-4c9b4f87": "VD"
       },
       "en": {
-        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84": "VD"
+        "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84": "VD",
+        "medical-assistant-for-our-pre-anesthetic-consultation-clinique-de-la-source-lausanne-28238fe7": "VD"
       },
       "de": {
         "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84": "VD"
@@ -892,7 +894,10 @@
       "fr": {
         "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne-20828b84": "VD"
       }
-    }
+    },
+    "previousSlugs": [
+      "medical-assistant-for-our-pre-anesthetic-consultation-clinique-de-la-source-lausanne"
+    ]
   },
   {
     "slug": "infermiere-anestetiche-clinique-de-la-source-lausanne",

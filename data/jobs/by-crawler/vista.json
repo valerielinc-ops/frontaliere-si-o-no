@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vista",
-  "assembledAt": "2026-12-22T11:05:52.327Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T22:50:00.599Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "vista-9ce3a7fa4ae4",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/zubonpx8e5gtjyws5ehwfzllwb0pz74o72rpd7h661kw1moxkb05npdwyvqh4od4",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:47.142Z",
+      "crawledAt": "2026-12-22T22:49:46.440Z",
       "addressLocality": "Pfäffikon SZ",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:05:47.142Z",
+      "validThrough": "2027-01-21T22:49:46.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/q1uxhlk4ugvk4qm56pfcdmyzk70dlxq304kjsmjl5mnxajod6w58p5tcjwozc73c",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:46.538Z",
+      "crawledAt": "2026-12-22T22:49:45.797Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:05:46.538Z",
+      "validThrough": "2027-01-21T22:49:45.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/34wjhugkhodmc81hx5zfo4hnm7szw0psytab6xo5ii0qnqvuv5tck25owck6k7di",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:45.932Z",
+      "crawledAt": "2026-12-22T22:49:45.175Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -260,12 +260,14 @@
       "pensum": "20 - 30%",
       "pensumMin": 20,
       "pensumMax": 30,
+      "previousSlugs": [
+        "orthoptist-in-40-50-vista-binningen",
+        "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
+        "orthoptist-in-20-30-vista-binningen",
+        "ortottista-40-50-vista-augenpraxen-kliniken-binningen",
+        "orthoptist-in-20-30-vista-augenpraxen-kliniken-binningen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "orthoptist-in-40-50-vista-binningen",
-          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
-          "orthoptist-in-20-30-vista-augenpraxen-kliniken-binningen"
-        ],
         "it": [
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
@@ -276,18 +278,16 @@
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-20-30-vista-binningen"
         ],
+        "de": [
+          "orthoptist-in-40-50-vista-binningen",
+          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
+          "orthoptist-in-20-30-vista-augenpraxen-kliniken-binningen"
+        ],
         "fr": [
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-20-30-vista-binningen"
         ]
       },
-      "previousSlugs": [
-        "orthoptist-in-40-50-vista-binningen",
-        "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
-        "orthoptist-in-20-30-vista-binningen",
-        "ortottista-40-50-vista-augenpraxen-kliniken-binningen",
-        "orthoptist-in-20-30-vista-augenpraxen-kliniken-binningen"
-      ],
       "firstSeenAt": "2026-10-09T21:13:11.485Z",
       "salaryMin": 26400,
       "salaryMax": 36900,
@@ -303,7 +303,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:05:45.932Z",
+      "validThrough": "2027-01-21T22:49:45.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -337,7 +337,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/dul5dxoy8qyz33zid7e8ifz7mskrulow1xewdr5vt1hp73iji0coq12ehvrmbyq5",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:45.319Z",
+      "crawledAt": "2026-12-22T22:49:44.549Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -361,24 +361,24 @@
       "pensum": "60%",
       "pensumMin": 60,
       "pensumMax": 60,
+      "previousSlugs": [
+        "orthoptist-in-60-vista-basel",
+        "orthoptist-in-60-vista-augenpraxen-kliniken-basel"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "orthoptist-in-60-vista-augenpraxen-kliniken-basel"
-        ],
         "it": [
           "orthoptist-in-60-vista-basel"
         ],
         "en": [
           "orthoptist-in-60-vista-basel"
         ],
+        "de": [
+          "orthoptist-in-60-vista-augenpraxen-kliniken-basel"
+        ],
         "fr": [
           "orthoptist-in-60-vista-basel"
         ]
       },
-      "previousSlugs": [
-        "orthoptist-in-60-vista-basel",
-        "orthoptist-in-60-vista-augenpraxen-kliniken-basel"
-      ],
       "firstSeenAt": "2026-11-11T21:19:06.571Z",
       "salaryMin": 52800,
       "salaryMax": 73800,
@@ -394,7 +394,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T11:05:45.319Z",
+      "validThrough": "2027-02-09T22:49:44.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -429,7 +429,7 @@
       "url": "https://link.ostendis.com/publication/augenoptiker-in/dgslcit25yh4ut1nb2dlozpnv1ic7iz5gx6kov0mtqdd72kkyyy4r9eo6nmiu3qo",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:44.710Z",
+      "crawledAt": "2026-12-22T22:49:43.929Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -482,7 +482,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T11:05:44.710Z",
+      "validThrough": "2027-02-16T22:49:43.929Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -517,7 +517,7 @@
       "url": "https://link.ostendis.com/publication/praxisleitung/z1mzuekcwfcabzm6i77yo4yzu367bon9nolshmoqbmieqlqzgfaszhze1cbkdtlx",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:44.101Z",
+      "crawledAt": "2026-12-22T22:49:43.306Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -570,7 +570,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T11:05:44.101Z",
+      "validThrough": "2027-02-21T22:49:43.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -605,7 +605,7 @@
       "url": "https://link.ostendis.com/publication/pflegefachperson-hf-fage-patientenvorbereitung/qskhd7q6twmdc68cm4hmaivfs65exiayr8zf5t7o0124h4kmn4f9dfbpli74xion",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:43.466Z",
+      "crawledAt": "2026-12-22T22:49:42.565Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -658,7 +658,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:05:43.466Z",
+      "validThrough": "2027-03-02T22:49:42.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +692,7 @@
       "url": "https://link.ostendis.com/publication/fage-dipl-pflegefachperson/6ntu8fbt8ff8m2ky7om03te7r13uufnqfpcdl05efaxah3smx0t5p5coto67o0pv",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:42.845Z",
+      "crawledAt": "2026-12-22T22:49:41.927Z",
       "addressLocality": "Dättwil AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -762,11 +762,11 @@
           "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag",
           "fage-dipl-pflegefachperson-40-m-w-vista-dattwil-ag"
         ],
-        "fr": [
-          "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag",
+        "de": [
           "fage-dipl-pflegefachperson-40-m-w-vista-dattwil-ag"
         ],
-        "de": [
+        "fr": [
+          "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag",
           "fage-dipl-pflegefachperson-40-m-w-vista-dattwil-ag"
         ]
       },
@@ -784,7 +784,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:05:42.845Z",
+      "validThrough": "2027-03-02T22:49:41.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -819,7 +819,7 @@
       "url": "https://link.ostendis.com/publication/mitarbeiter-in-service-centre/2dvkmndlztlo0mqc6fp1czb1ltrlqwrztccvdmdvdoppk1zqiznce7rsahzsvwr4",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:42.229Z",
+      "crawledAt": "2026-12-22T22:49:41.295Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -872,7 +872,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:05:42.229Z",
+      "validThrough": "2027-03-02T22:49:41.295Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -906,7 +906,7 @@
       "url": "https://link.ostendis.com/publication/wissenschaftliche-mitarbeiter-in-klinische-forschung/04hawucrq04setwodhgfmwzlzdvyxqhwkxgggt3rdiuv6ur62xlcjxoq27cehkri",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:41.618Z",
+      "crawledAt": "2026-12-22T22:49:40.680Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -961,7 +961,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T11:05:41.618Z",
+      "validThrough": "2027-03-17T22:49:40.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -995,7 +995,7 @@
       "url": "https://link.ostendis.com/publication/springer-medizinische-praxisassistenz-oder-augenoptiker-in/njpakpo8fo0dx4d1bz2e0dqexd52zjf52twdn4tgc0u0f36xv6w1jlows7t6dgdx",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:40.988Z",
+      "crawledAt": "2026-12-22T22:49:40.030Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1050,7 +1050,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:05:40.988Z",
+      "validThrough": "2027-03-18T22:49:40.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1085,7 +1085,7 @@
       "url": "https://link.ostendis.com/publication/leitung-qualitaetsmanagement-prozesse/ncnnetsehub0il2nxf2o2vt7aokuf0crkruwym0dfl72badmvf6mkohieeglaza5",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:05:40.350Z",
+      "crawledAt": "2026-12-22T22:49:39.369Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1138,8 +1138,92 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T11:05:40.350Z",
+      "validThrough": "2027-02-04T22:49:39.369Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "vista-427327873b4e",
+      "slug": "augenoptiker-in-o-praxisassistent-in-80-100-vista-augenpraxen-kliniken-brugg-ag",
+      "slugByLocale": {
+        "de": "augenoptiker-in-oder-praxisassistent-in-80-100-vista-brugg-ag",
+        "it": "augenoptiker-in-o-praxisassistent-in-80-100-vista-augenpraxen-kliniken-brugg-ag",
+        "en": "augenoptiker-in-oder-praxisassistent-in-80-100-vista-brugg-ag",
+        "fr": "augenoptiker-in-oder-praxisassistent-in-80-100-vista-brugg-ag"
+      },
+      "company": "Vista Augenpraxen & Kliniken",
+      "companyKey": "vista",
+      "companyDomain": "vista.ch",
+      "title": "Augenoptiker/-in oder Praxisassistent/-in 80-100%",
+      "titleByLocale": {
+        "de": "Augenoptiker/-in oder Praxisassistent/-in 80-100%",
+        "it": "Augenoptiker/-in o Praxisassistent/-in 80-100%",
+        "en": "Augenoptiker/-in oder Praxisassistent/-in 80-100%",
+        "fr": "Augenoptiker/-in oder Praxisassistent/-in 80-100%"
+      },
+      "description": "Zur Verstärkung unseres Teams im Vista Augenzentrum Brugg suchen wir per sofort oder nach Vereinbarung eine/n qualifizierte/n und leistungsbereite/n Die Vista Augenpraxen & Kliniken sind mit ihren rund 35 Standorten und etwa 550 Mitarbeitenden die grösste Anbieterin der Augenmedizin in der Schweiz. Wir bieten erstklassige medizinische Leistungen für unsere Patienten und setzen Standards in den Fachdisziplinen der Augenheilkunde, Augenchirurgie und der Augenlasermedizin. Brugg / AG Unser Praxis- / Klinik-Team sorgt für einen kundenfreundlichen und effizienten Ablauf der Sprechstunden. Auf Sie wartet eine vielseitige Aufgabe, bei der Sie unsere Patienten kompetent begleiten und die Ärzte tatkräftig unterstützen. Ihre Aufgaben\n• Organisation der Sprechstunden; Sprechstunden-Assistenz\n• Die Betreuung unserer Patienten vor, während und nach der ärztlichen Sprechstunde\n• Die Organisation des Praxisalltags sowie allgemeine administrative Arbeiten\n• Telefonische Auskunft und Vergabe von Terminen\n• Vereinzelt Selbständiges Durchführen zielgerichteter Voruntersuchungen wie Autorefraktometer, Gesichtsfelder, OCT, Fundusfotografie und Endothelzellenmessung für unser Ärzteteam Das bringen Sie mit\n• Eine abgeschlossene Ausbildung als Augenoptiker/in oder Eine abgeschlossene Ausbildung als Med. Praxisassistent/in, Ärztesekretär/in oder FAGE mit Erfahrungen in der Ophthalmologie\n• Initiative, lösungsorientierte, dienstleistungsbereite und selbstständige Arbeitsweise\n• Teamfähigkeit, Organisationstalent sowie Belastbarkeit zählen zu Ihren Stärken\n• Kundenorientierung ist Ihnen ein hohes Anliegen und bereitet Ihnen Freude an der Arbeit\n• Eine strukturierte Arbeitsweise und versierte Nutzung der MS-Office Programme\n• Sehr gute Deutschkenntnisse; weitere Landes- und Fremdsprachen sind von Vorteil Wir bieten Ihnen\n• Die Zusammenarbeit in einem aufgestellten Team\n• Kompetente Unterstützung bei der ausgeprägten Einarbeitung\n• Selbstständiges Arbeiten und hohe Eigenverantwortung in den zugeteilten Arbeitsbereichen\n• Die Möglichkeit, regelmässig an Fortbildungen teilzunehmen\n• Ein Arbeitsort mit sehr guter ÖV-Anbindung direkt am Bahnhof Brugg Der Standort\n• Standort: Vista Augenzentrum Brugg\n• Strasse: Neumarktplatz 1\n• Stadt: 5200 Brugg\n• Land: Schweiz Wir freuen uns sehr, Sie kennenzulernen. Für Rückfragen steht Ihnen Frau Larissa Menz, Standortleiterin, +41 56 200 52 77, gerne zur Verfügung. Jetzt bewerben Ich freue mich, Sie auf dem Weg zu Ihrem Traumjob begleiten zu dürfen. Für Fragen stehe ich Ihnen gerne zur Verfügung. Interessiert? Mirella Rossi HR Managerin +41 61 551 40 32 Sie kennen Ihre Ziele - wir den Weg dorthin. Darin sind wir stark und erfahren. Wir engagieren uns für Sie und stellen Ihre Persönlichkeit ins Zentrum unserer Arbeit. Seit über drei Jahrzehnten, professionell, kompetent, flexibel und fair. Die Vista Augenpraxen und Kliniken bieten ihren Mitarbeitenden eine Vielzahl an Benefits, die das Arbeitsumfeld bereichern und die persönliche Entwicklung fördern. Eine Auswahl hiervon findet sich hier . Adresse Vista Augenpraxen und Kliniken Viaduktstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook",
+      "descriptionByLocale": {
+        "de": "Zur Verstärkung unseres Teams im Vista Augenzentrum Brugg suchen wir per sofort oder nach Vereinbarung eine/n qualifizierte/n und leistungsbereite/n Die Vista Augenpraxen & Kliniken sind mit ihren rund 35 Standorten und etwa 550 Mitarbeitenden die grösste Anbieterin der Augenmedizin in der Schweiz. Wir bieten erstklassige medizinische Leistungen für unsere Patienten und setzen Standards in den Fachdisziplinen der Augenheilkunde, Augenchirurgie und der Augenlasermedizin. Brugg / AG Unser Praxis- / Klinik-Team sorgt für einen kundenfreundlichen und effizienten Ablauf der Sprechstunden. Auf Sie wartet eine vielseitige Aufgabe, bei der Sie unsere Patienten kompetent begleiten und die Ärzte tatkräftig unterstützen. Ihre Aufgaben\n• Organisation der Sprechstunden; Sprechstunden-Assistenz\n• Die Betreuung unserer Patienten vor, während und nach der ärztlichen Sprechstunde\n• Die Organisation des Praxisalltags sowie allgemeine administrative Arbeiten\n• Telefonische Auskunft und Vergabe von Terminen\n• Vereinzelt Selbständiges Durchführen zielgerichteter Voruntersuchungen wie Autorefraktometer, Gesichtsfelder, OCT, Fundusfotografie und Endothelzellenmessung für unser Ärzteteam Das bringen Sie mit\n• Eine abgeschlossene Ausbildung als Augenoptiker/in oder Eine abgeschlossene Ausbildung als Med. Praxisassistent/in, Ärztesekretär/in oder FAGE mit Erfahrungen in der Ophthalmologie\n• Initiative, lösungsorientierte, dienstleistungsbereite und selbstständige Arbeitsweise\n• Teamfähigkeit, Organisationstalent sowie Belastbarkeit zählen zu Ihren Stärken\n• Kundenorientierung ist Ihnen ein hohes Anliegen und bereitet Ihnen Freude an der Arbeit\n• Eine strukturierte Arbeitsweise und versierte Nutzung der MS-Office Programme\n• Sehr gute Deutschkenntnisse; weitere Landes- und Fremdsprachen sind von Vorteil Wir bieten Ihnen\n• Die Zusammenarbeit in einem aufgestellten Team\n• Kompetente Unterstützung bei der ausgeprägten Einarbeitung\n• Selbstständiges Arbeiten und hohe Eigenverantwortung in den zugeteilten Arbeitsbereichen\n• Die Möglichkeit, regelmässig an Fortbildungen teilzunehmen\n• Ein Arbeitsort mit sehr guter ÖV-Anbindung direkt am Bahnhof Brugg Der Standort\n• Standort: Vista Augenzentrum Brugg\n• Strasse: Neumarktplatz 1\n• Stadt: 5200 Brugg\n• Land: Schweiz Wir freuen uns sehr, Sie kennenzulernen. Für Rückfragen steht Ihnen Frau Larissa Menz, Standortleiterin, +41 56 200 52 77, gerne zur Verfügung. Jetzt bewerben Ich freue mich, Sie auf dem Weg zu Ihrem Traumjob begleiten zu dürfen. Für Fragen stehe ich Ihnen gerne zur Verfügung. Interessiert? Mirella Rossi HR Managerin +41 61 551 40 32 Sie kennen Ihre Ziele - wir den Weg dorthin. Darin sind wir stark und erfahren. Wir engagieren uns für Sie und stellen Ihre Persönlichkeit ins Zentrum unserer Arbeit. Seit über drei Jahrzehnten, professionell, kompetent, flexibel und fair. Die Vista Augenpraxen und Kliniken bieten ihren Mitarbeitenden eine Vielzahl an Benefits, die das Arbeitsumfeld bereichern und die persönliche Entwicklung fördern. Eine Auswahl hiervon findet sich hier . Adresse Vista Augenpraxen und Kliniken Viaduktstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook",
+        "it": "Zur Verstärkung unseres Teams im Vista Augenzentrum Brugg suchen wir per sofort oder nach Vereinbarung eine/n qualifizierte/n und leistungsbereite/n Die Vista Augenpraxen & Kliniken sind mit ihren rund 35 Standorten und etwa 550 Mitarbeitenden die grösste Anbieterin der Augenmedizin in der Schweiz. Wir bieten erstklassige medizinische Leistungen für unsere Patienten und setzen Standards in den Fachdisziplinen der Augenheilkunde, Augenchirurgie und der Augenlasermedizin. Brugg / AG Unser Praxis- / Klinik-Team sorgt für einen kundenfreundlichen und effizienten Ablauf der Sprechstunden. Auf Sie wartet eine vielseitige Aufgabe, bei der Sie unsere Patienten kompetent begleiten und die Ärzte tatkräftig unterstützen. Ihre Aufgaben\n• Organisation der Sprechstunden; Sprechstunden-Assistenz\n• Die Betreuung unserer Patienten vor, während und nach der ärztlichen Sprechstunde\n• Die Organisation des Praxisalltags sowie allgemeine administrative Arbeiten\n• Telefonische Auskunft und Vergabe von Terminen\n• Vereinzelt Selbständiges Durchführen zielgerichteter Voruntersuchungen wie Autorefraktometer, Gesichtsfelder, OCT, Fundusfotografie und Endothelzellenmessung für unser Ärzteteam Das bringen Sie mit\n• Eine abgeschlossene Ausbildung als Augenoptiker/in oder Eine abgeschlossene Ausbildung als Med. Praxisassistent/in, Ärztesekretär/in oder FAGE mit Erfahrungen in der Ophthalmologie\n• Initiative, lösungsorientierte, dienstleistungsbereite und selbstständige Arbeitsweise\n• Teamfähigkeit, Organisationstalent sowie Belastbarkeit zählen zu Ihren Stärken\n• Kundenorientierung ist Ihnen ein hohes Anliegen und bereitet Ihnen Freude an der Arbeit\n• Eine strukturierte Arbeitsweise und versierte Nutzung der MS-Office Programme\n• Sehr gute Deutschkenntnisse; weitere Landes- und Fremdsprachen sind von Vorteil Wir bieten Ihnen\n• Die Zusammenarbeit in einem aufgestellten Team\n• Kompetente Unterstützung bei der ausgeprägten Einarbeitung\n• Selbstständiges Arbeiten und hohe Eigenverantwortung in den zugeteilten Arbeitsbereichen\n• Die Möglichkeit, regelmässig an Fortbildungen teilzunehmen\n• Ein Arbeitsort mit sehr guter ÖV-Anbindung direkt am Bahnhof Brugg Der Standort\n• Standort: Vista Augenzentrum Brugg\n• Strasse: Neumarktplatz 1\n• Stadt: 5200 Brugg\n• Land: Schweiz Wir freuen uns sehr, Sie kennenzulernen. Für Rückfragen steht Ihnen Frau Larissa Menz, Standortleiterin, +41 56 200 52 77, gerne zur Verfügung. Jetzt bewerben Ich freue mich, Sie auf dem Weg zu Ihrem Traumjob begleiten zu dürfen. Für Fragen stehe ich Ihnen gerne zur Verfügung. Interessiert? Mirella Rossi HR Managerin +41 61 551 40 32 Sie kennen Ihre Ziele - wir den Weg dorthin. Darin sind wir stark und erfahren. Wir engagieren uns für Sie und stellen Ihre Persönlichkeit ins Zentrum unserer Arbeit. Seit über drei Jahrzehnten, professionell, kompetent, flexibel und fair. Die Vista Augenpraxen und Kliniken bieten ihren Mitarbeitenden eine Vielzahl an Benefits, die das Arbeitsumfeld bereichern und die persönliche Entwicklung fördern. Eine Auswahl hiervon findet sich hier . Adresse Vista Augenpraxen und Kliniken Viaduktstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook",
+        "en": "Zur Verstärkung unseres Teams im Vista Augenzentrum Brugg suchen wir per sofort oder nach Vereinbarung eine/n qualifizierte/n und leistungsbereite/n Die Vista Augenpraxen & Kliniken sind mit ihren rund 35 Standorten und etwa 550 Mitarbeitenden die grösste Anbieterin der Augenmedizin in der Schweiz. Wir bieten erstklassige medizinische Leistungen für unsere Patienten und setzen Standards in den Fachdisziplinen der Augenheilkunde, Augenchirurgie und der Augenlasermedizin. Brugg / AG Unser Praxis- / Klinik-Team sorgt für einen kundenfreundlichen und effizienten Ablauf der Sprechstunden. Auf Sie wartet eine vielseitige Aufgabe, bei der Sie unsere Patienten kompetent begleiten und die Ärzte tatkräftig unterstützen. Ihre Aufgaben\n• Organisation der Sprechstunden; Sprechstunden-Assistenz\n• Die Betreuung unserer Patienten vor, während und nach der ärztlichen Sprechstunde\n• Die Organisation des Praxisalltags sowie allgemeine administrative Arbeiten\n• Telefonische Auskunft und Vergabe von Terminen\n• Vereinzelt Selbständiges Durchführen zielgerichteter Voruntersuchungen wie Autorefraktometer, Gesichtsfelder, OCT, Fundusfotografie und Endothelzellenmessung für unser Ärzteteam Das bringen Sie mit\n• Eine abgeschlossene Ausbildung als Augenoptiker/in oder Eine abgeschlossene Ausbildung als Med. Praxisassistent/in, Ärztesekretär/in oder FAGE mit Erfahrungen in der Ophthalmologie\n• Initiative, lösungsorientierte, dienstleistungsbereite und selbstständige Arbeitsweise\n• Teamfähigkeit, Organisationstalent sowie Belastbarkeit zählen zu Ihren Stärken\n• Kundenorientierung ist Ihnen ein hohes Anliegen und bereitet Ihnen Freude an der Arbeit\n• Eine strukturierte Arbeitsweise und versierte Nutzung der MS-Office Programme\n• Sehr gute Deutschkenntnisse; weitere Landes- und Fremdsprachen sind von Vorteil Wir bieten Ihnen\n• Die Zusammenarbeit in einem aufgestellten Team\n• Kompetente Unterstützung bei der ausgeprägten Einarbeitung\n• Selbstständiges Arbeiten und hohe Eigenverantwortung in den zugeteilten Arbeitsbereichen\n• Die Möglichkeit, regelmässig an Fortbildungen teilzunehmen\n• Ein Arbeitsort mit sehr guter ÖV-Anbindung direkt am Bahnhof Brugg Der Standort\n• Standort: Vista Augenzentrum Brugg\n• Strasse: Neumarktplatz 1\n• Stadt: 5200 Brugg\n• Land: Schweiz Wir freuen uns sehr, Sie kennenzulernen. Für Rückfragen steht Ihnen Frau Larissa Menz, Standortleiterin, +41 56 200 52 77, gerne zur Verfügung. Jetzt bewerben Ich freue mich, Sie auf dem Weg zu Ihrem Traumjob begleiten zu dürfen. Für Fragen stehe ich Ihnen gerne zur Verfügung. Interessiert? Mirella Rossi HR Managerin +41 61 551 40 32 Sie kennen Ihre Ziele - wir den Weg dorthin. Darin sind wir stark und erfahren. Wir engagieren uns für Sie und stellen Ihre Persönlichkeit ins Zentrum unserer Arbeit. Seit über drei Jahrzehnten, professionell, kompetent, flexibel und fair. Die Vista Augenpraxen und Kliniken bieten ihren Mitarbeitenden eine Vielzahl an Benefits, die das Arbeitsumfeld bereichern und die persönliche Entwicklung fördern. Eine Auswahl hiervon findet sich hier . Adresse Vista Augenpraxen und Kliniken Viaduktstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook",
+        "fr": "Zur Verstärkung unseres Teams im Vista Augenzentrum Brugg suchen wir per sofort oder nach Vereinbarung eine/n qualifizierte/n und leistungsbereite/n Die Vista Augenpraxen & Kliniken sind mit ihren rund 35 Standorten und etwa 550 Mitarbeitenden die grösste Anbieterin der Augenmedizin in der Schweiz. Wir bieten erstklassige medizinische Leistungen für unsere Patienten und setzen Standards in den Fachdisziplinen der Augenheilkunde, Augenchirurgie und der Augenlasermedizin. Brugg / AG Unser Praxis- / Klinik-Team sorgt für einen kundenfreundlichen und effizienten Ablauf der Sprechstunden. Auf Sie wartet eine vielseitige Aufgabe, bei der Sie unsere Patienten kompetent begleiten und die Ärzte tatkräftig unterstützen. Ihre Aufgaben\n• Organisation der Sprechstunden; Sprechstunden-Assistenz\n• Die Betreuung unserer Patienten vor, während und nach der ärztlichen Sprechstunde\n• Die Organisation des Praxisalltags sowie allgemeine administrative Arbeiten\n• Telefonische Auskunft und Vergabe von Terminen\n• Vereinzelt Selbständiges Durchführen zielgerichteter Voruntersuchungen wie Autorefraktometer, Gesichtsfelder, OCT, Fundusfotografie und Endothelzellenmessung für unser Ärzteteam Das bringen Sie mit\n• Eine abgeschlossene Ausbildung als Augenoptiker/in oder Eine abgeschlossene Ausbildung als Med. Praxisassistent/in, Ärztesekretär/in oder FAGE mit Erfahrungen in der Ophthalmologie\n• Initiative, lösungsorientierte, dienstleistungsbereite und selbstständige Arbeitsweise\n• Teamfähigkeit, Organisationstalent sowie Belastbarkeit zählen zu Ihren Stärken\n• Kundenorientierung ist Ihnen ein hohes Anliegen und bereitet Ihnen Freude an der Arbeit\n• Eine strukturierte Arbeitsweise und versierte Nutzung der MS-Office Programme\n• Sehr gute Deutschkenntnisse; weitere Landes- und Fremdsprachen sind von Vorteil Wir bieten Ihnen\n• Die Zusammenarbeit in einem aufgestellten Team\n• Kompetente Unterstützung bei der ausgeprägten Einarbeitung\n• Selbstständiges Arbeiten und hohe Eigenverantwortung in den zugeteilten Arbeitsbereichen\n• Die Möglichkeit, regelmässig an Fortbildungen teilzunehmen\n• Ein Arbeitsort mit sehr guter ÖV-Anbindung direkt am Bahnhof Brugg Der Standort\n• Standort: Vista Augenzentrum Brugg\n• Strasse: Neumarktplatz 1\n• Stadt: 5200 Brugg\n• Land: Schweiz Wir freuen uns sehr, Sie kennenzulernen. Für Rückfragen steht Ihnen Frau Larissa Menz, Standortleiterin, +41 56 200 52 77, gerne zur Verfügung. Jetzt bewerben Ich freue mich, Sie auf dem Weg zu Ihrem Traumjob begleiten zu dürfen. Für Fragen stehe ich Ihnen gerne zur Verfügung. Interessiert? Mirella Rossi HR Managerin +41 61 551 40 32 Sie kennen Ihre Ziele - wir den Weg dorthin. Darin sind wir stark und erfahren. Wir engagieren uns für Sie und stellen Ihre Persönlichkeit ins Zentrum unserer Arbeit. Seit über drei Jahrzehnten, professionell, kompetent, flexibel und fair. Die Vista Augenpraxen und Kliniken bieten ihren Mitarbeitenden eine Vielzahl an Benefits, die das Arbeitsumfeld bereichern und die persönliche Entwicklung fördern. Eine Auswahl hiervon findet sich hier . Adresse Vista Augenpraxen und Kliniken Viaduktstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook"
+      },
+      "needsRetranslation": true,
+      "location": "Brugg AG",
+      "canton": "AG",
+      "url": "https://link.ostendis.com/publication/augenoptiker-in-oder-praxisassistent-in/7pld6d5bb626kvodcevq8ffj4yprnbztyxqdyw2meqqomp7ivfohydqrb077hfvz",
+      "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T22:49:38.661Z",
+      "addressLocality": "Brugg AG",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5200",
+      "streetAddress": "Neumarkt 1",
+      "category": "Sanità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://link.ostendis.com/publication/augenoptiker-in-oder-praxisassistent-in/7pld6d5bb626kvodcevq8ffj4yprnbztyxqdyw2meqqomp7ivfohydqrb077hfvz",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "nichtärztliches Personal",
+      "pensum": "80 - 100%",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "previousSlugsByLocale": {
+        "it": [
+          "augenoptiker-in-oder-praxisassistent-in-80-100-vista-brugg-ag"
+        ]
+      },
+      "previousSlugs": [
+        "augenoptiker-in-oder-praxisassistent-in-80-100-vista-brugg-ag"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T22:49:38.661Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:49:38.661Z"
     }
   ]
 }

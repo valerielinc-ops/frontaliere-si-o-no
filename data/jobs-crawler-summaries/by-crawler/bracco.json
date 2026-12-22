@@ -1,16 +1,16 @@
 {
   "key": "bracco",
   "label": "Bracco Suisse",
-  "generatedAt": "2026-12-22T11:04:56.965Z",
+  "generatedAt": "2026-12-22T22:47:57.338Z",
   "total": 2,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 7218,
-  "avgDurationMs": 7218,
+  "durationMs": 16598,
+  "avgDurationMs": 16598,
   "durationHistory": [
-    7218
+    16598
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -30,7 +30,7 @@
       "datePosted": "2026-11-17",
       "postedDate": "2026-11-17",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-22T11:04:56.736Z",
+      "crawledAt": "2026-12-22T22:47:56.472Z",
       "source": "bracco-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -53,7 +53,7 @@
       "postalCode": "1228",
       "streetAddress": "Plan-les-Ouates",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T11:04:56.736Z",
+      "validThrough": "2027-02-15T22:47:56.472Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -77,7 +77,7 @@
       "datePosted": "2026-10-27",
       "postedDate": "2026-10-27",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-22T11:04:56.736Z",
+      "crawledAt": "2026-12-22T22:47:56.472Z",
       "source": "bracco-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -99,7 +99,7 @@
       "postalCode": "1228",
       "streetAddress": "Plan-les-Ouates",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:04:56.736Z",
+      "validThrough": "2027-01-25T22:47:56.472Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -110,5 +110,5 @@
       }
     }
   ],
-  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
+  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
 }
