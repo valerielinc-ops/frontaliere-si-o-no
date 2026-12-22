@@ -872,7 +872,10 @@ push_section_shard() {
           fi
           shard_phase git-push
         fi
-        if [ "$_push_ok" != 1 ] && [ "$_push_attempted" = 1 ] && [ "$_resumable_active" != 1 ] && [ "$incremental" = 1 ] && [ "$_push_rc" -ne 3 ]; then
+        # The fast overlay never flattens: its stage holds only the appended
+        # files on top of the remote index, so a failed push stays a failure.
+        if [ "$_push_ok" != 1 ] && [ "$_push_attempted" = 1 ] && [ "$_resumable_active" != 1 ] && [ "$incremental" = 1 ] && [ "$_push_rc" -ne 3 ] \
+          && [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ]; then
           echo "::warning::$section-$loc shard: delta self-heal required after 3 push attempts — flattening to a fresh orphan commit and retrying"
           if git -C "$stage" checkout-index -a; then
             if shard_orphan_flatten_and_push "$stage" "$SHARD_REPO" "$section-$loc shard ${_sha} (run ${GITHUB_RUN_ID:-local}) [self-heal flatten]" "$section-$loc shard flatten"; then

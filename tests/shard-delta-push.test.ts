@@ -818,6 +818,47 @@ describe('delta push degli shard', () => {
     }
   }, 30_000);
 
+  it('il fast overlay con push fallito resta un errore e non appiattisce il remoto', () => {
+    const scenario = createScenario('fast-overlay-no-self-heal');
+    const sectionTarget = {
+      script: PUSH_SECTION,
+      args: (current: Scenario) => ['ticino', 'en', current.dist],
+      deployKey: 'SHARD_TICINO_EN_DEPLOY_KEY',
+      label: 'section',
+    };
+    const fastEnv = { SHARD_FAST_OVERLAY_ONLY: '1', GITHUB_SHA: 'abcdef0123456789' };
+    const publish = (version: string, mode: string, extra: Record<string, string>) => {
+      writeSectionPayload(scenario, { 'pages/a': `<html>A ${version}</html>` });
+      writeManifest(scenario, ['pages/a'], version, 'en/find-jobs-ticino');
+      return runPush(scenario, mode, extra, sectionTarget);
+    };
+    try {
+      expect(publish('v1', 'full', {}).status).toBe(0);
+      const seeded = publish('v2', 'fast-overlay', fastEnv);
+      expect(seeded.status, seeded.output).toBe(0);
+      const before = git(['-C', scenario.remote, 'rev-parse', 'main']);
+      // Reject every push built on the remote history; an orphan would pass.
+      writeFileSync(join(scenario.remote, 'hooks', 'pre-receive'), [
+        '#!/bin/sh',
+        'while read old new ref; do',
+        '  if git cat-file -p "$new" | grep -q "^parent "; then exit 1; fi',
+        'done',
+        'exit 0',
+        '',
+      ].join('\n'), { mode: 0o755 });
+
+      const result = publish('v3', 'fast-overlay', fastEnv);
+
+      expect(result.status, result.output).not.toBe(0);
+      expect(result.output).toContain('shard push failed');
+      expect(result.output).not.toContain('self-heal');
+      expect(git(['-C', scenario.remote, 'rev-parse', 'main'])).toBe(before);
+      expect(git(['-C', scenario.remote, 'show', 'main:.shard-deploys'])).toBe('2');
+    } finally {
+      rmSync(scenario.root, { recursive: true, force: true });
+    }
+  }, 30_000);
+
   it('applica add/change/delete sul remoto hash-v1 con lo stesso payload tree del full overlay', () => {
     const deltaScenario = createScenario('section-hash-delta');
     const fullScenario = createScenario('section-hash-full');
