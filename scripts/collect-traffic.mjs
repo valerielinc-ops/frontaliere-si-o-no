@@ -74,7 +74,7 @@ try {
   console.warn(`⚠️ Official traffic layer unavailable: ${error.message}`);
 }
 
-const { collected, errors, skipped } = await runTrafficCollection({
+const { collected, errors, skipped, paced = 0 } = await runTrafficCollection({
   hereApiKey,
   tomtomApiKey,
   mapboxAccessToken,
@@ -111,11 +111,13 @@ if (collected === 0) {
 // the crossings polled, so the denominator is the crossing list. The ceiling
 // lives in trafficSchedulerCore so this exit and the Firestore write obey one
 // rule: a run that fails here must not have persisted a partial snapshot.
-if (!runIsPublishable(collected, errors)) {
-  const failRate = errors / (collected + errors);
+// Paced crossings asked no router: the failure share is over the others.
+if (!runIsPublishable(collected - paced, errors)) {
+  const polled = collected - paced + errors;
+  const failRate = polled > 0 ? errors / polled : 1;
   console.error(
     `⚠️ High failure rate: ${collected} crossings collected, ${errors} crossings failed `
-    + `of ${collected + errors} polled (${(failRate * 100).toFixed(1)}% of crossings, `
+    + `of ${polled} polled (${(failRate * 100).toFixed(1)}% of crossings, `
     + `ceiling ${(MAX_CROSSING_FAILURE_RATE * 100).toFixed(1)}%)`,
   );
   process.exit(1);

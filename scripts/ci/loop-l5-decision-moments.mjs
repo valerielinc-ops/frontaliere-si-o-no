@@ -213,7 +213,8 @@ function validateBorder(border, { now, maxAgeHours, issues, candidates }) {
       if (entry.totalCrossingMinutes !== entry.waitTimeMinutes + entry.approachMinutes) issues.push(`${prefix}: total minutes do not reconcile with wait plus approach`);
     }
     if (!unavailable && !statuses.has(entry.status)) issues.push(`${prefix}: status is invalid`);
-    if (!text(entry.source)) issues.push(`${prefix}: source is missing`);
+    // A crossing nobody measured has no source to name.
+    if (!unavailable && !text(entry.source)) issues.push(`${prefix}: source is missing`);
     const crossingFreshness = checkFreshness(entry.lastUpdate, `${prefix}.lastUpdate`, { now, maxAgeHours, issues });
     stale ||= Boolean(crossingFreshness?.stale);
     future ||= Boolean(crossingFreshness?.future);
