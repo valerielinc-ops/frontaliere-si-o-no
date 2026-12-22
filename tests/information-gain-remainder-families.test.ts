@@ -28,7 +28,7 @@
  * `SECTION_EDITORIAL` — cioè esattamente la parte che rendeva le sorelle
  * identiche.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fingerprintPage, scoreCohorts, MIN_COHORT_PAGES } from '@/scripts/lib/informationGain.mjs';
 import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
@@ -54,6 +54,14 @@ import { ALL_CANTON_PROFESSION_IDS, type AnyProfessionId } from '@/build-plugins
 import type { ProfessionJobsSnapshot } from '@/build-plugins/professionJobsAggregate';
 import itStats from '@/services/locales/it-stats';
 import { GLOSSARY_HUB_SEO, GLOSSARY_TERM_DEFINITIONS } from '@/services/seo/glossaryTermDefinitions';
+
+// `data/borderCrossings.ts` overlays the measured waits on the editorial values,
+// and a bot rewrites that file several times a day: with few measured crossings
+// the cards repeat the same editorial numbers and the median moves by itself
+// (31,6 % -> 27,8 % in `de` on 2026-12-22, no code change). Pin a real snapshot.
+vi.mock('@/data/border-wait-averages.json', async () => ({
+  default: (await import('./fixtures/border-wait-averages-2026-12-21.json')).default,
+}));
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 type Rendered = { urlPath: string; html: string };
