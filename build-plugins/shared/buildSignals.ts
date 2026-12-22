@@ -128,9 +128,28 @@ export interface EmittedEmployerProfile {
   readonly indexable: boolean;
   /** The same dominant companyKey used by the profile CTA, or null. */
   readonly companyKey: string | null;
+  /** Evidence from the profile's own locale inventory, never the CTA fallback. */
+  readonly attestedEocIdentity?: boolean;
 }
 
-const employerProfilesSignal = makeValueSignal<readonly EmittedEmployerProfile[]>();
+let employerProfilesSignal = makeValueSignal<readonly EmittedEmployerProfile[]>();
+
+/** Only the attested indexable EOC canonical written by the TI company producer. */
+export interface EmittedEocTicinoHub {
+  readonly locale: EmittedEmployerProfile['locale'];
+  readonly path: string;
+}
+
+const emittedEocTicinoHubs: EmittedEocTicinoHub[] = [];
+
+export function recordEmittedEocTicinoHub(hub: EmittedEocTicinoHub): void {
+  emittedEocTicinoHubs.push(hub);
+}
+
+/** Read after the jobs SEO flush. */
+export function getEmittedEocTicinoHubs(): readonly EmittedEocTicinoHub[] {
+  return emittedEocTicinoHubs;
+}
 const fiscalMunicipalitiesSignal = makeValueSignal<readonly string[]>();
 const frenchBorderMunicipalitiesSignal = makeValueSignal<readonly string[]>();
 const germanBorderMunicipalitiesSignal = makeValueSignal<readonly string[]>();
@@ -221,6 +240,7 @@ export function registerJobsSeoPagesProducer(
   jobsSeoPagesSignal = makeSignal();
   jobsSeoPagesFlushed = jobsSeoPagesSignal.promise;
   jobsSeoPagesProducerRegistered = true;
+  emittedEocTicinoHubs.length = 0;
   jobsSeoPagesActiveManifestExpected = contract.activePageManifest === true;
 }
 
@@ -255,6 +275,7 @@ export function _resetJobsSeoPagesSignalForTests(): void {
   jobsSeoPagesSignal = makeSignal();
   jobsSeoPagesFlushed = jobsSeoPagesSignal.promise;
   jobsSeoPagesProducerRegistered = false;
+  emittedEocTicinoHubs.length = 0;
   jobsSeoPagesActiveManifestExpected = false;
 }
 
@@ -576,8 +597,14 @@ export function resolveSalaryStatsFlushed(): void {
  * when they need a crawlable destination. Carries the display name for
  * identity and the composed title for links that mirror the destination.
  */
-export const employerProfilesFlushed: Promise<readonly EmittedEmployerProfile[]> =
+export let employerProfilesFlushed: Promise<readonly EmittedEmployerProfile[]> =
   employerProfilesSignal.promise;
+/** Reset the profile inventory before each build, including watch rebuilds. */
+export function registerEmployerProfilesProducer(): void {
+  employerProfilesSignal = makeValueSignal<readonly EmittedEmployerProfile[]>();
+  employerProfilesFlushed = employerProfilesSignal.promise;
+}
+
 export function resolveEmployerProfilesFlushed(profiles: readonly EmittedEmployerProfile[]): void {
   employerProfilesSignal.resolve(profiles);
 }

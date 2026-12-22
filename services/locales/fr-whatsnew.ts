@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31041.title': "Profil de l’EOC et offres d’emploi",
+  'whatsNew.v31041.eocLinks.title': "Du profil de l’EOC aux offres d’emploi au Tessin",
+  'whatsNew.v31041.eocLinks.desc': "Lorsque des postes sont disponibles au Tessin, le profil de l’Ente Ospedaliero Cantonale renvoie aux annonces. Depuis cette page, vous pouvez revenir au profil pour découvrir le réseau hospitalier.",
   'whatsNew.v31040.title': 'Emplois le week-end au Tessin',
   'whatsNew.v31040.weekend.title': 'Des offres avec des horaires le week-end',
   'whatsNew.v31040.weekend.desc': 'La page rassemble les annonces qui mentionnent des horaires ou une disponibilité le week-end. Elle est disponible dès que cinq offres au moins sont actives au Tessin.',

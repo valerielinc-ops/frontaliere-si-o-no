@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31041.title': "Profilo e offerte EOC",
+  'whatsNew.v31041.eocLinks.title': "Passa dal profilo alle offerte EOC in Ticino",
+  'whatsNew.v31041.eocLinks.desc': "Quando le offerte in Ticino sono disponibili, il profilo dell’Ente Ospedaliero Cantonale rimanda alla pagina degli annunci. Da lì puoi tornare al profilo per conoscere la rete ospedaliera.",
   'whatsNew.v31040.title': 'Lavoro nel weekend in Ticino',
   'whatsNew.v31040.weekend.title': 'Offerte con turni nel fine settimana',
   'whatsNew.v31040.weekend.desc': 'La pagina raccoglie gli annunci che indicano turni o disponibilità nel fine settimana. È disponibile quando ci sono almeno cinque offerte attive in Ticino.',
