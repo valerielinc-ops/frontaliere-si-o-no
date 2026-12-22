@@ -1,7 +1,7 @@
 {
   "crawlerKey": "frutiger-com",
-  "assembledAt": "2026-12-21T21:18:07.789Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:16:37.939Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "frutiger-com-5e07574878c2",
@@ -34,7 +34,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/zimmermann-zimmerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.758Z",
+      "crawledAt": "2026-12-22T09:16:32.510Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -72,7 +72,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-8c24900d7d"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
+          "zimmerin-zimmermann-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -80,7 +81,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
+          "zimmerin-zimmermann-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.037Z",
@@ -98,7 +100,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.758Z",
+      "validThrough": "2027-02-20T09:16:32.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +134,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/strassenbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.756Z",
+      "crawledAt": "2026-12-22T09:16:32.508Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -172,14 +174,16 @@
         ],
         "en": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
+          "strassenbauerin-strassenbauer-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover"
         ],
         "fr": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
+          "strassenbauerin-strassenbauer-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.037Z",
@@ -197,7 +201,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.756Z",
+      "validThrough": "2027-02-20T09:16:32.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +235,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/metallbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.754Z",
+      "crawledAt": "2026-12-22T09:16:32.507Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -274,7 +278,8 @@
           "metalworker-metalworker-frutiger-ag-3600-thun"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4",
+          "metallbauerin-metallbauer-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -282,7 +287,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4",
+          "metallbauerin-metallbauer-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.036Z",
@@ -300,7 +306,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.754Z",
+      "validThrough": "2027-02-20T09:16:32.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -334,7 +340,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/maurerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.752Z",
+      "crawledAt": "2026-12-22T09:16:32.505Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -403,7 +409,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.752Z",
+      "validThrough": "2027-02-20T09:16:32.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -437,7 +443,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/malerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.751Z",
+      "crawledAt": "2026-12-22T09:16:32.504Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -482,7 +488,8 @@
           "pittore-pittore-frutiger-ag-3600-thun"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6",
+          "malerin-maler-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -490,7 +497,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6",
+          "malerin-maler-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.035Z",
@@ -508,7 +516,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.751Z",
+      "validThrough": "2027-02-20T09:16:32.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -542,7 +550,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/logistikerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.750Z",
+      "crawledAt": "2026-12-22T09:16:32.502Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -583,7 +591,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6ededa3931"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5",
+          "logistikerin-logistiker-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -591,7 +600,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5",
+          "logistikerin-logistiker-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.035Z",
@@ -609,7 +619,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.750Z",
+      "validThrough": "2027-02-20T09:16:32.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +653,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/kauffrau-kaufmann",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.749Z",
+      "crawledAt": "2026-12-22T09:16:32.500Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -685,7 +695,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-761fa01d38"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7",
+          "kauffrau-kaufmann-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -694,7 +705,8 @@
         ],
         "fr": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7",
-          "p-t-0-last-child-p-b-0-transition-colors-pointer-automatic-text-current-group-hover-children-text-slate-200-hover-text"
+          "p-t-0-last-child-p-b-0-transition-colors-pointer-automatic-text-current-group-hover-children-text-slate-200-hover-text",
+          "kauffrau-kaufmann-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.034Z",
@@ -712,7 +724,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.749Z",
+      "validThrough": "2027-02-20T09:16:32.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -746,7 +758,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/informatikerin-plattformentwicklung",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.747Z",
+      "crawledAt": "2026-12-22T09:16:32.498Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -785,7 +797,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-bb0cffde67"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
+          "informatikerin-informatiker-plattformentwicklung-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -793,7 +806,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
+          "informatikerin-informatiker-plattformentwicklung-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.033Z",
@@ -811,7 +825,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.747Z",
+      "validThrough": "2027-02-20T09:16:32.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -845,7 +859,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/industrie-unterlagsbodenbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.746Z",
+      "crawledAt": "2026-12-22T09:16:32.496Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -880,7 +894,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
+          "industrie-und-unterlagsbodenbauer-in-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -888,7 +903,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
+          "industrie-und-unterlagsbodenbauer-in-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.033Z",
@@ -906,7 +922,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.746Z",
+      "validThrough": "2027-02-20T09:16:32.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,7 +956,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/grundbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.745Z",
+      "crawledAt": "2026-12-22T09:16:32.494Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -981,7 +997,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d60112d89"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10",
+          "grundbauerin-grundbauer-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -989,7 +1006,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10",
+          "grundbauerin-grundbauer-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.031Z",
@@ -1007,7 +1025,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.745Z",
+      "validThrough": "2027-02-20T09:16:32.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1041,7 +1059,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/gipserin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.743Z",
+      "crawledAt": "2026-12-22T09:16:32.490Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1080,7 +1098,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6110b0b7ef"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11",
+          "gipserin-gipser-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -1088,7 +1107,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11",
+          "gipserin-gipser-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.030Z",
@@ -1106,7 +1126,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.743Z",
+      "validThrough": "2027-02-20T09:16:32.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1140,7 +1160,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/bauwerktrennerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.740Z",
+      "crawledAt": "2026-12-22T09:16:32.488Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1179,7 +1199,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-d0f4e36e2f"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12",
+          "bauwerktrennerin-bauwerktrenner-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -1187,7 +1208,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12",
+          "bauwerktrennerin-bauwerktrenner-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.029Z",
@@ -1205,7 +1227,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.740Z",
+      "validThrough": "2027-02-20T09:16:32.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1239,7 +1261,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/baumaschinenmechanikerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.736Z",
+      "crawledAt": "2026-12-22T09:16:32.485Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1278,7 +1300,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d4a00afef"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13",
+          "baumaschinenmechanikerin-baumaschinenmechaniker-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -1286,7 +1309,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13",
+          "baumaschinenmechanikerin-baumaschinenmechaniker-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.028Z",
@@ -1304,7 +1328,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.736Z",
+      "validThrough": "2027-02-20T09:16:32.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1338,7 +1362,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/abdichterin-abdichter",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:00.731Z",
+      "crawledAt": "2026-12-22T09:16:32.481Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1377,7 +1401,8 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-80d7022786"
         ],
         "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14",
+          "abdichterin-abdichter-3600-thun-frutiger-com-ch"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -1385,7 +1410,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14",
+          "abdichterin-abdichter-3600-thun-frutiger-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.024Z",
@@ -1403,7 +1429,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:18:00.731Z",
+      "validThrough": "2027-02-20T09:16:32.481Z",
       "validThroughSource": "last-observed-window"
     }
   ]
