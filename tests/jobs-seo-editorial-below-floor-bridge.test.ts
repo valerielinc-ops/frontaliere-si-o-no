@@ -21,6 +21,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EDITORIAL_BELOW_FLOOR_BRIDGE_COPY } from '../build-plugins/jobEditorialLanding';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const source = readFileSync(resolve(__dirname, '../build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
@@ -28,6 +29,41 @@ const source = readFileSync(resolve(__dirname, '../build-plugins/jobsSeoPagesPlu
 describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
   it('defines the shared editorial below-floor bridge helper', () => {
     expect(source).toContain('const emitEditorialBelowFloorBridge = (locale: \'it\' | \'en\' | \'de\' | \'fr\', canton: string, slug: string): void => {');
+  });
+
+  it('uses localized copy for a noindex bridge that links back to the canton hub', () => {
+    expect(EDITORIAL_BELOW_FLOOR_BRIDGE_COPY.it.ctaLabel).toBe('Vedi tutte le offerte');
+    expect(EDITORIAL_BELOW_FLOOR_BRIDGE_COPY.en.ctaLabel).toBe('View all jobs');
+    expect(EDITORIAL_BELOW_FLOOR_BRIDGE_COPY.de.ctaLabel).toBe('Alle Stellen ansehen');
+    expect(EDITORIAL_BELOW_FLOOR_BRIDGE_COPY.fr.ctaLabel).toBe('Voir toutes les offres');
+    expect(new Set(Object.values(EDITORIAL_BELOW_FLOOR_BRIDGE_COPY).map(({ description }) => description)).size).toBe(4);
+
+    const helperStart = source.indexOf('const emitEditorialBelowFloorBridge = ');
+    const helperEnd = source.indexOf('const reserveAndEmitEditorialBelowFloorBridge = ', helperStart);
+    expect(helperStart).toBeGreaterThan(-1);
+    expect(helperEnd).toBeGreaterThan(helperStart);
+    const helper = source.slice(helperStart, helperEnd);
+    expect(helper).toContain('const bridgeCopy = EDITORIAL_BELOW_FLOOR_BRIDGE_COPY[locale];');
+    expect(helper).toContain('canonicalUrl: `${BASE_URL}${targetPath}`');
+    expect(helper).toContain('pathLabel: targetPath');
+    expect(helper).toContain('title: bridgeCopy.title');
+    expect(helper).toContain('description: bridgeCopy.description');
+    expect(helper).toContain('ctaLabel: bridgeCopy.ctaLabel');
+    expect(helper).toContain('lang: locale');
+    expect(helper).toContain('noindex: true');
+  });
+
+  it('keeps below-floor intent bridges out of the sitemap', () => {
+    const intentStart = source.indexOf('for (const intentKey of JOB_INTENT_KEYS)');
+    const bridgeStart = source.indexOf("if (!isIndexableLocalePage('it', intentIndexableLocales))", intentStart);
+    const bridgeContinue = source.indexOf('continue;', bridgeStart);
+    const sitemapEntry = source.indexOf('pushEditorialSitemapEntry(', intentStart);
+    expect(intentStart).toBeGreaterThan(-1);
+    expect(bridgeStart).toBeGreaterThan(intentStart);
+    expect(bridgeContinue).toBeGreaterThan(bridgeStart);
+    expect(sitemapEntry).toBeGreaterThan(bridgeContinue);
+    expect(source.slice(bridgeStart, bridgeContinue)).toContain('reserveAndEmitEditorialBelowFloorBridge(');
+    expect(source.slice(bridgeStart, bridgeContinue)).not.toContain('pushEditorialSitemapEntry(');
   });
 
   it('wires the bridge helper into every editorial-canton floor-check site', () => {

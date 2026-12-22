@@ -382,6 +382,7 @@ import {
  getJobNursesHubSlug,
  getJobPartTimeLandingSlug,
  JOB_OFFICIAL_GAZETTE_LANDING_SLUGS,
+ EDITORIAL_BELOW_FLOOR_BRIDGE_COPY,
  careClusterSlug,
  countJobCareVariantMatches,
  EDITORIAL_CANTONS,
@@ -7608,13 +7609,17 @@ ${companyFollowHtml}
  // rather than a threshold-gated bridge -- so it is always a live target.
  let editorialBelowFloorBridges = 0;
  const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string): void => {
+ const bridgeCopy = EDITORIAL_BELOW_FLOOR_BRIDGE_COPY[locale];
  const section = buildCantonAwareSection(locale, canton);
  const targetPath = withSlash(`${localePrefix[locale]}/${section}`.replace(/\/+/g, '/'));
  const canonicalPath = withSlash(`${localePrefix[locale]}/${section}/${slug}`.replace(/\/+/g, '/'));
  const html = buildCanonicalBridgePage({
  canonicalUrl: `${BASE_URL}${targetPath}`,
  pathLabel: targetPath,
- body: `${JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER} Questa URL ha una versione aggiornata. Apri la pagina canonica per consultare il contenuto corretto.`,
+ title: bridgeCopy.title,
+ description: bridgeCopy.description,
+ body: `${JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER} ${bridgeCopy.description}`,
+ ctaLabel: bridgeCopy.ctaLabel,
  lang: locale,
  noindex: true,
  });
