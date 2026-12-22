@@ -380,7 +380,7 @@ describe('jobsSeoPages disk-backed HTML retention', () => {
     expect(bridgeLoop).not.toContain('bridgeFlatHtml');
     expect(bridgeLoop).toContain('bridgeIndexHtml = cachedHtml;');
     expect(bridgeLoop).toContain('const previousSlugBridge: JobCanonBridgePath = {');
-    expect(bridgeLoop).toContain('if (isRetainedActiveBridgePath(previousSlugBridge)) {');
+    expect(bridgeLoop).toContain('if (isNativeWinner && isRetainedActiveBridgePath(previousSlugBridge)) {');
     expect(bridgeLoop).toContain('ensureRetainedActiveBridgeMetadata(');
     expect(bridgeLoop).toContain('const PREVIOUS_SLUG_BRIDGE_YIELD_INTERVAL = 32;');
     expect(bridgeLoop.match(/if \(shouldYieldPreviousSlugBridgeWrites\(\)\) await yieldPreviousSlugBridgeWrites\(\);/g)).toHaveLength(2);
@@ -408,13 +408,18 @@ describe('jobsSeoPages disk-backed HTML retention', () => {
       path.resolve(process.cwd(), 'build-plugins/jobsSeoPagesPlugin.ts'),
       'utf8',
     );
-    const sweepStart = source.indexOf('const drainExpiredSweepSlot = async (expiredSlugIndex: number): Promise<void> => {');
+    const sweepStart = source.indexOf('const logExpiredSweepProgress =');
     const sweepEnd = source.indexOf("logJobsSeoMem('after-expired-cache-population'");
     expect(sweepStart).toBeGreaterThan(-1);
     expect(sweepEnd).toBeGreaterThan(sweepStart);
     const sweep = source.slice(sweepStart, sweepEnd);
     // Chunk boundary: release the HTML chunk, then the 1 GB-gated GC.
-    expect(sweep).toMatch(/await releaseExpiredHtmlCacheChunk\(\);\n(?:\s+\/\/[^\n]*\n)*\s+maybeForceJobsSeoHtmlGc\(\);/);
+    const drain = sweep.indexOf('await collector.awaitDrainSlot(2);');
+    const chunkRelease = sweep.indexOf('if (chunkComplete) await releaseExpiredHtmlCacheChunk();');
+    const chunkGc = sweep.indexOf('maybeForceJobsSeoHtmlGc();', chunkRelease);
+    expect(drain).toBeGreaterThan(-1);
+    expect(chunkRelease).toBeGreaterThan(drain);
+    expect(chunkGc).toBeGreaterThan(chunkRelease);
     expect(sweep).toContain("logJobsSeoMem('expired-sweep-progress'");
     expect(source).toContain('const EXPIRED_MEM_MILESTONE_EVERY_CHUNKS = 64;');
     // The final partial chunk gets the same treatment before the marker.
@@ -425,6 +430,26 @@ describe('jobsSeoPages disk-backed HTML retention', () => {
     expect(finalReleaseStart).toBeGreaterThan(-1);
     expect(finalGc).toBeGreaterThan(-1);
     expect(retainedEntries).toBeGreaterThan(finalGc);
+  });
+
+  it('logs five timed sweep phases and pre-drain queue peaks in bounded windows', () => {
+    const source = fs.readFileSync(path.resolve(process.cwd(), 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
+    const detailsStart = source.indexOf('const expiredSweepTimingDetails =');
+    const drainStart = source.indexOf('const drainExpiredSweepSlot =', detailsStart);
+    const checkpoint = source.slice(detailsStart, drainStart);
+    for (const phase of ['overflow', 'claims', 'render', 'writer', 'gc']) {
+      expect(checkpoint).toContain(`${phase}Ms: Math.round(expiredSweepTiming.${phase}Ms)`);
+      expect(checkpoint).toContain(`${phase}Count: expiredSweepTiming.${phase}Count`);
+    }
+    expect(checkpoint).toContain('overflowCacheMissCount:');
+    expect(checkpoint).toContain('overflowDiskReadCount:');
+    expect(checkpoint).toContain('...expiredSweepTimingDetails(),');
+    expect(checkpoint).toContain('expiredSweepTiming = newExpiredSweepTiming();');
+    expect(checkpoint).toContain('{ forceGc: false }');
+    const beforeDrain = source.slice(drainStart, source.indexOf('await collector.awaitDrainSlot(2);', drainStart));
+    expect(beforeDrain).toContain('collector.count');
+    expect(beforeDrain).toContain('collector.pendingFlushCount');
+    expect(beforeDrain).toContain('expiredHtmlCacheOnDisk.size');
   });
 
   it('streams the multi-million-path compat accumulator during the expired setup', () => {
