@@ -107,23 +107,27 @@ export async function publishObservedHistoricalAts({ gh = readGh, openStore = ge
     throw new Error('permessi GCS per la pubblicazione storica non attestati');
   }
   const store = scopedStore(backend);
-  const key = await publishHistoricalAts(store, report);
-  const state = await currentHistoricalAts(store);
-  if (!state.manifest || (key !== null && state.key !== key)) {
+  const publication = await publishHistoricalAts(store, report);
+  const state = publication.outcome === 'not-newer'
+    ? publication
+    : await currentHistoricalAts(store, { requireCurrent: true });
+  if (!state.manifest || state.key !== publication.key) {
     throw new Error('manifest pubblicato non attestato dal puntatore storico');
   }
   const { payload, bytes, payloadGeneration, sha256 } = state.manifest;
-  const published = await store.read(payload, bytes, payloadGeneration);
-  const collections = [...report.collections].sort((a, b) => a.crawl < b.crawl ? -1 : 1);
-  if (!published || !isDeepStrictEqual(
-    JSON.parse(gunzipSync(published.bytes, { maxOutputLength: 16 * 1024 }).toString('utf8')),
-    { ...report, collections },
-  )) {
-    throw new Error('aggregato pubblicato discordante');
+  if (publication.outcome !== 'not-newer') {
+    const published = await store.read(payload, bytes, payloadGeneration);
+    const collections = [...report.collections].sort((a, b) => a.crawl < b.crawl ? -1 : 1);
+    if (!published || !isDeepStrictEqual(
+      JSON.parse(gunzipSync(published.bytes, { maxOutputLength: 16 * 1024 }).toString('utf8')),
+      { ...report, collections },
+    )) {
+      throw new Error('aggregato pubblicato discordante');
+    }
   }
   return {
     runId: SOURCE.runId, attempt: SOURCE.attempt, sourceSha: SOURCE.sha, receiptSha256: SOURCE.receiptSha256,
-    result: key === null ? 'unchanged' : 'published', manifest: state.key, payloadGeneration, payloadSha256: sha256,
+    result: publication.outcome, manifest: state.key, payloadGeneration, payloadSha256: sha256,
   };
 }
 
