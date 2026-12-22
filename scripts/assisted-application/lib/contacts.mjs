@@ -25,6 +25,7 @@ import { checkDraftTexts } from '../../../functions/src/assistedApplicationAiDra
 import { htmlToText, portalOf } from '../../../functions/src/assistedApplicationAiJob.js';
 import { readPublicPage as fetchPublicPage } from '../../../functions/src/assistedApplicationCandidateLinks.js';
 import { cleanMessage, companyCore, contactsMode, MESSAGE_MAX_CHARS } from '../../../functions/src/applicationContactsCore.js';
+import { canSearchOrderContacts } from '../../../functions/src/applicationContactsStore.js';
 import { contactFailure, researchContacts } from '../../../functions/src/applicationContactsResearch.js';
 
 const SEARCH_TIMEOUT_MS = 4 * 60 * 1000;
@@ -102,7 +103,7 @@ export function parseProposals(result) {
  * Same wire protocol as requestCodexBrokerJson in scripts/lib/ai-models.mjs; kept here so that file, which has a
  * twin in the corpus, stays untouched. Resolves to the parsed JSON object.
  */
-export function requestCodexAgentJson({ prompt, schema, timeoutMs = SEARCH_TIMEOUT_MS, socketPath = process.env.CODEX_AUTH_BROKER_SOCKET }) {
+export function requestCodexAgentJson({ prompt, schema, timeoutMs = SEARCH_TIMEOUT_MS, socketPath = process.env.CODEX_AUTH_BROKER_SOCKET, profile = 'agent' }) {
   return new Promise((resolve, reject) => {
     if (!String(socketPath || '').trim()) { reject(new Error('codex_broker_unavailable')); return; }
     let buffer = '';
@@ -141,7 +142,7 @@ export function requestCodexAgentJson({ prompt, schema, timeoutMs = SEARCH_TIMEO
     });
     client.on('end', () => finish(new Error('codex_agent_closed')));
     client.on('connect', () => {
-      client.end(`${JSON.stringify({ op: 'exec', prompt, timeoutMs, schema: schema ?? null, notifyStart: true, profile: 'agent' })}\n`);
+      client.end(`${JSON.stringify({ op: 'exec', prompt, timeoutMs, schema: schema ?? null, notifyStart: true, profile })}\n`);
     });
   });
 }
@@ -416,7 +417,7 @@ export async function waitForSubmitted(orderRef, { polls = SUBMITTED_POLLS, inte
  */
 export async function findContactsAfterSend({
   db, orderRef, orderId, draft, env = process.env, requestJson,
-  search = searchPeopleWithCodex(), readPage = readPublicPage, wait = sleep, nowMs = () => Date.now(),
+  search = searchPeopleWithCodex({ request: (args) => requestCodexAgentJson({ ...args, socketPath: env.CODEX_AUTH_BROKER_SOCKET }) }), readPage = readPublicPage, wait = sleep, nowMs = () => Date.now(),
 }) {
   try {
     const mode = await contactsMode({ env });
@@ -424,10 +425,11 @@ export async function findContactsAfterSend({
     if (!String(env.CODEX_AUTH_BROKER_SOCKET || '').trim()) return { status: 'no_broker' };
     const order = await waitForSubmitted(orderRef, { wait });
     if (!order) return { status: 'not_submitted' };
+    if (!canSearchOrderContacts(order)) return { status: 'ineligible_order' };
     const { requestCodexBrokerJson } = requestJson ? { requestCodexBrokerJson: requestJson } : await import('../../lib/ai-models.mjs');
     const employerDomain = await resolveEmployerDomain(order, db, draft);
     const result = await researchContacts({
-      db, orderId, order, draft, mode, search, readPage,
+      db, orderId, order, orderRef, draft, mode, search, readPage,
       employerDomain, readOfficialPage: officialPageReader(employerDomain),
       writeMessage: messageWriter({ requestJson: requestCodexBrokerJson }),
       nowMs: nowMs(),

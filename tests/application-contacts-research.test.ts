@@ -10,6 +10,7 @@ import {
 } from '../functions/src/applicationContactsStore.js';
 import { researchContacts, verifyProposals } from '../functions/src/applicationContactsResearch.js';
 import { requestCodexAgentJson, findContactsAfterSend, messageWriter, parseProposals, publicContactEvidence, resolveEmployerDomain, searchPeopleWithCodex, searchPrompt, waitForSubmitted } from '../scripts/assisted-application/lib/contacts.mjs';
+import { sweepSubmittedContacts } from '../scripts/assisted-application/lib/contacts-sweep.mjs';
 import { measureCoverage } from '../scripts/assisted-application/contacts-coverage.mjs';
 
 // Invented company and people only.
@@ -37,7 +38,7 @@ function memoryDb() {
     store,
     collection: (name: string) => ({ doc: (id: string) => refFor(`${name}/${id}`) }),
     async runTransaction(callback: (transaction: any) => Promise<any>) {
-      return callback({ get: (ref: any) => ref.get(), set: (ref: any, data: any) => ref.set(data) });
+      return callback({ get: (ref: any) => ref.get(), set: (ref: any, data: any, options: any) => ref.set(data, options) });
     },
   };
 }
@@ -317,7 +318,7 @@ describe('the step after a send', () => {
 
   it('searches and saves in shadow too, once the order says submitted', async () => {
     const ctx = base();
-    const ref = orderRef([{ submissionStatus: 'in_progress' }, { ...ORDER, submissionStatus: 'submitted' }]);
+    const ref = orderRef([{ submissionStatus: 'in_progress' }, { ...ORDER, submissionStatus: 'submitted', paymentStatus: 'paid' }]);
     const result = await findContactsAfterSend({ ...ctx, orderRef: ref, env: env('shadow') });
     expect(result.status).toBe('done');
     expect(ctx.db.store.get('assisted_applications/order-1/automation/contacts')).toMatchObject({ status: 'done', mode: 'shadow' });
@@ -328,6 +329,65 @@ describe('the step after a send', () => {
     const ctx = base();
     const broken = { async get() { throw new Error('firestore down'); } };
     expect((await findContactsAfterSend({ ...ctx, orderRef: broken, env: env('on') })).status).toBe('failed');
+  });
+});
+
+describe('recovery on the Swiss runner', () => {
+  it('picks eligible orders once, with a cutoff and at most two searches per cycle', async () => {
+    const db = memoryDb();
+    const since = Date.now() - 60_000;
+    const sent = { ...ORDER, submissionStatus: 'submitted', paymentStatus: 'paid', submittedAt: new Date(since) };
+    const orders = {
+      old: { ...sent, submittedAt: new Date(since - 1) },
+      withdrawn: { ...sent, submissionStatus: 'withdrawn' },
+      refunded: { ...sent, paymentStatus: 'refunded' },
+      unpaid: { ...sent, paymentStatus: 'authorized' },
+      exhausted: sent,
+      agent: sent,
+      manual: sent,
+      manual2: sent,
+      manual3: sent,
+    };
+    const collection = db.collection;
+    const rows = Object.entries(orders).map(([id, order]) => {
+      const ref = collection('assisted_applications').doc(id);
+      db.store.set(ref.path, order);
+      return { id, ref, data: () => order };
+    });
+    const where = vi.fn((field, op, date: Date) => {
+      expect([field, op]).toEqual(['submittedAt', '>=']);
+      let docs = rows.filter((row) => row.data().submittedAt >= date);
+      const query = {
+        orderBy: () => query,
+        select: () => query,
+        startAfter: (cursor: typeof rows[number]) => { docs = docs.slice(docs.indexOf(cursor) + 1); return query; },
+        limit: () => query,
+        get: async () => ({ docs }),
+      };
+      return query;
+    });
+    db.collection = (name: string) => ({ ...collection(name), where });
+    await contactsRefFor(db, 'exhausted').set({ status: 'failed', attempts: CONTACTS_MAX_ATTEMPTS });
+    const search = vi.fn(async () => []);
+    const find = vi.fn((args) => findContactsAfterSend({ ...args, search, readPage }));
+    const startBroker = vi.fn(async () => ({ socket: '/tmp/mock.sock', stop: async () => {} }));
+    const options = { db, startBroker, since, find, readConfig: async () => 'on' };
+    await find({ db, orderRef: rows.find(({ id }) => id === 'agent')!.ref, orderId: 'agent',
+      env: { APPLICATION_CONTACTS: 'on', CODEX_AUTH_BROKER_SOCKET: '/tmp/mock.sock' } });
+    find.mockClear();
+    search.mockClear();
+    await sweepSubmittedContacts({ ...options, readConfig: async () => 'off' });
+    expect(where).not.toHaveBeenCalled();
+    expect(startBroker).not.toHaveBeenCalled();
+    const cursor = await sweepSubmittedContacts(options);
+    expect(find.mock.calls.map(([args]) => args.orderId)).toEqual(['manual', 'manual2']);
+    expect(await sweepSubmittedContacts({ ...options, cursor })).toBeNull();
+    expect(find.mock.calls.map(([args]) => args.orderId)).toEqual(['manual', 'manual2', 'manual3']);
+    await sweepSubmittedContacts(options);
+    expect(search).toHaveBeenCalledTimes(3);
+    expect((await contactsRefFor(db, 'manual').get()).data()).toEqual(expect.objectContaining({
+      status: 'none', finalOutcome: { status: 'no_source_proposed', source: 'broker' }, contacts: [], attempts: 1,
+    }));
   });
 });
 

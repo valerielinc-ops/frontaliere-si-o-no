@@ -18,8 +18,20 @@ const CONTACTS_EVIDENCE_VERSION = 2;
 
 const ASSISTED_APPLICATIONS = 'assisted_applications';
 
+export function canSearchOrderContacts(order) {
+  return order?.submissionStatus === 'submitted' && order.paymentStatus === 'paid'
+    && order.retentionPurgedAt == null;
+}
+
 export function contactsRefFor(db, orderId) {
   return db.collection(ASSISTED_APPLICATIONS).doc(orderId).collection('automation').doc(CONTACTS_DOC_ID);
+}
+
+export function contactsClaimBlock(current, nowMs) {
+  if (current.status === 'done' || current.status === 'none') return 'already_searched';
+  if (current.status === 'running' && nowMs - Number(current.claimedAt || 0) < CONTACTS_LEASE_MS) return 'running';
+  if ((Number(current.attempts) || 0) >= CONTACTS_MAX_ATTEMPTS) return 'attempts_exhausted';
+  return null;
 }
 
 /**
@@ -27,32 +39,49 @@ export function contactsRefFor(db, orderId) {
  * still inside its lease, one that failed and used its attempts.
  * @returns {Promise<{claimed:boolean, reason?:string, attempt?:number}>}
  */
-export async function claimContactsSearch({ db, orderId, mode, nowMs = Date.now() }) {
+export async function claimContactsSearch({ db, orderId, mode, orderRef = null, nowMs = Date.now() }) {
   const ref = contactsRefFor(db, orderId);
   return db.runTransaction(async (transaction) => {
+    if (mode !== 'on' && mode !== 'shadow') return { claimed: false, reason: 'off' };
+    if (orderRef && !canSearchOrderContacts((await transaction.get(orderRef)).data())) {
+      return { claimed: false, reason: 'ineligible_order' };
+    }
     const snapshot = await transaction.get(ref);
     const current = snapshot.exists ? snapshot.data() || {} : {};
-    if (current.status === 'done' || current.status === 'none') return { claimed: false, reason: 'already_searched' };
-    if (current.status === 'running' && nowMs - Number(current.claimedAt || 0) < CONTACTS_LEASE_MS) return { claimed: false, reason: 'running' };
+    const reason = contactsClaimBlock(current, nowMs);
+    if (reason) return { claimed: false, reason };
     const attempts = Number(current.attempts) || 0;
-    if (attempts >= CONTACTS_MAX_ATTEMPTS) return { claimed: false, reason: 'attempts_exhausted' };
     transaction.set(ref, { status: 'running', mode, claimedAt: nowMs, attempts: attempts + 1, contacts: [] });
     return { claimed: true, attempt: attempts + 1 };
   });
 }
 
-/** The search ended: the people kept (possibly none). */
-export async function finishContactsSearch({ db, orderId, contacts, nowMs = Date.now() }) {
-  await contactsRefFor(db, orderId).set({
-    status: contacts.length ? 'done' : 'none', evidenceVersion: CONTACTS_EVIDENCE_VERSION, searchedAt: nowMs, contacts, claimedAt: null,
-  }, { merge: true });
+async function settleContactsSearch({ db, orderId, orderRef, attempt, patch }) {
+  const ref = contactsRefFor(db, orderId);
+  await db.runTransaction(async (transaction) => {
+    if (orderRef && !canSearchOrderContacts((await transaction.get(orderRef)).data())) return;
+    const current = (await transaction.get(ref)).data();
+    if (current?.status !== 'running' || current.attempts !== attempt) return;
+    transaction.set(ref, patch, { merge: true });
+  });
 }
 
-/** The search broke before an answer: the attempt stays counted, the next run may try once more. */
-export async function failContactsSearch({ db, orderId, code = 'search_failed', nowMs = Date.now() }) {
-  await contactsRefFor(db, orderId).set({
-    status: 'failed', failedAt: nowMs, failure: String(code).replace(/[^A-Za-z0-9_:.-]/g, '_').slice(0, 60), claimedAt: null,
-  }, { merge: true });
+/** The timed search's diagnostic contains only codes produced by researchContacts. */
+function outcomeCodes(outcome) {
+  return { status: outcome.status, source: outcome.source || 'unknown' };
+}
+
+export async function finishContactsSearch({ db, orderId, orderRef, attempt, contacts, finalOutcome, nowMs = Date.now() }) {
+  await settleContactsSearch({ db, orderId, orderRef, attempt, patch: {
+    ...(!contacts.length ? { finalOutcome: outcomeCodes(finalOutcome) } : {}),
+    status: contacts.length ? 'done' : 'none', evidenceVersion: CONTACTS_EVIDENCE_VERSION, searchedAt: nowMs, contacts, claimedAt: null,
+  } });
+}
+
+export async function failContactsSearch({ db, orderId, orderRef, attempt, code, finalOutcome, nowMs = Date.now() }) {
+  await settleContactsSearch({ db, orderId, orderRef, attempt, patch: {
+    finalOutcome: outcomeCodes(finalOutcome), status: 'failed', failedAt: nowMs, failure: code, claimedAt: null,
+  } });
 }
 
 /** The exclusion keys among these people, read by key: the list is never listed. */

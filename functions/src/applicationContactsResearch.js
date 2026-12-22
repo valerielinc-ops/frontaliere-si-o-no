@@ -129,14 +129,16 @@ export function contactFailure(error) {
  * @returns {Promise<{status:string, found:number, hr:number, rejected:Record<string, number>}>}
  */
 export async function researchContacts({
-  db = null, orderId = '', order, draft = null, mode = 'on', search, readPage, writeMessage = null,
+  db = null, orderId = '', order, orderRef = null, draft = null, mode = 'on', search, readPage, writeMessage = null,
   dryRun = false, readOfficialPage = null, employerDomain = '', nowMs = Date.now(),
 }) {
   const company = String(order?.companyName || '').trim();
   if (!company) return { status: 'skipped', found: 0, hr: 0, rejected: {} };
+  let attempt;
   if (!dryRun) {
-    const claim = await claimContactsSearch({ db, orderId, mode, nowMs });
+    const claim = await claimContactsSearch({ db, orderId, mode, orderRef, nowMs });
     if (!claim.claimed) return { status: 'skipped', reason: claim.reason, found: 0, hr: 0, rejected: {} };
+    attempt = claim.attempt;
   }
   const outcomes = [];
   const observe = (source, status, reason) => outcomes.push({ source, status, ...(reason ? { reason } : {}) });
@@ -264,12 +266,13 @@ export async function researchContacts({
       const record = contactRecord({ ...person, message }, { verifiedAt: nowMs });
       if (record) records.push(record);
     }
-    if (!dryRun) await finishContactsSearch({ db, orderId, contacts: records, nowMs });
     for (const record of records) observe(record.sourceType || 'broker', 'found');
+    if (!dryRun) await finishContactsSearch({ db, orderId, orderRef, attempt, contacts: records, finalOutcome: summarize().finalOutcome, nowMs });
     return { ...summarize(), status: records.length ? 'done' : 'none', found: records.length, hr: chosen.filter((person) => isHrRole(person.role)).length, rejected, ...(records.some((record) => record.sourceType === 'official_page') ? { officialPage: records.filter((record) => record.sourceType === 'official_page').length } : {}), posting: records.filter((record) => record.sourceType === 'posting').length };
   } catch (error) {
-    if (!dryRun) await failContactsSearch({ db, orderId, code: error?.code || error?.name || 'search_failed', nowMs }).catch(() => {});
-    observe('broker', contactFailure(error));
+    const failure = contactFailure(error);
+    observe('broker', failure);
+    if (!dryRun) await failContactsSearch({ db, orderId, orderRef, attempt, code: failure, finalOutcome: summarize().finalOutcome, nowMs }).catch(() => {});
     return { ...summarize(), status: 'failed', found: 0, hr: 0, rejected };
   }
 }
