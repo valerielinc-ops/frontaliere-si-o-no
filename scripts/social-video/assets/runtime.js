@@ -1207,7 +1207,12 @@
       g.words.forEach(function (word, i) {
         var pivot = textOf(word).replace(/^\P{L}+|\P{L}+$/gu, '');
         if (row && word.start >= at) current = row;
-        if (!current || !primaryWords[sc.type].test(pivot)) return;
+        if (!current) return;
+        var spokenAmount = sc.type === 'recap' && word === row?.word && /^\d/u.test(textOf(word));
+        // Una clausola successiva può specificare uso o condizioni del documento già a fuoco.
+        var documentClause = sc.type === 'document' && anchors.length > 0 && i === 0
+          && (!row || row.element === current.element) && terms(cueText(g)).length > 1;
+        if (!spokenAmount && !documentClause && !primaryWords[sc.type].test(pivot)) return;
         var spoken = g.words.slice(i).map(textOf).join(' ');
         // L'enunciato esistente affianca la riga solo quando ne esplicita un elemento diverso.
         var subtitle = terms(spoken).some(function (word) { return !terms(current.label).includes(word); })

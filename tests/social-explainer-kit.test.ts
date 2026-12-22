@@ -466,6 +466,52 @@ describe('composizione: copione → HTML + piano', () => {
     }
   });
 
+  it.each(['attuale', 'collage'] as const)('aggancia documento e riepilogo alle clausole pronunciate (%s)', (theme) => {
+    const article = example('article-vecchio-o-nuovo');
+    const documentScene = article.scenes.findIndex((scene: any) => scene.type === 'document');
+    const recapScene = article.scenes.findIndex((scene: any) => scene.type === 'recap');
+    const sourceOnlyScene = article.scenes.length - 1;
+    article.scenes.splice(sourceOnlyScene, 0, structuredClone(article.scenes[documentScene]));
+    article.scenes[documentScene].say = 'I documenti restano validi. Solo per verifiche successive.';
+    article.scenes[documentScene].show.lines = ['Documenti originali', 'Ricevute del cambio'];
+    article.scenes[recapScene].say = 'Conserva ricevute del cambio. 8.123 pratiche aperte. 27.000 euro dichiarati.';
+    article.scenes[recapScene].show.rows = [
+      { badge: 'Ricevute', text: 'Ricevute del cambio' },
+      { badge: 'Importo', text: '27.000 euro da dichiarare' },
+    ];
+    const script = normalizeScript(article);
+    const aligned = fakeAligned(script);
+    const composed = composeExplainer(script, aligned, { theme });
+    const marker = '/* Regia articolo verticale */';
+    const inline = [...composed.html.matchAll(/<script>([\s\S]*?)<\/script>/gu)].at(-1)?.[1] ?? '';
+    expect(inline).toContain(marker);
+
+    const dom = new JSDOM(composed.html);
+    try {
+      const document = dom.window.document;
+      const timeline = { set: () => {}, seek: () => {}, fromTo: () => {}, to: () => {} };
+      vm.runInNewContext(inline.split(marker)[1], { document, window: { __timelines: { main: timeline } } });
+      const rows = (scene: number) => [...document.querySelectorAll<HTMLElement>(`#c${scene} .article-primary-row`)];
+      const cue = (scene: number, prefix: string) => aligned.words.find(
+        (word: { scene: number; text: string }) => word.scene === scene && word.text.startsWith(prefix),
+      )!.start;
+      const at = (row: HTMLElement) => Number(row.dataset.spokenAt);
+
+      const condition = rows(documentScene).find((row) => row.textContent?.includes('Solo per verifiche successive'));
+      expect(condition?.querySelector('.article-primary-label')?.textContent).toBe('Documenti originali');
+      expect(at(condition!)).toBeCloseTo(cue(documentScene, 'Solo'), 3);
+      expect(rows(sourceOnlyScene)).toHaveLength(0);
+      const sourceLines = document.querySelectorAll(`#c${sourceOnlyScene} .doc-l:last-child .ln`);
+      expect(Array.from(sourceLines, (line) => line.textContent).join(' ')).toBe('Residenza in zona di frontiera');
+      const amount = rows(recapScene).find((row) => row.querySelector('.article-primary-badge')?.textContent === 'IMPORTO');
+      expect(amount?.querySelector('.article-primary-label')?.textContent).toBe('27.000\u00a0euro da dichiarare');
+      expect(at(amount!)).toBeCloseTo(cue(recapScene, '27.000'), 3);
+      expect(rows(recapScene).some((row) => Math.abs(at(row) - cue(recapScene, '8.123')) < 0.001)).toBe(false);
+    } finally {
+      dom.window.close();
+    }
+  });
+
   it('è deterministica: stesso input, stessi byte', () => {
     const s = normalizeScript(example('job-classifica-15-dicembre'));
     const al = fakeAligned(s);
