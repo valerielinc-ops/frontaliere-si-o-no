@@ -1,7 +1,7 @@
 {
   "crawlerKey": "concara",
-  "assembledAt": "2026-12-21T23:19:13.201Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:49:36.407Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "concara-bab4f934c9af",
@@ -35,7 +35,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/34d7c3f0-3ef6-452e-b951-37a05cdba24b",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.053Z",
+      "crawledAt": "2026-12-22T11:48:08.345Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -78,6 +78,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-betreuung-und-pflege-40-100-concara-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-betreuung-und-pflege-40-100-concara-bern"
+        ],
+        "fr": [
+          "mitarbeiter-in-betreuung-und-pflege-40-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.390Z",
@@ -95,7 +101,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.053Z",
+      "validThrough": "2027-01-21T11:48:08.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -130,7 +136,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/flex-pool-pflegefachperson-hf-fh-dnii-dni-fage-ags-ph-srk-flexibles-pensum-im-stundenlohn/78308678-4b4b-4886-874f-381f9f63edd8",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.051Z",
+      "crawledAt": "2026-12-22T11:48:08.343Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -178,6 +184,12 @@
       "previousSlugsByLocale": {
         "it": [
           "flex-pool-pflegefachperson-hf-fh-dnii-dni-fage-ags-ph-srk-flexibles-pensum-im-stundenlohn"
+        ],
+        "en": [
+          "flex-pool-pflegefachperson-hf-fh-dnii-dni-fage-ags-ph-srk-flexibles-pensum-im-stundenlohn"
+        ],
+        "fr": [
+          "flex-pool-pflegefachperson-hf-fh-dnii-dni-fage-ags-ph-srk-flexibles-pensum-im-stundenlohn"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.390Z",
@@ -195,7 +207,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:18:07.051Z",
+      "validThrough": "2027-01-21T11:48:08.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -230,7 +242,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-und-dipl-pflegefachperson/08069a8b-e1bc-452e-9196-e9bed635e3e1",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.050Z",
+      "crawledAt": "2026-12-22T11:48:08.341Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -289,7 +301,8 @@
         ],
         "en": [
           "specialist-health-50-100-concara-domicil-spitex-bern-bern",
-          "healthcare-professional-and-dipl-nursing-professional-50-100-concara-domicil-spitex-bern-bern"
+          "healthcare-professional-and-dipl-nursing-professional-50-100-concara-domicil-spitex-bern-bern",
+          "fachperson-gesundheit-und-dipl-pflegefachperson-50-100-concara-bern"
         ],
         "de": [
           "fachperson-gesundheit-50-100-concara-bern"
@@ -298,7 +311,8 @@
           "specialiste-en-sante-50-100-concara-domicil-spitex-bern-bern",
           "sante-specialisee-50-100-concara-domicil-spitex-bern-bern",
           "specialiste-de-la-paie-a-80-100-concara-domicil-spitex-bern-bern",
-          "specialiste-en-sante-et-diplome-e-en-soins-infirmiers-50-100-concara-domicil-spitex-bern-bern"
+          "specialiste-en-sante-et-diplome-e-en-soins-infirmiers-50-100-concara-domicil-spitex-bern-bern",
+          "fachperson-gesundheit-und-dipl-pflegefachperson-50-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.387Z",
@@ -316,7 +330,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.050Z",
+      "validThrough": "2027-01-21T11:48:08.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -351,7 +365,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-und-dipl-pflegefachperson-hf/95ab77cd-4ea4-489f-bdf7-abb7f4127d93",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.049Z",
+      "crawledAt": "2026-12-22T11:48:08.340Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -408,6 +422,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-und-dipl-pflegefachperson-hf-50-100-concara-bern"
+        ],
+        "en": [
+          "fachperson-gesundheit-und-dipl-pflegefachperson-hf-50-100-concara-bern"
+        ],
+        "fr": [
+          "fachperson-gesundheit-und-dipl-pflegefachperson-hf-50-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.386Z",
@@ -425,7 +445,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.049Z",
+      "validThrough": "2027-01-21T11:48:08.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +480,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/8aa2c9b5-7362-47a8-a968-7e0393131564",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.047Z",
+      "crawledAt": "2026-12-22T11:48:08.338Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -510,7 +530,11 @@
           "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
         ],
         "fr": [
-          "collaborateur-trice-betreuung-und-pflege-50-100-concara-domicil-spitex-bern-bern"
+          "collaborateur-trice-betreuung-und-pflege-50-100-concara-domicil-spitex-bern-bern",
+          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.385Z",
@@ -528,7 +552,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.047Z",
+      "validThrough": "2027-01-21T11:48:08.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -563,7 +587,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/ed1d2cd6-b360-4097-aaa8-8adacacc03bd",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.046Z",
+      "crawledAt": "2026-12-22T11:48:08.337Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -589,6 +613,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
+        ],
+        "fr": [
+          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.385Z",
@@ -606,7 +636,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.046Z",
+      "validThrough": "2027-01-21T11:48:08.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -641,7 +671,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-als-nachtwache/0ca87799-9922-4151-b444-d5f74760e8ef",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.045Z",
+      "crawledAt": "2026-12-22T11:48:08.335Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -700,13 +730,15 @@
           "fachperson-gesundheit-als-nachtwache-50-100-concara-bern"
         ],
         "en": [
-          "health-care-specialist-as-night-watch-40-concara-domicil-spitex-bern-bern"
+          "health-care-specialist-as-night-watch-40-concara-domicil-spitex-bern-bern",
+          "fachperson-gesundheit-als-nachtwache-50-100-concara-bern"
         ],
         "de": [
           "fachperson-gesundheit-als-nachtwache-40-concara-bern"
         ],
         "fr": [
-          "specialiste-de-la-sante-en-tant-que-surveillant-de-nuit-a-40-concara-domicil-spitex-bern-bern"
+          "specialiste-de-la-sante-en-tant-que-surveillant-de-nuit-a-40-concara-domicil-spitex-bern-bern",
+          "fachperson-gesundheit-als-nachtwache-50-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.327Z",
@@ -724,7 +756,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:18:07.045Z",
+      "validThrough": "2027-01-21T11:48:08.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -759,7 +791,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/pflegeexpert-in-apn-pflege-weiterentwickeln-wirkung-nachhaltig-erzielen-mit-dir/38b657df-720a-4f0d-92da-92fc8f88696c",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.044Z",
+      "crawledAt": "2026-12-22T11:48:08.334Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -811,6 +843,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegeexpert-in-apn-50-100-pflege-weiterentwickeln-wirkung-nachhaltig-erzielen-mit-dir"
+        ],
+        "en": [
+          "pflegeexpert-in-apn-50-100-pflege-weiterentwickeln-wirkung-nachhaltig-erzielen-mit-dir"
+        ],
+        "fr": [
+          "pflegeexpert-in-apn-50-100-pflege-weiterentwickeln-wirkung-nachhaltig-erzielen-mit-dir"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.322Z",
@@ -828,7 +866,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.044Z",
+      "validThrough": "2027-01-21T11:48:08.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -863,7 +901,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-oder-fachperson-gesundheit-in-der-nachtwache/a7a9257d-c0b8-4b79-9006-0edee8e7b6bd",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.042Z",
+      "crawledAt": "2026-12-22T11:48:08.333Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -912,7 +950,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.042Z",
+      "validThrough": "2027-01-21T11:48:08.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -947,7 +985,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/rai-ltcf-supervisor-in/70907f59-e5d4-46c0-ab08-017a1070651f",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.041Z",
+      "crawledAt": "2026-12-22T11:48:08.327Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -973,6 +1011,9 @@
       "previousSlugsByLocale": {
         "it": [
           "rai-ltcf-supervisor-in-60-100-concara-bern"
+        ],
+        "fr": [
+          "rai-ltcf-supervisor-in-60-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-06-12T22:10:10.148Z",
@@ -990,7 +1031,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.041Z",
+      "validThrough": "2027-01-21T11:48:08.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1024,7 +1065,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeitende-pflege-werde-teil-vom-wildesten-team-in-bern/1afee251-507e-45a4-97b4-fe6a1d18859e",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.040Z",
+      "crawledAt": "2026-12-22T11:48:08.326Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1079,10 +1120,12 @@
           "assistant-en-soins-rejoignez-l-equipe-la-plus-sauvage-a-berne-concara-domicil-spitex-bern-bern"
         ],
         "en": [
-          "care-assistant-join-the-wildest-team-in-bern-concara-domicil-spitex-bern-bern"
+          "care-assistant-join-the-wildest-team-in-bern-concara-domicil-spitex-bern-bern",
+          "mitarbeitende-pflege-werde-teil-vom-34-wildesten-34-team-in-bern-concara-bern"
         ],
         "fr": [
-          "assistant-en-soins-rejoignez-l-equipe-la-plus-sauvage-a-berne-concara-domicil-spitex-bern-bern"
+          "assistant-en-soins-rejoignez-l-equipe-la-plus-sauvage-a-berne-concara-domicil-spitex-bern-bern",
+          "mitarbeitende-pflege-werde-teil-vom-34-wildesten-34-team-in-bern-concara-bern"
         ]
       },
       "firstSeenAt": "2026-06-24T21:48:24.266Z",
@@ -1100,7 +1143,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.040Z",
+      "validThrough": "2027-01-21T11:48:08.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1135,7 +1178,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-zusatzfunktion-rai-ltcf-supervisorin/356b7761-15ab-44c7-b754-58206b2190d3",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.039Z",
+      "crawledAt": "2026-12-22T11:48:08.324Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1161,6 +1204,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-mit-zusatzfunktion-rai-ltcf-supervisorin-60-100-concara-belp"
+        ],
+        "en": [
+          "dipl-pflegefachperson-mit-zusatzfunktion-rai-ltcf-supervisorin-60-100-concara-belp"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-mit-zusatzfunktion-rai-ltcf-supervisorin-60-100-concara-belp"
         ]
       },
       "firstSeenAt": "2026-07-12T22:33:30.023Z",
@@ -1178,7 +1227,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.039Z",
+      "validThrough": "2027-01-21T11:48:08.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1213,7 +1262,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/co-teamleiter-in-pflege/76ca6eba-10ef-46ed-8568-ccd23002156b",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.035Z",
+      "crawledAt": "2026-12-22T11:48:08.322Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1244,7 +1293,14 @@
           "co-teamleiter-in-pflege-concara-bern"
         ],
         "de": [
-          "teamleiter-in-pflege-80-100-concara-bern-qj0e8g"
+          "teamleiter-in-pflege-80-100-concara-bern-qj0e8g",
+          "co-teamleiter-in-pflege-concara-bern"
+        ],
+        "en": [
+          "co-teamleiter-in-pflege-concara-bern"
+        ],
+        "fr": [
+          "co-teamleiter-in-pflege-concara-bern"
         ]
       },
       "firstSeenAt": "2026-07-13T12:30:51.705Z",
@@ -1262,7 +1318,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.035Z",
+      "validThrough": "2027-01-21T11:48:08.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1297,7 +1353,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachfrau-mann-oder-fachfrau-mann-gesundheit/901629a6-6754-4aa2-92a4-848adaeeb7a8",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.033Z",
+      "crawledAt": "2026-12-22T11:48:08.320Z",
       "addressLocality": "Münchenbuchsee",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1346,7 +1402,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.033Z",
+      "validThrough": "2027-01-21T11:48:08.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1381,7 +1437,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit/370fa34c-c2f0-4b89-9955-628e01014956",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.031Z",
+      "crawledAt": "2026-12-22T11:48:08.318Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1430,6 +1486,12 @@
         "it": [
           "fachperson-gesundheit-mit-tagesverantwortung-40-100-im-zentrum-von-bern-im-zentrum-des",
           "fachperson-gesundheit-40-100-concara-bern"
+        ],
+        "en": [
+          "fachperson-gesundheit-40-100-concara-bern"
+        ],
+        "fr": [
+          "fachperson-gesundheit-40-100-concara-bern"
         ]
       },
       "previousSlugs": [
@@ -1451,7 +1513,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:18:07.031Z",
+      "validThrough": "2027-01-21T11:48:08.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1486,7 +1548,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/pflegefachpersonen-arbeiten-mit-schoenster-aussicht-ueber-belp/046c5c92-34cd-4751-8812-aa4650c357bd",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.030Z",
+      "crawledAt": "2026-12-22T11:48:08.316Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1530,10 +1592,12 @@
           "pflegefachpersonen-arbeiten-mit-schonster-aussicht-uber-belp-concara-belp-4k0l9p"
         ],
         "en": [
-          "nurses-working-with-the-most-beautiful-view-over-belp-concara-domicil-spitex-bern-belp"
+          "nurses-working-with-the-most-beautiful-view-over-belp-concara-domicil-spitex-bern-belp",
+          "pflegefachpersonen-arbeiten-mit-schonster-aussicht-uber-belp-concara-belp"
         ],
         "fr": [
-          "infirmieres-travailler-avec-la-plus-belle-vue-sur-belp-concara-domicil-spitex-bern-belp"
+          "infirmieres-travailler-avec-la-plus-belle-vue-sur-belp-concara-domicil-spitex-bern-belp",
+          "pflegefachpersonen-arbeiten-mit-schonster-aussicht-uber-belp-concara-belp"
         ]
       },
       "firstSeenAt": "2026-09-04T13:28:28.060Z",
@@ -1551,7 +1615,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.030Z",
+      "validThrough": "2027-01-21T11:48:08.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1586,7 +1650,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-und-dipl-pflegefachperson-hf/4ce14469-b7cc-49b1-87e7-d09b6203f03c",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.028Z",
+      "crawledAt": "2026-12-22T11:48:08.315Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1633,7 +1697,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.028Z",
+      "validThrough": "2027-01-21T11:48:08.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1668,7 +1732,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/370d319b-a8bd-42a9-8927-2e4dc3cf43b0",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:07.026Z",
+      "crawledAt": "2026-12-22T11:48:08.313Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1694,6 +1758,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-betreuung-und-pflege-30-100-concara-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-betreuung-und-pflege-30-100-concara-bern"
+        ],
+        "fr": [
+          "mitarbeiter-in-betreuung-und-pflege-30-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-09-25T14:45:16.118Z",
@@ -1711,7 +1781,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:07.026Z",
+      "validThrough": "2027-01-21T11:48:08.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1746,7 +1816,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-fachverantwortung/4424e546-dfc4-4eb1-9165-b550410121ee",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.948Z",
+      "crawledAt": "2026-12-22T11:48:08.192Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1772,6 +1842,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-mit-fachverantwortung-60-100-concara-bern"
+        ],
+        "en": [
+          "dipl-pflegefachperson-mit-fachverantwortung-60-100-concara-bern"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-mit-fachverantwortung-60-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-05-19T15:48:33.335Z",
@@ -1789,7 +1865,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.948Z",
+      "validThrough": "2027-01-21T11:48:08.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1824,7 +1900,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-mit-erfahrung-im-akut-und-langzeitbereich/d4c01a83-aae2-4ea8-bec0-ab8010d285e1",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.947Z",
+      "crawledAt": "2026-12-22T11:48:08.190Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1878,7 +1954,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.947Z",
+      "validThrough": "2027-01-21T11:48:08.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1913,7 +1989,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/teamleiter-in-pflege/99157345-a9f9-46d0-b807-c3a7a9046229",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.946Z",
+      "crawledAt": "2026-12-22T11:48:08.183Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1962,7 +2038,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.946Z",
+      "validThrough": "2027-01-21T11:48:08.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1996,7 +2072,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachfrau-mann-hauswirtschaft-efz/4ac8d4c8-789d-4899-9cfa-ea35a998c7c7",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.943Z",
+      "crawledAt": "2026-12-22T11:48:08.177Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2047,7 +2123,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.943Z",
+      "validThrough": "2027-01-21T11:48:08.177Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2082,7 +2158,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege-ags-oder-pflegehelfer-in-srk/ac8a9746-1494-4fba-8ea4-327b16bef2da",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.942Z",
+      "crawledAt": "2026-12-22T11:48:08.171Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2133,7 +2209,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.942Z",
+      "validThrough": "2027-01-21T11:48:08.171Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2168,7 +2244,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachverantwortung-pflege-pflegeexpertin-apn-oder-fh/6a9f50d8-a917-4c23-8ff6-d08a8506f465",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.941Z",
+      "crawledAt": "2026-12-22T11:48:08.169Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2202,14 +2278,16 @@
           "fachverantwortung-pflege-pflegeexpertin-apn-oder-fh-60-100-concara-bern"
         ],
         "en": [
-          "pflegeexpertin-apn-oder-fachverantwortliche-person-60-100-deine-expertise-im-zentrum"
+          "pflegeexpertin-apn-oder-fachverantwortliche-person-60-100-deine-expertise-im-zentrum",
+          "fachverantwortung-pflege-pflegeexpertin-apn-oder-fh-60-100-concara-bern"
         ],
         "de": [
           "pflegeexpertin-apn-oder-fachverantwortliche-person-60-100-deine-expertise-im-zentrum",
           "fachverantwortung-pflege-60-100-pflegeexpertin-anp-oder-fh-concara-bern"
         ],
         "fr": [
-          "pflegeexpertin-apn-oder-fachverantwortliche-person-60-100-deine-expertise-im-zentrum"
+          "pflegeexpertin-apn-oder-fachverantwortliche-person-60-100-deine-expertise-im-zentrum",
+          "fachverantwortung-pflege-pflegeexpertin-apn-oder-fh-60-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-10-17T09:24:07.139Z",
@@ -2227,7 +2305,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:18:06.941Z",
+      "validThrough": "2027-01-21T11:48:08.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2262,7 +2340,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-oder-fachperson-gesundheit-als-nachtwache/c8254b8e-41ae-4db2-95d7-f9cd7341d7b6",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.939Z",
+      "crawledAt": "2026-12-22T11:48:08.155Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2313,7 +2391,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.939Z",
+      "validThrough": "2027-01-21T11:48:08.155Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2348,7 +2426,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-entwicklungsperspektiven/24825d9f-86a5-423f-842f-eb60beac273a",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.937Z",
+      "crawledAt": "2026-12-22T11:48:08.152Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2402,7 +2480,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.937Z",
+      "validThrough": "2027-01-21T11:48:08.152Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2437,7 +2515,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit/dde1ac0d-1063-4bbc-9e76-d3c2873364a6",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.936Z",
+      "crawledAt": "2026-12-22T11:48:08.150Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2498,7 +2576,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.936Z",
+      "validThrough": "2027-01-21T11:48:08.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2533,7 +2611,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege-ags-srk/c5879c57-5840-4fe6-987f-54d3d1abf47a",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.934Z",
+      "crawledAt": "2026-12-22T11:48:08.146Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2584,7 +2662,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T23:18:06.934Z",
+      "validThrough": "2027-01-25T11:48:08.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2618,7 +2696,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/300c7818-f75c-4b71-a4ee-8c890cc635d5",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.933Z",
+      "crawledAt": "2026-12-22T11:48:08.144Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2669,7 +2747,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:18:06.933Z",
+      "validThrough": "2027-02-04T11:48:08.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2703,7 +2781,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/ec6bb241-a366-4c82-b6d2-21d0845b9c2b",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.932Z",
+      "crawledAt": "2026-12-22T11:48:08.138Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2752,7 +2830,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:18:06.932Z",
+      "validThrough": "2027-02-04T11:48:08.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2787,7 +2865,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-pflege-und-betreuung-srk-oder-ags/1d0e190a-9aab-48a3-8f4e-85a923c49a76",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.931Z",
+      "crawledAt": "2026-12-22T11:48:08.136Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2836,6 +2914,12 @@
         ],
         "de": [
           "mit-herz-hand-und-verstand-mitarbeiter-in-betreuung-und-pflege-40-100-gesucht-concara-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-pflege-und-betreuung-srk-oder-ags-40-100-concara-bern"
+        ],
+        "fr": [
+          "mitarbeiter-in-pflege-und-betreuung-srk-oder-ags-40-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:49.265Z",
@@ -2853,7 +2937,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:18:06.931Z",
+      "validThrough": "2027-01-21T11:48:08.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2888,7 +2972,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-pflege-wir-ziehen-um-zieh-mit/a2f2827c-de38-472d-850b-e0160d9c353c",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.929Z",
+      "crawledAt": "2026-12-22T11:48:08.131Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2937,7 +3021,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T23:18:06.929Z",
+      "validThrough": "2027-02-09T11:48:08.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2971,7 +3055,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson/90c50db5-7ccc-4928-a368-69cb8f8a08db",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.927Z",
+      "crawledAt": "2026-12-22T11:48:08.129Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3026,13 +3110,15 @@
           "dipl-professionista-infermieristico-con-responsabilita-quotidiana-40-100-al-centro-nel-mezzo-della-vita-concara-domicil-spitex-91d3dad2bc"
         ],
         "en": [
-          "dipl-nursing-professional-with-day-to-day-responsibility-40-100-in-the-center-in-the-middle-of-life-concara-domicil"
+          "dipl-nursing-professional-with-day-to-day-responsibility-40-100-in-the-center-in-the-middle-of-life-concara-domicil",
+          "dipl-pflegefachperson-40-100-concara-bern"
         ],
         "de": [
           "dipl-pflegefachperson-mit-tagesverantwortung-40-100-mitten-im-zentrum-mitten-im-leben"
         ],
         "fr": [
-          "dipl-specialiste-des-soins-infirmiers-avec-responsabilite-quotidienne-40-100-au-centre-au-milieu-de-la-vie-concara"
+          "dipl-specialiste-des-soins-infirmiers-avec-responsabilite-quotidienne-40-100-au-centre-au-milieu-de-la-vie-concara",
+          "dipl-pflegefachperson-40-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-08-13T22:09:29.910Z",
@@ -3050,7 +3136,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:18:06.927Z",
+      "validThrough": "2027-01-21T11:48:08.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3085,7 +3171,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-demenzerfahrung/825f97f6-a96f-4292-9a21-879fcaa12b71",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.925Z",
+      "crawledAt": "2026-12-22T11:48:08.124Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3134,7 +3220,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T23:18:06.925Z",
+      "validThrough": "2027-02-10T11:48:08.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3169,7 +3255,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-oder-fachperson-gesundheit-als-nachtwache/94647241-e8f2-4986-aed9-2d798ed3380b",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.924Z",
+      "crawledAt": "2026-12-22T11:48:08.123Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3220,7 +3306,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T23:18:06.924Z",
+      "validThrough": "2027-02-09T11:48:08.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3255,7 +3341,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-oder-dipl-pflegefachperson-mit-tagesverantwortung/1ba8339c-e443-47fc-b6c2-fa3a655b469f",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.922Z",
+      "crawledAt": "2026-12-22T11:48:08.121Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3306,7 +3392,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T23:18:06.922Z",
+      "validThrough": "2027-02-20T11:48:08.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3341,7 +3427,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-hotellerie-hauswirtschaft/5f335818-dea7-4f45-b33a-c9a777310994",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.920Z",
+      "crawledAt": "2026-12-22T11:48:08.111Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3390,7 +3476,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T23:18:06.920Z",
+      "validThrough": "2027-02-23T11:48:08.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3425,7 +3511,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-kueche/3b68c8d5-7979-4257-85cd-09e499b98c3c",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.919Z",
+      "crawledAt": "2026-12-22T11:48:08.100Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3476,7 +3562,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T23:18:06.919Z",
+      "validThrough": "2027-02-23T11:48:08.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3510,7 +3596,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/1c51ebf6-c47e-4872-a9bd-017f9f872ff7",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.917Z",
+      "crawledAt": "2026-12-22T11:48:08.098Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3561,7 +3647,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.917Z",
+      "validThrough": "2027-01-21T11:48:08.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3596,7 +3682,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/senior-fachspezialist-in-payroll/62e6801a-6e7b-4189-acb7-ffa593c5fabb",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.916Z",
+      "crawledAt": "2026-12-22T11:48:08.067Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3645,7 +3731,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T23:18:06.916Z",
+      "validThrough": "2027-02-24T11:48:08.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3679,7 +3765,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-als-co-teamleitung/378778a0-16aa-4940-b603-53360bf7367d",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.915Z",
+      "crawledAt": "2026-12-22T11:48:08.054Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3730,7 +3816,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:18:06.915Z",
+      "validThrough": "2027-02-25T11:48:08.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3764,7 +3850,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-mit-zusatzfunktion-efz/52e893bd-72db-4078-8946-6f8dd379d604",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.912Z",
+      "crawledAt": "2026-12-22T11:48:08.052Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3828,11 +3914,16 @@
           "koch-kochin-mit-zusatzfunktion-efz-100-concara-bern"
         ],
         "en": [
-          "koch-kochin-efz-50-100-concara-bern"
+          "koch-kochin-efz-50-100-concara-bern",
+          "koch-kochin-mit-zusatzfunktion-efz-100-concara-bern"
         ],
         "fr": [
           "koch-kochin-efz-50-100-concara-bern",
-          "cuisiniere-chef-efz-50-100-concara-domicil-spitex-bern-bern"
+          "cuisiniere-chef-efz-50-100-concara-domicil-spitex-bern-bern",
+          "koch-kochin-mit-zusatzfunktion-efz-100-concara-bern"
+        ],
+        "de": [
+          "koch-kochin-mit-zusatzfunktion-efz-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-08-15T09:47:23.683Z",
@@ -3850,7 +3941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.912Z",
+      "validThrough": "2027-01-21T11:48:08.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3885,7 +3976,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachverantwortliche-r-pflege/bca987d3-9cd3-45ce-998c-bf1d774fe6a6",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.905Z",
+      "crawledAt": "2026-12-22T11:48:08.040Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3928,7 +4019,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.905Z",
+      "validThrough": "2027-01-21T11:48:08.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3963,7 +4054,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-fachverantwortung-pflege/ff5c09ac-23f0-4753-bffa-9664a5564cba",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.903Z",
+      "crawledAt": "2026-12-22T11:48:08.032Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4012,7 +4103,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:18:06.903Z",
+      "validThrough": "2027-03-03T11:48:08.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4047,7 +4138,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/betriebsleiter-in-friedensapotheke/da23f0d4-3a1b-4b73-8521-6e9f9e75f369",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.901Z",
+      "crawledAt": "2026-12-22T11:48:08.021Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4127,7 +4218,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:18:06.901Z",
+      "validThrough": "2027-03-03T11:48:08.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4162,7 +4253,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiterin-betreuung-und-pflege-im-nachtdienst/bf0d708f-451c-4463-bae5-d2a5ddc7578d",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.900Z",
+      "crawledAt": "2026-12-22T11:48:08.019Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4204,6 +4295,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-betreuung-und-pflege-im-nachtdienst-60-80-concara-belp"
+        ],
+        "en": [
+          "mitarbeiterin-betreuung-und-pflege-im-nachtdienst-60-80-concara-belp"
+        ],
+        "fr": [
+          "mitarbeiterin-betreuung-und-pflege-im-nachtdienst-60-80-concara-belp"
         ]
       },
       "firstSeenAt": "2026-12-15T05:59:23.492Z",
@@ -4221,7 +4318,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:18:06.900Z",
+      "validThrough": "2027-03-15T11:48:08.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4256,7 +4353,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/hauptberufliche-r-berufsbildner-in-pflege/830991e9-1569-427e-b665-8167d11b5fcc",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.895Z",
+      "crawledAt": "2026-12-22T11:48:08.000Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4304,6 +4401,12 @@
       "previousSlugsByLocale": {
         "it": [
           "hauptberufliche-r-berufsbildner-in-pflege-60-100-concara-bern"
+        ],
+        "en": [
+          "hauptberufliche-r-berufsbildner-in-pflege-60-100-concara-bern"
+        ],
+        "fr": [
+          "hauptberufliche-r-berufsbildner-in-pflege-60-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-12-15T05:59:23.489Z",
@@ -4321,7 +4424,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:18:06.895Z",
+      "validThrough": "2027-03-15T11:48:08.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4356,7 +4459,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/berufsbildungsverantwortliche-r-pflege/751cf4f8-2c55-4b13-9d46-2b46b93c0f10",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.891Z",
+      "crawledAt": "2026-12-22T11:48:07.998Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4404,6 +4507,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufsbildungsverantwortliche-r-pflege-60-100-concara-bern"
+        ],
+        "en": [
+          "berufsbildungsverantwortliche-r-pflege-60-100-concara-bern"
+        ],
+        "fr": [
+          "berufsbildungsverantwortliche-r-pflege-60-100-concara-bern"
         ]
       },
       "firstSeenAt": "2026-12-15T05:59:23.487Z",
@@ -4421,7 +4530,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:18:06.891Z",
+      "validThrough": "2027-03-15T11:48:07.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4456,7 +4565,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit/e0ad4541-4270-40f4-9e18-b32f431a9e66",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.884Z",
+      "crawledAt": "2026-12-22T11:48:07.985Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4503,6 +4612,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-50-90-concara-thun"
+        ],
+        "en": [
+          "fachperson-gesundheit-50-90-concara-thun"
+        ],
+        "fr": [
+          "fachperson-gesundheit-50-90-concara-thun"
         ]
       },
       "firstSeenAt": "2026-12-15T05:59:23.475Z",
@@ -4520,7 +4635,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:18:06.884Z",
+      "validThrough": "2027-03-15T11:48:07.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4554,7 +4669,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/3ca0d99a-6e29-49ee-b63a-d231ecfbce53",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.879Z",
+      "crawledAt": "2026-12-22T11:48:07.973Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4586,6 +4701,9 @@
         ],
         "fr": [
           "koch-kochin-efz-80-100-concara-bern-2"
+        ],
+        "de": [
+          "koch-kochin-efz-80-100-concara-bern-2"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:49.270Z",
@@ -4603,7 +4721,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:18:06.879Z",
+      "validThrough": "2027-01-21T11:48:07.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4638,7 +4756,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dauernachtwache-als-dipl-pflegefachperson/8a131289-3d81-4ef2-94bc-48763d06f2e9",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:18:06.857Z",
+      "crawledAt": "2026-12-22T11:48:07.964Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4689,50 +4807,51 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:18:06.857Z",
+      "validThrough": "2027-03-18T11:48:07.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "concara-f0066311d0db",
-      "slug": "collaboratore-trice-service-restaurant-40-concara-domicil-spitex-bern",
+      "id": "concara-cbb9bf30486c",
+      "slug": "dipl-pflegefachperson-hf-80-100-concara-bern",
       "slugByLocale": {
-        "it": "collaboratore-trice-service-restaurant-40-concara-domicil-spitex-bern",
-        "en": "associate-service-restaurant-40-concara-domicil-spitex-bern-bern",
-        "de": "mitarbeiter-in-service-restaurant-40-concara-bern",
-        "fr": "collaborateur-trice-service-restaurant-40-concara-domicil-spitex-bern-bern"
+        "de": "dipl-pflegefachperson-hf-80-100-concara-bern",
+        "it": "dipl-pflegefachperson-hf-80-100-concara-bern",
+        "en": "dipl-pflegefachperson-hf-80-100-concara-bern",
+        "fr": "dipl-pflegefachperson-hf-80-100-concara-bern"
       },
       "company": "Concara (Domicil & Spitex Bern)",
       "companyKey": "concara",
       "companyDomain": "concara.ch",
-      "title": "Mitarbeiter:in Service Restaurant 40%",
+      "title": "Dipl. Pflegefachperson HF 80–100 %",
       "titleByLocale": {
-        "it": "Collaboratore/trice Service Restaurant 40%",
-        "en": "Associate Service Restaurant 40%",
-        "de": "Mitarbeiter:in Service Restaurant 40%",
-        "fr": "Collaborateur/trice Service Restaurant 40%"
+        "de": "Dipl. Pflegefachperson HF 80–100 %",
+        "it": "Dipl. Pflegefachperson HF 80–100 %",
+        "en": "Dipl. Pflegefachperson HF 80–100 %",
+        "fr": "Dipl. Pflegefachperson HF 80–100 %"
       },
-      "description": "Aufgaben:\n• Du bist verantwortlich für die freundliche, herzliche und aufmerksame Betreuung unserer Gäste vom Empfang bis zur Verabschiedung\n\n• Du stellst ein angenehmes und gepflegtes Gästeerlebnis durch einen serviceorientierten Auftritt sicher\n\n• Du bist die kompetente Ansprechperson für Anliegen und Wünsche unserer Gäste\n\n• Du führst selbständig die Kasse (Inkasso) gemäss Betriebsvorgaben\n\n• Du sorgst für die Einhaltung der wirtschaftlichen und ökologischen Vorgaben sowie der Arbeitssicherheit\n\n• Du hältst die persönlichen und betrieblichen Hygienestandards ein\n\nAnforderungen:\n• Du hast eine Ausbildung als Restaurantsangestellte:r EBA absolviert\n\n• Du bringst Berufserfahrung aus dem Bereich Service mit\n\n• Du hast Verständnis und Einfühlungsvermögen für ältere Menschen\n\n• Du pflegst gute Umgangsformen und bist ein:e Teamplayer:in\n\n• Flexibilität, Einsatzbereitschaft und Verantwortungsbewusstsein zeichnen dich aus\n\n• Du hast gute Deutschkenntnisse\n\n• Du hast ein gepflegtes Erscheinungsbild und arbeitest effizient und sorgfältig\n\n• Du bist bereit, auch an Wochenenden und Feiertagen zu arbeiten\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\n• Eigenverantwortliches Handeln in einem motivierten und fördernden Arbeitsklima\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Schwabgut leben ältere Menschen in familiärer Atmosphäre in elf Hausgemeinschaften, davon wird eine italienisch sprechend mit mediterranem Flair geführt.",
+      "description": "Aufgaben:\n• Du stellst gemeinsam mit deinem Team eine qualitativ hochstehende, individuelle und personenzentrierte Pflege und Betreuung von Menschen mit Demenz sicher.\n\n• Du übernimmst Verantwortung für den Pflegeprozess und begleitest auch komplexe Pflegesituationen fachlich kompetent.\n\n• Du unterstützt und begleitest Studierende der Pflege HF im Berufsalltag und förderst ihre fachliche und persönliche Entwicklung.\n\n• Du schaffst gemeinsam mit deinem Team ein Lernumfeld, in dem Fragen, Mitdenken und gegenseitiges Lernen ausdrücklich erwünscht sind.\n\n• Du übernimmst Verantwortung im Pflegealltag und sorgst für eine professionelle Zusammenarbeit mit Angehörigen und interprofessionellen Partnern.\n\n• Du bringst deine Erfahrungen, Ideen und dein Fachwissen aktiv in die Weiterentwicklung unseres Ausbildungshauses ein.\n\nAnforderungen:\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF oder eine gleichwertige, in der Schweiz anerkannte Ausbildung\n\n• Freude an der Pflege und Betreuung von Menschen mit Demenz\n\n• Interesse an der Begleitung und Förderung von Studierenden\n\n• Bereitschaft, neue Wege zu gehen und Veränderungen aktiv mitzugestalten\n\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise\n\n• Teamfähigkeit, Offenheit und Freude am gemeinsamen Lernen\n\n• Gute Deutschkenntnisse\n\nWir bieten:\n• Mitgestalten statt nur mitarbeiten: Du wirst Teil eines innovativen Ausbildungskonzepts und kannst deine Erfahrungen und Ideen aktiv einbringen.\n\n• Gemeinsam wachsen: Du arbeitest in einem engagierten Team, in dem Wissen geteilt und gegenseitiges Lernen gefördert wird.\n\n• Deine Entwicklung liegt uns am Herzen: Wir unterstützen interne und externe Aus- und Weiterbildungen finanziell und/oder mit Zeit.\n\n• Ferien, die ihren Namen verdienen: 5 Wochen Ferien, ab 45 Jahren 6 Wochen und ab 55 Jahren 7 Wochen.\n\n• Ein Team, das zusammenhält: Dich erwartet ein herzliches und kompetentes Team mit einer wertschätzenden Unternehmenskultur.\n\n• Gut versorgt im Arbeitsalltag: Kaffee, Tee und frisches Obst sowie vergünstigte Mittagsangebote.\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nEin besonderer Ort. Ein neues Ausbildungskonzept. Deine Chance, mitzugestalten.\nDas Domicil Kompetenzzentrum Demenz Elfenau bietet Menschen mit Demenz ein familiäres Zuhause, in dem ihre individuellen Bedürfnisse und ihre Lebensqualität im Mittelpunkt stehen.\n\nMit unserem Ausbildungshaus Elfenau gehen wir neue Wege in der Pflegeausbildung. Hier verbinden wir professionelle Pflege und Betreuung mit praxisnahem Lernen. Studierende der Pflege HF werden gezielt in den Pflegealltag eingebunden und durch erfahrene Pflegefachpersonen begleitet.\n\nFür diese spannende Aufgabe suchen wir eine engagierte Persönlichkeit, die ihre Fachkompetenz einbringt, Freude an der Zusammenarbeit mit Studierenden hat und die Zukunft der Pflege aktiv mitgestalten möchte. Im Ausbildungshaus Elfenau verbinden wir Erfahrung mit neuen Ideen, fachliche Kompetenz mit Menschlichkeit und Pflege mit Bildung. Gestalte mit uns die Pflege von heute und die Ausbildung von morgen.",
       "descriptionByLocale": {
-        "it": "Compiti:\n• Sei responsabile della cura amichevole, calda e attenta dei nostri ospiti dalla reception all'addio\n\n• Garantisci un'esperienza piacevole e curata dagli ospiti attraverso un aspetto orientato al servizio\n\n• Lei è la persona competente per le preoccupazioni e i desideri dei nostri ospiti\n\n• Gestisci in modo indipendente il denaro (raccolta debito) secondo le specifiche operative\n\n• Garantisci il rispetto dei requisiti economici e ambientali e della sicurezza sul lavoro\n\n• Tu rispetti gli standard di igiene personali e operativi\n\nRequisiti\n• Hai completato la formazione come dipendente del ristorante:r EBA\n\n• Porti esperienza professionale dal campo del servizio\n\n• Hai comprensione ed empatia per le persone anziane\n\n• Si mantiene buone maniere e sono un:e giocatore di squadra:in\n\n• Flessibilità, impegno e un senso di responsabilità ti distinguono\n\n• Hai una buona conoscenza del tedesco\n\n• Hai un aspetto ben curato e lavorare in modo efficiente e con attenzione\n\n• Siete pronti a lavorare anche nei fine settimana e nelle vacanze\n\nOffriamo:\n• 5 settimane di vacanza, da 45 anni 6 settimane, da 55 anni 7 settimane\n\n• Remunerazione funzionale e basata sulle prestazioni e benefici sociali attraenti\n\n• Team competente, impegnato e collaborativo\n\n• Cultura aziendale apprezzata e cultura della leadership orientata al valore\n\n• Agire responsabilmente in un ambiente di lavoro motivato e di sostegno\n\nDomicil offre ai cittadini anziani servizi stazionari nella cura e nella cura. Con più di 20 sedi e circa 1.600 dipendenti, Domicil è il numero 1 in assistenza a lungo termine nel Cantone di Berna. Sotto l'ombrello di Concara, ci impegniamo ad una fornitura integrata a tutto tondo insieme a Spitex Bern.\n\nA Domicil Schwabgut, gli anziani vivono in un'atmosfera familiare in undici famiglie, una delle quali parla italiano con un tocco mediterraneo.",
-        "en": "Tasks:\n• You are responsible for the friendly, warm and attentive care of our guests from reception to farewell\n\n• You ensure a pleasant and well-kept guest experience through a service-oriented appearance\n\n• You are the competent contact person for concerns and wishes of our guests\n\n• You independently manage the cash (debt collection) according to operating specifications\n\n• You ensure compliance with economic and environmental requirements as well as occupational safety\n\n• You comply with personal and operational hygiene standards\n\nRequirements\n• You have completed training as a restaurant employee:r EBA\n\n• You bring professional experience from the field of service\n\n• You have understanding and empathy for older people\n\n• You maintain good manners and are a:e team player:in\n\n• Flexibility, commitment and a sense of responsibility distinguish you\n\n• You have a good knowledge of German\n\n• You have a well-groomed appearance and work efficiently and carefully\n\n• You’re ready to work on weekends and holidays too\n\nWe offer:\n• 5 weeks holiday, from 45 years 6 weeks, from 55 years 7 weeks\n\n• Functional and performance-based remuneration and attractive social benefits\n\n• Competent, committed and collaborative team\n\n• Appreciative corporate culture and value-oriented leadership culture\n\n• Acting responsibly in a motivated and supportive working environment\n\nDomicil offers senior citizens stationary services in care and care. With more than 20 locations and around 1,600 employees, Domicil is the number 1 in long-term care in the canton of Bern. Under the umbrella of Concara, we are committed to an integrated all-round supply together with Spitex Bern.\n\nIn Domicil Schwabgut, older people live in a family atmosphere in eleven households, one of which is Italian-speaking with a Mediterranean flair.",
-        "de": "Aufgaben:\n• Du bist verantwortlich für die freundliche, herzliche und aufmerksame Betreuung unserer Gäste vom Empfang bis zur Verabschiedung\n\n• Du stellst ein angenehmes und gepflegtes Gästeerlebnis durch einen serviceorientierten Auftritt sicher\n\n• Du bist die kompetente Ansprechperson für Anliegen und Wünsche unserer Gäste\n\n• Du führst selbständig die Kasse (Inkasso) gemäss Betriebsvorgaben\n\n• Du sorgst für die Einhaltung der wirtschaftlichen und ökologischen Vorgaben sowie der Arbeitssicherheit\n\n• Du hältst die persönlichen und betrieblichen Hygienestandards ein\n\nAnforderungen:\n• Du hast eine Ausbildung als Restaurantsangestellte:r EBA absolviert\n\n• Du bringst Berufserfahrung aus dem Bereich Service mit\n\n• Du hast Verständnis und Einfühlungsvermögen für ältere Menschen\n\n• Du pflegst gute Umgangsformen und bist ein:e Teamplayer:in\n\n• Flexibilität, Einsatzbereitschaft und Verantwortungsbewusstsein zeichnen dich aus\n\n• Du hast gute Deutschkenntnisse\n\n• Du hast ein gepflegtes Erscheinungsbild und arbeitest effizient und sorgfältig\n\n• Du bist bereit, auch an Wochenenden und Feiertagen zu arbeiten\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\n• Eigenverantwortliches Handeln in einem motivierten und fördernden Arbeitsklima\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Schwabgut leben ältere Menschen in familiärer Atmosphäre in elf Hausgemeinschaften, davon wird eine italienisch sprechend mit mediterranem Flair geführt.",
-        "fr": "Tâches :\n• Vous êtes responsable du soin amical, chaleureux et attentif de nos invités de la réception aux adieux\n\n• Vous assurez une expérience d'invité agréable et bien gardée à travers une apparence orientée service\n\n• Vous êtes la personne de contact compétente pour les préoccupations et les souhaits de nos invités\n\n• Vous gérez de manière indépendante les espèces (collecte de dettes) selon les spécifications opérationnelles\n\n• Vous assurez le respect des exigences économiques et environnementales ainsi que la sécurité au travail\n\n• Vous respectez les normes d'hygiène personnelle et opérationnelle\n\nExigences\n• Vous avez terminé la formation comme employé de restaurant:r EBA\n\n• Vous apportez une expérience professionnelle dans le domaine du service\n\n• Vous avez de la compréhension et de l'empathie pour les personnes âgées\n\n• Vous maintenez de bonnes manières et êtes un:e joueur d'équipe:in\n\n• La flexibilité, l'engagement et le sens des responsabilités vous distinguent\n\n• Vous avez une bonne connaissance de l'allemand\n\n• Vous avez une apparence soignée et travaillez efficacement et soigneusement\n\n• Vous êtes prêt à travailler les week-ends et jours fériés aussi\n\nNous offrons:\n• 5 semaines de vacances, à partir de 45 ans 6 semaines, à partir de 55 ans 7 semaines\n\n• Rémunération fonctionnelle et axée sur les résultats et avantages sociaux attrayants\n\n• Équipe compétente, engagée et collaborative\n\n• Appréciation de la culture d'entreprise et de la culture du leadership axée sur la valeur\n\n• Agir de façon responsable dans un environnement de travail motivé et favorable\n\nDomicil offre aux personnes âgées des services fixes de soins. Avec plus de 20 places et environ 1600 employés, Domicil est le numéro 1 des soins de longue durée dans le canton de Berne. Sous l'égide de Concara, nous nous engageons à une offre globale intégrée avec Spitex Bern.\n\nÀ Domicil Schwabgut, les personnes âgées vivent dans une atmosphère familiale dans onze foyers, dont l'un parle l'italien avec un style méditerranéen."
+        "de": "Aufgaben:\n• Du stellst gemeinsam mit deinem Team eine qualitativ hochstehende, individuelle und personenzentrierte Pflege und Betreuung von Menschen mit Demenz sicher.\n\n• Du übernimmst Verantwortung für den Pflegeprozess und begleitest auch komplexe Pflegesituationen fachlich kompetent.\n\n• Du unterstützt und begleitest Studierende der Pflege HF im Berufsalltag und förderst ihre fachliche und persönliche Entwicklung.\n\n• Du schaffst gemeinsam mit deinem Team ein Lernumfeld, in dem Fragen, Mitdenken und gegenseitiges Lernen ausdrücklich erwünscht sind.\n\n• Du übernimmst Verantwortung im Pflegealltag und sorgst für eine professionelle Zusammenarbeit mit Angehörigen und interprofessionellen Partnern.\n\n• Du bringst deine Erfahrungen, Ideen und dein Fachwissen aktiv in die Weiterentwicklung unseres Ausbildungshauses ein.\n\nAnforderungen:\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF oder eine gleichwertige, in der Schweiz anerkannte Ausbildung\n\n• Freude an der Pflege und Betreuung von Menschen mit Demenz\n\n• Interesse an der Begleitung und Förderung von Studierenden\n\n• Bereitschaft, neue Wege zu gehen und Veränderungen aktiv mitzugestalten\n\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise\n\n• Teamfähigkeit, Offenheit und Freude am gemeinsamen Lernen\n\n• Gute Deutschkenntnisse\n\nWir bieten:\n• Mitgestalten statt nur mitarbeiten: Du wirst Teil eines innovativen Ausbildungskonzepts und kannst deine Erfahrungen und Ideen aktiv einbringen.\n\n• Gemeinsam wachsen: Du arbeitest in einem engagierten Team, in dem Wissen geteilt und gegenseitiges Lernen gefördert wird.\n\n• Deine Entwicklung liegt uns am Herzen: Wir unterstützen interne und externe Aus- und Weiterbildungen finanziell und/oder mit Zeit.\n\n• Ferien, die ihren Namen verdienen: 5 Wochen Ferien, ab 45 Jahren 6 Wochen und ab 55 Jahren 7 Wochen.\n\n• Ein Team, das zusammenhält: Dich erwartet ein herzliches und kompetentes Team mit einer wertschätzenden Unternehmenskultur.\n\n• Gut versorgt im Arbeitsalltag: Kaffee, Tee und frisches Obst sowie vergünstigte Mittagsangebote.\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nEin besonderer Ort. Ein neues Ausbildungskonzept. Deine Chance, mitzugestalten.\nDas Domicil Kompetenzzentrum Demenz Elfenau bietet Menschen mit Demenz ein familiäres Zuhause, in dem ihre individuellen Bedürfnisse und ihre Lebensqualität im Mittelpunkt stehen.\n\nMit unserem Ausbildungshaus Elfenau gehen wir neue Wege in der Pflegeausbildung. Hier verbinden wir professionelle Pflege und Betreuung mit praxisnahem Lernen. Studierende der Pflege HF werden gezielt in den Pflegealltag eingebunden und durch erfahrene Pflegefachpersonen begleitet.\n\nFür diese spannende Aufgabe suchen wir eine engagierte Persönlichkeit, die ihre Fachkompetenz einbringt, Freude an der Zusammenarbeit mit Studierenden hat und die Zukunft der Pflege aktiv mitgestalten möchte. Im Ausbildungshaus Elfenau verbinden wir Erfahrung mit neuen Ideen, fachliche Kompetenz mit Menschlichkeit und Pflege mit Bildung. Gestalte mit uns die Pflege von heute und die Ausbildung von morgen.",
+        "it": "Aufgaben:\n• Du stellst gemeinsam mit deinem Team eine qualitativ hochstehende, individuelle und personenzentrierte Pflege und Betreuung von Menschen mit Demenz sicher.\n\n• Du übernimmst Verantwortung für den Pflegeprozess und begleitest auch komplexe Pflegesituationen fachlich kompetent.\n\n• Du unterstützt und begleitest Studierende der Pflege HF im Berufsalltag und förderst ihre fachliche und persönliche Entwicklung.\n\n• Du schaffst gemeinsam mit deinem Team ein Lernumfeld, in dem Fragen, Mitdenken und gegenseitiges Lernen ausdrücklich erwünscht sind.\n\n• Du übernimmst Verantwortung im Pflegealltag und sorgst für eine professionelle Zusammenarbeit mit Angehörigen und interprofessionellen Partnern.\n\n• Du bringst deine Erfahrungen, Ideen und dein Fachwissen aktiv in die Weiterentwicklung unseres Ausbildungshauses ein.\n\nAnforderungen:\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF oder eine gleichwertige, in der Schweiz anerkannte Ausbildung\n\n• Freude an der Pflege und Betreuung von Menschen mit Demenz\n\n• Interesse an der Begleitung und Förderung von Studierenden\n\n• Bereitschaft, neue Wege zu gehen und Veränderungen aktiv mitzugestalten\n\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise\n\n• Teamfähigkeit, Offenheit und Freude am gemeinsamen Lernen\n\n• Gute Deutschkenntnisse\n\nWir bieten:\n• Mitgestalten statt nur mitarbeiten: Du wirst Teil eines innovativen Ausbildungskonzepts und kannst deine Erfahrungen und Ideen aktiv einbringen.\n\n• Gemeinsam wachsen: Du arbeitest in einem engagierten Team, in dem Wissen geteilt und gegenseitiges Lernen gefördert wird.\n\n• Deine Entwicklung liegt uns am Herzen: Wir unterstützen interne und externe Aus- und Weiterbildungen finanziell und/oder mit Zeit.\n\n• Ferien, die ihren Namen verdienen: 5 Wochen Ferien, ab 45 Jahren 6 Wochen und ab 55 Jahren 7 Wochen.\n\n• Ein Team, das zusammenhält: Dich erwartet ein herzliches und kompetentes Team mit einer wertschätzenden Unternehmenskultur.\n\n• Gut versorgt im Arbeitsalltag: Kaffee, Tee und frisches Obst sowie vergünstigte Mittagsangebote.\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nEin besonderer Ort. Ein neues Ausbildungskonzept. Deine Chance, mitzugestalten.\nDas Domicil Kompetenzzentrum Demenz Elfenau bietet Menschen mit Demenz ein familiäres Zuhause, in dem ihre individuellen Bedürfnisse und ihre Lebensqualität im Mittelpunkt stehen.\n\nMit unserem Ausbildungshaus Elfenau gehen wir neue Wege in der Pflegeausbildung. Hier verbinden wir professionelle Pflege und Betreuung mit praxisnahem Lernen. Studierende der Pflege HF werden gezielt in den Pflegealltag eingebunden und durch erfahrene Pflegefachpersonen begleitet.\n\nFür diese spannende Aufgabe suchen wir eine engagierte Persönlichkeit, die ihre Fachkompetenz einbringt, Freude an der Zusammenarbeit mit Studierenden hat und die Zukunft der Pflege aktiv mitgestalten möchte. Im Ausbildungshaus Elfenau verbinden wir Erfahrung mit neuen Ideen, fachliche Kompetenz mit Menschlichkeit und Pflege mit Bildung. Gestalte mit uns die Pflege von heute und die Ausbildung von morgen.",
+        "en": "Aufgaben:\n• Du stellst gemeinsam mit deinem Team eine qualitativ hochstehende, individuelle und personenzentrierte Pflege und Betreuung von Menschen mit Demenz sicher.\n\n• Du übernimmst Verantwortung für den Pflegeprozess und begleitest auch komplexe Pflegesituationen fachlich kompetent.\n\n• Du unterstützt und begleitest Studierende der Pflege HF im Berufsalltag und förderst ihre fachliche und persönliche Entwicklung.\n\n• Du schaffst gemeinsam mit deinem Team ein Lernumfeld, in dem Fragen, Mitdenken und gegenseitiges Lernen ausdrücklich erwünscht sind.\n\n• Du übernimmst Verantwortung im Pflegealltag und sorgst für eine professionelle Zusammenarbeit mit Angehörigen und interprofessionellen Partnern.\n\n• Du bringst deine Erfahrungen, Ideen und dein Fachwissen aktiv in die Weiterentwicklung unseres Ausbildungshauses ein.\n\nAnforderungen:\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF oder eine gleichwertige, in der Schweiz anerkannte Ausbildung\n\n• Freude an der Pflege und Betreuung von Menschen mit Demenz\n\n• Interesse an der Begleitung und Förderung von Studierenden\n\n• Bereitschaft, neue Wege zu gehen und Veränderungen aktiv mitzugestalten\n\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise\n\n• Teamfähigkeit, Offenheit und Freude am gemeinsamen Lernen\n\n• Gute Deutschkenntnisse\n\nWir bieten:\n• Mitgestalten statt nur mitarbeiten: Du wirst Teil eines innovativen Ausbildungskonzepts und kannst deine Erfahrungen und Ideen aktiv einbringen.\n\n• Gemeinsam wachsen: Du arbeitest in einem engagierten Team, in dem Wissen geteilt und gegenseitiges Lernen gefördert wird.\n\n• Deine Entwicklung liegt uns am Herzen: Wir unterstützen interne und externe Aus- und Weiterbildungen finanziell und/oder mit Zeit.\n\n• Ferien, die ihren Namen verdienen: 5 Wochen Ferien, ab 45 Jahren 6 Wochen und ab 55 Jahren 7 Wochen.\n\n• Ein Team, das zusammenhält: Dich erwartet ein herzliches und kompetentes Team mit einer wertschätzenden Unternehmenskultur.\n\n• Gut versorgt im Arbeitsalltag: Kaffee, Tee und frisches Obst sowie vergünstigte Mittagsangebote.\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nEin besonderer Ort. Ein neues Ausbildungskonzept. Deine Chance, mitzugestalten.\nDas Domicil Kompetenzzentrum Demenz Elfenau bietet Menschen mit Demenz ein familiäres Zuhause, in dem ihre individuellen Bedürfnisse und ihre Lebensqualität im Mittelpunkt stehen.\n\nMit unserem Ausbildungshaus Elfenau gehen wir neue Wege in der Pflegeausbildung. Hier verbinden wir professionelle Pflege und Betreuung mit praxisnahem Lernen. Studierende der Pflege HF werden gezielt in den Pflegealltag eingebunden und durch erfahrene Pflegefachpersonen begleitet.\n\nFür diese spannende Aufgabe suchen wir eine engagierte Persönlichkeit, die ihre Fachkompetenz einbringt, Freude an der Zusammenarbeit mit Studierenden hat und die Zukunft der Pflege aktiv mitgestalten möchte. Im Ausbildungshaus Elfenau verbinden wir Erfahrung mit neuen Ideen, fachliche Kompetenz mit Menschlichkeit und Pflege mit Bildung. Gestalte mit uns die Pflege von heute und die Ausbildung von morgen.",
+        "fr": "Aufgaben:\n• Du stellst gemeinsam mit deinem Team eine qualitativ hochstehende, individuelle und personenzentrierte Pflege und Betreuung von Menschen mit Demenz sicher.\n\n• Du übernimmst Verantwortung für den Pflegeprozess und begleitest auch komplexe Pflegesituationen fachlich kompetent.\n\n• Du unterstützt und begleitest Studierende der Pflege HF im Berufsalltag und förderst ihre fachliche und persönliche Entwicklung.\n\n• Du schaffst gemeinsam mit deinem Team ein Lernumfeld, in dem Fragen, Mitdenken und gegenseitiges Lernen ausdrücklich erwünscht sind.\n\n• Du übernimmst Verantwortung im Pflegealltag und sorgst für eine professionelle Zusammenarbeit mit Angehörigen und interprofessionellen Partnern.\n\n• Du bringst deine Erfahrungen, Ideen und dein Fachwissen aktiv in die Weiterentwicklung unseres Ausbildungshauses ein.\n\nAnforderungen:\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF oder eine gleichwertige, in der Schweiz anerkannte Ausbildung\n\n• Freude an der Pflege und Betreuung von Menschen mit Demenz\n\n• Interesse an der Begleitung und Förderung von Studierenden\n\n• Bereitschaft, neue Wege zu gehen und Veränderungen aktiv mitzugestalten\n\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise\n\n• Teamfähigkeit, Offenheit und Freude am gemeinsamen Lernen\n\n• Gute Deutschkenntnisse\n\nWir bieten:\n• Mitgestalten statt nur mitarbeiten: Du wirst Teil eines innovativen Ausbildungskonzepts und kannst deine Erfahrungen und Ideen aktiv einbringen.\n\n• Gemeinsam wachsen: Du arbeitest in einem engagierten Team, in dem Wissen geteilt und gegenseitiges Lernen gefördert wird.\n\n• Deine Entwicklung liegt uns am Herzen: Wir unterstützen interne und externe Aus- und Weiterbildungen finanziell und/oder mit Zeit.\n\n• Ferien, die ihren Namen verdienen: 5 Wochen Ferien, ab 45 Jahren 6 Wochen und ab 55 Jahren 7 Wochen.\n\n• Ein Team, das zusammenhält: Dich erwartet ein herzliches und kompetentes Team mit einer wertschätzenden Unternehmenskultur.\n\n• Gut versorgt im Arbeitsalltag: Kaffee, Tee und frisches Obst sowie vergünstigte Mittagsangebote.\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nEin besonderer Ort. Ein neues Ausbildungskonzept. Deine Chance, mitzugestalten.\nDas Domicil Kompetenzzentrum Demenz Elfenau bietet Menschen mit Demenz ein familiäres Zuhause, in dem ihre individuellen Bedürfnisse und ihre Lebensqualität im Mittelpunkt stehen.\n\nMit unserem Ausbildungshaus Elfenau gehen wir neue Wege in der Pflegeausbildung. Hier verbinden wir professionelle Pflege und Betreuung mit praxisnahem Lernen. Studierende der Pflege HF werden gezielt in den Pflegealltag eingebunden und durch erfahrene Pflegefachpersonen begleitet.\n\nFür diese spannende Aufgabe suchen wir eine engagierte Persönlichkeit, die ihre Fachkompetenz einbringt, Freude an der Zusammenarbeit mit Studierenden hat und die Zukunft der Pflege aktiv mitgestalten möchte. Im Ausbildungshaus Elfenau verbinden wir Erfahrung mit neuen Ideen, fachliche Kompetenz mit Menschlichkeit und Pflege mit Bildung. Gestalte mit uns die Pflege von heute und die Ausbildung von morgen."
       },
+      "needsRetranslation": true,
       "location": "Bern",
       "canton": "BE",
-      "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-service-restaurant/1a4bff99-17bf-4d33-9ed4-f4662cb476df",
+      "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-hf-80/1fd51ffc-60cc-488b-9fb3-a31d1816407e",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:00:16.252Z",
+      "crawledAt": "2026-12-22T11:48:07.927Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3004",
-      "streetAddress": "Normannenstrasse 1, 3018 Bern",
+      "streetAddress": "Brunnadernrain 8, 3006 Bern",
       "category": "Sanità / Ospedali",
       "contract": "full-time",
-      "employmentType": "PART_TIME",
+      "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
@@ -4740,42 +4859,28 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-service-restaurant/1a4bff99-17bf-4d33-9ed4-f4662cb476df",
+      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-hf-80/1fd51ffc-60cc-488b-9fb3-a31d1816407e",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-in-service-restaurant-40-concara-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-service-restaurant-40-concara-bern"
-        ],
-        "en": [
-          "mitarbeiter-in-service-restaurant-40-concara-bern"
-        ],
-        "fr": [
-          "mitarbeiter-in-service-restaurant-40-concara-bern"
-        ]
+      "requirementsByLocale": {
+        "de": []
       },
-      "firstSeenAt": "2026-12-18T02:04:42.397Z",
-      "salaryMin": 34000,
-      "salaryMax": 47600,
+      "salaryMin": 85000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 34000,
-          "maxValue": 47600,
+          "minValue": 85000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:00:16.252Z",
+      "validThrough": "2027-03-22T11:48:07.927Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T10:27:51.160Z"
+      "firstSeenAt": "2026-12-22T11:48:07.927Z"
     }
   ]
 }

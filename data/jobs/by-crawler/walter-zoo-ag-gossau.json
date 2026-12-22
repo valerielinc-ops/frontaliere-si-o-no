@@ -1,7 +1,7 @@
 {
   "crawlerKey": "walter-zoo-ag-gossau",
-  "assembledAt": "2026-12-21T23:20:50.367Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:51:05.509Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "walter-zoo-ag-gossau-566ac5cfcdc0",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/praktikant-in-tierpflege/ifxcx5w7j27ktusu6yw8b7qjgwq4sj426s7hakpf1ecsofijiafrjlo6ylec7rth",
       "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:44.764Z",
+      "crawledAt": "2026-12-22T11:51:01.573Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -64,10 +64,12 @@
           "praktikant-in-tierpflege-gossau-sg-sg-walter-zoo-ag-gossau-ch"
         ],
         "en": [
-          "animal-care-intern-walter-zoo-ag-gossau-gossau-sg"
+          "animal-care-intern-walter-zoo-ag-gossau-gossau-sg",
+          "praktikant-in-tierpflege-gossau-sg-sg-walter-zoo-ag-gossau-ch"
         ],
         "fr": [
-          "stagiaire-en-soins-aux-animaux-walter-zoo-ag-gossau-gossau-sg"
+          "stagiaire-en-soins-aux-animaux-walter-zoo-ag-gossau-gossau-sg",
+          "praktikant-in-tierpflege-gossau-sg-sg-walter-zoo-ag-gossau-ch"
         ]
       },
       "firstSeenAt": "2026-11-06T21:30:06.414Z",
@@ -85,7 +87,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:20:44.764Z",
+      "validThrough": "2027-01-21T11:51:01.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +121,7 @@
       "url": "https://link.ostendis.com/publication/praktikant-in-igelpflege/033lm0aswed5h7sdpy7jtkdwy6m513dlct5a2uyi3hkvbkiiiis4s00etzkqm3q6",
       "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:44.762Z",
+      "crawledAt": "2026-12-22T11:51:01.571Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -168,7 +170,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:20:44.762Z",
+      "validThrough": "2027-02-25T11:51:01.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +204,7 @@
       "url": "https://link.ostendis.com/publication/leiter-in-schimpansenrevier/zd53zb5ywa3vhcawb2ihslfwdgrdf5wm4br0y9y8ejxcnxml8o8502k2dcyxtyx7",
       "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:20:44.758Z",
+      "crawledAt": "2026-12-22T11:51:01.568Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -251,7 +253,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:20:44.758Z",
+      "validThrough": "2027-02-24T11:51:01.568Z",
       "validThroughSource": "last-observed-window"
     }
   ]

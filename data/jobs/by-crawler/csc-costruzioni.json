@@ -1,7 +1,7 @@
 {
   "crawlerKey": "csc-costruzioni",
-  "assembledAt": "2026-12-21T23:17:44.274Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:47:32.377Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "company-sja65e",
@@ -24,7 +24,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-21T23:16:43.817Z",
+      "crawledAt": "2026-12-22T11:46:28.826Z",
       "firstSeenAt": "2026-12-02T15:00:05.871Z",
       "titleByLocale": {
         "it": "Junior Accountant di cantiere",
@@ -51,6 +51,12 @@
           "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano"
         ],
         "en": [
+          "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e"
+        ],
+        "de": [
+          "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e"
+        ],
+        "fr": [
           "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e"
         ]
       },
@@ -88,7 +94,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:43.817Z",
+      "validThrough": "2027-01-21T11:46:28.826Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior"
     },
@@ -120,7 +126,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-21T23:16:43.817Z",
+      "crawledAt": "2026-12-22T11:46:28.826Z",
       "firstSeenAt": "2026-10-29T16:15:31.347Z",
       "titleByLocale": {
         "it": "Assistente di Qualità - MEP",
@@ -163,11 +169,21 @@
         "it": [
           "quality-assistant-mep-csc-costruzioni-sa-lugano",
           "quality-assistant-mep-csc-costruzioni-sa-lugano-fmdin5"
+        ],
+        "en": [
+          "assistente-di-qualita-mep-csc-costruzioni-sa-lugano"
+        ],
+        "de": [
+          "assistente-di-qualita-mep-csc-costruzioni-sa-lugano"
+        ],
+        "fr": [
+          "assistente-di-qualita-mep-csc-costruzioni-sa-lugano"
         ]
       },
       "previousSlugs": [
         "quality-assistant-mep-csc-costruzioni-sa-lugano",
-        "quality-assistant-mep-csc-costruzioni-sa-lugano-fmdin5"
+        "quality-assistant-mep-csc-costruzioni-sa-lugano-fmdin5",
+        "assistente-di-qualita-mep-csc-costruzioni-sa-lugano"
       ],
       "salaryMin": 85500,
       "salaryMax": 150000,
@@ -198,7 +214,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T23:16:43.817Z",
+      "validThrough": "2027-01-28T11:46:28.826Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/814898/quality-assistant-mep-ch/csc-costruzioni-sa",
       "experienceLevel": "junior"
@@ -231,7 +247,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-21T23:16:43.817Z",
+      "crawledAt": "2026-12-22T11:46:28.826Z",
       "firstSeenAt": "2026-10-29T16:15:31.347Z",
       "titleByLocale": {
         "it": "Electrical Ingegnere",
@@ -289,10 +305,20 @@
       "previousSlugsByLocale": {
         "it": [
           "electrical-engineer-csc-costruzioni-sa-lugano"
+        ],
+        "en": [
+          "electrical-ingegnere-csc-costruzioni-sa-lugano-gkno24"
+        ],
+        "de": [
+          "electrical-ingegnere-csc-costruzioni-sa-lugano-gkno24"
+        ],
+        "fr": [
+          "electrical-ingegnere-csc-costruzioni-sa-lugano-gkno24"
         ]
       },
       "previousSlugs": [
-        "electrical-engineer-csc-costruzioni-sa-lugano"
+        "electrical-engineer-csc-costruzioni-sa-lugano",
+        "electrical-ingegnere-csc-costruzioni-sa-lugano-gkno24"
       ],
       "salaryMin": 70500,
       "salaryMax": 98500,
@@ -323,7 +349,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T23:16:43.817Z",
+      "validThrough": "2027-01-28T11:46:28.826Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813792/electrical-engineer-ch/csc-costruzioni-sa",
       "experienceLevel": "mid"
@@ -356,7 +382,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-21T23:16:43.817Z",
+      "crawledAt": "2026-12-22T11:46:28.826Z",
       "firstSeenAt": "2026-10-29T16:15:31.347Z",
       "titleByLocale": {
         "it": "Tecnico Opere in Sotterraneo",
@@ -393,10 +419,20 @@
       "previousSlugsByLocale": {
         "it": [
           "tecnico-opere-in-sotterraneo-csc-costruzioni-sa-lugano"
+        ],
+        "en": [
+          "tecnico-opere-in-sotterraneo-csc-costruzioni-sa-lugano-a34t6f"
+        ],
+        "de": [
+          "tecnico-opere-in-sotterraneo-csc-costruzioni-sa-lugano-a34t6f"
+        ],
+        "fr": [
+          "tecnico-opere-in-sotterraneo-csc-costruzioni-sa-lugano-a34t6f"
         ]
       },
       "previousSlugs": [
-        "tecnico-opere-in-sotterraneo-csc-costruzioni-sa-lugano"
+        "tecnico-opere-in-sotterraneo-csc-costruzioni-sa-lugano",
+        "tecnico-opere-in-sotterraneo-csc-costruzioni-sa-lugano-a34t6f"
       ],
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -427,7 +463,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:43.817Z",
+      "validThrough": "2027-01-21T11:46:28.826Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813007/tecnico-opere-in-sotterraneo-ch/csc-costruzioni-sa",
       "experienceLevel": "senior"
@@ -460,7 +496,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-21T23:16:43.817Z",
+      "crawledAt": "2026-12-22T11:46:28.826Z",
       "firstSeenAt": "2026-12-03T21:17:37.336Z",
       "titleByLocale": {
         "en": "Technical Office Engineer",
@@ -497,10 +533,20 @@
       "previousSlugsByLocale": {
         "it": [
           "technical-office-engineer-csc-costruzioni-sa-geneve"
+        ],
+        "en": [
+          "technical-office-ingegnere-csc-costruzioni-sa-geneve-03xap7"
+        ],
+        "de": [
+          "technical-office-ingegnere-csc-costruzioni-sa-geneve-03xap7"
+        ],
+        "fr": [
+          "technical-office-ingegnere-csc-costruzioni-sa-geneve-03xap7"
         ]
       },
       "previousSlugs": [
-        "technical-office-engineer-csc-costruzioni-sa-geneve"
+        "technical-office-engineer-csc-costruzioni-sa-geneve",
+        "technical-office-ingegnere-csc-costruzioni-sa-geneve-03xap7"
       ],
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -521,7 +567,7 @@
       "addressRegion": "GE",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:16:43.817Z",
+      "validThrough": "2027-03-04T11:46:28.826Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid"
     },
@@ -546,7 +592,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-21T23:16:43.817Z",
+      "crawledAt": "2026-12-22T11:46:28.826Z",
       "firstSeenAt": "2026-10-29T16:15:31.347Z",
       "titleByLocale": {
         "it": "Business Sviluppatore – Suisse Romande & Suisse Alémanique",
@@ -571,10 +617,20 @@
       "previousSlugsByLocale": {
         "it": [
           "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano"
+        ],
+        "en": [
+          "business-sviluppatore-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k"
+        ],
+        "de": [
+          "business-sviluppatore-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k"
+        ],
+        "fr": [
+          "business-sviluppatore-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k"
         ]
       },
       "previousSlugs": [
-        "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano"
+        "business-developer-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano",
+        "business-sviluppatore-suisse-romande-suisse-alemanique-csc-costruzioni-sa-lugano-0ega1k"
       ],
       "salaryMin": 51500,
       "salaryMax": 88000,
@@ -605,7 +661,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:43.817Z",
+      "validThrough": "2027-01-21T11:46:28.826Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813701/business-developer-suisse-romande-amp-suisse-alemanique-ch/csc-costruzioni-sa",
       "experienceLevel": "senior"
@@ -637,7 +693,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "csc-costruzioni-sa",
       "companyDomain": "csc-sa.ch",
-      "crawledAt": "2026-12-21T23:16:43.817Z",
+      "crawledAt": "2026-12-22T11:46:28.826Z",
       "firstSeenAt": "2026-10-29T16:15:31.347Z",
       "titleByLocale": {
         "en": "Design Manager Mechanical",
@@ -677,18 +733,24 @@
         ],
         "de": [
           "design-manager-mechanical-csc-costruzioni-sa-lugano-19cm1t",
-          "design-manager-mechanisch-csc-costruzioni-sa-lugano-19cm1t"
+          "design-manager-mechanisch-csc-costruzioni-sa-lugano-19cm1t",
+          "design-manager-meccanico-csc-costruzioni-sa-lugano"
         ],
         "fr": [
           "design-manager-mechanical-csc-costruzioni-sa-lugano-19cm1t",
-          "gestionnaire-de-conception-mecanique-csc-costruzioni-sa-lugano-19cm1t"
+          "gestionnaire-de-conception-mecanique-csc-costruzioni-sa-lugano-19cm1t",
+          "design-manager-meccanico-csc-costruzioni-sa-lugano"
+        ],
+        "en": [
+          "design-manager-meccanico-csc-costruzioni-sa-lugano"
         ]
       },
       "previousSlugs": [
         "design-manager-mechanical-csc-costruzioni-sa-lugano",
         "design-manager-mechanical-csc-costruzioni-sa-lugano-19cm1t",
         "design-manager-mechanisch-csc-costruzioni-sa-lugano-19cm1t",
-        "gestionnaire-de-conception-mecanique-csc-costruzioni-sa-lugano-19cm1t"
+        "gestionnaire-de-conception-mecanique-csc-costruzioni-sa-lugano-19cm1t",
+        "design-manager-meccanico-csc-costruzioni-sa-lugano"
       ],
       "salaryMin": 142000,
       "salaryMax": 249500,
@@ -719,7 +781,7 @@
       },
       "streetAddress": "Via Pioda 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:43.817Z",
+      "validThrough": "2027-01-21T11:46:28.826Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/813014/design-manager-mechanical-ch/csc-costruzioni-sa",
       "experienceLevel": "mid"

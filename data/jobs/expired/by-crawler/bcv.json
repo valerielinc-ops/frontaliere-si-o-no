@@ -597,16 +597,16 @@
         "specialized-sme-advisor-lausanne-region-banque-cantonale-vaudoise-lausanne",
         "specialist-sme-advisor-riviera-region-banque-cantonale-vaudoise-vevey-cd59cb85",
         "specialista-pmi-advisor-regione-riviera-banque-cantonale-vaudoise-vevey",
-        "conseiller-ou-conseillere-pme-specialise-e-region-riviera-bcv-vevey",
         "specialist-sme-advisor-region-riviera-banque-cantonale-vaudoise-vevey",
+        "conseiller-ou-conseillere-pme-specialise-e-region-riviera-bcv-vevey",
         "specialist-sme-advisor-riviera-region-banque-cantonale-vaudoise-vevey"
       ],
       "de": [
         "specialized-sme-advisor-region-lausanne-banque-cantonale-vaudoise-lausanne",
         "specialist-sme-advisor-region-riviera-banque-cantonale-vaudoise-vevey-a9214170",
         "specialista-pmi-advisor-regione-riviera-banque-cantonale-vaudoise-vevey",
-        "conseiller-ou-conseillere-pme-specialise-e-region-riviera-bcv-vevey",
         "specialist-sme-advisor-riviera-region-banque-cantonale-vaudoise-vevey",
+        "conseiller-ou-conseillere-pme-specialise-e-region-riviera-bcv-vevey",
         "specialist-sme-advisor-region-riviera-banque-cantonale-vaudoise-vevey"
       ],
       "fr": [
@@ -638,15 +638,15 @@
         "specialized-sme-advisor-lausanne-region-banque-cantonale-vaudoise-lausanne": "VD",
         "specialist-sme-advisor-riviera-region-banque-cantonale-vaudoise-vevey-cd59cb85": "VD",
         "specialista-pmi-advisor-regione-riviera-banque-cantonale-vaudoise-vevey": "VD",
-        "conseiller-ou-conseillere-pme-specialise-e-region-riviera-bcv-vevey": "VD",
-        "specialist-sme-advisor-region-riviera-banque-cantonale-vaudoise-vevey": "VD"
+        "specialist-sme-advisor-region-riviera-banque-cantonale-vaudoise-vevey": "VD",
+        "conseiller-ou-conseillere-pme-specialise-e-region-riviera-bcv-vevey-05f1c0dd": "VD"
       },
       "de": {
         "specialized-sme-advisor-region-lausanne-banque-cantonale-vaudoise-lausanne": "VD",
         "specialist-sme-advisor-region-riviera-banque-cantonale-vaudoise-vevey-a9214170": "VD",
         "specialista-pmi-advisor-regione-riviera-banque-cantonale-vaudoise-vevey": "VD",
-        "conseiller-ou-conseillere-pme-specialise-e-region-riviera-bcv-vevey": "VD",
-        "specialist-sme-advisor-riviera-region-banque-cantonale-vaudoise-vevey": "VD"
+        "specialist-sme-advisor-riviera-region-banque-cantonale-vaudoise-vevey": "VD",
+        "conseiller-ou-conseillere-pme-specialise-e-region-riviera-bcv-vevey-05f1c0dd": "VD"
       },
       "fr": {
         "conseillere-ou-conseiller-pme-specialise-e-region-lausanne-bcv-lausanne": "VD",
@@ -2108,6 +2108,18 @@
         "slug": "ict-cyber-risk-management-expert-banque-cantonale-vaudoise-lausanne",
         "path": "/cerca-lavoro-ticino/ict-cyber-risk-management-expert-banque-cantonale-vaudoise-lausanne",
         "canton": "TI"
+      },
+      {
+        "locale": "de",
+        "slug": "ict-cyber-risk-management-expert-banque-cantonale-vaudoise-lausanne",
+        "path": "/de/jobs-in-der-waadt/ict-cyber-risk-management-expert-banque-cantonale-vaudoise-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "ict-cyber-risk-management-expert-banque-cantonale-vaudoise-lausanne",
+        "path": "/fr/trouver-emploi-vaud/ict-cyber-risk-management-expert-banque-cantonale-vaudoise-lausanne",
+        "canton": "VD"
       }
     ]
   },
@@ -4437,11 +4449,11 @@
       "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne",
       "fx-vendite-banque-cantonale-vaudoise-lausanne-374593a3",
       "business-sales-rates-and-exchange-rates-banque-cantonale-vaudoise-lausanne-f13b460c",
-      "corporate-sales-rates-fx-bcv-lausanne",
       "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne-f952169b",
       "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-ed4f6f86",
       "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8",
-      "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne-c6b27877"
+      "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne-c6b27877",
+      "corporate-sales-rates-fx-bcv-lausanne"
     ],
     "previousSlugsByLocale": {
       "fr": [
@@ -4518,7 +4530,8 @@
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-ed4f6f86",
         "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne-c6b27877",
         "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne-f952169b",
-        "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8"
+        "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8",
+        "corporate-sales-rates-fx-bcv-lausanne"
       ],
       "it": [
         "fx-vendite-banque-cantonale-vaudoise-lausanne-c34cf9e9",
@@ -4605,7 +4618,8 @@
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-ed4f6f86",
         "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne-c6b27877",
         "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne-f952169b",
-        "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8"
+        "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8",
+        "corporate-sales-rates-fx-bcv-lausanne"
       ],
       "en": [
         "business-sales-rates-and-exchange-rates-banque-cantonale-vaudoise-lausanne-7f244d3b",
@@ -4685,7 +4699,6 @@
         "fx-sales-bcv-lausanne-54a8116f",
         "business-sales-rates-and-exchange-rates-banque-cantonale-vaudoise-lausanne-f13b460c",
         "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne",
-        "corporate-sales-rates-fx-bcv-lausanne",
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne",
         "fx-sales-banque-cantonale-vaudoise-lausanne-ad80851a",
         "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne",
@@ -4695,7 +4708,8 @@
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-ed4f6f86",
         "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne-c6b27877",
         "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne-f952169b",
-        "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8"
+        "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8",
+        "corporate-sales-rates-fx-bcv-lausanne"
       ],
       "de": [
         "fx-sales-bcv-lausanne-a49f645f",
@@ -4771,7 +4785,6 @@
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-9160985f",
         "fx-sales-bcv-lausanne-54a8116f",
         "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne-f952169b",
-        "corporate-sales-rates-fx-bcv-lausanne",
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-ed4f6f86",
         "fx-sales-banque-cantonale-vaudoise-lausanne",
         "fx-sales-bcv-lausanne-843f3a60",
@@ -4779,7 +4792,8 @@
         "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne-c6b27877",
         "fx-vendite-banque-cantonale-vaudoise-lausanne-374593a3",
         "corporate-sales-rates-fx-bcv-lausanne-989a5626",
-        "business-sales-rates-and-exchange-rates-banque-cantonale-vaudoise-lausanne-f13b460c"
+        "business-sales-rates-and-exchange-rates-banque-cantonale-vaudoise-lausanne-f13b460c",
+        "corporate-sales-rates-fx-bcv-lausanne"
       ]
     },
     "postalCode": "1003",
@@ -4898,7 +4912,6 @@
         "fx-sales-bcv-lausanne-54a8116f": "VD",
         "business-sales-rates-and-exchange-rates-banque-cantonale-vaudoise-lausanne-f13b460c": "VD",
         "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne": "VD",
-        "corporate-sales-rates-fx-bcv-lausanne": "VD",
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne": "VD",
         "fx-sales-banque-cantonale-vaudoise-lausanne-ad80851a": "VD",
         "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne": "VD",
@@ -4908,7 +4921,8 @@
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-ed4f6f86": "VD",
         "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne-c6b27877": "VD",
         "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne-f952169b": "VD",
-        "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8": "VD"
+        "fx-verkaufe-banque-cantonale-vaudoise-lausanne-8398cba8": "VD",
+        "corporate-sales-rates-fx-bcv-lausanne-ab5b5c96": "VD"
       },
       "de": {
         "fx-sales-bcv-lausanne-2a914c3a": "VD",
@@ -4955,7 +4969,6 @@
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-9160985f": "VD",
         "fx-sales-bcv-lausanne-54a8116f": "VD",
         "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne-f952169b": "VD",
-        "corporate-sales-rates-fx-bcv-lausanne": "VD",
         "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne-ed4f6f86": "VD",
         "fx-sales-banque-cantonale-vaudoise-lausanne": "VD",
         "fx-sales-bcv-lausanne-843f3a60": "VD",
@@ -4963,7 +4976,8 @@
         "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne-c6b27877": "VD",
         "fx-vendite-banque-cantonale-vaudoise-lausanne-374593a3": "VD",
         "corporate-sales-rates-fx-bcv-lausanne-989a5626": "VD",
-        "business-sales-rates-and-exchange-rates-banque-cantonale-vaudoise-lausanne-f13b460c": "VD"
+        "business-sales-rates-and-exchange-rates-banque-cantonale-vaudoise-lausanne-f13b460c": "VD",
+        "corporate-sales-rates-fx-bcv-lausanne-ab5b5c96": "VD"
       },
       "fr": {
         "fx-sales-bcv-lausanne-549c1ada": "VD",
@@ -5025,6 +5039,24 @@
         "slug": "fx-vendite-banque-cantonale-vaudoise-lausanne",
         "path": "/cerca-lavoro-ticino/fx-vendite-banque-cantonale-vaudoise-lausanne",
         "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "fx-vendite-banque-cantonale-vaudoise-lausanne",
+        "path": "/en/find-jobs-vaud/fx-vendite-banque-cantonale-vaudoise-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "fx-vendite-banque-cantonale-vaudoise-lausanne",
+        "path": "/de/jobs-in-der-waadt/fx-vendite-banque-cantonale-vaudoise-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "fx-vendite-banque-cantonale-vaudoise-lausanne",
+        "path": "/fr/trouver-emploi-vaud/fx-vendite-banque-cantonale-vaudoise-lausanne",
+        "canton": "VD"
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-barmelweid",
-  "assembledAt": "2026-12-21T23:16:24.509Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:46:27.461Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "klinik-barmelweid-aa2e3ab827d4",
@@ -34,7 +34,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e80de5ccf01814e033043117e",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:54.520Z",
+      "crawledAt": "2026-12-22T11:45:08.233Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -87,10 +87,12 @@
           "assistenzarztin-assistenzarzt-innere-medizin-a-klinik-barmelweid-barmelweid"
         ],
         "en": [
-          "internist-a-in-internal-medicine-a-klinik-barmelweid-barmelweid"
+          "internist-a-in-internal-medicine-a-klinik-barmelweid-barmelweid",
+          "assistenzarztin-assistenzarzt-innere-medizin-a-klinik-barmelweid-barmelweid"
         ],
         "fr": [
-          "medico-interne-en-medecine-interne-a-klinik-barmelweid-barmelweid"
+          "medico-interne-en-medecine-interne-a-klinik-barmelweid-barmelweid",
+          "assistenzarztin-assistenzarzt-innere-medizin-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:18.932Z",
@@ -109,7 +111,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:54.520Z",
+      "validThrough": "2027-01-21T11:45:08.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -144,7 +146,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e90eb89660191556c2b5368a4",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:53.511Z",
+      "crawledAt": "2026-12-22T11:45:07.225Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -203,7 +205,11 @@
           "lernende-kochin-lernender-koch-a-klinik-barmelweid-barmelweid"
         ],
         "en": [
-          "apprentice-chef-m-f-klinik-barmelweid-barmelweid"
+          "apprentice-chef-m-f-klinik-barmelweid-barmelweid",
+          "lernende-kochin-lernender-koch-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "lernende-kochin-lernender-koch-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-05-19T12:20:55.521Z",
@@ -222,7 +228,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:53.511Z",
+      "validThrough": "2027-01-21T11:45:07.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -256,7 +262,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39dbbb177019dddf6c8d6176e",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:52.502Z",
+      "crawledAt": "2026-12-22T11:45:06.240Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -333,7 +339,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:52.502Z",
+      "validThrough": "2027-01-21T11:45:06.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +374,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39d8964ea019d9bb31dec69ee",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:51.502Z",
+      "crawledAt": "2026-12-22T11:45:05.208Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -431,13 +437,15 @@
         ],
         "en": [
           "dipl-nursing-professional-a-interdisciplinary-rehabilitation-internal-medicine-klinik-barmelweid-barmelweid",
-          "dipl-nursing-professional-a-interdisciplinary-rehabilitation-focus-on-pneumology-cardiology-and-internal-medicine-klinik"
+          "dipl-nursing-professional-a-interdisciplinary-rehabilitation-focus-on-pneumology-cardiology-and-internal-medicine-klinik",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-a-interdisziplinare-rehabilitation-innere"
         ],
         "de": [
           "dipl-pflegefachfrau-dipl-pflegefachmann-hf-a-interdisziplinare-rehabilitation-schwerpunkt"
         ],
         "fr": [
-          "infirmiere-diplomee-es-a-reeducation-interdisciplinaire-specialisation-en-pneumologie-cardiologie-et-medecine-interne"
+          "infirmiere-diplomee-es-a-reeducation-interdisciplinaire-specialisation-en-pneumologie-cardiologie-et-medecine-interne",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-a-interdisziplinare-rehabilitation-innere"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:08.899Z",
@@ -456,7 +464,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:51.502Z",
+      "validThrough": "2027-01-21T11:45:05.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -491,7 +499,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e90eb896601919e19edb47961",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:50.495Z",
+      "crawledAt": "2026-12-22T11:45:04.210Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -524,10 +532,12 @@
           "stage-de-therapie-artistique-debut-chaque-septembre-klinik-barmelweid-barmelweid"
         ],
         "en": [
-          "art-therapy-internship-starting-each-september-klinik-barmelweid-barmelweid"
+          "art-therapy-internship-starting-each-september-klinik-barmelweid-barmelweid",
+          "praktikumsstelle-kunsttherapie-start-jeweils-september-a-klinik-barmelweid-barmelweid"
         ],
         "fr": [
-          "stage-de-therapie-artistique-debut-chaque-septembre-klinik-barmelweid-barmelweid"
+          "stage-de-therapie-artistique-debut-chaque-septembre-klinik-barmelweid-barmelweid",
+          "praktikumsstelle-kunsttherapie-start-jeweils-september-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-09-03T13:37:53.851Z",
@@ -546,7 +556,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:50.495Z",
+      "validThrough": "2027-01-21T11:45:04.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -581,7 +591,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39d2bb2d5019d6c6daa583d5c",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:49.506Z",
+      "crawledAt": "2026-12-22T11:45:03.189Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -642,7 +652,11 @@
           "lernende-lernender-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-a-klinik-barmelweid"
         ],
         "fr": [
-          "apprenti-en-tant-que-specialiste-en-hotellerie-et-economie-domestique-efz-a-klinik-barmelweid-barmelweid"
+          "apprenti-en-tant-que-specialiste-en-hotellerie-et-economie-domestique-efz-a-klinik-barmelweid-barmelweid",
+          "lernende-lernender-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-a-klinik-barmelweid"
+        ],
+        "en": [
+          "lernende-lernender-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-a-klinik-barmelweid"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:12.325Z",
@@ -661,7 +675,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:49.506Z",
+      "validThrough": "2027-01-21T11:45:03.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -695,7 +709,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8908887f018968e9bbe138e6",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:48.491Z",
+      "crawledAt": "2026-12-22T11:45:01.439Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -744,7 +758,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:48.491Z",
+      "validThrough": "2027-01-21T11:45:01.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -779,7 +793,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab1a26a538778016a53a0004200a8",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:47.465Z",
+      "crawledAt": "2026-12-22T11:45:00.452Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -804,6 +818,12 @@
       "previousSlugsByLocale": {
         "it": [
           "zivildiensteinsatz-auf-der-barmelweid-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "zivildiensteinsatz-auf-der-barmelweid-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "zivildiensteinsatz-auf-der-barmelweid-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:29.729Z",
@@ -825,7 +845,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:47.465Z",
+      "validThrough": "2027-01-21T11:45:00.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -859,7 +879,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab1a249cf10d2014a395e97a634cc",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:46.485Z",
+      "crawledAt": "2026-12-22T11:44:59.491Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -918,7 +938,11 @@
           "unterassistentin-unterassistent-innere-medizin-a-klinik-barmelweid-barmelweid"
         ],
         "fr": [
-          "assistant-medical-unterassistent-medecine-interne-a-klinik-barmelweid-barmelweid"
+          "assistant-medical-unterassistent-medecine-interne-a-klinik-barmelweid-barmelweid",
+          "unterassistentin-unterassistent-innere-medizin-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "unterassistentin-unterassistent-innere-medizin-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.133Z",
@@ -937,7 +961,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:46.485Z",
+      "validThrough": "2027-01-21T11:44:59.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -971,7 +995,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3983dcc2b01989e2395da6cca",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:45.470Z",
+      "crawledAt": "2026-12-22T11:44:58.495Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1027,6 +1051,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistentin-unterassistent-psychosomatische-medizin-und-psychotherapie-a-klinik"
+        ],
+        "en": [
+          "unterassistentin-unterassistent-psychosomatische-medizin-und-psychotherapie-a-klinik"
+        ],
+        "fr": [
+          "unterassistentin-unterassistent-psychosomatische-medizin-und-psychotherapie-a-klinik"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:36.180Z",
@@ -1045,7 +1075,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:45.470Z",
+      "validThrough": "2027-01-21T11:44:58.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1080,7 +1110,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a0d74abb01a0f2edc82c6b81",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:44.342Z",
+      "crawledAt": "2026-12-22T11:44:57.505Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1107,6 +1137,12 @@
         "it": [
           "infermiere-dipl-infermiere-dipl-hf-a-klinik-barmelweid-barmelweid",
           "dipl-pflegefachfrau-dipl-pflegefachmann-hf-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-10-01T21:19:45.305Z",
@@ -1125,7 +1161,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:44.342Z",
+      "validThrough": "2027-01-21T11:44:57.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1160,7 +1196,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8998ab9d018a03555e2f5cac",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:43.372Z",
+      "crawledAt": "2026-12-22T11:44:56.526Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1185,6 +1221,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lernende-fachfrau-fachmann-betriebsunterhalt-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "lernende-fachfrau-fachmann-betriebsunterhalt-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "lernende-fachfrau-fachmann-betriebsunterhalt-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-09-21T15:59:37.160Z",
@@ -1203,7 +1245,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:43.372Z",
+      "validThrough": "2027-01-21T11:44:56.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1237,7 +1279,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39e6fddb5019ef8b0d4462241",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:42.370Z",
+      "crawledAt": "2026-12-22T11:44:55.538Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1262,6 +1304,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachpsychologin-fachpsychologe-a-ambulatorium-frick-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "fachpsychologin-fachpsychologe-a-ambulatorium-frick-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "fachpsychologin-fachpsychologe-a-ambulatorium-frick-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-06-24T22:17:33.802Z",
@@ -1280,7 +1328,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:42.370Z",
+      "validThrough": "2027-01-21T11:44:55.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1315,7 +1363,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a044812101a086e9acea2b9d",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:41.352Z",
+      "crawledAt": "2026-12-22T11:44:54.517Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1343,7 +1391,11 @@
           "lernende-restaurantfachfrau-lernender-restaurantfachmann-a-klinik-barmelweid-barmelweid"
         ],
         "fr": [
-          "lernende-restaurantfachfrau-lernender-restaurantfachmann-a-klinik-barmelweid"
+          "lernende-restaurantfachfrau-lernender-restaurantfachmann-a-klinik-barmelweid",
+          "lernende-restaurantfachfrau-lernender-restaurantfachmann-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "lernende-restaurantfachfrau-lernender-restaurantfachmann-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-09-19T22:52:58.417Z",
@@ -1362,7 +1414,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:41.352Z",
+      "validThrough": "2027-01-21T11:44:54.517Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1397,7 +1449,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a18d574e397b55",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:40.303Z",
+      "crawledAt": "2026-12-22T11:44:53.533Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1456,7 +1508,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:14:40.303Z",
+      "validThrough": "2027-02-20T11:44:53.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1491,7 +1543,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a0d74abb01a187f50eb514f9",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:39.274Z",
+      "crawledAt": "2026-12-22T11:44:52.547Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1542,7 +1594,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:14:39.274Z",
+      "validThrough": "2027-01-28T11:44:52.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1577,7 +1629,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e93e07a3e01944608c4da6c68",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:38.258Z",
+      "crawledAt": "2026-12-22T11:44:51.591Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1620,7 +1672,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:14:38.258Z",
+      "validThrough": "2027-02-20T11:44:51.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1707,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8191efe30181ed9d439b6b2c",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:37.150Z",
+      "crawledAt": "2026-12-22T11:44:50.619Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1707,6 +1759,12 @@
       "previousSlugsByLocale": {
         "it": [
           "praktikantin-praktikant-pflege-6-12-monate-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "praktikantin-praktikant-pflege-6-12-monate-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "praktikantin-praktikant-pflege-6-12-monate-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:32.981Z",
@@ -1725,7 +1783,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:37.150Z",
+      "validThrough": "2027-01-21T11:44:50.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1760,7 +1818,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8191efe30181eddd0b376d64",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:36.098Z",
+      "crawledAt": "2026-12-22T11:44:49.644Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1815,6 +1873,12 @@
       "previousSlugsByLocale": {
         "it": [
           "studierende-pflegefachfrau-studierender-pflegefachmann-hf-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "studierende-pflegefachfrau-studierender-pflegefachmann-hf-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "studierende-pflegefachfrau-studierender-pflegefachmann-hf-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:31.909Z",
@@ -1833,7 +1897,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:36.098Z",
+      "validThrough": "2027-01-21T11:44:49.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1868,7 +1932,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e90eb8966019173f53b8f4a57",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:35.007Z",
+      "crawledAt": "2026-12-22T11:44:48.599Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1929,7 +1993,11 @@
           "studierende-pflegefachfrau-studierender-pflegefachmann-hf-fachrichtung-psychiatrie-hf-a"
         ],
         "fr": [
-          "etudiant-infirmier-etudiante-infirmiere-es-specialisation-psychiatrie-a-klinik-barmelweid-barmelweid"
+          "etudiant-infirmier-etudiante-infirmiere-es-specialisation-psychiatrie-a-klinik-barmelweid-barmelweid",
+          "studierende-pflegefachfrau-studierender-pflegefachmann-hf-fachrichtung-psychiatrie-hf-a"
+        ],
+        "en": [
+          "studierende-pflegefachfrau-studierender-pflegefachmann-hf-fachrichtung-psychiatrie-hf-a"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:30.835Z",
@@ -1948,7 +2016,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:35.007Z",
+      "validThrough": "2027-01-21T11:44:48.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1982,7 +2050,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1c106ed825555",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:34.018Z",
+      "crawledAt": "2026-12-22T11:44:47.585Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2031,7 +2099,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T23:14:34.018Z",
+      "validThrough": "2027-02-08T11:44:47.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2066,7 +2134,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1c64fd40b5c63",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:33.010Z",
+      "crawledAt": "2026-12-22T11:44:46.571Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2115,7 +2183,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:14:33.010Z",
+      "validThrough": "2027-02-09T11:44:46.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2149,7 +2217,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39d2bb2d5019d8584679f0503",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:32.037Z",
+      "crawledAt": "2026-12-22T11:44:45.572Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2192,7 +2260,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:14:32.037Z",
+      "validThrough": "2027-02-16T11:44:45.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2227,7 +2295,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1b18fbf93603d",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:31.042Z",
+      "crawledAt": "2026-12-22T11:44:44.572Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2278,7 +2346,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:14:31.042Z",
+      "validThrough": "2027-02-16T11:44:44.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2313,7 +2381,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39dbbb177019e3a161c9620da",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:30.038Z",
+      "crawledAt": "2026-12-22T11:44:43.627Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2374,7 +2442,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:30.038Z",
+      "validThrough": "2027-01-21T11:44:43.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2409,7 +2477,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a217431d144841",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:28.909Z",
+      "crawledAt": "2026-12-22T11:44:42.615Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2458,7 +2526,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:14:28.909Z",
+      "validThrough": "2027-02-25T11:44:42.615Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2493,7 +2561,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1f4196b255753",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:27.930Z",
+      "crawledAt": "2026-12-22T11:44:41.647Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2544,7 +2612,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:14:27.930Z",
+      "validThrough": "2027-03-04T11:44:41.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2579,7 +2647,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a237b940aa781e",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:26.941Z",
+      "crawledAt": "2026-12-22T11:44:40.682Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2630,7 +2698,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:14:26.941Z",
+      "validThrough": "2027-03-04T11:44:40.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2665,7 +2733,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b396a617590196aa10b8fa64a2",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:25.925Z",
+      "crawledAt": "2026-12-22T11:44:39.718Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2726,6 +2794,12 @@
           "infermiere-a-diplomato-a-sss-formatore-professionale-a-riabilitazione-internistica-e-geriatrica-klinik-barmelweid",
           "dipl-pflegefachfrau-dipl-pflegefachmann-mit-funktion-berufsbildern-in-a-internistische-und",
           "berufsbildern-in-als-dipl-pflegefachfrau-dipl-pflegefachmann-a-internistische-und"
+        ],
+        "en": [
+          "berufsbildern-in-als-dipl-pflegefachfrau-dipl-pflegefachmann-a-internistische-und"
+        ],
+        "fr": [
+          "berufsbildern-in-als-dipl-pflegefachfrau-dipl-pflegefachmann-a-internistische-und"
         ]
       },
       "previousSlugs": [
@@ -2751,7 +2825,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:25.925Z",
+      "validThrough": "2027-01-21T11:44:39.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2785,7 +2859,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8b6d55b6018b95e3f8f65ed6",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:24.881Z",
+      "crawledAt": "2026-12-22T11:44:38.766Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2814,6 +2888,12 @@
           "fachfrau-fachmann-gesundheit-cfc-berufsbildner-in-a-interdisziplinare-rehabilitation-innere-medizin-klinik-barmelweid",
           "fachfrau-fachmann-gesundheit-efz-mit-funktion-berufsbildner-in-a-interdisziplinare",
           "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation"
+        ],
+        "en": [
+          "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation"
+        ],
+        "fr": [
+          "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation"
         ]
       },
       "previousSlugs": [
@@ -2838,7 +2918,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:24.881Z",
+      "validThrough": "2027-01-21T11:44:38.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2873,7 +2953,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a044812101a056d1d8c74f37",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:23.881Z",
+      "crawledAt": "2026-12-22T11:44:37.759Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2902,10 +2982,12 @@
           "berufsbildnerin-als-dipl-pflegefachfrau-dipl-pflegefachmann-in-innerer-medizin-klinik"
         ],
         "en": [
-          "dipl-pflegefachfrau-dipl-pflegefachmann-mit-funktion-berufsbildnerin-berufsbildner-klinik"
+          "dipl-pflegefachfrau-dipl-pflegefachmann-mit-funktion-berufsbildnerin-berufsbildner-klinik",
+          "berufsbildnerin-als-dipl-pflegefachfrau-dipl-pflegefachmann-in-innerer-medizin-klinik"
         ],
         "fr": [
-          "dipl-pflegefachfrau-dipl-pflegefachmann-mit-funktion-berufsbildnerin-berufsbildner-klinik"
+          "dipl-pflegefachfrau-dipl-pflegefachmann-mit-funktion-berufsbildnerin-berufsbildner-klinik",
+          "berufsbildnerin-als-dipl-pflegefachfrau-dipl-pflegefachmann-in-innerer-medizin-klinik"
         ]
       },
       "previousSlugs": [
@@ -2929,7 +3011,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:23.881Z",
+      "validThrough": "2027-01-21T11:44:37.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2964,7 +3046,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a23c92221876f9",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:22.781Z",
+      "crawledAt": "2026-12-22T11:44:36.787Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3013,7 +3095,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:14:22.781Z",
+      "validThrough": "2027-03-05T11:44:36.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3048,7 +3130,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1c55e33c75371",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:21.764Z",
+      "crawledAt": "2026-12-22T11:44:35.810Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3097,7 +3179,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:14:21.764Z",
+      "validThrough": "2027-02-09T11:44:35.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3132,7 +3214,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e7dc4d4d4017e4d88c4d72a28",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:20.777Z",
+      "crawledAt": "2026-12-22T11:44:34.852Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3157,6 +3239,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-patientenhotellerie-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-patientenhotellerie-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "mitarbeiterin-mitarbeiter-patientenhotellerie-a-klinik-barmelweid-barmelweid"
         ]
       },
       "salaryMin": 67500,
@@ -3174,7 +3262,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:14:20.777Z",
+      "validThrough": "2027-03-22T11:44:34.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3208,7 +3296,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39e6fddb5019ed0e0a7507901",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:19.769Z",
+      "crawledAt": "2026-12-22T11:44:33.895Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3236,7 +3324,11 @@
           "musiktherapeutin-musiktherapeut-a-klinik-barmelweid-barmelweid"
         ],
         "en": [
-          "musiktherapeutin-musiktherapeut-a-klinik-barmelweid"
+          "musiktherapeutin-musiktherapeut-a-klinik-barmelweid",
+          "musiktherapeutin-musiktherapeut-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "musiktherapeutin-musiktherapeut-a-klinik-barmelweid-barmelweid"
         ]
       },
       "firstSeenAt": "2026-06-17T22:52:00.468Z",
@@ -3255,7 +3347,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:19.769Z",
+      "validThrough": "2027-01-21T11:44:33.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3289,7 +3381,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a2401c359f6edd",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:18.721Z",
+      "crawledAt": "2026-12-22T11:44:32.920Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3338,7 +3430,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:14:18.721Z",
+      "validThrough": "2027-03-05T11:44:32.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3372,7 +3464,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a25627f1506454",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:17.720Z",
+      "crawledAt": "2026-12-22T11:44:31.280Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3446,7 +3538,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:17.720Z",
+      "validThrough": "2027-01-21T11:44:31.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3481,7 +3573,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a259c5c1ef6047",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:16.738Z",
+      "crawledAt": "2026-12-22T11:44:30.305Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3554,7 +3646,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:14:16.738Z",
+      "validThrough": "2027-01-21T11:44:30.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3589,7 +3681,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a27f3d221a2718",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:15.758Z",
+      "crawledAt": "2026-12-22T11:44:29.347Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3640,7 +3732,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:14:15.758Z",
+      "validThrough": "2027-03-18T11:44:29.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3669,12 +3761,13 @@
         "en": "Employment level: 60–80% admission by immediate or by agreement\n\nYou don't have to know everything with us. But you can ask anything. You can try out ideas and take responsibility. For us, lean means: giving responsibility, trusting and becoming better together. We live a relationship- and process-oriented therapeutic attitude and orient ourselves to the biopsychosocial model. Appreciation, interprofessional cooperation and a reflective approach to therapeutic processes shape our everyday life. We combine high professional quality standards with an open learning culture, broad training opportunities and regular case and team supervision. You move that with us\n• You take on the responsibility for the integrated somatic care of about 40 patients of various psychosomatic-psychotherapeutic stations and the professional management of ward doctors.\n• You work in the department’s consultancy service.\n• You have the opportunity to engage scientifically and will be supported.\n• You actively shape the further development of psychosomatic medicine and psychotherapy and implement strategic goals together with the department management. You inspire us...\n• with your completed or possibly advanced general medical-internist specialist training.\n• with your enjoyment of psychotherapeutic work, ideally with experience in group psychotherapy, or your willingness to develop in it.\n• as a committed and team-oriented personality with initiative, curiosity, creativeness, leadership skills and an interdisciplinary way of thinking and working. Clinic Barmelweid is one of the leading specialist clinics in Switzerland. It employs around 750 people and offers around 290 inpatient treatment positions in various medical fields. The Department of Psychosomatic Medicine and Psychotherapy is one of the largest and most innovative institutions of its kind in Switzerland. It has 119 inpatient beds, 12 mainly integrated day clinics, a day clinic in Baden and ambulatories in Aarau and Frick.",
         "fr": "Niveau d'emploi: 60 à 80 % d'admission immédiate ou conventionnelle\n\nTu n'as pas à tout savoir avec nous. Mais tu peux tout demander. Vous pouvez essayer des idées et prendre des responsabilités. Pour nous, maigre signifie : donner des responsabilités, faire confiance et s'améliorer ensemble. Nous vivons une attitude thérapeutique axée sur les relations et les processus et nous orienteons vers le modèle biopsychosocial. L'appréciation, la coopération interprofessionnelle et une approche réfléchie des processus thérapeutiques façonnent notre vie quotidienne. Nous combinons des normes de qualité professionnelle élevées avec une culture d'apprentissage ouverte, de vastes possibilités de formation et une supervision régulière des cas et des équipes. Bouge ça avec nous.\n• Vous assumez la responsabilité des soins somatiques intégrés d'environ 40 patients de différentes stations psychosomatiques-psychothérapeutes et de la gestion professionnelle des médecins de quartier.\n• Vous travaillez dans le service de conseil du département.\n• Vous avez la possibilité de vous engager scientifiquement et vous serez soutenu.\n• Vous façonnez activement le développement ultérieur de la médecine psychosomatique et de la psychothérapie et mettez en œuvre des objectifs stratégiques avec la direction du département. Vous nous inspirez...\n• avec votre formation complète ou éventuellement avancée en médecine générale-interne spécialiste.\n• avec votre plaisir de travail psychothérapeutique, idéalement avec l'expérience en psychothérapie de groupe, ou votre volonté de se développer en elle.\n• en tant que personnalité engagée et axée sur l'équipe avec initiative, curiosité, créativité, compétences en leadership et une façon interdisciplinaire de penser et de travailler. Clinic Barmelweid est l'une des principales cliniques spécialisées en Suisse. Il emploie environ 750 personnes et offre environ 290 postes de traitement en établissement dans divers domaines médicaux. Le Département de médecine psychosomatique et de psychothérapie est l'une des institutions les plus importantes et les plus innovantes en Suisse. Elle compte 119 lits d'hospitalisation, 12 cliniques de jour principalement intégrées, une clinique de jour à Baden et des ambulatoires à Aarau et Frick."
       },
+      "needsRetranslation": false,
       "location": "Barmelweid",
       "canton": "AG",
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a284a939492f4b",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:14.781Z",
+      "crawledAt": "2026-12-22T11:44:28.385Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3692,9 +3785,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a284a939492f4b",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-psychosomatische-medizin-und-psychotherapie-a-klinik-barmelweid",
@@ -3716,22 +3807,22 @@
         "oberarztin-oberarzt-psychosomatische-medizin-e-psychotherapie-a-klinik-barmelweid",
         "oberarztin-oberarzt-psychosomatische-medizin-und-psychotherapie-a-klinik-barmelweid"
       ],
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 119000,
+      "salaryMax": 166000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 119000,
+          "maxValue": 166000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:14:14.781Z",
+      "validThrough": "2027-03-22T11:44:28.385Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-21T23:14:14.781Z"
     },
@@ -3739,9 +3830,9 @@
       "id": "klinik-barmelweid-c0c4a218b0de",
       "slug": "segretario-medico-nella-squadra-di-pianificazione-della-medicina-del-sonno-a-klinik-barmelweid-barmelweid",
       "slugByLocale": {
-        "de": "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid",
         "it": "segretario-medico-nella-squadra-di-pianificazione-della-medicina-del-sonno-a-klinik-barmelweid-barmelweid",
         "en": "medical-secretary-in-the-planning-team-of-sleep-medicine-a-klinik-barmelweid-barmelweid",
+        "de": "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid",
         "fr": "secretaire-medical-de-l-equipe-de-planification-de-la-medecine-du-sommeil-a-klinik-barmelweid-barmelweid"
       },
       "company": "Klinik Barmelweid",
@@ -3749,24 +3840,25 @@
       "companyDomain": "barmelweid.ch",
       "title": "Arztsekretärin/​Arztsekretär im Planungsteam der Schlafmedizin (a)",
       "titleByLocale": {
-        "de": "Arztsekretärin/​Arztsekretär im Planungsteam der Schlafmedizin (a)",
         "it": "Segretario medico nella squadra di pianificazione della medicina del sonno (a)",
         "en": "Medical secretary in the planning team of sleep medicine (a)",
+        "de": "Arztsekretärin/​Arztsekretär im Planungsteam der Schlafmedizin (a)",
         "fr": "Secrétaire médical de l'équipe de planification de la médecine du sommeil (a)"
       },
       "description": "Beschäftigungsgrad: 50% Eintritt per sofort oder nach Vereinbarung\n\nDu musst bei uns nicht alles wissen. Aber du darfst alles fragen. Du kannst Ideen ausprobieren und Verantwortung übernehmen. Denn Lean heisst für uns: Verantwortung geben, Vertrauen schenken und gemeinsam besser werden. So ticken wir Wir arbeiten in einem kleinen, wertschätzenden Team, das offen kommuniziert und sich gegenseitig unterstützt. Humor und Professionalität gehören bei uns zusammen. Die Stelle ist aufgrund einer Krankheitsvertretung zunächst für 6 Monate befristet. Wie lange der Einsatz dauern wird, ist aktuell offen – eine Verlängerung ist je nach Situation möglich. Das bewegst du bei uns\n• Du beantwortest telefonische und schriftliche Anfragen von Patientinnen und Patienten sowie von internen und externen Stellen\n• Du koordinierst ambulante und stationäre Aufenthalte und sorgst für eine korrekte schriftliche Aufbietung unserer Patientinnen und Patienten\n• Du planst und vergibst Sprechstundentermine und stellst einen reibungslosen Ablauf sicher\n• Du übernimmst vielfältige Sekretariatsaufgaben und unterstützt das Team bei administrativen und organisatorischen Tätigkeiten Du begeisterst uns…\n• mit deiner abgeschlossenen Ausbildung als Arztsekretärin / Arztsekretär\n• wenn du idealerweise bereits Erfahrung im medizinischen Sekretariat mitbringst\n• mit deinem sicheren Umgang mit MS Office und gängigen Kommunikationsmitteln\n• durch deine selbstständige, strukturierte und zuverlässige Arbeitsweise\n• mit deiner diskreten und vertrauenswürdigen Art – insbesondere im Umgang mit sensiblen Patientendaten Über uns Die Barmelweid bietet ihren rund 750 Mitarbeitenden ein attraktives, interdisziplinäres Arbeitsumfeld in einer familiären Atmosphäre. Dazu gehören auch fortschrittliche Anstellungsbedingungen, vorteilhafte Sozialleistungen, ein vielseitiges Freizeitangebot und eine hauseigene Kindertagesstätte. Die Schlafmedizin der Klinik Barmelweid befasst sich mit den Ursachen und der Behandlung verschiedener Schlafstörungen. Zur Abklärung stehen ambulante und stationäre diagnostische Methoden zur Verfügung. Anschliessend erfolgt eine störungsspezifische Behandlung.",
       "descriptionByLocale": {
-        "de": "Beschäftigungsgrad: 50% Eintritt per sofort oder nach Vereinbarung\n\nDu musst bei uns nicht alles wissen. Aber du darfst alles fragen. Du kannst Ideen ausprobieren und Verantwortung übernehmen. Denn Lean heisst für uns: Verantwortung geben, Vertrauen schenken und gemeinsam besser werden. So ticken wir Wir arbeiten in einem kleinen, wertschätzenden Team, das offen kommuniziert und sich gegenseitig unterstützt. Humor und Professionalität gehören bei uns zusammen. Die Stelle ist aufgrund einer Krankheitsvertretung zunächst für 6 Monate befristet. Wie lange der Einsatz dauern wird, ist aktuell offen – eine Verlängerung ist je nach Situation möglich. Das bewegst du bei uns\n• Du beantwortest telefonische und schriftliche Anfragen von Patientinnen und Patienten sowie von internen und externen Stellen\n• Du koordinierst ambulante und stationäre Aufenthalte und sorgst für eine korrekte schriftliche Aufbietung unserer Patientinnen und Patienten\n• Du planst und vergibst Sprechstundentermine und stellst einen reibungslosen Ablauf sicher\n• Du übernimmst vielfältige Sekretariatsaufgaben und unterstützt das Team bei administrativen und organisatorischen Tätigkeiten Du begeisterst uns…\n• mit deiner abgeschlossenen Ausbildung als Arztsekretärin / Arztsekretär\n• wenn du idealerweise bereits Erfahrung im medizinischen Sekretariat mitbringst\n• mit deinem sicheren Umgang mit MS Office und gängigen Kommunikationsmitteln\n• durch deine selbstständige, strukturierte und zuverlässige Arbeitsweise\n• mit deiner diskreten und vertrauenswürdigen Art – insbesondere im Umgang mit sensiblen Patientendaten Über uns Die Barmelweid bietet ihren rund 750 Mitarbeitenden ein attraktives, interdisziplinäres Arbeitsumfeld in einer familiären Atmosphäre. Dazu gehören auch fortschrittliche Anstellungsbedingungen, vorteilhafte Sozialleistungen, ein vielseitiges Freizeitangebot und eine hauseigene Kindertagesstätte. Die Schlafmedizin der Klinik Barmelweid befasst sich mit den Ursachen und der Behandlung verschiedener Schlafstörungen. Zur Abklärung stehen ambulante und stationäre diagnostische Methoden zur Verfügung. Anschliessend erfolgt eine störungsspezifische Behandlung.",
         "it": "Livello di occupazione: 50% di ammissione immediata o di accordo\n\nNon devi sapere tutto con noi. Ma puoi chiedere qualsiasi cosa. Puoi provare idee e assumerti la responsabilità. Per noi, magra significa: dare responsabilità, fidarsi e migliorare insieme. Lavoriamo in un piccolo e apprezzato team che comunica apertamente e si sostiene a vicenda. Umorismo e professionalità vanno di pari passo con noi. La posizione è inizialmente limitata per 6 mesi a causa di una rappresentazione della malattia. Quanto tempo ci vorrà la missione è attualmente aperto – è possibile un'estensione a seconda della situazione. Lo sposti con noi.\n• Risponde a richieste telefoniche e scritte da pazienti e da organismi interni ed esterni\n• Coordinate i soggiorni ambulatoriali e apatici e assicurate la corretta presentazione scritta dei nostri pazienti\n• Pianificate e perdonate gli appuntamenti e assicurate un processo regolare\n• Si assume una varietà di compiti di segreteria e supporta il team in attività amministrative e organizzative Ci ispiri...\n• con la formazione completa come segretario medico / segretario medico\n• Se idealmente già hanno esperienza nel segretariato medico\n• con il vostro uso sicuro di MS Office e strumenti di comunicazione comuni\n• attraverso il vostro metodo di lavoro indipendente, strutturato e affidabile\n• Barmelweid offre ai suoi circa 750 dipendenti un ambiente di lavoro attraente e interdisciplinare in un ambiente familiare. Questo include anche condizioni di lavoro avanzate, vantaggi sociali vantaggiosi, un'offerta di svago versatile e un centro di cura in-house. La medicina del sonno della clinica Barmelweid si occupa delle cause e del trattamento di vari disturbi del sonno. I metodi diagnostici ambulatoriali e apatici sono disponibili per la chiarificazione. Questo è seguito da trattamento specifico del disturbo.",
         "en": "Employment level: 50% admission by immediate or by agreement\n\nYou don't have to know everything with us. But you can ask anything. You can try out ideas and take responsibility. For us, lean means: giving responsibility, trusting and becoming better together. We work in a small, appreciative team that communicates openly and supports each other. Humor and professionalism go hand in hand with us. The position is initially limited for 6 months due to a disease representation. How long the mission will take is currently open – an extension is possible depending on the situation. You move that with us\n• You answer telephone and written requests from patients as well as internal and external bodies\n• You coordinate outpatient and inpatient stays and ensure the correct written presentation of our patients\n• You plan and forgive appointments and ensure a smooth process\n• You take on a variety of secretarial tasks and support the team in administrative and organizational activities You inspire us...\n• with your completed training as medical secretary / medical secretary\n• If you ideally already have experience in the medical secretariat\n• with your secure use of MS Office and common communication tools\n• through your independent, structured and reliable working method\n• Barmelweid offers its approximately 750 employees an attractive, interdisciplinary working environment in a family atmosphere. This also includes advanced employment conditions, advantageous social benefits, a versatile leisure offer and an in-house day care centre. The sleep medicine of the clinic Barmelweid deals with the causes and treatment of various sleep disorders. Outpatient and inpatient diagnostic methods are available for clarification. This is followed by disorder-specific treatment.",
+        "de": "Beschäftigungsgrad: 50% Eintritt per sofort oder nach Vereinbarung\n\nDu musst bei uns nicht alles wissen. Aber du darfst alles fragen. Du kannst Ideen ausprobieren und Verantwortung übernehmen. Denn Lean heisst für uns: Verantwortung geben, Vertrauen schenken und gemeinsam besser werden. So ticken wir Wir arbeiten in einem kleinen, wertschätzenden Team, das offen kommuniziert und sich gegenseitig unterstützt. Humor und Professionalität gehören bei uns zusammen. Die Stelle ist aufgrund einer Krankheitsvertretung zunächst für 6 Monate befristet. Wie lange der Einsatz dauern wird, ist aktuell offen – eine Verlängerung ist je nach Situation möglich. Das bewegst du bei uns\n• Du beantwortest telefonische und schriftliche Anfragen von Patientinnen und Patienten sowie von internen und externen Stellen\n• Du koordinierst ambulante und stationäre Aufenthalte und sorgst für eine korrekte schriftliche Aufbietung unserer Patientinnen und Patienten\n• Du planst und vergibst Sprechstundentermine und stellst einen reibungslosen Ablauf sicher\n• Du übernimmst vielfältige Sekretariatsaufgaben und unterstützt das Team bei administrativen und organisatorischen Tätigkeiten Du begeisterst uns…\n• mit deiner abgeschlossenen Ausbildung als Arztsekretärin / Arztsekretär\n• wenn du idealerweise bereits Erfahrung im medizinischen Sekretariat mitbringst\n• mit deinem sicheren Umgang mit MS Office und gängigen Kommunikationsmitteln\n• durch deine selbstständige, strukturierte und zuverlässige Arbeitsweise\n• mit deiner diskreten und vertrauenswürdigen Art – insbesondere im Umgang mit sensiblen Patientendaten Über uns Die Barmelweid bietet ihren rund 750 Mitarbeitenden ein attraktives, interdisziplinäres Arbeitsumfeld in einer familiären Atmosphäre. Dazu gehören auch fortschrittliche Anstellungsbedingungen, vorteilhafte Sozialleistungen, ein vielseitiges Freizeitangebot und eine hauseigene Kindertagesstätte. Die Schlafmedizin der Klinik Barmelweid befasst sich mit den Ursachen und der Behandlung verschiedener Schlafstörungen. Zur Abklärung stehen ambulante und stationäre diagnostische Methoden zur Verfügung. Anschliessend erfolgt eine störungsspezifische Behandlung.",
         "fr": "Niveau d'emploi: 50% d'admission immédiate ou d'accord\n\nTu n'as pas à tout savoir avec nous. Mais tu peux tout demander. Vous pouvez essayer des idées et prendre des responsabilités. Pour nous, maigre signifie : donner des responsabilités, faire confiance et s'améliorer ensemble. Nous travaillons dans une petite équipe reconnaissante qui communique ouvertement et se soutient mutuellement. Humour et professionnalisme vont de pair avec nous. Le poste est initialement limité pendant 6 mois en raison d'une représentation de la maladie. Combien de temps la mission sera ouverte – une extension est possible selon la situation. Bouge ça avec nous.\n• Vous répondez aux demandes par téléphone et par écrit des patients ainsi que des organismes internes et externes\n• Vous coordonnez les séjours ambulatoires et hospitaliers et vous assurez la bonne présentation écrite de nos patients\n• Vous planifiez et pardonnez les rendez-vous et assurez un processus en douceur\n• Vous assumez une variété de tâches de secrétariat et soutenez l'équipe dans les activités administratives et organisationnelles Vous nous inspirez...\n• avec votre formation complète comme secrétaire médical / secrétaire médical\n• Si vous avez idéalement déjà de l'expérience dans le secrétariat médical\n• avec votre utilisation sécurisée de MS Office et des outils de communication communs\n• par votre méthode de travail indépendante, structurée et fiable\n• Barmelweid offre à ses quelque 750 employés un environnement de travail attrayant et interdisciplinaire dans une ambiance familiale. Cela comprend également des conditions d'emploi avancées, des prestations sociales avantageuses, une offre polyvalente de loisirs et une garderie. La médecine du sommeil de la clinique Barmelweid traite des causes et du traitement de divers troubles du sommeil. Les méthodes de diagnostic des patients externes et des patients hospitalisés peuvent être clarifiées. Ceci est suivi d'un traitement spécifique au trouble."
       },
+      "needsRetranslation": false,
       "location": "Barmelweid",
       "canton": "AG",
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a23af1e6636f76",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:14:13.816Z",
+      "crawledAt": "2026-12-22T11:44:27.410Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3784,9 +3876,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a23af1e6636f76",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
+        ]
       },
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
+      ],
+      "firstSeenAt": "2026-12-21T23:14:13.816Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -3802,20 +3907,8 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:14:13.816Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:14:13.816Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
-        ],
-        "en": [
-          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
-        ],
-        "fr": [
-          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
-        ]
-      }
+      "validThrough": "2027-03-22T11:44:27.410Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "klinik-barmelweid-ed5c39751659",

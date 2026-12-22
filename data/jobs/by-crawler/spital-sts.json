@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-sts",
-  "assembledAt": "2026-12-21T23:17:32.092Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:47:03.429Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "spital-sts-ee37d7bd09b9",
@@ -35,7 +35,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/43f4cef6-299d-4922-a968-3fd843f3a012/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.679Z",
+      "crawledAt": "2026-12-22T11:45:48.991Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:16:28.679Z",
+      "validThrough": "2027-02-05T11:45:48.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/531dde33-b953-483d-8419-1fa5a60bbc05/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.678Z",
+      "crawledAt": "2026-12-22T11:45:48.990Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -197,7 +197,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:16:28.678Z",
+      "validThrough": "2027-02-05T11:45:48.990Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +231,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/378060bb-b4c1-483a-801f-a3711725abef/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.676Z",
+      "crawledAt": "2026-12-22T11:45:48.988Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -294,7 +294,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:16:28.676Z",
+      "validThrough": "2027-02-05T11:45:48.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -329,7 +329,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/b37b60da-f65b-4f9f-9a91-49ce0b76c63b/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.674Z",
+      "crawledAt": "2026-12-22T11:45:48.987Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -380,7 +380,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:16:28.674Z",
+      "validThrough": "2027-02-05T11:45:48.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -414,7 +414,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e22e1546-8c72-48ce-afe8-bc23580d8427/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.672Z",
+      "crawledAt": "2026-12-22T11:45:48.984Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -463,7 +463,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:16:28.672Z",
+      "validThrough": "2027-02-05T11:45:48.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -498,7 +498,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/49c2a281-7ae0-41a5-9261-323eeeaa711e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.669Z",
+      "crawledAt": "2026-12-22T11:45:48.981Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -561,7 +561,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.669Z",
+      "validThrough": "2027-02-05T11:45:48.981Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +596,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/4a0297de-91aa-441d-a87e-01612de5acdb/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.666Z",
+      "crawledAt": "2026-12-22T11:45:48.980Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -645,7 +645,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:16:28.666Z",
+      "validThrough": "2027-02-05T11:45:48.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -680,7 +680,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/82c8ec39-41da-4195-ae6d-5001412b5370/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.664Z",
+      "crawledAt": "2026-12-22T11:45:48.977Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -705,6 +705,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-expert-in-anasthesiepflege-spital-sts-thun"
+        ],
+        "en": [
+          "dipl-expert-in-anasthesiepflege-spital-sts-thun"
+        ],
+        "fr": [
           "dipl-expert-in-anasthesiepflege-spital-sts-thun"
         ]
       },
@@ -737,7 +743,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.664Z",
+      "validThrough": "2027-02-05T11:45:48.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +778,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/076eda00-354b-44e7-b82b-2914f17ddbf6/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.663Z",
+      "crawledAt": "2026-12-22T11:45:48.975Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -821,7 +827,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:16:28.663Z",
+      "validThrough": "2027-02-05T11:45:48.975Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -856,7 +862,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/81ea82a8-c1e2-4457-b2f0-df42b3380f38/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.660Z",
+      "crawledAt": "2026-12-22T11:45:48.973Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -919,7 +925,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.660Z",
+      "validThrough": "2027-02-05T11:45:48.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -954,7 +960,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/880b1759-8120-49f5-9263-e953dfabb93a/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.659Z",
+      "crawledAt": "2026-12-22T11:45:48.971Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1017,7 +1023,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.659Z",
+      "validThrough": "2027-02-05T11:45:48.971Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1052,7 +1058,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/380b908c-a076-443d-8a65-fed84c0ee2f2/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.658Z",
+      "crawledAt": "2026-12-22T11:45:48.970Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1115,7 +1121,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.658Z",
+      "validThrough": "2027-02-05T11:45:48.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1150,7 +1156,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/95252b5f-58ac-4425-9874-5c790799e825/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.657Z",
+      "crawledAt": "2026-12-22T11:45:48.968Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1175,6 +1181,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "technische-r-sterilisationsassistent-in-medizinproduktetechnologe-in-efz-spital-sts-thun"
+        ],
+        "en": [
+          "technische-r-sterilisationsassistent-in-medizinproduktetechnologe-in-efz-spital-sts-thun"
+        ],
+        "fr": [
           "technische-r-sterilisationsassistent-in-medizinproduktetechnologe-in-efz-spital-sts-thun"
         ]
       },
@@ -1207,7 +1219,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.657Z",
+      "validThrough": "2027-02-05T11:45:48.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1242,7 +1254,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/00b786b8-0467-484f-9a29-33c720ac94d7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.655Z",
+      "crawledAt": "2026-12-22T11:45:48.966Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1291,7 +1303,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:16:28.655Z",
+      "validThrough": "2027-02-05T11:45:48.966Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1325,7 +1337,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/c489bcc3-de44-4c9b-b870-5b04c922ca6a/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.653Z",
+      "crawledAt": "2026-12-22T11:45:48.960Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1376,7 +1388,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:16:28.653Z",
+      "validThrough": "2027-02-05T11:45:48.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1411,7 +1423,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/467a56f5-cfc8-4b8f-90d3-621e8f0dd9ff/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.651Z",
+      "crawledAt": "2026-12-22T11:45:48.950Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1474,7 +1486,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:16:28.651Z",
+      "validThrough": "2027-02-05T11:45:48.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1521,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/b69b1a5d-bd15-4fa8-8ba3-779fe662c0d8/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.649Z",
+      "crawledAt": "2026-12-22T11:45:48.948Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1534,6 +1546,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "experte-expertin-intensivpflege-nds-hf-spital-sts-thun"
+        ],
+        "en": [
+          "experte-expertin-intensivpflege-nds-hf-spital-sts-thun"
+        ],
+        "fr": [
           "experte-expertin-intensivpflege-nds-hf-spital-sts-thun"
         ]
       },
@@ -1566,7 +1584,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:16:28.649Z",
+      "validThrough": "2027-02-20T11:45:48.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1601,7 +1619,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/7af25d74-121c-4534-9677-cab6a836fef8/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.648Z",
+      "crawledAt": "2026-12-22T11:45:48.946Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1633,10 +1651,12 @@
           "psychologue-traitement-psychiatrique-aigu-a-domicile-hap-spital-sts-thun"
         ],
         "en": [
-          "psychologist-psychiatric-acute-treatment-at-home-pah-spital-sts-thun"
+          "psychologist-psychiatric-acute-treatment-at-home-pah-spital-sts-thun",
+          "psycholog-in-psychiatrische-akutbehandlung-zu-hause-pah-spital-sts-thun"
         ],
         "fr": [
-          "psychologue-traitement-psychiatrique-aigu-a-domicile-hap-spital-sts-thun"
+          "psychologue-traitement-psychiatrique-aigu-a-domicile-hap-spital-sts-thun",
+          "psycholog-in-psychiatrische-akutbehandlung-zu-hause-pah-spital-sts-thun"
         ]
       },
       "firstSeenAt": "2026-11-21T21:29:27.753Z",
@@ -1668,7 +1688,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:16:28.648Z",
+      "validThrough": "2027-02-20T11:45:48.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1702,7 +1722,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/1953d39c-d8f1-45c3-9cd2-ad7010521204/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.646Z",
+      "crawledAt": "2026-12-22T11:45:48.938Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1727,6 +1747,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-chirurgie-spital-sts-thun"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-chirurgie-spital-sts-thun"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-chirurgie-spital-sts-thun"
         ]
       },
@@ -1759,7 +1785,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.646Z",
+      "validThrough": "2027-02-05T11:45:48.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1794,7 +1820,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/07785e64-e98f-4d56-8999-bec611240880/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.645Z",
+      "crawledAt": "2026-12-22T11:45:48.933Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1843,7 +1869,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:16:28.645Z",
+      "validThrough": "2027-02-20T11:45:48.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1877,7 +1903,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/92b6b8f4-f853-4391-87cb-c4902774cb5f/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.643Z",
+      "crawledAt": "2026-12-22T11:45:48.929Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1902,6 +1928,12 @@
           "fortgeschrittene-r-assistenzarzt-assistenzarztin-psychiatrie-spital-sts-thun"
         ],
         "it": [
+          "fortgeschrittene-r-assistenzarzt-assistenzarztin-psychiatrie-spital-sts-thun"
+        ],
+        "en": [
+          "fortgeschrittene-r-assistenzarzt-assistenzarztin-psychiatrie-spital-sts-thun"
+        ],
+        "fr": [
           "fortgeschrittene-r-assistenzarzt-assistenzarztin-psychiatrie-spital-sts-thun"
         ]
       },
@@ -1936,7 +1968,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T23:16:28.643Z",
+      "validThrough": "2027-03-22T11:45:48.929Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1971,7 +2003,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/4833763b-5802-496b-b347-b665d08a2efe/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.641Z",
+      "crawledAt": "2026-12-22T11:45:48.927Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1996,6 +2028,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "nds-hf-intensivpflege-2027-2029-spital-sts-thun"
+        ],
+        "en": [
+          "nds-hf-intensivpflege-2027-2029-spital-sts-thun"
+        ],
+        "fr": [
           "nds-hf-intensivpflege-2027-2029-spital-sts-thun"
         ]
       },
@@ -2028,7 +2066,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:16:28.641Z",
+      "validThrough": "2027-02-20T11:45:48.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2063,7 +2101,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/3d5168e5-f274-4305-9009-bbbd126b8833/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.640Z",
+      "crawledAt": "2026-12-22T11:45:48.920Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2136,7 +2174,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:16:28.640Z",
+      "validThrough": "2027-02-20T11:45:48.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2171,7 +2209,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/03724723-1150-4ddd-80c4-0d433565a74e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.638Z",
+      "crawledAt": "2026-12-22T11:45:48.918Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2237,7 +2275,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:16:28.638Z",
+      "validThrough": "2027-02-20T11:45:48.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2272,7 +2310,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/dd98eeeb-12e0-4b44-9f9e-4ace58014df9/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.637Z",
+      "crawledAt": "2026-12-22T11:45:48.914Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2321,7 +2359,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "specialista-in-radiologia-spital-sts-thun",
           "specialiste-en-radiologie-spital-sts-thun",
           "dipl-specialista-hf-fh-oncologia-spital-sts-thun",
           "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
@@ -2340,7 +2377,8 @@
           "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen",
           "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen-b3c40675",
           "dipl-specialiste-de-radiologie-hf-spital-sts-thun",
-          "specialist-in-radiology-spital-sts-thun"
+          "specialist-in-radiology-spital-sts-thun",
+          "specialista-in-radiologia-spital-sts-thun"
         ],
         "en": [
           "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun"
@@ -2378,7 +2416,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T23:16:28.637Z",
+      "validThrough": "2027-02-09T11:45:48.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2413,7 +2451,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e3b9ec4f-9c75-49f9-a2ae-95eed3456ca7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.636Z",
+      "crawledAt": "2026-12-22T11:45:48.910Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2476,7 +2514,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:28.636Z",
+      "validThrough": "2027-01-21T11:45:48.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2510,7 +2548,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/45ab28a8-55ed-4e1f-b55c-d66a4e6476cc/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.634Z",
+      "crawledAt": "2026-12-22T11:45:48.908Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2559,7 +2597,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:16:28.634Z",
+      "validThrough": "2027-01-21T11:45:48.908Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2594,7 +2632,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/1f53cea8-175e-41d0-96f6-a3b33cc59cb5/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.632Z",
+      "crawledAt": "2026-12-22T11:45:48.900Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2657,7 +2695,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:28.632Z",
+      "validThrough": "2027-01-21T11:45:48.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2692,7 +2730,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/2d87aba8-03a5-4d9e-a9ac-09488ee5f8bc/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.631Z",
+      "crawledAt": "2026-12-22T11:45:48.896Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2755,7 +2793,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:28.631Z",
+      "validThrough": "2027-01-21T11:45:48.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2790,7 +2828,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/933e431f-6eef-4f55-9c1f-32a157b02780/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.629Z",
+      "crawledAt": "2026-12-22T11:45:48.894Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2855,7 +2893,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:28.629Z",
+      "validThrough": "2027-01-21T11:45:48.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2889,7 +2927,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/43b3d697-4c2f-4060-9aaf-c973a4a2d803/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.628Z",
+      "crawledAt": "2026-12-22T11:45:48.892Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2952,7 +2990,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T23:16:28.628Z",
+      "validThrough": "2027-01-28T11:45:48.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2987,7 +3025,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/66d66fe3-f709-43bc-b56d-5982c1a09302/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.627Z",
+      "crawledAt": "2026-12-22T11:45:48.891Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3069,7 +3107,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.627Z",
+      "validThrough": "2027-02-05T11:45:48.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3104,7 +3142,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/0b66dafa-3433-43c8-9f28-a37bea06401e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.625Z",
+      "crawledAt": "2026-12-22T11:45:48.876Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3129,6 +3167,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "med-praxisassistent-in-pneumologie-spital-sts-thun"
+        ],
+        "en": [
+          "med-praxisassistent-in-pneumologie-spital-sts-thun"
+        ],
+        "fr": [
           "med-praxisassistent-in-pneumologie-spital-sts-thun"
         ]
       },
@@ -3161,7 +3205,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T23:16:28.625Z",
+      "validThrough": "2027-02-08T11:45:48.876Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3196,7 +3240,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e7d0152a-618d-4573-a4eb-f99042334eb7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.624Z",
+      "crawledAt": "2026-12-22T11:45:48.875Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3242,7 +3286,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-thun",
           "dipl-specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-thun-af1c019a",
           "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen-5c345a86",
           "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen-d079e686",
@@ -3261,7 +3304,8 @@
           "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun-39ee819f",
           "dipl-radiology-specialist-radiology-specialist-hf-spital-sts-thun",
           "dipl-specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-thun",
-          "dipl-radiology-specialist-radiology-specialist-hf-spital-sts-thun-86c3d05d"
+          "dipl-radiology-specialist-radiology-specialist-hf-spital-sts-thun-86c3d05d",
+          "dipl-specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-thun"
         ],
         "en": [
           "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen"
@@ -3288,7 +3332,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:16:28.624Z",
+      "validThrough": "2027-02-05T11:45:48.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3323,7 +3367,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/767b9a10-8616-4b56-ab2a-044396780cf0/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.622Z",
+      "crawledAt": "2026-12-22T11:45:48.872Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3399,7 +3443,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.622Z",
+      "validThrough": "2027-02-05T11:45:48.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3433,7 +3477,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/77263077-8c86-4c11-8496-5d1bedbcc0f3/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.621Z",
+      "crawledAt": "2026-12-22T11:45:48.870Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3496,7 +3540,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T23:16:28.621Z",
+      "validThrough": "2027-02-16T11:45:48.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3530,7 +3574,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/0a356152-135a-4299-ab73-0a05775d032c/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.620Z",
+      "crawledAt": "2026-12-22T11:45:48.869Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3560,10 +3604,15 @@
           "teamleiter-in-sekretariat-endokrinologie-diabetologie-spital-sts-thun"
         ],
         "en": [
-          "teamleiter-in-sekretariat-endokrinologie-diabetologie-11-2026-spital-sts-thun"
+          "teamleiter-in-sekretariat-endokrinologie-diabetologie-11-2026-spital-sts-thun",
+          "teamleiter-in-sekretariat-endokrinologie-diabetologie-spital-sts-thun"
         ],
         "fr": [
-          "teamleiter-in-sekretariat-endokrinologie-diabetologie-11-2026-spital-sts-thun"
+          "teamleiter-in-sekretariat-endokrinologie-diabetologie-11-2026-spital-sts-thun",
+          "teamleiter-in-sekretariat-endokrinologie-diabetologie-spital-sts-thun"
+        ],
+        "de": [
+          "teamleiter-in-sekretariat-endokrinologie-diabetologie-spital-sts-thun"
         ]
       },
       "firstSeenAt": "2026-11-18T09:28:34.511Z",
@@ -3595,7 +3644,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T23:16:28.620Z",
+      "validThrough": "2027-02-16T11:45:48.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3629,7 +3678,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/11c6262b-4378-42c2-9586-4b9d98e25d8d/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.618Z",
+      "crawledAt": "2026-12-22T11:45:48.867Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3657,6 +3706,12 @@
         "it": [
           "dipl-pflegefachfrau-mann-medizin-spital-sts-thun",
           "infermiere-a-diplomato-a-in-medicina-spital-sts-thun"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-medizin-spital-sts-thun"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-medizin-spital-sts-thun"
         ]
       },
       "firstSeenAt": "2026-09-11T23:11:23.158Z",
@@ -3688,7 +3743,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:16:28.618Z",
+      "validThrough": "2027-01-21T11:45:48.867Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3723,7 +3778,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/315707bd-4c68-43d6-8e1d-01008524198e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.616Z",
+      "crawledAt": "2026-12-22T11:45:48.860Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3772,7 +3827,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:16:28.616Z",
+      "validThrough": "2027-02-25T11:45:48.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3807,7 +3862,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/a8d61d89-1bf5-44d0-a817-d2223606e15e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.614Z",
+      "crawledAt": "2026-12-22T11:45:48.856Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3856,7 +3911,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:16:28.614Z",
+      "validThrough": "2027-02-25T11:45:48.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3891,7 +3946,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/25fc0842-8bb2-4baa-a317-1ca383801de0/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.605Z",
+      "crawledAt": "2026-12-22T11:45:48.850Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3958,7 +4013,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.605Z",
+      "validThrough": "2027-02-05T11:45:48.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3993,7 +4048,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/8e2a91b4-2fdd-4135-abc7-132557a913bb/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.603Z",
+      "crawledAt": "2026-12-22T11:45:48.848Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4056,7 +4111,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T23:16:28.603Z",
+      "validThrough": "2027-03-04T11:45:48.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4091,7 +4146,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/6790c406-6417-493f-930c-f342aedc15e3/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.601Z",
+      "crawledAt": "2026-12-22T11:45:48.846Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4177,7 +4232,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:16:28.601Z",
+      "validThrough": "2027-03-04T11:45:48.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4211,7 +4266,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/01f544ba-ab5a-4701-834a-68b79115c005/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.599Z",
+      "crawledAt": "2026-12-22T11:45:48.844Z",
       "addressLocality": "Steffisburg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4260,7 +4315,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:16:28.599Z",
+      "validThrough": "2027-03-04T11:45:48.844Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4295,7 +4350,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/ac4bc3d0-f550-4c06-99c5-4ca993cdf227/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.596Z",
+      "crawledAt": "2026-12-22T11:45:48.841Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4360,7 +4415,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T23:16:28.596Z",
+      "validThrough": "2027-03-05T11:45:48.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4395,7 +4450,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/df7c0744-a8bf-4a65-ba39-9c80762b1b00/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.594Z",
+      "crawledAt": "2026-12-22T11:45:48.839Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4454,7 +4509,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:16:28.594Z",
+      "validThrough": "2027-02-05T11:45:48.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4489,7 +4544,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/96f3bacd-764a-4d04-a52f-df2c41f7a79c/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.591Z",
+      "crawledAt": "2026-12-22T11:45:48.835Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4524,6 +4579,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-medizinisches-ambulatorium-spital-sts-thun"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-medizinisches-ambulatorium-spital-sts-thun"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-medizinisches-ambulatorium-spital-sts-thun"
         ]
       },
       "firstSeenAt": "2026-12-15T05:50:19.190Z",
@@ -4555,7 +4616,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T23:16:28.591Z",
+      "validThrough": "2027-03-15T11:45:48.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4589,7 +4650,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/f6982a10-d81f-41ed-873b-074f9c9ea3e0/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.588Z",
+      "crawledAt": "2026-12-22T11:45:48.832Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4634,6 +4695,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-gynakologie-amp-geburtshilfe-spital-sts-thun"
+        ],
+        "en": [
+          "oberarztin-oberarzt-gynakologie-amp-geburtshilfe-spital-sts-thun"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-gynakologie-amp-geburtshilfe-spital-sts-thun"
         ]
       },
       "firstSeenAt": "2026-12-15T05:50:19.188Z",
@@ -4665,7 +4732,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:16:28.588Z",
+      "validThrough": "2027-03-15T11:45:48.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4700,7 +4767,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/76bc772f-bf42-494d-80a2-3537ae68a545/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.586Z",
+      "crawledAt": "2026-12-22T11:45:48.830Z",
       "addressLocality": "Steffisburg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4755,6 +4822,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leitende-arztin-leitender-arzt-psychiatrie-spital-sts-steffisburg"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-psychiatrie-spital-sts-steffisburg"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-psychiatrie-spital-sts-steffisburg"
         ]
       },
       "firstSeenAt": "2026-12-15T05:50:19.180Z",
@@ -4772,7 +4845,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:16:28.586Z",
+      "validThrough": "2027-03-15T11:45:48.830Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4807,7 +4880,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/aa66f8de-fefe-48b0-8f1f-fc2be0b8d43d/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.583Z",
+      "crawledAt": "2026-12-22T11:45:48.822Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4870,7 +4943,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:16:28.583Z",
+      "validThrough": "2027-03-18T11:45:48.822Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4905,7 +4978,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/0223f391-15c8-4323-bc69-8fc0d02ad1bb/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.581Z",
+      "crawledAt": "2026-12-22T11:45:48.820Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4970,7 +5043,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:16:28.581Z",
+      "validThrough": "2027-03-18T11:45:48.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5004,7 +5077,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/7d15e070-ef3a-4317-9da7-f12b28d2a0f2/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.576Z",
+      "crawledAt": "2026-12-22T11:45:48.816Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5069,7 +5142,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T23:16:28.576Z",
+      "validThrough": "2027-03-20T11:45:48.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5103,7 +5176,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/ee453f38-1cc1-479a-826a-c26ada68d231/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:16:28.560Z",
+      "crawledAt": "2026-12-22T11:45:48.792Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5153,7 +5226,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:16:28.560Z",
+      "validThrough": "2027-03-22T11:45:48.792Z",
       "validThroughSource": "last-observed-window"
     }
   ]

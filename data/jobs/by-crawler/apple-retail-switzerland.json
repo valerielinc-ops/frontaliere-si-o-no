@@ -1,7 +1,7 @@
 {
   "crawlerKey": "apple-retail-switzerland",
-  "assembledAt": "2026-12-21T23:21:32.098Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:51:54.762Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "apple-retail-switzerland-99675b310169",
@@ -34,7 +34,7 @@
       "url": "https://jobs.apple.com/en-us/details/200643040/ai-research-scientist-multimodal-intelligence?team=HRDWR",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:21:14.756Z",
+      "crawledAt": "2026-12-22T11:51:48.168Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -56,6 +56,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "ai-research-scientist-multimodal-intelligence-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "ai-research-scientist-multimodal-intelligence-apple-retail-switzerland-ch"
+        ],
+        "fr": [
           "ai-research-scientist-multimodal-intelligence-apple-retail-switzerland-ch"
         ]
       },
@@ -88,7 +94,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:21:14.756Z",
+      "validThrough": "2027-01-21T11:51:48.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +128,7 @@
       "url": "https://jobs.apple.com/en-us/details/200672455/research-scientist-llm-efficiency?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:21:12.624Z",
+      "crawledAt": "2026-12-22T11:51:46.155Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -152,10 +158,12 @@
           "research-scientist-engineer-special-projects-apple-retail-switzerland-ch"
         ],
         "de": [
-          "research-scientist-engineer-special-projects-apple-retail-switzerland-ch"
+          "research-scientist-engineer-special-projects-apple-retail-switzerland-ch",
+          "research-scientist-llm-efficiency-apple-retail-switzerland-ch"
         ],
         "fr": [
-          "research-scientist-engineer-special-projects-apple-retail-switzerland-ch"
+          "research-scientist-engineer-special-projects-apple-retail-switzerland-ch",
+          "research-scientist-llm-efficiency-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-07-14T23:03:17.856Z",
@@ -187,7 +195,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:21:12.624Z",
+      "validThrough": "2027-01-21T11:51:46.155Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +229,7 @@
       "url": "https://jobs.apple.com/en-us/details/200672941/research-scientist-engineer-special-projects?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:21:08.957Z",
+      "crawledAt": "2026-12-22T11:51:43.697Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -243,6 +251,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "research-scientist-engineer-special-projects-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "research-scientist-engineer-special-projects-apple-retail-switzerland-ch"
+        ],
+        "fr": [
           "research-scientist-engineer-special-projects-apple-retail-switzerland-ch"
         ]
       },
@@ -275,7 +289,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:21:08.957Z",
+      "validThrough": "2027-01-21T11:51:43.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +323,7 @@
       "url": "https://jobs.apple.com/en-us/details/200679192/content-engineering-author-developer-publications?team=SFTWR",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:21:06.155Z",
+      "crawledAt": "2026-12-22T11:51:40.833Z",
       "addressLocality": "Dietlikon",
       "addressCountry": "CH",
       "country": "CH",
@@ -332,6 +346,12 @@
       "previousSlugsByLocale": {
         "it": [
           "content-engineering-author-developer-publications-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "content-engineering-author-developer-publications-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "content-engineering-author-developer-publications-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-08-21T10:01:12.124Z",
@@ -352,7 +372,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:21:06.155Z",
+      "validThrough": "2027-01-21T11:51:40.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +406,7 @@
       "url": "https://jobs.apple.com/en-us/details/200680814/senior-machine-learning-engineer-siri-ai?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:21:02.322Z",
+      "crawledAt": "2026-12-22T11:51:36.896Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -413,10 +433,12 @@
           "senior-machine-learning-engineer-siri-ai-apple-retail-switzerland-ch"
         ],
         "de": [
-          "staff-machine-learning-engineer-siri-attention-and-invocation-apple-retail-switzerland-ch"
+          "staff-machine-learning-engineer-siri-attention-and-invocation-apple-retail-switzerland-ch",
+          "senior-machine-learning-engineer-siri-ai-apple-retail-switzerland-ch"
         ],
         "fr": [
-          "staff-machine-learning-engineer-siri-attention-and-invocation-apple-retail-switzerland-ch"
+          "staff-machine-learning-engineer-siri-attention-and-invocation-apple-retail-switzerland-ch",
+          "senior-machine-learning-engineer-siri-ai-apple-retail-switzerland-ch"
         ]
       },
       "previousSlugs": [
@@ -453,7 +475,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:21:02.322Z",
+      "validThrough": "2027-01-21T11:51:36.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -487,7 +509,7 @@
       "url": "https://jobs.apple.com/en-us/details/200683178/aiml-machine-learning-researcher-multimodal-foundation-models?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:57.242Z",
+      "crawledAt": "2026-12-22T11:51:31.352Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -509,6 +531,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "aiml-machine-learning-researcher-multimodal-foundation-models-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "aiml-machine-learning-researcher-multimodal-foundation-models-apple-retail-switzerland-ch"
+        ],
+        "fr": [
           "aiml-machine-learning-researcher-multimodal-foundation-models-apple-retail-switzerland-ch"
         ]
       },
@@ -541,7 +569,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:20:57.242Z",
+      "validThrough": "2027-01-21T11:51:31.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -575,7 +603,7 @@
       "url": "https://jobs.apple.com/en-us/details/200684066/channel-communications-manager-switzerland?team=SLDEV",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:53.487Z",
+      "crawledAt": "2026-12-22T11:51:28.213Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -621,7 +649,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:20:53.487Z",
+      "validThrough": "2027-01-21T11:51:28.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -655,7 +683,7 @@
       "url": "https://jobs.apple.com/en-us/details/200687755/machine-learning-engineer-with-focus-on-generative-3d-representations-europe-vision-group?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:49.840Z",
+      "crawledAt": "2026-12-22T11:51:25.598Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -717,7 +745,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:20:49.840Z",
+      "validThrough": "2027-01-21T11:51:25.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -751,7 +779,7 @@
       "url": "https://jobs.apple.com/en-us/details/200687930/hid-algorithms-software-engineer?team=HRDWR",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:46.410Z",
+      "crawledAt": "2026-12-22T11:51:22.950Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -773,6 +801,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "hid-algorithms-software-engineer-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "hid-algorithms-software-engineer-apple-retail-switzerland-ch"
+        ],
+        "fr": [
           "hid-algorithms-software-engineer-apple-retail-switzerland-ch"
         ]
       },
@@ -805,7 +839,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T23:20:46.410Z",
+      "validThrough": "2027-01-26T11:51:22.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -839,7 +873,7 @@
       "url": "https://jobs.apple.com/en-us/details/200694305/internship-aiml-research?team=SFTWR",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:41.419Z",
+      "crawledAt": "2026-12-22T11:51:19.475Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -899,7 +933,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T23:20:41.419Z",
+      "validThrough": "2027-02-10T11:51:19.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -933,7 +967,7 @@
       "url": "https://jobs.apple.com/en-us/details/200617889/aiml-apple-foundation-models-senior-ml-research-scientist-rl-agentic-reasoning?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:38.225Z",
+      "crawledAt": "2026-12-22T11:51:14.413Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -963,10 +997,12 @@
           "aiml-senior-machine-learning-research-scientist-afm-apple-retail-switzerland-ch"
         ],
         "de": [
-          "aiml-senior-machine-learning-research-scientist-afm-apple-retail-switzerland-ch"
+          "aiml-senior-machine-learning-research-scientist-afm-apple-retail-switzerland-ch",
+          "aiml-apple-foundation-models-senior-ml-research-scientist-rl-agentic-reasoning-apple"
         ],
         "fr": [
-          "aiml-senior-machine-learning-research-scientist-afm-apple-retail-switzerland-ch"
+          "aiml-senior-machine-learning-research-scientist-afm-apple-retail-switzerland-ch",
+          "aiml-apple-foundation-models-senior-ml-research-scientist-rl-agentic-reasoning-apple"
         ]
       },
       "firstSeenAt": "2026-07-03T21:19:38.775Z",
@@ -998,7 +1034,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:20:38.225Z",
+      "validThrough": "2027-01-21T11:51:14.413Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1032,7 +1068,7 @@
       "url": "https://jobs.apple.com/en-us/details/200617882/aiml-apple-foundation-models-ml-research-engineer-rl-agentic-reasoning?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:34.405Z",
+      "crawledAt": "2026-12-22T11:51:11.525Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1062,10 +1098,12 @@
           "aiml-machine-learning-research-engineer-generative-ai-afm-apple-retail-switzerland-ch"
         ],
         "de": [
-          "aiml-machine-learning-research-engineer-generative-ai-afm-apple-retail-switzerland-ch"
+          "aiml-machine-learning-research-engineer-generative-ai-afm-apple-retail-switzerland-ch",
+          "aiml-apple-foundation-models-ml-research-engineer-rl-agentic-reasoning-apple-retail"
         ],
         "fr": [
-          "aiml-machine-learning-research-engineer-generative-ai-afm-apple-retail-switzerland-ch"
+          "aiml-machine-learning-research-engineer-generative-ai-afm-apple-retail-switzerland-ch",
+          "aiml-apple-foundation-models-ml-research-engineer-rl-agentic-reasoning-apple-retail"
         ]
       },
       "firstSeenAt": "2026-07-03T21:19:38.774Z",
@@ -1097,7 +1135,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:20:34.405Z",
+      "validThrough": "2027-01-21T11:51:11.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1131,7 +1169,7 @@
       "url": "https://jobs.apple.com/en-us/details/200634821/aiml-apple-foundation-model-senior-ml-rl-training-infrastructure-engineer?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:30.976Z",
+      "crawledAt": "2026-12-22T11:51:09.384Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1154,6 +1192,12 @@
         ],
         "it": [
           "aiml-senior-ml-rl-training-infrastructure-engineer-afm-apple-retail-switzerland-ch",
+          "aiml-apple-foundation-model-senior-ml-rl-training-infrastructure-engineer-apple-retail"
+        ],
+        "de": [
+          "aiml-apple-foundation-model-senior-ml-rl-training-infrastructure-engineer-apple-retail"
+        ],
+        "fr": [
           "aiml-apple-foundation-model-senior-ml-rl-training-infrastructure-engineer-apple-retail"
         ]
       },
@@ -1190,7 +1234,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:20:30.976Z",
+      "validThrough": "2027-01-21T11:51:09.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1224,7 +1268,7 @@
       "url": "https://jobs.apple.com/en-us/details/200679630/aiml-apple-foundation-model-post-training-research-scientist?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:27.251Z",
+      "crawledAt": "2026-12-22T11:51:07.052Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1252,7 +1296,14 @@
           "aiml-apple-foundation-model-post-training-research-scientist-apple-retail-switzerland-ch"
         ],
         "fr": [
-          "aiml-foundation-model-post-training-recherche-scientist-apple-retail-switzerland-zurich"
+          "aiml-foundation-model-post-training-recherche-scientist-apple-retail-switzerland-zurich",
+          "aiml-apple-foundation-model-post-training-research-scientist-apple-retail-switzerland-ch"
+        ],
+        "en": [
+          "aiml-apple-foundation-model-post-training-research-scientist-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "aiml-apple-foundation-model-post-training-research-scientist-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-08-27T00:41:04.769Z",
@@ -1284,7 +1335,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T23:20:27.251Z",
+      "validThrough": "2027-01-21T11:51:07.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1318,7 +1369,7 @@
       "url": "https://jobs.apple.com/en-us/details/200695450/aiml-machine-learning-researcher-mlr?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:24.082Z",
+      "crawledAt": "2026-12-22T11:51:04.307Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1341,6 +1392,12 @@
       "previousSlugsByLocale": {
         "it": [
           "aiml-machine-learning-researcher-mlr-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "aiml-machine-learning-researcher-mlr-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "aiml-machine-learning-researcher-mlr-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-07-03T21:19:38.768Z",
@@ -1361,7 +1418,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:20:24.082Z",
+      "validThrough": "2027-02-17T11:51:04.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1395,7 +1452,7 @@
       "url": "https://jobs.apple.com/en-us/details/200671129/computer-vision-machine-learning-engineer?team=HRDWR",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:20.814Z",
+      "crawledAt": "2026-12-22T11:51:00.774Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1417,6 +1474,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "computer-vision-machine-learning-engineer-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "computer-vision-machine-learning-engineer-apple-retail-switzerland-ch"
+        ],
+        "fr": [
           "computer-vision-machine-learning-engineer-apple-retail-switzerland-ch"
         ]
       },
@@ -1449,7 +1512,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T23:20:20.814Z",
+      "validThrough": "2027-03-04T11:51:00.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1483,7 +1546,7 @@
       "url": "https://jobs.apple.com/en-us/details/200691980/head-of-personal-intelligence-experiences-ai-ml-zurich?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:17.454Z",
+      "crawledAt": "2026-12-22T11:50:57.925Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1512,13 +1575,16 @@
           "head-of-personal-intelligence-experiences-ai-ml-zurich-apple-retail-switzerland-ch"
         ],
         "en": [
-          "head-of-piex-apple-retail-switzerland-ch"
+          "head-of-piex-apple-retail-switzerland-ch",
+          "head-of-personal-intelligence-experiences-ai-ml-zurich-apple-retail-switzerland-ch"
         ],
         "de": [
-          "head-of-piex-apple-retail-switzerland-ch"
+          "head-of-piex-apple-retail-switzerland-ch",
+          "head-of-personal-intelligence-experiences-ai-ml-zurich-apple-retail-switzerland-ch"
         ],
         "fr": [
-          "head-of-piex-apple-retail-switzerland-ch"
+          "head-of-piex-apple-retail-switzerland-ch",
+          "head-of-personal-intelligence-experiences-ai-ml-zurich-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-12-04T21:21:28.592Z",
@@ -1550,7 +1616,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T23:20:17.454Z",
+      "validThrough": "2027-03-05T11:50:57.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1584,7 +1650,7 @@
       "url": "https://jobs.apple.com/en-us/details/200698441/senior-software-engineer-search-infrastructure-mltp?team=SFTWR",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:14.091Z",
+      "crawledAt": "2026-12-22T11:50:55.213Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1638,6 +1704,12 @@
       "previousSlugsByLocale": {
         "it": [
           "senior-software-engineer-search-infrastructure-mltp-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "senior-software-engineer-search-infrastructure-mltp-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "senior-software-engineer-search-infrastructure-mltp-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T07:11:52.288Z",
@@ -1669,7 +1741,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-10T23:20:14.091Z",
+      "validThrough": "2027-03-11T11:50:55.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1703,7 +1775,7 @@
       "url": "https://jobs.apple.com/en-us/details/200699908/aiml-machine-learning-engineer-foundation-model-post-training?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:11.333Z",
+      "crawledAt": "2026-12-22T11:50:52.942Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1763,7 +1835,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T23:20:11.333Z",
+      "validThrough": "2027-03-17T11:50:52.942Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1797,7 +1869,7 @@
       "url": "https://jobs.apple.com/en-us/details/200698170/machine-learning-engineer-intern-speech-synthesis-and-audio-understanding?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:08.161Z",
+      "crawledAt": "2026-12-22T11:50:50.217Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1857,7 +1929,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T23:20:08.161Z",
+      "validThrough": "2027-03-17T11:50:50.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1891,7 +1963,7 @@
       "url": "https://jobs.apple.com/en-us/details/200700486/aiml-resident-personal-intelligence-experiences?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:05.015Z",
+      "crawledAt": "2026-12-22T11:50:47.957Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1951,7 +2023,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T23:20:05.015Z",
+      "validThrough": "2027-03-17T11:50:47.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1985,7 +2057,7 @@
       "url": "https://jobs.apple.com/en-us/details/200700490/aiml-resident-apple-foundation-model-afm?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:02.522Z",
+      "crawledAt": "2026-12-22T11:50:44.098Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2045,7 +2117,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T23:20:02.522Z",
+      "validThrough": "2027-03-17T11:50:44.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2079,7 +2151,7 @@
       "url": "https://jobs.apple.com/en-us/details/200700474/aiml-resident-agentic-ai?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:20:00.179Z",
+      "crawledAt": "2026-12-22T11:50:41.020Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2128,7 +2200,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:20:00.179Z",
+      "validThrough": "2027-03-17T11:50:41.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2162,7 +2234,7 @@
       "url": "https://jobs.apple.com/en-us/details/200699028/education-account-executive-switzerland?team=SLDEV",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:19:57.896Z",
+      "crawledAt": "2026-12-22T11:50:37.701Z",
       "addressLocality": "Geneva",
       "addressCountry": "CH",
       "country": "CH",
@@ -2211,7 +2283,7 @@
       "addressRegion": "GE",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:19:57.896Z",
+      "validThrough": "2027-03-18T11:50:37.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2245,7 +2317,7 @@
       "url": "https://jobs.apple.com/en-us/details/200701260/machine-learning-engineer-siri-ai?team=MLAI",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:19:54.891Z",
+      "crawledAt": "2026-12-22T11:50:34.916Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2305,7 +2377,7 @@
       },
       "streetAddress": "c/o TMF Services SA, Zürich branch\nTalstrasse 83",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:19:54.891Z",
+      "validThrough": "2027-03-19T11:50:34.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2339,7 +2411,7 @@
       "url": "https://jobs.apple.com/en-us/details/114438204/ch-technical-specialist-m-f-d?team=APPST",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:19:52.127Z",
+      "crawledAt": "2026-12-22T11:50:30.177Z",
       "addressLocality": "Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -2362,6 +2434,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ch-technical-specialist-m-f-d-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "ch-technical-specialist-m-f-d-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "ch-technical-specialist-m-f-d-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-07-03T21:19:38.761Z",
@@ -2380,7 +2458,7 @@
       },
       "streetAddress": "Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:19:52.127Z",
+      "validThrough": "2027-01-21T11:50:30.177Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2414,7 +2492,7 @@
       "url": "https://jobs.apple.com/en-us/details/114438011/ch-operations-expert-m-f-d?team=APPST",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:19:49.388Z",
+      "crawledAt": "2026-12-22T11:50:28.170Z",
       "addressLocality": "Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -2440,7 +2518,11 @@
           "ch-operations-expert-m-f-d-apple-retail-switzerland-ch"
         ],
         "de": [
-          "esperto-ch-operations-m-f-d-apple-retail-switzerland-switzerland"
+          "esperto-ch-operations-m-f-d-apple-retail-switzerland-switzerland",
+          "ch-operations-expert-m-f-d-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "ch-operations-expert-m-f-d-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-07-03T21:19:38.757Z",
@@ -2459,7 +2541,7 @@
       },
       "streetAddress": "Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:19:49.388Z",
+      "validThrough": "2027-01-21T11:50:28.170Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2493,7 +2575,7 @@
       "url": "https://jobs.apple.com/en-us/details/114438017/ch-specialist-m-f-d?team=APPST",
       "source": "Apple Retail Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:19:45.893Z",
+      "crawledAt": "2026-12-22T11:50:25.705Z",
       "addressLocality": "Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -2516,6 +2598,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ch-specialist-m-f-d-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "ch-specialist-m-f-d-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "ch-specialist-m-f-d-apple-retail-switzerland-ch"
         ]
       },
       "firstSeenAt": "2026-07-03T21:19:38.735Z",
@@ -2534,7 +2622,7 @@
       },
       "streetAddress": "Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:19:45.893Z",
+      "validThrough": "2027-01-21T11:50:25.705Z",
       "validThroughSource": "last-observed-window"
     }
   ]

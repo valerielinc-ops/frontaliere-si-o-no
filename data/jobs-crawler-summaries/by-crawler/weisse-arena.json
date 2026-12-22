@@ -1,7 +1,7 @@
 {
   "key": "weisse-arena",
   "label": "Weisse Arena Gruppe",
-  "generatedAt": "2026-12-21T23:15:53.611Z",
+  "generatedAt": "2026-12-22T11:45:44.364Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -18,10 +18,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 8872,
-  "avgDurationMs": 8872,
+  "durationMs": 8096,
+  "avgDurationMs": 8096,
   "durationHistory": [
-    8872
+    8096
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -37,7 +37,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4865&jobTitle=Nachtportier",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:15:45.139Z",
+      "crawledAt": "2026-12-22T11:45:36.712Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -64,7 +64,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:15:45.139Z",
+      "validThrough": "2027-02-02T11:45:36.712Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -89,7 +89,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4862&jobTitle=Agent+Hospitality+Services",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:15:45.151Z",
+      "crawledAt": "2026-12-22T11:45:36.714Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -116,7 +116,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:15:45.151Z",
+      "validThrough": "2027-03-03T11:45:36.714Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -127,5 +127,5 @@
       }
     }
   ],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }
