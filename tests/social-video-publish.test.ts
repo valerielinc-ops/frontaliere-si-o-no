@@ -7,10 +7,10 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { facebookReels } from '../scripts/social-video-publish/facebook.mjs';
 import { VideoApiError } from '../scripts/social-video-publish/http.mjs';
-import { appendVideoLedger, readVideoLedger } from '../scripts/social-video-publish/ledger.mjs';
+import { appendVideoLedger, dryFingerprint, readVideoLedger, videoProgress } from '../scripts/social-video-publish/ledger.mjs';
 import { linkedinMemberVideo, linkedinTokenStatus, linkedinUploadParts } from '../scripts/social-video-publish/linkedin.mjs';
 import { freshManifest, readVerifiedVideo, videoCaption, videoMode } from '../scripts/social-video-publish/manifest.mjs';
-import { publishVideo } from '../scripts/social-video-publish/publish.mjs';
+import { publishVideo, recoverDryVideo } from '../scripts/social-video-publish/publish.mjs';
 import { GRAPH_API_VERSION } from '../scripts/lib/instagram-graph-constants.mjs';
 
 const now = new Date('2026-12-21T14:00:00Z');
@@ -423,5 +423,122 @@ describe('API video social', () => {
     await expect(linkedinTokenStatus({
       token: 'synthetic', clientId: 'id', clientSecret: 'secret', now, fetchImpl,
     })).resolves.toEqual({ expiring: true, daysLeft: 14 });
+  });
+});
+
+
+describe('recupero conservativo dei dry K', () => {
+  // Una coda serializza le transazioni come un commit Firestore senza conflitti.
+  function firestore() {
+    const records = new Map<string, unknown>();
+    let tail = Promise.resolve();
+    const collection = (prefix: string) => ({
+      doc(id: string) {
+        const path = `${prefix}/${id}`;
+        return { path, get: async () => snapshot(path), collection: (next: string) => collection(`${path}/${next}`) };
+      },
+      async get() {
+        return { docs: Array.from(records.keys()).filter((key) => key.startsWith(`${prefix}/`)).map((key) => ({ id: key.split('/').at(-1) })) };
+      },
+    });
+    const snapshot = (path: string) => ({ exists: records.has(path), data: () => records.get(path) });
+    type Ref = { path: string };
+    const transaction = {
+      get: async (ref: Ref) => snapshot(ref.path),
+      create: (ref: Ref, value: unknown) => {
+        if (records.has(ref.path)) throw new Error('Documento già presente');
+        records.set(ref.path, value);
+      },
+      delete: (ref: Ref) => records.delete(ref.path),
+    };
+    return {
+      records,
+      collection,
+      runTransaction<T>(operation: (tx: typeof transaction) => Promise<T>) {
+        const result = tail.then(() => operation(transaction));
+        tail = result.then(() => {}, () => {});
+        return result;
+      },
+    };
+  }
+
+  const state = { mode: 'dry', sha256, kind: 'article', day: '2026-12-20', startedAt: now.toISOString() };
+  const key = { sha256, fingerprint: dryFingerprint(state) };
+
+  it('archivia una volta anche con due recovery e respinge lo SHA in dry e live', async () => {
+    const db = firestore();
+    const dry = videoProgress(db, 'facebook', fbPage, 'dry');
+    const live = videoProgress(db, 'facebook', fbPage, 'live');
+    const network = vi.fn<typeof fetch>();
+    const adapter = facebookReels({ accountId: fbPage, token: 'synthetic', fetchImpl: network });
+    await dry.begin(state);
+    const result = await Promise.all([
+      recoverDryVideo({ adapter, progress: dry, ...key }),
+      recoverDryVideo({ adapter, progress: dry, ...key }),
+    ]);
+    expect(result.every(({ outcome }) => ['dry-archived', 'dry-already-archived'].includes(outcome))).toBe(true);
+    expect(network).not.toHaveBeenCalled();
+    expect(db.records.size).toBe(2);
+    expect(await dry.read()).toBeNull();
+    expect(await live.excluded()).toEqual([sha256]);
+    await expect(dry.begin(state)).rejects.toThrow('Video escluso');
+    await expect(live.begin({ ...state, mode: 'live' })).rejects.toThrow('Video escluso');
+    expect(await recoverDryVideo({ adapter, progress: dry, ...key })).toEqual({ outcome: 'dry-already-archived' });
+  });
+
+  it('respinge la rilettura di uno stato cambiato durante la riconciliazione', async () => {
+    const db = firestore();
+    const dry = videoProgress(db, 'facebook', fbPage, 'dry');
+    await dry.begin(state);
+    const adapter = {
+      async inspectDryRecovery() {
+        const [path] = db.records.keys();
+        db.records.set(path, { ...state, mediaId: fbId });
+        return { archivable: true };
+      },
+    };
+    await expect(recoverDryVideo({ adapter, progress: dry, ...key })).rejects.toThrow('Checkpoint dry cambiato');
+    expect(db.records.size).toBe(1);
+    expect(await dry.read()).toMatchObject({ mediaId: fbId });
+  });
+
+  it('LinkedIn archivia solo dopo GET sul media in attesa e con owner esatto', async () => {
+    const db = firestore();
+    const dry = videoProgress(db, 'linkedinMember', liMember, 'dry');
+    const pending = { ...state, mediaId: liMedia };
+    await dry.begin(pending);
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ id: liMedia, owner: liMember, status: 'WAITING_UPLOAD' }));
+    const adapter = linkedinMemberVideo({ accountId: liMember, token: 'synthetic', fetchImpl });
+    await expect(recoverDryVideo({ adapter, progress: dry, sha256, fingerprint: dryFingerprint(pending) }))
+      .resolves.toEqual({ outcome: 'dry-archived' });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0][1]?.method ?? 'GET').toBe('GET');
+    expect(String(fetchImpl.mock.calls[0][0])).toContain(encodeURIComponent(liMedia));
+  });
+
+  it('blocca live senza nuova prova e non sceglie né lo SHA archiviato né il dry provato', async () => {
+    const { options } = publisher('live');
+    const input = { ...options, requireDryProof: true };
+    await expect(publishVideo(input)).rejects.toThrow('attesa di riconciliazione');
+    const previousDry = { read: async () => ({ proof: { evidence: 'draft' }, sha256 }) };
+    const progress = { ...input.progress, excluded: async () => ['a'.repeat(64)] };
+    await expect(publishVideo({ ...input, progress, previousDry })).resolves.toEqual({ outcome: 'no-fresh-video' });
+    expect(input.select).toHaveBeenCalledWith(new Set(['a'.repeat(64), sha256]));
+    expect(input.adapter.create).not.toHaveBeenCalled();
+    await expect(publishVideo({
+      ...input, progress, previousDry,
+      select: async () => ({ ...manifest, video: { ...manifest.video, sha256: 'a'.repeat(64) } }),
+    })).resolves.toEqual({ outcome: 'no-fresh-video' });
+    expect(input.adapter.create).not.toHaveBeenCalled();
+  });
+
+  it('salva il checkpoint Facebook ma non carica quando il provider restituisce un URL inatteso', async () => {
+    const checkpoint = vi.fn(async () => {});
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ video_id: fbId, upload_url: 'https://example.test' }));
+    const adapter = facebookReels({ accountId: fbPage, token: 'synthetic', fetchImpl });
+    await expect(adapter.create({ mode: 'live', bytes, checkpoint, caption: '', video: manifest.video }))
+      .rejects.toMatchObject({ phase: 'fb-upload-endpoint', reason: 'validation' });
+    expect(checkpoint.mock.calls).toEqual([[{ mediaId: fbId }]]);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });

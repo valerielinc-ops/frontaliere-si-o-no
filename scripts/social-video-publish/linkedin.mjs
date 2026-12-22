@@ -23,24 +23,29 @@ export async function linkedinTokenStatus({ token, clientId, clientSecret, now, 
 }
 
 export function linkedinUploadParts(instructions, byteLength) {
-  if (!Array.isArray(instructions) || !instructions.length) throw new Error('Intervalli LinkedIn mancanti');
+  if (!Array.isArray(instructions) || !instructions.length) throw new VideoApiError('Intervalli LinkedIn mancanti');
   let next = 0;
   const parts = instructions.map(({ firstByte, lastByte, uploadUrl }, index) => {
     if (firstByte !== next || firstByte >= byteLength || !Number.isSafeInteger(lastByte) || lastByte < firstByte
         || (lastByte >= byteLength && index !== instructions.length - 1)) {
-      throw new Error('Intervalli LinkedIn discontinui o fuori dal file');
+      throw new VideoApiError('Intervalli LinkedIn discontinui o fuori dal file');
     }
-    const url = new URL(uploadUrl);
+    let url;
+    try {
+      url = new URL(uploadUrl);
+    } catch {
+      throw new VideoApiError('Endpoint di upload LinkedIn inatteso');
+    }
     if (url.origin !== 'https://www.linkedin.com' || url.username || url.password || url.hash
         || !/^\/dms-uploads\/[^/]+\/uploadedVideo$/u.test(url.pathname)) {
-      throw new Error('Endpoint di upload LinkedIn inatteso');
+      throw new VideoApiError('Endpoint di upload LinkedIn inatteso');
     }
     // LinkedIn può indicare la fine del blocco da 4 MiB anche quando
     // l'ultima parte contiene meno byte (esempio ufficiale a parte unica).
     next = Math.min(lastByte + 1, byteLength);
     return { url, start: firstByte, end: next };
   });
-  if (next !== byteLength) throw new Error('Intervalli LinkedIn incompleti');
+  if (next !== byteLength) throw new VideoApiError('Intervalli LinkedIn incompleti');
   return parts;
 }
 
@@ -53,16 +58,16 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
   };
   const json = { ...auth, 'Content-Type': 'application/json' };
 
-  async function requireAvailable(mediaId) {
+  async function readMediaStatus(mediaId) {
     const value = await apiJson(fetchImpl, 'Leggi video LinkedIn', `${REST}/videos/${encodeURIComponent(mediaId)}`, { headers: auth });
     if (value.id !== mediaId || value.owner !== accountId) throw new Error('Video LinkedIn non associato al membro atteso');
-    return value.status === 'AVAILABLE';
+    return value.status;
   }
 
   async function reconcile({ mode, mediaId, nativePostId, createdAt }) {
     if (!VIDEO.test(mediaId ?? '')) throw new Error('Manca l’URN media LinkedIn');
     if (mode === 'dry') {
-      if (!await requireAvailable(mediaId)) throw new Error('Video LinkedIn non disponibile');
+      if ((await readMediaStatus(mediaId)) !== 'AVAILABLE') throw new Error('Video LinkedIn non disponibile');
       return { evidence: 'available' };
     }
     if (!POST.test(nativePostId ?? '')) throw new Error('Serve l’ID del post LinkedIn per riconciliare il media');
@@ -122,11 +127,17 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
     accountId,
     limits: { min: 3000, max: 90_000 },
     reconcile,
+    async inspectDryRecovery({ mediaId }) {
+      if (!VIDEO.test(mediaId ?? '')) throw new Error('Manca l’URN media LinkedIn');
+      const status = await readMediaStatus(mediaId);
+      if (status === 'AVAILABLE') return { proof: { evidence: 'available' } };
+      return { archivable: status === 'WAITING_UPLOAD' };
+    },
     async resumeMediaPreparation({ mediaId, pendingCaption, checkpoint, now }) {
       if (!VIDEO.test(mediaId ?? '') || typeof pendingCaption !== 'string') {
         throw new Error('Checkpoint video LinkedIn incompleto');
       }
-      if (!await requireAvailable(mediaId)) throw new Error('Video LinkedIn non disponibile');
+      if ((await readMediaStatus(mediaId)) !== 'AVAILABLE') throw new Error('Video LinkedIn non disponibile');
       return publishPost({ mediaId, caption: pendingCaption, checkpoint, now });
     },
     async create({ mode, bytes, caption, checkpoint, now }) {
@@ -161,9 +172,9 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
       let available = false;
       for (let attempt = 0; attempt < 6 && !available; attempt++) {
         if (attempt > 0) await wait(5000);
-        available = await requireAvailable(upload.video);
+        available = (await readMediaStatus(upload.video)) === 'AVAILABLE';
       }
-      if (!available) throw new Error('LinkedIn non ha confermato il completamento del media');
+      if (!available) throw new VideoApiError('LinkedIn non ha confermato il completamento del media');
       if (mode === 'dry') return { evidence: 'available' };
 
       return publishPost({ mediaId: upload.video, caption, checkpoint, now });
