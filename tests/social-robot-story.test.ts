@@ -131,6 +131,35 @@ function harness({ queue = { pending: [explainer()] }, journal = emptyJournal(),
 
 const storyRows = (j: ReturnType<typeof emptyJournal>) => j.attempts.filter((a: { channel: string }) => a.channel === STORY_CHANNEL) as Array<Record<string, any>>;
 
+describe('taglio lungo senza storia', () => {
+  it.each([['dry', false], ['live', true]] as const)(
+    'esclude il profilo long con modalità storia %s e marcatura %s', async (storyMode, story) => {
+      const entry = { ...explainer({ story }), profile: 'long' };
+      const h = harness({ queue: { pending: [entry] } });
+      const result = await runRobot(h.deps({ storyMode }));
+      expect(h.calls.flow.map((call) => call.channel)).toEqual(['instagram']);
+      expect(result.storyResults).toEqual([]);
+      expect(h.journal().attempts.filter((row: { storyPlan?: unknown }) => row.storyPlan)).toEqual([]);
+    },
+  );
+
+  it.each([1, 25])('ignora un piano long in recupero anche dopo %i ore', async (hours) => {
+    const journal = emptyJournal();
+    journal.attempts.push({
+      channel: 'instagram',
+      queueId: 'article-2026-12-18',
+      outcome: 'published',
+      at: new Date(NOW - hours * HOUR).toISOString(),
+      storyPlan: { video: { ...VIDEO, profile: 'long' } },
+    });
+    const h = harness({ queue: { pending: [] }, journal });
+    const result = await runRobot(h.deps());
+    expect(result.storyResults).toEqual([]);
+    expect(h.calls.fetched).toEqual([]);
+    expect(h.calls.issues).toEqual([]);
+  });
+});
+
 describe('SOCIAL_STORY_MODE', () => {
   it('is off unless Remote Config says dry or live, and reaches the robot through the snapshot loader', () => {
     expect(resolveStoryMode({})).toBe('off');

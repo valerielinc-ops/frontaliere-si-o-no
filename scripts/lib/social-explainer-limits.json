@@ -1,6 +1,11 @@
 {
-  "_": "The ONE place for the length of an explainer video. Every video also goes out as a story (60 s at most): 135 spoken words cap the standard script for the natural Cedar voice. The rendered story still has to pass the 58 s check. Scripts, prompt, validator and the post-build duration check all read this file.",
+  "_": "The ONE place for the length of an explainer video. Standard videos can also go out as a story (60 s at most): 135 spoken words cap the standard script for the natural Cedar voice. The rendered story still has to pass the 58 s check. Scripts, prompt, validator and the post-build duration check all read this file.",
   "spokenWords": { "min": 110, "max": 135 },
   "articleMinSpokenWords": 120,
-  "storyMaxSeconds": 58
+  "storyMaxSeconds": 58,
+  "longProfile": {
+    "words": { "min": 200, "max": 235 },
+    "scenes": { "min": 8, "max": 12 },
+    "durationSec": { "min": 80, "max": 88 }
+  }
 }

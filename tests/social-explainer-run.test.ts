@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
 import { normalizeInsightRows } from '../scripts/lib/instagram-insights-report.mjs';
+import { loadArticlePrompt } from '../scripts/lib/social-explainer-script-article.mjs';
 import {
   ALARM_TITLE,
   addDays,
@@ -218,6 +219,102 @@ function makeWorld({ ga = true, kitFails = false, scriptFails = false } = {}) {
 const run = (world: ReturnType<typeof makeWorld>, opts: Record<string, unknown> = {}) => runExplainer({
   mode: 'live', day: '2026-12-16', todayIso: '2026-12-17', outRoot: path.join(world.dir, 'out'), deps: world.deps as never,
   now: Date.parse('2026-12-17T08:30:00Z'), log: () => {}, only: 'job', ...opts,
+});
+
+describe('taglio lungo domenicale', () => {
+  const sunday = { only: 'article', todayIso: '2026-12-20' };
+
+  function articleWorld({ extraScenes = 2, durationMs = 84_000, storyMode = 'live' } = {}) {
+    const world = makeWorld();
+    const prompt = loadArticlePrompt();
+    const text = /FONTE DELL'ESEMPIO:\n([\s\S]*?)\n\nCOPIONE DELL'ESEMPIO:/.exec(prompt)![1];
+    const script = JSON.parse(/COPIONE DELL'ESEMPIO:\n([\s\S]*)$/.exec(prompt)![1]);
+    const extra = [
+      { type: 'document', show: { title: "Acquisto della bici", lines: ["Conserva la ricevuta"] }, say: "Tieni da parte la ricevuta della bici elettrica quando fai l'acquisto. La ricevuta serve per la domanda del bonus di Valdombra. Presenta la domanda con la ricevuta. Ricorda che senza la ricevuta il bonus non viene pagato." },
+      { type: 'document', show: { title: "Domanda in Comune", lines: ["Verifica i requisiti"] }, say: "Controlla dove vivi prima di presentare la domanda al Comune. Se abiti fuori Valdombra devi lavorare in Comune. Conserva il documento di acquisto. Tieni a mente la scadenza indicata per presentare la domanda." },
+      { type: 'document', show: { title: "Tetto sul prezzo", lines: ["Tetto sul bonus"] }, say: "Il tetto sul prezzo vale anche se puoi chiedere il bonus." },
+    ];
+    script.scenes.splice(-1, 0, ...extra.slice(0, extraScenes));
+    const generate = vi.fn(async () => JSON.stringify(script));
+    const passage = text.split(/\n+/).find((line) => line.length > 40)!.slice(0, 90);
+    Object.assign(world.deps.article, {
+      prompt: undefined,
+      fetchSource: async () => ({ title: 'Bonus bici', text }),
+      generate,
+      verify: async (messages: { content: string }[]) => JSON.stringify({
+        affermazioni: [...messages[1].content.matchAll(/^\s*\[(\d+)\] \((?:voce|card)\)/gm)].map((m) => ({ n: Number(m[1]), verdetto: 'sostenuta', citazione: passage, correzione: '' })),
+        ganci: [0, 1, 2].map((g) => ({ g, verdetto: 'sostenuta', citazione: passage, concretezza: 1, posta: 1, sorpresa: 1 })),
+        attualita: { verdetto: 'attuale', motivo: 'la regola vale ancora', citazione: passage },
+      }),
+    });
+    Object.assign(world.deps, { storyMode });
+    world.deps.env.SOCIAL_LONG_CUT_WEEKDAY = 'sun';
+    world.buildExplainer.mockImplementation(async (_script, { outDir }) => kitResult(outDir, { durationMs }));
+    return { ...world, generate };
+  }
+
+  it.each([2, 3])('accetta le scene long aggiunte (%i) e conserva profilo e hash nel recupero', async (extraScenes) => {
+    const world = articleWorld({ extraScenes });
+    const result = await run(world, sunday);
+    expect(result.results[0], JSON.stringify(result.results[0])).toMatchObject({ status: 'queued' });
+    const manifest = world.manifests.get('article-2026-12-16');
+    expect(manifest).toMatchObject({ profile: 'long', script: { profile: 'long' }, video: { durationMs: 84_000 } });
+    expect(manifest.script.scenes).toHaveLength(9 + extraScenes);
+    expect(manifest.story).toBeUndefined();
+    expect(loadQueue(world.files.instagram).pending[0].story).toBeUndefined();
+    expect(loadQueue(world.files.instagram).pending[0].profile).toBe('long');
+    fs.rmSync(world.files.tiktok);
+    world.deps.env.SOCIAL_LONG_CUT_WEEKDAY = 'off';
+    const recovered = await run(world, { ...sunday, todayIso: '2026-12-21' });
+    expect(recovered.results[0]).toMatchObject({ status: 'queued', reused: true, sha256: manifest.video.sha256 });
+    const entry = loadQueue(world.files.tiktok).pending[0];
+    expect(entry).toMatchObject({ profile: 'long', video: { sha256: manifest.video.sha256 } });
+    expect(entry.story).toBeUndefined();
+    expect(world.buildExplainer).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([[75_000, 'failed'], [80_000, 'built'], [88_000, 'built'], [89_000, 'failed']])(
+    '%i ms produce %s in dry senza code o manifest',
+    async (durationMs, status) => {
+      const world = articleWorld({ durationMs: Number(durationMs), storyMode: 'dry' });
+      const result = await run(world, { ...sunday, mode: 'dry' });
+      expect(result.results[0], JSON.stringify(result.results[0])).toMatchObject({ status });
+      expect(world.buildExplainer).toHaveBeenCalledTimes(1);
+      expect(world.uploads).toEqual([]);
+      expect(world.manifests.size).toBe(0);
+      expect(loadQueue(world.files.instagram).pending).toEqual([]);
+    },
+  );
+
+  it.each([[undefined, '2026-12-20'], ['off', '2026-12-20'], ['sun', '2026-12-21']])(
+    'mantiene il contratto standard con flag %s e data %s',
+    async (flag, todayIso) => {
+      const world = articleWorld();
+      if (flag === undefined) delete world.deps.env.SOCIAL_LONG_CUT_WEEKDAY;
+      else world.deps.env.SOCIAL_LONG_CUT_WEEKDAY = flag;
+      const result = await run(world, { ...sunday, todayIso });
+      expect(result.results[0]).toMatchObject({ status: 'failed' });
+      expect(world.buildExplainer).not.toHaveBeenCalled();
+      expect(world.generate).toHaveBeenCalledWith(
+        expect.arrayContaining([expect.objectContaining({ content: expect.stringContaining('di circa 45-60 secondi') })]),
+        expect.anything(),
+      );
+    },
+  );
+
+  it.each([{ story: true }, { video: { ...VIDEO, durationMs: 79_000 } }])(
+    'rifiuta in recupero il manifest long incompatibile (%j)', async (override) => {
+      const world = articleWorld();
+      await run(world, sunday);
+      const key = 'article-2026-12-16';
+      world.manifests.set(key, { ...world.manifests.get(key), ...override });
+      fs.rmSync(world.files.tiktok);
+      const result = await run(world, sunday);
+      expect(result.results[0]).toMatchObject({ status: 'failed' });
+      expect(loadQueue(world.files.tiktok).pending).toEqual([]);
+      expect(world.buildExplainer).toHaveBeenCalledTimes(1);
+    },
+  );
 });
 
 describe('superseded article memory', () => {

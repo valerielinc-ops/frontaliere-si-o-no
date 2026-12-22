@@ -290,7 +290,7 @@ export function ghConfirmDispatcher({ ghBin = 'gh', exec = execFileSync, repo = 
  */
 export function storyVideoOf(entry) {
   const declared = entry?.aiDisclosureInVideo === true || entry?.video?.explainer?.aiDisclosureInVideo === true;
-  return { ...entry.video, aiDisclosureInVideo: declared };
+  return { ...entry.video, aiDisclosureInVideo: declared, ...(entry.profile === 'long' ? { profile: 'long' } : {}) };
 }
 
 /**
@@ -306,7 +306,7 @@ export function isExplainerEntry(entry) {
 /** The fields of the verified video a later story needs: the URL, its signature, and what it declares. */
 export function storyPlanVideo(video) {
   const plan = {};
-  for (const key of ['url', 'bytes', 'sha256', 'durationMs', 'width', 'height', 'aiDisclosureInVideo']) {
+  for (const key of ['url', 'bytes', 'sha256', 'durationMs', 'width', 'height', 'aiDisclosureInVideo', 'profile']) {
     if (video?.[key] !== undefined) plan[key] = video[key];
   }
   return plan;
@@ -492,7 +492,7 @@ export async function runRobot(deps) {
    */
   const attemptStoryUnsafe = async ({ queueId, video, story, explainer = false, files = null, source }) => {
     const record = (result) => { storyResults.push({ channel: STORY_CHANNEL, queueId, source, ...result }); };
-    if (!storyEnabled || !video) return false;
+    if (!storyEnabled || !video || video.profile === 'long') return false;
     if (!(story === true || (storyMode === 'dry' && explainer === true))) {
       log.log(`⏭️  ${STORY_CHANNEL}: ${queueId} has no story mark in the queue (story-not-marked)`);
       record({ outcome: 'skipped', reason: 'story-not-marked' });
@@ -678,6 +678,7 @@ export async function runRobot(deps) {
     if (!storyEnabled || dryRun || storyMode !== 'live') return false;
     const { due, expired } = pendingStoryPlans(journal, { now: now(), isConfirmed: () => false });
     for (const post of expired) {
+      if (post.storyPlan.video.profile === 'long') continue;
       journal.attempts.push({
         channel: STORY_CHANNEL,
         queueId: post.queueId,
@@ -823,7 +824,7 @@ export async function runRobot(deps) {
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
             ...(res.captions ? { captions: res.captions } : {}),
             // What a later window needs to post the story: the queue entry leaves the queue once the post is confirmed.
-            ...(storyEnabled && storyMode === 'live' && channel === 'instagram' && entry.video && entry.story === true
+            ...(storyEnabled && storyMode === 'live' && channel === 'instagram' && entry.video && entry.profile !== 'long' && entry.video.profile !== 'long' && entry.story === true
               ? { storyPlan: { video: storyPlanVideo(storyVideoOf(entry)) } }
               : {}),
           };

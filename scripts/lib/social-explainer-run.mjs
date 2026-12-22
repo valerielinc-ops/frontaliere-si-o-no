@@ -101,6 +101,7 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
     day,
     // the run date: the writer and the reviewer are told it, and a past deadline told as current stops the article
     today: todayIso,
+    profile: deps.env?.SOCIAL_LONG_CUT_WEEKDAY === 'sun' && isoWeekday(todayIso) === 7 ? 'long' : 'standard',
     fetchSource: deps.article.fetchSource,
     topSearchQuery: deps.article.topSearchQuery,
     generate: deps.article.generate,
@@ -227,6 +228,13 @@ async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
   return { ctx: { base, kind, slotDay, built, missing, deps, live, now, log } };
 }
 
+function longDurationProblem(durationMs) {
+  const { min, max } = VIDEO_LIMITS.longProfile.durationSec;
+  return Number.isSafeInteger(durationMs) && durationMs >= min * 1000 && durationMs <= max * 1000
+    ? null
+    : `durata profilo long fuori intervallo ${min}–${max} s`;
+}
+
 async function buildKindVideo({ ctx, outRoot }) {
   const { base, kind, slotDay, built, deps, live, log } = ctx;
   const outDir = path.join(outRoot, `${kind}-${slotDay}`);
@@ -251,11 +259,14 @@ async function buildKindVideo({ ctx, outRoot }) {
     await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
     return stop({ ...base, status: 'failed', reason, errors: refused });
   }
-  // Every video also goes out as a story, which takes 60 s at most: with the story switch on, a longer video is a
-  // failure of the script (fix the cause), never a trimmed or silently skipped story.
   const storyMode = deps.storyMode ?? 'off';
-  if (storyMode !== 'off' && video.durationMs > VIDEO_LIMITS.storyMaxSeconds * 1000) {
-    const reason = `video: dura ${(video.durationMs / 1000).toFixed(1)} s, oltre i ${VIDEO_LIMITS.storyMaxSeconds} s di una storia`;
+  const durationProblem = built.script.profile === 'long'
+    ? longDurationProblem(video.durationMs)
+    : storyMode !== 'off' && video.durationMs > VIDEO_LIMITS.storyMaxSeconds * 1000
+      ? `dura ${(video.durationMs / 1000).toFixed(1)} s, oltre i ${VIDEO_LIMITS.storyMaxSeconds} s di una storia`
+      : null;
+  if (durationProblem) {
+    const reason = `video: ${durationProblem}`;
     log(`✖ ${kind}-${slotDay}: ${reason}`);
     await deps.saveArtifacts?.({ outDir, script: built.script, video, attempts: built.attempts, meaning: built.meaning });
     return stop({ ...base, status: 'failed', reason, errors: [reason] });
@@ -272,6 +283,7 @@ async function deliverKind({ ctx, video, outDir, captions, now }) {
   const { base, kind, slotDay, built, missing, deps, live, log } = ctx;
   const storyMode = deps.storyMode ?? 'off';
   if (!live) return { ...base, status: 'built', outDir, video, script: built.script };
+  const isLong = built.script.profile === 'long';
 
   const channels = [];
   // how this video was made (kit, voice and direction, hook, outcome of the checks): null where the kit says nothing
@@ -286,7 +298,7 @@ async function deliverKind({ ctx, video, outDir, captions, now }) {
     lines: built.lines ?? [],
     video: { bytes: video.bytes, sha256: video.sha256, durationMs: video.durationMs, width: video.width, height: video.height },
     trace,
-    ...(storyMode !== 'off' ? { story: true } : {}),
+    ...(isLong ? { profile: 'long' } : storyMode !== 'off' ? { story: true } : {}),
     aiDisclosureInVideo: trace.aiDisclosureInVideo,
     // the verdicts of the meaning check (articles only): what the source says about every claim of the video
     ...(built.meaning ? { meaning: built.meaning } : {}),
@@ -314,10 +326,10 @@ async function deliverKind({ ctx, video, outDir, captions, now }) {
         },
         ledgerEntries,
         trace,
-        story: storyMode === 'live',
+        story: !isLong && storyMode === 'live',
         now,
       });
-      deps.enqueue(channel, entry, now);
+      deps.enqueue(channel, isLong ? { ...entry, profile: 'long' } : entry, now);
       channels.push(channel);
     }
   } catch (error) {
@@ -349,6 +361,16 @@ export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = 
 
 /** Fill the platforms that miss a slot from the video the slot already has. */
 async function reuseVideo({ base, kind, slotDay, manifest, reusable, missing, deps, now, log }) {
+  const isLong = manifest.profile === 'long' || manifest.script?.profile === 'long';
+  if (isLong) {
+    const problem = kind !== 'article' || manifest.profile !== 'long' || manifest.script?.profile !== 'long' || manifest.story === true
+      ? 'manifest long incoerente con articolo, copione o storia'
+      : longDurationProblem(manifest.video?.durationMs);
+    if (problem) {
+      log(`✖ ${kind}-${slotDay}: ${problem}`);
+      return { ...base, status: 'failed', reason: problem, errors: [problem] };
+    }
+  }
   const channels = [];
   try {
     for (const channel of missing) {
@@ -364,10 +386,10 @@ async function reuseVideo({ base, kind, slotDay, manifest, reusable, missing, de
         video: { url: urls.video, ...manifest.video },
         ledgerEntries: buildExplainerLedgerEntries({ channel, kind, day: slotDay, items: manifest.ledgerItems, trace: manifest.trace ?? null }),
         trace: manifest.trace ?? null,
-        story: deps.storyMode === 'live',
+        story: !isLong && deps.storyMode === 'live',
         now,
       });
-      deps.enqueue(channel, entry, now);
+      deps.enqueue(channel, isLong ? { ...entry, profile: 'long' } : entry, now);
       channels.push(channel);
     }
   } catch (error) {
