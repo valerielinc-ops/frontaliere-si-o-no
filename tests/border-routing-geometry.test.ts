@@ -192,11 +192,13 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
   });
   expect(`${JSON.stringify(dataset, null, 2)}\n`).toBe(expected);
   const rows = Object.values(dataset.records);
-  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(11);
+  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(12);
   expect(rows.filter(row => row.status === 'verified' && row.method === 'algorithmic')).toHaveLength(7);
   expect(rows.filter(row => row.status === 'candidate')).toHaveLength(26);
-  expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(116);
-  expect(rows.filter(row => row.manualReview)).toHaveLength(26);
+  expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(115);
+  expect(rows.filter(row => row.manualReview)).toHaveLength(27);
+  expect(catalogue.filter(crossing => crossing.canton === 'TI' && dataset.records[crossing.slug].manualReview))
+    .toHaveLength(26);
 
   const schaffhausen = [
     {
@@ -225,6 +227,52 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
     expect(row.toSwitzerland.ways).toContainEqual(expect.objectContaining(identityWay));
     expect(row.fromSwitzerland.ways).toContainEqual(expect.objectContaining(identityWay));
   }
+  const konstanzSlug = 'konstanz-tagerwilen-autostrada-b33n-a7';
+  const konstanz = dataset.records[konstanzSlug];
+  expect(konstanz).toMatchObject({ status: 'verified', method: 'manual', manualReview: true });
+  expect(konstanz.fromSwitzerland).toMatchObject({
+    border: [9.1614531, 47.6617658], distanceMeters: 1000, boundaryWays: [124053341],
+  });
+  expect(konstanz.toSwitzerland).toMatchObject({
+    border: [9.1612679, 47.661879], distanceMeters: 1000, boundaryWays: [124053341],
+  });
+  const fromWays = konstanz.fromSwitzerland.ways;
+  const toWays = konstanz.toSwitzerland.ways;
+  expect(fromWays).toContainEqual({ id: 63904479, version: 11, orientation: 1 });
+  expect(toWays).toContainEqual({ id: 27158313, version: 28, orientation: 1 });
+  expect(snapshot.roads[63904479][1].ref).toBe('A7');
+  expect(snapshot.roads[27158313][1].ref).toBe('A7');
+  for (const [ways, ids] of [[fromWays, [63904479, 29452141]], [toWays, [56924095, 27158313]]] as const) {
+    const offset = ways.findIndex(way => way.id === ids[0]);
+    expect(ways.slice(offset, offset + 2).map(way => way.id)).toEqual(ids);
+  }
+  expect(snapshot.roads[29452141][1].ref).toBe('B 33n');
+  expect(snapshot.roads[56924095][1].ref).toBe('B 33n');
+
+  const northEntry = fromWays.findIndex(way => way.id === 705115334);
+  expect(fromWays.slice(northEntry, northEntry + 4).map(way => way.id))
+    .toEqual([705115334, 1441519616, 1441519615, 1441519617]);
+  expect(snapshot.roads[705115334][2].at(-1)).toBe(1507925865);
+  expect(snapshot.roads[1441519616][2][0]).toBe(1507925865);
+  const southEntry = toWays.findIndex(way => way.id === 705115335);
+  expect(toWays.slice(southEntry, southEntry + 3)).toEqual([
+    expect.objectContaining({ id: 705115335, version: 5, orientation: 1 }),
+    { id: 137477249, version: 18, orientation: 1, entryNode: 1507925901, exitNode: 1507925870 },
+    expect.objectContaining({ id: 137477250, orientation: 1 }),
+  ]);
+  expect(snapshot.roads[705115335][2].at(-1)).toBe(1507925901);
+  expect(snapshot.roads[137477249][2].indexOf(1507925901)).toBeGreaterThan(0);
+  expect(snapshot.roads[137477250][2][0]).toBe(1507925870);
+  const wrongEntry = review[konstanzSlug].toSwitzerland.map((segment: number[]) =>
+    segment[0] === 137477249 ? [137477249, 1] : segment);
+  expect(() => buildDirection(snapshot, wrongEntry, true)).toThrow('non connessa');
+  for (const direction of [fromWays, toWays]) {
+    expect(direction.map(way => way.id)).not.toEqual(expect.arrayContaining([1441519614]));
+    expect(direction.map(way => way.id)).not.toEqual(expect.arrayContaining([56924103]));
+    expect(direction.map(way => way.id)).not.toEqual(expect.arrayContaining([56924079]));
+  }
+  expect(dataset.records['konstanz-tagerwilen-gottlieber-strasse'].status).toBe('unavailable');
+
   expect(rows.filter(row => row.status !== 'verified' && ('toSwitzerland' in row || 'fromSwitzerland' in row)))
     .toHaveLength(0);
 });

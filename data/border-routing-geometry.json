@@ -3916,9 +3916,327 @@
       "evidence": "Candidati OSM riesaminabili: 179716855 Konstanzerstrasse/tertiary continuazione ambigua/toSwitzerland; 56924103 213 motorway_link/yes Meno di 1 km di strada verificata su un lato; 56924105 235 service continuazione ambigua/Meno di 1 km di strada verificata su un lato."
     },
     "konstanz-tagerwilen-autostrada-b33n-a7": {
-      "status": "unavailable",
-      "reason": "attraversamento-trovato-catena-corta",
-      "evidence": "Candidati OSM riesaminabili: 63904479 9 A7/motorway/yes Meno di 1 km di strada verificata su un lato; 27158313 10 A7/motorway/yes Meno di 1 km di strada verificata su un lato; 56924103 37 motorway_link/yes Meno di 1 km di strada verificata su un lato."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame del corridoio passante B33n/A7. Attraversamenti A7 OSM 63904479 v11 verso DE e 27158313 v28 verso CH sul membro di confine 124053341. Continuità B33n su 29452141 v20 e 56924095 v20. Verso DE ingresso 705115334 v5 al nodo 1507925865, distinto dal raccordo di inversione. Verso CH ingresso 705115335 v5 al nodo interno 1507925901 della way 137477249 v18 e uscita 1507925870.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          9.1630113,
+          47.6707926
+        ],
+        "border": [
+          9.1612679,
+          47.661879
+        ],
+        "destination": [
+          9.1571668,
+          47.6536345
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 63904478,
+            "version": 35,
+            "orientation": 1
+          },
+          {
+            "id": 112724473,
+            "version": 28,
+            "orientation": 1
+          },
+          {
+            "id": 1117187637,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1117187636,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1117187633,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1117187632,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 166881779,
+            "version": 16,
+            "orientation": 1
+          },
+          {
+            "id": 166881774,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 1207796434,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 166881773,
+            "version": 16,
+            "orientation": 1
+          },
+          {
+            "id": 63904476,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 449452322,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 56924095,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 27158313,
+            "version": 28,
+            "orientation": 1
+          },
+          {
+            "id": 277760689,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1322083515,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 277760691,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 186447685,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 186447435,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 705115335,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 137477249,
+            "version": 18,
+            "orientation": 1,
+            "entryNode": 1507925901,
+            "exitNode": 1507925870
+          },
+          {
+            "id": 137477250,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 100501651,
+            "version": 14,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          124053341
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          9.1572275,
+          47.6535342
+        ],
+        "border": [
+          9.1614531,
+          47.6617658
+        ],
+        "destination": [
+          9.1631604,
+          47.6706838
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 100501714,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 277758284,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 705115334,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1441519616,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1441519615,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1441519617,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 27158311,
+            "version": 27,
+            "orientation": 1
+          },
+          {
+            "id": 1441519618,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 277758283,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 186447436,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 186447686,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 553507426,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 100501672,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 277760690,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 318438636,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 63904479,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 29452141,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 56924097,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 449452323,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 63904475,
+            "version": 22,
+            "orientation": 1
+          },
+          {
+            "id": 1117187635,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1207796435,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1117187634,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 420463819,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 1117187639,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1117187638,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 553550917,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 553550918,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 850623054,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 112724471,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 9820011,
+            "version": 38,
+            "orientation": 1
+          },
+          {
+            "id": 553550916,
+            "version": 15,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          124053341
+        ]
+      }
     },
     "konstanz-kreuzlingen": {
       "status": "unavailable",
