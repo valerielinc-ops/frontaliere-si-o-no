@@ -181,17 +181,23 @@
     "sector": "Assicurazioni / Sanità",
     "expiredAt": "2026-12-04T09:23:24.580Z",
     "previousSlugs": [
-      "content-creation-chef-de-projet-h-f-80-100-groupe-mutuel"
+      "content-creation-chef-de-projet-h-f-80-100-groupe-mutuel",
+      "contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+      "content-creation-project-manager-m-f-80-100-groupe-mutuel-lausanne",
+      "content-kreation-projektleiter-m-w-80-100-groupe-mutuel-lausanne"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "content-creation-chef-de-projet-h-f-80-100-groupe-mutuel"
+        "content-creation-chef-de-projet-h-f-80-100-groupe-mutuel",
+        "contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne"
       ],
       "en": [
-        "content-creation-chef-de-projet-h-f-80-100-groupe-mutuel"
+        "content-creation-chef-de-projet-h-f-80-100-groupe-mutuel",
+        "content-creation-project-manager-m-f-80-100-groupe-mutuel-lausanne"
       ],
       "de": [
-        "content-creation-chef-de-projet-h-f-80-100-groupe-mutuel"
+        "content-creation-chef-de-projet-h-f-80-100-groupe-mutuel",
+        "content-kreation-projektleiter-m-w-80-100-groupe-mutuel-lausanne"
       ]
     },
     "postalCode": "1003",
@@ -201,7 +207,41 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4457?c=groupemutuel&lang=fr-fr",
-    "firstSeenAt": "2026-11-04T21:21:00.314Z"
+    "firstSeenAt": "2026-11-04T21:21:00.314Z",
+    "previousSlugCantonByLocale": {
+      "en": {
+        "content-creation-project-manager-m-f-80-100-groupe-mutuel-lausanne": "VD"
+      },
+      "de": {
+        "content-kreation-projektleiter-m-w-80-100-groupe-mutuel-lausanne": "VD"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+        "path": "/cerca-lavoro-ticino/contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+        "path": "/en/find-jobs-vaud/contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+        "path": "/de/jobs-in-der-waadt/contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+        "path": "/fr/trouver-emploi-vaud/contenuti-creazione-responsabile-di-progetto-m-f-80-100-groupe-mutuel-lausanne",
+        "canton": "VD"
+      }
+    ]
   },
   {
     "id": "groupe-mutuel-0b7110f57ef6",

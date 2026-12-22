@@ -2825,7 +2825,7 @@
     "slugByLocale": {
       "it": "professionista-della-salute-a-spital-emmental-burgdorf",
       "en": "health-professional-a-spital-emmental-burgdorf-1fb737",
-      "de": "fachperson-gesundheit-a-spital-emmental-burgdorf",
+      "de": "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388",
       "fr": "professionnels-de-la-sante-a-spital-emmental-burgdorf-1fb737"
     },
     "sector": "Sanità / Ospedali",
@@ -2846,7 +2846,6 @@
       "health-professional-a-spital-emmental-burgdorf",
       "professionnels-de-la-sante-a-spital-emmental-burgdorf-3e64ed",
       "professionnels-de-la-sante-a-spital-emmental-burgdorf",
-      "fachperson-gesundheit-a-spital-emmental-burgdorf",
       "professionista-della-salute-a-spital-emmental-burgdorf-bdd8ce",
       "fachperson-gesundheit-a-spital-emmental-burgdorf-b5cp8p",
       "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497",
@@ -2854,7 +2853,8 @@
       "fachperson-gesundheit-a-spital-emmental-burgdorf-b5yy3k",
       "professionnels-de-la-sante-a-spital-emmental-burgdorf-bdd8ce",
       "professionista-della-salute-a-spital-emmental-burgdorf-9ac05d284e",
-      "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u"
+      "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u",
+      "fachperson-gesundheit-a-spital-emmental-burgdorf"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2866,7 +2866,7 @@
         "professionista-della-salute-a-spital-emmental-burgdorf-3e64ed",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b5z085",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b6dng0",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388",
         "professionista-della-salute-a-spital-emmental-burgdorf-bdd8ce",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497",
         "professionista-della-salute-a-spital-emmental-burgdorf-9ac05d284e",
@@ -2876,23 +2876,26 @@
         "health-professional-a-spital-emmental-burgdorf-64b555a7",
         "professionnels-de-la-sante-a-spital-emmental-burgdorf-ca24898f",
         "health-professional-a-spital-emmental-burgdorf-3e64ed",
-        "professionnels-de-la-sante-a-spital-emmental-burgdorf-3e64ed"
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-3e64ed",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf"
       ],
       "en": [
         "fachperson-gesundheit-a-spital-emmental-burgdorf-2",
         "health-professional-a-spital-emmental-burgdorf-64b555a7",
         "health-professional-a-spital-emmental-burgdorf-3e64ed",
         "health-professional-a-spital-emmental-burgdorf",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf",
-        "health-professional-a-spital-emmental-burgdorf-bdd8ce"
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388",
+        "health-professional-a-spital-emmental-burgdorf-bdd8ce",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf"
       ],
       "fr": [
         "fachperson-gesundheit-a-spital-emmental-burgdorf-2",
         "professionnels-de-la-sante-a-spital-emmental-burgdorf-ca24898f",
         "professionnels-de-la-sante-a-spital-emmental-burgdorf-3e64ed",
         "professionnels-de-la-sante-a-spital-emmental-burgdorf",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf",
-        "professionnels-de-la-sante-a-spital-emmental-burgdorf-bdd8ce"
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388",
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-bdd8ce",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf"
       ],
       "de": [
         "fachperson-gesundheit-a-spital-emmental-burgdorf-a2c7f858",
@@ -2902,7 +2905,8 @@
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b5cp8p",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b5yy3k",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u"
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388"
       ]
     },
     "postalCode": "3400",
@@ -2949,7 +2953,6 @@
     "previousSlugCantonByLocale": {
       "it": {
         "fachperson-gesundheit-a-spital-emmental-burgdorf-2": "BE",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf": "BE",
         "professionista-della-salute-a-spital-emmental-burgdorf-bdd8ce": "BE",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497": "BE",
         "professionista-della-salute-a-spital-emmental-burgdorf-9ac05d284e": "BE",
@@ -2959,26 +2962,27 @@
         "health-professional-a-spital-emmental-burgdorf-64b555a7": "BE",
         "professionnels-de-la-sante-a-spital-emmental-burgdorf-ca24898f": "BE",
         "health-professional-a-spital-emmental-burgdorf-3e64ed": "BE",
-        "professionnels-de-la-sante-a-spital-emmental-burgdorf-3e64ed": "BE"
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-3e64ed": "BE",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388": "BE"
       },
       "en": {
         "fachperson-gesundheit-a-spital-emmental-burgdorf-2": "BE",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf": "BE",
         "health-professional-a-spital-emmental-burgdorf": "BE",
-        "health-professional-a-spital-emmental-burgdorf-bdd8ce": "BE"
+        "health-professional-a-spital-emmental-burgdorf-bdd8ce": "BE",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388": "BE"
       },
       "fr": {
         "fachperson-gesundheit-a-spital-emmental-burgdorf-2": "BE",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf": "BE",
         "professionnels-de-la-sante-a-spital-emmental-burgdorf": "BE",
-        "professionnels-de-la-sante-a-spital-emmental-burgdorf-bdd8ce": "BE"
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-bdd8ce": "BE",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388": "BE"
       },
       "de": {
-        "fachperson-gesundheit-a-spital-emmental-burgdorf": "BE",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b5cp8p": "BE",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497": "BE",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b5yy3k": "BE",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u": "BE"
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u": "BE",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-80c98388": "BE"
       }
     }
   },
