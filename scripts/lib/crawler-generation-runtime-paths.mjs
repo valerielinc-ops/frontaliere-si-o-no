@@ -15,6 +15,7 @@ export const CRAWLER_GENERATION_RUNTIME_PATHS = Object.freeze([
   'functions/src/githubApiHeaders.js',
   'scripts/crawler-group-generation-finalizer.mjs',
   'scripts/lib/accumulator-byte-floor-guard.mjs',
+  'scripts/lib/active-job-route-slug.mjs',
   'scripts/lib/atomic-write-json.mjs',
   'scripts/lib/canonical-json-digest.mjs',
   'scripts/lib/cloud-run-credentials.mjs',
