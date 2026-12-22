@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bossard",
-  "assembledAt": "2026-12-22T10:20:58.541Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T22:03:22.216Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "bossard-40d3e5c1b987",
@@ -35,7 +35,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Mitarbeiter-in-Kundenservice-100---all-genders----Bossard-AG_-2",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:20:53.990Z",
+      "crawledAt": "2026-12-22T22:03:09.617Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -151,7 +151,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T10:20:53.990Z",
+      "validThrough": "2027-01-25T22:03:09.617Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-27T21:46:04.544Z"
     },
@@ -186,7 +186,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Commercial-Externe---Product-Manager-Industrie-100----Suisse-romande---Verkaufsberater-in---Produktmanager-Westschweiz-100-_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:20:53.582Z",
+      "crawledAt": "2026-12-22T22:03:09.195Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -236,7 +236,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T10:20:53.582Z",
+      "validThrough": "2027-02-22T22:03:09.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -271,7 +271,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Einkufer-in-Sonderteile-80--100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:20:52.764Z",
+      "crawledAt": "2026-12-22T22:03:08.347Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -321,7 +321,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T10:20:52.764Z",
+      "validThrough": "2027-03-04T22:03:08.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -356,7 +356,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Gruppenleiter-Auftragsbearbeitung-100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:20:52.357Z",
+      "crawledAt": "2026-12-22T22:03:07.924Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -406,7 +406,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:20:52.357Z",
+      "validThrough": "2027-03-16T22:03:07.924Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -441,7 +441,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Teamleiter-in-Wareneingang-100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:20:51.949Z",
+      "crawledAt": "2026-12-22T22:03:07.500Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -491,8 +491,81 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:20:51.949Z",
+      "validThrough": "2027-03-16T22:03:07.500Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bossard-767aa3dd83f4",
+      "slug": "sachbearbeiterin-stammdatenpflege-80-100-all-genders-bossard-ag-bossard-zug",
+      "slugByLocale": {
+        "de": "sachbearbeiterin-stammdatenpflege-80-100-all-genders-bossard-ag-bossard-zug",
+        "it": "sachbearbeiterin-stammdatenpflege-80-100-all-genders-bossard-ag-bossard-zug",
+        "en": "sachbearbeiterin-stammdatenpflege-80-100-all-genders-bossard-ag-bossard-zug",
+        "fr": "sachbearbeiterin-stammdatenpflege-80-100-all-genders-bossard-ag-bossard-zug"
+      },
+      "company": "Bossard Group",
+      "companyKey": "bossard",
+      "companyDomain": "bossard.com",
+      "title": "Sachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG",
+      "titleByLocale": {
+        "de": "Sachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG",
+        "it": "Sachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG",
+        "en": "Sachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG",
+        "fr": "Sachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG"
+      },
+      "description": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nSachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG\n\nDu arbeitest gerne strukturiert, packst an und schätzt klare, wiederkehrende Aufgaben? Dann bist du bei uns genau richtig! Wir suchen eine zuverlässige Persönlichkeit, die mit Genauigkeit und Ausdauer für eine hohe Datenqualität sorgt.\n\nDeine Aufgaben\n\n• Du erfasst neue Artikel und Produktdaten im ERP-System ein und pflegst bestehende Datensätze laufend nach definierten Vorgaben\n\n• Du bereinigst systematisch bestehende Stammdaten (Data Cleansing) und korrigierst fehlerhafte oder veraltete Einträge\n\n• Du prüfst Artikelinformationen auf Vollständigkeit, Richtigkeit und einheitliche Struktur und stellst eine konstant hohe Datenqualität sicher\n\n• Du erkennst doppelte, widersprüchliche oder fehlende Angaben und bereinigst diese sorgfältig und nachvollziehbar\n\n• Du beschaffst fehlende technische und kaufmännische Produktinformationen bei internen Ansprechpersonen aus Verkauf, Einkauf und Assortment\n\n• Du bearbeitest wiederkehrende Aufgaben rund um die Artikelanlage zuverlässig und hältst die festgelegten Daten- und Prozessstandards ein\n\nDein Profil\n\n• Technische Grundausbildung oder vergleichbarer Hintergrund mit Erfahrung in der Datenpflege\n\n• Erfahrung mit Stammdaten, ERP-Systemen oder strukturierten administrativen Abläufen; Microsoft Dynamics ist von Vorteil\n\n• Sehr gute MS-Office-Kenntnisse, insbesondere Excel, sowie Freude an der Arbeit mit Daten und Systemen\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\n\n• Du arbeitest exakt, systematisch, selbstständig und behältst auch bei grossen Datenmengen den Überblick\n\n• Du packst gerne selbst an, bleibst bei repetitiven Tätigkeiten konzentriert und schätzt klare, verlässliche Arbeitsabläufe.",
+      "descriptionByLocale": {
+        "de": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nSachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG\n\nDu arbeitest gerne strukturiert, packst an und schätzt klare, wiederkehrende Aufgaben? Dann bist du bei uns genau richtig! Wir suchen eine zuverlässige Persönlichkeit, die mit Genauigkeit und Ausdauer für eine hohe Datenqualität sorgt.\n\nDeine Aufgaben\n\n• Du erfasst neue Artikel und Produktdaten im ERP-System ein und pflegst bestehende Datensätze laufend nach definierten Vorgaben\n\n• Du bereinigst systematisch bestehende Stammdaten (Data Cleansing) und korrigierst fehlerhafte oder veraltete Einträge\n\n• Du prüfst Artikelinformationen auf Vollständigkeit, Richtigkeit und einheitliche Struktur und stellst eine konstant hohe Datenqualität sicher\n\n• Du erkennst doppelte, widersprüchliche oder fehlende Angaben und bereinigst diese sorgfältig und nachvollziehbar\n\n• Du beschaffst fehlende technische und kaufmännische Produktinformationen bei internen Ansprechpersonen aus Verkauf, Einkauf und Assortment\n\n• Du bearbeitest wiederkehrende Aufgaben rund um die Artikelanlage zuverlässig und hältst die festgelegten Daten- und Prozessstandards ein\n\nDein Profil\n\n• Technische Grundausbildung oder vergleichbarer Hintergrund mit Erfahrung in der Datenpflege\n\n• Erfahrung mit Stammdaten, ERP-Systemen oder strukturierten administrativen Abläufen; Microsoft Dynamics ist von Vorteil\n\n• Sehr gute MS-Office-Kenntnisse, insbesondere Excel, sowie Freude an der Arbeit mit Daten und Systemen\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\n\n• Du arbeitest exakt, systematisch, selbstständig und behältst auch bei grossen Datenmengen den Überblick\n\n• Du packst gerne selbst an, bleibst bei repetitiven Tätigkeiten konzentriert und schätzt klare, verlässliche Arbeitsabläufe.",
+        "it": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nSachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG\n\nDu arbeitest gerne strukturiert, packst an und schätzt klare, wiederkehrende Aufgaben? Dann bist du bei uns genau richtig! Wir suchen eine zuverlässige Persönlichkeit, die mit Genauigkeit und Ausdauer für eine hohe Datenqualität sorgt.\n\nDeine Aufgaben\n\n• Du erfasst neue Artikel und Produktdaten im ERP-System ein und pflegst bestehende Datensätze laufend nach definierten Vorgaben\n\n• Du bereinigst systematisch bestehende Stammdaten (Data Cleansing) und korrigierst fehlerhafte oder veraltete Einträge\n\n• Du prüfst Artikelinformationen auf Vollständigkeit, Richtigkeit und einheitliche Struktur und stellst eine konstant hohe Datenqualität sicher\n\n• Du erkennst doppelte, widersprüchliche oder fehlende Angaben und bereinigst diese sorgfältig und nachvollziehbar\n\n• Du beschaffst fehlende technische und kaufmännische Produktinformationen bei internen Ansprechpersonen aus Verkauf, Einkauf und Assortment\n\n• Du bearbeitest wiederkehrende Aufgaben rund um die Artikelanlage zuverlässig und hältst die festgelegten Daten- und Prozessstandards ein\n\nDein Profil\n\n• Technische Grundausbildung oder vergleichbarer Hintergrund mit Erfahrung in der Datenpflege\n\n• Erfahrung mit Stammdaten, ERP-Systemen oder strukturierten administrativen Abläufen; Microsoft Dynamics ist von Vorteil\n\n• Sehr gute MS-Office-Kenntnisse, insbesondere Excel, sowie Freude an der Arbeit mit Daten und Systemen\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\n\n• Du arbeitest exakt, systematisch, selbstständig und behältst auch bei grossen Datenmengen den Überblick\n\n• Du packst gerne selbst an, bleibst bei repetitiven Tätigkeiten konzentriert und schätzt klare, verlässliche Arbeitsabläufe.",
+        "en": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nSachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG\n\nDu arbeitest gerne strukturiert, packst an und schätzt klare, wiederkehrende Aufgaben? Dann bist du bei uns genau richtig! Wir suchen eine zuverlässige Persönlichkeit, die mit Genauigkeit und Ausdauer für eine hohe Datenqualität sorgt.\n\nDeine Aufgaben\n\n• Du erfasst neue Artikel und Produktdaten im ERP-System ein und pflegst bestehende Datensätze laufend nach definierten Vorgaben\n\n• Du bereinigst systematisch bestehende Stammdaten (Data Cleansing) und korrigierst fehlerhafte oder veraltete Einträge\n\n• Du prüfst Artikelinformationen auf Vollständigkeit, Richtigkeit und einheitliche Struktur und stellst eine konstant hohe Datenqualität sicher\n\n• Du erkennst doppelte, widersprüchliche oder fehlende Angaben und bereinigst diese sorgfältig und nachvollziehbar\n\n• Du beschaffst fehlende technische und kaufmännische Produktinformationen bei internen Ansprechpersonen aus Verkauf, Einkauf und Assortment\n\n• Du bearbeitest wiederkehrende Aufgaben rund um die Artikelanlage zuverlässig und hältst die festgelegten Daten- und Prozessstandards ein\n\nDein Profil\n\n• Technische Grundausbildung oder vergleichbarer Hintergrund mit Erfahrung in der Datenpflege\n\n• Erfahrung mit Stammdaten, ERP-Systemen oder strukturierten administrativen Abläufen; Microsoft Dynamics ist von Vorteil\n\n• Sehr gute MS-Office-Kenntnisse, insbesondere Excel, sowie Freude an der Arbeit mit Daten und Systemen\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\n\n• Du arbeitest exakt, systematisch, selbstständig und behältst auch bei grossen Datenmengen den Überblick\n\n• Du packst gerne selbst an, bleibst bei repetitiven Tätigkeiten konzentriert und schätzt klare, verlässliche Arbeitsabläufe.",
+        "fr": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nSachbearbeiterin: Stammdatenpflege 80-100% (all genders) | Bossard AG\n\nDu arbeitest gerne strukturiert, packst an und schätzt klare, wiederkehrende Aufgaben? Dann bist du bei uns genau richtig! Wir suchen eine zuverlässige Persönlichkeit, die mit Genauigkeit und Ausdauer für eine hohe Datenqualität sorgt.\n\nDeine Aufgaben\n\n• Du erfasst neue Artikel und Produktdaten im ERP-System ein und pflegst bestehende Datensätze laufend nach definierten Vorgaben\n\n• Du bereinigst systematisch bestehende Stammdaten (Data Cleansing) und korrigierst fehlerhafte oder veraltete Einträge\n\n• Du prüfst Artikelinformationen auf Vollständigkeit, Richtigkeit und einheitliche Struktur und stellst eine konstant hohe Datenqualität sicher\n\n• Du erkennst doppelte, widersprüchliche oder fehlende Angaben und bereinigst diese sorgfältig und nachvollziehbar\n\n• Du beschaffst fehlende technische und kaufmännische Produktinformationen bei internen Ansprechpersonen aus Verkauf, Einkauf und Assortment\n\n• Du bearbeitest wiederkehrende Aufgaben rund um die Artikelanlage zuverlässig und hältst die festgelegten Daten- und Prozessstandards ein\n\nDein Profil\n\n• Technische Grundausbildung oder vergleichbarer Hintergrund mit Erfahrung in der Datenpflege\n\n• Erfahrung mit Stammdaten, ERP-Systemen oder strukturierten administrativen Abläufen; Microsoft Dynamics ist von Vorteil\n\n• Sehr gute MS-Office-Kenntnisse, insbesondere Excel, sowie Freude an der Arbeit mit Daten und Systemen\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\n\n• Du arbeitest exakt, systematisch, selbstständig und behältst auch bei grossen Datenmengen den Überblick\n\n• Du packst gerne selbst an, bleibst bei repetitiven Tätigkeiten konzentriert und schätzt klare, verlässliche Arbeitsabläufe."
+      },
+      "needsRetranslation": true,
+      "location": "Zug",
+      "canton": "ZG",
+      "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Sachbearbeiterin--Stammdatenpflege-80-100---all-genders----Bossard-AG_",
+      "source": "Bossard Group Dedicated Parser (Workday)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T22:03:07.068Z",
+      "addressLocality": "Zug",
+      "addressRegion": "ZG",
+      "streetAddress": "Steinhauserstrasse 70",
+      "postalCode": "6300",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "admin",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industria / Tecnologia di assemblaggio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Sachbearbeiterin--Stammdatenpflege-80-100---all-genders----Bossard-AG_",
+      "jobReqId": null,
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T22:03:07.068Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:03:07.068Z"
     }
   ]
 }
