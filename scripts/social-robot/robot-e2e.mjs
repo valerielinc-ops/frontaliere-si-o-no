@@ -114,8 +114,8 @@ function instagramPage({ collapsedRail = false, confirm = true, afterShare = '',
   const createAction = createMenu ? "$('menu').hidden = false;" : openDialog('direct');
   const postAction = createMenu ? `$('post-item').onclick = (e) => { e.preventDefault(); $('menu').hidden = true; ${openDialog('post')} };${reel && reelMenu ? `$('reel-item').onclick = (e) => { e.preventDefault(); $('menu').hidden = true; ${openDialog('reel')} };` : ''}` : '';
   return page('Instagram', `
-<nav>${collapsedRail ? `<a href="/${profile}/"><img alt="Immagine del profilo di ${profile}" width="24" height="24"></a>` : `<a href="/${profile}/" aria-label="Profilo">Profilo</a>`}${createMarkup}<a href="/">Home</a><a href="/reels/">Reels</a></nav>
-${collapsedRail ? '<main><article><a href="/frontaliereticino/"><img alt="Immagine del profilo di frontaliereticino" width="24" height="24"></a></article><a href="/altro/"><img alt="Immagine del profilo di altro" width="24" height="24"></a></main>' : ''}
+<nav>${collapsedRail ? (profile ? `<a href="/${profile}/"><img alt="Immagine del profilo di ${profile}" width="24" height="24"></a>` : '') : `<a href="/${profile}/" aria-label="Profilo">Profilo</a>`}${createMarkup}<a href="/">Home</a><a href="/reels/">Reels</a></nav>
+${collapsedRail ? '<main><article><a href="/frontaliereticino/"><img alt="Immagine del profilo di frontaliereticino" width="24" height="24"></a></article>' + (profile ? '<a href="/altro/"><img alt="Immagine del profilo di altro" width="24" height="24"></a>' : '') + '</main>' : ''}
 ${externalPostMarkup}
 ${createMenuMarkup}
 ${dialogMarkup}${noticeMarkup}${discardPromptMarkup}${unsavedPostMarkup}${metaAccountReadyMarkup}`, `
@@ -391,6 +391,7 @@ function fakePlatforms() {
       case '/ig-wrong-profile/': return send(200, instagramPage({ profile: 'other' }));
       case '/ig-collapsed-rail/': return send(200, instagramPage({ collapsedRail: true }));
       case '/ig-collapsed-wrong-profile/': return send(200, instagramPage({ collapsedRail: true, profile: 'other' }));
+      case '/ig-feed-only/': return send(200, instagramPage({ collapsedRail: true, profile: null }));
       case '/ig-wrong-author/': return send(200, instagramPage({ responseAuthor: '4321' }));
       case '/tt-retry-open/tiktokstudio/upload':
         state.ttOpenAttempts += 1;
@@ -560,6 +561,8 @@ async function main() {
     r = await run('instagram', `${base}/ig-wrong-profile/`, { dryRun: false, label: 'ig-wrong-profile' });
     check(r.error?.errorClass === 'account-mismatch' && state.igShares.length === sharesBeforeWrongProfile, 'a different authenticated profile never reaches Share');
     r = await run('instagram', `${base}/ig-collapsed-wrong-profile/`, { dryRun: false, label: 'ig-collapsed-wrong-profile' });
+    check(r.error?.errorClass === 'account-mismatch' && state.igShares.length === sharesBeforeWrongProfile, 'another account is refused when the rail is icon-only');
+    r = await run('instagram', `${base}/ig-feed-only/`, { dryRun: false, label: 'ig-feed-only' });
     check(r.error?.errorClass === 'account-mismatch' && state.igShares.length === sharesBeforeWrongProfile, 'our own post in the feed does not stand in for the signed-in profile');
     r = await run('instagram', `${base}/ig-collapsed-rail/`, { dryRun: true, label: 'ig-collapsed-rail' });
     check(r.result?.status === 'dry-run', `the icon-only rail is recognised by its avatar link (${r.error?.message || r.result?.status})`);

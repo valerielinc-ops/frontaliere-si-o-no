@@ -27,7 +27,8 @@ permissions:
 jobs:
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 25: the browser install alone can take 6 minutes, the flows about 12.
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v7
