@@ -1,6 +1,7 @@
 import { FISCAL_PARAMS_UPDATED_AT } from '@/services/contentDates';
-import { clampMetaDescription } from '../build-plugins/shared/titleSuffix';
+import { buildTitleWithBrand, clampMetaDescription } from '../build-plugins/shared/titleSuffix';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { getBankComparisonMetadata } from '@/services/bankComparisonData';
 import { buildPath, getSeoSection, type AppRoute } from '@/services/router';
 import { loadAllLocaleChunks, setLocale } from '@/services/i18n';
 
@@ -57,6 +58,20 @@ describe('SEO localization', () => {
     const description = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
     expect(description).toContain('PD U1');
     expect(description).not.toContain('free tools and expert guides');
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('usa il titolo SEO del confronto banche in %s dopo l’idratazione', async locale => {
+    const route: AppRoute = { activeTab: 'confronti', confrontiSubTab: 'banks' };
+    const path = buildPath(route, locale);
+    const { title, description } = getBankComparisonMetadata(locale);
+    await loadAllLocaleChunks(locale);
+    setLocale(locale);
+    window.history.replaceState({}, '', path);
+    await updateMetaTags(getSeoSection(route));
+
+    expect(document.title).toBe(buildTitleWithBrand(title));
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(clampMetaDescription(description, undefined, locale));
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://frontaliereticino.ch${path}`);
   });
 
   it.each(['unknown', 'reported', undefined] as const)('resolves localized runtime SEO with publication provenance %s', async (postingDateSource) => {

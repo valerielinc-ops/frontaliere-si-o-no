@@ -310,6 +310,9 @@ if (sources.includes('osm')) {
 }
 
 /* ── The Swiss web's own careers pages, via the crawl index ───── */
+const overturePath = process.env.PROSPECTOR_OVERTURE_INDEX_PATH;
+const overtureWebDomains = new Set();
+let overtureWebOutcome = 'not_requested';
 if (sources.includes('web')) {
   let sweep = { collection: null, pagesRead: [], totalPages: 0, employers: [], outcome: 'unavailable', errorCode: 'source_exception' };
   try {
@@ -323,6 +326,7 @@ if (sources.includes('web')) {
     console.log(`WEB : indice non raggiungibile — ${(err instanceof Error ? err.message : String(err)).slice(0, 90)}`);
   }
   console.log(`WEB : ${sweep.collection} · ${sweep.pagesRead.length}/${sweep.totalPages} pagine d'indice → ${sweep.employers.length} datori con pagina carriere${sweep.outcome && sweep.outcome !== 'complete' ? ` · ${sweep.outcome}${sweep.errorCode ? ` (${sweep.errorCode})` : ''}` : ''}`);
+  overtureWebOutcome = sweep.outcome || 'unavailable';
   const filedBefore = perSource.web || 0;
   for (const e of sweep.employers) {
     // The careers URL is already known, so these skip domain resolution
@@ -339,6 +343,7 @@ if (sources.includes('web')) {
       const key = verifiedDiscoveryTenantKey(tenant, source);
       if (key) file({ ...tenant, key }, source, hints);
     } else {
+      if (overturePath) overtureWebDomains.add(e.host);
       file({ name: e.host.split('.')[0], domain: e.host, careersUrl: e.url, country: 'CH' }, 'web', hints);
     }
   }
@@ -409,6 +414,19 @@ console.log(`piattaforme note: ${Object.keys(registry.platforms).length}  di cui
 if (confirmed.length) {
   console.log('  ' + confirmed.slice(0, 12).map((p) => `${p.domain}(${p.seenOn.length})`).join('  '));
 }
+if (overturePath) {
+  let observation;
+  try {
+    const { observeOvertureDiscover } = await import('./lib/prospector/sources/overture-index.mjs');
+    observation = observeOvertureDiscover(overturePath, {
+      store, coverage, platforms: registry.platforms, webDomains: overtureWebDomains, webOutcome: overtureWebOutcome,
+    });
+  } catch {
+    observation = { state: 'index_unavailable' };
+  }
+  console.log(`overture_discover ${JSON.stringify(observation)}`);
+}
+
 const discoveryNoise = reconcileDiscoveryNoise(store);
 console.log(`esclusi dal TRACE per rumore di discovery: ${JSON.stringify(discoveryNoise)}`);
 console.log(`\ncoda: ${JSON.stringify(statusCounts(store))}`);

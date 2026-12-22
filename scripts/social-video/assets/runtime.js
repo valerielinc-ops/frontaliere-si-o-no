@@ -17,6 +17,7 @@
   var qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var SPARK = '<svg width="40" height="40" viewBox="-20 -20 40 40"><path d="M0 -18 C2 -6 6 -2 18 0 C6 2 2 6 0 18 C-2 6 -6 2 -18 0 C-6 -2 -2 -6 0 -18 Z" fill="currentColor"/></svg>';
   var STEP = 1 / 30;
+  var SNAP = 0.17;
 
   function fmt(v, dec) {
     var neg = v < 0, s = Math.abs(v).toFixed(dec || 0).split('.'), i = s[0];
@@ -231,7 +232,7 @@
   function showCard(c, at) { st(c, { autoAlpha: 1 }, at); }
   function hideCard(c, at) { st(c, { autoAlpha: 0, x: 0, y: 0, rotation: 0, rotationY: 0, scale: 1 }, at); }
   // il primo: già in pagina al frame 0 (la card è la miniatura)
-  ft(cards[0], { scale: 0.94 }, { scale: 1, duration: 0.55, ease: 'back.out(1.8)' }, 0);
+  ft(cards[0], { scale: 1 }, { scale: 1.018, duration: SNAP, yoyo: true, repeat: 1, ease: 'power2.out' }, 0);
   var ghostFlip = 1;
   PLAN.scenes.forEach(function (sc, i) {
     if (i === 0) return;
@@ -303,6 +304,24 @@
     var b = document.querySelector('#c' + sc.i + ' .pbar i');
     if (b) ft(b, { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.5, sc.end - sc.ready), ease: 'none' }, sc.ready);
   });
+
+  (function rhythm() {
+    var values = qa('.index-count span'), fill = E('scene-index').querySelector('.index-fill');
+    var unit = 100 / PLAN.progress.length;
+    PLAN.progress.slice(1).forEach(function (at, i) {
+      st(values[i], { display: 'none' }, at);
+      st(values[i + 1], { display: 'inline' }, at);
+      ft(fill, { width: (i + 1) * unit + '%' }, { width: (i + 2) * unit + '%', duration: 0.13, ease: 'power3.out' }, at);
+    });
+    function snapLabel(el, at, until) {
+      ft(el, { opacity: 0, x: -24, scale: 0.94 }, { opacity: 1, x: 0, scale: 1, duration: SNAP, ease: 'power3.out' }, at);
+      ft(el, { opacity: 1 }, { opacity: 0, duration: SNAP, ease: 'power2.in' }, until - SNAP);
+    }
+    snapLabel(E('save-prompt'), PLAN.save.start, PLAN.save.end);
+    PLAN.highlights.forEach(function (h) { snapLabel(E('feature-' + h.i), h.at, h.until); });
+    var map = document.querySelector('.map-paper');
+    if (map) ft(map, { opacity: 1 }, { opacity: 0, duration: SNAP }, PLAN.outro.start - SNAP);
+  })();
 
   /* ───────────── contenuto di ogni tipo di scena ───────────── */
   var B = {};
@@ -451,7 +470,7 @@
     if (!b.frameZeroTitle) words.forEach(function (w, i) {
       var t = b.words[i] === undefined ? t0 + i * 0.3 : b.words[i];
       st(w, { opacity: 0 }, 0);
-      ft(w, { y: 70, scale: 1.9, rotation: i % 2 ? 5 : -5, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.34, ease: 'back.out(2.2)' }, t);
+      ft(w, { y: 70, scale: 1.9, rotation: i % 2 ? 5 : -5, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: SNAP, ease: 'back.out(2.2)' }, t);
     });
     // onda sul titolo completo, a intervalli
     var lastIn = b.words.length ? b.words[b.words.length - 1] + 0.5 : t0 + 1;
@@ -461,9 +480,8 @@
     var kick = E(id + '-kick'); if (kick) ft(kick, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, t0);
     // zoom deciso nel primo secondo: la card schiaccia dentro e il mondo dietro la segue
     if (sc.i === 0) {
-      ft(card, { scale: 1.16 }, { scale: 1, duration: 0.55, ease: 'power4.out' }, 0);
-      ft('#punch', { scale: 1 }, { scale: 1.2, duration: 0.3, ease: 'power3.out' }, 0.12);
-      ft('#punch', { scale: 1.2 }, { scale: 1, duration: 0.75, ease: 'power2.inOut' }, 0.42);
+      ft('#punch', { scale: 1 }, { scale: 1.12, duration: SNAP, ease: 'power3.out' }, 0.12);
+      ft('#punch', { scale: 1.12 }, { scale: 1, duration: 0.45, ease: 'power2.inOut' }, 0.12 + SNAP);
     }
     if (b.motif) {
       var root = E(id + '-mot');
@@ -480,7 +498,7 @@
     if (b.pulse) b.pulse.words.forEach(function (segs, k) { var inSoFar = words.slice(0, k + 1); (segs || []).forEach(function (p) { waitScale(inSoFar, p, 1.06); }); });
     for (var i = 0; i < d.n; i++) {
       var o = E(id + '-o' + i), ti = b.optIn[i];
-      ft(o, { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, ti);
+      ft(o, { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: SNAP, ease: 'back.out(1.6)' }, ti);
       if (b.pulse) (b.pulse.options[i] || []).forEach(function (p) { waitScale(o, p, 1.03); });
       // l'opzione «si accende» mentre la voce la pronuncia
       ft(o, { borderColor: '#cfc7ff', backgroundColor: '#f5f3ff' }, { borderColor: '#533afd', backgroundColor: '#ebe7ff', duration: 0.18 }, ti + 0.7 + i * 0.05);
@@ -532,9 +550,83 @@
     for (var t = c1 + 1.6; t < sc.end - 0.6; t += 1.9) sp.forEach(function (p, i) { popSpark(mkSpark(card, p[0] + (i % 2 ? 12 : -12), p[1] + 8, ['#fbbf24', '#8f7dff', '#34d399', '#f472b6'][i], 30), t + i * 0.28, 0.7); });
   };
 
+  // L'evidenziatore accompagna il parlato sull'elemento attivo della scena.
+  // Un solo livello sotto il contenuto: i testi e le geometrie dei grafici restano indipendenti.
+  function focusReading(sc, card, sections) {
+    var mark = document.createElement('i');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.setAttribute('data-layout-ignore', '');
+    mark.className = 'reading-mark';
+    card.prepend(mark);
+    var active = sections.filter(function (section) { return section.el && section.at < sc.end; });
+    active.forEach(function (section, i) {
+      var until = i + 1 < active.length ? active[i + 1].at : sc.end;
+      var at = Math.max(section.at, sc.ready);
+      if (until - at < SNAP) return;
+      var box = centerIn(section.el, card);
+      var left = Math.max(15, box.x - box.w / 2 - 18);
+      var top = Math.max(16, box.y - box.h / 2 - 10);
+      var width = Math.min(717 - left, box.w + 36);
+      var height = Math.min(662 - top, Math.max(62, box.h + 20));
+      if (width <= 0 || height <= 0) return;
+      st(mark, { x: left, y: top, width: width, height: height, opacity: 1 }, at);
+
+      var beats = [at];
+      PLAN.captions.forEach(function (group) {
+        var cue = group.words[0].start;
+        if (cue - beats[beats.length - 1] >= 0.3 && until - cue >= SNAP) beats.push(cue);
+      });
+      for (var k = 0; k < beats.length; k++) {
+        var start = beats[k], stop = k + 1 < beats.length ? beats[k + 1] : until;
+        var forward = (i + k) % 2 === 0;
+        ft(mark, { backgroundPosition: forward ? '100% 0' : '0% 0' }, {
+          backgroundPosition: forward ? '0% 0' : '100% 0',
+          duration: stop - start, ease: 'none',
+        }, start);
+      }
+    });
+    st(mark, { opacity: 0 }, sc.end);
+  }
+
+  function markCompareTie(sc, card) {
+    if (sc.data.winner !== -1 || !sc.data.sameUnit) return;
+    var at = sc.beats.badge, until = sc.end;
+    if (until - at < SNAP) return;
+    // La parità è un segno unico, tracciato contemporaneamente nelle due colonne.
+    var labels = [E(sc.id + '-lbl0'), E(sc.id + '-lbl1')];
+    labels.forEach(function (label) {
+      var mark = document.createElement('i');
+      mark.setAttribute('aria-hidden', 'true');
+      mark.setAttribute('data-layout-ignore', '');
+      mark.style.cssText = 'position:absolute;bottom:-8px;left:5%;width:90%;height:8px;border-radius:8px;background:#533afd;opacity:0;transform-origin:center';
+      label.appendChild(mark);
+      ft(mark, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: SNAP, ease: 'power3.out' }, at);
+      var duration = until - at - SNAP;
+      if (duration >= SNAP) {
+        ft(mark, { scaleY: 1 }, { scaleY: 2.4, duration: duration / 2, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at + SNAP);
+      }
+    });
+    var first = centerIn(labels[0], card), second = centerIn(labels[1], card);
+    var bridge = document.createElement('i');
+    bridge.setAttribute('aria-hidden', 'true');
+    bridge.setAttribute('data-layout-ignore', '');
+    bridge.style.cssText = 'position:absolute;z-index:2;border:solid #533afd;border-width:0 5px 5px;border-radius:0 0 12px 12px;opacity:0;pointer-events:none';
+    card.appendChild(bridge);
+    var lowerEdge = Math.max(first.y + first.h / 2, second.y + second.h / 2) + 12;
+    st(bridge, { left: first.x, width: second.x - first.x }, at);
+    ft(bridge, { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: SNAP, ease: 'power3.out' }, at);
+    ft(bridge, { top: lowerEdge - 68, height: 82 }, {
+      top: lowerEdge, height: 14, duration: Math.min(0.65, until - at), ease: 'power2.out',
+    }, at);
+  }
+
   B.compare = function (sc, card) {
     var id = sc.id, b = sc.beats, d = sc.data, t0 = sc.ready;
     var kick = E(id + '-kick'); if (kick) ft(kick, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, t0);
+    var right = E(id + '-col1'), handle = right.querySelector('.cmp-handle');
+    ft(right, { '--cmp-reveal': '0%' }, { '--cmp-reveal': '100%', duration: b.dur, ease: 'power2.inOut' }, b.right);
+    ft(handle, { opacity: 0 }, { opacity: 1, duration: SNAP }, b.right);
+    ft(handle, { opacity: 1 }, { opacity: 0, duration: SNAP }, b.right + b.dur - SNAP);
     var T = [b.left, b.right];
     for (var i = 0; i < 2; i++) {
       var bar = E(id + '-bar' + i), val = E(id + '-val' + i), cv = val.querySelector('.cv'), h = parseFloat(bar.style.height), at = T[i];
@@ -544,6 +636,11 @@
       ft(E(id + '-lbl' + i), { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, at + 0.15);
       var nt = E(id + '-note' + i); if (nt) ft(nt, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, at + 0.4);
     }
+    markCompareTie(sc, card);
+    focusReading(sc, card, [
+      { el: E(id + '-col0'), at: b.left },
+      { el: E(id + '-col1'), at: b.right },
+    ]);
     if (d.winner >= 0) {
       var win = E(id + '-bar' + d.winner);
       var cr = E(id + '-crown'); if (cr) {
@@ -573,6 +670,7 @@
     var n = Math.max(1, Math.ceil((sc.end - a1) / 2.6));
     ft(E(id + '-orb'), { rotation: d.value * 3.6 }, { rotation: d.value * 3.6 + 360, duration: 2.6, repeat: n, ease: 'none' }, a1);
     var rest = E(id + '-rest'); if (rest) ft(rest, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, b.rest);
+    focusReading(sc, card, [{ el: E(id + '-ring'), at: a0 }]);
     var cx = E(id + '-center');
     for (var t = a1 + 0.1; t < sc.end - 0.5; t += 1.5) ft(cx, { y: 0 }, { y: -8, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, t);
     var pts = [[110, 190], [622, 190], [96, 470], [636, 470]];
@@ -601,6 +699,7 @@
     var id = sc.id, b = sc.beats, n = sc.data.n;
     ft(E(id + '-kick'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, sc.ready);
     ft(card.querySelector('.stp-line'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, sc.ready + 0.2);
+    focusReading(sc, card, b.rows.map(function (at, i) { return { el: E(id + '-r' + i), at: at }; }));
     for (var i = 0; i < n; i++) {
       var r = E(id + '-r' + i), nb = E(id + '-n' + i), t = b.rows[i], nx = i + 1 < n ? b.rows[i + 1] : sc.end;
       ft(r, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.55, ease: 'back.out(1.3)' }, t);
@@ -624,6 +723,7 @@
   B.document = function (sc, card) {
     var id = sc.id, b = sc.beats, n = sc.data.n;
     var paper = E(id + '-paper');
+    focusReading(sc, paper, b.lines.map(function (at, i) { return { el: E(id + '-l' + i), at: at }; }));
     ft(paper, { opacity: 0, y: 110, rotation: 5 }, { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: 'back.out(1.4)' }, sc.ready);
     ft(E(id + '-rule'), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power3.out' }, b.rule);
     for (var i = 0; i < n; i++) {
@@ -695,6 +795,11 @@
       st(E(id + '-g' + rank), { opacity: 0 }, at);
     });
     var times = d.mine.map(function (r) { return b.times[r]; });
+    var ranks = [{ el: E(id + '-g' + d.mine[0]), at: t0 }];
+    d.mine.forEach(function (rank, index) {
+      ranks.push({ el: E(id + '-r' + rank), at: times[index] });
+    });
+    focusReading(sc, card, ranks);
     d.mine.forEach(function (rank, k) {
       var r = E(id + '-r' + rank), g = E(id + '-g' + rank), nb = E(id + '-n' + rank), t = times[k], tn = k + 1 < times.length ? times[k + 1] : null;
       // il posto vuoto pulsa finché la voce non lo nomina: mezze corse uguali che riempiono l'attesa e finiscono PRIMA di `t`
@@ -743,6 +848,11 @@
     ft(E(id + '-prof'), { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.6)' }, t0);
     ft(E(id + '-text'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, t0 + 0.3);
     var btn = E(id + '-btn'), cur = E(id + '-cursor');
+    focusReading(sc, card, [
+      { el: E(id + '-prof'), at: t0 },
+      { el: E(id + '-text'), at: t0 + 0.3 },
+      { el: btn, at: b.tap },
+    ]);
     ft(btn, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(2)' }, t0 + 0.7);
     // gentile pulsazione del bottone finché non viene toccato
     yoyo(E(id + '-la'), { scale: 1 }, { scale: 1.07 }, t0 + 1.3, b.tap, 0.4);
@@ -873,6 +983,18 @@
   /* ───────────── sottotitoli cinetici: ingresso per parola, parola attiva in pillola ───────────── */
   PLAN.captions.forEach(function (g) {
     var el = E(g.id);
+    if (g.prominent) {
+      // La clausola usa lo spazio sotto la scheda; testo e accento seguono gli stessi tempi della voce.
+      ft(el, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: SNAP, ease: 'power3.out' }, g.start);
+      g.words.forEach(function (w) {
+        var word = E(w.id);
+        ft(word, { opacity: 0, y: 35, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: SNAP, ease: 'power3.out' }, w.start);
+        st(word, { backgroundColor: w.key ? '#fbbf24' : '#fff', color: '#171236' }, w.start);
+        st(word, { backgroundColor: 'transparent', color: '#fff' }, Math.max(w.start + SNAP, Math.min(w.end, g.end)));
+      });
+      st(el, { opacity: 0 }, g.end);
+      return;
+    }
     ft(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, g.start);
     g.words.forEach(function (w, k) {
       var wel = E(w.id), on = w.key ? '#fbbf24' : '#533afd', fg = w.key ? '#1b1b3a' : '#ffffff';

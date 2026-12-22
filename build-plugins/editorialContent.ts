@@ -10,11 +10,33 @@
  */
 
 import { AI_USE_STATEMENT } from '../packages/articles/engine/shared/aiDisclosure';
+import { getBankComparisonContent, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { renderRevenueModelHtml } from '../services/revenueDisclosure';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { renderSchoolCalendarSource, renderSchoolYearLinks } from './schoolCalendarLinks';
 
 export type SectionEditorialMap = Record<string, Record<string, string[]>>;
+
+export function renderBankComparisonEditorial(italianPath: string, locale: string): string[] | null {
+  if (!isBankComparisonSourcePath(italianPath)) return null;
+  const { copy, verdict, plans, ubsTerms, intesaTerms, geniusTerms, migration, formatDate } = getBankComparisonContent(locale);
+  const time = (date: string) => `<time datetime="${date}">${formatDate(date)}</time>`;
+  const headings = copy.columns.map(label => `<th scope="col" class="p-2">${label}</th>`).join('');
+  const body = plans.map(({ name, use, fees, source }) => {
+    const cells = fees.map(value => `<td class="p-2 align-top">${value}</td>`).join('');
+    const sourceLink = `<a class="underline" href="${source.url}">${source.name}</a> · ${source.dateLabel} ${time(source.date)}`;
+    return `<tr class="border-t"><th scope="row" class="p-2 align-top">${name}<br><span class="font-normal">${use}</span></th>${cells}<td class="p-2 align-top">${sourceLink}</td></tr>`;
+  }).join('');
+  return [
+    `<h2 class="s-o3IET6">${copy.heading}</h2>`,
+    `<p class="s-F2hp6o">${verdict}</p>`,
+    `<div class="my-4 max-w-full overflow-x-auto focus-visible:outline" role="region" tabindex="0" aria-labelledby="bank-comparison-caption"><table class="min-w-[60rem] text-left text-sm"><caption id="bank-comparison-caption" class="p-2 text-left font-semibold">${copy.caption}</caption><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table></div>`,
+    `<p class="s-F2hp6o">${ubsTerms}</p>`,
+    `<p class="s-F2hp6o">${intesaTerms} ${geniusTerms}</p>`,
+    `<p class="s-F2hp6o">${copy.compare}</p>`,
+    `<p class="s-F2hp6o">${copy.migration} <a class="underline" href="${migration.url}">${time(migration.date)}</a>.</p>`,
+  ];
+}
 
 // ── Helper: ponti-2026 hero block (stat tiles + advice + CTA + holiday table) ──
 // CLAUDE.md rule #17 layout for the SEO landing at /vita-in-ticino/ponti-2026-ticino/.
@@ -1012,29 +1034,6 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  'Les frontaliers avec un permis G peuvent choisir entre la LAMal suisse et le service national de santé italien : le choix ne peut pas être modifié librement ; le canton de travail vérifie les conditions d’un nouvel exercice. Cet outil aide à comparer les coûts avant de décider.',
  'Les primes sont calculées selon la formule : base × (1 − rabais modèle) × (1 + facteur franchise) × multiplicateur âge × (1 + couverture accidents). Les données couvrent les cantons TI, GR, VS, ZH, GE, BE et LU.',
  '<p class="s-tTvoK-">Source : <a class="s-OsohZU" href="https://www.bag.admin.ch" rel="noopener">Office fédéral de la santé publique (OFSP)</a></p>',
- ],
- },
- '/compara-servizi/confronta-banche': {
- en: [
- 'The bank comparison analyses the main Swiss and Italian banks used by cross-border workers, comparing exchange commissions, account fees, debit/credit cards, and cross-border transfer services.',
- 'For cross-border workers, the choice of bank directly affects net pay: CHF→EUR exchange commissions can range from 0.3% to 2.5% depending on the institution and the transfer method used.',
- 'The tool also compares multi-currency accounts, SEPA transfer fees, and mobile banking features — key factors when managing income in CHF and expenses in EUR on a daily basis.',
- 'Online banks and fintech platforms such as Revolut, Wise, and Neon offer cross-border workers competitive exchange rates — often 0.3–0.5% — compared to traditional Swiss banks that may charge 1–2%. However, traditional banks provide in-branch services useful for mortgage applications, salary certificates, and LPP pension account management that digital-only banks cannot match.',
- 'A common pitfall for frontalieri is accepting the default exchange rate on salary payment day. Many employers convert CHF salaries to EUR automatically using their house bank\'s rate, which can be 1–1.5% worse than the interbank rate. Setting up a CHF-denominated account and converting manually on favourable days can save EUR 500–1,200 annually on a typical cross-border salary.',
- ],
- de: [
- 'Der Bankenvergleich analysiert die wichtigsten Schweizer und italienischen Banken für Grenzgänger und vergleicht Wechselkurskommissionen, Kontogebühren, Debit-/Kreditkarten und grenzüberschreitende Überweisungsdienste.',
- 'Für Grenzgänger wirkt sich die Bankwahl direkt auf das Nettogehalt aus: CHF→EUR-Wechselkurskommissionen können je nach Institut und Überweisungsmethode zwischen 0,3 % und 2,5 % variieren.',
- 'Das Tool vergleicht auch Multiwährungskonten, SEPA-Überweisungsgebühren und Mobile-Banking-Funktionen — entscheidende Faktoren bei der täglichen Verwaltung von CHF-Einkommen und EUR-Ausgaben.',
- 'Online-Banken und Fintech-Plattformen wie Revolut, Wise und Neon bieten Grenzgängern günstige Wechselkurse — oft 0,3–0,5 % — im Vergleich zu traditionellen Schweizer Banken mit 1–2 %. Traditionelle Banken bieten jedoch Schalterdienstleistungen für Hypothekenanträge, Lohnausweise und BVG-Kontoverwaltung, die reine Digitalbanken nicht leisten können.',
- 'Eine häufige Falle für Grenzgänger ist die Akzeptanz des Standard-Wechselkurses am Gehaltszahlungstag. Viele Arbeitgeber konvertieren CHF-Gehälter automatisch zum Hausbankenkurs, der 1–1,5 % schlechter als der Interbankenkurs sein kann. Ein CHF-Konto einzurichten und manuell an günstigen Tagen umzutauschen, kann jährlich EUR 500–1.200 einsparen.',
- ],
- fr: [
- 'La comparaison bancaire analyse les principales banques suisses et italiennes utilisées par les frontaliers, en comparant les commissions de change, les frais de compte, les cartes de débit/crédit et les services de virement transfrontalier.',
- 'Pour les frontaliers, le choix de la banque affecte directement le salaire net : les commissions de change CHF→EUR peuvent varier de 0,3 % à 2,5 % selon l\'établissement et la méthode de transfert utilisée.',
- 'L\'outil compare également les comptes multidevises, les frais de virement SEPA et les fonctionnalités de banque mobile — des critères essentiels pour gérer au quotidien des revenus en CHF et des dépenses en EUR.',
- 'Les banques en ligne et les plateformes fintech comme Revolut, Wise et Neon offrent aux frontaliers des taux de change compétitifs — souvent 0,3–0,5 % — contre 1–2 % dans les banques suisses traditionnelles. Toutefois, les banques traditionnelles fournissent des services en agence indispensables pour les demandes de prêt hypothécaire, les attestations de salaire et la gestion des comptes LPP.',
- 'Un piège fréquent pour les frontaliers est d\'accepter le taux de change par défaut le jour du versement du salaire. Beaucoup d\'employeurs convertissent automatiquement les salaires CHF en EUR au taux de leur banque maison, souvent 1–1,5 % moins favorable que le taux interbancaire. Ouvrir un compte en CHF et convertir manuellement les jours favorables peut économiser EUR 500–1 200 par an.',
  ],
  },
  '/compara-servizi/confronta-offerte-lavoro': {

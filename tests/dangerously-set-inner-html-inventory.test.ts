@@ -52,8 +52,8 @@ const INVENTORY: Record<string, ReadonlyArray<{ html: RegExp; why: string }>> = 
     { html: /^document\.introHtml$/, why: 'HTML statico revisionato di prima parte nei documenti legali' },
     { html: /^block\.html$/, why: 'HTML statico revisionato di prima parte nelle sezioni legali' },
   ],
-  'components/comparators/BankComparison.tsx': [
-    { html: /^t\('/, why: 'stringa i18n di prima parte' },
+  'components/community/SalaryPercentileCard.tsx': [
+    { html: /^inlineScriptJson\(structuredData\)$/, why: 'JSON-LD dei percentili osservati serializzato per lo script inline' },
   ],
   'components/guide/TrafficAlerts.tsx': [
     { html: /^t\('/, why: 'stringhe i18n di prima parte' },

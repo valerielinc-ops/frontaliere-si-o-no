@@ -39,7 +39,7 @@ function detail(overrides = {}) {
   return `<script type="application/ld+json">${JSON.stringify(posting)}</script>`;
 }
 
-function transport(routes: Record<string, string | Response>) {
+function transport(routes: Record<string, string | Response | Error>) {
   let now = Date.now();
   const starts: number[] = [];
   const fetchImpl = vi.fn(async (url: string, opts: RequestInit) => {
@@ -47,6 +47,7 @@ function transport(routes: Record<string, string | Response>) {
     expect(opts.method).toBe('GET');
     expect(opts.redirect).toBe('manual');
     const body = routes[url];
+    if (body instanceof Error) throw body;
     return typeof body === 'string' ? new Response(body) : body ?? new Response(null, { status: 404 });
   });
   return {
@@ -99,6 +100,7 @@ describe('P11 onboard CH observation', () => {
     const output = await observeHistoricalAtsKeys({ [personio]: [host], [refline]: [] }, snapshots, t);
     expect(output.providers[personio].confirmed_ch).toBe(0);
     expect(output.providers[personio].inconclusive).toBe(1);
+    expect(output.providers[personio].terminal_reasons).toEqual({ insufficient_proof: 1 });
   });
 
   it('does not fetch spontaneous or robots-denied jobs or follow a redirect', async () => {
@@ -113,6 +115,9 @@ describe('P11 onboard CH observation', () => {
     });
     const output = await observeHistoricalAtsKeys({ [personio]: [a, b, c], [refline]: ['0007'] }, snapshots, t);
     expect(output.providers[personio].confirmed_ch + output.providers[refline].confirmed_ch).toBe(0);
+    expect(output.providers[personio].terminal_reasons).toEqual({
+      insufficient_proof: 1, robots_denied: 1, redirect: 1,
+    });
     expect(t.fetchImpl.mock.calls.map(([url]) => url)).toEqual([
       `https://${a}/robots.txt`, `https://${a}/xml`, `https://${b}/robots.txt`,
       `https://${c}/robots.txt`, `https://${c}/xml`,
@@ -145,6 +150,7 @@ describe('P11 onboard CH observation', () => {
     const refused = await observeHistoricalAtsKeys({ [personio]: [first], [refline]: [] }, snapshots, oversized);
     expect(refused.requests).toBe(2);
     expect(refused.body_bytes).toBe(0);
+    expect(refused.providers[personio].terminal_reasons).toEqual({ resource_limit: 1 });
     expect(refused.providers[personio].confirmed_ch).toBe(0);
 
     const streamed = transport({ [`https://${first}/xml`]: 'x'.repeat(600000) });
@@ -152,6 +158,57 @@ describe('P11 onboard CH observation', () => {
     expect(overflow.body_bytes).toBe(512 * 1024);
     expect(overflow.requests).toBe(2);
     expect(overflow.providers[personio].confirmed_ch).toBe(0);
+  });
+
+  it('reconciles one terminal reason per selection across listing, robots and detail failures', async () => {
+    const [invalid, network, timeout, badRobots, missingDetail] = ['broken', 'failed', 'slow', 'policy', 'missing'].map(personioHost);
+    const t = transport({
+      [`https://${invalid}/xml`]: '<invalid',
+      [`https://${network}/xml`]: new Error('synthetic-sensitive-message'),
+      [`https://${timeout}/xml`]: new DOMException('synthetic-sensitive-message', 'TimeoutError'),
+      [`https://${badRobots}/robots.txt`]: '<html>Not a robots file</html>',
+      [`https://${missingDetail}/xml`]: feed(),
+      'https://apply.refline.ch/0007/positions.html': listing(),
+      'https://apply.refline.ch/0007/0010/pub/02/index.html': detail(),
+    });
+    const output = await observeHistoricalAtsKeys({
+      [personio]: [invalid, network, timeout, badRobots, missingDetail], [refline]: ['0007'],
+    }, snapshots, t);
+    expect(output.providers[personio]).toMatchObject({
+      selected: 5, unavailable: 4, inconclusive: 1, confirmed_ch: 0, aggregator: 0,
+      terminal_reasons: {
+        invalid_format: 1, network_error: 1, timeout: 1, robots_policy: 1, http_error: 1,
+      },
+    });
+    expect(output.providers[refline]).toMatchObject({ selected: 1, terminal_reasons: { confirmed_ch: 1 } });
+    expect(output.requests).toBe(13);
+    expect(JSON.stringify(output)).not.toMatch(/synthetic-sensitive-message|jobs\.personio|0007|Officina/);
+  });
+
+  it('samples deterministically in opt-in mode after excluding previously attempted keys', async () => {
+    const hosts = Array.from({ length: 12 }, (_, i) => personioHost(`sample${i}`));
+    const keys = { [personio]: hosts, [refline]: ['0007', '07', '0007'] };
+    const sampling = {
+      period: '2099-01',
+      excluded: { [personio]: new Set([hosts[5]]), [refline]: new Set(['0007']) },
+    };
+    const selected = classifyHistoricalKeys(keys, snapshots, sampling);
+    expect(selected).toEqual(classifyHistoricalKeys({
+      [personio]: [...hosts].reverse(), [refline]: [...keys[refline]].reverse(),
+    }, snapshots, sampling));
+    expect(selected[personio].selected).toHaveLength(5);
+    expect(selected[personio].selected).not.toContain(hosts[5]);
+    expect(selected[personio].selected).not.toEqual(classifyHistoricalKeys(keys, snapshots)[personio].selected);
+    expect(classifyHistoricalKeys(keys, snapshots, { ...sampling, period: '2099-02' })[personio].selected)
+      .not.toEqual(selected[personio].selected);
+    expect(() => classifyHistoricalKeys(keys, snapshots, { period: '2099-01' })).toThrow('Invalid ATS sampling options');
+
+    const t = transport({});
+    const output = await observeHistoricalAtsKeys(keys, snapshots, { ...t, sampling });
+    expect(output.providers[personio]).toMatchObject({ unseen: 12, excluded: 1, selected: 5 });
+    expect(output.providers[refline]).toMatchObject({ unseen: 2, excluded: 1, selected: 1 });
+    expect(output.requests).toBe(12);
+    expect(t.fetchImpl.mock.calls.map(([url]) => url).join(' ')).not.toMatch(/sample5\.|\/0007\//);
   });
 
   it('leaves conflicting Personio companies and Refline listing workplaces unconfirmed', async () => {

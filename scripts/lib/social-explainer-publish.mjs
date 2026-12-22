@@ -93,12 +93,14 @@ function summarizeChecksSummary(summary) {
  */
 export function explainerTrace({ video = {}, script = null } = {}) {
   const voice = video?.voice;
+  const theme = video?.theme ?? video?.qa?.theme;
   const trace = {
     kitVersion: text(video?.kitVersion ?? video?.kit?.version ?? video?.qa?.kitVersion),
     voiceId: text(video?.voiceId ?? (typeof voice === 'string' ? voice : voice?.id) ?? video?.qa?.voice),
     voiceDirection: directionText(video?.voiceDirection ?? voice?.direction ?? voice?.directionVersion ?? video?.qa?.voiceDirection),
     hookMotif: text(video?.hookMotif ?? video?.qa?.hookMotif ?? script?.scenes?.[0]?.show?.motif),
     hookType: text(video?.hookType ?? video?.qa?.hookType),
+    theme: theme === 'attuale' || theme === 'collage' ? theme : null,
     qaOutcome: text(video?.qaOutcome ?? summarizeChecksSummary(video?.checksSummary) ?? summarizeChecks(video?.qa)),
     searchKeyword: text(script?.searchKeyword),
     searchKeywordSource: text(script?.searchKeywordSource),
