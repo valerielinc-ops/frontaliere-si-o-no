@@ -1040,6 +1040,54 @@ export function repairTicinoCatalogueIdentityCollisions(previous, legacy, region
   return { ...previous, pharmacies };
 }
 
+/**
+ * Il PDF cantonale scrive il civico con la lettera (`21B`) dove la pagina OFCT
+ * scrive il solo numero (`21`). Poiche' un civico diverso non trasferisce l'ID,
+ * la stessa farmacia nasceva due volte e il suo turno aveva due corrispondenze.
+ * Il record precedente prende il civico del PDF solo quando nome, CAP,
+ * localita', via e telefono OFCT lo indicano senza alternative.
+ */
+export function alignTicinoCivicSuffix(previous, pdfRows, regionalRows) {
+  const group = (rows) => {
+    const byKey = new Map();
+    for (const row of rows) {
+      const key = ofctIdentityKey(row);
+      if (key) byKey.set(key, [...(byKey.get(key) || []), row]);
+    }
+    return byKey;
+  };
+  // La stessa riga OFCT arriva da due raccolte: conta una volta sola.
+  const regional = new Map(regionalRows
+    .filter((row) => TICINO_SECONDARY_SOURCE_URLS.includes(row.sourceUrl))
+    .map((row) => [[ofctIdentityKey(row), slugifyPharmacy(row.address), ticinoPhoneDigits(row.phone)].join('|'), row]));
+  const previousByKey = group(previous.pharmacies);
+  const pdfByKey = group(pdfRows);
+  const regionalByKey = group([...regional.values()]);
+  const street = (value) => slugifyPharmacy(value).replace(/-\d+(?:-?[a-z])?$/, '');
+
+  const pharmacies = previous.pharmacies.map((record) => {
+    const key = ofctIdentityKey(record);
+    if (!key || record.sourceType !== 'official') return record;
+    if ([previousByKey, pdfByKey, regionalByKey].some((rows) => rows.get(key)?.length !== 1)) return record;
+    const [pdf] = pdfByKey.get(key);
+    const [ofct] = regionalByKey.get(key);
+    const civic = ticinoCivic(record.address);
+    const pdfCivic = ticinoCivic(pdf.address);
+    // Stesso numero, lettera presente da un solo lato: `21A` e `21B` no.
+    const bare = (value) => value.replace(/[a-z]$/, '');
+    if (!civic || !pdfCivic || civic === pdfCivic || bare(civic) !== bare(pdfCivic)
+      || (civic !== bare(civic) && pdfCivic !== bare(pdfCivic))) return record;
+    const phone = ticinoPhoneDigits(record.phone);
+    if (street(record.address) !== street(pdf.address)
+      || slugifyPharmacy(record.address) !== slugifyPharmacy(ofct.address)
+      || !phone || phone !== ticinoPhoneDigits(ofct.phone)
+      // Il PDF non sempre estrae il telefono; quando c'e', deve coincidere.
+      || (ticinoPhoneDigits(pdf.phone) && phone !== ticinoPhoneDigits(pdf.phone))) return record;
+    return { ...record, address: pdf.address };
+  });
+  return { ...previous, pharmacies };
+}
+
 const LUGANESE_COLLISION = {
   city: 'Lugano',
   sourceUrl: 'https://www.ofct.ch/luganese/',
@@ -1061,7 +1109,10 @@ const LUGANESE_COLLISION = {
 /** Keep the #21523 repair bounded to the two independently verified sites. */
 export function buildTicinoCatalogueWithIdentityRecovery(options, legacy, regionalRows, pair = LUGANESE_COLLISION) {
   const original = options.previous.pharmacies;
-  const build = (previous) => buildTicinoCatalogueSnapshot({ ...options, previous });
+  const build = (previous) => buildTicinoCatalogueSnapshot({
+    ...options,
+    previous: alignTicinoCivicSuffix(previous, options.parsed?.rows || [], regionalRows || []),
+  });
   const normallyRepaired = legacy
     ? repairTicinoCatalogueIdentityCollisions(options.previous, legacy, regionalRows, options.fetchedAt)
     : options.previous;

@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import {
+  alignTicinoCivicSuffix,
   buildTicinoCatalogueWithIdentityRecovery,
   readPreviousTicinoSnapshots,
   reconcileTicinoDutyReferences,
@@ -153,6 +154,55 @@ describe('Ticino previous snapshot merge', () => {
       expect(() => buildTicinoCatalogueWithIdentityRecovery({ parsed: { rows: [] }, previous, fetchedAt },
         legacy, [regionalRows[0], proof, { ...proof, phone: '+41 91 123 45 68' }], pair))
         .toThrow('ambiguous catalogue identity');
+    });
+  });
+
+  describe('civic letter written by one source only', () => {
+    const sourceUrl = TICINO_SECONDARY_SOURCE_URLS[0];
+    const fetchedAt = '2026-12-22T00:00:00.000Z';
+    const site = {
+      name: 'Farmacia Esempio', city: 'Città Esempio', postalCode: '6900', phone: '+41 91 123 45 67',
+    };
+    const stored = {
+      ...site, id: 'ti-esempio', slug: 'farmacia-esempio', address: 'Viale Fittizio 21',
+      sourceUrl, sourceType: 'official',
+    };
+    const pdf = { ...site, phone: undefined, address: 'Viale Fittizio 21B' };
+    const ofct = { ...site, address: 'Viale Fittizio 21', sourceUrl };
+    const others = Array.from({ length: 199 }, (_, i) => ({
+      id: 'unrelated-' + i, slug: 'unrelated-' + i, name: 'Sede fittizia ' + i,
+      address: 'Via Altra ' + i, city: 'Altra città', postalCode: '6999',
+    }));
+    const complete = [pdf, ...others];
+
+    it('keeps one record with its ID, slug and phone, also without the PDF at the next run', () => {
+      const result = buildTicinoCatalogueWithIdentityRecovery(
+        { parsed: { rows: complete }, previous: { pharmacies: [stored, ...others] }, fetchedAt, requiredIds: [stored.id] },
+        null, [ofct, { ...ofct, phone: '+41 (91) 123-45-67' }]);
+      const same = result.pharmacies.filter(({ name }) => name === site.name);
+      expect(same).toHaveLength(1);
+      expect(same[0]).toMatchObject({ id: stored.id, slug: stored.slug, phone: site.phone, address: pdf.address });
+
+      const next = buildTicinoCatalogueWithIdentityRecovery(
+        { parsed: { rows: [] }, previous: result, fetchedAt, requiredIds: [stored.id], secondaryRows: [ofct] },
+        null, [ofct]);
+      expect(next.pharmacies.filter(({ name }) => name === site.name).map(({ id }) => id)).toEqual([stored.id]);
+    });
+
+    it.each([
+      ['another number', { pdfRows: [{ ...pdf, address: 'Viale Fittizio 22B' }] }],
+      ['two different letters', { previousAddress: 'Viale Fittizio 21A' }],
+      ['another street', { pdfRows: [{ ...pdf, address: 'Via Diversa 21B' }] }],
+      ['another phone', { ofctRows: [{ ...ofct, phone: '+41 91 765 43 21' }] }],
+      ['another phone in the PDF', { pdfRows: [{ ...pdf, phone: '+41 91 765 43 21' }] }],
+      ['two PDF sites with the name', { pdfRows: [pdf, { ...pdf, address: 'Viale Fittizio 40' }] }],
+    ])('leaves the stored civic alone for %s', (_label, altered: {
+      pdfRows?: object[]; ofctRows?: object[]; previousAddress?: string;
+    }) => {
+      const record = { ...stored, address: altered.previousAddress ?? stored.address };
+      const aligned = alignTicinoCivicSuffix({ pharmacies: [record] },
+        altered.pdfRows ?? [pdf], altered.ofctRows ?? [{ ...ofct, address: record.address }]);
+      expect(aligned.pharmacies[0].address).toBe(record.address);
     });
   });
 
