@@ -565,6 +565,21 @@ export function renderFormattedContent(
  // straddled blocks contributed, which is what saves the ad AFTER it.
  if (pendingAdKey && !isAdStraddleBlock(trimmed)) flushPendingAd();
 
+ // A tab is a heading separator in the static renderer and the summary extractor.
+ // The ordinary React parser treats it as prose, so preserve its word credit and ad boundaries.
+ const tabbedSummaryHeading = summaryBlock && /^(#{2,6})\t[ \t]*(.+)$/.exec(blockLines[0]);
+ if (tabbedSummaryHeading) {
+  const SummaryHeading = summaryHeadingTag(tabbedSummaryHeading[1].length);
+  renderedBlocks.push(
+   <div key={`summary-heading-${idx}`} className="space-y-1.5">
+    <SummaryHeading>{renderInlineFormatting(tabbedSummaryHeading[2], navigators)}</SummaryHeading>
+    {renderInlineBodyContent(blockLines.slice(1).join('\n').trim(), `summary-heading-${idx}`, navigators)}
+   </div>,
+  );
+  markContent(countWordsIn(stripTrailingDecorativeEmoji(trimmed)));
+  continue;
+ }
+
  // Heading: #### (H4 — sub-sub-heading)
  const deepHeading = /^(#{4,6}) /.exec(trimmed);
  if (deepHeading && (summaryBlock || deepHeading[1].length === 4)) {

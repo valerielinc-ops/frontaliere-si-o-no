@@ -103,7 +103,7 @@ mergeArticleMetaOverlay('it', {
   [`blog.article.${fixture.id}.body3`]: body(3),
   [`blog.article.${fixture.treatmentId}.title`]: 'Il titolo di prova del treatment',
   [`blog.article.${fixture.treatmentId}.excerpt`]: 'Il lead di prova del treatment.',
-  [`blog.article.${fixture.treatmentId}.body1`]: `### In breve\n\nUn riepilogo scritto dalla redazione.\n\n#### Vincoli\n\nCondizioni.\n\n##### Dettagli\n\nApprofondimento.\n\n## Il contesto\n\n${body(1)}`,
+  [`blog.article.${fixture.treatmentId}.body1`]: `###\tIn breve\n\nUn riepilogo scritto dalla redazione.\n\n####\tVincoli\n\nCondizioni.\n\n##### Dettagli\n\nApprofondimento.\n\n## Il contesto\n\n${body(1)}`,
   [`blog.article.${fixture.treatmentId}.body2`]: body(2),
   [`blog.article.${fixture.treatmentId}.body3`]: body(3),
   [`blog.article.${fixture.id}.faq`]: JSON.stringify([

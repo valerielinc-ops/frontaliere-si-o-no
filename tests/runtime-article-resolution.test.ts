@@ -38,7 +38,11 @@ import {
   staticArticleFallback,
   __resetStaticArticleFallback,
 } from '@/services/staticArticleFallback';
-import { tryRenderMdTable } from '@/components/community/BlogArticles';
+import { renderFormattedContent, tryRenderMdTable } from '@/components/community/BlogArticles';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { ReactElement } from 'react';
+import { extractArticleEditorialSummary } from '@/packages/articles/engine/shared/articleEditorialSummary';
+import { renderArticleLayoutPrefixCommit } from '@/packages/articles/engine/shared/articleLayoutExperiment';
 import { renderImageCreditHtml } from '../packages/articles/engine/shared/imageCredits.mjs';
 import { t, mergeArticleMetaOverlay } from '@/services/i18n';
 import { learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, resolveBlogSlug, resolveSwissSlug, buildPath } from '@/services/router';
@@ -303,6 +307,56 @@ function staticArticle(): Element | null {
 }
 
 describe('articleBodyPartsFromStaticArticle', () => {
+  it('keeps deep and tabbed summary headings consistent across the three render inputs', () => {
+    const markdown = '###\tIn breve\n\nRiepilogo.\n\n####\tVincoli\n\nCondizioni.\n\n##### Dettagli\n\nApprofondimento.\n\n###### Ultimo\n\nUltimo punto.';
+    const rest = '## Altro\n\n##### Fuori riepilogo\n\nCorpo separato.';
+    const [summary, body] = cleanupArticleBodySections([
+      { key: 'body1', text: markdown },
+      { key: 'body2', text: rest },
+    ]);
+    const content = renderArticleDerivedSectionsHtml([
+      { heading: articleBodySectionLabel('it', 1), html: `<div data-ft-layout-summary-source>${summary.html}</div>${renderArticleLayoutPrefixCommit()}` },
+      { heading: articleBodySectionLabel('it', 2), html: body.html },
+    ]);
+    document.body.innerHTML = `<main class="seo-static-content"><article class="ft-blog-article" data-ft-layout-static>
+      <div data-ft-layout-opening><div data-ft-layout-header><h1>Titolo</h1></div></div>
+      ${content}</article></main>`;
+    const article = staticArticle()!;
+    const controlParts = articleBodyPartsFromStaticArticle(article);
+    expect(controlParts[0]).toContain('#### Dettagli');
+    const commit = article.querySelector('script[data-ft-layout-prefix-commit]')!;
+    const root = document.documentElement;
+    Object.defineProperty(document, 'currentScript', { configurable: true, value: commit });
+    root.setAttribute('data-ft-article-layout-preview', 'pending');
+    root.setAttribute('data-ft-article-layout-deadline', '60');
+    try {
+      new Function('document', 'performance', commit.textContent!)(document, { now: () => 59 });
+      const moved = article.querySelector('[data-ft-layout-summary]')!;
+      const outline = (el: Element) => Array.from(el.querySelectorAll('h2,h3,h4,h5,h6'), h => [h.tagName, h.textContent]);
+      const expected = [['H2', 'In breve'], ['H3', 'Vincoli'], ['H4', 'Dettagli'], ['H5', 'Ultimo']];
+      expect(outline(moved)).toEqual(expected);
+
+      function reactOutline(source: string) {
+        const summary = extractArticleEditorialSummary([source])!;
+        const blocks: ReactElement[] = [];
+        renderFormattedContent(source, undefined, undefined, undefined, undefined, undefined, undefined, { ...summary, blocks });
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = blocks.map(block => renderToStaticMarkup(block)).join('');
+        return outline(wrapper);
+      }
+
+      const recovered = articleBodyPartsFromStaticArticle(article);
+      expect(recovered[1]).toEqual(controlParts[1]);
+      expect.soft(reactOutline(markdown)).toEqual(expected);
+      expect.soft(reactOutline(recovered[0])).toEqual(expected);
+      expect.soft(recovered[0]).toContain('##### Dettagli');
+      expect.soft(recovered[0]).toContain('###### Ultimo');
+    } finally {
+      Reflect.deleteProperty(document, 'currentScript');
+      for (const name of ['preview', 'applied', 'deadline']) root.removeAttribute(`data-ft-article-layout-${name}`);
+    }
+  });
+
   it('round-trips the shard HTML back to one markdown part per bodyN', () => {
     document.body.innerHTML = renderStaticArticle([
       '## In breve\n- Primo punto\n- Secondo punto\n\nUn paragrafo con **grassetto** e [un link](https://example.com).',

@@ -451,7 +451,12 @@ function tableMarkdown(el: Element): string | null {
 
 type HeadingRecoveryState = { previousLevel: number | null };
 
-function blockMarkdown(el: Element, headingState: HeadingRecoveryState, tag = el.tagName): string | null {
+function blockMarkdown(
+  el: Element,
+  headingState: HeadingRecoveryState,
+  tag = el.tagName,
+  fromMovedSummary = false,
+): string | null {
   if (tag === 'H2' || tag === 'H3' || tag === 'H4' || tag === 'H5' || tag === 'H6') {
     const text = inlineMarkdown(el).trim();
     if (!text) return null;
@@ -471,7 +476,12 @@ function blockMarkdown(el: Element, headingState: HeadingRecoveryState, tag = el
       ? recoveredLevel
       : Math.min(recoveredLevel, headingState.previousLevel + 1);
     if (headingState) headingState.previousLevel = level;
-    return `${'#'.repeat(level)} ${text}`;
+    // The treatment renderer uses the authored depth relative to the summary title.
+    // Keep the historical state for subsequent body headings.
+    const summaryLevel = fromMovedSummary && Number.isInteger(sourceLevel) && sourceLevel >= 3 && sourceLevel <= 6
+      ? sourceLevel
+      : level;
+    return `${'#'.repeat(summaryLevel)} ${text}`;
   }
   if (tag === 'TABLE') return tableMarkdown(el);
   if (tag === 'P') {
@@ -526,7 +536,7 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
         const sourceTag = movedSummaryOrigin
           ? element.getAttribute(ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE) : null;
         const tag = sourceTag && /^H[2-6]$/.test(sourceTag) ? sourceTag : element.tagName;
-        const block = blockMarkdown(element, headingState, tag);
+        const block = blockMarkdown(element, headingState, tag, movedSummaryOrigin && summary !== null);
         if (block) blocks.push(block);
       }
     }
