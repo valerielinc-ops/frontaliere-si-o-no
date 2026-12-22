@@ -121,7 +121,7 @@ const EU_COMPARISON_COPY = {
     accident: 'Infortuni', without: 'Senza', with: 'Con', monthly: 'CHF/mese', annual: 'CHF/anno',
     historical: 'Dati storici', unavailable: 'Premi interattivi non disponibili per questo anno.',
     breakevenPending: 'Il confronto LAMal–SSN per l’anno corrente sarà disponibile con i premi di quest’anno.',
-    option: 'Chi ha diritto all’opzione può chiedere l’esenzione al Cantone di lavoro entro tre mesi dall’inizio del contratto. L’iscrizione al SSN da sola non vale come opzione.',
+    option: 'Chi ha diritto all’opzione può chiedere l’esenzione al Cantone di lavoro entro tre mesi dall’inizio dell’attività. L’iscrizione al SSN da sola non vale come opzione.',
     source: 'Dati UFSP / Priminfo', optionLink: 'Diritto di opzione (UFSP)',
   },
   en: {

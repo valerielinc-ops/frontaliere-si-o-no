@@ -293,7 +293,7 @@ const HealthInsurance: React.FC = () => {
  <p className="text-on-accent text-base sm:text-lg">
  {t(isItaly ? 'health.residence.italyIntro' : 'health.residence.swissIntro')}{isItaly ? (premiumSummary ? ` (${premiumSummary.year})` : '') : ` (${data?.year ?? premiumYear})`}
  </p>
- <div className="mt-3"><DataFreshness lastUpdated={isItaly ? euData?.fetchedAt : data?.fetchedAt} dateKind="fetched" referenceYear={isItaly ? euData?.year : data?.year} source="UFSP / Priminfo" sourceUrl={isItaly ? "https://www.priminfo.admin.ch/it/versicherungen/eu_efta" : priminfoPremiumUrl} variant="badge" /></div>
+ <div className="mt-3"><DataFreshness lastUpdated={isItaly ? euData?.fetchedAt : data?.fetchedAt} dateKind="fetched" referenceYear={isItaly ? premiumSummary?.year : data?.year} source="UFSP / Priminfo" sourceUrl={isItaly ? "https://www.priminfo.admin.ch/it/versicherungen/eu_efta" : priminfoPremiumUrl} variant="badge" /></div>
  </div>
 
  {isItaly && premiumSummary && <div className="overflow-x-auto rounded-xl border border-edge bg-surface p-3 text-sm">
