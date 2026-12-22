@@ -336,7 +336,7 @@ const STATUS_GUIDE_COPY: Record<Locale, StatusGuideCopy> = {
     sources: ['Tabella A 2027 del DFE (PDF, pagina 5)', 'Tabella R 2027 del DFE (PDF, pagina 5)'],
     statusHeading: 'Chi è vecchio frontaliere e chi è nuovo',
     oldStatus: 'È vecchio frontaliere chi ha lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, con residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito del lavoro svizzero resta tassato esclusivamente in Svizzera.',
-    newStatus: 'È nuovo frontaliere chi non ha quello statuto e rispetta le condizioni di frontaliere fiscale, fra cui il Comune della fascia di 20 km e il rientro in linea di principio quotidiano. La Svizzera trattiene al massimo l’80% dell’imposta alla fonte; l’Italia tassa lo stesso reddito, con una franchigia di EUR 10.000 e il credito per l’imposta pagata in Svizzera.',
+    newStatus: 'È nuovo frontaliere chi non ha quello statuto e rispetta le condizioni di frontaliere fiscale, fra cui il Comune della fascia di 20 km e il rientro in linea di principio quotidiano. La Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa lo stesso reddito, con una franchigia di EUR 10.000 e il credito per l’imposta pagata in Svizzera.',
     datesHeading: 'Tre date da non confondere',
     dates: [
       '17 luglio 2023: entra in vigore il nuovo accordo ed è la data che separa i due statuti.',
@@ -368,7 +368,7 @@ const STATUS_GUIDE_COPY: Record<Locale, StatusGuideCopy> = {
     sources: ['DFE 2027 table A (PDF, page 5, in Italian)', 'DFE 2027 table R (PDF, page 5, in Italian)'],
     statusHeading: 'Who is an old or a new cross-border worker',
     oldStatus: 'You are an old cross-border worker if you worked as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, living in a municipality of the 20 km zone and in principle returning home daily. Swiss employment income remains taxable only in Switzerland.',
-    newStatus: 'You are a new cross-border worker if you do not hold that status and meet the tax cross-border conditions, including a municipality in the 20 km zone and, in principle, daily return. Switzerland withholds at most 80% of the tax at source; Italy taxes the same income, with a EUR 10,000 allowance and a credit for the Swiss tax.',
+    newStatus: 'You are a new cross-border worker if you do not hold that status and meet the tax cross-border conditions, including a municipality in the 20 km zone and, in principle, daily return. Switzerland applies 80% of the ordinary withholding tax rate; Italy taxes the same income, with a EUR 10,000 allowance and a credit for the Swiss tax.',
     datesHeading: 'Three dates to keep apart',
     dates: [
       '17 July 2023: the new agreement enters into force and this date separates the two statuses.',
@@ -400,7 +400,7 @@ const STATUS_GUIDE_COPY: Record<Locale, StatusGuideCopy> = {
     sources: ['DFE-Tarif A 2027 (PDF, Seite 5, italienisch)', 'DFE-Tarif R 2027 (PDF, Seite 5, italienisch)'],
     statusHeading: 'Wer alter und wer neuer Grenzgänger ist',
     oldStatus: 'Alter Grenzgänger ist, wer zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als steuerlicher Grenzgänger im Tessin, in Graubünden oder im Wallis gearbeitet hat, in einer Gemeinde der 20-km-Zone wohnte und grundsätzlich täglich heimkehrte. Das Schweizer Erwerbseinkommen wird weiterhin nur in der Schweiz besteuert.',
-    newStatus: 'Neuer Grenzgänger ist, wer diesen Status nicht hat und die Bedingungen für steuerliche Grenzgänger erfüllt, darunter eine Gemeinde der 20-km-Zone und grundsätzlich die tägliche Heimkehr. Die Schweiz behält höchstens 80 % der Quellensteuer ein; Italien besteuert dasselbe Einkommen mit einem Freibetrag von EUR 10.000 und rechnet die Schweizer Steuer an.',
+    newStatus: 'Neuer Grenzgänger ist, wer diesen Status nicht hat und die Bedingungen für steuerliche Grenzgänger erfüllt, darunter eine Gemeinde der 20-km-Zone und grundsätzlich die tägliche Heimkehr. Die Schweiz wendet 80 % des ordentlichen Quellensteuersatzes an; Italien besteuert dasselbe Einkommen mit einem Freibetrag von EUR 10.000 und rechnet die Schweizer Steuer an.',
     datesHeading: 'Drei Daten, die man nicht verwechseln darf',
     dates: [
       '17. Juli 2023: Das neue Abkommen tritt in Kraft; dieses Datum trennt die beiden Status.',
@@ -413,7 +413,7 @@ const STATUS_GUIDE_COPY: Record<Locale, StatusGuideCopy> = {
     basis: 'Die Sätze stammen aus den Tarifen A und R 2027 des Kantons Tessin. Die Monatsbeträge wenden den Satz zwölf Monate lang auf CHF 6.000 an. Ein 13. Monatslohn, Boni, Kinder oder ein Ehepartner ändern das satzbestimmende Einkommen oder den Tarif.',
     scenarios: 'Beispielsimulationen 2026',
     faqs: [
-      { q: 'Wer gilt als "alter" Grenzgänger?', a: 'Wer zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als steuerlicher Grenzgänger im Tessin, in Graubünden oder im Wallis gearbeitet hat, in der 20-km-Gemeindezone wohnte und grundsätzlich täglich heimkehrte. Eine Mindestbeschäftigungsdauer ist nicht verlangt.' },
+      { q: 'Wer gilt als „alter“ Grenzgänger?', a: 'Wer zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als steuerlicher Grenzgänger im Tessin, in Graubünden oder im Wallis gearbeitet hat, in der 20-km-Gemeindezone wohnte und grundsätzlich täglich heimkehrte. Eine Mindestbeschäftigungsdauer ist nicht verlangt.' },
       { q: 'Kann ich das Regime wählen?', a: 'Nein. Der Status hängt von der Tätigkeit zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 sowie von Wohnsitz und Heimkehr ab. Der Arbeitgeber wendet den entsprechenden Tarif an.' },
       { q: 'Wie hoch ist die Quellensteuer 2027 auf CHF 72.000?', a: 'Für eine ledige Person ohne Kinder mit 12 gleichen Monatslöhnen: 10,20 % im Tarif A0, also CHF 612 pro Monat und CHF 7.344 pro Jahr; 8,10 % im Tarif R0, also CHF 486 pro Monat und CHF 5.832 pro Jahr.' },
       { q: 'Endet 2033 die ausschliessliche Besteuerung der alten Grenzgänger?', a: 'Nein. Mit dem Steuerjahr 2033 endet die Ausgleichszahlung von 40 %, die die Schweiz an Italien leistet. Die ausschliessliche Besteuerung in der Schweiz endet damit nicht.' },
@@ -432,7 +432,7 @@ const STATUS_GUIDE_COPY: Record<Locale, StatusGuideCopy> = {
     sources: ['Barème A 2027 du DFE (PDF, page 5, en italien)', 'Barème R 2027 du DFE (PDF, page 5, en italien)'],
     statusHeading: 'Qui est ancien frontalier et qui est nouveau',
     oldStatus: 'Est ancien frontalier la personne qui a travaillé comme frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, en résidant dans une commune de la zone des 20 km avec un retour en principe quotidien. Le revenu du travail suisse reste imposé uniquement en Suisse.',
-    newStatus: 'Est nouveau frontalier la personne qui n’a pas ce statut et remplit les conditions du frontalier fiscal, dont une commune de la zone des 20 km et en principe le retour quotidien. La Suisse retient au plus 80 % de l’impôt à la source ; l’Italie impose le même revenu, avec une franchise de EUR 10 000 et l’imputation de l’impôt suisse.',
+    newStatus: 'Est nouveau frontalier la personne qui n’a pas ce statut et remplit les conditions du frontalier fiscal, dont une commune de la zone des 20 km et en principe le retour quotidien. La Suisse applique 80 % du taux ordinaire de l’impôt à la source ; l’Italie impose le même revenu, avec une franchise de 10 000 EUR et l’imputation de l’impôt suisse.',
     datesHeading: 'Trois dates à ne pas confondre',
     dates: [
       '17 juillet 2023 : le nouvel accord entre en vigueur ; cette date sépare les deux statuts.',
@@ -456,7 +456,7 @@ const STATUS_GUIDE_COPY: Record<Locale, StatusGuideCopy> = {
 function statusGuideBody(locale: Locale): string {
   const c = STATUS_GUIDE_COPY[locale];
   const row = (profile: string, table: string, i: 0 | 1) =>
-    `<tr><td>${profile}</td><td>${table}</td><td>${c.rates[i]}</td><td>${c.monthly[i]}</td><td>${c.yearly[i]}</td></tr>`;
+    `<tr><th scope="row">${profile}</th><td>${table}</td><td>${c.rates[i]}</td><td>${c.monthly[i]}</td><td>${c.yearly[i]}</td></tr>`;
   return `
         <p>${c.lead}</p>
         <h2>${c.tableHeading}</h2>

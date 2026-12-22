@@ -208,9 +208,9 @@ describe('old vs new cross-border worker guide (2027)', () => {
   it.each(LOCALES)('shows the A0/R0 2027 profiles, localized FAQs and no old net figure in %s', (locale) => {
     const html = generateArticleHtml(guide, locale, data, NO_DIST);
     const { document } = new JSDOM(html).window;
-    const cells = [...document.querySelectorAll('.guide-dossier-copy tbody tr')]
-      .slice(0, 2)
-      .map((row) => [...row.querySelectorAll('td')].slice(1).map((cell) => cell.textContent));
+    const profileTable = document.querySelector('.guide-dossier-copy table.guide-dossier-scenarios')!;
+    const cells = [...profileTable.querySelectorAll('tbody tr')]
+      .map((row) => [...row.querySelectorAll('td')].map((cell) => cell.textContent));
     const [oldRate, newRate, oldMonth, newMonth, oldYear, newYear] = amounts[locale];
 
     expect(cells).toEqual([
@@ -238,9 +238,21 @@ describe('old vs new cross-border worker guide (2027)', () => {
     expect([...document.querySelectorAll('.faq-a')].map((node) => node.textContent)).toEqual(faqs.map((f) => f.a));
   });
 
-  it('keeps the four localized guides distinct', () => {
-    const leads = LOCALES.map((locale) => guide.body(locale, data));
-    expect(new Set(leads).size).toBe(4);
+  it.each([
+    ['it', 'vecchio frontaliere'],
+    ['de', 'Grenzgänger'],
+    ['fr', 'ancien frontalier'],
+  ] as const)('does not reuse the English copy in %s', (locale, term) => {
+    const english = guide.faqItems('en', data);
+    const localized = guide.faqItems(locale, data);
+    const body = guide.body(locale, data);
+
+    for (const faq of localized) {
+      expect(english.map((f) => f.q)).not.toContain(faq.q);
+      expect(english.map((f) => f.a)).not.toContain(faq.a);
+    }
+    expect(body).toContain(term);
+    expect(body).not.toContain('cross-border');
   });
 });
 
