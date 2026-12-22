@@ -20,8 +20,10 @@
  *   node scripts/prospect-promote-diagnosis.mjs --candidates=<file> --root=<dir>
  */
 import fs from 'node:fs';
+import path from 'node:path';
 import { byStatus, loadCandidates } from './lib/prospector/candidate-store.mjs';
 import { loadCoverage } from './lib/prospector/coverage.mjs';
+import { promotionSourceContext } from './lib/prospector/spec-source.mjs';
 import { CANDIDATES_PATH, ROOT } from './lib/prospector/config.mjs';
 import {
   selectForPromotion,
@@ -60,7 +62,11 @@ const gate = {
 const coverage = loadCoverage(root);
 const { promotable, blocked, capped } = selectForPromotion(
   graduated,
-  { existingKeys: coverage.keys, hostOwners: coverage.hostOwners },
+  {
+    existingKeys: coverage.keys,
+    hostOwners: coverage.hostOwners,
+    ...promotionSourceContext(path.join(root, 'data', 'prospector', 'crawlers'), coverage.keys),
+  },
   gate,
 );
 const diagnosis = diagnosePromotionBlocks(blocked);

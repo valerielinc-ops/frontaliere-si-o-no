@@ -46,6 +46,7 @@ import {
   findMiskeyedCandidates,
 } from './lib/prospector/synthesize.mjs';
 import { PROSPECTOR_DIR, ROOT } from './lib/prospector/config.mjs';
+import { specSourceKey } from './lib/prospector/spec-source.mjs';
 import { loadCoverage } from './lib/prospector/coverage.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
 import { parseSynthesisLimit, prioritizeSynthesisCandidates } from './lib/prospector/synthesis-schedule.mjs';
@@ -100,6 +101,20 @@ const hasOtherKeyOwner = (key, candidateKey) => {
 };
 for (const candidate of Object.values(store.candidates)) {
   if (candidate?.crawlerKey && !TERMINAL.has(candidate.status)) addKeyOwner(candidate.crawlerKey, candidate.key);
+}
+// Chi legge gia' ogni fonte: i crawler in produzione e i candidati vivi.
+const sourceOwners = new Map();
+const claimSource = (spec, key) => {
+  const sourceKey = specSourceKey(spec);
+  if (sourceKey && !sourceOwners.has(sourceKey)) sourceOwners.set(sourceKey, { key, candidateKey: spec.candidateKey });
+};
+for (const file of fs.existsSync(SPEC_DIR) ? fs.readdirSync(SPEC_DIR).sort() : []) {
+  if (!file.endsWith('.json')) continue;
+  const key = file.slice(0, -'.json'.length);
+  let existing;
+  try { existing = JSON.parse(fs.readFileSync(path.join(SPEC_DIR, file), 'utf8')); } catch { continue; }
+  const owner = store.candidates[existing.candidateKey];
+  if (productionKeys.has(key) || (owner && !TERMINAL.has(owner.status))) claimSource(existing, key);
 }
 const readSpec = (key) => {
   try {
@@ -274,6 +289,17 @@ for (const c of queue) {
     }
     continue;
   }
+  const twin = sourceOwners.get(specSourceKey(spec));
+  if (twin && twin.candidateKey !== c.key && twin.key !== c.crawlerKey) {
+    refused++;
+    const twinReason = `stessa pagina annunci del crawler ${twin.key}`;
+    setStatus(store, c.key, 'rejected', {
+      reason: twinReason, synthesisRetryable: false, synthesisRetryAt: null, synthesisAttempts: 0,
+    });
+    recordCandidateAttempt(c.key, { outcome: 'rejected', reasonCode: 'duplicate_source', reason: twinReason }, dryRun ? null : undefined);
+    console.log(`  = ${String(c.name).slice(0, 34).padEnd(36)} ${twinReason}`);
+    continue;
+  }
   const ownKey = spec.companyKey;
   spec.companyKey = disambiguateCrawlerKey(ownKey, c, (key) => (
     productionKeys.has(key) || hasOtherKeyOwner(key, c.key)
@@ -281,6 +307,7 @@ for (const c of queue) {
   if (spec.companyKey !== ownKey) console.log(`  · ${ownKey} e' gia' di un altro crawler: uso ${spec.companyKey}`);
   spec.candidateKey = c.key;
   addKeyOwner(spec.companyKey, c.key);
+  claimSource(spec, spec.companyKey);
   written++;
   vacancies += found.length;
   if (!dryRun) {

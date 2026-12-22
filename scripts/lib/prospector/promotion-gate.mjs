@@ -197,7 +197,7 @@ function distinctDays(history) {
  * Decide whether one candidate may enter production unattended.
  *
  * @param {Record<string, any>} candidate
- * @param {{ existingKeys?: Set<string>, hostOwners?: Map<string, Set<string>> }} [ctx]
+ * @param {{ existingKeys?: Set<string>, hostOwners?: Map<string, Set<string>>, sourceOwners?: Map<string, string>, sourceKeyFor?: (crawlerKey: string) => string }} [ctx]
  * @param {Partial<typeof GATE_DEFAULTS>} [opts]
  * @returns {GateResult}
  */
@@ -272,6 +272,13 @@ export function evaluatePromotion(candidate, ctx = {}, opts = {}) {
   const tenantOwner = tenantHostOwner(candidate, ctx.hostOwners);
   mark('tenantFree', !tenantOwner,
     `il tenant ${candidate.tenantHost} e' gia' letto dal crawler ${tenantOwner}: sarebbe lo stesso datore due volte`);
+
+  // Stessa pagina annunci di un crawler in produzione: pubblicherebbe gli
+  // stessi posti una seconda volta.
+  const sourceKey = ctx.sourceKeyFor?.(candidate.crawlerKey) || '';
+  const sourceOwner = sourceKey ? ctx.sourceOwners?.get(sourceKey) : undefined;
+  mark('sourceFree', !sourceOwner || sourceOwner === candidate.crawlerKey,
+    `la stessa pagina annunci e' gia' letta dal crawler ${sourceOwner}`);
 
   mark('runs', good.length >= g.minRuns,
     `solo ${good.length} validazione/i buona/e su ${g.minRuns} richieste`);
@@ -443,7 +450,7 @@ export function findOpenPromotionPr(openPrs = [], prefix = 'prospector/promote-'
  * geographic share used by the other stages.
  *
  * @param {Record<string, any>[]} candidates
- * @param {{ existingKeys?: Set<string>, hostOwners?: Map<string, Set<string>> }} [ctx]
+ * @param {{ existingKeys?: Set<string>, hostOwners?: Map<string, Set<string>>, sourceOwners?: Map<string, string>, sourceKeyFor?: (crawlerKey: string) => string }} [ctx]
  * @param {Partial<typeof GATE_DEFAULTS>} [opts]
  * @returns {{ promotable: any[], blocked: { candidate: any, reasons: string[], checks: Record<string, boolean> }[], capped: number }}
  */
@@ -457,11 +464,23 @@ export function selectForPromotion(candidates, ctx = {}, opts = {}) {
     else blocked.push({ candidate: c, reasons: res.reasons, checks: res.checks });
   }
   const now = Date.now();
-  const selected = selectWithRestCantonQuota(promotable, g.maxPerRun, {
-    compare: (a, b) => compareCandidateValue(a, b, now)
-      || String(a.key ?? a.crawlerKey ?? '').localeCompare(String(b.key ?? b.crawlerKey ?? '')),
-  });
-  return { promotable: selected, blocked, capped: promotable.length - selected.length };
+  const compare = (a, b) => compareCandidateValue(a, b, now)
+    || String(a.key ?? a.crawlerKey ?? '').localeCompare(String(b.key ?? b.crawlerKey ?? ''));
+  // Fra candidati dello stesso giro con la stessa fonte passa il migliore.
+  const claimed = new Map();
+  const distinct = [];
+  for (const c of [...promotable].sort(compare)) {
+    const sourceKey = ctx.sourceKeyFor?.(c.crawlerKey) || '';
+    const twin = sourceKey ? claimed.get(sourceKey) : undefined;
+    if (twin) {
+      blocked.push({ candidate: c, reasons: [`stessa pagina annunci di ${twin}`], checks: { sourceFree: false } });
+      continue;
+    }
+    if (sourceKey) claimed.set(sourceKey, c.crawlerKey);
+    distinct.push(c);
+  }
+  const selected = selectWithRestCantonQuota(distinct, g.maxPerRun, { compare });
+  return { promotable: selected, blocked, capped: distinct.length - selected.length };
 }
 
 /** @param {{ checks?: Record<string, boolean> }} item */
