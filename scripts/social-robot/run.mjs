@@ -93,11 +93,19 @@ import { SITE_REPO, downloadEntryFiles, ghConfirmDispatcher, gitMainReader, runR
 import { withSingleFlightLockAsync } from '../lib/single-flight-lock.mjs';
 import { collectTikTokStudioSnapshots } from './lib/tiktok-studio-insights.mjs';
 import { configureSocialRobotRuntime } from './lib/runtime.mjs';
+import { renewLinkedInMember } from './lib/oauth-reauth.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export function parseArgs(argv) {
   const opts = { mode: 'dry-run', platforms: [...SOCIAL_CHANNELS], login: false, jitter: false, help: false };
+  if (argv[0] === '--reauth') {
+    if (argv[1] !== 'linkedin' || argv.length > 3 || (argv.length === 3 && argv[2] !== '--force')) {
+      throw new Error('usage: --reauth linkedin [--force]');
+    }
+    return { ...opts, reauth: true, force: argv[2] === '--force' };
+  }
+  if (argv.length === 1 && argv[0] === '--login-linkedin') return { ...opts, loginLinkedIn: true };
   for (const arg of argv) {
     if (arg === '--publish') opts.mode = 'publish';
     else if (arg === '--dry-run') opts.mode = 'dry-run';
@@ -292,6 +300,17 @@ async function login({ stateDir, platforms }) {
   await new Promise((resolve) => context.on('close', resolve));
 }
 
+async function reauthorizeMember(stateDir, force = false) {
+  let status;
+  try {
+    status = await renewLinkedInMember({ env: process.env, stateDir, openProfile, force });
+  } catch {
+    status = 'reauth-failed';
+  }
+  console.log(`LinkedIn member reauth: ${status}`);
+  return ['off', 'dry-due', 'not-due', 'daily-limit', 'renewed'].includes(status);
+}
+
 async function main() {
   configureSocialRobotRuntime();
   const opts = parseArgs(process.argv.slice(2));
@@ -306,6 +325,15 @@ async function main() {
     return 0;
   }
   try {
+    if (opts.reauth) return await reauthorizeMember(stateDir, opts.force) ? 0 : 1;
+    if (opts.loginLinkedIn) {
+      const context = await openProfile({ stateDir });
+      const page = await context.newPage();
+      await page.goto('https://www.linkedin.com/').catch(() => {});
+      console.log('Completa l’accesso LinkedIn nella finestra e poi chiudila.');
+      await new Promise((resolve) => context.once('close', resolve));
+      return 0;
+    }
     if (opts.login) {
       await login({ stateDir, platforms: opts.platforms });
       return 0;
@@ -326,6 +354,7 @@ async function main() {
     console.log(`─── social robot — ${opts.mode}, SOCIAL_ROBOT_PUBLISHING_MODE=${publishingMode}, SOCIAL_ROBOT_MODE=${rcMode}, browser ${launch.kind} ───`);
     if (opts.jitter) await new Promise((r) => setTimeout(r, randomBetween(Math.random, { min: 0, max: START_JITTER_MAX_MS })));
 
+    const reauthOk = opts.mode !== 'publish' || await reauthorizeMember(stateDir);
     const repoDir = process.env.SOCIAL_ROBOT_SITE_REPO || path.resolve(__dirname, '..', '..');
     const reader = gitMainReader({ repoDir });
     let context = null;
@@ -543,7 +572,7 @@ async function main() {
         }
       }
       console.log(JSON.stringify({ results, community, insights, tiktokStudioInsights, deliveryTelemetry }));
-      return runHasErrors({ results, confirmationRetries, community, insights, tiktokStudioInsights, deliveryTelemetry }) ? 1 : 0;
+      return !reauthOk || runHasErrors({ results, confirmationRetries, community, insights, tiktokStudioInsights, deliveryTelemetry }) ? 1 : 0;
     } finally {
       if (context) await context.close().catch(() => {});
     }
@@ -555,7 +584,8 @@ async function main() {
 function readUsage() {
   return [
     'node scripts/social-robot/run.mjs [--dry-run | --publish] [--platform=instagram|tiktok|all] [--jitter]',
-    'node scripts/social-robot/run.mjs --login [--platform=...]',
+    'node scripts/social-robot/run.mjs --login [--platform=...] | --login-linkedin',
+    'node scripts/social-robot/run.mjs --reauth linkedin [--force]',
     '',
     '--publish presses the button only when Remote Config SOCIAL_ROBOT_PUBLISHING_MODE=live. See scripts/social-robot/README.md.',
     '--jitter (the launchd job) waits up to 20 minutes first and takes each queue entry to the button once in a dry run.',

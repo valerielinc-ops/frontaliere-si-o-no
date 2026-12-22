@@ -9,6 +9,7 @@
 #
 #   bash scripts/social-robot/launchd.sh install    write and load the plist (this Mac, this checkout)
 #   bash scripts/social-robot/launchd.sh run        one window (what launchd runs)
+#   bash scripts/social-robot/launchd.sh install-login  load the manual LinkedIn login agent
 #   bash scripts/social-robot/launchd.sh status     launch agent, last log lines
 #   bash scripts/social-robot/launchd.sh uninstall  unload and remove the plist
 #
@@ -236,7 +237,7 @@ load_rc_environment() {
   runner=$1
   [ -f "$sa_file" ] || { log "service account missing ($sa_file): Remote Config unavailable, dry run"; return 0; }
   rc_exports=$(GOOGLE_APPLICATION_CREDENTIALS="$sa_file" node "$runner/scripts/load-rc-env.mjs" \
-    --only-env=TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED,SOCIAL_AI_LABEL_MODE,SOCIAL_ROBOT_PUBLISHING_MODE,SOCIAL_ROBOT_MODE,SOCIAL_STORY_MODE,SOCIAL_ROBOT_INSIGHTS_SOURCE,SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED,SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED,META_INSTAGRAM_BROWSER_PUBLISHING_APPROVED,META_INSTAGRAM_BROWSER_INSIGHTS_APPROVED,META_INSTAGRAM_BROWSER_COMMUNITY_APPROVED,INSTAGRAM_ACCESS_TOKEN,INSTAGRAM_BUSINESS_ACCOUNT_ID,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,INSTAGRAM_INSIGHTS_WINDOWS \
+    --only-env=TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED,SOCIAL_AI_LABEL_MODE,SOCIAL_ROBOT_PUBLISHING_MODE,SOCIAL_ROBOT_MODE,SOCIAL_STORY_MODE,SOCIAL_ROBOT_INSIGHTS_SOURCE,SOCIAL_ROBOT_INSTAGRAM_BROWSER_PUBLISHING_OWNER_APPROVED,SOCIAL_ROBOT_TIKTOK_BROWSER_PUBLISHING_OWNER_APPROVED,META_INSTAGRAM_BROWSER_PUBLISHING_APPROVED,META_INSTAGRAM_BROWSER_INSIGHTS_APPROVED,META_INSTAGRAM_BROWSER_COMMUNITY_APPROVED,INSTAGRAM_ACCESS_TOKEN,INSTAGRAM_BUSINESS_ACCOUNT_ID,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,INSTAGRAM_INSIGHTS_WINDOWS,SOCIAL_TOKEN_REAUTH_MODE,LINKEDIN_MEMBER_CLIENT_ID,LINKEDIN_MEMBER_CLIENT_SECRET,LINKEDIN_MEMBER_ACCESS_TOKEN,LINKEDIN_MEMBER_URN,LINKEDIN_MEMBER_REFRESH_TOKEN \
     2>/dev/null) || rc_exports=''
   [ -n "$rc_exports" ] || return 0
   eval "$rc_exports"
@@ -378,6 +379,45 @@ EOF
   printf 'loaded %s (windows: %s): %s\n' "$label" "$windows" "$plist"
 }
 
+cmd_install_login() {
+  launchd_env_path=$(launchd_path) || exit 69
+  node_file=$(command -v node) || exit 69
+  login_label="$label-login"
+  login_plist="$agents_dir/$login_label.plist"
+  /bin/mkdir -p "$agents_dir" "$log_dir" "$state_dir" || exit 73
+  cat >"$login_plist.tmp" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$login_label</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$(xml "$node_file")</string>
+    <string>$(xml "$state_dir/runner/current/scripts/social-robot/run.mjs")</string>
+    <string>--login-linkedin</string>
+  </array>
+  <key>ProcessType</key><string>Interactive</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>$(xml "$home_dir")</string>
+    <key>PATH</key><string>$(xml "$launchd_env_path")</string>
+    <key>SOCIAL_ROBOT_STATE_DIR</key><string>$(xml "$state_dir")</string>
+  </dict>
+  <key>StandardOutPath</key><string>$(xml "$log_dir/social-robot-login.out.log")</string>
+  <key>StandardErrorPath</key><string>$(xml "$log_dir/social-robot-login.err.log")</string>
+</dict>
+</plist>
+EOF
+  if [ -x /usr/bin/plutil ]; then /usr/bin/plutil -lint -s "$login_plist.tmp" || exit 65; fi
+  /bin/mv -f "$login_plist.tmp" "$login_plist" || exit 73
+  [ -n "${SR_NO_LAUNCHCTL:-}" ] && { printf '%s\n' "$login_plist"; return 0; }
+  domain="gui/$(/usr/bin/id -u)"
+  /bin/launchctl bootout "$domain/$login_label" 2>/dev/null
+  /bin/launchctl bootstrap "$domain" "$login_plist" || exit 1
+  printf 'loaded %s; launch manually with launchctl kickstart %s/%s\n' "$login_label" "$domain" "$login_label"
+}
+
 cmd_uninstall() {
   /bin/launchctl bootout "gui/$(/usr/bin/id -u)/$label" 2>/dev/null
   /bin/rm -f "$(plist_path)"
@@ -400,10 +440,11 @@ main() {
   case "${1:-run}" in
     run) cmd_run ;;
     install) cmd_install ;;
+    install-login) cmd_install_login ;;
     uninstall) cmd_uninstall ;;
     status) cmd_status ;;
     -h|--help) /usr/bin/sed -n '3,26p' "$0" ;;
-    *) printf 'usage: launchd.sh [run|install|uninstall|status]\n' >&2; exit 64 ;;
+    *) printf 'usage: launchd.sh [run|install|install-login|uninstall|status]\n' >&2; exit 64 ;;
   esac
 }
 main "$@"; exit $?
