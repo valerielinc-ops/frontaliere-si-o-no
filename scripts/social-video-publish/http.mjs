@@ -22,6 +22,9 @@ const PHASES = new Map([
   ['LinkedIn non ha confermato il completamento del media', 'li-read'],
 ]);
 
+// Solo le parti fisse di un percorso di upload, e quelle di al massimo tre lettere: ogni altro segmento è un identificativo.
+const KNOWN_SEGMENT = /^(?:dms-uploads|uploadedVideo|video-upload|v\d+(?:\.\d+)?|[a-z]{0,3})$/u;
+
 /** Forma di un URL di upload per la diagnostica: niente query, niente identificativi. */
 export function urlShape(value) {
   let url;
@@ -30,7 +33,7 @@ export function urlShape(value) {
   } catch {
     return 'assente o non è un URL';
   }
-  const path = url.pathname.split('/').map((part) => (/\d{3,}|.{24,}/u.test(part) ? '…' : part)).join('/');
+  const path = url.pathname.split('/').map((part) => (KNOWN_SEGMENT.test(part) ? part : '…')).join('/');
   return `${url.protocol}//${url.host}${path}`;
 }
 

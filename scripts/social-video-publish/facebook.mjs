@@ -95,11 +95,12 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
       try {
         return { proof: await reconcile(state) };
       } catch (error) {
+        if (!FACEBOOK_ID.test(state.mediaId ?? '')) throw error;
         // Una bozza il cui upload non è mai finito non diventerà una prova né un
         // post: si archivia, come il media LinkedIn rimasto in attesa.
         const draft = await apiJson(fetchImpl, 'Leggi bozza Facebook', `${GRAPH_API}/${state.mediaId}?fields=id,from,published,status`, { headers: auth });
         const uploading = draft.status?.uploading_phase?.status;
-        if (draft.id === state.mediaId && draft.published !== true && (draft.from === undefined || String(draft.from.id) === accountId)
+        if (draft.id === state.mediaId && draft.published === false && String(draft.from?.id) === accountId
             && typeof uploading === 'string' && uploading !== 'complete') {
           return { archivable: true };
         }

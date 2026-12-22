@@ -288,9 +288,11 @@ describe('API video social', () => {
     );
     const adapter = linkedinMemberVideo({ accountId: liMember, token: 'synthetic', fetchImpl });
     const checkpoint = vi.fn(async () => {});
-    await expect(adapter.create({ mode: 'live', bytes, caption: 'Fixture', checkpoint, now })).resolves.toMatchObject({
+    await expect(adapter.create({ mode: 'live', bytes, caption: 'Operaio (m/f/d) #tag a_b', checkpoint, now })).resolves.toMatchObject({
       nativePostId: liPost, evidence: 'create-response',
     });
+    const post = fetchImpl.mock.calls.find(([url]) => String(url).endsWith('/posts'));
+    expect(JSON.parse(String(post?.[1]?.body)).commentary).toBe('Operaio \\(m/f/d\\) #tag a\\_b');
     expect(checkpoint).toHaveBeenLastCalledWith({ nativePostId: liPost, createdAt: now.toISOString() });
     await expect(adapter.reconcile({ mediaId: liMedia, nativePostId: liPost, mode: 'live', createdAt: null })).rejects.toMatchObject({ status: 403 });
   });
@@ -551,6 +553,8 @@ describe('recupero conservativo dei dry K', () => {
   it('descrive un URL di upload senza query né identificativi', () => {
     expect(urlShape('https://www.linkedin.com/dms-uploads/sp/D5605AQHabc123/uploadedVideo?sau=segreto'))
       .toBe('https://www.linkedin.com/dms-uploads/sp/…/uploadedVideo');
+    expect(urlShape('https://www.linkedin.com/dms-uploads/AbCdEfGhIjKl/uploadedVideo'))
+      .toBe('https://www.linkedin.com/dms-uploads/…/uploadedVideo');
     expect(urlShape(undefined)).toBe('assente o non è un URL');
   });
 
