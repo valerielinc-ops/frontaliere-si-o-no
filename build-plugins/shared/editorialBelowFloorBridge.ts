@@ -13,5 +13,6 @@ export function buildEditorialBelowFloorBridgeHtml(locale: JobLandingLocale, tar
   ctaLabel: bridgeCopy.ctaLabel,
   lang: locale,
   noindex: true,
+  crossPageSignals: false,
  });
 }

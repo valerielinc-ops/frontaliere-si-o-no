@@ -41,7 +41,7 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
     expect(new Set(Object.values(EDITORIAL_BELOW_FLOOR_BRIDGE_COPY).map(({ description }) => description)).size).toBe(4);
 
     expect(buildEditorialBelowFloorBridgeHtml('it', '/cerca-lavoro-ticino/'))
-      .toContain('https://frontaliereticino.ch/cerca-lavoro-ticino/');
+      .toContain('href="/cerca-lavoro-ticino/"');
     expect(source).toContain('? buildEditorialBelowFloorBridgeHtml(locale, targetPath)');
     expect(source).toContain('body: `${JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER} Questa URL ha una versione aggiornata. Apri la pagina canonica per consultare il contenuto corretto.`');
   });

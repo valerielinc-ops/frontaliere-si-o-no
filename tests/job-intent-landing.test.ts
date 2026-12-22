@@ -306,6 +306,32 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
   });
 
+  it.each([
+    'Interview on Monday, Saturday shifts required',
+    'Saturday shifts at the festival',
+    'Weekend shifts are not optional',
+    'Colloquio lunedì, turni il sabato.',
+    'Vorstellungsgespräch am Montag, Arbeit am Samstag erforderlich.',
+    'Entretien lundi, travail prévu le samedi.',
+  ])('keeps explicit weekend duties beside independent context: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Weekend shifts are not required',
+    'Saturday shifts, not required.',
+    'Saturday shifts at the festival are optional.',
+    'Wochenendarbeit, freiwillig.',
+    'Freiwillige Wochenendarbeit, weitere Informationen beim Vorstellungsgespräch.',
+    'Interview on Saturday, weekday shifts required.',
+    'Colloquio il sabato, turni feriali obbligatori.',
+    'Vorstellungsgespräch am Samstag, Schichten nur werktags.',
+    'Entretien le samedi, travail du lundi au vendredi.',
+    'Festival on Saturday, work is Monday to Friday.',
+  ])('keeps real exclusions and non-work occurrences out of the feed: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
