@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kidston-ch",
-  "assembledAt": "2026-12-22T12:09:38.060Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T23:30:16.348Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "kidston-ch-00fc418aecb7",
@@ -34,7 +34,7 @@
       "url": "https://kidston.ch/job/5442/junior-tester-50",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.541Z",
+      "crawledAt": "2026-12-22T23:30:07.817Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -92,7 +92,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T12:09:33.541Z",
+      "validThrough": "2027-03-08T23:30:07.817Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://kidston.ch/job/5460/ict-business-owner-iam",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.539Z",
+      "crawledAt": "2026-12-22T23:30:07.815Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -157,14 +157,14 @@
           "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch",
           "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-bern"
         ],
+        "en": [
+          "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch"
+        ],
         "de": [
           "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch"
         ],
         "fr": [
           "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch",
-          "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch"
-        ],
-        "en": [
           "ict-business-owner-iam-bern-region-permanent-zurich-region-kidston-ch-ch"
         ]
       },
@@ -184,7 +184,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T12:09:33.539Z",
+      "validThrough": "2027-03-08T23:30:07.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://kidston.ch/job/5464/mitarbeiter-in-projektierung-elektro",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.538Z",
+      "crawledAt": "2026-12-22T23:30:07.813Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -278,106 +278,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T12:09:33.538Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kidston-ch-a3de18ad8035",
-      "slug": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-zurich",
-      "slugByLocale": {
-        "it": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-zurich",
-        "en": "commercial-employee-survey-west-switzerland-temporary-kidston-people-gmbh-bern",
-        "de": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
-        "fr": "collaborateur-trice-commercial-e-en-enquete-suisse-occidentale-temporaire-kidston-people-gmbh-bern"
-      },
-      "company": "Kidston People GmbH",
-      "companyKey": "kidston-ch",
-      "companyDomain": "kidston.ch",
-      "title": "Kaufm. Mitarbeiter/in Befragung West Switzerland... | Temporär",
-      "titleByLocale": {
-        "it": "Impiegato/a commerciale per sondaggi Svizzera occidentale... | Temporaneo",
-        "en": "Commercial Employee, Survey West Switzerland... | Temporary",
-        "de": "Kaufm. Mitarbeiter/in Befragung West Switzerland... | Temporär",
-        "fr": "Collaborateur/trice commercial(e) en enquête, Suisse occidentale... | Temporaire"
-      },
-      "description": "Kaufm. Mitarbeiter/in Befragung\nReferenz:\nK-261021-5470\nArbeitsort:\nWest Switzerland (GE JU NE FR VD)\nTyp:\nTemporär\nJob Kategorie:\nVarious Jobs\nPensum:\n80%\nStartdatum:\nnV\nOnline bewerben\nDetails zum Unternehmen\nBeschreibung:\nUnser Kunde ist eine öffentliche Verwaltung.\nBranche:\nPublic administration/Associations\nStellenbeschreibung\nAufgaben:\n- Verantwortlich für alle Kontakte (schriftlich, mündlich und per E-Mail mit den befragten Unternehmen)\n- Versand der Unterlagen an die Unternehmen mit täglicher Nachverfolgung der eingehenden Antworten\n- Aktive Bearbeitung der Rückmeldungen der Unternehmen\n- Unterstützung beim Ausfüllen des Formulars\n- Erinnerung der Unternehmen, die nicht fristgerecht antworten (Phase der telefonischen Erinnerungen)\n- Verantwortlich für die Qualitätskontrolle der Antworten der Unternehmen\n- Validierung der Antworten bzw. Erinnerung der Unternehmen, um zusätzlicheInformationen zu erhalten\n- Korrektur von Ausreißern oder Extremwerten\nAnforderungen:\n- Kaufmännische Aus- oder Weiterbildung\n- Vertiefte Kenntnisse der Standardinformatikanwendungen (Windows, MS Office etc.)\n- Gute Kenntnisse in der Erhebung, Auswertung und Validierung von Daten\n- Flair für Zahlen, Analysefähigkeit\n- Offene Persönlichkeit, Teamfähig\n- Organisationsgeschick\n- Sicher im Umgang mit Kunden, freundliche Kommunikation\n- Sprachen (zwingend); Deutsch fliessend, Französisch gute Kenntnisse (Italienisch von Vorteil)\nArbeitsstart: 09. März 2027\nDauer: 23. Dezember 2027\nPensum: 80% (verteilt auf 4 Tage)\nArbeitszeiten/Präsenzzeiten: 08:00 bis 12:00 Uhr / 13:30 bis 16:00 Uhr\nArbeitsort: Neuchâtel (vor Ort, beim Bahnhof)\nWir möchten Sie bitten Ihren Lebenslauf auf Deutsch einzureichen.\nSind Sie interessiert? Wir freuen uns über Ihre Bewerbung.\nOnline bewerben",
-      "descriptionByLocale": {
-        "it": "Kaufm. Mitarbeiter/in Befragung\nReferenz:\nK-261021-5470\nArbeitsort:\nWest Switzerland (GE JU NE FR VD)\nTyp:\nTemporär\nJob Kategorie:\nVarious Jobs\nPensum:\n80%\nStartdatum:\nnV\nOnline bewerben\nDetails zum Unternehmen\nBeschreibung:\nUnser Kunde ist eine öffentliche Verwaltung.\nBranche:\nPublic administration/Associations\nStellenbeschreibung\nAufgaben:\n- Verantwortlich für alle Kontakte (schriftlich, mündlich und per E-Mail mit den befragten Unternehmen)\n- Versand der Unterlagen an die Unternehmen mit täglicher Nachverfolgung der eingehenden Antworten\n- Aktive Bearbeitung der Rückmeldungen der Unternehmen\n- Unterstützung beim Ausfüllen des Formulars\n- Erinnerung der Unternehmen, die nicht fristgerecht antworten (Phase der telefonischen Erinnerungen)\n- Verantwortlich für die Qualitätskontrolle der Antworten der Unternehmen\n- Validierung der Antworten bzw. Erinnerung der Unternehmen, um zusätzlicheInformationen zu erhalten\n- Korrektur von Ausreißern oder Extremwerten\nAnforderungen:\n- Kaufmännische Aus- oder Weiterbildung\n- Vertiefte Kenntnisse der Standardinformatikanwendungen (Windows, MS Office etc.)\n- Gute Kenntnisse in der Erhebung, Auswertung und Validierung von Daten\n- Flair für Zahlen, Analysefähigkeit\n- Offene Persönlichkeit, Teamfähig\n- Organisationsgeschick\n- Sicher im Umgang mit Kunden, freundliche Kommunikation\n- Sprachen (zwingend); Deutsch fliessend, Französisch gute Kenntnisse (Italienisch von Vorteil)\nArbeitsstart: 09. März 2027\nDauer: 23. Dezember 2027\nPensum: 80% (verteilt auf 4 Tage)\nArbeitszeiten/Präsenzzeiten: 08:00 bis 12:00 Uhr / 13:30 bis 16:00 Uhr\nArbeitsort: Neuchâtel (vor Ort, beim Bahnhof)\nWir möchten Sie bitten Ihren Lebenslauf auf Deutsch einzureichen.\nSind Sie interessiert? Wir freuen uns über Ihre Bewerbung.\nOnline bewerben",
-        "en": "Purchase Employee/interview\nReference:\nK-261021-5470\nPlace of work:\nWest Switzerland (GE JU NE FR VD)\nType:\nTemporary\nJob category:\nVarious jobs\nPensum:\n80%\nStart date:\nnV\nApply online\nDetails about the company\nDescription:\nOur client is a public administration.\nSector:\nPublic administration/Associations\nJob description\nTasks:\n- Responsible for all contacts (written, oral and by e-mail with the companies surveyed)\n- Send documents to companies with daily follow-up of incoming replies\n- Active processing of company feedback\n- Assistance in filling out the form\n- Reminder of companies that do not reply on time (phone reminder phase)\n- Responsible for quality control of companies’ responses\n- Validation of responses or Reminder of companies to get additional information\n- Correction of outliers or extreme values\nRequirements\n- Commercial education or training\n- In-depth knowledge of standard IT applications (Windows, MS Office, etc.)\n- Good knowledge of the collection, evaluation and validation of data\n- Flair for numbers, analytical ability\n- Open personality, capable of teamwork\n- Organisational skills\n- Safe in dealing with customers, friendly communication\n- languages (mandatory); German fluent, French good knowledge (Italian advantageous)\nStart of work: 09. March 2027\nDuration: 23. December 2027\nPensum: 80% (distributed on 4 days)\nWorking hours/presence hours: 08:00 to 12:00 / 13:30 to 16:00\nPlace of work: Neuchâtel (on site, at the station)\nWe would like to ask you to submit your CV in German.\nAre you interested? We look forward to your application.\nApply online",
-        "de": "Kaufm. Mitarbeiter/in Befragung\nReferenz:\nK-261021-5470\nArbeitsort:\nWest Switzerland (GE JU NE FR VD)\nTyp:\nTemporär\nJob Kategorie:\nVarious Jobs\nPensum:\n80%\nStartdatum:\nnV\nOnline bewerben\nDetails zum Unternehmen\nBeschreibung:\nUnser Kunde ist eine öffentliche Verwaltung.\nBranche:\nPublic administration/Associations\nStellenbeschreibung\nAufgaben:\n- Verantwortlich für alle Kontakte (schriftlich, mündlich und per E-Mail mit den befragten Unternehmen)\n- Versand der Unterlagen an die Unternehmen mit täglicher Nachverfolgung der eingehenden Antworten\n- Aktive Bearbeitung der Rückmeldungen der Unternehmen\n- Unterstützung beim Ausfüllen des Formulars\n- Erinnerung der Unternehmen, die nicht fristgerecht antworten (Phase der telefonischen Erinnerungen)\n- Verantwortlich für die Qualitätskontrolle der Antworten der Unternehmen\n- Validierung der Antworten bzw. Erinnerung der Unternehmen, um zusätzlicheInformationen zu erhalten\n- Korrektur von Ausreißern oder Extremwerten\nAnforderungen:\n- Kaufmännische Aus- oder Weiterbildung\n- Vertiefte Kenntnisse der Standardinformatikanwendungen (Windows, MS Office etc.)\n- Gute Kenntnisse in der Erhebung, Auswertung und Validierung von Daten\n- Flair für Zahlen, Analysefähigkeit\n- Offene Persönlichkeit, Teamfähig\n- Organisationsgeschick\n- Sicher im Umgang mit Kunden, freundliche Kommunikation\n- Sprachen (zwingend); Deutsch fliessend, Französisch gute Kenntnisse (Italienisch von Vorteil)\nArbeitsstart: 09. März 2027\nDauer: 23. Dezember 2027\nPensum: 80% (verteilt auf 4 Tage)\nArbeitszeiten/Präsenzzeiten: 08:00 bis 12:00 Uhr / 13:30 bis 16:00 Uhr\nArbeitsort: Neuchâtel (vor Ort, beim Bahnhof)\nWir möchten Sie bitten Ihren Lebenslauf auf Deutsch einzureichen.\nSind Sie interessiert? Wir freuen uns über Ihre Bewerbung.\nOnline bewerben",
-        "fr": "Achat Employé/interview\nRéférence:\nK-261021-5470\nLieu de travail:\nSuisse occidentale (GE JU NE FR VD)\nType:\nTemporaire\nCatégorie d'emploi:\nDivers emplois\nPensum:\n80%\nDate de début :\nNV\nAppliquer en ligne\nDétails sur l'entreprise\nExposé succinct:\nNotre client est une administration publique.\nSecteur:\nAdministration publique/Associations\nDescription du poste\nTâches :\n- Responsable de tous les contacts (écrits, oraux et par courrier électronique avec les entreprises interrogées)\n- Envoyer des documents aux entreprises avec suivi quotidien des réponses reçues\n- Traitement actif de la rétroaction de l'entreprise\n- Assistance pour remplir le formulaire\n- Rappel des entreprises qui ne répondent pas à temps (phase de rappel téléphonique)\n- Responsable du contrôle de la qualité des entreprises\n- Validation des réponses ou rappel des entreprises pour obtenir des informations supplémentaires\n- Correction des valeurs aberrantes ou extrêmes\nExigences\n- Éducation ou formation commerciale\n- Connaissance approfondie des applications informatiques standard (Windows, MS Office, etc.)\n- Bonne connaissance de la collecte, de l'évaluation et de la validation des données\n- Flair pour nombres, capacité d'analyse\n- Personnalité ouverte, capable de travailler en équipe\n- Compétences organisationnelles\n- Sécurité dans les rapports avec les clients, communication amicale\n- langues (obligatoire); allemand couramment, français bonne connaissance (avantage italien)\nDébut des travaux: 09. Mars 2027\nDurée: 23. décembre 2027\nPensum: 80% (distribué sur 4 jours)\nHeures de travail/heures de présence: 08:00 à 12:00 / 13:30 à 16:00\nLieu de travail: Neuchâtel (sur place, à la station)\nNous aimerions vous demander de soumettre votre CV en allemand.\nÇa t'intéresse ? Nous attendons avec impatience votre candidature.\nAppliquer en ligne"
-      },
-      "location": "Zurich Region",
-      "canton": "ZH",
-      "url": "https://kidston.ch/job/5470/kaufm-mitarbeiter-in-befragung",
-      "source": "Kidston People GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.537Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "admin",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://kidston.ch/job/5470/kaufm-mitarbeiter-in-befragung",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "de": [
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-zurich"
-        ],
-        "it": [
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
-          "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
-          "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern"
-        ],
-        "en": [
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch"
-        ],
-        "fr": [
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
-        "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
-        "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern",
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-zurich"
-      ],
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-08T21:41:45.339Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T12:09:33.537Z",
+      "validThrough": "2027-03-08T23:30:07.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -411,7 +312,7 @@
       "url": "https://kidston.ch/job/5465/mitarbeiter-in-planung-techn-kv",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.537Z",
+      "crawledAt": "2026-12-22T23:30:07.812Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -471,7 +372,106 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T12:09:33.537Z",
+      "validThrough": "2027-03-08T23:30:07.812Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kidston-ch-a3de18ad8035",
+      "slug": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-zurich",
+      "slugByLocale": {
+        "it": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-zurich",
+        "en": "commercial-employee-survey-west-switzerland-temporary-kidston-people-gmbh-bern",
+        "de": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
+        "fr": "collaborateur-trice-commercial-e-en-enquete-suisse-occidentale-temporaire-kidston-people-gmbh-bern"
+      },
+      "company": "Kidston People GmbH",
+      "companyKey": "kidston-ch",
+      "companyDomain": "kidston.ch",
+      "title": "Kaufm. Mitarbeiter/in Befragung West Switzerland... | Temporär",
+      "titleByLocale": {
+        "it": "Impiegato/a commerciale per sondaggi Svizzera occidentale... | Temporaneo",
+        "en": "Commercial Employee, Survey West Switzerland... | Temporary",
+        "de": "Kaufm. Mitarbeiter/in Befragung West Switzerland... | Temporär",
+        "fr": "Collaborateur/trice commercial(e) en enquête, Suisse occidentale... | Temporaire"
+      },
+      "description": "Kaufm. Mitarbeiter/in Befragung\nReferenz:\nK-261021-5470\nArbeitsort:\nWest Switzerland (GE JU NE FR VD)\nTyp:\nTemporär\nJob Kategorie:\nVarious Jobs\nPensum:\n80%\nStartdatum:\nnV\nOnline bewerben\nDetails zum Unternehmen\nBeschreibung:\nUnser Kunde ist eine öffentliche Verwaltung.\nBranche:\nPublic administration/Associations\nStellenbeschreibung\nAufgaben:\n- Verantwortlich für alle Kontakte (schriftlich, mündlich und per E-Mail mit den befragten Unternehmen)\n- Versand der Unterlagen an die Unternehmen mit täglicher Nachverfolgung der eingehenden Antworten\n- Aktive Bearbeitung der Rückmeldungen der Unternehmen\n- Unterstützung beim Ausfüllen des Formulars\n- Erinnerung der Unternehmen, die nicht fristgerecht antworten (Phase der telefonischen Erinnerungen)\n- Verantwortlich für die Qualitätskontrolle der Antworten der Unternehmen\n- Validierung der Antworten bzw. Erinnerung der Unternehmen, um zusätzlicheInformationen zu erhalten\n- Korrektur von Ausreißern oder Extremwerten\nAnforderungen:\n- Kaufmännische Aus- oder Weiterbildung\n- Vertiefte Kenntnisse der Standardinformatikanwendungen (Windows, MS Office etc.)\n- Gute Kenntnisse in der Erhebung, Auswertung und Validierung von Daten\n- Flair für Zahlen, Analysefähigkeit\n- Offene Persönlichkeit, Teamfähig\n- Organisationsgeschick\n- Sicher im Umgang mit Kunden, freundliche Kommunikation\n- Sprachen (zwingend); Deutsch fliessend, Französisch gute Kenntnisse (Italienisch von Vorteil)\nArbeitsstart: 09. März 2027\nDauer: 23. Dezember 2027\nPensum: 80% (verteilt auf 4 Tage)\nArbeitszeiten/Präsenzzeiten: 08:00 bis 12:00 Uhr / 13:30 bis 16:00 Uhr\nArbeitsort: Neuchâtel (vor Ort, beim Bahnhof)\nWir möchten Sie bitten Ihren Lebenslauf auf Deutsch einzureichen.\nSind Sie interessiert? Wir freuen uns über Ihre Bewerbung.\nOnline bewerben",
+      "descriptionByLocale": {
+        "it": "Kaufm. Mitarbeiter/in Befragung\nReferenz:\nK-261021-5470\nArbeitsort:\nWest Switzerland (GE JU NE FR VD)\nTyp:\nTemporär\nJob Kategorie:\nVarious Jobs\nPensum:\n80%\nStartdatum:\nnV\nOnline bewerben\nDetails zum Unternehmen\nBeschreibung:\nUnser Kunde ist eine öffentliche Verwaltung.\nBranche:\nPublic administration/Associations\nStellenbeschreibung\nAufgaben:\n- Verantwortlich für alle Kontakte (schriftlich, mündlich und per E-Mail mit den befragten Unternehmen)\n- Versand der Unterlagen an die Unternehmen mit täglicher Nachverfolgung der eingehenden Antworten\n- Aktive Bearbeitung der Rückmeldungen der Unternehmen\n- Unterstützung beim Ausfüllen des Formulars\n- Erinnerung der Unternehmen, die nicht fristgerecht antworten (Phase der telefonischen Erinnerungen)\n- Verantwortlich für die Qualitätskontrolle der Antworten der Unternehmen\n- Validierung der Antworten bzw. Erinnerung der Unternehmen, um zusätzlicheInformationen zu erhalten\n- Korrektur von Ausreißern oder Extremwerten\nAnforderungen:\n- Kaufmännische Aus- oder Weiterbildung\n- Vertiefte Kenntnisse der Standardinformatikanwendungen (Windows, MS Office etc.)\n- Gute Kenntnisse in der Erhebung, Auswertung und Validierung von Daten\n- Flair für Zahlen, Analysefähigkeit\n- Offene Persönlichkeit, Teamfähig\n- Organisationsgeschick\n- Sicher im Umgang mit Kunden, freundliche Kommunikation\n- Sprachen (zwingend); Deutsch fliessend, Französisch gute Kenntnisse (Italienisch von Vorteil)\nArbeitsstart: 09. März 2027\nDauer: 23. Dezember 2027\nPensum: 80% (verteilt auf 4 Tage)\nArbeitszeiten/Präsenzzeiten: 08:00 bis 12:00 Uhr / 13:30 bis 16:00 Uhr\nArbeitsort: Neuchâtel (vor Ort, beim Bahnhof)\nWir möchten Sie bitten Ihren Lebenslauf auf Deutsch einzureichen.\nSind Sie interessiert? Wir freuen uns über Ihre Bewerbung.\nOnline bewerben",
+        "en": "Purchase Employee/interview\nReference:\nK-261021-5470\nPlace of work:\nWest Switzerland (GE JU NE FR VD)\nType:\nTemporary\nJob category:\nVarious jobs\nPensum:\n80%\nStart date:\nnV\nApply online\nDetails about the company\nDescription:\nOur client is a public administration.\nSector:\nPublic administration/Associations\nJob description\nTasks:\n- Responsible for all contacts (written, oral and by e-mail with the companies surveyed)\n- Send documents to companies with daily follow-up of incoming replies\n- Active processing of company feedback\n- Assistance in filling out the form\n- Reminder of companies that do not reply on time (phone reminder phase)\n- Responsible for quality control of companies’ responses\n- Validation of responses or Reminder of companies to get additional information\n- Correction of outliers or extreme values\nRequirements\n- Commercial education or training\n- In-depth knowledge of standard IT applications (Windows, MS Office, etc.)\n- Good knowledge of the collection, evaluation and validation of data\n- Flair for numbers, analytical ability\n- Open personality, capable of teamwork\n- Organisational skills\n- Safe in dealing with customers, friendly communication\n- languages (mandatory); German fluent, French good knowledge (Italian advantageous)\nStart of work: 09. March 2027\nDuration: 23. December 2027\nPensum: 80% (distributed on 4 days)\nWorking hours/presence hours: 08:00 to 12:00 / 13:30 to 16:00\nPlace of work: Neuchâtel (on site, at the station)\nWe would like to ask you to submit your CV in German.\nAre you interested? We look forward to your application.\nApply online",
+        "de": "Kaufm. Mitarbeiter/in Befragung\nReferenz:\nK-261021-5470\nArbeitsort:\nWest Switzerland (GE JU NE FR VD)\nTyp:\nTemporär\nJob Kategorie:\nVarious Jobs\nPensum:\n80%\nStartdatum:\nnV\nOnline bewerben\nDetails zum Unternehmen\nBeschreibung:\nUnser Kunde ist eine öffentliche Verwaltung.\nBranche:\nPublic administration/Associations\nStellenbeschreibung\nAufgaben:\n- Verantwortlich für alle Kontakte (schriftlich, mündlich und per E-Mail mit den befragten Unternehmen)\n- Versand der Unterlagen an die Unternehmen mit täglicher Nachverfolgung der eingehenden Antworten\n- Aktive Bearbeitung der Rückmeldungen der Unternehmen\n- Unterstützung beim Ausfüllen des Formulars\n- Erinnerung der Unternehmen, die nicht fristgerecht antworten (Phase der telefonischen Erinnerungen)\n- Verantwortlich für die Qualitätskontrolle der Antworten der Unternehmen\n- Validierung der Antworten bzw. Erinnerung der Unternehmen, um zusätzlicheInformationen zu erhalten\n- Korrektur von Ausreißern oder Extremwerten\nAnforderungen:\n- Kaufmännische Aus- oder Weiterbildung\n- Vertiefte Kenntnisse der Standardinformatikanwendungen (Windows, MS Office etc.)\n- Gute Kenntnisse in der Erhebung, Auswertung und Validierung von Daten\n- Flair für Zahlen, Analysefähigkeit\n- Offene Persönlichkeit, Teamfähig\n- Organisationsgeschick\n- Sicher im Umgang mit Kunden, freundliche Kommunikation\n- Sprachen (zwingend); Deutsch fliessend, Französisch gute Kenntnisse (Italienisch von Vorteil)\nArbeitsstart: 09. März 2027\nDauer: 23. Dezember 2027\nPensum: 80% (verteilt auf 4 Tage)\nArbeitszeiten/Präsenzzeiten: 08:00 bis 12:00 Uhr / 13:30 bis 16:00 Uhr\nArbeitsort: Neuchâtel (vor Ort, beim Bahnhof)\nWir möchten Sie bitten Ihren Lebenslauf auf Deutsch einzureichen.\nSind Sie interessiert? Wir freuen uns über Ihre Bewerbung.\nOnline bewerben",
+        "fr": "Achat Employé/interview\nRéférence:\nK-261021-5470\nLieu de travail:\nSuisse occidentale (GE JU NE FR VD)\nType:\nTemporaire\nCatégorie d'emploi:\nDivers emplois\nPensum:\n80%\nDate de début :\nNV\nAppliquer en ligne\nDétails sur l'entreprise\nExposé succinct:\nNotre client est une administration publique.\nSecteur:\nAdministration publique/Associations\nDescription du poste\nTâches :\n- Responsable de tous les contacts (écrits, oraux et par courrier électronique avec les entreprises interrogées)\n- Envoyer des documents aux entreprises avec suivi quotidien des réponses reçues\n- Traitement actif de la rétroaction de l'entreprise\n- Assistance pour remplir le formulaire\n- Rappel des entreprises qui ne répondent pas à temps (phase de rappel téléphonique)\n- Responsable du contrôle de la qualité des entreprises\n- Validation des réponses ou rappel des entreprises pour obtenir des informations supplémentaires\n- Correction des valeurs aberrantes ou extrêmes\nExigences\n- Éducation ou formation commerciale\n- Connaissance approfondie des applications informatiques standard (Windows, MS Office, etc.)\n- Bonne connaissance de la collecte, de l'évaluation et de la validation des données\n- Flair pour nombres, capacité d'analyse\n- Personnalité ouverte, capable de travailler en équipe\n- Compétences organisationnelles\n- Sécurité dans les rapports avec les clients, communication amicale\n- langues (obligatoire); allemand couramment, français bonne connaissance (avantage italien)\nDébut des travaux: 09. Mars 2027\nDurée: 23. décembre 2027\nPensum: 80% (distribué sur 4 jours)\nHeures de travail/heures de présence: 08:00 à 12:00 / 13:30 à 16:00\nLieu de travail: Neuchâtel (sur place, à la station)\nNous aimerions vous demander de soumettre votre CV en allemand.\nÇa t'intéresse ? Nous attendons avec impatience votre candidature.\nAppliquer en ligne"
+      },
+      "location": "Zurich Region",
+      "canton": "ZH",
+      "url": "https://kidston.ch/job/5470/kaufm-mitarbeiter-in-befragung",
+      "source": "Kidston People GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T23:30:07.810Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "category": "admin",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://kidston.ch/job/5470/kaufm-mitarbeiter-in-befragung",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
+        "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
+        "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern",
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
+          "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch",
+          "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern"
+        ],
+        "en": [
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch"
+        ],
+        "de": [
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-zurich"
+        ],
+        "fr": [
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-zurich-region-kidston-ch-ch"
+        ]
+      },
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-08T21:41:45.339Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-08T23:30:07.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -505,7 +505,7 @@
       "url": "https://kidston.ch/job/5472/senior-ict-projektleiter-in-iam-80-100",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.535Z",
+      "crawledAt": "2026-12-22T23:30:07.808Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -525,12 +525,15 @@
       "applyUrl": "https://kidston.ch/job/5472/senior-ict-projektleiter-in-iam-80-100",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
+        "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch",
+        "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern",
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
-          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
-        ],
         "it": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
           "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
@@ -541,19 +544,16 @@
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch"
         ],
+        "de": [
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
+        ],
         "fr": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
-        "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-zurich-region-kidston-ch",
-        "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern",
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-08T21:41:45.338Z",
       "salaryMin": 121500,
@@ -570,7 +570,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T12:09:33.535Z",
+      "validThrough": "2027-03-08T23:30:07.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -604,7 +604,7 @@
       "url": "https://kidston.ch/job/5477/devops-engineer-90-100",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.533Z",
+      "crawledAt": "2026-12-22T23:30:07.800Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -662,7 +662,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T12:09:33.533Z",
+      "validThrough": "2027-03-08T23:30:07.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -696,7 +696,7 @@
       "url": "https://kidston.ch/job/5478/software-projektleiter-60-80",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.531Z",
+      "crawledAt": "2026-12-22T23:30:07.797Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -716,10 +716,11 @@
       "applyUrl": "https://kidston.ch/job/5478/software-projektleiter-60-80",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch",
+        "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
-        ],
         "it": [
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch",
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
@@ -727,14 +728,13 @@
         "en": [
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch"
         ],
+        "de": [
+          "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
+        ],
         "fr": [
           "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "software-projektleiter-60-80-nordschweiz-bs-b-temporar-zurich-region-kidston-ch-ch",
-        "software-projektleiter-60-80-nordschweiz-bs-b-temporar-kidston-people-gmbh-zurich"
-      ],
       "firstSeenAt": "2026-12-19T01:42:20.461Z",
       "salaryMin": 97200,
       "salaryMax": 165200,
@@ -750,7 +750,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T12:09:33.531Z",
+      "validThrough": "2027-03-19T23:30:07.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -784,7 +784,7 @@
       "url": "https://kidston.ch/job/5479/senior-it-pmo-hermes-testing",
       "source": "Kidston People GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:09:33.528Z",
+      "crawledAt": "2026-12-22T23:30:07.782Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -833,7 +833,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T12:09:33.528Z",
+      "validThrough": "2027-03-19T23:30:07.782Z",
       "validThroughSource": "last-observed-window"
     }
   ]

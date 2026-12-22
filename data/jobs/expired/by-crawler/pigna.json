@@ -333,6 +333,7 @@
       "en": [
         "persona-sanitaria-in-pulizia-100-stiftung-pigna-kloten",
         "personne-sanitaire-en-menage-100-stiftung-pigna-kloten",
+        "sanitary-person-in-housekeeping-100-stiftung-pigna-kloten-8946bfa6",
         "sanitarfachperson-in-der-hauswartung-100-pigna-kloten",
         "sanitary-person-in-housekeeping-100-stiftung-pigna-kloten"
       ],
@@ -344,6 +345,7 @@
       "fr": [
         "persona-sanitaria-in-pulizia-100-stiftung-pigna-kloten",
         "sanitary-person-in-housekeeping-100-stiftung-pigna-kloten",
+        "personne-sanitaire-en-menage-100-stiftung-pigna-kloten-f30de3cf",
         "sanitarfachperson-in-der-hauswartung-100-pigna-kloten",
         "personne-sanitaire-en-menage-100-stiftung-pigna-kloten"
       ]
@@ -4013,23 +4015,26 @@
     "slugByLocale": {
       "it": "diritto-di-servizio-40-60-stiftung-pigna-kloten",
       "en": "night-service-person-40-60-stiftung-pigna-kloten",
-      "de": "fachperson-im-nachtdienst-40-60-pigna-kloten",
+      "de": "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0",
       "fr": "personnel-de-nuit-40-60-stiftung-pigna-kloten"
     },
     "sector": "Sociale / Educazione",
     "expiredAt": "2026-10-02T09:24:34.695Z",
-    "previousSlugs": [
-      "fachperson-im-nachtdienst-40-60-pigna-kloten"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0",
         "fachperson-im-nachtdienst-40-60-pigna-kloten"
       ],
       "en": [
+        "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0",
         "fachperson-im-nachtdienst-40-60-pigna-kloten"
       ],
       "fr": [
+        "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0",
         "fachperson-im-nachtdienst-40-60-pigna-kloten"
+      ],
+      "de": [
+        "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0"
       ]
     },
     "postalCode": "8302",
@@ -4042,15 +4047,21 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "fachperson-im-nachtdienst-40-60-pigna-kloten": "ZH"
+        "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0": "ZH"
       },
       "en": {
-        "fachperson-im-nachtdienst-40-60-pigna-kloten": "ZH"
+        "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0": "ZH"
       },
       "fr": {
-        "fachperson-im-nachtdienst-40-60-pigna-kloten": "ZH"
+        "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0": "ZH"
+      },
+      "de": {
+        "fachperson-im-nachtdienst-40-60-pigna-kloten-b5e1fde0": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "fachperson-im-nachtdienst-40-60-pigna-kloten"
+    ]
   },
   {
     "slug": "procurazione-50-w-m-d-stiftung-pigna-kloten",
