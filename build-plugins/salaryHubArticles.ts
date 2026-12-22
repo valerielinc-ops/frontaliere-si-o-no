@@ -289,6 +289,188 @@ function renderDistanceComparison(data: ScenarioDataMap, locale: Locale): string
   </section>`;
 }
 
+// ── Guida vecchio/nuovo frontaliere: profili 2027 ───────────────
+
+const DFE_2027_BASE = 'https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2027';
+/** Riga DFE 71.401–72.000: stesso reddito annuo di CHF 72.000 per i due profili. */
+const DFE_2027_A_URL = `${DFE_2027_BASE}/Tabella_A_2027.pdf#page=5`;
+const DFE_2027_R_URL = `${DFE_2027_BASE}/Tabella_R_2027.pdf#page=5`;
+
+const STATUS_GUIDE_ID = 'confronto-vecchio-nuovo-frontaliere';
+
+interface StatusGuideCopy {
+  lead: string;
+  tableHeading: string;
+  caption: string;
+  columns: [string, string, string, string, string];
+  oldProfile: string;
+  newProfile: string;
+  rates: [string, string];
+  monthly: [string, string];
+  yearly: [string, string];
+  sources: [string, string];
+  statusHeading: string;
+  oldStatus: string;
+  newStatus: string;
+  datesHeading: string;
+  dates: [string, string, string];
+  limitsHeading: string;
+  limits: string;
+  basisHeading: string;
+  basis: string;
+  scenarios: string;
+  faqs: Array<{ q: string; a: string }>;
+}
+
+const STATUS_GUIDE_COPY: Record<Locale, StatusGuideCopy> = {
+  it: {
+    lead: 'Con un reddito annuo determinante di CHF 72.000, una persona single senza figli ha nel 2027 una ritenuta ticinese del 10,20% se è un vecchio frontaliere (tabella A0) e dell’8,10% se è un nuovo frontaliere (tabella R0). Il confronto riguarda solo l’imposta trattenuta in Svizzera: per i nuovi frontalieri si aggiunge la tassazione italiana.',
+    tableHeading: 'Ritenuta 2027 a confronto: A0 e R0',
+    caption: 'Reddito annuo di CHF 72.000 in 12 mensilità identiche, riga DFE 71.401–72.000.',
+    columns: ['Profilo', 'Tabella', 'Aliquota', 'Al mese', 'In un anno'],
+    oldProfile: 'Vecchio frontaliere, single senza figli',
+    newProfile: 'Nuovo frontaliere, single senza figli',
+    rates: ['10,20%', '8,10%'],
+    monthly: ['CHF 612', 'CHF 486'],
+    yearly: ['CHF 7.344', 'CHF 5.832'],
+    sources: ['Tabella A 2027 del DFE (PDF, pagina 5)', 'Tabella R 2027 del DFE (PDF, pagina 5)'],
+    statusHeading: 'Chi è vecchio frontaliere e chi è nuovo',
+    oldStatus: 'È vecchio frontaliere chi ha lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, con residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito del lavoro svizzero resta tassato esclusivamente in Svizzera.',
+    newStatus: 'È nuovo frontaliere chi non ha quello statuto e rispetta le condizioni di frontaliere fiscale, fra cui il Comune della fascia di 20 km e il rientro in linea di principio quotidiano. La Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa lo stesso reddito, con una franchigia di EUR 10.000 e il credito per l’imposta pagata in Svizzera.',
+    datesHeading: 'Tre date da non confondere',
+    dates: [
+      '17 luglio 2023: entra in vigore il nuovo accordo ed è la data che separa i due statuti.',
+      '1° gennaio 2024: le nuove regole fiscali iniziano ad applicarsi.',
+      'Anno fiscale 2033: ultimo anno del ristorno, pari al 40% dell’imposta dei vecchi frontalieri, che la Svizzera versa all’Italia. È un pagamento fra autorità.',
+    ],
+    limitsHeading: 'Che cosa questa tabella non dice',
+    limits: 'La differenza fra A0 e R0 non è la differenza di stipendio netto. Il saldo italiano e il credito d’imposta di un nuovo frontaliere dipendono da cambio, contributi e situazione familiare e vanno calcolati a parte.',
+    basisHeading: 'Fonte e ipotesi',
+    basis: 'Le aliquote sono quelle delle tabelle A e R del Cantone Ticino per il 2027. Gli importi mensili applicano l’aliquota a CHF 6.000 per dodici mesi. Con tredicesima, bonus, figli o un coniuge cambiano il reddito determinante o la tabella.',
+    scenarios: 'Simulazioni di esempio 2026',
+    faqs: [
+      { q: 'Chi è considerato "vecchio" frontaliere?', a: 'Chi ha lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, con residenza nella fascia dei Comuni entro 20 km e rientro in linea di principio quotidiano. Non è richiesto un periodo minimo di occupazione.' },
+      { q: 'Posso scegliere quale regime applicare?', a: 'No. Lo statuto dipende dall’attività svolta fra il 31 dicembre 2018 e il 17 luglio 2023 e dalle condizioni di residenza e rientro. Il datore di lavoro applica la tabella corrispondente.' },
+      { q: 'Quanto è la ritenuta 2027 su CHF 72.000?', a: 'Per una persona single senza figli, con 12 mensilità identiche: 10,20% in tabella A0, cioè CHF 612 al mese e CHF 7.344 l’anno; 8,10% in tabella R0, cioè CHF 486 al mese e CHF 5.832 l’anno.' },
+      { q: 'Nel 2033 finisce la tassazione esclusiva dei vecchi frontalieri?', a: 'No. Con l’anno fiscale 2033 finisce il ristorno del 40% che la Svizzera versa all’Italia. Non è la fine della tassazione esclusiva in Svizzera.' },
+    ],
+  },
+  en: {
+    lead: 'On a determining annual income of CHF 72,000, a single person without children has a 2027 Ticino withholding rate of 10.20% as an old cross-border worker (table A0) and 8.10% as a new one (table R0). This compares only the tax withheld in Switzerland: new cross-border workers are also taxed in Italy.',
+    tableHeading: '2027 withholding compared: A0 and R0',
+    caption: 'Annual income of CHF 72,000 in 12 identical monthly salaries, DFE row 71,401–72,000.',
+    columns: ['Profile', 'Table', 'Rate', 'Per month', 'Per year'],
+    oldProfile: 'Old cross-border worker, single, no children',
+    newProfile: 'New cross-border worker, single, no children',
+    rates: ['10.20%', '8.10%'],
+    monthly: ['CHF 612', 'CHF 486'],
+    yearly: ['CHF 7,344', 'CHF 5,832'],
+    sources: ['DFE 2027 table A (PDF, page 5, in Italian)', 'DFE 2027 table R (PDF, page 5, in Italian)'],
+    statusHeading: 'Who is an old or a new cross-border worker',
+    oldStatus: 'You are an old cross-border worker if you worked as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, living in a municipality of the 20 km zone and in principle returning home daily. Swiss employment income remains taxable only in Switzerland.',
+    newStatus: 'You are a new cross-border worker if you do not hold that status and meet the tax cross-border conditions, including a municipality in the 20 km zone and, in principle, daily return. Switzerland applies 80% of the ordinary withholding tax rate; Italy taxes the same income, with a EUR 10,000 allowance and a credit for the Swiss tax.',
+    datesHeading: 'Three dates to keep apart',
+    dates: [
+      '17 July 2023: the new agreement enters into force and this date separates the two statuses.',
+      '1 January 2024: the new tax rules start to apply.',
+      'Tax year 2033: last year of the compensation, equal to 40% of the tax on old cross-border workers, that Switzerland pays to Italy. It is a payment between authorities.',
+    ],
+    limitsHeading: 'What this table does not tell you',
+    limits: 'The gap between A0 and R0 is not the gap in net pay. The Italian balance and tax credit of a new cross-border worker depend on exchange rate, contributions and household, and need a separate calculation.',
+    basisHeading: 'Source and assumptions',
+    basis: 'The rates come from the Canton of Ticino tables A and R for 2027. The monthly amounts apply the rate to CHF 6,000 for twelve months. A thirteenth salary, bonuses, children or a spouse change the determining income or the table.',
+    scenarios: '2026 example simulations',
+    faqs: [
+      { q: 'Who is considered an "old" cross-border worker?', a: 'Someone employed as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, living in the 20 km municipality zone and in principle returning daily. No minimum employment period is required.' },
+      { q: 'Can I choose which regime applies?', a: 'No. The status depends on the work done between 31 December 2018 and 17 July 2023 and on the residence and return conditions. The employer applies the matching table.' },
+      { q: 'What is the 2027 withholding on CHF 72,000?', a: 'For a single person without children, with 12 identical monthly salaries: 10.20% under table A0, CHF 612 a month and CHF 7,344 a year; 8.10% under table R0, CHF 486 a month and CHF 5,832 a year.' },
+      { q: 'Does exclusive taxation of old cross-border workers end in 2033?', a: 'No. Tax year 2033 ends the 40% compensation that Switzerland pays to Italy. It does not end exclusive taxation in Switzerland.' },
+    ],
+  },
+  de: {
+    lead: 'Bei einem satzbestimmenden Jahreseinkommen von CHF 72.000 beträgt die Tessiner Quellensteuer 2027 für eine ledige Person ohne Kinder 10,20 % als alter Grenzgänger (Tarif A0) und 8,10 % als neuer Grenzgänger (Tarif R0). Verglichen wird nur die in der Schweiz abgezogene Steuer: Neue Grenzgänger werden zusätzlich in Italien besteuert.',
+    tableHeading: 'Quellensteuer 2027 im Vergleich: A0 und R0',
+    caption: 'Jahreseinkommen von CHF 72.000 in 12 gleichen Monatslöhnen, DFE-Zeile 71.401–72.000.',
+    columns: ['Profil', 'Tarif', 'Satz', 'Pro Monat', 'Pro Jahr'],
+    oldProfile: 'Alter Grenzgänger, ledig, ohne Kinder',
+    newProfile: 'Neuer Grenzgänger, ledig, ohne Kinder',
+    rates: ['10,20 %', '8,10 %'],
+    monthly: ['CHF 612', 'CHF 486'],
+    yearly: ['CHF 7.344', 'CHF 5.832'],
+    sources: ['DFE-Tarif A 2027 (PDF, Seite 5, italienisch)', 'DFE-Tarif R 2027 (PDF, Seite 5, italienisch)'],
+    statusHeading: 'Wer alter und wer neuer Grenzgänger ist',
+    oldStatus: 'Alter Grenzgänger ist, wer zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als steuerlicher Grenzgänger im Tessin, in Graubünden oder im Wallis gearbeitet hat, in einer Gemeinde der 20-km-Zone wohnte und grundsätzlich täglich heimkehrte. Das Schweizer Erwerbseinkommen wird weiterhin nur in der Schweiz besteuert.',
+    newStatus: 'Neuer Grenzgänger ist, wer diesen Status nicht hat und die Bedingungen für steuerliche Grenzgänger erfüllt, darunter eine Gemeinde der 20-km-Zone und grundsätzlich die tägliche Heimkehr. Die Schweiz wendet 80 % des ordentlichen Quellensteuersatzes an; Italien besteuert dasselbe Einkommen mit einem Freibetrag von EUR 10.000 und rechnet die Schweizer Steuer an.',
+    datesHeading: 'Drei Daten, die man nicht verwechseln darf',
+    dates: [
+      '17. Juli 2023: Das neue Abkommen tritt in Kraft; dieses Datum trennt die beiden Status.',
+      '1. Januar 2024: Die neuen Steuerregeln werden angewendet.',
+      'Steuerjahr 2033: letztes Jahr der Ausgleichszahlung von 40 % der Steuer der alten Grenzgänger, die die Schweiz an Italien leistet. Es ist eine Zahlung zwischen Behörden.',
+    ],
+    limitsHeading: 'Was diese Tabelle nicht sagt',
+    limits: 'Der Abstand zwischen A0 und R0 ist nicht der Unterschied beim Nettolohn. Die italienische Reststeuer und die Anrechnung bei neuen Grenzgängern hängen von Wechselkurs, Beiträgen und Haushalt ab und sind gesondert zu berechnen.',
+    basisHeading: 'Quelle und Annahmen',
+    basis: 'Die Sätze stammen aus den Tarifen A und R 2027 des Kantons Tessin. Die Monatsbeträge wenden den Satz zwölf Monate lang auf CHF 6.000 an. Ein 13. Monatslohn, Boni, Kinder oder ein Ehepartner ändern das satzbestimmende Einkommen oder den Tarif.',
+    scenarios: 'Beispielsimulationen 2026',
+    faqs: [
+      { q: 'Wer gilt als „alter“ Grenzgänger?', a: 'Wer zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als steuerlicher Grenzgänger im Tessin, in Graubünden oder im Wallis gearbeitet hat, in der 20-km-Gemeindezone wohnte und grundsätzlich täglich heimkehrte. Eine Mindestbeschäftigungsdauer ist nicht verlangt.' },
+      { q: 'Kann ich das Regime wählen?', a: 'Nein. Der Status hängt von der Tätigkeit zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 sowie von Wohnsitz und Heimkehr ab. Der Arbeitgeber wendet den entsprechenden Tarif an.' },
+      { q: 'Wie hoch ist die Quellensteuer 2027 auf CHF 72.000?', a: 'Für eine ledige Person ohne Kinder mit 12 gleichen Monatslöhnen: 10,20 % im Tarif A0, also CHF 612 pro Monat und CHF 7.344 pro Jahr; 8,10 % im Tarif R0, also CHF 486 pro Monat und CHF 5.832 pro Jahr.' },
+      { q: 'Endet 2033 die ausschliessliche Besteuerung der alten Grenzgänger?', a: 'Nein. Mit dem Steuerjahr 2033 endet die Ausgleichszahlung von 40 %, die die Schweiz an Italien leistet. Die ausschliessliche Besteuerung in der Schweiz endet damit nicht.' },
+    ],
+  },
+  fr: {
+    lead: 'Pour un revenu annuel déterminant de CHF 72 000, une personne célibataire sans enfant a en 2027 un taux tessinois d’impôt à la source de 10,20 % comme ancien frontalier (barème A0) et de 8,10 % comme nouveau frontalier (barème R0). La comparaison porte sur le seul impôt retenu en Suisse : les nouveaux frontaliers sont aussi imposés en Italie.',
+    tableHeading: 'Impôt à la source 2027 : A0 et R0',
+    caption: 'Revenu annuel de CHF 72 000 en 12 salaires mensuels identiques, ligne DFE 71 401–72 000.',
+    columns: ['Profil', 'Barème', 'Taux', 'Par mois', 'Par an'],
+    oldProfile: 'Ancien frontalier, célibataire sans enfant',
+    newProfile: 'Nouveau frontalier, célibataire sans enfant',
+    rates: ['10,20 %', '8,10 %'],
+    monthly: ['CHF 612', 'CHF 486'],
+    yearly: ['CHF 7 344', 'CHF 5 832'],
+    sources: ['Barème A 2027 du DFE (PDF, page 5, en italien)', 'Barème R 2027 du DFE (PDF, page 5, en italien)'],
+    statusHeading: 'Qui est ancien frontalier et qui est nouveau',
+    oldStatus: 'Est ancien frontalier la personne qui a travaillé comme frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, en résidant dans une commune de la zone des 20 km avec un retour en principe quotidien. Le revenu du travail suisse reste imposé uniquement en Suisse.',
+    newStatus: 'Est nouveau frontalier la personne qui n’a pas ce statut et remplit les conditions du frontalier fiscal, dont une commune de la zone des 20 km et en principe le retour quotidien. La Suisse applique 80 % du taux ordinaire de l’impôt à la source ; l’Italie impose le même revenu, avec une franchise de 10 000 EUR et l’imputation de l’impôt suisse.',
+    datesHeading: 'Trois dates à ne pas confondre',
+    dates: [
+      '17 juillet 2023 : le nouvel accord entre en vigueur ; cette date sépare les deux statuts.',
+      '1er janvier 2024 : les nouvelles règles fiscales commencent à s’appliquer.',
+      'Année fiscale 2033 : dernière année de la compensation de 40 % de l’impôt des anciens frontaliers que la Suisse verse à l’Italie. C’est un paiement entre autorités.',
+    ],
+    limitsHeading: 'Ce que ce tableau ne dit pas',
+    limits: 'L’écart entre A0 et R0 n’est pas l’écart de salaire net. Le solde italien et le crédit d’impôt d’un nouveau frontalier dépendent du taux de change, des cotisations et du foyer et se calculent à part.',
+    basisHeading: 'Source et hypothèses',
+    basis: 'Les taux viennent des barèmes A et R 2027 du canton du Tessin. Les montants mensuels appliquent le taux à CHF 6 000 pendant douze mois. Un treizième salaire, des primes, des enfants ou un conjoint modifient le revenu déterminant ou le barème.',
+    scenarios: 'Simulations d’exemple 2026',
+    faqs: [
+      { q: 'Qui est considéré comme « ancien » frontalier ?', a: 'La personne employée comme frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, résidant dans la zone communale des 20 km avec un retour en principe quotidien. Aucune durée minimale d’emploi n’est exigée.' },
+      { q: 'Puis-je choisir le régime applicable ?', a: 'Non. Le statut dépend de l’activité exercée entre le 31 décembre 2018 et le 17 juillet 2023 et des conditions de résidence et de retour. L’employeur applique le barème correspondant.' },
+      { q: 'Quel est l’impôt à la source 2027 sur CHF 72 000 ?', a: 'Pour une personne célibataire sans enfant, avec 12 salaires mensuels identiques : 10,20 % au barème A0, soit CHF 612 par mois et CHF 7 344 par an ; 8,10 % au barème R0, soit CHF 486 par mois et CHF 5 832 par an.' },
+      { q: 'L’imposition exclusive des anciens frontaliers prend-elle fin en 2033 ?', a: 'Non. L’année fiscale 2033 met fin à la compensation de 40 % que la Suisse verse à l’Italie. Elle ne met pas fin à l’imposition exclusive en Suisse.' },
+    ],
+  },
+};
+
+function statusGuideBody(locale: Locale): string {
+  const c = STATUS_GUIDE_COPY[locale];
+  const row = (profile: string, table: string, i: 0 | 1) =>
+    `<tr><th scope="row">${profile}</th><td>${table}</td><td>${c.rates[i]}</td><td>${c.monthly[i]}</td><td>${c.yearly[i]}</td></tr>`;
+  return `
+        <p>${c.lead}</p>
+        <h2>${c.tableHeading}</h2>
+        <div class="guide-dossier-table-wrap" role="region" aria-label="${c.tableHeading}" tabindex="0"><table class="guide-dossier-scenarios"><caption>${c.caption}</caption><thead><tr>${c.columns.map((label) => `<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${row(c.oldProfile, 'A0', 0)}${row(c.newProfile, 'R0', 1)}</tbody></table></div>
+        <ul><li><a href="${DFE_2027_A_URL}" rel="noopener">${c.sources[0]}</a></li><li><a href="${DFE_2027_R_URL}" rel="noopener">${c.sources[1]}</a></li></ul>
+        <h2>${c.statusHeading}</h2>
+        <p>${c.oldStatus}</p>
+        <p>${c.newStatus}</p>
+        <h2>${c.datesHeading}</h2>
+        <ul>${c.dates.map((item) => `<li>${item}</li>`).join('')}</ul>
+        <h2>${c.limitsHeading}</h2>
+        <p>${c.limits}</p>`;
+}
+
 // ── Article definitions ─────────────────────────────────────────
 
 function getNetForScenario(data: ScenarioDataMap, salary: number, type: 'NEW' | 'OLD', marital: 'SINGLE' | 'MARRIED', children: number): string {
@@ -367,7 +549,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
 
   // ── Article 2: Old vs New frontier comparison ──────────────────
   {
-    id: 'confronto-vecchio-nuovo-frontaliere',
+    id: STATUS_GUIDE_ID,
     slugs: {
       it: 'nuovo-vs-vecchio-frontaliere-differenze-fiscali',
       en: 'new-vs-old-crossborder-worker-tax-differences',
@@ -375,45 +557,19 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       fr: 'nouveau-vs-ancien-frontalier-differences-fiscales',
     },
     titles: {
-      it: 'Nuovo vs vecchio frontaliere: differenze fiscali e quale conviene',
-      en: 'New vs old cross-border worker: tax differences explained',
-      de: 'Neuer vs alter Grenzgänger: Steuerliche Unterschiede erklärt',
-      fr: 'Nouveau vs ancien frontalier: différences fiscales expliquées',
+      it: 'Nuovo vs vecchio frontaliere: ritenuta 2027 a confronto',
+      en: 'New vs old cross-border worker: 2027 withholding compared',
+      de: 'Neue und alte Grenzgänger: Quellensteuer 2027 im Vergleich',
+      fr: 'Nouveau ou ancien frontalier : impôt à la source 2027',
     },
     descriptions: {
-      it: 'Regimi fiscali di vecchi frontalieri (pre-2024) e nuovi (dal 2024): differenze, convenienza e simulazioni reali.',
-      en: 'Detailed comparison between old (pre-2024) and new (2024+) cross-border worker tax regimes. Which is better? Real simulations.',
-      de: 'Detaillierter Vergleich zwischen dem alten (vor 2024) und neuen (2024+) Grenzgänger-Steuerregime. Was ist besser? Echte Simulationen.',
-      fr: 'Comparaison détaillée entre l\'ancien (pré-2024) et le nouveau (2024+) régime fiscal frontalier. Lequel est le plus avantageux? Simulations réelles.',
+      it: 'Ticino 2027, reddito di CHF 72.000: ritenuta A0 10,20% (CHF 612 al mese) e R0 8,10% (CHF 486). Statuti, accordo e ristorno fino al 2033.',
+      en: 'Ticino 2027, CHF 72,000 a year: A0 withholding 10.20% (CHF 612 a month) and R0 8.10% (CHF 486). Statuses, agreement dates and the 2033 payments.',
+      de: 'Tessin 2027, CHF 72.000 Jahreslohn: A0 10,20 % (CHF 612 im Monat), R0 8,10 % (CHF 486). Status, Abkommen und Ausgleichszahlung bis 2033.',
+      fr: 'Tessin 2027, CHF 72 000 par an : A0 10,20 % (CHF 612 par mois), R0 8,10 % (CHF 486). Statuts, accord et compensation jusqu’en 2033.',
     },
-    body: (locale, data) => {
-      const oldNet80 = getNetForScenario(data, 80_000, 'OLD', 'SINGLE', 0);
-      const newNet80 = getNetForScenario(data, 80_000, 'NEW', 'SINGLE', 0);
-      if (locale === 'it') return `
-        <p>La distinzione tra vecchi e nuovi frontalieri è il fattore che ha il maggior impatto sullo stipendio netto. Con il nuovo accordo fiscale Italia-Svizzera applicabile dal 2024, chi ha iniziato a lavorare come frontaliere dopo il 17 luglio 2023 è soggetto a un regime di tassazione concorrente completamente diverso da quello dei "vecchi" frontalieri.</p>
-        <h2>Il regime dei vecchi frontalieri</h2>
-        <p>I vecchi frontalieri pagano solo l'imposta alla fonte in Svizzera. Non devono dichiarare il reddito svizzero in Italia (eccetto per il monitoraggio fiscale). Questo regime è più semplice e, per redditi medio-alti, spesso più vantaggioso. Con CHF 80'000 lordi, un vecchio frontaliere single percepisce circa CHF ${oldNet80} netti annui.</p>
-        <h2>Il regime dei nuovi frontalieri</h2>
-        <p>I nuovi frontalieri pagano l'imposta alla fonte ridotta all'80% in Svizzera, più l'IRPEF in Italia sul reddito eccedente la franchigia di EUR 10'000. Ricevono un credito d'imposta per le tasse pagate in Svizzera. Con CHF 80'000 lordi, un nuovo frontaliere single percepisce circa CHF ${newNet80} netti annui.</p>
-        <h2>Quando conviene essere "nuovo" frontaliere?</h2>
-        <p>Per redditi bassi (sotto CHF 50'000) la differenza è minima grazie alla franchigia di EUR 10'000. Per redditi alti (sopra CHF 100'000) il vecchio regime è quasi sempre più vantaggioso a causa della progressività dell'IRPEF italiana. La scelta non è tuttavia volontaria: dipende dalla data di inizio dell'attività frontaliera.</p>`;
-      return `
-        <p>The distinction between old and new cross-border workers is the single biggest factor affecting net salary. With the new Italy-Switzerland tax agreement that came into force in 2024, those who started working as cross-border commuters after July 17, 2023 are subject to an entirely different concurrent taxation regime.</p>
-        <h2>The old cross-border worker regime</h2>
-        <p>Old cross-border workers pay only withholding tax in Switzerland. They don't need to declare Swiss income in Italy (except for tax monitoring). This regime is simpler and, for medium-high incomes, often more advantageous. With CHF 80,000 gross, an old single cross-border worker earns approximately CHF ${oldNet80} net per year.</p>
-        <h2>The new cross-border worker regime</h2>
-        <p>New cross-border workers pay reduced withholding tax (80%) in Switzerland, plus IRPEF in Italy on income exceeding the EUR 10,000 allowance. They receive a tax credit for taxes paid in Switzerland. With CHF 80,000 gross, a new single cross-border worker earns approximately CHF ${newNet80} net per year.</p>`;
-    },
-    faqItems: (locale, _data) => {
-      if (locale === 'it') return [
-        { q: 'Chi è considerato "vecchio" frontaliere?', a: 'Occorre aver lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, rispettando residenza nella fascia dei Comuni entro 20 km e rientro in linea di principio quotidiano. Non è richiesto un periodo minimo di occupazione.' },
-        { q: 'Posso scegliere quale regime applicare?', a: 'Lo status di vecchio frontaliere richiede attività come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito di lavoro svizzero resta tassato esclusivamente in Svizzera. Il 2033 riguarda la fine della compensazione del 40% versata dalla Svizzera all’Italia, non la fine della tassazione esclusiva.' },
-      ];
-      return [
-        { q: 'Who is considered an "old" cross-border worker?', a: 'Workers employed as tax cross-border workers in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, meeting the 20 km municipality-zone residence and, in principle, daily-return requirements. No minimum employment period is required.' },
-        { q: 'Can I choose which regime applies?', a: 'Old-worker status requires work as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, residence in a municipality in the 20 km border zone and, in principle, daily return home. Swiss employment income remains taxable exclusively in Switzerland. The 2033 deadline ends the 40% compensation paid by Switzerland to Italy, not exclusive Swiss taxation.' },
-      ];
-    },
+    body: (locale) => statusGuideBody(locale),
+    faqItems: (locale) => STATUS_GUIDE_COPY[locale].faqs,
     relatedScenarioFilter: (s) => s.salary === 80_000 && s.children === 0 && s.maritalStatus === 'SINGLE',
   },
 
@@ -1025,6 +1181,7 @@ export function generateArticleHtml(
     ?? differentiateH1FromTitle(title, title, locale);
 
   const isWithholdingCodeGuide = article.id === 'tabelle-imposta-fonte-ticino';
+  const isStatusGuide = article.id === STATUS_GUIDE_ID;
 
   // Methodology + scenario context block: pushes text/HTML ratio above the
   // 10 % Semrush threshold for these 8 evergreen articles × 4 locales.
@@ -1036,6 +1193,10 @@ export function generateArticleHtml(
   const methodologyBlock = (() => {
     const articleTitle = title;
     const calcUrl = `${LOCALE_CALC_PREFIX[locale]}/`;
+    if (isStatusGuide) {
+      const { basisHeading, basis } = STATUS_GUIDE_COPY[locale];
+      return `<section class="methodology-block"><h2>${basisHeading}</h2><p>${basis}</p></section>`;
+    }
     if (isWithholdingCodeGuide) {
       const copy = {
         it: {
@@ -1125,10 +1286,10 @@ export function generateArticleHtml(
   };
   const sectionCopy = sectionLabels[locale];
   const scenarioSection = related.length && !isDistanceGuide
-    ? `<section class="guide-dossier-compare"><h2>${sectionCopy.scenarios}${isWithholdingCodeGuide ? ' · 2026' : ''}</h2>${scenarioGrid(related, locale)}</section>`
+    ? `<section class="guide-dossier-compare"><h2>${isStatusGuide ? STATUS_GUIDE_COPY[locale].scenarios : sectionCopy.scenarios}${isWithholdingCodeGuide ? ' · 2026' : ''}</h2>${scenarioGrid(related, locale)}</section>`
     : '';
   const articleContent = `
-        ${isWithholdingCodeGuide ? articleBodyHtml + scenarioSection : scenarioSection + articleBodyHtml}
+        ${isWithholdingCodeGuide || isStatusGuide ? articleBodyHtml + scenarioSection : scenarioSection + articleBodyHtml}
         ${methodologyBlock}
         <div class="ad-unit">${adSlotHtml('ARTICLE_INLINE_MOBILE')}</div>
         <div class="cta-box">
