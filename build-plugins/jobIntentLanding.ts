@@ -234,7 +234,9 @@ function matchesWeekendClause(clause: string): boolean {
     .replace(WEEKDAY_OPENING_BEFORE_REQUIRED_SHIFT, '');
   const workSignals = [...text.matchAll(WEEKEND_WORK)];
   const availabilitySignals = [...text.matchAll(WEEKEND_AVAILABILITY)];
-  if (WEEKEND_COMPOUND_WORK.test(text) && !WEEKEND_EXCLUDED_CONTEXT.test(text) && !RECRUITMENT_CONTEXT.test(text)) return true;
+  const openingHoursOnly = OPENING_HOURS_CONTEXT.test(text) && !hasRequiredWeekendWorkClause(text);
+  if (WEEKEND_COMPOUND_WORK.test(text) && !WEEKEND_EXCLUDED_CONTEXT.test(text)
+    && !RECRUITMENT_CONTEXT.test(text) && !openingHoursOnly) return true;
   return [...text.matchAll(WEEKEND_DAYS)].some((day) => {
     const dayEnd = day.index + day[0].length;
     const context = text.slice(Math.max(0, day.index - WEEKEND_CONTEXT_DISTANCE), dayEnd + WEEKEND_CONTEXT_DISTANCE);
