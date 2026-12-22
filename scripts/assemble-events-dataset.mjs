@@ -88,7 +88,7 @@ import { preserveEventHistory, publishedEventRoutes } from './lib/events-retenti
 import { cantonAtPoint } from './lib/swiss-canton-geo.mjs';
 import { eventDateIssues } from './lib/events-date-quality.mjs';
 import { assertNoPrivateEvents, isPrivateEventRecord } from './lib/private-event-sources.mjs';
-import { assignEventImageAsset } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
+import { assignEventImageAsset, prepareEventImageLibrary } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
 
 const EVENT_IMAGE_LIBRARY_PATH = process.env.EVENT_IMAGE_LIBRARY_PATH
   ? path.resolve(process.env.EVENT_IMAGE_LIBRARY_PATH)
@@ -264,7 +264,8 @@ export function stripUnauthorizedEventImage(ev) {
 }
 
 export function assignGeneratedEventImages(events, registry = loadEventImageLibrary()) {
-  return events.map((event) => assignEventImageAsset(event, registry, {
+  const library = prepareEventImageLibrary(registry);
+  return events.map((event) => assignEventImageAsset(event, library, {
     sourceImageAllowed: (candidate) => Boolean(
       hasOpenAgendaImageEvidence(candidate) || hasAllowedMirroredSourceImage(candidate),
     ),

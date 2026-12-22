@@ -1,7 +1,7 @@
 {
   "key": "clinique-generale-ste-anne",
   "label": "Clinique Générale Ste-Anne",
-  "generatedAt": "2026-12-21T22:46:15.947Z",
+  "generatedAt": "2026-12-22T09:50:47.351Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 90780,
-  "avgDurationMs": 90780,
+  "unchangedCount": 1,
+  "durationMs": 88590,
+  "avgDurationMs": 88590,
   "durationHistory": [
-    90780
+    88590
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "clinique-generale-ste-anne-df3c930a9a50",
       "slug": "infermiera-clinique-generale-ste-anne-fribourg",
@@ -32,14 +34,13 @@
       "companyDomain": "swissmedical.net",
       "hiringOrganizationName": "Swiss Medical Network",
       "title": "Infirmier(ère)",
-      "needsRetranslation": true,
       "location": "Fribourg",
       "canton": "FR",
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165033686-infirmier-ere-",
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165033686-infirmier-ere-",
       "source": "Clinique Générale Ste-Anne Dedicated Parser (SMN public board CDF)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:46:11.169Z",
+      "crawledAt": "2026-12-22T09:50:43.781Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -60,7 +61,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:46:11.169Z",
+      "validThrough": "2027-03-04T09:50:43.781Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -71,7 +72,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

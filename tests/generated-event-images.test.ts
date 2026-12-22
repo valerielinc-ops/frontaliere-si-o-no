@@ -23,6 +23,7 @@ import {
   eventImageSeason,
   normalizeEventImageArea,
   normalizeEventImageCategory,
+  prepareEventImageLibrary,
   selectEventImageAsset,
   stableEventImageHash,
 } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
@@ -645,6 +646,39 @@ describe('event image library taxonomy and assignment', () => {
     expect(stableEventImageHash(event.id)).toBe(stableEventImageHash(event.id));
     expect(selectEventImageAsset(event, registry)).toEqual(selectEventImageAsset(event, registry));
     expect(eventImageSeason(event.startDate)).toBe('primavera-estate');
+  });
+
+  it('validates a prepared library once, with the same choice as the raw registry', () => {
+    let reads = 0;
+    const counted = (record: Record<string, unknown>) => new Proxy(record, {
+      get(target, key, receiver) {
+        if (key === 'license') reads += 1;
+        return Reflect.get(target, key, receiver);
+      },
+    });
+    const assets = ['01', '02', '03'].map((variant) => ({
+      ...RECORD,
+      assetId: `event-musica-ticino-${variant}`,
+      imageUrl: `/images/events/library/event-musica-ticino-${variant}.webp`,
+      variant,
+    }));
+    const rejected = { ...assets[0], assetId: 'event-musica-ticino-99', promptHash: 'not-a-hash' };
+    const raw = { assets: [...assets, rejected] };
+    const events = Array.from({ length: 40 }, (_, index) => ({
+      id: `openagenda:${index}`, category: 'Music', canton: 'TI', startDate: '2026-06-01',
+    }));
+    const expected = events.map((event) => selectEventImageAsset(event, raw)?.assetId);
+    expect(new Set(expected).size).toBeGreaterThan(1);
+    expect(expected).not.toContain(rejected.assetId);
+
+    const library = prepareEventImageLibrary({ assets: raw.assets.map(counted) });
+    const readsToPrepare = reads;
+    expect(readsToPrepare).toBeGreaterThan(0);
+    expect(events.map((event) => selectEventImageAsset(event, library)?.assetId)).toEqual(expected);
+    expect(reads).toBe(readsToPrepare);
+
+    // An empty library stays empty: it must not fall back to an unchecked one.
+    expect(selectEventImageAsset(events[0], prepareEventImageLibrary({ assets: [rejected] }))).toBeNull();
   });
 
   it('preserves OpenAgenda evidence and removes an unauthorized stale URL', () => {

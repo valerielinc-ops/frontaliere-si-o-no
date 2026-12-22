@@ -1,7 +1,7 @@
 {
   "crawlerKey": "balgrist",
-  "assembledAt": "2026-12-21T22:41:50.069Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:47:35.486Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "balgrist-967e64deb1df",
@@ -34,7 +34,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/unterassistenzaerztin-unterassistenzarzt-m-w-d/472773d4-49b7-4f96-8c96-01e11f1a23bb",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.266Z",
+      "crawledAt": "2026-12-22T09:46:50.276Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -73,6 +73,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistenzarztin-unterassistenzarzt-m-w-d-100-balgrist-zurich"
+        ],
+        "en": [
+          "unterassistenzarztin-unterassistenzarzt-m-w-d-100-balgrist-zurich"
+        ],
+        "fr": [
+          "unterassistenzarztin-unterassistenzarzt-m-w-d-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.465Z",
@@ -90,7 +96,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.266Z",
+      "validThrough": "2027-01-21T09:46:50.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +131,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/ausbildung-pflegefachfrau-pflegefachmann-hf/442019ee-c1b3-440a-89ee-ddd947e52dfb",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.263Z",
+      "crawledAt": "2026-12-22T09:46:50.271Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -163,6 +169,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ausbildung-pflegefachfrau-pflegefachmann-hf-balgrist-zurich"
+        ],
+        "en": [
+          "ausbildung-pflegefachfrau-pflegefachmann-hf-balgrist-zurich"
+        ],
+        "fr": [
+          "ausbildung-pflegefachfrau-pflegefachmann-hf-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.464Z",
@@ -180,7 +192,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.263Z",
+      "validThrough": "2027-01-21T09:46:50.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -215,7 +227,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/konservativ-taetige-r-oberaerztin-oberarzt-w-m-d-50/bf3f3cf1-9ad9-49b9-a16e-66a05e1d06f8",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.260Z",
+      "crawledAt": "2026-12-22T09:46:50.268Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -290,7 +302,8 @@
         ],
         "en": [
           "senior-physician-senior-physician-for-internal-medicine-60-100-universitatsklinik-balgrist-zurich",
-          "senior-physician-senior-physician-for-internal-medicine-80-100-universitatsklinik-balgrist-zurich"
+          "senior-physician-senior-physician-for-internal-medicine-80-100-universitatsklinik-balgrist-zurich",
+          "konservativ-tatige-r-oberarztin-oberarzt-w-m-d-50-100-balgrist-zurich"
         ],
         "de": [
           "oberarztin-oberarzt-fur-innere-medizin-60-100-balgrist-zurich",
@@ -298,7 +311,8 @@
         ],
         "fr": [
           "medecin-principal-medecin-principal-pour-la-medecine-interne-60-100-universitatsklinik-balgrist-zurich",
-          "medecin-principal-medecin-principal-pour-la-medecine-interne-80-100-universitatsklinik-balgrist-zurich"
+          "medecin-principal-medecin-principal-pour-la-medecine-interne-80-100-universitatsklinik-balgrist-zurich",
+          "konservativ-tatige-r-oberarztin-oberarzt-w-m-d-50-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.462Z",
@@ -316,7 +330,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.260Z",
+      "validThrough": "2027-01-21T09:46:50.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -351,7 +365,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/assistenzaerztin-assistenzarzt-fuer-fremdjahr-w-m-d-60/99979dcb-6640-41bd-867d-044d3bc1a98c",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.256Z",
+      "crawledAt": "2026-12-22T09:46:50.265Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -402,6 +416,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-fur-fremdjahr-w-m-d-60-100-balgrist-zurich"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-fur-fremdjahr-w-m-d-60-100-balgrist-zurich"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-fur-fremdjahr-w-m-d-60-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.461Z",
@@ -419,7 +439,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.256Z",
+      "validThrough": "2027-01-21T09:46:50.265Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -454,7 +474,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/oberaerztin-oberarzt-poliklinik-chiropraktische-medizin-w-m-d-60/34fba0aa-38cd-41d6-9787-b6c0f7e28279",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.253Z",
+      "crawledAt": "2026-12-22T09:46:50.261Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -480,6 +500,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-poliklinik-chiropraktische-medizin-w-m-d-60-100-balgrist-zurich"
+        ],
+        "en": [
+          "oberarztin-oberarzt-poliklinik-chiropraktische-medizin-w-m-d-60-100-balgrist-zurich"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-poliklinik-chiropraktische-medizin-w-m-d-60-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.459Z",
@@ -497,7 +523,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.253Z",
+      "validThrough": "2027-01-21T09:46:50.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -531,7 +557,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/assistenzaerztin-assistenzarzt-w-m-d-chiropraktische-medizin-50/64f33a9c-a599-4998-bdb1-6ba8ccc22858",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.250Z",
+      "crawledAt": "2026-12-22T09:46:50.258Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -573,6 +599,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-w-m-d-chiropraktische-medizin-50-100-balgrist-zurich"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-w-m-d-chiropraktische-medizin-50-100-balgrist-zurich"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-w-m-d-chiropraktische-medizin-50-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.456Z",
@@ -590,7 +622,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.250Z",
+      "validThrough": "2027-01-21T09:46:50.258Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -625,7 +657,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/assistenzaerztin-assistenzarzt-w-m-d-spitalrotation-chiropraktik-50/485e51a4-e0cb-4e12-bc5a-89249d7615e7",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.247Z",
+      "crawledAt": "2026-12-22T09:46:50.254Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -651,6 +683,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-w-m-d-spitalrotation-chiropraktik-50-100-balgrist-zurich"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-w-m-d-spitalrotation-chiropraktik-50-100-balgrist-zurich"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-w-m-d-spitalrotation-chiropraktik-50-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.454Z",
@@ -668,7 +706,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.247Z",
+      "validThrough": "2027-01-21T09:46:50.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -703,7 +741,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/leitung-poliklinik-chiropraktische-medizin-w-m-d-50/595b0b23-064f-47ff-9b2e-efed9d31164f",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.243Z",
+      "crawledAt": "2026-12-22T09:46:50.250Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -735,10 +773,12 @@
           "leitung-poliklinik-chiropraktische-medizin-w-m-d-50-100-balgrist-zurich"
         ],
         "en": [
-          "director-chiropractic-medicine-outpatient-clinic-m-f-d-50-100-universitatsklinik-balgrist-zurich"
+          "director-chiropractic-medicine-outpatient-clinic-m-f-d-50-100-universitatsklinik-balgrist-zurich",
+          "leitung-poliklinik-chiropraktische-medizin-w-m-d-50-100-balgrist-zurich"
         ],
         "fr": [
-          "directeur-clinique-de-medecine-chiropratique-h-f-50-100-universitatsklinik-balgrist-zurich"
+          "directeur-clinique-de-medecine-chiropratique-h-f-50-100-universitatsklinik-balgrist-zurich",
+          "leitung-poliklinik-chiropraktische-medizin-w-m-d-50-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.458Z",
@@ -756,7 +796,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.243Z",
+      "validThrough": "2027-01-21T09:46:50.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -791,7 +831,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/zivildiensteinsaetze/b0092019-e664-4e7a-90a8-840944d781fa",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.240Z",
+      "crawledAt": "2026-12-22T09:46:50.246Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -825,6 +865,12 @@
         ],
         "it": [
           "zivildiensteinsatze-balgrist-zurich"
+        ],
+        "en": [
+          "zivildiensteinsatze-balgrist-zurich"
+        ],
+        "fr": [
+          "zivildiensteinsatze-balgrist-zurich"
         ]
       },
       "previousSlugs": [
@@ -848,7 +894,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.240Z",
+      "validThrough": "2027-01-21T09:46:50.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -883,7 +929,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/spitalrotation-chiropraktik-notfall-fuer-chiropraktoren-und-chiropraktorinnen-in-weiterbildung-w-m-d/39d83a26-7285-41a1-a514-56fcf624c592",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.235Z",
+      "crawledAt": "2026-12-22T09:46:50.242Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -935,6 +981,12 @@
       "previousSlugsByLocale": {
         "it": [
           "spitalrotation-chiropraktik-notfall-fur-chiropraktoren-und-chiropraktorinnen-in"
+        ],
+        "en": [
+          "spitalrotation-chiropraktik-notfall-fur-chiropraktoren-und-chiropraktorinnen-in"
+        ],
+        "fr": [
+          "spitalrotation-chiropraktik-notfall-fur-chiropraktoren-und-chiropraktorinnen-in"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.449Z",
@@ -952,7 +1004,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.235Z",
+      "validThrough": "2027-01-21T09:46:50.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -987,7 +1039,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/fachchiropraktor-in-supervisor-in-w-m-d-mittwochnachmittag-donnerstag-oder-freitagvormittag/0de90861-c9b1-44d7-aaf7-e4b94b2d7d57",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.231Z",
+      "crawledAt": "2026-12-22T09:46:50.238Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1048,6 +1100,12 @@
         ],
         "de": [
           "fachchiropraktor-in-supervisor-in-w-m-d-10-mittwochnachmittag-donnerstag-oder-freitagvormittag-universitatsklinik"
+        ],
+        "en": [
+          "fachchiropraktor-in-supervisor-in-w-m-d-10-mittwochnachmittag-donnerstag-oder"
+        ],
+        "fr": [
+          "fachchiropraktor-in-supervisor-in-w-m-d-10-mittwochnachmittag-donnerstag-oder"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.444Z",
@@ -1065,7 +1123,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.231Z",
+      "validThrough": "2027-01-21T09:46:50.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1100,7 +1158,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/fachchiropraktor-in-supervisor-in-w-m-d-im-stundenlohn/3aaf8164-ebe3-48aa-b643-6e9cb688d3c6",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.228Z",
+      "crawledAt": "2026-12-22T09:46:50.232Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1157,6 +1215,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachchiropraktor-in-supervisor-in-w-m-d-im-stundenlohn-balgrist-zurich"
+        ],
+        "en": [
+          "fachchiropraktor-in-supervisor-in-w-m-d-im-stundenlohn-balgrist-zurich"
+        ],
+        "fr": [
+          "fachchiropraktor-in-supervisor-in-w-m-d-im-stundenlohn-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.442Z",
@@ -1174,7 +1238,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.228Z",
+      "validThrough": "2027-01-21T09:46:50.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1209,7 +1273,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/fachfrau-apotheke-fachmann-apotheke-oder-drogistin-drogisten-m-w-d-40/68ae5030-0468-42a7-9359-edaeab7d9438",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.225Z",
+      "crawledAt": "2026-12-22T09:46:50.228Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1253,6 +1317,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-apotheke-fachmann-apotheke-oder-drogistin-drogisten-m-w-d-40-100-balgrist-zurich"
+        ],
+        "en": [
+          "fachfrau-apotheke-fachmann-apotheke-oder-drogistin-drogisten-m-w-d-40-100-balgrist-zurich"
+        ],
+        "fr": [
+          "fachfrau-apotheke-fachmann-apotheke-oder-drogistin-drogisten-m-w-d-40-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:10.423Z",
@@ -1270,7 +1340,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.225Z",
+      "validThrough": "2027-01-21T09:46:50.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1305,7 +1375,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/dipl-pflegefachperson-hf-fh-50/5ff9077b-1b64-467e-912d-28ed3afc01a2",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.222Z",
+      "crawledAt": "2026-12-22T09:46:50.224Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1341,10 +1411,12 @@
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-50-100-universitatsklinik-balgrist-zurich",
-          "dipl-care-professional-hf-fh-50-100-universitatsklinik-balgrist-zurich-9704ef"
+          "dipl-care-professional-hf-fh-50-100-universitatsklinik-balgrist-zurich-9704ef",
+          "dipl-pflegefachperson-hf-fh-50-100-balgrist-zurich"
         ],
         "fr": [
-          "infirmier-e-diplome-e-hf-fh-50-100-universitatsklinik-balgrist-zurich"
+          "infirmier-e-diplome-e-hf-fh-50-100-universitatsklinik-balgrist-zurich",
+          "dipl-pflegefachperson-hf-fh-50-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-07-14T22:20:58.778Z",
@@ -1362,7 +1434,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.222Z",
+      "validThrough": "2027-01-21T09:46:50.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1397,7 +1469,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/academic-fellow-neuro-urology-m-w-d/11886ef1-0c7d-48da-b341-faa720768adb",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.219Z",
+      "crawledAt": "2026-12-22T09:46:50.219Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1423,6 +1495,9 @@
       "previousSlugsByLocale": {
         "it": [
           "academic-fellow-neuro-urology-m-w-d-80-100-balgrist-zurich"
+        ],
+        "fr": [
+          "academic-fellow-neuro-urology-m-w-d-80-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-07-22T12:25:59.060Z",
@@ -1440,7 +1515,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.219Z",
+      "validThrough": "2027-01-21T09:46:50.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1474,7 +1549,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/medizinische-praxisassistenz-efz-w-m-d-80/e1704157-175c-44f5-8d63-60914a370cec",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.215Z",
+      "crawledAt": "2026-12-22T09:46:50.214Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1523,7 +1598,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.215Z",
+      "validThrough": "2027-01-21T09:46:50.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1558,7 +1633,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/dipl-expertin-dipl-experten-anaesthesiepflege-nds-hf-m-w-d-80/e79ee1fd-6b6a-4f12-a49e-577171d769a0",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.212Z",
+      "crawledAt": "2026-12-22T09:46:50.210Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1620,7 +1695,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.212Z",
+      "validThrough": "2027-01-21T09:46:50.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1730,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/dipl-pflegefachperson-hf-fh-oder-eine-fachperson-gesundheit-m-w-d-50/01342773-8d0c-48b1-81cc-4f74b92219bd",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.209Z",
+      "crawledAt": "2026-12-22T09:46:50.206Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1706,7 +1781,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.209Z",
+      "validThrough": "2027-01-21T09:46:50.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1741,7 +1816,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/oberaerztin-oberarzt-sport-und-bewegungsmedizin-mit-facharzttitel-allgemeine-innere-medizin-oder-physikalische-medizin-und-rehabilitation-pmr-w-m-d-80/632f4ee1-b44c-4fdb-953f-32ce39d8f1bf",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.206Z",
+      "crawledAt": "2026-12-22T09:46:50.202Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1790,7 +1865,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.206Z",
+      "validThrough": "2027-01-21T09:46:50.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1825,7 +1900,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/leitung-technischer-dienst-m-w-d/46d92451-f90b-4434-b956-005d09114380",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.202Z",
+      "crawledAt": "2026-12-22T09:46:50.196Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1874,7 +1949,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.202Z",
+      "validThrough": "2027-01-21T09:46:50.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1909,7 +1984,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/mitarbeiterin-mitarbeiter-patientenservice-m-w-d-auf-abruf/93757b09-7448-4fb3-bc36-0b0a647156e7",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.199Z",
+      "crawledAt": "2026-12-22T09:46:50.191Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1958,7 +2033,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.199Z",
+      "validThrough": "2027-01-21T09:46:50.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1993,7 +2068,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/pflegeexpertin-pflegeexperten-cns-m-w-d-80/463d7434-21ce-4104-adde-c4383c772d64",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.195Z",
+      "crawledAt": "2026-12-22T09:46:50.186Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2019,6 +2094,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegeexpertin-pflegeexperten-cns-m-w-d-80-100-balgrist-zurich"
+        ],
+        "en": [
+          "pflegeexpertin-pflegeexperten-cns-m-w-d-80-100-balgrist-zurich"
+        ],
+        "fr": [
+          "pflegeexpertin-pflegeexperten-cns-m-w-d-80-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-08-14T21:36:52.066Z",
@@ -2036,7 +2117,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.195Z",
+      "validThrough": "2027-01-21T09:46:50.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2071,7 +2152,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/co-dozentin-co-dozent-studiengang-chiropraktische-medizin-w-m-d-auf-stundenlohnbasis/e3e9b43e-ba3d-4446-b25f-a9929b8ed864",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.193Z",
+      "crawledAt": "2026-12-22T09:46:50.182Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2120,7 +2201,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:40:51.193Z",
+      "validThrough": "2027-01-25T09:46:50.182Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2155,7 +2236,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/dipl-expertin-dipl-experten-intensivpflege-oder-dipl-pflegefachperson-hf-ndk-ueberwachungspflege-w-m-d-50/2aae00d6-1b34-4ee6-b214-4af6ddefb1ea",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.190Z",
+      "crawledAt": "2026-12-22T09:46:50.177Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2204,7 +2285,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:40:51.190Z",
+      "validThrough": "2027-01-27T09:46:50.177Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2239,7 +2320,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/fachperson-gesundheit-m-w-d-50/9537bf1f-f6fc-4c32-ab31-bb51e4e8b49b",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.187Z",
+      "crawledAt": "2026-12-22T09:46:50.173Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2288,7 +2369,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:40:51.187Z",
+      "validThrough": "2027-02-03T09:46:50.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2323,7 +2404,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/co-dozent-co-dozentin-studiengang-chiropraktische-medizin-w-m-d-auf-stundenlohnbasis-befristet-vom-01-09-2027-31-05-2028/880b670a-23c5-4b6f-b9f7-2cf51ffa8b32",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.184Z",
+      "crawledAt": "2026-12-22T09:46:50.167Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2372,7 +2453,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:40:51.184Z",
+      "validThrough": "2027-02-16T09:46:50.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2407,7 +2488,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/dozent-dozentin-studiengang-chiropraktische-medizin-w-m-d/a0f2a929-ee7e-4a19-aff5-c62557609cab",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.180Z",
+      "crawledAt": "2026-12-22T09:46:50.163Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2456,7 +2537,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:40:51.180Z",
+      "validThrough": "2027-02-16T09:46:50.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2490,7 +2571,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/physiotherapeutin-physiotherapeut-w-m-d/9ee6b98c-86da-4475-b680-fd0e31fb5cff",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.176Z",
+      "crawledAt": "2026-12-22T09:46:50.159Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2537,7 +2618,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.176Z",
+      "validThrough": "2027-01-21T09:46:50.159Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2572,7 +2653,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/leitung-pflege-notfall-w-m-d-80/d0c1a447-b3fe-4bc3-b825-f42a7209d8aa",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.172Z",
+      "crawledAt": "2026-12-22T09:46:50.151Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2600,6 +2681,12 @@
         "it": [
           "leitung-pflege-notfall-w-m-d-80-100-balgrist-zurich",
           "gestione-della-cura-di-emergenza-m-f-d-80-100-universitatsklinik-balgrist-zurich"
+        ],
+        "en": [
+          "leitung-pflege-notfall-w-m-d-80-100-balgrist-zurich"
+        ],
+        "fr": [
+          "leitung-pflege-notfall-w-m-d-80-100-balgrist-zurich"
         ]
       },
       "firstSeenAt": "2026-10-13T21:17:20.662Z",
@@ -2617,7 +2704,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.172Z",
+      "validThrough": "2027-01-21T09:46:50.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2651,7 +2738,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/arztsekretaerin-arztsekretaer-technische-orthopaedie/ea03abe0-feaf-436f-9e28-a96406711959",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.165Z",
+      "crawledAt": "2026-12-22T09:46:50.144Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2700,7 +2787,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:40:51.165Z",
+      "validThrough": "2027-03-03T09:46:50.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2735,7 +2822,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/fachperson-gesundheit-m-w-d-80/2e754bc5-97ae-47f8-90b5-00e2fe4049a9",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.161Z",
+      "crawledAt": "2026-12-22T09:46:50.129Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2784,7 +2871,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:40:51.161Z",
+      "validThrough": "2027-01-21T09:46:50.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2819,7 +2906,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/mitarbeiterin-mitarbeiter-patientenservice-m-w-d-befristet/1bf1da62-f403-4e15-9dbf-70adc288e00b",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.158Z",
+      "crawledAt": "2026-12-22T09:46:50.126Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2868,7 +2955,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:40:51.158Z",
+      "validThrough": "2027-03-05T09:46:50.126Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2902,7 +2989,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/mitarbeiterin-mitarbeiter-hauswirtschaft-stationen-am-wochenende-und-feiertage-w-m-d/37c75902-55f4-44d0-9ace-9e8b6198b7b4",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.155Z",
+      "crawledAt": "2026-12-22T09:46:50.123Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2951,7 +3038,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:40:51.155Z",
+      "validThrough": "2027-02-01T09:46:50.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2986,7 +3073,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/mitarbeiterin-mitarbeiter-hauswirtschaft-am-abend-w-m-d-befristet-fuer-2-monate/d041ab6e-60db-47d0-96fa-beb4d030834e",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.150Z",
+      "crawledAt": "2026-12-22T09:46:50.119Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3035,7 +3122,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:40:51.150Z",
+      "validThrough": "2027-03-18T09:46:50.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3069,7 +3156,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/lehrstelle-als-kauffrau-kaufmann-efz-m-w-d/5c669da0-9e43-48af-9f59-9e71294747ad",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.145Z",
+      "crawledAt": "2026-12-22T09:46:50.116Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3118,7 +3205,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:40:51.145Z",
+      "validThrough": "2027-03-18T09:46:50.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3153,7 +3240,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/freiwillige-mitarbeitende-bis-zu-6-std-pro-woche/a0b6a18a-f6f8-41e8-bcb6-dc726b284bad",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.140Z",
+      "crawledAt": "2026-12-22T09:46:50.110Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3202,7 +3289,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:40:51.140Z",
+      "validThrough": "2027-03-18T09:46:50.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3237,7 +3324,7 @@
       "url": "https://jobs.balgrist.ch/offene-stellen/fachfrau-fachmann-apotheke-m-w-d/5c75ec0e-19a3-41a3-a47d-c3e090eeb4fe",
       "source": "Universitätsklinik Balgrist Dedicated Parser (Prospective medium 1002177)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:40:51.101Z",
+      "crawledAt": "2026-12-22T09:46:50.078Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3286,7 +3373,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:40:51.101Z",
+      "validThrough": "2027-03-18T09:46:50.078Z",
       "validThroughSource": "last-observed-window"
     },
     {

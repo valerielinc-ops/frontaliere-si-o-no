@@ -275,14 +275,37 @@ function recordsFrom(value) {
   return [];
 }
 
-export function selectEventImageAsset(event, registry) {
-  const records = recordsFrom(registry).filter((record) => record?.scope === 'event-library'
+function publishableEventImageRecords(registry) {
+  return recordsFrom(registry).filter((record) => record?.scope === 'event-library'
     && record?.imageUrl?.startsWith(EVENT_IMAGE_LIBRARY_PREFIX)
     && record?.assetId
     && (record?.license === GENERATED_IMAGE_LICENSE || isLicensedPhotoRecord(record))
     && (Array.isArray(registry)
       ? validateGeneratedImageRecord(record).valid
       : validateGeneratedImageRecordWithRegistry(record, registry).valid));
+}
+
+/** Prepared library -> its publishable records. Only this module can fill it. */
+const PREPARED_LIBRARIES = new WeakMap();
+
+/**
+ * Validate the registry once for a whole pass over many events.
+ *
+ * Which records may be published depends on the registry alone, never on the
+ * event, but validating one record re-reads the complete legacy contract, so
+ * the check is quadratic in the library. Repeating it for each of 21,533
+ * events took ~87% of `events-seo-pages`. The snapshot is taken here: a
+ * registry changed afterwards must be prepared again.
+ */
+export function prepareEventImageLibrary(registry) {
+  const prepared = Object.freeze({});
+  PREPARED_LIBRARIES.set(prepared, publishableEventImageRecords(registry));
+  return prepared;
+}
+
+/** `registry` is a raw registry, or the result of `prepareEventImageLibrary()`. */
+export function selectEventImageAsset(event, registry) {
+  const records = PREPARED_LIBRARIES.get(registry) ?? publishableEventImageRecords(registry);
   if (!records.length) return null;
   const category = normalizeEventImageCategory(event);
   const area = normalizeEventImageArea(event);
