@@ -101,19 +101,21 @@ describe('expired job edge R2 publisher plan', () => {
     expect(supersededExpiredJobEdgeGenerations(listed, 'local-9-1')).toEqual([]);
   });
 
-  it('stops the deploy on a failed shard upload only when a section is active', () => {
+  it('stops the deploy on a failed upload only when a section is active', () => {
     const script = fileURLToPath(new URL('../scripts/publish-expired-job-edge-dataset.mjs', import.meta.url));
-    const publish = (requestedSections: string[]) => {
+    // The script asks the CDN for the live manifest: answer 404 without the network.
+    const offlineCdn = 'data:text/javascript,globalThis.fetch=async()=>new Response(null,{status:404})';
+    const publish = (requestedSections: string[], withPage = true) => {
       const distDir = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-job-edge-upload-fails-'));
       tempDirs.push(distDir);
       const writer = createExpiredJobEdgeDatasetWriter({
         distDir: path.join(distDir, 'dist'), locale: 'it', generation: 'run-1-1', template: TEMPLATE,
         coverage: { complete: true }, requestedSections,
       });
-      writer.addPage('/cerca-lavoro-zurigo/expired-engineer/', 'zurigo', { title: 'Ingegnere' });
+      if (withPage) writer.addPage('/cerca-lavoro-zurigo/expired-engineer/', 'zurigo', { title: 'Ingegnere' });
       writer.finish();
       // No R2 credentials: the directory upload exits 1 before any network call.
-      const result = spawnSync(process.execPath, [script], {
+      const result = spawnSync(process.execPath, ['--import', offlineCdn, script], {
         cwd: distDir, encoding: 'utf8', env: { PATH: process.env.PATH, BUILD_LOCALE: 'it' },
       });
       return { ...result, localDatasetLeft: fs.existsSync(path.join(distDir, 'dist/edge/expired-jobs/v1/it')) };
@@ -122,6 +124,9 @@ describe('expired job edge R2 publisher plan', () => {
     expect(inactive.status).toBe(0);
     expect(inactive.stderr).toContain('no section is active, deploy continues');
     expect(inactive.localDatasetLeft).toBe(false);
+    const manifestOnly = publish([], false);
+    expect(manifestOnly.status).toBe(0);
+    expect(manifestOnly.stderr).toContain('no section is active, deploy continues');
     const active = publish(['zurigo']);
     expect(active.status).toBe(1);
     expect(active.stderr).toContain('R2 upload failed');

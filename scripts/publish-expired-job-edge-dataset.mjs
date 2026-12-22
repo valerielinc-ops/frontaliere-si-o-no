@@ -195,23 +195,23 @@ export async function publishExpiredJobEdgeDataset({ distDir = path.resolve('dis
     fs.rmSync(localeDir, { recursive: true, force: true });
     return { locale: buildLocale, pageCount: 0, shardCount: 0 };
   }
-  if (manifest.shardIds.length > 0) {
-    try {
+  try {
+    if (manifest.shardIds.length > 0) {
       uploadGeneration(
         path.join(localeDir, manifest.generation),
         `${EXPIRED_JOB_EDGE_DATASET_PREFIX}/${manifest.locale}/${manifest.generation}`,
       );
-    } catch (error) {
-      // With no active section every page is still static: the dataset is only a
-      // rehearsal and must not stop a deploy. The live manifest stays as it is.
-      if (manifest.activeSections.length > 0) throw error;
-      console.warn(`::warning::[expired-job-edge-publish] ${buildLocale}: ${error.message}; no section is active, deploy continues`);
-      fs.rmSync(localeDir, { recursive: true, force: true });
-      return { locale: buildLocale, pageCount: 0, shardCount: 0 };
     }
+    uploadFile(manifestEntry);
+    purgeManifestCache(manifestEntry);
+  } catch (error) {
+    // With no active section every page is still static: the dataset is only a
+    // rehearsal and must not stop a deploy.
+    if (manifest.activeSections.length > 0) throw error;
+    console.warn(`::warning::[expired-job-edge-publish] ${buildLocale}: ${error.message}; no section is active, deploy continues`);
+    fs.rmSync(localeDir, { recursive: true, force: true });
+    return { locale: buildLocale, pageCount: 0, shardCount: 0 };
   }
-  uploadFile(manifestEntry);
-  purgeManifestCache(manifestEntry);
   removeSupersededGenerations(buildLocale, manifest.generation);
   console.log(`[expired-job-edge-publish] ${buildLocale}: ${manifest.pageCount} page records in ${manifest.shardIds.length} shards; manifest published last`);
   fs.rmSync(localeDir, { recursive: true, force: true });
