@@ -181,6 +181,69 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
   });
 });
 
+describe('old vs new cross-border worker guide (2027)', () => {
+  const guide = EVERGREEN_ARTICLES.find((article) => article.id === 'confronto-vecchio-nuovo-frontaliere')!;
+  const oldScenario: SalaryHubScenario = {
+    salary: 80_000,
+    frontierType: 'OLD',
+    maritalStatus: 'SINGLE',
+    children: 0,
+    distanceZone: 'WITHIN_20KM',
+  };
+  const newScenario: SalaryHubScenario = { ...oldScenario, frontierType: 'NEW' };
+  const data: ScenarioDataMap = {
+    scenarios: [oldScenario, newScenario],
+    results: new Map<SalaryHubScenario, SimulationResult>([
+      [oldScenario, { chResident: { netIncomeAnnual: 61_234 }, itResident: { netIncomeAnnual: 58_765 } } as unknown as SimulationResult],
+      [newScenario, { itResident: { netIncomeAnnual: 51_987 } } as unknown as SimulationResult],
+    ]),
+  };
+  const amounts = {
+    it: ['10,20%', '8,10%', 'CHF 612', 'CHF 486', 'CHF 7.344', 'CHF 5.832'],
+    en: ['10.20%', '8.10%', 'CHF 612', 'CHF 486', 'CHF 7,344', 'CHF 5,832'],
+    de: ['10,20 %', '8,10 %', 'CHF 612', 'CHF 486', 'CHF 7.344', 'CHF 5.832'],
+    fr: ['10,20 %', '8,10 %', 'CHF 612', 'CHF 486', 'CHF 7 344', 'CHF 5 832'],
+  } as const;
+
+  it.each(LOCALES)('shows the A0/R0 2027 profiles, localized FAQs and no old net figure in %s', (locale) => {
+    const html = generateArticleHtml(guide, locale, data, NO_DIST);
+    const { document } = new JSDOM(html).window;
+    const cells = [...document.querySelectorAll('.guide-dossier-copy tbody tr')]
+      .slice(0, 2)
+      .map((row) => [...row.querySelectorAll('td')].slice(1).map((cell) => cell.textContent));
+    const [oldRate, newRate, oldMonth, newMonth, oldYear, newYear] = amounts[locale];
+
+    expect(cells).toEqual([
+      ['A0', oldRate, oldMonth, oldYear],
+      ['R0', newRate, newMonth, newYear],
+    ]);
+    expect(document.title).toContain('2027');
+    for (const table of ['A', 'R']) {
+      expect(document.querySelector(
+        `a[href="https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2027/Tabella_${table}_2027.pdf#page=5"]`,
+      )).not.toBeNull();
+    }
+    for (const scenario of [oldScenario, newScenario]) {
+      expect(document.querySelector(`a[href="${buildFullPath(scenario, locale)}"]`)).not.toBeNull();
+    }
+    for (const net of ['61', '58', '51'].map((thousands, i) => [thousands, ['234', '765', '987'][i]])) {
+      expect(html).not.toMatch(new RegExp(`${net[0]}[’'., ]?${net[1]}`));
+    }
+
+    const faqs = guide.faqItems(locale, data);
+    expect(faqs).toHaveLength(4);
+    const schema = extractJsonLd(html).find((s) => s['@type'] === 'FAQPage')!;
+    const entries = schema.mainEntity as Array<{ name: string; acceptedAnswer: { text: string } }>;
+    expect(entries.map((entry) => [entry.name, entry.acceptedAnswer.text])).toEqual(faqs.map((f) => [f.q, f.a]));
+    expect([...document.querySelectorAll('.faq-a')].map((node) => node.textContent)).toEqual(faqs.map((f) => f.a));
+  });
+
+  it('keeps the four localized guides distinct', () => {
+    const leads = LOCALES.map((locale) => guide.body(locale, data));
+    expect(new Set(leads).size).toBe(4);
+  });
+});
+
 describe('20 km salary guide comparison', () => {
   const distanceGuide = EVERGREEN_ARTICLES.find((article) => article.id === 'distanza-confine-20km-frontaliere')!;
   const within: SalaryHubScenario = {
