@@ -3264,7 +3264,9 @@ export async function runSpecInProduction(spec, runtime = {}) {
                 descriptionSufficient: isSufficientVacancyDescription(description),
                 reason: 'geography',
               }) === true;
-            if (expectedDetailFilter) {
+            // An ad that only names a multi-canton region was read correctly:
+            // it is filtered, and must not count against the source.
+            if (expectedDetailFilter || decision.declaredMacroRegion === true) {
               expectedGeographyFilters++;
             } else {
               geographyDrops++;
