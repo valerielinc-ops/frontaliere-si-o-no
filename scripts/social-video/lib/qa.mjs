@@ -28,7 +28,21 @@ const round = (n, d = 3) => Math.round(n * 10 ** d) / 10 ** d;
 const mkCheck = (name, ok, detail, extra = {}) => ({ name, ok, detail, ...extra });
 
 export function checkDuration(sec) {
-  return mkCheck('durata', sec >= LIMITS.durationSec.min && sec <= LIMITS.durationSec.max, `${round(sec, 2)} s (ammessi ${LIMITS.durationSec.min}-${LIMITS.durationSec.max})`, { value: sec });
+  return durationCheck('durata', sec, LIMITS.durationSec.min, LIMITS.durationSec.max);
+}
+
+function durationCheck(name, sec, min, max) {
+  return mkCheck(name, sec >= min && sec <= max, `${round(sec, 2)} s (ammessi ${min}-${max})`, { value: sec });
+}
+
+export function checkLongTechnicalDuration(sec) {
+  const { technicalMin, max } = CONFIG.longProfile.durationSec;
+  return durationCheck('durata tecnica long', sec, technicalMin, max);
+}
+
+export function checkLongDeliveryDuration(sec) {
+  const { min, max } = CONFIG.longProfile.durationSec;
+  return durationCheck('durata consegna long', sec, min, max);
 }
 
 export function checkFormat(info, faststart, { width = LIMITS.width, height = LIMITS.height } = {}) {
@@ -322,6 +336,8 @@ export function qaMargins(checks) {
   if (flashes && Number.isFinite(flashes.worst)) parts.push(`lampeggi ${flashes.worst}/${LIMITS.flashesPerSecMax * 2}`);
   const duration = by.get('durata');
   if (duration && Number.isFinite(duration.value)) parts.push(`durata ${round(duration.value, 2)} s (${LIMITS.durationSec.min}-${LIMITS.durationSec.max})`);
+  const longDelivery = by.get('durata consegna long');
+  if (longDelivery && Number.isFinite(longDelivery.value)) parts.push(`durata consegna long ${longDelivery.detail}`);
   return parts.join(', ');
 }
 
@@ -335,10 +351,14 @@ export function summarize(checks) {
 /** Il crop della zona card (con un piccolo margine interno) a bassa risoluzione. */
 export const CARD_CROP = { x: CARD.x + 20, y: CARD.y + 20, w: CARD.w - 40, h: CARD.h - 40 };
 
-export async function runVideoChecks(video, { fps = 30, width = LIMITS.width, height = LIMITS.height, cardRect = CARD } = {}) {
+export async function runVideoChecks(video, { fps = 30, width = LIMITS.width, height = LIMITS.height, cardRect = CARD, profile = 'standard' } = {}) {
   const info = await probe(video);
   const checks = [];
-  checks.push(checkDuration(info.durationSec));
+  if (profile === 'long') {
+    checks.push(checkLongTechnicalDuration(info.durationSec), checkLongDeliveryDuration(info.durationSec));
+  } else {
+    checks.push(checkDuration(info.durationSec));
+  }
   checks.push(checkFormat(info, await isFaststart(video), { width, height }));
   const loud = await measureLoudness(video);
   checks.push(checkLoudness(loud));

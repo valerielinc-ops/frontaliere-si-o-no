@@ -22,6 +22,9 @@ export const KIND_NAMES = ['border', 'job', 'article'];
 
 /** Limiti ammessi per ogni soglia: [min, max]. Fuori → configurazione non valida. */
 const BOUNDS = {
+  'longProfile.words.min': [200, 200], 'longProfile.words.max': [235, 235],
+  'longProfile.scenes.min': [8, 8], 'longProfile.scenes.max': [12, 12],
+  'longProfile.durationSec.technicalMin': [75, 75], 'longProfile.durationSec.min': [80, 80], 'longProfile.durationSec.max': [88, 88],
   'checks.durationSec.min': [15, 59], 'checks.durationSec.max': [30, 59],
   'checks.lufs.target': [-16, -12], 'checks.lufs.tolerance': [0.1, 1.5],
   'checks.truePeakMaxDb': [-6, -1],
@@ -33,6 +36,7 @@ const BOUNDS = {
 };
 const SHAPE = {
   schema: 'number',
+  longProfile: { words: { min: 'number', max: 'number' }, scenes: { min: 'number', max: 'number' }, durationSec: { technicalMin: 'number', min: 'number', max: 'number' } },
   voice: {
     provider: 'string',
     voiceId: 'string',
