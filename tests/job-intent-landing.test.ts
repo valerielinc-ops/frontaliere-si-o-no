@@ -362,13 +362,31 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
   });
 
+  it.each([
+    'Wochenendverfügbarkeit erforderlich',
+    'Wochenendverfügbarkeit ist erforderlich.',
+  ])('accepts required German compound availability: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Wochenendverfügbarkeit ist freiwillig.',
+    'Keine Wochenendverfügbarkeit erforderlich.',
+    'Wochenendverfügbarkeit ist nicht erforderlich.',
+    'Wochenendverfügbarkeit des anderen Teams erforderlich.',
+  ])('excludes German compound availability that is optional, negated or assigned elsewhere: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
     const weekendJobs = Array.from({ length: 5 }, (_, index) => job({
       id: `weekend-${index}`,
       slug: `weekend-${index}`,
-      description: 'Disponibilità al lavoro a turni, domeniche e festivi compresi. Tedesco B2.',
+      description: index === 4
+        ? 'Wochenendverfügbarkeit erforderlich. Deutsch B2.'
+        : 'Disponibilità al lavoro a turni, domeniche e festivi compresi. Tedesco B2.',
       crawledAt: dates(-1),
       postedDate: dates(-1),
     }));
