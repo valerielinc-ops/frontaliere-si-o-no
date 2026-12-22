@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "picnic-stadio-cornaredo",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/picnic-stadio-cornaredo/",
-      "ts": "2026-05-08T00:15:38.773Z",
-      "seed": true
-    },
-    {
-      "id": "malessere-polizia-cantonale-audit",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/malessere-polizia-cantonale-audit/",
-      "ts": "2026-05-08T00:24:20.901Z",
-      "seed": true
-    },
-    {
-      "id": "desiderio-non-chiede-permesso-bufera-sui-cartelloni-di-un-locale-erotico",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/desiderio-non-chiede-permesso-bufera-sui-cartelloni-di-un-locale-erotico/",
-      "ts": "2026-05-08T00:57:24.014Z",
-      "seed": true
-    },
-    {
-      "id": "friburgo-finale-europa-manzambi",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/friburgo-finale-europa-manzambi/",
-      "ts": "2026-05-08T01:06:28.704Z",
-      "seed": true
-    },
-    {
       "id": "legal-insurance-utilita-sicurezza",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/legal-insurance-utilita-sicurezza/",
       "ts": "2026-05-08T01:16:05.126Z",
@@ -6924,6 +6900,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
       "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "assegni-figli-estero",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/assegni-figli-estero/",
+      "ts": "2026-12-22T22:12:49.298Z",
+      "fbPostId": "951226518080080_122134727121272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "migros-ritiro-punti-vendita",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/migros-ritiro-punti-vendita/",
+      "ts": "2026-12-22T22:12:58.275Z",
+      "fbPostId": "951226518080080_122134727145272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Una guida sui redditi esteri si legge partendo dal riferimento che cita.",
+      "copyCta": "Consulta la fonte indicata nella guida."
+    },
+    {
+      "id": "scontro-auto-induno-grotte",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/scontro-auto-induno-grotte/",
+      "ts": "2026-12-22T22:13:05.226Z",
+      "fbPostId": "951226518080080_122134727199272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro oltreconfine: leggi la fonte nel suo contesto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "just-eat-piano-sociale",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/just-eat-piano-sociale/",
+      "ts": "2026-12-22T22:13:12.177Z",
+      "fbPostId": "951226518080080_122134727271272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro oltreconfine: leggi la fonte nel suo contesto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
     }
   ]
 }
