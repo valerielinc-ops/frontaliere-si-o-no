@@ -94,33 +94,46 @@ def read_manifest(request, locators):
     return len(archive)
 
 
+def tenant_selection(provider):
+    if provider == "personio.com":
+        return (
+            r"""SELECT lower(url_host_name) AS tenant
+                FROM captures WHERE fetch_status = 200
+                AND regexp_full_match(lower(url_host_name), ?)
+                AND lower(regexp_extract(url, '^https?://([^/?#]+)(?:[/?#]|$)', 1))
+                    = lower(url_host_name)""",
+            [PERSONIO_HOST],
+        )
+    if provider == "refline.ch":
+        return (
+            r"""SELECT regexp_extract(url, '^https?://apply\.refline\.ch/([0-9]+)(?:[/?#]|$)', 1) AS tenant
+                FROM captures WHERE fetch_status = 200 AND lower(url_host_name) = ?""",
+            [REFLINE_HOST],
+        )
+    raise SliceError("unknown ATS selector")
+
+
 def counts(connection, table, provider):
+    selection, args = tenant_selection(provider)
     with connection.cursor() as cursor:
         cursor.register("captures", table)
-        if provider == "personio.com":
-            result = cursor.execute(
-                r"""SELECT count(*), count(DISTINCT lower(url_host_name))
-                    FROM captures WHERE fetch_status = 200
-                    AND regexp_full_match(lower(url_host_name), ?)
-                    AND lower(regexp_extract(url, '^https?://([^/?#]+)(?:[/?#]|$)', 1))
-                        = lower(url_host_name)""",
-                [PERSONIO_HOST],
-            )
-        elif provider == "refline.ch":
-            result = cursor.execute(
-                r"""WITH matches AS (
-                       SELECT regexp_extract(url, '^https?://apply\.refline\.ch/([0-9]+)(?:[/?#]|$)', 1)
-                           AS tenant
-                       FROM captures WHERE fetch_status = 200 AND lower(url_host_name) = ?
-                    )
-                    SELECT count(*), count(DISTINCT tenant) FROM matches WHERE tenant <> ''""",
-                [REFLINE_HOST],
-            )
-        else:
-            raise SliceError("unknown ATS selector")
-        matching, tenants = result.fetchone()
+        matching, tenants = cursor.execute(
+            f"SELECT count(*), count(DISTINCT tenant) FROM ({selection}) WHERE tenant <> ''", args,
+        ).fetchone()
     return {"rows": table.num_rows, "matching_http_200": matching, "historical_tenants": tenants}
 
+
+def collect_candidate_keys(connection, table, provider):
+    """Return bounded, private keys for an observer, never the pilot CLI report."""
+    selection, args = tenant_selection(provider)
+    with connection.cursor() as cursor:
+        cursor.register("captures", table)
+        keys = cursor.execute(
+            f"SELECT DISTINCT tenant FROM ({selection}) WHERE tenant <> '' ORDER BY tenant LIMIT 2049", args,
+        ).fetchall()
+    if len(keys) > 2048:
+        raise SliceError("ATS observer key cap exceeded")
+    return tuple(row[0] for row in keys)
 
 def paced_requests(request, *, clock=time.monotonic, wait=time.sleep):
     last_start = None
@@ -136,7 +149,7 @@ def paced_requests(request, *, clock=time.monotonic, wait=time.sleep):
     return paced
 
 
-def run_pilot(locator_run, request=None):
+def _inspect(locator_run, request, *, collect_keys=False):
     if locator_run != LOCATOR_RUN:
         raise SliceError("unknown locator run")
     if request is None:
@@ -144,13 +157,19 @@ def run_pilot(locator_run, request=None):
     manifest_bytes = read_manifest(request, LOCATORS)
     budget = RangeBudget(max_bytes=MAX_BYTES - manifest_bytes)
     report = {}
+    keys = {}
     with duckdb.connect(config={"enable_external_access": "false", "threads": 1}) as connection:
         for loc in LOCATORS:
             table, _ = read_projected_group(
                 lambda headers: request(loc.path, headers), loc.etag, loc.ordinal, budget,
                 expected_size=loc.size, expected_chunks=loc.chunk_bytes,
             )
-            report[loc.provider] = counts(connection, table, loc.provider)
+            if collect_keys:
+                keys[loc.provider] = collect_candidate_keys(connection, table, loc.provider)
+            else:
+                report[loc.provider] = counts(connection, table, loc.provider)
+    if collect_keys:
+        return keys
     return {
         "locator_run": LOCATOR_RUN,
         "crawl": CRAWL,
@@ -163,6 +182,17 @@ def run_pilot(locator_run, request=None):
         "providers": report,
         "live_verified": 0,
     }
+
+
+def run_pilot(locator_run, request=None):
+    return _inspect(locator_run, request)
+
+
+def collect_pinned_tenant_keys(locator_run, request):
+    """Private in-memory mode, with a caller-supplied bounded transport."""
+    if request is None:
+        raise SliceError("observer transport is required")
+    return _inspect(locator_run, request, collect_keys=True)
 
 
 def main():
