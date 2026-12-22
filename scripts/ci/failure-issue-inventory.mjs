@@ -404,6 +404,11 @@ export const SCOPED_TIMEOUT_CLOSER = 'scan-job-timeouts-resolve';
  */
 export const SCRIPT_REPORTERS = Object.freeze([
   Object.freeze({
+    script: 'scripts/social-token-health.mjs',
+    closer: 'social-token-health',
+    resolveFlag: '--resolve',
+  }),
+  Object.freeze({
     script: 'scripts/ci/scan-job-timeouts.mjs',
     closer: SCOPED_TIMEOUT_CLOSER,
     resolveFlag: '--resolve',
