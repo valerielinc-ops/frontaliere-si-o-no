@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ffmpeg, measureLoudness } from './media.mjs';
 import { run } from './hf.mjs';
-import { writeWav } from './wav.mjs';
+import { wavInfo, writeWav } from './wav.mjs';
 import { CONFIG } from './config.mjs';
 
 export const LEAD_SILENCE_SEC = 0.3;
@@ -16,6 +16,29 @@ export const SFX_BASE_GAIN = 0.2; // ≈ -14 dB rispetto al picco normalizzato d
 export const MUSIC_BELOW_VOICE_DB = 19;
 const SFX_DIR = fileURLToPath(new URL('../assets/sfx/', import.meta.url));
 const FF = process.env.FFMPEG_BIN || 'ffmpeg';
+
+const CEDAR_LONG_TARGET_SEC = 87.5;
+const MAX_CEDAR_LONG_TEMPO = 1.10;
+
+/** Adatta una sola presa long Cedar lasciando intonazione e proporzioni delle pause a FFmpeg atempo. */
+export async function paceCedarLongVoice(voice, { profile, outPath, tailSec, transcode = ffmpeg }) {
+  if (profile !== 'long' || voice.provider !== 'openai-realtime' || voice.voice !== 'cedar') return { voice, tempo: null };
+
+  const spokenSec = voice.durationMs / 1000;
+  const paddingSec = LEAD_SILENCE_SEC + tailSec;
+  if (spokenSec + paddingSec <= CONFIG.longProfile.durationSec.max) return { voice, tempo: 1 };
+
+  const tempo = spokenSec / (CEDAR_LONG_TARGET_SEC - paddingSec);
+  if (tempo > MAX_CEDAR_LONG_TEMPO) {
+    throw new Error(`voce Cedar long: ${spokenSec.toFixed(2)} s richiedono ${tempo.toFixed(4)}×, oltre il cap ${MAX_CEDAR_LONG_TEMPO.toFixed(2)}×`);
+  }
+  await transcode(['-y', '-i', voice.wavPath, '-af', `atempo=${tempo.toFixed(6)}`, '-c:a', 'pcm_s16le', outPath]);
+  const durationMs = Math.round(wavInfo(outPath).durationSec * 1000);
+  if (!(durationMs > 0)) throw new Error('voce Cedar long: WAV accelerato senza durata valida');
+
+  // I tempi del provider riguarderebbero la presa originale. Il builder rilegge il WAV con ASR.
+  return { voice: { ...voice, wavPath: outPath, durationMs, words: undefined }, tempo };
+}
 
 /** Voce → WAV 48 kHz mono con `LEAD_SILENCE_SEC` di silenzio davanti e `tailSec` in coda. */
 export async function padVoice(inWav, outWav, { tailSec = 1.4 } = {}) {
