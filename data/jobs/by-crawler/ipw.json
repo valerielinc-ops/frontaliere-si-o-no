@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ipw",
-  "assembledAt": "2026-12-21T21:07:40.641Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:50:20.176Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "ipw-24f049048a9e",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Dipl.-Pflegefachfrau---Dipl.-Pflegefachmann-für-die-zentrale-Berufsbildung--4118740",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:06.306Z",
+      "crawledAt": "2026-12-22T11:49:08.710Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -64,6 +64,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-dipl-pflegefachmann-fur-die-zentrale-berufsbildung-ipw-winterthur"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-die-zentrale-berufsbildung-ipw-winterthur"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-die-zentrale-berufsbildung-ipw-winterthur"
         ]
       },
       "firstSeenAt": "2026-10-22T09:19:52.806Z",
@@ -82,7 +88,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:06:06.306Z",
+      "validThrough": "2027-01-21T11:49:08.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +122,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Assistenzärztin--Assistenzarzt--4107936",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:05.914Z",
+      "crawledAt": "2026-12-22T11:49:08.322Z",
       "addressLocality": "Glattbrugg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -171,7 +177,7 @@
       },
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:06:05.914Z",
+      "validThrough": "2027-01-21T11:49:08.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +211,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Zivildienstleistender-Altersbereich--4106751",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:05.461Z",
+      "crawledAt": "2026-12-22T11:49:07.802Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -261,7 +267,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:06:05.461Z",
+      "validThrough": "2027-02-23T11:49:07.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +302,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Pflegefachfrau---Pflegefachmann-HF-oder-FH--4110138",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:05.079Z",
+      "crawledAt": "2026-12-22T11:49:07.407Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -351,7 +357,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:06:05.079Z",
+      "validThrough": "2027-01-21T11:49:07.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +391,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Pflegefachfrau---Pflegefachmann-HF--4119032",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:04.678Z",
+      "crawledAt": "2026-12-22T11:49:07.015Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -444,7 +450,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:06:04.678Z",
+      "validThrough": "2027-01-21T11:49:07.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,7 +484,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Arztsekretärin---Arztsekretär--4118350",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:03.904Z",
+      "crawledAt": "2026-12-22T11:49:06.150Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -531,16 +537,16 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:06:03.904Z",
+      "validThrough": "2027-03-18T11:49:06.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipw-9be092e42ef2",
       "slug": "medico-senior-integrierte-psychiatrie-winterthur-ipw-winterthur",
       "slugByLocale": {
-        "de": "oberarztin-oberarzt-ipw-winterthur",
         "it": "medico-senior-integrierte-psychiatrie-winterthur-ipw-winterthur",
         "en": "senior-physician-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "de": "oberarztin-oberarzt-ipw-winterthur",
         "fr": "medecin-superieur-medecin-superieur-integrierte-psychiatrie-winterthur-ipw-winterthur"
       },
       "company": "Integrierte Psychiatrie Winterthur (ipw)",
@@ -548,24 +554,25 @@
       "companyDomain": "ipw.ch",
       "title": "Oberärztin / Oberarzt",
       "titleByLocale": {
-        "de": "Oberärztin / Oberarzt",
         "it": "medico senior / medico senior",
         "en": "Senior physician / senior physician",
+        "de": "Oberärztin / Oberarzt",
         "fr": "Médecin supérieur / Médecin supérieur"
       },
       "description": "Für die Psychotherapiestation für ältere Menschen am Standort Klinik Schlosstal Winterthur suchen wir Sie Oberärztin / Oberarzt 80 - 100% Winterthur Jetzt bewerben Das sind Ihre Aufgaben\n• Fallverantwortliche Leitung der medizinisch-therapeutischen Behandlung und Betreuung psychisch kranker Menschen, die zumeist über 60 Jahre alt sind\n• Integrative therapeutische Arbeit und Umsetzung fortschrittlicher Behandlungskonzepte in einem interprofessionellen Team\n• In Zusammenarbeit mit Assistenzärzten und Psychologen intensive Vernetzungsarbeit mit den Nachbehandelnden und dem Beziehungsnetz des Patienten\n• Teaching / Coaching der Assistenzärzte und Psychologen Das bringen Sie mit\n• FMH-Titel in Psychiatrie und Psychotherapie oder kurz vor dem Abschluss, bevorzugt mit Interesse am Schwerpunkt Alterspsychiatrie und -psychotherapie (auch als Ausbildungsstelle geeignet)\n• Fortgeschritten in der Facharztausbildung Psychiatrie und Psychotherapie\n• Gute Kommunikations- und Konfliktfähigkeit\n• Teamfähigkeit, Flexibilität und Offenheit für neue Wege\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• CH-Arztdiplom oder bei ausländischen Diplomen Eintrag im MEBEKO-Register Das können Sie erwarten\n• Eine interessante, vielseitige Tätigkeit in einem erfahrenen, engagierten und motivierten Team\n• Angenehmes interprofessionelles Arbeitsklima\n• Gute, breit gefächerte interne Weiterbildungsmöglichkeiten und individuelle persönliche Entwicklungsmöglichkeiten\n• Eigene Kindertagesstätte und Personalrestaurant Eintritt Per 1. Juni oder nach Vereinbarung Ihr Kontakt Mara Moser, Angebotsleiterin Psychotherapiestation für ältere Menschen, T +41 52 264 33 16 Dr. med. Jeannette Werner, Chefärztin Alterspsychiatrie, T +41 52 264 35 37 Bewerbung Wir berücksichtigen nur vollständige Bewerbungsunterlagen. Massgeblich sind die hier aufgeführten Unterlagen. Für diese Position erwarten wir zudem Ihr Motivationsschreiben. Dossiers von Personalvermittlern berücksichtigen wir nicht. Die ipw behandelt Menschen mit allen psychiatrischen Krankheitsbildern von der Kindheit bis ins hohe Alter. Rund 1000 Mitarbeitende sind in den ambulanten, tagesklinischen, stationären und aufsuchenden Angeboten der ipw in Winterthur, Bülach, Dielsdorf und Glattbrugg tätig. Weil es uns alle braucht. Die ipw entdecken\n• Ihre Arbeitgeberin\n\nPensum: 80-100%",
       "descriptionByLocale": {
-        "de": "Für die Psychotherapiestation für ältere Menschen am Standort Klinik Schlosstal Winterthur suchen wir Sie Oberärztin / Oberarzt 80 - 100% Winterthur Jetzt bewerben Das sind Ihre Aufgaben\n• Fallverantwortliche Leitung der medizinisch-therapeutischen Behandlung und Betreuung psychisch kranker Menschen, die zumeist über 60 Jahre alt sind\n• Integrative therapeutische Arbeit und Umsetzung fortschrittlicher Behandlungskonzepte in einem interprofessionellen Team\n• In Zusammenarbeit mit Assistenzärzten und Psychologen intensive Vernetzungsarbeit mit den Nachbehandelnden und dem Beziehungsnetz des Patienten\n• Teaching / Coaching der Assistenzärzte und Psychologen Das bringen Sie mit\n• FMH-Titel in Psychiatrie und Psychotherapie oder kurz vor dem Abschluss, bevorzugt mit Interesse am Schwerpunkt Alterspsychiatrie und -psychotherapie (auch als Ausbildungsstelle geeignet)\n• Fortgeschritten in der Facharztausbildung Psychiatrie und Psychotherapie\n• Gute Kommunikations- und Konfliktfähigkeit\n• Teamfähigkeit, Flexibilität und Offenheit für neue Wege\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• CH-Arztdiplom oder bei ausländischen Diplomen Eintrag im MEBEKO-Register Das können Sie erwarten\n• Eine interessante, vielseitige Tätigkeit in einem erfahrenen, engagierten und motivierten Team\n• Angenehmes interprofessionelles Arbeitsklima\n• Gute, breit gefächerte interne Weiterbildungsmöglichkeiten und individuelle persönliche Entwicklungsmöglichkeiten\n• Eigene Kindertagesstätte und Personalrestaurant Eintritt Per 1. Juni oder nach Vereinbarung Ihr Kontakt Mara Moser, Angebotsleiterin Psychotherapiestation für ältere Menschen, T +41 52 264 33 16 Dr. med. Jeannette Werner, Chefärztin Alterspsychiatrie, T +41 52 264 35 37 Bewerbung Wir berücksichtigen nur vollständige Bewerbungsunterlagen. Massgeblich sind die hier aufgeführten Unterlagen. Für diese Position erwarten wir zudem Ihr Motivationsschreiben. Dossiers von Personalvermittlern berücksichtigen wir nicht. Die ipw behandelt Menschen mit allen psychiatrischen Krankheitsbildern von der Kindheit bis ins hohe Alter. Rund 1000 Mitarbeitende sind in den ambulanten, tagesklinischen, stationären und aufsuchenden Angeboten der ipw in Winterthur, Bülach, Dielsdorf und Glattbrugg tätig. Weil es uns alle braucht. Die ipw entdecken\n• Ihre Arbeitgeberin\n\nPensum: 80-100%",
         "it": "Per l'unità di psicoterapia per le persone anziane presso il sito Klinik Schlosstal Winterthur stiamo cercando voi Oberarzttin / Oberarzt 80 - 100% Winterthur Questi sono i tuoi compiti\n• Responsabile del trattamento medico-terapeutico e della cura delle persone mentalmente malate che hanno più di 60 anni\n• Lavoro terapeutico integrato e realizzazione di concetti di trattamento avanzati in un team interprofessionale\n• In collaborazione con medici e psicologi assistenti, lavoro intensivo di networking con i medici di follow-up e la rete di relazione del paziente\n• Insegnamento / coaching di assistenti medici e psicologi\n• FMH laurea in psichiatria e psicoterapia o poco prima della laurea, preferibilmente con un interesse per l'attenzione alla psichiatria di vecchiaia e psicoterapia (anche adatto come posizione di allenamento)\n• Avanzato nella psichiatria e nella psicoterapia\n• Buona capacità di comunicazione e conflitto\n• Lavoro di squadra, flessibilità e apertura a nuovi percorsi\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Diploma di CH medico o ingresso nel registro MEBEKO per diplomi stranieri\n• Un lavoro interessante e versatile in un team esperto, impegnato e motivato\n• Ambiente di lavoro interprofessionale piacevole\n• Buone, ampie opportunità di formazione interna e singole opportunità di sviluppo personale\n• asilo nido e ristorante personale Ammissione Per 1. Giugno o su appuntamento Il vostro contatto Mara Moser, responsabile della psicoterapia per gli anziani, T +41 52 264 33 16 Dr. med. Jeannette Werner, Chief Medical Officer della Psichiatria dell'età vecchia, T +41 52 264 35 37 Applicazione Consideriamo solo documenti applicativi completi. I documenti pertinenti sono quelli elencati qui. Per questa posizione, ci aspettiamo anche la vostra lettera di motivazione. Non consideriamo i dossier delle agenzie di reclutamento. L'ipw tratta le persone con tutte le condizioni psichiatriche dall'infanzia alla vecchiaia. Circa 1000 dipendenti lavorano nell'ambulatorio, nella clinica diurna, nei servizi ospedalieri e di outreach di ipw in Winterthur, Bülach, Dielsdorf e Glatttbrugg. Perche' ha bisogno di tutti noi. Scopri l'IPW\n• Il tuo datore di lavoro\n\nPenso: 80-100 %",
         "en": "For the psychotherapy unit for older people at the Klinik Schlosstal Winterthur site we are looking for you Oberarzttin / Oberarzt 80 - 100% Winterthur Apply now These are your tasks\n• Head of the medical-therapeutic treatment and care of mentally ill people who are mostly over 60 years old\n• Integrative therapeutic work and implementation of advanced treatment concepts in an interprofessional team\n• In cooperation with assistant doctors and psychologists, intensive networking work with the follow-up physicians and the patient’s relationship network\n• Teaching / coaching of assistant doctors and psychologists\n• FMH degree in psychiatry and psychotherapy or shortly before graduation, preferably with an interest in the focus on old-age psychiatry and psychotherapy (also suitable as a training position)\n• Advanced in specialist training psychiatry and psychotherapy\n• Good communication and conflict capability\n• Teamwork, flexibility and openness to new paths\n• Very good knowledge of German in word and writing\n• CH doctor's diploma or entry in the MEBEKO register for foreign diplomas\n• An interesting, versatile job in an experienced, committed and motivated team\n• Pleasant interprofessional working environment\n• Good, wide-ranging internal training opportunities and individual personal development opportunities\n• Own daycare and staff restaurant Admission Per 1. June or by appointment Your contact Mara Moser, Head of psychotherapy for the elderly, T +41 52 264 33 16 Dr. med. Jeannette Werner, Chief Medical Officer of Old Age Psychiatry, T +41 52 264 35 37 Application We only consider complete application documents. The relevant documents are those listed here. For this position, we also expect your letter of motivation. We do not consider dossiers of recruitment agencies. The ipw treats people with all psychiatric conditions from childhood to old age. Around 1000 employees work in the outpatient, day clinic, inpatient and outreach services of ipw in Winterthur, Bülach, Dielsdorf and Glattbrugg. Because it needs us all. Discover the IPW\n• Your employer\n\nPensum: 80-100 %",
+        "de": "Für die Psychotherapiestation für ältere Menschen am Standort Klinik Schlosstal Winterthur suchen wir Sie Oberärztin / Oberarzt 80 - 100% Winterthur Jetzt bewerben Das sind Ihre Aufgaben\n• Fallverantwortliche Leitung der medizinisch-therapeutischen Behandlung und Betreuung psychisch kranker Menschen, die zumeist über 60 Jahre alt sind\n• Integrative therapeutische Arbeit und Umsetzung fortschrittlicher Behandlungskonzepte in einem interprofessionellen Team\n• In Zusammenarbeit mit Assistenzärzten und Psychologen intensive Vernetzungsarbeit mit den Nachbehandelnden und dem Beziehungsnetz des Patienten\n• Teaching / Coaching der Assistenzärzte und Psychologen Das bringen Sie mit\n• FMH-Titel in Psychiatrie und Psychotherapie oder kurz vor dem Abschluss, bevorzugt mit Interesse am Schwerpunkt Alterspsychiatrie und -psychotherapie (auch als Ausbildungsstelle geeignet)\n• Fortgeschritten in der Facharztausbildung Psychiatrie und Psychotherapie\n• Gute Kommunikations- und Konfliktfähigkeit\n• Teamfähigkeit, Flexibilität und Offenheit für neue Wege\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• CH-Arztdiplom oder bei ausländischen Diplomen Eintrag im MEBEKO-Register Das können Sie erwarten\n• Eine interessante, vielseitige Tätigkeit in einem erfahrenen, engagierten und motivierten Team\n• Angenehmes interprofessionelles Arbeitsklima\n• Gute, breit gefächerte interne Weiterbildungsmöglichkeiten und individuelle persönliche Entwicklungsmöglichkeiten\n• Eigene Kindertagesstätte und Personalrestaurant Eintritt Per 1. Juni oder nach Vereinbarung Ihr Kontakt Mara Moser, Angebotsleiterin Psychotherapiestation für ältere Menschen, T +41 52 264 33 16 Dr. med. Jeannette Werner, Chefärztin Alterspsychiatrie, T +41 52 264 35 37 Bewerbung Wir berücksichtigen nur vollständige Bewerbungsunterlagen. Massgeblich sind die hier aufgeführten Unterlagen. Für diese Position erwarten wir zudem Ihr Motivationsschreiben. Dossiers von Personalvermittlern berücksichtigen wir nicht. Die ipw behandelt Menschen mit allen psychiatrischen Krankheitsbildern von der Kindheit bis ins hohe Alter. Rund 1000 Mitarbeitende sind in den ambulanten, tagesklinischen, stationären und aufsuchenden Angeboten der ipw in Winterthur, Bülach, Dielsdorf und Glattbrugg tätig. Weil es uns alle braucht. Die ipw entdecken\n• Ihre Arbeitgeberin\n\nPensum: 80-100%",
         "fr": "Pour l'unité de psychothérapie pour les personnes âgées sur le site Klinik Schlosstal Winterthur, nous vous recherchons Oberarzttin / Oberarzt 80 - 100% Winterthur Postuler Ce sont vos tâches\n• Responsable du traitement médical et thérapeutique et des soins aux malades mentaux qui ont la plupart du temps plus de 60 ans\n• Travail thérapeutique intégratif et mise en œuvre de concepts de traitement avancés dans une équipe interprofessionnelle\n• En collaboration avec les médecins adjoints et les psychologues, des réseaux intensifs travaillent avec les médecins de suivi et le réseau de relations avec les patients\n• Enseignement / coaching des médecins adjoints et des psychologues\n• Diplôme FMH en psychiatrie et psychothérapie ou peu de temps avant l'obtention du diplôme, de préférence avec un intérêt pour la psychiatrie et la psychothérapie de vieillesse (également adapté comme poste de formation)\n• Avancé en formation spécialisée psychiatrie et psychothérapie\n• Bonne capacité de communication et de conflit\n• Travail d'équipe, flexibilité et ouverture aux nouvelles voies\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Diplôme de médecin ou inscription au registre MEBEKO des diplômes étrangers\n• Un travail intéressant et polyvalent dans une équipe expérimentée, engagée et motivée\n• Environnement de travail interprofessionnel agréable\n• Bonnes possibilités de formation interne et de perfectionnement individuel\n• La garderie et le restaurant du personnel Admission Per 1. Juin ou sur rendez-vous Votre contact Mara Moser, Chef de la psychothérapie pour les personnes âgées, T +41 52 264 33 16 Dr. med. Jeannette Werner, Chief Medical Officer of Old Age Psychiatry, T +41 52 264 35 37 Application Nous ne considérons que les documents de demande complets. Les documents pertinents sont ceux énumérés ici. Pour ce poste, nous attendons également votre lettre de motivation. Nous ne considérons pas les dossiers des agences de recrutement. L'ipw traite les personnes souffrant de toutes les affections psychiatriques de l'enfance à la vieillesse. Environ 1000 employés travaillent dans les services ambulatoires, cliniques de jour, hospitalisés et de proximité d'ipw à Winterthur, Bülach, Dielsdorf et Glattbrugg. Parce qu'il a besoin de nous tous. Découvrez l'IPW\n• Votre employeur\n\nPensum: 80-100 %"
       },
+      "needsRetranslation": false,
       "location": "Winterthur",
       "canton": "ZH",
       "url": "https://live.solique.ch/ipw/de/jobs/Oberärztin---Oberarzt--4119972",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:03.523Z",
+      "crawledAt": "2026-12-22T11:49:05.712Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -583,31 +590,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://live.solique.ch/ipw/de/jobs/Oberärztin---Oberarzt--4119972",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "4119972",
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Winterthur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:06:03.523Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-16T09:21:34.692Z",
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-ipw-winterthur"
@@ -618,7 +605,28 @@
         "fr": [
           "oberarztin-oberarzt-ipw-winterthur"
         ]
-      }
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-ipw-winterthur"
+      ],
+      "firstSeenAt": "2026-09-16T09:21:34.692Z",
+      "salaryMin": 124000,
+      "salaryMax": 173000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 124000,
+          "maxValue": 173000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Winterthur",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-21T11:49:05.712Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipw-8c9c886ce4ca",
@@ -651,7 +659,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Physiotherapeutin---Physiotherapeut-FH--4106367",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:03.093Z",
+      "crawledAt": "2026-12-22T11:49:05.144Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -683,6 +691,12 @@
         ],
         "de": [
           "physiotherapeutin-physiotherapeut-fh-ipw-winterthur"
+        ],
+        "en": [
+          "physiotherapeutin-physiotherapeut-fh-ipw-winterthur"
+        ],
+        "fr": [
+          "physiotherapeutin-physiotherapeut-fh-ipw-winterthur"
         ]
       },
       "firstSeenAt": "2026-10-07T21:31:43.760Z",
@@ -701,7 +715,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:06:03.093Z",
+      "validThrough": "2027-01-21T11:49:05.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -736,7 +750,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Dipl.-Pflegefachfrau---Dipl.-Pflegefachmann-HF-oder-FH-im-Nachtdienst--4108238",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:02.713Z",
+      "crawledAt": "2026-12-22T11:49:04.756Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -785,7 +799,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:06:02.713Z",
+      "validThrough": "2027-02-25T11:49:04.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -819,7 +833,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Pflegefachfrau---Pflegefachmann-HF-im-Nachtdienst--4117752",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:01.901Z",
+      "crawledAt": "2026-12-22T11:49:03.979Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -872,7 +886,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:06:01.901Z",
+      "validThrough": "2027-03-18T11:49:03.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -907,7 +921,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Assistenzärztin---Assistenzarzt--4114545",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:01.461Z",
+      "crawledAt": "2026-12-22T11:49:03.601Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -942,6 +956,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-ipw-winterthur"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-ipw-winterthur"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-ipw-winterthur"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:56.606Z",
@@ -960,7 +980,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:06:01.461Z",
+      "validThrough": "2027-01-21T11:49:03.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -994,7 +1014,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Assistenzärztin---Assistenzarzt-Home-Treatment--4108192",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:01.068Z",
+      "crawledAt": "2026-12-22T11:49:03.195Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1049,7 +1069,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:06:01.068Z",
+      "validThrough": "2027-01-21T11:49:03.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1083,7 +1103,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Praktikantin---Praktikant-Kindertagesstätte--4108179",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:06:00.674Z",
+      "crawledAt": "2026-12-22T11:49:02.817Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1114,6 +1134,12 @@
         "it": [
           "praktikantin-praktikant-kindertagesstatte-ipw-winterthur",
           "intern-internship-day-career-integrierte-psychiatrie-winterthur-ipw-winterthur-97eeb4b644"
+        ],
+        "en": [
+          "praktikantin-praktikant-kindertagesstatte-ipw-winterthur"
+        ],
+        "fr": [
+          "praktikantin-praktikant-kindertagesstatte-ipw-winterthur"
         ]
       },
       "firstSeenAt": "2026-11-04T09:26:20.234Z",
@@ -1132,7 +1158,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:06:00.674Z",
+      "validThrough": "2027-02-02T11:49:02.817Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1224,195 +1250,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-21T21:06:06.336Z"
-    },
-    {
-      "id": "ipw-fdcc221ef476",
-      "slug": "infermiera-diplomata-infermiere-diplomato-per-la-formazione-professionale-centrale-integrierte-psychiatrie-winterthur-ipw-229022d3e3",
-      "slugByLocale": {
-        "it": "infermiera-diplomata-infermiere-diplomato-per-la-formazione-professionale-centrale-integrierte-psychiatrie-winterthur-ipw-229022d3e3",
-        "en": "dipl-nursing-professional-dipl-centralised-vocational-training-nurse-integrierte-psychiatrie-winterthur-ipw-winterthur",
-        "de": "dipl-pflegefachfrau-dipl-pflegefachmann-fur-die-zentrale-berufsbildung-ipw-winterthur",
-        "fr": "dipl-professionnels-des-soins-infirmiers-dipl-infirmiere-en-formation-professionnelle-centralisee-integrierte"
-      },
-      "company": "Integrierte Psychiatrie Winterthur (ipw)",
-      "companyKey": "ipw",
-      "companyDomain": "ipw.ch",
-      "title": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann für die zentrale Berufsbildung",
-      "titleByLocale": {
-        "it": "Infermiera diplomata / Infermiere diplomato per la formazione professionale centrale",
-        "en": "Dipl. Nursing professional / Dipl. Centralised vocational training nurse",
-        "de": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann für die zentrale Berufsbildung",
-        "fr": "Dipl. Professionnels des soins infirmiers / Dipl. Infirmière en formation professionnelle centralisée"
-      },
-      "description": "Für die zentrale Berufsbildung in der Direktion Pflege und Fachdienste am Standort Winterthur suchen wir Sie Dipl. Pflegefachfrau / Dipl. Pflegefachmann für die zentrale Berufsbildung 70% Winterthur Jetzt bewerben Das sind Ihre Aufgaben\n• Professionelle Begleitung und Verantwortung in der Lernprozessgestaltung der FaGe-Lernenden im 1. Lehrjahr\n• Planung, Durchführung und Evaluation von internem Lern- und Bildungsunterricht für FaGe-Lernende\n• Enge Zusammenarbeit mit den Ausbildungsverantwortlichen, den Stationsleitungen und dem weiteren interdisziplinären Team\n• Mitwirkung im Rekrutierungsprozess Das bringen Sie mit\n• Pflegefachdiplom HF/FH mit Erfahrung im psychiatrischen Setting und einer abgeschlossenen pädagogischen Zusatzausbildung (SVEB-1 oder höher)\n• Hohe Fach- und Sozialkompetenz sowie gute kommunikative Fähigkeiten\n• Bei ausländischen Diplomen ist eine SRK - Anerkennung erforderlich Das können Sie erwarten\n• Regelmässige Arbeitszeiten von Montag bis Freitag\n• Ein interessantes und vielfältiges Arbeitsfeld\n• Kindertagesstätte in unmittelbarer Nähe des Arbeitsplatzes Eintritt Per 01.12.2026 oder nach Vereinbarung befristet bis 31.07.2027 Ihr Kontakt Bettina Huber, Leiterin Berufsbildung Pflege Bettina.Huber@ipw.ch , T +41 52 264 38 46 Bewerbung Wir berücksichtigen nur vollständige Bewerbungsunterlagen. Massgebend sind dabei die unter dem Kapitel \"Das wünschen wir uns fürs Bewerbungsdossier\" aufgeführten Unterlagen. Die ipw verlangt kein Motivationsschreiben. Dossiers von Personalvermittlern berücksichtigen wir nicht. Die ipw behandelt Menschen mit allen psychiatrischen Krankheitsbildern von der Kindheit bis ins hohe Alter. Rund 1000 Mitarbeitende sind in den ambulanten, tagesklinischen, stationären und aufsuchenden Angeboten der ipw in Winterthur, Bülach, Dielsdorf und Glattbrugg tätig. Weil es uns alle braucht. Die ipw entdecken\n• Ihre Arbeitgeberin\n\nPensum: 70%",
-      "descriptionByLocale": {
-        "it": "Per la formazione professionale centrale nella gestione e nei servizi specializzati nella posizione Winterthur ti stiamo cercando Dipl. Infermieristica professionale / Dipl. Professionista infermieristico per la formazione professionale centrale 70% Winterthur Questi sono i tuoi compiti\n• Sostegno professionale e responsabilità nella progettazione del processo di apprendimento degli studenti FaGe nel I secolo. Anno di formazione\n• Pianificazione, implementazione e valutazione dell'apprendimento interno e dell'istruzione per gli studenti FaGe\n• Una stretta collaborazione con i responsabili della formazione, la gestione della stazione e l'altro team interdisciplinare\n• Partecipazione al processo di reclutamento\n• Diploma di infermieristica HF/FH con esperienza in ambiente psichiatrico e completato la formazione educativa aggiuntiva (SVEB-1 o superiore)\n• Alto livello di competenza tecnica e sociale e buone capacità di comunicazione\n• Per i diplomi stranieri, è richiesto un SRK - riconoscimento Che ci si può aspettare\n• Ore lavorative regolari da lunedì a venerdì\n• Un campo di lavoro interessante e vario\n• Daycare center nelle immediate vicinanze del posto di lavoro Ingresso Il 01.12.2026 o su appuntamento limitato al 31.07.2027 Il Suo contatto Bettina Huber, Responsabile Formazione Professionale Bettina.Huber@ipw.ch , T +41 52 264 38 46 Applicazione Prendiamo in considerazione solo i documenti applicativi completi. I pertinenti sono i documenti elencati nel capitolo \"Noi desideriamo per il dossier di applicazione\". L'IPW non richiede una lettera di motivazione. Non consideriamo i dossier delle agenzie di reclutamento. L'ipw tratta le persone con tutte le condizioni psichiatriche dall'infanzia alla vecchiaia. Circa 1000 dipendenti lavorano nell'ambulatorio, nella clinica diurna, nei servizi ospedalieri e di outreach di ipw in Winterthur, Bülach, Dielsdorf e Glatttbrugg. Perche' ha bisogno di tutti noi. Scopri l'IPW\n• Il tuo datore di lavoro\n\nPensum: 70%",
-        "en": "For the central vocational training in the management care and specialist services at the location Winterthur we are looking for you Dipl. Nursing professional / Dipl. Nursing professional for central vocational training 70% Winterthur Apply now These are your tasks\n• Professional support and responsibility in the learning process design of FaGe learners in the 1st century. Training year\n• Planning, implementation and evaluation of internal learning and educational instruction for FaGe learners\n• Close cooperation with the training managers, the station management and the other interdisciplinary team\n• Participation in the recruitment process\n• Nursing diploma HF/FH with experience in psychiatric setting and completed additional educational training (SVEB-1 or higher)\n• High level of technical and social competence and good communication skills\n• For foreign diplomas, an SRK - recognition is required That you can expect\n• Regular working hours from Monday to Friday\n• An interesting and diverse field of work\n• Daycare center in the immediate vicinity of the workplace Admission On 01.12.2026 or by appointment limited to 31.07.2027 Your contact Bettina Huber, Head of Vocational Training Care Bettina.Huber@ipw.ch , T +41 52 264 38 46 Application We only take into account complete application documents. Relevant are the documents listed under the chapter \"We wish for the application dossier\". The IPW does not require a letter of motivation. We do not consider dossiers of recruitment agencies. The ipw treats people with all psychiatric conditions from childhood to old age. Around 1000 employees work in the outpatient, day clinic, inpatient and outreach services of ipw in Winterthur, Bülach, Dielsdorf and Glattbrugg. Because it needs us all. Discover the IPW\n• Your employer\n\nPensum: 70%",
-        "de": "Für die zentrale Berufsbildung in der Direktion Pflege und Fachdienste am Standort Winterthur suchen wir Sie Dipl. Pflegefachfrau / Dipl. Pflegefachmann für die zentrale Berufsbildung 70% Winterthur Jetzt bewerben Das sind Ihre Aufgaben\n• Professionelle Begleitung und Verantwortung in der Lernprozessgestaltung der FaGe-Lernenden im 1. Lehrjahr\n• Planung, Durchführung und Evaluation von internem Lern- und Bildungsunterricht für FaGe-Lernende\n• Enge Zusammenarbeit mit den Ausbildungsverantwortlichen, den Stationsleitungen und dem weiteren interdisziplinären Team\n• Mitwirkung im Rekrutierungsprozess Das bringen Sie mit\n• Pflegefachdiplom HF/FH mit Erfahrung im psychiatrischen Setting und einer abgeschlossenen pädagogischen Zusatzausbildung (SVEB-1 oder höher)\n• Hohe Fach- und Sozialkompetenz sowie gute kommunikative Fähigkeiten\n• Bei ausländischen Diplomen ist eine SRK - Anerkennung erforderlich Das können Sie erwarten\n• Regelmässige Arbeitszeiten von Montag bis Freitag\n• Ein interessantes und vielfältiges Arbeitsfeld\n• Kindertagesstätte in unmittelbarer Nähe des Arbeitsplatzes Eintritt Per 01.12.2026 oder nach Vereinbarung befristet bis 31.07.2027 Ihr Kontakt Bettina Huber, Leiterin Berufsbildung Pflege Bettina.Huber@ipw.ch , T +41 52 264 38 46 Bewerbung Wir berücksichtigen nur vollständige Bewerbungsunterlagen. Massgebend sind dabei die unter dem Kapitel \"Das wünschen wir uns fürs Bewerbungsdossier\" aufgeführten Unterlagen. Die ipw verlangt kein Motivationsschreiben. Dossiers von Personalvermittlern berücksichtigen wir nicht. Die ipw behandelt Menschen mit allen psychiatrischen Krankheitsbildern von der Kindheit bis ins hohe Alter. Rund 1000 Mitarbeitende sind in den ambulanten, tagesklinischen, stationären und aufsuchenden Angeboten der ipw in Winterthur, Bülach, Dielsdorf und Glattbrugg tätig. Weil es uns alle braucht. Die ipw entdecken\n• Ihre Arbeitgeberin\n\nPensum: 70%",
-        "fr": "Pour la formation professionnelle centrale dans les soins de gestion et les services spécialisés à l'emplacement Winterthur nous sommes à votre recherche Dipl. Professionnels des soins infirmiers / Dipl. Professionnel infirmier pour la formation professionnelle centrale 70% Winterthur Postuler Ce sont vos tâches\n• Soutien professionnel et responsabilité dans la conception du processus d'apprentissage des apprenants FaGe au 1er siècle. Année de formation\n• Planification, mise en œuvre et évaluation de l'apprentissage interne et de l'enseignement pour les apprenants FaGe\n• Coopération étroite avec les responsables de la formation, la direction de la station et l'autre équipe interdisciplinaire\n• Participation au processus de recrutement\n• Diplôme de soins infirmiers HF/FH avec une expérience en milieu psychiatrique et une formation complémentaire (SVEB-1 ou supérieur)\n• Haute compétence technique et sociale et bonne communication\n• Pour les diplômes étrangers, un SRK - reconnaissance est nécessaire Que vous pouvez attendre\n• Heures de travail régulières du lundi au vendredi\n• Un domaine de travail intéressant et diversifié\n• Centre de garderie à proximité immédiate du lieu de travail Admission Le 01.12.2026 ou sur rendez-vous limité au 31.07.2027 Votre interlocuteur Bettina Huber, Chef de la formation professionnelle Bettina.Huber@ipw.ch , T +41 52 264 38 46 Application Nous ne prenons en compte que les documents de candidature complets. Les documents énumérés dans le chapitre \"Nous souhaitons le dossier de candidature\". L'IPW n'exige pas de lettre de motivation. Nous ne considérons pas les dossiers des agences de recrutement. L'ipw traite les personnes souffrant de toutes les affections psychiatriques de l'enfance à la vieillesse. Environ 1000 employés travaillent dans les services ambulatoires, cliniques de jour, hospitalisés et de proximité d'ipw à Winterthur, Bülach, Dielsdorf et Glattbrugg. Parce qu'il a besoin de nous tous. Découvrez l'IPW\n• Votre employeur\n\nPensum: 70%"
-      },
-      "needsRetranslation": false,
-      "location": "Winterthur",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/ipw/de/jobs/Dipl.-Pflegefachfrau---Dipl.-Pflegefachmann-für-die-zentrale-Berufsbildung--4103706",
-      "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:51:08.626Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8400",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/ipw/de/jobs/Dipl.-Pflegefachfrau---Dipl.-Pflegefachmann-für-die-zentrale-Berufsbildung--4103706",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4103706",
-      "pensumMin": 70,
-      "pensumMax": 70,
-      "pensum": "70%",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-dipl-pflegefachmann-fur-die-zentrale-berufsbildung-ipw-winterthur",
-        "infermiera-diplomata-infermiere-diplomato-per-la-formazione-professionale-centrale-integrierte-psychiatrie-winterthur",
-        "infermiera-diplomata-infermiere-diplomato-per-la-formazione-professionale-centrale-integrierte-psychiatrie-winterthur-ipw-bd18353870",
-        "dipl-pflegefachfrau-dipl-pflegefachmann-per-la-zentrale-berufsbildung-integrierte-psychiatrie-winterthur-ipw-winterthur"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-die-zentrale-berufsbildung-ipw-winterthur",
-          "infermiera-diplomata-infermiere-diplomato-per-la-formazione-professionale-centrale-integrierte-psychiatrie-winterthur",
-          "infermiera-diplomata-infermiere-diplomato-per-la-formazione-professionale-centrale-integrierte-psychiatrie-winterthur-ipw-bd18353870",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-per-la-zentrale-berufsbildung-integrierte-psychiatrie-winterthur-ipw-winterthur"
-        ],
-        "en": [
-          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-die-zentrale-berufsbildung-ipw-winterthur"
-        ],
-        "fr": [
-          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-die-zentrale-berufsbildung-ipw-winterthur"
-        ]
-      },
-      "firstSeenAt": "2026-10-22T09:19:52.806Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Winterthur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:51:08.626Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:56:36.003Z"
-    },
-    {
-      "id": "ipw-099c448b1f2c",
-      "slug": "psicologo-psicologo-integrierte-psychiatrie-winterthur-ipw-winterthur-545956f1ac",
-      "slugByLocale": {
-        "it": "psicologo-psicologo-integrierte-psychiatrie-winterthur-ipw-winterthur-545956f1ac",
-        "en": "psychologin-psychologe-ipw-winterthur",
-        "de": "psychologin-psychologe-ipw-winterthur",
-        "fr": "psychologin-psychologe-ipw-winterthur"
-      },
-      "company": "Integrierte Psychiatrie Winterthur (ipw)",
-      "companyKey": "ipw",
-      "companyDomain": "ipw.ch",
-      "title": "Psychologin / Psychologe",
-      "titleByLocale": {
-        "it": "Psicologo/psicologo",
-        "en": "Psychologist/psychologist",
-        "de": "Psychologin / Psychologe",
-        "fr": "Psychologue/psychologue"
-      },
-      "description": "Für die Jugendstation Sol am Standort Klinik Schlosstal in Winterthur suchen wir Sie Psychologin / Psychologe 80% Winterthur Jetzt bewerben Das sind Ihre Aufgaben\n• Fallführung in Absprache mit dem Oberpsychologen/Oberarzt\n• Mitarbeit an einer qualitativ hochstehenden, evidenzbasierten jugendpsychiatrischen und therapeutischen Betreuung der jugendlichen Patientinnen und Patienten\n• Jugendpsychiatrische und psychologische Diagnostik und Therapie Das bringen Sie mit\n• Begonnene oder fortgeschrittene Fach- und Psychotherapieausbildung\n• Erfahrungen in jugendpsychiatrischer, klinischer und testpsychologischer Diagnostik sowie Erfahrung im akutstationären Setting von Vorteil\n• Gefestigte, initiative und humorvolle Persönlichkeit\n• Team- und Kommunikationsfähigkeit Das können Sie erwarten\n• Interessantes, herausforderndes Tätigkeitsfeld in einer modernen Institution\n• Eigenverantwortliches Arbeiten mit dem notwendigen Freiraum und den dazugehörenden Kompetenzen\n• Interprofessionelles Behandlungsteam\n• Regelmässige Teamsupervision und bedarfsspezifische Fort- und Weiterbildung\n• Eigene Kindertagesstätte und Personalrestaurant Eintritt Per 1. Februar 2027 oder nach Vereinbarung Ihr Kontakt Juliane Günther, Leitende Ärztin | Angebotsleiterin, T +41 52 264 26 68 Bewerbung Wir berücksichtigen nur vollständige Bewerbungsunterlagen. Massgeblich die hier aufgeführten Unterlagen. Die ipw verlangt kein Motivationsschreiben. Dossiers von Personalvermittlern berücksichtigen wir nicht. Die ipw behandelt Menschen mit allen psychiatrischen Krankheitsbildern von der Kindheit bis ins hohe Alter. Rund 1000 Mitarbeitende sind in den ambulanten, tagesklinischen, stationären und aufsuchenden Angeboten der ipw in Winterthur, Bülach, Dielsdorf und Glattbrugg tätig. Weil es uns alle braucht. Die ipw entdecken\n• Ihre Arbeitgeberin\n• Ihr Einsatzbereich\n\nPensum: 80%",
-      "descriptionByLocale": {
-        "it": "Per l'ambulatorio per bambini, adolescenti e giovani adulti nella posizione Winterthur ti stiamo cercando Psicologo 80 - 100% Winterthur Applicare ora Questi sono i tuoi compiti\n• Trattamento di bambini, adolescenti e giovani adulti fino a 25 anni dall'intero spettro diagnostico\n• Gestione dei casi in consultazione con lo psicologo senior o medico senior\n• Diagnosi e terapia psichiatrica e psicoterapeutica infantile e adolescente\n• Collaborazione in una cura psichiatrica e terapeutica basata su prove di alta qualità dei pazienti dall'infanzia a 25. L'anno della vita che portano con loro\n• Formazione avanzata o completa di psicoterapia con almeno 150 lezioni di teoria e 70 sessioni di auto-esperienza, idealmente nella psicoterapia infantile e adolescente\n• Esperienza nella diagnosi psichiatrica, clinica e psicologica del bambino e dell'adolescente nonché nella psicoterapia\n• Godetevi il lavoro con bambini, adolescenti e giovani adulti, così come le loro famiglie e importanti caregiver\n• Buon team e capacità di comunicazione e buona conoscenza del tedesco Si può aspettare che\n• Un campo di attività interessante e stimolante in un'istituzione moderna\n• Lavoro autonomo con lo spazio necessario e le competenze corrispondenti\n• Un'ampia offerta di formazione e supervisione interna ed esterna nonché una partecipazione finanziaria alla formazione di psicoterapia\n• Visione di caduta regolare nel team e formazione specifica per le esigenze\n• Applicato per il riconoscimento come centro di formazione di categoria B per il titolo di formazione continua bambino e psichiatria adolescente e psicoterapia\n• Possibilità di ottenere assegni pranzo\n• Un posto di lavoro situato in posizione centrale in Winterthur Ammissione Come 01.01.2027 o con accordo il vostro contatto PD Dr. Lars Wöckel, Chief Physician | Offer Manager, T +41 52 264 35 24 Applicazione Consideriamo solo documenti applicativi completi. Documenti rilevanti elencati qui. L'IPW non richiede una lettera di motivazione. Non prendiamo in considerazione i fascicoli dei reclutatori. L'ipw tratta le persone con tutte le condizioni psichiatriche dall'infanzia alla vecchiaia. Circa 1000 dipendenti lavorano nell'ambulatorio, nella clinica quotidiana, nei servizi ospedalieri e di outreach di ipw in Winterthur, Bülach, Dielsdorf e Glattbrugg. Perche' ha bisogno di tutti noi. Scopri l'IPW\n• Il tuo datore di lavoro\n• La tua area di applicazione\n\nPensum: 80-100 %",
-        "en": "For the ambulatory for children, adolescents and young adults at the Winterthur location we are looking for you Psychologist 80 - 100% Winterthur Apply now These are your tasks\n• Treatment of children, adolescents and young adults up to the age of 25 from the full diagnostic spectrum\n• Case management in consultation with the senior psychologist or senior physician\n• Child and adolescent psychiatric and psychotherapeutic diagnosis and therapy\n• Collaboration in a high-quality, evidence-based psychiatric and therapeutic care of patients from childhood to 25. The year of life they bring with them\n• Advanced or completed psychotherapy training with at least 150 lessons of theory and 70 sessions of self-experience, ideally in child and adolescent psychotherapy\n• Experience in child and adolescent psychiatric, clinical and test psychological diagnosis as well as in psychotherapy\n• Enjoy working with children, adolescents and young adults as well as their families and important caregivers\n• Good team and communication skills as well as good knowledge of German You can expect that\n• An interesting and challenging field of activity in a modern institution\n• Self-responsible work with the necessary space and the corresponding competencies\n• An extensive internal and external training and supervision offer as well as a financial participation in psychotherapy training\n• Regular fallup vision in the team as well as needs-specific training\n• Applied for recognition as a category B training centre for the title of continuing education child and adolescent psychiatry and psychotherapy\n• Possibility to obtain lunch checks\n• A centrally located workplace in Winterthur Admission As 01.01.2027 or by arrangement your contact PD Dr. Lars Wöckel, Chief Physician | Offering Manager, T +41 52 264 35 24 Application We only consider complete application documents. Relevant documents listed here. The IPW does not require a letter of motivation. We do not take dossiers from recruiters into account. The ipw treats people with all psychiatric conditions from childhood to old age. Around 1000 employees work in the outpatient, daily clinic, inpatient and outreach services of ipw in Winterthur, Bülach, Dielsdorf and Glattbrugg. Because it needs us all. Discover the IPW\n• Your employer\n• Your area of application\n\nPensum: 80-100 %",
-        "de": "Für die Jugendstation Sol am Standort Klinik Schlosstal in Winterthur suchen wir Sie Psychologin / Psychologe 80% Winterthur Jetzt bewerben Das sind Ihre Aufgaben\n• Fallführung in Absprache mit dem Oberpsychologen/Oberarzt\n• Mitarbeit an einer qualitativ hochstehenden, evidenzbasierten jugendpsychiatrischen und therapeutischen Betreuung der jugendlichen Patientinnen und Patienten\n• Jugendpsychiatrische und psychologische Diagnostik und Therapie Das bringen Sie mit\n• Begonnene oder fortgeschrittene Fach- und Psychotherapieausbildung\n• Erfahrungen in jugendpsychiatrischer, klinischer und testpsychologischer Diagnostik sowie Erfahrung im akutstationären Setting von Vorteil\n• Gefestigte, initiative und humorvolle Persönlichkeit\n• Team- und Kommunikationsfähigkeit Das können Sie erwarten\n• Interessantes, herausforderndes Tätigkeitsfeld in einer modernen Institution\n• Eigenverantwortliches Arbeiten mit dem notwendigen Freiraum und den dazugehörenden Kompetenzen\n• Interprofessionelles Behandlungsteam\n• Regelmässige Teamsupervision und bedarfsspezifische Fort- und Weiterbildung\n• Eigene Kindertagesstätte und Personalrestaurant Eintritt Per 1. Februar 2027 oder nach Vereinbarung Ihr Kontakt Juliane Günther, Leitende Ärztin | Angebotsleiterin, T +41 52 264 26 68 Bewerbung Wir berücksichtigen nur vollständige Bewerbungsunterlagen. Massgeblich die hier aufgeführten Unterlagen. Die ipw verlangt kein Motivationsschreiben. Dossiers von Personalvermittlern berücksichtigen wir nicht. Die ipw behandelt Menschen mit allen psychiatrischen Krankheitsbildern von der Kindheit bis ins hohe Alter. Rund 1000 Mitarbeitende sind in den ambulanten, tagesklinischen, stationären und aufsuchenden Angeboten der ipw in Winterthur, Bülach, Dielsdorf und Glattbrugg tätig. Weil es uns alle braucht. Die ipw entdecken\n• Ihre Arbeitgeberin\n• Ihr Einsatzbereich\n\nPensum: 80%",
-        "fr": "Pour l'ambulatoire pour enfants, adolescents et jeunes adultes à l'emplacement Winterthur nous sommes à votre recherche Psychologue 80 - 100% Winterthur Postuler Voici vos tâches\n• Traitement des enfants, des adolescents et des jeunes adultes jusqu'à l'âge de 25 ans à partir du spectre complet du diagnostic\n• Gestion de cas en consultation avec le psychologue ou le médecin principal\n• Diagnostic et thérapie psychiatriques et psychothérapeutiques chez les enfants et les adolescents\n• Collaboration dans le cadre de soins psychiatriques et thérapeutiques de haute qualité et fondés sur des données probantes pour les patients de l'enfance à 25. L'année de la vie qu'ils apportent avec eux\n• Cours de psychothérapie avancé ou complété avec au moins 150 leçons de théorie et 70 séances d'auto-expérience, idéalement en psychothérapie pour enfants et adolescents\n• Expérience dans le diagnostic psychiatrique, clinique et psychologique de l'enfant et de l'adolescent ainsi qu'en psychothérapie\n• Profitez de travailler avec les enfants, les adolescents et les jeunes adultes, ainsi qu'avec leur famille et les soignants importants\n• Bonnes compétences en équipe et en communication ainsi qu'une bonne connaissance de l'allemand\n• Un domaine d'activité intéressant et stimulant dans une institution moderne\n• Travail autoresponsable avec l'espace nécessaire et les compétences correspondantes\n• Une vaste offre de formation et de supervision interne et externe ainsi qu'une participation financière à la formation en psychothérapie\n• Une vision de chute régulière dans l'équipe ainsi qu'une formation spécifique aux besoins\n• Demande de reconnaissance en tant que centre de formation de catégorie B pour le titre de formation continue psychiatrie et psychothérapie des enfants et adolescents\n• Possibilité d'obtenir des chèques déjeuner\n• Un lieu de travail situé au centre de Winterthur Admission Comme 01.01.2027 ou par arrangement de votre contact PD Dr. Lars Wöckel, Médecin en chef Nous ne considérons que les documents de candidature complets. Documents pertinents énumérés ici. L'IPW n'exige pas de lettre de motivation. Nous ne prenons pas en compte les dossiers des recruteurs. L'ipw traite les personnes souffrant de toutes les affections psychiatriques de l'enfance à la vieillesse. Environ 1000 employés travaillent dans les services ambulatoires, cliniques quotidiennes, hospitalisés et de proximité d'ipw à Winterthur, Bülach, Dielsdorf et Glattbrugg. Parce qu'il a besoin de nous tous. Découvrez l'IPW\n• Votre employeur\n• Votre domaine d'application\n\nRécipient: 80-100 %"
-      },
-      "location": "Winterthur",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/ipw/de/jobs/Psychologin---Psychologe--4106448",
-      "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-19T22:51:02.724Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8400",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/ipw/de/jobs/Psychologin---Psychologe--4106448",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4106448",
-      "pensumMin": 80,
-      "pensumMax": 80,
-      "pensum": "80%",
-      "previousSlugs": [
-        "psychologist-psychologist-integrierte-psychiatrie-winterthur-ipw-winterthur",
-        "psychologue-psychologue-integrierte-psychiatrie-winterthur-ipw-winterthur",
-        "psychologin-psychologe-ipw-winterthur",
-        "psicologo-psicologo-integrierte-psychiatrie-winterthur-ipw-winterthur"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "psychologin-psychologe-ipw-winterthur",
-          "psicologo-psicologo-integrierte-psychiatrie-winterthur-ipw-winterthur"
-        ],
-        "en": [
-          "psychologist-psychologist-integrierte-psychiatrie-winterthur-ipw-winterthur"
-        ],
-        "fr": [
-          "psychologue-psychologue-integrierte-psychiatrie-winterthur-ipw-winterthur"
-        ]
-      },
-      "firstSeenAt": "2026-08-28T05:21:58.766Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Winterthur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T22:51:02.724Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:56:36.003Z"
     }
   ]
 }

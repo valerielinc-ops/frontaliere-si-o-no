@@ -1,7 +1,7 @@
 {
   "crawlerKey": "triaplus",
-  "assembledAt": "2026-12-21T21:03:13.223Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:47:07.200Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "triaplus-7447ca6f14b3",
@@ -34,7 +34,7 @@
       "url": "https://karriere.triaplus.ch/jobs/lehrstelle-als-koch-koechin-efz/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:03:03.063Z",
+      "crawledAt": "2026-12-22T11:46:59.265Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -63,6 +63,12 @@
         ],
         "de": [
           "lehrstelle-als-koch-kochin-efz-triaplus-ag-oberwil"
+        ],
+        "en": [
+          "lehrstelle-als-koch-kochin-efz-triaplus-lehrstelle-als-koch-koechin-efz"
+        ],
+        "fr": [
+          "lehrstelle-als-koch-kochin-efz-triaplus-lehrstelle-als-koch-koechin-efz"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:21.692Z",
@@ -81,7 +87,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:03:03.063Z",
+      "validThrough": "2027-01-21T11:46:59.265Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +121,7 @@
       "url": "https://karriere.triaplus.ch/jobs/lehrstelle-als-fachfrau-mann-hauswirtschaft-efz/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:03:02.379Z",
+      "crawledAt": "2026-12-22T11:46:58.604Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -142,6 +148,12 @@
         "it": [
           "lehrstelle-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-triaplus-lehrstelle-als",
           "apprendistato-specialista-in-hotellerie-e-gestione-della-casa-efz-triaplus-ag-oberwil"
+        ],
+        "en": [
+          "lehrstelle-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-triaplus-lehrstelle-als"
+        ],
+        "fr": [
+          "lehrstelle-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-triaplus-lehrstelle-als"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:21.036Z",
@@ -160,7 +172,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:03:02.379Z",
+      "validThrough": "2027-01-21T11:46:58.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +206,7 @@
       "url": "https://karriere.triaplus.ch/jobs/lehrstelle-als-fachmann-frau-betriebsunterhalt-efz/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:03:01.649Z",
+      "crawledAt": "2026-12-22T11:46:57.898Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -221,6 +233,12 @@
         "it": [
           "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-triaplus-lehrstelle-als-fachmann-frau",
           "apprendistato-come-specialista-in-manutenzione-operativa-efz-triaplus-ag-oberwil"
+        ],
+        "en": [
+          "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-triaplus-lehrstelle-als-fachmann-frau"
+        ],
+        "fr": [
+          "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-triaplus-lehrstelle-als-fachmann-frau"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:19.721Z",
@@ -239,7 +257,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:03:01.649Z",
+      "validThrough": "2027-01-21T11:46:57.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -274,7 +292,7 @@
       "url": "https://karriere.triaplus.ch/jobs/elektriker-mitarbeiter-technischer-unterhalt-m-w-d/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:03:00.878Z",
+      "crawledAt": "2026-12-22T11:46:57.209Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -302,13 +320,15 @@
           "mitarbeiter-technischer-unterhalt-m-w-d-triaplus-elektriker-mitarbeiter-technischer"
         ],
         "en": [
-          "mitarbeiter-technischer-unterhalt-m-w-d-triaplus-ag-oberwil"
+          "mitarbeiter-technischer-unterhalt-m-w-d-triaplus-ag-oberwil",
+          "mitarbeiter-technischer-unterhalt-m-w-d-triaplus-elektriker-mitarbeiter-technischer"
         ],
         "de": [
           "mitarbeiter-technischer-unterhalt-m-w-d-triaplus-elektriker-mitarbeiter-technischer"
         ],
         "fr": [
-          "mitarbeiter-technischer-unterhalt-m-w-d-triaplus-ag-oberwil"
+          "mitarbeiter-technischer-unterhalt-m-w-d-triaplus-ag-oberwil",
+          "mitarbeiter-technischer-unterhalt-m-w-d-triaplus-elektriker-mitarbeiter-technischer"
         ]
       },
       "firstSeenAt": "2026-11-05T21:23:17.716Z",
@@ -327,7 +347,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:03:00.878Z",
+      "validThrough": "2027-02-04T11:46:57.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +382,7 @@
       "url": "https://karriere.triaplus.ch/jobs/praktikant-pflege-m-w-d/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:03:00.164Z",
+      "crawledAt": "2026-12-22T11:46:56.496Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -413,7 +433,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:03:00.164Z",
+      "validThrough": "2027-01-21T11:46:56.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -448,7 +468,7 @@
       "url": "https://karriere.triaplus.ch/jobs/ausbildung-zur-diplomierten-pflegefachperson-hf-psychiatrie-2/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:59.471Z",
+      "crawledAt": "2026-12-22T11:46:55.817Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -473,6 +493,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ausbildung-zur-diplomierten-pflegefachperson-hf-psychiatrie-triaplus-ausbildung-zur"
+        ],
+        "en": [
+          "ausbildung-zur-diplomierten-pflegefachperson-hf-psychiatrie-triaplus-ausbildung-zur"
+        ],
+        "fr": [
+          "ausbildung-zur-diplomierten-pflegefachperson-hf-psychiatrie-triaplus-ausbildung-zur"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:19.072Z",
@@ -491,7 +517,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:59.471Z",
+      "validThrough": "2027-01-21T11:46:55.817Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -526,7 +552,7 @@
       "url": "https://karriere.triaplus.ch/jobs/dipl-pflegefachperson-hf-fh-w-m-d-stationaer-gerontostation-2-lebenshaelfte/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:58.772Z",
+      "crawledAt": "2026-12-22T11:46:55.129Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -582,6 +608,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-w-m-d-stationar-gerontostation-2-lebenshalfte-triaplus-dipl"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-w-m-d-stationar-gerontostation-2-lebenshalfte-triaplus-dipl"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-w-m-d-stationar-gerontostation-2-lebenshalfte-triaplus-dipl"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:17.082Z",
@@ -600,7 +632,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:58.772Z",
+      "validThrough": "2027-01-21T11:46:55.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -635,7 +667,7 @@
       "url": "https://karriere.triaplus.ch/jobs/oberaerztin-w-m-d-fuer-kinder-und-jugendpsychiatrie-ambulant-3/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:58.035Z",
+      "crawledAt": "2026-12-22T11:46:54.382Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -705,14 +737,16 @@
           "assistente-medico-m-f-d-per-psichiatria-infantile-e-adolescenziale-ambulatoriale-triaplus-ag-baar"
         ],
         "en": [
-          "assistant-physician-m-f-d-for-child-and-adolescent-psychiatry-outpatient-triaplus-ag-oberwil"
+          "assistant-physician-m-f-d-for-child-and-adolescent-psychiatry-outpatient-triaplus-ag-oberwil",
+          "oberarztin-w-m-d-fur-kinder-und-jugendpsychiatrie-ambulant-triaplus-oberaerztin-w-m-d-fuer"
         ],
         "de": [
           "oberarztin-w-m-d-fur-kinder-und-jugendpsychiatrie-ambulant-triaplus-ag-oberwil",
           "assistenzarzt-m-w-d-fur-kinder-und-jugendpsychiatrie-ambulant-triaplus-assistenzarzt-m-w-d"
         ],
         "fr": [
-          "medecin-assistant-h-f-d-en-psychiatrie-de-l-enfant-et-de-l-adolescent-en-ambulatoire-triaplus-ag-oberwil"
+          "medecin-assistant-h-f-d-en-psychiatrie-de-l-enfant-et-de-l-adolescent-en-ambulatoire-triaplus-ag-oberwil",
+          "oberarztin-w-m-d-fur-kinder-und-jugendpsychiatrie-ambulant-triaplus-oberaerztin-w-m-d-fuer"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:16.436Z",
@@ -731,7 +765,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:58.035Z",
+      "validThrough": "2027-01-21T11:46:54.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -766,7 +800,7 @@
       "url": "https://karriere.triaplus.ch/jobs/oberpsychologin-w-m-d-kinder-und-jugendpsychiatrie-ambulant/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:57.339Z",
+      "crawledAt": "2026-12-22T11:46:53.690Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -834,13 +868,15 @@
           "psychologe-m-w-d-kinder-e-jugendpsychiatrie-triaplus-ag-baar"
         ],
         "en": [
-          "psychologist-m-f-d-child-and-adolescent-psychiatry-triaplus-ag-oberwil"
+          "psychologist-m-f-d-child-and-adolescent-psychiatry-triaplus-ag-oberwil",
+          "oberpsychologin-w-m-d-kinder-und-jugendpsychiatrie-ambulant-triaplus-oberpsychologin-w-m-d"
         ],
         "de": [
           "psychologe-m-w-d-kinder-und-jugendpsychiatrie-triaplus-psychologe-m-w-d-kinder-und"
         ],
         "fr": [
-          "psychologue-m-f-d-psychiatrie-des-enfants-et-des-adolescents-triaplus-ag-oberwil"
+          "psychologue-m-f-d-psychiatrie-des-enfants-et-des-adolescents-triaplus-ag-oberwil",
+          "oberpsychologin-w-m-d-kinder-und-jugendpsychiatrie-ambulant-triaplus-oberpsychologin-w-m-d"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:15.771Z",
@@ -859,7 +895,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:57.339Z",
+      "validThrough": "2027-01-21T11:46:53.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -894,7 +930,7 @@
       "url": "https://karriere.triaplus.ch/jobs/fachperson-gesundheit-akut-und-allgemeinpsychiatrie/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:54.304Z",
+      "crawledAt": "2026-12-22T11:46:52.997Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -919,6 +955,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-akut-und-allgemeinpsychiatrie-triaplus-fachperson-gesundheit-akut"
+        ],
+        "en": [
+          "fachperson-gesundheit-akut-und-allgemeinpsychiatrie-triaplus-fachperson-gesundheit-akut"
+        ],
+        "fr": [
+          "fachperson-gesundheit-akut-und-allgemeinpsychiatrie-triaplus-fachperson-gesundheit-akut"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:15.108Z",
@@ -937,7 +979,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:54.304Z",
+      "validThrough": "2027-01-21T11:46:52.997Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -971,7 +1013,7 @@
       "url": "https://karriere.triaplus.ch/jobs/stv-stationsleiterin-w-m-d-akut-und-allgemeinpsychiatrie/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:53.576Z",
+      "crawledAt": "2026-12-22T11:46:52.148Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -998,7 +1040,11 @@
           "stv-stationsleiterin-w-m-d-akut-und-allgemeinpsychiatrie-station-fur-kurz-und"
         ],
         "en": [
-          "stv-stationsleiterin-m-w-d-akut-und-allgemeinpsychiatrie-station-fur-kurz-und-krisenintervention-triaplus-ag-oberwil"
+          "stv-stationsleiterin-m-w-d-akut-und-allgemeinpsychiatrie-station-fur-kurz-und-krisenintervention-triaplus-ag-oberwil",
+          "stv-stationsleiterin-w-m-d-akut-und-allgemeinpsychiatrie-station-fur-kurz-und"
+        ],
+        "fr": [
+          "stv-stationsleiterin-w-m-d-akut-und-allgemeinpsychiatrie-station-fur-kurz-und"
         ]
       },
       "previousSlugs": [
@@ -1021,7 +1067,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:53.576Z",
+      "validThrough": "2027-01-21T11:46:52.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1102,7 @@
       "url": "https://karriere.triaplus.ch/jobs/ernaehrungsberaterin-w-m-d-im-stundenlohn/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:52.847Z",
+      "crawledAt": "2026-12-22T11:46:51.454Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1112,10 +1158,15 @@
           "ernahrungsberaterin-hf-w-m-d-triaplus-ernaehrungsberaterin-w-m-d-im-stundenlohn"
         ],
         "de": [
-          "ernahrungsberaterin-w-m-d-im-stundenlohn-triaplus-ag-oberwil"
+          "ernahrungsberaterin-w-m-d-im-stundenlohn-triaplus-ag-oberwil",
+          "ernahrungsberaterin-hf-w-m-d-triaplus-ernaehrungsberaterin-w-m-d-im-stundenlohn"
         ],
         "fr": [
-          "dieteticien-ne-m-w-d-au-salaire-horaire-triaplus-ag-oberwil"
+          "dieteticien-ne-m-w-d-au-salaire-horaire-triaplus-ag-oberwil",
+          "ernahrungsberaterin-hf-w-m-d-triaplus-ernaehrungsberaterin-w-m-d-im-stundenlohn"
+        ],
+        "en": [
+          "ernahrungsberaterin-hf-w-m-d-triaplus-ernaehrungsberaterin-w-m-d-im-stundenlohn"
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:13.784Z",
@@ -1134,7 +1185,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:52.847Z",
+      "validThrough": "2027-01-21T11:46:51.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1169,7 +1220,7 @@
       "url": "https://karriere.triaplus.ch/jobs/fachperson-gesundheit-stationaer-gerontostation-2-lebenshaelfte/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:52.122Z",
+      "crawledAt": "2026-12-22T11:46:49.745Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1222,6 +1273,12 @@
           "fachperson-gesundheit-m-w-d-stationar-mit-zusatzfunktion-berufsbildner-auf-der",
           "professionista-della-salute-m-f-d-stazionario-con-funzione-aggiuntiva-di-formatore-nella-stazione-gerontologica-2-meta",
           "fachperson-gesundheit-m-w-d-stationar-auf-der-station-fur-neurokognitive-erkrankungen"
+        ],
+        "en": [
+          "fachperson-gesundheit-m-w-d-stationar-auf-der-station-fur-neurokognitive-erkrankungen"
+        ],
+        "fr": [
+          "fachperson-gesundheit-m-w-d-stationar-auf-der-station-fur-neurokognitive-erkrankungen"
         ]
       },
       "previousSlugs": [
@@ -1246,7 +1303,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:52.122Z",
+      "validThrough": "2027-01-21T11:46:49.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1281,7 +1338,7 @@
       "url": "https://karriere.triaplus.ch/jobs/assistenzaerztin-oder-fachaerztin-w-m-d-ambulant/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:51.437Z",
+      "crawledAt": "2026-12-22T11:46:49.048Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1306,6 +1363,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-oder-facharztin-w-m-d-ambulant-triaplus-assistenzaerztin-oder-fachaerztin"
+        ],
+        "en": [
+          "assistenzarztin-oder-facharztin-w-m-d-ambulant-triaplus-assistenzaerztin-oder-fachaerztin"
+        ],
+        "fr": [
+          "assistenzarztin-oder-facharztin-w-m-d-ambulant-triaplus-assistenzaerztin-oder-fachaerztin"
         ]
       },
       "firstSeenAt": "2026-11-27T09:21:30.036Z",
@@ -1324,7 +1387,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:02:51.437Z",
+      "validThrough": "2027-02-25T11:46:49.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1359,7 +1422,7 @@
       "url": "https://karriere.triaplus.ch/jobs/leitende-aerztin-leitender-arzt-stationaer-mitglied-der-klinikleitung/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:50.718Z",
+      "crawledAt": "2026-12-22T11:46:48.330Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1387,7 +1450,11 @@
           "leitende-arztin-leitender-arzt-stationar-mitglied-der-klinikleitung-triaplus-leitende"
         ],
         "fr": [
-          "leitende-arztin-leitender-arzt-stationar-mitglied-der-klinikleitung-triaplus-ag-oberwil"
+          "leitende-arztin-leitender-arzt-stationar-mitglied-der-klinikleitung-triaplus-ag-oberwil",
+          "leitende-arztin-leitender-arzt-stationar-mitglied-der-klinikleitung-triaplus-leitende"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-stationar-mitglied-der-klinikleitung-triaplus-leitende"
         ]
       },
       "salaryMin": 117000,
@@ -1405,7 +1472,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:02:50.718Z",
+      "validThrough": "2027-03-22T11:46:48.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1440,7 +1507,7 @@
       "url": "https://karriere.triaplus.ch/jobs/psychologin-oder-psychologe-mit-fachtitel-neuropsychologie-m-w-d/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:50.018Z",
+      "crawledAt": "2026-12-22T11:46:47.594Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1489,7 +1556,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:50.018Z",
+      "validThrough": "2027-01-21T11:46:47.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1524,7 +1591,7 @@
       "url": "https://karriere.triaplus.ch/jobs/dipl-pflegefachperson-hf-fh-w-m-d-fuer-psychiatrie-und-psychotherapie-ambulant/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:49.297Z",
+      "crawledAt": "2026-12-22T11:46:45.898Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1575,7 +1642,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:02:49.297Z",
+      "validThrough": "2027-01-21T11:46:45.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1610,7 +1677,7 @@
       "url": "https://karriere.triaplus.ch/jobs/dipl-pflegefachperson-hf-fh-spezialstation-fuer-depressionsbehandlung/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:48.597Z",
+      "crawledAt": "2026-12-22T11:46:45.195Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1661,7 +1728,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:02:48.597Z",
+      "validThrough": "2027-02-15T11:46:45.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1695,7 +1762,7 @@
       "url": "https://karriere.triaplus.ch/jobs/seelsorgerin-w-m-d/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:47.891Z",
+      "crawledAt": "2026-12-22T11:46:44.492Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1748,7 +1815,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:02:47.891Z",
+      "validThrough": "2027-02-22T11:46:44.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1783,7 +1850,7 @@
       "url": "https://karriere.triaplus.ch/jobs/stv-stationsleiterin-m-w-d-gerontostation-fuer-neurokognitive-erkrankungen/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:47.177Z",
+      "crawledAt": "2026-12-22T11:46:43.784Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1834,7 +1901,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:02:47.177Z",
+      "validThrough": "2027-02-24T11:46:43.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1869,7 +1936,7 @@
       "url": "https://karriere.triaplus.ch/jobs/ausbildungspraktikum-sozialpaedagogik-befristet-fuer-6-12-monate-ab-dem-herbstsemester-2027/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:02:46.453Z",
+      "crawledAt": "2026-12-22T11:46:43.063Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1920,7 +1987,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:02:46.453Z",
+      "validThrough": "2027-03-18T11:46:43.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2009,271 +2076,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-21T21:03:03.083Z"
-    },
-    {
-      "id": "triaplus-96fa7296e6be",
-      "slug": "medico-senior-m-f-d-ambulatorio-triaplus-ag-goldau",
-      "slugByLocale": {
-        "it": "medico-senior-m-f-d-ambulatorio-triaplus-ag-goldau",
-        "en": "senior-physician-m-f-d-ambulatory-triaplus-ag-goldau",
-        "de": "oberarztin-w-m-d-ambulant-triaplus-oberaerztin-w-m-d-ambulant",
-        "fr": "medecin-principal-h-f-d-ambulatoire-triaplus-ag-goldau"
-      },
-      "company": "Triaplus AG",
-      "companyKey": "triaplus",
-      "companyDomain": "triaplus.ch",
-      "title": "Oberärztin (w/m/d) ambulant",
-      "titleByLocale": {
-        "it": "Medico senior (m/f/d) ambulatorio",
-        "en": "Senior physician (m/f/d) ambulatory",
-        "de": "Oberärztin (w/m/d) ambulant",
-        "fr": "Ophtalmologiste (h/f/d) ambulant"
-      },
-      "description": "Ihre Aufgaben beinhalten\n• Ambulante psychiatrisch-psychotherapeutische Behandlung und Abklärungen Erwachsener mit Störungsbildern aus dem gesamten psychiatrischen Diagnosespektrum\n• Unterstützung des Stellenleiters bei der Triage neuer Patienten\n• Führen von Gesprächen mit Patientinnen und Patienten, deren Angehöriger, niedergelassenen Kollegen und Mitarbeitern verschiedener Institutionen\n• Zusammenarbeit im multidisziplinären Team mit sozialpsychiatrischer Ausrichtung, bei Bedarf fachlicher Austausch und Kooperation mit der Kinder- und Jugendpsychiatrie\n• Bei Interesse Beteiligung am ambulanten gruppentherapeutischen Angebot, Durchführung von Testdiagnostik zusammen mit dem psychologischen Dienst\n• Supervision von Mitarbeitenden\n• Erstellung verschiedener psychiatrischer Gutachten bei Bedarf\n\nSie bringen dafür mit\n• CH-anerkannter Facharzttitel Psychiatrie und Psychotherapie (MEBEKO Anerkennung)\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Freude an der interdisziplinären Zusammenarbeit und Teamarbeit\n• Gute Kenntnisse Somatik und Psychopharmakotherapie\n• Hohe Affinität und Interesse an psychotherapeutischen und sozialpsychiatrischen Fragestellungen einschliesslich der dafür erforderlichen Dokumentationsarbeit\n• Verhaltenstherapeutische, tiefenpsychologische oder systemische Ausbildung\n• Empathischer Umgang mit Patientinnen und Patienten\n• Bereits gesammelte Führungserfahrung von Vorteil\n\nWir bieten Ihnen\n• Wir sind klein genug, um «familiär» zu sein, für kurze Wege und schnelle Entscheidungen – und so gross, dass Sie hier alle Settings vorfinden und Sie sich spezialisieren/fachlich weiterentwickeln können\n• Eingepieltes, funktionierendes Team\n• Ganz viel Lebensqualität mit mindestens 5 Wochen Ferien, ab 55. Altersjahr 6 Wochen\n• Wir beteiligen uns an Ihren ÖV-Kosten\n• In der Triaplus haben Sie die Möglichkeit zur internen Rotation\n\nViele Gründe sprechen für uns – das sind die Bestseller.\nZu den Bestsellern\n\nTriaplus AG — Psychiatrische Klinik, Goldau (SZ), Schweiz.\n\nBewerbung über das Karriereportal: https://karriere.triaplus.ch/jobs/oberaerztin-w-m-d-ambulant/",
-      "descriptionByLocale": {
-        "it": "Tra i compiti svolti sono il\n• Trattamento psicopsicoterapeutico-psicoterapeutico ambulatoriale ed esame degli adulti con disturbi provenienti dall'intero spettro della diagnosi psico-psico-picica\n• Supporto del responsabile del lavoro nel triage dei nuovi pazienti\n• Condurre conversazioni con pazienti i cui parenti, colleghi e dipendenti affermati di varie istituzioni\n• Collaborazione nel team multidisciplinare con orientamento socio-psico-catrico, se necessario scambio professionale e cooperazione con bambini e psico-aziende giovanili\n• Se interessati a partecipare alla\n\nOfferta terapeutica ambulatoriale di gruppo, conduzione di test diagnostici insieme al servizio psicologico\n• supervisione dei dipendenti\n• preparazione di varie opinioni di esperti psi-diatriani se necessario\n\nPortano con sé\n• Titolo specialista riconosciuto CH Psichiatria e Psicoterapia (riconoscimento MEBEKO)\n• Ottima conoscenza tedesca in termini di parole e scrittura\n• Gioia in cooperazione interdisciplinare e lavoro di gruppo\n• Buona conoscenza Somatica e Psicofarmacoterapia\n• Alta Abilità e interesse per le questioni psicoterapeutiche e psicosamiche sociali, compreso il lavoro di documentazione richiesto a questo scopo\n• Formazione terapeutica, psicologica profonda o sistemica\n• Maneggio empatico dei pazienti\n• Già raccolto\n\nEsperienza di gestione di vantaggio\n\nVi offriamo\n• Siamo abbastanza piccoli per essere \"famiglia\" per brevi distanze e decisioni rapide. e così grande che si possono trovare tutti i Secers qui e si può specializzare / avanzato te stesso\n• Un team ben tenuto\n• Un sacco di qualità della vita con almeno 5 settimane di vacanza, a partire dal 55 ° anno di età 6 settimane\n• Partecipiamo ai costi di trasporto pubblico\n• Nel Triaplus si ha la possibilità di rotazione interna\n\nMolti motivi parlano per noi. questi sono i più venduti.\n\nTriaplus AG. Psichiatrico 1974, Goldau (SZ), Svizzera.\n\nData di nascita: 19.12.1956",
-        "en": "Their tasks include\n• Outpatient psy psy chiatric-psychotherapeutic treatment and examination of adults with disorders from the entire spectrum of psy chiatric diagnosis\n• Support of the job manager in the triage of new patients\n• Conducting conversations with patients whose relatives, established colleagues and employees of various institutions\n• Cooperation in the multidisciplinary team with social psy chiatric orientation, if necessary professional exchange and cooperation with children and youth psy iatrie\n• If interested in participating in the\n\nOutpatient group therapeutic offer, conduct of test diagnostics together with the psychological service\n• supervision of employees\n• preparation of various psy-diatrian expert opinions if necessary\n\nThey bring with them\n• CH-recognised specialist title Psychiatry and Psychotherapy (MEBEKO recognition)\n• Very good German knowledge in word and writing\n• joy in interdisciplinary cooperation and team work\n• Good knowledge Somatics and Psychopharmacotherapy\n• High Aness and interest in psychotherapeutic and social psychosiatric issues including the documentation work required for this purpose\n• Behavioural therapeutic, deep psychological or systemic training\n• Empathic handling of patients\n• Already collected\n\nManagement experience of advantage\n\nWe offer you\n• We are small enough to be \"family\" for short distances and quick decisions – and so big that you can find all the Sicesters here and you can specialize/advanced yourself\n• A well-kept team\n• A lot of quality of life with at least 5 weeks of holidays, from 55th year of age 6 weeks\n• We participate in your public transport costs\n• In the Triaplus you have the possibility of internal rotation\n\nMany reasons speak for us – these are the best sellers.\n\nTriaplus AG — Psychiatric Clinic, Goldau (SZ), Switzerland.\n\nApplication via the career portal: https://krieberschaft.triaplus.ch/jobs/oberaerztin-w-m-d-ambulant/",
-        "de": "Ihre Aufgaben beinhalten\n• Ambulante psychiatrisch-psychotherapeutische Behandlung und Abklärungen Erwachsener mit Störungsbildern aus dem gesamten psychiatrischen Diagnosespektrum\n• Unterstützung des Stellenleiters bei der Triage neuer Patienten\n• Führen von Gesprächen mit Patientinnen und Patienten, deren Angehöriger, niedergelassenen Kollegen und Mitarbeitern verschiedener Institutionen\n• Zusammenarbeit im multidisziplinären Team mit sozialpsychiatrischer Ausrichtung, bei Bedarf fachlicher Austausch und Kooperation mit der Kinder- und Jugendpsychiatrie\n• Bei Interesse Beteiligung am ambulanten gruppentherapeutischen Angebot, Durchführung von Testdiagnostik zusammen mit dem psychologischen Dienst\n• Supervision von Mitarbeitenden\n• Erstellung verschiedener psychiatrischer Gutachten bei Bedarf\n\nSie bringen dafür mit\n• CH-anerkannter Facharzttitel Psychiatrie und Psychotherapie (MEBEKO Anerkennung)\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Freude an der interdisziplinären Zusammenarbeit und Teamarbeit\n• Gute Kenntnisse Somatik und Psychopharmakotherapie\n• Hohe Affinität und Interesse an psychotherapeutischen und sozialpsychiatrischen Fragestellungen einschliesslich der dafür erforderlichen Dokumentationsarbeit\n• Verhaltenstherapeutische, tiefenpsychologische oder systemische Ausbildung\n• Empathischer Umgang mit Patientinnen und Patienten\n• Bereits gesammelte Führungserfahrung von Vorteil\n\nWir bieten Ihnen\n• Wir sind klein genug, um «familiär» zu sein, für kurze Wege und schnelle Entscheidungen – und so gross, dass Sie hier alle Settings vorfinden und Sie sich spezialisieren/fachlich weiterentwickeln können\n• Eingepieltes, funktionierendes Team\n• Ganz viel Lebensqualität mit mindestens 5 Wochen Ferien, ab 55. Altersjahr 6 Wochen\n• Wir beteiligen uns an Ihren ÖV-Kosten\n• In der Triaplus haben Sie die Möglichkeit zur internen Rotation\n\nViele Gründe sprechen für uns – das sind die Bestseller.\nZu den Bestsellern\n\nTriaplus AG — Psychiatrische Klinik, Goldau (SZ), Schweiz.\n\nBewerbung über das Karriereportal: https://karriere.triaplus.ch/jobs/oberaerztin-w-m-d-ambulant/",
-        "fr": "Leurs tâches comprennent:\n• Traitement psychiatrique et psychothérapeutique ambulatoire et évaluation des adultes atteints de troubles du spectre complet du diagnostic psychiatrique\n• Soutenir le gestionnaire de poste dans le triage des nouveaux patients\n• Organisation de discussions avec les patients, leurs proches, leurs collègues résidents et les employés de diverses institutions\n• Collaboration au sein de l'équipe multidisciplinaire avec orientation socio-psychiatrie, échange professionnel et coopération avec la psychiatrie des enfants et des adolescents si nécessaire\n• Si vous êtes intéressé à participer à l'offre de thérapie de groupe ambulatoire, effectuer des tests de diagnostic avec le service psychologique\n• Surveillance des salariés\n• Préparation de divers rapports psychiatriques si nécessaire\n\nIls l'apportent avec eux.\n• Nom du spécialiste approuvé par le CH Psychiatrie et psychothérapie (reconnaissance MEBEKO)\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Profitez de la coopération interdisciplinaire et du travail d'équipe\n• Bonne connaissance de la somatique et de la psychopharmacothérapie\n• Haute affinité et intérêt pour les questions psychothérapeutiques et sociopsychiatriques, y compris le travail de documentation requis\n• Traitement comportemental, formation psychologique ou systémique approfondie\n• Traitement empathique des patients\n• L'expérience de leadership déjà acquise est bénéfique\n\nNous leur offrons\n• Nous sommes assez petits pour être famille, pour de courtes distances et des décisions rapides – et si grands que vous pouvez trouver tous les paramètres ici et vous pouvez spécialiser / développer professionnellement\n• Une équipe qui fonctionne bien\n• Beaucoup de qualité de vie avec au moins 5 semaines de vacances, à partir de 55. Âge 6 semaines\n• Nous contribuons à vos frais de transport public\n• Dans le Triaplus vous avez la possibilité de rotation interne\n\nBeaucoup de raisons nous parlent – ce sont les best-sellers.\nAux best-sellers\n\nTriaplus AG — Clinique psychiatrique, Goldau (SZ), Suisse.\n\nApplication via le portail de carrière: https://karriere.triaplus.ch/jobs/oberaerztin-f-m-d-ambulant/"
-      },
-      "location": "Goldau",
-      "canton": "SZ",
-      "url": "https://karriere.triaplus.ch/jobs/oberaerztin-w-m-d-ambulant/",
-      "source": "Triaplus AG Dedicated Parser (WordPress career site)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:33:36.567Z",
-      "addressLocality": "Goldau",
-      "addressRegion": "SZ",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.triaplus.ch/jobs/oberaerztin-w-m-d-ambulant/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "oberarztin-w-m-d-ambulant-triaplus-oberaerztin-w-m-d-ambulant",
-        "ophtalmologiste-m-w-d-ambulant-triaplus-ag-goldau"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "oberarztin-w-m-d-ambulant-triaplus-oberaerztin-w-m-d-ambulant"
-        ],
-        "en": [
-          "oberarztin-w-m-d-ambulant-triaplus-oberaerztin-w-m-d-ambulant"
-        ],
-        "fr": [
-          "oberarztin-w-m-d-ambulant-triaplus-oberaerztin-w-m-d-ambulant",
-          "ophtalmologiste-m-w-d-ambulant-triaplus-ag-goldau"
-        ]
-      },
-      "firstSeenAt": "2026-08-31T17:07:24.738Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Goldau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:33:36.567Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:55:29.981Z"
-    },
-    {
-      "id": "triaplus-c882cab1a1bd",
-      "slug": "professionista-infermieristica-fh-hf-o-assistente-sociale-m-f-d-intuk-triaplus-ag-oberwil",
-      "slugByLocale": {
-        "it": "professionista-infermieristica-fh-hf-o-assistente-sociale-m-f-d-intuk-triaplus-ag-oberwil",
-        "en": "nursing-professional-fh-hf-or-social-worker-m-f-d-intuk-triaplus-ag-oberwil",
-        "de": "pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk-triaplus-pflegefachperson-fh-hf",
-        "fr": "professionnels-des-soins-infirmiers-fh-hf-ou-travailleur-social-h-f-d-intuk-triaplus-ag-oberwil"
-      },
-      "company": "Triaplus AG",
-      "companyKey": "triaplus",
-      "companyDomain": "triaplus.ch",
-      "title": "Pflegefachperson FH/HF oder Sozialarbeiter (m/w/d) INTUK",
-      "titleByLocale": {
-        "it": "Professionista infermieristica FH/HF o assistente sociale (m/f/d) INTUK",
-        "en": "Nursing professional FH/HF or social worker (m/f/d) INTUK",
-        "de": "Pflegefachperson FH/HF oder Sozialarbeiter (m/w/d) INTUK",
-        "fr": "Professionnels des soins infirmiers FH/HF ou travailleur social (h/f/d) INTUK"
-      },
-      "description": "Ihre Aufgaben beinhalten\n• Ambulant aufsuchende Unterstützung und Begleitung von Patientinnen und Patienten nach Entlassung aus der Klinik\n• Erfassen von psychosozialen Belastungen im Alltag der Patientinnen und Patienten und Unterstützung bei deren Reduktion\n• Fallführende Arbeit im interdisziplinären Team\n• Eigenverantwortliche Koordination von Unterstützungsleistungen in der Zusammenarbeit mit den Betroffenen, involvierten Institutionen, Behörden und Angehörigen mit dem Ziel der Reduktion von Wiedereintritten in die Klinik\n• Aktive Gestaltung der interprofessionellen Vernetzung innerhalb und ausserhalb der Klinik\n\nSie bringen dafür mit\n• Abschluss als diplomierte Pflegefachperson FH/HF oder Hochschulabschluss in sozialer Arbeit oder vergleichbare Ausbildung\n• Erfahrung in der Pflege und/oder Begleitung von psychisch erkrankten Menschen, vorzugsweise ambulante Erfahrung\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Hohe Eigenverantwortung und ausgewiesene Sozialkompetenz\n• Freude an der Teamarbeit\n• Gutes vernetztes Denken\n\nWir bieten Ihnen\n• Abwechslungsreiche Tätigkeit in einem motivierten, innovativen Team\n• Wir sind klein genug, um «familiär» zu sein, für kurze Wege und schnelle Entscheidungen – und so gross, dass Sie hier alle Settings vorfinden und Sie sich spezialisieren/fachlich weiterentwickeln können\n• Ganz viel Lebensqualität mit mindestens 5 Wochen Ferien, ab 55. Altersjahr 6 Wochen\n• Wir beteiligen uns an Ihren ÖV-Kosten\n• In der Triaplus haben Sie die Möglichkeit zur internen Rotation\n\nViele Gründe sprechen für uns – das sind die Bestseller.\nZu den Bestsellern\n\nTriaplus AG — Psychiatrische Klinik, Oberwil (ZG), Schweiz.\n\nBewerbung über das Karriereportal: https://karriere.triaplus.ch/jobs/pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk/",
-      "descriptionByLocale": {
-        "it": "I loro compiti comprendono:\n• Supporto e supporto dei pazienti dopo lo scarico dalla clinica\n• Catturare gli stress psicosociali nella vita quotidiana dei pazienti e sostenere la loro riduzione\n• Lavoro di Case-leading nel team interdisciplinare\n• Coordinamento auto-responsabile dei servizi di sostegno in collaborazione con le persone interessate, le istituzioni, le autorità e i parenti coinvolti allo scopo di ridurre il rientro nella clinica\n• Progettazione attiva di reti interprofessionali all'interno e all'esterno della clinica\n\nLo portano con loro.\n• Laurea come infermiera qualificata FH/HF o laurea in lavoro sociale o istruzione comparabile\n• Esperienza nella cura e/o nell'accompagnamento di persone mentalmente malate, esperienza preferibilmente ambulatoriale\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Alta responsabilità personale e comprovata competenza sociale\n• Divertimento del lavoro di squadra\n• Un buon pensiero in rete\n\nNoi li offriamo\n• Variazione in un team motivato e innovativo\n• Siamo abbastanza piccoli da essere “famiglia”, per brevi distanze e decisioni veloci – e così grande che si può trovare tutte le impostazioni qui e si può specializzare / sviluppare professionalmente\n• Un sacco di qualità di vita con almeno 5 settimane di vacanze, da 55. Età 6 settimane\n• Contribuiamo ai vostri costi di trasporto pubblico\n• Nel Triaplus si ha la possibilità di rotazione interna\n\nMolte ragioni parlano per noi – questi sono i bestseller.\nAi bestseller\n\nTriaplus AG — Clinica Psichiatrica, Oberwil (ZG), Svizzera.\n\nApplicazione tramite il portale di carriera: https://karriere.triaplus.ch/jobs/pflegefachperson-fhf-hf-or-sozialarbeiter-m-f-d-intuk/",
-        "en": "Their tasks shall include:\n• Outpatient support and support of patients after discharge from the clinic\n• Capturing psychosocial stresses in patients’ everyday lives and supporting their reduction\n• Case-leading work in the interdisciplinary team\n• Self-responsible coordination of support services in cooperation with the affected persons, institutions, authorities and relatives involved with the aim of reducing re-entry into the clinic\n• Active design of interprofessional networking within and outside the clinic\n\nThey bring it with them.\n• Degree as a qualified nurse FH/HF or university degree in social work or comparable education\n• Experience in the care and/or accompaniment of mentally ill people, preferably outpatient experience\n• Very good knowledge of German in word and writing\n• High personal responsibility and proven social competence\n• Enjoyment of teamwork\n• Good networked thinking\n\nWe offer them\n• Varied activity in a motivated, innovative team\n• We are small enough to be “family”, for short distances and fast decisions – and so big that you can find all settings here and you can specialize / develop professionally\n• A lot of quality of life with at least 5 weeks of holidays, from 55. Age 6 weeks\n• We contribute to your public transport costs\n• In the Triaplus you have the possibility of internal rotation\n\nMany reasons speak for us – these are the bestsellers.\nTo the bestsellers\n\nTriaplus AG — Psychiatric Clinic, Oberwil (ZG), Switzerland.\n\nApplication via the career portal: https://karriere.triaplus.ch/jobs/pflegefachperson-fh-hf-or-sozialarbeiter-m-f-d-intuk/",
-        "de": "Ihre Aufgaben beinhalten\n• Ambulant aufsuchende Unterstützung und Begleitung von Patientinnen und Patienten nach Entlassung aus der Klinik\n• Erfassen von psychosozialen Belastungen im Alltag der Patientinnen und Patienten und Unterstützung bei deren Reduktion\n• Fallführende Arbeit im interdisziplinären Team\n• Eigenverantwortliche Koordination von Unterstützungsleistungen in der Zusammenarbeit mit den Betroffenen, involvierten Institutionen, Behörden und Angehörigen mit dem Ziel der Reduktion von Wiedereintritten in die Klinik\n• Aktive Gestaltung der interprofessionellen Vernetzung innerhalb und ausserhalb der Klinik\n\nSie bringen dafür mit\n• Abschluss als diplomierte Pflegefachperson FH/HF oder Hochschulabschluss in sozialer Arbeit oder vergleichbare Ausbildung\n• Erfahrung in der Pflege und/oder Begleitung von psychisch erkrankten Menschen, vorzugsweise ambulante Erfahrung\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Hohe Eigenverantwortung und ausgewiesene Sozialkompetenz\n• Freude an der Teamarbeit\n• Gutes vernetztes Denken\n\nWir bieten Ihnen\n• Abwechslungsreiche Tätigkeit in einem motivierten, innovativen Team\n• Wir sind klein genug, um «familiär» zu sein, für kurze Wege und schnelle Entscheidungen – und so gross, dass Sie hier alle Settings vorfinden und Sie sich spezialisieren/fachlich weiterentwickeln können\n• Ganz viel Lebensqualität mit mindestens 5 Wochen Ferien, ab 55. Altersjahr 6 Wochen\n• Wir beteiligen uns an Ihren ÖV-Kosten\n• In der Triaplus haben Sie die Möglichkeit zur internen Rotation\n\nViele Gründe sprechen für uns – das sind die Bestseller.\nZu den Bestsellern\n\nTriaplus AG — Psychiatrische Klinik, Oberwil (ZG), Schweiz.\n\nBewerbung über das Karriereportal: https://karriere.triaplus.ch/jobs/pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk/",
-        "fr": "Leurs tâches comprennent:\n• Soutien ambulatoire et soutien aux patients après leur sortie de la clinique\n• Capturer les stress psychosociaux dans la vie quotidienne des patients et soutenir leur réduction\n• Travail de pointe dans l'équipe interdisciplinaire\n• Coordination autoresponsable des services d ' appui en coopération avec les personnes, institutions, autorités et proches concernés en vue de réduire la réadmission dans la clinique\n• Conception active de réseaux interprofessionnels à l'intérieur et à l'extérieur de la clinique\n\nIls l'apportent avec eux.\n• Diplôme d'infirmière diplômée FH/HF ou diplôme universitaire en travail social ou en études comparables\n• Expérience dans les soins et/ou l'accompagnement des malades mentaux, de préférence expérience ambulatoire\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Haute responsabilité personnelle et compétence sociale avérée\n• Profitez du travail d'équipe\n• Bonne pensée en réseau\n\nNous leur offrons\n• Activité variée dans une équipe motivée et innovante\n• Nous sommes assez petits pour être famille, pour de courtes distances et des décisions rapides – et si grandes que vous pouvez trouver tous les paramètres ici et vous pouvez se spécialiser / développer professionnellement\n• Beaucoup de qualité de vie avec au moins 5 semaines de vacances, à partir de 55. Âge 6 semaines\n• Nous contribuons à vos frais de transport en commun\n• Dans le Triaplus vous avez la possibilité de rotation interne\n\nBeaucoup de raisons nous parlent – ce sont les best-sellers.\nAux best-sellers\n\nTriaplus AG — Clinique psychiatrique, Oberwil (ZG), Suisse.\n\nApplication via le portail de carrière: https://karriere.triaplus.ch/jobs/pflegefachperson-fh-hf-or-sozialarbeiter-m-f-d-intuk/"
-      },
-      "needsRetranslation": false,
-      "location": "Oberwil",
-      "canton": "ZG",
-      "url": "https://karriere.triaplus.ch/jobs/pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk/",
-      "source": "Triaplus AG Dedicated Parser (WordPress career site)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:33:33.613Z",
-      "addressLocality": "Oberwil",
-      "addressRegion": "ZG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6317",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.triaplus.ch/jobs/pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk-triaplus-pflegefachperson-fh-hf",
-        "infermiere-a-fh-hf-o-assistente-sociale-m-f-d-intuk-triaplus-ag-oberwil",
-        "pflegefachperson-fh-hf-o-sozialarbeiter-m-w-d-intuk-triaplus-ag-oberwil"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk-triaplus-pflegefachperson-fh-hf",
-          "infermiere-a-fh-hf-o-assistente-sociale-m-f-d-intuk-triaplus-ag-oberwil",
-          "pflegefachperson-fh-hf-o-sozialarbeiter-m-w-d-intuk-triaplus-ag-oberwil"
-        ],
-        "en": [
-          "pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk-triaplus-pflegefachperson-fh-hf"
-        ],
-        "fr": [
-          "pflegefachperson-fh-hf-oder-sozialarbeiter-m-w-d-intuk-triaplus-pflegefachperson-fh-hf"
-        ]
-      },
-      "firstSeenAt": "2026-11-19T21:29:21.058Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Oberwil",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:33:33.613Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:55:29.981Z"
-    },
-    {
-      "id": "triaplus-b4c746accca5",
-      "slug": "psicologo-specialista-o-psicologo-in-formazione-continua-m-f-d-triaplus-ag-pfaffikon",
-      "slugByLocale": {
-        "it": "psicologo-specialista-o-psicologo-in-formazione-continua-m-f-d-triaplus-ag-pfaffikon",
-        "en": "specialist-psychologist-or-psychologist-in-further-education-m-f-d-triaplus-ag-pfaffikon",
-        "de": "fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-triaplus-fachpsychologe-oder",
-        "fr": "psychologue-specialise-ou-psychologue-en-formation-continue-h-f-d-triaplus-ag-pfaffikon"
-      },
-      "company": "Triaplus AG",
-      "companyKey": "triaplus",
-      "companyDomain": "triaplus.ch",
-      "title": "Fachpsychologe oder Psychologe in Weiterbildung (m/w/d)",
-      "titleByLocale": {
-        "it": "Psicologo specialista o psicologo in formazione continua (m/f/d)",
-        "en": "Specialist psychologist or psychologist in further education (m/f/d)",
-        "de": "Fachpsychologe oder Psychologe in Weiterbildung (m/w/d)",
-        "fr": "Psychologue spécialisé ou psychologue en formation continue (h/f/d)"
-      },
-      "description": "Ihre Aufgaben beinhalten\n• Psychiatrisch-psychotherapeutische Behandlung einer vielfältigen Patientengruppe (alle psychiatrischen Diagnosegruppen)\n• Abwechslungsreiche Tätigkeiten in den Bereichen Abklärung, Beratung und Behandlung\n• Zusammenarbeit im multidisziplinären Team\n• Möglichkeit zur Mitwirkung bei Gruppentherapien\n\nSie bringen dafür mit\n• Hochschulabschluss in Psychologie\n• Abgeschlossene oder fortgeschrittene Psychotherapieausbildung\n• Erfahrung im stationären oder ambulanten Bereich\n• Hohe Affinität und Interesse an sozialpsychiatrischen und psychotherapeutischen Fragestellungen und an der Arbeit mit Suchtpatienten\n• Freude am selbständigen Arbeiten\n• Ausgeprägte Eigenverantwortung und ausgewiesene Sozialkompetenz\n• Freude an der Teamarbeit\n• Gutes vernetztes Denken\n\nWir bieten Ihnen\n• Wir sind klein genug, um «familiär» zu sein, für kurze Wege und schnelle Entscheidungen – und so gross, dass Sie hier alle Settings vorfinden und Sie sich spezialisieren/fachlich weiterentwickeln können\n• Ganz viel Lebensqualität mit mindestens 5 Wochen Ferien, ab 55. Altersjahr 6 Wochen\n• Wir beteiligen uns an Ihren ÖV-Kosten\n• In der Triaplus haben Sie die Möglichkeit zur internen Rotation\n\nViele Gründe sprechen für uns – das sind die Bestseller.\nZu den Bestsellern\n\nTriaplus AG — Psychiatrische Klinik, Pfäffikon (SZ), Schweiz.\n\nBewerbung über das Karriereportal: https://karriere.triaplus.ch/jobs/fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-3/",
-      "descriptionByLocale": {
-        "it": "I loro compiti comprendono:\n• Trattamento psichiatrico-psicoterapeutico di un gruppo diverso di pazienti (tutti i gruppi di diagnosi psichiatrica)\n• Varie attività nei settori di chiarificazione, consulenza e trattamento\n• Cooperazione nel team multidisciplinare\n• Possibilità di partecipare a terapie di gruppo\n\nLo portano con loro.\n• Laurea in psicologia\n• Formazione completa o avanzata di psicoterapia\n• Esperienza nelle aree stazionarie o ambulatoriali\n• Alta affinità e interesse nei problemi psicoterapeutici e psicoterapeutici sociali e nel lavoro con pazienti affetti da dipendenza\n• Gioia di lavoro indipendente\n• Forte responsabilità personale e comprovata competenza sociale\n• Divertimento del lavoro di squadra\n• Un buon pensiero in rete\n\nNoi li offriamo\n• Siamo abbastanza piccoli da essere “famiglia”, per brevi distanze e decisioni veloci – e così grande che si possono trovare tutte le impostazioni qui e si può specializzare / sviluppare professionalmente\n• Un sacco di qualità di vita con almeno 5 settimane di vacanze, da 55. Età 6 settimane\n• Contribuiamo ai vostri costi di trasporto pubblico\n• Nel Triaplus si ha la possibilità di rotazione interna\n\nMolte ragioni parlano per noi – questi sono i bestseller.\nAi bestseller\n\nTriaplus AG — Clinica Psichiatrica, Pfäffikon (SZ), Svizzera.\n\nApplicazione tramite il portale di carriera: https://karriere.triaplus.ch/jobs/fachpsychologe-or-psychologe-in-training-m-f-d-3/",
-        "en": "Their tasks shall include:\n• Psychiatric-psychotherapeutic treatment of a diverse group of patients (all psychiatric diagnosis groups)\n• Varied activities in the areas of clarification, advice and treatment\n• Cooperation in the multidisciplinary team\n• Possibility to participate in group therapies\n\nThey bring it with them.\n• College degree in psychology\n• Completed or advanced psychotherapy training\n• Experience in stationary or ambulatory areas\n• High affinity and interest in social psychiatric and psychotherapeutic issues and in working with addiction patients\n• Joy of working independently\n• Strong personal responsibility and proven social competence\n• Enjoyment of teamwork\n• Good networked thinking\n\nWe offer them\n• We are small enough to be “family”, for short distances and fast decisions – and so big that you can find all the settings here and you can specialize / develop professionally\n• A lot of quality of life with at least 5 weeks of holidays, from 55. Age 6 weeks\n• We contribute to your public transport costs\n• In the Triaplus you have the possibility of internal rotation\n\nMany reasons speak for us – these are the bestsellers.\nTo the bestsellers\n\nTriaplus AG — Psychiatric Clinic, Pfäffikon (SZ), Switzerland.\n\nApplication via the career portal: https://karriere.triaplus.ch/jobs/fachpsychologe-or-psychologe-in-training-m-f-d-3/",
-        "de": "Ihre Aufgaben beinhalten\n• Psychiatrisch-psychotherapeutische Behandlung einer vielfältigen Patientengruppe (alle psychiatrischen Diagnosegruppen)\n• Abwechslungsreiche Tätigkeiten in den Bereichen Abklärung, Beratung und Behandlung\n• Zusammenarbeit im multidisziplinären Team\n• Möglichkeit zur Mitwirkung bei Gruppentherapien\n\nSie bringen dafür mit\n• Hochschulabschluss in Psychologie\n• Abgeschlossene oder fortgeschrittene Psychotherapieausbildung\n• Erfahrung im stationären oder ambulanten Bereich\n• Hohe Affinität und Interesse an sozialpsychiatrischen und psychotherapeutischen Fragestellungen und an der Arbeit mit Suchtpatienten\n• Freude am selbständigen Arbeiten\n• Ausgeprägte Eigenverantwortung und ausgewiesene Sozialkompetenz\n• Freude an der Teamarbeit\n• Gutes vernetztes Denken\n\nWir bieten Ihnen\n• Wir sind klein genug, um «familiär» zu sein, für kurze Wege und schnelle Entscheidungen – und so gross, dass Sie hier alle Settings vorfinden und Sie sich spezialisieren/fachlich weiterentwickeln können\n• Ganz viel Lebensqualität mit mindestens 5 Wochen Ferien, ab 55. Altersjahr 6 Wochen\n• Wir beteiligen uns an Ihren ÖV-Kosten\n• In der Triaplus haben Sie die Möglichkeit zur internen Rotation\n\nViele Gründe sprechen für uns – das sind die Bestseller.\nZu den Bestsellern\n\nTriaplus AG — Psychiatrische Klinik, Pfäffikon (SZ), Schweiz.\n\nBewerbung über das Karriereportal: https://karriere.triaplus.ch/jobs/fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-3/",
-        "fr": "Leurs tâches comprennent:\n• Traitement psychiatrique-psychothérapeute d'un groupe diversifié de patients (tous les groupes de diagnostic psychiatrique)\n• Activités variées dans les domaines de la clarification, des conseils et du traitement\n• Coopération au sein de l'équipe multidisciplinaire\n• Possibilité de participer aux thérapies de groupe\n\nIls l'apportent avec eux.\n• Diplôme universitaire en psychologie\n• Formation complète ou avancée en psychothérapie\n• Expérience dans les zones stationnaires ou ambulatoires\n• Haute affinité et intérêt pour les problèmes sociaux psychiatriques et psychothérapeutiques et pour le travail avec les patients toxicomanes\n• Joy de travailler indépendamment\n• Forte responsabilité personnelle et compétence sociale avérée\n• Profitez du travail d'équipe\n• Bonne pensée en réseau\n\nNous leur offrons\n• Nous sommes assez petits pour être famille, pour de courtes distances et des décisions rapides – et si grands que vous pouvez trouver tous les paramètres ici et vous pouvez se spécialiser / développer professionnellement\n• Beaucoup de qualité de vie avec au moins 5 semaines de vacances, à partir de 55. Âge 6 semaines\n• Nous contribuons à vos frais de transport public\n• Dans le Triaplus vous avez la possibilité de rotation interne\n\nBeaucoup de raisons nous parlent – ce sont les best-sellers.\nAux best-sellers\n\nTriaplus AG — Clinique psychiatrique, Pfäffikon (SZ), Suisse.\n\nApplication via le portail de carrière: https://karriere.triaplus.ch/jobs/fachpsychologe-or-psychologe-in-training-m-f-d-3/"
-      },
-      "needsRetranslation": false,
-      "location": "Pfäffikon",
-      "canton": "SZ",
-      "url": "https://karriere.triaplus.ch/jobs/fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-3/",
-      "source": "Triaplus AG Dedicated Parser (WordPress career site)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:33:32.853Z",
-      "addressLocality": "Pfäffikon",
-      "addressRegion": "SZ",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8808",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.triaplus.ch/jobs/fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-3/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-triaplus-fachpsychologe-oder",
-        "fachpsychologe-o-psychologe-in-weiterbildung-m-w-d-triaplus-ag-pfaffikon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-triaplus-fachpsychologe-oder",
-          "fachpsychologe-o-psychologe-in-weiterbildung-m-w-d-triaplus-ag-pfaffikon"
-        ],
-        "en": [
-          "fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-triaplus-fachpsychologe-oder"
-        ],
-        "fr": [
-          "fachpsychologe-oder-psychologe-in-weiterbildung-m-w-d-triaplus-fachpsychologe-oder"
-        ]
-      },
-      "firstSeenAt": "2026-11-27T09:21:21.708Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Pfäffikon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:33:32.853Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:55:29.981Z"
     }
   ]
 }

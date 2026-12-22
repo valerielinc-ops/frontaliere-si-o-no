@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cnvo-ch",
-  "assembledAt": "2026-12-21T09:59:46.496Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T11:53:20.759Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "cnvo-ch-331408950081",
@@ -34,7 +34,7 @@
       "url": "https://www.cnvo.ch/offres-demploi",
       "source": "CNVO SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T09:59:42.246Z",
+      "crawledAt": "2026-12-22T11:53:17.445Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -66,10 +66,12 @@
           "offerte-di-lavoro-cnvo-sa-vaud"
         ],
         "en": [
-          "offres-d-8217-emploi-yverdon-les-bains-vd-taux-d-activite-40-entree-en-fonction-1er-mars"
+          "offres-d-8217-emploi-yverdon-les-bains-vd-taux-d-activite-40-entree-en-fonction-1er-mars",
+          "offres-d-8217-emploi-yverdon-les-bains-vd-cnvo-ch-ch"
         ],
         "de": [
-          "offres-d-8217-emploi-yverdon-les-bains-vd-taux-d-activite-40-entree-en-fonction-1er-mars"
+          "offres-d-8217-emploi-yverdon-les-bains-vd-taux-d-activite-40-entree-en-fonction-1er-mars",
+          "offres-d-8217-emploi-yverdon-les-bains-vd-cnvo-ch-ch"
         ],
         "fr": [
           "offres-d-8217-emploi-yverdon-les-bains-vd-taux-d-activite-40-entree-en-fonction-1er-mars"
@@ -104,7 +106,7 @@
         "checkedAt": "2026-11-16T15:23:20.848Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T09:59:42.246Z",
+      "validThrough": "2027-02-14T11:53:17.445Z",
       "validThroughSource": "last-observed-window"
     }
   ]
