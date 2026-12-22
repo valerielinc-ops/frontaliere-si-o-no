@@ -567,6 +567,35 @@ describe('publisher integrity gate and asynchronous historical audits', () => {
     expect(publisherSteps.some((step: any) => step.name === 'Upload Pages artifact (compression-level 9)')).toBe(true);
   });
 
+  it('joins every background dist check before anything rewrites, packs or uploads dist', () => {
+    const steps = (YAML.parse(DEPLOY_YML) as any).jobs['build-locale'].steps as any[];
+    const indexOf = (name: string) => steps.findIndex((step) => step.name === name);
+    const started = steps
+      .map((step, index) => ({ index, name: /background-step\.sh start (\S+)/.exec(String(step.run ?? ''))?.[1], step }))
+      .filter((entry): entry is { index: number; name: string; step: any } => entry.name !== undefined);
+    expect(started.map(({ name }) => name).sort()).toEqual(['dotfile-html', 'jobposting-schema', 'section-tree-metrics']);
+
+    const joinIndex = indexOf('Join read-only dist checks');
+    const join = steps[joinIndex];
+    expect(join.if).toBeUndefined();
+    expect(join['continue-on-error']).toBeUndefined();
+    expect(join.run).toContain('background-step.sh wait "$check"');
+    expect(join.run).toContain('exit "$rc"');
+    const [, itChecks, otherChecks] = /'it' && '([^']+)' \|\| '([^']+)'/.exec(join.env.CHECKS)!;
+    // A check started for a leg but never joined there would pass silently.
+    for (const { index, name, step } of started) {
+      expect(index).toBeLessThan(joinIndex);
+      expect(itChecks.split(' ')).toContain(name);
+      expect(otherChecks.split(' ').includes(name)).toBe(step.if === undefined);
+    }
+    for (const later of [
+      'Hreflang index manifest (keep only reciprocal indexable clusters)',
+      'Upload section tree layout metrics',
+      'Pack non-IT locale shard source artifact',
+      'Package IT publication source artifacts',
+    ]) expect(indexOf(later), later).toBeGreaterThan(joinIndex);
+  });
+
   it('blocks non-IT shard publication on the complete locale JobPosting schema', () => {
     const job = DEPLOY_PUBLISH_WORKFLOW.jobs['publish-nonit-shards'];
     const steps = job.steps ?? [];

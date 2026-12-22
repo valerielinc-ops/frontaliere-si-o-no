@@ -58,6 +58,7 @@ import {
   type JobCanonLocale,
 } from './shared/jobCanonBridgePaths';
 import { parseExpiredRouteLedgerKey } from './shared/expiredArchiveRoute';
+import { createGrowthGatedGc } from './shared/growthGatedGc';
 import {
   getExpiredOffensiveAliases,
   getVerifiedExpiredTermPaths,
@@ -754,10 +755,17 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
         }
         heapCheckpoints[phase] = used;
       };
-      const collectGarbage = (): void => {
-        const explicitGc = (globalThis as typeof globalThis & { gc?: () => void }).gc;
-        explicitGc?.();
-      };
+      // Loops ask for a collection through `maybeCollect` (only when memory
+      // really grew: one full GC costs ~2 s on this process's live heap);
+      // `collect` stays for the phase ends, where large structures are dropped.
+      const loopGc = createGrowthGatedGc({
+        gc: () => {
+          const explicitGc = (globalThis as typeof globalThis & { gc?: () => void }).gc;
+          explicitGc?.();
+          return typeof explicitGc === 'function';
+        },
+      });
+      const collectGarbage = (): void => { loopGc.collect(); };
 
       const stageDir = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-stage-'));
       let expectedSlugs = 0;
@@ -837,7 +845,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             if (currentPartIndex >= 0) {
               flushAll(prefixBuffer);
               clearStageBuffer(prefixBuffer);
-              collectGarbage();
+              loopGc.maybeCollect();
             }
             currentPartIndex = entryPartIndex;
             registryParts += 1;
@@ -883,7 +891,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             if (currentPartIndex >= 0) {
               flushAll(aliasBuffer);
               clearStageBuffer(aliasBuffer);
-              collectGarbage();
+              loopGc.maybeCollect();
             }
             currentPartIndex = entryPartIndex;
             aliasBuffer = newBuffer();
@@ -1158,7 +1166,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             stagedActiveJobRows += 1;
             if (stagedActiveJobRows % 128 === 0) {
               sampleHeap('active-slug-map-streaming');
-              collectGarbage();
+              loopGc.maybeCollect();
               sampleHeap('active-slug-map-streaming');
             }
           }
@@ -1396,7 +1404,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             bucketRegistryAliases.clear();
             bucketJobs.length = 0;
             fs.rmSync(activeJobsFile, { force: true });
-            if ((bucketIndex + 1) % 32 === 0) collectGarbage();
+            if ((bucketIndex + 1) % 32 === 0) loopGc.maybeCollect();
             sampleHeap('active-alias-bucket-released');
           }
           flushActiveAliases();
@@ -1727,7 +1735,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           if (bytes !== null) v2Bytes.push(bytes);
           sampleHeap();
           if ((index + 1) % 32 === 0) {
-            collectGarbage();
+            loopGc.maybeCollect();
             await new Promise<void>((resolve) => setImmediate(resolve));
           }
         }
@@ -1780,6 +1788,10 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
         console.log(`[job-canon-redirect-map] expired-route prefixes=${JSON.stringify(expiredRouteStats)}`);
         console.log(
           `[job-canon-redirect-map] first upload: v2Files=${v2Summary.count}, v2Bytes=${v2Summary.total}.`,
+        );
+        console.log(
+          `[job-canon-redirect-map] forced gc: checks=${loopGc.stats.checks}, `
+          + `collections=${loopGc.stats.collections}, wall_ms=${loopGc.stats.wallMs.toFixed(0)}`,
         );
         console.log(
           `[job-canon-redirect-map] closeBundle heap checkpoints=${JSON.stringify(heapCheckpoints)}, `
