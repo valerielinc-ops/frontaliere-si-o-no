@@ -225,7 +225,7 @@ export const BORDER_CROSSINGS = [
  { name: 'Les Verrières', canton: 'NE', lat: 46.9056, lng: 6.4819 },
  { name: 'Col-des-Roches (Col France)', canton: 'NE', lat: 47.0569, lng: 6.7486 },
  { name: 'Biaufond', canton: 'NE', lat: 47.1686, lng: 6.8267 },
- { name: 'Boncourt-Delle (A16)', canton: 'JU', lat: 47.5000, lng: 7.0000 },
+ { name: 'Boncourt-Delle (A16)', canton: 'JU', lat: 47.493378, lng: 6.9861002 },
  { name: 'Fahy-Abbévillers', canton: 'JU', lat: 47.4195, lng: 6.9514 },
  { name: 'Goumois', canton: 'JU', lat: 47.2616, lng: 6.9511 },
  { name: 'Le Châtelard-Vallorcine', canton: 'VS', lat: 46.0621, lng: 6.9587 },

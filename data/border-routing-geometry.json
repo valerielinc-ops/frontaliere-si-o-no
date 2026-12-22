@@ -4339,9 +4339,219 @@
       "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
     },
     "boncourt-delle": {
-      "status": "unavailable",
-      "reason": "tracciato-non-trovato",
-      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame della piattaforma A16/RN1019 identificata dal Canton Jura. Confine OSM 124528865 v26 con nodo 342209336 verso FR e nodo 342209314 verso CH, distinti dal valico locale ref 6. Le due direzioni passano per gli archi orientati N19 della rotatoria 30149166 v28.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          6.9762757,
+          47.4998289
+        ],
+        "border": [
+          6.9855346,
+          47.4935339
+        ],
+        "destination": [
+          6.9927178,
+          47.4859727
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 294355776,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 620090200,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 30822485,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 30822473,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 30822471,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 30149166,
+            "version": 28,
+            "orientation": 1,
+            "entryNode": 342211573,
+            "exitNode": 332234599
+          },
+          {
+            "id": 30822390,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 1267177771,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 88874116,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 1267177770,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 362405211,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 133305435,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 133305438,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 791854884,
+            "version": 3,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          124528865
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          6.9930786,
+          47.485733
+        ],
+        "border": [
+          6.9861002,
+          47.493378
+        ],
+        "destination": [
+          6.9766913,
+          47.4995574
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 133302823,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 365649210,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 365649214,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 365649215,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 133305437,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 133305436,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 365649212,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1333285211,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 99463650,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 365649209,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 365649213,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 88991101,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 365650476,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 30149166,
+            "version": 28,
+            "orientation": 1,
+            "entryNode": 332234601,
+            "exitNode": 332234602
+          },
+          {
+            "id": 365650474,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 30822473,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 30822485,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 620090199,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 30768723,
+            "version": 24,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          124528865
+        ]
+      }
     },
     "fahy-abbevillers": {
       "status": "unavailable",
