@@ -8,7 +8,7 @@ const SCHEDULING_MARGIN_MS = 60_000;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export function createPlacesClient({
-  apiKey, enabled = false, now = Date.now, ledger = createPlacesLedger({ now }),
+  apiKey = '', enabled = false, now = Date.now, ledger = createPlacesLedger({ now }),
   fetchImpl = globalThis.fetch, sleep = wait, timeoutMs = 10_000, maxRetries = 1,
 } = {}) {
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30_000
@@ -16,6 +16,15 @@ export function createPlacesClient({
     throw new TypeError('Invalid Places timeout or retry count');
   }
   let stoppedStatus;
+  const ledgerUnavailable = { ok: false, reason: 'ledger_unavailable' };
+
+  async function recordOutcome(attempt, outcome) {
+    try {
+      return (await ledger.finalizeAttempt(attempt, outcome))?.allowed === true;
+    } catch {
+      return false;
+    }
+  }
 
   /** @param {{mask?: string, use?: string, batchId?: string}} [options] */
   async function request(method, query, { mask, use, batchId } = {}) {
@@ -38,20 +47,46 @@ export function createPlacesClient({
       const until = now() + SCHEDULING_MARGIN_MS + timeoutMs;
       const month = reservationMonth(now(), until);
       if (!month) return { ok: false, reason: 'billing_boundary' };
+      const binding = { id: randomUUID(), skuId: sku.id, use, batchId, month, until };
       let reservation;
       try {
         reservation = await ledger.reserve({
-          id: randomUUID(), skuId: sku.id, use, until,
+          id: binding.id, skuId: sku.id, use, until,
           ...(batchId === undefined ? {} : { batchId }),
         });
       } catch {
         return { ok: false, reason: 'ledger_unavailable' };
       }
       if (!reservation?.allowed) return { ok: false, reason: reservation?.reason ?? 'ledger_unavailable' };
-      if (stoppedStatus) return { ok: false, reason: 'stopped', status: stoppedStatus };
-      const dispatchNow = now();
-      if (reservation.month !== month || reservationMonth(dispatchNow, until) !== month
-        || until - dispatchNow < timeoutMs) return { ok: false, reason: 'billing_boundary' };
+      const dispatchBlock = () => {
+        if (stoppedStatus) return { ok: false, reason: 'stopped', status: stoppedStatus };
+        const dispatchNow = now();
+        if (reservation.month !== month || reservationMonth(dispatchNow, until) !== month
+          || until - dispatchNow < timeoutMs) return { ok: false, reason: 'billing_boundary' };
+        return null;
+      };
+      let blocked = dispatchBlock();
+      if (blocked) {
+        if (batchId !== undefined && !await recordOutcome(binding, { state: 'not-sent' })) return ledgerUnavailable;
+        return blocked;
+      }
+
+      const dispatchAttempt = { ...binding, claimId: batchId === undefined ? undefined : randomUUID() };
+      if (batchId !== undefined) {
+        let claim;
+        try {
+          claim = await ledger.claimDispatch(dispatchAttempt);
+        } catch {
+          return ledgerUnavailable;
+        }
+        // An uncertain or denied claim cannot finalize someone else's intent.
+        if (!claim?.allowed) return { ok: false, reason: claim?.reason ?? 'ledger_unavailable' };
+        blocked = dispatchBlock();
+        if (blocked) {
+          if (!await recordOutcome(dispatchAttempt, { state: 'not-sent' })) return ledgerUnavailable;
+          return blocked;
+        }
+      }
 
       let response;
       try {
@@ -66,6 +101,14 @@ export function createPlacesClient({
         failure = { ok: false, reason: 'network' };
       }
 
+      if (response && isGooglePlacesStopStatus(response.status)) stoppedStatus = response.status;
+      if (batchId !== undefined) {
+        const outcome = response
+          ? { state: 'http-response', httpStatus: response.status }
+          : { state: 'network-unknown' };
+        if (!await recordOutcome(dispatchAttempt, outcome)) return ledgerUnavailable;
+      }
+
       if (response?.ok) {
         try {
           return { ok: true, skuId: sku.id, data: await response.json() };
@@ -75,7 +118,6 @@ export function createPlacesClient({
       }
       if (response) {
         failure = { ok: false, reason: 'http', status: response.status };
-        if (isGooglePlacesStopStatus(response.status)) stoppedStatus = response.status;
         if (response.status < 500 || response.status > 599) return failure;
       }
       if (attempt < maxRetries) await sleep(500 * 2 ** attempt);
