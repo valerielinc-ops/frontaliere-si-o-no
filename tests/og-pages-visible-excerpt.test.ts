@@ -23,7 +23,8 @@ type JsonLdRecord = Record<string, unknown>;
 
 function visibleExcerpt(html: string): string | null {
   const article = new JSDOM(html).window.document.querySelector('main.seo-static-content article.ft-blog-article');
-  return article?.querySelector(':scope > figure + p')?.textContent ?? null;
+  const opening = article?.querySelector('[data-ft-layout-opening]') ?? article;
+  return opening?.querySelector(':scope > figure + p')?.textContent ?? null;
 }
 
 function jsonLdRecords(html: string): JsonLdRecord[] {

@@ -28,8 +28,15 @@
 
 import { cdnDataUrl } from '@/services/cdnDataBase';
 import { fetchArticleOverlay, type OverlayArticle, type OverlaySection } from '@/services/articlesOverlay';
-import { mergeArticleMetaOverlay, mergeRecoveredArticleBody } from '@/services/i18n';
+import { getLocale, mergeArticleMetaOverlay, mergeRecoveredArticleBody } from '@/services/i18n';
 import { isArticleBodyPlaceholder, needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
+import {
+  ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE,
+  ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE,
+  ARTICLE_LAYOUT_VERSION,
+} from '@/packages/articles/engine/shared/articleLayoutExperiment';
+import { normalizeArticleMarkdown } from '@/packages/articles/engine/shared/normalizeArticleMarkdown';
+import { extractArticleEditorialSummary } from '@/packages/articles/engine/shared/articleEditorialSummary';
 import { countArticleBodyWords } from '@/services/articleBodySegments';
 import type { Locale } from '@/services/i18n';
 import { articlesApiBase as corpusArticlesApiBase } from '@/services/articlesApiBase';
@@ -187,6 +194,7 @@ export function loadPublishedSlugMaps(): Promise<PublishedSlugMaps | null> {
 /** Test seam — drops the cached slugs.json so the next call refetches. */
 export function __resetRuntimeArticleResolution(): void {
   slugMapsPromise = null;
+  publishedSummary = null;
   runtimeRecords.frontaliere.clear();
   runtimeRecords.svizzera.clear();
   for (const records of Object.values(runtimeRecords.cantons)) records.clear();
@@ -446,8 +454,11 @@ function tableMarkdown(el: Element): string | null {
 
 type HeadingRecoveryState = { previousLevel: number | null };
 
-function blockMarkdown(el: Element, headingState?: HeadingRecoveryState): string | null {
-  const tag = el.tagName;
+function blockMarkdown(
+  el: Element,
+  headingState: HeadingRecoveryState,
+  tag = el.tagName,
+): string | null {
   if (tag === 'H2' || tag === 'H3' || tag === 'H4' || tag === 'H5' || tag === 'H6') {
     const text = inlineMarkdown(el).trim();
     if (!text) return null;
@@ -489,6 +500,28 @@ function blockMarkdown(el: Element, headingState?: HeadingRecoveryState): string
   return null;
 }
 
+type SummaryVisualLevel = 2 | 3 | 4 | 5 | 6;
+type RecoveredSummary = { sourcePath: string; segmentIndex: number; levels: ReadonlyMap<number, SummaryVisualLevel> };
+type RecoveredSummaryContext = { section: OverlaySection; path: string };
+const summaryByRecoveredParts = new WeakMap<string[], RecoveredSummary>();
+let publishedSummary: (RecoveredSummaryContext & RecoveredSummary & {
+  id: string; locale: Locale; markdown: string;
+}) | null = null;
+
+export function recoveredArticleSummaryLevels(
+  context: RecoveredSummaryContext & { id: string; locale: Locale },
+  segmentIndex: number,
+  markdown: string,
+): ReadonlyMap<number, SummaryVisualLevel> | undefined {
+  const summary = publishedSummary;
+  if (!summary || getLocale() !== context.locale || summary.locale !== context.locale
+    || summary.section !== context.section || summary.id !== context.id
+    || summary.path !== normalizeArticlePath(context.path)
+    || summary.path !== normalizeArticlePath(currentPathname())
+    || summary.segmentIndex !== segmentIndex || summary.markdown !== markdown) return undefined;
+  return summary.levels;
+}
+
 /**
  * Body parts (one per `bodyN` key) recovered from a rendered article element.
  *
@@ -502,16 +535,64 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
   const sections = Array.from(article.children).filter(
     (el) => el.tagName === 'SECTION' && !el.getAttribute('class'),
   );
+  const summaryOriginSelector = `template[${ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE}="${ARTICLE_LAYOUT_VERSION}"]`;
+  const layoutArticle = article.hasAttribute('data-ft-layout-static');
+  const movedSummaries: Element[] = layoutArticle
+    ? Array.from<Element>(article.querySelectorAll(':scope > [data-ft-layout-opening] > [data-ft-layout-header] > [data-ft-layout-summary]'))
+    : [];
+  const movedSummary = movedSummaries[0];
   const parts: string[] = [];
+  let movedOrigins = 0;
+  let summarySegment = -1;
+  const movedHeadings: Array<{ line: string; level: SummaryVisualLevel }> = [];
   const headingState: HeadingRecoveryState = { previousLevel: null };
   for (const section of sections) {
     const blocks: string[] = [];
     for (const child of Array.from(section.children)) {
-      const block = blockMarkdown(child, headingState);
-      if (block) blocks.push(block);
+      // The template stays in bodyN after the visible summary moves to the header.
+      const inlineSummary = layoutArticle && child.matches('div[data-ft-layout-summary-source]')
+        && child.nextElementSibling?.matches(summaryOriginSelector);
+      const movedSummaryOrigin = layoutArticle && child.matches(summaryOriginSelector)
+        && !child.previousElementSibling?.matches('div[data-ft-layout-summary-source]');
+      const summary = inlineSummary ? child : movedSummaryOrigin ? movedSummary : null;
+      if (movedSummaryOrigin && summary) {
+        movedOrigins++;
+        summarySegment = parts.length;
+      }
+      const elements: Element[] = summary ? Array.from<Element>(summary.children) : [child];
+      for (const element of elements) {
+        const sourceTag = movedSummaryOrigin
+          ? element.getAttribute(ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE) : null;
+        const tag = sourceTag && /^H[2-6]$/.test(sourceTag) ? sourceTag : element.tagName;
+        const block = blockMarkdown(element, headingState, tag);
+        if (!block) continue;
+        blocks.push(block);
+        if (movedSummaryOrigin && /^H[2-6]$/.test(element.tagName)) {
+          movedHeadings.push({ line: block, level: Number(element.tagName[1]) as SummaryVisualLevel });
+        }
+      }
     }
     const text = blocks.join('\n\n').trim();
     if (text) parts.push(text);
+  }
+  // The legacy slug lookup can recover across sections. Only the snapshot's
+  // own pathname can authorize using its visual outline.
+  const sourcePath = staticArticleFallbackPath();
+  if (movedOrigins === 1 && movedSummaries.length === 1 && movedHeadings.length > 0
+    && sourcePath && staticArticleElement(sourcePath) === article) {
+    const summary = extractArticleEditorialSummary(parts);
+    if (summary?.segmentIndex === summarySegment) {
+      const levels = new Map<number, SummaryVisualLevel>();
+      let position = 0;
+      summary.markdown.split('\n\n').filter(block => block.trim()).forEach((block, index) => {
+        if (!/^#{2,6} /.test(block.trim())) return;
+        const heading = movedHeadings[position++];
+        if (heading?.line === block.split('\n')[0]) levels.set(summary.startBlock + index, heading.level);
+      });
+      if (levels.size === movedHeadings.length && position === movedHeadings.length) {
+        summaryByRecoveredParts.set(parts, { sourcePath, segmentIndex: summarySegment, levels });
+      }
+    }
   }
   return parts;
 }
@@ -691,11 +772,22 @@ export async function recoverArticleBodyParts(path: string): Promise<string[]> {
  * Existing prose remains authoritative; only absent or punctuation-only body
  * keys may be recovered. Metadata is never overwritten by body recovery.
  */
-export function publishRuntimeArticleBody(id: string, locale: Locale, parts: string[]): number {
+export function publishRuntimeArticleBody(
+  id: string, locale: Locale, parts: string[], context?: RecoveredSummaryContext,
+): number {
   if (parts.length === 0) return 0;
   const translations: Record<string, string> = {};
   parts.forEach((part, i) => { translations[`blog.article.${id}.body${i + 1}`] = part; });
-  let added = mergeRecoveredArticleBody(locale, id, parts);
+  const summary = context && summaryByRecoveredParts.get(parts);
+  const path = context && normalizeArticlePath(context.path);
+  let added = mergeRecoveredArticleBody(locale, id, parts, summary && summary.sourcePath === path && context
+    ? index => {
+      if (index !== summary.segmentIndex || getLocale() !== locale || path !== normalizeArticlePath(currentPathname())) return;
+      publishedSummary = {
+        ...summary, id, locale, section: context.section, path, markdown: normalizeArticleMarkdown(parts[index]),
+      };
+    }
+    : undefined);
   // Italian is the fallback every article view falls back to on a missing key.
   if (locale !== 'it' && added > 0) added += mergeArticleMetaOverlay('it', translations);
   return added;
@@ -757,15 +849,15 @@ export async function adoptRuntimeArticle(
   // article a visitor opened after it (2026-08-09). The slug in the URL the
   // stash was served at is the proof, and it costs one string compare.
   let parts = opts.bodyParts ?? articleBodyPartsFromStaticArticle(staticArticleForSlug(slug));
-  if (!opts.bodyParts && parts.length === 0) {
+  const path = articlePathForSlug(slug, opts.path);
+  if (!opts.bodyParts && parts.length === 0 && path) {
     // No static article we can attribute to this slug — the visitor arrived
     // client-side, so re-read the page the shard serves for this exact URL.
     // Same recovery BlogArticles already performs, and the only way a
     // client-side arrival at an unbundled article becomes renderable at all.
-    const path = articlePathForSlug(slug, opts.path);
-    parts = path ? await fetchArticleBodyParts(path).catch(() => []) : [];
+    parts = await fetchArticleBodyParts(path).catch(() => []);
   }
-  publishRuntimeArticleBody(resolved.id, locale, parts);
+  publishRuntimeArticleBody(resolved.id, locale, parts, path ? { section, path } : undefined);
 
   return {
     id: resolved.id,

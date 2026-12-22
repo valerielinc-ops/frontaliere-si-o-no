@@ -163,7 +163,9 @@ export function mergeArticleMetaOverlay(locale: Locale, translations: Translatio
 }
 
 /** Recover absent/placeholder body keys only; valid prose and metadata stay authoritative. */
-export function mergeRecoveredArticleBody(locale: Locale, id: string, parts: readonly string[]): number {
+export function mergeRecoveredArticleBody(
+  locale: Locale, id: string, parts: readonly string[], onInsert?: (index: number) => void,
+): number {
   const target = loadedLocales[locale] ?? (loadedLocales[locale] = {});
   const prefix = `blog.article.${id}.body`;
   const existing = Object.keys(target).filter((key) => key.startsWith(prefix) && /^\d+$/.test(key.slice(prefix.length)));
@@ -177,6 +179,7 @@ export function mergeRecoveredArticleBody(locale: Locale, id: string, parts: rea
     if (!isArticleBodyPlaceholder(part) && (target[key] === undefined || isArticleBodyPlaceholder(target[key]))) {
       target[key] = part;
       changed++;
+      onInsert?.(index);
     }
   });
   if (changed > 0) {

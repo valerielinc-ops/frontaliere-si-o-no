@@ -13,7 +13,7 @@ import type { ImageCreditRecord } from '@/packages/articles/engine/shared/imageC
 import ImageCreditLine from '@/components/community/ImageCreditLine';
 import { fuelPriceVariantForArticle, shouldShowFuelTableAfterSingleSegment } from '@/components/blog/fuelArticleContext';
 import {
- runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, publishedSlugsForIds,
+ runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, recoveredArticleSummaryLevels, publishedSlugsForIds,
  hasVerifiedLiveStaticArticle, hasVerifiedPublishedArticleDocument, reloadVerifiedPublishedArticle,
 } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
@@ -49,6 +49,8 @@ import { resolveArticleProvenance, resolveArticleTransparencyStatement } from '@
 import { articleSourceDate, articleSchemaDates, compareArticleSourceDates } from '@/services/articleSourceDates';
 import { resolveArticleAdDensity, inlineSlotIndex, STANDARD_ARTICLE_AD_DENSITY, AD_ELIGIBLE_MIN_WORDS, AD_ELIGIBLE_MIN_CHARS, type ArticleAdDensityProfile } from '@/services/articleAdDensity';
 import { collectArticleBodySegments, countArticleBodyChars, countArticleBodyWords } from '@/services/articleBodySegments';
+import { extractArticleEditorialSummary } from '@/packages/articles/engine/shared/articleEditorialSummary';
+import { ARTICLE_LAYOUT_STYLE, ARTICLE_LAYOUT_VERSION, isArticleLayoutTreatment } from '@/packages/articles/engine/shared/articleLayoutExperiment';
 import { isAdStraddleBlock, isListBlock, isTableBlock, LIST_ITEM_RE, TABLE_SEPARATOR_RE } from '@/services/adPlacement';
 import { CDN_BLOG_BASE } from '@/services/seo/blogImageCdn';
 import {
@@ -94,6 +96,7 @@ const ARTICLE_BODY_LOAD_COPY: Record<Locale, { loading: string; missing: string;
 };
 
 import { Analytics } from '@/services/analytics';
+import { isAnalyticsGranted, onConsentChange } from '@/services/consentService';
 import { BookOpen, Clock, ChevronRight, Calculator, ArrowRight, Calendar, ArrowLeft, Share2, Copy, Check, ChevronLeft, CheckCircle2, Lightbulb, AlertTriangle, BarChart3, Heart, Coins, TrendingUp, FileText, Receipt, Scale, Home, Briefcase, ShieldCheck, MapPin, ShoppingBag, Train, Building2, Mail, Coffee, ExternalLink, Baby, Search, PenLine, Newspaper, User, List, ChevronDown, RefreshCw, Bookmark as BookmarkIcon, Printer, ThumbsUp, ThumbsDown, MessageSquareMore, HelpCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { PARTNERS, buildAffiliateLinkHref, type AffiliatePartner, type ComparatorContext } from '@/services/affiliateService';
@@ -434,6 +437,11 @@ export type H2BoundaryOutcome = 'emitted' | 'deferred' | 'skipped';
  * a slot is detectable by counting (issue #7748). It never influences
  * placement.
  */
+type ArticleContentRelocation = {
+ startBlock: number; endBlock: number; blocks: ReactElement[];
+ visualLevels?: ReadonlyMap<number, 2 | 3 | 4 | 5 | 6>;
+};
+
 export function renderFormattedContent(
  text: string,
  navigators?: NavigatorMap,
@@ -442,6 +450,7 @@ export function renderFormattedContent(
  onH2Boundary?: (outcome: H2BoundaryOutcome, key: string) => void,
  usedHeadingIds: Set<string> = new Set(),
  usedLinkIds: Set<string> = new Set(),
+ relocation?: ArticleContentRelocation,
 ): ReactElement {
  // Auto-link keywords if navigators provided
  const paths = contentLinkDestinations(getLocale());
@@ -451,7 +460,7 @@ export function renderFormattedContent(
    usedIds: usedLinkIds, maxLinks: 3,
  }) : text;
 
- const renderedBlocks: ReactElement[] = [];
+ const bodyBlocks: ReactElement[] = [];
 
  // Section-aware ad gating: emit an ad before each H2 boundary (so the ad sits
  // between section A's end and section B's H2) and once at end-of-segment,
@@ -477,7 +486,7 @@ export function renderFormattedContent(
   if (!sawContent || wordsSinceLastAd < minWordGap) return false;
   const ad = adRenderer(keyPrefix);
   if (!ad) return false;
-  renderedBlocks.push(ad);
+  bodyBlocks.push(ad);
   wordsSinceLastAd = 0;
   sawContent = false;
   return true;
@@ -503,17 +512,25 @@ export function renderFormattedContent(
  // If no block separators, render as a single paragraph.
  if (!processed.includes('\n\n') && !processed.includes('\n')) {
   const cleanedSolo = stripTrailingDecorativeEmoji(processed);
-  renderedBlocks.push(
+  bodyBlocks.push(
    <p key="p-solo" className="text-body leading-relaxed">
     {renderInlineFormatting(cleanedSolo, navigators)}
    </p>,
   );
   markContent(countWordsIn(cleanedSolo));
   tryEmitAd('post-solo');
-  return <div className="space-y-5">{renderedBlocks}</div>;
+  return <div className="space-y-5">{bodyBlocks}</div>;
  }
 
  const blocks = processed.split('\n\n').filter(b => b.trim());
+ const summaryTitleLevel = relocation ? blocks[relocation.startBlock]?.trim().match(/^#{2,4}(?=\s)/)?.[0].length : undefined;
+ let previousSummaryHeadingLevel = 2;
+ const summaryHeadingTag = (markdownLevel: number, index: number) => {
+  const level = relocation?.visualLevels?.get(index)
+   ?? Math.max(2, Math.min(2 + markdownLevel - (summaryTitleLevel ?? 2), previousSummaryHeadingLevel + 1));
+  previousSummaryHeadingLevel = level;
+  return `h${level}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+ };
  const looksLikeToolBody = (value: string): boolean => {
  const v = value.trim();
  if (!v) return false;
@@ -525,6 +542,8 @@ export function renderFormattedContent(
  let blockquoteCount = 0;
  let markdownFence: MarkdownFence | null = null;
  for (let idx = 0; idx < blocks.length; idx += 1) {
+ const summaryBlock = relocation && idx >= relocation.startBlock && idx < relocation.endBlock ? relocation : undefined;
+ const renderedBlocks = summaryBlock?.blocks ?? bodyBlocks;
  const trimmed = blocks[idx].trim();
  const blockLines = trimmed.split('\n');
  const wasInsideFence = markdownFence !== null;
@@ -550,21 +569,42 @@ export function renderFormattedContent(
  // straddled blocks contributed, which is what saves the ad AFTER it.
  if (pendingAdKey && !isAdStraddleBlock(trimmed)) flushPendingAd();
 
+ // A tab is a heading separator in the static renderer and the summary extractor.
+ // The ordinary React parser treats it as prose, so preserve its word credit and ad boundaries.
+ const tabbedSummaryHeading = summaryBlock && /^(#{2,6})\t[ \t]*(.+)$/.exec(blockLines[0]);
+ if (tabbedSummaryHeading) {
+  const SummaryHeading = summaryHeadingTag(tabbedSummaryHeading[1].length, idx);
+  renderedBlocks.push(
+   <div key={`summary-heading-${idx}`} className="space-y-1.5">
+    <SummaryHeading>{renderInlineFormatting(tabbedSummaryHeading[2], navigators)}</SummaryHeading>
+    {renderInlineBodyContent(blockLines.slice(1).join('\n').trim(), `summary-heading-${idx}`, navigators)}
+   </div>,
+  );
+  markContent(countWordsIn(stripTrailingDecorativeEmoji(trimmed)));
+  continue;
+ }
+
  // Heading: #### (H4 — sub-sub-heading)
- if (trimmed.startsWith('#### ')) {
+ const deepHeading = /^(#{4,6}) /.exec(trimmed);
+ if (deepHeading && (summaryBlock || deepHeading[1].length === 4)) {
  const lines = trimmed.split('\n');
- const heading = lines[0].replace(/^####\s+/, '').trim();
+ const heading = lines[0].slice(deepHeading[0].length).trim();
  const inlineBody = lines.slice(1).join('\n').trim();
- const headingId = takeUniqueHeadingId(heading, usedHeadingIds);
+ const markdownLevel = deepHeading[1].length;
+ const headingId = markdownLevel === 4 ? takeUniqueHeadingId(heading, usedHeadingIds) : undefined;
+ const SummaryHeading = summaryBlock ? summaryHeadingTag(markdownLevel, idx) : 'h4';
  renderedBlocks.push(
  <div key={`h4-${idx}`} className="space-y-1.5">
- <h4 id={headingId} className="text-base font-semibold text-strong mt-3 mb-1 scroll-mt-20">
+ <SummaryHeading id={headingId} className="text-base font-semibold text-strong mt-3 mb-1 scroll-mt-20">
  {renderInlineFormatting(heading, navigators)}
- </h4>
+ </SummaryHeading>
  {renderInlineBodyContent(inlineBody, `h4-${idx}`, navigators)}
  </div>
  );
- if (inlineBody) markContent(countWordsIn(inlineBody));
+ // H5/H6 outside the moved summary are paragraphs. Keep their word
+ // credit here so the promotion cannot change the inline ad schedule.
+ if (markdownLevel > 4) markContent(countWordsIn(stripTrailingDecorativeEmoji(trimmed)));
+ else if (inlineBody) markContent(countWordsIn(inlineBody));
  continue;
  }
 
@@ -574,11 +614,12 @@ export function renderFormattedContent(
  const heading = lines[0].replace(/^###\s+/, '').trim();
  const inlineBody = lines.slice(1).join('\n').trim();
  const headingId = takeUniqueHeadingId(heading, usedHeadingIds);
+ const SummaryHeading = summaryBlock ? summaryHeadingTag(3, idx) : 'h3';
  renderedBlocks.push(
  <div key={`h3-${idx}`} className="space-y-1.5">
- <h3 id={headingId} className="text-lg font-semibold font-display text-strong mt-4 mb-1 scroll-mt-20">
+ <SummaryHeading id={headingId} className="text-lg font-semibold font-display text-strong mt-4 mb-1 scroll-mt-20">
  {renderInlineFormatting(heading, navigators)}
- </h3>
+ </SummaryHeading>
  {renderInlineBodyContent(inlineBody, `h3-${idx}`, navigators)}
  </div>
  );
@@ -777,7 +818,7 @@ export function renderFormattedContent(
  // Final ad slot — the last section gets its own breakpoint at end-of-segment.
  tryEmitAd('post-end');
 
- return <div className="space-y-5">{renderedBlocks}</div>;
+ return <div className="space-y-5">{bodyBlocks}</div>;
 }
 
 /* ─── Heading extraction for TOC ─── */
@@ -1297,8 +1338,8 @@ function BlogArticlesContent({
  const [locale] = useLocale();
  const [blogReady, setBlogReady] = useState(false);
  const bodyRequestKey = selectedArticle ? `${section}:${locale}:${selectedArticle}` : null;
- const [readyBodyKey, setReadyBodyKey] = useState<string | null>(null);
- const bodyReady = !!bodyRequestKey && readyBodyKey === bodyRequestKey;
+ const [readyBody, setReadyBody] = useState<{ key: string; source: 'loaded' | 'legacy'; path: string } | null>(null);
+ const bodyReady = !!bodyRequestKey && readyBody?.key === bodyRequestKey;
  const [bodyLoadIssueState, setBodyLoadIssueState] = useState<{
   key: string;
   issue: 'missing' | 'error';
@@ -1646,7 +1687,7 @@ function BlogArticlesContent({
  useEffect(() => {
  if (!selectedArticle) {
   listArticleClickRef.current = null;
-  setReadyBodyKey(null);
+  setReadyBody(null);
   setBodyLoadIssueState(null);
   return;
  }
@@ -1662,7 +1703,7 @@ function BlogArticlesContent({
  listArticleClickRef.current = null;
  const keepPublishedStaticBody = () => initialStaticArticleKeyRef.current === requestBodyKey
   && hasVerifiedLiveStaticArticle(canonicalArticlePath, bodyLocale);
- setReadyBodyKey(null);
+ setReadyBody(null);
  setBodyLoadIssueState(null);
  // The section's cover credits (P14), started with the body so they have
  // normally landed by `bodyReady`. One request per section per session;
@@ -1717,7 +1758,7 @@ function BlogArticlesContent({
  : { activeTab: 'blog' as const, blogArticle: selectedArticle as BlogArticleId };
  const parts = await recoverArticleBodyParts(buildPath(route)).catch(() => [] as string[]);
  if (cancelled) return;
- publishRuntimeArticleBody(selectedArticle, bodyLocale, parts);
+ publishRuntimeArticleBody(selectedArticle, bodyLocale, parts, { section, path: canonicalArticlePath });
  }
  if (bodySource === 'legacy'
   && needsArticleBodyRecovery(collectArticleBodySegments(selectedArticle, translate))) {
@@ -1727,7 +1768,7 @@ function BlogArticlesContent({
   }
   return;
  }
- if (!cancelled) setReadyBodyKey(requestBodyKey);
+ if (!cancelled) setReadyBody({ key: requestBodyKey, source: bodySource, path: canonicalArticlePath });
  }).catch(() => {
   if (!cancelled && !keepPublishedStaticBody()) {
    setBodyLoadIssueState({ key: requestBodyKey, issue: 'error', handoff: false });
@@ -2283,6 +2324,23 @@ function BlogArticlesContent({
   onArticleReady?.(articleReadyKey);
  }, [articleReadyForStaticTakeover, articleReadyKey, onArticleReady]);
 
+ useEffect(() => {
+  if (!selectedArticle || !bodyReady || typeof document === 'undefined') return;
+  if (!articleRef.current?.hasAttribute('data-ft-layout-live')) return;
+  const root = document.documentElement;
+  const emitExposure = () => {
+   if (!isAnalyticsGranted() || root.dataset.ftArticleLayoutExposure === ARTICLE_LAYOUT_VERSION) return;
+   if (!articleRef.current?.hasAttribute('data-ft-layout-live')) return;
+   root.dataset.ftArticleLayoutExposure = ARTICLE_LAYOUT_VERSION;
+   Analytics.trackExperimentEvent('article_layout_exposure', {
+    experiment_id: ARTICLE_LAYOUT_VERSION,
+    variant: 'treatment',
+   });
+  };
+  emitExposure();
+  return onConsentChange(emitExposure);
+ }, [selectedArticle, bodyReady, articleReadyForStaticTakeover]);
+
  /** Returns imageAlt translation if available, falls back to article title */
  const getImageAlt = (id: string) => {
  const altKey = `blog.article.${id}.imageAlt`;
@@ -2433,7 +2491,7 @@ function BlogArticlesContent({
      className="mt-4 rounded-lg bg-accent-strong px-4 py-2 font-semibold text-on-accent hover:bg-accent-strong-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong focus-visible:ring-offset-2"
      onClick={() => {
       setBodyLoadIssueState(null);
-      setReadyBodyKey(null);
+      setReadyBody(null);
       setBodyRetry((value) => value + 1);
       setRegistryRetry((value) => value + 1);
      }}
@@ -2554,7 +2612,7 @@ function BlogArticlesContent({
       className="mt-4 rounded-lg bg-accent-strong px-4 py-2 font-semibold text-on-accent hover:bg-accent-strong-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong focus-visible:ring-offset-2"
       onClick={() => {
        setBodyLoadIssueState(null);
-       setReadyBodyKey(null);
+       setReadyBody(null);
        setBodyRetry((value) => value + 1);
        setRegistryRetry((value) => value + 1);
       }}
@@ -2580,6 +2638,8 @@ function BlogArticlesContent({
  }
 
  const bodySegments = collectArticleBodySegments(article.id, t);
+ const layoutTreatment = isArticleLayoutTreatment(typeof document === 'undefined' ? undefined : document.documentElement);
+ const editorialSummary = layoutTreatment ? extractArticleEditorialSummary(bodySegments) : null;
  const usedHeadingIds = new Set<string>();
  const usedLinkIds = new Set<string>();
  // Reserve existing destinations across the whole article before inserting
@@ -2667,6 +2727,18 @@ function BlogArticlesContent({
    </Suspense>
   );
  };
+
+ // Keep the renderer's original block order for headings, links, and ad
+ // scheduling. Only the completed summary nodes go to the article header.
+ const summaryBlocks: ReactElement[] = [];
+ const visualLevels = editorialSummary && bodyReady && readyBody?.source === 'legacy'
+  ? recoveredArticleSummaryLevels({ section, locale, id: article.id, path: readyBody.path },
+     editorialSummary.segmentIndex, presentSegments[editorialSummary.segmentIndex])
+  : undefined;
+ const renderedSegments = presentSegments.map((segment, index) => renderFormattedContent(
+  segment, navigators, makeInlineAd, adDensity.minWordGap, undefined, usedHeadingIds, usedLinkIds,
+  editorialSummary?.segmentIndex === index ? { ...editorialSummary, blocks: summaryBlocks, visualLevels } : undefined,
+ ));
 
  // TOC headings extracted from article body
  const tocHeadings = extractHeadings(bodySegments);
@@ -2761,7 +2833,16 @@ function BlogArticlesContent({
  <Suspense fallback={null}><ArticleRailAdStack side="left" enabled={adEligibleRail} count={railAdCount} compact={isCompactRail} /></Suspense>
  </aside>
 
- <article ref={articleRef} className="bg-surface rounded-2xl border border-edge overflow-hidden shadow-lg">
+ <article ref={articleRef} className="bg-surface rounded-2xl border border-edge overflow-hidden shadow-lg" data-ft-layout-live={layoutTreatment || undefined}>
+ {layoutTreatment && (
+  <>
+   <style>{ARTICLE_LAYOUT_STYLE}</style>
+   <div data-ft-layout-header>
+    <h1>{t(`blog.article.${article.id}.title`)}</h1>
+    {summaryBlocks.length > 0 && <div data-ft-layout-summary><div className="space-y-5">{summaryBlocks}</div></div>}
+   </div>
+  </>
+ )}
  {/* Hero image */}
  <div className="relative overflow-hidden aspect-[2/1] [contain:layout]">
  {(() => {
@@ -2797,9 +2878,11 @@ function BlogArticlesContent({
  : t('blog.contentType.guide')}
  </span>
  </div>
- <h1 className="text-xl sm:text-2xl md:text-3xl font-bold font-display text-on-accent leading-tight">
- {t(`blog.article.${article.id}.title`)}
- </h1>
+ {!layoutTreatment && (
+  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold font-display text-on-accent leading-tight">
+   {t(`blog.article.${article.id}.title`)}
+  </h1>
+ )}
  </div>
  </div>
 
@@ -2843,6 +2926,7 @@ function BlogArticlesContent({
  {estimateReadingMinutes(article.id, t)} min
  </span>
  <div className="ml-auto flex items-center gap-1.5 flex-wrap">
+ {!layoutTreatment && <>
  {/* Copy link */}
  <button
  onClick={() => handleCopyLink(article.id)}
@@ -2918,6 +3002,7 @@ function BlogArticlesContent({
  </button>
  )}
  <span className="text-edge">|</span>
+ </>}
  {/* Bookmark */}
  <button
  onClick={() => toggleBookmark(article.id)}
@@ -3037,7 +3122,7 @@ function BlogArticlesContent({
  )}
 
  <div className="space-y-4">
- {presentSegments.map((segment, idx) => {
+ {renderedSegments.map((segment, idx) => {
   const fuelPriceVariant = fuelPriceVariantForArticle(article.id);
   return (
  <Fragment key={idx}>
@@ -3127,7 +3212,7 @@ function BlogArticlesContent({
  </>
  )}
 
- {renderFormattedContent(segment, navigators, makeInlineAd, adDensity.minWordGap, undefined, usedHeadingIds, usedLinkIds)}
+ {segment}
 
  {fuelPriceVariant && shouldShowFuelTableAfterSingleSegment(presentSegments.length, idx) && (
  <Suspense fallback={<div data-testid="inline-fuel-price-table-fallback" className="mt-6 h-24" />}>
@@ -3456,7 +3541,7 @@ function BlogArticlesContent({
 
  {/* FRO-301: azioni di fine articolo su mobile. Blocco statico: da fixed
      bottom-0 z-40 finiva interamente sotto la navigazione mobile z-50. */}
- <div className="sm:hidden mt-6 mx-4 border-t border-edge pt-2.5 flex items-center justify-between">
+ <div className={`${layoutTreatment ? '' : 'sm:hidden'} mt-6 mx-4 border-t border-edge pt-2.5 flex items-center justify-between`}>
  <button
  onClick={handleBackToList}
  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-body"
@@ -3465,7 +3550,7 @@ function BlogArticlesContent({
  <ArrowLeft size={16} />
  {t('blog.backToList')}
  </button>
- <div className="flex items-center gap-1">
+ <div className="flex items-center gap-1" data-ft-layout-share={layoutTreatment || undefined}>
  <button
  onClick={() => handleWhatsAppShare(selectedArticle)}
  className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-brand-whatsapp/10 text-brand-whatsapp"

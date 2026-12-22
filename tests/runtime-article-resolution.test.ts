@@ -16,6 +16,7 @@ import {
   adoptRuntimeArticle,
   articleBodyPartsFromStaticArticle,
   publishRuntimeArticleBody,
+  recoveredArticleSummaryLevels,
   articlesApiBase,
   __resetRuntimeArticleResolution,
   publishedSlugsForIds,
@@ -38,7 +39,11 @@ import {
   staticArticleFallback,
   __resetStaticArticleFallback,
 } from '@/services/staticArticleFallback';
-import { tryRenderMdTable } from '@/components/community/BlogArticles';
+import { renderFormattedContent, tryRenderMdTable } from '@/components/community/BlogArticles';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { ReactElement } from 'react';
+import { extractArticleEditorialSummary } from '@/packages/articles/engine/shared/articleEditorialSummary';
+import { renderArticleLayoutPrefixCommit } from '@/packages/articles/engine/shared/articleLayoutExperiment';
 import { renderImageCreditHtml } from '../packages/articles/engine/shared/imageCredits.mjs';
 import { t, mergeArticleMetaOverlay } from '@/services/i18n';
 import { learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, resolveBlogSlug, resolveSwissSlug, buildPath } from '@/services/router';
@@ -303,6 +308,181 @@ function staticArticle(): Element | null {
 }
 
 describe('articleBodyPartsFromStaticArticle', () => {
+  it('keeps deep and tabbed summary headings consistent across the three render inputs', () => {
+    const markdown = '###\tIn breve\n\nRiepilogo.\n\n####\tVincoli\n\nCondizioni.\n\n##### Dettagli\n\nApprofondimento.\n\n###### Ultimo\n\nUltimo punto.';
+    const rest = '## Altro\n\n##### Fuori riepilogo\n\nCorpo separato.';
+    const [summary, body] = cleanupArticleBodySections([
+      { key: 'body1', text: markdown },
+      { key: 'body2', text: rest },
+    ]);
+    const content = renderArticleDerivedSectionsHtml([
+      { heading: articleBodySectionLabel('it', 1), html: `<div data-ft-layout-summary-source>${summary.html}</div>${renderArticleLayoutPrefixCommit()}` },
+      { heading: articleBodySectionLabel('it', 2), html: body.html },
+    ]);
+    document.body.innerHTML = `<main class="seo-static-content"><article class="ft-blog-article" data-ft-layout-static>
+      <div data-ft-layout-opening><div data-ft-layout-header><h1>Titolo</h1></div></div>
+      ${content}</article></main>`;
+    const article = staticArticle()!;
+    const controlParts = articleBodyPartsFromStaticArticle(article);
+    expect(controlParts[0]).toContain('#### Dettagli');
+    const commit = article.querySelector('script[data-ft-layout-prefix-commit]')!;
+    const root = document.documentElement;
+    Object.defineProperty(document, 'currentScript', { configurable: true, value: commit });
+    root.setAttribute('data-ft-article-layout-preview', 'pending');
+    root.setAttribute('data-ft-article-layout-deadline', '60');
+    try {
+      new Function('document', 'performance', commit.textContent!)(document, { now: () => 59 });
+      const moved = article.querySelector('[data-ft-layout-summary]')!;
+      const outline = (el: Element) => Array.from(el.querySelectorAll('h2,h3,h4,h5,h6'), h => [h.tagName, h.textContent]);
+      const expected = [['H2', 'In breve'], ['H3', 'Vincoli'], ['H4', 'Dettagli'], ['H5', 'Ultimo']];
+      expect(outline(moved)).toEqual(expected);
+
+      function reactOutline(source: string, visualLevels?: ReturnType<typeof recoveredArticleSummaryLevels>) {
+        const summary = extractArticleEditorialSummary([source])!;
+        const blocks: ReactElement[] = [];
+        renderFormattedContent(source, undefined, undefined, undefined, undefined, undefined, undefined, { ...summary, blocks, visualLevels });
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = blocks.map(block => renderToStaticMarkup(block)).join('');
+        return outline(wrapper);
+      }
+
+      const context = { section: 'frontaliere', path: '/articoli-frontaliere/x1-parity/', locale: 'it', id: 'x1-parity' } as const;
+      visit(context.path);
+      stashStaticArticleFallback(document.querySelector('main.seo-static-content')!, context.path);
+      const recovered = articleBodyPartsFromStaticArticle(article);
+      expect(recovered).toEqual(controlParts);
+      expect(publishRuntimeArticleBody(context.id, context.locale, recovered, context)).toBe(2);
+      const levels = recoveredArticleSummaryLevels(context, 0, recovered[0]);
+      expect(levels).toBeDefined();
+      expect(reactOutline(markdown)).toEqual(expected);
+      expect(reactOutline(recovered[0], levels)).toEqual(expected);
+      expect(recoveredArticleSummaryLevels(context, 1, recovered[1])).toBeUndefined();
+      expect(recoveredArticleSummaryLevels({ ...context, locale: 'de' }, 0, recovered[0])).toBeUndefined();
+      expect(recoveredArticleSummaryLevels({ ...context, id: 'another-article' }, 0, recovered[0])).toBeUndefined();
+      expect(recoveredArticleSummaryLevels({ ...context, section: 'svizzera' }, 0, recovered[0])).toBeUndefined();
+      expect(recoveredArticleSummaryLevels(context, 0, 'Testo autoritativo')).toBeUndefined();
+
+      const partial = { ...context, id: 'x1-parity-partial' };
+      mergeArticleMetaOverlay('it', {
+        'blog.article.x1-parity-partial.body1': '…',
+        'blog.article.x1-parity-partial.body2': 'Testo autoritativo del secondo segmento.',
+      });
+      expect(publishRuntimeArticleBody(partial.id, partial.locale, recovered, partial)).toBe(1);
+      expect(recoveredArticleSummaryLevels(partial, 0, recovered[0])).toEqual(levels);
+
+      const existing = { ...context, id: 'x1-parity-existing' };
+      mergeArticleMetaOverlay('it', {
+        'blog.article.x1-parity-existing.body1': recovered[0],
+        'blog.article.x1-parity-existing.body2': recovered[1],
+      });
+      expect(publishRuntimeArticleBody(existing.id, existing.locale, recovered, existing)).toBe(0);
+      expect(recoveredArticleSummaryLevels(existing, 0, recovered[0])).toBeUndefined();
+      visit('/articoli-frontaliere/another-article/');
+      expect(recoveredArticleSummaryLevels(partial, 0, recovered[0])).toBeUndefined();
+    } finally {
+      Reflect.deleteProperty(document, 'currentScript');
+      for (const name of ['preview', 'applied', 'deadline']) root.removeAttribute(`data-ft-article-layout-${name}`);
+    }
+  });
+
+  it.each([6, 200])('keeps recovered-summary inline slots at a %s-word threshold', (minWordGap) => {
+    const markdown = [
+      '### In breve', Array<string>(minWordGap - 1).fill('parola').join(' '), '#### Vincoli', '##### Dettagli',
+    ].join('\n\n');
+    const [summary] = cleanupArticleBodySections([{ key: 'body1', text: markdown }]);
+    const content = renderArticleDerivedSectionsHtml([{
+      heading: articleBodySectionLabel('it', 1),
+      html: `<div data-ft-layout-summary-source>${summary.html}</div>${renderArticleLayoutPrefixCommit()}`,
+    }]);
+    document.body.innerHTML = `<main class="seo-static-content"><article class="ft-blog-article" data-ft-layout-static>
+      <div data-ft-layout-opening><div data-ft-layout-header><h1>Titolo</h1></div></div>
+      ${content}</article></main>`;
+    const article = staticArticle()!;
+    const [legacy] = articleBodyPartsFromStaticArticle(article);
+    const context = { section: 'frontaliere', path: `/articoli-frontaliere/x1-slot-${minWordGap}/`, locale: 'it', id: `x1-slot-${minWordGap}` } as const;
+    visit(context.path);
+    function slots(source: string, treatment: boolean, visualLevels?: ReturnType<typeof recoveredArticleSummaryLevels>) {
+      const adKeys: string[] = [];
+      const summary = treatment ? extractArticleEditorialSummary([source]) : null;
+      renderFormattedContent(source, undefined, key => {
+        adKeys.push(key);
+        return null;
+      }, minWordGap, undefined, undefined, undefined, summary ? { ...summary, blocks: [], visualLevels } : undefined);
+      return adKeys;
+    }
+    expect(slots(legacy, false)).toEqual([]);
+    expect(slots(markdown, false)).toEqual(['post-end']);
+    expect(slots(markdown, true)).toEqual(['post-end']);
+
+    const commit = article.querySelector('script[data-ft-layout-prefix-commit]')!;
+    const root = document.documentElement;
+    Object.defineProperty(document, 'currentScript', { configurable: true, value: commit });
+    root.setAttribute('data-ft-article-layout-preview', 'pending');
+    root.setAttribute('data-ft-article-layout-deadline', '60');
+    try {
+      new Function('document', 'performance', commit.textContent!)(document, { now: () => 59 });
+      stashStaticArticleFallback(document.querySelector('main.seo-static-content')!, context.path);
+      const parts = articleBodyPartsFromStaticArticle(article);
+      const [recovered] = parts;
+      expect(recovered).toBe(legacy);
+      expect(publishRuntimeArticleBody(context.id, context.locale, parts, context)).toBe(1);
+      const levels = recoveredArticleSummaryLevels(context, 0, recovered);
+      expect(levels).toBeDefined();
+      expect(slots(recovered, true, levels)).toEqual(slots(legacy, true));
+    } finally {
+      Reflect.deleteProperty(document, 'currentScript');
+      for (const name of ['preview', 'applied', 'deadline']) root.removeAttribute(`data-ft-article-layout-${name}`);
+    }
+  });
+
+  it.each([
+    ['cross-section collision', 'svizzera', '/articoli-svizzera/same-slug/', true, false],
+    ['different path in the same section', 'frontaliere', '/articoli-frontaliere/archivio/same-slug/', true, false],
+    ['direct article without a stashed path', 'frontaliere', '/articoli-frontaliere/same-slug/', false, false],
+    ['direct article with a matching stashed path', 'frontaliere', '/articoli-frontaliere/same-slug/', true, true],
+  ] as const)('binds the recovered outline to the snapshot path: %s', async (scenario, section, path, stash, hasOutline) => {
+    const slug = 'same-slug';
+    const id = scenario.replaceAll(' ', '-');
+    const sourcePath = pathFor(slug);
+    const [summary] = cleanupArticleBodySections([{
+      key: 'body1', text: '### In breve\n\nRiepilogo della fonte.\n\n#### Vincoli\n\n##### Dettagli',
+    }]);
+    document.body.innerHTML = `<main class="seo-static-content"><article class="ft-blog-article" data-ft-layout-static>
+      <div data-ft-layout-opening><div data-ft-layout-header><h1>Titolo</h1></div></div>
+      <section><div data-ft-layout-summary-source>${summary.html}</div>${renderArticleLayoutPrefixCommit()}</section>
+      </article></main>`;
+    const commit = staticArticle()!.querySelector('script[data-ft-layout-prefix-commit]')!;
+    const root = document.documentElement;
+    Object.defineProperty(document, 'currentScript', { configurable: true, value: commit });
+    root.setAttribute('data-ft-article-layout-preview', 'pending');
+    root.setAttribute('data-ft-article-layout-deadline', '60');
+    visit(sourcePath);
+    try {
+      new Function('document', 'performance', commit.textContent!)(document, { now: () => 59 });
+      const [markdown] = articleBodyPartsFromStaticArticle(staticArticle());
+      if (stash) stashStaticArticleFallback(document.querySelector('main.seo-static-content')!, sourcePath);
+      visit(path);
+      const map = { [id]: { it: slug } };
+      const reverse = { it: { [slug]: id } };
+      stubFetch(url => {
+        if (url.includes('/slugs.json')) return { body: { blog: map, blogReverse: reverse, swiss: map, swissReverse: reverse } };
+        if (url.includes(`/data/blog-index-${section}-it.json`)) {
+          return { body: { total: 1, articles: [{ id, title: 'Titolo', date: '2026-08-05', category: 'pratico' }] } };
+        }
+        return { ok: false, status: 404 };
+      });
+      const adopted = await adoptRuntimeArticle(section, 'it', slug, { path });
+      expect(adopted).toMatchObject({ id, renderable: true });
+      expect(t(`blog.article.${id}.body1`)).toBe(markdown);
+      const levels = recoveredArticleSummaryLevels({ section, path, locale: 'it', id }, 0, markdown);
+      if (hasOutline) expect(levels).toBeDefined();
+      else expect(levels).toBeUndefined();
+    } finally {
+      Reflect.deleteProperty(document, 'currentScript');
+      for (const name of ['preview', 'applied', 'deadline']) root.removeAttribute(`data-ft-article-layout-${name}`);
+    }
+  });
+
   it('round-trips the shard HTML back to one markdown part per bodyN', () => {
     document.body.innerHTML = renderStaticArticle([
       '## In breve\n- Primo punto\n- Secondo punto\n\nUn paragrafo con **grassetto** e [un link](https://example.com).',

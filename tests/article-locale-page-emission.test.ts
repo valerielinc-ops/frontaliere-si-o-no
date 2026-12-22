@@ -13,6 +13,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { JSDOM } from 'jsdom';
+import { articleBodyPartsFromStaticArticle } from '../services/runtimeArticleResolution';
 
 import '../build-plugins/articlesSiteShellBootstrap';
 import { renderArticlePages } from '../packages/articles/engine/ogPagesPlugin';
@@ -128,6 +130,98 @@ const read = (distDir: string, relative: string) => fs.readFileSync(path.join(di
 /** Every `<a href>` of an HTML string. */
 const hrefs = (html: string): string[] => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
 const linksTo = (html: string, needle: string): boolean => hrefs(html).some((h) => h.includes(needle));
+
+
+function assertSummaryBodyRecovery(html: string, locale: Locale) {
+  const dom = new JSDOM('', { runScripts: 'outside-only' });
+  try {
+    // The shard parses an inert document before reading the article.
+    const parser = new dom.window.DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    const article = doc.querySelector('article.ft-blog-article')!;
+    const source = article.querySelector('[data-ft-layout-summary-source]')!;
+    const baseline = article.cloneNode(true) as Element;
+    const baselineSource = baseline.querySelector('[data-ft-layout-summary-source]')!;
+    baseline.querySelector('template[data-ft-layout-summary-origin]')?.remove();
+    baselineSource.replaceWith(...baselineSource.childNodes);
+    const expected = articleBodyPartsFromStaticArticle(baseline);
+    expect(expected[1]).toContain(`Editorial ${locale}.`);
+    if (locale === 'de') expect(expected[1]).toContain('### Kurz gesagt');
+    expect(articleBodyPartsFromStaticArticle(article)).toEqual(expected);
+
+    const root = doc.documentElement;
+    const bootstrap = doc.querySelector('script[data-ft-article-layout-bootstrap]')!;
+    const decide = new dom.window.Function('document', 'sessionStorage', 'matchMedia', bootstrap.textContent!);
+    decide(doc, { getItem: () => JSON.stringify({ enabled: false }) }, () => ({ matches: true }));
+    expect(root.getAttribute('data-ft-article-layout-preview')).toBe('control');
+    expect(articleBodyPartsFromStaticArticle(article)).toEqual(expected);
+
+    const commit = article.querySelector('script[data-ft-layout-prefix-commit]')!;
+    Object.defineProperty(doc, 'currentScript', { value: commit });
+    const execute = new dom.window.Function('document', 'performance', commit.textContent!);
+    root.setAttribute('data-ft-article-layout-preview', 'pending');
+    root.setAttribute('data-ft-article-layout-deadline', '60');
+    execute(doc, { now: () => 60 });
+    expect(root.getAttribute('data-ft-article-layout-preview')).toBe('control');
+    expect(articleBodyPartsFromStaticArticle(article)).toEqual(expected);
+
+    root.setAttribute('data-ft-article-layout-preview', 'pending');
+    root.setAttribute('data-ft-article-layout-deadline', '60');
+    execute(doc, { now: () => 59 });
+    expect(root.getAttribute('data-ft-article-layout-preview')).toBe('eligible');
+    expect(article.querySelector('[data-ft-layout-header] > h1 + [data-ft-layout-summary]')).toBe(source);
+    expect(Array.from(source.querySelectorAll('h2, h3, h4'), h => h.tagName)).toEqual(['H2', 'H3', 'H4']);
+    expect(article.querySelectorAll('[data-ft-layout-summary], [data-ft-layout-summary-source]')).toHaveLength(1);
+    expect(articleBodyPartsFromStaticArticle(article)).toEqual(expected);
+  } finally {
+    dom.window.close();
+  }
+}
+
+it('emits the editorial summary candidate and WhatsApp canonical for each article locale', async () => {
+  const rootDir = makeRoot([ALPHA, DELTA_COMPLETE]);
+  const distDir = path.join(rootDir, 'dist');
+  const labels = { it: 'In breve', en: 'In short', de: 'Kurz gesagt', fr: 'En bref' };
+  for (const locale of LOCALES) {
+    for (const article of [ALPHA, DELTA_COMPLETE]) {
+      const bodies = Object.fromEntries([1, 2, 3].map(index => {
+        const prose = `Testo di prova ${locale} ${index} `.repeat(50);
+        const text = article === ALPHA && index === 2
+          ? `${locale === 'de' ? '###' : '##'} ${labels[locale]}\n\nEditorial ${locale}.\n\n${locale === 'de' ? '####' : '###'} Vincoli\n\nCondizioni.\n\n${locale === 'de' ? '#####' : '####'} Dettagli\n\nApprofondimento.\n\n## Context\n\n${prose}`
+          : prose;
+        return [`blog.article.${article.id}.body${index}`, text];
+      }));
+      fs.writeFileSync(path.join(rootDir, 'services/locales/blog-body', locale, `${article.id}.ts`), record(bodies));
+    }
+  }
+  const exportDir = process.env.X1_SSR_FIXTURE_OUTPUT;
+  const variants = ['control', 'atf'];
+  const variantKey = 'ARTICLE_DETAIL_ATF_AD_TEST_VARIANT';
+  const previous = process.env[variantKey];
+  try {
+    for (const variant of variants) {
+      process.env[variantKey] = variant;
+      const result = await renderArticlePages({ rootDir, distDir, section: 'frontaliere' });
+      for (const locale of LOCALES) {
+        for (const article of [ALPHA, DELTA_COMPLETE]) {
+          const route = result.entries.find(({ articleId }) => articleId === article.id)!.paths[locale];
+          const html = read(distDir, route);
+          if (exportDir) fs.writeFileSync(path.join(exportDir, `${locale}-${variant}-${article.id}.html`), html);
+          expect(html).toContain('data-ft-layout-static');
+          expect(html).toContain('https://wa.me/?text=');
+          expect((html.match(/<div data-ft-layout-summary-source>/g) ?? []).length).toBe(article === ALPHA ? 1 : 0);
+          expect((html.match(/data-ft-layout-prefix-commit/g) ?? []).length).toBe(article === ALPHA ? 1 : 0);
+          expect((html.match(/ data-ft-x1-reflow/g) ?? []).length).toBe(article === ALPHA ? 4 : 0);
+          expect(html).toContain(`data-ad-variant="${variant}"`);
+          if (article === ALPHA) assertSummaryBodyRecovery(html, locale);
+        }
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env[variantKey];
+    else process.env[variantKey] = previous;
+  }
+}, 120_000);
 
 describe('isArticleLocaleEmitted · the one rule', () => {
   const row = { it: 'a-it', en: 'a-en', de: 'a-de', fr: 'a-fr' };

@@ -13,22 +13,25 @@
  * read back: the credit line must not move or add any of them (AGENTS.md #7).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, cleanup, waitFor } from '@testing-library/react';
+import { act, render, cleanup, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+
+vi.unmock('@/services/consentService');
 
 const fixture = vi.hoisted(() => {
   const id = 'fixture-credit-article';
   const cover = `https://cdn.frontaliereticino.ch/images/blog/${id}.webp`;
   const undatedId = 'fixture-undated-article';
   const undatedCover = `https://cdn.frontaliereticino.ch/images/blog/${undatedId}.webp`;
-  return { id, cover, undatedId, undatedCover, budgetId: 'fixture-budget-article' };
+  return { id, cover, undatedId, undatedCover, budgetId: 'fixture-budget-article', treatmentId: 'fixture-layout-article' };
 });
 
 vi.mock('@/data/blog-articles-data', () => ({
   ARTICLES: [
     { id: fixture.id, category: 'novita', date: '2026-10-01', image: fixture.cover, hasCalculator: false },
+    { id: fixture.treatmentId, category: 'pratico', date: '2026-10-02', image: fixture.cover, hasCalculator: false },
     { id: fixture.undatedId, category: 'pratico', date: '', image: fixture.undatedCover, hasCalculator: false },
     { id: fixture.budgetId, category: 'pratico', date: '2026-10-01', image: fixture.cover, hasCalculator: false },
     { id: 'fixture-neighbour', category: 'novita', date: '2026-09-30', image: 'https://cdn.frontaliereticino.ch/images/blog/fixture-neighbour.webp', hasCalculator: false },
@@ -75,7 +78,10 @@ vi.mock('@/components/calculator/ConsultingCTA', () => ({ ConsultingCTA: () => n
 
 import BlogArticles from '@/components/community/BlogArticles';
 import NavigationContext, { type NavigationContextType } from '@/services/NavigationContext';
-import { mergeArticleMetaOverlay } from '@/services/i18n';
+import { loadArticleBody, mergeArticleMetaOverlay } from '@/services/i18n';
+import * as runtimeArticleResolution from '@/services/runtimeArticleResolution';
+import { Analytics } from '@/services/analytics';
+import { updateConsent } from '@/services/consentService';
 import { __resetImageCreditsForTests } from '@/services/imageCredits';
 import { AD_SLOTS } from '@/services/adsenseSlots';
 import { SITE_ORGANIZATION_ID } from '@/services/seo/imageObjectLd';
@@ -96,6 +102,11 @@ mergeArticleMetaOverlay('it', {
   [`blog.article.${fixture.id}.body1`]: body(1),
   [`blog.article.${fixture.id}.body2`]: body(2),
   [`blog.article.${fixture.id}.body3`]: body(3),
+  [`blog.article.${fixture.treatmentId}.title`]: 'Il titolo di prova del treatment',
+  [`blog.article.${fixture.treatmentId}.excerpt`]: 'Il lead di prova del treatment.',
+  [`blog.article.${fixture.treatmentId}.body1`]: `###\tIn breve\n\nUn riepilogo scritto dalla redazione.\n\n####\tVincoli\n\nCondizioni.\n\n##### Dettagli\n\nApprofondimento.\n\n## Il contesto\n\n${body(1)}`,
+  [`blog.article.${fixture.treatmentId}.body2`]: body(2),
+  [`blog.article.${fixture.treatmentId}.body3`]: body(3),
   [`blog.article.${fixture.id}.faq`]: JSON.stringify([
     { q: 'Prima domanda di prova?', a: 'Prima risposta di prova, abbastanza lunga.' },
     { q: 'Seconda domanda di prova?', a: 'Seconda risposta di prova, abbastanza lunga.' },
@@ -238,6 +249,80 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+});
+
+it('relocates the editorial summary, keeps inline slots and emits one consented exposure', async () => {
+  stubNetwork(false);
+  const log = vi.mocked(Analytics.trackExperimentEvent).mockClear();
+  const root = document.documentElement;
+  const consentKey = 'frontaliere_consent';
+  const originalConsent = localStorage.getItem(consentKey);
+  localStorage.removeItem(consentKey);
+  try {
+    const control = renderArticle(fixture.treatmentId);
+    await waitFor(() => expect(adSequence(control).length).toBeGreaterThan(2), WAIT);
+    const controlSlots = adSequence(control);
+    expect(log).not.toHaveBeenCalled();
+    cleanup();
+
+    root.setAttribute('data-ft-article-layout-preview', 'eligible');
+    root.setAttribute('data-ft-article-layout-applied', 'article-detail-layout-v1');
+    const page = renderArticle(fixture.treatmentId);
+    await waitFor(() => expect(page.querySelector('[data-ft-layout-summary]')).not.toBeNull(), WAIT);
+    const article = page.querySelector('article[data-ft-layout-live]')!;
+    const title = article.querySelector('h1')!;
+    const summary = article.querySelector('[data-ft-layout-summary]')!;
+    const cover = article.querySelector('img')!;
+    expect(article.querySelectorAll('h1')).toHaveLength(1);
+    expect(follows(title, summary)).toBe(true);
+    expect(follows(summary, cover)).toBe(true);
+    expect(Array.from(summary.querySelectorAll('h2, h3, h4'), h => [h.tagName, h.textContent])).toEqual([
+      ['H2', 'In breve'], ['H3', 'Vincoli'], ['H4', 'Dettagli'],
+    ]);
+    expect(summary.textContent).toContain('Un riepilogo scritto dalla redazione.');
+    expect(article.querySelector('[data-ft-article-body]')?.textContent).not.toContain('Un riepilogo scritto dalla redazione.');
+    expect(summary.querySelector('[data-ad]')).toBeNull();
+    await waitFor(() => expect(adSequence(page)).toEqual(controlSlots), WAIT);
+    expect(page.querySelectorAll('[data-ft-layout-share]')).toHaveLength(1);
+    expect(follows(article, page.querySelector('[data-ft-layout-share]')!)).toBe(true);
+    expect(log).not.toHaveBeenCalled();
+
+    act(() => { updateConsent({ analytics: true, advertising: false }); });
+    expect(log).toHaveBeenCalledExactlyOnceWith('article_layout_exposure', {
+      experiment_id: 'article-detail-layout-v1', variant: 'treatment',
+    });
+    act(() => { updateConsent({ analytics: true }); });
+    cleanup();
+    renderArticle(fixture.treatmentId);
+    await waitFor(() => expect(document.querySelector('[data-ft-layout-summary]')).not.toBeNull(), WAIT);
+    expect(log).toHaveBeenCalledTimes(1);
+  } finally {
+    log.mockClear();
+    root.removeAttribute('data-ft-article-layout-preview');
+    root.removeAttribute('data-ft-article-layout-applied');
+    delete root.dataset.ftArticleLayoutExposure;
+    if (originalConsent === null) localStorage.removeItem(consentKey);
+    else localStorage.setItem(consentKey, originalConsent);
+  }
+});
+
+it('ignores recovered outline provenance for an authoritative article body', async () => {
+  stubNetwork(false);
+  vi.mocked(loadArticleBody).mockResolvedValueOnce({ status: 'loaded' });
+  const recoveredOutline = vi.spyOn(runtimeArticleResolution, 'recoveredArticleSummaryLevels')
+    .mockReturnValue(new Map([[0, 6 as const]]));
+  const root = document.documentElement;
+  root.setAttribute('data-ft-article-layout-preview', 'eligible');
+  root.setAttribute('data-ft-article-layout-applied', 'article-detail-layout-v1');
+  try {
+    const page = renderArticle(fixture.treatmentId);
+    await waitFor(() => expect(page.querySelector('[data-ft-layout-summary] h2')?.textContent).toBe('In breve'), WAIT);
+    expect(recoveredOutline).not.toHaveBeenCalled();
+  } finally {
+    recoveredOutline.mockRestore();
+    root.removeAttribute('data-ft-article-layout-preview');
+    root.removeAttribute('data-ft-article-layout-applied');
+  }
 });
 
 describe('the cover credit at the end of the SPA article (P14)', () => {
