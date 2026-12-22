@@ -17,7 +17,8 @@ export function createPlacesClient({
   }
   let stoppedStatus;
 
-  async function request(method, query, { mask, use } = {}) {
+  /** @param {{mask?: string, use?: string, batchId?: string}} [options] */
+  async function request(method, query, { mask, use, batchId } = {}) {
     const sku = classifyPlacesMask(method, mask);
     if (!enabled || !apiKey) return { ok: false, reason: 'disabled' };
     let endpoint;
@@ -39,7 +40,10 @@ export function createPlacesClient({
       if (!month) return { ok: false, reason: 'billing_boundary' };
       let reservation;
       try {
-        reservation = await ledger.reserve({ id: randomUUID(), skuId: sku.id, use, until });
+        reservation = await ledger.reserve({
+          id: randomUUID(), skuId: sku.id, use, until,
+          ...(batchId === undefined ? {} : { batchId }),
+        });
       } catch {
         return { ok: false, reason: 'ledger_unavailable' };
       }
