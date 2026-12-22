@@ -194,12 +194,15 @@ describe('social-explainer-video.yml', () => {
 
   it('a manual dispatch is a dry run by default with explicit overrides', () => {
     const inputs = doc.on.workflow_dispatch.inputs;
-    expect(Object.keys(inputs)).toEqual(['dry_search_mode', 'only', 'date', 'dry_run', 'dry_voice_provider', 'dry_border_fixture', 'loop_clock']);
+    expect(Object.keys(inputs)).toEqual(['dry_search_mode', 'only', 'date', 'dry_run', 'dry_voice_provider', 'dry_border_fixture', 'dry_long_cut_weekday', 'loop_clock']);
     expect(inputs.dry_search_mode).toMatchObject({ default: 'remote-config', options: ['remote-config', 'on'] });
     expect(inputs.dry_run.default).toBe('true');
     expect(inputs.dry_voice_provider.default).toBe('remote-config');
     expect(inputs.dry_voice_provider.options).toEqual(['remote-config', 'openai-realtime']);
     expect(inputs.dry_border_fixture).toMatchObject({ required: false, default: false, type: 'boolean' });
+    expect(inputs.dry_long_cut_weekday).toMatchObject({
+      required: false, default: 'remote-config', type: 'choice', options: ['remote-config', 'sun'],
+    });
     // Set only by the Cloud Scheduler loop clock: empty on a hand-started run.
     expect(inputs.loop_clock).toMatchObject({ required: false, default: '' });
   });
@@ -277,7 +280,11 @@ describe('social-explainer-video.yml', () => {
     const gateAt = names.findIndex((n) => /Gate on SOCIAL_EXPLAINER_MODE/.test(n));
     expect(all[gateAt].run).toContain('--gate-run');
     expect(all[gateAt - 1].run).toContain('--only-env=SOCIAL_EXPLAINER_MODE');
+    const sundaySelection = step('social-explainer-video.yml', /^Select the Sunday article for this dry run$/);
+    expect(sundaySelection.if).toBe("env.DRY_LONG_CUT_WEEKDAY != 'remote-config'");
+    expect(sundaySelection.run).toMatch(/\"\$SOCIAL_EXPLAINER_RUN\" != 'true'/);
     for (const s of all.slice(gateAt + 1)) {
+      if (s.name === sundaySelection.name) continue;
       expect(s.if ?? '', s.name ?? s.uses).toContain('SOCIAL_EXPLAINER_RUN');
     }
   });

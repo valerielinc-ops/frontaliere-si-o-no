@@ -386,8 +386,8 @@ export const RC_TO_ENV = {
   // ALL FOUR are ABSENT in RC until the owner completes the one-time OAuth
   // consent (scripts/linkedin-member-auth.mjs) — the poster fail-soft-skips
   // until then, so the workflow is green with none of them set.
-  // _URN is not discoverable at runtime: /v2/userinfo needs a scope this app
-  // does not have, so it is configuration. See the auth helper's header.
+  // _URN stays pinned to the owner's expected member; the reauth flow requests
+  // OpenID and compares /v2/userinfo `sub` against it before persisting a token.
   LINKEDIN_MEMBER_CLIENT_ID:      ['LINKEDIN_MEMBER_CLIENT_ID'],
   LINKEDIN_MEMBER_CLIENT_SECRET:  ['LINKEDIN_MEMBER_CLIENT_SECRET'],
   LINKEDIN_MEMBER_ACCESS_TOKEN:   ['LINKEDIN_MEMBER_ACCESS_TOKEN'],

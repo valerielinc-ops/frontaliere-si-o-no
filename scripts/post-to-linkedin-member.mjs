@@ -111,13 +111,13 @@ const LINKEDIN_VERSION = LINKEDIN_REST_VERSION;
 // ─────────────────────────── credentials ───────────────────────────
 
 /**
- * The author URN, which this app CANNOT discover on its own.
+ * The author URN is pinned in Remote Config and is not inferred by the post
+ * publisher. The separate member-reauth flow requests OpenID and checks the
+ * newly authorized token's `/v2/userinfo` sub against this configured value.
  *
- * /v2/userinfo (OIDC) and the legacy /v2/me are the only endpoints returning
- * the person id, and both need a scope the app does not have: it carries ONLY
- * w_member_social ("Sign In with LinkedIn using OpenID Connect" is not an added
- * product — verified on the app's Products page 2026-08-24). So the URN is
- * configuration, not something to resolve at runtime.
+ * Keeping the expected member explicit means OAuth consent cannot silently
+ * change the account that owns a post. The one-time auth helper still uses its
+ * own least-scope `w_member_social` flow and treats userinfo as optional.
  * scripts/linkedin-member-auth.mjs prints it when it can, and documents the two
  * manual ways to obtain it otherwise.
  */

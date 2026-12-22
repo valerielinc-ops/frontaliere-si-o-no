@@ -308,6 +308,29 @@ bash scripts/social-robot/launchd.sh status
 bash scripts/social-robot/launchd.sh uninstall
 ```
 
+### Rinnovo del token LinkedIn
+
+`SOCIAL_TOKEN_REAUTH_MODE` controlla il rinnovo OAuth del token membro. Il valore
+assente o `off` lascia il flusso spento; `dry` verifica il token esistente e la
+finestra di rinnovo senza aprire il browser o scrivere Remote Config; `live`
+avvia il consenso nel profilo del proprietario quando il token scade entro 14
+giorni. Il nuovo grant deve contenere esattamente `openid w_member_social` e il
+`sub` di `/v2/userinfo` deve corrispondere a `LINKEDIN_MEMBER_URN` prima che il
+token e la scadenza vengano salvati con ETag. Il rinnovo ha un tentativo al
+giorno.
+
+```bash
+# Controllo manuale: --force salta la finestra dei 14 giorni, non il flag o il limite giornaliero.
+node scripts/social-robot/run.mjs --reauth linkedin [--force]
+
+# Accesso manuale al profilo LinkedIn.
+node scripts/social-robot/run.mjs --login-linkedin
+
+# LaunchAgent on demand; install-login stampa il comando kickstart da usare.
+bash scripts/social-robot/launchd.sh install-login
+bash scripts/social-robot/launchd.sh uninstall-login
+```
+
 Il launch agent non esegue il working tree del checkout (che può essere su un
 altro ramo): a ogni finestra estrae i file del robot da `origin/main` in uno
 snapshot nella cartella di stato e usa i `node_modules` del checkout. Serve una
