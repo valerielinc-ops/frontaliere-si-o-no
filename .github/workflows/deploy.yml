@@ -1941,6 +1941,7 @@ jobs:
         id: hreflang-index-manifest-pre
         timeout-minutes: 30
         env:
+          UV_THREADPOOL_SIZE: '16'
           NODE_OPTIONS: --max-old-space-size=6144
         run: |
           set -euo pipefail
@@ -2035,6 +2036,7 @@ jobs:
         id: hreflang-index-manifest
         timeout-minutes: 30
         env:
+          UV_THREADPOOL_SIZE: '16'
           NODE_OPTIONS: --max-old-space-size=6144
         run: node scripts/ci/hreflang-index-manifest.mjs dist --manifest-dir .cache/hreflang-index-manifest --require-foreign-manifests --reuse-prepass-cache .cache/hreflang-index-manifest/it.pages.jsonl
 
