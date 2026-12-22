@@ -2,135 +2,203 @@ import { describe, it, expect } from 'vitest';
 import {
   P3B_CH_KEY,
   P3B_CH_COMPANY_NAME,
+  fetchAllP3bChJobs,
   isP3bChJob,
   isTrustedDomain,
 } from '../scripts/lib/p3b-ch-job-parser.mjs';
-import { slugify } from '../scripts/lib/crawler-template.mjs';
+
+const ORIGIN = 'https://www.p3b.ch';
+const START = 'Ab sofort oder nach Vereinbarung';
+const STREET = 'Waisenhausplatz 14';
+
+type Page = { title: string; facts?: string[]; teaser?: string; ogTitle?: string; text?: string };
+
+const BODY = Array.from({ length: 12 }, (_, i) => (
+  `<li><p class="norm">Aufgabe ${i + 1}: du betreust Systeme und Anwendungen im Alltag</p></li>`)).join('');
+const FOOTER = `<footer class="section--footer"><div class="vcard" itemscope itemtype="http://schema.org/Localbusiness">
+  <address class="adr" itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
+    <span class="name" itemprop="name">p3b ag</span><br>
+    <span class="street" itemprop="streetAddress">${STREET}</span><br>
+    <span class="postal-code" itemprop="postalCode">3001 </span>
+    <span class="locality" itemprop="addressLocality">Bern</span>
+  </address></div></footer>`;
+
+/** The source page structure with invented vacancies. */
+function detailHtml({ title, facts = [], teaser = '', ogTitle, text = '' }: Page) {
+  const list = facts.map((fact) => `<li><p class="norm">${fact}</p></li>`).join('');
+  return `<html lang="de"><head><title>p3b - ${title}</title>
+    <meta property="og:title" content="${ogTitle || title}"/></head><body><main>
+    <div id="head"><h1>${title}</h1></div>
+    <p class="cbDynamicContent__element teaserText">${teaser}</p>
+    <ul class="list list--bullet">${list}</ul>
+    <h2>Dein Job</h2><p>${text}</p><ul class="list list--bullet">${BODY}</ul></main>${FOOTER}</body></html>`;
+}
+
+/** Run the real parser and the real prospector runtime over an offline site. */
+async function crawl(pages: Record<string, Page>) {
+  const listing = `<html><body><main>${Object.entries(pages).map(([slug, page]) => (
+    `<a class="ns-teaser" href="${ORIGIN}/jobs/${slug}"><h5>${page.title}</h5></a>`)).join('')}</main></body></html>`;
+  const requested: string[] = [];
+  const jobs = await fetchAllP3bChJobs({
+    fetchImpl: async (input: string | URL | Request) => {
+      const url = new URL(input instanceof Request ? input.url : String(input));
+      requested.push(url.pathname);
+      if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /');
+      const page = pages[url.pathname.replace('/jobs/', '')];
+      const body = url.pathname === '/jobs' ? listing : page && detailHtml(page);
+      return body
+        ? new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8' } })
+        : new Response('not found', { status: 404 });
+    },
+    lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+    sleepImpl: async () => {},
+  });
+  return { jobs: jobs as Array<Record<string, any>> & Record<string, any>, requested };
+}
+
+const ANCHOR: Page = { title: 'Support Engineer 100%', facts: ['Thun', START, '100%', 'Unbefristet'] };
+const OPENINGS: Record<string, Page> = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`stelle-${i}`, {
+  title: `System Engineer ${i} 80-100%`,
+  facts: ['Thun und teilweise im Homeoffice', START, '80–100%', 'Unbefristet'],
+}]));
+/** The four pages the source lists under /jobs next to its openings. */
+const NON_OPENINGS: Record<string, Page> = {
+  'jobsuche-im-urlaub': { title: 'Jobsuche im Urlaub', facts: ['Weltreise, Sabbatical, Auszeit', 'Das hast du dir verdient.'] },
+  'einstieg-ins-berufsleben': { title: 'Einstieg ins IT Berufsleben', teaser: 'Wir unterstützen dich nach deinem Abschluss' },
+  'spontan-blindbewerbung-fuer-informatiker-innen': {
+    title: 'Spontan-/Blindbewerbung für Informatiker:innen',
+    ogTitle: 'p3b - Spontan-/ Blindbewerbung für Informatiker:innen',
+    facts: ['Bern, Zürich, Deutschschweiz', START, '60–100%', 'Unbefristet'],
+  },
+  'gesucht-informatiker-innen': {
+    title: 'Gesucht: Informatiker:innen',
+    facts: ['Deutschschweiz', START, '80–100%', 'Unbefristet'],
+    teaser: '<strong>Deutschschweiz</strong> - Auch für dich!',
+  },
+};
 
 describe('p3b ag crawler parser', () => {
-  // ── Constants ──
   it('exports valid company key and name', () => {
     expect(P3B_CH_KEY).toBe('p3b-ch');
     expect(P3B_CH_COMPANY_NAME).toBe('p3b ag');
   });
 
-  // ── isCompanyJob ──
-  describe('isP3bChJob', () => {
-    it('matches by companyKey', () => {
-      expect(isP3bChJob({ companyKey: 'p3b-ch' })).toBe(true);
-    });
-
-    it('matches by company name', () => {
-      expect(isP3bChJob({ company: 'p3b ag' })).toBe(true);
-    });
-
-    it('matches by URL domain', () => {
-      expect(isP3bChJob({ url: 'https://p3b.ch/jobs/123' })).toBe(true);
-    });
-
-    it('rejects unrelated jobs', () => {
-      expect(isP3bChJob({ companyKey: 'other-company', company: 'Other', url: 'https://other.com/jobs' })).toBe(false);
-      expect(isP3bChJob({ companyKey: 'other-company', company: 'Other', url: 'https://jobs.other.example/opening?next=p3b.ch' })).toBe(false);
-      expect(
-        [
-          { companyKey: 'p3b-ch-partner', url: 'https://partner.example/job' },
-          { company: 'Jobs at p3b ag partner', url: 'https://partner.example/job' },
-        ].map(isP3bChJob),
-      ).toEqual([false, false]);
-    });
-
-    it('handles null/undefined gracefully', () => {
-      expect(isP3bChJob(null)).toBe(false);
-      expect(isP3bChJob(undefined)).toBe(false);
-      expect(isP3bChJob({})).toBe(false);
-    });
+  it('matches its own jobs by key, name or domain, never those of the sister agency', () => {
+    expect([
+      { companyKey: 'p3b-ch' },
+      { company: 'p3b ag' },
+      { url: `${ORIGIN}/jobs/123` },
+    ].map(isP3bChJob)).toEqual([true, true, true]);
+    expect([
+      null, undefined, {},
+      { companyKey: 'p4b-ch', company: 'p4b ag', url: 'https://www.p4b.ch/jobs/123' },
+      { companyKey: 'p3b-ch-partner', url: 'https://partner.example/job' },
+      { company: 'Jobs at p3b ag partner', url: 'https://partner.example/job' },
+      { company: 'Other', url: 'https://partner.example/opening?next=p3b.ch' },
+    ].map(isP3bChJob)).toEqual(Array(7).fill(false));
   });
 
-  // ── isTrustedDomain ──
-  describe('isTrustedDomain', () => {
-    it('trusts primary domain', () => {
-      expect(isTrustedDomain('https://p3b.ch/careers/job-123')).toBe(true);
-    });
-
-    it('trusts subdomains', () => {
-      expect(isTrustedDomain('https://careers.p3b.ch/job/456')).toBe(true);
-    });
-
-    it('rejects other domains', () => {
-      expect(isTrustedDomain('https://example.com/jobs')).toBe(false);
-    });
-
-    it('handles invalid URLs', () => {
-      expect(isTrustedDomain('')).toBe(false);
-      expect(isTrustedDomain('not-a-url')).toBe(false);
-    });
+  it('trusts only its own domain', () => {
+    expect(['https://p3b.ch/jobs/a', `${ORIGIN}/jobs/a`].map(isTrustedDomain)).toEqual([true, true]);
+    expect(['https://www.p4b.ch/jobs', '', 'not-a-url'].map(isTrustedDomain)).toEqual([false, false, false]);
   });
 
-  // ── slugify (imported from crawler-template) ──
-  describe('slugify', () => {
-    it('converts title to URL-safe slug', () => {
-      const slug = slugify('Software Engineer (m/f/d)');
-      expect(slug).toBe('software-engineer-m-f-d');
+  describe('fetchAllP3bChJobs', () => {
+    it('publishes the openings only and names the other pages for retirement', async () => {
+      // 14 candidates as in the source: were the four pages plain rejections,
+      // the shared 15% guard (from 10 candidates) would refuse the snapshot.
+      const { jobs } = await crawl({ ...OPENINGS, ...NON_OPENINGS });
+      expect(jobs.map((job) => job.url)).toEqual(Object.keys(OPENINGS).map((slug) => `${ORIGIN}/jobs/${slug}`));
+      expect(jobs.discoveredCount).toBe(14);
+      expect(jobs.expectedFilterCount).toBe(4);
+      expect(jobs.detailDrop).toMatchObject({ candidates: 10, dropped: 0 });
+      expect([...jobs.excludedVacancyUrls].sort())
+        .toEqual(Object.keys(NON_OPENINGS).map((slug) => `${ORIGIN}/jobs/${slug}`).sort());
     });
 
-    it('strips diacritics', () => {
-      expect(slugify('Ingénieur qualité')).toBe('ingenieur-qualite');
+    it('publishes an opening that takes over one of those addresses', async () => {
+      const { jobs } = await crawl({
+        'gesucht-informatiker-innen': { title: 'Informatiker:in 100%', facts: ['Thun', START, '100%'] },
+        'einstieg-ins-berufsleben': { title: 'Junior Informatiker:in 100%', facts: ['Burgdorf', START, '100%'] },
+      });
+      expect(jobs.map((job) => job.location)).toEqual(['Thun', 'Burgdorf']);
+      expect(jobs.excludedVacancyUrls).toEqual([]);
     });
 
-    it('builds slug with company suffix inline', () => {
-      expect(slugify('Developer p3b-ch ch')).toBe('developer-p3b-ch-ch');
+    it('counts an unclear place at the pool address as a rejection, not as a reason to retire the job', async () => {
+      const { jobs } = await crawl({
+        anchor: ANCHOR,
+        'gesucht-informatiker-innen': { title: 'Informatiker:in 100%', facts: ['Region Mittelland', START, '100%'] },
+      });
+      expect(jobs).toHaveLength(1);
+      expect(jobs.excludedVacancyUrls).toEqual([]);
+      expect(jobs.detailDrop).toMatchObject({ rejected: 1 });
     });
 
-    it('respects max length', () => {
-      const long = 'a'.repeat(200);
-      expect(slugify(long).length).toBeLessThanOrEqual(90);
+    it('reads the place in front of the home-office share', async () => {
+      const { jobs } = await crawl({
+        a: { title: 'Engineer A 100%', facts: ['Exklusiv bei p3b für die Muster AG', 'Moosseedorf und teilweise im Homeoffice', START, '100%'] },
+        b: { title: 'Engineer B 100%', facts: ['Stadt Bern, Homeoffice-Möglichkeiten bis 50%', START, '100%'] },
+        c: { title: 'Engineer C 100%', facts: ['Thun (teilweise Homeoffice)', START, '100%'] },
+        d: { title: 'Engineer D 100%', facts: ['Langenthal mit Möglichkeit für Homeoffice', START, '100%'] },
+        e: { title: 'Engineer E 100%', facts: ['Teilweise im Homeoffice', START, '100%'], teaser: '<strong>Burgdorf</strong> - Du willst mitwirken?' },
+      });
+      expect(jobs.map((job) => [job.addressLocality, job.canton])).toEqual([
+        ['Moosseedorf', 'BE'], ['Bern', 'BE'], ['Thun', 'BE'], ['Langenthal', 'BE'], ['Burgdorf', 'BE'],
+      ]);
+      expect(jobs.some((job) => job.streetAddress === STREET)).toBe(false);
     });
-  });
 
-  // ── Job Shape Validation ──
-  describe('job shape', () => {
-    // A minimal valid job for reference
-    const validJob = {
-      id: 'p3b-ch-abc123',
-      slug: 'test-position-p3b-ch-ch',
-      slugByLocale: { de: 'test-position-p3b-ch-ch' },
-      company: 'p3b ag',
-      companyKey: 'p3b-ch',
-      title: 'Test Position',
-      titleByLocale: { de: 'Test Position' },
-      description: 'A test job description for validation.',
-      descriptionByLocale: { de: 'A test job description for validation.' },
-      location: 'Lugano',
-      canton: 'TI',
-      url: 'https://p3b.ch/jobs/test',
-      source: 'p3b ag Dedicated Parser',
-      sourceLang: 'de',
-      crawledAt: new Date().toISOString(),
-    };
-
-    it('has all required fields', () => {
-      const required = [
-        'id', 'slug', 'slugByLocale', 'company', 'companyKey',
-        'title', 'titleByLocale', 'description', 'descriptionByLocale',
-        'location', 'canton', 'url', 'source', 'sourceLang', 'crawledAt',
-      ];
-      for (const field of required) {
-        expect(validJob).toHaveProperty(field);
+    it('publishes an area as an area: canton only, no commune, postal code or street', async () => {
+      const { jobs } = await crawl({
+        a: { title: 'Engineer A 100%', facts: ['Region Bern', START, '100%'] },
+        b: { title: 'Engineer B 100%', facts: ['Region Bern mit Möglichkeit für Homeoffice', START, '100%'] },
+        c: { title: 'Engineer C 100%', facts: ['Raum Bern, teilweise im Homeoffice oder bei den Kund:innen vor Ort', START, '100%'], teaser: '<strong>Raum Bern </strong>- Server und Cloud' },
+      });
+      expect(jobs.map((job) => job.location)).toEqual(['Region Bern', 'Region Bern', 'Raum Bern']);
+      for (const job of jobs) {
+        expect(job).toMatchObject({ canton: 'BE', addressRegion: 'BE' });
+        for (const field of ['addressLocality', 'postalCode', 'streetAddress']) expect(job).not.toHaveProperty(field);
       }
     });
 
-    it('slug only contains source locale', () => {
-      const locales = Object.keys(validJob.slugByLocale);
-      expect(locales).toHaveLength(1);
-      expect(locales[0]).toBe(validJob.sourceLang);
+    it('uses the employer address only when the vacancy names no place', async () => {
+      const { jobs, requested } = await crawl({
+        silent: { title: 'Engineer A 100%', facts: ['Exklusiv bei p3b', 'Teilweise im Homeoffice', START, '100%'] },
+        prose: { title: 'Engineer B 100%', facts: [START, '100%'], text: 'Standort: Thun' },
+        abroad: { title: 'Engineer C 100%', facts: ['Homeoffice in Paris', START, '100%'] },
+      });
+      expect(jobs.map((job) => [job.title, job.location, job.streetAddress === STREET])).toEqual([
+        ['Engineer A 100%', 'Bern', true],
+        ['Engineer B 100%', 'Thun', false],
+      ]);
+      expect(jobs[0].postalCode).toBe('3001');
+      expect(jobs.detailDrop).toMatchObject({ rejected: 1 });
+      // The parser owns the fallback: no extra page is read to find an address.
+      expect(requested).not.toContain('/impressum');
     });
 
-    it('id starts with company key', () => {
-      expect(validJob.id).toMatch(/^p3b-ch-/);
+    it('fails closed when the key-facts markup disappears from the source', async () => {
+      const pages = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`stelle-${i}`, { title: `Engineer ${i}` }]));
+      await expect(crawl(pages)).rejects.toThrow(/detail snapshot incompleto/);
     });
 
-    it('slug is URL-safe', () => {
-      expect(validJob.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
+    it('emits a complete job in the source locale only', async () => {
+      const { jobs: [job] } = await crawl({ anchor: { ...ANCHOR, ogTitle: 'p3b' } });
+      expect(job).toMatchObject({
+        title: 'Support Engineer 100%',
+        company: 'p3b ag',
+        companyKey: 'p3b-ch',
+        companyDomain: 'p3b.ch',
+        source: 'p3b ag Dedicated Parser',
+        sourceLang: 'de',
+        url: `${ORIGIN}/jobs/anchor`,
+        contract: 'full-time',
+      });
+      expect(job.id).toMatch(/^p3b-ch-[0-9a-f]{12}$/);
+      expect(job.slug).toMatch(/^[a-z0-9][a-z0-9-]*-p3b-ch-ch$/);
+      expect(Object.keys(job.slugByLocale)).toEqual(['de']);
+      expect(job.description).toContain('Aufgabe 12');
     });
   });
 });
