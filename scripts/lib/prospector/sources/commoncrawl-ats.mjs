@@ -109,14 +109,15 @@ export async function selectCommonCrawlShards(signal, fetcher = fetch, {
 
   const crawls = pinnedCrawl ? [pinnedCrawl] : latestCrawls(JSON.parse(await load(CATALOG)));
   const collections = [];
-  for (const crawl of crawls) {
-    const manifest = ARCHIVE + '/crawl-data/' + crawl + '/cc-index-table.paths.gz';
-    const compressedManifest = await load(manifest);
-    const lines = gunzipSync(compressedManifest, { maxOutputLength: MAX_CATALOG_MANIFEST_BYTES });
-    const paths = warcShards(lines.toString('utf8'), crawl);
-    collections.push({ crawl, manifest, paths, manifestSha256: digest(compressedManifest) });
-  }
+  for (const crawl of crawls) collections.push(await loadShardManifest(crawl, load));
   return { catalog: CATALOG, catalogManifestBytes, collections };
+}
+
+async function loadShardManifest(crawl, load) {
+  const manifest = ARCHIVE + '/crawl-data/' + crawl + '/cc-index-table.paths.gz';
+  const compressed = await load(manifest);
+  const lines = gunzipSync(compressed, { maxOutputLength: MAX_CATALOG_MANIFEST_BYTES });
+  return { crawl, manifest, paths: warcShards(lines.toString('utf8'), crawl), manifestSha256: digest(compressed) };
 }
 
 async function readParquetFooter(url, signal, limit) {
@@ -388,27 +389,13 @@ function aggregateFullShard(aggregate, report) {
   }
 }
 
-export async function runFullMetadata({
-  signal, inspect, fetcher = fetch, intervalMs = FULL_MIN_REQUEST_INTERVAL_MS,
-  locator = false, locatorCrawl = LOCATOR_CRAWL, byteLimit = locator ? LOCATOR_MAX_BYTES : FULL_MAX_METADATA_BYTES,
-}) {
-  const expectedByProvider = locator ? locatorReference(locatorCrawl) : null;
-  const shardLimit = locator ? LOCATOR_SHARDS : FULL_MAX_SHARDS;
-  const rangeRequestLimit = locator ? LOCATOR_SHARDS * 3 : FULL_MAX_RANGE_REQUESTS;
-  const requestLimit = locator ? rangeRequestLimit + 1 : FULL_MAX_REQUESTS;
-  const exactByteLimit = Math.min(byteLimit, locator ? LOCATOR_MAX_BYTES : FULL_MAX_METADATA_BYTES);
-  const matches = new Map();
-  const summaries = [];
-  let plannedShards = null;
-  let validatedShards = 0;
+function fullMetadataTransport({ signal, fetcher, intervalMs, requestLimit, rangeRequestLimit, byteLimit }) {
   let requests = 0;
   let rangeRequests = 0;
   let requestedRangeBytes = 0;
-  let catalogManifestBytes = 0;
-  let validatedMetadataRangeBytes = 0;
+  let inventoryBytes = 0;
   let lastRequest = -Infinity;
-  let stopReason = null;
-  const availableBytes = () => exactByteLimit - catalogManifestBytes - requestedRangeBytes;
+  const availableBytes = () => byteLimit - inventoryBytes - requestedRangeBytes;
 
   async function request(url, options, bytes = 0) {
     if (requests >= requestLimit || (bytes > 0 && rangeRequests >= rangeRequestLimit)) {
@@ -432,9 +419,123 @@ export async function runFullMetadata({
     return response;
   }
 
+
+  function readFooter(path) {
+    return fullFooter(ARCHIVE + '/' + path, (url, range, count, etag) => request(url, {
+      headers: { range, 'accept-encoding': 'identity', ...(etag && { 'if-match': etag }) },
+    }, count), availableBytes);
+  }
+
+  return {
+    request, readFooter, availableBytes,
+    addInventoryBytes(bytes) { inventoryBytes += bytes; },
+    usage: () => ({ requests, rangeRequests, requestedRangeBytes, inventoryBytes }),
+  };
+}
+
+export function monthlyMetadataSource({ signal, inspect, fetcher = fetch, intervalMs = FULL_MIN_REQUEST_INTERVAL_MS,
+  caps = { shards: FULL_MAX_SHARDS, requests: FULL_MAX_REQUESTS, bytes: FULL_MAX_METADATA_BYTES } }) {
+  const limits = { shards: FULL_MAX_SHARDS, requests: FULL_MAX_REQUESTS, bytes: FULL_MAX_METADATA_BYTES };
+  if (!Object.entries(limits).every(([field, max]) =>
+    Number.isSafeInteger(caps[field]) && caps[field] > 0 && caps[field] <= max)) {
+    throw new Error('Limiti del locator mensile incompatibili');
+  }
+  const transport = fullMetadataTransport({ signal, fetcher, intervalMs, requestLimit: caps.requests,
+    rangeRequestLimit: FULL_MAX_RANGE_REQUESTS, byteLimit: caps.bytes });
+  let readCatalogPromise;
+  let scanned = false;
+
+  async function load(url) {
+    const available = transport.availableBytes();
+    if (available <= 0) throw new MetadataStop('metadata-byte-cap');
+    const response = await transport.request(url, { headers: { 'accept-encoding': 'identity' } });
+    try {
+      if (response.status !== 200 || ![null, 'identity'].includes(response.headers.get('content-encoding'))) {
+        throw new MetadataStop('inventory-response-invalid');
+      }
+      const limit = Math.min(MAX_CATALOG_MANIFEST_BYTES, available);
+      const declared = response.headers.get('content-length');
+      if (declared !== null && (!/^\d+$/u.test(declared) || Number(declared) > limit)) {
+        throw new MetadataStop('metadata-byte-cap');
+      }
+      const bytes = await boundedBody(response, limit);
+      if (declared !== null && bytes.length !== Number(declared)) throw new MetadataStop('inventory-length-invalid');
+      transport.addInventoryBytes(bytes.length);
+      return bytes;
+    } finally {
+      if (!response.bodyUsed) await response.body?.cancel();
+    }
+  }
+
+  function readCatalog() {
+    readCatalogPromise ??= load(CATALOG).then(bytes => JSON.parse(bytes));
+    return readCatalogPromise;
+  }
+
+  async function locate(crawls, plannerCaps) {
+    if (scanned || !readCatalogPromise || !Object.keys(limits).every(field => caps[field] <= plannerCaps[field])) {
+      throw new Error('Sessione del locator mensile incompatibile');
+    }
+    scanned = true;
+    const latest = latestCrawls(await readCatalogPromise);
+    if (crawls.length !== latest.length || latest.some((crawl, index) => crawl !== crawls[index])) {
+      throw new Error('Coppia del locator mensile discordante dal catalogo');
+    }
+
+    const collections = [];
+    let shards = 0;
+    for (const crawl of crawls) {
+      const inventory = await loadShardManifest(crawl, load);
+      shards += inventory.paths.length;
+      if (inventory.paths.length > LOCATOR_SHARDS || shards > caps.shards) {
+        throw new MetadataStop('manifest-shard-cap');
+      }
+      collections.push(inventory);
+    }
+
+    const receipts = [];
+    for (const { crawl, paths, manifestSha256 } of collections) {
+      const locators = [];
+      for (const path of paths) {
+        const { bytes, etag, fileBytes } = await transport.readFooter(path);
+        const { report, matches } = await inspect(bytes);
+        if (report.unknown || report.projectionUnknown) throw new MetadataStop('locator-footer-coverage-incomplete');
+        const filename = path.slice(path.lastIndexOf('/') + 1);
+        for (const match of matches) {
+          locators.push({ provider: match.provider, filename, etag, size: fileBytes,
+            chunk_bytes: match.projectedCompressedBytes, ordinal: match.rowGroup });
+        }
+      }
+      receipts.push({ crawl, manifest_sha256: manifestSha256, shard_count: paths.length,
+        columns: PROJECTED_COLUMNS, locators });
+    }
+    const { requests, inventoryBytes, requestedRangeBytes } = transport.usage();
+    return { receipts, usage: { shards, requests, bytes: inventoryBytes + requestedRangeBytes } };
+  }
+
+  return { readCatalog, locate };
+}
+
+export async function runFullMetadata({
+  signal, inspect, fetcher = fetch, intervalMs = FULL_MIN_REQUEST_INTERVAL_MS,
+  locator = false, locatorCrawl = LOCATOR_CRAWL, byteLimit = locator ? LOCATOR_MAX_BYTES : FULL_MAX_METADATA_BYTES,
+}) {
+  const expectedByProvider = locator ? locatorReference(locatorCrawl) : null;
+  const shardLimit = locator ? LOCATOR_SHARDS : FULL_MAX_SHARDS;
+  const rangeRequestLimit = locator ? LOCATOR_SHARDS * 3 : FULL_MAX_RANGE_REQUESTS;
+  const requestLimit = locator ? rangeRequestLimit + 1 : FULL_MAX_REQUESTS;
+  const exactByteLimit = Math.min(byteLimit, locator ? LOCATOR_MAX_BYTES : FULL_MAX_METADATA_BYTES);
+  const matches = new Map();
+  const summaries = [];
+  let plannedShards = null;
+  let validatedShards = 0;
+  let validatedMetadataRangeBytes = 0;
+  let stopReason = null;
+  const transport = fullMetadataTransport({ signal, fetcher, intervalMs, requestLimit, rangeRequestLimit, byteLimit: exactByteLimit });
+
   try {
-    const inventory = await selectCommonCrawlShards(signal, request, {
-      onBytes: bytes => { catalogManifestBytes += bytes; },
+    const inventory = await selectCommonCrawlShards(signal, transport.request, {
+      onBytes: transport.addInventoryBytes,
       limit: Math.min(exactByteLimit, MAX_CATALOG_MANIFEST_BYTES),
       pinnedCrawl: locator ? locatorCrawl : null,
     });
@@ -448,9 +549,7 @@ export async function runFullMetadata({
     if (locator && plannedShards !== LOCATOR_SHARDS) throw new MetadataStop('locator-manifest-count-mismatch');
     for (const [index, { paths }] of inventory.collections.entries()) {
       for (const path of paths) {
-        const { bytes, etag, fileBytes } = await fullFooter(ARCHIVE + '/' + path, (url, range, count, etag) => request(url, {
-          headers: { range, 'accept-encoding': 'identity', ...(etag && { 'if-match': etag }) },
-        }, count), availableBytes);
+        const { bytes, etag, fileBytes } = await transport.readFooter(path);
         let inspection;
         try {
           inspection = await inspect(bytes);
@@ -487,6 +586,7 @@ export async function runFullMetadata({
     }];
   }));
 
+  const { requests, rangeRequests, requestedRangeBytes, inventoryBytes: catalogManifestBytes } = transport.usage();
   return { catalog: locator ? null : CATALOG, catalogManifestBytes, plannedShards, validatedShards, collections: summaries,
     ...(locator && { locatorsByProvider: locatorResult }),
     coverage: stopReason === null ? 'complete' : 'partial', stopReason,

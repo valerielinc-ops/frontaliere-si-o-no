@@ -1,5 +1,11 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
 import { planMonthlyHistoricalAts } from '../scripts/lib/prospector/sources/commoncrawl-ats-monthly.mjs';
+
+import { runMonthlyAtsLocator } from '../scripts/prospect-refresh-commoncrawl-ats.mjs';
+import { summarizeRowGroups } from '../scripts/lib/prospector/sources/commoncrawl-ats.mjs';
 
 const current = 'CC-MAIN-2026-51';
 const older = 'CC-MAIN-2026-47';
@@ -114,5 +120,116 @@ describe('pianificatore storico ATS mensile', () => {
       await expect(planMonthlyHistoricalAts(setup([receipt(current, ...locators), previous])))
         .rejects.toThrow(/Gruppo|Versioni/u);
     }
+  });
+});
+
+
+describe('locator mensile ATS con trasporto simulato', () => {
+  function transportFixture({ changed = false, shards = 1, unknown = false } = {}) {
+    const head = Buffer.from('PAR1');
+    const footer = Buffer.from([1, 2, 3, 4, 5]);
+    const trailer = Buffer.alloc(8);
+    trailer.writeUInt32LE(footer.length);
+    head.copy(trailer, 4);
+    const parquet = Buffer.concat([head, Buffer.alloc(64), footer, trailer]);
+    const manifest = (crawl: string) => gzipSync(Array.from({ length: crawl === older ? shards : 1 }, (_, part) =>
+      `cc-index/table/cc-main/warc/crawl=${crawl}/subset=warc/${group(personio, part).filename}`
+    ).join('\n'));
+    const catalogBytes = Buffer.from(JSON.stringify(catalog));
+    const bufferFor = (path: string) => path.includes(current) ? manifest(current) : manifest(older);
+    const calls: Array<{ url: string; range: string | null }> = [];
+    const fetcher = async (resource: string | URL | Request, options?: RequestInit) => {
+      const url = String(resource);
+      const headers = new Headers(options?.headers);
+      const range = headers.get('range');
+      calls.push({ url, range });
+      expect(options?.redirect).toBe('error');
+      expect(headers.get('accept-encoding')).toBe('identity');
+      if (url.endsWith('/collinfo.json')) return new Response(catalogBytes);
+      if (url.endsWith('.gz')) return new Response(bufferFor(url));
+      if (!range) throw new Error('Range atteso');
+      const [start, end] = range === 'bytes=-8' ? [73, 80] : range.slice(6).split('-').map(Number);
+      if (range !== 'bytes=-8') expect(headers.get('if-match')).toBe('"cafe-10"');
+      return new Response(parquet.subarray(start, end + 1), { status: 206, headers: {
+        'content-range': `bytes ${start}-${end}/${parquet.length}`,
+        'content-length': String(end - start + 1),
+        etag: changed && url.includes(older) && range === 'bytes=0-3' ? '"changed"' : '"cafe-10"',
+      } });
+    };
+    const decode = async (file: string, _signal: AbortSignal,
+      providers: ReturnType<typeof import('../scripts/lib/prospector/sources/commoncrawl-ats.mjs').registryCoverage>,
+      locate: boolean) => {
+      expect(await readFile(file)).toEqual(Buffer.concat([head, footer, trailer]));
+      const bound = 'com,personio,test)/';
+      return summarizeRowGroups([{name: 'url_surtkey', type: 'BYTE_ARRAY', duckdb_type: 'VARCHAR'}], [{
+        row_group_id: 0, min: bound, max: bound, min_exact: !unknown, max_exact: true,
+        compressed_bytes: 30, projected_bytes: 20, projected_columns: 3,
+      }], providers, locate);
+    };
+    const deps = { decode, fetcher, intervalMs: 0,
+      registry: { version: 1, platforms: {
+        [personio]: {status: 'confirmed', tenantShape: 'subdomain'},
+        [refline]: {status: 'confirmed', tenantShape: 'shared', hostSamples: ['apply.refline.ch']},
+      } },
+      readPublication: async () => absent,
+    };
+    const inventoryBytes = catalogBytes.length + manifest(current).length + manifest(older).length;
+    return { deps, calls, manifest, inventoryBytes };
+  }
+
+  it.each([
+    [published(older, current), 'unchanged'],
+    [published('CC-MAIN-2027-04', current), 'older'],
+  ])('legge solo il catalogo per la coppia %j', async (state, outcome) => {
+    const { deps, calls } = transportFixture();
+    const result = await runMonthlyAtsLocator({ ...deps, readPublication: async () => state });
+    expect(result.outcome).toBe(outcome);
+    expect(calls).toEqual([{ url: 'https://index.commoncrawl.org/collinfo.json', range: null }]);
+  });
+
+  it('fissa la coppia, conta tutti i GET e restituisce ricevute con manifest ed ETag', async () => {
+    const { deps, calls, manifest, inventoryBytes } = transportFixture();
+    const result = await runMonthlyAtsLocator(deps);
+    expect(calls.filter(({ url }) => url.endsWith('/collinfo.json'))).toHaveLength(1);
+    expect(calls.filter(({ range }) => range)).toHaveLength(6);
+    expect(result).toMatchObject({ outcome: 'ready', crawls: [current, older],
+      metadata: { shards: 2, requests: 9, bytes: inventoryBytes + 34 },
+      receipt: { receipts: [current, older].map(crawl => ({
+        crawl, manifest_sha256: createHash('sha256').update(manifest(crawl)).digest('hex'),
+        shard_count: 1, locators: [group(personio, 0, 20)].map(item => ({ ...item, size: 81 })),
+      })) },
+    });
+  });
+
+  it('rifiuta gli shard eccedenti nella seconda raccolta prima dei footer', async () => {
+    const { deps, calls } = transportFixture({ shards: 301 });
+    await expect(runMonthlyAtsLocator(deps)).rejects.toThrow('manifest-shard-cap');
+    expect(calls).toHaveLength(3);
+  });
+
+  it('rifiuta un ETag mutato nella seconda raccolta', async () => {
+    const { deps, calls } = transportFixture({ changed: true });
+    await expect(runMonthlyAtsLocator(deps)).rejects.toThrow('etag-missing-or-changed');
+    expect(calls).toHaveLength(8);
+  });
+
+  it('rifiuta un footer senza copertura attestabile', async () => {
+    const { deps, calls } = transportFixture({ unknown: true });
+    await expect(runMonthlyAtsLocator(deps)).rejects.toThrow('locator-footer-coverage-incomplete');
+    expect(calls).toHaveLength(6);
+  });
+
+  it('si ferma nella seconda raccolta al limite di richieste cumulativo', async () => {
+    const { deps, calls } = transportFixture();
+    await expect(runMonthlyAtsLocator({ ...deps, caps: { shards: 600, requests: 7, bytes: 32 * MiB } }))
+      .rejects.toThrow('metadata-request-cap');
+    expect(calls).toHaveLength(7);
+  });
+
+  it('riserva i byte dei Range tenendo conto di catalogo e manifest', async () => {
+    const { deps, calls, inventoryBytes } = transportFixture();
+    await expect(runMonthlyAtsLocator({ ...deps, caps: { shards: 600, requests: 2000, bytes: inventoryBytes + 32 } }))
+      .rejects.toThrow('metadata-byte-cap');
+    expect(calls).toHaveLength(7);
   });
 });
