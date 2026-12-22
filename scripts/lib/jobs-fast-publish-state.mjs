@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { getFirestoreDb } from "./firestore-admin.mjs";
+import { newJobFirstSeenIso } from "./new-jobs-sitemap.mjs";
 
 const COLLECTION = "ciJobsFastPublishState";
 const META_ID = "meta";
@@ -350,14 +351,32 @@ export async function discoverFastPublishJobs(
           ...currentJob,
           ownershipChangePending: row.ownershipChangePending === true,
           previousPaths: publishedPaths(publishedRows[stateKey(row.id)]),
+          neverPublished: publishedHash(publishedRows[stateKey(row.id)]) === "",
         });
       }
     }
   }
   const distinct = new Map(pending.map((row) => [row.id, row]));
-  return [...distinct.values()].sort(
-    (a, b) => a.observedAtMs - b.observedAtMs || a.id.localeCompare(b.id),
+  // Never-published offers that sitemap-new-jobs would list go first, newest
+  // first; everything else (priority 0) stays oldest first. The sitemap notion
+  // (firstSeenAt) is used on purpose: observedAtMs can be moved forward by the
+  // employer's declared date.
+  const priority = new Map(
+    [...distinct.values()].map((row) => [
+      row.id,
+      row.neverPublished
+        ? Date.parse(newJobFirstSeenIso(row.job, now) ?? "") || 0
+        : 0,
+    ]),
   );
+  return [...distinct.values()]
+    .sort(
+      (a, b) =>
+        priority.get(b.id) - priority.get(a.id) ||
+        a.observedAtMs - b.observedAtMs ||
+        a.id.localeCompare(b.id),
+    )
+    .map(({ neverPublished, ...row }) => row);
 }
 
 /** Mark only the exact fingerprints just published as the durable baseline. */
