@@ -93,7 +93,7 @@ export function promptValues(profile = 'standard') {
   const values = {
     MIN_WORDS: words.min,
     MAX_WORDS: words.max,
-    DRAFT_WORD_TARGET: long ? `${words.min}-${words.max}` : DRAFT_WORD_TARGET,
+    DRAFT_WORD_TARGET: long ? '215–225' : DRAFT_WORD_TARGET,
     VIDEO_DURATION_INTRO: duration ? `di ${duration.min}-${duration.max} secondi` : 'di circa 45-60 secondi',
     VIDEO_DURATION_RULE: duration
       ? `deve durare da ${duration.min} a ${duration.max} secondi`
@@ -126,7 +126,15 @@ export function loadArticlePrompt(file = ARTICLE_PROMPT_PATH, profile = 'standar
     if (!(key in values)) throw new Error(`segnaposto sconosciuto nel prompt dell'articolo: ${whole}`);
     return String(values[key]);
   });
-  return text;
+  if (profile !== 'long') return text;
+
+  const guidance = [
+    '## Distribuzione del parlato nel profilo lungo',
+    `Quando la fonte lo permette, prepara 11 scene e punta a ${values.DRAFT_WORD_TARGET} parole di parlato. Usa la scaletta sotto come struttura, distribuendo in più scene i fatti distinti che la fonte sostiene. Non aggiungere fatti né allungare con ripetizioni.`,
+    `Nelle scene centrali usa di norma due frasi brevi, con un punto tra loro. Conta ogni frase di say separatamente: al massimo ${values.SENTENCE_MAX_WORDS} parole per frase. Lascia il gancio entro ${values.HOOK_MAX_WORDS} parole.`,
+    'Dopo un ritocco riconta ogni frase cambiata e il totale del copione. Se una frase supera il limite, spezzala in due frasi. Mantieni il soggetto, l’unità, la soglia e ogni condizione della fonte. Controlla che il testo della card mostri lo stesso fatto con le stesse condizioni.',
+  ].join('\n');
+  return `${guidance}\n\n${text}`;
 }
 
 // ───────────────────────── the source text ─────────────────────────
