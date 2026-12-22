@@ -57,9 +57,10 @@ export function resolveExpiredRouteCanton(entry, locale, slug, path = null, rout
  * Italian legacy-TI mirror); they do not make the canonical path ambiguous.
  * If the canonical claim is missing, unresolved, or duplicated, callers must
  * keep the route unknown instead of choosing an explicit mirror by order.
+ * `routeClaims` has the same meaning as in resolveExpiredRouteCanton.
  */
-export function resolveExpiredCanonicalRouteClaim(entry, locale, slug) {
-  const claims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
+export function resolveExpiredCanonicalRouteClaim(entry, locale, slug, routeClaims = null) {
+  const claims = (routeClaims ?? jobDetailOwnershipRouteClaimsFor(entry, { expired: true }))
     .filter((claim) => claim.locale === locale && claim.slug === slug);
   if (claims.length === 0) return { kind: 'missing' };
   if (claims.some((claim) => !claim.resolved)) return { kind: 'unknown' };

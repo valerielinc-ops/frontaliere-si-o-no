@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ffmpeg, measureLoudness } from './media.mjs';
 import { run } from './hf.mjs';
-import { wavInfo, writeWav } from './wav.mjs';
+import { encodeWav, wavInfo, writeWav } from './wav.mjs';
 import { CONFIG } from './config.mjs';
 
 export const LEAD_SILENCE_SEC = 0.3;
@@ -19,8 +19,47 @@ const FF = process.env.FFMPEG_BIN || 'ffmpeg';
 
 const CEDAR_LONG_TARGET_SEC = 87.5;
 const MAX_CEDAR_LONG_TEMPO = 1.10;
+const CEDAR_LONG_TEMPO_AFTER_TRIM = 1.097;
+const CEDAR_PAUSE_THRESHOLD = 32768 * 10 ** (-46 / 20);
+const CEDAR_PAUSE_MIN_SEC = 0.55;
+const CEDAR_PAUSE_KEEP_SEC = 0.45;
+const CEDAR_MAX_TRIM_SEC = 2.3;
 
-/** Adatta una sola presa long Cedar lasciando intonazione e proporzioni delle pause a FFmpeg atempo. */
+function shortenCedarPauses(inPath, outPath, targetVoiceSec) {
+  const { sr, data } = readMonoPcm(inPath);
+  const samples = data.length / 2;
+  const minimum = Math.ceil(CEDAR_PAUSE_MIN_SEC * sr);
+  const keep = Math.ceil(CEDAR_PAUSE_KEEP_SEC * sr);
+  const desired = Math.ceil(samples - targetVoiceSec * CEDAR_LONG_TEMPO_AFTER_TRIM * sr);
+  const budget = Math.min(desired, Math.floor(CEDAR_MAX_TRIM_SEC * sr));
+  let left = budget;
+  let previousLoudSample = -1;
+  let cursor = 0;
+  const chunks = [];
+  for (let end = 0; end < samples && left > 0; end++) {
+    if (Math.abs(data.readInt16LE(end * 2)) <= CEDAR_PAUSE_THRESHOLD) continue;
+    const start = previousLoudSample + 1;
+    previousLoudSample = end;
+    if (start === 0 || end - start < minimum) continue;
+    const removed = Math.min(left, end - start - keep);
+    const from = start + Math.floor((end - start - removed) / 2);
+    chunks.push(data.subarray(cursor * 2, from * 2));
+    cursor = from + removed;
+    left -= removed;
+  }
+  // La pausa iniziale e quella finale non entrano nei tagli. Copia PCM senza ricampionare.
+  const removed = budget - left;
+  if (removed <= 0 || (samples - removed) / sr / targetVoiceSec > MAX_CEDAR_LONG_TEMPO) return null;
+  chunks.push(data.subarray(cursor * 2));
+  const header = encodeWav([], sr);
+  const bytes = (samples - removed) * 2;
+  header.writeUInt32LE(36 + bytes, 4);
+  header.writeUInt32LE(bytes, 40);
+  writeFileSync(outPath, Buffer.concat([header, ...chunks]));
+  return samples / sr;
+}
+
+/** Adatta una sola presa long Cedar prima dell'allineamento, con intonazione preservata. */
 export async function paceCedarLongVoice(voice, { profile, outPath, tailSec, transcode = ffmpeg }) {
   if (profile !== 'long' || voice.provider !== 'openai-realtime' || voice.voice !== 'cedar') return { voice, tempo: null };
 
@@ -28,11 +67,27 @@ export async function paceCedarLongVoice(voice, { profile, outPath, tailSec, tra
   const paddingSec = LEAD_SILENCE_SEC + tailSec;
   if (spokenSec + paddingSec <= CONFIG.longProfile.durationSec.max) return { voice, tempo: 1 };
 
-  const tempo = spokenSec / (CEDAR_LONG_TARGET_SEC - paddingSec);
-  if (tempo > MAX_CEDAR_LONG_TEMPO) {
-    throw new Error(`voce Cedar long: ${spokenSec.toFixed(2)} s richiedono ${tempo.toFixed(4)}×, oltre il cap ${MAX_CEDAR_LONG_TEMPO.toFixed(2)}×`);
+  const targetVoiceSec = CEDAR_LONG_TARGET_SEC - paddingSec;
+  const originalTempo = spokenSec / targetVoiceSec;
+  let tempo = originalTempo;
+  let source = voice.wavPath;
+  const shortened = `${outPath}.silence-trimmed.wav`;
+  const capError = () => new Error(`voce Cedar long: ${spokenSec.toFixed(2)} s richiedono ${originalTempo.toFixed(4)}×, oltre il cap ${MAX_CEDAR_LONG_TEMPO.toFixed(2)}×`);
+  try {
+    if (tempo > MAX_CEDAR_LONG_TEMPO) {
+      if (spokenSec - CEDAR_MAX_TRIM_SEC > targetVoiceSec * MAX_CEDAR_LONG_TEMPO) throw capError();
+      const originalSec = shortenCedarPauses(source, shortened, targetVoiceSec);
+      if (originalSec === null) throw capError();
+      source = shortened;
+      const measured = wavInfo(source).durationSec;
+      tempo = measured / targetVoiceSec;
+      if (!(measured > 0) || tempo > MAX_CEDAR_LONG_TEMPO || originalSec - measured > CEDAR_MAX_TRIM_SEC + 1e-9) throw capError();
+      console.log(`voce Cedar long: silenzio ridotto ${(originalSec - measured).toFixed(3)} s, durata ${measured.toFixed(3)} s`);
+    }
+    await transcode(['-y', '-i', source, '-af', `atempo=${tempo.toFixed(6)}`, '-c:a', 'pcm_s16le', outPath]);
+  } finally {
+    if (source === shortened) rmSync(shortened, { force: true });
   }
-  await transcode(['-y', '-i', voice.wavPath, '-af', `atempo=${tempo.toFixed(6)}`, '-c:a', 'pcm_s16le', outPath]);
   const durationMs = Math.round(wavInfo(outPath).durationSec * 1000);
   if (!(durationMs > 0)) throw new Error('voce Cedar long: WAV accelerato senza durata valida');
 
@@ -45,7 +100,7 @@ export async function padVoice(inWav, outWav, { tailSec = 1.4 } = {}) {
   await ffmpeg(['-y', '-i', inWav, '-af', `aresample=48000,aformat=channel_layouts=mono,adelay=${Math.round(LEAD_SILENCE_SEC * 1000)}:all=1,apad=pad_dur=${tailSec}`, '-c:a', 'pcm_s16le', outWav]);
 }
 
-export function readWavMono(file) {
+function readMonoPcm(file) {
   const b = readFileSync(file);
   let off = 12; let fmt = null; let data = null;
   while (off + 8 <= b.length) {
@@ -55,9 +110,14 @@ export function readWavMono(file) {
     off += 8 + size + (size % 2);
   }
   if (!fmt || !data || fmt.bits !== 16 || fmt.ch !== 1) throw new Error(`WAV non supportato (serve PCM16 mono): ${file}`);
+  return { sr: fmt.sr, data };
+}
+
+export function readWavMono(file) {
+  const { sr, data } = readMonoPcm(file);
   const out = new Float32Array(data.length / 2);
   for (let i = 0; i < out.length; i++) out[i] = data.readInt16LE(i * 2) / 32768;
-  return { sr: fmt.sr, samples: out };
+  return { sr, samples: out };
 }
 
 const sfxCache = new Map();

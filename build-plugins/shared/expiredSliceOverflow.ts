@@ -41,6 +41,13 @@ export class ExpiredSliceOverflow<T> {
     this.entries.delete(slug);
   }
 
+  /**
+   * Stable identity of the disk record behind `slug`, shared by all its
+   * aliases. get() returns a fresh object on every cache miss, so a memo keyed
+   * by the parsed object would never hit; this key does, without a read.
+   */
+  recordKey(slug: string): object | undefined { return this.entries.get(slug); }
+
   /** A second consumer can refer to an existing disk record without loading it. */
   retain(slug: string, key: string): boolean {
     const entry = this.entries.get(slug);
@@ -481,6 +488,115 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     this.unresolvedPathClaims.clear();
     this.redirectClaims.clear();
     this.identities = new WeakMap();
+  }
+}
+
+/**
+ * Expired route claims of the archive records read by one expired-page sweep,
+ * grouped by slug and derived once per record.
+ *
+ * The sweep checks a record's routes several times per alias and per locale,
+ * and every check used to re-derive the record's full locale × alias claims:
+ * quadratic in the alias history (a 6,025-alias row costs 4.4 ms a
+ * derivation), which took the expired sweep from under 2 h to the 6 h job
+ * timeout. Aliases of one record are scattered through the sweep, which is
+ * ordered by recency and then by slug, so a record's claims stay here from its
+ * first task to its last (`expect` counts the tasks, `finish` closes one). A
+ * budget on the retained claims bounds memory whatever the order: past it the
+ * least recently used records are dropped and, if read again, re-derived. A
+ * record whose claims alone exceed the budget is never retained: each read
+ * derives it again (counted in `stats.oversized`).
+ *
+ * `key` is the in-memory row itself, or ExpiredSliceOverflow.recordKey() for a
+ * disk record. A row must not change between its first and last task; the
+ * sweep releases or compacts a row only after its last task.
+ */
+export class ExpiredSweepRouteClaims {
+  private records = new Map<object, { bySlug: Map<string, RouteClaim[]>; claims: number }>();
+  private pending = new Map<object, number>();
+  private retainedClaims = 0;
+  readonly stats = { derivations: 0, evictions: 0, oversized: 0, peakRetainedClaims: 0, peakRecords: 0 };
+
+  constructor(
+    private readonly claimBudget: number,
+    private readonly derive: (job: object) => readonly RouteClaim[] = (job) => jobDetailOwnershipRouteClaimsFor(job, { expired: true }),
+  ) {}
+
+  /** Count one more sweep task that will read `key`. */
+  expect(key: object): void { this.pending.set(key, (this.pending.get(key) ?? 0) + 1); }
+
+  /** Every claim of `slug` in the record (empty when it has none), deriving the record's claims at most once. */
+  claimsOf(key: object, job: object, slug: string): readonly RouteClaim[] {
+    return this.bySlugOf(key, job).get(slug) ?? NO_ROUTE_CLAIMS;
+  }
+
+  bySlugOf(key: object, job: object): ReadonlyMap<string, readonly RouteClaim[]> {
+    const cached = this.records.get(key);
+    if (cached) {
+      // Most recently used last: eviction drops from the front.
+      this.records.delete(key);
+      this.records.set(key, cached);
+      return cached.bySlug;
+    }
+    this.stats.derivations++;
+    // Same claims, same per-slug order as filtering the full list each time.
+    const bySlug = new Map<string, RouteClaim[]>();
+    let claims = 0;
+    for (const claim of this.derive(job)) {
+      const group = bySlug.get(claim.slug);
+      if (group) group.push(claim);
+      else bySlug.set(claim.slug, [claim]);
+      claims++;
+    }
+    if (claims > this.claimBudget) {
+      // Never retained: it returns before records.set, so retainedClaims and
+      // peakRetainedClaims cannot exceed the budget by construction. The
+      // caller still gets the claims; each later read derives them again.
+      this.stats.oversized++;
+      return bySlug;
+    }
+    this.records.set(key, { bySlug, claims });
+    this.retainedClaims += claims;
+    // The new record is last and fits the budget alone, so this stops before it.
+    for (const [oldest, entry] of this.records) {
+      if (this.retainedClaims <= this.claimBudget) break;
+      this.records.delete(oldest);
+      this.retainedClaims -= entry.claims;
+      this.stats.evictions++;
+    }
+    this.stats.peakRetainedClaims = Math.max(this.stats.peakRetainedClaims, this.retainedClaims);
+    this.stats.peakRecords = Math.max(this.stats.peakRecords, this.records.size);
+    return bySlug;
+  }
+
+  /** Close one task of `key`; the record's claims are dropped after its last task. */
+  finish(key: object): void {
+    const remaining = (this.pending.get(key) ?? 1) - 1;
+    if (remaining > 0) {
+      this.pending.set(key, remaining);
+      return;
+    }
+    this.pending.delete(key);
+    this.forget(key);
+  }
+
+  /** Drop `key` now, e.g. when its row is compacted before the expected last task. */
+  forget(key: object): void {
+    const entry = this.records.get(key);
+    if (!entry) return;
+    this.records.delete(key);
+    this.retainedClaims -= entry.claims;
+  }
+
+  get size(): number { return this.records.size; }
+  /** Records still expecting a task: 0 after a complete sweep. */
+  get pendingRecords(): number { return this.pending.size; }
+  get budget(): number { return this.claimBudget; }
+
+  clear(): void {
+    this.records.clear();
+    this.pending.clear();
+    this.retainedClaims = 0;
   }
 }
 
