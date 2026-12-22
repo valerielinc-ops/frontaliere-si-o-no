@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31042.title': "Comparateur de caisses maladie",
+  'whatsNew.v31042.healthPremiums.title': "Primes LAMal pour les résidents en Italie",
+  'whatsNew.v31042.healthPremiums.desc': "Primes LAMal pour l’Italie par année et couverture accidents, avec montants mensuels et annuels.",
   'whatsNew.v31041.title': "Profil de l’EOC et offres d’emploi",
   'whatsNew.v31041.eocLinks.title': "Du profil de l’EOC aux offres d’emploi au Tessin",
   'whatsNew.v31041.eocLinks.desc': "Lorsque des postes sont disponibles au Tessin, le profil de l’Ente Ospedaliero Cantonale renvoie aux annonces. Depuis cette page, vous pouvez revenir au profil pour découvrir le réseau hospitalier.",

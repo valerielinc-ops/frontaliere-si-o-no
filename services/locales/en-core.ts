@@ -3438,7 +3438,7 @@ Rules:
  'input.toggleFrequency': 'Toggle monthly/annual frequency',
 
  // SEO section descriptions (used for localized meta tags)
- 'seo.health.description': 'Compare LAMal health insurance plans for cross-border workers in Canton Ticino: premiums, models, deductibles and real savings for 2026.',
+ 'seo.health.description': 'Compare official LAMal premiums for residents of Italy or Switzerland by year, age group and accident cover. See monthly and annual costs.',
  'seo.exchange.title': EXCHANGE_METADATA.en.title,
  'seo.exchange.description': EXCHANGE_METADATA.en.description,
  'seo.traffic.description': 'Live border crossing traffic at Ticino-Italy checkpoints: Chiasso, Brogeda, Stabio, Ponte Tresa — wait times and congestion.',

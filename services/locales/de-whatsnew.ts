@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
+  'whatsNew.v31042.title': "Krankenkassenvergleich",
+  'whatsNew.v31042.healthPremiums.title': "KVG-Prämien für Personen mit Wohnsitz in Italien",
+  'whatsNew.v31042.healthPremiums.desc': "KVG-Prämien für Italien nach Jahr und Unfalldeckung mit Monats- und Jahresbeträgen.",
   'whatsNew.v31041.title': "EOC-Profil und offene Stellen",
   'whatsNew.v31041.eocLinks.title': "Vom EOC-Profil zu den offenen Stellen im Tessin",
   'whatsNew.v31041.eocLinks.desc': "Sind Stellen im Tessin verfügbar, führt das Profil des Ente Ospedaliero Cantonale zu den Inseraten. Von dort gelangen Sie zurück zum Profil mit Informationen zum Spitalnetz.",

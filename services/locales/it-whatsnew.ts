@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31042.title': "Comparatore casse malati",
+  'whatsNew.v31042.healthPremiums.title': "Premi LAMal per residenti in Italia",
+  'whatsNew.v31042.healthPremiums.desc': "Premi LAMal in Italia per anno e copertura infortuni, con importi mensili e annui.",
   'whatsNew.v31041.title': "Profilo e offerte EOC",
   'whatsNew.v31041.eocLinks.title': "Passa dal profilo alle offerte EOC in Ticino",
   'whatsNew.v31041.eocLinks.desc': "Quando le offerte in Ticino sono disponibili, il profilo dell’Ente Ospedaliero Cantonale rimanda alla pagina degli annunci. Da lì puoi tornare al profilo per conoscere la rete ospedaliera.",

@@ -3441,7 +3441,7 @@ Regeln:
  'input.toggleFrequency': 'Häufigkeit monatlich/jährlich wechseln',
 
  // SEO section descriptions
- 'seo.health.description': 'KVG-Krankenkassenvergleich für Grenzgänger im Kanton Tessin: Prämien, Modelle, Franchisen und Einsparungen 2026.',
+ 'seo.health.description': 'Vergleiche die amtlichen KVG-Prämien für Wohnsitz in Italien oder der Schweiz nach Jahr, Alter und Unfalldeckung. Mit Monats- und Jahresbeträgen.',
  'seo.exchange.title': EXCHANGE_METADATA.de.title,
  'seo.exchange.description': EXCHANGE_METADATA.de.description,
  'seo.traffic.description': 'Grenzverkehr Tessin-Italien live: Chiasso, Brogeda, Stabio, Ponte Tresa — Wartezeiten und Stau-Informationen.',

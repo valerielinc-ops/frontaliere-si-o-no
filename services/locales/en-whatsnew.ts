@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31042.title': "Health insurance comparison",
+  'whatsNew.v31042.healthPremiums.title': "LAMal premiums for residents of Italy",
+  'whatsNew.v31042.healthPremiums.desc': "LAMal premiums for Italy by year and accident cover, with monthly and annual amounts.",
   'whatsNew.v31041.title': "EOC profile and job openings",
   'whatsNew.v31041.eocLinks.title': "Find EOC job openings in Ticino from the profile",
   'whatsNew.v31041.eocLinks.desc': "When jobs are available in Ticino, the Ente Ospedaliero Cantonale profile links to the listings. From there, you can return to the profile to learn about the hospital network.",

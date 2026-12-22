@@ -11,7 +11,7 @@ const LeadMagnetCTA = lazyRetry(() => import('@/components/shared/LeadMagnetCTA'
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 
 import DataFreshness from '@/components/shared/DataFreshness';
-import { euMonthlyPremium, statutoryEuFranchise, isCurrentEuPremiumSnapshot, domesticMonthlyPremium, domesticAgeClass, isCurrentDomesticPremiumSnapshot, type DomesticHealthPremiumsData, type EuHealthPremiums, type HealthResidence } from '@/services/healthPremiumResidency';
+import { euMonthlyPremium, statutoryEuFranchise, isCurrentEuPremiumSnapshot, domesticMonthlyPremium, domesticAgeClass, isCurrentDomesticPremiumSnapshot, type DomesticHealthPremiumsData, type EuHealthPremiums, type EuHealthInsurer, type HealthResidence, EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, euComparisonYears, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '@/services/healthPremiumResidency';
 
 type InsuranceModel = 'standard' | 'hmo' | 'hausarzt' | 'telmed' | 'praxis' | 'tel_dig' | 'pharm' | 'flex';
 type AgeGroup = '0-18' | '19-25' | '26+';
@@ -92,11 +92,30 @@ interface ComputedResult {
  isBestValue: boolean;
 }
 
+function readPagePremiumSummary(): ItalianAdultPremiumSummary | null {
+ if (typeof document === 'undefined') return null;
+ const meta = document.querySelector<HTMLMetaElement>(`meta[name="${EU_PREMIUM_YEAR_META}"]`);
+ const path = (value: string) => value.replace(/\/+$/, '');
+ if (!meta?.dataset.path || path(meta.dataset.path) !== path(window.location.pathname)) return null;
+ try {
+   const summary = JSON.parse(meta.content) as ItalianAdultPremiumSummary;
+   if (Number.isInteger(summary.year) && summary.rows.length === 2
+     && summary.rows.every(row => typeof row.withAccident === 'boolean'
+        && Number.isFinite(row.min) && Number.isFinite(row.max) && row.min > 0 && row.max >= row.min)) return summary;
+ } catch {
+   // The summary is optional on generic SPA entries and older deploys.
+ }
+ return null;
+}
+
 const HealthInsurance: React.FC = () => {
  const { t, locale } = useTranslation();
  const priminfoPremiumUrl = `https://www.priminfo.admin.ch/${locale === 'it' ? 'it' : locale === 'fr' ? 'fr' : 'de'}/praemien`;
  const [data, setData] = useState<DomesticHealthPremiumsData | null>(null);
  const [euData, setEuData] = useState<EuHealthPremiums | null>(null);
+ const [pageSummary] = useState(readPagePremiumSummary);
+ const comparisonCopy = italianPremiumCopy(locale);
+ const premiumSummary = euData ? summarizeItalianAdultPremiums(euData) : pageSummary;
  const [residence, setResidence] = useState<HealthResidence>(() => {
    const params = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.hash.replace(/^#/, ''));
    return ALL_CANTONS.some(c => c.value === params.get('canton')?.toUpperCase()) ? 'CH' : 'IT';
@@ -149,13 +168,25 @@ const HealthInsurance: React.FC = () => {
 
  useEffect(() => {
  let active = true;
- fetch(cdnDataUrl(`/data/health-premiums-eu/${premiumYear}.json`))
-   .then(response => response.ok ? response.json() : null)
-   .then(value => { if (active && isCurrentEuPremiumSnapshot(value, premiumYear)) setEuData(value); })
-   .catch(() => {});
+ async function loadItalianPremiums() {
+   for (const year of euComparisonYears(premiumYear, pageSummary?.year)) {
+     try {
+       const response = await fetch(cdnDataUrl(`/data/health-premiums-eu/${year}.json`));
+       const value: unknown = response.ok ? await response.json() : null;
+       if (!active) return;
+       if (isCurrentEuPremiumSnapshot(value, year)) {
+         setEuData(value);
+         return;
+       }
+     } catch {
+       if (!active) return;
+     }
+   }
+ }
+ void loadItalianPremiums();
  return () => { active = false; };
- }, [premiumYear]);
- const italyInsurers = euData?.countries.IT.insurers;
+ }, [premiumYear, pageSummary?.year]);
+ const italyInsurers: Record<string, EuHealthInsurer> | undefined = euData?.countries.IT.insurers;
 
  // Available communes for current canton (only TI/GR)
  const communes = useMemo(() => {
@@ -203,7 +234,7 @@ const HealthInsurance: React.FC = () => {
  // (#4440) — Italy-resident UFSP data, independent of the domestic canton filter.
  const computeCheapestPremium = useCallback(
  (toolFranchise: number, toolAgeGroup: AgeGroup): CheapestPremium | null => {
- if (!italyInsurers || toolFranchise !== statutoryEuFranchise(toolAgeGroup)) return null;
+ if (euData?.year !== premiumYear || !italyInsurers || toolFranchise !== statutoryEuFranchise(toolAgeGroup)) return null;
  let best: CheapestPremium | null = null;
  for (const ins of Object.values(italyInsurers)) {
  const p = euMonthlyPremium(ins, toolAgeGroup, false);
@@ -213,7 +244,7 @@ const HealthInsurance: React.FC = () => {
  }
  return best;
  },
- [italyInsurers, euData],
+ [italyInsurers, euData, premiumYear],
  );
 
  const effectiveModel: InsuranceModel = !isItaly && insurers.some(insurer => insurer.models.includes(model)) ? model : 'standard';
@@ -260,10 +291,25 @@ const HealthInsurance: React.FC = () => {
  <h1 className="text-2xl sm:text-3xl font-bold font-display">{t('health.title')}</h1>
  </div>
  <p className="text-on-accent text-base sm:text-lg">
- {t(isItaly ? 'health.residence.italyIntro' : 'health.residence.swissIntro')} ({isItaly ? premiumYear : data?.year ?? premiumYear})
+ {t(isItaly ? 'health.residence.italyIntro' : 'health.residence.swissIntro')}{isItaly ? (premiumSummary ? ` (${premiumSummary.year})` : '') : ` (${data?.year ?? premiumYear})`}
  </p>
  <div className="mt-3"><DataFreshness lastUpdated={isItaly ? euData?.fetchedAt : data?.fetchedAt} dateKind="fetched" referenceYear={isItaly ? euData?.year : data?.year} source="UFSP / Priminfo" sourceUrl={isItaly ? "https://www.priminfo.admin.ch/it/versicherungen/eu_efta" : priminfoPremiumUrl} variant="badge" /></div>
  </div>
+
+ {isItaly && premiumSummary && <div className="overflow-x-auto rounded-xl border border-edge bg-surface p-3 text-sm">
+ <table className="w-full" data-ft-eu-premium-year={premiumSummary.year}>
+ <caption className="text-left font-semibold">{comparisonCopy.title} · {premiumSummary.year}
+ {premiumSummary.year < premiumYear && ` · ${comparisonCopy.historical}`}</caption>
+ <thead><tr><th scope="col" className="text-left">{comparisonCopy.accident}</th>
+ <th scope="col">{comparisonCopy.monthly}</th><th scope="col">{comparisonCopy.annual}</th></tr></thead>
+ <tbody>{premiumSummary.rows.map(({ withAccident, min, max }) => <tr key={String(withAccident)}>
+ <th scope="row" className="text-left">{withAccident ? comparisonCopy.with : comparisonCopy.without}</th>
+ <td className="text-center">{italianPremiumRange(min, max, locale)}</td>
+ <td className="text-center">{italianPremiumRange(min, max, locale, 12)}</td>
+ </tr>)}</tbody>
+ </table>
+ <a href={EU_PREMIUM_SOURCE} className="underline">{comparisonCopy.source}</a>
+ </div>}
 
  <Callout status="warning">
  <div className="text-sm text-warning">
@@ -285,7 +331,7 @@ const HealthInsurance: React.FC = () => {
  <option value="IT">{t('health.residence.italy')}</option><option value="CH">{t('health.residence.switzerland')}</option>
  </select>
  <p className="text-sm text-muted mt-2">{t(isItaly ? 'health.residence.italyRules' : 'health.residence.swissRules')}</p>
- {(isItaly ? !euData : !domesticProfiles || !availableFranchises.length) && <p role="status" className="text-sm text-muted mt-2">{t(isItaly ? 'health.residence.unavailable' : 'health.residence.swissUnavailable')} <a href={isItaly ? 'https://www.priminfo.admin.ch/it/versicherungen/eu_efta' : priminfoPremiumUrl} target="_blank" rel="noopener noreferrer" className="underline">Priminfo</a></p>}
+ {(isItaly ? !euData : !domesticProfiles || !availableFranchises.length) && <p role="status" className="text-sm text-muted mt-2">{isItaly && pageSummary ? comparisonCopy.unavailable : t(isItaly ? 'health.residence.unavailable' : 'health.residence.swissUnavailable')} <a href={isItaly ? 'https://www.priminfo.admin.ch/it/versicherungen/eu_efta' : priminfoPremiumUrl} target="_blank" rel="noopener noreferrer" className="underline">Priminfo</a></p>}
  </div>
  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
  <div>
@@ -589,6 +635,7 @@ const HealthInsurance: React.FC = () => {
 
  {/* The country-specific SSN comparison applies only to residents in Italy. */}
  {isItaly && <div className="bg-gradient-to-br from-danger-subtle to-warning-subtle rounded-2xl border border-danger-border p-6">
+ {premiumSummary && premiumSummary.year < premiumYear && <p className="mb-3 text-sm text-body">{comparisonCopy.breakevenPending}</p>}
  <LamalSsnBreakeven
  defaultAge={age}
  franchisesAdult={[300]}
