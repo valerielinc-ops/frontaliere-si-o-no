@@ -3,6 +3,7 @@
 // nessun ffmpeg: tutto sui moduli puri. I file di esempio si leggono soltanto.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { JSDOM } from 'jsdom';
 import vm from 'node:vm';
 import os from 'node:os';
 import fs from 'node:fs';
@@ -325,17 +326,78 @@ describe('composizione: copione → HTML + piano', () => {
     expect(portrait.plan.captions[0].start).toBeGreaterThan(0);
   });
 
-  it('usa le clausole del gancio articolo nel collage, dopo il titolo al fotogramma zero', () => {
+  it('usa le clausole del gancio articolo nei due temi dopo il titolo al fotogramma zero', () => {
     const script = normalizeScript(example('article-vecchio-o-nuovo'));
     const aligned = fakeAligned(script);
     const attuale = composeExplainer(script, aligned);
     const collage = composeExplainer(script, aligned, { theme: 'collage' });
-    expect(attuale.plan.captions[0].prominent).toBeUndefined();
+    expect(attuale.plan.captions[0].prominent).toBe(true);
     expect(collage.plan.captions[0].prominent).toBe(true);
     expect(collage.plan.captions[0].start).toBe(attuale.plan.captions[0].start);
     expect(collage.plan.captions[0].start).toBeGreaterThan(0);
+    expect(attuale.plan.scenes[0].beats.frameZeroTitle).toBe(true);
     expect(collage.plan.scenes[0].beats.frameZeroTitle).toBe(true);
     expect(collage.plan.scenes[0].beats.words.every((t: number) => t === 0)).toBe(true);
+  });
+
+  it.each([
+    ['limiti doganali e documenti', true],
+    ['limiti italiani e documenti', false],
+  ])('segue la riga follow soltanto se è pronunciata (%s)', (spoken, matches) => {
+    const article = example('article-vecchio-o-nuovo');
+    const script = normalizeScript({
+      ...article,
+      scenes: [
+        ...article.scenes.slice(0, -1),
+        {
+          type: 'follow',
+          show: { text: 'Limiti doganali e documenti' },
+          say: `Seguimi: ti aiuto a non dimenticare ${spoken}.`,
+        },
+        article.scenes.at(-1),
+      ],
+    });
+    const aligned = fakeAligned(script);
+    const portrait = composeExplainer(script, aligned);
+    const landscape = composeExplainer(script, aligned, { format: 'landscape' });
+    const marker = '/* Regia articolo verticale */';
+    expect(landscape.html).not.toContain(marker);
+    const inline = [...portrait.html.matchAll(/<script>([\s\S]*?)<\/script>/gu)].at(-1)?.[1] ?? '';
+    expect(inline).toContain(marker);
+
+    const dom = new JSDOM(portrait.html);
+    try {
+      const document = dom.window.document;
+      const line = document.querySelector('.fl-text')!;
+      const button = document.querySelector('.fl-btn')!;
+      const original = { line: line.innerHTML, button: button.outerHTML };
+      const followTweens: Array<{ vars: Record<string, unknown>; at: number }> = [];
+      const timeline = {
+        set: () => {},
+        seek: () => {},
+        fromTo(target: unknown, _from: unknown, vars: Record<string, unknown>, at: number) {
+          if (target === line) followTweens.push({ vars, at });
+        },
+      };
+      vm.runInNewContext(inline.split(marker)[1], { document, window: { __timelines: { main: timeline } } });
+
+      expect(line.classList.contains('article-follow-phrase')).toBe(matches);
+      expect(line.innerHTML).toBe(original.line);
+      expect(button.outerHTML).toBe(original.button);
+      if (matches) {
+        const limit = aligned.words.find((word: { text: string }) => word.text === 'limiti');
+        const customs = aligned.words.find((word: { text: string }) => word.text === 'doganali');
+        expect(followTweens).toHaveLength(2);
+        expect(followTweens[0].at).toBeCloseTo(limit!.start, 3);
+        expect(followTweens[0].vars).toMatchObject({ '--article-follow-inset': '0%' });
+        expect(followTweens[1].at).toBeCloseTo(customs!.start, 3);
+        expect(followTweens[1].vars).toMatchObject({ '--article-follow-focus': '100%' });
+      } else {
+        expect(followTweens).toEqual([]);
+      }
+    } finally {
+      dom.window.close();
+    }
   });
 
   it('è deterministica: stesso input, stessi byte', () => {

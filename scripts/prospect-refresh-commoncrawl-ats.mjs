@@ -2,12 +2,13 @@ import { execFile } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { planMonthlyHistoricalAts } from './lib/prospector/sources/commoncrawl-ats-monthly.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import {
   FULL_MAX_METADATA_BYTES, FULL_MAX_RANGE_REQUESTS, FULL_MAX_REQUESTS, FULL_MAX_SHARDS, FULL_MIN_REQUEST_INTERVAL_MS,
-  LOCATOR_CRAWL, LOCATOR_MAX_BYTES, LOCATOR_SHARDS, locatorReference,
+  LOCATOR_CRAWL, LOCATOR_EXPECTED_BYTES, LOCATOR_MAX_BYTES, LOCATOR_SHARDS, locatorReference,
   MAX_CATALOG_MANIFEST_BYTES, MAX_DATA_RANGE_BYTES, MAX_PARQUET_REQUESTS, MAX_SHARDS_PER_CRAWL,
-  MAX_TOTAL_METADATA_BYTES, PROJECTED_COLUMNS, readParquetMetadata, registryCoverage, runFullMetadata, selectCommonCrawlShards, summarizeRowGroups,
+  MAX_TOTAL_METADATA_BYTES, PROJECTED_COLUMNS, monthlyMetadataSource, readParquetMetadata, registryCoverage, runFullMetadata, selectCommonCrawlShards, summarizeRowGroups,
 } from './lib/prospector/sources/commoncrawl-ats.mjs';
 
 const TIMEOUT_MS = 120_000;
@@ -66,6 +67,35 @@ async function inspectFooter(file, signal, providers, locate) {
   return summarizeRowGroups(rows[0].schema, rows[0].groups, providers, locate);
 }
 
+async function withFooterInspector(signal, providers, locate, run, decode = inspectFooter) {
+  const directory = await mkdtemp(join(tmpdir(), 'prospector-commoncrawl-ats-'));
+  try {
+    const footer = join(directory, 'footer.parquet');
+    return await run(async bytes => {
+      // The temporary file contains the magic header and footer, with no data pages.
+      await writeFile(footer, bytes, { signal });
+      return decode(footer, signal, providers, locate);
+    });
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
+export async function runMonthlyAtsLocator({
+  registry, readPublication, signal = AbortSignal.timeout(FULL_TIMEOUT_MS), fetcher = fetch,
+  intervalMs = FULL_MIN_REQUEST_INTERVAL_MS, caps = undefined, decode = inspectFooter,
+}) {
+  const providers = registryCoverage(registry)
+    .filter(({ domain, intervals }) => Object.hasOwn(LOCATOR_EXPECTED_BYTES, domain) && intervals.length > 0);
+  if (providers.length !== Object.keys(LOCATOR_EXPECTED_BYTES).length) {
+    throw new Error('Registro senza piattaforme misurabili per il locator mensile');
+  }
+
+  return withFooterInspector(signal, providers, true, inspect => planMonthlyHistoricalAts({
+    ...monthlyMetadataSource({ signal, inspect, fetcher, intervalMs, caps }), readPublication,
+  }), decode);
+}
+
 async function main() {
   const mode = process.argv[2];
   const locator = mode === '--locator';
@@ -86,14 +116,7 @@ async function main() {
   if (!measurable.length || (expectedByProvider && measurable.length !== Object.keys(expectedByProvider).length)) {
     throw new Error('Registro senza piattaforme misurabili per il modo richiesto');
   }
-  const directory = await mkdtemp(join(tmpdir(), 'prospector-commoncrawl-ats-'));
-  try {
-    const footer = join(directory, 'footer.parquet');
-    async function inspect(bytes) {
-      // The temporary file contains the magic header and footer, with no data pages.
-      await writeFile(footer, bytes, { signal });
-      return inspectFooter(footer, signal, providers, locator);
-    }
+  await withFooterInspector(signal, providers, locator, async inspect => {
     if (locator) {
       const result = await runFullMetadata({ signal, inspect, locator, locatorCrawl });
       const matchesReference = Object.values(result.locatorsByProvider)
@@ -152,9 +175,7 @@ async function main() {
         durationMs: TIMEOUT_MS,
       },
     }));
-  } finally {
-    await rm(directory, { recursive: true, force: true });
-  }
+  });
 }
 
 if (isInvokedDirectly(import.meta.url)) {

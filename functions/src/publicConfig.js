@@ -13,18 +13,36 @@
  * removing them from this list is what finishes de-secreting the browser.
  */
 
-import { getRemoteConfigValue } from './remoteConfigSecrets.js';
+import { getArticleLayoutConfigValue, getRemoteConfigValue } from './remoteConfigSecrets.js';
 import { PUBLIC_CONFIG_KEYS } from './publicConfigKeys.js';
 
 export { PUBLIC_CONFIG_KEYS };
 
-/**
- * Resolve the allowlisted RC params to a `{ KEY: value }` object. Empty values
- * are dropped so the client falls back to its built-in defaults for them.
- */
-export async function getPublicConfigValues() {
-  const entries = await Promise.all(
-    PUBLIC_CONFIG_KEYS.map(async (key) => [key, await getRemoteConfigValue(key)]),
-  );
-  return Object.fromEntries(entries.filter(([, value]) => value !== ''));
+const ARTICLE_LAYOUT_KEY = 'ARTICLE_DETAIL_LAYOUT_ENABLED';
+const ARTICLE_LAYOUT_FETCHED_AT_HEADER = 'X-Article-Layout-Config-Fetched-At';
+
+/** Keep the body restricted to the allowlist. An error returns the existing fail-open response. */
+export async function servePublicConfig(_req, res) {
+  let articleLayoutFetchedAt;
+  let values;
+  try {
+    const entries = await Promise.all(PUBLIC_CONFIG_KEYS.map(async (key) => {
+      if (key !== ARTICLE_LAYOUT_KEY) return [key, await getRemoteConfigValue(key)];
+      const { value, fetchedAt } = await getArticleLayoutConfigValue();
+      articleLayoutFetchedAt = fetchedAt;
+      return [key, value];
+    }));
+    values = Object.fromEntries(entries.filter(([, value]) => value !== ''));
+  } catch (error) {
+    console.error('[getPublicConfig]', error instanceof Error ? error.message : String(error));
+    res.set('Cache-Control', 'no-store');
+    res.status(200).json({});
+    return;
+  }
+  res.set('Cache-Control', 'public, max-age=300, s-maxage=300');
+  if (articleLayoutFetchedAt !== undefined) {
+    res.set(ARTICLE_LAYOUT_FETCHED_AT_HEADER, String(articleLayoutFetchedAt));
+    res.set('Access-Control-Expose-Headers', ARTICLE_LAYOUT_FETCHED_AT_HEADER);
+  }
+  res.status(200).json(values);
 }

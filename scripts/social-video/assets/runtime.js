@@ -1013,3 +1013,352 @@
   tl.seek(STEP);
   tl.seek(0);
 }());
+/* Regia articolo verticale */
+(function () {
+  'use strict';
+  var plan = JSON.parse(document.getElementById('plan').textContent);
+  var tl = window.__timelines.main;
+  var byId = function (id) { return document.getElementById(id); };
+  var textOf = function (word) { return byId(word.id)?.textContent ?? ''; };
+  var groups = plan.captions;
+  var snap = 0.17;
+
+  function cuesFrom(at, end) {
+    return groups.filter(function (g) { return g.words[0].start >= at && g.words[0].start < end; });
+  }
+  function scaleFocus(element, at, gain) {
+    if (!element) return;
+    tl.fromTo(element, { scale: 1 }, {
+      scale: gain, duration: snap, yoyo: true, repeat: 1,
+      immediateRender: false, ease: 'power2.out',
+    }, at);
+  }
+
+  groups.forEach(function (g) {
+    var el = byId(g.id);
+    if (!el.classList.contains('clause')) return;
+    el.classList.add('article-cue');
+    if (g.start >= plan.outro.start) el.classList.add('article-action');
+    // Il cartiglio apre ogni clausola con un raccordo netto e torna al centro per la lettura.
+    tl.fromTo(el, { x: -28 }, { x: 0, duration: snap, immediateRender: false, ease: 'power2.out' }, g.start);
+  });
+
+  function mentionsPercent(word, suffix) {
+    var raw = textOf(word);
+    var attached = raw.match(/(?:^|[^\p{L}\p{N}])(\d+(?:[,.]\d+)?)\s*%(?:$|[^\p{L}\p{N}])/u);
+    var separate = /^(?:%|per\s+cento)(?:$|\W)/u.test(suffix)
+      ? raw.match(/(?:^|[^\p{L}\p{N}])(\d+(?:[,.]\d+)?)[.,]?$/u)
+      : null;
+    var value = (attached ?? separate)?.[1];
+    return value === undefined ? null : Number(value.replace(',', '.'));
+  }
+
+  function terms(text) {
+    return text.toLowerCase().replace(/(?<=\d)[.'’\u00a0](?=\d{3}(?:\D|$))/gu, '').match(/[\p{L}\p{N}]{4,}/gu) ?? [];
+  }
+  function labelOf(el) {
+    return Array.from(el.querySelectorAll('.ln')).map(function (line) { return line.textContent; }).join(' ') || el.textContent;
+  }
+  function cueText(g) {
+    return g.words.map(textOf).join(' ');
+  }
+  function cardCue(sc, text, at, until, lead) {
+    var end = Math.min(sc.end - 0.14, until);
+    if (!text || end - at < snap * 2) return;
+    var panel = document.createElement('div');
+    panel.className = 'article-panel';
+    panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('data-layout-ignore', '');
+    panel.dataset.spokenAt = String(at);
+    if (/^\d+(?:[,.]\d+)?%[.!?,]?$/u.test(text)) panel.classList.add('article-panel-value');
+    if (lead) {
+      var datum = document.createElement('strong');
+      datum.textContent = lead;
+      panel.appendChild(datum);
+    }
+    var line = document.createElement('span');
+    line.textContent = text;
+    panel.appendChild(line);
+    byId('c' + sc.i).appendChild(panel);
+    tl.fromTo(panel, { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, {
+      opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: snap, immediateRender: false, ease: 'power2.out',
+    }, at);
+    tl.to(panel, { opacity: 0, clipPath: 'inset(0 0 0 100%)', duration: snap, ease: 'power2.in' }, end - snap);
+  }
+
+  function selectRow(rows, g) {
+    var chosen = null;
+    var score = 0;
+    var spoken = terms(cueText(g));
+    rows.forEach(function (row) {
+      var label = labelOf(row);
+      var badge = row.closest('.rc')?.querySelector('.rc-b')?.textContent ?? '';
+      var keywords = terms(label + ' ' + badge);
+      if (badge.toLowerCase() === 'merci') keywords.push('franchigia');
+      var match = keywords.filter(function (t, i) { return spoken.includes(t) && keywords.indexOf(t) === i; });
+      if (match.length > score) {
+        score = match.length;
+        chosen = {
+          label: label,
+          element: row,
+          word: g.words.find(function (w) { return terms(textOf(w)).some(function (t) { return match.includes(t); }); }),
+        };
+      }
+    });
+    return chosen;
+  }
+
+  var primaryWords = {
+    document: /^(?:controlli|campione|documentazion\p{L}*|giustifich\p{L}*|provenienza|dichiara|merce|dogana|iva|italiana|dazi|scontrini|documenti)$/iu,
+    steps: /^(?:svizzeri|giorno|persona|superi|soglia|dichiara|dogana|iva|italiana|dazi)$/iu,
+    recap: /^(?:dichiara|contante|franchi|rispetta|franchigia|giornaliera|conserva|scontrini|documenti)$/iu,
+  };
+
+  function primarySurface(card) {
+    var surface = document.createElement('div');
+    surface.className = 'article-primary';
+    surface.setAttribute('aria-hidden', 'true');
+    surface.setAttribute('data-layout-ignore', '');
+    card.appendChild(surface);
+    return surface;
+  }
+
+  function primaryText(parent, tag, text, className) {
+    var node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+
+  function spokenSequence(words, sequence) {
+    var expected = sequence.split(' ');
+    var start = words.findIndex(function (_word, index) {
+      return expected.every(function (token, offset) {
+        var word = words[index + offset];
+        return word && textOf(word).toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') === token;
+      });
+    });
+    return start < 0 ? null : words.slice(start, start + expected.length);
+  }
+
+  function primaryClause(sc, card, source, phrase, pivot, end) {
+    var at = phrase[0].start;
+    var pivotAt = phrase[pivot].start;
+    var surface = primarySurface(card);
+    var row = document.createElement('div');
+    row.className = 'article-primary-row article-clause-row';
+    row.dataset.spokenAt = String(at);
+    surface.appendChild(row);
+    primaryText(row, 'span', phrase.slice(0, pivot).map(textOf).join(' '), 'article-clause-lead');
+    var continuation = document.createElement('strong');
+    continuation.className = 'article-clause-pivot';
+    primaryText(continuation, 'span', phrase.slice(pivot).map(textOf).join(' '), 'article-clause-words');
+    row.appendChild(continuation);
+    tl.set(source, { display: 'none' }, at);
+    tl.set(source, { display: '' }, end);
+    tl.set(surface, { display: 'block' }, at);
+    tl.set(surface, { display: 'none' }, end);
+    tl.fromTo(row, { '--article-row-inset': '100%' }, {
+      '--article-row-inset': '0%', duration: pivotAt - at, immediateRender: false, ease: 'none',
+    }, at);
+    // La seconda parte della frase prende il primo piano al suo attacco, senza spezzare la negazione.
+    tl.fromTo(continuation, { '--article-clause-emphasis': '0%' }, {
+      '--article-clause-emphasis': '100%', duration: end - pivotAt, immediateRender: false, ease: 'none',
+    }, pivotAt);
+  }
+
+  function documentClauses(sc, card, words) {
+    var declare = spokenSequence(words, 'dichiara la merce in dogana');
+    var fees = spokenSequence(words, 'paghi l’iva italiana più eventuali dazi');
+    var labels = Array.from(card.querySelectorAll('.doc-t')).map(labelOf);
+    var hasChecklist = labels.some(function (text) { return /scontrini/iu.test(text); })
+      && labels.some(function (text) { return /controlli/iu.test(text); });
+    if (!hasChecklist || !declare || !fees) return;
+    var source = [byId(sc.id + '-paper')];
+    primaryClause(sc, card, source, declare, 2, Math.min(declare.at(-1).end, fees[0].start));
+    primaryClause(sc, card, source, fees, 3, fees.at(-1).end);
+  }
+
+  function emphasizeFollow(sc, cues) {
+    var line = byId(sc.id + '-text');
+    if (!line || labelOf(line).trim().toLowerCase() !== 'limiti doganali e documenti') return;
+    var phrase = spokenSequence(cues.flatMap(function (g) { return g.words; }), 'limiti doganali e documenti');
+    if (!phrase) return;
+    var limits = phrase[0], customs = phrase[1];
+    line.classList.add('article-follow-phrase');
+    tl.set(line, { '--article-follow-ink': '#fff', '--article-follow-blend': 'difference' }, limits.start);
+    tl.fromTo(line, { '--article-follow-inset': '100%' }, {
+      '--article-follow-inset': '0%', duration: customs.start - limits.start, immediateRender: false, ease: 'none',
+    }, limits.start);
+    tl.fromTo(line, { '--article-follow-focus': '0%' }, {
+      '--article-follow-focus': '100%', duration: Math.min(0.54, customs.end - customs.start),
+      immediateRender: false, ease: 'none',
+    }, customs.start);
+  }
+
+  function focusRows(sc, card, cues, selector) {
+    var rows = Array.from(card.querySelectorAll(selector));
+    var anchors = [];
+    var current;
+    cues.forEach(function (g) {
+      var row = selectRow(rows, g);
+      var at = row?.word?.start ?? g.start;
+      g.words.forEach(function (word, i) {
+        var pivot = textOf(word).replace(/^\P{L}+|\P{L}+$/gu, '');
+        if (row && word.start >= at) current = row;
+        if (!current || !primaryWords[sc.type].test(pivot)) return;
+        var spoken = g.words.slice(i).map(textOf).join(' ');
+        // L'enunciato esistente affianca la riga solo quando ne esplicita un elemento diverso.
+        var subtitle = terms(spoken).some(function (word) { return !terms(current.label).includes(word); })
+          ? spoken : '';
+        var previous = anchors.at(-1);
+        if (previous?.row.element !== current.element || previous.subtitle !== subtitle) {
+          anchors.push({ row: current, word: word, subtitle: subtitle });
+        }
+      });
+    });
+    var last = sc.end - 0.14;
+    var views = anchors.map(function (cue, index) {
+      return { cue: cue, until: Math.min(last, anchors[index + 1]?.word.start ?? last) };
+    }).filter(function (view) { return view.until - view.cue.word.start >= 0.24; });
+    if (!views.length) return;
+    var source = Array.from(card.querySelectorAll('.paper, .stp, .stp-line, .rc'));
+    var surface = primarySurface(card);
+    var first = views[0].cue.word.start;
+    tl.set(source, { visibility: 'hidden' }, first);
+    tl.set(source, { visibility: 'visible' }, last);
+    tl.set(surface, { display: 'block' }, first);
+    tl.set(surface, { display: 'none' }, last);
+    var previous;
+    views.forEach(function (view) {
+      var cue = view.cue;
+      var at = cue.word.start;
+      var panel = document.createElement('div');
+      panel.className = 'article-primary-row';
+      panel.dataset.spokenAt = String(at);
+      var badge = cue.row.element.closest('.rc, .stp')?.querySelector('.rc-b, .stp-n b')?.textContent;
+      if (badge) primaryText(panel, 'strong', badge, 'article-primary-badge');
+      primaryText(panel, 'span', cue.row.label, 'article-primary-label');
+      if (cue.subtitle) primaryText(panel, 'span', cue.subtitle, 'article-primary-detail');
+      surface.appendChild(panel);
+
+      if (previous) tl.set(previous, { visibility: 'hidden' }, at);
+      tl.set(panel, { visibility: 'visible' }, at);
+      // La riga primaria entra nel campo di lettura al proprio attacco, una volta per clausola.
+      var duration = Math.min(view.until - at, 0.52, Math.max(0.24, cue.word.end - at));
+      tl.fromTo(panel, { '--article-row-inset': '100%' }, {
+        '--article-row-inset': '0%', duration: duration, immediateRender: false, ease: 'none',
+      }, at);
+      previous = panel;
+    });
+  }
+
+  function excessLimit(words, index) {
+    var qualifiers = words.slice(index + 1, index + 4);
+    var limit = qualifiers[2];
+    if (!/^fino$/iu.test(textOf(qualifiers[0] ?? {})) || !/^a(?:i|gli|lla)?$/iu.test(textOf(qualifiers[1] ?? {}))
+        || !/^\d[\d.'’\u00a0]*$/u.test(textOf(limit ?? {}))) return null;
+    return qualifiers;
+  }
+
+  function percentClauses(sc, card, words, graph) {
+    var undeclared = spokenSequence(words, 'per contante non dichiarato');
+    var penalty = spokenSequence(words, 'le sanzioni partono dal');
+    var basisIndex = words.findIndex(function (word, index) {
+      return /eccedenza/iu.test(textOf(word)) && excessLimit(words, index);
+    });
+    if (!undeclared || !penalty || basisIndex < 1) return;
+    var rate = words[basisIndex - 1];
+    if (mentionsPercent(rate, '') === null || penalty.at(-1).end > rate.start || undeclared.at(-1).end > penalty[0].start) return;
+    primaryClause(sc, card, graph, undeclared, 2, undeclared.at(-1).end);
+    primaryClause(sc, card, graph, penalty, 2, rate.start);
+  }
+
+  function explainExcess(sc, words, index, percent, graph) {
+    var qualifiers = excessLimit(words, index);
+    if (!qualifiers) return false;
+    var basis = words[index];
+    var limit = qualifiers.at(-1);
+    var next = words[index + 4];
+    var unit = next && /^euro[,.]?$/iu.test(textOf(next)) ? next : null;
+    var surface = primarySurface(byId('c' + sc.i));
+    surface.classList.add('article-excess');
+    var row = document.createElement('div');
+    row.className = 'article-primary-row';
+    surface.appendChild(row);
+    primaryText(row, 'strong', String(percent).replace('.', ',') + '%', 'article-primary-rate');
+    var detail = primaryText(row, 'span', textOf(basis), 'article-primary-basis');
+    var boundary = primaryText(row, 'span', qualifiers.concat(unit ? [unit] : []).map(textOf).join(' '), 'article-primary-limit');
+    var until = Math.min(sc.end - 0.14, (unit ?? limit).end);
+    tl.set(graph, { visibility: 'hidden' }, basis.start);
+    tl.set(graph, { visibility: percent === sc.data.value ? 'visible' : 'hidden' }, until);
+    tl.set(surface, { display: 'block' }, basis.start);
+    tl.set(surface, { display: 'none' }, until);
+    tl.fromTo(detail, { '--article-basis-inset': '100%' }, {
+      '--article-basis-inset': '0%', duration: basis.end - basis.start, immediateRender: false, ease: 'none',
+    }, basis.start);
+    tl.set(boundary, { visibility: 'visible' }, limit.start);
+    return true;
+  }
+
+  plan.scenes.forEach(function (sc) {
+    var cues = cuesFrom(sc.ready, sc.end);
+    if (sc.type === 'number') {
+      cues.forEach(function (g, i) {
+        var text = cueText(g);
+        var matched = g.words.find(function (w) { return /soglia|dichiarazion|modulo|specific|obbligator|^sotto$/iu.test(textOf(w)); });
+        if (!matched) return;
+        var previous = cues[i - 1];
+        // La negazione può essere alla fine del cartiglio precedente.
+        if (/^(?:senza|su[,.]|obbligatori)/iu.test(text) && previous && !/[.!?]$/u.test(cueText(previous))) {
+          text = cueText(previous) + ' ' + text;
+        }
+        cardCue(sc, text, matched.start, g.end);
+      });
+    }
+    if (sc.type === 'percent') {
+      var spokenPercent = null;
+      var graph = byId(sc.id + '-ring');
+      var value = byId(sc.id + '-center');
+      var words = cues.flatMap(function (g) { return g.words; });
+      percentClauses(sc, byId('c' + sc.i), words, [graph, value, byId(sc.id + '-rest')].filter(Boolean));
+      cues.forEach(function (g) {
+        g.words.forEach(function (w) {
+          var index = words.indexOf(w);
+          var suffix = words.slice(index + 1, index + 3).map(textOf).join(' ');
+          var mentioned = mentionsPercent(w, suffix);
+          if (mentioned !== null) {
+            spokenPercent = mentioned;
+            var nextWord = g.words[g.words.indexOf(w) + 1];
+            cardCue(sc, String(mentioned).replace('.', ',') + '%', w.start, nextWord ? nextWord.start : g.end);
+            var matchesGraph = mentioned === sc.data.value;
+            tl.set([graph, value], { visibility: matchesGraph ? 'visible' : 'hidden' }, w.start);
+            if (matchesGraph) {
+              scaleFocus(graph, Math.max(w.start, sc.beats.draw[1]), 1.13);
+              scaleFocus(value, Math.max(w.start, sc.beats.draw[1]), 1.14);
+            }
+          }
+          if (spokenPercent !== null && /eccedenza/iu.test(textOf(w))) {
+            if (explainExcess(sc, words, index, spokenPercent, [graph, value])) return;
+            var from = g.words.indexOf(w);
+            var phrase = g.words.slice(from).map(textOf).join(' ');
+            cardCue(sc, phrase, w.start, g.end, String(spokenPercent).replace('.', ',') + '%');
+          }
+        });
+      });
+      tl.set([graph, value], { visibility: 'visible' }, sc.end - 0.12);
+    }
+    var selector = { document: '.doc-t', steps: '.stp-t', recap: '.rc-t' }[sc.type];
+    if (sc.type === 'follow') emphasizeFollow(sc, cues);
+    if (sc.type === 'document') documentClauses(sc, byId('c' + sc.i), cues.flatMap(function (g) { return g.words; }));
+    if (selector) focusRows(sc, byId('c' + sc.i), cues, selector);
+  });
+
+  // La chiamata finale rimane la stessa e riprende fuoco sulla clausola dove entra.
+  var cta = byId('o-btn');
+  var action = cuesFrom(plan.outro.beats.cta + snap, plan.duration)[0];
+  if (action && cta) scaleFocus(cta.querySelector('.o-btn-in'), action.words[0].start, 1.06);
+  tl.seek(1 / 30);
+  tl.seek(0);
+}());

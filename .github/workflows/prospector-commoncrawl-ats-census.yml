@@ -9,6 +9,7 @@ on:
         options:
           - dry
           - publish-observed
+          - dry-monthly
       receipt_json:
         description: JSON delle ricevute storiche attestate
         type: string
@@ -78,3 +79,44 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/prospect-publish-commoncrawl-ats.mjs
+  historical-monthly-dry:
+    if: github.repository == 'valerielinc-ops/frontaliere-si-o-no' && github.ref == 'refs/heads/main' && inputs.mode == 'dry-monthly'
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/prospector/platforms.json
+            /scripts/prospect-dry-monthly-commoncrawl-ats.mjs
+            /scripts/prospect-refresh-commoncrawl-ats.mjs
+            /scripts/prospect-refresh-overture.mjs
+            /scripts/lib/is-invoked-directly.mjs
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/prospector/
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.14'
+      - name: Install verified DuckDB CLI
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/duckdb-cli.zip"
+          curl --fail --silent --show-error --location --max-time 90 \
+            https://github.com/duckdb/duckdb/releases/download/v1.5.6/duckdb_cli-linux-amd64.zip \
+            --output "$archive"
+          printf '%s  %s\n' '6e89deac1ebbc36eed0291caf8b567b030c7b86ac35998f71854e22b3c5d5e2f' "$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/commoncrawl-duckdb"
+          unzip -q "$archive" -d "$RUNNER_TEMP/commoncrawl-duckdb"
+          printf '%s\n' "$RUNNER_TEMP/commoncrawl-duckdb" >> "$GITHUB_PATH"
+      - name: Install verified wheels
+        run: |
+          python -m pip install --require-hashes --only-binary :all: -r scripts/lib/prospector/requirements-commoncrawl-parquet-slice.txt
+      - name: Observe the monthly historical census without publication
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/prospect-dry-monthly-commoncrawl-ats.mjs
