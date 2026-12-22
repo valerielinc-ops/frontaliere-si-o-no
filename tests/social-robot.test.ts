@@ -66,7 +66,7 @@ import { STALE_PACK_AGE_MS } from '../scripts/lib/stale-fetch-pack-sweep.mjs';
 import { buildIssueDescription, compactStack, displayPath, downloadEntryFiles, downloadImages, fetchMedia, issueTitleFor, runRobot } from '../scripts/social-robot/lib/robot.mjs';
 import { applyConfirmation, parseConfirmArgs } from '../scripts/social-robot/confirm.mjs';
 import { diagnosticsDir, downloadsDir, pruneRobotState, resolveBrowserLaunch } from '../scripts/social-robot/lib/browser.mjs';
-import { filterAutomatedDeliveryPlatforms, runHasErrors } from '../scripts/social-robot/run.mjs';
+import { filterAutomatedDeliveryPlatforms, parseArgs, runHasErrors } from '../scripts/social-robot/run.mjs';
 import { configureSocialRobotRuntime, SOCIAL_ROBOT_RUNTIME_SHIMS } from '../scripts/social-robot/lib/runtime.mjs';
 
 describe('Instagram image upload accept guard', () => {
@@ -1682,6 +1682,35 @@ describe('Mac host launch agent', () => {
     expect(fs.readFileSync(path.join(dir, 'state', 'site.path'), 'utf8').trim()).toBe(ROOT);
     const bad = spawnSync('bash', [script, 'install'], { env: { ...env, SR_WINDOWS: '24:61' }, encoding: 'utf8' });
     expect(bad.status).not.toBe(0);
+  });
+
+  it('replaces an old fixed login snapshot with the on-demand runner/current agent', () => {
+    const dir = tempDir();
+    const agents = path.join(dir, 'agents');
+    const state = path.join(dir, 'state');
+    const loginPlist = path.join(agents, 'ch.frontaliere.social-robot-login.plist');
+    const normalPlist = path.join(agents, 'ch.frontaliere.social-robot.plist');
+    const sha = 'a'.repeat(40);
+    const env = { ...process.env, SR_NO_LAUNCHCTL: '1', SR_LAUNCH_AGENTS_DIR: agents,
+      SR_LOG_DIR: path.join(dir, 'logs'), SOCIAL_ROBOT_STATE_DIR: state, SR_REF: sha };
+    fs.mkdirSync(agents);
+    fs.writeFileSync(loginPlist, `<string>${state}/runner/${sha}/scripts/social-robot/run.mjs</string>`);
+    fs.writeFileSync(normalPlist, 'scheduled agent');
+
+    const result = execFileSync('bash', [script, 'install-login'], { env, encoding: 'utf8' }).trim();
+
+    expect(result).toBe(loginPlist);
+    const plist = fs.readFileSync(loginPlist, 'utf8');
+    expect(plist).toContain(`<string>${state}/runner/current/scripts/social-robot/run.mjs</string>`);
+    expect(plist).toContain('<string>--login-linkedin</string>');
+    expect(plist).not.toMatch(/RunAtLoad|StartCalendarInterval|\/runner\/[a-f0-9]{40}\//);
+    expect(parseArgs(['--login-linkedin'])).toMatchObject({ loginLinkedIn: true, login: false, mode: 'dry-run' });
+    expect(() => parseArgs(['--login-linkedin', '--publish'])).toThrow();
+
+    execFileSync('bash', [script, 'uninstall-login'], { env });
+    execFileSync('bash', [script, 'uninstall-login'], { env });
+    expect(fs.existsSync(loginPlist)).toBe(false);
+    expect(fs.readFileSync(normalPlist, 'utf8')).toBe('scheduled agent');
   });
 
   it('extracts every relative import of the robot and of the loader into its snapshot', () => {

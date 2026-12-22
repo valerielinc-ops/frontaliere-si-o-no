@@ -9,6 +9,8 @@
 #
 #   bash scripts/social-robot/launchd.sh install    write and load the plist (this Mac, this checkout)
 #   bash scripts/social-robot/launchd.sh run        one window (what launchd runs)
+#   bash scripts/social-robot/launchd.sh install-login   load the manual LinkedIn login agent
+#   bash scripts/social-robot/launchd.sh uninstall-login unload and remove the manual login agent
 #   bash scripts/social-robot/launchd.sh status     launch agent, last log lines
 #   bash scripts/social-robot/launchd.sh uninstall  unload and remove the plist
 #
@@ -378,6 +380,62 @@ EOF
   printf 'loaded %s (windows: %s): %s\n' "$label" "$windows" "$plist"
 }
 
+cmd_install_login() {
+  launchd_env_path=$(launchd_path) || exit 69
+  node_file=$(command -v node) || exit 69
+  login_label="$label-login"
+  login_plist="$agents_dir/$login_label.plist"
+  /bin/mkdir -p "$agents_dir" "$log_dir" "$state_dir" || exit 73
+  login_tmp=$(mktemp "$login_plist.tmp.XXXXXX") || exit 73
+  if ! cat >"$login_tmp" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$login_label</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$(xml "$node_file")</string>
+    <string>$(xml "$state_dir/runner/current/scripts/social-robot/run.mjs")</string>
+    <string>--login-linkedin</string>
+  </array>
+  <key>ProcessType</key><string>Interactive</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>$(xml "$home_dir")</string>
+    <key>PATH</key><string>$(xml "$launchd_env_path")</string>
+    <key>SOCIAL_ROBOT_STATE_DIR</key><string>$(xml "$state_dir")</string>
+  </dict>
+  <key>StandardOutPath</key><string>$(xml "$log_dir/social-robot-login.out.log")</string>
+  <key>StandardErrorPath</key><string>$(xml "$log_dir/social-robot-login.err.log")</string>
+</dict>
+</plist>
+EOF
+  then
+    /bin/rm -f "$login_tmp"
+    exit 73
+  fi
+  if [ -x /usr/bin/plutil ] && ! /usr/bin/plutil -lint -s "$login_tmp"; then
+    /bin/rm -f "$login_tmp"
+    exit 65
+  fi
+  /bin/mv -f "$login_tmp" "$login_plist" || { /bin/rm -f "$login_tmp"; exit 73; }
+  [ -n "${SR_NO_LAUNCHCTL:-}" ] && { printf '%s\n' "$login_plist"; return 0; }
+  domain="gui/$(/usr/bin/id -u)"
+  /bin/launchctl bootout "$domain/$login_label" 2>/dev/null
+  /bin/launchctl bootstrap "$domain" "$login_plist" || exit 1
+  printf 'loaded %s; launch manually with launchctl kickstart %s/%s\n' "$login_label" "$domain" "$login_label"
+}
+
+cmd_uninstall_login() {
+  login_label="$label-login"
+  if [ -z "${SR_NO_LAUNCHCTL:-}" ]; then
+    /bin/launchctl bootout "gui/$(/usr/bin/id -u)/$login_label" 2>/dev/null || :
+  fi
+  /bin/rm -f "$agents_dir/$login_label.plist" || return 1
+  printf 'removed %s\n' "$login_label"
+}
+
 cmd_uninstall() {
   /bin/launchctl bootout "gui/$(/usr/bin/id -u)/$label" 2>/dev/null
   /bin/rm -f "$(plist_path)"
@@ -400,10 +458,12 @@ main() {
   case "${1:-run}" in
     run) cmd_run ;;
     install) cmd_install ;;
+    install-login) cmd_install_login ;;
+    uninstall-login) cmd_uninstall_login ;;
     uninstall) cmd_uninstall ;;
     status) cmd_status ;;
     -h|--help) /usr/bin/sed -n '3,26p' "$0" ;;
-    *) printf 'usage: launchd.sh [run|install|uninstall|status]\n' >&2; exit 64 ;;
+    *) printf 'usage: launchd.sh [run|install|install-login|uninstall-login|uninstall|status]\n' >&2; exit 64 ;;
   esac
 }
 main "$@"; exit $?
