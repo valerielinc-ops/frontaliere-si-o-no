@@ -993,14 +993,14 @@
           "motorised-equipment-mechanic-hinwil-swiss-armed-forces-vtg-hinwil",
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3"
         ],
-        "de": [
-          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3",
-          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil"
-        ],
         "fr": [
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-qq5g2e",
           "mecanicien-mecanicienne-d-appareils-a-moteur-hinwil-swiss-armed-forces-vtg-hinwil",
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3"
+        ],
+        "de": [
+          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3",
+          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil"
         ]
       },
       "previousSlugs": [
@@ -1026,6 +1026,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T21:48:17.032Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
       "experienceLevel": "mid",
       "previousSlugCantonByLocale": {
         "it": {
@@ -1044,9 +1046,7 @@
           "mecanicien-mecanicienne-d-appareils-a-moteur-hinwil-swiss-armed-forces-vtg-hinwil": "ZH",
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3": "ZH"
         }
-      },
-      "salaryMin": 73500,
-      "salaryMax": 111500
+      }
     },
     {
       "id": "company-1zsc2e",
@@ -2886,9 +2886,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T21:48:17.032Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "junior",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "experienceLevel": "junior"
     },
     {
       "id": "company-gyu7t7",

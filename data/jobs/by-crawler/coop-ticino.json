@@ -24726,6 +24726,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:19:53.387Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -24760,9 +24762,7 @@
         "fetchedAt": "2026-12-21T21:02:20.064Z"
       },
       "postalCode": "7250",
-      "needsRetranslation": true,
-      "salaryMin": 57500,
-      "salaryMax": 87000
+      "needsRetranslation": true
     },
     {
       "id": "company-erm6nb",
@@ -74498,6 +74498,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T21:19:53.387Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -74516,7 +74518,8 @@
         "verkaufer-in-food-coop-disentis-muster-2",
         "seller-food-coop-disentis-muster-trpja1",
         "produits-alimentaires-vendus-coop-disentis-muster-trpja1",
-        "verkaufer-in-food-coop-disentis-muster-trpja1"
+        "verkaufer-in-food-coop-disentis-muster-trpja1",
+        "verkaufer-in-food-coop-disentis-muster-3"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -74537,9 +74540,7 @@
           "verkaufer-in-food-coop-disentis-muster-bs4z6f",
           "produits-alimentaires-vendus-coop-disentis-muster-trpja1"
         ]
-      },
-      "salaryMin": 57500,
-      "salaryMax": 87000
+      }
     },
     {
       "id": "company-mzav6i",

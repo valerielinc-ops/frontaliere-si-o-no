@@ -691,10 +691,9 @@
         "real-estate-expansion-specialista-visilabgroup-sa-meyrin-392ed75c36",
         "consulente-previdenziale-ingresso-senza-esperienza-vbv-gradita-ibrido-con-homeoffice-convit-capriasca"
       ],
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 6534,
-      "retranslationAttempts": 8,
+      "retranslationAttempts": 9,
       "firstSeenAt": "2026-12-16T22:53:34.387Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -711,7 +710,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:47:27.136Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "visilabgroup-ch-e58752d7cd92",
