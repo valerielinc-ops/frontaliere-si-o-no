@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
 import { publishObservedHistoricalAts } from '../scripts/prospect-publish-commoncrawl-ats.mjs';
 import {
@@ -74,6 +74,44 @@ describe('pubblicazione storica Common Crawl ATS', () => {
     expect(store.writes).toEqual([state.manifest.payload, key, LATEST]);
     report.collections.reverse();
     expect(await publishHistoricalAts(store, report)).toBeNull();
+    expect(store.writes).toHaveLength(3);
+  });
+
+  it('riconosce due gzip diversi dello stesso JSON e usa CAS per un report cambiato', async () => {
+    const store = backend();
+    const report = fixture();
+    await publishHistoricalAts(store, report);
+    const original = await currentHistoricalAts(store);
+    const compressed = store.objects.get(original.manifest.payload)!.bytes;
+    const canonical = gunzipSync(compressed);
+    const alternate = gzipSync(canonical, { level: 0 });
+    const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+    const alternateSha256 = digest(alternate);
+    expect(alternateSha256).not.toBe(original.manifest.sha256);
+    expect(gunzipSync(alternate)).toEqual(canonical);
+
+    const payload = original.manifest.payload.replace(original.manifest.sha256, alternateSha256);
+    const payloadGeneration = await store.putImmutable(payload, alternate, 'application/gzip');
+    const manifestBytes = Buffer.from(JSON.stringify({
+      ...original.manifest, payload, payloadGeneration, sha256: alternateSha256, bytes: alternate.length,
+    }));
+    const manifestKey = original.key!.replace(digest(store.objects.get(original.key!)!.bytes), digest(manifestBytes));
+    await store.putImmutable(manifestKey, manifestBytes, 'application/json');
+    const pointerGeneration = await store.write(LATEST, Buffer.from(JSON.stringify({
+      version: 1, current: manifestKey, previous: null,
+    })), 'application/json', original.generation);
+    store.writes.length = 0;
+
+    expect(await publishHistoricalAts(store, report)).toBeNull();
+    expect(store.writes).toEqual([]);
+    expect((await currentHistoricalAts(store)).generation).toBe(pointerGeneration);
+
+    const write = vi.spyOn(store, 'write');
+    const next = await publishHistoricalAts(store, { ...report, chunk_bytes: 1100, total_http_body_bytes: 1400 });
+    expect(write).toHaveBeenCalledWith(LATEST, expect.any(Buffer), 'application/json', pointerGeneration);
+    expect(JSON.parse(store.objects.get(LATEST)!.bytes.toString())).toEqual({
+      version: 1, current: next, previous: manifestKey,
+    });
     expect(store.writes).toHaveLength(3);
   });
 
