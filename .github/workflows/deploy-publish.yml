@@ -802,7 +802,9 @@ jobs:
       job_canon_source_run_id: ${{ steps.cdn-ready.outputs.job_canon_source_run_id }}
       job_canon_source_sha: ${{ steps.cdn-ready.outputs.job_canon_source_sha }}
       job_canon_build_id: ${{ steps.cdn-ready.outputs.job_canon_build_id }}
-      vacancy_plan_sha256: ${{ (steps.upload-vacancy-plan.outcome == 'success' || steps.upload-vacancy-plan-retry.outcome == 'success') && steps.vacancy-plan.outputs.vacancy_plan_sha256 || '' }}
+      # Only a plan whose digest is also on the commit status: the non-IT tail
+      # reads it from there, and every consumer must agree on whether it exists.
+      vacancy_plan_sha256: ${{ (steps.upload-vacancy-plan.outcome == 'success' || steps.upload-vacancy-plan-retry.outcome == 'success') && steps.vacancy-plan-receipt.outcome == 'success' && steps.vacancy-plan.outputs.vacancy_plan_sha256 || '' }}
     steps:
       - name: Checkout IT publisher sources
         uses: actions/checkout@v7
@@ -1262,6 +1264,26 @@ jobs:
           retention-days: 2
           if-no-files-found: error
           overwrite: false
+      # The non-IT tail starts before this job ends, so it cannot read the job
+      # output above. The digest that authenticates the plan artifact travels on a
+      # commit status, a channel separate from the artifact itself.
+      - name: Write vacancy plan digest receipt for the non-IT tail
+        id: vacancy-plan-receipt
+        if: steps.upload-vacancy-plan.outcome == 'success' || steps.upload-vacancy-plan-retry.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          VACANCY_PLAN_SHA256: ${{ steps.vacancy-plan.outputs.vacancy_plan_sha256 }}
+        run: |
+          set -euo pipefail
+          for wait_s in 5 15 0; do
+            node scripts/ci/publish-receipts.mjs --write vacancy-plan \
+              --source-sha "$SOURCE_SHA" --digest "$VACANCY_PLAN_SHA256" && exit 0
+            sleep "$wait_s"
+          done
+          echo "::warning::vacancy plan digest receipt not written; this attempt publishes without vacancy evidence"
+          exit 1
       # With an R2 target the finalizer's deploy prep diffs against the R2 OG
       # manifest this job leaves in `.cache/`. The per-run cache is best-effort
       # and unreachable from a NEW publisher run, so the manifest is also
@@ -2442,10 +2464,14 @@ jobs:
   # ───────────────────────────────────────────────────────────────────────
   publish-nonit-shards:
     name: Publish non-IT shard tail (${{ matrix.locale }})
-    needs: [resolve-publish-plan, resolve-publish-receipts, publish-it-cdn, preflight-section-tree-layouts]
-    # `!cancelled()` instead of the implicit `success()`: with the CDN job
-    # skipped by its durable receipt the implicit check would skip this tail.
-    # Every dependency is tested explicitly.
+    # publish-it-cdn is NOT in `needs`: everything before the first shard push
+    # (download, extraction, hreflang, JobPosting validation) neither reads the CDN
+    # nor publishes anything, so it runs while the CDN job is still pushing. The
+    # dependency is enforced by the `cdn-gate` step, which admits the pushes only
+    # after that job of this run concluded `success` (or its durable receipt
+    # exists). The last clause of `if` admits exactly the runs where the CDN job
+    # runs or is replaced by its receipt.
+    needs: [resolve-publish-plan, resolve-publish-receipts, preflight-section-tree-layouts]
     if: >-
       ${{ !cancelled() &&
           needs.resolve-publish-plan.result == 'success' &&
@@ -2454,9 +2480,8 @@ jobs:
           needs.preflight-section-tree-layouts.result == 'success' &&
           needs.resolve-publish-receipts.outputs.pending_nonit_locales != '[]' &&
           needs.resolve-publish-receipts.result == 'success' &&
-          (needs.publish-it-cdn.result == 'success' ||
-           (needs.publish-it-cdn.result == 'skipped' &&
-            needs.resolve-publish-receipts.outputs.it_cdn_published == 'true')) }}
+          (contains(fromJSON(needs.resolve-publish-plan.outputs.tail_locales), 'it') ||
+           needs.resolve-publish-receipts.outputs.it_cdn_published == 'true') }}
     strategy:
       fail-fast: false
       matrix:
@@ -2503,15 +2528,18 @@ jobs:
         run: echo "CDN_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
 
       - name: Checkout source workflow SHA
+        id: checkout_source_workflow_sha
+        continue-on-error: true
         uses: actions/checkout@v7
         with:
-          # Checkout pieno, come il build-locale di deploy.yml da cui questo job
-          # e' stato estratto: la chiusura di locale-shard-purge-urls.mjs,
-          # offload-generated-images-cdn.mjs e deploy-shard-sections.sh nomina
-          # docs/, public/images/, public/data/ e packages/articles/content/,
-          # quindi per scripts/ci/checkout-profile-analyzer.mjs lo sparse
-          # resterebbe sopra CROSSOVER_MB. Il profilo scritto a mano escludeva
-          # quei bucket e tests/checkout-sparse-profiles.test.ts lo boccia.
+          # Allow-list, non checkout pieno: qui servono solo i validatori, il
+          # purge e il reporter eseguiti dalla radice; il payload arriva
+          # dall'artifact, e push, offload e pack girano da publisher-resolver.
+          # Cartelle di codice intere, perche' source_sha puo' essere un commit
+          # con una chiusura diversa. packages/articles/content/ e' raggiunta
+          # solo da import() pigri dei cataloghi (services/i18n.ts), che nessuno
+          # step esegue. Chiusura statica e letture per nome sono verificate da
+          # tests/deploy-publish-tail-critical-path.test.ts.
           #
           # SOLO checkout del publisher rimasto a source_sha, per scelta: e' il
           # sorgente del payload e i suoi validatori rilevano il contratto del
@@ -2523,6 +2551,47 @@ jobs:
           # qui. Tutto il codice di PUBBLICAZIONE (receipt-resolver e
           # publisher-resolver qui sotto) e' pinnato a github.sha.
           ref: ${{ inputs.source_sha }}
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /.npmrc
+            /.github/workflows/deploy.yml
+            /scripts/
+            /services/
+            /build-plugins/
+            /infra/cloudflare-worker/
+            /packages/articles/
+            !/packages/articles/content/
+            /data/canton-url-slugs.json
+          sparse-checkout-cone-mode: false
+
+      - name: Retry checkout source workflow SHA after a partial-clone fetch failure
+        if: steps.checkout_source_workflow_sha.outcome == 'failure'
+        shell: bash
+        env:
+          CHECKOUT_REF: ${{ inputs.source_sha }}
+          CHECKOUT_DIR: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          # The lazy blob fetch of `git checkout` in a blob:none partial clone is
+          # not retried by actions/checkout (runs 50419741209, 50381675712).
+          cd "$CHECKOUT_DIR" || { echo "::error::checkout directory $CHECKOUT_DIR is missing: the checkout failed before the repository was initialised"; exit 1; }
+          sparse_file="$(git rev-parse --git-path info/sparse-checkout)"
+          if [ "$(git config --get core.sparseCheckout || true)" != true ] || [ ! -s "$sparse_file" ]; then
+            echo "::error::the checkout failed before its sparse profile was set up; not retrying a full checkout"
+            exit 1
+          fi
+          for wait_s in 10 30; do
+            echo "::warning::partial-clone checkout failed; retrying in ${wait_s}s"
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin "$CHECKOUT_REF" \
+              && timeout 90 git checkout --progress --force FETCH_HEAD; then
+              echo "checkout recovered"
+              exit 0
+            fi
+          done
+          echo "::error::checkout of $CHECKOUT_REF failed after 3 attempts (the action plus 2 retries)"
+          exit 1
 
       # The source build may predate the receipt module during the transition.
       # Keep the race check on the current workflow contract, not on the
@@ -2845,6 +2914,10 @@ jobs:
           # every non-IT shard tail stayed unpublished (run 37255215160). The id
           # travels under a free name and becomes GITHUB_RUN_ID only in `run:`.
           CDN_IT_RUN_ID: ${{ github.run_id }}
+          # Read by await-it-cdn-job.mjs, after the marker matched.
+          IT_CDN_PUBLISHED: ${{ needs.resolve-publish-receipts.outputs.it_cdn_published }}
+          IT_CDN_JOB_TIMEOUT_S: 1800
+          IT_CDN_JOB_INTERVAL_S: 15
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           CDN_WAIT_TIMEOUT_S: 2700
           CDN_WAIT_MARGIN_WARN_S: 600
@@ -2857,7 +2930,12 @@ jobs:
           CDN_JOB_START_EPOCH: ${{ env.CDN_JOB_START_EPOCH }}
           CDN_JOB_DEADLINE_S: 21600
           CDN_JOB_FINISH_RESERVE_S: 180
-        run: GITHUB_RUN_ID="$CDN_IT_RUN_ID" bash scripts/lib/wait-cdn-build-id.sh "$DEPLOY_BUILD_ID"
+        # Two proofs, both required: the marker of this build is live, and the CDN
+        # job of this run concluded `success` (this job does not `need` it).
+        run: |
+          set -euo pipefail
+          GITHUB_RUN_ID="$CDN_IT_RUN_ID" bash scripts/lib/wait-cdn-build-id.sh "$DEPLOY_BUILD_ID"
+          node "$PUBLISHER_ROOT/scripts/ci/await-it-cdn-job.mjs"
 
       # Verify the private Forgejo marker before either the durable-receipt
       # fast path or any shard push. A prior locale receipt cannot authorize a
@@ -2934,7 +3012,7 @@ jobs:
       # push ok-marker.
       - name: Download exact vacancy evidence plan from this publisher attempt
         id: vacancy-plan
-        if: needs.publish-it-cdn.outputs.vacancy_plan_sha256 != ''
+        if: steps.cdn-gate.outputs.vacancy_plan_sha256 != ''
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
@@ -2950,7 +3028,7 @@ jobs:
         continue-on-error: true
         env:
           JOB_CANON_VACANCY_POST_PUSH_ADMISSION: ${{ steps.vacancy-plan.outcome == 'success' && format('{0}/job-canon-vacancy-plan/admission.json', runner.temp) || '' }}
-          JOB_CANON_VACANCY_POST_PUSH_ADMISSION_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION_SHA256: ${{ steps.cdn-gate.outputs.vacancy_plan_sha256 }}
           EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
           EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
@@ -3705,7 +3783,7 @@ jobs:
         continue-on-error: true
         env:
           VACANCY_LOCALE: ${{ matrix.locale }}
-          VACANCY_PLAN_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          VACANCY_PLAN_SHA256: ${{ steps.cdn-gate.outputs.vacancy_plan_sha256 }}
           VACANCY_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           VACANCY_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
           VACANCY_SOURCE_SHA: ${{ inputs.source_sha }}

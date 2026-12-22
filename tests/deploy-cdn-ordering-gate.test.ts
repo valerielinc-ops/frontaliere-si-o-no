@@ -86,11 +86,15 @@ describe('deploy-publish.yml — il CDN IT precede entrambi i fan-out (#5251)', 
   const cdnStep = (title: string) => cdnJob.steps.find((candidate: any) => candidate.name === title);
   const groupStep = (title: string) => groupJob.steps.find((candidate: any) => candidate.name === title);
 
-  it('il job CDN precede per needs sia gli shard IT sia i push degli altri locali', () => {
+  it('il job CDN precede per needs gli shard IT, e per gate i push degli altri locali', () => {
     expect(cdnJob['timeout-minutes']).toBe(360);
     expect(groupJob['timeout-minutes']).toBe(360);
     expect([].concat(groupJob.needs)).toContain('publish-it-cdn');
-    expect([].concat(workflow.jobs['publish-nonit-shards'].needs)).toContain('publish-it-cdn');
+    // The non-IT tail starts while the CDN job is still pushing; its pushes wait in
+    // `cdn-gate` for that job's `success` (tests/deploy-publish-tail-critical-path.test.ts).
+    expect([].concat(workflow.jobs['publish-nonit-shards'].needs)).not.toContain('publish-it-cdn');
+    expect(workflow.jobs['publish-nonit-shards'].steps.find((candidate: any) => candidate.id === 'cdn-gate').run)
+      .toContain('await-it-cdn-job.mjs');
     // Fan-out over the groups the durable receipts leave pending; the allowed
     // group list is the contract allowlist (publish-receipts.mjs refuses any
     // other name).
