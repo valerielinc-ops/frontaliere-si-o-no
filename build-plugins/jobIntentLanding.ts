@@ -193,6 +193,7 @@ const OWN_TEAM_DE = String.raw`fur\s+(?:dieses|unser)\s+team`;
 const REQUIRED_WEEKEND_AVAILABILITY_DE = new RegExp([
   String.raw`${WEEKEND_AVAILABILITY_DE}\s+(?:(?:ist\s+)?erforderlich|wird\s+vorausgesetzt)(?:\s+${OWN_TEAM_DE})?`,
   String.raw`${OWN_TEAM_DE}\s+(?:ist\s+${WEEKEND_AVAILABILITY_DE}\s+erforderlich|wird\s+${WEEKEND_AVAILABILITY_DE}\s+vorausgesetzt)`,
+  String.raw`${WEEKEND_AVAILABILITY_DE}\s+ist\s+${OWN_TEAM_DE}\s+erforderlich`,
 ].map((phrase) => String.raw`^\s*${phrase}\s*[.!]?\s*$`).join('|'));
 const WEEKEND_AVAILABILITY = /\b(?:disponibilita|availability|available|bereitschaft|disponibilite|disponible)\b/g;
 const DIRECT_TIME_LINK = /^(?:[\s:,-]|\b(?:anche|il|i|la|le|nel|nei|nelle|al|ai|alla|alle|durante|in|per|richiest[oaie]|on|at|over|during|for|required|am|an|zum|fur|auch|erforderlich|les|du|en|pour|pendant|de|demandee|requise|exigee)\b)*$/;
