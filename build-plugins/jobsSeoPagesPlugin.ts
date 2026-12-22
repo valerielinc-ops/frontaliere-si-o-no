@@ -489,6 +489,7 @@ import { startTimer, recordEmit, phaseTimer, recordPhase, printSummary as printJ
 import {
  employerProfilesFlushed,
  localeJobsSplitFlushed,
+ recordEmittedEocTicinoHub,
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
@@ -501,6 +502,7 @@ import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
+import { EOC_COMPANY_KEY, hasConflictingEocJobIdentity, isAttestedEocJob } from './employerProfilePagesPlugin';
 import { forceGc } from './shared/forceGc';
 import {
   resolveCantonSection as sharedResolveCantonSection,
@@ -570,6 +572,25 @@ function buildSeoPageHtml(opts: Parameters<typeof buildSeoPageHtmlBase>[0]): str
   title: finalizeJobBoardTitle(opts.title),
  });
 }
+
+const EOC_TICINO_JOBS_COPY = {
+ it: {
+  heading: 'Offerte di lavoro EOC in Ticino',
+  description: 'Consulta le offerte attive dell’Ente Ospedaliero Cantonale in Ticino. Trova le posizioni aperte e come candidarti.',
+ },
+ en: {
+  heading: 'EOC job openings in Ticino',
+  description: 'Browse active openings at Ente Ospedaliero Cantonale in Ticino. Find open roles and how to apply.',
+ },
+ de: {
+  heading: 'Offene Stellen beim EOC im Tessin',
+  description: 'Hier finden Sie offene Stellen beim Ente Ospedaliero Cantonale im Tessin und Informationen zur Bewerbung.',
+ },
+ fr: {
+  heading: 'Offres d’emploi de l’EOC au Tessin',
+  description: 'Consultez les offres actives de l’Ente Ospedaliero Cantonale au Tessin et découvrez comment postuler.',
+ },
+} as const;
 
 type CategoryListingJob = { category?: unknown };
 
@@ -6536,6 +6557,7 @@ ${staticAnalyticsHtml}
  // indexable page first, defeating that bridge's file-exists guard and
  // duplicating umbrella content (brand-dedup main-red #1247 / PR #1274).
  if (isBrandAlias(cSlug)) continue;
+ const canAttestEocIdentity = cSlug === EOC_COMPANY_KEY && !companyJobs.some(hasConflictingEocJobIdentity);
  for (const locale of localeList) {
   const prefix = companyRoutePrefix[locale];
   const section = sectionByLocale[locale];
@@ -6594,6 +6616,11 @@ ${staticAnalyticsHtml}
  // Keep the repeated card payload bounded at the shared in-feed boundary;
  // the visible heading below still carries the live total.
  const listedCompanyJobs = companyJobs.slice(0, COMPANY_JOB_PAYLOAD_CAP);
+ const eocJobsCopy = canAttestEocIdentity && listedCompanyJobs.some((job) => {
+  if (!isAttestedEocJob(job)) return false;
+  const href = activeCanonicalJobHref(job, locale);
+  return href !== null && jobSitemapLocOwner.get(href) === job;
+ }) ? EOC_TICINO_JOBS_COPY[locale] : undefined;
  const jobListHtml = jobCardListBody(listedCompanyJobs, locale);
 
  const breadcrumbLd = inlineScriptJson({
@@ -6705,8 +6732,8 @@ ${staticAnalyticsHtml}
  })),
  });
  curatedExtraJsonLd.push(itemListLd, faqLd);
- curatedMetaTitle = brandCopy.metaTitle;
- curatedMetaDescription = brandCopy.metaDescription;
+ curatedMetaTitle = eocJobsCopy?.heading ?? brandCopy.metaTitle;
+ curatedMetaDescription = eocJobsCopy?.description ?? brandCopy.metaDescription;
 
  // Curated body HTML — replaces the generic company landing body.
  const paragraphsHtml = brandCopy.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('');
@@ -6737,7 +6764,7 @@ ${staticAnalyticsHtml}
  viewAllLabel: copy.viewAll,
  };
  curatedBodyHtml = [
- `<header>${headerBadge}<h1>${esc(brandCopy.h1)}</h1><p class="s-Yy-luh">${esc(
+ `<header>${headerBadge}<h1>${esc(eocJobsCopy?.heading ?? brandCopy.h1)}</h1><p class="s-Yy-luh">${esc(
  brandCopy.tagline,
  )}</p></header>`,
  `<section class="s-KeNgmc"><h2>${esc(brandCopy.sectionHeadings.openRoles)} (${companyJobs.length})</h2>${
@@ -6775,6 +6802,10 @@ ${staticAnalyticsHtml}
  }
  if (curatedMetaDescription) description = curatedMetaDescription;
  } else {
+ if (eocJobsCopy) {
+  title = buildTitleWithBrand(eocJobsCopy.heading);
+  description = eocJobsCopy.description;
+ }
  organizationLd = JSON.stringify(orgLdObj);
  }
 
@@ -6855,7 +6886,7 @@ ${staticAnalyticsHtml}
  });
  const companyBodyHtml = `<div class="s-it71Rt">
  <nav class="s-ZVaIKh"><a class="s-uHD3iY" href="${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}">&larr; ${esc(copy.allJobsLink)}</a></nav>
-${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(copy.heading(companyName))}</h1>\n<p>${esc(description)}</p>\n${companyProfileHtml}\n`}${curatedBodyHtml ? '' : (() => {
+${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? copy.heading(companyName))}</h1>\n<p>${esc(description)}</p>\n${companyProfileHtml}\n`}${curatedBodyHtml ? '' : (() => {
  // Collect location info from company jobs
  const companyLocations = [...new Set(companyJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
  const companySectors = [...new Set(companyJobs.map((j: any) => String(j.category || j.sector || '')).filter(Boolean))];
@@ -7055,6 +7086,7 @@ ${companyFollowHtml}
  _md(np.dirname(flatFile));
  _qwFlat(flatFile, companyHtml);
  }
+ if (eocJobsCopy && !isStubCompany) recordEmittedEocTicinoHub({ locale, path: canonicalPath });
  // Redirect pages for raw slugs that differ from canonical (e.g. lidl-svizzera → lidl).
  // These are non-canonical alternate URLs that exist only so older inbound links
  // and crawler discoveries don't 404. We serve the SAME full canonical HTML at

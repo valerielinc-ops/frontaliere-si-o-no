@@ -15,15 +15,93 @@
 import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
-import { MAX_JOBS_LISTED } from './employerProfilePagesPlugin';
+import { BASE_URL } from './constants';
+import { readAttr, scanMarkupTags } from '../scripts/lib/html-attr.mjs';
+import { hasSelfCanonical } from './shared/sitemapCanonicalContract';
+import { EOC_COMPANY_KEY, MAX_JOBS_LISTED } from './employerProfilePagesPlugin';
 import { filterEmployerProfileJobLinks } from './shared/employerProfileJobLinks';
 import {
   employerProfilesFlushed,
+  getEmittedEocTicinoHubs,
   getJobSitemapAllowlist,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
   type EmittedEmployerProfile,
 } from './shared/buildSignals';
+
+const EOC_LINK_LABELS = {
+  it: { jobs: 'Offerte di lavoro EOC in Ticino', profile: 'Profilo dell’Ente Ospedaliero Cantonale (EOC)' },
+  en: { jobs: 'EOC job openings in Ticino', profile: 'Ente Ospedaliero Cantonale (EOC) profile' },
+  de: { jobs: 'Offene Stellen beim EOC im Tessin', profile: 'Profil des Ente Ospedaliero Cantonale (EOC)' },
+  fr: { jobs: 'Offres d’emploi de l’EOC au Tessin', profile: 'Profil de l’Ente Ospedaliero Cantonale (EOC)' },
+} as const;
+
+function canonicalFiles(distDir: string, urlPath: string): string[] {
+  const stem = urlPath.replace(/^\/+|\/+$/gu, '');
+  return [np.join(distDir, stem, 'index.html'), np.join(distDir, stem + '.html')];
+}
+
+function readReciprocalLinkTarget(file: string, canonicalPath: string) {
+  if (!fs.existsSync(file)) return null;
+  const html = fs.readFileSync(file, 'utf-8');
+  const canonicalUrl = new URL(canonicalPath, BASE_URL).href;
+  if (!hasSelfCanonical(html, canonicalUrl)) return null;
+  const headEnd = scanMarkupTags(html, 'head').find(({ closing }) => closing)?.index;
+  if (scanMarkupTags(html, 'meta').some(({ raw, index, closing }) =>
+    !closing && headEnd !== undefined && index < headEnd
+    && readAttr(raw, 'name').toLowerCase() === 'robots'
+    && /\bnoindex\b/iu.test(readAttr(raw, 'content')))) return null;
+
+  const mainTags = scanMarkupTags(html, 'main');
+  const opening = mainTags.find(({ raw, closing }) =>
+    !closing && readAttr(raw, 'class').split(/\s+/u).includes('seo-static-content'));
+  const mainEnd = opening && mainTags.find(({ closing, index }) => closing && index > opening.index);
+  return mainEnd ? { file, html, insertAt: mainEnd.index } : null;
+}
+
+function linkEocProfileAndHub(distDir: string, profiles: readonly EmittedEmployerProfile[]): number {
+  let updated = 0;
+  const hubs = getEmittedEocTicinoHubs();
+  for (const [locale, labels] of Object.entries(EOC_LINK_LABELS)) {
+    const localizedProfiles = profiles.filter((profile) =>
+      profile.locale === locale && profile.indexable && profile.attestedEocIdentity
+      && profile.companyKey === EOC_COMPANY_KEY);
+    const localizedHubs = hubs.filter((hub) => hub.locale === locale);
+    if (localizedProfiles.length !== 1 || localizedHubs.length !== 1) continue;
+    const profile = localizedProfiles[0];
+    const hub = localizedHubs[0];
+    const pair = [
+      { path: profile.path, destination: hub.path, label: labels.jobs },
+      { path: hub.path, destination: profile.path, label: labels.profile },
+    ];
+    const targets = pair.map(({ path, destination, label }) => {
+      const [indexFile, flatFile] = canonicalFiles(distDir, path);
+      return {
+        index: readReciprocalLinkTarget(indexFile, path),
+        flat: readReciprocalLinkTarget(flatFile, path),
+        href: new URL(destination, BASE_URL).pathname,
+        label,
+      };
+    });
+    if (targets.some(({ index }) => index === null)) continue;
+
+    // Profile flats contain the complete page. The TI writer can omit a flat
+    // or emit a redirect bridge instead. Neither should be rewritten here.
+    for (const { index, flat, href, label } of targets) {
+      for (const target of [index, flat]) {
+        if (!target || target.html.includes('data-eoc-reciprocal-link')) continue;
+        const link = `<p data-eoc-reciprocal-link="1"><a href="${href}">${label}</a></p>`;
+        fs.writeFileSync(
+          target.file,
+          target.html.slice(0, target.insertAt) + link + target.html.slice(target.insertAt),
+          'utf-8',
+        );
+        updated++;
+      }
+    }
+  }
+  return updated;
+}
 
 function filterProfileFiles(
   distDir: string,
@@ -35,10 +113,7 @@ function filterProfileFiles(
   for (const profile of profiles) {
     if (filteredPaths.has(profile.path)) continue;
     filteredPaths.add(profile.path);
-    for (const filePath of [
-      np.join(distDir, profile.path, 'index.html'),
-      np.join(distDir, profile.path.replace(/\/+$/, '') + '.html'),
-    ]) {
+    for (const filePath of canonicalFiles(distDir, profile.path)) {
       if (!fs.existsSync(filePath)) continue;
       const html = fs.readFileSync(filePath, 'utf-8');
       const filtered = filterEmployerProfileJobLinks(html, allowlist, MAX_JOBS_LISTED);
@@ -76,8 +151,9 @@ export function employerProfileJobLinksPlugin(rootDir: string): Plugin {
       }
 
       const filteredFiles = filterProfileFiles(distDir, profiles, allowlist);
+      const reciprocalFiles = linkEocProfileAndHub(distDir, profiles);
       console.log(
-        `\x1b[36m[employer-profile-job-links]\x1b[0m Filtered active-detail links in ${filteredFiles} profile file(s).`,
+        `\x1b[36m[employer-profile-job-links]\x1b[0m Filtered active-detail links in ${filteredFiles} profile file(s). Added reciprocal EOC links in ${reciprocalFiles} file(s).`,
       );
     },
   };

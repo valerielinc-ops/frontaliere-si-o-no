@@ -536,12 +536,14 @@ describe('employerProfilePagesPlugin', () => {
         title,
         companyKey: slug,
         indexable: true,
+        attestedEocIdentity: true,
       });
     }
 
     const namesake = read('aziende/eoc-services/index.html');
     expect(namesake).toContain('Offerte di lavoro EOC Services');
     expect(namesake).not.toContain('www.eoc.ch/ospedali-e-istituti.html');
+    expect(profiles.find((profile) => profile.path === '/aziende/eoc-services/')?.attestedEocIdentity).toBeUndefined();
     const namesakeOrganization = [...namesake.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]))
       .find((node) => node['@type'] === 'Organization');

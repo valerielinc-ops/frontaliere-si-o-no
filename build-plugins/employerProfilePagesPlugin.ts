@@ -282,15 +282,23 @@ export function employerTitleCandidates(locale: Locale, name: string, hasReporte
     : [jobsTitle];
 }
 
-const EOC_COMPANY_KEY = 'eoc-ente-ospedaliero-cantonale';
+export const EOC_COMPANY_KEY = 'eoc-ente-ospedaliero-cantonale';
 
 function isEocDomain(domain: string | undefined): boolean {
   const host = domain?.trim().toLowerCase();
   return host === 'eoc.ch' || host === 'www.eoc.ch';
 }
 
-function isAttestedEocJob(job: CorpusJob): boolean {
+type EocJobIdentity = Pick<CorpusJob, 'companyKey' | 'companyDomain'>;
+
+export function isAttestedEocJob(job: EocJobIdentity): boolean {
   return job.companyKey === EOC_COMPANY_KEY && isEocDomain(job.companyDomain);
+}
+
+export function hasConflictingEocJobIdentity(job: EocJobIdentity): boolean {
+  const key = job.companyKey?.trim();
+  const domain = job.companyDomain?.trim();
+  return Boolean((key && key !== EOC_COMPANY_KEY) || (domain && !isEocDomain(domain)));
 }
 const EOC_NETWORK_URL = 'https://www.eoc.ch/ospedali-e-istituti.html';
 const EOC_CAREERS_URL = 'https://www.eoc.ch/lavorare-in-eoc/offerte-lavoro.html';
@@ -1169,11 +1177,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         // adversarial check). Rendering is reused in the emit loop below.
         // The slug groups display names, so even a row withheld in one locale
         // can contradict the identity of the employer shared by the bucket.
-        const hasEocConflict = group.some(isAttestedEocJob) && group.some((job) => {
-          const key = job.companyKey?.trim();
-          const domain = job.companyDomain?.trim();
-          return Boolean((key && key !== EOC_COMPANY_KEY) || (domain && !isEocDomain(domain)));
-        });
+        const hasEocConflict = group.some(isAttestedEocJob) && group.some(hasConflictingEocJobIdentity);
         const rendered = LOCALES.map((locale) => {
           const localeGroup = filterJobsToActiveDetails(
             selectProfileLocaleInventory(group, locale),
@@ -1334,6 +1338,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             title,
             indexable,
             companyKey: eocIdentity?.companyKey ?? liveProfile.companyKey ?? null,
+            ...(eocIdentity ? { attestedEocIdentity: true } : {}),
           });
 
           if (locale === 'it' && indexable) {
