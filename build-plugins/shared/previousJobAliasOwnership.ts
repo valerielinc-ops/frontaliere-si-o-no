@@ -70,8 +70,7 @@ export function createPreviousJobAliasOwnership(
       const hasLocalizedClaim = record.slugByLocale?.[locale] === slug
         || (Array.isArray(history) && history.includes(slug));
       if (!hasLocalizedClaim && record.slug !== slug) continue;
-      ownClaims ??= jobDetailOwnershipRouteClaimsFor(record, { expired: true })
-        .filter((claim) => claim.slug === slug);
+      ownClaims ??= jobDetailOwnershipRouteClaimsFor(record, { expired: true, slug });
       if (!verifiedExpiredArchiveRoute(record, slug, locale, false, ownClaims)) continue;
       if (owner === undefined) owner = primaryPosting(record);
       const claims = ownClaims.filter((claim) => claim.locale === locale);

@@ -333,12 +333,20 @@ export function explicitExpiredRouteOwnersFor(job) {
  * Unknown route ownership is represented explicitly so callers can refuse a
  * write instead of silently dropping the route or using renderer fallbacks.
  *
+ * `slug` limits the result to the claims of that one slug: same claims, same
+ * order as filtering the full list. Without it every locale × alias route of
+ * the record is derived. Archive records reach thousands of aliases, so a
+ * caller that asks about one slug at a time must name it: deriving the full
+ * list per slug is quadratic in the aliases (deploy 50907065987, sweep of the
+ * expired pages at ~40 slugs/s instead of ~300).
+ *
  * @param {object | null} job
- * @param {{ expired?: boolean | null }} [options]
+ * @param {{ expired?: boolean | null, slug?: string }} [options]
  * @returns {Array<{locale: string, slug: string, routeKey: string, path: string | null, canton: string | null, resolved: boolean, routeOwner?: boolean}>}
  */
-export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } = {}) {
+export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null, slug: onlySlug } = {}) {
   if (!job || typeof job !== 'object' || Array.isArray(job)) return [];
+  const wanted = (slug) => onlySlug === undefined || slug === onlySlug;
   let isExpired = expired;
   if (isExpired === null) {
     if (Object.hasOwn(job, 'expiredAt')) isExpired = true;
@@ -350,10 +358,10 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
   const attributed = new Set();
   for (const locale of locales) {
     const aliases = byLocale?.[locale];
-    if (Array.isArray(aliases)) for (const slug of aliases) attributed.add(slug);
+    if (Array.isArray(aliases)) for (const slug of aliases) if (wanted(slug)) attributed.add(slug);
   }
   const flatAliases = Array.isArray(job.previousSlugs)
-    ? job.previousSlugs.filter((slug) => !attributed.has(slug))
+    ? job.previousSlugs.filter((slug) => wanted(slug) && !attributed.has(slug))
     : [];
 
   const claims = new Map();
@@ -376,11 +384,14 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
     }
     const localizedAliases = byLocale?.[locale];
     if (Array.isArray(localizedAliases)) {
-      for (const slug of localizedAliases) if (typeof slug === 'string' && slug.trim()) slugs.add(slug);
+      for (const slug of localizedAliases) {
+        if (wanted(slug) && typeof slug === 'string' && slug.trim()) slugs.add(slug);
+      }
     }
     for (const slug of flatAliases) if (typeof slug === 'string' && slug.trim()) slugs.add(slug);
 
     for (const slug of slugs) {
+      if (!wanted(slug)) continue;
       const ownership = typeof isExpired === 'boolean'
         ? jobDetailOwnershipPathsFor(locale, slug, job, { expired: isExpired })
         : null;
@@ -419,6 +430,7 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
       const slug = typeof owner?.slug === 'string' && owner.slug.trim()
         ? owner.slug
         : String(job.slug || '').trim() || '__unresolved-route-owner__';
+      if (!wanted(slug)) return;
       const routeKey = `unresolved:${JSON.stringify([locale, slug])}`;
       claims.set(`${locale}\u0000${slug}\u0000${routeKey}`, {
         locale, slug, routeKey, path: null, canton: null, resolved: false, routeOwner: true,
@@ -428,6 +440,7 @@ export function jobDetailOwnershipRouteClaimsFor(job = null, { expired = null } 
     for (const owner of routeOwners) {
         const locale = owner?.locale;
         const slug = owner?.slug;
+        if (!wanted(slug)) continue;
         const routePath = owner?.path;
         const canton = resolvers.resolveKnownJobCanton({ canton: owner?.canton });
         const structurallyValid = ['it', 'en', 'de', 'fr'].includes(locale)

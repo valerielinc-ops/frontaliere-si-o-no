@@ -108,14 +108,14 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
 /**
  * Exact route-specific evidence for an emitted compatibility mirror.
  * `routeClaims`: the job's expired route claims (all, or every claim of
- * `slug`) when the caller already derived them; deriving costs every
- * locale × alias route of the job.
+ * `slug`) when the caller already derived them; otherwise only those of
+ * `slug` are derived.
  */
 export function hasExplicitExpiredRouteOwner(
   job: ExpiredArchiveRecord | undefined, slug: string, locale: string, routeClaims?: ExpiredArchiveRouteClaims,
 ): boolean {
   if (!job) return false;
-  return (routeClaims ?? jobDetailOwnershipRouteClaimsFor(job, { expired: true })).some((claim) => (
+  return (routeClaims ?? jobDetailOwnershipRouteClaimsFor(job, { expired: true, slug })).some((claim) => (
     claim.resolved && claim.routeOwner === true
     && claim.locale === locale && claim.slug === slug
   ));

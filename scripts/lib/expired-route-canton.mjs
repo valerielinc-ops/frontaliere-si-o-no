@@ -14,12 +14,12 @@ import {
  *
  * `routeClaims`, when given, is what `jobDetailOwnershipRouteClaimsFor(entry,
  * { expired: true })` returns, or any subset that keeps every claim of `slug`.
- * Deriving them costs every locale × alias route of the entry: a caller that
- * resolves many routes of one entry passes them instead of paying it per call.
+ * Without it only the claims of `slug` are derived, never the entry's full
+ * locale × alias list.
  */
 export function resolveExpiredRouteCanton(entry, locale, slug, path = null, routeClaims = null) {
   const normalizePath = (value) => String(value ?? '').trim().replace(/^\/+|\/+$/g, '');
-  const explicitClaims = (routeClaims ?? jobDetailOwnershipRouteClaimsFor(entry, { expired: true }))
+  const explicitClaims = (routeClaims ?? jobDetailOwnershipRouteClaimsFor(entry, { expired: true, slug }))
     .filter((claim) => claim.routeOwner === true && claim.locale === locale && claim.slug === slug);
   if (explicitClaims.some((claim) => !claim.resolved || !claim.path || !claim.canton)) return undefined;
   const matchingExplicit = path == null
@@ -59,7 +59,7 @@ export function resolveExpiredRouteCanton(entry, locale, slug, path = null, rout
  * keep the route unknown instead of choosing an explicit mirror by order.
  */
 export function resolveExpiredCanonicalRouteClaim(entry, locale, slug) {
-  const claims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true })
+  const claims = jobDetailOwnershipRouteClaimsFor(entry, { expired: true, slug })
     .filter((claim) => claim.locale === locale && claim.slug === slug);
   if (claims.length === 0) return { kind: 'missing' };
   if (claims.some((claim) => !claim.resolved)) return { kind: 'unknown' };

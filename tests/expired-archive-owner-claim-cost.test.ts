@@ -21,7 +21,9 @@ vi.mock('../scripts/lib/published-slug-stability.mjs', async (importOriginal) =>
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
 import { hasExplicitExpiredRouteOwner, verifiedExpiredArchiveRoute } from '../build-plugins/shared/expiredArchiveOwner';
-import { archiveOwnedRoutePath } from '../build-plugins/shared/expiredArchiveRoute';
+import {
+  archiveOwnedRoutePath, resolveArchiveRouteCanton, resolveExpiredCanonicalRouteForEmission, resolveExpiredRouteForEmission,
+} from '../build-plugins/shared/expiredArchiveRoute';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
 import { createPreviousJobAliasOwnership } from '../build-plugins/shared/previousJobAliasOwnership';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
@@ -199,5 +201,86 @@ describe('precomputed route claims', () => {
       }
     }
     expect(compared).toBeGreaterThan(100);
+  });
+});
+
+describe('route claims of one slug', () => {
+  const ti = (slug: string) => buildCanonicalJobDetailPath('it', 'TI', slug).replace(/\/+$/, '');
+  type ClaimRecord = Record<string, unknown> & { slug?: string };
+  const records: Array<[string, ClaimRecord]> = [
+    ['localized history', buchsRow('plain', 'AG', 3)],
+    ['a slug shared by every locale', {
+      ...buchsRow('shared', 'AG', 1),
+      previousSlugsByLocale: Object.fromEntries(LOCALES.map((locale) => [locale, ['shared-example-buchs']])),
+    }],
+    ['unattributed flat aliases', {
+      ...buchsRow('flat', 'AG', 2),
+      previousSlugs: ['flat-role-example-buchs', 'it-role-1-example-buchs', '', null],
+    }],
+    ['a mapped and an invalid alias canton', {
+      ...buchsRow('mapped', 'AG', 2),
+      previousSlugCantonByLocale: { it: { 'it-role-0-example-buchs': 'SG', 'it-role-1-example-buchs': '' } },
+    }],
+    ['no canton', { ...buchsRow('unknown', 'AG', 1), canton: undefined }],
+    ['explicit, conflicting and malformed route owners', {
+      ...buchsRow('owned', 'AG', 1),
+      routeOwners: [
+        { locale: 'it', slug: 'it-role-example-buchs', path: ti('it-role-example-buchs'), canton: 'TI' },
+        { locale: 'it', slug: 'it-role-0-example-buchs', path: ti('it-role-0-example-buchs'), canton: 'SG' },
+        { locale: 'it', slug: 'owner-only-example-buchs', path: ti('owner-only-example-buchs'), canton: 'TI' },
+        { locale: 'de', slug: '', path: '/de/x/', canton: 'AG' },
+        null,
+      ],
+    }],
+    ['a former scalar route owner', {
+      ...buchsRow('scalar', 'AG', 1),
+      routeOwnerLocale: 'it', routeOwnerSlug: 'scalar-example-buchs',
+      routeOwnerPath: ti('scalar-example-buchs'), routeOwnerCanton: 'TI',
+    }],
+    ['a master slug distinct from the localized one', { ...buchsRow('master', 'AG', 1), slug: 'master-example-buchs' }],
+  ];
+
+  it.each(records)('equal the full list filtered by that slug: %s', (_name, record) => {
+    let claimed = 0;
+    for (const expired of [true, false, null]) {
+      const all = jobDetailOwnershipRouteClaimsFor(record, { expired });
+      for (const slug of new Set([...all.map((claim) => claim.slug), 'absent-example-buchs', ''])) {
+        const own = jobDetailOwnershipRouteClaimsFor(record, { expired, slug });
+        expect(own).toEqual(all.filter((claim) => claim.slug === slug));
+        claimed += own.length;
+      }
+    }
+    expect(claimed).toBeGreaterThan(0);
+  });
+
+  // The render sweep of the expired pages visits every alias on its own, and an
+  // overflow record is a fresh object at each visit: nothing can be memoized by
+  // record. Deriving the whole record per question made the sweep quadratic in
+  // the alias history (about 20 pages/s instead of 250, deploy 50907065987).
+  it('cost the sweep the same per slug, however long the record\'s alias history', () => {
+    // Every route derivation reads the record's canton: count those reads.
+    const cantonReads = (aliases: number, ask: (row: Row, slug: string) => unknown, change: Partial<Row> = {}): number => {
+      let reads = 0;
+      const row = { ...buchsRow('sweep', 'AG', aliases), ...change };
+      Object.defineProperty(row, 'canton', { enumerable: true, get: () => { reads++; return 'AG'; } });
+      ask(row, 'it-role-1-example-buchs');
+      return reads;
+    };
+    const path = buildCanonicalJobDetailPath('it', 'AG', 'it-role-1-example-buchs');
+    const questions: Array<[string, (row: Row, slug: string) => unknown, Partial<Row>?]> = [
+      ['hasExplicitExpiredRouteOwner', (row, slug) => hasExplicitExpiredRouteOwner(row, slug, 'it')],
+      // An unverified municipality falls through to the explicit route owners.
+      ['verifiedExpiredArchiveRoute', (row, slug) => verifiedExpiredArchiveRoute(row, slug, 'it'), { location: 'Unknown place' }],
+      ['resolveArchiveRouteCanton', (row, slug) => resolveArchiveRouteCanton(row, 'it', slug, path)],
+      ['resolveExpiredCanonicalRouteForEmission', (row, slug) => resolveExpiredCanonicalRouteForEmission(row, 'it', slug)],
+      ['resolveExpiredRouteForEmission', (row, slug) => resolveExpiredRouteForEmission(row, 'it', slug)],
+      ['archiveOwnedRoutePath', (row, slug) => archiveOwnedRoutePath({ locale: 'it', slug, path, archive: row, identityRecorded: true })],
+      ['observeArchive', (row, slug) => createPreviousJobAliasOwnership(new Set([slug])).observeArchive(row, slug)],
+    ];
+    for (const [name, ask, change] of questions) {
+      const short = cantonReads(2, ask, change);
+      expect(short, name).toBeGreaterThan(0);
+      expect(cantonReads(200, ask, change), name).toBe(short);
+    }
   });
 });
