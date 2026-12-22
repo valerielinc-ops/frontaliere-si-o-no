@@ -198,7 +198,9 @@ const FRENCH_DUTY_CONTEXT = /\b(?:(?:horaires? de travail|missions? du poste|vos
 const FRENCH_PRIMARY_DUTY_HEADING = /^\s*(?:vos )?missions? principales?\s*[:–-]/;
 const FRENCH_DUTY_NEGATION = /\baucun(?:e|s|es)?\s+(?:(?:prestation|mission|horaire) de\s+)?service en salle\b/;
 const EXPERIENCE_EXCEPTION = /\b(?:senza (?:alcuna )?esperienza|(?:without (?:any )?|no )experience|ohne (?:jegliche )?(?:berufs)?erfahrung|sans (?:aucune )?experience)\b/g;
-const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|apert[oi]|apertura|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|opening|open hours|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
+const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|evenement(?:s)?)\b/;
+const OPENING_HOURS_CONTEXT = /\b(?:apert[oi]|apertura|opening|open hours|geoffnet|offnungszeiten|ouvert(?:e|s|es)?|ouverture)\b/;
+const EXPLICIT_WEEKEND_DUTY_SIGNAL = /\b(?:turn[oi]|shifts?|schicht(?:en)?|einsatz(?:e)?|service en salle)\b/;
 const WEEKEND_SIGNAL_DISTANCE = 55;
 const WEEKEND_CONTEXT_DISTANCE = 80;
 const DAY_LIST_WORDS = /\b(?:lunedi|martedi|mercoledi|giovedi|venerdi|giorn[oi]|festivi|e|ed|o|compres[oi]|inclus[oi]|monday|tuesday|wednesday|thursday|friday|public holidays?|and|or|including|included|montag|dienstag|mittwoch|donnerstag|freitag|feiertage?|und|oder|einschlie(?:ss|ß)lich|lundi|mardi|mercredi|jeudi|vendredi|jours feries|et|ou|compris|inclus)\b/g;
@@ -240,6 +242,12 @@ function matchesWeekendClause(clause: string): boolean {
       const signalEnd = signal.index + signal[0].length;
       return signal.index < day.index ? text.slice(signalEnd, day.index) : text.slice(dayEnd, signal.index);
     };
+    const signalClause = (signal: RegExpMatchArray) => {
+      const signalEnd = signal.index + signal[0].length;
+      const start = text.lastIndexOf(',', signal.index) + 1;
+      const nextComma = text.indexOf(',', signalEnd);
+      return text.slice(start, nextComma < 0 ? text.length : nextComma);
+    };
     const staysInSchedule = (signal: RegExpMatchArray, gap: string) => {
       const comma = gap.indexOf(',');
       if (comma < 0) return true;
@@ -267,6 +275,9 @@ function matchesWeekendClause(clause: string): boolean {
     // With a nearby amenity, a generic mention of work cannot qualify the day.
     // A work schedule can still use shift modifiers; standalone availability cannot.
     return workSignals.some((signal) => {
+      // Opening-hours text excludes only a generic work signal in that same
+      // comma-delimited clause, not a distinct, explicit shift requirement.
+      if (OPENING_HOURS_CONTEXT.test(signalClause(signal)) && !EXPLICIT_WEEKEND_DUTY_SIGNAL.test(signal[0])) return false;
       if (signal[0] === 'service en salle') {
         const dutyPrefixStart = Math.max(0, signal.index - WEEKEND_CONTEXT_DISTANCE);
         const dutyPrefix = text.slice(dutyPrefixStart, signal.index);
@@ -278,6 +289,7 @@ function matchesWeekendClause(clause: string): boolean {
         && staysInSchedule(signal, gap)
         && (!hasOtherAvailability || DIRECT_TIME_LINK.test(gap.replace(SHIFT_MODIFIERS, ' ')));
     }) || (!hasOtherAvailability && availabilitySignals.some((signal) => {
+      if (OPENING_HOURS_CONTEXT.test(signalClause(signal))) return false;
       const gap = gapToDay(signal);
       if (signal.index > day.index && gap.includes(',')) return false;
       return gap.length <= WEEKEND_SIGNAL_DISTANCE && staysInSchedule(signal, gap) && DIRECT_TIME_LINK.test(gap);

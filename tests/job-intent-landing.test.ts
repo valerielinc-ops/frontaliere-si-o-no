@@ -104,6 +104,7 @@ describe('job intent landings', () => {
   it.each([
     ['Disponibilità al lavoro a turni, domeniche e festivi compresi', 'Turni diurni e weekend liberi'],
     ['Weekend shifts are required', 'Weekday shifts only. Opening hours on Saturdays'],
+    ['Opening hours Monday–Friday, weekend shifts required', 'Weekday shifts only. Opening hours on Saturdays'],
     ['Bereitschaft zur Arbeit am Sonntag', 'Keine Arbeit am Wochenende'],
     ['Disponibilité demandée les samedis et dimanches', 'Travail en semaine. Événements le dimanche'],
   ])('recognizes explicit weekend requirements and excludes unrelated mentions', (positive, negative) => {
