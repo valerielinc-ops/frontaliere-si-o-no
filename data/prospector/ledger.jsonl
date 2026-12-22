@@ -106589,3 +106589,4 @@
 {"eventType":"candidate_transition","key":"zurcher-consulting@luzern","from":"promoting","to":"awaiting_first_crawl","at":"2026-12-22T14:54:15.225Z","runId":"51032998444","runAttempt":1,"phase":"promote","eventId":"bdda9bd6bb838cc0e51cb879"}
 {"eventType":"candidate_attempt","key":"sintio.ch","status":"awaiting_first_crawl","outcome":"updated","at":"2026-12-22T14:54:15.254Z","runId":"51032998444","runAttempt":1,"phase":"promote","eventId":"7aef1e546dff370b8b7d1618"}
 {"eventType":"candidate_transition","key":"zurcher-consulting@luzern","from":"awaiting_first_crawl","to":"production","at":"2026-12-22T14:54:15.269Z","runId":"51032998444","runAttempt":1,"phase":"promote","eventId":"2cfc394b540fa81456408765"}
+{"eventType":"candidate_transition","key":"p4b@liebefeld","from":"promoted","to":"promoting","at":"2026-12-22T14:54:49.710Z","runId":"51032998444","runAttempt":1,"phase":"promote","eventId":"71a124c66482e301c477ab66"}

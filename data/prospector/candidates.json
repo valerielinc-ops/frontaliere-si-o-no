@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T14:54:15.338Z",
+  "updatedAt": "2026-12-22T14:54:49.755Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1244207,12 +1244207,12 @@
     },
     "p4b@liebefeld": {
       "key": "p4b@liebefeld",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:26:03.343Z",
-      "updatedAt": "2026-12-22T13:49:20.633Z",
+      "updatedAt": "2026-12-22T14:54:49.710Z",
       "name": "p4b ag",
       "city": "Liebefeld",
       "zip": "3097",
@@ -1244728,7 +1244728,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "22941",
+      "promotionBranch": "prospector/promote-2026-12-22"
     },
     "p4b@solothurn": {
       "key": "p4b@solothurn",
