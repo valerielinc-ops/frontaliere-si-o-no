@@ -68,6 +68,15 @@ jobs:
             /scripts/
             /tests/
             /services/seo/staticHeadAuthority.ts
+            /build-plugins/shared/cantonResolvers.mjs
+            /build-plugins/shared/companyHqAddresses.mjs
+            /data/canton-municipalities.json
+            /data/swiss-canton-salary-index.json
+            /data/swiss-locality-postal-codes.json
+            /data/swiss-postal-code-index.json
+            /data/swiss-postal-codes.json
+            /functions/src/lib/employerCap.js
+            /services/employerChannelOrigin.mjs
             /data/prospector/platforms.json
             /data/prospector/candidates.json
             /data/prospector/crawlers/
