@@ -303,10 +303,21 @@ describe('prospector official employer location proof', () => {
       expect(decision).toMatchObject({ geography: null, hasDeclaredLocation: true, declaredMacroRegion: true });
     });
 
-    it('keeps an unreadable label value as a plain unknown', () => {
-      const decision = resolve('Arbeitsort: nach Absprache');
-      expect(decision).toMatchObject({ geography: null, hasDeclaredLocation: true });
-      expect(decision).not.toHaveProperty('declaredMacroRegion');
+    it.each([
+      'Arbeitsort: nach Vereinbarung',
+      'Arbeitsort: Homeoffice',
+      'Arbeitsort: Schweiz',
+      'Arbeitsort: Via alle Brere 10, 6598 Tenero-Contra',
+    ])('changes nothing for a value it cannot read safely: %s', (line) => {
+      expect(resolve(line).geography).toMatchObject({ canton: 'LU' });
+    });
+
+    it('reads a multi-canton region also behind the word Region', () => {
+      expect(resolve('Arbeitsort - Region Ostschweiz')).toMatchObject({ declaredMacroRegion: true });
+    });
+
+    it('accepts two spellings of the same canton', () => {
+      expect(resolve('Arbeitsort: Basel\nEinsatzort: Region Basel').geography).toMatchObject({ canton: 'BS' });
     });
 
     it('does not pick one of two different labelled places', () => {

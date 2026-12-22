@@ -818,25 +818,28 @@ const WORKPLACE_LINE_RX = /^[ \t]*(?:[•·▪●*–-][ \t]*)?(?:arbeitsorte?|a
 
 // Parts of Switzerland that span several cantons: a readable declaration with no
 // canton to publish. Closed list, so that garbage after a label stays a defect.
-const SWISS_MACRO_REGION_RX = /^(?:mittelland|ostschweiz|zentralschweiz|innerschweiz|nordwestschweiz|westschweiz|deutschschweiz|deutsche schweiz|ganze schweiz|romandie|suisse romande|svizzera interna|svizzera tedesca)$/i;
+const SWISS_MACRO_REGION_RX = /^(?:region[ \t]+)?(?:mittelland|ostschweiz|zentralschweiz|innerschweiz|nordwestschweiz|westschweiz|deutschschweiz|deutsche schweiz|romandie|suisse romande|svizzera interna|svizzera tedesca)$/i;
 
+/**
+ * Only a plain place name decides. A street address or a composite value is not
+ * read here, because its street words can point at another canton; a value the
+ * resolver cannot read (`Homeoffice`, `nach Vereinbarung`) declares nothing.
+ */
 function labelledWorkplaceDecision(...descriptions) {
-  const values = new Map();
+  const places = new Map();
   for (const description of descriptions) {
     for (const [, value] of String(description || '').matchAll(WORKPLACE_LINE_RX)) {
-      values.set(value.toLowerCase(), value);
+      if (/[\d,|]/.test(value)) continue;
+      const decision = evaluateSourceBackedSwissGeography([{ location: value, addressCountry: '' }]);
+      const macro = !decision.geography && SWISS_MACRO_REGION_RX.test(value);
+      if (!decision.geography && !decision.explicitlyForeign && !macro) continue;
+      const key = decision.geography?.canton || value.toLowerCase();
+      places.set(key, { ...decision, hasDeclaredLocation: true, ...(macro ? { declaredMacroRegion: true } : {}) });
     }
   }
-  if (values.size === 0) return noGeography();
-  const [first] = values.values();
-  const decision = values.size === 1
-    ? evaluateSourceBackedSwissGeography([{ location: first, addressCountry: '' }])
-    : noGeography();
-  return {
-    ...decision,
-    hasDeclaredLocation: true,
-    ...(values.size === 1 && SWISS_MACRO_REGION_RX.test(first) ? { declaredMacroRegion: true } : {}),
-  };
+  if (places.size === 0) return noGeography();
+  const [first] = places.values();
+  return places.size === 1 ? first : { ...noGeography(), hasDeclaredLocation: true };
 }
 
 /**
