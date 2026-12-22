@@ -5,8 +5,8 @@
  * Source: https://www.p4b.ch/jobs
  *
  * The workplace is read from the vacancy itself (key-facts list, then the
- * teaser line). The employer address is used only when the vacancy names no
- * place at all.
+ * teaser line, then the description). The employer address is used only when
+ * the vacancy names no place at all.
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllP4bChJobs()  — Fetch and parse all jobs
@@ -22,7 +22,13 @@ import { resolveJobEmploymentTypes } from './job-employment-type.mjs';
 import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { resolveSwissPostalCodeCanton } from './swiss-locality-directory.mjs';
-import { isKnownSwissMunicipalityInCanton } from './target-swiss-locations.mjs';
+import {
+  TEXT_RESCUE_AMBIGUOUS_TOKENS,
+  isCantonOnlyLabel,
+  isKnownSwissMunicipality,
+  isKnownSwissMunicipalityInCanton,
+  normalizeSwissTargetLocationText,
+} from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import {
   copySpecFetchMetadata,
@@ -123,7 +129,13 @@ const EXCLUSIVE_FACT_RE = /^(?:exklusiv|exclusif)(?![\p{L}])/iu;
 const PLACE_WORD_RE = /(?<![\p{L}])(?:region|raum|grossraum|kanton|stadt|umgebung|schweiz|région|canton|ville|suisse)(?![\p{L}])/iu;
 // "Berner Seeland" & co. name a region of the canton of Bern, not a commune.
 const BERNESE_REGION_RE = /(?<![\p{L}])Berner\s+(?:Seeland|Oberland|Mittelland|Jura)(?![\p{L}])/iu;
-const CANTON_ONLY_RE = /^(?:Kanton|canton)\s/iu;
+// "Region Bern", "Kanton Bern", "Bern Umgebung": an area, even when it is named
+// after a city. It never yields a commune, a postal code or a street.
+const AREA_LABEL_RE = /^(?:Region|Raum|Grossraum|Agglomeration|Kanton|région|canton)\s|\sUmgebung$/iu;
+const AREA_IN_TEXT_RE = /(?<![\p{L}])(?:(?:Region|Raum|Grossraum|Agglomeration|Kanton|[Rr]égion|[Cc]anton)\s+(?:de\s+|du\s+|d['’])?(?:Berner\s+)?|Berner\s+)\p{Lu}[\p{L}-]+/gu;
+const PLACE_LABEL_IN_TEXT_RE = /(?<![\p{L}])(?:Standort|Arbeitsort|Einsatzort|Dienstort|Lieu(?: de travail)?)(?![\p{L}])(\s*:)?\s*([^\n.;!?|()]*)/gu;
+const LOCATIVE_BEFORE_RE = /(?<![\p{L}])(?:in|bei|nach|von|à|Standort|Arbeitsort|Einsatzort|Dienstort|Stadt)[\s:]+$/iu;
+const EMPLOYER_SEAT_BEFORE_RE = /(?:Hauptsitz|Firmensitz|Hauptquartier|siège(?: social)?)[^.;:!?\n]{0,30}$/iu;
 // A service page of the agency listed under /jobs, not a vacancy.
 const SERVICE_PAGE_PATHS = new Set(['/jobs/jobsuche-im-urlaub']);
 
@@ -169,6 +181,66 @@ function workplaceCandidate(label) {
   return resolvedCandidate({ location: city, addressCountry: 'CH' });
 }
 
+/** An area that spans cantons takes only its canton from the teaser label. */
+function areaCandidateWithCanton(area, teaser) {
+  const { geography } = evaluateSourceBackedSwissGeography([workplaceCandidate(teaser)].filter(Boolean));
+  if (!geography) return null;
+  return resolvedCandidate({ location: `${area}, ${geography.location}`, addressCountry: 'CH' });
+}
+
+/**
+ * Areas and Swiss localities written in a text, as distinct labels. `seat`
+ * marks a name that says where a company is registered, not where the job is.
+ */
+function placesInText(text) {
+  const places = new Map();
+  const rest = text.replace(AREA_IN_TEXT_RE, (area) => {
+    places.set(normalize(area), { label: area, seat: false });
+    return ' '.repeat(area.length);
+  });
+  const words = [...rest.matchAll(/[\p{L}][\p{L}\p{M}'’-]*/gu)];
+  for (let i = 0; i < words.length; i += 1) {
+    if (!/^\p{Lu}/u.test(words[i][0])) continue;
+    for (let size = Math.min(4, words.length - i); size >= 1; size -= 1) {
+      const last = words[i + size - 1];
+      const label = rest.slice(words[i].index, last.index + last[0].length);
+      if (/[^\p{L}\p{M}'’. -]/u.test(label)) continue;
+      const before = rest.slice(Math.max(0, words[i].index - 60), words[i].index);
+      const token = normalizeSwissTargetLocationText(label);
+      const canton = label.length > 3 && isCantonOnlyLabel(label);
+      if (!canton && !isKnownSwissMunicipality(label)) continue;
+      // Everyday words and short names ("Rolle", "Zug") need a preposition.
+      if ((token.length < 4 || TEXT_RESCUE_AMBIGUOUS_TOKENS.has(token)) && !LOCATIVE_BEFORE_RE.test(before)) continue;
+      const seat = EMPLOYER_SEAT_BEFORE_RE.test(before);
+      const known = places.get(token);
+      places.set(token, { label, seat: seat && known?.seat !== false });
+      i += size - 1;
+      break;
+    }
+  }
+  return [...places.values()];
+}
+
+/**
+ * The workplace written in the vacancy text. `named` is true as soon as the
+ * text names any place, also one that cannot be published: that alone rules
+ * the employer address out. A labelled place ("Standort: Thun") wins over the
+ * rest; otherwise the text must name exactly one.
+ */
+function descriptionPlace(description) {
+  const text = decodeEntities(description).replace(/\u00ad/g, '');
+  const labelled = [...text.matchAll(PLACE_LABEL_IN_TEXT_RE)];
+  const all = placesInText(text);
+  const named = all.length > 0
+    || labelled.some(([, colon, value]) => Boolean(colon) && /^\p{Lu}/u.test(value));
+  const single = (places) => {
+    const usable = places.filter(({ seat }) => !seat);
+    return usable.length === 1 ? workplaceCandidate(usable[0].label) : null;
+  };
+  const fromLabel = placesInText(labelled.map(([, , value]) => value).join('\n'));
+  return { named, candidate: single(fromLabel.length > 0 ? fromLabel : all) };
+}
+
 /** The agency's own address, printed as a vcard in the footer of every page. */
 function employerCandidate(html, pageUrl) {
   const block = /<address\b[^>]*>([\s\S]*?)<\/address>/i.exec(html)?.[1] || '';
@@ -197,9 +269,10 @@ function employerCandidate(html, pageUrl) {
  * Read the vacancy's own workplace. The generic extractor only finds the
  * agency's footer address, which is where p4b sits, not where the job is.
  *
- * Order: key-facts list, teaser line, and the employer address only when
- * neither names a place. A place that is named but cannot be mapped to one
- * canton is a rejection, never a reason to publish the employer address.
+ * Order: key-facts list, teaser line, description, and the employer address
+ * only when none of them names a place. A place that is named but cannot be
+ * mapped to one canton is a rejection, never a reason to publish the employer
+ * address.
  */
 export function extractP4bChDetailFields(html = '', pageUrl = '', opts = {}) {
   const base = extractDetailFields(html, pageUrl, opts);
@@ -217,9 +290,14 @@ export function extractP4bChDetailFields(html = '', pageUrl = '', opts = {}) {
     const placeFacts = facts.filter((fact) => !WORKLOAD_FACT_RE.test(fact)
       && !START_FACT_RE.test(fact) && !CONTRACT_FACT_RE.test(fact) && !EXCLUSIVE_FACT_RE.test(fact));
     const teaser = teaserLabel(html);
-    candidate = [...placeFacts, teaser].filter(Boolean).map(workplaceCandidate).find(Boolean) || null;
-    const placeNamed = placeFacts.length > 0 || PLACE_WORD_RE.test(teaser);
-    if (!candidate && !placeNamed) candidate = employerCandidate(html, pageUrl);
+    const area = placeFacts.find((fact) => AREA_LABEL_RE.test(fact));
+    candidate = placeFacts.map(workplaceCandidate).find(Boolean)
+      || (area && areaCandidateWithCanton(area, teaser))
+      || workplaceCandidate(teaser);
+    if (!candidate && placeFacts.length === 0 && !PLACE_WORD_RE.test(teaser)) {
+      const written = descriptionPlace(base.description || '');
+      candidate = written.named ? written.candidate : employerCandidate(html, pageUrl);
+    }
   }
 
   return {
@@ -312,11 +390,12 @@ export async function fetchAllP4bChJobs(runtime = {}) {
       streetAddress: listing.streetAddress,
     });
     if (!geography) continue;
-    const isRegion = BERNESE_REGION_RE.test(verifiedLocation) || CANTON_ONLY_RE.test(verifiedLocation);
-    const location = verifiedLocation.replace(/, Kanton Bern$/u, '');
-    // A region or a canton names no commune, postal code or street: the parser
-    // states none and the shared pipeline applies its canton-level defaults.
-    const hasCommune = !isRegion && isKnownSwissMunicipalityInCanton(geography.addressLocality, canton, {
+    // The suffix after an area only proved its canton to the resolver.
+    const area = verifiedLocation.split(', ')[0];
+    const isArea = AREA_LABEL_RE.test(area) || BERNESE_REGION_RE.test(area);
+    const location = isArea ? area : verifiedLocation;
+    // An area names no commune, postal code or street: the parser states none.
+    const hasCommune = !isArea && isKnownSwissMunicipalityInCanton(geography.addressLocality, canton, {
       allowOfficialLocality: true,
     });
     const { addressCountry, addressRegion } = geography;

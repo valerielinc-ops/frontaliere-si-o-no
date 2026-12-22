@@ -10,7 +10,7 @@ import {
 const ORIGIN = 'https://www.p4b.ch';
 const START = 'Ab sofort oder nach Vereinbarung';
 
-type Page = { title: string; facts?: string[]; teaser?: string; ogTitle?: string; footer?: string };
+type Page = { title: string; facts?: string[]; teaser?: string; ogTitle?: string; footer?: string; text?: string };
 
 const BODY = Array.from({ length: 12 }, (_, i) => (
   `<li><p class="norm">Aufgabe ${i + 1}: du begleitest Kundinnen und Kunden im Alltag</p></li>`)).join('');
@@ -23,14 +23,14 @@ const FOOTER = `<footer class="section--footer"><div class="vcard" itemscope ite
   </address></div></footer>`;
 
 /** The source page structure with invented vacancies. */
-function detailHtml({ title, facts = [], teaser = '', ogTitle, footer = FOOTER }: Page) {
+function detailHtml({ title, facts = [], teaser = '', ogTitle, footer = FOOTER, text = '' }: Page) {
   const list = facts.map((fact) => `<li><p class="norm">${fact}</p></li>`).join('');
   return `<html lang="de"><head><title>p4b - ${title}</title>
     <meta property="og:title" content="${ogTitle || title}"/></head><body><main>
     <div id="head"><h1>${title}</h1></div>
     <p class="cbDynamicContent__element teaserText">${teaser}</p>
     <ul class="list list--bullet">${list}</ul>
-    <h2>Dein Job</h2><ul class="list list--bullet">${BODY}</ul></main>${footer}</body></html>`;
+    <h2>Dein Job</h2><p>${text}</p><ul class="list list--bullet">${BODY}</ul></main>${footer}</body></html>`;
 }
 
 /** Run the real parser and the real prospector runtime over an offline site. */
@@ -89,37 +89,68 @@ describe('p4b ag crawler parser', () => {
         city: { title: 'Kundenberater:in &amp; Coach 80–100%', facts: ['Exklusiv bei p4b', 'Thun', START, '80–100%', 'Unbefristet'], teaser: '<strong>Bern</strong> - Du berätst gerne.' },
         stadt: { title: 'Projektleiter:in 100%', facts: ['Exklusiv bei p4b', 'Stadt Bern &amp; ganze Schweiz', START, '100%'] },
         ville: { title: 'Chef de projet 100%', facts: ['Ville de Berne &amp; toute la Suisse', 'Dès que possible ou selon entente', '100%'] },
-        region: { title: 'Analyst:in 60%', facts: ['Region Bern', START, '60%'] },
+        partTime: { title: 'Analyst:in 60%', facts: ['Thun', START, '60%'] },
       });
       expect(jobs.map((job) => [job.title, job.location, job.addressLocality, job.canton])).toEqual([
         ['Kundenberater:in & Coach 80–100%', 'Thun', 'Thun', 'BE'],
         ['Projektleiter:in 100%', 'Bern', 'Bern', 'BE'],
         ['Chef de projet 100%', 'Bern', 'Bern', 'BE'],
-        ['Analyst:in 60%', 'Region Bern', 'Bern', 'BE'],
+        ['Analyst:in 60%', 'Thun', 'Thun', 'BE'],
       ]);
       expect(jobs.map((job) => job.employmentType)).toEqual(['FULL_TIME', 'FULL_TIME', 'FULL_TIME', 'PART_TIME']);
       expect(jobs.some((job) => job.streetAddress === 'Waldeggstrasse 47')).toBe(false);
     });
 
-    it('keeps a region without inventing a commune, and reads the place from the teaser prose', async () => {
+    it('publishes an area as an area: canton only, no commune, postal code or street', async () => {
       const { jobs } = await crawl({
+        // Named after a city, but still a region.
+        bern: { title: 'Analyst:in 100%', facts: ['Region Bern', START, '100%'], teaser: '<strong>Bern</strong> - Du willst mitwirken?' },
+        'bern-mittelland': { title: 'Spezialist:in 100%', facts: ['Region Bern-Mittelland', START, '100%'] },
         seeland: { title: 'Teamleiter:in 100%', facts: ['Region Berner Seeland', START, '100%'] },
-        // "Mittelland" spans several cantons: the teaser names the city.
+        // "Mittelland" spans several cantons: the teaser gives only the canton.
         mittelland: { title: 'Prozessberater:in 100%', facts: ['Region Mittelland', START, '100%'], teaser: '<strong>Bern</strong> - Du willst mitwirken?' },
-        prose: { title: 'Sachbearbeiter:in 100%', facts: [START, '100%'], teaser: '<strong>Kanton Bern</strong> - Für neugierige Köpfe' },
+        umgebung: { title: 'Junior Berater:in 100%', facts: [START, '100%'], teaser: '<strong>Bern Umgebung</strong> - Dort einsteigen' },
+        kanton: { title: 'Sachbearbeiter:in 100%', facts: [START, '100%'], teaser: '<strong>Kanton Bern</strong> - Für neugierige Köpfe' },
       });
-      expect(jobs.map((job) => [job.location, job.canton])).toEqual([
-        ['Region Berner Seeland', 'BE'], ['Bern', 'BE'], ['Kanton Bern', 'BE'],
+      expect(jobs.map((job) => job.location)).toEqual([
+        'Region Bern', 'Region Bern-Mittelland', 'Region Berner Seeland', 'Region Mittelland', 'Bern Umgebung', 'Kanton Bern',
       ]);
-      for (const area of [jobs[0], jobs[2]]) {
-        expect(area.addressRegion).toBe('BE');
-        for (const field of ['addressLocality', 'postalCode', 'streetAddress']) expect(area).not.toHaveProperty(field);
+      for (const job of jobs) {
+        expect(job).toMatchObject({ canton: 'BE', addressRegion: 'BE' });
+        for (const field of ['addressLocality', 'postalCode', 'streetAddress']) expect(job).not.toHaveProperty(field);
       }
+    });
+
+    it('reads a place written only in the description instead of using the employer address', async () => {
+      const silent = { facts: ['Exklusiv bei p4b', START, '100%'], teaser: 'Neugierig - dann passt diese Aufgabe zu dir.' };
+      const { jobs } = await crawl({
+        labelled: { ...silent, title: 'Berater:in A 100%', text: 'Standort: Thun' },
+        prose: { ...silent, title: 'Berater:in B 100%', text: 'Dein Arbeitsplatz liegt mitten in Zug.' },
+        area: { ...silent, title: 'Berater:in C 100%', text: 'Du arbeitest in der Region Thun.' },
+      });
+      expect(jobs.map((job) => [job.location, job.addressLocality, job.canton])).toEqual([
+        ['Thun', 'Thun', 'BE'], ['Zug', 'Zug', 'ZG'], ['Region Thun', undefined, 'BE'],
+      ]);
+      expect(jobs.some((job) => job.streetAddress === 'Waldeggstrasse 47')).toBe(false);
+    });
+
+    it.each([
+      ['two cities', 'Unsere Büros liegen in Zürich und Basel.'],
+      ['only a client seat', 'Unsere Kundin mit Hauptsitz in Zürich wächst.'],
+      ['a labelled foreign place', 'Standort: Paris'],
+      ['an area of several cantons', 'Du arbeitest in der Region Mittelland.'],
+    ])('drops a vacancy whose description names %s, never using the employer address', async (_case, text) => {
+      const { jobs } = await crawl({
+        anchor: ANCHOR,
+        unclear: { title: 'Berater:in 100%', facts: [START, '100%'], text },
+      });
+      expect(jobs.map((job) => job.location)).toEqual(['Thun']);
+      expect(jobs.detailDrop).toMatchObject({ rejected: 1 });
     });
 
     it('falls back to the employer address only when the vacancy names no place', async () => {
       const { jobs, requested } = await crawl({
-        silent: { title: 'Assistent:in 100%', facts: ['Exklusiv bei p4b', START, '100%'], teaser: 'Neugierig - dann passt diese Aufgabe zu dir.' },
+        silent: { title: 'Assistent:in 100%', facts: ['Exklusiv bei p4b', START, '100%'], teaser: 'Neugierig - dann passt diese Aufgabe zu dir.', text: 'In dieser Rolle hast du Raum für Ideen.' },
       });
       expect(jobs).toHaveLength(1);
       expect(jobs[0]).toMatchObject({
@@ -150,7 +181,8 @@ describe('p4b ag crawler parser', () => {
     });
 
     it('fails closed when the key-facts markup disappears from the source', async () => {
-      const pages = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`stelle-${i}`, { title: `Berater:in ${i}` }]));
+      // The shared 15% guard applies from 10 candidates; the source lists about 20.
+      const pages = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`stelle-${i}`, { title: `Berater:in ${i}` }]));
       await expect(crawl(pages)).rejects.toThrow(/detail snapshot incompleto/);
     });
 
