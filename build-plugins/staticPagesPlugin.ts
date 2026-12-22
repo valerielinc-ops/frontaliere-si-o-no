@@ -90,7 +90,8 @@ const SPA_ANALYTICS_SNIPPET = `${GTAG_SNIPPET}
 // Node ESM.
 import { ARTICLE_HUB_CARD_LIMIT, renderArticleHubCards, renderArticleHubGridBlock } from '../packages/articles/engine/articlesHubCards.ts';
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries.ts';
-import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey } from './editorialContent';
+import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
+import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
 import { renderSpaTabEditorial, resolveSpaTabStaticPage, spaTabLocaleSeo } from './shared/spaTabStaticContent';
 import { isPasteLinkStaticPage, renderPasteLinkEditorial } from './shared/pasteLinkStaticContent';
@@ -3612,6 +3613,11 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const pathSegs = ['en', 'de', 'fr'].includes(segs[0]) ? segs.slice(1) : segs;
  const sourcePath = italianPath ?? locPath;
  const sourceCanonicalPath = withTrailingSlash(sourcePath);
+ if (isBankComparisonSourcePath(sourceCanonicalPath)) {
+  const { title, description } = getBankComparisonMetadata(locale);
+  const brandedTitle = buildTitleWithBrand(title);
+  return { title: brandedTitle, desc: description, ogT: brandedTitle, ogD: description, h1: title, sd: italianSeo.sd };
+ }
  if (sourceCanonicalPath === '/correzioni/') {
  const page = buildCorrezioniSeo(locale as CorrectionsLocale);
  return { title: page.title, desc: page.description, ogT: page.title, ogD: page.description, sd: JSON.stringify([page.jsonLd]) };
@@ -4245,6 +4251,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const pasteLinkEditorial = isPasteLinkStaticPage(sourcePathForContent) && (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr')
  ? renderPasteLinkEditorial(locale)
  : null;
+ const bankComparisonEditorial = renderBankComparisonEditorial(italianPath, locale);
  const authorEditorial = renderAuthorEditorial(sourcePathForContent, locale as 'it' | 'en' | 'de' | 'fr');
  if (legalPage) {
  editorialBlocks.push(...renderLegalEditorial(legalPage, locale as 'it' | 'en' | 'de' | 'fr'));
@@ -4258,6 +4265,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(...spaTabEditorial);
  } else if (pasteLinkEditorial) {
  editorialBlocks.push(...pasteLinkEditorial);
+ } else if (bankComparisonEditorial) {
+ editorialBlocks.push(...bankComparisonEditorial);
  } else if (sectionKey && SECTION_EDITORIAL[sectionKey]?.[locale]) {
  editorialBlocks.push(...SECTION_EDITORIAL[sectionKey][locale]);
  // SECTION_EDITORIAL short-circuits the `else if` chain that would
@@ -4388,17 +4397,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `I frontalieri con permesso G possono scegliere tra LAMal svizzera e SSN italiano: la copertura italiana richiede, per gli aventi diritto, una domanda formale di esenzione dalla LAMal al Cantone di lavoro entro tre mesi dall'inizio del contratto; l'iscrizione al SSN da sola non vale come opzione. Il cambio non è libero: nuove condizioni vanno verificate con il Cantone di lavoro. Questo strumento aiuta a confrontare i costi prima della decisione.`,
  `I premi vengono calcolati con la formula: base × (1 − sconto modello) × (1 + fattore franchigia) × moltiplicatore età × (1 + copertura infortuni). I dati coprono i cantoni TI, GR, VS, ZH, GE, BE e LU.`,
  `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="${bagHomeUrl}" rel="noopener">Ufficio federale della sanità pubblica (UFSP)</a></p>`,
- );
- } else if (canonicalPath.startsWith('/compara-servizi/confronta-banche')) {
- editorialBlocks.push(
- `<h2 class="s-o3IET6">Migliori conti bancari per frontalieri</h2>`,
- `Il confronto banche analizza le principali banche svizzere e italiane utilizzate dai frontalieri, confrontando commissioni di cambio, costi di conto, carte di debito/credito e servizi di bonifico transfrontaliero. Per la maggior parte dei frontalieri ticinesi conviene mantenere due conti separati: uno svizzero per accreditare lo stipendio in CHF (richiesto dal datore di lavoro) e uno italiano per le spese domestiche in EUR (mutuo, utenze, scuola, supermercato). La differenza di costo annua tra una buona e una cattiva strategia di cambio supera tipicamente 600-900 EUR su uno stipendio mediano di CHF 70.000.`,
- `<h2 class="s-o3IET6">Commissioni di cambio CHF-EUR a confronto</h2>`,
- `Per i frontalieri, la scelta della banca incide direttamente sul netto percepito: le commissioni di cambio CHF→EUR possono variare dallo 0,3 % al 2,5 % a seconda dell'istituto e dello strumento utilizzato. Le banche svizzere tradizionali (UBS, PostFinance, Raiffeisen, BancaStato) applicano spread del 1,0-2,0 % sul tasso interbancario, mentre le piattaforme multi-valuta (Wise, Revolut, Yuh) si fermano sotto lo 0,6 %. Il delta cumulato su 12 cambi mensili da CHF 4.000 può arrivare a 800-1.200 EUR/anno.`,
- `<h2 class="s-o3IET6">Carte di credito e prelievi transfrontalieri</h2>`,
- `Le carte di credito Visa e Mastercard emesse da banche svizzere applicano commissioni di transazione estera del 1,5-2,5 % sui pagamenti in EUR e prelievi ATM in Italia. Le carte multi-valuta (Wise Visa Debit, Revolut Premium, Corner Bank Cashback) eliminano queste commissioni quando il conto contiene già il saldo nella valuta locale. Per chi vive in Italia e lavora in Svizzera, una carta multi-valuta risparmia tipicamente 200-400 CHF/anno solo sui pagamenti quotidiani.`,
- `<h2 class="s-o3IET6">Bonifici SEPA e SIC tra Svizzera e Italia</h2>`,
- `I bonifici dalla Svizzera verso l'Italia sono SEPA-compatibili dal 2017 e costano in media CHF 0-5 per operazione tramite e-banking, accreditati in 1-2 giorni lavorativi. I bonifici inversi (da IT a CH) seguono lo stesso standard SEPA con commissioni EUR 0-2. Per i pagamenti urgenti tra le due banche conviene usare il sistema SIC svizzero (real-time) o gli IBAN istantanei, quando supportati. Il comparatore evidenzia per ogni banca: commissione bonifico standard, costo del cambio applicato in valuta destinataria, e tempi di accredito tipici sui principali corridoi CH→IT più utilizzati dai frontalieri.`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-prezzi-spesa')) {
  editorialBlocks.push(
@@ -5850,8 +5848,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Settore</th><th class="s-bgy2Ol">Stipendio Mediano Ticino (CHF)</th><th class="s-bgy2Ol">Stipendio Mediano Italia (EUR)</th></tr></thead><tbody><tr><td class="s-aVO1nD">IT / Software</td><td class="s-bgy2Ol">95.000</td><td class="s-bgy2Ol">35.000</td></tr><tr><td class="s-aVO1nD">Finanza / Banking</td><td class="s-bgy2Ol">110.000</td><td class="s-bgy2Ol">38.000</td></tr><tr><td class="s-aVO1nD">Pharma / Chimica</td><td class="s-bgy2Ol">105.000</td><td class="s-bgy2Ol">34.000</td></tr><tr><td class="s-aVO1nD">Ingegneria</td><td class="s-bgy2Ol">90.000</td><td class="s-bgy2Ol">32.000</td></tr><tr><td class="s-aVO1nD">Commercio / Retail</td><td class="s-bgy2Ol">55.000</td><td class="s-bgy2Ol">24.000</td></tr></tbody></table>';
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-casse-malati')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Opzione</th><th class="s-bgy2Ol">Premio Mensile</th><th class="s-bgy2Ol">Copertura</th><th class="s-bgy2Ol">Nota</th></tr></thead><tbody><tr><td class="s-aVO1nD">LAMal Svizzera</td><td class="s-bgy2Ol">CHF 300-500</td><td class="s-bgy2Ol">CH + UE</td><td class="s-bgy2Ol">Obbligatoria per residenti</td></tr><tr><td class="s-aVO1nD">SSN Italia</td><td class="s-bgy2Ol">~&euro; 50-100</td><td class="s-bgy2Ol">Solo Italia</td><td class="s-bgy2Ol">Diritto d&#39;opzione per G</td></tr><tr><td class="s-aVO1nD">CMB (Complementare)</td><td class="s-bgy2Ol">CHF 200-400</td><td class="s-bgy2Ol">Integrativa</td><td class="s-bgy2Ol">Riduce franchigia</td></tr></tbody></table>';
- } else if (canonicalPath.startsWith('/compara-servizi/confronta-banche') || canonicalPath.startsWith('/compara-servizi/confronta-conti-bancari')) {
- comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Banca</th><th class="s-bgy2Ol">Conto CHF</th><th class="s-bgy2Ol">Cambio CHF-EUR</th><th class="s-bgy2Ol">Costi mensili</th><th class="s-bgy2Ol">Carta</th></tr></thead><tbody><tr><td class="s-aVO1nD">PostFinance</td><td class="s-bgy2Ol">S&igrave;</td><td class="s-bgy2Ol">1,5 % spread</td><td class="s-bgy2Ol">CHF 5</td><td class="s-bgy2Ol">Debit Mastercard</td></tr><tr><td class="s-aVO1nD">Revolut</td><td class="s-bgy2Ol">Multi-valuta</td><td class="s-bgy2Ol">0,3-0,5 %</td><td class="s-bgy2Ol">Gratis / &euro; 8</td><td class="s-bgy2Ol">Visa Debit</td></tr><tr><td class="s-aVO1nD">Wise</td><td class="s-bgy2Ol">Multi-valuta</td><td class="s-bgy2Ol">0,3-0,6 %</td><td class="s-bgy2Ol">Gratis</td><td class="s-bgy2Ol">Visa Debit</td></tr><tr><td class="s-aVO1nD">Corner Banca</td><td class="s-bgy2Ol">S&igrave;</td><td class="s-bgy2Ol">1,0-1,5 %</td><td class="s-bgy2Ol">CHF 6</td><td class="s-bgy2Ol">Visa/Mastercard</td></tr><tr><td class="s-aVO1nD">BancaStato</td><td class="s-bgy2Ol">S&igrave;</td><td class="s-bgy2Ol">1,0-2,0 %</td><td class="s-bgy2Ol">CHF 3-8</td><td class="s-bgy2Ol">Maestro/Visa</td></tr><tr><td class="s-aVO1nD">Raiffeisen</td><td class="s-bgy2Ol">S&igrave;</td><td class="s-bgy2Ol">1,2-1,8 %</td><td class="s-bgy2Ol">CHF 4-7</td><td class="s-bgy2Ol">Visa Debit</td></tr></tbody></table>';
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-operatori-mobili')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Operatore</th><th class="s-bgy2Ol">Piano</th><th class="s-bgy2Ol">Prezzo/mese</th><th class="s-bgy2Ol">Dati</th><th class="s-bgy2Ol">Roaming CH-IT</th></tr></thead><tbody><tr><td class="s-aVO1nD">Swisscom</td><td class="s-bgy2Ol">blue Mobile M</td><td class="s-bgy2Ol">CHF 55</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">2 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Salt</td><td class="s-bgy2Ol">Swiss</td><td class="s-bgy2Ol">CHF 30</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">1 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Sunrise</td><td class="s-bgy2Ol">smart</td><td class="s-bgy2Ol">CHF 45</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">2 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Iliad Italia</td><td class="s-bgy2Ol">Giga 180</td><td class="s-bgy2Ol">&euro; 10</td><td class="s-bgy2Ol">180 GB IT</td><td class="s-bgy2Ol">Roaming UE incluso</td></tr><tr><td class="s-aVO1nD">ho. Mobile</td><td class="s-bgy2Ol">200 GB</td><td class="s-bgy2Ol">&euro; 10</td><td class="s-bgy2Ol">200 GB IT</td><td class="s-bgy2Ol">Roaming UE incluso</td></tr></tbody></table>';
  } else if (canonicalPath.startsWith('/vivere-in-ticino/costo-della-vita') || canonicalPath.startsWith('/compara-servizi/costo-della-vita') || canonicalPath.startsWith('/compara-servizi/confronta-costo-vita')) {

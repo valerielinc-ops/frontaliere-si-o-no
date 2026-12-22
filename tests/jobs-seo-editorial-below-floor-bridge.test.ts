@@ -75,6 +75,12 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
     expect(careCallSites).toBe(2);
   });
 
+  it('passes the route locale to weekend job cards and leaves other intent cards on the default locale', () => {
+    expect(source).toContain("const cardLocale = intentKey === 'weekend' ? locale : undefined;");
+    expect(source).toContain('renderJobList(model.feed.jobs, cardLocale)');
+    expect(source).toContain('renderJobList(model.latestJobs, cardLocale)');
+  });
+
   it('does not contain the bare bare-continue 404 bug pattern for editorial-canton floors', () => {
     expect(source).not.toContain('(editorialCantonJobCounts.get(editorialCanton) ?? 0) < MIN_JOBS_FOR_CANTON_PAGE) continue;');
     expect(source).not.toContain('if (italianCareModel.totalJobs === 0) continue;');
