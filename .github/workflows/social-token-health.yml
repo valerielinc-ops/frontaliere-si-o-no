@@ -1,0 +1,48 @@
+name: Social token health
+
+on:
+  schedule:
+    - cron: '46 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: social-token-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            functions/src/lib
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Verifica token e riconcilia gli allarmi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          SOCIAL_TOKEN_HEALTH_FACEBOOK_DEBUG_TOKEN: ${{ secrets.SOCIAL_TOKEN_HEALTH_FACEBOOK_DEBUG_TOKEN }}
+          SOCIAL_TOKEN_HEALTH_REPORT: ${{ runner.temp }}/social-token-health.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/social-token-health-sa.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS" "$SOCIAL_TOKEN_HEALTH_REPORT"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=SOCIAL_TOKEN_REAUTH_MODE,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,LINKEDIN_MEMBER_CLIENT_ID,LINKEDIN_MEMBER_CLIENT_SECRET,LINKEDIN_MEMBER_ACCESS_TOKEN,THREADS_APP_ID,SERVER_THREADS_ACCESS_TOKEN,YOUTUBE_CLIENT_ID,SERVER_YOUTUBE_CLIENT_SECRET,SERVER_YOUTUBE_REFRESH_TOKEN)"
+          eval "$rc_exports"
+          node scripts/social-token-health.mjs
+          node scripts/social-token-health.mjs --resolve
