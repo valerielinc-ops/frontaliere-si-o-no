@@ -3333,7 +3333,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
     return m?.[1]?.replace(/\\(.)/g, (_: string, c: string) => c === 'n' ? ' ' : c === 'r' ? '' : c === 't' ? ' ' : c) ?? '';
  };
 
- const exchangeMeta = withTrailingSlash(cp) === EXCHANGE_COMPARATOR_PATH ? EXCHANGE_METADATA.it : null;
+ const exchangeMeta = cp === EXCHANGE_COMPARATOR_PATH ? EXCHANGE_METADATA.it : null;
  const title = exchangeMeta?.title ?? matchStr('title');
  const desc = exchangeMeta?.description ?? matchStr('description');
  const ogT = exchangeMeta?.title ?? (matchStr('ogTitle') || title);
