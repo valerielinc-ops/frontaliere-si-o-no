@@ -525,6 +525,43 @@ export function summarizePromotionBlocks(blocked = []) {
   return { stabilityOnly, other };
 }
 
+/** Oltre questi giorni un blocco non dovuto alla stabilita' e' una prova mai rifatta. */
+export const STALE_PROMOTED_DAYS = 3;
+
+/**
+ * I `promoted` fermi per motivi diversi dalla sola stabilita' che VALIDATE non
+ * rimisura da piu' di `maxAgeDays` giorni, o non ha mai misurato. Un giro di
+ * VALIDATE li conferma o li riporta a `validated`: chi resta qui non riceve lo
+ * slot, e gli «0%» del gate non descrivono il suo sito.
+ *
+ * @param {{ candidate?: Record<string, any>, checks?: Record<string, boolean> }[]} blocked
+ * @param {{ now?: number, maxAgeDays?: number }} [opts]
+ * @returns {{ key: string, lastValidationAt: string|null }[]}
+ */
+export function stalePromotedBlocks(blocked = [], { now = Date.now(), maxAgeDays = STALE_PROMOTED_DAYS } = {}) {
+  return blocked
+    .filter((item) => !isStabilityOnly(failedChecksOf(item)))
+    .map((item) => ({
+      key: promotionCandidateKey(item),
+      lastValidationAt: lastValidationAt(item.candidate),
+    }))
+    .filter(({ lastValidationAt: at }) => !at || now - Date.parse(at) > maxAgeDays * 86_400_000)
+    .sort((a, b) => a.key.localeCompare(b.key));
+}
+
+/**
+ * L'ultima validazione registrata, sotto qualunque contratto di qualita'.
+ *
+ * @param {Record<string, any>|null|undefined} candidate
+ * @returns {string|null}
+ */
+export function lastValidationAt(candidate) {
+  const history = Array.isArray(candidate?.validationHistory) ? candidate.validationHistory : [];
+  return history.map((entry) => String(entry?.at || ''))
+    .filter((at) => Number.isFinite(Date.parse(at)))
+    .sort().at(-1) || null;
+}
+
 /**
  * Attribuisce ogni blocco `other` ai predicati che ha effettivamente fallito
  * (#9680). La sola partizione stabilita'/altro dice QUANTI candidati servono

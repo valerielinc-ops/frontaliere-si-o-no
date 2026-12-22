@@ -24,6 +24,7 @@ import {
   loadCandidates,
   reopenRejectedCandidate,
   requeuePromotedCandidate,
+  requeueSpeclessTwinCandidate,
   saveCandidates,
   setStatus,
   statusCounts,
@@ -62,6 +63,7 @@ import {
   promotionQueueFailures,
 } from './lib/prospector/promotion-gate.mjs';
 import { loadCoverage, tenantHostOwner } from './lib/prospector/coverage.mjs';
+import { findSpeclessPromotedTwins, promotionSourceContext } from './lib/prospector/spec-source.mjs';
 import { loadSourceHostOwnership } from './lib/crawler-source-hosts.mjs';
 import {
   alignCandidateQualityContractVersion,
@@ -246,6 +248,10 @@ try {
   console.log('Nessuna spec da validare: serve prima uno stadio SYNTHESIZE.');
   process.exit(0);
 }
+// Prima del filtro `--key`: la proprieta' di una spec si legge su tutte.
+const speclessTwins = findSpeclessPromotedTwins(Object.values(store.candidates), specs, candidateForSpec)
+  .filter(({ candidate, ...twin }) => (!onlyKey || twin.crawlerKey === onlyKey)
+    && requeueSpeclessTwinCandidate(store, candidate.key, twin, dryRun ? null : undefined));
 if (onlyKey) specs = specs.filter((s) => s.companyKey === onlyKey);
 
 // Il budget giornaliero e' fisso (`limit`, 40 nel workflow). Senza questo
@@ -276,6 +282,13 @@ const scheduledAt = new Date();
 const PRODUCTION_AUDIT_LIMIT = 5;
 const coverage = loadCoverage(ROOT);
 const ownership = loadSourceHostOwnership(ROOT, { urls: true });
+// Lo stesso contesto di PROMOTE: chi quel gate fermerebbe per una fonte gia'
+// letta non deve restare `promoted` e ripresentarsi ogni giorno.
+const promotionContext = {
+  existingKeys: coverage.keys,
+  hostOwners: coverage.hostOwners,
+  ...promotionSourceContext(SPEC_DIR, coverage.keys),
+};
 const productionAuditCandidates = [];
 const regularSpecs = [];
 for (const spec of specs) {
@@ -314,11 +327,17 @@ specs = [
   date: scheduledAt,
   adapterVersionFor: (spec) => sourceAdapterVersionFor(sourceCrawlerAdapterFor(spec)),
   previousValidationForSpec,
+  promotionContext,
   }),
 ];
 
 console.log('═══ Prospector · VALIDATE ═══');
 console.log(`spec da validare: ${specs.length}   audit produzione: ${productionAuditSpecs.length}/${PRODUCTION_AUDIT_LIMIT}   campione base: ${sampleSize} (adattivo fino a 8) · rinviate per backoff: ${deferredForBackoff}\n`);
+if (speclessTwins.length) {
+  console.log(`gemelli senza spec propria fuori dalla coda promoted: ${speclessTwins.length}`);
+  for (const { candidate } of speclessTwins) console.log(`  = ${candidate.key}: ${candidate.reason}`);
+  console.log('');
+}
 
 const reports = [];
 const tally = { good: 0, weak: 0, bad: 0, insufficient: 0 };
@@ -624,11 +643,10 @@ for (const spec of specs) {
       // Evaluate the entry just written, never a stale version from candidate.
       sourceAdapterVersion: validationEntry.sourceAdapterVersion,
     };
-    const handoffContext = { existingKeys: coverage.keys, hostOwners: coverage.hostOwners };
     const next = productionAudit ? 'production' : candidateStatusAfterValidation(
       report,
       handoffCandidate,
-      handoffContext,
+      promotionContext,
     );
     let promotionQueueProblem = '';
     // `good` is the extraction-quality verdict, not a waiver for PROMOTE's
@@ -636,7 +654,7 @@ for (const spec of specs) {
     // failed predicate in its durable reason, and reserve terminal rejection
     // for the measured bad/duplicate paths above.
     if (!productionAudit && report.verdict === 'good' && next !== 'promoted') {
-      const failedChecks = promotionQueueFailures(handoffCandidate, handoffContext);
+      const failedChecks = promotionQueueFailures(handoffCandidate, promotionContext);
       promotionQueueProblem = `predicati non temporali PROMOTE non soddisfatti: ${failedChecks.join(', ') || 'diagnosi mancante'}; serve una nuova validazione o la correzione della spec`;
       qualityProblems.push(promotionQueueProblem);
     }

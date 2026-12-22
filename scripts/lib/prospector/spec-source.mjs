@@ -60,6 +60,34 @@ export function createSourceClaims() {
 }
 
 /**
+ * I candidati `promoted` la cui chiave crawler ha una spec che VALIDATE
+ * attribuisce a un altro candidato. Nessun giro li rimisura: la loro prova
+ * scade e il gate li scarta per sempre.
+ *
+ * @param {Iterable<Record<string, any>>} candidates
+ * @param {Record<string, any>[]} specs
+ * @param {(spec: any) => Record<string, any>|null} candidateForSpec
+ * @returns {{ candidate: Record<string, any>, crawlerKey: string, ownerKey: string }[]}
+ */
+export function findSpeclessPromotedTwins(candidates, specs, candidateForSpec) {
+  const ownerByCrawlerKey = new Map();
+  const served = new Set();
+  for (const spec of specs) {
+    const owner = candidateForSpec(spec);
+    if (!owner) continue;
+    served.add(owner.key);
+    ownerByCrawlerKey.set(spec.companyKey, owner.key);
+  }
+  const twins = [];
+  for (const candidate of candidates) {
+    const ownerKey = ownerByCrawlerKey.get(candidate?.crawlerKey);
+    if (candidate?.status !== 'promoted' || !ownerKey || served.has(candidate.key)) continue;
+    twins.push({ candidate, crawlerKey: candidate.crawlerKey, ownerKey });
+  }
+  return twins;
+}
+
+/**
  * Il contesto del gate di promozione: le fonti gia' lette in produzione. I
  * crawler scritti a mano non hanno uno spec e non compaiono.
  *
