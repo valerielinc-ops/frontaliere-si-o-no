@@ -13,7 +13,7 @@ import type { ImageCreditRecord } from '@/packages/articles/engine/shared/imageC
 import ImageCreditLine from '@/components/community/ImageCreditLine';
 import { fuelPriceVariantForArticle, shouldShowFuelTableAfterSingleSegment } from '@/components/blog/fuelArticleContext';
 import {
- runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, publishedSlugsForIds,
+ runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, recoveredArticleSummaryLevels, publishedSlugsForIds,
  hasVerifiedLiveStaticArticle, hasVerifiedPublishedArticleDocument, reloadVerifiedPublishedArticle,
 } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
@@ -437,7 +437,10 @@ export type H2BoundaryOutcome = 'emitted' | 'deferred' | 'skipped';
  * a slot is detectable by counting (issue #7748). It never influences
  * placement.
  */
-type ArticleContentRelocation = { startBlock: number; endBlock: number; blocks: ReactElement[] };
+type ArticleContentRelocation = {
+ startBlock: number; endBlock: number; blocks: ReactElement[];
+ visualLevels?: ReadonlyMap<number, 2 | 3 | 4 | 5 | 6>;
+};
 
 export function renderFormattedContent(
  text: string,
@@ -522,8 +525,9 @@ export function renderFormattedContent(
  const blocks = processed.split('\n\n').filter(b => b.trim());
  const summaryTitleLevel = relocation ? blocks[relocation.startBlock]?.trim().match(/^#{2,4}(?=\s)/)?.[0].length : undefined;
  let previousSummaryHeadingLevel = 2;
- const summaryHeadingTag = (markdownLevel: number) => {
-  const level = Math.max(2, Math.min(2 + markdownLevel - (summaryTitleLevel ?? 2), previousSummaryHeadingLevel + 1));
+ const summaryHeadingTag = (markdownLevel: number, index: number) => {
+  const level = relocation?.visualLevels?.get(index)
+   ?? Math.max(2, Math.min(2 + markdownLevel - (summaryTitleLevel ?? 2), previousSummaryHeadingLevel + 1));
   previousSummaryHeadingLevel = level;
   return `h${level}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
  };
@@ -569,7 +573,7 @@ export function renderFormattedContent(
  // The ordinary React parser treats it as prose, so preserve its word credit and ad boundaries.
  const tabbedSummaryHeading = summaryBlock && /^(#{2,6})\t[ \t]*(.+)$/.exec(blockLines[0]);
  if (tabbedSummaryHeading) {
-  const SummaryHeading = summaryHeadingTag(tabbedSummaryHeading[1].length);
+  const SummaryHeading = summaryHeadingTag(tabbedSummaryHeading[1].length, idx);
   renderedBlocks.push(
    <div key={`summary-heading-${idx}`} className="space-y-1.5">
     <SummaryHeading>{renderInlineFormatting(tabbedSummaryHeading[2], navigators)}</SummaryHeading>
@@ -588,7 +592,7 @@ export function renderFormattedContent(
  const inlineBody = lines.slice(1).join('\n').trim();
  const markdownLevel = deepHeading[1].length;
  const headingId = markdownLevel === 4 ? takeUniqueHeadingId(heading, usedHeadingIds) : undefined;
- const SummaryHeading = summaryBlock ? summaryHeadingTag(markdownLevel) : 'h4';
+ const SummaryHeading = summaryBlock ? summaryHeadingTag(markdownLevel, idx) : 'h4';
  renderedBlocks.push(
  <div key={`h4-${idx}`} className="space-y-1.5">
  <SummaryHeading id={headingId} className="text-base font-semibold text-strong mt-3 mb-1 scroll-mt-20">
@@ -610,7 +614,7 @@ export function renderFormattedContent(
  const heading = lines[0].replace(/^###\s+/, '').trim();
  const inlineBody = lines.slice(1).join('\n').trim();
  const headingId = takeUniqueHeadingId(heading, usedHeadingIds);
- const SummaryHeading = summaryBlock ? summaryHeadingTag(3) : 'h3';
+ const SummaryHeading = summaryBlock ? summaryHeadingTag(3, idx) : 'h3';
  renderedBlocks.push(
  <div key={`h3-${idx}`} className="space-y-1.5">
  <SummaryHeading id={headingId} className="text-lg font-semibold font-display text-strong mt-4 mb-1 scroll-mt-20">
@@ -1334,8 +1338,8 @@ function BlogArticlesContent({
  const [locale] = useLocale();
  const [blogReady, setBlogReady] = useState(false);
  const bodyRequestKey = selectedArticle ? `${section}:${locale}:${selectedArticle}` : null;
- const [readyBodyKey, setReadyBodyKey] = useState<string | null>(null);
- const bodyReady = !!bodyRequestKey && readyBodyKey === bodyRequestKey;
+ const [readyBody, setReadyBody] = useState<{ key: string; source: 'loaded' | 'legacy'; path: string } | null>(null);
+ const bodyReady = !!bodyRequestKey && readyBody?.key === bodyRequestKey;
  const [bodyLoadIssueState, setBodyLoadIssueState] = useState<{
   key: string;
   issue: 'missing' | 'error';
@@ -1683,7 +1687,7 @@ function BlogArticlesContent({
  useEffect(() => {
  if (!selectedArticle) {
   listArticleClickRef.current = null;
-  setReadyBodyKey(null);
+  setReadyBody(null);
   setBodyLoadIssueState(null);
   return;
  }
@@ -1699,7 +1703,7 @@ function BlogArticlesContent({
  listArticleClickRef.current = null;
  const keepPublishedStaticBody = () => initialStaticArticleKeyRef.current === requestBodyKey
   && hasVerifiedLiveStaticArticle(canonicalArticlePath, bodyLocale);
- setReadyBodyKey(null);
+ setReadyBody(null);
  setBodyLoadIssueState(null);
  // The section's cover credits (P14), started with the body so they have
  // normally landed by `bodyReady`. One request per section per session;
@@ -1754,7 +1758,7 @@ function BlogArticlesContent({
  : { activeTab: 'blog' as const, blogArticle: selectedArticle as BlogArticleId };
  const parts = await recoverArticleBodyParts(buildPath(route)).catch(() => [] as string[]);
  if (cancelled) return;
- publishRuntimeArticleBody(selectedArticle, bodyLocale, parts);
+ publishRuntimeArticleBody(selectedArticle, bodyLocale, parts, { section, path: canonicalArticlePath });
  }
  if (bodySource === 'legacy'
   && needsArticleBodyRecovery(collectArticleBodySegments(selectedArticle, translate))) {
@@ -1764,7 +1768,7 @@ function BlogArticlesContent({
   }
   return;
  }
- if (!cancelled) setReadyBodyKey(requestBodyKey);
+ if (!cancelled) setReadyBody({ key: requestBodyKey, source: bodySource, path: canonicalArticlePath });
  }).catch(() => {
   if (!cancelled && !keepPublishedStaticBody()) {
    setBodyLoadIssueState({ key: requestBodyKey, issue: 'error', handoff: false });
@@ -2487,7 +2491,7 @@ function BlogArticlesContent({
      className="mt-4 rounded-lg bg-accent-strong px-4 py-2 font-semibold text-on-accent hover:bg-accent-strong-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong focus-visible:ring-offset-2"
      onClick={() => {
       setBodyLoadIssueState(null);
-      setReadyBodyKey(null);
+      setReadyBody(null);
       setBodyRetry((value) => value + 1);
       setRegistryRetry((value) => value + 1);
      }}
@@ -2608,7 +2612,7 @@ function BlogArticlesContent({
       className="mt-4 rounded-lg bg-accent-strong px-4 py-2 font-semibold text-on-accent hover:bg-accent-strong-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong focus-visible:ring-offset-2"
       onClick={() => {
        setBodyLoadIssueState(null);
-       setReadyBodyKey(null);
+       setReadyBody(null);
        setBodyRetry((value) => value + 1);
        setRegistryRetry((value) => value + 1);
       }}
@@ -2727,9 +2731,13 @@ function BlogArticlesContent({
  // Keep the renderer's original block order for headings, links, and ad
  // scheduling. Only the completed summary nodes go to the article header.
  const summaryBlocks: ReactElement[] = [];
+ const visualLevels = editorialSummary && bodyReady && readyBody?.source === 'legacy'
+  ? recoveredArticleSummaryLevels({ section, locale, id: article.id, path: readyBody.path },
+     editorialSummary.segmentIndex, presentSegments[editorialSummary.segmentIndex])
+  : undefined;
  const renderedSegments = presentSegments.map((segment, index) => renderFormattedContent(
   segment, navigators, makeInlineAd, adDensity.minWordGap, undefined, usedHeadingIds, usedLinkIds,
-  editorialSummary?.segmentIndex === index ? { ...editorialSummary, blocks: summaryBlocks } : undefined,
+  editorialSummary?.segmentIndex === index ? { ...editorialSummary, blocks: summaryBlocks, visualLevels } : undefined,
  ));
 
  // TOC headings extracted from article body

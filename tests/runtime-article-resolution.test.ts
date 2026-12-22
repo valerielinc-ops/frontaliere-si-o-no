@@ -16,6 +16,7 @@ import {
   adoptRuntimeArticle,
   articleBodyPartsFromStaticArticle,
   publishRuntimeArticleBody,
+  recoveredArticleSummaryLevels,
   articlesApiBase,
   __resetRuntimeArticleResolution,
   publishedSlugsForIds,
@@ -336,21 +337,96 @@ describe('articleBodyPartsFromStaticArticle', () => {
       const expected = [['H2', 'In breve'], ['H3', 'Vincoli'], ['H4', 'Dettagli'], ['H5', 'Ultimo']];
       expect(outline(moved)).toEqual(expected);
 
-      function reactOutline(source: string) {
+      function reactOutline(source: string, visualLevels?: ReturnType<typeof recoveredArticleSummaryLevels>) {
         const summary = extractArticleEditorialSummary([source])!;
         const blocks: ReactElement[] = [];
-        renderFormattedContent(source, undefined, undefined, undefined, undefined, undefined, undefined, { ...summary, blocks });
+        renderFormattedContent(source, undefined, undefined, undefined, undefined, undefined, undefined, { ...summary, blocks, visualLevels });
         const wrapper = document.createElement('div');
         wrapper.innerHTML = blocks.map(block => renderToStaticMarkup(block)).join('');
         return outline(wrapper);
       }
 
       const recovered = articleBodyPartsFromStaticArticle(article);
-      expect(recovered[1]).toEqual(controlParts[1]);
-      expect.soft(reactOutline(markdown)).toEqual(expected);
-      expect.soft(reactOutline(recovered[0])).toEqual(expected);
-      expect.soft(recovered[0]).toContain('##### Dettagli');
-      expect.soft(recovered[0]).toContain('###### Ultimo');
+      expect(recovered).toEqual(controlParts);
+      const context = { section: 'frontaliere', path: '/articoli-frontaliere/x1-parity/', locale: 'it', id: 'x1-parity' } as const;
+      visit(context.path);
+      expect(publishRuntimeArticleBody(context.id, context.locale, recovered, context)).toBe(2);
+      const levels = recoveredArticleSummaryLevels(context, 0, recovered[0]);
+      expect(levels).toBeDefined();
+      expect(reactOutline(markdown)).toEqual(expected);
+      expect(reactOutline(recovered[0], levels)).toEqual(expected);
+      expect(recoveredArticleSummaryLevels(context, 1, recovered[1])).toBeUndefined();
+      expect(recoveredArticleSummaryLevels({ ...context, locale: 'de' }, 0, recovered[0])).toBeUndefined();
+      expect(recoveredArticleSummaryLevels({ ...context, id: 'another-article' }, 0, recovered[0])).toBeUndefined();
+      expect(recoveredArticleSummaryLevels({ ...context, section: 'svizzera' }, 0, recovered[0])).toBeUndefined();
+      expect(recoveredArticleSummaryLevels(context, 0, 'Testo autoritativo')).toBeUndefined();
+
+      const partial = { ...context, id: 'x1-parity-partial' };
+      mergeArticleMetaOverlay('it', {
+        'blog.article.x1-parity-partial.body1': '…',
+        'blog.article.x1-parity-partial.body2': 'Testo autoritativo del secondo segmento.',
+      });
+      expect(publishRuntimeArticleBody(partial.id, partial.locale, recovered, partial)).toBe(1);
+      expect(recoveredArticleSummaryLevels(partial, 0, recovered[0])).toEqual(levels);
+
+      const existing = { ...context, id: 'x1-parity-existing' };
+      mergeArticleMetaOverlay('it', {
+        'blog.article.x1-parity-existing.body1': recovered[0],
+        'blog.article.x1-parity-existing.body2': recovered[1],
+      });
+      expect(publishRuntimeArticleBody(existing.id, existing.locale, recovered, existing)).toBe(0);
+      expect(recoveredArticleSummaryLevels(existing, 0, recovered[0])).toBeUndefined();
+      visit('/articoli-frontaliere/another-article/');
+      expect(recoveredArticleSummaryLevels(partial, 0, recovered[0])).toBeUndefined();
+    } finally {
+      Reflect.deleteProperty(document, 'currentScript');
+      for (const name of ['preview', 'applied', 'deadline']) root.removeAttribute(`data-ft-article-layout-${name}`);
+    }
+  });
+
+  it.each([6, 200])('keeps recovered-summary inline slots at a %s-word threshold', (minWordGap) => {
+    const markdown = [
+      '### In breve', Array<string>(minWordGap - 1).fill('parola').join(' '), '#### Vincoli', '##### Dettagli',
+    ].join('\n\n');
+    const [summary] = cleanupArticleBodySections([{ key: 'body1', text: markdown }]);
+    const content = renderArticleDerivedSectionsHtml([{
+      heading: articleBodySectionLabel('it', 1),
+      html: `<div data-ft-layout-summary-source>${summary.html}</div>${renderArticleLayoutPrefixCommit()}`,
+    }]);
+    document.body.innerHTML = `<main class="seo-static-content"><article class="ft-blog-article" data-ft-layout-static>
+      <div data-ft-layout-opening><div data-ft-layout-header><h1>Titolo</h1></div></div>
+      ${content}</article></main>`;
+    const article = staticArticle()!;
+    const [legacy] = articleBodyPartsFromStaticArticle(article);
+    const context = { section: 'frontaliere', path: `/articoli-frontaliere/x1-slot-${minWordGap}/`, locale: 'it', id: `x1-slot-${minWordGap}` } as const;
+    visit(context.path);
+    function slots(source: string, treatment: boolean, visualLevels?: ReturnType<typeof recoveredArticleSummaryLevels>) {
+      const adKeys: string[] = [];
+      const summary = treatment ? extractArticleEditorialSummary([source]) : null;
+      renderFormattedContent(source, undefined, key => {
+        adKeys.push(key);
+        return null;
+      }, minWordGap, undefined, undefined, undefined, summary ? { ...summary, blocks: [], visualLevels } : undefined);
+      return adKeys;
+    }
+    expect(slots(legacy, false)).toEqual([]);
+    expect(slots(markdown, false)).toEqual(['post-end']);
+    expect(slots(markdown, true)).toEqual(['post-end']);
+
+    const commit = article.querySelector('script[data-ft-layout-prefix-commit]')!;
+    const root = document.documentElement;
+    Object.defineProperty(document, 'currentScript', { configurable: true, value: commit });
+    root.setAttribute('data-ft-article-layout-preview', 'pending');
+    root.setAttribute('data-ft-article-layout-deadline', '60');
+    try {
+      new Function('document', 'performance', commit.textContent!)(document, { now: () => 59 });
+      const parts = articleBodyPartsFromStaticArticle(article);
+      const [recovered] = parts;
+      expect(recovered).toBe(legacy);
+      expect(publishRuntimeArticleBody(context.id, context.locale, parts, context)).toBe(1);
+      const levels = recoveredArticleSummaryLevels(context, 0, recovered);
+      expect(levels).toBeDefined();
+      expect(slots(recovered, true, levels)).toEqual(slots(legacy, true));
     } finally {
       Reflect.deleteProperty(document, 'currentScript');
       for (const name of ['preview', 'applied', 'deadline']) root.removeAttribute(`data-ft-article-layout-${name}`);

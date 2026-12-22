@@ -172,12 +172,7 @@ function assertSummaryBodyRecovery(html: string, locale: Locale) {
     expect(article.querySelector('[data-ft-layout-header] > h1 + [data-ft-layout-summary]')).toBe(source);
     expect(Array.from(source.querySelectorAll('h2, h3, h4'), h => h.tagName)).toEqual(['H2', 'H3', 'H4']);
     expect(article.querySelectorAll('[data-ft-layout-summary], [data-ft-layout-summary-source]')).toHaveLength(1);
-    // Only the moved German summary needs its extra Markdown depth for React.
-    // The rest of the recovered body stays byte-identical.
-    const expectedTreatment = locale === 'de'
-      ? expected.map((part, index) => index === 1 ? part.replace(/^#### Dettagli$/m, '##### Dettagli') : part)
-      : expected;
-    expect(articleBodyPartsFromStaticArticle(article)).toEqual(expectedTreatment);
+    expect(articleBodyPartsFromStaticArticle(article)).toEqual(expected);
   } finally {
     dom.window.close();
   }

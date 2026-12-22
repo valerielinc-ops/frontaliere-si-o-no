@@ -78,7 +78,8 @@ vi.mock('@/components/calculator/ConsultingCTA', () => ({ ConsultingCTA: () => n
 
 import BlogArticles from '@/components/community/BlogArticles';
 import NavigationContext, { type NavigationContextType } from '@/services/NavigationContext';
-import { mergeArticleMetaOverlay } from '@/services/i18n';
+import { loadArticleBody, mergeArticleMetaOverlay } from '@/services/i18n';
+import * as runtimeArticleResolution from '@/services/runtimeArticleResolution';
 import { Analytics } from '@/services/analytics';
 import { updateConsent } from '@/services/consentService';
 import { __resetImageCreditsForTests } from '@/services/imageCredits';
@@ -302,6 +303,25 @@ it('relocates the editorial summary, keeps inline slots and emits one consented 
     delete root.dataset.ftArticleLayoutExposure;
     if (originalConsent === null) localStorage.removeItem(consentKey);
     else localStorage.setItem(consentKey, originalConsent);
+  }
+});
+
+it('ignores recovered outline provenance for an authoritative article body', async () => {
+  stubNetwork(false);
+  vi.mocked(loadArticleBody).mockResolvedValueOnce({ status: 'loaded' });
+  const recoveredOutline = vi.spyOn(runtimeArticleResolution, 'recoveredArticleSummaryLevels')
+    .mockReturnValue(new Map([[0, 6 as const]]));
+  const root = document.documentElement;
+  root.setAttribute('data-ft-article-layout-preview', 'eligible');
+  root.setAttribute('data-ft-article-layout-applied', 'article-detail-layout-v1');
+  try {
+    const page = renderArticle(fixture.treatmentId);
+    await waitFor(() => expect(page.querySelector('[data-ft-layout-summary] h2')?.textContent).toBe('In breve'), WAIT);
+    expect(recoveredOutline).not.toHaveBeenCalled();
+  } finally {
+    recoveredOutline.mockRestore();
+    root.removeAttribute('data-ft-article-layout-preview');
+    root.removeAttribute('data-ft-article-layout-applied');
   }
 });
 
