@@ -1717,6 +1717,26 @@ async function pressInstagramShare({ page, share, editor, caption, account, step
   });
 }
 
+// Since December 2026 the rail has no «Crea»: «Post», «Video in diretta» and «Inserzione» sit in it as entries of their
+// own. The anchor is outside the feed and any dialog, so a post in the feed never stands in for it.
+const INSTAGRAM_RAIL_POST_SELECTOR = ['Post', 'Beitrag', 'Publication']
+  .map((label) => `a[href="#"]:not(main a):not([role="dialog"] a):has(svg[aria-label="${label}"])`)
+  .join(', ');
+
+/** Open the composer. `direct` means the rail's own «Post» entry was used: there is no menu to choose from. */
+async function openInstagramCreate(page, { step, snap, human, guard, timeout, label }) {
+  const create = await required(step, 'create', [
+    page.getByRole('link', { name: RX.igCreate }),
+    page.getByRole('button', { name: RX.igCreate }),
+    page.locator('svg[aria-label="New post"], svg[aria-label="Nuovo post"], svg[aria-label="Neuer Beitrag"], svg[aria-label="Nouvelle publication"]'),
+    page.locator(INSTAGRAM_RAIL_POST_SELECTOR),
+  ], { guard, timeout });
+  const direct = await create.evaluate((element, selector) => element.matches(selector), INSTAGRAM_RAIL_POST_SELECTOR);
+  await clickChecked(page, create, { step, snap, platform: 'instagram', label });
+  await human.pause();
+  return { direct };
+}
+
 /** Publish one video through Instagram's Reel composer. */
 async function instagramReelFlow({ page, files, caption, video, dryRun, human, snap, startUrl = INSTAGRAM_HOME, aiLabelRequired = false, aiLabelMode = 'on', timeouts = {}, step = stepTracker() }) {
   const t = { ...DEFAULT_TIMEOUTS, ...timeouts };
@@ -1729,16 +1749,10 @@ async function instagramReelFlow({ page, files, caption, video, dryRun, human, s
   await dismissKnownInterstitials({ page, platform: 'instagram', step, snap, timeout: t.optional });
 
   const account = await ensureInstagramAccount(page, startUrl, step, guard, t.ui);
-  const create = await required(step, 'create', [
-    page.getByRole('link', { name: RX.igCreate }),
-    page.getByRole('button', { name: RX.igCreate }),
-    page.locator('svg[aria-label="New post"], svg[aria-label="Nuovo post"], svg[aria-label="Neuer Beitrag"], svg[aria-label="Nouvelle publication"]'),
-  ], { guard, timeout: t.ui });
-  await clickChecked(page, create, { step, snap, platform: 'instagram', label: 'Instagram create control for Reel' });
-  await human.pause();
+  const { direct } = await openInstagramCreate(page, { step, snap, human, guard, timeout: t.ui, label: 'Instagram create control for Reel' });
 
   step.set('create-menu');
-  const reelMenu = await findFirst([
+  const reelMenu = direct ? null : await findFirst([
     ...instagramReelMenuCandidates(page),
   ], { guard, timeout: t.optional });
   if (reelMenu) {
@@ -1752,7 +1766,7 @@ async function instagramReelFlow({ page, files, caption, video, dryRun, human, s
     // explicit Reel path preferred and use the normal Post entry only as this
     // bounded, video-validated fallback; a missing menu is still allowed for
     // layouts that opened the upload dialog directly.
-    const postMenu = await findFirst(instagramPostMenuCandidates(page), { guard, timeout: t.optional });
+    const postMenu = direct ? null : await findFirst(instagramPostMenuCandidates(page), { guard, timeout: t.optional });
     if (postMenu) {
       await snap('create-menu');
       await clickChecked(page, postMenu, { step, snap, platform: 'instagram', label: 'Instagram Post menu fallback for Reel' });
@@ -1864,16 +1878,10 @@ async function instagramPostFlow({ page, files, caption, dryRun, human, snap, st
   await dismissKnownInterstitials({ page, platform: 'instagram', step, snap, timeout: t.optional });
 
   const account = await ensureInstagramAccount(page, startUrl, step, guard, t.ui);
-  const create = await required(step, 'create', [
-    page.getByRole('link', { name: RX.igCreate }),
-    page.getByRole('button', { name: RX.igCreate }),
-    page.locator('svg[aria-label="New post"], svg[aria-label="Nuovo post"], svg[aria-label="Neuer Beitrag"], svg[aria-label="Nouvelle publication"]'),
-  ], { guard, timeout: t.ui });
-  await clickChecked(page, create, { step, snap, platform: 'instagram', label: 'Instagram create control' });
-  await human.pause();
+  const { direct } = await openInstagramCreate(page, { step, snap, human, guard, timeout: t.ui, label: 'Instagram create control' });
   // Newer layouts open a small menu (Post / Live / Ad) before the dialog.
   step.set('create-menu');
-  const postMenu = await findFirst(instagramPostMenuCandidates(page), { guard, timeout: t.optional });
+  const postMenu = direct ? null : await findFirst(instagramPostMenuCandidates(page), { guard, timeout: t.optional });
   if (postMenu) {
     await snap('create-menu');
     await clickChecked(page, postMenu, { step, snap, platform: 'instagram', label: 'Instagram Post menu item' });
