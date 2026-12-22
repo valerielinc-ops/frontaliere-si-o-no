@@ -1,21 +1,22 @@
+import cantonSlugFile from '../../data/canton-url-slugs.json';
 import municipalitiesFile from '../../data/canton-municipalities.json';
 import localitiesFile from '../../data/swiss-locality-postal-codes.json';
+import postalCodeFile from '../../data/swiss-postal-code-index.json';
 import {
   cantonNamedByLocation, isSlashSeparatedMultiLocation, splitJobLocation,
 } from '../../scripts/lib/job-location-display.mjs';
-import { resolveSwissPostalCodeCanton } from '../../scripts/lib/swiss-locality-directory.mjs';
 import { swissMunicipalityCantons } from '../../scripts/lib/target-swiss-locations.mjs';
-import { normalizeCityKey } from './cantonResolvers.mjs';
+import { normalizeCityKey, normalizeCitySlug } from './cantonResolvers.mjs';
 
 /**
- * Canton of an archived row, in memory, for the site build only.
+ * Canton of an archived row that records only its place, for the site build.
  *
  * Route claims and page emission accept only an explicit `canton` (#22589),
  * and most archive rows carry just `location`: those pages lost the posting's
- * text. Filling the field once, where the build reads the archive, lets claims,
- * ownership index, disk overflow and emission see the same evidence without an
- * option threaded through each of them. Crawler guards and data writers never
- * go through here: for them a missing `canton` stays missing.
+ * text. `withInferredCanton` returns an in-memory copy with the canton its place
+ * proves. ExpiredArchiveOwnerIndex gives that copy only the slugs no explicit
+ * row claims, so what the explicit evidence publishes never changes. Crawler
+ * guards and data writers never go through here.
  *
  * `resolveKnownJobCanton()` is not usable for this: it takes the first known
  * token, so "Wil SG" and "Buchs SG" become ZH. A page under the wrong canton is
@@ -26,10 +27,19 @@ type ArchivedPlace = {
   location?: unknown;
   addressLocality?: unknown;
   postalCode?: unknown;
+  country?: unknown;
+  countryCode?: unknown;
+  addressCountry?: unknown;
+  salaryCurrency?: unknown;
+};
+type ArchivedSlugs = ArchivedPlace & {
+  previousSlugs?: unknown;
+  previousSlugsByLocale?: unknown;
+  previousSlugCantonByLocale?: unknown;
 };
 
-// The archive repeats a few thousand distinct places over its rows.
-const cantonByPlace = new Map<string, string | null>();
+const SWISS_COUNTRY = /^(?:ch|che|schweiz|suisse|svizzera|svizra|switzerland)$/i;
+const SWISS_POSTAL_CODE = /^(?:CH[- ]?)?(\d{4})$/i;
 
 // "Muri bei Bern", "Hausen am Albis", "Villars-sur-Glâne": people and job
 // boards write the first part alone.
@@ -40,6 +50,8 @@ type PlaceIndex = {
   shortForms: Map<string, Set<string>>;
   /** Official locality -> canton -> postal code. */
   postalCodes: Map<string, Map<string, string>>;
+  /** Postal code -> cantons it serves. */
+  cantonsByPostalCode: Map<string, Set<string>>;
 };
 let placeIndex: PlaceIndex | undefined;
 
@@ -47,6 +59,7 @@ function places(): PlaceIndex {
   if (placeIndex) return placeIndex;
   const shortForms: PlaceIndex['shortForms'] = new Map();
   const postalCodes: PlaceIndex['postalCodes'] = new Map();
+  const cantonsByPostalCode: PlaceIndex['cantonsByPostalCode'] = new Map();
   const addName = (name: string, canton: string): void => {
     const bare = name.replace(/\s*\([A-Z]{2}\)$/, '');
     const forms = bare.includes('/') ? bare.split('/') : [];
@@ -61,13 +74,20 @@ function places(): PlaceIndex {
     for (const name of info.municipalities) addName(name, canton);
   }
   for (const [canton, localities] of Object.entries(localitiesFile.cantons)) {
-    for (const [name, postalCode] of Object.entries(localities)) {
+    for (const [name, rawPostalCode] of Object.entries(localities)) {
       addName(name, canton);
+      const postalCode = String(rawPostalCode);
       const key = normalizeCityKey(name.replace(/\s*\([A-Z]{2}\)$/, ''));
-      postalCodes.set(key, (postalCodes.get(key) ?? new Map<string, string>()).set(canton, String(postalCode)));
+      postalCodes.set(key, (postalCodes.get(key) ?? new Map<string, string>()).set(canton, postalCode));
+      cantonsByPostalCode.set(postalCode, (cantonsByPostalCode.get(postalCode) ?? new Set<string>()).add(canton));
     }
   }
-  placeIndex = { shortForms, postalCodes };
+  // The locality list has one code per place: 8048 Zürich is only in this one.
+  for (const [postalCode, [canton]] of Object.entries(postalCodeFile.postalCodes as Record<string, unknown[]>)) {
+    const cantons = cantonsByPostalCode.get(postalCode) ?? new Set<string>();
+    cantonsByPostalCode.set(postalCode, cantons.add(String(canton)));
+  }
+  placeIndex = { shortForms, postalCodes, cantonsByPostalCode };
   return placeIndex;
 }
 
@@ -87,44 +107,127 @@ function cantonsOfName(city: string): Set<string> {
   return new Set([...owners, ...(places().shortForms.get(key) ?? [])]);
 }
 
-function cantonOfPlace(raw: string): string | null {
-  if (isSlashSeparatedMultiLocation(raw)) return null;
-  const { city, canton: tail } = splitJobLocation(raw, undefined);
-  const owners = cantonsOfName(city.replace(/^\d{4}\s+/, ''));
-  if (tail) {
-    // The named canton wins over homonyms, unless the place exists only in
-    // another one: "Zürich, Bern" lists two cities. `cantonNamedByLocation`
-    // rejects a company "AG" and two different named cantons.
-    if (cantonNamedByLocation(raw) !== tail) return null;
-    return owners.size === 0 || owners.has(tail) ? tail : null;
+type ProvenPlace = { city: string; canton: string; nameIsUnique: boolean };
+
+function readPlace(raw: string): ProvenPlace | null {
+  if (!raw || isSlashSeparatedMultiLocation(raw)) return null;
+  const leadingPostalCode = /^(?:CH[- ]?)?(\d{4})\s+/i.exec(raw);
+  const text = leadingPostalCode ? raw.slice(leadingPostalCode[0].length) : raw;
+  const named = splitJobLocation(text, undefined).canton;
+  const { city, conflict } = splitJobLocation(text, named);
+  // Whatever is still attached to the name is not a Swiss canton or country:
+  // "Rheinfelden (DE)", "Lugano (IT)", "Laufenburg (Baden)".
+  if (conflict || !city || /[(),;|]/.test(city)) return null;
+  const owners = cantonsOfName(city);
+  let canton: string;
+  if (named) {
+    // The written canton settles a homonym, but the place must exist there:
+    // "Zürich, Bern" lists two cities, "Hybrid - SO" and "Remote, be" none.
+    // `cantonNamedByLocation` rejects a company "AG" and two named cantons.
+    if (cantonNamedByLocation(text) !== named || !owners.has(named)) return null;
+    canton = named;
+  } else {
+    if (owners.size !== 1) return null;
+    [canton] = owners;
   }
-  return owners.size === 1 ? [...owners][0] : null;
+  if (leadingPostalCode && !places().cantonsByPostalCode.get(leadingPostalCode[1])?.has(canton)) return null;
+  return { city, canton, nameIsUnique: owners.size === 1 };
 }
 
-/** The single canton the recorded place proves, or `null` when it is unknown or ambiguous. */
-export function unambiguousArchivedCanton(job: ArchivedPlace): string | null {
+// The archive repeats a few thousand distinct places over its rows.
+const placeByText = new Map<string, ProvenPlace | null>();
+
+function provenPlace(job: ArchivedPlace): ProvenPlace | null {
   const raw = String(job.location || job.addressLocality || '').trim();
-  if (!raw) return null;
-  const postalCode = String(job.postalCode ?? '').trim();
-  const key = `${raw}\u0000${postalCode}`;
-  let canton = cantonByPlace.get(key);
-  if (canton === undefined) {
-    canton = cantonOfPlace(raw);
-    const postalCanton = canton ? resolveSwissPostalCodeCanton(postalCode) : '';
-    if (postalCanton && postalCanton !== canton) canton = null;
-    cantonByPlace.set(key, canton);
+  let place = placeByText.get(raw);
+  if (place === undefined) {
+    place = readPlace(raw);
+    placeByText.set(raw, place);
   }
-  return canton;
+  if (!place) return null;
+  // A foreign mark on any field outweighs a name Switzerland also has.
+  for (const country of [job.country, job.countryCode, job.addressCountry]) {
+    if (country && !(typeof country === 'string' && SWISS_COUNTRY.test(country.trim()))) return null;
+  }
+  if (job.salaryCurrency && job.salaryCurrency !== 'CHF') return null;
+  if (/\((?!CH\))[A-Z]{2,3}\)\s*$/i.test(String(job.addressLocality ?? ''))
+    && readPlace(String(job.addressLocality).trim())?.canton !== place.canton) return null;
+  const postalCode = String(job.postalCode ?? '').trim();
+  if (postalCode) {
+    const swiss = SWISS_POSTAL_CODE.exec(postalCode);
+    if (!swiss || !places().cantonsByPostalCode.get(swiss[1])?.has(place.canton)) return null;
+  }
+  return place;
+}
+
+/** The single canton the recorded place proves, or `null` when it is unknown, ambiguous or foreign. */
+export function unambiguousArchivedCanton(job: ArchivedPlace): string | null {
+  return provenPlace(job)?.canton ?? null;
+}
+
+const CANTON_SLUGS = cantonSlugFile.cantons as Record<string, Record<string, string> | undefined>;
+// "wangen-bei-olten", "laufen-b-basel": the city only qualifies another place.
+const QUALIFIER_BEFORE_CITY = /-(?:bei|b|am|an|im|ob|sur|sous|pres|de|di)$/;
+
+/** Does the slug itself end in the row's place, in the row's canton? */
+function slugNamesPlace(slug: string, place: ProvenPlace): boolean {
+  const city = normalizeCitySlug(place.city);
+  const localized = CANTON_SLUGS[place.canton] ?? {};
+  const cantonNames = new Set([place.canton.toLowerCase(),
+    ...['it', 'en', 'de', 'fr'].map((locale) => normalizeCitySlug(localized[locale] ?? ''))]);
+  cantonNames.delete('');
+  const endings = [...cantonNames].map((name) => `${city}-${name}`);
+  if (place.nameIsUnique) endings.push(city);
+  // Published leaves may end in a collision suffix: "-3e787204", "-uiy39n", "-2".
+  const suffix = /-(?:[0-9a-f]{6,12}|(?=[a-z]*\d)[0-9a-z]{6}|\d{1,5})$/i;
+  let leaf = slug.toLowerCase();
+  for (let pass = 0; pass < 3; pass++) {
+    for (const ending of endings) {
+      if (leaf.endsWith(`-${ending}`) && !QUALIFIER_BEFORE_CITY.test(leaf.slice(0, -(ending.length + 1)))) return true;
+    }
+    if (!suffix.test(leaf)) return false;
+    leaf = leaf.replace(suffix, '');
+  }
+  return false;
+}
+
+/** A recorded `canton`, valid or not, is evidence of its own. */
+export function hasRecordedCanton(job: ArchivedPlace): boolean {
+  return Boolean(String(job.canton ?? '').trim());
 }
 
 /**
- * The row itself, or a copy with the proven canton. A `canton` already recorded,
- * valid or not, is evidence of its own and is never replaced.
+ * A copy of the row with the canton its place proves, or `null` when the row
+ * records a canton or proves none. Today's canton says nothing about where an
+ * old alias was served, so the copy keeps only the aliases whose own slug names
+ * the same place, or whose canton the archive recorded for that locale.
  */
-export function withArchivedCanton<T extends object>(job: T): T {
-  if (!job || typeof job !== 'object') return job;
-  const row = job as T & ArchivedPlace;
-  if (row.canton !== undefined && row.canton !== null && String(row.canton).trim()) return job;
-  const canton = unambiguousArchivedCanton(row);
-  return canton ? { ...job, canton } : job;
+export function withInferredCanton<T extends object>(job: T): T | null {
+  const row = job as T & ArchivedSlugs;
+  if (hasRecordedCanton(row)) return null;
+  const place = provenPlace(row);
+  if (!place) return null;
+  const copy: T & ArchivedSlugs = { ...row, canton: place.canton };
+  const named = new Map<unknown, boolean>();
+  const namesPlace = (slug: unknown): boolean => {
+    let result = named.get(slug);
+    if (result === undefined) {
+      result = typeof slug === 'string' && slugNamesPlace(slug, place);
+      named.set(slug, result);
+    }
+    return result;
+  };
+  const byLocale = row.previousSlugsByLocale;
+  if (byLocale && typeof byLocale === 'object') {
+    const recorded = row.previousSlugCantonByLocale as Record<string, Record<string, unknown> | undefined> | undefined;
+    copy.previousSlugsByLocale = Object.fromEntries(Object.entries(byLocale).map(([locale, slugs]) => [
+      locale,
+      Array.isArray(slugs)
+        ? slugs.filter((slug) => namesPlace(slug) || Boolean(recorded?.[locale] && Object.hasOwn(recorded[locale], String(slug))))
+        : slugs,
+    ]));
+  }
+  // The flat list claims every locale: only the slug itself can prove that.
+  if (Array.isArray(row.previousSlugs)) copy.previousSlugs = row.previousSlugs.filter(namesPlace);
+  return copy;
 }

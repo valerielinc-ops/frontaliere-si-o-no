@@ -83,9 +83,6 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
   const leaf = slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
   const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
   const locations = new Set([locality, normalizeCitySlug(city), normalizeCitySlug(raw)]);
-  // "Wil SG, St. Gallen" names its canton twice and is reduced to "Wil", while
-  // the published leaf ends in "wil-sg": the same place in the same canton.
-  if (location.canton) locations.add(normalizeCitySlug(`${city} ${location.canton}`));
   if ([...locations].some((candidate) => endsWith(leaf, candidate))) return true;
   const companySlugs = [
     normalizeCitySlug(job.companyKey || ''),

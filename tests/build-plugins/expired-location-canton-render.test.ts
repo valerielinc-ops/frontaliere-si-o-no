@@ -7,7 +7,7 @@ import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-sto
 
 vi.mock('../../build-plugins/shared/cantonSection', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../build-plugins/shared/cantonSection')>();
-  return { ...actual, ALL_CANTON_CODES: ['TI', 'VS', 'SG', 'ZH'] };
+  return { ...actual, ALL_CANTON_CODES: ['TI', 'VS', 'SG', 'ZH', 'BL'] };
 });
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
@@ -38,7 +38,11 @@ it('renders the archived text of rows without canton only when the place names o
   const sion = 'metzgerin-fleisch-beispiel-sion';
   const wilSg = 'metzgerin-fleisch-beispiel-wil-sg';
   const wil = 'metzgerin-fleisch-beispiel-wil';
+  const moved = 'metzgerin-fleisch-beispiel-aesch-bl';
   const route = (canton: string, slug: string) => buildCanonicalJobDetailPath('de', canton, slug);
+  const routes = (canton: string, slug: string) => Object.fromEntries(
+    (['it', 'en', 'de', 'fr'] as const).map((locale) => [locale, buildCanonicalJobDetailPath(locale, canton, slug)]),
+  );
   try {
     fs.mkdirSync(slices, { recursive: true });
     fs.mkdirSync(dist);
@@ -54,12 +58,13 @@ it('renders the archived text of rows without canton only when the place names o
     // with no memory budget, so their pages come from the disk overflow.
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([archivedRow(sion, 'Sion', 'SITTENTEXT')]));
     const slice = path.join(slices, 'example.json');
-    const sliceBody = JSON.stringify([archivedRow(wilSg, 'Wil SG', 'WILSGTEXT'), archivedRow(wil, 'Wil', 'WILTEXT')]);
+    const sliceBody = JSON.stringify([archivedRow(wilSg, 'Wil SG', 'WILSGTEXT'), archivedRow(wil, 'Wil', 'WILTEXT'), archivedRow(moved, 'Aesch BL', 'AESCHTEXT')]);
     fs.writeFileSync(slice, sliceBody);
     writeAllKnownJobSlugs({
-      [sion]: { de: route('VS', sion) },
-      [wilSg]: { de: route('SG', wilSg) },
-      [wil]: { de: route('SG', wil) },
+      [sion]: routes('VS', sion),
+      [wilSg]: routes('SG', wilSg),
+      [wil]: routes('SG', wil),
+      [moved]: routes('ZH', moved),
     }, root);
     vi.resetModules();
     vi.stubEnv('BUILD_LOCALE', 'de');
@@ -84,6 +89,9 @@ it('renders the archived text of rows without canton only when the place names o
     const placeholder = fs.readFileSync(file('SG', wil), 'utf8');
     expect(placeholder).not.toContain('WILTEXT');
     expect(placeholder).not.toContain('Einhaltung der Hygienevorschriften');
+    // The registry serves this slug in another section: its page stays there.
+    expect(fs.existsSync(file('BL', moved))).toBe(false);
+    expect(fs.readFileSync(file('ZH', moved), 'utf8')).not.toContain('AESCHTEXT');
     // The build fills the canton in memory only.
     expect(fs.readFileSync(slice, 'utf8')).toBe(sliceBody);
   } finally {

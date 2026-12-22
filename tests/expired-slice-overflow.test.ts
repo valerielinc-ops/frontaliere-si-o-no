@@ -27,10 +27,9 @@ describe('expired slice overflow', () => {
     const sliceReader = source.slice(source.indexOf('function* expiredSliceJobs()'), source.indexOf('const sliceAugmented'));
     expect(sliceReader).toMatch(/for\s*\(const sliceFile of listJobsSeoExpiredSliceFiles\(expiredSlicesDir\)\)/);
     const sliceIterator = String.raw`iterateJsonArrayFile\(np\.resolve\(expiredSlicesDir, sliceFile\)\)`;
-    // A row filter needs its own loop, and fills the canton one row at a time.
-    // Every form consumes the file iterator directly.
+    // A row filter needs its own loop. Both forms consume the file iterator directly.
     expect(sliceReader).toMatch(new RegExp(
-      String.raw`^[ 	]*(?:yield\*\s*${sliceIterator}|for\s*\(const (\w+) of ${sliceIterator}\)\s*\{[^{}]*\byield\s+(?:withArchivedCanton\(\1\)|\1\b))`,
+      String.raw`^[ 	]*(?:yield\*\s*${sliceIterator}|for\s*\(const (\w+) of ${sliceIterator}\)\s*\{[^{}]*\byield\s+\1\b)`,
       'm',
     ));
     expect(sliceReader).not.toMatch(/\b(?:readFileSync|readFile)\s*\(/);
