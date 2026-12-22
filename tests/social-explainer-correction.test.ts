@@ -72,6 +72,25 @@ describe('the prompt is built from the constants the validator reads', () => {
     expect(prompt).toContain('Il controllo accetta 120-135 parole');
   });
 
+  it('guida la distribuzione del long nella prima stesura e nei ritocchi', () => {
+    expect(prompt).not.toContain('Distribuzione del parlato nel profilo lungo');
+    const long = loadArticlePrompt(ARTICLE_PROMPT_PATH, 'long');
+    const source = { text: 'Fonte di esempio.' };
+    const standard = buildArticleMessages({ prompt, source });
+    expect(standard[0].content).toBe(prompt);
+    for (const messages of [
+      buildArticleMessages({ prompt: long, source }),
+      buildArticleMessages({ prompt: long, source, previous: '{}', errors: ['scena 5: frase troppo lunga'], patchScenes: [5] }),
+    ]) {
+      const system = messages[0].content;
+      expect(system).toContain('11 scene e punta a 215–225 parole');
+      expect(system).toContain('due frasi brevi, con un punto tra loro');
+      expect(system).toContain(`al massimo ${ARTICLE_EDITORIAL.sentenceMaxWords} parole per frase`);
+      expect(system).toContain('Dopo un ritocco riconta ogni frase cambiata e il totale del copione');
+      expect(system).toContain('ogni condizione della fonte');
+    }
+  });
+
   it('allows three correction rounds', () => {
     expect(MAX_CORRECTION_ROUNDS).toBe(3);
   });
