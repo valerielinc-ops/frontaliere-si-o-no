@@ -21,6 +21,7 @@ import {
 } from 'firebase-admin/app';
 import { getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { slugifyCrossingName, BORDER_CROSSINGS } from './borderCrossingsData.js';
+import { routedCrossingAllowance, selectRoutedCrossings } from './lib/trafficRoutingPace.js';
 import { borderWaitStatus, trafficMinutes } from './borderWaitQuality.js';
 import {
   TRAFFIC_PROVIDER_SPECS,
@@ -32,7 +33,8 @@ import {
   isRetryableReservationError,
   isTransientProviderRefusal,
   providerBudgetExhaustedError,
-  reserveTrafficProviderRequest,
+  readTrafficProviderUsage,
+ reserveTrafficProviderRequest,
 } from './trafficProviderMesh.js';
 
 // Re-export so callers that previously imported from this module keep working.
@@ -546,13 +548,17 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
  const firstEligibleProvider = preflight && providerChain.find(
   ({ id }) => !options.providerRuntime.disabled.has(id),
  );
- const [crossingResult] = await Promise.allSettled([
-  preflight
-   && preflight.value.provider === firstEligibleProvider?.id
-   && segments.crossing.every((coordinate, index) => coordinate === preflight.segment[index])
-   ? preflight.value
-   : segmentFetcher(...segments.crossing),
- ]);
+ // A crossing paced out of this run spends no routing request at all and
+ // publishes the same `unavailable` record as a crossing nobody could measure.
+ const [crossingResult] = options.routingPaced
+  ? [{ status: 'skipped' }]
+  : await Promise.allSettled([
+   preflight
+    && preflight.value.provider === firstEligibleProvider?.id
+    && segments.crossing.every((coordinate, index) => coordinate === preflight.segment[index])
+    ? preflight.value
+    : segmentFetcher(...segments.crossing),
+  ]);
  const selectedCrossingProvider = crossingResult.status === 'fulfilled'
   ? crossingResult.value.provider
   : null;
@@ -612,7 +618,7 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
   ? [...observedProviders][0]
   : observedProviders.size > 1
    ? 'traffic-mesh'
-   : provider;
+   : options.routingPaced ? 'unavailable' : provider;
 
  // A camera can corroborate an attested route or provide an estimate when
  // routing cannot measure the wait. Keep the latter distinct from live data.
@@ -902,6 +908,22 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
  };
  console.log(`🚦 Starting traffic collection for ${BORDER_CROSSINGS.length} crossings via ${selectedProvider} (provider mesh)…`);
 
+ // Spread the month's TomTom allowance over the slots that are left instead of
+ // measuring every crossing until the counter stops the whole map.
+ let routedNames = null;
+ if (selectedProvider === 'tomtom') {
+  const now = options.routingMeasurementAt instanceof Date ? options.routingMeasurementAt : new Date();
+  const usage = await readTrafficProviderUsage('tomtom', 'route', now);
+  if (usage) {
+   const allowance = routedCrossingAllowance({ ...usage, now });
+   if (allowance < BORDER_CROSSINGS.length) {
+    routedNames = selectRoutedCrossings(BORDER_CROSSINGS, allowance);
+    console.log(`⏳ TomTom pacing: ${routedNames.size}/${BORDER_CROSSINGS.length} crossings routed this run `
+     + `(${usage.used}/${usage.budget} requests used this month)`);
+   }
+  }
+ }
+
  const results = [];
  let errors = 0;
  const batchSize = selectedSpec?.batchSize ?? 5;
@@ -910,9 +932,11 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
   const chunk = BORDER_CROSSINGS.slice(i, i + batchSize);
   const settled = await Promise.allSettled(chunk.map((crossing, index) => fetchCrossingTraffic(
    crossing,
-   i === 0 && index === 0 && crossingMeasurement
-    ? { ...effectiveOptions, [preflightCrossing]: crossingMeasurement }
-    : effectiveOptions,
+   routedNames && !routedNames.has(crossing.name)
+    ? { ...effectiveOptions, routingPaced: true }
+    : i === 0 && index === 0 && crossingMeasurement
+     ? { ...effectiveOptions, [preflightCrossing]: crossingMeasurement }
+     : effectiveOptions,
   )));
   for (let j = 0; j < settled.length; j++) {
    const result = settled[j];

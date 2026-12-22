@@ -518,6 +518,28 @@ function ensureAdminApp() {
 }
 
 /**
+ * Units already spent in the current period of an operation's first limit.
+ * Read-only and advisory: the reservation below stays the spending guard.
+ * Returns `null` when the ledger cannot be trusted.
+ */
+export async function readTrafficProviderUsage(providerId, operation = 'route', now = new Date()) {
+  const [limit] = providerQuotaDefinition(providerId, operation).limits;
+  try {
+    ensureAdminApp();
+    const snap = await getFirestore().collection('meta')
+      .doc(limit.documentId ?? `trafficProviderQuota-${limit.quotaScope}`)
+      .get();
+    const data = snap.exists ? snap.data() : {};
+    if ((data.period ?? data.month) !== periodKey(limit.period, now)) return { used: 0, budget: limit.budget };
+    const used = parsePersistedInteger(data.count);
+    return Number.isSafeInteger(used) ? { used, budget: limit.budget } : null;
+  } catch (error) {
+    console.warn(`⚠️ ${providerId}/${operation} usage unreadable — no pacing this run: ${error.message}`);
+    return null;
+  }
+}
+
+/**
  * Reserve a full provider run before sending a request. A failed reservation
  * is fail-closed: the caller must rotate to another provider or webcam.
  */
