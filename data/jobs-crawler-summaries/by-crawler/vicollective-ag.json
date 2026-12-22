@@ -1,10 +1,10 @@
 {
   "key": "vicollective-ag",
   "label": "ViCOLLECTIVE AG",
-  "generatedAt": "2026-12-22T11:37:13.844Z",
-  "total": 2,
-  "discovered": 2,
-  "parsed": 2,
+  "generatedAt": "2026-12-22T22:17:15.081Z",
+  "total": 3,
+  "discovered": 3,
+  "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "vicollective-ag",
@@ -12,7 +12,7 @@
       "https://vicollective.jobs.personio.com/"
     ],
     "phase": "detail",
-    "pages": 4,
+    "pages": 5,
     "httpStatuses": [
       {
         "status": 200,
@@ -29,6 +29,10 @@
       {
         "status": 200,
         "url": "https://vicollective.jobs.personio.com/job/2923875"
+      },
+      {
+        "status": 200,
+        "url": "https://vicollective.jobs.personio.com/job/2930101"
       }
     ],
     "listingTerminalStatus": 200,
@@ -39,23 +43,70 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 2,
-  "detailCandidates": 2,
+  "written": 3,
+  "detailCandidates": 3,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 7248,
-  "avgDurationMs": 7248,
+  "durationMs": 11510,
+  "avgDurationMs": 11510,
   "durationHistory": [
-    7248
+    11510
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "id": "vicollective-ag-73e930e39d14",
+      "slug": "aushilfe-getrankeabfullung-m-w-d-eglisau-zurich-vicollective-ag-ch",
+      "company": "ViCOLLECTIVE AG",
+      "companyKey": "vicollective-ag",
+      "companyDomain": "vicollective.jobs.personio.com",
+      "title": "Aushilfe Getränkeabfüllung (m/w/d)",
+      "location": "Eglisau, Zürich",
+      "canton": "ZH",
+      "url": "https://vicollective.jobs.personio.com/job/2930101",
+      "source": "ViCOLLECTIVE AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T22:17:07.325Z",
+      "addressLocality": "Eglisau",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8193",
+      "streetAddress": "Rheinsfelderstrasse 43b",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://vicollective.jobs.personio.com/job/2930101",
+      "needsRetranslation": true,
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T22:17:07.325Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:17:07.325Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
@@ -71,7 +122,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2923875",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:37:09.749Z",
+      "crawledAt": "2026-12-22T22:17:07.322Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -94,7 +145,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T11:37:09.749Z",
+      "validThrough": "2027-03-07T22:17:07.322Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -116,7 +167,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2900296",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:37:09.747Z",
+      "crawledAt": "2026-12-22T22:17:07.316Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -139,7 +190,7 @@
       "salaryMax": 122500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:37:09.747Z",
+      "validThrough": "2027-03-02T22:17:07.316Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -150,5 +201,5 @@
       }
     }
   ],
-  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
+  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
 }

@@ -171,7 +171,8 @@
       "vendeur-vendeuse-denner-2-aa954b16",
       "vendeur-vendeuse-denner-3",
       "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-2"
+      "vendeur-vendeuse-denner-2",
+      "vendeur-vendeuse-denner-47c3d3a9"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -216,6 +217,7 @@
         "vendeur-vendeuse-denner-2-4e66617e",
         "vendeur-vendeuse-denner-3-676ecd4d",
         "vendeur-vendeuse-denner-2-aa954b16",
+        "vendeur-vendeuse-denner-47c3d3a9",
         "vendeur-vendeuse-denner",
         "vendeur-vendeuse-denner-3",
         "vendeur-vendeuse-denner-2"
@@ -235,6 +237,7 @@
         "vendeur-vendeuse-denner-2-4e66617e",
         "vendeur-vendeuse-denner-3-676ecd4d",
         "vendeur-vendeuse-denner-2-aa954b16",
+        "vendeur-vendeuse-denner-47c3d3a9",
         "vendeur-vendeuse-denner",
         "vendeur-vendeuse-denner-3",
         "vendeur-vendeuse-denner-2"
@@ -424,7 +427,8 @@
         "vendeur-vendeuse-denner-2-4e66617e": "VD",
         "vendeur-vendeuse-denner-3-676ecd4d": "VD",
         "vendeur-vendeuse-denner-2-aa954b16": "VD",
-        "vendeur-vendeuse-denner-959e945b": "VD"
+        "vendeur-vendeuse-denner-959e945b": "VD",
+        "vendeur-vendeuse-denner-47c3d3a9": "VD"
       },
       "de": {
         "verkaufer-verkaufer-denner-avry-centre-fr": "FR",
@@ -440,7 +444,8 @@
         "vendeur-vendeuse-denner-2-4e66617e": "VD",
         "vendeur-vendeuse-denner-3-676ecd4d": "VD",
         "vendeur-vendeuse-denner-2-aa954b16": "VD",
-        "vendeur-vendeuse-denner-959e945b": "VD"
+        "vendeur-vendeuse-denner-959e945b": "VD",
+        "vendeur-vendeuse-denner-47c3d3a9": "VD"
       },
       "fr": {
         "vendeur-vendeuse-denner-fully": "VS",
@@ -3700,7 +3705,57 @@
         "verkaufer-in-denner-51bd5f39": "BE"
       }
     },
-    "canton": "BE"
+    "canton": "BE",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "venditore-denner-weinfelden",
+        "path": "/cerca-lavoro-ticino/venditore-denner-weinfelden",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "venditore-denner-weinfelden",
+        "path": "/en/find-jobs-thurgau/venditore-denner-weinfelden",
+        "canton": "TG"
+      },
+      {
+        "locale": "de",
+        "slug": "venditore-denner-weinfelden",
+        "path": "/de/jobs-im-thurgau/venditore-denner-weinfelden",
+        "canton": "TG"
+      },
+      {
+        "locale": "fr",
+        "slug": "venditore-denner-weinfelden",
+        "path": "/fr/trouver-emploi-thurgovie/venditore-denner-weinfelden",
+        "canton": "TG"
+      },
+      {
+        "locale": "it",
+        "slug": "addetto-a-alle-vendite-denner-wetzikon",
+        "path": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-wetzikon",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-alle-vendite-denner-wetzikon",
+        "path": "/en/find-jobs-zurich/addetto-a-alle-vendite-denner-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-alle-vendite-denner-wetzikon",
+        "path": "/de/jobs-in-zurich/addetto-a-alle-vendite-denner-wetzikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-alle-vendite-denner-wetzikon",
+        "path": "/fr/trouver-emploi-zurich/addetto-a-alle-vendite-denner-wetzikon",
+        "canton": "ZH"
+      }
+    ]
   },
   {
     "slug": "vice-direttoredifiliale-denner-hochdorf",
@@ -4329,6 +4384,7 @@
         "stv-filialleiter-in-denner-e1abb2c2",
         "stv-filialleiter-in-denner-c446b0bb",
         "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
+        "stv-filialleiter-in-denner-21eff75c",
         "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4",
         "stv-filialleiter-in-denner-ag-richterswil-xb78n5",
         "stv-filialleiter-in-denner-abadc262",
@@ -9721,6 +9777,7 @@
         "assistent-in-filialleitung-denner-10",
         "assistent-in-filialleitung-denner-5c703029",
         "assistent-in-filialleitung-denner",
+        "assistant-branch-manager-denner-schiers-4771ecac",
         "assistant-branch-manager-denner-schiers"
       ],
       "de": [
@@ -10311,8 +10368,8 @@
       "verkaufer-in-denner-c8d68120",
       "verkaufer-in-denner-47e482e9",
       "verkaufer-in-denner-89adc01f",
-      "verkaufer-in-denner-oftringen",
-      "verkaufer-in-denner-oftringen-ec1531ca"
+      "verkaufer-in-denner-oftringen-ec1531ca",
+      "verkaufer-in-denner-oftringen"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -16144,6 +16201,7 @@
         "seller-denner-ag-basel-66c0e2",
         "verkaufer-in-denner-ag-basel-j9jhrv",
         "verkaufer-in-denner-basel",
+        "vendeur-denner-ag-basel-66c0e2-96a134a1",
         "seller-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel-25bcd4",
         "seller-denner-ag-basel-129873",
@@ -25844,8 +25902,8 @@
       "salesperson-paid-hourly-denner-laufen",
       "vendeur-euse-remunere-e-a-l-heure-denner-laufen",
       "venditore-venditrice-con-salario-orario-denner-laufen",
-      "verkaufer-in-im-stundenlohn-denner-oftringen",
-      "verkaufer-in-im-stundenlohn-denner-oftringen-f540cfbc"
+      "verkaufer-in-im-stundenlohn-denner-oftringen-f540cfbc",
+      "verkaufer-in-im-stundenlohn-denner-oftringen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -73010,9 +73068,9 @@
       "verkaufer-in-denner-schlieren-30dbc689",
       "verkaufer-in-denner-urdorf-18af8654",
       "verkaufer-in-denner-urdorf-3ff21dba",
+      "verkaufer-in-denner-urdorf-50d48030",
       "verkaufer-in-denner-urdorf",
-      "verkaufer-in-denner-schlieren",
-      "verkaufer-in-denner-urdorf-50d48030"
+      "verkaufer-in-denner-schlieren"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -74585,10 +74643,10 @@
       "vendeur-vendeuse-denner-2-a3e4edaf",
       "vendeur-vendeuse-denner-7d5a1e97",
       "vendeur-vendeuse-denner-2-0e8af002",
-      "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-2",
       "vendeur-vendeuse-denner-2-aa954b16",
-      "vendeur-vendeuse-denner-959e945b"
+      "vendeur-vendeuse-denner-959e945b",
+      "vendeur-vendeuse-denner",
+      "vendeur-vendeuse-denner-2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -77880,6 +77938,7 @@
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
         "assistent-in-filialleitung-denner-13",
         "assistant-e-de-direction-de-succursale-denner-zug",
+        "assistant-branch-manager-denner-zug-f212ead4",
         "assistant-branch-manager-denner-zug"
       ],
       "fr": [
@@ -78083,6 +78142,7 @@
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
         "assistent-in-filialleitung-denner-13",
         "assistant-branch-manager-denner-zug",
+        "assistant-e-de-direction-de-succursale-denner-zug-efa1ae72",
         "assistant-e-de-direction-de-succursale-denner-zug"
       ],
       "de": [
@@ -80839,8 +80899,8 @@
       "vendeur-vendeuse-denner-b91faa04",
       "vendeur-vendeuse-denner-e7d8c08e",
       "vendeur-vendeuse-denner-47c3d3a9",
-      "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-959e945b"
+      "vendeur-vendeuse-denner-959e945b",
+      "vendeur-vendeuse-denner"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -154200,7 +154260,8 @@
         "etudiant-etudiante-denner-le-mont-sur-lausanne",
         "studente-studentessa-denner-murten",
         "etudiant-etudiante-denner-sa-la-chaux-de-fonds-gmmleo",
-        "etudiant-etudiante-denner-yverdon-les-bains"
+        "etudiant-etudiante-denner-yverdon-les-bains",
+        "etudiant-etudiante-denner-becf41ef"
       ]
     },
     "postalCode": "3280",

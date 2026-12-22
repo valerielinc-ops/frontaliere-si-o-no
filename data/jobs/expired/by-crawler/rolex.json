@@ -266,6 +266,9 @@
       "de": [
         "operateur-polyvalent-terminaison-h-f-rolex-ch-59b16e0b",
         "operateur-polyvalent-terminaison-h-f-rolex-ch"
+      ],
+      "fr": [
+        "operateur-polyvalent-terminaison-h-f-rolex-ch-59b16e0b"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -433,48 +436,53 @@
       "it": "responsabile-del-progetto-m-f-rolex-bienne",
       "en": "project-manager-m-f-rolex-bienne-gzgaly",
       "de": "projektmanager-m-w-rolex-bienne",
-      "fr": "charge-de-projets-h-f-rolex-ch"
+      "fr": "charge-de-projets-h-f-rolex-ch-73ad5664"
     },
     "sector": "Luxury / Watchmaking (Manufacturing)",
     "expiredAt": "2026-12-18T23:11:56.372Z",
     "previousSlugs": [
-      "charge-de-projets-h-f-rolex-ch",
       "charge-de-projets-h-f-rolex-ch-2",
       "project-manager-m-f-rolex-bienne",
-      "charge-de-projets-amelioration-des-processus-h-f-rolex-ch"
+      "charge-de-projets-amelioration-des-processus-h-f-rolex-ch",
+      "charge-de-projets-h-f-rolex-ch"
     ],
     "previousSlugsByLocale": {
       "fr": [
-        "charge-de-projets-amelioration-des-processus-h-f-rolex-ch"
+        "charge-de-projets-amelioration-des-processus-h-f-rolex-ch",
+        "charge-de-projets-h-f-rolex-ch-73ad5664"
       ],
       "it": [
-        "charge-de-projets-h-f-rolex-ch",
+        "charge-de-projets-h-f-rolex-ch-73ad5664",
         "charge-de-projets-h-f-rolex-ch-2",
-        "charge-de-projets-amelioration-des-processus-h-f-rolex-ch"
+        "charge-de-projets-amelioration-des-processus-h-f-rolex-ch",
+        "charge-de-projets-h-f-rolex-ch"
       ],
       "en": [
-        "charge-de-projets-h-f-rolex-ch",
-        "project-manager-m-f-rolex-bienne"
+        "charge-de-projets-h-f-rolex-ch-73ad5664",
+        "project-manager-m-f-rolex-bienne",
+        "charge-de-projets-h-f-rolex-ch"
       ],
       "de": [
+        "charge-de-projets-h-f-rolex-ch-73ad5664",
         "charge-de-projets-h-f-rolex-ch"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "charge-de-projets-h-f-rolex-ch": "BE",
         "charge-de-projets-h-f-rolex-ch-2": "BE",
-        "charge-de-projets-amelioration-des-processus-h-f-rolex-ch": "BE"
+        "charge-de-projets-amelioration-des-processus-h-f-rolex-ch": "BE",
+        "charge-de-projets-h-f-rolex-ch-73ad5664": "BE"
       },
       "en": {
-        "charge-de-projets-h-f-rolex-ch": "BE",
-        "project-manager-m-f-rolex-bienne": "BE"
+        "project-manager-m-f-rolex-bienne": "BE",
+        "charge-de-projets-h-f-rolex-ch-73ad5664": "BE"
       },
       "de": {
-        "charge-de-projets-h-f-rolex-ch": "BE"
+        "charge-de-projets-h-f-rolex-ch-73ad5664": "BE"
       },
       "fr": {
-        "charge-de-projets-amelioration-des-processus-h-f-rolex-ch": "BE"
+        "charge-de-projets-amelioration-des-processus-h-f-rolex-ch": "BE",
+        "charge-de-projets-h-f-rolex-ch-73ad5664": "BE"
       }
     },
     "postalCode": "3001",
@@ -15957,7 +15965,33 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://www.carrieres-rolex.com/rolex/job/gen%c3%a8ve-manager-infrastructure-critique-&-syst%c3%a8mes-mes-%28hf%29-gen%c3%a8/1386941633",
-    "firstSeenAt": "2026-06-10T07:53:29.166Z"
+    "firstSeenAt": "2026-06-10T07:53:29.166Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "responsabile-di-prossimita-infrastruttura-critica-e-sistemi-mes-h-f-rolex-geneve",
+        "path": "/cerca-lavoro-ticino/responsabile-di-prossimita-infrastruttura-critica-e-sistemi-mes-h-f-rolex-geneve",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "responsabile-di-prossimita-infrastruttura-critica-e-sistemi-mes-h-f-rolex-geneve",
+        "path": "/en/find-jobs-geneva/responsabile-di-prossimita-infrastruttura-critica-e-sistemi-mes-h-f-rolex-geneve",
+        "canton": "GE"
+      },
+      {
+        "locale": "de",
+        "slug": "responsabile-di-prossimita-infrastruttura-critica-e-sistemi-mes-h-f-rolex-geneve",
+        "path": "/de/jobs-in-genf/responsabile-di-prossimita-infrastruttura-critica-e-sistemi-mes-h-f-rolex-geneve",
+        "canton": "GE"
+      },
+      {
+        "locale": "fr",
+        "slug": "responsabile-di-prossimita-infrastruttura-critica-e-sistemi-mes-h-f-rolex-geneve",
+        "path": "/fr/trouver-emploi-geneve/responsabile-di-prossimita-infrastruttura-critica-e-sistemi-mes-h-f-rolex-geneve",
+        "canton": "GE"
+      }
+    ]
   },
   {
     "slug": "cfc-produzione-orologio-apprendimento-rolex-bienne",

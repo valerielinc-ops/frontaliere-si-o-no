@@ -268,18 +268,22 @@
     "previousSlugsByLocale": {
       "it": [
         "operateur-de-production-4-8-siegfried-ch-cba46b23",
-        "operateur-de-production-4-8-siegfried-evionnaz"
+        "operateur-de-production-4-8-siegfried-evionnaz",
+        "operateur-de-production-4-8-siegfried-ch"
       ],
       "de": [
         "operateur-de-production-4-8-siegfried-evionnaz-46d15f7d",
-        "operateur-de-production-4-8-siegfried-ch-cba46b23"
+        "operateur-de-production-4-8-siegfried-ch-cba46b23",
+        "produktionsbetrieb-4-8-siegfried-evionnaz"
       ],
       "en": [
         "operateur-de-production-4-8-siegfried-ch-cba46b23",
-        "operateur-de-production-4-8-siegfried-evionnaz"
+        "operateur-de-production-4-8-siegfried-evionnaz",
+        "production-operator-4-8-siegfried-evionnaz"
       ],
       "fr": [
-        "operateur-de-production-4-8-siegfried-evionnaz-46d15f7d"
+        "operateur-de-production-4-8-siegfried-evionnaz-46d15f7d",
+        "operateur-de-production-4-8-siegfried-ch"
       ]
     },
     "postalCode": "1902",
@@ -294,26 +298,33 @@
       "it": {
         "operatore-di-produzione-4-8-siegfried-evionnaz-2f4325-60e96569": "VS",
         "operateur-de-production-4-8-siegfried-ch-cba46b23": "VS",
-        "operateur-de-production-4-8-siegfried-evionnaz": "VS"
+        "operateur-de-production-4-8-siegfried-evionnaz": "VS",
+        "operateur-de-production-4-8-siegfried-ch": "VS"
       },
       "en": {
         "production-operator-4-8-siegfried-evionnaz-dd016bc0": "VS",
         "operateur-de-production-4-8-siegfried-ch-cba46b23": "VS",
-        "operateur-de-production-4-8-siegfried-evionnaz": "VS"
+        "operateur-de-production-4-8-siegfried-evionnaz": "VS",
+        "production-operator-4-8-siegfried-evionnaz": "VS"
       },
       "de": {
         "produktionsbetrieb-4-8-siegfried-evionnaz-7791f9aa": "VS",
         "operateur-de-production-4-8-siegfried-evionnaz-46d15f7d": "VS",
-        "operateur-de-production-4-8-siegfried-ch-cba46b23": "VS"
+        "operateur-de-production-4-8-siegfried-ch-cba46b23": "VS",
+        "produktionsbetrieb-4-8-siegfried-evionnaz": "VS"
       },
       "fr": {
         "operateur-de-production-4-8-siegfried-ch-cba46b23": "VS",
-        "operateur-de-production-4-8-siegfried-evionnaz-46d15f7d": "VS"
+        "operateur-de-production-4-8-siegfried-evionnaz-46d15f7d": "VS",
+        "operateur-de-production-4-8-siegfried-ch": "VS"
       }
     },
     "previousSlugs": [
       "operateur-de-production-4-8-siegfried-evionnaz",
-      "operateur-de-production-4-8-siegfried-evionnaz-46d15f7d"
+      "operateur-de-production-4-8-siegfried-evionnaz-46d15f7d",
+      "operateur-de-production-4-8-siegfried-ch",
+      "produktionsbetrieb-4-8-siegfried-evionnaz",
+      "production-operator-4-8-siegfried-evionnaz"
     ],
     "sourceIdentityHistory": [
       {
@@ -325,6 +336,38 @@
         "sourceIdentity": "url:https://siegfried.wd103.myworkdayjobs.com/en/external/job/evionnaz/oprateur-de-production-4-8_r26_839",
         "firstSeenAt": "2026-04-13T11:14:42.687Z",
         "title": "Opérateur de production 4*8"
+      }
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "path": "/cerca-lavoro-ticino/operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "path": "/en/find-jobs-valais/operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "canton": "VS"
+      },
+      {
+        "locale": "de",
+        "slug": "operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "path": "/de/jobs-im-wallis/operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "canton": "VS"
+      },
+      {
+        "locale": "fr",
+        "slug": "operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "path": "/fr/trouver-emploi-valais/operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "canton": "VS"
+      },
+      {
+        "locale": "it",
+        "slug": "operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "path": "/cerca-lavoro-vallese/operatore-di-produzione-4-8-siegfried-evionnaz-2f4325",
+        "canton": "VS"
       }
     ]
   },
@@ -424,21 +467,26 @@
     "previousSlugsByLocale": {
       "it": [
         "lab-technician-ad-siegfried-ch-98f8cdad",
+        "lab-techniker-ad-siegfried-evionnaz",
         "lab-technician-ad-siegfried-ch"
       ],
       "en": [
         "nb-t-a-siegfried-evionnaz",
         "lab-technician-ad-siegfried-ch-98f8cdad",
+        "lab-techniker-ad-siegfried-evionnaz",
         "lab-technician-ad-siegfried-ch"
       ],
       "de": [
         "labotechniker-ad-siegfried-evionnaz",
         "lab-technician-ad-siegfried-ch-98f8cdad",
+        "lab-techniker-ad-siegfried-evionnaz-907064a2",
         "lab-technician-ad-siegfried-ch",
         "lab-techniker-ad-siegfried-evionnaz"
       ],
       "fr": [
-        "technicien-de-laboratoire-ad-siegfried-evionnaz"
+        "technicien-de-laboratoire-ad-siegfried-evionnaz",
+        "lab-technician-ad-siegfried-ch-98f8cdad",
+        "lab-techniker-ad-siegfried-evionnaz"
       ]
     },
     "postalCode": "1902",

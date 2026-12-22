@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gmo",
-  "assembledAt": "2026-12-22T11:34:11.359Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T22:09:19.356Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "gmo-06d32a1fe66e",
@@ -35,7 +35,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-assistant-en-pediatrie-4",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.984Z",
+      "crawledAt": "2026-12-22T22:09:00.426Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -84,91 +84,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.984Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gmo-785f6aa1a91e",
-      "slug": "generalista-internista-medico-fmh-gmo-1213-onex-785f6aa1",
-      "slugByLocale": {
-        "it": "generalista-internista-medico-fmh-gmo-1213-onex-785f6aa1",
-        "en": "generalist-internist-physician-fmh-gmo-1213-onex-785f6aa1",
-        "de": "generalist-internist-arzt-fmh-gmo-1213-onex-785f6aa1",
-        "fr": "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-      },
-      "slugDisambiguator": "785f6aa1",
-      "company": "gmo",
-      "companyKey": "gmo",
-      "companyDomain": "arsante.ch",
-      "title": "Médecin interniste généraliste FMH",
-      "titleByLocale": {
-        "it": "Generalista internista medico FMH",
-        "en": "Generalist internist physician FMH",
-        "de": "Generalist Internist Arzt FMH",
-        "fr": "Médecin interniste généraliste FMH"
-      },
-      "description": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex.\nEn tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant.\nVotre environnement de travail :\nSi vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité.\n• Flexibilité et Autonomie professionnelle :\n• Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles.\n• Requis :\n• Droit de pratique et autorisation de facturer à la charge de l’AOS\n• Intéressé·e ? Envoyez-nous votre candidature !",
-      "descriptionByLocale": {
-        "it": "Per arricchire la nostra offerta medica e servire meglio la popolazione locale, stiamo cercando un Internist Medical Officer titolare di FMH Generalist, pronto per essere coinvolto nel nostro team dinamico in Cité Generations - Health House in Onex.\nIn qualità di professionista indipendente, avrete l'opportunità di seguire i vostri pazienti nel reparto medicina interna, partecipando alle attività di servizio di emergenza. Questo vi permetterà di diversificare le vostre competenze in un ambiente stimolante.\nIl vostro ambiente di lavoro:\nSe state progettando di passare a una pratica privata, vi offriamo uno spazio multidisciplinare ideale. Vi forniamo tutti gli strumenti necessari per garantire una pratica medica di alta qualità.\n• Flessibilità e autonomia professionale:\n• Scegli il tuo tasso di attività in base alle tue aspirazioni professionali e personali.\n• Richiesto:\n• Diritto di pratica e di autorizzazione ad addebitare AOS\n• Interessante? Inviaci la tua richiesta!",
-        "en": "To enrich our medical offer and better serve the local population, we are looking for an Internist Medical Officer FMH holder Generalist, ready to get involved in our dynamic team in Cité Generations - Health House in Onex.\nAs an independent professional, you will have the opportunity to follow your patients in the internal medicine department while participating in the emergency service activities. This will allow you to diversify your skills in a stimulating environment.\nYour work environment:\nIf you are planning to move to a private practice, we offer you an ideal multidisciplinary space. We provide you with all the necessary tools to guarantee high quality medical practice.\n• Flexibility and professional autonomy:\n• Choose your activity rate according to your professional and personal aspirations.\n• Required:\n• Right of practice and authorisation to charge AOS\n• Interested? Send us your application!",
-        "de": "Um unser medizinisches Angebot zu bereichern und der lokalen Bevölkerung besser zu dienen, suchen wir einen Internist Medical Officer FMH Generalist, der bereit ist, sich in unserem dynamischen Team in Cité Generations - Health House in Onex zu engagieren.\nAls unabhängiger Fachmann haben Sie die Möglichkeit, Ihren Patienten in der internen Medizinabteilung zu folgen, während Sie an den Notfallaktivitäten teilnehmen. Dies ermöglicht es Ihnen, Ihre Fähigkeiten in einer anregenden Umgebung zu diversifizieren.\nIhr Arbeitsumfeld:\nWenn Sie planen, in eine Privatpraxis zu ziehen, bieten wir Ihnen einen idealen multidisziplinären Raum. Wir stellen Ihnen alle notwendigen Werkzeuge zur Verfügung, um eine qualitativ hochwertige medizinische Praxis zu gewährleisten.\n• Flexibilität und berufliche Autonomie:\n• Wählen Sie Ihre Aktivitätsrate nach Ihren beruflichen und persönlichen Ambitionen.\n• Vorgeschrieben:\n• Ausübungsrecht und Ermächtigung zur Erhebung von AOS\n• Interessiert? Schicken Sie uns Ihre Bewerbung!",
-        "fr": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex.\nEn tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant.\nVotre environnement de travail :\nSi vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité.\n• Flexibilité et Autonomie professionnelle :\n• Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles.\n• Requis :\n• Droit de pratique et autorisation de facturer à la charge de l’AOS\n• Intéressé·e ? Envoyez-nous votre candidature !"
-      },
-      "location": "1213 Onex",
-      "canton": "GE",
-      "url": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
-      "source": "gmo Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.983Z",
-      "addressLocality": "Onex",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1213",
-      "category": "health",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-        ],
-        "en": [
-          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-        ],
-        "de": [
-          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-        ]
-      },
-      "firstSeenAt": "2026-09-29T21:15:39.486Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Onex",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.983Z",
+      "validThrough": "2027-01-21T22:09:00.426Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +119,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-expert-18",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.983Z",
+      "crawledAt": "2026-12-22T22:09:00.424Z",
       "addressLocality": "Petit-Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -254,7 +170,91 @@
       },
       "streetAddress": "Petit-Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.983Z",
+      "validThrough": "2027-01-21T22:09:00.424Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gmo-785f6aa1a91e",
+      "slug": "generalista-internista-medico-fmh-gmo-1213-onex-785f6aa1",
+      "slugByLocale": {
+        "it": "generalista-internista-medico-fmh-gmo-1213-onex-785f6aa1",
+        "en": "generalist-internist-physician-fmh-gmo-1213-onex-785f6aa1",
+        "de": "generalist-internist-arzt-fmh-gmo-1213-onex-785f6aa1",
+        "fr": "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+      },
+      "slugDisambiguator": "785f6aa1",
+      "company": "gmo",
+      "companyKey": "gmo",
+      "companyDomain": "arsante.ch",
+      "title": "Médecin interniste généraliste FMH",
+      "titleByLocale": {
+        "it": "Generalista internista medico FMH",
+        "en": "Generalist internist physician FMH",
+        "de": "Generalist Internist Arzt FMH",
+        "fr": "Médecin interniste généraliste FMH"
+      },
+      "description": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex.\nEn tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant.\nVotre environnement de travail :\nSi vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité.\n• Flexibilité et Autonomie professionnelle :\n• Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles.\n• Requis :\n• Droit de pratique et autorisation de facturer à la charge de l’AOS\n• Intéressé·e ? Envoyez-nous votre candidature !",
+      "descriptionByLocale": {
+        "it": "Per arricchire la nostra offerta medica e servire meglio la popolazione locale, stiamo cercando un Internist Medical Officer titolare di FMH Generalist, pronto per essere coinvolto nel nostro team dinamico in Cité Generations - Health House in Onex.\nIn qualità di professionista indipendente, avrete l'opportunità di seguire i vostri pazienti nel reparto medicina interna, partecipando alle attività di servizio di emergenza. Questo vi permetterà di diversificare le vostre competenze in un ambiente stimolante.\nIl vostro ambiente di lavoro:\nSe state progettando di passare a una pratica privata, vi offriamo uno spazio multidisciplinare ideale. Vi forniamo tutti gli strumenti necessari per garantire una pratica medica di alta qualità.\n• Flessibilità e autonomia professionale:\n• Scegli il tuo tasso di attività in base alle tue aspirazioni professionali e personali.\n• Richiesto:\n• Diritto di pratica e di autorizzazione ad addebitare AOS\n• Interessante? Inviaci la tua richiesta!",
+        "en": "To enrich our medical offer and better serve the local population, we are looking for an Internist Medical Officer FMH holder Generalist, ready to get involved in our dynamic team in Cité Generations - Health House in Onex.\nAs an independent professional, you will have the opportunity to follow your patients in the internal medicine department while participating in the emergency service activities. This will allow you to diversify your skills in a stimulating environment.\nYour work environment:\nIf you are planning to move to a private practice, we offer you an ideal multidisciplinary space. We provide you with all the necessary tools to guarantee high quality medical practice.\n• Flexibility and professional autonomy:\n• Choose your activity rate according to your professional and personal aspirations.\n• Required:\n• Right of practice and authorisation to charge AOS\n• Interested? Send us your application!",
+        "de": "Um unser medizinisches Angebot zu bereichern und der lokalen Bevölkerung besser zu dienen, suchen wir einen Internist Medical Officer FMH Generalist, der bereit ist, sich in unserem dynamischen Team in Cité Generations - Health House in Onex zu engagieren.\nAls unabhängiger Fachmann haben Sie die Möglichkeit, Ihren Patienten in der internen Medizinabteilung zu folgen, während Sie an den Notfallaktivitäten teilnehmen. Dies ermöglicht es Ihnen, Ihre Fähigkeiten in einer anregenden Umgebung zu diversifizieren.\nIhr Arbeitsumfeld:\nWenn Sie planen, in eine Privatpraxis zu ziehen, bieten wir Ihnen einen idealen multidisziplinären Raum. Wir stellen Ihnen alle notwendigen Werkzeuge zur Verfügung, um eine qualitativ hochwertige medizinische Praxis zu gewährleisten.\n• Flexibilität und berufliche Autonomie:\n• Wählen Sie Ihre Aktivitätsrate nach Ihren beruflichen und persönlichen Ambitionen.\n• Vorgeschrieben:\n• Ausübungsrecht und Ermächtigung zur Erhebung von AOS\n• Interessiert? Schicken Sie uns Ihre Bewerbung!",
+        "fr": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex.\nEn tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant.\nVotre environnement de travail :\nSi vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité.\n• Flexibilité et Autonomie professionnelle :\n• Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles.\n• Requis :\n• Droit de pratique et autorisation de facturer à la charge de l’AOS\n• Intéressé·e ? Envoyez-nous votre candidature !"
+      },
+      "location": "1213 Onex",
+      "canton": "GE",
+      "url": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
+      "source": "gmo Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T22:09:00.418Z",
+      "addressLocality": "Onex",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1213",
+      "category": "health",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+        ],
+        "en": [
+          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+        ],
+        "de": [
+          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+        ]
+      },
+      "firstSeenAt": "2026-09-29T21:15:39.486Z",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Onex",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-21T22:09:00.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-specialiste-fmh-72",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.982Z",
+      "crawledAt": "2026-12-22T22:09:00.416Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -338,7 +338,7 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.982Z",
+      "validThrough": "2027-01-21T22:09:00.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -373,7 +373,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-73",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.979Z",
+      "crawledAt": "2026-12-22T22:09:00.401Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -422,7 +422,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.979Z",
+      "validThrough": "2027-01-21T22:09:00.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -457,7 +457,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-mebeko-fmh-unite-de-soins-intermediaires-uatm-83",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.977Z",
+      "crawledAt": "2026-12-22T22:09:00.398Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -506,7 +506,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.977Z",
+      "validThrough": "2027-01-21T22:09:00.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +541,7 @@
       "url": "https://www.arsante.ch/emploi/experts-medicaux-93",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.976Z",
+      "crawledAt": "2026-12-22T22:09:00.391Z",
       "addressLocality": "Petit-Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -597,7 +597,7 @@
       },
       "streetAddress": "Petit-Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.976Z",
+      "validThrough": "2027-01-21T22:09:00.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -632,7 +632,7 @@
       "url": "https://www.arsante.ch/emploi/psychologue-psychotherapeute-fsp-94",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.975Z",
+      "crawledAt": "2026-12-22T22:09:00.386Z",
       "addressLocality": "Le Lignon",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -683,7 +683,7 @@
       },
       "streetAddress": "Le Lignon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.975Z",
+      "validThrough": "2027-01-21T22:09:00.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -718,7 +718,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-pediatrique-95",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.967Z",
+      "crawledAt": "2026-12-22T22:09:00.351Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -774,7 +774,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.967Z",
+      "validThrough": "2027-01-21T22:09:00.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -809,7 +809,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-98",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.966Z",
+      "crawledAt": "2026-12-22T22:09:00.344Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -837,14 +837,14 @@
           "assistant-e-medical-e-gmo-ch",
           "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
         ],
-        "fr": [
-          "assistant-e-medical-e-gmo-ch"
-        ],
         "en": [
           "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
         ],
         "de": [
           "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
+        ],
+        "fr": [
+          "assistant-e-medical-e-gmo-ch"
         ]
       },
       "firstSeenAt": "2026-08-28T05:19:23.816Z",
@@ -863,7 +863,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.966Z",
+      "validThrough": "2027-01-21T22:09:00.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -898,7 +898,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-102",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.964Z",
+      "crawledAt": "2026-12-22T22:09:00.336Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -928,15 +928,15 @@
           "assistant-e-medical-e-gmo-ch-3",
           "assistant-e-medical-e-gmo-1023-crissier-ebda8fb6"
         ],
+        "en": [
+          "assistant-e-medical-e-gmo-1023-crissier-ebda8fb6"
+        ],
         "de": [
           "assistant-e-medical-e-gmo-ch-3",
           "assistant-e-medical-e-gmo-1023-crissier-ebda8fb6"
         ],
         "fr": [
           "assistant-e-medical-e-gmo-ch"
-        ],
-        "en": [
-          "assistant-e-medical-e-gmo-1023-crissier-ebda8fb6"
         ]
       },
       "firstSeenAt": "2026-09-11T13:35:53.884Z",
@@ -955,7 +955,7 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.964Z",
+      "validThrough": "2027-01-21T22:09:00.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -990,7 +990,7 @@
       "url": "https://www.arsante.ch/emploi/pharmacien-ne-responsable-a-100-103",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.962Z",
+      "crawledAt": "2026-12-22T22:09:00.324Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1039,7 +1039,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.962Z",
+      "validThrough": "2027-01-21T22:09:00.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1074,7 +1074,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-105",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.961Z",
+      "crawledAt": "2026-12-22T22:09:00.321Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1123,7 +1123,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:34:05.961Z",
+      "validThrough": "2027-01-21T22:09:00.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1158,7 +1158,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-a-70-106",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.960Z",
+      "crawledAt": "2026-12-22T22:09:00.314Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1207,7 +1207,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T11:34:05.960Z",
+      "validThrough": "2027-01-25T22:09:00.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1242,7 +1242,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-60-107",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.958Z",
+      "crawledAt": "2026-12-22T22:09:00.311Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1288,7 +1288,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T11:34:05.958Z",
+      "validThrough": "2027-01-31T22:09:00.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1323,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medicale-a-50-108",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.957Z",
+      "crawledAt": "2026-12-22T22:09:00.301Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1372,7 +1372,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T11:34:05.957Z",
+      "validThrough": "2027-01-31T22:09:00.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1407,7 +1407,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-50-80-109",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.956Z",
+      "crawledAt": "2026-12-22T22:09:00.293Z",
       "addressLocality": "Les Acacias",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1453,7 +1453,7 @@
       },
       "streetAddress": "Les Acacias",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T11:34:05.956Z",
+      "validThrough": "2027-01-31T22:09:00.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1488,7 +1488,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-80-110",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.937Z",
+      "crawledAt": "2026-12-22T22:09:00.203Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1534,7 +1534,7 @@
       },
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T11:34:05.937Z",
+      "validThrough": "2027-01-31T22:09:00.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1569,7 +1569,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-en-pharmacie-111",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.924Z",
+      "crawledAt": "2026-12-22T22:09:00.158Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1618,7 +1618,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T11:34:05.924Z",
+      "validThrough": "2027-01-31T22:09:00.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1653,7 +1653,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-en-hematologie-112",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.923Z",
+      "crawledAt": "2026-12-22T22:09:00.152Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1702,7 +1702,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T11:34:05.923Z",
+      "validThrough": "2027-02-01T22:09:00.152Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1737,7 +1737,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-pour-le-service-de-cardiologie-80-113",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.920Z",
+      "crawledAt": "2026-12-22T22:09:00.147Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1786,7 +1786,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:34:05.920Z",
+      "validThrough": "2027-02-21T22:09:00.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1821,7 +1821,7 @@
       "url": "https://www.arsante.ch/emploi/specialiste-en-medecine-interne-generale-fmh-114",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:34:05.916Z",
+      "crawledAt": "2026-12-22T22:09:00.132Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1870,7 +1870,7 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T11:34:05.916Z",
+      "validThrough": "2027-02-23T22:09:00.132Z",
       "validThroughSource": "last-observed-window"
     }
   ]

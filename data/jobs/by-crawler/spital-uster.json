@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-uster",
-  "assembledAt": "2026-12-22T11:34:11.344Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T22:08:13.214Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "spital-uster-d083daa799e6",
@@ -34,7 +34,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/med-praxisassistenz-tagesklinik-onkologie/202a5142-ace6-4790-9cf6-c89b00025ba8",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.881Z",
+      "crawledAt": "2026-12-22T22:01:13.706Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -62,11 +62,11 @@
         "it": [
           "med-praxisassistenz-60-tagesklinik-onkologie-spital-uster-ch"
         ],
-        "fr": [
-          "medicament-d-assistance-pratique-60-oncologie-clinique-de-jour-spital-uster-uster",
+        "en": [
           "med-praxisassistenz-60-tagesklinik-onkologie-spital-uster-ch"
         ],
-        "en": [
+        "fr": [
+          "medicament-d-assistance-pratique-60-oncologie-clinique-de-jour-spital-uster-uster",
           "med-praxisassistenz-60-tagesklinik-onkologie-spital-uster-ch"
         ]
       },
@@ -100,7 +100,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.881Z",
+      "validThrough": "2027-01-21T22:01:13.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/apothekerin-apotheker/060ef383-a494-4129-b8f7-be255f6288cc",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.880Z",
+      "crawledAt": "2026-12-22T22:01:13.697Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -198,7 +198,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.880Z",
+      "validThrough": "2027-01-21T22:01:13.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -232,7 +232,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/oberarzt-oberaerztin-allgemeine-innere-medizin-fuer-die-akutgeriatrie-80-oder-teilzeit-im-jobsharing/10d7fa45-da95-498b-8611-38fd2f672ff4",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.873Z",
+      "crawledAt": "2026-12-22T22:01:13.695Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -260,11 +260,11 @@
         "it": [
           "oberarzt-oberarztin-allgemeine-innere-medizin-fur-die-akutgeriatrie-80-100-oder-teilzeit"
         ],
-        "fr": [
-          "medecin-principal-medecine-generale-interne-pour-la-medecine-aigue-80-100-ou-partage-d-emploi-a-temps-partiel-spital",
+        "en": [
           "oberarzt-oberarztin-allgemeine-innere-medizin-fur-die-akutgeriatrie-80-100-oder-teilzeit"
         ],
-        "en": [
+        "fr": [
+          "medecin-principal-medecine-generale-interne-pour-la-medecine-aigue-80-100-ou-partage-d-emploi-a-temps-partiel-spital",
           "oberarzt-oberarztin-allgemeine-innere-medizin-fur-die-akutgeriatrie-80-100-oder-teilzeit"
         ]
       },
@@ -298,7 +298,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.873Z",
+      "validThrough": "2027-01-21T22:01:13.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -332,7 +332,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/klinische-fachspezialistin-klinischer-fachspezialist-zentrum-fuer-bewegungsapparat/de03f7a8-30af-4af9-bf78-1930376a8e8e",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.872Z",
+      "crawledAt": "2026-12-22T22:01:13.691Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -396,7 +396,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.872Z",
+      "validThrough": "2027-01-21T22:01:13.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -430,7 +430,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/unterassistent-in-chirurgie/120437d3-1b18-4d28-9374-20ab3fe15497",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.871Z",
+      "crawledAt": "2026-12-22T22:01:13.689Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -516,7 +516,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.871Z",
+      "validThrough": "2027-01-21T22:01:13.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -550,7 +550,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/unterassistent-in-frauenklinik/ea1eb5fd-2f8c-4184-8ac7-8a9c6b0a21e7",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.870Z",
+      "crawledAt": "2026-12-22T22:01:13.687Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -633,7 +633,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.870Z",
+      "validThrough": "2027-01-21T22:01:13.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -667,7 +667,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/unterassistent-in-orthopaedie/d00f4487-9a87-4f28-b7ce-c0a79c8129f8",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.869Z",
+      "crawledAt": "2026-12-22T22:01:13.682Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -766,7 +766,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.869Z",
+      "validThrough": "2027-01-21T22:01:13.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -800,7 +800,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/mpa-und-oder-arztsekretaer-in-im-stundenlohn/2fa1b92a-d945-4f9a-b587-dd292ec386e4",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.868Z",
+      "crawledAt": "2026-12-22T22:01:13.681Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -841,11 +841,11 @@
           "assistant-medical-professionnel-secretaire-medical-50-80-spital-uster-uster",
           "medizinische-r-praxisassistent-in-arztsekretar-in-50-spital-uster-ch"
         ],
-        "de": [
-          "medizinische-r-praxisassistent-in-und-oder-arztsekretar-in-spital-uster-ch"
-        ],
         "en": [
           "mpa-und-oder-arztsekretar-in-im-stundenlohn-spital-uster-ch"
+        ],
+        "de": [
+          "medizinische-r-praxisassistent-in-und-oder-arztsekretar-in-spital-uster-ch"
         ],
         "fr": [
           "mpa-und-oder-arztsekretar-in-im-stundenlohn-spital-uster-ch"
@@ -881,7 +881,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.868Z",
+      "validThrough": "2027-01-21T22:01:13.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -915,7 +915,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/praktikum-pflege/87af40d8-fc2a-4923-84ea-81afa3843dca",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.867Z",
+      "crawledAt": "2026-12-22T22:01:13.679Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -979,7 +979,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.867Z",
+      "validThrough": "2027-01-21T22:01:13.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1013,7 +1013,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/pflegefachperson-als-stv-abteilungsleitung-geriatrische-akutrehabilitation/20a3bfd1-7a25-431d-abcc-ce20b7aaa298",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.866Z",
+      "crawledAt": "2026-12-22T22:01:13.677Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1079,7 +1079,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.866Z",
+      "validThrough": "2027-01-21T22:01:13.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1113,7 +1113,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/studium-hf-pflege-kjff/95d13e3a-8f89-421c-a94d-cf5b8745e3c1",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.864Z",
+      "crawledAt": "2026-12-22T22:01:13.672Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1177,7 +1177,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.864Z",
+      "validThrough": "2027-01-21T22:01:13.672Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1211,7 +1211,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/studium-hf-pflege-somatik/669d5011-e4f7-481c-bf87-b86a0da74322",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.863Z",
+      "crawledAt": "2026-12-22T22:01:13.671Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1275,7 +1275,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.863Z",
+      "validThrough": "2027-01-21T22:01:13.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1309,7 +1309,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/oberarzt-oberaerztin-radiologie/04639bd0-9271-407d-b3b5-f20ce58af56b",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.862Z",
+      "crawledAt": "2026-12-22T22:01:13.669Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1373,7 +1373,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:30:10.862Z",
+      "validThrough": "2027-01-21T22:01:13.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1407,7 +1407,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/teamleitung-arztsekretariat-pneumologie-gastroenterologie-und-weitere-fachbereiche-der-medizin/474ec4ce-1d80-4f6c-a0d0-162d4fac3be6",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.861Z",
+      "crawledAt": "2026-12-22T22:01:13.664Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1473,7 +1473,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T11:30:10.861Z",
+      "validThrough": "2027-01-25T22:01:13.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1507,7 +1507,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/oberaerztin-oberarzt-anaesthesie/3bcd3147-8b40-4cad-b906-0d754d4cf630",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.859Z",
+      "crawledAt": "2026-12-22T22:01:13.662Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1544,11 +1544,11 @@
           "senior-physician-senior-physician-anesthesia-60-80-spital-uster-uster-adc64608",
           "medecin-principal-anesthesie-medecin-principal-60-80-spital-uster-uster-5edec10d"
         ],
-        "de": [
-          "oberarztin-oberarzt-anasthesie-60-80-spital-uster-ch"
-        ],
         "en": [
           "oberarztin-oberarzt-anasthesie-60-100-spital-uster-ch"
+        ],
+        "de": [
+          "oberarztin-oberarzt-anasthesie-60-80-spital-uster-ch"
         ],
         "fr": [
           "oberarztin-oberarzt-anasthesie-60-100-spital-uster-ch"
@@ -1584,7 +1584,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T11:30:10.859Z",
+      "validThrough": "2027-01-26T22:01:13.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1618,7 +1618,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/leitende-aerztin-leitender-arzt-standortleitung-pet-ct/742d68de-a500-488e-9985-393287fb90a2",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.858Z",
+      "crawledAt": "2026-12-22T22:01:13.660Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1682,7 +1682,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T11:30:10.858Z",
+      "validThrough": "2027-01-26T22:01:13.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1716,7 +1716,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/studierende-nds-hf-intensivpflege/784c1cd6-e041-4e62-8377-fd1da588e3d5",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.857Z",
+      "crawledAt": "2026-12-22T22:01:13.654Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1811,7 +1811,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T11:30:10.857Z",
+      "validThrough": "2027-01-26T22:01:13.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1845,7 +1845,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/dipl-fachperson-operationstechnik/eb23ead0-9325-4f18-b276-63ea07895834",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.855Z",
+      "crawledAt": "2026-12-22T22:01:13.650Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1909,7 +1909,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T11:30:10.855Z",
+      "validThrough": "2027-01-26T22:01:13.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1943,7 +1943,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/chefarzt-chefaerztin-oder-bereichsleiter-in-urologie/64b52657-cb71-4ecb-95b3-6069775a93e4",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.854Z",
+      "crawledAt": "2026-12-22T22:01:13.648Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2009,7 +2009,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T11:30:10.854Z",
+      "validThrough": "2027-01-26T22:01:13.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2043,7 +2043,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/studierende-nds-hf-anaesthesiepflege/030d36ef-c214-4a22-93cc-342ebc50a844",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.853Z",
+      "crawledAt": "2026-12-22T22:01:13.646Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2138,7 +2138,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T11:30:10.853Z",
+      "validThrough": "2027-01-26T22:01:13.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2172,7 +2172,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/dipl-pflegefachperson-endoskopie/9c830df3-1b58-4728-a2b3-31dbcd379c96",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.851Z",
+      "crawledAt": "2026-12-22T22:01:13.641Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2267,7 +2267,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T11:30:10.851Z",
+      "validThrough": "2027-01-27T22:01:13.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2301,7 +2301,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/lernende-r-koechin-koch-efz/66cfcbc1-4b18-47fe-9929-559fa973fae4",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.850Z",
+      "crawledAt": "2026-12-22T22:01:13.639Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2365,7 +2365,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T11:30:10.850Z",
+      "validThrough": "2027-01-27T22:01:13.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2399,7 +2399,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/oberarzt-oberaerztin-oder-leitender-arzt-leitende-aerztin-allgemeine-innere-medizin-mit-schwerpunkt-geriatrie/83d1297a-b513-4e93-8091-aec3c2ae5e39",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.849Z",
+      "crawledAt": "2026-12-22T22:01:13.637Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2465,7 +2465,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T11:30:10.849Z",
+      "validThrough": "2027-01-27T22:01:13.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2499,7 +2499,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/unterassistent-in-medizin/a87dd252-61b7-475b-bb29-56c60aa7d30b",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.846Z",
+      "crawledAt": "2026-12-22T22:01:13.635Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2594,7 +2594,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T11:30:10.846Z",
+      "validThrough": "2027-01-27T22:01:13.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2628,7 +2628,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/dipl-pflegefachperson-medizin/ed3dc83d-5d68-4948-a7f5-3ba0a7f95217",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.845Z",
+      "crawledAt": "2026-12-22T22:01:13.631Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2720,7 +2720,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.845Z",
+      "validThrough": "2027-01-31T22:01:13.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2754,7 +2754,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/dipl-pflegefachpersonen-medizin-dauernachtwache/4b4861ae-cf4d-484f-9ffa-847490c4bd23",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.844Z",
+      "crawledAt": "2026-12-22T22:01:13.629Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2818,7 +2818,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.844Z",
+      "validThrough": "2027-01-31T22:01:13.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2852,7 +2852,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/fachperson-gesundheit-geriatrische-akutrehabilitation-spaet-und-nachtdienst/46353199-308c-4609-baf1-a7764e188cb3",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.842Z",
+      "crawledAt": "2026-12-22T22:01:13.627Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2916,7 +2916,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.842Z",
+      "validThrough": "2027-01-31T22:01:13.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2950,7 +2950,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/unterassistent-in-anaesthesie/c9c45773-f72f-4961-8f9e-ad6cb3f1d7b4",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.840Z",
+      "crawledAt": "2026-12-22T22:01:13.622Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3033,7 +3033,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.840Z",
+      "validThrough": "2027-01-31T22:01:13.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3067,7 +3067,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/fachperson-gesundheit-geriatrische-akutrehabilitation/8033ecb9-ab1b-4bc2-81c7-90438b1c6121",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.838Z",
+      "crawledAt": "2026-12-22T22:01:13.620Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3131,7 +3131,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.838Z",
+      "validThrough": "2027-01-31T22:01:13.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3165,7 +3165,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/pflegefachperson-geriatrische-akutrehabilitation-spaet-und-nachtdienst/86f2da13-5561-4d8a-8995-561573d14295",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.836Z",
+      "crawledAt": "2026-12-22T22:01:13.618Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3231,7 +3231,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.836Z",
+      "validThrough": "2027-01-31T22:01:13.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3265,7 +3265,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/pflegefachpersonen-geriatrische-akutrehabilitation/54778829-7370-4b53-b07d-571665633c19",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.835Z",
+      "crawledAt": "2026-12-22T22:01:13.613Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3344,7 +3344,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.835Z",
+      "validThrough": "2027-01-31T22:01:13.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3378,7 +3378,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/pflegefachpersonen-pensum-variabel-fixpool/3718a362-ce8a-4dc1-b2bf-2cb8fdd9457f",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.834Z",
+      "crawledAt": "2026-12-22T22:01:13.611Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3461,7 +3461,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.834Z",
+      "validThrough": "2027-01-31T22:01:13.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3495,7 +3495,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/fachperson-gesundheit-chirurgische-privatstation/15f83c21-adc9-4b59-9686-63c6c30c42c8",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.832Z",
+      "crawledAt": "2026-12-22T22:01:13.609Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3566,7 +3566,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.832Z",
+      "validThrough": "2027-01-31T22:01:13.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3600,7 +3600,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/ausbildung-zur-zum-dipl-rettungssanitaeter-in-hf/ee61ab28-9897-426b-a61c-887d93131f06",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.831Z",
+      "crawledAt": "2026-12-22T22:01:13.607Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3664,7 +3664,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T11:30:10.831Z",
+      "validThrough": "2027-01-31T22:01:13.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3698,7 +3698,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/praktikum-soziale-arbeit-fh-fuer-studierende-akutspital/67d41dd2-d75b-46e3-8319-094768d766a8",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.829Z",
+      "crawledAt": "2026-12-22T22:01:13.604Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3764,7 +3764,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T11:30:10.829Z",
+      "validThrough": "2027-02-11T22:01:13.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3798,7 +3798,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/hotelfachassistentin-hotelfachassistent-room-service/b9888dc8-31d2-41ea-849c-c1442d6f005f",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.826Z",
+      "crawledAt": "2026-12-22T22:01:13.595Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3862,7 +3862,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T11:30:10.826Z",
+      "validThrough": "2027-02-17T22:01:13.595Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3896,7 +3896,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/teamleitung-endoskopie/81743667-7820-401e-bb98-3635aa93b932",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.824Z",
+      "crawledAt": "2026-12-22T22:01:13.590Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3962,7 +3962,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-24T11:30:10.824Z",
+      "validThrough": "2027-02-24T22:01:13.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3996,7 +3996,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/dipl-pflegefachperson-palliativabteilung/9b0a0ff1-4fb9-49b9-8343-106d08f035ee",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.822Z",
+      "crawledAt": "2026-12-22T22:01:13.588Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4060,7 +4060,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-24T11:30:10.822Z",
+      "validThrough": "2027-02-24T22:01:13.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4094,7 +4094,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/medizinische-r-praxisassistent-in-notfallpraxis/86d86c99-739d-4a32-b3d0-f00628b5875b",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.820Z",
+      "crawledAt": "2026-12-22T22:01:13.585Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4152,7 +4152,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T11:30:10.820Z",
+      "validThrough": "2027-02-28T22:01:13.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4186,7 +4186,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/arztsekretaerin-arztsekretaer-chirurgie/febdb530-f577-4981-b131-e9e5c33d34eb",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.817Z",
+      "crawledAt": "2026-12-22T22:01:13.579Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4250,7 +4250,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T11:30:10.817Z",
+      "validThrough": "2027-03-02T22:01:13.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4284,7 +4284,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/mitarbeiter-in-reception/d7ef5c3a-0d61-4c69-9741-e3d6add7424f",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.815Z",
+      "crawledAt": "2026-12-22T22:01:13.575Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4348,7 +4348,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T11:30:10.815Z",
+      "validThrough": "2027-03-07T22:01:13.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4382,7 +4382,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/fachaerztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care/28a1d37f-944f-4ef2-9029-42e2b19018d2",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.814Z",
+      "crawledAt": "2026-12-22T22:01:13.571Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4448,7 +4448,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:30:10.814Z",
+      "validThrough": "2027-03-08T22:01:13.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4482,7 +4482,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/ausbildung-fachmann-frau-radiologie-hf-teilzeit/cc881229-15f0-40b5-8812-6ca7ee4bc826",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.811Z",
+      "crawledAt": "2026-12-22T22:01:13.568Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4557,7 +4557,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T11:30:10.811Z",
+      "validThrough": "2027-03-09T22:01:13.568Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4591,7 +4591,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/expertin-experte-nds-notfallpflege/dbe2e816-ba15-4726-9ce7-f65ff88cd8e3",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.809Z",
+      "crawledAt": "2026-12-22T22:01:13.549Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4607,7 +4607,7 @@
       "datePosted": "2026-12-10",
       "postedDate": "2026-12-10",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.spitaluster.ch/offene-stellen/expertin-experte-nds-notfallpflege/dbe2e816-ba15-4726-9ce7-f65ff88cd8e3",
+      "applyUrl": "https://spitalus.pi-asp.de/bewerber-web/?companyEid=1&tenant=&lang=DS#position,id=3e598f62-1cb2-4e13-a00b-b74a83719589",
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Spezialpflege",
@@ -4658,7 +4658,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-10T11:30:10.809Z",
+      "validThrough": "2027-03-10T22:01:13.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4692,7 +4692,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/mitarbeiter-in-fakturamanagement/2ff2c95d-ea97-4897-98b7-3408651557cd",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.798Z",
+      "crawledAt": "2026-12-22T22:01:13.547Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4768,7 +4768,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-10T11:30:10.798Z",
+      "validThrough": "2027-03-10T22:01:13.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4802,7 +4802,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/pflegefachverantwortliche-dipl-pflegefachperson-medizin/6510572f-9d20-439a-b66a-e0ab5c661e76",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.796Z",
+      "crawledAt": "2026-12-22T22:01:13.544Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4866,7 +4866,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T11:30:10.796Z",
+      "validThrough": "2027-03-16T22:01:13.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4900,7 +4900,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/assistenzaerztin-assistenzarzt-fuer-die-interdisziplinaere-notfallstation/28f8dfa2-9e14-456e-a08a-112d02dc6134",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.793Z",
+      "crawledAt": "2026-12-22T22:01:13.539Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4966,7 +4966,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T11:30:10.793Z",
+      "validThrough": "2027-03-16T22:01:13.539Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5000,7 +5000,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/oberaerztin-oberarzt-notfallstation/235fc3c1-8816-48f6-b227-46576b6db4d6",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.790Z",
+      "crawledAt": "2026-12-22T22:01:13.530Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5064,7 +5064,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T11:30:10.790Z",
+      "validThrough": "2027-03-16T22:01:13.530Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5098,7 +5098,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/bildungsverantwortliche-r-pflegedienst/1df87679-c24f-4dd2-9d15-484e6f603040",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.788Z",
+      "crawledAt": "2026-12-22T22:01:13.528Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5162,7 +5162,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T11:30:10.788Z",
+      "validThrough": "2027-03-17T22:01:13.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5196,7 +5196,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/mitarbeiterin-mitarbeiter-spezialreinigung/a295d31a-8014-428b-b1fe-e1df78ce990b",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.785Z",
+      "crawledAt": "2026-12-22T22:01:13.524Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5262,7 +5262,7 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T11:30:10.785Z",
+      "validThrough": "2027-03-18T22:01:13.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5296,7 +5296,7 @@
       "url": "https://jobs.spitaluster.ch/offene-stellen/medizinische-n-codierer-in/393f3e93-0676-4ba6-9d94-2c9f2e512f1d",
       "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:10.777Z",
+      "crawledAt": "2026-12-22T22:01:13.518Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5360,8 +5360,95 @@
       },
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T11:30:10.777Z",
+      "validThrough": "2027-03-18T22:01:13.518Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "spital-uster-42f30c32c204",
+      "slug": "senior-study-coordinator-mit-schwerpunkt-regulatory-affairs-40-50-spital-uster-ch",
+      "slugByLocale": {
+        "de": "senior-study-coordinator-mit-schwerpunkt-regulatory-affairs-40-50-spital-uster-ch",
+        "it": "senior-study-coordinator-mit-schwerpunkt-regulatory-affairs-40-50-spital-uster-ch",
+        "en": "senior-study-coordinator-mit-schwerpunkt-regulatory-affairs-40-50-spital-uster-ch",
+        "fr": "senior-study-coordinator-mit-schwerpunkt-regulatory-affairs-40-50-spital-uster-ch"
+      },
+      "company": "Spital Uster",
+      "companyKey": "spital-uster",
+      "companyDomain": "spitaluster.ch",
+      "title": "Senior Study Coordinator mit Schwerpunkt Regulatory Affairs (40 – 50 %)",
+      "titleByLocale": {
+        "de": "Senior Study Coordinator mit Schwerpunkt Regulatory Affairs (40 – 50 %)",
+        "it": "Senior Study Coordinatore con Schwerpunkt Regulatory Affairs (40 – 50 %)",
+        "en": "Senior Study Coordinator mit Schwerpunkt Regulatory Affairs (40 – 50 %)",
+        "fr": "Senior Study Coordinateur mit Schwerpunkt Regulatory Affairs (40 – 50 %)"
+      },
+      "description": "Persönlich – kompetent – nah\nWillkommen im Spital Uster, wo sich moderne Medizin und familiärer Zusammenhalt perfekt ergänzen. Als zentraler Pfeiler der Gesundheitsversorgung im Zürcher Oberland und grösster Arbeitgeber der Stadt Uster bieten wir ein Arbeitsklima, das von Hilfsbereitschaft, Ehrlichkeit und Wertschätzung geprägt ist. Hier erlebst du täglich höchste Fachkompetenz in einer Umgebung, in der du als Mensch geschätzt und in deiner professionellen Entwicklung gefördert wirst. Werde Teil unserer engagierten Gemeinschaft und verfolge mit uns die Vision einer «regionalen und digitalen Gesundheitsdrehscheibe in Züri Ost»!\nDas Spital Uster baut ein klinisches Studienzentrum auf. Ausgangspunkt ist die Dermatologie, Allergologie und Klinische Immunologie; schrittweise soll daraus eine interdisziplinäre Studienstruktur für das Spital entstehen.\nDafür suchen wir per 1. Januar 2027 oder nach Vereinbarung eine erfahrene Persönlichkeit als\n\n## Spannende Herausforderungen warten auf dich\n• Du prüfst die Machbarkeit neuer Studien und steuerst den Studienstart in Uster bis zum ersten Screening. Mit Sponsoren und Prüfteam legst du Zuständigkeiten und Fristen fest.\n• Du erstellst und prüfst Studienunterlagen, koordinierst Ethikeingaben und Amendments über BASEC und bearbeitest Rückfragen der Ethikkommission.\n• Du stimmst Studienverträge, Budgets und Vereinbarungen zum Proben- und Datentransfer mit der ärztlichen Leitung, der Rechtsberatung und dem Finanzteam ab.\n• Du planst Rekrutierung und Visiten mit dem Prüfteam und der Study Nurse. Mit Apotheke, Labor und Biobank regelst du die Abläufe für Prüfmedikation und Proben.\n• Du baust das Qualitätsmanagement auf, erstellst SOPs und schulst das Team.\n• Du führst die Studienordner und begleitest Monitoringbesuche, Audits und Studienabschlüsse.\n\n## Was dich für den Job auszeichnet\n• Du koordinierst seit mehreren Jahren klinische Studien und hast den Start industriegesponserter Studien an einem Prüfzentrum selbständig betreut.\n• Du kennst die Schweizer Vorgaben für klinische Studien, arbeitest routiniert mit BASEC und hast ein aktuelles GCP-Zertifikat (mindestens Investigator-Level).\n• Du hast ein Studium in Medizin, Pharmazie oder Life Sciences, eine Pflegeausbildung (HF/FH) oder eine vergleichbare Ausbildung abgeschlossen.\n• Du erkennst Engpässe früh, schlägst Lösungen vor und holst Entscheide rechtzeitig ein. Du kommunizierst sicher auf Deutsch und Englisch.\n\n## 6 Gründe, bei uns zu arbeiten\n• Möglichkeit, Studienabläufe selbst zu gestalten und eng mit universitären Forschungsteams zusammenzuarbeiten\n• starke Vernetzung von translationaler eigener Forschung von IIT über Phase II Studien und höher\n• hervorragendes Personalrestaurant sowie zahlreiche Vergünstigungen\n• zentrale Lage in der Nähe des Bahnhofs Uster sowie Autobahnanschluss\n• ZVV-BonusPass oder günstige Parkmöglichkeiten – mit Parkingpay max. CHF 4.50 pro Tag\n• mindestens 5 Wochen Ferien\nDein Arbeitsort\n\n## Du oder Sie?\nBei uns ist der Fall klar. Ganz gleich, ob du lernst, in der Pflege, als Arzt oder CEO arbeitest, wir sind alle per du. Diese du-Form signalisiert unsere familiäre Atmosphäre im Spital. Wir möchten, dass du bereits vor deinem ersten Arbeitstag diese Kultur erleben kannst. Daher kommunizieren wir schon während des Bewerbungsprozesses und in den Vorstellungsgesprächen in dieser Weise. Klingt das sympathisch für dich, dann freuen wir uns auf deine Bewerbung.\n\n## Passende Stelle nicht gefunden?\nAbonniere unseren Job-Newsletter um regelmässig über neue Publikationen informiert zu werden. Zum Job-Newsletter",
+      "descriptionByLocale": {
+        "de": "Persönlich – kompetent – nah\nWillkommen im Spital Uster, wo sich moderne Medizin und familiärer Zusammenhalt perfekt ergänzen. Als zentraler Pfeiler der Gesundheitsversorgung im Zürcher Oberland und grösster Arbeitgeber der Stadt Uster bieten wir ein Arbeitsklima, das von Hilfsbereitschaft, Ehrlichkeit und Wertschätzung geprägt ist. Hier erlebst du täglich höchste Fachkompetenz in einer Umgebung, in der du als Mensch geschätzt und in deiner professionellen Entwicklung gefördert wirst. Werde Teil unserer engagierten Gemeinschaft und verfolge mit uns die Vision einer «regionalen und digitalen Gesundheitsdrehscheibe in Züri Ost»!\nDas Spital Uster baut ein klinisches Studienzentrum auf. Ausgangspunkt ist die Dermatologie, Allergologie und Klinische Immunologie; schrittweise soll daraus eine interdisziplinäre Studienstruktur für das Spital entstehen.\nDafür suchen wir per 1. Januar 2027 oder nach Vereinbarung eine erfahrene Persönlichkeit als\n\n## Spannende Herausforderungen warten auf dich\n• Du prüfst die Machbarkeit neuer Studien und steuerst den Studienstart in Uster bis zum ersten Screening. Mit Sponsoren und Prüfteam legst du Zuständigkeiten und Fristen fest.\n• Du erstellst und prüfst Studienunterlagen, koordinierst Ethikeingaben und Amendments über BASEC und bearbeitest Rückfragen der Ethikkommission.\n• Du stimmst Studienverträge, Budgets und Vereinbarungen zum Proben- und Datentransfer mit der ärztlichen Leitung, der Rechtsberatung und dem Finanzteam ab.\n• Du planst Rekrutierung und Visiten mit dem Prüfteam und der Study Nurse. Mit Apotheke, Labor und Biobank regelst du die Abläufe für Prüfmedikation und Proben.\n• Du baust das Qualitätsmanagement auf, erstellst SOPs und schulst das Team.\n• Du führst die Studienordner und begleitest Monitoringbesuche, Audits und Studienabschlüsse.\n\n## Was dich für den Job auszeichnet\n• Du koordinierst seit mehreren Jahren klinische Studien und hast den Start industriegesponserter Studien an einem Prüfzentrum selbständig betreut.\n• Du kennst die Schweizer Vorgaben für klinische Studien, arbeitest routiniert mit BASEC und hast ein aktuelles GCP-Zertifikat (mindestens Investigator-Level).\n• Du hast ein Studium in Medizin, Pharmazie oder Life Sciences, eine Pflegeausbildung (HF/FH) oder eine vergleichbare Ausbildung abgeschlossen.\n• Du erkennst Engpässe früh, schlägst Lösungen vor und holst Entscheide rechtzeitig ein. Du kommunizierst sicher auf Deutsch und Englisch.\n\n## 6 Gründe, bei uns zu arbeiten\n• Möglichkeit, Studienabläufe selbst zu gestalten und eng mit universitären Forschungsteams zusammenzuarbeiten\n• starke Vernetzung von translationaler eigener Forschung von IIT über Phase II Studien und höher\n• hervorragendes Personalrestaurant sowie zahlreiche Vergünstigungen\n• zentrale Lage in der Nähe des Bahnhofs Uster sowie Autobahnanschluss\n• ZVV-BonusPass oder günstige Parkmöglichkeiten – mit Parkingpay max. CHF 4.50 pro Tag\n• mindestens 5 Wochen Ferien\nDein Arbeitsort\n\n## Du oder Sie?\nBei uns ist der Fall klar. Ganz gleich, ob du lernst, in der Pflege, als Arzt oder CEO arbeitest, wir sind alle per du. Diese du-Form signalisiert unsere familiäre Atmosphäre im Spital. Wir möchten, dass du bereits vor deinem ersten Arbeitstag diese Kultur erleben kannst. Daher kommunizieren wir schon während des Bewerbungsprozesses und in den Vorstellungsgesprächen in dieser Weise. Klingt das sympathisch für dich, dann freuen wir uns auf deine Bewerbung.\n\n## Passende Stelle nicht gefunden?\nAbonniere unseren Job-Newsletter um regelmässig über neue Publikationen informiert zu werden. Zum Job-Newsletter",
+        "it": "Persönlich – kompetent – nah\nWillkommen im Spital Uster, wo sich moderne Medizin und familiärer Zusammenhalt perfekt ergänzen. Als zentraler Pfeiler der Gesundheitsversorgung im Zürcher Oberland und grösster Arbeitgeber der Stadt Uster bieten wir ein Arbeitsklima, das von Hilfsbereitschaft, Ehrlichkeit und Wertschätzung geprägt ist. Hier erlebst du täglich höchste Fachkompetenz in einer Umgebung, in der du als Mensch geschätzt und in deiner professionellen Entwicklung gefördert wirst. Werde Teil unserer engagierten Gemeinschaft und verfolge mit uns die Vision einer «regionalen und digitalen Gesundheitsdrehscheibe in Züri Ost»!\nDas Spital Uster baut ein klinisches Studienzentrum auf. Ausgangspunkt ist die Dermatologie, Allergologie und Klinische Immunologie; schrittweise soll daraus eine interdisziplinäre Studienstruktur für das Spital entstehen.\nDafür suchen wir per 1. Januar 2027 oder nach Vereinbarung eine erfahrene Persönlichkeit als\n\n## Spannende Herausforderungen warten auf dich\n• Du prüfst die Machbarkeit neuer Studien und steuerst den Studienstart in Uster bis zum ersten Screening. Mit Sponsoren und Prüfteam legst du Zuständigkeiten und Fristen fest.\n• Du erstellst und prüfst Studienunterlagen, koordinierst Ethikeingaben und Amendments über BASEC und bearbeitest Rückfragen der Ethikkommission.\n• Du stimmst Studienverträge, Budgets und Vereinbarungen zum Proben- und Datentransfer mit der ärztlichen Leitung, der Rechtsberatung und dem Finanzteam ab.\n• Du planst Rekrutierung und Visiten mit dem Prüfteam und der Study Nurse. Mit Apotheke, Labor und Biobank regelst du die Abläufe für Prüfmedikation und Proben.\n• Du baust das Qualitätsmanagement auf, erstellst SOPs und schulst das Team.\n• Du führst die Studienordner und begleitest Monitoringbesuche, Audits und Studienabschlüsse.\n\n## Was dich für den Job auszeichnet\n• Du koordinierst seit mehreren Jahren klinische Studien und hast den Start industriegesponserter Studien an einem Prüfzentrum selbständig betreut.\n• Du kennst die Schweizer Vorgaben für klinische Studien, arbeitest routiniert mit BASEC und hast ein aktuelles GCP-Zertifikat (mindestens Investigator-Level).\n• Du hast ein Studium in Medizin, Pharmazie oder Life Sciences, eine Pflegeausbildung (HF/FH) oder eine vergleichbare Ausbildung abgeschlossen.\n• Du erkennst Engpässe früh, schlägst Lösungen vor und holst Entscheide rechtzeitig ein. Du kommunizierst sicher auf Deutsch und Englisch.\n\n## 6 Gründe, bei uns zu arbeiten\n• Möglichkeit, Studienabläufe selbst zu gestalten und eng mit universitären Forschungsteams zusammenzuarbeiten\n• starke Vernetzung von translationaler eigener Forschung von IIT über Phase II Studien und höher\n• hervorragendes Personalrestaurant sowie zahlreiche Vergünstigungen\n• zentrale Lage in der Nähe des Bahnhofs Uster sowie Autobahnanschluss\n• ZVV-BonusPass oder günstige Parkmöglichkeiten – mit Parkingpay max. CHF 4.50 pro Tag\n• mindestens 5 Wochen Ferien\nDein Arbeitsort\n\n## Du oder Sie?\nBei uns ist der Fall klar. Ganz gleich, ob du lernst, in der Pflege, als Arzt oder CEO arbeitest, wir sind alle per du. Diese du-Form signalisiert unsere familiäre Atmosphäre im Spital. Wir möchten, dass du bereits vor deinem ersten Arbeitstag diese Kultur erleben kannst. Daher kommunizieren wir schon während des Bewerbungsprozesses und in den Vorstellungsgesprächen in dieser Weise. Klingt das sympathisch für dich, dann freuen wir uns auf deine Bewerbung.\n\n## Passende Stelle nicht gefunden?\nAbonniere unseren Job-Newsletter um regelmässig über neue Publikationen informiert zu werden. Zum Job-Newsletter",
+        "en": "Persönlich – kompetent – nah\nWillkommen im Spital Uster, wo sich moderne Medizin und familiärer Zusammenhalt perfekt ergänzen. Als zentraler Pfeiler der Gesundheitsversorgung im Zürcher Oberland und grösster Arbeitgeber der Stadt Uster bieten wir ein Arbeitsklima, das von Hilfsbereitschaft, Ehrlichkeit und Wertschätzung geprägt ist. Hier erlebst du täglich höchste Fachkompetenz in einer Umgebung, in der du als Mensch geschätzt und in deiner professionellen Entwicklung gefördert wirst. Werde Teil unserer engagierten Gemeinschaft und verfolge mit uns die Vision einer «regionalen und digitalen Gesundheitsdrehscheibe in Züri Ost»!\nDas Spital Uster baut ein klinisches Studienzentrum auf. Ausgangspunkt ist die Dermatologie, Allergologie und Klinische Immunologie; schrittweise soll daraus eine interdisziplinäre Studienstruktur für das Spital entstehen.\nDafür suchen wir per 1. Januar 2027 oder nach Vereinbarung eine erfahrene Persönlichkeit als\n\n## Spannende Herausforderungen warten auf dich\n• Du prüfst die Machbarkeit neuer Studien und steuerst den Studienstart in Uster bis zum ersten Screening. Mit Sponsoren und Prüfteam legst du Zuständigkeiten und Fristen fest.\n• Du erstellst und prüfst Studienunterlagen, koordinierst Ethikeingaben und Amendments über BASEC und bearbeitest Rückfragen der Ethikkommission.\n• Du stimmst Studienverträge, Budgets und Vereinbarungen zum Proben- und Datentransfer mit der ärztlichen Leitung, der Rechtsberatung und dem Finanzteam ab.\n• Du planst Rekrutierung und Visiten mit dem Prüfteam und der Study Nurse. Mit Apotheke, Labor und Biobank regelst du die Abläufe für Prüfmedikation und Proben.\n• Du baust das Qualitätsmanagement auf, erstellst SOPs und schulst das Team.\n• Du führst die Studienordner und begleitest Monitoringbesuche, Audits und Studienabschlüsse.\n\n## Was dich für den Job auszeichnet\n• Du koordinierst seit mehreren Jahren klinische Studien und hast den Start industriegesponserter Studien an einem Prüfzentrum selbständig betreut.\n• Du kennst die Schweizer Vorgaben für klinische Studien, arbeitest routiniert mit BASEC und hast ein aktuelles GCP-Zertifikat (mindestens Investigator-Level).\n• Du hast ein Studium in Medizin, Pharmazie oder Life Sciences, eine Pflegeausbildung (HF/FH) oder eine vergleichbare Ausbildung abgeschlossen.\n• Du erkennst Engpässe früh, schlägst Lösungen vor und holst Entscheide rechtzeitig ein. Du kommunizierst sicher auf Deutsch und Englisch.\n\n## 6 Gründe, bei uns zu arbeiten\n• Möglichkeit, Studienabläufe selbst zu gestalten und eng mit universitären Forschungsteams zusammenzuarbeiten\n• starke Vernetzung von translationaler eigener Forschung von IIT über Phase II Studien und höher\n• hervorragendes Personalrestaurant sowie zahlreiche Vergünstigungen\n• zentrale Lage in der Nähe des Bahnhofs Uster sowie Autobahnanschluss\n• ZVV-BonusPass oder günstige Parkmöglichkeiten – mit Parkingpay max. CHF 4.50 pro Tag\n• mindestens 5 Wochen Ferien\nDein Arbeitsort\n\n## Du oder Sie?\nBei uns ist der Fall klar. Ganz gleich, ob du lernst, in der Pflege, als Arzt oder CEO arbeitest, wir sind alle per du. Diese du-Form signalisiert unsere familiäre Atmosphäre im Spital. Wir möchten, dass du bereits vor deinem ersten Arbeitstag diese Kultur erleben kannst. Daher kommunizieren wir schon während des Bewerbungsprozesses und in den Vorstellungsgesprächen in dieser Weise. Klingt das sympathisch für dich, dann freuen wir uns auf deine Bewerbung.\n\n## Passende Stelle nicht gefunden?\nAbonniere unseren Job-Newsletter um regelmässig über neue Publikationen informiert zu werden. Zum Job-Newsletter",
+        "fr": "Persönlich – kompetent – nah\nWillkommen im Spital Uster, wo sich moderne Medizin und familiärer Zusammenhalt perfekt ergänzen. Als zentraler Pfeiler der Gesundheitsversorgung im Zürcher Oberland und grösster Arbeitgeber der Stadt Uster bieten wir ein Arbeitsklima, das von Hilfsbereitschaft, Ehrlichkeit und Wertschätzung geprägt ist. Hier erlebst du täglich höchste Fachkompetenz in einer Umgebung, in der du als Mensch geschätzt und in deiner professionellen Entwicklung gefördert wirst. Werde Teil unserer engagierten Gemeinschaft und verfolge mit uns die Vision einer «regionalen und digitalen Gesundheitsdrehscheibe in Züri Ost»!\nDas Spital Uster baut ein klinisches Studienzentrum auf. Ausgangspunkt ist die Dermatologie, Allergologie und Klinische Immunologie; schrittweise soll daraus eine interdisziplinäre Studienstruktur für das Spital entstehen.\nDafür suchen wir per 1. Januar 2027 oder nach Vereinbarung eine erfahrene Persönlichkeit als\n\n## Spannende Herausforderungen warten auf dich\n• Du prüfst die Machbarkeit neuer Studien und steuerst den Studienstart in Uster bis zum ersten Screening. Mit Sponsoren und Prüfteam legst du Zuständigkeiten und Fristen fest.\n• Du erstellst und prüfst Studienunterlagen, koordinierst Ethikeingaben und Amendments über BASEC und bearbeitest Rückfragen der Ethikkommission.\n• Du stimmst Studienverträge, Budgets und Vereinbarungen zum Proben- und Datentransfer mit der ärztlichen Leitung, der Rechtsberatung und dem Finanzteam ab.\n• Du planst Rekrutierung und Visiten mit dem Prüfteam und der Study Nurse. Mit Apotheke, Labor und Biobank regelst du die Abläufe für Prüfmedikation und Proben.\n• Du baust das Qualitätsmanagement auf, erstellst SOPs und schulst das Team.\n• Du führst die Studienordner und begleitest Monitoringbesuche, Audits und Studienabschlüsse.\n\n## Was dich für den Job auszeichnet\n• Du koordinierst seit mehreren Jahren klinische Studien und hast den Start industriegesponserter Studien an einem Prüfzentrum selbständig betreut.\n• Du kennst die Schweizer Vorgaben für klinische Studien, arbeitest routiniert mit BASEC und hast ein aktuelles GCP-Zertifikat (mindestens Investigator-Level).\n• Du hast ein Studium in Medizin, Pharmazie oder Life Sciences, eine Pflegeausbildung (HF/FH) oder eine vergleichbare Ausbildung abgeschlossen.\n• Du erkennst Engpässe früh, schlägst Lösungen vor und holst Entscheide rechtzeitig ein. Du kommunizierst sicher auf Deutsch und Englisch.\n\n## 6 Gründe, bei uns zu arbeiten\n• Möglichkeit, Studienabläufe selbst zu gestalten und eng mit universitären Forschungsteams zusammenzuarbeiten\n• starke Vernetzung von translationaler eigener Forschung von IIT über Phase II Studien und höher\n• hervorragendes Personalrestaurant sowie zahlreiche Vergünstigungen\n• zentrale Lage in der Nähe des Bahnhofs Uster sowie Autobahnanschluss\n• ZVV-BonusPass oder günstige Parkmöglichkeiten – mit Parkingpay max. CHF 4.50 pro Tag\n• mindestens 5 Wochen Ferien\nDein Arbeitsort\n\n## Du oder Sie?\nBei uns ist der Fall klar. Ganz gleich, ob du lernst, in der Pflege, als Arzt oder CEO arbeitest, wir sind alle per du. Diese du-Form signalisiert unsere familiäre Atmosphäre im Spital. Wir möchten, dass du bereits vor deinem ersten Arbeitstag diese Kultur erleben kannst. Daher kommunizieren wir schon während des Bewerbungsprozesses und in den Vorstellungsgesprächen in dieser Weise. Klingt das sympathisch für dich, dann freuen wir uns auf deine Bewerbung.\n\n## Passende Stelle nicht gefunden?\nAbonniere unseren Job-Newsletter um regelmässig über neue Publikationen informiert zu werden. Zum Job-Newsletter"
+      },
+      "location": "Uster",
+      "canton": "ZH",
+      "url": "https://jobs.spitaluster.ch/offene-stellen/senior-study-coordinator-mit-schwerpunkt-regulatory-affairs-40/ea6f44da-fdf4-41ae-abbf-d8acf1719031",
+      "source": "Spital Uster Dedicated Parser (Prospective tenant 1000910)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T22:01:13.507Z",
+      "addressLocality": "Uster",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8610",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://spitalus.pi-asp.de/bewerber-web?company=1-FIRMA-ID&tenant=&lang=DS#position,id=2d7dd27d-5678-493d-9ea2-d28afe976fed,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Administration/Management/Stab",
+      "needsRetranslation": true,
+      "salaryMin": 50800,
+      "salaryMax": 77000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 50800,
+          "maxValue": 77000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Spital Uster",
+        "streetAddress": "Brunnenstrasse 42",
+        "postalCode": "8610",
+        "registeredName": "Spital Uster AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "8610",
+        "addressLocality": "Uster",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-11-09T15:43:20.118Z"
+      },
+      "streetAddress": "Brunnenstrasse 42",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-22T22:01:13.507Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:01:13.507Z"
     },
     {
       "id": "spital-uster-e8af2b65b198",
