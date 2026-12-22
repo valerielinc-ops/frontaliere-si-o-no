@@ -188,7 +188,12 @@ const INTENT_COPY: Record<JobIntentKey, Record<JobLandingLocale, IntentCopy>> = 
 const WEEKEND_DAYS = /\b(?:week[ -]?ends?|fine settimana|sabat[oi]|domenic(?:a|he|ale|ali)|saturdays?|sundays?|wochenend(?:e[ns]?)?|samstag(?:s|en)?|sonntag(?:s|en)?|samedis?|dimanches?)\b/g;
 const WEEKEND_WORK = /\b(?:lavor(?:o|are|ando)|turn[oi]|work(?:ing)?|shifts?|arbeit(?:en)?|schicht(?:en)?|einsatz(?:e)?|travail(?:ler)?|service en salle)\b/g;
 const WEEKEND_COMPOUND_WORK = /\bwochenend(?:arbeit|dienst(?:e)?|schicht(?:en)?|einsatz)\b/g;
-const REQUIRED_WEEKEND_COMPOUND_AVAILABILITY = /\bwochenendverfugbarkeit\b(?=\s+(?:(?:ist\s+)?erforderlich|wird\s+vorausgesetzt)\b)/g;
+const WEEKEND_AVAILABILITY_DE = 'wochenendverfugbarkeit';
+const OWN_TEAM_DE = String.raw`fur\s+(?:dieses|unser)\s+team`;
+const REQUIRED_WEEKEND_AVAILABILITY_DE = new RegExp([
+  String.raw`${WEEKEND_AVAILABILITY_DE}\s+(?:(?:ist\s+)?erforderlich|wird\s+vorausgesetzt)(?:\s+${OWN_TEAM_DE})?`,
+  String.raw`${OWN_TEAM_DE}\s+(?:ist\s+${WEEKEND_AVAILABILITY_DE}\s+erforderlich|wird\s+${WEEKEND_AVAILABILITY_DE}\s+vorausgesetzt)`,
+].map((phrase) => String.raw`^\s*${phrase}\s*[.!]?\s*$`).join('|'));
 const WEEKEND_AVAILABILITY = /\b(?:disponibilita|availability|available|bereitschaft|disponibilite|disponible)\b/g;
 const DIRECT_TIME_LINK = /^(?:[\s:,-]|\b(?:anche|il|i|la|le|nel|nei|nelle|al|ai|alla|alle|durante|in|per|richiest[oaie]|on|at|over|during|for|required|am|an|zum|fur|auch|erforderlich|les|du|en|pour|pendant|de|demandee|requise|exigee)\b)*$/;
 const AVAILABILITY_OTHER_OBJECT = /\b(?:parcheggi[oa]|parking|car parks?|parkplatze?|taxis?|navett[ae]|shuttles?|navettes?|services?|servizi[oa]|dienstleistungen?)\b/;
@@ -290,11 +295,7 @@ function matchesWeekendClause(clause: string): boolean {
     || RECRUITMENT_CONTEXT.test(context) || OTHER_ROLE_ONLY.test(context)
     || OTHER_TEAM_ASSIGNMENT.test(context);
 
-  const compoundSignals = [
-    ...text.matchAll(WEEKEND_COMPOUND_WORK),
-    ...text.matchAll(REQUIRED_WEEKEND_COMPOUND_AVAILABILITY),
-  ];
-  for (const compound of compoundSignals) {
+  for (const compound of text.matchAll(WEEKEND_COMPOUND_WORK)) {
     const { before, after } = proposition(compound.index, compound.index + compound[0].length);
     if (!excludes(before + after)) return true;
   }
@@ -371,6 +372,8 @@ function matchesWeekendWork(job: JobLike): boolean {
   return [job.title, job.description, job.requirements].flat().some((field) => {
     if (typeof field !== 'string') return false;
     const text = field.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    // A later sentence can qualify this requirement, so inspect the whole field.
+    if (REQUIRED_WEEKEND_AVAILABILITY_DE.test(text)) return true;
     return text.split(/[.!?;\r\n•]+|\b(?:ma|but|aber|mais)\b/)
       .some((sentence) => sentence.split(WEEKEND_REQUIREMENT_START).some(matchesWeekendClause));
   });
