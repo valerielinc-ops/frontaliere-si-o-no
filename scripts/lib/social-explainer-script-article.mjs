@@ -132,9 +132,9 @@ export function loadArticlePrompt(file = ARTICLE_PROMPT_PATH, profile = 'standar
 
   const guidance = [
     '## Distribuzione del parlato nel profilo lungo',
-    `Quando la fonte lo permette, prepara 11 scene e punta a ${values.DRAFT_WORD_TARGET} parole di parlato. Usa la scaletta sotto come struttura, distribuendo in più scene i fatti distinti che la fonte sostiene. Non aggiungere fatti né allungare con ripetizioni.`,
-    `Nelle scene centrali usa di norma due frasi brevi, con un punto tra loro. Conta ogni frase di say separatamente: al massimo ${values.SENTENCE_MAX_WORDS} parole per frase. Lascia il gancio entro ${values.HOOK_MAX_WORDS} parole.`,
-    'Dopo un ritocco riconta ogni frase cambiata e il totale del copione. Se una frase supera il limite, spezzala in due frasi. Mantieni il soggetto, l’unità, la soglia e ogni condizione della fonte. Controlla che il testo della card mostri lo stesso fatto con le stesse condizioni.',
+    `Quando la fonte lo permette, prepara 11 scene e punta a ${values.DRAFT_WORD_TARGET} parole di parlato, con preferenza per ${values.MIN_WORDS}–${values.MIN_WORDS + 1}. Distribuisci i fatti distinti seguendo la scaletta. Togli formule e ripetizioni mantenendo i fatti della fonte.`,
+    `Usa verbi diretti e togli incisi e raccordi superflui. Usa una sola frase quando basta. Quando servono, usa due frasi brevi, con un punto tra loro. Conta ogni frase di say separatamente: al massimo ${values.SENTENCE_MAX_WORDS} parole per frase. Lascia il gancio entro ${values.HOOK_MAX_WORDS} parole.`,
+    `Dopo un ritocco riconta ogni frase cambiata e il totale del copione, puntando di nuovo a ${values.DRAFT_WORD_TARGET} parole. Mantieni il soggetto, le negazioni, i numeri, le unità, le soglie e ogni condizione della fonte. Controlla che la card mostri lo stesso fatto. Conserva il gancio e la CTA già validi.`,
   ].join('\n');
   return `${guidance}\n\n${text}`;
 }

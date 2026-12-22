@@ -93,13 +93,15 @@ describe('the prompt is built from the constants the validator reads', () => {
       buildArticleMessages({ prompt: long, source, previous: '{}', errors: ['scena 5: frase troppo lunga'], patchScenes: [5] }),
     ]) {
       const system = messages[0].content;
-      expect(system).toContain('11 scene e punta a 200–202 parole');
+      expect(system).toContain('11 scene e punta a 200–202 parole di parlato, con preferenza per 200–201');
       expect(system).not.toContain('120–122');
       expect(system).toContain('Il controllo accetta 200-235 parole');
-      expect(system).toContain('due frasi brevi, con un punto tra loro');
+      expect(system).toContain('Usa verbi diretti e togli incisi e raccordi superflui. Usa una sola frase quando basta.');
+      expect(system).toContain('Quando servono, usa due frasi brevi, con un punto tra loro');
       expect(system).toContain(`al massimo ${ARTICLE_EDITORIAL.sentenceMaxWords} parole per frase`);
-      expect(system).toContain('Dopo un ritocco riconta ogni frase cambiata e il totale del copione');
-      expect(system).toContain('ogni condizione della fonte');
+      expect(system).toContain('Dopo un ritocco riconta ogni frase cambiata e il totale del copione, puntando di nuovo a 200–202 parole');
+      expect(system).toContain('le negazioni, i numeri, le unità, le soglie e ogni condizione della fonte');
+      expect(system).toContain('Conserva il gancio e la CTA già validi');
     }
   });
 
