@@ -84,6 +84,7 @@ import { buildCompanyOrganization } from './shared/jobPostingSchema';
 import { isAllowlistedJobHref } from './shared/employerProfileJobLinks';
 import {
   getJobSitemapAllowlist,
+  registerEmployerProfilesProducer,
   resolveEmployerProfilesFlushed,
   type EmittedEmployerProfile,
 } from './shared/buildSignals';
@@ -930,10 +931,14 @@ export interface EmployerProfilePagesPluginOptions {
 }
 
 export function employerProfilePagesPlugin(rootDir: string, options: EmployerProfilePagesPluginOptions = {}): Plugin {
+  registerEmployerProfilesProducer();
   return {
     name: 'employer-profile-pages',
     apply: 'build',
     enforce: 'post',
+    buildStart() {
+      registerEmployerProfilesProducer();
+    },
     async closeBundle() {
       if (process.env.SKIP_EMPLOYER_PROFILE_PAGES === '1') {
         console.log('\x1b[33m[employer-profile-pages]\x1b[0m Skipped (SKIP_EMPLOYER_PROFILE_PAGES=1)');

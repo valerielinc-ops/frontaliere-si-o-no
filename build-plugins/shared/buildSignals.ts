@@ -132,7 +132,7 @@ export interface EmittedEmployerProfile {
   readonly attestedEocIdentity?: boolean;
 }
 
-const employerProfilesSignal = makeValueSignal<readonly EmittedEmployerProfile[]>();
+let employerProfilesSignal = makeValueSignal<readonly EmittedEmployerProfile[]>();
 
 /** Only the attested indexable EOC canonical written by the TI company producer. */
 export interface EmittedEocTicinoHub {
@@ -597,8 +597,14 @@ export function resolveSalaryStatsFlushed(): void {
  * when they need a crawlable destination. Carries the display name for
  * identity and the composed title for links that mirror the destination.
  */
-export const employerProfilesFlushed: Promise<readonly EmittedEmployerProfile[]> =
+export let employerProfilesFlushed: Promise<readonly EmittedEmployerProfile[]> =
   employerProfilesSignal.promise;
+/** Reset the profile inventory before each build, including watch rebuilds. */
+export function registerEmployerProfilesProducer(): void {
+  employerProfilesSignal = makeValueSignal<readonly EmittedEmployerProfile[]>();
+  employerProfilesFlushed = employerProfilesSignal.promise;
+}
+
 export function resolveEmployerProfilesFlushed(profiles: readonly EmittedEmployerProfile[]): void {
   employerProfilesSignal.resolve(profiles);
 }

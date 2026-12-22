@@ -141,9 +141,20 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
     const { jobsSeoPagesPlugin } = await import('../build-plugins/jobsSeoPagesPlugin');
     const { employerProfileJobLinksPlugin: linksPlugin } = await import('../build-plugins/employerProfileJobLinksPlugin');
     const signals = await import('../build-plugins/shared/buildSignals');
-    await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
-    (localeJobsSplitPlugin(root).closeBundle as () => void)();
-    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    const { releaseJobsJson } = await import('../build-plugins/shared/loadJobsJson');
+    const profilesProducer = employerProfilePagesPlugin(root);
+    const splitProducer = localeJobsSplitPlugin(root);
+    const jobsProducer = jobsSeoPagesPlugin(root);
+    const build = async () => {
+      (profilesProducer.buildStart as () => void)();
+      (splitProducer.buildStart as () => void)();
+      (jobsProducer.buildStart as () => void)();
+      signals.setJobSitemapAllowlist(null);
+      await (profilesProducer.closeBundle as () => Promise<void>)();
+      (splitProducer.closeBundle as () => void)();
+      await (jobsProducer.closeBundle as () => Promise<void>)();
+    };
+    await build();
 
     const profiles = await signals.employerProfilesFlushed;
     const hubs = signals.getEmittedEocTicinoHubs();
@@ -227,6 +238,51 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
 
     await destinationLinks();
     for (const [file, html] of output) expect(fs.readFileSync(file, 'utf-8')).toBe(html);
+
+    // A same-key employer outside Ticino invalidates the national identity
+    // without changing the bona fide Ticino offers or their canonical hub.
+    const conflictingJob = {
+      ...jobs[0],
+      id: 'eoc-homonym-zurich',
+      slug: 'assistente-eoc-zurich',
+      slugByLocale: Object.fromEntries(locales.map((locale) => [locale, `${locale}-assistente-eoc-zurich`])),
+      canton: 'ZH',
+      location: 'Zürich',
+      addressLocality: 'Zürich',
+      companyDomain: 'other-employer.example',
+      url: 'https://other-employer.example/jobs/1',
+    };
+    for (const [file, html] of baseline) fs.writeFileSync(file, html, 'utf-8');
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([...jobs, conflictingJob]));
+    releaseJobsJson(root);
+    await build();
+    expect(signals.getEmittedEocTicinoHubs().map(({ path }) => path).sort()).toEqual(
+      routePairs.map(({ hub }) => hub).sort(),
+    );
+    for (const { profile, hub } of routePairs) {
+      for (const route of [profile, hub]) {
+        const file = files(route)[0];
+        const html = fs.readFileSync(file, 'utf-8');
+        expect(hasSelfCanonical(html, `https://frontaliereticino.ch${route}`), file).toBe(true);
+        expect(html, file).not.toMatch(/<meta[^>]+name="robots"[^>]+content="noindex/iu);
+        expect(html, file).not.toContain('data-eoc-reciprocal-link');
+      }
+    }
+    await destinationLinks();
+    for (const file of baseline.keys()) {
+      expect(fs.readFileSync(file, 'utf-8'), file).not.toContain('data-eoc-reciprocal-link');
+    }
+    const currentProfiles = await signals.employerProfilesFlushed;
+    expect(currentProfiles.filter(({ path, indexable }) => indexable && routePairs.some(({ profile }) => profile === path)))
+      .toHaveLength(locales.length);
+    expect(currentProfiles.some(({ attestedEocIdentity }) => attestedEocIdentity)).toBe(false);
+
+    // Skip resolves this generation's promise, even with previous HTML still on disk.
+    vi.stubEnv('SKIP_EMPLOYER_PROFILE_PAGES', '1');
+    (profilesProducer.buildStart as () => void)();
+    await (profilesProducer.closeBundle as () => Promise<void>)();
+    expect(await signals.employerProfilesFlushed).toEqual([]);
+    vi.stubEnv('SKIP_EMPLOYER_PROFILE_PAGES', undefined);
 
     // A new jobs producer with no admissible EOC jobs must not reuse the
     // previous generation's canton route, even when both files still exist.
