@@ -12,6 +12,7 @@
  * browser takes, and the alternative (deny on error) would silently zero out
  * discovery whenever a CDN hiccups.
  */
+import { attemptContext } from './attempt-telemetry.mjs';
 import { UA, HOST_DELAY_MS, FETCH_TIMEOUT_MS } from './config.mjs';
 import { normalizeHost } from './registrable.mjs';
 import { isCompleteStoreResponse, isStoreFronted, markStoreFronted, residentialStoreServes } from '../residential-store-gate.mjs';
@@ -255,7 +256,15 @@ export function isRobotsDeniedError(error) {
  *   because the only callers that need one read a declared total off it.
  * @returns {Promise<{ ok: boolean, status: number, url: string, body: string, host: string, headers?: Record<string, string|null>, blockedByRobots?: boolean, policyBlocked?: boolean, error?: string }>}
  */
-export async function politeFetch(url, opts = {}) {
+export function politeFetch(url, opts = {}) {
+  const attempt = attemptContext.getStore();
+  return attempt
+    ? attempt.measureFetch(() => fetchPolitely(url, opts))
+    : fetchPolitely(url, opts);
+}
+
+/** @type {typeof politeFetch} */
+async function fetchPolitely(url, opts = {}) {
   let parsed;
   try { parsed = new URL(url); } catch {
     return { ok: false, status: 0, url, body: '', host: '' };
