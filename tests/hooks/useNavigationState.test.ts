@@ -421,12 +421,17 @@ describe('useNavigationState', () => {
       expect(window.location.search).toBe(AUTOLOGIN_SEARCH);
     });
 
-    it('preserves search when rewriting locale calc-home slug /calcola-stipendio → /', () => {
-      window.history.replaceState({}, '', '/calcola-stipendio' + AUTOLOGIN_SEARCH);
-      renderHook(() => useNavigationState());
-      expect(window.location.pathname).toBe('/');
-      expect(window.location.search).toBe(AUTOLOGIN_SEARCH);
-    });
+    // Le pagine indice del calcolatore hanno un URL e un canonical propri: se
+    // l'hook le riporta alla home, il pannello che vive solo lì non si monta.
+    it.each(['/calcola-stipendio/', '/en/calculate-salary/', '/de/gehalt-berechnen/', '/fr/calculer-salaire/'])(
+      'keeps %s and its search on mount',
+      (path) => {
+        window.history.replaceState({}, '', path + AUTOLOGIN_SEARCH);
+        renderHook(() => useNavigationState());
+        expect(window.location.pathname).toBe(path);
+        expect(window.location.search).toBe(AUTOLOGIN_SEARCH);
+      },
+    );
 
     it('preserves search when migrating legacy hash URL', () => {
       vi.mocked(parseHashToPath).mockReturnValueOnce('/compara-servizi/cambio-franco-euro');

@@ -990,15 +990,6 @@ export function useNavigationState(): NavigationState {
  }
  }
  const p = window.location.pathname.replace(/\/$/, '').toLowerCase();
- const calcHomeSlugs: Record<string, string> = {
- '/calcola-stipendio': '/',
- '/en/calculate-salary': '/en/',
- '/de/gehalt-berechnen': '/de/',
- '/fr/calculer-salaire': '/fr/',
- };
- if (calcHomeSlugs[p]) {
- history.replaceState(null, '', calcHomeSlugs[p] + search);
- }
  const legacyRedirects: Record<string, string> = {
  '/calculator': '/',
  '/stats': '/statistiche',
