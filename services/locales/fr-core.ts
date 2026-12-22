@@ -3415,7 +3415,7 @@ Règles :
  'input.toggleFrequency': 'Basculer fréquence mensuelle/annuelle',
 
  // SEO section descriptions
- 'seo.health.description': 'Comparez les caisses maladie LAMal pour frontaliers au Tessin : primes, modèles, franchises et économies réelles 2026.',
+ 'seo.health.description': 'Comparez les primes LAMal officielles pour les résidents en Italie ou en Suisse, par année, âge et couverture accidents. Montants mensuels et annuels.',
  'seo.exchange.title': EXCHANGE_METADATA.fr.title,
  'seo.exchange.description': EXCHANGE_METADATA.fr.description,
  'seo.traffic.description': 'Trafic aux postes-frontière Tessin-Italie en direct : Chiasso, Brogeda, Stabio, Ponte Tresa et temps d\'attente.',

@@ -3527,7 +3527,7 @@ Regole:
  'input.toggleFrequency': 'Cambia frequenza mensile/annuale',
 
  // SEO section descriptions (used for localized meta tags)
- 'seo.health.description': 'Confronta le casse malati LAMal per frontalieri in Canton Ticino: premi, modelli, franchige e risparmi reali per il 2026.',
+ 'seo.health.description': 'Confronta i premi LAMal ufficiali per residenti in Italia o Svizzera per anno, età e copertura infortuni. Vedi premi mensili e annui.',
  'seo.exchange.title': EXCHANGE_METADATA.it.title,
  'seo.exchange.description': EXCHANGE_METADATA.it.description,
  'seo.traffic.description': 'Traffico in tempo reale ai valichi di confine Ticino-Italia: Chiasso, Brogeda, Stabio, Ponte Tresa e tempi di attesa.',

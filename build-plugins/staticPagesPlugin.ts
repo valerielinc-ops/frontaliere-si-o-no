@@ -90,6 +90,8 @@ const SPA_ANALYTICS_SNIPPET = `${GTAG_SNIPPET}
 // Node ESM.
 import { ARTICLE_HUB_CARD_LIMIT, renderArticleHubCards, renderArticleHubGridBlock } from '../packages/articles/engine/articlesHubCards.ts';
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries.ts';
+import { HEALTH_HREF } from './shared/comparatorHref';
+import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
@@ -2174,6 +2176,27 @@ export function staticPagesPlugin(rootDir: string): Plugin {
   });
 }
 
+export function readItalianComparisonSummary(publicDir: string, currentYear: number): ItalianAdultPremiumSummary | null {
+ for (const year of euComparisonYears(currentYear)) {
+  try {
+   const value: unknown = JSON.parse(fs.readFileSync(np.join(publicDir, 'data', 'health-premiums-eu', `${year}.json`), 'utf8'));
+   if (isCurrentEuPremiumSnapshot(value, year)) return summarizeItalianAdultPremiums(value);
+  } catch {
+   // The current release can arrive after the calendar rollover.
+  }
+ }
+ return null;
+}
+
+export function renderItalianComparisonTable(summary: ItalianAdultPremiumSummary | null, locale: string, currentYear: number): string {
+ const copy = italianPremiumCopy(locale);
+ const source = `<p><a class="underline" href="${EU_PREMIUM_SOURCE}">${copy.source}</a></p>`;
+ if (!summary) return `<p>${copy.unavailable}</p>${source}`;
+ const { year, rows } = summary;
+ const caption = `${copy.title} · ${year}${year < currentYear ? ` · ${copy.historical}` : ''}`;
+ return `<div class="overflow-x-auto"><table class="w-full text-sm" data-ft-eu-premium-year="${year}"><caption class="text-left font-semibold">${caption}</caption><thead><tr><th scope="col" class="text-left">${copy.accident}</th><th scope="col">${copy.monthly}</th><th scope="col">${copy.annual}</th></tr></thead><tbody>${rows.map(({ withAccident, min, max }) => `<tr><th class="text-left" scope="row">${withAccident ? copy.with : copy.without}</th><td class="text-center">${italianPremiumRange(min, max, locale)}</td><td class="text-center">${italianPremiumRange(min, max, locale, 12)}</td></tr>`).join('')}</tbody></table></div>${source}`;
+}
+
 function buildStaticPagesPlugin(rootDir: string): Plugin {
  return {
  name: 'static-pages',
@@ -2182,6 +2205,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  async closeBundle() {
 
  const distDir = np.resolve(rootDir, 'dist');
+ const healthComparisonYear = new Date().getUTCFullYear();
+ const healthComparisonSummary = readItalianComparisonSummary(np.resolve(rootDir, 'public'), healthComparisonYear);
  const directEmployerSeoBuildEnabled = isDirectEmployerBuildEnabled(process.env);
 
  const articleRouteMaps = {
@@ -3620,6 +3645,11 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
   const brandedTitle = buildTitleWithBrand(title);
   return { title: brandedTitle, desc: description, ogT: brandedTitle, ogD: description, h1: title, sd: italianSeo.sd };
  }
+ if (sourceCanonicalPath === HEALTH_HREF.it) {
+  const { seoTitle, description } = italianPremiumCopy(locale);
+  const title = buildTitleWithBrand(seoTitle);
+  return { title, desc: description, ogT: title, ogD: description, h1: seoTitle, sd: italianSeo.sd };
+ }
  if (isBankComparisonSourcePath(sourceCanonicalPath)) {
   const { title, description } = getBankComparisonMetadata(locale);
   const brandedTitle = buildTitleWithBrand(title);
@@ -4242,6 +4272,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(renderBorderDashboardLink(locale));
  }
  const italianPath = sourcePathForContent; // e.g. '/tasse-e-pensione/credito-imposta'
+ const isHealthComparison = italianPath.replace(/\/+$/, '') === HEALTH_HREF.it.slice(0, -1);
  // Check SECTION_EDITORIAL for ALL locales (including Italian).
  // If the entry has an 'it' key, use it instead of the inline chain below.
  const sectionKey = findSectionEditorialKey(italianPath, locale);
@@ -4272,6 +4303,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(...spaTabEditorial);
  } else if (pasteLinkEditorial) {
  editorialBlocks.push(...pasteLinkEditorial);
+ } else if (isHealthComparison) {
+ const copy = italianPremiumCopy(locale);
+ editorialBlocks.push(`<p>${copy.option} <a class="underline" href="${HEALTH_OPTION_SOURCE}">${copy.optionLink}</a></p>`);
  } else if (bankComparisonEditorial) {
  editorialBlocks.push(...bankComparisonEditorial);
  } else if (sectionKey && SECTION_EDITORIAL[sectionKey]?.[locale]) {
@@ -4395,15 +4429,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Oltre alla conversione istantanea, viene mostrato lo storico del tasso di cambio franco svizzero / euro con grafici interattivi che coprono gli ultimi 12 mesi, utili per individuare il momento migliore per convertire lo stipendio.`,
  `Per i frontalieri, il tasso di cambio è un fattore determinante: una variazione dell'1 % su uno stipendio di 6000 CHF equivale a circa 55–60 EUR al mese. Monitorare il cambio aiuta a pianificare le conversioni e ridurre le commissioni bancarie.`,
  `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="https://www.snb.ch" rel="noopener">Banca Nazionale Svizzera (BNS)</a></p>`,
- );
- } else if (canonicalPath.startsWith('/compara-servizi/confronta-casse-malati')) {
- editorialBlocks.push(
- `<h2 class="s-o3IET6">Confronto casse malati per frontalieri</h2>`,
- `Il comparatore di casse malati LAMal confronta i premi mensili di 14 assicuratori svizzeri riconosciuti (UFSP), calcolati per cantone, modello assicurativo, franchigia, fascia d'età e copertura infortuni.`,
- `<h2 class="s-o3IET6">LAMal o SSN: quale scegliere</h2>`,
- `I frontalieri con permesso G possono scegliere tra LAMal svizzera e SSN italiano: la copertura italiana richiede, per gli aventi diritto, una domanda formale di esenzione dalla LAMal al Cantone di lavoro entro tre mesi dall'inizio del contratto; l'iscrizione al SSN da sola non vale come opzione. Il cambio non è libero: nuove condizioni vanno verificate con il Cantone di lavoro. Questo strumento aiuta a confrontare i costi prima della decisione.`,
- `I premi vengono calcolati con la formula: base × (1 − sconto modello) × (1 + fattore franchigia) × moltiplicatore età × (1 + copertura infortuni). I dati coprono i cantoni TI, GR, VS, ZH, GE, BE e LU.`,
- `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="${bagHomeUrl}" rel="noopener">Ufficio federale della sanità pubblica (UFSP)</a></p>`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-prezzi-spesa')) {
  editorialBlocks.push(
@@ -5853,8 +5878,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Aspetto</th><th class="s-bgy2Ol">Permesso G (frontaliere)</th><th class="s-bgy2Ol">Permesso B (residente)</th></tr></thead><tbody><tr><td class="s-aVO1nD">Residenza</td><td class="s-bgy2Ol">Italia o altro Stato estero</td><td class="s-bgy2Ol">Svizzera</td></tr><tr><td class="s-aVO1nD">Fiscalità del salario svizzero</td><td class="s-bgy2Ol">Dipende dalla categoria fiscale e dall’accordo Italia-Svizzera</td><td class="s-bgy2Ol">Dipende dalla residenza fiscale e dalla situazione personale</td></tr><tr><td class="s-aVO1nD">Costo della vita</td><td class="s-bgy2Ol">Dipende dal comune e dal nucleo familiare</td><td class="s-bgy2Ol">Dipende dal comune e dal nucleo familiare</td></tr><tr><td class="s-aVO1nD">Spostamenti</td><td class="s-bgy2Ol">Tratta transfrontaliera e frequenza da calcolare</td><td class="s-bgy2Ol">Tragitto locale da calcolare</td></tr><tr><td class="s-aVO1nD">Assicurazione sanitaria</td><td class="s-bgy2Ol">Diritto di opzione per chi possiede i requisiti</td><td class="s-bgy2Ol">Regole svizzere per i residenti</td></tr></tbody></table><p class="s-tTvoK-">Per il trattamento fiscale consulta le <a class="s-OsohZU" href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">FAQ dell’AFC</a>; per il diritto di opzione sanitario verifica le <a class="s-OsohZU" href="https://www4.ti.ch/dss/ias/prestazioni-e-contributi/scheda/p/s/dettaglio/assicurazione-malattia-obbligatoria-lamal" rel="noopener">informazioni del Canton Ticino</a>.</p>';
  } else if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Settore</th><th class="s-bgy2Ol">Stipendio Mediano Ticino (CHF)</th><th class="s-bgy2Ol">Stipendio Mediano Italia (EUR)</th></tr></thead><tbody><tr><td class="s-aVO1nD">IT / Software</td><td class="s-bgy2Ol">95.000</td><td class="s-bgy2Ol">35.000</td></tr><tr><td class="s-aVO1nD">Finanza / Banking</td><td class="s-bgy2Ol">110.000</td><td class="s-bgy2Ol">38.000</td></tr><tr><td class="s-aVO1nD">Pharma / Chimica</td><td class="s-bgy2Ol">105.000</td><td class="s-bgy2Ol">34.000</td></tr><tr><td class="s-aVO1nD">Ingegneria</td><td class="s-bgy2Ol">90.000</td><td class="s-bgy2Ol">32.000</td></tr><tr><td class="s-aVO1nD">Commercio / Retail</td><td class="s-bgy2Ol">55.000</td><td class="s-bgy2Ol">24.000</td></tr></tbody></table>';
- } else if (canonicalPath.startsWith('/compara-servizi/confronta-casse-malati')) {
- comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Opzione</th><th class="s-bgy2Ol">Premio Mensile</th><th class="s-bgy2Ol">Copertura</th><th class="s-bgy2Ol">Nota</th></tr></thead><tbody><tr><td class="s-aVO1nD">LAMal Svizzera</td><td class="s-bgy2Ol">CHF 300-500</td><td class="s-bgy2Ol">CH + UE</td><td class="s-bgy2Ol">Obbligatoria per residenti</td></tr><tr><td class="s-aVO1nD">SSN Italia</td><td class="s-bgy2Ol">~&euro; 50-100</td><td class="s-bgy2Ol">Solo Italia</td><td class="s-bgy2Ol">Diritto d&#39;opzione per G</td></tr><tr><td class="s-aVO1nD">CMB (Complementare)</td><td class="s-bgy2Ol">CHF 200-400</td><td class="s-bgy2Ol">Integrativa</td><td class="s-bgy2Ol">Riduce franchigia</td></tr></tbody></table>';
+ } else if (isHealthComparison) {
+ comparisonTableHtml = renderItalianComparisonTable(healthComparisonSummary, locale, healthComparisonYear);
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-operatori-mobili')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Operatore</th><th class="s-bgy2Ol">Piano</th><th class="s-bgy2Ol">Prezzo/mese</th><th class="s-bgy2Ol">Dati</th><th class="s-bgy2Ol">Roaming CH-IT</th></tr></thead><tbody><tr><td class="s-aVO1nD">Swisscom</td><td class="s-bgy2Ol">blue Mobile M</td><td class="s-bgy2Ol">CHF 55</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">2 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Salt</td><td class="s-bgy2Ol">Swiss</td><td class="s-bgy2Ol">CHF 30</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">1 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Sunrise</td><td class="s-bgy2Ol">smart</td><td class="s-bgy2Ol">CHF 45</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">2 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Iliad Italia</td><td class="s-bgy2Ol">Giga 180</td><td class="s-bgy2Ol">&euro; 10</td><td class="s-bgy2Ol">180 GB IT</td><td class="s-bgy2Ol">Roaming UE incluso</td></tr><tr><td class="s-aVO1nD">ho. Mobile</td><td class="s-bgy2Ol">200 GB</td><td class="s-bgy2Ol">&euro; 10</td><td class="s-bgy2Ol">200 GB IT</td><td class="s-bgy2Ol">Roaming UE incluso</td></tr></tbody></table>';
  } else if (canonicalPath.startsWith('/vivere-in-ticino/costo-della-vita') || canonicalPath.startsWith('/compara-servizi/costo-della-vita') || canonicalPath.startsWith('/compara-servizi/confronta-costo-vita')) {
@@ -6583,6 +6608,7 @@ ${staticHubMainHtml}${isJobBoardHub ? '' : railGridClose}
  ${CDN_PRECONNECT_HINT ? `${CDN_PRECONNECT_HINT}\n ` : ''}<title>${esc(capTitle70(seoData.title, canonicalPath))}</title>
  <meta name="description" content="${esc(clampMetaDescription(seoData.desc, undefined, locale))}">
  <meta name="robots" content="${articleRobots}">${articleNoindexTargetMarker}
+ ${isHealthComparison && healthComparisonSummary ? `<meta name="${EU_PREMIUM_YEAR_META}" data-path="${esc(canonicalPath)}" content="${esc(JSON.stringify(healthComparisonSummary))}">` : ''}
  <link rel="canonical" href="${fullUrl}">
  <meta property="og:type" content="website">
  <meta property="og:url" content="${fullUrl}">
