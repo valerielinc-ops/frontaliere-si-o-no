@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createExpiredJobEdgeDatasetWriter } from '../scripts/lib/expired-job-edge-dataset-writer.mjs';
-import { createExpiredJobEdgeUploadPlan, supersededExpiredJobEdgeGenerations } from '../scripts/publish-expired-job-edge-dataset.mjs';
+import { createExpiredJobEdgeUploadPlan, liveManifestIsActive, supersededExpiredJobEdgeGenerations } from '../scripts/publish-expired-job-edge-dataset.mjs';
 
 const TEMPLATE = [
   '__FT_EDGE_TITLE__',
@@ -62,7 +62,7 @@ describe('expired job edge R2 publisher plan', () => {
     expect(plugin.slice(finalManifestCheck - 500, finalManifestCheck)).toContain('pathWasEmitted(targets.indexPath)');
     // A path owned by another page is never recorded, so it cannot trip the check above.
     const freePathCheck = plugin.lastIndexOf("!writeSoftLandingPage(relPath.slice(1), '', false, locale, true)", edgeRecord);
-    expect(freePathCheck).toBeGreaterThan(plugin.lastIndexOf('if (expiredJobEdgeSelected) {', edgeRecord));
+    expect(freePathCheck).toBeGreaterThan(plugin.lastIndexOf('if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {', edgeRecord));
     expect(plugin).toContain('const pathWasEmitted = (filePath: string): boolean => pathWasClaimed(filePath) || fs.existsSync(filePath);');
   });
 
@@ -125,6 +125,17 @@ describe('expired job edge R2 publisher plan', () => {
     const active = publish(['zurigo']);
     expect(active.status).toBe(1);
     expect(active.stderr).toContain('R2 upload failed');
+  });
+
+  it('treats the live manifest as inactive only on a clear answer', async () => {
+    const entry = { cdnKey: '/edge/expired-jobs/v1/it/manifest.json' };
+    const answer = (status: number, body: unknown) => async () => new Response(JSON.stringify(body), { status });
+    expect(await liveManifestIsActive(entry, answer(404, {}))).toBe(false);
+    expect(await liveManifestIsActive(entry, answer(200, { activeSections: [] }))).toBe(false);
+    expect(await liveManifestIsActive(entry, answer(200, { activeSections: ['zurigo'] }))).toBe(true);
+    expect(await liveManifestIsActive(entry, answer(200, {}))).toBe(true);
+    expect(await liveManifestIsActive(entry, answer(503, {}))).toBe(true);
+    expect(await liveManifestIsActive(entry, async () => { throw new Error('offline'); })).toBe(true);
   });
 
   it('refuses to purge anything that is not a dataset generation', () => {

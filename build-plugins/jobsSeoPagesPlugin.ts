@@ -179,6 +179,7 @@ import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
 import { buildGscKeywordThinBody, GSC_KEYWORD_THIN_HEAD_SCRIPT } from './shared/gscKeywordThinShell';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
+import { resetEdgeServedPaths } from './shared/edgeServedPaths';
 import { editorialSitemapEmitGate } from './shared/editorialSitemapEmitGate';
 import {
   JOB_PAGES_MANIFEST_FILE,
@@ -16743,10 +16744,16 @@ ${staticAnalyticsHtml}
  const __slKeepProse = trafficFilter.hasTrafficEvidence(__slProsePaths);
  // Not decideMulti(...).reason === 'has-traffic': that returns 'no-pattern' for a class
  // with no approved pattern (soft-landing-expired has none) and so was always false.
+ // In a requested section every expired page gets a record, also when it stays
+ // static: if a later build moves it from the edge back to dist, the dataset
+ // goes live before the shard push and must still answer for it meanwhile.
  // Add the edge copy before considering static suppression. The exact same
  // successful writer call is required by `shouldSkipExpiredJobStaticPage`.
- if (expiredJobEdgeSelected) {
-  const section = expiredJobEdgeSectionForPath(relPath, locale);
+ if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {
+  const pathSection = expiredJobEdgeSectionForPath(relPath, locale);
+  const section = expiredJobEdgeSelected || (pathSection && expiredJobEdgeRequestedSections.includes(pathSection))
+   ? pathSection
+   : null;
   const writer = expiredJobEdgeWriters.get(locale);
   // Record only a page the static writer would emit. When another page already
   // owns the path, that writer drops the expired copy (about 55,000 times in
@@ -18738,6 +18745,9 @@ ${staticAnalyticsHtml}
  // doesn't own (Fase 1c, same class as the bridge loops above). No-op in the
  // all-locale build (the it/main shard still heals every locale).
  if (!shouldEmitLocale(locale)) continue;
+ // Already served from the edge dataset: without this check the loop would
+ // render over a million archive pages that the writer then drops.
+ if (expiredJobEdgeStaticSkipPaths.has(withSlash(relPath))) continue;
  const absFile = np.join(distDir, relPath.replace(/^\//, ''), 'index.html');
  if (pathIsClaimedOrReserved(absFile)) continue;
  // Backpressure, as in the other bulk-emit loops: this loop queues ~68k
@@ -18870,6 +18880,7 @@ ${staticAnalyticsHtml}
  activeJobDirs.clear();
  archiveOverflow.close();
 
+ resetEdgeServedPaths(expiredJobEdgeStaticSkipPaths);
  for (const [locale, writer] of expiredJobEdgeWriters) {
   const { manifest } = writer.finish();
   const skippedPaths = expiredJobEdgeStaticSkipPathsByLocale.get(locale) ?? new Set<string>();

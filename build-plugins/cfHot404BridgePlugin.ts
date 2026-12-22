@@ -50,6 +50,7 @@ import {
 } from './shared/incrementalManifest.mjs';
 import searchClusterMapFile from '../data/search-cluster-301-map.json';
 import { hasClaimedOrReservedPath } from './sharedWriteRegistry';
+import { isEdgeServedPath } from './shared/edgeServedPaths';
 import { expiredRouteLedgerKey } from './shared/expiredArchiveRoute';
 import { resolveCantonFromSection, type CantonLocale } from './shared/cantonSection';
 import { getExpiredOffensiveAliases } from './shared/buildSignals';
@@ -384,7 +385,8 @@ function buildCfHot404BridgePlugin(rootDir: string, options: CfHot404BridgeOptio
         const outDir = safeTargets.directoryPath;
         // Gap-fill only: a richer page already here (active job / enriched
         // soft-landing / jobOrphan or hub bridge) must win.
-        if (hasClaimedOrReservedPath(safeTargets.indexPath)
+        if (isEdgeServedPath(from)
+          || hasClaimedOrReservedPath(safeTargets.indexPath)
           || Boolean(safeTargets.flatPath && hasClaimedOrReservedPath(safeTargets.flatPath))
           || fs.existsSync(path.join(outDir, 'index.html'))) { skippedExisting++; continue; }
 
