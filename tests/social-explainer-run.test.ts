@@ -300,7 +300,7 @@ describe('taglio lungo domenicale', () => {
       expect(result.results[0]).toMatchObject({ status: 'failed' });
       expect(world.buildExplainer).not.toHaveBeenCalled();
       expect(world.generate).toHaveBeenCalledWith(
-        expect.arrayContaining([expect.objectContaining({ content: expect.stringContaining('di circa 45-60 secondi') })]),
+        expect.arrayContaining([expect.objectContaining({ content: expect.stringContaining('di meno di 58 secondi a velocità naturale') })]),
         expect.anything(),
       );
     },
