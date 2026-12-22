@@ -523,9 +523,9 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
         && !child.previousElementSibling?.matches('div[data-ft-layout-summary-source]');
       const summary = inlineSummary ? child : movedSummaryOrigin ? movedSummary : null;
       for (const element of summary ? Array.from(summary.children) : [child]) {
-        const sourceTag = movedSummaryOrigin && element === movedSummary?.firstElementChild
+        const sourceTag = movedSummaryOrigin
           ? element.getAttribute(ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE) : null;
-        const tag = sourceTag && /^H[3-6]$/.test(sourceTag) ? sourceTag : element.tagName;
+        const tag = sourceTag && /^H[2-6]$/.test(sourceTag) ? sourceTag : element.tagName;
         const block = blockMarkdown(element, headingState, tag);
         if (block) blocks.push(block);
       }

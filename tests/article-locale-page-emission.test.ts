@@ -170,7 +170,7 @@ function assertSummaryBodyRecovery(html: string, locale: Locale) {
     execute(doc, { now: () => 59 });
     expect(root.getAttribute('data-ft-article-layout-preview')).toBe('eligible');
     expect(article.querySelector('[data-ft-layout-header] > h1 + [data-ft-layout-summary]')).toBe(source);
-    expect(source.firstElementChild?.tagName).toBe('H2');
+    expect(Array.from(source.querySelectorAll('h2, h3, h4'), h => h.tagName)).toEqual(['H2', 'H3', 'H4']);
     expect(article.querySelectorAll('[data-ft-layout-summary], [data-ft-layout-summary-source]')).toHaveLength(1);
     expect(articleBodyPartsFromStaticArticle(article)).toEqual(expected);
   } finally {
@@ -187,7 +187,7 @@ it('emits the editorial summary candidate and WhatsApp canonical for each articl
       const bodies = Object.fromEntries([1, 2, 3].map(index => {
         const prose = `Testo di prova ${locale} ${index} `.repeat(50);
         const text = article === ALPHA && index === 2
-          ? `${locale === 'de' ? '###' : '##'} ${labels[locale]}\n\nEditorial ${locale}.\n\n## Context\n\n${prose}`
+          ? `${locale === 'de' ? '###' : '##'} ${labels[locale]}\n\nEditorial ${locale}.\n\n${locale === 'de' ? '####' : '###'} Vincoli\n\nCondizioni.\n\n${locale === 'de' ? '#####' : '####'} Dettagli\n\nApprofondimento.\n\n## Context\n\n${prose}`
           : prose;
         return [`blog.article.${article.id}.body${index}`, text];
       }));

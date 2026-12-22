@@ -113,13 +113,21 @@ export function renderArticleLayoutPrefixCommit(): string {
   root.removeAttribute(deadline);
   return;
  }
- const sourceHeading = source.firstElementChild;
- if (sourceHeading && /^H[3-6]$/.test(sourceHeading.tagName)) {
-  const summaryHeading = document.createElement('h2');
-  for (const attribute of sourceHeading.attributes) summaryHeading.setAttribute(attribute.name, attribute.value);
-  summaryHeading.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE)}, sourceHeading.tagName);
-  summaryHeading.append(...sourceHeading.childNodes);
-  sourceHeading.replaceWith(summaryHeading);
+ const summaryHeadings = Array.from(source.children).filter(element => /^H[2-6]$/.test(element.tagName));
+ const markdownLevel = element => Number(element.getAttribute('data-source-heading-level')) || 2;
+ const titleLevel = summaryHeadings.length ? markdownLevel(summaryHeadings[0]) : 2;
+ let previousLevel = 2;
+ for (const original of summaryHeadings) {
+  // The static section wrapper adds one level and can compress deeper headings.
+  // Use the Markdown depth for the visible hierarchy and keep the actual tag for recovery.
+  const level = Math.max(2, Math.min(2 + markdownLevel(original) - titleLevel, previousLevel + 1));
+  previousLevel = level;
+  if (original.tagName === 'H' + level) continue;
+  const replacement = document.createElement('h' + level);
+  for (const attribute of original.attributes) replacement.setAttribute(attribute.name, attribute.value);
+  replacement.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE)}, original.tagName);
+  replacement.append(...original.childNodes);
+  original.replaceWith(replacement);
  }
  heading.after(source);
  source.removeAttribute('data-ft-layout-summary-source');

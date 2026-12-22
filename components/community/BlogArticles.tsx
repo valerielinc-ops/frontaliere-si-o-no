@@ -520,6 +520,13 @@ export function renderFormattedContent(
  }
 
  const blocks = processed.split('\n\n').filter(b => b.trim());
+ const summaryTitleLevel = relocation ? blocks[relocation.startBlock]?.trim().match(/^#{2,4}(?=\s)/)?.[0].length : undefined;
+ let previousSummaryHeadingLevel = 2;
+ const summaryHeadingTag = (markdownLevel: number) => {
+  const level = Math.max(2, Math.min(2 + markdownLevel - (summaryTitleLevel ?? 2), previousSummaryHeadingLevel + 1));
+  previousSummaryHeadingLevel = level;
+  return `h${level}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+ };
  const looksLikeToolBody = (value: string): boolean => {
  const v = value.trim();
  if (!v) return false;
@@ -531,9 +538,8 @@ export function renderFormattedContent(
  let blockquoteCount = 0;
  let markdownFence: MarkdownFence | null = null;
  for (let idx = 0; idx < blocks.length; idx += 1) {
- const renderedBlocks = relocation && idx >= relocation.startBlock && idx < relocation.endBlock
-  ? relocation.blocks
-  : bodyBlocks;
+ const summaryBlock = relocation && idx >= relocation.startBlock && idx < relocation.endBlock ? relocation : undefined;
+ const renderedBlocks = summaryBlock?.blocks ?? bodyBlocks;
  const trimmed = blocks[idx].trim();
  const blockLines = trimmed.split('\n');
  const wasInsideFence = markdownFence !== null;
@@ -560,12 +566,14 @@ export function renderFormattedContent(
  if (pendingAdKey && !isAdStraddleBlock(trimmed)) flushPendingAd();
 
  // Heading: #### (H4 — sub-sub-heading)
- if (trimmed.startsWith('#### ')) {
+ const deepHeading = /^(#{4,6}) /.exec(trimmed);
+ if (deepHeading && (summaryBlock || deepHeading[1].length === 4)) {
  const lines = trimmed.split('\n');
- const heading = lines[0].replace(/^####\s+/, '').trim();
+ const heading = lines[0].slice(deepHeading[0].length).trim();
  const inlineBody = lines.slice(1).join('\n').trim();
- const headingId = takeUniqueHeadingId(heading, usedHeadingIds);
- const SummaryHeading = relocation?.startBlock === idx ? 'h2' : 'h4';
+ const markdownLevel = deepHeading[1].length;
+ const headingId = markdownLevel === 4 ? takeUniqueHeadingId(heading, usedHeadingIds) : undefined;
+ const SummaryHeading = summaryBlock ? summaryHeadingTag(markdownLevel) : 'h4';
  renderedBlocks.push(
  <div key={`h4-${idx}`} className="space-y-1.5">
  <SummaryHeading id={headingId} className="text-base font-semibold text-strong mt-3 mb-1 scroll-mt-20">
@@ -574,7 +582,10 @@ export function renderFormattedContent(
  {renderInlineBodyContent(inlineBody, `h4-${idx}`, navigators)}
  </div>
  );
- if (inlineBody) markContent(countWordsIn(inlineBody));
+ // H5/H6 outside the moved summary are paragraphs. Keep their word
+ // credit here so the promotion cannot change the inline ad schedule.
+ if (markdownLevel > 4) markContent(countWordsIn(stripTrailingDecorativeEmoji(trimmed)));
+ else if (inlineBody) markContent(countWordsIn(inlineBody));
  continue;
  }
 
@@ -584,7 +595,7 @@ export function renderFormattedContent(
  const heading = lines[0].replace(/^###\s+/, '').trim();
  const inlineBody = lines.slice(1).join('\n').trim();
  const headingId = takeUniqueHeadingId(heading, usedHeadingIds);
- const SummaryHeading = relocation?.startBlock === idx ? 'h2' : 'h3';
+ const SummaryHeading = summaryBlock ? summaryHeadingTag(3) : 'h3';
  renderedBlocks.push(
  <div key={`h3-${idx}`} className="space-y-1.5">
  <SummaryHeading id={headingId} className="text-lg font-semibold font-display text-strong mt-4 mb-1 scroll-mt-20">
