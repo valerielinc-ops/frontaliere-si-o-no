@@ -4,8 +4,7 @@
  * Background: the bank comparison page used to render only a generic
  * `<Building2>` Lucide icon next to each bank name. We migrated it to use
  * `<ProviderLogo>` (the same component used by CurrencyExchange) so each
- * bank gets its actual brand logo via slug → local file → Clearbit → local
- * SVG placeholder fallback chain.
+ * bank gets its actual brand logo via slug → local file → initials fallback.
  *
  * This test guarantees that EVERY visible bank card includes an `<img>` with
  * a non-empty `alt` attribute matching the bank name, plus the `width` and
@@ -29,11 +28,6 @@ vi.mock('@/components/shared/PartnerRecommendations', () => ({
   default: () => null,
 }));
 
-// DataFreshness has its own date logic that's irrelevant here.
-vi.mock('@/components/shared/DataFreshness', () => ({
-  default: () => null,
-}));
-
 // Lazy-loaded components — short-circuit them to keep the test focused.
 vi.mock('@/components/shared/RelatedTools', () => ({
   default: () => null,
@@ -48,15 +42,15 @@ afterEach(() => {
   cleanup();
 });
 
-// The full bank list as declared in BankComparison.tsx getBanks().
-// All 12 are `acceptsFrontalieri: true` EXCEPT UBS and Credit Suisse.
-// The default filter `showOnlyFrontalieri = true` hides those two.
-const FRONTALIERI_BANKS = [
-  'PostFinance',
+const ACCOUNT_NAMES = [
+  'PostFinance Smart',
+  'PostFinance SmartPlus',
+  'UBS',
   'Raiffeisen',
   'Revolut',
   'Wise',
-  'Intesa Sanpaolo',
+  'Intesa Sanpaolo XME Conto Silver',
+  'UniCredit Genius',
   'Fineco',
   'Yuh',
   'Neon',
@@ -68,7 +62,7 @@ describe('BankComparison — provider logos', () => {
   it('renders an <img> with alt = bank name for every visible bank card', () => {
     render(<BankComparison />);
 
-    for (const bankName of FRONTALIERI_BANKS) {
+    for (const bankName of ACCOUNT_NAMES) {
       // Each bank renders exactly one card with a heading and exactly one
       // <ProviderLogo> img with alt={bank.name}. The bank name uniquely
       // identifies both within the page.
@@ -97,7 +91,7 @@ describe('BankComparison — provider logos', () => {
   it('renders a coloured-initials badge (never Clearbit / grey globe) when no local logo is bundled', () => {
     render(<BankComparison />);
 
-    const intesaImg = screen.getByAltText('Intesa Sanpaolo');
+    const intesaImg = screen.getByAltText('Intesa Sanpaolo XME Conto Silver');
     const src = intesaImg.getAttribute('src') ?? '';
     // No local file is committed for Intesa Sanpaolo. We no longer emit a
     // Clearbit URL (defunct CDN) or a Google favicon (grey globe) — the initial

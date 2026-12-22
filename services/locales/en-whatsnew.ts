@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31035.title': "Bank accounts for cross-border workers",
+  'whatsNew.v31035.banks.title': "Compare banking costs in Switzerland and Italy",
+  'whatsNew.v31035.banks.desc': "The comparison shows separate account fees, residence surcharges, card, withdrawal, transfer and exchange costs, with sources for verified prices.",
   'whatsNew.v31034.title': "Cross-border health contribution",
   'whatsNew.v31034.healthContribution.title': "Follow Italy’s health contribution",
   'whatsNew.v31034.healthContribution.desc': "The guide distinguishes the published decree, regional implementation and the proposed 2027 budget changes.",

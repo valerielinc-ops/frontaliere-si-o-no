@@ -1168,7 +1168,7 @@ const SEO_SECTION_TITLE_KEY_MAP: Record<string, string> = {
  exchange: 'comparators.exchange',
  traffic: 'comparators.traffic',
  mobile: 'comparators.mobile',
- banks: 'comparators.banks',
+ banks: 'seo.banks.title',
  health: 'comparators.health',
  transport: 'comparators.transport',
  jobs: 'comparators.jobs',

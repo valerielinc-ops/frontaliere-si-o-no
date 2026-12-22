@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { TrendingUp } from 'lucide-react';
+import { inlineScriptJson } from '../../build-plugins/shared/inlineJsonScript';
 import {
   generateInsightsStructuredData,
   getSalaryInsightsCopy,
@@ -195,7 +196,7 @@ export const SalaryPercentileCard: React.FC<SalaryPercentileCardProps> = ({
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: inlineScriptJson(structuredData) }}
       />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-edge/60 pb-3">

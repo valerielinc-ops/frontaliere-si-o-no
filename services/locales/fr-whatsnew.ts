@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31035.title': "Comptes bancaires pour frontaliers",
+  'whatsNew.v31035.banks.title': "Comparez les frais bancaires en Suisse et en Italie",
+  'whatsNew.v31035.banks.desc': "Le comparateur distingue les forfaits, les suppléments de résidence, les cartes, les retraits, les virements et le change, avec les sources des tarifs vérifiés.",
   'whatsNew.v31034.title': "Contribution santé des frontaliers",
   'whatsNew.v31034.healthContribution.title': "Suivez la contribution santé italienne",
   'whatsNew.v31034.healthContribution.desc': "Le guide distingue le décret publié, la mise en œuvre régionale et les changements proposés dans le projet de budget 2027.",

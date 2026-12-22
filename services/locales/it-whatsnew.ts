@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31035.title': "Conti bancari per frontalieri",
+  'whatsNew.v31035.banks.title': "Confronta i costi tra Svizzera e Italia",
+  'whatsNew.v31035.banks.desc': "Il comparatore distingue canoni, supplementi di residenza, carte, prelievi, bonifici e cambio e mostra la fonte dei listini verificati.",
   'whatsNew.v31034.title': "Tassa salute frontalieri",
   'whatsNew.v31034.healthContribution.title': "Segui il contributo sanitario italiano",
   'whatsNew.v31034.healthContribution.desc': "La guida distingue il decreto pubblicato, l’attuazione regionale e le modifiche proposte per il bilancio 2027.",
