@@ -107,7 +107,12 @@ function cantonsOfName(city: string): Set<string> {
   return new Set([...owners, ...(places().shortForms.get(key) ?? [])]);
 }
 
-type ProvenPlace = { city: string; canton: string; nameIsUnique: boolean };
+/** `written`: the location itself carries the canton or a Swiss postal code. */
+type ProvenPlace = { city: string; canton: string; nameIsUnique: boolean; written: boolean };
+
+// Border towns with a namesake abroad: the bare name alone proves nothing.
+const FOREIGN_TWINS = new Set(['koblenz', 'rheinfelden', 'laufenburg', 'lindau', 'neuhausen', 'carona',
+  'ponte tresa', 'freiburg'].map((name) => normalizeCityKey(name)));
 
 function readPlace(raw: string): ProvenPlace | null {
   if (!raw || isSlashSeparatedMultiLocation(raw)) return null;
@@ -131,7 +136,7 @@ function readPlace(raw: string): ProvenPlace | null {
     [canton] = owners;
   }
   if (leadingPostalCode && !places().cantonsByPostalCode.get(leadingPostalCode[1])?.has(canton)) return null;
-  return { city, canton, nameIsUnique: owners.size === 1 };
+  return { city, canton, nameIsUnique: owners.size === 1, written: Boolean(named || leadingPostalCode) };
 }
 
 // The archive repeats a few thousand distinct places over its rows.
@@ -157,6 +162,10 @@ function provenPlace(job: ArchivedPlace): ProvenPlace | null {
     const swiss = SWISS_POSTAL_CODE.exec(postalCode);
     if (!swiss || !places().cantonsByPostalCode.get(swiss[1])?.has(place.canton)) return null;
   }
+  // Any foreign mark already returned above: what is left in a country field or a currency is Swiss.
+  const swissProof = place.written || Boolean(postalCode || job.salaryCurrency
+    || job.country || job.countryCode || job.addressCountry);
+  if (!swissProof && FOREIGN_TWINS.has(normalizeCityKey(place.city))) return null;
   return place;
 }
 

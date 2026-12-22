@@ -151,6 +151,8 @@ describe('omonimi esteri', () => {
     [{ location: 'Koblenz', country: 'DE' }], [{ location: 'Koblenz', addressCountry: 'Germany' }],
     [{ location: 'Koblenz', countryCode: 'de' }], [{ location: 'Koblenz', addressCountry: { name: 'DE' } }],
     [{ location: 'Koblenz', salaryCurrency: 'EUR' }],
+    // Comune di confine con un omonimo all'estero: il nome da solo non prova nulla.
+    [{ location: 'Koblenz' }], [{ location: 'Rheinfelden' }], [{ location: 'Lindau' }],
   ])('respinto: %o', (place) => {
     expect(unambiguousArchivedCanton(place)).toBeNull();
   });
@@ -159,6 +161,8 @@ describe('omonimi esteri', () => {
     expect(unambiguousArchivedCanton({ location: 'Rheinfelden', postalCode: '4310', addressCountry: 'CH' })).toBe('AG');
     expect(unambiguousArchivedCanton({ location: 'Koblenz', postalCode: 'CH-5322', country: 'Schweiz', salaryCurrency: 'CHF' })).toBe('AG');
     expect(unambiguousArchivedCanton({ location: '5322 Koblenz' })).toBe('AG');
+    expect(unambiguousArchivedCanton({ location: 'Koblenz, Aargau' })).toBe('AG');
+    expect(unambiguousArchivedCanton({ location: 'Koblenz', salaryCurrency: 'CHF' })).toBe('AG');
     expect(unambiguousArchivedCanton({ location: 'Zürich', postalCode: '8048' })).toBe('ZH');
   });
 
