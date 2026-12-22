@@ -1,5 +1,6 @@
 """Manual historical census from verified Common Crawl metadata receipts."""
 
+from argparse import ArgumentParser
 from functools import partial
 from hashlib import sha256
 import json
@@ -31,7 +32,7 @@ def require_fields(value, names):
         raise SliceError("unexpected receipt fields")
 
 
-def load_receipts(stream, digest):
+def load_receipts(stream, digest, *, expected_crawls=CENSUS_CRAWLS):
     if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
         raise SliceError("invalid receipt checksum")
     payload = stream.read(MAX_RECEIPT_BYTES + 1)
@@ -59,13 +60,13 @@ def load_receipts(stream, digest):
             shard_count=item["shard_count"], locators=tuple(locators), columns=tuple(item["columns"]),
         ))
     validate_census_receipts(receipts)
-    if {receipt.crawl for receipt in receipts} != CENSUS_CRAWLS:
+    if {receipt.crawl for receipt in receipts} != set(expected_crawls):
         raise SliceError("unexpected collection pair")
     return receipts
 
 
-def run_dry(stream, digest, *, connect=None, clock=None, wait=None):
-    receipts = load_receipts(stream, digest)
+def run_dry(stream, digest, *, expected_crawls=CENSUS_CRAWLS, connect=None, clock=None, wait=None):
+    receipts = load_receipts(stream, digest, expected_crawls=expected_crawls)
     paths = {receipt.manifest_path for receipt in receipts}
     paths.update(receipt.parquet_prefix + locator.filename
                  for receipt in receipts for locator in receipt.locators)
@@ -93,7 +94,11 @@ def run_dry(stream, digest, *, connect=None, clock=None, wait=None):
 
 def main():
     try:
-        print(json.dumps(run_dry(sys.stdin.buffer, os.environ.get("RECEIPT_SHA256")), sort_keys=True))
+        parser = ArgumentParser()
+        parser.add_argument("--expected-crawls", nargs=2, default=CENSUS_CRAWLS)
+        args = parser.parse_args()
+        print(json.dumps(run_dry(sys.stdin.buffer, os.environ.get("RECEIPT_SHA256"),
+                                 expected_crawls=args.expected_crawls), sort_keys=True))
     except Exception as error:
         # Parser and transport errors can contain raw receipt fields or URLs.
         sys.exit(f"P11 historical dry failed ({type(error).__name__})")
