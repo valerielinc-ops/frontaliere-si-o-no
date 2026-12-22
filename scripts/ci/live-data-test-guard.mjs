@@ -200,6 +200,7 @@ export const LIVE_DATA_ROOTS = Object.freeze([
   'data/pharmacy-duties-italy-status.json',
   'data/pharmacy-duties-swiss-cantons.json',
   'data/pharmacy-sources-registry.json',
+  'data/pharmacy-ticino-retired.json',
   // These are emitted only by unattended data PRs (not direct main commits).
   'data/pharmacy-enrichment.json',
   'data/pharmacy-enrichment-sources.json',

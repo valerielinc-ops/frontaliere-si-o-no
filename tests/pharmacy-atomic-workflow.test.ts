@@ -77,6 +77,7 @@ describe('pharmacy atomic refresh workflow', () => {
     expect(source).not.toContain('--regenerate-cmd');
     for (const path of [
       'data/pharmacies-ticino-complete.json',
+      'data/pharmacy-ticino-retired.json',
       'data/pharmacies-italy-border.json',
       'data/pharmacy-duties-ticino.json',
       'data/pharmacy-duties-ticino-status.json',
