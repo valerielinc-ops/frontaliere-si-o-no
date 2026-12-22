@@ -279,4 +279,43 @@ describe('prospector official employer location proof', () => {
       ],
     });
   });
+
+  describe('workplace label in the ad body', () => {
+    const officialEmployerSiteLocation = {
+      geography: { location: '6004 Luzern', canton: 'LU', addressCountry: 'CH' },
+      candidate: { location: '6004 Luzern', addressCountry: 'CH' },
+    };
+    const resolve = (description: string) =>
+      resolveDetailOrListingSwissGeography({ description }, {}, { officialEmployerSiteLocation });
+
+    it.each([
+      'Arbeitsort - Region Basel',
+      '• Arbeitsort - Region Basel',
+      'Arbeitsort: Region Basel',
+      'Lieu de travail : Region Basel',
+    ])('publishes the place written as %s, not the employer address', (line) => {
+      const decision = resolve('Branche - Bau\n' + line + '\nCode: 1');
+      expect(decision.geography).toMatchObject({ canton: 'BS' });
+    });
+
+    it('keeps the employer address away from a multi-canton region and marks it as read', () => {
+      const decision = resolve('• Arbeitsort - Ostschweiz');
+      expect(decision).toMatchObject({ geography: null, hasDeclaredLocation: true, declaredMacroRegion: true });
+    });
+
+    it('keeps an unreadable label value as a plain unknown', () => {
+      const decision = resolve('Arbeitsort: nach Absprache');
+      expect(decision).toMatchObject({ geography: null, hasDeclaredLocation: true });
+      expect(decision).not.toHaveProperty('declaredMacroRegion');
+    });
+
+    it('does not pick one of two different labelled places', () => {
+      expect(resolve('Arbeitsort: Bern\nArbeitsort: Zug').geography).toBeNull();
+    });
+
+    it('leaves the employer address when no line declares a workplace', () => {
+      const decision = resolve('Unser Arbeitsort: Teamgeist. Kunden aus der Region Basel.');
+      expect(decision.geography).toMatchObject({ canton: 'LU' });
+    });
+  });
 });

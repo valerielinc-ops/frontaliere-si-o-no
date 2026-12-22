@@ -810,6 +810,36 @@ export function variablePostalGeography(candidates = [], boilerplate = null) {
 }
 
 /**
+ * A workplace label printed on its own line of the ad body, such as
+ * `Arbeitsort - Region Basel`. Only the line-start label is read: a place
+ * mentioned in running prose is not evidence of the workplace.
+ */
+const WORKPLACE_LINE_RX = /^[ \t]*(?:[•·▪●*–-][ \t]*)?(?:arbeitsorte?|arbeitsregion|einsatzorte?|einsatzregion|lieux? de travail|luog(?:o|hi) di lavoro|sede di lavoro|place of work|work location)(?:[ \t]*\/[ \t]*region)?[ \t]*(?::|[ \t][-–—])[ \t]*(\S[^\n]{0,79}?)[ \t]*$/gimu;
+
+// Parts of Switzerland that span several cantons: a readable declaration with no
+// canton to publish. Closed list, so that garbage after a label stays a defect.
+const SWISS_MACRO_REGION_RX = /^(?:mittelland|ostschweiz|zentralschweiz|innerschweiz|nordwestschweiz|westschweiz|deutschschweiz|deutsche schweiz|ganze schweiz|romandie|suisse romande|svizzera interna|svizzera tedesca)$/i;
+
+function labelledWorkplaceDecision(...descriptions) {
+  const values = new Map();
+  for (const description of descriptions) {
+    for (const [, value] of String(description || '').matchAll(WORKPLACE_LINE_RX)) {
+      values.set(value.toLowerCase(), value);
+    }
+  }
+  if (values.size === 0) return noGeography();
+  const [first] = values.values();
+  const decision = values.size === 1
+    ? evaluateSourceBackedSwissGeography([{ location: first, addressCountry: '' }])
+    : noGeography();
+  return {
+    ...decision,
+    hasDeclaredLocation: true,
+    ...(values.size === 1 && SWISS_MACRO_REGION_RX.test(first) ? { declaredMacroRegion: true } : {}),
+  };
+}
+
+/**
  * @param {any} [detail]
  * @param {any} [listing]
  * @param {{ postalTextCandidates?: LocationEvidenceCandidate[], boilerplatePostalLocations?: string[]|null, officialEmployerSiteLocation?: { geography?: any|null, candidate?: any|null, evidence?: any|null } }} [pageContext]
@@ -836,6 +866,10 @@ export function resolveDetailOrListingSwissGeography(detail = {}, listing = {}, 
   if (detailDecision.geography || detailDecision.explicitlyForeign) return detailDecision;
   const listingDecision = evaluateSourceBackedSwissGeography(locationEvidenceCandidates(listing));
   if (listingDecision.geography || listingDecision.explicitlyForeign) return listingDecision;
+  // A labelled line in the ad body is the offer's own declaration. A place the
+  // resolver cannot map still blocks the employer's address further down.
+  const labelDecision = labelledWorkplaceDecision(detail?.description, listing?.description);
+  if (labelDecision.geography || labelDecision.explicitlyForeign) return labelDecision;
   // Last tier: no structured field on either page named a place, so read the
   // one the page prints in its own prose. Only reached when the structured
   // cascade found nothing, so it can never override a source-backed field.
@@ -850,6 +884,7 @@ export function resolveDetailOrListingSwissGeography(detail = {}, listing = {}, 
   // single-site address and an unknown must remain unknown.
   const offerDeclared = detailDecision.hasDeclaredLocation
     || listingDecision.hasDeclaredLocation
+    || labelDecision.hasDeclaredLocation
     || textDecision.hasDeclaredLocation;
   const official = pageContext?.officialEmployerSiteLocation;
   if (!offerDeclared && official?.geography && official?.candidate) {
@@ -863,6 +898,7 @@ export function resolveDetailOrListingSwissGeography(detail = {}, listing = {}, 
   return {
     ...listingDecision,
     hasDeclaredLocation: offerDeclared,
+    ...(labelDecision.declaredMacroRegion ? { declaredMacroRegion: true } : {}),
   };
 }
 
