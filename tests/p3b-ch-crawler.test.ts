@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
   P3B_CH_KEY,
   P3B_CH_COMPANY_NAME,
@@ -6,6 +6,8 @@ import {
   isP3bChJob,
   isTrustedDomain,
 } from '../scripts/lib/p3b-ch-job-parser.mjs';
+import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { restoreExistingSlugIdentity } from '../scripts/lib/slug-history-journal.mjs';
 
 const ORIGIN = 'https://www.p3b.ch';
 const START = 'Ab sofort oder nach Vereinbarung';
@@ -200,5 +202,44 @@ describe('p3b ag crawler parser', () => {
       expect(Object.keys(job.slugByLocale)).toEqual(['de']);
       expect(job.description).toContain('Aufgabe 12');
     });
+  });
+});
+
+describe('p3b ag published URLs', () => {
+  afterEach(() => {
+    vi.doUnmock('../scripts/lib/crawler-template.mjs');
+    vi.resetModules();
+  });
+
+  /** The options the real runner hands to the shared pipeline. */
+  async function runnerOptions(): Promise<Record<string, unknown>> {
+    const runStandardCrawlerPipeline = vi.fn(async (_options: Record<string, unknown>) => undefined);
+    vi.resetModules();
+    vi.doMock('../scripts/lib/crawler-template.mjs', () => ({ runStandardCrawlerPipeline }));
+    await import('../scripts/update-p3b-ch-jobs.mjs');
+    expect(runStandardCrawlerPipeline).toHaveBeenCalledTimes(1);
+    return runStandardCrawlerPipeline.mock.calls[0][0];
+  }
+
+  it('keeps every locale URL of an opening whose place is corrected', async () => {
+    const page = (place: string): Record<string, Page> => ({ a: { title: 'Engineer A 100%', facts: [place, START, '100%'] } });
+    const { jobs: [first] } = await crawl(page('Bern'));
+    const { jobs: [corrected] } = await crawl(page('Region Bern'));
+    const slugByLocale = { ...first.slugByLocale, it: 'ingegnere-a-p3b-ag-bern', en: 'engineer-a-p3b-ag-bern', fr: 'ingenieur-a-p3b-ag-bern' };
+    const published = { ...first, slug: slugByLocale.it, slugByLocale };
+
+    // Same opening, but the corrected place alone derives another slug.
+    expect(corrected.id).toBe(published.id);
+    expect(corrected.slugByLocale.de).not.toBe(slugByLocale.de);
+
+    // The two steps of the shared pipeline, driven by the runner's own option.
+    const merged = mergePreserveLocaleData([published], [corrected]);
+    const { preserveExistingSlugs } = await runnerOptions();
+    const [job] = (preserveExistingSlugs
+      ? restoreExistingSlugIdentity([published], merged).jobs
+      : merged) as Array<Record<string, any>>;
+    expect(job.location).toBe('Region Bern');
+    expect(job.slug).toBe(published.slug);
+    expect(job.slugByLocale).toEqual(slugByLocale);
   });
 });
