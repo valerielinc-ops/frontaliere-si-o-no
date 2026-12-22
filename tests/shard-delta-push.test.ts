@@ -716,8 +716,8 @@ describe('delta push degli shard', () => {
     }
   });
 
-  it('segnala al full deploy quando il fast overlay rifiuta il flatten al history cap', () => {
-    const scenario = createScenario('fast-overlay-history-cap');
+  it.each(['full', 'delta'])('il fast overlay arriva al cap e il primo push %s successivo libera lo shard', (fullMode) => {
+    const scenario = createScenario(`fast-overlay-history-cap-${fullMode}`);
     const marker = join(scenario.root, 'jobs-fast-history-cap-required');
     const sectionTarget = {
       script: PUSH_SECTION,
@@ -725,47 +725,38 @@ describe('delta push degli shard', () => {
       deployKey: 'SHARD_TICINO_EN_DEPLOY_KEY',
       label: 'section',
     };
+    const env = { SHARD_HISTORY_CAP: '2', JOBS_FAST_HISTORY_CAP_MARKER: marker };
+    // The overlay receipt wants a hex source SHA; outside CI GITHUB_SHA is unset.
+    const fastEnv = { ...env, SHARD_FAST_OVERLAY_ONLY: '1', GITHUB_SHA: 'abcdef0123456789' };
+    const publish = (version: string, mode: string, extra: Record<string, string>) => {
+      writeSectionPayload(scenario, { 'pages/a': `<html>A ${version}</html>` });
+      writeManifest(scenario, ['pages/a'], version, 'en/find-jobs-ticino');
+      return runPush(scenario, mode, extra, sectionTarget);
+    };
+    const head = () => git(['-C', scenario.remote, 'rev-parse', 'main']);
+    const counter = () => git(['-C', scenario.remote, 'show', 'main:.shard-deploys']);
+    const commits = () => git(['-C', scenario.remote, 'rev-list', '--count', 'main']);
     try {
-      writeSectionPayload(scenario, { 'pages/a': '<html>A</html>' });
-      writeManifest(scenario, ['pages/a'], 'v1', 'en/find-jobs-ticino');
-      expect(runPush(scenario, 'full', {}, sectionTarget).status).toBe(0);
-      const before = git(['-C', scenario.remote, 'rev-parse', 'main']);
-      expect(git(['-C', scenario.remote, 'show', 'main:.shard-deploys'])).toBe('1');
+      expect(publish('v1', 'full', env).status).toBe(0);
+      expect(counter()).toBe('1');
 
-      writeSectionPayload(scenario, { 'pages/a': '<html>A v2</html>' });
-      writeManifest(scenario, ['pages/a'], 'v2', 'en/find-jobs-ticino');
-      const preCapResult = runPush(
-        scenario,
-        'fast-overlay',
-        {
-          SHARD_FAST_OVERLAY_ONLY: '1',
-          SHARD_HISTORY_CAP: '2',
-          JOBS_FAST_HISTORY_CAP_MARKER: marker,
-        },
-        sectionTarget,
-      );
+      const lastSlot = publish('v2', 'fast-overlay', fastEnv);
+      expect(lastSlot.status, lastSlot.output).toBe(0);
+      expect(counter()).toBe('2');
+      expect(commits()).toBe('2');
+      expect(existsSync(marker)).toBe(false);
 
-      expect(preCapResult.status).toBe(1);
-      expect(preCapResult.output).toContain('fast overlay reached history cap');
+      const before = head();
+      const atCap = publish('v3', 'fast-overlay', fastEnv);
+      expect(atCap.status).toBe(1);
+      expect(atCap.output).toContain('fast overlay reached history cap');
       expect(existsSync(marker)).toBe(true);
-      expect(git(['-C', scenario.remote, 'rev-parse', 'main'])).toBe(before);
+      expect(head()).toBe(before);
 
-      rmSync(marker, { force: true });
-      const atCapResult = runPush(
-        scenario,
-        'fast-overlay',
-        {
-          SHARD_FAST_OVERLAY_ONLY: '1',
-          SHARD_HISTORY_CAP: '1',
-          JOBS_FAST_HISTORY_CAP_MARKER: marker,
-        },
-        sectionTarget,
-      );
-      expect(atCapResult.status).toBe(1);
-      expect(atCapResult.output).toContain('fast overlay reached history cap');
-      expect(existsSync(marker)).toBe(true);
-      expect(git(['-C', scenario.remote, 'rev-parse', 'main'])).toBe(before);
-      expect(git(['-C', scenario.remote, 'rev-list', '--count', 'main'])).toBe('1');
+      const full = publish('v3', fullMode, env);
+      expect(full.status, full.output).toBe(0);
+      expect(counter()).toBe('1');
+      expect(commits()).toBe('1');
     } finally {
       rmSync(scenario.root, { recursive: true, force: true });
     }
@@ -822,6 +813,49 @@ describe('delta push degli shard', () => {
       expect(git(['-C', scenario.remote, 'rev-parse', 'main'])).not.toBe(before);
       expect(git(['-C', scenario.remote, 'rev-list', '--count', 'main'])).toBe('1');
       assertContent(scenario.remote, 'en/pages/a/index.html', '<html>A v2</html>');
+    } finally {
+      rmSync(scenario.root, { recursive: true, force: true });
+    }
+  }, 30_000);
+
+  it('il fast overlay con push fallito resta un errore e non appiattisce il remoto', () => {
+    // The scenario name ends up in the output through the remote path: keep it
+    // free of the words the assertions below look for.
+    const scenario = createScenario('fast-overlay-push-rejected');
+    const sectionTarget = {
+      script: PUSH_SECTION,
+      args: (current: Scenario) => ['ticino', 'en', current.dist],
+      deployKey: 'SHARD_TICINO_EN_DEPLOY_KEY',
+      label: 'section',
+    };
+    const fastEnv = { SHARD_FAST_OVERLAY_ONLY: '1', GITHUB_SHA: 'abcdef0123456789' };
+    const publish = (version: string, mode: string, extra: Record<string, string>) => {
+      writeSectionPayload(scenario, { 'pages/a': `<html>A ${version}</html>` });
+      writeManifest(scenario, ['pages/a'], version, 'en/find-jobs-ticino');
+      return runPush(scenario, mode, extra, sectionTarget);
+    };
+    try {
+      expect(publish('v1', 'full', {}).status).toBe(0);
+      const seeded = publish('v2', 'fast-overlay', fastEnv);
+      expect(seeded.status, seeded.output).toBe(0);
+      const before = git(['-C', scenario.remote, 'rev-parse', 'main']);
+      // Reject every push built on the remote history; an orphan would pass.
+      writeFileSync(join(scenario.remote, 'hooks', 'pre-receive'), [
+        '#!/bin/sh',
+        'while read old new ref; do',
+        '  if git cat-file -p "$new" | grep -q "^parent "; then exit 1; fi',
+        'done',
+        'exit 0',
+        '',
+      ].join('\n'), { mode: 0o755 });
+
+      const result = publish('v3', 'fast-overlay', fastEnv);
+
+      expect(result.status, result.output).not.toBe(0);
+      expect(result.output).toContain('shard push failed');
+      expect(result.output).not.toContain('self-heal');
+      expect(git(['-C', scenario.remote, 'rev-parse', 'main'])).toBe(before);
+      expect(git(['-C', scenario.remote, 'show', 'main:.shard-deploys'])).toBe('2');
     } finally {
       rmSync(scenario.root, { recursive: true, force: true });
     }

@@ -297,7 +297,7 @@ describe("jobs fast-publish writer admission", () => {
     ]);
   });
 
-  it.each([49, 50])("publishes only the eligible offer when one shard has %i commits", async (count) => {
+  it.each([50, 51])("publishes only the eligible offer when one shard has %i commits", async (count) => {
     const batch = await deferFastShardHistoryCap(receipt, scopeForRoute, {
       cap: 50,
       readHistory: async ({ section, locale }) => section === "zurigo" && locale === "fr" ? count : 10,
@@ -325,6 +325,15 @@ describe("jobs fast-publish writer admission", () => {
     });
     expect(push.mock.calls).toEqual([["/ticino/offer/"], ["/fr/ticino/offer/"]]);
     expect(saveJobs).toHaveBeenCalledOnce();
+  });
+
+  it("lets the fast lane use the last slot, so every deferred shard is one a full push flattens", async () => {
+    const batch = await deferFastShardHistoryCap(receipt, scopeForRoute, {
+      cap: 50,
+      readHistory: async () => 49,
+    });
+    expect([...batch.deferredIds]).toEqual([]);
+    expect(batch.receipt.pages).toEqual(receipt.pages);
   });
 
   it.each([[["zurigo:fr", "ticino:fr"]], [["__sitemaps__:it"]]])("retains writer-busy when the batch cannot make progress (%s)", async (busy) => {
@@ -711,7 +720,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     const free = Array.from({ length: 30 }, (_, i) => ({
       id: `free-${i}`, job: { section: "ticino" },
     }));
-    const readHistory = vi.fn(async ({ section }: { section: string }) => section === "vallese" ? 49 : 48);
+    const readHistory = vi.fn(async ({ section }: { section: string }) => section === "vallese" ? 50 : 49);
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     try {
       const pagesPerOffer = 4;
