@@ -60,9 +60,9 @@ ALLOWED_PATHS = {MANIFEST_PATH, *(locator.path for locator in LOCATORS)}
 
 
 @contextmanager
-def get_official(path, headers, connect=http.client.HTTPSConnection):
-    if path not in ALLOWED_PATHS:
-        raise SliceError("path outside pilot selection")
+def get_official(path, headers, connect=http.client.HTTPSConnection, *, allowed_paths=ALLOWED_PATHS):
+    if path not in allowed_paths:
+        raise SliceError("path outside pinned selection")
     connection = connect(HOST, timeout=20)
     try:
         connection.request("GET", path, headers={
@@ -102,7 +102,8 @@ def read_manifest(
     if len(contents) > MANIFEST_UNPACKED_CAP:
         raise SliceError("manifest expansion exceeds cap")
     entries = contents.decode("ascii").splitlines()
-    paths = ["/" + entry for entry in entries if entry.startswith(parquet_prefix[1:])]
+    paths = ["/" + entry for entry in entries if entry.startswith(parquet_prefix[1:])
+             and (expected_sha256 is None or PARQUET_FILENAME.fullmatch(entry[len(parquet_prefix) - 1:]))]
     if len(paths) != shard_count or len(set(paths)) != shard_count or not set(locator_paths) <= set(paths):
         raise SliceError("locator absent from pinned collection manifest")
     return len(archive)
@@ -229,7 +230,7 @@ class CollectionReceipt:
         return f"/cc-index/table/cc-main/warc/crawl={self.crawl}/subset=warc/"
 
 
-def _validate_census_receipts(receipts):
+def validate_census_receipts(receipts):
     if (
         not isinstance(receipts, (tuple, list)) or len(receipts) != 2
         or not all(isinstance(receipt, CollectionReceipt) for receipt in receipts)
@@ -295,7 +296,7 @@ def run_historical_census(receipts, *, request):
     """Read two pinned collections through an injected transport and return only aggregates."""
     if not callable(request):
         raise SliceError("census transport is required")
-    projected = _validate_census_receipts(receipts)
+    projected = validate_census_receipts(receipts)
     manifest_bytes = 0
     collections = []
     for receipt in receipts:
@@ -327,6 +328,7 @@ def run_historical_census(receipts, *, request):
                 summary["groups"] += 1
                 summary["rows"] += table.num_rows
                 _accumulate_census_group(connection, table, loc.provider)
+                del table
         for provider, summary in providers.items():
             matching, tenants = connection.execute(
                 "SELECT coalesce(sum(hits), 0), count(DISTINCT tenant) FROM historical WHERE provider = ?", [provider],

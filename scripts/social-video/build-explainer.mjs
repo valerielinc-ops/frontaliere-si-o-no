@@ -159,7 +159,7 @@ export async function buildExplainer(script, opts = {}) {
     ? aligned.forms.map((f, i) => ({ ...f, at: aligned.forms.length === aligned.words.length ? aligned.words[i].start : undefined }))
     : shownWords.map((w) => w.norm);
   const [vc, tr] = await Promise.all([
-    timedStep('controlliVideo', () => runVideoChecks(videoPath, { fps: FPS, ...layout })),
+    timedStep('controlliVideo', () => runVideoChecks(videoPath, { fps: FPS, ...layout, profile: s.profile })),
     fixture ? null : timedStep('trascrizione', () => runTranscriptionChecks({ forms, words: aligned.words, videoPath, workDir: work, env, language: s.language, spokenValues })),
   ]);
   const checks = [hfCheck, ...dom.checks, ...vc.checks, checkChartProportions(comp.charts)];
@@ -175,7 +175,7 @@ export async function buildExplainer(script, opts = {}) {
   log(`tempi: voce ${times.voce} s, allineamento ${times.allineamento} s, check ${times.check} s, render ${times.render} s, audio ${times.audio} s, DOM ${times.dom} s, filmati ${times.controlliVideo} s, trascrizione ${times.trascrizione ?? 0} s${tr?.asr?.secondOpinion ? ' (con secondo parere Whisper)' : ''}, controlli in parallelo ${times.qa} s`);
   log(`margini: ${qaMargins(checks)}`);
   const qa = {
-    ...summarize(checks), id: s.id, provider: voice.provider, voice: voice.voice, timingSource, alignment: aligned.stats, theme: comp.plan.theme,
+    ...summarize(checks), id: s.id, ...(s.profile === 'long' ? { profile: s.profile } : {}), provider: voice.provider, voice: voice.voice, timingSource, alignment: aligned.stats, theme: comp.plan.theme,
     renderSeconds: times.render, timings: times, totalSeconds: r2((Date.now() - t0) / 1000),
     sfx: { events: comp.sfx.length, placed: mux.sfxPlaced }, music: mux.music, audioAttempts: mux.attempts,
     videoBytes: statSync(videoPath).size, videoMaxrateKbps: mux.video?.maxrateKbps,

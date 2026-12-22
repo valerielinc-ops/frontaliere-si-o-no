@@ -62,6 +62,45 @@ function fakeAligned(script: any) {
 }
 
 describe('copione explainer-v1', () => {
+  it.each([
+    [8, 200, true], [12, 235, true], [8, 199, false], [8, 236, false],
+    [7, 200, false], [13, 235, false],
+  ])('applica al profilo long %i scene e %i parole (valido: %s)', (scenes, words, ok) => {
+    const article = example('article-vecchio-o-nuovo');
+    const body = article.scenes.find((scene: { type: string }) => scene.type === 'compare');
+    const count = Math.floor(words / scenes);
+    const script = {
+      ...article,
+      profile: 'long',
+      scenes: Array.from({ length: scenes }, (_, index) => ({
+        ...(index === 0 ? article.scenes[0] : index === scenes - 1 ? article.scenes.at(-1) : body),
+        say: Array(count + Number(index < words % scenes)).fill('parola').join(' '),
+      })),
+    };
+    expect(validateExplainerScript(script).ok).toBe(ok);
+    if (ok) {
+      expect(validateExplainerScript({ ...script, profile: undefined }).ok).toBe(false);
+      for (const kind of ['job', 'border']) {
+        expect(validateExplainerScript({ ...script, kind }).errors).toContain('profile: long solo per article');
+      }
+      expect(normalizeScript(script).profile).toBe('long');
+    }
+  });
+
+  it('mantiene standard per i copioni legacy e rifiuta profili sconosciuti', () => {
+    const article = example('article-vecchio-o-nuovo');
+    expect(validateExplainerScript({ ...article, profile: 'standard' }).ok).toBe(true);
+    expect(validateExplainerScript({ ...article, profile: 'invalid' }).errors).toContain('profile: standard|long');
+  });
+
+  it.each([
+    [75, true, false], [80, true, true], [88, true, true], [89, false, false],
+  ])('separa guardia tecnica e consegna long a %i s', (seconds, technical, delivery) => {
+    expect(qa.checkDuration(seconds).ok).toBe(false);
+    expect(qa.checkLongTechnicalDuration(seconds).ok).toBe(technical);
+    expect(qa.checkLongDeliveryDuration(seconds).ok).toBe(delivery);
+  });
+
   it.each(EXAMPLES)('l’esempio %s è valido', (n) => {
     const r = validateExplainerScript(example(n));
     expect(r.errors).toEqual([]);
