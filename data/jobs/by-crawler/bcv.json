@@ -1,88 +1,8 @@
 {
   "crawlerKey": "bcv",
-  "assembledAt": "2026-12-22T11:50:20.534Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T22:12:10.055Z",
+  "runId": "179797323929966220",
   "jobs": [
-    {
-      "id": "bcv-c8c61aa22df4",
-      "slug": "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
-      "slugByLocale": {
-        "fr": "gestionnaire-de-services-applicatifs-bcv-lausanne",
-        "it": "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
-        "en": "gestionnaire-de-services-applicatifs-bcv-lausanne",
-        "de": "gestionnaire-de-services-applicatifs-bcv-lausanne"
-      },
-      "company": "Banque Cantonale Vaudoise",
-      "companyKey": "bcv",
-      "companyDomain": "bcv.ch",
-      "title": "Gestionnaire de services applicatifs",
-      "titleByLocale": {
-        "fr": "Gestionnaire de services applicatifs",
-        "it": "Gestione dei servizi di applicazione",
-        "en": "Application Services Manager",
-        "de": "Application Services Manager"
-      },
-      "description": "Et si votre histoire professionnelle se poursuivait à la BCV ? Rejoignez la première banque universelle du canton de Vaud, l’une des banques les plus solides au monde, et ses quelque 2000 collaboratrices et collaborateurs. Prenez part au succès d’une institution notée AA par Standard & Poor’s depuis 2011 et contribuez à l’essor du tissu économique vaudois ainsi qu’à l’attractivité et à la vitalité de notre région. Pour notre division Entreprises , nous recherchons une ou un :\n\nVotre mission :\n• Assurer l'exploitation quotidienne, la disponibilité et la stabilité des plateformes Data Intelligence.\n• Garantir le bon fonctionnement des chaînes de chargement de données sur notre solution ETL interne basée sur les technologies Oracle.\n• Prendre en charge les incidents de niveaux L2 et L3, analyser les dysfonctionnements et coordonner leur résolution.\n• Superviser les traitements d'intégration et de transformation des données et apporter les corrections nécessaires.\n• Analyser, maintenir et optimiser les traitements SQL et PL/SQL.\n• Participer à la gestion des changements, aux mises en production et aux évolutions des plateformes.\n• Documenter et améliorer les procédures d'exploitation, contribuer à l'industrialisation des activités et participer au service de piquet.\n• Collaborer étroitement avec les DBA, les équipes de développement et les autres spécialistes IT. Votre profil\n• Formation supérieure en informatique ou expérience professionnelle équivalente.\n• Très bonne maîtrise du SQL et du PL/SQL, avec une expérience concrète dans l'analyse, le développement ou l'exploitation de traitements complexes.\n• Bonne connaissance des environnements Oracle et des architectures de traitement de données.\n• Connaissance de Tableau Software et Oracle Analytics Server (OAS) un plus.\n• Connaissance des technologies ETL et des processus d'intégration de données.\n• Expérience dans l'exploitation de plateformes applicatives et la gestion d'incidents techniques et métier.\n• Capacité à analyser des problèmes complexes et à en identifier les causes et à mettre en œuvre des solutions durables.\n• Autonomie, sens des responsabilités et orientation service.\n• Esprit d'équipe et aisance dans la collaboration avec différents interlocuteurs techniques.\n\nSi ce poste est fait pour vous, postulez dès maintenant et participez à l’avenir prometteur de la BCV. Ecrivons ensemble trois histoires, celle de votre carrière, celle de votre banque, celle de notre région.",
-      "descriptionByLocale": {
-        "fr": "Et si votre histoire professionnelle se poursuivait à la BCV ? Rejoignez la première banque universelle du canton de Vaud, l’une des banques les plus solides au monde, et ses quelque 2000 collaboratrices et collaborateurs. Prenez part au succès d’une institution notée AA par Standard & Poor’s depuis 2011 et contribuez à l’essor du tissu économique vaudois ainsi qu’à l’attractivité et à la vitalité de notre région. Pour notre division Entreprises , nous recherchons une ou un :\n\nVotre mission :\n• Assurer l'exploitation quotidienne, la disponibilité et la stabilité des plateformes Data Intelligence.\n• Garantir le bon fonctionnement des chaînes de chargement de données sur notre solution ETL interne basée sur les technologies Oracle.\n• Prendre en charge les incidents de niveaux L2 et L3, analyser les dysfonctionnements et coordonner leur résolution.\n• Superviser les traitements d'intégration et de transformation des données et apporter les corrections nécessaires.\n• Analyser, maintenir et optimiser les traitements SQL et PL/SQL.\n• Participer à la gestion des changements, aux mises en production et aux évolutions des plateformes.\n• Documenter et améliorer les procédures d'exploitation, contribuer à l'industrialisation des activités et participer au service de piquet.\n• Collaborer étroitement avec les DBA, les équipes de développement et les autres spécialistes IT. Votre profil\n• Formation supérieure en informatique ou expérience professionnelle équivalente.\n• Très bonne maîtrise du SQL et du PL/SQL, avec une expérience concrète dans l'analyse, le développement ou l'exploitation de traitements complexes.\n• Bonne connaissance des environnements Oracle et des architectures de traitement de données.\n• Connaissance de Tableau Software et Oracle Analytics Server (OAS) un plus.\n• Connaissance des technologies ETL et des processus d'intégration de données.\n• Expérience dans l'exploitation de plateformes applicatives et la gestion d'incidents techniques et métier.\n• Capacité à analyser des problèmes complexes et à en identifier les causes et à mettre en œuvre des solutions durables.\n• Autonomie, sens des responsabilités et orientation service.\n• Esprit d'équipe et aisance dans la collaboration avec différents interlocuteurs techniques.\n\nSi ce poste est fait pour vous, postulez dès maintenant et participez à l’avenir prometteur de la BCV. Ecrivons ensemble trois histoires, celle de votre carrière, celle de votre banque, celle de notre région.",
-        "it": "E se la tua storia professionale continua al BCV? Unisciti alla prima banca universale nel cantone di Vaud, una delle banche più forti del mondo, e ai suoi 2.000 collaboratori. Prendere parte al successo di un'istituzione valutato AA da Standard & Poors dal 2011 e contribuire alla crescita del tessuto economico Vaud così come per l'attrattiva e la vitalità della nostra regione. Per la nostra Divisione Imprese, stiamo cercando uno o uno:\n\nLa vostra missione:\n• Assicurare il funzionamento quotidiano, la disponibilità e la stabilità delle piattaforme di Data Intelligence.\n• Assicurare il corretto funzionamento delle catene di caricamento dei dati sulla nostra soluzione ETL interna basata sulle tecnologie Oracle.\n• Gestisci gli incidenti di livello L2 e L3, analizza i malfunzionamenti e la risoluzione delle coordinate.\n• Superare l'integrazione dei dati e il trattamento di trasformazione e fare correzioni necessarie.\n• Analizzare, mantenere e ottimizzare i trattamenti SQL e PL/SQL.\n• Partecipazione agli sviluppi della gestione dei cambiamenti, della produzione e della piattaforma.\n• Documento e migliorare le procedure operative, contribuire all'industrializzazione delle attività e partecipare al servizio picket.\n• Lavorare a stretto contatto con DBA, team di sviluppo e altri specialisti IT. Il tuo profilo\n• Formazione avanzata del computer o esperienza professionale equivalente.\n• Ottimo comando di SQL e PL/SQL, con esperienza concreta nell'analisi, sviluppo o funzionamento di trattamenti complessi.\n• Buona conoscenza degli ambienti Oracle e delle architetture di elaborazione dei dati.\n• Conoscenza di Tableau Software e Oracle Analytics Server (OAS) un plus.\n• Conoscenza delle tecnologie ETL e dei processi di integrazione dei dati.\n• Esperienza nelle piattaforme operative delle applicazioni e gestione degli incidenti tecnici e aziendali.\n• Capacità di analizzare e identificare le cause di problemi complessi e implementare soluzioni durevoli.\n• Autonomia, senso di responsabilità e orientamento al servizio.\n• Spirito di squadra e facilità in collaborazione con diversi partner tecnici.\n\nSe questa posizione è per voi, applicare ora e partecipare al promettente futuro del BCV. Scriviamo insieme tre storie, una della tua carriera, una della tua banca, una della nostra regione.",
-        "en": "What if your professional history continues at the BCV? Join the first universal bank in the canton of Vaud, one of the strongest banks in the world, and its 2,000 collaborators. Take part in the success of an institution rated AA by Standard & Poors since 2011 and contribute to the growth of the Vaud economic fabric as well as to the attractiveness and vitality of our region. For our Enterprise Division, we are looking for one or one:\n\nYour mission:\n• Ensure daily operation, availability and stability of Data Intelligence platforms.\n• Ensure the proper functioning of data loading chains on our internal ETL solution based on Oracle technologies.\n• Manage L2 and L3 level incidents, analyze malfunctions and coordinate resolution.\n• Supervise data integration and transformation processing and make necessary corrections.\n• Analyze, maintain and optimize SQL and PL/SQL treatments.\n• Participate in change management, production and platform developments.\n• Document and improve operating procedures, contribute to industrialization of activities and participate in picket service.\n• Work closely with DBAs, development teams and other IT specialists. Your profile\n• Advanced computer training or equivalent professional experience.\n• Very good command of SQL and PL/SQL, with concrete experience in analyzing, developing or operating complex treatments.\n• Good knowledge of Oracle environments and data processing architectures.\n• Knowledge of Tableau Software and Oracle Analytics Server (OAS) a plus.\n• Knowledge of ETL technologies and data integration processes.\n• Experience in operating application platforms and managing technical and business incidents.\n• Ability to analyse and identify the causes of complex problems and implement durable solutions.\n• Autonomy, sense of responsibility and service orientation.\n• Team spirit and ease in collaboration with different technical partners.\n\nIf this position is for you, apply now and participate in the promising future of the BCV. Let us write together three stories, one of your career, one of your bank, one of our region.",
-        "de": "Was ist, wenn Ihre berufliche Geschichte an der BCV weitergeht? Schließen Sie sich der ersten Universalbank im Kanton Waadt, einer der stärksten Banken der Welt, und ihren 2.000 Mitarbeitern an. Beteiligen Sie sich am Erfolg einer von Standard & Poors seit 2011 mit AA bewerteten Institution und tragen Sie zum Wachstum des Waadtschen Wirtschaftsgefüges sowie zur Attraktivität und Vitalität unserer Region bei. Für unsere Enterprise Division suchen wir eine oder eine:\n\nIhre Mission:\n• Gewährleistung des täglichen Betriebs, der Verfügbarkeit und Stabilität von Data Intelligence-Plattformen.\n• Sicherstellen des ordnungsgemäßen Funktionierens der Datenladeketten auf unserer internen ETL-Lösung auf Basis von Oracle-Technologien.\n• Verwalten Sie Vorfälle auf L2- und L3-Ebene, analysieren Sie Fehlfunktionen und koordinieren Sie die Auflösung.\n• Beaufsichtigen Sie die Datenintegration und Transformationsverarbeitung und nehmen Sie notwendige Korrekturen vor.\n• Analysieren, pflegen und optimieren Sie SQL- und PL/SQL-Behandlungen.\n• Beteiligen Sie sich an Change Management, Produktion und Plattformentwicklungen.\n• Dokumentieren und verbessern Sie Betriebsverfahren, tragen Sie zur Industrialisierung von Aktivitäten bei und nehmen Sie am Streikpostendienst teil.\n• Arbeiten Sie eng mit DBAs, Entwicklungsteams und anderen IT-Spezialisten zusammen. Dein Profil\n• Fortgeschrittene Computerausbildung oder gleichwertige Berufserfahrung.\n• Sehr gute Beherrschung von SQL und PL / SQL, mit konkreter Erfahrung in der Analyse, Entwicklung oder Betrieb komplexer Behandlungen.\n• Gute Kenntnisse von Oracle-Umgebungen und Datenverarbeitungsarchitekturen.\n• Kenntnisse in Tableau Software und Oracle Analytics Server (OAS) ein Plus.\n• Wissen über ETL-Technologien und Datenintegrationsprozesse.\n• Erfahrung im Betrieb von Anwendungsplattformen und im Management von technischen und geschäftlichen Vorfällen.\n• Fähigkeit, die Ursachen komplexer Probleme zu analysieren und zu identifizieren und dauerhafte Lösungen umzusetzen.\n• Autonomie, Verantwortungsbewusstsein und Serviceorientierung.\n• Teamgeist und Leichtigkeit in der Zusammenarbeit mit verschiedenen technischen Partnern.\n\nWenn diese Position für Sie ist, bewerben Sie sich jetzt und nehmen Sie an der vielversprechenden Zukunft der BCV teil. Lassen Sie uns zusammen drei Geschichten schreiben, eine Ihrer Karriere, eine Ihrer Bank, eine unserer Region."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-de-services-applicatifs/1468564933/",
-      "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:10.468Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Place Saint-François 14",
-      "category": "tech",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Banca / Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-de-services-applicatifs/1468564933/",
-      "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "sfJobId": "1468564933",
-      "previousSlugsByLocale": {
-        "it": [
-          "gestionnaire-de-services-applicatifs-bcv-lausanne"
-        ]
-      },
-      "previousSlugs": [
-        "gestionnaire-de-services-applicatifs-bcv-lausanne"
-      ],
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T11:50:10.468Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T11:50:10.468Z"
-    },
     {
       "id": "bcv-9877f1734387",
       "slug": "associato-di-ricerca-giudiziaria-al-100-banque-cantonale-vaudoise-lausanne",
@@ -114,7 +34,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Collaboratrice-ou-collaborateur-Charg%C3%A9%28e%29-de-recherches-judiciaires-%C3%A0-100/1464573733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:09.845Z",
+      "crawledAt": "2026-12-22T22:09:41.833Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -166,14 +86,14 @@
         "it": [
           "collaboratrice-ou-collaborateur-charge-e-de-recherches-judiciaires-a-100-bcv-lausanne"
         ],
-        "fr": [
-          "collaboratrice-ou-collaborateur-charge-e-de-recherches-judiciaires-a-100-banque-cantonale-vaudoise-lausanne"
-        ],
         "en": [
           "collaboratrice-ou-collaborateur-charge-e-de-recherches-judiciaires-a-100-bcv-lausanne"
         ],
         "de": [
           "collaboratrice-ou-collaborateur-charge-e-de-recherches-judiciaires-a-100-bcv-lausanne"
+        ],
+        "fr": [
+          "collaboratrice-ou-collaborateur-charge-e-de-recherches-judiciaires-a-100-banque-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-12-15T06:54:49.496Z",
@@ -191,7 +111,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T11:50:09.845Z",
+      "validThrough": "2027-03-15T22:09:41.833Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bcv-c8c61aa22df4",
+      "slug": "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
+      "slugByLocale": {
+        "it": "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
+        "en": "application-services-manager-banque-cantonale-vaudoise-lausanne",
+        "de": "application-services-manager-banque-cantonale-vaudoise-lausanne",
+        "fr": "gestionnaire-de-services-applicatifs-bcv-lausanne"
+      },
+      "company": "Banque Cantonale Vaudoise",
+      "companyKey": "bcv",
+      "companyDomain": "bcv.ch",
+      "title": "Gestionnaire de services applicatifs",
+      "titleByLocale": {
+        "it": "Gestione dei servizi di applicazione",
+        "en": "Application Services Manager",
+        "de": "Application Services Manager",
+        "fr": "Gestionnaire de services applicatifs"
+      },
+      "description": "Et si votre histoire professionnelle se poursuivait à la BCV ? Rejoignez la première banque universelle du canton de Vaud, l’une des banques les plus solides au monde, et ses quelque 2000 collaboratrices et collaborateurs. Prenez part au succès d’une institution notée AA par Standard & Poor’s depuis 2011 et contribuez à l’essor du tissu économique vaudois ainsi qu’à l’attractivité et à la vitalité de notre région. Pour notre division Entreprises , nous recherchons une ou un :\n\nVotre mission :\n• Assurer l'exploitation quotidienne, la disponibilité et la stabilité des plateformes Data Intelligence.\n• Garantir le bon fonctionnement des chaînes de chargement de données sur notre solution ETL interne basée sur les technologies Oracle.\n• Prendre en charge les incidents de niveaux L2 et L3, analyser les dysfonctionnements et coordonner leur résolution.\n• Superviser les traitements d'intégration et de transformation des données et apporter les corrections nécessaires.\n• Analyser, maintenir et optimiser les traitements SQL et PL/SQL.\n• Participer à la gestion des changements, aux mises en production et aux évolutions des plateformes.\n• Documenter et améliorer les procédures d'exploitation, contribuer à l'industrialisation des activités et participer au service de piquet.\n• Collaborer étroitement avec les DBA, les équipes de développement et les autres spécialistes IT. Votre profil\n• Formation supérieure en informatique ou expérience professionnelle équivalente.\n• Très bonne maîtrise du SQL et du PL/SQL, avec une expérience concrète dans l'analyse, le développement ou l'exploitation de traitements complexes.\n• Bonne connaissance des environnements Oracle et des architectures de traitement de données.\n• Connaissance de Tableau Software et Oracle Analytics Server (OAS) un plus.\n• Connaissance des technologies ETL et des processus d'intégration de données.\n• Expérience dans l'exploitation de plateformes applicatives et la gestion d'incidents techniques et métier.\n• Capacité à analyser des problèmes complexes et à en identifier les causes et à mettre en œuvre des solutions durables.\n• Autonomie, sens des responsabilités et orientation service.\n• Esprit d'équipe et aisance dans la collaboration avec différents interlocuteurs techniques.\n\nSi ce poste est fait pour vous, postulez dès maintenant et participez à l’avenir prometteur de la BCV. Ecrivons ensemble trois histoires, celle de votre carrière, celle de votre banque, celle de notre région.",
+      "descriptionByLocale": {
+        "it": "E se la tua storia professionale continua al BCV? Unisciti alla prima banca universale nel cantone di Vaud, una delle banche più forti del mondo, e ai suoi 2.000 collaboratori. Prendere parte al successo di un'istituzione valutato AA da Standard & Poors dal 2011 e contribuire alla crescita del tessuto economico Vaud così come per l'attrattiva e la vitalità della nostra regione. Per la nostra Divisione Imprese, stiamo cercando uno o uno:\n\nLa vostra missione:\n• Assicurare il funzionamento quotidiano, la disponibilità e la stabilità delle piattaforme di Data Intelligence.\n• Assicurare il corretto funzionamento delle catene di caricamento dei dati sulla nostra soluzione ETL interna basata sulle tecnologie Oracle.\n• Gestisci gli incidenti di livello L2 e L3, analizza i malfunzionamenti e la risoluzione delle coordinate.\n• Superare l'integrazione dei dati e il trattamento di trasformazione e fare correzioni necessarie.\n• Analizzare, mantenere e ottimizzare i trattamenti SQL e PL/SQL.\n• Partecipazione agli sviluppi della gestione dei cambiamenti, della produzione e della piattaforma.\n• Documento e migliorare le procedure operative, contribuire all'industrializzazione delle attività e partecipare al servizio picket.\n• Lavorare a stretto contatto con DBA, team di sviluppo e altri specialisti IT. Il tuo profilo\n• Formazione avanzata del computer o esperienza professionale equivalente.\n• Ottimo comando di SQL e PL/SQL, con esperienza concreta nell'analisi, sviluppo o funzionamento di trattamenti complessi.\n• Buona conoscenza degli ambienti Oracle e delle architetture di elaborazione dei dati.\n• Conoscenza di Tableau Software e Oracle Analytics Server (OAS) un plus.\n• Conoscenza delle tecnologie ETL e dei processi di integrazione dei dati.\n• Esperienza nelle piattaforme operative delle applicazioni e gestione degli incidenti tecnici e aziendali.\n• Capacità di analizzare e identificare le cause di problemi complessi e implementare soluzioni durevoli.\n• Autonomia, senso di responsabilità e orientamento al servizio.\n• Spirito di squadra e facilità in collaborazione con diversi partner tecnici.\n\nSe questa posizione è per voi, applicare ora e partecipare al promettente futuro del BCV. Scriviamo insieme tre storie, una della tua carriera, una della tua banca, una della nostra regione.",
+        "en": "What if your professional history continues at the BCV? Join the first universal bank in the canton of Vaud, one of the strongest banks in the world, and its 2,000 collaborators. Take part in the success of an institution rated AA by Standard & Poors since 2011 and contribute to the growth of the Vaud economic fabric as well as to the attractiveness and vitality of our region. For our Enterprise Division, we are looking for one or one:\n\nYour mission:\n• Ensure daily operation, availability and stability of Data Intelligence platforms.\n• Ensure the proper functioning of data loading chains on our internal ETL solution based on Oracle technologies.\n• Manage L2 and L3 level incidents, analyze malfunctions and coordinate resolution.\n• Supervise data integration and transformation processing and make necessary corrections.\n• Analyze, maintain and optimize SQL and PL/SQL treatments.\n• Participate in change management, production and platform developments.\n• Document and improve operating procedures, contribute to industrialization of activities and participate in picket service.\n• Work closely with DBAs, development teams and other IT specialists. Your profile\n• Advanced computer training or equivalent professional experience.\n• Very good command of SQL and PL/SQL, with concrete experience in analyzing, developing or operating complex treatments.\n• Good knowledge of Oracle environments and data processing architectures.\n• Knowledge of Tableau Software and Oracle Analytics Server (OAS) a plus.\n• Knowledge of ETL technologies and data integration processes.\n• Experience in operating application platforms and managing technical and business incidents.\n• Ability to analyse and identify the causes of complex problems and implement durable solutions.\n• Autonomy, sense of responsibility and service orientation.\n• Team spirit and ease in collaboration with different technical partners.\n\nIf this position is for you, apply now and participate in the promising future of the BCV. Let us write together three stories, one of your career, one of your bank, one of our region.",
+        "de": "Was ist, wenn Ihre berufliche Geschichte an der BCV weitergeht? Schließen Sie sich der ersten Universalbank im Kanton Waadt, einer der stärksten Banken der Welt, und ihren 2.000 Mitarbeitern an. Beteiligen Sie sich am Erfolg einer von Standard & Poors seit 2011 mit AA bewerteten Institution und tragen Sie zum Wachstum des Waadtschen Wirtschaftsgefüges sowie zur Attraktivität und Vitalität unserer Region bei. Für unsere Enterprise Division suchen wir eine oder eine:\n\nIhre Mission:\n• Gewährleistung des täglichen Betriebs, der Verfügbarkeit und Stabilität von Data Intelligence-Plattformen.\n• Sicherstellen des ordnungsgemäßen Funktionierens der Datenladeketten auf unserer internen ETL-Lösung auf Basis von Oracle-Technologien.\n• Verwalten Sie Vorfälle auf L2- und L3-Ebene, analysieren Sie Fehlfunktionen und koordinieren Sie die Auflösung.\n• Beaufsichtigen Sie die Datenintegration und Transformationsverarbeitung und nehmen Sie notwendige Korrekturen vor.\n• Analysieren, pflegen und optimieren Sie SQL- und PL/SQL-Behandlungen.\n• Beteiligen Sie sich an Change Management, Produktion und Plattformentwicklungen.\n• Dokumentieren und verbessern Sie Betriebsverfahren, tragen Sie zur Industrialisierung von Aktivitäten bei und nehmen Sie am Streikpostendienst teil.\n• Arbeiten Sie eng mit DBAs, Entwicklungsteams und anderen IT-Spezialisten zusammen. Dein Profil\n• Fortgeschrittene Computerausbildung oder gleichwertige Berufserfahrung.\n• Sehr gute Beherrschung von SQL und PL / SQL, mit konkreter Erfahrung in der Analyse, Entwicklung oder Betrieb komplexer Behandlungen.\n• Gute Kenntnisse von Oracle-Umgebungen und Datenverarbeitungsarchitekturen.\n• Kenntnisse in Tableau Software und Oracle Analytics Server (OAS) ein Plus.\n• Wissen über ETL-Technologien und Datenintegrationsprozesse.\n• Erfahrung im Betrieb von Anwendungsplattformen und im Management von technischen und geschäftlichen Vorfällen.\n• Fähigkeit, die Ursachen komplexer Probleme zu analysieren und zu identifizieren und dauerhafte Lösungen umzusetzen.\n• Autonomie, Verantwortungsbewusstsein und Serviceorientierung.\n• Teamgeist und Leichtigkeit in der Zusammenarbeit mit verschiedenen technischen Partnern.\n\nWenn diese Position für Sie ist, bewerben Sie sich jetzt und nehmen Sie an der vielversprechenden Zukunft der BCV teil. Lassen Sie uns zusammen drei Geschichten schreiben, eine Ihrer Karriere, eine Ihrer Bank, eine unserer Region.",
+        "fr": "Et si votre histoire professionnelle se poursuivait à la BCV ? Rejoignez la première banque universelle du canton de Vaud, l’une des banques les plus solides au monde, et ses quelque 2000 collaboratrices et collaborateurs. Prenez part au succès d’une institution notée AA par Standard & Poor’s depuis 2011 et contribuez à l’essor du tissu économique vaudois ainsi qu’à l’attractivité et à la vitalité de notre région. Pour notre division Entreprises , nous recherchons une ou un :\n\nVotre mission :\n• Assurer l'exploitation quotidienne, la disponibilité et la stabilité des plateformes Data Intelligence.\n• Garantir le bon fonctionnement des chaînes de chargement de données sur notre solution ETL interne basée sur les technologies Oracle.\n• Prendre en charge les incidents de niveaux L2 et L3, analyser les dysfonctionnements et coordonner leur résolution.\n• Superviser les traitements d'intégration et de transformation des données et apporter les corrections nécessaires.\n• Analyser, maintenir et optimiser les traitements SQL et PL/SQL.\n• Participer à la gestion des changements, aux mises en production et aux évolutions des plateformes.\n• Documenter et améliorer les procédures d'exploitation, contribuer à l'industrialisation des activités et participer au service de piquet.\n• Collaborer étroitement avec les DBA, les équipes de développement et les autres spécialistes IT. Votre profil\n• Formation supérieure en informatique ou expérience professionnelle équivalente.\n• Très bonne maîtrise du SQL et du PL/SQL, avec une expérience concrète dans l'analyse, le développement ou l'exploitation de traitements complexes.\n• Bonne connaissance des environnements Oracle et des architectures de traitement de données.\n• Connaissance de Tableau Software et Oracle Analytics Server (OAS) un plus.\n• Connaissance des technologies ETL et des processus d'intégration de données.\n• Expérience dans l'exploitation de plateformes applicatives et la gestion d'incidents techniques et métier.\n• Capacité à analyser des problèmes complexes et à en identifier les causes et à mettre en œuvre des solutions durables.\n• Autonomie, sens des responsabilités et orientation service.\n• Esprit d'équipe et aisance dans la collaboration avec différents interlocuteurs techniques.\n\nSi ce poste est fait pour vous, postulez dès maintenant et participez à l’avenir prometteur de la BCV. Ecrivons ensemble trois histoires, celle de votre carrière, celle de votre banque, celle de notre région."
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-de-services-applicatifs/1468564933/",
+      "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T22:09:41.402Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Place Saint-François 14",
+      "category": "tech",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Banca / Finanza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-de-services-applicatifs/1468564933/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "sfJobId": "1468564933",
+      "previousSlugs": [
+        "gestionnaire-de-services-applicatifs-bcv-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-de-services-applicatifs-bcv-lausanne"
+        ],
+        "en": [
+          "gestionnaire-de-services-applicatifs-bcv-lausanne"
+        ],
+        "de": [
+          "gestionnaire-de-services-applicatifs-bcv-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-12-22T11:50:10.468Z",
+      "salaryMin": 97500,
+      "salaryMax": 165500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 165500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T22:09:41.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -225,7 +229,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Senior-credit-officer-Grandes-Entreprises/1461468933/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:09.244Z",
+      "crawledAt": "2026-12-22T22:09:40.977Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -279,7 +283,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:50:09.244Z",
+      "validThrough": "2027-03-02T22:09:40.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -313,7 +317,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Stage-de-Master-%2880%29-Infrastructures-IT/1454190133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:08.623Z",
+      "crawledAt": "2026-12-22T22:09:40.553Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -369,7 +373,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T11:50:08.623Z",
+      "validThrough": "2027-02-03T22:09:40.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +407,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Experte-ou-Expert-Oracle-Exadata/1458283933/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:07.908Z",
+      "crawledAt": "2026-12-22T22:09:40.106Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -451,7 +455,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T11:50:07.908Z",
+      "validThrough": "2027-02-16T22:09:40.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -485,7 +489,7 @@
       "url": "https://jobs.bcv.ch/job/Vevey-Conseiller-ou-Conseill%C3%A8re-PME-sp%C3%A9cialis%C3%A9%28e%29-R%C3%A9gion-Riviera/1420578833/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:07.482Z",
+      "crawledAt": "2026-12-22T22:09:39.565Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -535,7 +539,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:50:07.482Z",
+      "validThrough": "2027-01-21T22:09:39.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -569,7 +573,7 @@
       "url": "https://jobs.bcv.ch/job/Aigle-Responsable-r%C3%A9gionale-ou-Responsable-r%C3%A9gional-PME-R%C3%A9gion-Chablais/1434865933/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:06.896Z",
+      "crawledAt": "2026-12-22T22:09:39.099Z",
       "addressLocality": "Aigle",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -619,7 +623,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:50:06.896Z",
+      "validThrough": "2027-01-21T22:09:39.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -653,7 +657,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Administratrice-ou-Administrateur-Hopex/1455264733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:06.283Z",
+      "crawledAt": "2026-12-22T22:09:38.634Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -709,7 +713,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T11:50:06.283Z",
+      "validThrough": "2027-02-04T22:09:38.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -743,7 +747,7 @@
       "url": "https://jobs.bcv.ch/job/Structured-products-sales-for-German-speaking-Switzerland/1456585633/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:50:05.828Z",
+      "crawledAt": "2026-12-22T22:09:38.214Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -797,7 +801,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T11:50:05.828Z",
+      "validThrough": "2027-02-09T22:09:38.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -831,7 +835,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Sp%C3%A9cialiste-en-financement-immobilier-Acquisition-et-d%C3%A9veloppement/1282231601/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:05.001Z",
+      "crawledAt": "2026-12-22T22:09:37.687Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -883,7 +887,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:50:05.001Z",
+      "validThrough": "2027-01-21T22:09:37.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -917,7 +921,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-de-projets-IT-Cr%C3%A9dit/1460355733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:04.590Z",
+      "crawledAt": "2026-12-22T22:09:37.245Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -978,7 +982,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T11:50:04.590Z",
+      "validThrough": "2027-02-22T22:09:37.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1012,7 +1016,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Conseiller-%C3%A8re-ou-conseiller-fiscal-e-senior/1459359533/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:03.827Z",
+      "crawledAt": "2026-12-22T22:09:36.776Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1066,7 +1070,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T11:50:03.827Z",
+      "validThrough": "2027-02-19T22:09:36.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1100,7 +1104,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Auditrice-ou-auditeur-manager-TIC-et-Cyber/1456103033/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:03.398Z",
+      "crawledAt": "2026-12-22T22:09:36.289Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1154,7 +1158,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T11:50:03.398Z",
+      "validThrough": "2027-02-10T22:09:36.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1188,7 +1192,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Experte-ou-expert-en-Business-Controlling/1459193333/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:02.706Z",
+      "crawledAt": "2026-12-22T22:09:35.827Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1242,7 +1246,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T11:50:02.706Z",
+      "validThrough": "2027-02-19T22:09:35.827Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1276,7 +1280,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Conseill%C3%A8re-ou-Conseiller-Senior-Private-Banking-Key-Clients/1242200201/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:02.293Z",
+      "crawledAt": "2026-12-22T22:09:35.404Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1341,7 +1345,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:50:02.293Z",
+      "validThrough": "2027-01-21T22:09:35.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1375,7 +1379,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-avoirs-sans-nouvelles/1433973833/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:01.755Z",
+      "crawledAt": "2026-12-22T22:09:34.937Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1425,7 +1429,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:50:01.755Z",
+      "validThrough": "2027-01-21T22:09:34.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1459,7 +1463,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Conseill%C3%A8re-ou-Conseiller-Private-Banking-International/1457336133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:01.307Z",
+      "crawledAt": "2026-12-22T22:09:34.500Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1523,7 +1527,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T11:50:01.307Z",
+      "validThrough": "2027-02-11T22:09:34.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1557,7 +1561,7 @@
       "url": "https://jobs.bcv.ch/job/Payerne-Conseill%C3%A8re-ou-Conseiller-Private-R%C3%A9gion-Broye/1457247633/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:00.663Z",
+      "crawledAt": "2026-12-22T22:09:34.032Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1611,7 +1615,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T11:50:00.663Z",
+      "validThrough": "2027-02-11T22:09:34.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1645,7 +1649,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Corporate-Sales-Rates-&-FX/1277101301/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:50:00.050Z",
+      "crawledAt": "2026-12-22T22:09:33.596Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1709,7 +1713,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:50:00.050Z",
+      "validThrough": "2027-01-21T22:09:33.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1743,7 +1747,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Conseill%C3%A8re-experte-ou-Conseiller-expert-Client%C3%A8le-Immobili%C3%A8re/1455264033/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:59.620Z",
+      "crawledAt": "2026-12-22T22:09:33.118Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1797,7 +1801,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T11:49:59.620Z",
+      "validThrough": "2027-02-04T22:09:33.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1831,7 +1835,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Cheffe-ou-chef-de-secteur-Back-office-R%C3%A9glementaire-Client/1465535833/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:58.861Z",
+      "crawledAt": "2026-12-22T22:09:32.644Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1891,14 +1895,14 @@
         "it": [
           "cheffe-ou-chef-de-secteur-back-office-reglementaire-client-bcv-lausanne"
         ],
-        "fr": [
-          "cheffe-ou-chef-de-secteur-back-office-reglementaire-client-banque-cantonale-vaudoise-lausanne"
-        ],
         "en": [
           "cheffe-ou-chef-de-secteur-back-office-reglementaire-client-bcv-lausanne"
         ],
         "de": [
           "cheffe-ou-chef-de-secteur-back-office-reglementaire-client-bcv-lausanne"
+        ],
+        "fr": [
+          "cheffe-ou-chef-de-secteur-back-office-reglementaire-client-banque-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-12-15T06:54:43.678Z",
@@ -1916,7 +1920,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T11:49:58.861Z",
+      "validThrough": "2027-03-15T22:09:32.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1950,7 +1954,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Adjoint-ou-adjointe-de-d%C3%A9partement-Op%C3%A9rations/1465012233/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:58.314Z",
+      "crawledAt": "2026-12-22T22:09:32.125Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2010,14 +2014,14 @@
         "it": [
           "adjoint-ou-adjointe-de-departement-operations-bcv-lausanne"
         ],
-        "fr": [
-          "adjoint-ou-adjointe-de-departement-operations-banque-cantonale-vaudoise-lausanne"
-        ],
         "en": [
           "adjoint-ou-adjointe-de-departement-operations-bcv-lausanne"
         ],
         "de": [
           "adjoint-ou-adjointe-de-departement-operations-bcv-lausanne"
+        ],
+        "fr": [
+          "adjoint-ou-adjointe-de-departement-operations-banque-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-12-15T06:54:46.759Z",
@@ -2035,7 +2039,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T11:49:58.314Z",
+      "validThrough": "2027-03-15T22:09:32.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2069,7 +2073,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Sp%C3%A9cialiste-fiscalit%C3%A9-op%C3%A9rationnelle/1468123033/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:57.771Z",
+      "crawledAt": "2026-12-22T22:09:31.682Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2119,7 +2123,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T11:49:57.771Z",
+      "validThrough": "2027-03-21T22:09:31.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2153,7 +2157,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Senior-credit-officer-PME-Pros-Immobilier-Particuliers/1440007133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:57.349Z",
+      "crawledAt": "2026-12-22T22:09:31.108Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2181,10 +2185,10 @@
         "it": [
           "senior-credit-officer-pme-pros-immobilier-particuliers-bcv-lausanne"
         ],
-        "de": [
+        "en": [
           "senior-credit-officer-pme-pros-immobilier-particuliers-bcv-lausanne"
         ],
-        "en": [
+        "de": [
           "senior-credit-officer-pme-pros-immobilier-particuliers-bcv-lausanne"
         ]
       },
@@ -2203,7 +2207,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:49:57.349Z",
+      "validThrough": "2027-01-21T22:09:31.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2237,7 +2241,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Compliance-officer-Support-clients-et-blanchiment/1466702733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:56.933Z",
+      "crawledAt": "2026-12-22T22:09:30.659Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2287,7 +2291,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:49:56.933Z",
+      "validThrough": "2027-03-18T22:09:30.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2321,7 +2325,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Experte-ou-expert-en-gestion-des-risques-TIC-&-Cyber/1456125133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:56.387Z",
+      "crawledAt": "2026-12-22T22:09:30.206Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2375,7 +2379,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T11:49:56.387Z",
+      "validThrough": "2027-02-10T22:09:30.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2409,7 +2413,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-du-Secr%C3%A9tariat-g%C3%A9n%C3%A9ral-de-la-BCV/1441409733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:55.750Z",
+      "crawledAt": "2026-12-22T22:09:29.684Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2459,7 +2463,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:49:55.750Z",
+      "validThrough": "2027-01-21T22:09:29.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2493,7 +2497,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-trade-finance/1451512033/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:55.299Z",
+      "crawledAt": "2026-12-22T22:09:29.238Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2556,7 +2560,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T11:49:55.299Z",
+      "validThrough": "2027-01-25T22:09:29.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2590,7 +2594,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Analyste-d%C3%A9veloppeur-Java-full-stack-et-front-end-senior-IT-Distribution-Marketing/1414629533/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:54.876Z",
+      "crawledAt": "2026-12-22T22:09:28.786Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2640,7 +2644,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:49:54.876Z",
+      "validThrough": "2027-01-21T22:09:28.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2674,7 +2678,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-de-projets-IT-SAP/1383719133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:54.180Z",
+      "crawledAt": "2026-12-22T22:09:28.348Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2742,7 +2746,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:49:54.180Z",
+      "validThrough": "2027-01-21T22:09:28.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2776,7 +2780,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Stagiaire-universitaire-12-mois-Cybers%C3%A9curit%C3%A9/1445248333/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:53.757Z",
+      "crawledAt": "2026-12-22T22:09:27.883Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2829,7 +2833,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:49:53.757Z",
+      "validThrough": "2027-01-21T22:09:27.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2863,7 +2867,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-de-Service-Conseil-Bancaire-%C3%A0-Distance/1449787533/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:53.337Z",
+      "crawledAt": "2026-12-22T22:09:27.385Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2917,7 +2921,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:49:53.337Z",
+      "validThrough": "2027-01-21T22:09:27.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2951,7 +2955,7 @@
       "url": "https://jobs.bcv.ch/job/Pully-Conseill%C3%A8re-ou-Conseiller-bancaire-%28r%C3%A9gion-Lavaux%29/1467797733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:52.756Z",
+      "crawledAt": "2026-12-22T22:09:26.825Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3001,7 +3005,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T11:49:52.756Z",
+      "validThrough": "2027-03-19T22:09:26.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3035,7 +3039,7 @@
       "url": "https://jobs.bcv.ch/job/Pully-Assistante-ou-Assistant-conseiller-Private-Banking-r%C3%A9gion-Lavaux/1462997133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:52.331Z",
+      "crawledAt": "2026-12-22T22:09:26.357Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3089,7 +3093,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:49:52.331Z",
+      "validThrough": "2027-03-03T22:09:26.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3123,7 +3127,7 @@
       "url": "https://jobs.bcv.ch/job/Aigle-Responsable-r%C3%A9gional-Private-Banking-Chablais/1265000701/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:51.768Z",
+      "crawledAt": "2026-12-22T22:09:25.830Z",
       "addressLocality": "Aigle",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3173,7 +3177,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:51.768Z",
+      "validThrough": "2027-01-21T22:09:25.830Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3207,7 +3211,7 @@
       "url": "https://jobs.bcv.ch/job/Payerne-Responsable-r%C3%A9gional-Private-Banking-Broye/1188391001/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:51.277Z",
+      "crawledAt": "2026-12-22T22:09:25.275Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3262,7 +3266,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:51.277Z",
+      "validThrough": "2027-01-21T22:09:25.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3296,7 +3300,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-de-plateformes-IT-Distribution-Marketing-Chef-de-service/1406030833/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:49:50.589Z",
+      "crawledAt": "2026-12-22T22:09:24.697Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3352,7 +3356,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:49:50.589Z",
+      "validThrough": "2027-01-21T22:09:24.697Z",
       "validThroughSource": "last-observed-window"
     }
   ]
