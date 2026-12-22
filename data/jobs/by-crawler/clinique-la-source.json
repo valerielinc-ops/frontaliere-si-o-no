@@ -172,12 +172,12 @@
     },
     {
       "id": "clinique-la-source-0ae99d6ca8ee",
-      "slug": "infirmier-ere-en-cardiologie-interventionnelle-clinique-la-source-lausanne",
+      "slug": "infermiera-in-cardiologia-intervenzionale-clinique-de-la-source-lausanne",
       "slugByLocale": {
         "fr": "infirmier-ere-en-cardiologie-interventionnelle-clinique-la-source-lausanne",
-        "it": "infirmier-ere-en-cardiologie-interventionnelle-clinique-la-source-lausanne",
-        "en": "infirmier-ere-en-cardiologie-interventionnelle-clinique-la-source-lausanne",
-        "de": "infirmier-ere-en-cardiologie-interventionnelle-clinique-la-source-lausanne"
+        "it": "infermiera-in-cardiologia-intervenzionale-clinique-de-la-source-lausanne",
+        "en": "nurse-in-interventional-cardiology-clinique-de-la-source-lausanne",
+        "de": "krankenschwester-in-interventioneller-kardiologie-clinique-de-la-source-lausanne"
       },
       "company": "Clinique de La Source",
       "companyKey": "clinique-la-source",
@@ -240,14 +240,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T23:13:13.909Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-19T11:37:54.712Z"
+      "firstSeenAt": "2026-05-19T11:37:54.712Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-en-cardiologie-interventionnelle-clinique-la-source-lausanne"
+        ],
+        "en": [
+          "infirmier-ere-en-cardiologie-interventionnelle-clinique-la-source-lausanne"
+        ],
+        "de": [
+          "infirmier-ere-en-cardiologie-interventionnelle-clinique-la-source-lausanne"
+        ]
+      }
     },
     {
       "id": "clinique-la-source-bacc2b46c6fe",
-      "slug": "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne",
+      "slug": "assistente-medico-per-la-nostra-consulenza-preanestetica-clinique-de-la-source-lausanne",
       "slugByLocale": {
         "fr": "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne",
-        "it": "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne",
+        "it": "assistente-medico-per-la-nostra-consulenza-preanestetica-clinique-de-la-source-lausanne",
         "en": "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne",
         "de": "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne"
       },
@@ -312,7 +323,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T23:13:13.451Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-16T22:07:55.390Z"
+      "firstSeenAt": "2026-07-16T22:07:55.390Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-pour-notre-consultation-pre-anesthesique-clinique-la-source-lausanne"
+        ]
+      }
     }
   ]
 }

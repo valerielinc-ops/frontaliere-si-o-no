@@ -42,13 +42,19 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "schulpsychologin-schulpsychologe-stellvertretung-35-pfaffikon-sz-befristet-vom-1-februar-2027-bis-31-juli-2027-o-nach-vereinbarung-con-option-einer-verlangerung-kanton-schwyz-freie",
-        "en": "schulpsychologin-schulpsychologe-stellvertretung-35-pfaffikon-sz-befristet-vom-1-februar",
+        "en": "school-psychologist-school-psychologist-deputy-35-pfaffikon-sz-temporary-from-1-february-2027-to-31-july-2027-or-by",
         "de": "schulpsychologin-schulpsychologe-stellvertretung-35-pfaffikon-sz-befristet-vom-1-februar",
-        "fr": "schulpsychologin-schulpsychologe-stellvertretung-35-pfaffikon-sz-befristet-vom-1-februar"
+        "fr": "psychologue-scolaire-psychologue-scolaire-depute-35-de-pfaffikon-sz-juillet-2027-ou-par-accord-avec-option-de"
       },
       "experienceLevel": "mid",
       "previousSlugsByLocale": {
         "it": [
+          "schulpsychologin-schulpsychologe-stellvertretung-35-pfaffikon-sz-befristet-vom-1-februar"
+        ],
+        "en": [
+          "schulpsychologin-schulpsychologe-stellvertretung-35-pfaffikon-sz-befristet-vom-1-februar"
+        ],
+        "fr": [
           "schulpsychologin-schulpsychologe-stellvertretung-35-pfaffikon-sz-befristet-vom-1-februar"
         ]
       },
@@ -460,7 +466,7 @@
     },
     {
       "id": "prospective-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e",
-      "slug": "heilpadagogin-heilpadagoge-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e",
+      "slug": "insegnante-di-guarigione-insegnante-di-guarigione-kanton-schwyz-ibach",
       "company": "Kanton Schwyz",
       "companyKey": "prospective-kanton-schwyz",
       "companyDomain": "jobs.sz.ch",
@@ -495,10 +501,10 @@
       "postedDate": "2026-12-14",
       "postingDateSource": "reported",
       "slugByLocale": {
-        "it": "heilpadagogin-heilpadagoge-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e",
-        "en": "heilpadagogin-heilpadagoge-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e",
+        "it": "insegnante-di-guarigione-insegnante-di-guarigione-kanton-schwyz-ibach",
+        "en": "healing-teacher-healing-teacher-kanton-schwyz-ibach",
         "de": "heilpadagogin-heilpadagoge-kanton-schwyz-ibach",
-        "fr": "heilpadagogin-heilpadagoge-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e"
+        "fr": "professeur-de-guerison-enseignant-de-guerison-kanton-schwyz-ibach"
       },
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -517,7 +523,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T22:31:00.612Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:31:00.612Z"
+      "firstSeenAt": "2026-12-21T22:31:00.612Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "heilpadagogin-heilpadagoge-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e"
+        ],
+        "en": [
+          "heilpadagogin-heilpadagoge-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e"
+        ],
+        "fr": [
+          "heilpadagogin-heilpadagoge-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e"
+        ]
+      },
+      "previousSlugs": [
+        "heilpadagogin-heilpadagoge-kanton-schwyz-eb26d80f-6252-4a93-8482-c25d4449d02e"
+      ]
     },
     {
       "id": "prospective-kanton-schwyz-fccecba6-bffe-4edd-9638-0569e40514e4",

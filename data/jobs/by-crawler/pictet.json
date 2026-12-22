@@ -455,12 +455,12 @@
     },
     {
       "id": "pictet-2b29f6ef0029",
-      "slug": "business-analyst-pictet-geneva",
+      "slug": "business-analista-pictet-group-geneva",
       "slugByLocale": {
         "en": "business-analyst-pictet-geneva",
-        "it": "business-analyst-pictet-geneva",
+        "it": "business-analista-pictet-group-geneva",
         "de": "business-analyst-pictet-geneva",
-        "fr": "business-analyst-pictet-geneva"
+        "fr": "business-analyste-pictet-group-geneva"
       },
       "company": "Pictet Group",
       "companyKey": "pictet",
@@ -527,7 +527,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:55:34.176Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:55:34.176Z"
+      "firstSeenAt": "2026-12-21T21:55:34.176Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-analyst-pictet-geneva"
+        ],
+        "fr": [
+          "business-analyst-pictet-geneva"
+        ]
+      }
     },
     {
       "id": "pictet-b9342a22305b",

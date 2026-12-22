@@ -3273,12 +3273,12 @@
     },
     {
       "id": "lindenhofgruppe-cd8df09c280f",
-      "slug": "med-praxisassistent-in-mpa-lindenhofgruppe-ch",
+      "slug": "assistente-di-studio-medico-mpa-lindenhofgruppe-lindenhofspital",
       "slugByLocale": {
         "de": "med-praxisassistent-in-mpa-lindenhofgruppe-ch",
-        "it": "med-praxisassistent-in-mpa-lindenhofgruppe-ch",
-        "en": "med-praxisassistent-in-mpa-lindenhofgruppe-ch",
-        "fr": "med-praxisassistent-in-mpa-lindenhofgruppe-ch"
+        "it": "assistente-di-studio-medico-mpa-lindenhofgruppe-lindenhofspital",
+        "en": "medical-practice-assistant-mpa-lindenhofgruppe-lindenhofspital",
+        "fr": "assistant-e-medical-e-mpa-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
       "companyKey": "lindenhofgruppe",
@@ -3341,7 +3341,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:03:01.539Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:03:01.539Z"
+      "firstSeenAt": "2026-12-21T21:03:01.539Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-praxisassistent-in-mpa-lindenhofgruppe-ch"
+        ],
+        "en": [
+          "med-praxisassistent-in-mpa-lindenhofgruppe-ch"
+        ],
+        "fr": [
+          "med-praxisassistent-in-mpa-lindenhofgruppe-ch"
+        ]
+      }
     }
   ]
 }

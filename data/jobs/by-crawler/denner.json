@@ -27387,8 +27387,8 @@
       "slugByLocale": {
         "fr": "gerant-e-denner",
         "it": "gerant-e-denner-sion",
-        "en": "gerant-e-denner",
-        "de": "gerant-e-denner"
+        "en": "managing-denner-sion",
+        "de": "verwaltung-denner-sion"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27444,6 +27444,12 @@
       "postingDateSource": "unknown",
       "previousSlugsByLocale": {
         "it": [
+          "gerant-e-denner"
+        ],
+        "en": [
+          "gerant-e-denner"
+        ],
+        "de": [
           "gerant-e-denner"
         ]
       },
@@ -27575,8 +27581,8 @@
       "slugByLocale": {
         "fr": "adjoint-e-gerant-e-denner",
         "it": "adjoint-e-gerant-e-denner-martigny",
-        "en": "adjoint-e-gerant-e-denner",
-        "de": "adjoint-e-gerant-e-denner"
+        "en": "deputy-managing-officer-denner-martigny",
+        "de": "stellvertretender-geschaftsfuhrer-denner-martigny"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27633,6 +27639,12 @@
       "previousSlugsByLocale": {
         "it": [
           "adjoint-e-gerant-e-denner"
+        ],
+        "en": [
+          "adjoint-e-gerant-e-denner"
+        ],
+        "de": [
+          "adjoint-e-gerant-e-denner"
         ]
       },
       "previousSlugs": [
@@ -27668,8 +27680,8 @@
       "slugByLocale": {
         "fr": "vendeur-vendeuse-denner",
         "it": "vendeur-vendeuse-denner-martigny",
-        "en": "vendeur-vendeuse-denner",
-        "de": "vendeur-vendeuse-denner"
+        "en": "seller-seller-denner-martigny",
+        "de": "verkaufer-verkaufer-denner-martigny"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27725,6 +27737,12 @@
       "postingDateSource": "unknown",
       "previousSlugsByLocale": {
         "it": [
+          "vendeur-vendeuse-denner"
+        ],
+        "en": [
+          "vendeur-vendeuse-denner"
+        ],
+        "de": [
           "vendeur-vendeuse-denner"
         ]
       },
@@ -28131,7 +28149,7 @@
     },
     {
       "id": "denner-696839c104fe",
-      "slug": "etudiant-etudiante-denner",
+      "slug": "studente-denner-martigny",
       "titleByLocale": {
         "fr": "Étudiant / étudiante",
         "it": "Studente",
@@ -28140,8 +28158,8 @@
       },
       "slugByLocale": {
         "fr": "etudiant-etudiante-denner",
-        "it": "etudiant-etudiante-denner",
-        "en": "etudiant-etudiante-denner",
+        "it": "studente-denner-martigny",
+        "en": "student-denner-martigny",
         "de": "etudiant-etudiante-denner"
       },
       "company": "Denner",
@@ -28210,7 +28228,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T22:30:18.592Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-26T21:47:48.860Z"
+      "firstSeenAt": "2026-06-26T21:47:48.860Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "etudiant-etudiante-denner"
+        ],
+        "en": [
+          "etudiant-etudiante-denner"
+        ]
+      }
     },
     {
       "id": "denner-0025dd397e9b",

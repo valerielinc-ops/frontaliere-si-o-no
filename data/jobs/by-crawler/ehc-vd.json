@@ -5816,12 +5816,12 @@
     },
     {
       "id": "ehc-vd-32b2a142c0bb",
-      "slug": "infirmier-en-gastro-enterologie-f-h-ehc-vd-morges",
+      "slug": "gastroenterologia-infermiera-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
         "fr": "infirmier-en-gastro-enterologie-f-h-ehc-vd-morges",
-        "it": "infirmier-en-gastro-enterologie-f-h-ehc-vd-morges",
-        "en": "infirmier-en-gastro-enterologie-f-h-ehc-vd-morges",
-        "de": "infirmier-en-gastro-enterologie-f-h-ehc-vd-morges"
+        "it": "gastroenterologia-infermiera-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "en": "gastroenterology-nurse-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "de": "gastroenterologie-krankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -5883,14 +5883,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:45:51.646Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:45:51.646Z"
+      "firstSeenAt": "2026-12-21T21:45:51.646Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-en-gastro-enterologie-f-h-ehc-vd-morges"
+        ],
+        "en": [
+          "infirmier-en-gastro-enterologie-f-h-ehc-vd-morges"
+        ],
+        "de": [
+          "infirmier-en-gastro-enterologie-f-h-ehc-vd-morges"
+        ]
+      }
     },
     {
       "id": "ehc-vd-3ab8795ab2a0",
-      "slug": "infirmier-en-pediatrie-f-h-ehc-vd-morges",
+      "slug": "infermiera-pediatrica-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
         "fr": "infirmier-en-pediatrie-f-h-ehc-vd-morges",
-        "it": "infirmier-en-pediatrie-f-h-ehc-vd-morges",
+        "it": "infermiera-pediatrica-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
         "en": "infirmier-en-pediatrie-f-h-ehc-vd-morges",
         "de": "infirmier-en-pediatrie-f-h-ehc-vd-morges"
       },
@@ -5954,7 +5965,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:45:51.636Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-03T13:35:26.943Z"
+      "firstSeenAt": "2026-09-03T13:35:26.943Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-en-pediatrie-f-h-ehc-vd-morges"
+        ]
+      }
     }
   ]
 }

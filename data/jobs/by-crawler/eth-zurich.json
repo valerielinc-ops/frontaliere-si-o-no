@@ -12084,12 +12084,12 @@
     },
     {
       "id": "eth-zurich-e9171b8c7afa",
-      "slug": "research-internship-in-causal-machine-learning-for-patient-digital-twins-eth-zurich-ch",
+      "slug": "tirocinio-di-ricerca-nell-apprendimento-automatico-causale-per-gemelli-digitali-dei-pazienti-eth-zurich-zurich",
       "slugByLocale": {
         "en": "research-internship-in-causal-machine-learning-for-patient-digital-twins-eth-zurich-ch",
-        "it": "research-internship-in-causal-machine-learning-for-patient-digital-twins-eth-zurich-ch",
-        "de": "research-internship-in-causal-machine-learning-for-patient-digital-twins-eth-zurich-ch",
-        "fr": "research-internship-in-causal-machine-learning-for-patient-digital-twins-eth-zurich-ch"
+        "it": "tirocinio-di-ricerca-nell-apprendimento-automatico-causale-per-gemelli-digitali-dei-pazienti-eth-zurich-zurich",
+        "de": "forschungspraktikum-im-bereich-des-kausalen-maschinellen-lernens-fur-digitale-patientenzwillinge-eth-zurich-zurich",
+        "fr": "stage-de-recherche-en-apprentissage-automatique-causal-pour-les-jumeaux-numeriques-des-patients-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12152,16 +12152,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:15:18.662Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:15:18.662Z"
+      "firstSeenAt": "2026-12-21T21:15:18.662Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "research-internship-in-causal-machine-learning-for-patient-digital-twins-eth-zurich-ch"
+        ],
+        "de": [
+          "research-internship-in-causal-machine-learning-for-patient-digital-twins-eth-zurich-ch"
+        ],
+        "fr": [
+          "research-internship-in-causal-machine-learning-for-patient-digital-twins-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-16886c70e3ca",
-      "slug": "creative-technologist-eth-zurich-ch",
+      "slug": "tecnologo-creativo-eth-zurich-zurich",
       "slugByLocale": {
         "en": "creative-technologist-eth-zurich-ch",
-        "it": "creative-technologist-eth-zurich-ch",
-        "de": "creative-technologist-eth-zurich-ch",
-        "fr": "creative-technologist-eth-zurich-ch"
+        "it": "tecnologo-creativo-eth-zurich-zurich",
+        "de": "kreativer-technologe-eth-zurich-zurich",
+        "fr": "technologue-creatif-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12223,7 +12234,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:15:18.261Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:15:18.261Z"
+      "firstSeenAt": "2026-12-21T21:15:18.261Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "creative-technologist-eth-zurich-ch"
+        ],
+        "de": [
+          "creative-technologist-eth-zurich-ch"
+        ],
+        "fr": [
+          "creative-technologist-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-ab1b518c7750",
@@ -12304,12 +12326,12 @@
     },
     {
       "id": "eth-zurich-f21bf2ffef0f",
-      "slug": "senior-expert-strategic-analytics-foresight-eth-zurich-ch",
+      "slug": "esperto-senior-analisi-strategica-e-previsione-eth-zurich-zurich",
       "slugByLocale": {
         "en": "senior-expert-strategic-analytics-foresight-eth-zurich-ch",
-        "it": "senior-expert-strategic-analytics-foresight-eth-zurich-ch",
-        "de": "senior-expert-strategic-analytics-foresight-eth-zurich-ch",
-        "fr": "senior-expert-strategic-analytics-foresight-eth-zurich-ch"
+        "it": "esperto-senior-analisi-strategica-e-previsione-eth-zurich-zurich",
+        "de": "senior-expert-strategische-analytik-foresight-eth-zurich-zurich",
+        "fr": "expert-principal-analyse-strategique-et-prospective-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12371,7 +12393,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:15:17.459Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:15:17.459Z"
+      "firstSeenAt": "2026-12-21T21:15:17.459Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-expert-strategic-analytics-foresight-eth-zurich-ch"
+        ],
+        "de": [
+          "senior-expert-strategic-analytics-foresight-eth-zurich-ch"
+        ],
+        "fr": [
+          "senior-expert-strategic-analytics-foresight-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-5de0a9de6b07",
@@ -12469,8 +12502,8 @@
       "slugByLocale": {
         "en": "doctoral-positions-in-robot-learning-and-soft-musculoskeletal-and-biohybrid-robotics-eth",
         "it": "doctoral-positions-in-robot-learning-and-soft-musculoskeletal-and-biohybrid-robotics-eth",
-        "de": "doctoral-positions-in-robot-learning-and-soft-musculoskeletal-and-biohybrid-robotics-eth",
-        "fr": "doctoral-positions-in-robot-learning-and-soft-musculoskeletal-and-biohybrid-robotics-eth"
+        "de": "promotionsstellen-in-robot-learning-sowie-soft-muskuloskelettaler-und-biohybrider-robotik-eth-zurich-zurich",
+        "fr": "positions-au-doctorat-en-robotique-et-en-robotique-douce-musculo-squelettique-et-biohybride-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12532,16 +12565,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:15:16.655Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-25T10:10:38.188Z"
+      "firstSeenAt": "2026-08-25T10:10:38.188Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "doctoral-positions-in-robot-learning-and-soft-musculoskeletal-and-biohybrid-robotics-eth"
+        ],
+        "fr": [
+          "doctoral-positions-in-robot-learning-and-soft-musculoskeletal-and-biohybrid-robotics-eth"
+        ]
+      }
     },
     {
       "id": "eth-zurich-b1e975e74d5f",
-      "slug": "researcher-security-and-defence-in-europe-eth-zurich-ch",
+      "slug": "ricercatore-sicurezza-e-difesa-in-europa-eth-zurich-zurich",
       "slugByLocale": {
         "en": "researcher-security-and-defence-in-europe-eth-zurich-ch",
-        "it": "researcher-security-and-defence-in-europe-eth-zurich-ch",
-        "de": "researcher-security-and-defence-in-europe-eth-zurich-ch",
-        "fr": "researcher-security-and-defence-in-europe-eth-zurich-ch"
+        "it": "ricercatore-sicurezza-e-difesa-in-europa-eth-zurich-zurich",
+        "de": "forscher-sicherheit-und-verteidigung-in-europa-eth-zurich-zurich",
+        "fr": "chercheur-securite-et-defense-en-europe-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12603,16 +12644,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:15:16.248Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:15:16.248Z"
+      "firstSeenAt": "2026-12-21T21:15:16.248Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "researcher-security-and-defence-in-europe-eth-zurich-ch"
+        ],
+        "de": [
+          "researcher-security-and-defence-in-europe-eth-zurich-ch"
+        ],
+        "fr": [
+          "researcher-security-and-defence-in-europe-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-ce0e24e194ed",
-      "slug": "researcher-schweizer-verteidigungspolitik-e-rustung-eth-zurich",
+      "slug": "ricercatore-politica-di-difesa-svizzera-e-armamenti-eth-zurich-zurich",
       "slugByLocale": {
         "de": "researcher-schweizer-verteidigungspolitik-und-rustung-eth-zurich-ch",
-        "it": "researcher-schweizer-verteidigungspolitik-e-rustung-eth-zurich",
-        "en": "researcher-schweizer-verteidigungspolitik-und-rustung-eth-zurich-ch",
-        "fr": "researcher-schweizer-verteidigungspolitik-und-rustung-eth-zurich-ch"
+        "it": "ricercatore-politica-di-difesa-svizzera-e-armamenti-eth-zurich-zurich",
+        "en": "researcher-swiss-defence-policy-and-armaments-eth-zurich-zurich",
+        "fr": "chercheur-suisse-politique-de-defense-et-armements-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12657,11 +12709,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "researcher-schweizer-verteidigungspolitik-und-rustung-eth-zurich-ch",
+          "researcher-schweizer-verteidigungspolitik-e-rustung-eth-zurich"
+        ],
+        "en": [
+          "researcher-schweizer-verteidigungspolitik-und-rustung-eth-zurich-ch"
+        ],
+        "fr": [
           "researcher-schweizer-verteidigungspolitik-und-rustung-eth-zurich-ch"
         ]
       },
       "previousSlugs": [
-        "researcher-schweizer-verteidigungspolitik-und-rustung-eth-zurich-ch"
+        "researcher-schweizer-verteidigungspolitik-und-rustung-eth-zurich-ch",
+        "researcher-schweizer-verteidigungspolitik-e-rustung-eth-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

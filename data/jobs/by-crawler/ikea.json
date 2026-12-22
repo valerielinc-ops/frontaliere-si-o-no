@@ -2321,10 +2321,10 @@
     },
     {
       "id": "ikea-4ee328533f72",
-      "slug": "remote-kitchen-planning-senior-sales-generalist-fr-en-100-ikea-ch",
+      "slug": "pianificazione-della-cucina-remota-senior-sales-generalist-fr-en-100-ikea-spreitenbach-aargau",
       "slugByLocale": {
         "fr": "remote-kitchen-planning-senior-sales-generalist-fr-en-100-ikea-ch",
-        "it": "remote-kitchen-planning-senior-sales-generalist-fr-en-100-ikea-ch",
+        "it": "pianificazione-della-cucina-remota-senior-sales-generalist-fr-en-100-ikea-spreitenbach-aargau",
         "en": "remote-kitchen-planning-senior-sales-generalist-fr-en-100-ikea-ch",
         "de": "remote-kitchen-planning-senior-sales-generalist-fr-en-100-ikea-ch"
       },
@@ -2400,16 +2400,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-21T22:52:37.368Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:52:37.368Z"
+      "firstSeenAt": "2026-12-21T22:52:37.368Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "remote-kitchen-planning-senior-sales-generalist-fr-en-100-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-2c8b531235e6",
-      "slug": "remote-kitchen-planning-senior-sales-generalist-de-en-100-ikea-ch",
+      "slug": "pianificazione-della-cucina-remota-senior-sales-generalist-de-en-100-ikea-spreitenbach-aargau",
       "slugByLocale": {
         "de": "remote-kitchen-planning-senior-sales-generalist-de-en-100-ikea-ch",
-        "it": "remote-kitchen-planning-senior-sales-generalist-de-en-100-ikea-ch",
+        "it": "pianificazione-della-cucina-remota-senior-sales-generalist-de-en-100-ikea-spreitenbach-aargau",
         "en": "remote-kitchen-planning-senior-sales-generalist-de-en-100-ikea-ch",
-        "fr": "remote-kitchen-planning-senior-sales-generalist-de-en-100-ikea-ch"
+        "fr": "planification-de-la-cuisine-a-distance-senior-sales-generalist-de-en-100-ikea-spreitenbach-aargau"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2483,7 +2488,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-21T22:52:37.359Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:52:37.359Z"
+      "firstSeenAt": "2026-12-21T22:52:37.359Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "remote-kitchen-planning-senior-sales-generalist-de-en-100-ikea-ch"
+        ],
+        "fr": [
+          "remote-kitchen-planning-senior-sales-generalist-de-en-100-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-64aaf9247e78",

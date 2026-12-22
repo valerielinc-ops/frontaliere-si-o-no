@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "breitling-631b2784f45f",
-      "slug": "controleur-qualite-t2-f-m-x-breitling-la-chaux-de-fonds-ne",
+      "slug": "regolatore-di-qualita-t2-m-f-x-breitling-la-chaux-de-fonds-ne",
       "slugByLocale": {
         "fr": "controleur-qualite-t2-f-m-x-breitling-la-chaux-de-fonds-ne",
-        "it": "controleur-qualite-t2-f-m-x-breitling-la-chaux-de-fonds-ne",
-        "en": "controleur-qualite-t2-f-m-x-breitling-la-chaux-de-fonds-ne",
-        "de": "controleur-qualite-t2-f-m-x-breitling-la-chaux-de-fonds-ne"
+        "it": "regolatore-di-qualita-t2-m-f-x-breitling-la-chaux-de-fonds-ne",
+        "en": "quality-controller-t2-m-f-x-breitling-la-chaux-de-fonds-ne",
+        "de": "qualitatskontrolleur-t2-m-w-x-breitling-la-chaux-de-fonds-ne"
       },
       "company": "Breitling",
       "companyKey": "breitling",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:55:48.648Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:55:48.648Z"
+      "firstSeenAt": "2026-12-21T22:55:48.648Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-qualite-t2-f-m-x-breitling-la-chaux-de-fonds-ne"
+        ],
+        "en": [
+          "controleur-qualite-t2-f-m-x-breitling-la-chaux-de-fonds-ne"
+        ],
+        "de": [
+          "controleur-qualite-t2-f-m-x-breitling-la-chaux-de-fonds-ne"
+        ]
+      }
     },
     {
       "id": "breitling-1072c3cb4380",

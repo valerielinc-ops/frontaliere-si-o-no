@@ -273,9 +273,9 @@
       },
       "slugByLocale": {
         "it": "autista-corriere-notturno-de-fr-m-f-pemsa-niederbipp",
-        "en": "autista-corriere-notturno-de-fr-m-f-pemsa-niederbipp",
-        "de": "autista-corriere-notturno-de-fr-m-f-pemsa-niederbipp",
-        "fr": "autista-corriere-notturno-de-fr-m-f-pemsa-niederbipp"
+        "en": "night-driver-de-fr-m-f-pemsa-niederbipp",
+        "de": "nachtfahrer-de-fr-m-w-pemsa-niederbipp",
+        "fr": "conducteur-de-nuit-de-fr-h-f-pemsa-niederbipp"
       },
       "id": "pemsa-8eb89d4c4b73",
       "salaryMin": 76500,
@@ -298,7 +298,18 @@
       "streetAddress": "Niederbipp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "autista-corriere-notturno-de-fr-m-f-pemsa-niederbipp"
+        ],
+        "de": [
+          "autista-corriere-notturno-de-fr-m-f-pemsa-niederbipp"
+        ],
+        "fr": [
+          "autista-corriere-notturno-de-fr-m-f-pemsa-niederbipp"
+        ]
+      }
     },
     {
       "title": "Installatore-elettricista AFC (M/F)",
@@ -563,7 +574,7 @@
       },
       "slugByLocale": {
         "it": "giardinere-pemsa-lugano",
-        "en": "giardinere-pemsa-lugano",
+        "en": "giardine-pemsa-lugano",
         "de": "giardinere-pemsa-lugano",
         "fr": "giardinere-pemsa-lugano"
       },
@@ -588,7 +599,12 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "giardinere-pemsa-lugano"
+        ]
+      }
     },
     {
       "title": "Giardiniere",
@@ -869,9 +885,9 @@
       },
       "slugByLocale": {
         "it": "falegname-pemsa-lugano",
-        "en": "falegname-pemsa-lugano",
-        "de": "falegname-pemsa-lugano",
-        "fr": "falegname-pemsa-lugano"
+        "en": "woodworking-pemsa-lugano",
+        "de": "holzbearbeitung-pemsa-lugano",
+        "fr": "travail-du-bois-pemsa-lugano"
       },
       "id": "pemsa-26724c2ae1b7",
       "salaryMin": 61000,
@@ -894,7 +910,18 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "falegname-pemsa-lugano"
+        ],
+        "de": [
+          "falegname-pemsa-lugano"
+        ],
+        "fr": [
+          "falegname-pemsa-lugano"
+        ]
+      }
     },
     {
       "title": "Falegname",
@@ -935,9 +962,9 @@
       },
       "slugByLocale": {
         "it": "falegname-pemsa-bellinzona",
-        "en": "falegname-pemsa-bellinzona",
-        "de": "falegname-pemsa-bellinzona",
-        "fr": "falegname-pemsa-bellinzona"
+        "en": "woodworking-pemsa-bellinzona",
+        "de": "holzbearbeitung-pemsa-bellinzona",
+        "fr": "travail-du-bois-pemsa-bellinzona"
       },
       "id": "pemsa-20e6ecbd9c6f",
       "salaryMin": 61000,
@@ -960,7 +987,18 @@
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "falegname-pemsa-bellinzona"
+        ],
+        "de": [
+          "falegname-pemsa-bellinzona"
+        ],
+        "fr": [
+          "falegname-pemsa-bellinzona"
+        ]
+      }
     },
     {
       "title": "Tecnico della sicurezza elettronica (M/F/D)",
@@ -1001,9 +1039,9 @@
       },
       "slugByLocale": {
         "it": "tecnico-della-sicurezza-elettronica-m-f-d-pemsa-lausanne",
-        "en": "tecnico-della-sicurezza-elettronica-m-f-d-pemsa-lausanne",
-        "de": "tecnico-della-sicurezza-elettronica-m-f-d-pemsa-lausanne",
-        "fr": "tecnico-della-sicurezza-elettronica-m-f-d-pemsa-lausanne"
+        "en": "electronic-security-technician-m-f-d-pemsa-lausanne",
+        "de": "techniker-fur-elektronische-sicherheit-m-w-d-pemsa-lausanne",
+        "fr": "technicien-de-securite-electronique-h-f-d-pemsa-lausanne"
       },
       "id": "pemsa-461d5dbd6e64",
       "salaryMin": 74500,
@@ -1026,7 +1064,18 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "tecnico-della-sicurezza-elettronica-m-f-d-pemsa-lausanne"
+        ],
+        "de": [
+          "tecnico-della-sicurezza-elettronica-m-f-d-pemsa-lausanne"
+        ],
+        "fr": [
+          "tecnico-della-sicurezza-elettronica-m-f-d-pemsa-lausanne"
+        ]
+      }
     },
     {
       "title": "Idraulico AFC (Per inizio 2027)",
@@ -1067,9 +1116,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-afc-per-inizio-2027-pemsa-melide",
-        "en": "idraulico-afc-per-inizio-2027-pemsa-melide",
-        "de": "idraulico-afc-per-inizio-2027-pemsa-melide",
-        "fr": "idraulico-afc-per-inizio-2027-pemsa-melide"
+        "en": "hydraulic-afc-for-beginning-2027-pemsa-melide",
+        "de": "hydraulische-afc-zu-beginn-2027-pemsa-melide",
+        "fr": "afc-hydraulique-pour-debut-2027-pemsa-melide"
       },
       "id": "pemsa-818deb8410d3",
       "salaryMin": 58000,
@@ -1092,7 +1141,18 @@
       "streetAddress": "Melide",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-afc-per-inizio-2027-pemsa-melide"
+        ],
+        "de": [
+          "idraulico-afc-per-inizio-2027-pemsa-melide"
+        ],
+        "fr": [
+          "idraulico-afc-per-inizio-2027-pemsa-melide"
+        ]
+      }
     },
     {
       "title": "INSTALLATORE IDRAULICO (Per inizio 2027)",
@@ -1133,9 +1193,9 @@
       },
       "slugByLocale": {
         "it": "installatore-idraulico-per-inizio-2027-pemsa-massagno",
-        "en": "installatore-idraulico-per-inizio-2027-pemsa-massagno",
-        "de": "installatore-idraulico-per-inizio-2027-pemsa-massagno",
-        "fr": "installatore-idraulico-per-inizio-2027-pemsa-massagno"
+        "en": "idraulic-installer-for-start-2027-pemsa-massagno",
+        "de": "idraulischer-installer-zu-beginn-2027-pemsa-massagno",
+        "fr": "installer-iraulique-pour-le-debut-de-2027-pemsa-massagno"
       },
       "id": "pemsa-f0937c18f3fd",
       "salaryMin": 58000,
@@ -1158,7 +1218,18 @@
       "streetAddress": "Massagno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-idraulico-per-inizio-2027-pemsa-massagno"
+        ],
+        "de": [
+          "installatore-idraulico-per-inizio-2027-pemsa-massagno"
+        ],
+        "fr": [
+          "installatore-idraulico-per-inizio-2027-pemsa-massagno"
+        ]
+      }
     },
     {
       "title": "IDRAULICO (Inizio 2027)",
@@ -1201,7 +1272,7 @@
         "it": "idraulico-inizio-2027-pemsa-lugano",
         "en": "idraulico-inizio-2027-pemsa-lugano",
         "de": "idraulico-inizio-2027-pemsa-lugano",
-        "fr": "idraulico-inizio-2027-pemsa-lugano"
+        "fr": "idrautico-debut-2027-pemsa-lugano"
       },
       "id": "pemsa-89d3ec0583fc",
       "salaryMin": 58000,
@@ -1224,7 +1295,12 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "idraulico-inizio-2027-pemsa-lugano"
+        ]
+      }
     },
     {
       "title": "Operatore/Operatrice addetto/a alla produzione di stampi",
@@ -1342,9 +1418,9 @@
       },
       "slugByLocale": {
         "it": "caposquadra-montatore-di-ponteggi-m-f-pemsa-neuchatel",
-        "en": "caposquadra-montatore-di-ponteggi-m-f-pemsa-neuchatel",
-        "de": "caposquadra-montatore-di-ponteggi-m-f-pemsa-neuchatel",
-        "fr": "caposquadra-montatore-di-ponteggi-m-f-pemsa-neuchatel"
+        "en": "m-f-scaffold-mounting-bracket-pemsa-neuchatel",
+        "de": "m-w-gerusthalterung-pemsa-neuchatel",
+        "fr": "support-de-montage-d-echafaudage-h-f-pemsa-neuchatel"
       },
       "id": "pemsa-1464f72284fa",
       "salaryMin": 71000,
@@ -1367,7 +1443,18 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "caposquadra-montatore-di-ponteggi-m-f-pemsa-neuchatel"
+        ],
+        "de": [
+          "caposquadra-montatore-di-ponteggi-m-f-pemsa-neuchatel"
+        ],
+        "fr": [
+          "caposquadra-montatore-di-ponteggi-m-f-pemsa-neuchatel"
+        ]
+      }
     },
     {
       "title": "PREPARATORE AUTOMOBILISTICO (M/F) – MANUTENZIONE DI PRIMO LIVELLO",
@@ -1485,9 +1572,9 @@
       },
       "slugByLocale": {
         "it": "stuccatore-esperto-m-f-conoscenza-del-tedesco-obbligatoria-pemsa-biel-bienne",
-        "en": "stuccatore-esperto-m-f-conoscenza-del-tedesco-obbligatoria-pemsa-biel-bienne",
-        "de": "stuccatore-esperto-m-f-conoscenza-del-tedesco-obbligatoria-pemsa-biel-bienne",
-        "fr": "stuccatore-esperto-m-f-conoscenza-del-tedesco-obbligatoria-pemsa-biel-bienne"
+        "en": "m-f-expert-stuctor-obligary-tedesco-conoscence-pemsa-biel-bienne",
+        "de": "m-w-expert-stuctor-offentliche-tedesco-konoszenz-pemsa-biel-bienne",
+        "fr": "stucteur-d-expert-h-f-conoscence-obligaire-de-tedesco-pemsa-biel-bienne"
       },
       "id": "pemsa-ab87ba835284",
       "salaryMin": 76500,
@@ -1521,7 +1608,18 @@
       "streetAddress": "Rue des Marchandises 2",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "stuccatore-esperto-m-f-conoscenza-del-tedesco-obbligatoria-pemsa-biel-bienne"
+        ],
+        "de": [
+          "stuccatore-esperto-m-f-conoscenza-del-tedesco-obbligatoria-pemsa-biel-bienne"
+        ],
+        "fr": [
+          "stuccatore-esperto-m-f-conoscenza-del-tedesco-obbligatoria-pemsa-biel-bienne"
+        ]
+      }
     },
     {
       "title": "Elettricista",

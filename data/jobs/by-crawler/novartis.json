@@ -2436,12 +2436,12 @@
     },
     {
       "id": "novartis-72b65a937756",
-      "slug": "computational-medicinal-chemist-80-100-novartis-ch",
+      "slug": "chimico-medicinale-computazionale-80-100-novartis-basel-city",
       "slugByLocale": {
         "en": "computational-medicinal-chemist-80-100-novartis-ch",
-        "it": "computational-medicinal-chemist-80-100-novartis-ch",
-        "de": "computational-medicinal-chemist-80-100-novartis-ch",
-        "fr": "computational-medicinal-chemist-80-100-novartis-ch"
+        "it": "chimico-medicinale-computazionale-80-100-novartis-basel-city",
+        "de": "computermedizinischer-chemiker-80-100-novartis-basel-city",
+        "fr": "chimiste-medicinal-computationnel-80-100-novartis-basel-city"
       },
       "company": "Novartis",
       "companyKey": "novartis",
@@ -2503,16 +2503,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:24:23.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:24:23.487Z"
+      "firstSeenAt": "2026-12-21T21:24:23.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "computational-medicinal-chemist-80-100-novartis-ch"
+        ],
+        "de": [
+          "computational-medicinal-chemist-80-100-novartis-ch"
+        ],
+        "fr": [
+          "computational-medicinal-chemist-80-100-novartis-ch"
+        ]
+      }
     },
     {
       "id": "novartis-20c9db43e36f",
-      "slug": "analytical-expert-chemical-analytical-development-novartis-ch",
+      "slug": "esperto-analitico-sviluppo-chimico-e-analitico-novartis-basel-city",
       "slugByLocale": {
         "en": "analytical-expert-chemical-analytical-development-novartis-ch",
-        "it": "analytical-expert-chemical-analytical-development-novartis-ch",
-        "de": "analytical-expert-chemical-analytical-development-novartis-ch",
-        "fr": "analytical-expert-chemical-analytical-development-novartis-ch"
+        "it": "esperto-analitico-sviluppo-chimico-e-analitico-novartis-basel-city",
+        "de": "analytik-experte-chemische-und-analytische-entwicklung-novartis-basel-city",
+        "fr": "expert-en-analyse-developpement-chimique-et-analytique-novartis-basel-city"
       },
       "company": "Novartis",
       "companyKey": "novartis",
@@ -2574,16 +2585,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:24:23.079Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:24:23.079Z"
+      "firstSeenAt": "2026-12-21T21:24:23.079Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "analytical-expert-chemical-analytical-development-novartis-ch"
+        ],
+        "de": [
+          "analytical-expert-chemical-analytical-development-novartis-ch"
+        ],
+        "fr": [
+          "analytical-expert-chemical-analytical-development-novartis-ch"
+        ]
+      }
     },
     {
       "id": "novartis-28cece45ec82",
-      "slug": "brand-manager-novartis-ch",
+      "slug": "responsabile-del-marchio-novartis-rotkreuz-office-based",
       "slugByLocale": {
         "en": "brand-manager-novartis-ch",
-        "it": "brand-manager-novartis-ch",
-        "de": "brand-manager-novartis-ch",
-        "fr": "brand-manager-novartis-ch"
+        "it": "responsabile-del-marchio-novartis-rotkreuz-office-based",
+        "de": "markenmanager-novartis-rotkreuz-office-based",
+        "fr": "gestionnaire-de-marques-novartis-rotkreuz-office-based"
       },
       "company": "Novartis",
       "companyKey": "novartis",
@@ -2645,7 +2667,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:24:22.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:24:22.667Z"
+      "firstSeenAt": "2026-12-21T21:24:22.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "brand-manager-novartis-ch"
+        ],
+        "de": [
+          "brand-manager-novartis-ch"
+        ],
+        "fr": [
+          "brand-manager-novartis-ch"
+        ]
+      }
     },
     {
       "id": "novartis-8ccff6042122",

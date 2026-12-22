@@ -27590,12 +27590,12 @@
     },
     {
       "id": "bkw-d67db40efa1e",
-      "slug": "responsabile-di-progetto-gebaudeautomation-alle-bkw-urdorf",
+      "slug": "responsabile-di-progetto-per-l-automazione-degli-edifici-tutti-bkw-urdorf",
       "slugByLocale": {
         "de": "projektleiter-in-gebaudeautomation-alle-bkw-ch",
-        "it": "responsabile-di-progetto-gebaudeautomation-alle-bkw-urdorf",
-        "en": "projektleiter-in-gebaudeautomation-alle-bkw-ch",
-        "fr": "projektleiter-in-gebaudeautomation-alle-bkw-ch"
+        "it": "responsabile-di-progetto-per-l-automazione-degli-edifici-tutti-bkw-urdorf",
+        "en": "project-manager-building-automation-all-genders-bkw-urdorf",
+        "fr": "responsable-de-projet-en-automatisation-des-batiments-tous-genres-bkw-urdorf"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27643,11 +27643,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-gebaudeautomation-alle-bkw-ch",
+          "responsabile-di-progetto-gebaudeautomation-alle-bkw-urdorf"
+        ],
+        "en": [
+          "projektleiter-in-gebaudeautomation-alle-bkw-ch"
+        ],
+        "fr": [
           "projektleiter-in-gebaudeautomation-alle-bkw-ch"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-gebaudeautomation-alle-bkw-ch"
+        "projektleiter-in-gebaudeautomation-alle-bkw-ch",
+        "responsabile-di-progetto-gebaudeautomation-alle-bkw-urdorf"
       ],
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -27669,9 +27677,9 @@
     },
     {
       "id": "bkw-18c112b61923",
-      "slug": "coordinatore-tecnico-e-amministrativo-tutti-i-tipi-bkw-bern-c3954edfa7",
+      "slug": "coordinatore-tecnico-e-amministrativo-tutti-i-tipi-bkw-bern",
       "slugByLocale": {
-        "it": "coordinatore-tecnico-e-amministrativo-tutti-i-tipi-bkw-bern-c3954edfa7",
+        "it": "coordinatore-tecnico-e-amministrativo-tutti-i-tipi-bkw-bern",
         "en": "technical-and-administrative-coordinator-all-kinds-bkw-bern",
         "de": "technischer-und-administrativer-koordinator-alle-arten-bkw-bern",
         "fr": "coordinateur-technique-administratif-tous-genres-bkw-ch"
@@ -27720,12 +27728,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "coordinateur-technique-administratif-tous-genres-bkw-ch",
-        "coordinatore-tecnico-e-amministrativo-tutti-i-tipi-bkw-bern"
+        "coordinatore-tecnico-e-amministrativo-tutti-i-tipi-bkw-bern-c3954edfa7"
       ],
       "previousSlugsByLocale": {
         "it": [
           "coordinateur-technique-administratif-tous-genres-bkw-ch",
-          "coordinatore-tecnico-e-amministrativo-tutti-i-tipi-bkw-bern"
+          "coordinatore-tecnico-e-amministrativo-tutti-i-tipi-bkw-bern-c3954edfa7"
         ],
         "en": [
           "coordinateur-technique-administratif-tous-genres-bkw-ch"

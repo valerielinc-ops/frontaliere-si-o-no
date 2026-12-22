@@ -10129,10 +10129,10 @@
     },
     {
       "id": "raiffeisen-b323569f9d90",
-      "slug": "kundenberater-bank-w-m-d-raiffeisen-bern",
+      "slug": "servizio-clienti-banca-m-f-d-raiffeisen-bern",
       "slugByLocale": {
         "de": "kundenberater-bank-w-m-d-raiffeisen-bern",
-        "it": "kundenberater-bank-w-m-d-raiffeisen-bern",
+        "it": "servizio-clienti-banca-m-f-d-raiffeisen-bern",
         "en": "kundenberater-bank-w-m-d-raiffeisen-bern",
         "fr": "kundenberater-bank-w-m-d-raiffeisen-bern"
       },
@@ -10196,7 +10196,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:37:51.062Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-24T10:13:20.219Z"
+      "firstSeenAt": "2026-08-24T10:13:20.219Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-bank-w-m-d-raiffeisen-bern"
+        ]
+      }
     },
     {
       "id": "raiffeisen-54b9358be036",

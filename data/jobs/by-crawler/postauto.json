@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "postauto-f6c1884d6e11",
-      "slug": "responsable-d-equipe-personnel-de-conduite-postauto-aubonne",
+      "slug": "team-leader-guida-personale-postauto-ag-aubonne",
       "slugByLocale": {
         "fr": "responsable-d-equipe-personnel-de-conduite-postauto-aubonne",
-        "it": "responsable-d-equipe-personnel-de-conduite-postauto-aubonne",
-        "en": "responsable-d-equipe-personnel-de-conduite-postauto-aubonne",
-        "de": "responsable-d-equipe-personnel-de-conduite-postauto-aubonne"
+        "it": "team-leader-guida-personale-postauto-ag-aubonne",
+        "en": "team-leader-driving-personnel-postauto-ag-aubonne",
+        "de": "teamleiter-fahrpersonal-postauto-ag-aubonne"
       },
       "company": "PostAuto AG",
       "companyKey": "postauto",
@@ -74,7 +74,18 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:13:34.391Z"
+      "firstSeenAt": "2026-12-21T21:13:34.391Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-equipe-personnel-de-conduite-postauto-aubonne"
+        ],
+        "en": [
+          "responsable-d-equipe-personnel-de-conduite-postauto-aubonne"
+        ],
+        "de": [
+          "responsable-d-equipe-personnel-de-conduite-postauto-aubonne"
+        ]
+      }
     },
     {
       "id": "postauto-802eb2f68ba8",

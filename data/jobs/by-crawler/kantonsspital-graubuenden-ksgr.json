@@ -26,12 +26,12 @@
       "employmentType": "100 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-21T22:48:38.262Z",
-      "slug": "sachbearbeiter-in-kreditorenbuchhaltung-kantonsspital-graubunden-chur",
+      "slug": "agenti-contabili-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditorenbuchhaltung-kantonsspital-graubunden-chur",
-        "it": "sachbearbeiter-in-kreditorenbuchhaltung-kantonsspital-graubunden-chur",
-        "en": "sachbearbeiter-in-kreditorenbuchhaltung-kantonsspital-graubunden-chur",
-        "fr": "sachbearbeiter-in-kreditorenbuchhaltung-kantonsspital-graubunden-chur"
+        "it": "agenti-contabili-kantonsspital-graubunden-chur",
+        "en": "accounting-officers-kantonsspital-graubunden-chur",
+        "fr": "comptables-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Sachbearbeiter:in Kreditorenbuchhaltung",
@@ -65,7 +65,18 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-21T22:48:38.262Z"
+      "firstSeenAt": "2026-12-21T22:48:38.262Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kreditorenbuchhaltung-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "sachbearbeiter-in-kreditorenbuchhaltung-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kreditorenbuchhaltung-kantonsspital-graubunden-chur"
+        ]
+      }
     },
     {
       "id": "10305296",

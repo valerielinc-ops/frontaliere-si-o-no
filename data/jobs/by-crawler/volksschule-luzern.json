@@ -2996,12 +2996,12 @@
     },
     {
       "id": "volksschule-luzern-32a69d516c4c",
-      "slug": "klassenlehrperson-auf-der-ms-2-schulhaus-wartegg-volksschule-luzern-luzern",
+      "slug": "insegnante-di-classe-su-ms-2-scuola-wartegg-volksschule-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "klassenlehrperson-auf-der-ms-2-schulhaus-wartegg-volksschule-luzern-luzern",
-        "it": "klassenlehrperson-auf-der-ms-2-schulhaus-wartegg-volksschule-luzern-luzern",
-        "en": "klassenlehrperson-auf-der-ms-2-schulhaus-wartegg-volksschule-luzern-luzern",
-        "fr": "klassenlehrperson-auf-der-ms-2-schulhaus-wartegg-volksschule-luzern-luzern"
+        "it": "insegnante-di-classe-su-ms-2-scuola-wartegg-volksschule-stadt-luzern-luzern",
+        "en": "class-teacher-on-ms-2-schoolhouse-wartegg-volksschule-stadt-luzern-luzern",
+        "fr": "professeur-sur-ms-2-ecole-wartegg-volksschule-stadt-luzern-luzern"
       },
       "company": "Volksschule Stadt Luzern",
       "companyKey": "volksschule-luzern",
@@ -3063,16 +3063,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:39:36.743Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:39:36.743Z"
+      "firstSeenAt": "2026-12-21T21:39:36.743Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klassenlehrperson-auf-der-ms-2-schulhaus-wartegg-volksschule-luzern-luzern"
+        ],
+        "en": [
+          "klassenlehrperson-auf-der-ms-2-schulhaus-wartegg-volksschule-luzern-luzern"
+        ],
+        "fr": [
+          "klassenlehrperson-auf-der-ms-2-schulhaus-wartegg-volksschule-luzern-luzern"
+        ]
+      }
     },
     {
       "id": "volksschule-luzern-93a828187406",
-      "slug": "klassenlehrperson-5-6-klasse-schulhaus-felsberg-volksschule-luzern-luzern",
+      "slug": "insegnante-di-classe-5-6-class-scuola-felsberg-volksschule-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "klassenlehrperson-5-6-klasse-schulhaus-felsberg-volksschule-luzern-luzern",
-        "it": "klassenlehrperson-5-6-klasse-schulhaus-felsberg-volksschule-luzern-luzern",
-        "en": "klassenlehrperson-5-6-klasse-schulhaus-felsberg-volksschule-luzern-luzern",
-        "fr": "klassenlehrperson-5-6-klasse-schulhaus-felsberg-volksschule-luzern-luzern"
+        "it": "insegnante-di-classe-5-6-class-scuola-felsberg-volksschule-stadt-luzern-luzern",
+        "en": "class-teacher-5-6-class-schoolhouse-felsberg-volksschule-stadt-luzern-luzern",
+        "fr": "professeur-5-6-cours-ecole-felsberg-volksschule-stadt-luzern-luzern"
       },
       "company": "Volksschule Stadt Luzern",
       "companyKey": "volksschule-luzern",
@@ -3134,7 +3145,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:39:36.718Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:39:36.718Z"
+      "firstSeenAt": "2026-12-21T21:39:36.718Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klassenlehrperson-5-6-klasse-schulhaus-felsberg-volksschule-luzern-luzern"
+        ],
+        "en": [
+          "klassenlehrperson-5-6-klasse-schulhaus-felsberg-volksschule-luzern-luzern"
+        ],
+        "fr": [
+          "klassenlehrperson-5-6-klasse-schulhaus-felsberg-volksschule-luzern-luzern"
+        ]
+      }
     },
     {
       "id": "volksschule-luzern-3118c3c4c8ba",

@@ -4246,12 +4246,12 @@
     },
     {
       "id": "hilcona-80c2841abbae",
-      "slug": "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen",
+      "slug": "coordinatore-operativo-coordinatore-operativo-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen",
       "slugByLocale": {
         "de": "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-hilcona-oensingen",
-        "it": "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen",
-        "en": "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen",
-        "fr": "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen"
+        "it": "coordinatore-operativo-coordinatore-operativo-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen",
+        "en": "operation-coordinator-operation-coordinator-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen",
+        "fr": "coordonnateur-des-operations-coordonnateur-des-operations-centre-neubau-oensingen-bell-schweiz-ag-oensingen"
       },
       "company": "Bell Schweiz AG",
       "companyKey": "hilcona",
@@ -4294,11 +4294,19 @@
       "experienceLevel": "mid",
       "previousSlugsByLocale": {
         "it": [
-          "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-hilcona-oensingen"
+          "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-hilcona-oensingen",
+          "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen"
+        ],
+        "en": [
+          "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen"
+        ],
+        "fr": [
+          "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen"
         ]
       },
       "previousSlugs": [
-        "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-hilcona-oensingen"
+        "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-hilcona-oensingen",
+        "betriebskoordinator-betriebskoordinatorin-slicer-center-neubau-oensingen-bell-schweiz-ag-oensingen"
       ],
       "salaryMin": 71000,
       "salaryMax": 95500,

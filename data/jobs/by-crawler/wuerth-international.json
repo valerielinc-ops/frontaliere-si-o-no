@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "wuerth-international-35517bb69a72",
-      "slug": "sachbearbeiter-warendisposition-a-wurth-international-landquart",
+      "slug": "persona-responsabile-della-disposizione-delle-merci-a-wurth-international-landquart",
       "slugByLocale": {
         "de": "sachbearbeiter-warendisposition-a-wuerth-international-landquart",
-        "it": "sachbearbeiter-warendisposition-a-wurth-international-landquart",
-        "en": "sachbearbeiter-warendisposition-a-wurth-international-landquart",
-        "fr": "sachbearbeiter-warendisposition-a-wurth-international-landquart"
+        "it": "persona-responsabile-della-disposizione-delle-merci-a-wurth-international-landquart",
+        "en": "person-in-charge-of-goods-disposition-a-wurth-international-landquart",
+        "fr": "personne-responsable-de-la-disposition-des-marchandises-a-wurth-international-landquart"
       },
       "company": "Würth International",
       "companyKey": "wuerth-international",
@@ -53,11 +53,19 @@
       "crawledAt": "2026-12-21T23:22:02.566Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-warendisposition-a-wuerth-international-landquart"
+          "sachbearbeiter-warendisposition-a-wuerth-international-landquart",
+          "sachbearbeiter-warendisposition-a-wurth-international-landquart"
+        ],
+        "en": [
+          "sachbearbeiter-warendisposition-a-wurth-international-landquart"
+        ],
+        "fr": [
+          "sachbearbeiter-warendisposition-a-wurth-international-landquart"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-warendisposition-a-wuerth-international-landquart"
+        "sachbearbeiter-warendisposition-a-wuerth-international-landquart",
+        "sachbearbeiter-warendisposition-a-wurth-international-landquart"
       ],
       "salaryMin": 99000,
       "salaryMax": 174000,

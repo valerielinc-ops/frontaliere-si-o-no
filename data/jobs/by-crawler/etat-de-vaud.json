@@ -4069,12 +4069,12 @@
     },
     {
       "id": "etat-de-vaud-6300",
-      "slug": "secretaire-d-unite-decentralisee-etat-de-vaud-ste-croix",
+      "slug": "segretario-unita-decente-etat-de-vaud-administration-cantonale-vaudoise-ste-croix",
       "slugByLocale": {
         "fr": "secretaire-d-unite-decentralisee-etat-de-vaud-ste-croix",
-        "it": "secretaire-d-unite-decentralisee-etat-de-vaud-ste-croix",
-        "en": "secretaire-d-unite-decentralisee-etat-de-vaud-ste-croix",
-        "de": "secretaire-d-unite-decentralisee-etat-de-vaud-ste-croix"
+        "it": "segretario-unita-decente-etat-de-vaud-administration-cantonale-vaudoise-ste-croix",
+        "en": "decentralised-unit-secretary-etat-de-vaud-administration-cantonale-vaudoise-ste-croix",
+        "de": "dezentraler-referatssekretar-etat-de-vaud-administration-cantonale-vaudoise-ste-croix"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -4136,7 +4136,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:09:31.771Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:09:31.771Z"
+      "firstSeenAt": "2026-12-21T22:09:31.771Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-d-unite-decentralisee-etat-de-vaud-ste-croix"
+        ],
+        "en": [
+          "secretaire-d-unite-decentralisee-etat-de-vaud-ste-croix"
+        ],
+        "de": [
+          "secretaire-d-unite-decentralisee-etat-de-vaud-ste-croix"
+        ]
+      }
     },
     {
       "id": "etat-de-vaud-6293",

@@ -4134,12 +4134,12 @@
     },
     {
       "id": "unispital-basel-0558dd429fa6",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-option-berufsbildner-in-chirurgie-amp-innere",
+      "slug": "infermiera-diplomata-infermiere-diplomato-sss-sup-con-opzione-di-diventare-formatrice-formatore-professionale-chirurgia",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-option-berufsbildner-in-chirurgie-amp-innere",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-option-berufsbildner-in-chirurgie-amp-innere",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-option-berufsbildner-in-chirurgie-amp-innere",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-option-berufsbildner-in-chirurgie-amp-innere"
+        "it": "infermiera-diplomata-infermiere-diplomato-sss-sup-con-opzione-di-diventare-formatrice-formatore-professionale-chirurgia",
+        "en": "qualified-nurse-hf-fh-with-the-option-to-become-a-vocational-trainer-surgery-internal-medicine-universitatsspital-basel",
+        "fr": "infirmiere-diplomee-infirmier-diplome-es-hes-avec-option-formateur-rice-professionnel-le-chirurgie-et-medecine-interne"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -4201,7 +4201,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:05:44.600Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-16T11:29:56.677Z"
+      "firstSeenAt": "2026-07-16T11:29:56.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-option-berufsbildner-in-chirurgie-amp-innere"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-option-berufsbildner-in-chirurgie-amp-innere"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-option-berufsbildner-in-chirurgie-amp-innere"
+        ]
+      }
     },
     {
       "id": "unispital-basel-135e621b5a75",
@@ -9537,12 +9548,12 @@
     },
     {
       "id": "unispital-basel-f435ecdca1c1",
-      "slug": "fachleitung-hebamme-apm-advanced-practice-midwifery-unispital-basel-ch",
+      "slug": "direttore-della-midwifery-della-pratica-avanzata-apm-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "fachleitung-hebamme-apm-advanced-practice-midwifery-unispital-basel-ch",
-        "it": "fachleitung-hebamme-apm-advanced-practice-midwifery-unispital-basel-ch",
+        "it": "direttore-della-midwifery-della-pratica-avanzata-apm-universitatsspital-basel-basel",
         "en": "fachleitung-hebamme-apm-advanced-practice-midwifery-unispital-basel-ch",
-        "fr": "fachleitung-hebamme-apm-advanced-practice-midwifery-unispital-basel-ch"
+        "fr": "directeur-des-sages-femmes-de-pratique-avancee-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -9604,7 +9615,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:05:44.475Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:05:44.475Z"
+      "firstSeenAt": "2026-12-21T21:05:44.475Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachleitung-hebamme-apm-advanced-practice-midwifery-unispital-basel-ch"
+        ],
+        "fr": [
+          "fachleitung-hebamme-apm-advanced-practice-midwifery-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-8e9513cbad1f",
@@ -9762,12 +9781,12 @@
     },
     {
       "id": "unispital-basel-65e97aa8a248",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-fh-innere-medizin-unispital-basel-ch",
+      "slug": "dipl-infermieristica-hf-fh-medicina-interna-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-innere-medizin-unispital-basel-ch",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-fh-innere-medizin-unispital-basel-ch",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-fh-innere-medizin-unispital-basel-ch",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-fh-innere-medizin-unispital-basel-ch"
+        "it": "dipl-infermieristica-hf-fh-medicina-interna-universitatsspital-basel-basel",
+        "en": "dipl-nursing-specialist-hf-fh-internal-medicine-universitatsspital-basel-basel",
+        "fr": "dipl-specialiste-des-soins-infirmiers-hf-fh-medecine-interne-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -9829,7 +9848,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:05:44.469Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-17T06:56:59.068Z"
+      "firstSeenAt": "2026-09-17T06:56:59.068Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-innere-medizin-unispital-basel-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-innere-medizin-unispital-basel-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-innere-medizin-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-e4827a0732f5",
@@ -9993,12 +10023,12 @@
     },
     {
       "id": "unispital-basel-ea045ef0b84b",
-      "slug": "fachperson-gesundheit-unispital-basel-ch",
+      "slug": "salute-professionale-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "fachperson-gesundheit-unispital-basel-ch",
-        "it": "fachperson-gesundheit-unispital-basel-ch",
-        "en": "fachperson-gesundheit-unispital-basel-ch",
-        "fr": "fachperson-gesundheit-unispital-basel-ch"
+        "it": "salute-professionale-universitatsspital-basel-basel",
+        "en": "health-professional-universitatsspital-basel-basel",
+        "fr": "professionnels-de-la-sante-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -10060,7 +10090,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:05:44.461Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:05:44.461Z"
+      "firstSeenAt": "2026-12-21T21:05:44.461Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-unispital-basel-ch"
+        ],
+        "en": [
+          "fachperson-gesundheit-unispital-basel-ch"
+        ],
+        "fr": [
+          "fachperson-gesundheit-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-ce85f6686991",

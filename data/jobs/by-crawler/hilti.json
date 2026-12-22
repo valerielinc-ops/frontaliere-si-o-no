@@ -76,12 +76,12 @@
     },
     {
       "id": "hilti-19175-en",
-      "slug": "intern-it-controlling-m-f-x-hilti-ch",
+      "slug": "tirocinante-it-controlling-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "en": "intern-it-controlling-m-f-x-hilti-ch",
-        "it": "intern-it-controlling-m-f-x-hilti-ch",
-        "de": "intern-it-controlling-m-f-x-hilti-ch",
-        "fr": "intern-it-controlling-m-f-x-hilti-ch"
+        "it": "tirocinante-it-controlling-m-f-x-hilti-buchs-st-gallen",
+        "de": "praktikant-it-controlling-m-f-x-hilti-buchs-st-gallen",
+        "fr": "stagiaire-it-controlling-m-f-x-hilti-buchs-st-gallen"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -143,16 +143,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:05:32.838Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-08T22:14:16.083Z"
+      "firstSeenAt": "2026-07-08T22:14:16.083Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-it-controlling-m-f-x-hilti-ch"
+        ],
+        "de": [
+          "intern-it-controlling-m-f-x-hilti-ch"
+        ],
+        "fr": [
+          "intern-it-controlling-m-f-x-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-19799-en",
-      "slug": "intern-cybersecurity-m-f-x-hilti-ch",
+      "slug": "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "en": "intern-cybersecurity-m-f-x-hilti-ch",
-        "it": "intern-cybersecurity-m-f-x-hilti-ch",
-        "de": "intern-cybersecurity-m-f-x-hilti-ch",
-        "fr": "intern-cybersecurity-m-f-x-hilti-ch"
+        "it": "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen",
+        "de": "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen",
+        "fr": "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -214,7 +225,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:05:32.837Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-14T21:42:02.532Z"
+      "firstSeenAt": "2026-08-14T21:42:02.532Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-cybersecurity-m-f-x-hilti-ch"
+        ],
+        "de": [
+          "intern-cybersecurity-m-f-x-hilti-ch"
+        ],
+        "fr": [
+          "intern-cybersecurity-m-f-x-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-14822-en",
@@ -297,10 +319,10 @@
     },
     {
       "id": "hilti-19408-en",
-      "slug": "solution-owner-ai-analytics-m-f-x-hilti-ch",
+      "slug": "proprieta-della-soluzione-ai-analytics-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "en": "solution-owner-ai-analytics-m-f-x-hilti-ch",
-        "it": "solution-owner-ai-analytics-m-f-x-hilti-ch",
+        "it": "proprieta-della-soluzione-ai-analytics-m-f-x-hilti-buchs-st-gallen",
         "de": "solution-owner-ai-analytics-m-f-x-hilti-ch",
         "fr": "solution-owner-ai-analytics-m-f-x-hilti-ch"
       },
@@ -364,7 +386,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:05:32.832Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-16T22:46:28.114Z"
+      "firstSeenAt": "2026-07-16T22:46:28.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "solution-owner-ai-analytics-m-f-x-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-21354-de",
@@ -505,12 +532,12 @@
     },
     {
       "id": "hilti-21636-en",
-      "slug": "it-product-owner-subscription-selling-m-f-x-hilti-ch",
+      "slug": "proprietario-del-prodotto-it-abbonamento-vendita-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "en": "it-product-owner-subscription-selling-m-f-x-hilti-ch",
-        "it": "it-product-owner-subscription-selling-m-f-x-hilti-ch",
-        "de": "it-product-owner-subscription-selling-m-f-x-hilti-ch",
-        "fr": "it-product-owner-subscription-selling-m-f-x-hilti-ch"
+        "it": "proprietario-del-prodotto-it-abbonamento-vendita-m-f-x-hilti-buchs-st-gallen",
+        "de": "it-product-owner-abonnementverkauf-m-w-x-hilti-buchs-st-gallen",
+        "fr": "proprietaire-du-produit-it-vente-par-abonnement-h-f-x-hilti-buchs-st-gallen"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -572,16 +599,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:05:32.827Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-20T15:08:12.700Z"
+      "firstSeenAt": "2026-10-20T15:08:12.700Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-product-owner-subscription-selling-m-f-x-hilti-ch"
+        ],
+        "de": [
+          "it-product-owner-subscription-selling-m-f-x-hilti-ch"
+        ],
+        "fr": [
+          "it-product-owner-subscription-selling-m-f-x-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-21637-en",
-      "slug": "red-team-specialist-hilti-ch",
+      "slug": "red-team-specialista-hilti-buchs",
       "slugByLocale": {
         "en": "red-team-specialist-hilti-ch",
-        "it": "red-team-specialist-hilti-ch",
-        "de": "red-team-specialist-hilti-ch",
-        "fr": "red-team-specialist-hilti-ch"
+        "it": "red-team-specialista-hilti-buchs",
+        "de": "red-team-spezialist-hilti-buchs",
+        "fr": "red-team-specialiste-hilti-buchs"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -643,7 +681,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:05:32.826Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-23T21:23:41.770Z"
+      "firstSeenAt": "2026-10-23T21:23:41.770Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "red-team-specialist-hilti-ch"
+        ],
+        "de": [
+          "red-team-specialist-hilti-ch"
+        ],
+        "fr": [
+          "red-team-specialist-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-22371-fr",

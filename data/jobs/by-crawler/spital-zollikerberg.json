@@ -443,8 +443,8 @@
       "slugByLocale": {
         "de": "pflegeassistentin-pflegeassistent-intensivstation-mit-spitalerfahrung-spital-zollikerberg",
         "it": "pflegeassistentin-pflegeassistent-intensivstation-mit-spitalerfahrung-spital-zollikerberg",
-        "en": "pflegeassistentin-pflegeassistent-intensivstation-mit-spitalerfahrung-spital-zollikerberg",
-        "fr": "pflegeassistentin-pflegeassistent-intensivstation-mit-spitalerfahrung-spital-zollikerberg"
+        "en": "nursing-assistant-nursing-assistant-intensive-care-unit-with-hospital-experience-spital-zollikerberg-zollikerberg",
+        "fr": "assistant-infirmier-assistant-infirmier-unite-de-soins-intensifs-avec-experience-hospitaliere-spital-zollikerberg"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -506,7 +506,15 @@
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:49:07.052Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "pflegeassistentin-pflegeassistent-intensivstation-mit-spitalerfahrung-spital-zollikerberg"
+        ],
+        "fr": [
+          "pflegeassistentin-pflegeassistent-intensivstation-mit-spitalerfahrung-spital-zollikerberg"
+        ]
+      }
     },
     {
       "id": "spital-zollikerberg-c8446f9b7abd",

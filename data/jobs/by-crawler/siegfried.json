@@ -1539,12 +1539,12 @@
     },
     {
       "id": "siegfried-b8aec270ce3f",
-      "slug": "lab-technician-ad-siegfried-ch",
+      "slug": "laboratorio-tecnico-ad-siegfried-evionnaz",
       "slugByLocale": {
         "fr": "lab-technician-ad-siegfried-ch",
-        "it": "lab-technician-ad-siegfried-ch",
+        "it": "laboratorio-tecnico-ad-siegfried-evionnaz",
         "en": "lab-technician-ad-siegfried-ch",
-        "de": "lab-technician-ad-siegfried-ch"
+        "de": "lab-techniker-ad-siegfried-evionnaz"
       },
       "company": "Siegfried",
       "companyKey": "siegfried",
@@ -1609,7 +1609,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:32:36.512Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-04-13T11:14:35.504Z"
+      "firstSeenAt": "2026-04-13T11:14:35.504Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lab-technician-ad-siegfried-ch"
+        ],
+        "de": [
+          "lab-technician-ad-siegfried-ch"
+        ]
+      }
     },
     {
       "id": "siegfried-4f989ed68b26",

@@ -7376,12 +7376,12 @@
     },
     {
       "id": "cern-8cdad452fc29",
-      "slug": "public-events-curator-and-producer-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland",
+      "slug": "curatore-e-produttore-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "public-events-curator-and-producer-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland",
-        "it": "public-events-curator-and-producer-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland",
-        "de": "public-events-curator-and-producer-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland",
-        "fr": "public-events-curator-and-producer-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland"
+        "it": "curatore-e-produttore-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland",
+        "de": "kurator-und-produzent-fur-offentliche-veranstaltungen-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland",
+        "fr": "conservateur-et-producteur-d-evenements-publics-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -7444,13 +7444,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:27:25.561Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:27:25.561Z"
+      "firstSeenAt": "2026-12-21T21:27:25.561Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "public-events-curator-and-producer-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland"
+        ],
+        "de": [
+          "public-events-curator-and-producer-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland"
+        ],
+        "fr": [
+          "public-events-curator-and-producer-sr-eco-lo-2026-250-ld-cern-geneva-geneva-switzerland"
+        ]
+      }
     },
     {
       "id": "cern-5d4d2478ed16",
-      "slug": "cmms-and-asset-management-ingegnere-te-crg-ml-2026-186-grap-cern-geneva-8280f95d77",
+      "slug": "cmms-and-asset-management-ingegnere-te-crg-ml-2026-186-grap-cern-geneva",
       "slugByLocale": {
-        "it": "cmms-and-asset-management-ingegnere-te-crg-ml-2026-186-grap-cern-geneva-8280f95d77",
+        "it": "cmms-and-asset-management-ingegnere-te-crg-ml-2026-186-grap-cern-geneva",
         "en": "cmms-and-asset-management-engineer-te-crg-ml-2026-186-grap-cern-geneva-geneva-switzerland",
         "de": "cmms-and-asset-management-ingenieur-te-crg-ml-2026-186-grap-cern-geneva",
         "fr": "cmms-and-asset-management-ingenieur-te-crg-ml-2026-186-grap-cern-geneva"
@@ -7501,12 +7512,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "cmms-and-asset-management-engineer-te-crg-ml-2026-186-grap-cern-geneva-geneva-switzerland",
-        "cmms-and-asset-management-ingegnere-te-crg-ml-2026-186-grap-cern-geneva"
+        "cmms-and-asset-management-ingegnere-te-crg-ml-2026-186-grap-cern-geneva-8280f95d77"
       ],
       "previousSlugsByLocale": {
         "it": [
           "cmms-and-asset-management-engineer-te-crg-ml-2026-186-grap-cern-geneva-geneva-switzerland",
-          "cmms-and-asset-management-ingegnere-te-crg-ml-2026-186-grap-cern-geneva"
+          "cmms-and-asset-management-ingegnere-te-crg-ml-2026-186-grap-cern-geneva-8280f95d77"
         ],
         "de": [
           "cmms-and-asset-management-engineer-te-crg-ml-2026-186-grap-cern-geneva-geneva-switzerland"

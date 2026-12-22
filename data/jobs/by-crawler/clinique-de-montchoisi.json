@@ -275,12 +275,12 @@
     },
     {
       "id": "clinique-de-montchoisi-8ac1b8c6586a",
-      "slug": "tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire-clinique-de-montchoisi",
+      "slug": "tso-o-infermiera-strumentale-nella-sala-operatoria-clinique-de-montchoisi-lausanne",
       "slugByLocale": {
         "fr": "tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire-clinique-de-montchoisi",
-        "it": "tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire-clinique-de-montchoisi",
-        "en": "tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire-clinique-de-montchoisi",
-        "de": "tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire-clinique-de-montchoisi"
+        "it": "tso-o-infermiera-strumentale-nella-sala-operatoria-clinique-de-montchoisi-lausanne",
+        "en": "tso-or-instrumental-nurse-in-the-operating-room-clinique-de-montchoisi-lausanne",
+        "de": "tso-oder-instrumental-krankenschwester-im-operationssaal-clinique-de-montchoisi-lausanne"
       },
       "company": "Clinique de Montchoisi",
       "companyKey": "clinique-de-montchoisi",
@@ -342,7 +342,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T23:08:37.122Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-26T14:04:41.731Z"
+      "firstSeenAt": "2026-05-26T14:04:41.731Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire-clinique-de-montchoisi"
+        ],
+        "en": [
+          "tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire-clinique-de-montchoisi"
+        ],
+        "de": [
+          "tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire-clinique-de-montchoisi"
+        ]
+      }
     },
     {
       "id": "clinique-de-montchoisi-b360f26cac5f",
@@ -454,9 +465,9 @@
     },
     {
       "id": "clinique-de-montchoisi-2360b7193f9b",
-      "slug": "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne-357b140d45",
+      "slug": "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne",
       "slugByLocale": {
-        "it": "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne-357b140d45",
+        "it": "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne",
         "en": "assc-community-care-and-health-assistant-clinique-de-montchoisi-lausanne",
         "de": "assc-assistenz-pflege-und-gesundheit-fage-clinique-de-montchoisi-lausanne",
         "fr": "assc-assistant-e-en-soins-et-sante-communautaire-clinique-de-montchoisi"
@@ -533,12 +544,12 @@
       },
       "previousSlugs": [
         "assc-assistant-e-en-soins-et-sante-communautaire-clinique-de-montchoisi",
-        "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne"
+        "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne-357b140d45"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assc-assistant-e-en-soins-et-sante-communautaire-clinique-de-montchoisi",
-          "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne"
+          "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne-357b140d45"
         ]
       },
       "firstSeenAt": "2026-12-15T11:10:24.114Z",

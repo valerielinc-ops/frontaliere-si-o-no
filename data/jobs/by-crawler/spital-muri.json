@@ -2642,10 +2642,10 @@
     },
     {
       "id": "spital-muri-ff4d4cd430bf",
-      "slug": "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag",
+      "slug": "professional-health-acute-geriatrics-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag",
-        "it": "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag",
+        "it": "professional-health-acute-geriatrics-spital-muri-muri-ag",
         "en": "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag",
         "fr": "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag"
       },
@@ -2713,7 +2713,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T23:13:51.689Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-29T21:16:43.996Z"
+      "firstSeenAt": "2026-09-29T21:16:43.996Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-akutgeriatrie-spital-muri-muri-ag"
+        ]
+      }
     },
     {
       "id": "spital-muri-fb8a389c8745",

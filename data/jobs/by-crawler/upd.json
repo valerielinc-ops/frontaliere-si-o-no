@@ -10192,12 +10192,12 @@
     },
     {
       "id": "upd-0795fe8bdf22",
-      "slug": "angebotsleitung-tagesstruktur-wita-upd-koniz",
+      "slug": "gestione-del-rifornimento-struttura-quotidiana-wita-universitare-psychiatrische-dienste-bern-upd-koniz",
       "slugByLocale": {
         "de": "angebotsleitung-tagesstruktur-wita-upd-koniz",
-        "it": "angebotsleitung-tagesstruktur-wita-upd-koniz",
-        "en": "angebotsleitung-tagesstruktur-wita-upd-koniz",
-        "fr": "angebotsleitung-tagesstruktur-wita-upd-koniz"
+        "it": "gestione-del-rifornimento-struttura-quotidiana-wita-universitare-psychiatrische-dienste-bern-upd-koniz",
+        "en": "supply-management-daily-structure-wita-universitare-psychiatrische-dienste-bern-upd-koniz",
+        "fr": "gestion-de-l-approvisionnement-structure-quotidienne-universitare-psychiatrische-dienste-bern-upd-koniz"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -10259,7 +10259,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:37:53.891Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:37:53.891Z"
+      "firstSeenAt": "2026-12-21T22:37:53.891Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "angebotsleitung-tagesstruktur-wita-upd-koniz"
+        ],
+        "en": [
+          "angebotsleitung-tagesstruktur-wita-upd-koniz"
+        ],
+        "fr": [
+          "angebotsleitung-tagesstruktur-wita-upd-koniz"
+        ]
+      }
     },
     {
       "id": "upd-93ab0f31ddd6",
@@ -10344,12 +10355,12 @@
     },
     {
       "id": "upd-db908e3a74d6",
-      "slug": "neuropsychologin-neuropsychologe-interdisziplinare-memory-clinic-bern-upd-bern",
+      "slug": "neuropsicologo-neuropsicologo-interdisciplinare-memoria-clinica-berna-universitare-psychiatrische-dienste-bern-upd-bern",
       "slugByLocale": {
         "de": "neuropsychologin-neuropsychologe-interdisziplinare-memory-clinic-bern-upd-bern",
-        "it": "neuropsychologin-neuropsychologe-interdisziplinare-memory-clinic-bern-upd-bern",
-        "en": "neuropsychologin-neuropsychologe-interdisziplinare-memory-clinic-bern-upd-bern",
-        "fr": "neuropsychologin-neuropsychologe-interdisziplinare-memory-clinic-bern-upd-bern"
+        "it": "neuropsicologo-neuropsicologo-interdisciplinare-memoria-clinica-berna-universitare-psychiatrische-dienste-bern-upd-bern",
+        "en": "neuropsychologist-neuropsychologist-interdisciplinary-memory-clinic-bern-universitare-psychiatrische-dienste-bern-upd",
+        "fr": "neuropsychologue-neuropsychologue-clinique-interdisciplinaire-de-memoire-berne-universitare-psychiatrische-dienste-bern"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -10411,7 +10422,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:37:53.857Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:37:53.857Z"
+      "firstSeenAt": "2026-12-21T22:37:53.857Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "neuropsychologin-neuropsychologe-interdisziplinare-memory-clinic-bern-upd-bern"
+        ],
+        "en": [
+          "neuropsychologin-neuropsychologe-interdisziplinare-memory-clinic-bern-upd-bern"
+        ],
+        "fr": [
+          "neuropsychologin-neuropsychologe-interdisziplinare-memory-clinic-bern-upd-bern"
+        ]
+      }
     },
     {
       "id": "upd-4e42f484734c",

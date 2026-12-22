@@ -3373,8 +3373,8 @@
       "slugByLocale": {
         "fr": "comptable-50-f-h-d-csd-engineers-ch",
         "it": "comptable-50-f-h-d-csd-engineers-ch",
-        "en": "comptable-50-f-h-d-csd-engineers-ch",
-        "de": "comptable-50-f-h-d-csd-engineers-ch"
+        "en": "accountant-50-m-f-d-csd-engineers-givisiez",
+        "de": "buchhalter-50-m-w-d-csd-engineers-givisiez"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -3436,7 +3436,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:02:25.345Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:02:25.345Z"
+      "firstSeenAt": "2026-12-21T21:02:25.345Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "comptable-50-f-h-d-csd-engineers-ch"
+        ],
+        "de": [
+          "comptable-50-f-h-d-csd-engineers-ch"
+        ]
+      }
     }
   ]
 }

@@ -173,12 +173,12 @@
     },
     {
       "id": "medimeo-570925888ef3",
-      "slug": "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland",
+      "slug": "medico-familiare-team-esperto-nelle-aree-rurali-medimeo-ag-region-bern-berner-oberland-emmental",
       "slugByLocale": {
         "de": "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland",
-        "it": "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland",
-        "en": "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland",
-        "fr": "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland"
+        "it": "medico-familiare-team-esperto-nelle-aree-rurali-medimeo-ag-region-bern-berner-oberland-emmental",
+        "en": "family-doctor-experienced-team-in-rural-areas-medimeo-ag-region-bern-berner-oberland-emmental",
+        "fr": "medecin-de-famille-equipe-experimentee-dans-les-zones-rurales-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -240,16 +240,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:53:08.352Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:53:08.352Z"
+      "firstSeenAt": "2026-12-21T21:53:08.352Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland"
+        ],
+        "en": [
+          "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland"
+        ],
+        "fr": [
+          "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland"
+        ]
+      }
     },
     {
       "id": "medimeo-d1f2b49132d7",
-      "slug": "facharztin-facharzt-allgemeinmedizin-o-allgemeine-innere-medizin-50-100-con-flexiblen-arbeitszeiten-medimeo-ag-winterthur",
+      "slug": "medica-specialista-medico-specialista-in-medicina-generale-o-medicina-interna-generale-50-100-con-orari-di-lavoro",
       "slugByLocale": {
         "de": "facharztin-facharzt-allgemeinmedizin-oder-allgemeine-innere-medizin-50-100-mit-flexiblen",
-        "it": "facharztin-facharzt-allgemeinmedizin-o-allgemeine-innere-medizin-50-100-con-flexiblen-arbeitszeiten-medimeo-ag-winterthur",
-        "en": "facharztin-facharzt-allgemeinmedizin-oder-allgemeine-innere-medizin-50-100-mit-flexiblen",
-        "fr": "facharztin-facharzt-allgemeinmedizin-oder-allgemeine-innere-medizin-50-100-mit-flexiblen"
+        "it": "medica-specialista-medico-specialista-in-medicina-generale-o-medicina-interna-generale-50-100-con-orari-di-lavoro",
+        "en": "specialist-general-medicine-or-general-internal-medicine-50-100-with-flexible-working-hours-medimeo-ag-winterthur",
+        "fr": "specialiste-en-medecine-generale-ou-en-medecine-interne-generale-50-100-avec-horaires-de-travail-flexibles-medimeo-ag"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -295,11 +306,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-allgemeinmedizin-oder-allgemeine-innere-medizin-50-100-mit-flexiblen",
+          "facharztin-facharzt-allgemeinmedizin-o-allgemeine-innere-medizin-50-100-con-flexiblen-arbeitszeiten-medimeo-ag-winterthur"
+        ],
+        "en": [
+          "facharztin-facharzt-allgemeinmedizin-oder-allgemeine-innere-medizin-50-100-mit-flexiblen"
+        ],
+        "fr": [
           "facharztin-facharzt-allgemeinmedizin-oder-allgemeine-innere-medizin-50-100-mit-flexiblen"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-allgemeinmedizin-oder-allgemeine-innere-medizin-50-100-mit-flexiblen"
+        "facharztin-facharzt-allgemeinmedizin-oder-allgemeine-innere-medizin-50-100-mit-flexiblen",
+        "facharztin-facharzt-allgemeinmedizin-o-allgemeine-innere-medizin-50-100-con-flexiblen-arbeitszeiten-medimeo-ag-winterthur"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -323,12 +342,12 @@
     },
     {
       "id": "medimeo-338a6bfe7ef3",
-      "slug": "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region",
+      "slug": "medico-senior-medicina-interna-senior-funzione-cadre-senza-servizi-notturni-in-clinica-privata-medimeo-ag-region-zurich",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region",
-        "it": "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region",
-        "en": "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region",
-        "fr": "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region"
+        "it": "medico-senior-medicina-interna-senior-funzione-cadre-senza-servizi-notturni-in-clinica-privata-medimeo-ag-region-zurich",
+        "en": "senior-physician-senior-physician-internal-medicine-cadre-function-without-night-services-in-private-clinic-medimeo-ag",
+        "fr": "medecin-superieur-medecin-superieur-medecine-interne-fonction-de-cadre-sans-services-de-nuit-en-clinique-privee-medimeo"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -390,16 +409,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:53:08.350Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:53:08.350Z"
+      "firstSeenAt": "2026-12-21T21:53:08.350Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region"
+        ],
+        "en": [
+          "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region"
+        ]
+      }
     },
     {
       "id": "medimeo-c307b2f35e98",
-      "slug": "oberarztin-oberarzt-psychiatrie-stationar-80-100-wo-ihr-feierabend-in-den-bergen-beginnt",
+      "slug": "medico-senior-senior-psichiatria-stazionario-80-100-dove-la-vostra-serata-in-montagna-inizia-medimeo-ag-region-bern",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psychiatrie-stationar-80-100-wo-ihr-feierabend-in-den-bergen-beginnt",
-        "it": "oberarztin-oberarzt-psychiatrie-stationar-80-100-wo-ihr-feierabend-in-den-bergen-beginnt",
-        "en": "oberarztin-oberarzt-psychiatrie-stationar-80-100-wo-ihr-feierabend-in-den-bergen-beginnt",
-        "fr": "oberarztin-oberarzt-psychiatrie-stationar-80-100-wo-ihr-feierabend-in-den-bergen-beginnt"
+        "it": "medico-senior-senior-psichiatria-stazionario-80-100-dove-la-vostra-serata-in-montagna-inizia-medimeo-ag-region-bern",
+        "en": "senior-doctor-senior-psychiatry-stationary-80-100-where-your-evening-in-the-mountains-begins-medimeo-ag-region-bern",
+        "fr": "medecin-senior-psychiatrie-senior-stationnaire-80-100-ou-commence-votre-soiree-en-montagne-medimeo-ag-region-bern-berner"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -461,16 +491,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:53:08.348Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T09:29:31.999Z"
+      "firstSeenAt": "2026-11-19T09:29:31.999Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-psychiatrie-stationar-80-100-wo-ihr-feierabend-in-den-bergen-beginnt"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psychiatrie-stationar-80-100-wo-ihr-feierabend-in-den-bergen-beginnt"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psychiatrie-stationar-80-100-wo-ihr-feierabend-in-den-bergen-beginnt"
+        ]
+      }
     },
     {
       "id": "medimeo-f9ff12ff4aaf",
-      "slug": "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-con-raum-per-echte-therapie-in-bern-medimeo-ag-bern",
+      "slug": "medica-dirigente-medico-dirigente-in-psichiatria-forense-ambulatoriale-60-100-con-spazio-per-una-terapia-autentica-a",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-mit-raum-fur-echte-therapie-in",
-        "it": "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-con-raum-per-echte-therapie-in-bern-medimeo-ag-bern",
-        "en": "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-mit-raum-fur-echte-therapie-in",
-        "fr": "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-mit-raum-fur-echte-therapie-in"
+        "it": "medica-dirigente-medico-dirigente-in-psichiatria-forense-ambulatoriale-60-100-con-spazio-per-una-terapia-autentica-a",
+        "en": "senior-physician-forensic-psychiatry-outpatient-60-100-with-room-for-real-therapy-in-bern-medimeo-ag-region-bern-berner",
+        "fr": "medecin-senior-en-psychiatrie-externe-60-a-100-avec-possibilite-de-therapie-reelle-a-berne-medimeo-ag-region-bern-berner"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -516,11 +557,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-mit-raum-fur-echte-therapie-in",
+          "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-con-raum-per-echte-therapie-in-bern-medimeo-ag-bern"
+        ],
+        "en": [
+          "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-mit-raum-fur-echte-therapie-in"
+        ],
+        "fr": [
           "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-mit-raum-fur-echte-therapie-in"
         ]
       },
       "previousSlugs": [
-        "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-mit-raum-fur-echte-therapie-in"
+        "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-mit-raum-fur-echte-therapie-in",
+        "oberarztin-oberarzt-forensische-psychiatrie-ambulant-60-100-con-raum-per-echte-therapie-in-bern-medimeo-ag-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -544,12 +593,12 @@
     },
     {
       "id": "medimeo-de7c38302360",
-      "slug": "oberarztin-oberarzt-radiologie-80-100-das-ganze-spektrum-ohne-nachtdienste-biel-solothurn",
+      "slug": "radiologia-medico-senior-80-100-l-intero-spettro-senza-servizi-notturni-medimeo-ag-solothurn",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-radiologie-80-100-das-ganze-spektrum-ohne-nachtdienste-biel-solothurn",
-        "it": "oberarztin-oberarzt-radiologie-80-100-das-ganze-spektrum-ohne-nachtdienste-biel-solothurn",
-        "en": "oberarztin-oberarzt-radiologie-80-100-das-ganze-spektrum-ohne-nachtdienste-biel-solothurn",
-        "fr": "oberarztin-oberarzt-radiologie-80-100-das-ganze-spektrum-ohne-nachtdienste-biel-solothurn"
+        "it": "radiologia-medico-senior-80-100-l-intero-spettro-senza-servizi-notturni-medimeo-ag-solothurn",
+        "en": "senior-physician-radiology-80-100-the-whole-spectrum-without-night-services-medimeo-ag-solothurn",
+        "fr": "radiologie-medicale-senior-80-a-100-tout-le-spectre-sans-services-de-nuit-medimeo-ag-solothurn"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -611,14 +660,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:53:08.343Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T21:25:04.883Z"
+      "firstSeenAt": "2026-11-19T21:25:04.883Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-radiologie-80-100-das-ganze-spektrum-ohne-nachtdienste-biel-solothurn"
+        ],
+        "en": [
+          "oberarztin-oberarzt-radiologie-80-100-das-ganze-spektrum-ohne-nachtdienste-biel-solothurn"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-radiologie-80-100-das-ganze-spektrum-ohne-nachtdienste-biel-solothurn"
+        ]
+      }
     },
     {
       "id": "medimeo-023c50ec7b15",
-      "slug": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-come-infrastrukturnutzer-in-medimeo-ag-zurich",
+      "slug": "medico-specialista-in-psichiatria-40-100-attivita-indipendente-come-utente-dell-infrastruttura-medimeo-ag-region-zurich",
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region",
-        "it": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-come-infrastrukturnutzer-in-medimeo-ag-zurich",
+        "it": "medico-specialista-in-psichiatria-40-100-attivita-indipendente-come-utente-dell-infrastruttura-medimeo-ag-region-zurich",
         "en": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-medimeo-ag-zurich",
         "fr": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-medimeo-ag-zurich"
       },
@@ -666,11 +726,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region"
+          "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region",
+          "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-come-infrastrukturnutzer-in-medimeo-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region"
+        "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region",
+        "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-come-infrastrukturnutzer-in-medimeo-ag-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

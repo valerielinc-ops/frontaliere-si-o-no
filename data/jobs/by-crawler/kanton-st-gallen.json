@@ -7980,12 +7980,12 @@
     },
     {
       "id": "kanton-st-gallen-abe499dee518",
-      "slug": "projektleitung-strassenunterhalt-m-w-d-kanton-st-gallen-ch",
+      "slug": "project-manager-per-la-manutenzione-stradale-m-f-d-kanton-st-gallen-wattwil",
       "slugByLocale": {
         "de": "projektleitung-strassenunterhalt-m-w-d-kanton-st-gallen-ch",
-        "it": "projektleitung-strassenunterhalt-m-w-d-kanton-st-gallen-ch",
-        "en": "projektleitung-strassenunterhalt-m-w-d-kanton-st-gallen-ch",
-        "fr": "projektleitung-strassenunterhalt-m-w-d-kanton-st-gallen-ch"
+        "it": "project-manager-per-la-manutenzione-stradale-m-f-d-kanton-st-gallen-wattwil",
+        "en": "project-manager-for-road-maintenance-m-f-d-kanton-st-gallen-wattwil",
+        "fr": "gestionnaire-de-projet-pour-l-entretien-des-routes-h-f-d-kanton-st-gallen-wattwil"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -8048,16 +8048,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T22:35:33.904Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-30T11:17:05.128Z"
+      "firstSeenAt": "2026-07-30T11:17:05.128Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektleitung-strassenunterhalt-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "projektleitung-strassenunterhalt-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "projektleitung-strassenunterhalt-m-w-d-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-c5f758ad3c4c",
-      "slug": "verfahrensassistenz-m-w-d-kanton-st-gallen-ch",
+      "slug": "assistenza-ai-processi-m-f-d-kanton-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "verfahrensassistenz-m-w-d-kanton-st-gallen-ch",
-        "it": "verfahrensassistenz-m-w-d-kanton-st-gallen-ch",
-        "en": "verfahrensassistenz-m-w-d-kanton-st-gallen-ch",
-        "fr": "verfahrensassistenz-m-w-d-kanton-st-gallen-ch"
+        "it": "assistenza-ai-processi-m-f-d-kanton-st-gallen-st-gallen",
+        "en": "process-assistance-m-f-d-kanton-st-gallen-st-gallen",
+        "fr": "assistance-au-processus-h-f-d-kanton-st-gallen-st-gallen"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -8120,7 +8131,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:35:33.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:35:33.180Z"
+      "firstSeenAt": "2026-12-21T22:35:33.180Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verfahrensassistenz-m-w-d-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "verfahrensassistenz-m-w-d-kanton-st-gallen-ch"
+        ],
+        "fr": [
+          "verfahrensassistenz-m-w-d-kanton-st-gallen-ch"
+        ]
+      }
     },
     {
       "id": "kanton-st-gallen-e4105d58465c",

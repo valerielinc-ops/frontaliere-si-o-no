@@ -155,9 +155,9 @@
     },
     {
       "id": "imerys-8bece5eaa342",
-      "slug": "capo-reparto-imerys-ch",
+      "slug": "capo-reparto-imerys-bodio",
       "slugByLocale": {
-        "it": "capo-reparto-imerys-ch",
+        "it": "capo-reparto-imerys-bodio",
         "en": "chapter-imerys-bodio",
         "de": "kapitel-imerys-bodio",
         "fr": "chapitre-imerys-bodio"
@@ -206,12 +206,9 @@
       "jobReqId": "REQ - 12213",
       "previousSlugsByLocale": {
         "it": [
-          "capo-reparto-imerys-bodio"
+          "capo-reparto-imerys-ch"
         ]
       },
-      "previousSlugs": [
-        "capo-reparto-imerys-bodio"
-      ],
       "firstSeenAt": "2026-11-02T21:48:42.725Z",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -230,7 +227,10 @@
       "streetAddress": "Bodio",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T23:06:53.472Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "capo-reparto-imerys-ch"
+      ]
     },
     {
       "id": "imerys-8edc44c57bca",
@@ -322,7 +322,7 @@
       "slug": "assistente-alla-gestione-imerys-bironico",
       "slugByLocale": {
         "it": "assistente-alla-gestione-imerys-bironico",
-        "en": "management-assistant-imerys-ch",
+        "en": "management-assistant-imerys-bironico",
         "de": "management-assistent-imerys-bironico",
         "fr": "assistant-de-direction-imerys-bironico"
       },
@@ -370,7 +370,7 @@
       "jobReqId": "REQ - 12292",
       "previousSlugsByLocale": {
         "en": [
-          "management-assistant-imerys-bironico"
+          "management-assistant-imerys-ch"
         ],
         "it": [
           "management-assistant-imerys-ch"
@@ -383,8 +383,7 @@
         ]
       },
       "previousSlugs": [
-        "management-assistant-imerys-ch",
-        "management-assistant-imerys-bironico"
+        "management-assistant-imerys-ch"
       ],
       "firstSeenAt": "2026-12-19T01:38:23.549Z",
       "salaryMin": 49500,

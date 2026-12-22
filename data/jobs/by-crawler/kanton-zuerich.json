@@ -941,9 +941,9 @@
       "slug": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich-aa92d678fa",
       "slugByLocale": {
         "it": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich-aa92d678fa",
-        "en": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich-bjmov7",
+        "en": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich",
         "de": "gerichtsschreiber-in-kanton-zuerich-zurich",
-        "fr": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich-bjmov7"
+        "fr": "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -993,7 +993,8 @@
       "previousSlugs": [
         "gerichtsschreiber-in-kanton-zuerich-zurich",
         "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich",
-        "cancelliere-a-giudiziario-a-kantonale-verwaltung-zurich-zurich-3c8fb274af"
+        "cancelliere-a-giudiziario-a-kantonale-verwaltung-zurich-zurich-3c8fb274af",
+        "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich-bjmov7"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1002,10 +1003,10 @@
           "cancelliere-a-giudiziario-a-kantonale-verwaltung-zurich-zurich-3c8fb274af"
         ],
         "en": [
-          "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich"
+          "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich-bjmov7"
         ],
         "fr": [
-          "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich"
+          "gerichtsschreiber-in-kantonale-verwaltung-zurich-zurich-bjmov7"
         ]
       },
       "firstSeenAt": "2026-08-26T10:11:59.723Z",
@@ -13020,12 +13021,12 @@
     },
     {
       "id": "kanton-zuerich-9f02a0d203f1",
-      "slug": "projektportfolio-officer-kantonale-verwaltung-zurich-zurich",
+      "slug": "project-portfolio-officer-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "projektportfolio-officer-kanton-zuerich-zurich",
-        "it": "projektportfolio-officer-kantonale-verwaltung-zurich-zurich",
+        "it": "project-portfolio-officer-kantonale-verwaltung-zurich-zurich",
         "en": "projektportfolio-officer-kantonale-verwaltung-zurich-zurich",
-        "fr": "projektportfolio-officer-kantonale-verwaltung-zurich-zurich"
+        "fr": "administrateur-de-portefeuille-de-projet-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -13076,7 +13077,11 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "it": [
-          "projektportfolio-officer-kanton-zuerich-zurich"
+          "projektportfolio-officer-kanton-zuerich-zurich",
+          "projektportfolio-officer-kantonale-verwaltung-zurich-zurich"
+        ],
+        "fr": [
+          "projektportfolio-officer-kantonale-verwaltung-zurich-zurich"
         ]
       },
       "previousSlugs": [
@@ -13192,7 +13197,7 @@
         "de": "junior-product-manager-kanton-zuerich-zurich",
         "it": "junior-product-manager-kanton-zuerich-zurich",
         "en": "junior-product-manager-kanton-zuerich-zurich",
-        "fr": "junior-product-manager-kanton-zuerich-zurich"
+        "fr": "gestionnaire-de-produits-junior-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -13259,7 +13264,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:11:34.853Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:11:34.853Z"
+      "firstSeenAt": "2026-12-21T22:11:34.853Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "junior-product-manager-kanton-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-df95ee4e5cf0",
@@ -13347,10 +13357,10 @@
     },
     {
       "id": "kanton-zuerich-6152731cd925",
-      "slug": "wirtschaftsinformatiker-in-kantonale-verwaltung-zurich-zurich",
+      "slug": "informatico-a-gestionale-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "wirtschaftsinformatiker-in-kanton-zuerich-zurich",
-        "it": "wirtschaftsinformatiker-in-kantonale-verwaltung-zurich-zurich",
+        "it": "informatico-a-gestionale-kantonale-verwaltung-zurich-zurich",
         "en": "wirtschaftsinformatiker-in-kantonale-verwaltung-zurich-zurich",
         "fr": "wirtschaftsinformatiker-in-kantonale-verwaltung-zurich-zurich"
       },
@@ -13403,7 +13413,8 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "it": [
-          "wirtschaftsinformatiker-in-kanton-zuerich-zurich"
+          "wirtschaftsinformatiker-in-kanton-zuerich-zurich",
+          "wirtschaftsinformatiker-in-kantonale-verwaltung-zurich-zurich"
         ]
       },
       "previousSlugs": [

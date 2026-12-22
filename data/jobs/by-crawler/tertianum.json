@@ -178,8 +178,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-40-100-tertianum-liestal",
         "it": "dipl-pflegefachperson-hf-40-100-tertianum-liestal",
-        "en": "dipl-pflegefachperson-hf-40-100-tertianum-liestal",
-        "fr": "dipl-pflegefachperson-hf-40-100-tertianum-liestal"
+        "en": "dipl-care-professional-hf-40-100-tertianum-liestal",
+        "fr": "dipl-soins-professionnels-hf-40-100-tertianum-liestal"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -241,16 +241,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:11:25.770Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:11:25.770Z"
+      "firstSeenAt": "2026-12-21T22:11:25.770Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "dipl-pflegefachperson-hf-40-100-tertianum-liestal"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-40-100-tertianum-liestal"
+        ]
+      }
     },
     {
       "id": "tertianum-e740ea9fe2b3",
-      "slug": "fachfrau-mann-gesundheit-tertianum-zurich",
+      "slug": "operatore-operatrice-sociosanitario-a-tertianum-zurich",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-tertianum-zurich",
-        "it": "fachfrau-mann-gesundheit-tertianum-zurich",
-        "en": "fachfrau-mann-gesundheit-tertianum-zurich",
-        "fr": "fachfrau-mann-gesundheit-tertianum-zurich"
+        "it": "operatore-operatrice-sociosanitario-a-tertianum-zurich",
+        "en": "healthcare-specialist-tertianum-zurich",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-tertianum-zurich"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -312,16 +320,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:11:25.395Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-08T13:53:29.819Z"
+      "firstSeenAt": "2026-09-08T13:53:29.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-mann-gesundheit-tertianum-zurich"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-tertianum-zurich"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-tertianum-zurich"
+        ]
+      }
     },
     {
       "id": "tertianum-2bef6af143d7",
-      "slug": "pflegehelferin-pflegehelfer-srk-tertianum-wald",
+      "slug": "assistente-infermieristico-assistente-infermieristico-srk-tertianum-wald",
       "slugByLocale": {
         "de": "pflegehelferin-pflegehelfer-srk-tertianum-wald",
-        "it": "pflegehelferin-pflegehelfer-srk-tertianum-wald",
-        "en": "pflegehelferin-pflegehelfer-srk-tertianum-wald",
-        "fr": "pflegehelferin-pflegehelfer-srk-tertianum-wald"
+        "it": "assistente-infermieristico-assistente-infermieristico-srk-tertianum-wald",
+        "en": "nursing-assistant-nursing-assistant-srk-tertianum-wald",
+        "fr": "assistant-infirmier-assistant-infirmier-srk-tertianum-wald"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -383,16 +402,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:11:25.032Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:11:25.032Z"
+      "firstSeenAt": "2026-12-21T22:11:25.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelferin-pflegehelfer-srk-tertianum-wald"
+        ],
+        "en": [
+          "pflegehelferin-pflegehelfer-srk-tertianum-wald"
+        ],
+        "fr": [
+          "pflegehelferin-pflegehelfer-srk-tertianum-wald"
+        ]
+      }
     },
     {
       "id": "tertianum-6d718fcf37dd",
-      "slug": "infirmiere-tertianum-saint-imier",
+      "slug": "infermiera-tertianum-saint-imier",
       "slugByLocale": {
         "fr": "infirmiere-tertianum-saint-imier",
-        "it": "infirmiere-tertianum-saint-imier",
-        "en": "infirmiere-tertianum-saint-imier",
-        "de": "infirmiere-tertianum-saint-imier"
+        "it": "infermiera-tertianum-saint-imier",
+        "en": "nurse-tertianum-saint-imier",
+        "de": "krankenschwester-tertianum-saint-imier"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -454,7 +484,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:11:24.666Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:11:24.666Z"
+      "firstSeenAt": "2026-12-21T22:11:24.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmiere-tertianum-saint-imier"
+        ],
+        "en": [
+          "infirmiere-tertianum-saint-imier"
+        ],
+        "de": [
+          "infirmiere-tertianum-saint-imier"
+        ]
+      }
     },
     {
       "id": "tertianum-d07888e89b32",
@@ -24328,11 +24369,11 @@
     },
     {
       "id": "tertianum-884e5e508c46",
-      "slug": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
+      "slug": "community-health-and-care-assistant-100-cfc-tertianum-saxon-ad4a71",
       "slugByLocale": {
         "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon-v6rj41",
-        "it": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
-        "en": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon",
+        "it": "community-health-and-care-assistant-100-cfc-tertianum-saxon-ad4a71",
+        "en": "community-health-and-care-assistant-100-cfc-tertianum-saxon-ad4a71",
         "de": "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon"
       },
       "company": "Tertianum",
@@ -24380,6 +24421,12 @@
       },
       "previousSlugsByLocale": {
         "fr": [
+          "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon"
+        ],
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon"
+        ],
+        "en": [
           "assistant-e-en-soins-et-sante-communautaire-cfc-a-100-tertianum-saxon"
         ]
       },

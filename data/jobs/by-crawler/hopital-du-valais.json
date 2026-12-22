@@ -3420,12 +3420,12 @@
     },
     {
       "id": "hopital-du-valais-a069e6ae9c46",
-      "slug": "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine",
+      "slug": "segretario-generale-aggiunto-50-al-70-hopital-du-valais-sion-piscine",
       "slugByLocale": {
         "fr": "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine",
-        "it": "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine",
-        "en": "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine",
-        "de": "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
+        "it": "segretario-generale-aggiunto-50-al-70-hopital-du-valais-sion-piscine",
+        "en": "deputy-secretary-general-50-to-70-hopital-du-valais-sion-piscine",
+        "de": "stellvertretender-generalsekretar-50-bis-70-hopital-du-valais-sion-piscine"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3490,7 +3490,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:29:56.002Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:29:56.002Z"
+      "firstSeenAt": "2026-12-21T22:29:56.002Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
+        ],
+        "en": [
+          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
+        ],
+        "de": [
+          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-ef1421befeb4",

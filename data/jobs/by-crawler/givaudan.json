@@ -93,7 +93,7 @@
         "fr": "operateur-en-production-ingredients-3x8-h-f-d-givaudan-ch",
         "it": "operateur-en-production-ingredients-3x8-h-f-d-givaudan-ch",
         "en": "operateur-en-production-ingredients-3x8-h-f-d-givaudan-ch",
-        "de": "operateur-en-production-ingredients-3x8-h-f-d-givaudan-ch"
+        "de": "produktionsbetreiber-zutaten-3x8-m-w-d-givaudan-vernier"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -155,7 +155,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:28:51.771Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:28:51.771Z"
+      "firstSeenAt": "2026-12-21T22:28:51.771Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "operateur-en-production-ingredients-3x8-h-f-d-givaudan-ch"
+        ]
+      }
     },
     {
       "id": "givaudan-4ce22632d818",

@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "nestle-1468375433",
-      "slug": "stagiaire-ressources-humaines-pre-heg-mpc-3-1-nestle-ch",
+      "slug": "risorse-umane-trainee-pre-heg-mpc-3-1-nestle-orbe",
       "slugByLocale": {
         "fr": "stagiaire-ressources-humaines-pre-heg-mpc-3-1-nestle-ch",
-        "it": "stagiaire-ressources-humaines-pre-heg-mpc-3-1-nestle-ch",
-        "en": "stagiaire-ressources-humaines-pre-heg-mpc-3-1-nestle-ch",
+        "it": "risorse-umane-trainee-pre-heg-mpc-3-1-nestle-orbe",
+        "en": "human-resources-trainee-pre-heg-mpc-3-1-nestle-orbe",
         "de": "stagiaire-ressources-humaines-pre-heg-mpc-3-1-nestle-ch"
       },
       "company": "Nestlé",
@@ -72,7 +72,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:05:52.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:05:52.936Z"
+      "firstSeenAt": "2026-12-21T21:05:52.936Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-ressources-humaines-pre-heg-mpc-3-1-nestle-ch"
+        ],
+        "en": [
+          "stagiaire-ressources-humaines-pre-heg-mpc-3-1-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1461152833",
@@ -3045,12 +3053,12 @@
     },
     {
       "id": "nestle-1468293633",
-      "slug": "global-business-planning-transformation-lead-nestle-ch",
+      "slug": "piombo-di-trasformazione-della-pianificazione-aziendale-globale-nestle-vevey",
       "slugByLocale": {
         "en": "global-business-planning-transformation-lead-nestle-ch",
-        "it": "global-business-planning-transformation-lead-nestle-ch",
-        "de": "global-business-planning-transformation-lead-nestle-ch",
-        "fr": "global-business-planning-transformation-lead-nestle-ch"
+        "it": "piombo-di-trasformazione-della-pianificazione-aziendale-globale-nestle-vevey",
+        "de": "leitung-fur-die-transformation-der-globalen-geschaftsplanung-nestle-vevey",
+        "fr": "responsable-de-la-transformation-de-la-planification-operationnelle-mondiale-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -3112,7 +3120,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:05:33.162Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:05:33.162Z"
+      "firstSeenAt": "2026-12-21T21:05:33.162Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-business-planning-transformation-lead-nestle-ch"
+        ],
+        "de": [
+          "global-business-planning-transformation-lead-nestle-ch"
+        ],
+        "fr": [
+          "global-business-planning-transformation-lead-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1468175333",

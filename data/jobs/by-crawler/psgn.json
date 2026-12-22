@@ -430,7 +430,7 @@
       "slugByLocale": {
         "it": "direttrice-direttore-pfafers-psychiatrie-st-gallen-pfafers",
         "en": "director-of-pfafers-psychiatrie-st-gallen-pfafers",
-        "de": "direktorin-direktor-pfafers-psgn-pfafers",
+        "de": "direktorin-direktor-pfafers-psychiatrie-st-gallen-pfafers",
         "fr": "directrice-directeur-pfafers-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -477,7 +477,7 @@
       "previousSlugsByLocale": {
         "de": [
           "direktorin-direktor-pfafers-psgn-wil-sg",
-          "direktorin-direktor-pfafers-psychiatrie-st-gallen-pfafers"
+          "direktorin-direktor-pfafers-psgn-pfafers"
         ],
         "it": [
           "direktorin-direktor-pfafers-psgn-pfafers",
@@ -492,8 +492,7 @@
       },
       "previousSlugs": [
         "direktorin-direktor-pfafers-psgn-pfafers",
-        "direktorin-direktor-pfafers-psgn-wil-sg",
-        "direktorin-direktor-pfafers-psychiatrie-st-gallen-pfafers"
+        "direktorin-direktor-pfafers-psgn-wil-sg"
       ],
       "firstSeenAt": "2026-12-19T00:02:29.202Z",
       "salaryMin": 110500,
@@ -520,7 +519,7 @@
       "slugByLocale": {
         "it": "analista-biomedica-analista-biomedico-psychiatrie-st-gallen-pfafers",
         "en": "biomedical-analyst-psychiatrie-st-gallen-pfafers",
-        "de": "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers",
+        "de": "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers",
         "fr": "analyste-biomedicale-analyste-biomedical-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -568,7 +567,7 @@
       "previousSlugsByLocale": {
         "de": [
           "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-wil-sg",
-          "biomedizinische-analytikerin-biomedizinischer-analytiker-psychiatrie-st-gallen-pfafers"
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers"
         ],
         "it": [
           "biomedizinische-analytikerin-biomedizinischer-analytiker-psgn-pfafers",
@@ -612,7 +611,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-per-la-tecnica-degli-edifici-psychiatrie-st-gallen-pfafers",
         "en": "building-services-project-manager-psychiatrie-st-gallen-pfafers",
-        "de": "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
+        "de": "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
         "fr": "cheffe-de-projet-en-technique-du-batiment-chef-de-projet-en-technique-du-batiment-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -660,7 +659,7 @@
       "previousSlugsByLocale": {
         "de": [
           "gebaudetechnik-projektleiterin-projektleiter-psgn-wil-sg",
-          "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers"
+          "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers"
         ],
         "it": [
           "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
@@ -786,10 +785,10 @@
     },
     {
       "id": "psgn-6dc0f62fb55f",
-      "slug": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+      "slug": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers",
         "en": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
         "fr": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
       },
@@ -838,7 +837,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [

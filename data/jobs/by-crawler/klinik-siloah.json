@@ -114,7 +114,7 @@
       "slugByLocale": {
         "it": "linea-operativa-80-100-privatklinik-siloah-muri-bei-bern",
         "en": "operational-line-80-100-privatklinik-siloah-muri-bei-bern",
-        "de": "op-leitung-80-100-klinik-siloah",
+        "de": "op-leitung-80-100-privatklinik-siloah-muri-bei-bern",
         "fr": "ligne-operationnelle-80-100-privatklinik-siloah-muri-bei-bern"
       },
       "company": "Privatklinik Siloah",
@@ -162,7 +162,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "op-leitung-80-100-privatklinik-siloah-muri-bei-bern"
+          "op-leitung-80-100-klinik-siloah"
         ],
         "it": [
           "op-leitung-80-100-klinik-siloah"
@@ -175,8 +175,7 @@
         ]
       },
       "previousSlugs": [
-        "op-leitung-80-100-klinik-siloah",
-        "op-leitung-80-100-privatklinik-siloah-muri-bei-bern"
+        "op-leitung-80-100-klinik-siloah"
       ],
       "firstSeenAt": "2026-12-07T21:30:56.380Z",
       "salaryMin": 85000,
@@ -198,12 +197,12 @@
     },
     {
       "id": "klinik-siloah-fa7dd03e88bb",
-      "slug": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
+      "slug": "infermiere-a-diplomato-a-sss-sup-con-funzione-di-formatore-trice-professionale-80-100-privatklinik-siloah-muri-bei-bern",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
-        "it": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
-        "en": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
-        "fr": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
+        "de": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
+        "it": "infermiere-a-diplomato-a-sss-sup-con-funzione-di-formatore-trice-professionale-80-100-privatklinik-siloah-muri-bei-bern",
+        "en": "dipl-nursing-professional-hf-fh-with-vocational-trainer-function-80-100-privatklinik-siloah-muri-bei-bern",
+        "fr": "dipl-infirmiere-professionnelle-hf-fh-avec-fonction-de-formateur-professionnel-80-100-privatklinik-siloah-muri-bei-bern"
       },
       "company": "Privatklinik Siloah",
       "companyKey": "klinik-siloah",
@@ -251,7 +250,17 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
+        ],
+        "de": [
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
         ]
       },
       "previousSlugs": [

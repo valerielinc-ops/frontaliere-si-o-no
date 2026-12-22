@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-109ffd856961",
-      "slug": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
+      "slug": "assistente-amministrativo-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
       "slugByLocale": {
         "fr": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
-        "it": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
-        "en": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
-        "de": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85"
+        "it": "assistente-amministrativo-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
+        "en": "administrative-assistant-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
+        "de": "un-e-assistent-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85"
       },
       "slugDisambiguator": "109ffd85",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:35:57.211Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:35:57.211Z"
+      "firstSeenAt": "2026-12-21T23:35:57.211Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85"
+        ],
+        "en": [
+          "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85"
+        ],
+        "de": [
+          "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85"
+        ]
+      }
     },
     {
       "id": "okjob-7eb6195044d8",
-      "slug": "anlagenfuhrer-papiertechnologe-im-4-schichtsystem-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-7eb61950",
+      "slug": "operatore-vegetale-tecnologo-carta-nel-sistema-a-4-strati-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-7eb61950",
       "slugByLocale": {
         "de": "anlagenfuhrer-papiertechnologe-im-4-schichtsystem-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-7eb61950",
-        "it": "anlagenfuhrer-papiertechnologe-im-4-schichtsystem-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-7eb61950",
-        "en": "anlagenfuhrer-papiertechnologe-im-4-schichtsystem-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-7eb61950",
-        "fr": "anlagenfuhrer-papiertechnologe-im-4-schichtsystem-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-7eb61950"
+        "it": "operatore-vegetale-tecnologo-carta-nel-sistema-a-4-strati-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-7eb61950",
+        "en": "plant-operator-paper-technologist-in-the-4-layer-system-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-7eb61950",
+        "fr": "operateur-technologue-en-papier-dans-le-systeme-4-couches-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4500-7eb61950"
       },
       "slugDisambiguator": "7eb61950",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -145,16 +156,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:35:57.209Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:35:57.209Z"
+      "firstSeenAt": "2026-12-21T23:35:57.209Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "anlagenfuhrer-papiertechnologe-im-4-schichtsystem-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-7eb61950"
+        ],
+        "en": [
+          "anlagenfuhrer-papiertechnologe-im-4-schichtsystem-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-7eb61950"
+        ],
+        "fr": [
+          "anlagenfuhrer-papiertechnologe-im-4-schichtsystem-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-7eb61950"
+        ]
+      }
     },
     {
       "id": "okjob-79269922663e",
-      "slug": "verkaufskoordinator-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922",
+      "slug": "coordinatore-vendite-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922",
       "slugByLocale": {
         "de": "verkaufskoordinator-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922",
-        "it": "verkaufskoordinator-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922",
-        "en": "verkaufskoordinator-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922",
-        "fr": "verkaufskoordinator-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922"
+        "it": "coordinatore-vendite-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922",
+        "en": "sales-coordinator-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922",
+        "fr": "coordinateur-des-ventes-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922"
       },
       "slugDisambiguator": "79269922",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -217,7 +239,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:35:57.208Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:35:57.208Z"
+      "firstSeenAt": "2026-12-21T23:35:57.208Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufskoordinator-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922"
+        ],
+        "en": [
+          "verkaufskoordinator-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922"
+        ],
+        "fr": [
+          "verkaufskoordinator-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-79269922"
+        ]
+      }
     },
     {
       "id": "okjob-5f59cf8bf88a",
@@ -310,7 +343,7 @@
         "de": "junior-key-account-managerin-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-9e613873",
         "it": "junior-key-account-managerin-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-9e613873",
         "en": "junior-key-account-managerin-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-9e613873",
-        "fr": "junior-key-account-managerin-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-9e613873"
+        "fr": "gestionnaire-de-compte-cle-junior-en-80-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-9e613873"
       },
       "slugDisambiguator": "9e613873",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -373,7 +406,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:35:57.205Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:35:57.205Z"
+      "firstSeenAt": "2026-12-21T23:35:57.205Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "junior-key-account-managerin-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4500-soleure-9e613873"
+        ]
+      }
     },
     {
       "id": "okjob-d0b391a1f57a",

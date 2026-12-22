@@ -10,7 +10,7 @@
         "de": "schichtmeister-sisslerfeld-site-development-a-100-bachem-stein-ag",
         "it": "schichtmeister-sisslerfeld-site-development-a-100-bachem-stein-ag",
         "en": "schichtmeister-sisslerfeld-site-development-a-100-bachem-stein-ag",
-        "fr": "schichtmeister-sisslerfeld-site-development-a-100-bachem-stein-ag"
+        "fr": "maitre-de-quart-sisslerfeld-developpement-du-site-a-100-bachem-ag-stein-ag"
       },
       "company": "Bachem AG",
       "companyKey": "bachem",
@@ -72,7 +72,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:21:57.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:21:57.358Z"
+      "firstSeenAt": "2026-12-21T21:21:57.358Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "schichtmeister-sisslerfeld-site-development-a-100-bachem-stein-ag"
+        ]
+      }
     },
     {
       "id": "bachem-6c8ebd0d7b5a",
@@ -325,12 +330,12 @@
     },
     {
       "id": "bachem-d54f90b80a3a",
-      "slug": "nutzervertretung-user-support-neubauprojekt-lyophilisation-a-100-bachem-bubendorf",
+      "slug": "rappresentazione-dell-utente-supporto-dell-utente-nuovo-progetto-di-costruzione-lyophilisation-a-100-bachem-ag-bubendorf",
       "slugByLocale": {
         "de": "nutzervertretung-user-support-neubauprojekt-lyophilisation-a-100-bachem-bubendorf",
-        "it": "nutzervertretung-user-support-neubauprojekt-lyophilisation-a-100-bachem-bubendorf",
-        "en": "nutzervertretung-user-support-neubauprojekt-lyophilisation-a-100-bachem-bubendorf",
-        "fr": "nutzervertretung-user-support-neubauprojekt-lyophilisation-a-100-bachem-bubendorf"
+        "it": "rappresentazione-dell-utente-supporto-dell-utente-nuovo-progetto-di-costruzione-lyophilisation-a-100-bachem-ag-bubendorf",
+        "en": "user-representation-user-support-new-construction-project-lyophilisation-a-100-bachem-ag-bubendorf",
+        "fr": "representation-des-utilisateurs-assistance-aux-utilisateurs-nouveau-projet-de-construction-lyophilisation-a-100-bachem"
       },
       "company": "Bachem AG",
       "companyKey": "bachem",
@@ -403,7 +408,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-21T21:21:55.873Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:21:55.873Z"
+      "firstSeenAt": "2026-12-21T21:21:55.873Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "nutzervertretung-user-support-neubauprojekt-lyophilisation-a-100-bachem-bubendorf"
+        ],
+        "en": [
+          "nutzervertretung-user-support-neubauprojekt-lyophilisation-a-100-bachem-bubendorf"
+        ],
+        "fr": [
+          "nutzervertretung-user-support-neubauprojekt-lyophilisation-a-100-bachem-bubendorf"
+        ]
+      }
     },
     {
       "id": "bachem-3d7ae5cdbc15",

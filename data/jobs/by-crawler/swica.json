@@ -1018,7 +1018,7 @@
       "slugByLocale": {
         "it": "psicologo-senior-tutti-sante24-winterthur",
         "en": "senior-psychologist-all-sante24-winterthur",
-        "de": "oberpsychologin-oberpsychologe-alle-swica-winterthur",
+        "de": "oberpsychologin-oberpsychologe-alle-sante24-winterthur",
         "fr": "psychologue-principal-tous-sante24-winterthur"
       },
       "company": "santé24",
@@ -1065,7 +1065,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
+          "oberpsychologin-oberpsychologe-alle-swica-winterthur"
         ],
         "it": [
           "oberpsychologin-oberpsychologe-alle-swica-winterthur",
@@ -1922,12 +1922,12 @@
     },
     {
       "id": "swica-3f5901aa7b45",
-      "slug": "underwriter-alle-befristet-swica-gesundheitsorganisation-winterthur",
+      "slug": "sottoscrittore-tutti-temporaneo-swica-gesundheitsorganisation-winterthur",
       "slugByLocale": {
         "de": "underwriter-alle-befristet-swica-winterthur",
-        "it": "underwriter-alle-befristet-swica-gesundheitsorganisation-winterthur",
-        "en": "underwriter-alle-befristet-swica-winterthur",
-        "fr": "underwriter-alle-befristet-swica-winterthur"
+        "it": "sottoscrittore-tutti-temporaneo-swica-gesundheitsorganisation-winterthur",
+        "en": "underwriter-all-temporary-swica-gesundheitsorganisation-winterthur",
+        "fr": "sous-traitant-tous-temporaire-swica-gesundheitsorganisation-winterthur"
       },
       "company": "SWICA Gesundheitsorganisation",
       "companyKey": "swica",
@@ -1975,11 +1975,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "underwriter-alle-befristet-swica-winterthur",
+          "underwriter-alle-befristet-swica-gesundheitsorganisation-winterthur"
+        ],
+        "en": [
+          "underwriter-alle-befristet-swica-winterthur"
+        ],
+        "fr": [
           "underwriter-alle-befristet-swica-winterthur"
         ]
       },
       "previousSlugs": [
-        "underwriter-alle-befristet-swica-winterthur"
+        "underwriter-alle-befristet-swica-winterthur",
+        "underwriter-alle-befristet-swica-gesundheitsorganisation-winterthur"
       ],
       "salaryMin": 79000,
       "salaryMax": 131000,

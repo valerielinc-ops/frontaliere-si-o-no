@@ -4552,12 +4552,12 @@
     },
     {
       "id": "spitaeler-schaffhausen-04ef8ced92f8",
-      "slug": "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-ef626fe1e9",
+      "slug": "operatore-operatrice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen",
-        "it": "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-ef626fe1e9",
-        "en": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
-        "fr": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3"
+        "it": "operatore-operatrice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen",
+        "en": "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-169148",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-169148"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -4606,12 +4606,20 @@
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
-          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen"
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-ef626fe1e9"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3"
         ]
       },
       "previousSlugs": [
         "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
-        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen"
+        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
+        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-ef626fe1e9"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -4633,12 +4641,12 @@
     },
     {
       "id": "spitaeler-schaffhausen-6e971bcbcd35",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-langzeitpsychiatrie-spitaeler-schaffhausen",
+      "slug": "dipl-infermieristica-professionale-hf-psichiatria-a-lungo-termine-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-langzeitpsychiatrie-spitaeler-schaffhausen",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-langzeitpsychiatrie-spitaeler-schaffhausen",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-langzeitpsychiatrie-spitaeler-schaffhausen",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-langzeitpsychiatrie-spitaeler-schaffhausen"
+        "it": "dipl-infermieristica-professionale-hf-psichiatria-a-lungo-termine-spitaler-schaffhausen-schaffhausen",
+        "en": "dipl-nursing-professional-hf-long-term-psychiatry-spitaler-schaffhausen-schaffhausen",
+        "fr": "dipl-soins-infirmiers-professionnels-hf-psychiatrie-a-long-terme-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -4700,7 +4708,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T23:34:39.448Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:34:39.448Z"
+      "firstSeenAt": "2026-12-21T23:34:39.448Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-langzeitpsychiatrie-spitaeler-schaffhausen"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-langzeitpsychiatrie-spitaeler-schaffhausen"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-langzeitpsychiatrie-spitaeler-schaffhausen"
+        ]
+      }
     },
     {
       "id": "spitaeler-schaffhausen-0d11f543afed",
@@ -4776,12 +4795,12 @@
     },
     {
       "id": "spitaeler-schaffhausen-e9dfdc6a0989",
-      "slug": "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
+      "slug": "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
-        "it": "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
+        "it": "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen",
         "en": "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
-        "fr": "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen"
+        "fr": "senior-ressources-humaines-berater-in-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -4844,7 +4863,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T23:34:39.440Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:34:39.440Z"
+      "firstSeenAt": "2026-12-21T23:34:39.440Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "fr": [
+          "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen"
+        ]
+      }
     },
     {
       "id": "spitaeler-schaffhausen-a2bb02c6e239",

@@ -12317,12 +12317,12 @@
     },
     {
       "id": "roche-9ab137474f75",
-      "slug": "hilfskoch-kochin-m-w-d-100-befristet-per-1-jahr-roche-basel",
+      "slug": "aiuto-cuoco-a-m-f-d-100-a-tempo-determinato-per-1-anno-roche-basel",
       "slugByLocale": {
         "de": "hilfskoch-kochin-w-m-d-100-befristet-fur-1-jahr-roche-ch",
-        "it": "hilfskoch-kochin-m-w-d-100-befristet-per-1-jahr-roche-basel",
-        "en": "hilfskoch-kochin-w-m-d-100-befristet-fur-1-jahr-roche-ch",
-        "fr": "hilfskoch-kochin-w-m-d-100-befristet-fur-1-jahr-roche-ch"
+        "it": "aiuto-cuoco-a-m-f-d-100-a-tempo-determinato-per-1-anno-roche-basel",
+        "en": "assistant-cook-chef-m-f-d-100-temporary-for-1-year-roche-basel",
+        "fr": "assistant-cuisinier-chef-h-f-d-100-temporaire-pour-1-an-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12367,11 +12367,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hilfskoch-kochin-w-m-d-100-befristet-fur-1-jahr-roche-ch",
+          "hilfskoch-kochin-m-w-d-100-befristet-per-1-jahr-roche-basel"
+        ],
+        "en": [
+          "hilfskoch-kochin-w-m-d-100-befristet-fur-1-jahr-roche-ch"
+        ],
+        "fr": [
           "hilfskoch-kochin-w-m-d-100-befristet-fur-1-jahr-roche-ch"
         ]
       },
       "previousSlugs": [
-        "hilfskoch-kochin-w-m-d-100-befristet-fur-1-jahr-roche-ch"
+        "hilfskoch-kochin-w-m-d-100-befristet-fur-1-jahr-roche-ch",
+        "hilfskoch-kochin-m-w-d-100-befristet-per-1-jahr-roche-basel"
       ],
       "salaryMin": 67500,
       "salaryMax": 84500,
@@ -12559,12 +12567,12 @@
     },
     {
       "id": "roche-82d4bc94904a",
-      "slug": "mechaniker-mechatroniker-unbefristet-kaiseraugst-roche-ch",
+      "slug": "meccanico-meccatronico-permanente-kaiseraugst-roche-kaiseraugst",
       "slugByLocale": {
         "de": "mechaniker-mechatroniker-unbefristet-kaiseraugst-roche-ch",
-        "it": "mechaniker-mechatroniker-unbefristet-kaiseraugst-roche-ch",
-        "en": "mechaniker-mechatroniker-unbefristet-kaiseraugst-roche-ch",
-        "fr": "mechaniker-mechatroniker-unbefristet-kaiseraugst-roche-ch"
+        "it": "meccanico-meccatronico-permanente-kaiseraugst-roche-kaiseraugst",
+        "en": "mechanic-mechatronics-engineer-permanent-kaiseraugst-roche-kaiseraugst",
+        "fr": "ingenieur-mecanicien-mecatronique-permanent-kaiseraugst-roche-kaiseraugst"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12626,7 +12634,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:50:48.453Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:50:48.453Z"
+      "firstSeenAt": "2026-12-21T22:50:48.453Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mechaniker-mechatroniker-unbefristet-kaiseraugst-roche-ch"
+        ],
+        "en": [
+          "mechaniker-mechatroniker-unbefristet-kaiseraugst-roche-ch"
+        ],
+        "fr": [
+          "mechaniker-mechatroniker-unbefristet-kaiseraugst-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-10e7cf11226c",
@@ -12715,7 +12734,7 @@
         "en": "internship-in-data-science-roche-ch",
         "it": "internship-in-data-science-roche-ch",
         "de": "internship-in-data-science-roche-ch",
-        "fr": "internship-in-data-science-roche-ch"
+        "fr": "stage-en-sciences-des-donnees-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12777,7 +12796,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:50:47.425Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:50:47.425Z"
+      "firstSeenAt": "2026-12-21T22:50:47.425Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "internship-in-data-science-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-aaf8f5b8e51d",
@@ -12852,12 +12876,12 @@
     },
     {
       "id": "roche-9ae7278a2e5d",
-      "slug": "detailed-scheduler-roche-ch",
+      "slug": "orari-dettagliati-roche-kaiseraugst",
       "slugByLocale": {
         "en": "detailed-scheduler-roche-ch",
-        "it": "detailed-scheduler-roche-ch",
-        "de": "detailed-scheduler-roche-ch",
-        "fr": "detailed-scheduler-roche-ch"
+        "it": "orari-dettagliati-roche-kaiseraugst",
+        "de": "detaillierter-scheduler-roche-kaiseraugst",
+        "fr": "calendrier-detaille-roche-kaiseraugst"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12919,16 +12943,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:50:46.392Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-04T22:55:52.315Z"
+      "firstSeenAt": "2026-09-04T22:55:52.315Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "detailed-scheduler-roche-ch"
+        ],
+        "de": [
+          "detailed-scheduler-roche-ch"
+        ],
+        "fr": [
+          "detailed-scheduler-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-38967b98737b",
-      "slug": "internship-in-real-world-data-insights-6-months-in-basel-roche-ch",
+      "slug": "stage-in-real-world-data-insights-6-mesi-a-basilea-roche-basel",
       "slugByLocale": {
         "en": "internship-in-real-world-data-insights-6-months-in-basel-roche-ch",
-        "it": "internship-in-real-world-data-insights-6-months-in-basel-roche-ch",
+        "it": "stage-in-real-world-data-insights-6-mesi-a-basilea-roche-basel",
         "de": "internship-in-real-world-data-insights-6-months-in-basel-roche-ch",
-        "fr": "internship-in-real-world-data-insights-6-months-in-basel-roche-ch"
+        "fr": "stage-dans-real-world-data-insights-6-mois-a-bale-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12990,7 +13025,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:50:45.922Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:50:45.922Z"
+      "firstSeenAt": "2026-12-21T22:50:45.922Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-in-real-world-data-insights-6-months-in-basel-roche-ch"
+        ],
+        "fr": [
+          "internship-in-real-world-data-insights-6-months-in-basel-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-ea9385be60a0",
@@ -13070,7 +13113,7 @@
         "en": "global-engagement-manager-roche-ch",
         "it": "global-engagement-manager-roche-ch",
         "de": "global-engagement-manager-roche-ch",
-        "fr": "global-engagement-manager-roche-ch"
+        "fr": "gestionnaire-de-la-mobilisation-mondiale-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -13133,7 +13176,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:50:44.992Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:50:44.992Z"
+      "firstSeenAt": "2026-12-21T22:50:44.992Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "global-engagement-manager-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-2988310690c9",

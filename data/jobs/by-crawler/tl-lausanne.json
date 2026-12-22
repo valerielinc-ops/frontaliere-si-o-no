@@ -840,12 +840,12 @@
     },
     {
       "id": "tl-lausanne-fcfdc5cadee0",
-      "slug": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne",
+      "slug": "responsabile-per-progetti-e-competenze-edifici-e-immobili-tl-transports-publics-de-la-region-lausannoise-lausanne",
       "slugByLocale": {
         "fr": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne",
-        "it": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne",
-        "en": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne",
-        "de": "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne"
+        "it": "responsabile-per-progetti-e-competenze-edifici-e-immobili-tl-transports-publics-de-la-region-lausannoise-lausanne",
+        "en": "responsible-for-projects-and-expertise-buildings-and-real-estate-tl-transports-publics-de-la-region-lausannoise-lausanne",
+        "de": "verantwortlich-fur-projekte-und-expertise-gebaude-und-immobilien-tl-transports-publics-de-la-region-lausannoise-lausanne"
       },
       "company": "tl (Transports publics de la région lausannoise)",
       "companyKey": "tl-lausanne",
@@ -907,7 +907,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:14:39.813Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:14:39.813Z"
+      "firstSeenAt": "2026-12-21T21:14:39.813Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne"
+        ],
+        "en": [
+          "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne"
+        ],
+        "de": [
+          "responsable-domaine-projets-et-expertises-batiments-et-immobilier-tl-lausanne-lausanne"
+        ]
+      }
     },
     {
       "id": "tl-lausanne-89a5b0ee385c",

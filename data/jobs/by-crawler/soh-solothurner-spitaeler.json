@@ -13702,12 +13702,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-e67e1ab9d799",
-      "slug": "arztsekretarin-arztsekretar-o-mpa-radiologie-m-w-d-solothurner-spitaler-ag-soh-solothurn",
+      "slug": "segretaria-segretario-medico-oppure-assistente-di-studio-medico-in-radiologia-m-f-d-solothurner-spitaler-ag-soh",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-oder-mpa-radiologie-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "it": "arztsekretarin-arztsekretar-o-mpa-radiologie-m-w-d-solothurner-spitaler-ag-soh-solothurn",
-        "en": "arztsekretarin-arztsekretar-oder-mpa-radiologie-w-m-d-soh-solothurner-spitaeler-solothurn",
-        "fr": "arztsekretarin-arztsekretar-oder-mpa-radiologie-w-m-d-soh-solothurner-spitaeler-solothurn"
+        "it": "segretaria-segretario-medico-oppure-assistente-di-studio-medico-in-radiologia-m-f-d-solothurner-spitaler-ag-soh",
+        "en": "medical-secretary-or-mpa-radiology-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "secretaire-medical-ou-mpa-radiologie-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -13754,11 +13754,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "arztsekretarin-arztsekretar-oder-mpa-radiologie-w-m-d-soh-solothurner-spitaeler-solothurn",
+          "arztsekretarin-arztsekretar-o-mpa-radiologie-m-w-d-solothurner-spitaler-ag-soh-solothurn"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-oder-mpa-radiologie-w-m-d-soh-solothurner-spitaeler-solothurn"
+        ],
+        "fr": [
           "arztsekretarin-arztsekretar-oder-mpa-radiologie-w-m-d-soh-solothurner-spitaeler-solothurn"
         ]
       },
       "previousSlugs": [
-        "arztsekretarin-arztsekretar-oder-mpa-radiologie-w-m-d-soh-solothurner-spitaeler-solothurn"
+        "arztsekretarin-arztsekretar-oder-mpa-radiologie-w-m-d-soh-solothurner-spitaeler-solothurn",
+        "arztsekretarin-arztsekretar-o-mpa-radiologie-m-w-d-solothurner-spitaler-ag-soh-solothurn"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -13781,12 +13789,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-1ec61a235544",
-      "slug": "biomedizinische-analytikerin-biomedizinischer-analytiker-w-m-d-mit-option-auf-stv",
+      "slug": "analista-biomedica-analista-biomedico-m-f-d-con-possibilita-di-diventare-vice-responsabile-della-sede-solothurner",
       "slugByLocale": {
         "de": "biomedizinische-analytikerin-biomedizinischer-analytiker-w-m-d-mit-option-auf-stv",
-        "it": "biomedizinische-analytikerin-biomedizinischer-analytiker-w-m-d-mit-option-auf-stv",
-        "en": "biomedizinische-analytikerin-biomedizinischer-analytiker-w-m-d-mit-option-auf-stv",
-        "fr": "biomedizinische-analytikerin-biomedizinischer-analytiker-w-m-d-mit-option-auf-stv"
+        "it": "analista-biomedica-analista-biomedico-m-f-d-con-possibilita-di-diventare-vice-responsabile-della-sede-solothurner",
+        "en": "biomedical-analyst-m-f-d-with-the-option-of-becoming-deputy-site-manager-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "analyste-biomedical-analyste-biomedical-h-f-d-avec-option-sur-la-gestion-du-site-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -13848,7 +13856,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:34:51.054Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:34:51.054Z"
+      "firstSeenAt": "2026-12-21T21:34:51.054Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-w-m-d-mit-option-auf-stv"
+        ],
+        "en": [
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-w-m-d-mit-option-auf-stv"
+        ],
+        "fr": [
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-w-m-d-mit-option-auf-stv"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-1869c83c828d",

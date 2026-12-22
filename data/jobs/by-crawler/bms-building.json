@@ -8,9 +8,9 @@
       "slug": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch",
       "slugByLocale": {
         "it": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch",
-        "en": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch",
-        "de": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch",
-        "fr": "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+        "en": "internal-service-consultant-backoffice-construction-sector-100-bms-building-materials-bellinzona",
+        "de": "internal-service-consultant-backoffice-bausektor-100-bms-building-materials-bellinzona",
+        "fr": "consultant-en-services-internes-backoffice-secteur-de-la-construction-100-bms-building-materials-bellinzona"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -94,7 +94,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:14:27.299Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T01:28:14.941Z"
+      "firstSeenAt": "2026-12-18T01:28:14.941Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+        ],
+        "de": [
+          "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+        ],
+        "fr": [
+          "consulente-servizio-interno-backoffice-settore-della-costruzione-100-bms-building-ch"
+        ]
+      }
     },
     {
       "id": "bms-building-10bd66d43eec",

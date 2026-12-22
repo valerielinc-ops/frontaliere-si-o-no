@@ -1235,12 +1235,12 @@
     },
     {
       "id": "ghol-130ec521106e",
-      "slug": "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+      "slug": "coordinatore-qualita-groupement-hospitalier-de-l-ouest-lemanique-nyon",
       "slugByLocale": {
         "fr": "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "it": "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "en": "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        "it": "coordinatore-qualita-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "coordinator-quality-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "koordinator-qualitat-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       },
       "company": "Groupement Hospitalier de l'Ouest Lémanique",
       "companyKey": "ghol",
@@ -1298,7 +1298,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:54:31.796Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:54:31.796Z"
+      "firstSeenAt": "2026-12-21T22:54:31.796Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ],
+        "en": [
+          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ],
+        "de": [
+          "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ]
+      }
     }
   ]
 }

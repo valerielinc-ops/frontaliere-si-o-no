@@ -8645,12 +8645,12 @@
     },
     {
       "id": "uzh-67decee5b4d4",
-      "slug": "teamleitung-user-services-uzh-zurich",
+      "slug": "gestione-del-team-universitat-zurich-zurich",
       "slugByLocale": {
         "de": "teamleitung-user-services-uzh-zurich",
-        "it": "teamleitung-user-services-uzh-zurich",
-        "en": "teamleitung-user-services-uzh-zurich",
-        "fr": "teamleitung-user-services-uzh-zurich"
+        "it": "gestione-del-team-universitat-zurich-zurich",
+        "en": "team-management-user-services-universitat-zurich-zurich",
+        "fr": "gestion-d-equipe-services-aux-utilisateurs-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8711,7 +8711,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:52:49.667Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-user-services-uzh-zurich"
+        ],
+        "en": [
+          "teamleitung-user-services-uzh-zurich"
+        ],
+        "fr": [
+          "teamleitung-user-services-uzh-zurich"
+        ]
+      }
     },
     {
       "id": "uzh-1e4b714afb6a",

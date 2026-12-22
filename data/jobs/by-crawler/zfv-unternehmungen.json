@@ -7442,10 +7442,10 @@
     },
     {
       "id": "zfv-unternehmungen-b8b02c5729ee",
-      "slug": "sous-chef-zfv-unternehmungen-lausanne-ecublens",
+      "slug": "capo-zfv-unternehmungen-lausanne-ecublens",
       "slugByLocale": {
         "fr": "sous-chef-zfv-unternehmungen-lausanne-ecublens",
-        "it": "sous-chef-zfv-unternehmungen-lausanne-ecublens",
+        "it": "capo-zfv-unternehmungen-lausanne-ecublens",
         "en": "sous-chef-zfv-unternehmungen-lausanne-ecublens",
         "de": "sous-chef-zfv-unternehmungen-lausanne-ecublens"
       },
@@ -7508,7 +7508,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:24:44.925Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-15T21:19:39.454Z"
+      "firstSeenAt": "2026-10-15T21:19:39.454Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sous-chef-zfv-unternehmungen-lausanne-ecublens"
+        ]
+      }
     }
   ]
 }

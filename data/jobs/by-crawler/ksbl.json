@@ -4590,10 +4590,10 @@
     },
     {
       "id": "ksbl-b23e71fcc5e9",
-      "slug": "kliniksekretarin-kliniksekretar-a-ksbl-liestal",
+      "slug": "segreteria-clinica-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "kliniksekretarin-kliniksekretar-a-ksbl-liestal",
-        "it": "kliniksekretarin-kliniksekretar-a-ksbl-liestal",
+        "it": "segreteria-clinica-a-kantonsspital-baselland-ksbl-liestal",
         "en": "kliniksekretarin-kliniksekretar-a-ksbl-liestal",
         "fr": "kliniksekretarin-kliniksekretar-a-ksbl-liestal"
       },
@@ -4656,7 +4656,12 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:48:43.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "kliniksekretarin-kliniksekretar-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-1c77ddc35d5b",
@@ -9150,12 +9155,12 @@
     },
     {
       "id": "ksbl-607dbd597270",
-      "slug": "stv-stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal",
+      "slug": "vice-responsabile-di-reparto-vice-responsabile-di-reparto-centro-di-oncologia-ed-ematologia-a-kantonsspital-baselland",
       "slugByLocale": {
         "de": "stv-stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal",
-        "it": "stv-stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal",
-        "en": "stv-stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal",
-        "fr": "stv-stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal"
+        "it": "vice-responsabile-di-reparto-vice-responsabile-di-reparto-centro-di-oncologia-ed-ematologia-a-kantonsspital-baselland",
+        "en": "deputy-station-manager-center-for-oncology-hematology-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "responsable-adjoint-e-de-l-unite-du-centre-d-oncologie-et-d-hematologie-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -9217,7 +9222,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:48:29.075Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:48:29.075Z"
+      "firstSeenAt": "2026-12-21T21:48:29.075Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal"
+        ],
+        "en": [
+          "stv-stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal"
+        ],
+        "fr": [
+          "stv-stationsleiterin-stationsleiter-zentrum-onkologie-hamatologie-a-ksbl-liestal"
+        ]
+      }
     },
     {
       "id": "ksbl-c7be511e2713",

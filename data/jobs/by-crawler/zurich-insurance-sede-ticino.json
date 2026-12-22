@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1380709257",
-      "slug": "working-student-data-science-ai-60-80-12-months-zurich-insurance-sede-ticino-zurich",
+      "slug": "studente-di-lavoro-data-science-ai-60-80-12-mesi-zurich-insurance-zurich-1380709257",
       "slugByLocale": {
         "en": "working-student-data-science-ai-60-80-12-months-zurich-insurance-sede-ticino-zurich",
-        "it": "working-student-data-science-ai-60-80-12-months-zurich-insurance-sede-ticino-zurich",
-        "de": "working-student-data-science-ai-60-80-12-months-zurich-insurance-sede-ticino-zurich",
-        "fr": "working-student-data-science-ai-60-80-12-months-zurich-insurance-sede-ticino-zurich"
+        "it": "studente-di-lavoro-data-science-ai-60-80-12-mesi-zurich-insurance-zurich-1380709257",
+        "de": "werkstudent-data-science-ai-60-80-12-monate-zurich-insurance-zurich-1380709257",
+        "fr": "etudiants-en-cours-d-emploi-data-science-ai-60-80-12-mois-zurich-insurance-zurich-1380709257"
       },
       "slugDisambiguator": "1380709257",
       "company": "Zurich Insurance",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:05:41.794Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:05:41.794Z"
+      "firstSeenAt": "2026-12-21T23:05:41.794Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "working-student-data-science-ai-60-80-12-months-zurich-insurance-sede-ticino-zurich"
+        ],
+        "de": [
+          "working-student-data-science-ai-60-80-12-months-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "working-student-data-science-ai-60-80-12-months-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380557257",

@@ -1102,12 +1102,12 @@
     },
     {
       "id": "hopital-de-lavaux-357286946515",
-      "slug": "technicien-de-maintenance-100-hopital-de-lavaux-bourg-en-lavaux",
+      "slug": "manutenzione-tecnica-100-hopital-de-lavaux-bourg-en-lavaux",
       "slugByLocale": {
         "fr": "technicien-de-maintenance-100-hopital-de-lavaux-bourg-en-lavaux",
-        "it": "technicien-de-maintenance-100-hopital-de-lavaux-bourg-en-lavaux",
+        "it": "manutenzione-tecnica-100-hopital-de-lavaux-bourg-en-lavaux",
         "en": "technicien-de-maintenance-100-hopital-de-lavaux-bourg-en-lavaux",
-        "de": "technicien-de-maintenance-100-hopital-de-lavaux-bourg-en-lavaux"
+        "de": "wartungstechniker-100-hopital-de-lavaux-bourg-en-lavaux"
       },
       "company": "Hôpital de Lavaux",
       "companyKey": "hopital-de-lavaux",
@@ -1170,7 +1170,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:28:44.986Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:28:44.986Z"
+      "firstSeenAt": "2026-12-21T22:28:44.986Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-maintenance-100-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "de": [
+          "technicien-de-maintenance-100-hopital-de-lavaux-bourg-en-lavaux"
+        ]
+      }
     }
   ]
 }

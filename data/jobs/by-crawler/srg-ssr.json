@@ -4335,12 +4335,12 @@
     },
     {
       "id": "srg-ssr-6db104caea00",
-      "slug": "crm-manager-remplacement-conge-maternite-srg-ssr-bern",
+      "slug": "crm-manager-sostituzione-del-congedo-di-maternita-srg-ssr-bern",
       "slugByLocale": {
         "fr": "crm-manager-remplacement-conge-maternite-srg-ssr-bern",
-        "it": "crm-manager-remplacement-conge-maternite-srg-ssr-bern",
-        "en": "crm-manager-remplacement-conge-maternite-srg-ssr-bern",
-        "de": "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
+        "it": "crm-manager-sostituzione-del-congedo-di-maternita-srg-ssr-bern",
+        "en": "crm-manager-maternity-leave-replacement-srg-ssr-bern",
+        "de": "crm-manager-mutterschaftsurlaub-ersatz-srg-ssr-bern"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -4425,7 +4425,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:23:08.924Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:23:08.924Z"
+      "firstSeenAt": "2026-12-21T22:23:08.924Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
+        ],
+        "en": [
+          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
+        ],
+        "de": [
+          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
+        ]
+      }
     },
     {
       "id": "srg-ssr-de7b1aa6c387",

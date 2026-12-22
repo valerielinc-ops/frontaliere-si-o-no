@@ -29,9 +29,9 @@
       },
       "slugByLocale": {
         "it": "operatore-machine-utensili-m-f-d-mikron",
-        "en": "operatore-machine-utensili-m-f-d-mikron",
-        "de": "operatore-machine-utensili-m-f-d-mikron",
-        "fr": "operatore-machine-utensili-m-f-d-mikron"
+        "en": "m-f-d-machine-tool-operator-mikron-group-agno",
+        "de": "m-w-d-werkzeugmaschinenfuhrer-mikron-group-agno",
+        "fr": "operateur-de-machine-outil-h-f-d-mikron-group-agno"
       },
       "slug": "operatore-machine-utensili-m-f-d-mikron",
       "sourceLang": "it",
@@ -67,7 +67,18 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-21T23:32:16.097Z"
+      "firstSeenAt": "2026-12-21T23:32:16.097Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatore-machine-utensili-m-f-d-mikron"
+        ],
+        "de": [
+          "operatore-machine-utensili-m-f-d-mikron"
+        ],
+        "fr": [
+          "operatore-machine-utensili-m-f-d-mikron"
+        ]
+      }
     },
     {
       "url": "https://www.mikron.com/en/service-technician-mfd",
@@ -314,9 +325,10 @@
         "it": "Leader delle operazioni HR"
       },
       "slugByLocale": {
-        "fr": "hr-operations-leader-mikron"
+        "fr": "hr-operations-leader-mikron",
+        "it": "leader-delle-operazioni-hr-mikron-group-boudry"
       },
-      "slug": "hr-operations-leader-mikron",
+      "slug": "leader-delle-operazioni-hr-mikron-group-boudry",
       "sourceLang": "fr",
       "category": "hr",
       "datePosted": "",
@@ -351,7 +363,18 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-21T23:32:22.258Z"
+      "firstSeenAt": "2026-12-21T23:32:22.258Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-operations-leader-mikron"
+        ],
+        "en": [
+          "hr-operations-leader-mikron"
+        ],
+        "de": [
+          "hr-operations-leader-mikron"
+        ]
+      }
     },
     {
       "url": "https://www.mikron.com/en/machine-testing-engineer-mfd",

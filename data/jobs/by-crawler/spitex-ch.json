@@ -2732,8 +2732,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-als-spitex-case-managerin-psychiatrie-spitex-case-manager",
         "it": "dipl-pflegefachperson-come-spitex-case-managerin-psychiatrie-spitex-case-manager-psychiatrie-spitex-pfannenstiel-forch",
-        "en": "dipl-pflegefachperson-als-spitex-case-managerin-psychiatrie-spitex-case-manager",
-        "fr": "dipl-pflegefachperson-als-spitex-case-managerin-psychiatrie-spitex-case-manager"
+        "en": "dipl-nurse-as-spitex-case-manager-in-psychiatry-spitex-case-manager-psychiatry-spitex-pfannenstiel-forch",
+        "fr": "dipl-infirmiere-en-tant-que-spitex-case-manager-en-psychiatrie-spitex-case-manager-psychiatrie-spitex-pfannenstiel-forch"
       },
       "company": "Spitex Pfannenstiel",
       "companyKey": "spitex-ch",
@@ -2782,6 +2782,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-als-spitex-case-managerin-psychiatrie-spitex-case-manager"
+        ],
+        "en": [
+          "dipl-pflegefachperson-als-spitex-case-managerin-psychiatrie-spitex-case-manager"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-als-spitex-case-managerin-psychiatrie-spitex-case-manager"
         ]
       },
       "previousSlugs": [
@@ -2807,12 +2813,12 @@
     },
     {
       "id": "spitex-ch-3f37d1daee3e",
-      "slug": "leitung-zentrale-dienste-mitglied-der-geschaftsleitung-80-spitex-ch-ebikon",
+      "slug": "capo-dei-servizi-centrali-membro-della-direzione-80-spitex-rontal-plus-ebikon",
       "slugByLocale": {
         "de": "leitung-zentrale-dienste-mitglied-der-geschaftsleitung-80-spitex-ch-ebikon",
-        "it": "leitung-zentrale-dienste-mitglied-der-geschaftsleitung-80-spitex-ch-ebikon",
-        "en": "leitung-zentrale-dienste-mitglied-der-geschaftsleitung-80-spitex-ch-ebikon",
-        "fr": "leitung-zentrale-dienste-mitglied-der-geschaftsleitung-80-spitex-ch-ebikon"
+        "it": "capo-dei-servizi-centrali-membro-della-direzione-80-spitex-rontal-plus-ebikon",
+        "en": "head-of-central-services-member-of-the-management-80-spitex-rontal-plus-ebikon",
+        "fr": "responsable-des-services-centraux-membre-de-la-direction-80-spitex-rontal-plus-ebikon"
       },
       "company": "Spitex Rontal plus",
       "companyKey": "spitex-ch",
@@ -2888,16 +2894,27 @@
       "streetAddress": "Wydenhofstrasse 6",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:55:07.348Z"
+      "firstSeenAt": "2026-12-21T21:55:07.348Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-zentrale-dienste-mitglied-der-geschaftsleitung-80-spitex-ch-ebikon"
+        ],
+        "en": [
+          "leitung-zentrale-dienste-mitglied-der-geschaftsleitung-80-spitex-ch-ebikon"
+        ],
+        "fr": [
+          "leitung-zentrale-dienste-mitglied-der-geschaftsleitung-80-spitex-ch-ebikon"
+        ]
+      }
     },
     {
       "id": "spitex-ch-ff4bc1518a21",
-      "slug": "dipl-pflegefachperson-hf-40-90-schwerpunkt-psychiatrie-spitex-ch-lenzburg",
+      "slug": "dipl-infermiera-hf-40-90-focus-sulla-psichiatria-spitex-region-lenzburg-lenzburg",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-40-90-schwerpunkt-psychiatrie-spitex-ch-lenzburg",
-        "it": "dipl-pflegefachperson-hf-40-90-schwerpunkt-psychiatrie-spitex-ch-lenzburg",
-        "en": "dipl-pflegefachperson-hf-40-90-schwerpunkt-psychiatrie-spitex-ch-lenzburg",
-        "fr": "dipl-pflegefachperson-hf-40-90-schwerpunkt-psychiatrie-spitex-ch-lenzburg"
+        "it": "dipl-infermiera-hf-40-90-focus-sulla-psichiatria-spitex-region-lenzburg-lenzburg",
+        "en": "dipl-nurse-hf-40-90-focus-on-psychiatry-spitex-region-lenzburg-lenzburg",
+        "fr": "dipl-l-infirmiere-hf-40-90-se-concentre-sur-la-psychiatrie-spitex-region-lenzburg-lenzburg"
       },
       "company": "Spitex Region Lenzburg",
       "companyKey": "spitex-ch",
@@ -2959,7 +2976,18 @@
       "streetAddress": "Lenzburg",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:55:06.896Z"
+      "firstSeenAt": "2026-12-21T21:55:06.896Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-40-90-schwerpunkt-psychiatrie-spitex-ch-lenzburg"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-40-90-schwerpunkt-psychiatrie-spitex-ch-lenzburg"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-40-90-schwerpunkt-psychiatrie-spitex-ch-lenzburg"
+        ]
+      }
     }
   ]
 }

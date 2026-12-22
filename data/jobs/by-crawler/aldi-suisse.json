@@ -1369,8 +1369,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "it": "addetto-a-alle-vendite-m-w-d-aldi-suisse-davos",
-        "en": "mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
-        "fr": "mitarbeiter-verkauf-m-w-d-aldi-suisse-6"
+        "en": "sales-associate-m-w-d-aldi-suisse-davos",
+        "fr": "vendeur-se-m-w-d-aldi-suisse-davos"
       },
       "company": "ALDI SUISSE",
       "companyKey": "aldi-suisse",
@@ -1452,6 +1452,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-verkauf-m-w-d-aldi-suisse",
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse-6"
+        ],
+        "en": [
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse-6"
+        ],
+        "fr": [
           "mitarbeiter-verkauf-m-w-d-aldi-suisse-6"
         ]
       },

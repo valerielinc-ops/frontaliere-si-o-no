@@ -833,12 +833,12 @@
     },
     {
       "id": "sonova-7198fee700ef",
-      "slug": "gebaudetechniker-elektro-betriebselektriker-m-w-d-sonova-ch",
+      "slug": "tecnico-di-costruzione-elettrico-societa-elettricista-m-f-d-sonova-staefa-switzerland",
       "slugByLocale": {
         "de": "gebaudetechniker-elektro-betriebselektriker-m-w-d-sonova-ch",
-        "it": "gebaudetechniker-elektro-betriebselektriker-m-w-d-sonova-ch",
-        "en": "gebaudetechniker-elektro-betriebselektriker-m-w-d-sonova-ch",
-        "fr": "gebaudetechniker-elektro-betriebselektriker-m-w-d-sonova-ch"
+        "it": "tecnico-di-costruzione-elettrico-societa-elettricista-m-f-d-sonova-staefa-switzerland",
+        "en": "building-technician-electrical-company-electrician-m-f-d-sonova-staefa-switzerland",
+        "fr": "technicien-du-batiment-electrique-entreprise-electricien-h-f-d-sonova-staefa-switzerland"
       },
       "company": "Sonova",
       "companyKey": "sonova",
@@ -899,7 +899,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:49:27.292Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:49:27.292Z"
+      "firstSeenAt": "2026-12-21T22:49:27.292Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gebaudetechniker-elektro-betriebselektriker-m-w-d-sonova-ch"
+        ],
+        "en": [
+          "gebaudetechniker-elektro-betriebselektriker-m-w-d-sonova-ch"
+        ],
+        "fr": [
+          "gebaudetechniker-elektro-betriebselektriker-m-w-d-sonova-ch"
+        ]
+      }
     },
     {
       "id": "sonova-7467e53a621f",

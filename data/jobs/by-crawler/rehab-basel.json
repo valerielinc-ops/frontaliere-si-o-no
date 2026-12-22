@@ -1380,12 +1380,12 @@
     },
     {
       "id": "rehab-basel-74cf7778178a",
-      "slug": "apprendistato-2028-come-fachfrau-fachmann-hotellerie-hauswirtschaft-cfc-sowie-praktiker-in-afp-m-w-d-rehab-basel",
+      "slug": "posto-di-apprendistato-2028-come-specialista-in-albergheria-economia-domestica-afc-nonche-praticante-cfp-m-f-d-rehab",
       "slugByLocale": {
         "de": "lehrstelle-2028-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-sowie-praktiker-in-eba",
-        "it": "apprendistato-2028-come-fachfrau-fachmann-hotellerie-hauswirtschaft-cfc-sowie-praktiker-in-afp-m-w-d-rehab-basel",
-        "en": "lehrstelle-2028-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-sowie-praktiker-in-eba",
-        "fr": "lehrstelle-2028-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-sowie-praktiker-in-eba"
+        "it": "posto-di-apprendistato-2028-come-specialista-in-albergheria-economia-domestica-afc-nonche-praticante-cfp-m-f-d-rehab",
+        "en": "2028-apprenticeship-as-a-hospitality-and-housekeeping-specialist-efz-as-well-as-a-practitioner-eba-m-f-d-rehab-basel",
+        "fr": "apprentissage-2028-de-specialiste-en-hotellerie-intendance-cfc-ainsi-que-praticien-ne-afp-h-f-d-rehab-basel-basel"
       },
       "company": "REHAB Basel",
       "companyKey": "rehab-basel",
@@ -1432,11 +1432,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-2028-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-sowie-praktiker-in-eba",
+          "apprendistato-2028-come-fachfrau-fachmann-hotellerie-hauswirtschaft-cfc-sowie-praktiker-in-afp-m-w-d-rehab-basel"
+        ],
+        "en": [
+          "lehrstelle-2028-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-sowie-praktiker-in-eba"
+        ],
+        "fr": [
           "lehrstelle-2028-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-sowie-praktiker-in-eba"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-2028-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-sowie-praktiker-in-eba"
+        "lehrstelle-2028-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz-sowie-praktiker-in-eba",
+        "apprendistato-2028-come-fachfrau-fachmann-hotellerie-hauswirtschaft-cfc-sowie-praktiker-in-afp-m-w-d-rehab-basel"
       ],
       "salaryMin": 52000,
       "salaryMax": 78500,

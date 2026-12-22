@@ -4408,12 +4408,12 @@
     },
     {
       "id": "ubp-ce91195e748f",
-      "slug": "business-risk-management-officer-1-year-mission-ubp-ch",
+      "slug": "business-risk-management-officer-1-missione-anno-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "en": "business-risk-management-officer-1-year-mission-ubp-ch",
-        "it": "business-risk-management-officer-1-year-mission-ubp-ch",
+        "it": "business-risk-management-officer-1-missione-anno-union-bancaire-privee-geneva-switzerland",
         "de": "business-risk-management-officer-1-year-mission-ubp-ch",
-        "fr": "business-risk-management-officer-1-year-mission-ubp-ch"
+        "fr": "specialiste-de-la-gestion-des-risques-operationnels-1-an-de-mission-union-bancaire-privee-geneva-switzerland"
       },
       "company": "Union Bancaire Privée",
       "companyKey": "ubp",
@@ -4478,7 +4478,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:24:00.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:24:00.762Z"
+      "firstSeenAt": "2026-12-21T21:24:00.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-risk-management-officer-1-year-mission-ubp-ch"
+        ],
+        "fr": [
+          "business-risk-management-officer-1-year-mission-ubp-ch"
+        ]
+      }
     }
   ]
 }

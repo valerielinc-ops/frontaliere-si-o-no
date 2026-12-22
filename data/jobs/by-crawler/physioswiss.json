@@ -7399,9 +7399,9 @@
       "slug": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
       "slugByLocale": {
         "it": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
-        "en": "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "en": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau",
         "de": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "fr": "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+        "fr": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -7445,17 +7445,18 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+        "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss"
         ],
         "en": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau"
         ],
         "fr": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
         ]
       },
       "firstSeenAt": "2026-12-02T15:23:09.589Z",
@@ -18501,10 +18502,10 @@
     },
     {
       "id": "physioswiss-820e4ed17ac5",
-      "slug": "physiotherapeut-in-gesucht-gemeinsam-wachsen-physio-swiss-elgg",
+      "slug": "cercasi-fisioterapista-cresciamo-insieme-physio-swiss-8353-elgg",
       "slugByLocale": {
         "de": "physiotherapeut-in-gesucht-gemeinsam-wachsen-8353-elgg-physioswiss-ch",
-        "it": "physiotherapeut-in-gesucht-gemeinsam-wachsen-physio-swiss-elgg",
+        "it": "cercasi-fisioterapista-cresciamo-insieme-physio-swiss-8353-elgg",
         "en": "physiotherapeut-in-gesucht-gemeinsam-wachsen-physio-swiss-elgg",
         "fr": "physiotherapeut-in-gesucht-gemeinsam-wachsen-physio-swiss-elgg"
       },
@@ -18553,7 +18554,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeut-in-gesucht-gemeinsam-wachsen-8353-elgg-physioswiss-ch"
+          "physiotherapeut-in-gesucht-gemeinsam-wachsen-8353-elgg-physioswiss-ch",
+          "physiotherapeut-in-gesucht-gemeinsam-wachsen-physio-swiss-elgg"
         ]
       },
       "previousSlugs": [
@@ -18580,12 +18582,12 @@
     },
     {
       "id": "physioswiss-8fedc5d29361",
-      "slug": "physiotherapeute-a-80-physio-swiss-geneve",
+      "slug": "fisioterapia-80-physio-swiss-1208-geneve",
       "slugByLocale": {
         "fr": "physiotherapeute-a-80-1208-geneve-physioswiss-ch",
-        "it": "physiotherapeute-a-80-physio-swiss-geneve",
-        "en": "physiotherapeute-a-80-physio-swiss-geneve",
-        "de": "physiotherapeute-a-80-1208-geneve-physioswiss-ch"
+        "it": "fisioterapia-80-physio-swiss-1208-geneve",
+        "en": "physiotherapy-80-physio-swiss-1208-geneve",
+        "de": "physiotherapie-80-physio-swiss-1208-geneve"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18632,11 +18634,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeute-a-80-1208-geneve-physioswiss-ch",
+          "physiotherapeute-a-80-physio-swiss-geneve"
+        ],
+        "en": [
+          "physiotherapeute-a-80-physio-swiss-geneve"
+        ],
+        "de": [
           "physiotherapeute-a-80-1208-geneve-physioswiss-ch"
         ]
       },
       "previousSlugs": [
-        "physiotherapeute-a-80-1208-geneve-physioswiss-ch"
+        "physiotherapeute-a-80-1208-geneve-physioswiss-ch",
+        "physiotherapeute-a-80-physio-swiss-geneve"
       ],
       "salaryMin": 69200,
       "salaryMax": 96400,
@@ -18659,11 +18669,11 @@
     },
     {
       "id": "physioswiss-ab9da1f491e8",
-      "slug": "dipl-physiotherapeut-in-80-100-in-amriswil-tg-physio-swiss-amriswil",
+      "slug": "fisioterapista-diplomato-a-80-100-ad-amriswil-tg-physio-swiss-omnia-physio-amriswil",
       "slugByLocale": {
         "de": "dipl-physiotherapeut-in-80-100-in-amriswil-tg-omnia-physio-amriswil-physioswiss-ch",
-        "it": "dipl-physiotherapeut-in-80-100-in-amriswil-tg-physio-swiss-amriswil",
-        "en": "dipl-physiotherapeut-in-80-100-in-amriswil-tg-physio-swiss-amriswil",
+        "it": "fisioterapista-diplomato-a-80-100-ad-amriswil-tg-physio-swiss-omnia-physio-amriswil",
+        "en": "qualified-physiotherapist-80-100-in-amriswil-tg-physio-swiss-omnia-physio-amriswil",
         "fr": "dipl-physiotherapeut-in-80-100-in-amriswil-tg-physio-swiss-amriswil"
       },
       "company": "Physio swiss",
@@ -18710,7 +18720,11 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-physiotherapeut-in-80-100-in-amriswil-tg-omnia-physio-amriswil-physioswiss-ch"
+          "dipl-physiotherapeut-in-80-100-in-amriswil-tg-omnia-physio-amriswil-physioswiss-ch",
+          "dipl-physiotherapeut-in-80-100-in-amriswil-tg-physio-swiss-amriswil"
+        ],
+        "en": [
+          "dipl-physiotherapeut-in-80-100-in-amriswil-tg-physio-swiss-amriswil"
         ]
       },
       "previousSlugs": [
@@ -18738,12 +18752,12 @@
     },
     {
       "id": "physioswiss-f1e0f43be7eb",
-      "slug": "physiotherapeut-in-40-60-physio-swiss-rain",
+      "slug": "terapeuta-fisica-40-60-physio-swiss-6026-rain",
       "slugByLocale": {
         "de": "physiotherapeut-in-40-60-6026-rain-physioswiss-ch",
-        "it": "physiotherapeut-in-40-60-physio-swiss-rain",
-        "en": "physiotherapeut-in-40-60-physio-swiss-rain",
-        "fr": "physiotherapeut-in-40-60-physio-swiss-rain"
+        "it": "terapeuta-fisica-40-60-physio-swiss-6026-rain",
+        "en": "physical-therapist-40-60-physio-swiss-6026-rain",
+        "fr": "physiotherapeute-40-60-physio-swiss-6026-rain"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18790,11 +18804,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeut-in-40-60-6026-rain-physioswiss-ch"
+          "physiotherapeut-in-40-60-6026-rain-physioswiss-ch",
+          "physiotherapeut-in-40-60-physio-swiss-rain"
+        ],
+        "en": [
+          "physiotherapeut-in-40-60-physio-swiss-rain"
+        ],
+        "fr": [
+          "physiotherapeut-in-40-60-physio-swiss-rain"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-40-60-6026-rain-physioswiss-ch"
+        "physiotherapeut-in-40-60-6026-rain-physioswiss-ch",
+        "physiotherapeut-in-40-60-physio-swiss-rain"
       ],
       "salaryMin": 51900,
       "salaryMax": 72300,
@@ -18817,10 +18839,10 @@
     },
     {
       "id": "physioswiss-cc77250a6d1e",
-      "slug": "dipl-physiotherapeut-in-bereich-therapie-erwachsene-60-80-physio-swiss-bern",
+      "slug": "fisioterapista-diplomato-a-settore-terapia-adulti-60-80-physio-swiss-3001-bern",
       "slugByLocale": {
         "de": "dipl-physiotherapeut-in-bereich-therapie-erwachsene-60-80-3001-bern-physioswiss-ch",
-        "it": "dipl-physiotherapeut-in-bereich-therapie-erwachsene-60-80-physio-swiss-bern",
+        "it": "fisioterapista-diplomato-a-settore-terapia-adulti-60-80-physio-swiss-3001-bern",
         "en": "dipl-physiotherapeut-in-bereich-therapie-erwachsene-60-80-physio-swiss-bern",
         "fr": "dipl-physiotherapeut-in-bereich-therapie-erwachsene-60-80-physio-swiss-bern"
       },
@@ -18869,7 +18891,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-physiotherapeut-in-bereich-therapie-erwachsene-60-80-3001-bern-physioswiss-ch"
+          "dipl-physiotherapeut-in-bereich-therapie-erwachsene-60-80-3001-bern-physioswiss-ch",
+          "dipl-physiotherapeut-in-bereich-therapie-erwachsene-60-80-physio-swiss-bern"
         ]
       },
       "previousSlugs": [

@@ -3649,8 +3649,8 @@
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psychosomatische-medizin-und-psychotherapie-a-klinik-barmelweid",
         "it": "oberarztin-oberarzt-psychosomatische-medizin-e-psychotherapie-a-klinik-barmelweid",
-        "en": "oberarztin-oberarzt-psychosomatische-medizin-und-psychotherapie-a-klinik-barmelweid",
-        "fr": "oberarztin-oberarzt-psychosomatische-medizin-und-psychotherapie-a-klinik-barmelweid"
+        "en": "senior-physician-psychosomatic-medicine-and-psychotherapy-a-klinik-barmelweid-barmelweid",
+        "fr": "medecin-principal-medecine-psychosomatique-et-psychotherapie-a-klinik-barmelweid-barmelweid"
       },
       "company": "Klinik Barmelweid",
       "companyKey": "klinik-barmelweid",
@@ -3699,6 +3699,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-psychosomatische-medizin-und-psychotherapie-a-klinik-barmelweid"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psychosomatische-medizin-und-psychotherapie-a-klinik-barmelweid"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psychosomatische-medizin-und-psychotherapie-a-klinik-barmelweid"
         ]
       },
       "previousSlugs": [
@@ -3725,12 +3731,12 @@
     },
     {
       "id": "klinik-barmelweid-c0c4a218b0de",
-      "slug": "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid",
+      "slug": "segretario-medico-nella-squadra-di-pianificazione-della-medicina-del-sonno-a-klinik-barmelweid-barmelweid",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid",
-        "it": "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid",
-        "en": "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid",
-        "fr": "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
+        "it": "segretario-medico-nella-squadra-di-pianificazione-della-medicina-del-sonno-a-klinik-barmelweid-barmelweid",
+        "en": "medical-secretary-in-the-planning-team-of-sleep-medicine-a-klinik-barmelweid-barmelweid",
+        "fr": "secretaire-medical-de-l-equipe-de-planification-de-la-medecine-du-sommeil-a-klinik-barmelweid-barmelweid"
       },
       "company": "Klinik Barmelweid",
       "companyKey": "klinik-barmelweid",
@@ -3792,7 +3798,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:14:13.816Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:14:13.816Z"
+      "firstSeenAt": "2026-12-21T23:14:13.816Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-im-planungsteam-der-schlafmedizin-a-klinik-barmelweid"
+        ]
+      }
     },
     {
       "id": "klinik-barmelweid-ed5c39751659",

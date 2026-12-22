@@ -963,12 +963,12 @@
     },
     {
       "id": "anybotics-1b675b301ccc",
-      "slug": "customer-success-manager-anybotics-ch",
+      "slug": "responsabile-del-successo-del-cliente-anybotics-zurich",
       "slugByLocale": {
         "en": "customer-success-manager-anybotics-ch",
-        "it": "customer-success-manager-anybotics-ch",
-        "de": "customer-success-manager-anybotics-ch",
-        "fr": "customer-success-manager-anybotics-ch"
+        "it": "responsabile-del-successo-del-cliente-anybotics-zurich",
+        "de": "kundenbetreuungsmanager-anybotics-zurich",
+        "fr": "gestionnaire-de-succes-client-anybotics-zurich"
       },
       "company": "ANYbotics",
       "companyKey": "anybotics",
@@ -1030,7 +1030,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T21:50:36.556Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:50:36.556Z"
+      "firstSeenAt": "2026-12-21T21:50:36.556Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "customer-success-manager-anybotics-ch"
+        ],
+        "de": [
+          "customer-success-manager-anybotics-ch"
+        ],
+        "fr": [
+          "customer-success-manager-anybotics-ch"
+        ]
+      }
     },
     {
       "id": "anybotics-d4049277a654",

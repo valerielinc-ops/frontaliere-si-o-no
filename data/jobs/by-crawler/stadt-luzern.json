@@ -1983,12 +1983,12 @@
     },
     {
       "id": "stadt-luzern-70c161cc6e18",
-      "slug": "sozialarbeiter-sozialarbeiterin-kesb-60-80-stadt-luzern-luzern",
+      "slug": "social-worker-social-worker-kesb-60-80-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "sozialarbeiter-sozialarbeiterin-kesb-60-80-stadt-luzern-luzern",
-        "it": "sozialarbeiter-sozialarbeiterin-kesb-60-80-stadt-luzern-luzern",
+        "it": "social-worker-social-worker-kesb-60-80-stadt-luzern-luzern",
         "en": "sozialarbeiter-sozialarbeiterin-kesb-60-80-stadt-luzern-luzern",
-        "fr": "sozialarbeiter-sozialarbeiterin-kesb-60-80-stadt-luzern-luzern"
+        "fr": "travailleurs-sociaux-travailleurs-sociaux-kesb-60-80-stadt-luzern-luzern"
       },
       "company": "Stadt Luzern",
       "companyKey": "stadt-luzern",
@@ -2050,7 +2050,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:45:39.538Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:45:39.538Z"
+      "firstSeenAt": "2026-12-21T22:45:39.538Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialarbeiter-sozialarbeiterin-kesb-60-80-stadt-luzern-luzern"
+        ],
+        "fr": [
+          "sozialarbeiter-sozialarbeiterin-kesb-60-80-stadt-luzern-luzern"
+        ]
+      }
     },
     {
       "id": "stadt-luzern-3850e71e9c38",
@@ -2310,9 +2318,9 @@
     },
     {
       "id": "stadt-luzern-c0cf08a90ec6",
-      "slug": "stage-annuale-animazione-socioculturale-lavoro-trimestrale-60-70-stadt-luzern-luzern-84c95a8644",
+      "slug": "stage-annuale-animazione-socioculturale-lavoro-trimestrale-60-70-stadt-luzern-luzern",
       "slugByLocale": {
-        "it": "stage-annuale-animazione-socioculturale-lavoro-trimestrale-60-70-stadt-luzern-luzern-84c95a8644",
+        "it": "stage-annuale-animazione-socioculturale-lavoro-trimestrale-60-70-stadt-luzern-luzern",
         "en": "annual-internship-sociocultural-animation-quarter-work-60-70-stadt-luzern-luzern",
         "de": "jahrespraktikum-soziokulturelle-animation-quartierarbeit-60-70-stadt-luzern-luzern",
         "fr": "stage-annuel-animation-socioculturelle-trimestre-60-70-stadt-luzern-luzern"
@@ -2367,7 +2375,7 @@
         "it": [
           "jahrespraktikum-soziokulturelle-animation-quartierarbeit-60-70-stadt-luzern-luzern",
           "jahrespraktikum-soziokulturelle-animation-quartierarbeit-und-entwicklung-60-70-stadt",
-          "stage-annuale-animazione-socioculturale-lavoro-trimestrale-60-70-stadt-luzern-luzern"
+          "stage-annuale-animazione-socioculturale-lavoro-trimestrale-60-70-stadt-luzern-luzern-84c95a8644"
         ],
         "en": [
           "jahrespraktikum-soziokulturelle-animation-quartierarbeit-60-70-stadt-luzern-luzern"
@@ -2379,7 +2387,7 @@
       "previousSlugs": [
         "jahrespraktikum-soziokulturelle-animation-quartierarbeit-60-70-stadt-luzern-luzern",
         "jahrespraktikum-soziokulturelle-animation-quartierarbeit-und-entwicklung-60-70-stadt",
-        "stage-annuale-animazione-socioculturale-lavoro-trimestrale-60-70-stadt-luzern-luzern"
+        "stage-annuale-animazione-socioculturale-lavoro-trimestrale-60-70-stadt-luzern-luzern-84c95a8644"
       ],
       "firstSeenAt": "2026-11-17T09:22:47.983Z",
       "salaryMin": 41000,

@@ -10,7 +10,7 @@
         "de": "range-safety-officer-m-w-d-rheinmetall-air-defence-ag-studen",
         "it": "range-safety-officer-m-w-d-rheinmetall-air-defence-ag-studen",
         "en": "range-safety-officer-m-w-d-rheinmetall-air-defence-ag-studen",
-        "fr": "range-safety-officer-m-w-d-rheinmetall-air-defence-ag-studen"
+        "fr": "agent-de-la-securite-de-la-portee-h-f-d-rheinmetall-air-defence-ag-studen"
       },
       "company": "Rheinmetall Air Defence AG",
       "companyKey": "rheinmetall-air-defence",
@@ -73,7 +73,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:09:31.294Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:09:31.294Z"
+      "firstSeenAt": "2026-12-21T22:09:31.294Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "range-safety-officer-m-w-d-rheinmetall-air-defence-ag-studen"
+        ]
+      }
     },
     {
       "id": "rheinmetall-air-defence-0a82d3d92ef4",

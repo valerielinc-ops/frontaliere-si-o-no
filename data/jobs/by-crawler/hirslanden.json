@@ -5930,12 +5930,12 @@
     {
       "id": "hirslanden-314ebee5fa14",
       "externalId": "1378786455",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-a-50-100-hirslanden-hirslanden-klinik-birshof",
+      "slug": "dipl-infermieristica-professionale-hf-a-50-100-hirslanden-klinik-hirslanden-klinik-birshof",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-a-50-100-hirslanden-hirslanden-klinik-birshof",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-a-50-100-hirslanden-hirslanden-klinik-birshof",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-a-50-100-hirslanden-hirslanden-klinik-birshof",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-a-50-100-hirslanden-hirslanden-klinik-birshof"
+        "it": "dipl-infermieristica-professionale-hf-a-50-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "en": "dipl-nursing-professional-hf-a-50-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "fr": "dipl-professionnel-des-soins-infirmiers-hf-a-50-100-hirslanden-klinik-hirslanden-klinik-birshof"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -5997,7 +5997,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:17:26.333Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:17:26.333Z"
+      "firstSeenAt": "2026-12-21T23:17:26.333Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-a-50-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-a-50-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-a-50-100-hirslanden-hirslanden-klinik-birshof"
+        ]
+      }
     },
     {
       "id": "hirslanden-9a071cb86bf8",
@@ -17245,12 +17256,12 @@
     {
       "id": "hirslanden-0aac7f83cd06",
       "externalId": "1378763155",
-      "slug": "physiotherapeut-in-wochenenddienst-a-10-hirslanden-hirslanden-klinik-birshof",
+      "slug": "fisioterapista-tutti-i-generi-servizio-nel-fine-settimana-10-hirslanden-klinik-hirslanden-klinik-birshof",
       "slugByLocale": {
         "de": "physiotherapeut-in-wochenenddienst-a-10-hirslanden-hirslanden-klinik-birshof",
-        "it": "physiotherapeut-in-wochenenddienst-a-10-hirslanden-hirslanden-klinik-birshof",
-        "en": "physiotherapeut-in-wochenenddienst-a-10-hirslanden-hirslanden-klinik-birshof",
-        "fr": "physiotherapeut-in-wochenenddienst-a-10-hirslanden-hirslanden-klinik-birshof"
+        "it": "fisioterapista-tutti-i-generi-servizio-nel-fine-settimana-10-hirslanden-klinik-hirslanden-klinik-birshof",
+        "en": "weekend-physiotherapist-all-genders-10-hirslanden-klinik-hirslanden-klinik-birshof",
+        "fr": "physiotherapeute-tous-genres-service-le-week-end-10-hirslanden-klinik-hirslanden-klinik-birshof"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -17312,17 +17323,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:16:00.505Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:16:00.505Z"
+      "firstSeenAt": "2026-12-21T23:16:00.505Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeut-in-wochenenddienst-a-10-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "en": [
+          "physiotherapeut-in-wochenenddienst-a-10-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "fr": [
+          "physiotherapeut-in-wochenenddienst-a-10-hirslanden-hirslanden-klinik-birshof"
+        ]
+      }
     },
     {
       "id": "hirslanden-068f55c36a47",
       "externalId": "1378764855",
-      "slug": "fachfrau-fachmann-operationstechnik-hf-a-80-100-hirslanden-hirslanden-klinik-birshof",
+      "slug": "specialista-tecnologia-chirurgica-hf-a-80-100-hirslanden-klinik-hirslanden-klinik-birshof",
       "slugByLocale": {
         "de": "fachfrau-fachmann-operationstechnik-hf-a-80-100-hirslanden-hirslanden-klinik-birshof",
-        "it": "fachfrau-fachmann-operationstechnik-hf-a-80-100-hirslanden-hirslanden-klinik-birshof",
-        "en": "fachfrau-fachmann-operationstechnik-hf-a-80-100-hirslanden-hirslanden-klinik-birshof",
-        "fr": "fachfrau-fachmann-operationstechnik-hf-a-80-100-hirslanden-hirslanden-klinik-birshof"
+        "it": "specialista-tecnologia-chirurgica-hf-a-80-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "en": "specialist-surgical-technology-hf-a-80-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "fr": "specialiste-technologie-chirurgicale-hf-a-80-100-hirslanden-klinik-hirslanden-klinik-birshof"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -17384,17 +17406,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:15:59.841Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:15:59.841Z"
+      "firstSeenAt": "2026-12-21T23:15:59.841Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-operationstechnik-hf-a-80-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "en": [
+          "fachfrau-fachmann-operationstechnik-hf-a-80-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "fr": [
+          "fachfrau-fachmann-operationstechnik-hf-a-80-100-hirslanden-hirslanden-klinik-birshof"
+        ]
+      }
     },
     {
       "id": "hirslanden-cc251d5d7233",
       "externalId": "1378771955",
-      "slug": "fachfrau-fachmann-gesundheit-a-50-100-hirslanden-hirslanden-klinik-birshof",
+      "slug": "salute-professionale-a-50-100-hirslanden-klinik-hirslanden-klinik-birshof",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-a-50-100-hirslanden-hirslanden-klinik-birshof",
-        "it": "fachfrau-fachmann-gesundheit-a-50-100-hirslanden-hirslanden-klinik-birshof",
-        "en": "fachfrau-fachmann-gesundheit-a-50-100-hirslanden-hirslanden-klinik-birshof",
-        "fr": "fachfrau-fachmann-gesundheit-a-50-100-hirslanden-hirslanden-klinik-birshof"
+        "it": "salute-professionale-a-50-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "en": "professional-health-a-50-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "fr": "sante-professionnelle-a-50-100-hirslanden-klinik-hirslanden-klinik-birshof"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -17456,17 +17489,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:15:59.160Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:15:59.160Z"
+      "firstSeenAt": "2026-12-21T23:15:59.160Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-a-50-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-a-50-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-a-50-100-hirslanden-hirslanden-klinik-birshof"
+        ]
+      }
     },
     {
       "id": "hirslanden-a07cf5efdad7",
       "externalId": "1378775655",
-      "slug": "oberarztin-oberarzt-orthopadischer-notfall-a-80-100-hirslanden-hirslanden-klinik-birshof",
+      "slug": "senior-medico-senior-medico-ortopedia-emergenza-a-80-100-hirslanden-klinik-hirslanden-klinik-birshof",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-orthopadischer-notfall-a-80-100-hirslanden-hirslanden-klinik-birshof",
-        "it": "oberarztin-oberarzt-orthopadischer-notfall-a-80-100-hirslanden-hirslanden-klinik-birshof",
-        "en": "oberarztin-oberarzt-orthopadischer-notfall-a-80-100-hirslanden-hirslanden-klinik-birshof",
-        "fr": "oberarztin-oberarzt-orthopadischer-notfall-a-80-100-hirslanden-hirslanden-klinik-birshof"
+        "it": "senior-medico-senior-medico-ortopedia-emergenza-a-80-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "en": "senior-physician-senior-physician-orthopaedic-emergency-a-80-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "fr": "medecin-superieur-medecin-superieur-urgence-orthopedique-a-80-100-hirslanden-klinik-hirslanden-klinik-birshof"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -17528,7 +17572,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:15:58.471Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:15:58.471Z"
+      "firstSeenAt": "2026-12-21T23:15:58.471Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-orthopadischer-notfall-a-80-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "en": [
+          "oberarztin-oberarzt-orthopadischer-notfall-a-80-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-orthopadischer-notfall-a-80-100-hirslanden-hirslanden-klinik-birshof"
+        ]
+      }
     },
     {
       "id": "hirslanden-220695fe5857",
@@ -22220,12 +22275,12 @@
     {
       "id": "hirslanden-9f73383802f0",
       "externalId": "1379402855",
-      "slug": "berufsbildnerin-berufsbildner-pflege-a-60-100-hirslanden-hirslanden-klinik-birshof",
+      "slug": "formazione-professionale-a-60-100-hirslanden-klinik-hirslanden-klinik-birshof",
       "slugByLocale": {
         "de": "berufsbildnerin-berufsbildner-pflege-a-60-100-hirslanden-hirslanden-klinik-birshof",
-        "it": "berufsbildnerin-berufsbildner-pflege-a-60-100-hirslanden-hirslanden-klinik-birshof",
-        "en": "berufsbildnerin-berufsbildner-pflege-a-60-100-hirslanden-hirslanden-klinik-birshof",
-        "fr": "berufsbildnerin-berufsbildner-pflege-a-60-100-hirslanden-hirslanden-klinik-birshof"
+        "it": "formazione-professionale-a-60-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "en": "vocational-trainer-care-a-60-100-hirslanden-klinik-hirslanden-klinik-birshof",
+        "fr": "aide-aux-formateurs-professionnels-a-60-100-hirslanden-klinik-hirslanden-klinik-birshof"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -22287,7 +22342,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T23:15:15.994Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:15:15.994Z"
+      "firstSeenAt": "2026-12-21T23:15:15.994Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berufsbildnerin-berufsbildner-pflege-a-60-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "en": [
+          "berufsbildnerin-berufsbildner-pflege-a-60-100-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "fr": [
+          "berufsbildnerin-berufsbildner-pflege-a-60-100-hirslanden-hirslanden-klinik-birshof"
+        ]
+      }
     },
     {
       "id": "hirslanden-791f396697d4",
@@ -22880,12 +22946,12 @@
     {
       "id": "hirslanden-19c68aaea072",
       "externalId": "1379549655",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-a-imcu-40-80-hirslanden-hirslanden-klinik-birshof",
+      "slug": "dipl-infermieristica-professionale-a-imcu-40-80-hirslanden-klinik-hirslanden-klinik-birshof",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-a-imcu-40-80-hirslanden-hirslanden-klinik-birshof",
-        "it": "dipl-pflegefachfrau-pflegefachmann-a-imcu-40-80-hirslanden-hirslanden-klinik-birshof",
-        "en": "dipl-pflegefachfrau-pflegefachmann-a-imcu-40-80-hirslanden-hirslanden-klinik-birshof",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-a-imcu-40-80-hirslanden-hirslanden-klinik-birshof"
+        "it": "dipl-infermieristica-professionale-a-imcu-40-80-hirslanden-klinik-hirslanden-klinik-birshof",
+        "en": "dipl-nursing-professional-a-imcu-40-80-hirslanden-klinik-hirslanden-klinik-birshof",
+        "fr": "dipl-professionnel-des-soins-infirmiers-a-icu-40-80-hirslanden-klinik-hirslanden-klinik-birshof"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -22947,7 +23013,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T23:15:10.618Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:15:10.618Z"
+      "firstSeenAt": "2026-12-21T23:15:10.618Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-a-imcu-40-80-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-a-imcu-40-80-hirslanden-hirslanden-klinik-birshof"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-a-imcu-40-80-hirslanden-hirslanden-klinik-birshof"
+        ]
+      }
     },
     {
       "id": "hirslanden-4eaf2ff3e376",
@@ -25038,12 +25115,12 @@
     {
       "id": "hirslanden-e23a46b6211b",
       "externalId": "1380413455",
-      "slug": "praktikant-in-arztsekretariat-radiologie-hirslanden-hirslanden-klinik-stephanshorn",
+      "slug": "tirocinante-al-segretariato-medico-di-radiologia-hirslanden-klinik-hirslanden-klinik-stephanshorn",
       "slugByLocale": {
         "de": "praktikant-in-arztsekretariat-radiologie-hirslanden-hirslanden-klinik-stephanshorn",
-        "it": "praktikant-in-arztsekretariat-radiologie-hirslanden-hirslanden-klinik-stephanshorn",
-        "en": "praktikant-in-arztsekretariat-radiologie-hirslanden-hirslanden-klinik-stephanshorn",
-        "fr": "praktikant-in-arztsekretariat-radiologie-hirslanden-hirslanden-klinik-stephanshorn"
+        "it": "tirocinante-al-segretariato-medico-di-radiologia-hirslanden-klinik-hirslanden-klinik-stephanshorn",
+        "en": "radiology-medical-secretary-intern-hirslanden-klinik-hirslanden-klinik-stephanshorn",
+        "fr": "stagiaire-au-secretariat-medical-de-radiologie-hirslanden-klinik-hirslanden-klinik-stephanshorn"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -25105,7 +25182,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T23:14:51.599Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:14:51.599Z"
+      "firstSeenAt": "2026-12-21T23:14:51.599Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-arztsekretariat-radiologie-hirslanden-hirslanden-klinik-stephanshorn"
+        ],
+        "en": [
+          "praktikant-in-arztsekretariat-radiologie-hirslanden-hirslanden-klinik-stephanshorn"
+        ],
+        "fr": [
+          "praktikant-in-arztsekretariat-radiologie-hirslanden-hirslanden-klinik-stephanshorn"
+        ]
+      }
     },
     {
       "id": "hirslanden-03f44919ef5f",
@@ -26011,7 +26099,7 @@
         "fr": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
         "it": "80-flessibile-community-health-and-care-assistant-hirslanden-klinik-hirslanden-clinique-bois-cerf",
         "en": "80-flexible-community-health-and-care-assistant-hirslanden-klinik-hirslanden-clinique-bois-cerf",
-        "de": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique"
+        "de": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique-hp7b32"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26063,6 +26151,9 @@
         ],
         "fr": [
           "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique-hp7b32"
+        ],
+        "de": [
+          "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique"
         ]
       },
       "firstSeenAt": "2026-12-15T21:46:29.560Z",
@@ -27808,11 +27899,11 @@
     {
       "id": "hirslanden-5c5bfb420b1d",
       "externalId": "1381880455",
-      "slug": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
+      "slug": "80-flessibile-community-health-and-care-assistant-hirslanden-klinik-hirslanden-clinique-bois-cerf-1d59ec",
       "slugByLocale": {
         "fr": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
-        "it": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
-        "en": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
+        "it": "80-flessibile-community-health-and-care-assistant-hirslanden-klinik-hirslanden-clinique-bois-cerf-1d59ec",
+        "en": "80-flexible-community-health-and-care-assistant-hirslanden-klinik-hirslanden-clinique-bois-cerf-1d59ec",
         "de": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique"
       },
       "company": "Hirslanden Klinik",
@@ -27875,17 +27966,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:14:26.580Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:29.560Z"
+      "firstSeenAt": "2026-12-15T21:46:29.560Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique"
+        ],
+        "en": [
+          "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique"
+        ]
+      }
     },
     {
       "id": "hirslanden-bac140a11d9f",
       "externalId": "1381808355",
-      "slug": "teamleitung-a-auf-der-tagesklinik-80-100-mo-fr-op-zentrum-bellaria-hirslanden-hirslanden",
+      "slug": "team-management-a-presso-la-clinica-diurna-80-100-mo-fr-centro-operativo-bellaria-hirslanden-klinik-hirslanden-klinik-im",
       "slugByLocale": {
         "de": "teamleitung-a-auf-der-tagesklinik-80-100-mo-fr-op-zentrum-bellaria-hirslanden-hirslanden",
-        "it": "teamleitung-a-auf-der-tagesklinik-80-100-mo-fr-op-zentrum-bellaria-hirslanden-hirslanden",
-        "en": "teamleitung-a-auf-der-tagesklinik-80-100-mo-fr-op-zentrum-bellaria-hirslanden-hirslanden",
-        "fr": "teamleitung-a-auf-der-tagesklinik-80-100-mo-fr-op-zentrum-bellaria-hirslanden-hirslanden"
+        "it": "team-management-a-presso-la-clinica-diurna-80-100-mo-fr-centro-operativo-bellaria-hirslanden-klinik-hirslanden-klinik-im",
+        "en": "team-management-a-at-the-day-clinic-80-100-mo-fr-operating-center-bellaria-hirslanden-klinik-hirslanden-klinik-im-park",
+        "fr": "gestion-d-equipe-a-au-centre-d-exploitation-de-la-clinique-de-jour-80-100-mo-fr-bellaria-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27947,7 +28046,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:14:25.679Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:14:25.679Z"
+      "firstSeenAt": "2026-12-21T23:14:25.679Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-a-auf-der-tagesklinik-80-100-mo-fr-op-zentrum-bellaria-hirslanden-hirslanden"
+        ],
+        "en": [
+          "teamleitung-a-auf-der-tagesklinik-80-100-mo-fr-op-zentrum-bellaria-hirslanden-hirslanden"
+        ],
+        "fr": [
+          "teamleitung-a-auf-der-tagesklinik-80-100-mo-fr-op-zentrum-bellaria-hirslanden-hirslanden"
+        ]
+      }
     },
     {
       "id": "hirslanden-8732d41205aa",
