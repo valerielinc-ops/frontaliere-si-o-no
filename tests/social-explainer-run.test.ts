@@ -1065,3 +1065,23 @@ it.each([undefined, 'off', 'ON', 'on'])('enables discovery only for the explicit
   expect(deps.discovery).toBe(mode === 'on');
   expect(typeof deps.article.topSearchQuery).toBe(mode === 'on' ? 'function' : 'undefined');
 });
+
+describe('diagnostica rifiuto kit', () => {
+  it('riporta solo campi e motivi consentiti senza render o coda', async () => {
+    const world = makeWorld();
+    const errors = ['scenes[1].show.items[0].subtitle: niente markup nel testo', 'scenes[2].say: caratteri di controllo non ammessi', 'scenes[2].show.lines[0]: niente markup nel testo', 'segreto arbitrario', 'altro', 'sesto'];
+    world.deps.loadKit = async () => ({ buildExplainer: world.buildExplainer, validateExplainerScript: () => ({ ok: false, errors }), synthesizeExplainerVoice: vi.fn() });
+    const log = vi.fn();
+    const enqueue = vi.spyOn(world.deps, 'enqueue');
+    const result = await run(world, { log });
+    const output = log.mock.calls.flat().join(' ');
+    expect(output).toContain(errors[0]);
+    expect(output).toContain(errors[1]);
+    expect(output).toContain(errors[2]);
+    expect(output).not.toContain('segreto arbitrario');
+    expect(output).not.toContain('sesto');
+    expect(result.results[0].status).toBe('failed');
+    expect(world.buildExplainer).not.toHaveBeenCalled();
+    expect(enqueue).not.toHaveBeenCalled();
+  });
+});
