@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,6 +9,29 @@ import YAML from 'yaml';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('social native insights workflow contract', () => {
+
+  it('collects TikTok counters for the nominal midnight schedule even after a delayed start', () => {
+    const workflow = YAML.parse(readFileSync(resolve(ROOT, '.github/workflows/social-native-insights.yml'), 'utf8'));
+    expect(workflow.on.schedule.map((entry: any) => entry.cron)).toEqual(['15 0 * * *', '15 6,12,18 * * *']);
+    const step = workflow.jobs.collect.steps.find((entry: any) => entry.name === 'Collect public TikTok counters');
+    expect(step.env.TIKTOK_NOMINAL_SCHEDULE).toBe('${{ github.event.schedule }}');
+    expect(step.env.TIKTOK_RUN_ATTEMPT).toBe('${{ github.run_attempt }}');
+    const condition = step.run.match(/elif (\[ .*?\] && \[ .*?\]); then/)?.[1];
+    expect(condition).toBeTruthy();
+    for (const [schedule, attempt, expected] of [
+      ['15 0 * * *', '1', 'yes'], ['15 0 * * *', '2', 'no'],
+      ['15 6,12,18 * * *', '1', 'no'], ['', '1', 'no'],
+    ]) {
+      const result = execFileSync('bash', ['-c', `if ${condition}; then echo yes; else echo no; fi`], {
+        env: { ...process.env, TIKTOK_NOMINAL_SCHEDULE: schedule, TIKTOK_RUN_ATTEMPT: attempt },
+        encoding: 'utf8',
+      }).trim();
+      expect(result).toBe(expected);
+    }
+    expect(step.run).toContain('node scripts/tiktok-public-counters.mjs --dry-run');
+    expect(step.run).not.toContain('date -u +%H');
+  });
+
   it('skips unrelated native lifecycle downloads in the bounded social workflows', () => {
     for (const [name, job] of [
       ['social-copy-experiment-config.yml', 'publish'],
