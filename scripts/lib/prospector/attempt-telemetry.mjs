@@ -1,6 +1,10 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 
 const unknown = { category: 'unknown', httpStatus: null };
+
+/** L'attempt in corso: `politeFetch` lo legge, senza passarlo di mano in mano. */
+export const attemptContext = new AsyncLocalStorage();
 const elapsed = (start) => Math.max(0, Math.round(performance.now() - start));
 
 export function attemptFetchOutcome(response) {
@@ -46,7 +50,8 @@ export function createAttemptObserver(phase, append, { dryRun = false } = {}) {
     const attempt = {
       async measureFetch(fetchPage) {
         const start = performance.now();
-        try { return await fetchPage(); } finally {
+        // Fuori dal contesto: la richiesta misurata qui non va contata due volte.
+        try { return await attemptContext.exit(fetchPage); } finally {
           fetchCount++;
           fetchMs += performance.now() - start;
         }
@@ -65,7 +70,7 @@ export function createAttemptObserver(phase, append, { dryRun = false } = {}) {
 
     append({ eventType: 'p9_attempt_started', ...startEntry, ...identity, at: new Date().toISOString() });
     try {
-      const result = await work(attempt);
+      const result = await attemptContext.run(attempt, () => work(attempt));
       if (outcome.category !== 'success') outcome = classify?.(result) ?? outcome;
       return result;
     } catch (error) {

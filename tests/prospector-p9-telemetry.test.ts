@@ -2,8 +2,22 @@ import { describe, expect, it } from 'vitest';
 import {
   createAttemptObserver, summarizeAttempts, traceAttemptOutcome,
 } from '../scripts/lib/prospector/attempt-telemetry.mjs';
+import { politeFetch } from '../scripts/lib/prospector/polite-fetch.mjs';
 
 describe('P9 attempt telemetry', () => {
+  it('counts the polite fetches a trace makes without being handed the attempt', async () => {
+    const events: Record<string, unknown>[] = [];
+    const trace = createAttemptObserver('trace', (event) => events.push(event));
+    // Un indirizzo non valido torna subito: nessuna richiesta di rete.
+    await trace(async () => { await politeFetch('non-un-url'); await politeFetch('non-un-url'); });
+    // Avvolta a mano, come fa la sintesi: una sola richiesta, contata una volta.
+    await trace((attempt) => attempt.measureFetch(() => politeFetch('non-un-url')));
+    await politeFetch('non-un-url');
+
+    const finished = events.filter((event) => event.eventType === 'p9_attempt_finished');
+    expect(finished.map((event) => event.politeFetchCount)).toEqual([2, 1]);
+  });
+
   it('reconciles 300 concurrent attempts and records only observed evidence', async () => {
     const events: Record<string, unknown>[] = [];
     const trace = createAttemptObserver('trace', (event) => events.push(event));
