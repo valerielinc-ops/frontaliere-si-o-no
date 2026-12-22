@@ -1,5 +1,6 @@
 /** Private observational pass over the P11 slice, with no output of tenant keys. */
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -76,7 +77,7 @@ function groups() {
 }
 
 /** Snapshots must contain the tracked platforms, candidates and crawler descriptors. */
-export function classifyHistoricalKeys(keys, { platforms, candidates, crawlers }) {
+export function classifyHistoricalKeys(keys, { platforms, candidates, crawlers }, sampling) {
   const registry = platforms?.platforms;
   if (!registry?.[PERSONIO] || !registry?.[REFLINE] || !candidates?.candidates
       || !Array.isArray(crawlers)) throw new Error('ATS inventory snapshots required');
@@ -102,8 +103,14 @@ export function classifyHistoricalKeys(keys, { platforms, candidates, crawlers }
         || input.some((key) => typeof key !== 'string' || !valid.test(key))) {
       throw new Error('Invalid private ATS keys');
     }
+    const excluded = sampling?.excluded?.[provider];
+    if (sampling !== undefined && (typeof sampling?.period !== 'string'
+        || !/^\d{4}-(?:0[1-9]|1[0-2])$/.test(sampling.period) || !(excluded instanceof Set))) {
+      throw new Error('Invalid ATS sampling options');
+    }
     const report = { historical_unique: 0, associated_or_crawler: 0, candidate: 0, p4_sample: 0, unseen: 0 };
-    const selected = [];
+    if (sampling) report.excluded = 0;
+    const eligible = [];
     for (const key of [...new Set(input)].sort()) {
       report.historical_unique += 1;
       if (acquired[provider].has(key)) report.associated_or_crawler += 1;
@@ -111,10 +118,18 @@ export function classifyHistoricalKeys(keys, { platforms, candidates, crawlers }
       else if (samples[provider].has(key)) report.p4_sample += 1;
       else {
         report.unseen += 1;
-        if (selected.length < MAX_PER_PROVIDER) selected.push(key);
+        if (excluded?.has(key)) report.excluded += 1;
+        else eligible.push(key);
       }
     }
-    return [provider, { report, selected }];
+    const ordered = sampling ? eligible
+      .map((key) => ({
+        key,
+        rank: createHash('sha256').update(JSON.stringify([sampling.period, provider, key])).digest(),
+      }))
+      .sort((a, b) => Buffer.compare(a.rank, b.rank))
+      .map(({ key }) => key) : eligible;
+    return [provider, { report, selected: ordered.slice(0, MAX_PER_PROVIDER) }];
   }));
 }
 
@@ -127,7 +142,7 @@ function makeReader(fetchImpl, clock, sleep) {
   async function get(url, robotsRequest = false) {
     const pathname = url.pathname;
     const allowedHost = url.hostname === REFLINE_HOST || PERSONIO_HOST.test(url.hostname);
-    if (!httpsUrl(url.href) || !allowedHost || url.search || url.hash) return null;
+    if (!httpsUrl(url.href) || !allowedHost || url.search || url.hash) return { reason: 'url_policy' };
     if (!robotsRequest) {
       if (!robots.has(url.origin)) {
         const response = await get(new URL('/robots.txt', url), true);
@@ -136,17 +151,18 @@ function makeReader(fetchImpl, clock, sleep) {
         const html = typeof text === 'string' && /^\s*</.test(text);
         const policy = response?.status === 404 ? parseRobots('')
           : response?.status === 200 && !delay && !html ? parseRobots(text) : null;
-        robots.set(url.origin, policy);
+        robots.set(url.origin, { policy, reason: response.reason ?? 'robots_policy' });
       }
-      const policy = robots.get(url.origin);
-      if (!policy || !robotsAllows(policy, pathname)) return null;
+      const { policy, reason } = robots.get(url.origin);
+      if (!policy) return { reason };
+      if (!robotsAllows(policy, pathname)) return { reason: 'robots_denied' };
     }
-    if (metrics.requests >= MAX_REQUESTS || metrics.body_bytes >= MAX_TOTAL_BODY) return null;
+    if (metrics.requests >= MAX_REQUESTS || metrics.body_bytes >= MAX_TOTAL_BODY) return { reason: 'resource_limit' };
     const gap = lastStart + GAP_MS - clock();
-    if (clock() - started + Math.max(0, gap) >= MAX_TIME_MS) return null;
+    if (clock() - started + Math.max(0, gap) >= MAX_TIME_MS) return { reason: 'resource_limit' };
     if (gap > 0) await sleep(gap);
     const deadline = MAX_TIME_MS - (clock() - started);
-    if (deadline < 1 || clock() - lastStart < GAP_MS) return null;
+    if (deadline < 1 || clock() - lastStart < GAP_MS) return { reason: 'resource_limit' };
     lastStart = clock();
     metrics.requests += 1;
     const signal = AbortSignal.timeout(Math.min(REQUEST_MS, deadline));
@@ -156,16 +172,22 @@ function makeReader(fetchImpl, clock, sleep) {
       });
       if (response.status !== 200) {
         void response.body?.cancel().catch(() => {});
-        return response.status === 404 && robotsRequest ? { status: 404 } : null;
+        if (response.status === 404 && robotsRequest) return { status: 404 };
+        return { reason: response.status >= 300 && response.status < 400 ? 'redirect' : 'http_error' };
       }
       const limit = Math.min(robotsRequest ? 64 * 1024 : MAX_BODY, MAX_TOTAL_BODY - metrics.body_bytes);
       const size = response.headers?.get('content-length');
       if (size != null && (!/^\d+$/.test(size) || Number(size) > limit)) {
         void response.body?.cancel().catch(() => {});
-        return null;
+        return { reason: /^\d+$/.test(size) ? 'resource_limit' : 'invalid_format' };
       }
-      const reader = response.body?.getReader({ mode: 'byob' });
-      if (!reader) return null;
+      let reader;
+      try {
+        reader = response.body?.getReader({ mode: 'byob' });
+      } catch {
+        return { reason: 'invalid_format' };
+      }
+      if (!reader) return { reason: 'invalid_format' };
       const decoder = new TextDecoder('utf-8', { fatal: true });
       let text = '';
       let received = 0;
@@ -173,17 +195,21 @@ function makeReader(fetchImpl, clock, sleep) {
         while (received < limit) {
           const window = new Uint8Array(Math.min(16 * 1024, limit - received));
           const { value, done } = await reader.read(window);
-          if (done) return { status: 200, text: text + decoder.decode() };
-          metrics.body_bytes += value.byteLength;
-          received += value.byteLength;
-          text += decoder.decode(value, { stream: true });
+          try {
+            if (done) return { status: 200, text: text + decoder.decode() };
+            metrics.body_bytes += value.byteLength;
+            received += value.byteLength;
+            text += decoder.decode(value, { stream: true });
+          } catch {
+            return { reason: 'invalid_format' };
+          }
         }
-        return null;
+        return { reason: 'resource_limit' };
       } finally {
         void reader.cancel().catch(() => {});
       }
-    } catch {
-      return null;
+    } catch (error) {
+      return { reason: signal.aborted || error?.name === 'TimeoutError' ? 'timeout' : 'network_error' };
     }
   }
   return { get, metrics };
@@ -214,67 +240,71 @@ function confirmsDetail(html, url, offer, employer, now) {
   return places.length === 1 && workplaceMatches(places[0], offer.workplace);
 }
 
+const insufficientProof = { outcome: 'inconclusive', reason: 'insufficient_proof' };
+
+function detailOutcome(detail, url, offer, employer, now) {
+  if (detail.reason) return { outcome: 'inconclusive', reason: detail.reason };
+  return confirmsDetail(detail.text, url, offer, employer, now)
+    ? { outcome: 'confirmed_ch', reason: 'confirmed_ch' } : insufficientProof;
+}
+
 async function personioProbe(host, read, now) {
   const feed = await read(new URL(`https://${host}/xml`));
-  if (!feed || /<!\s*(?:DOCTYPE|ENTITY)\b/i.test(feed.text)
-      || XMLValidator.validate(feed.text) !== true) return 'unavailable';
+  if (feed.reason) return { outcome: 'unavailable', reason: feed.reason };
+  if (/<!\s*(?:DOCTYPE|ENTITY)\b/i.test(feed.text) || XMLValidator.validate(feed.text) !== true) {
+    return { outcome: 'unavailable', reason: 'invalid_format' };
+  }
   const parser = new XMLParser({ parseTagValue: false, processEntities: false });
   const positions = asArray(parser.parse(feed.text)?.['workzag-jobs']?.position);
-  if (!positions.length) return 'inconclusive';
+  if (!positions.length) return insufficientProof;
   const employers = positions.map((position) => normalize(position?.subcompany));
-  if (looksLikeAggregator(employers.map((company) => ({ company })), host).aggregator) return 'aggregator';
+  if (looksLikeAggregator(employers.map((company) => ({ company })), host).aggregator) return { outcome: 'aggregator', reason: 'aggregator' };
   const employer = employers[0];
-  if (!employer || employers.some((name) => name !== employer) || NEGATIVE_NAME.test(employer)) return 'inconclusive';
+  if (!employer || employers.some((name) => name !== employer) || NEGATIVE_NAME.test(employer)) return insufficientProof;
   const job = positions.map((position) => normalizePersonioJob(position)).find((entry) =>
     NUMERIC_ID.test(entry.jobReqId) && entry.title && entry.location && !NEGATIVE_NAME.test(entry.title));
-  if (!job) return 'inconclusive';
+  if (!job) return insufficientProof;
   const url = new URL(`https://${host}/job/${job.jobReqId}`);
-  const detail = await read(url);
-  return detail && confirmsDetail(detail.text, url, { title: job.title, workplace: job.location }, employer, now)
-    ? 'confirmed_ch' : 'inconclusive';
+  return detailOutcome(await read(url), url, { title: job.title, workplace: job.location }, employer, now);
 }
 
 async function reflineProbe(tenant, read, now) {
   const host = REFLINE_HOST;
   const listing = await read(new URL(`https://${host}/${tenant}/positions.html`));
-  if (!listing) return 'unavailable';
+  if (listing.reason) return { outcome: 'unavailable', reason: listing.reason };
   const recognizableEmployer = /<title\b/i.test(listing.text) || /og:site_name/i.test(listing.text);
   const employer = recognizableEmployer ? employerNameFromPage(listing.text, host) : '';
   if (!employer || ['apply', 'refline', host].includes(normalize(employer))
-      || NEGATIVE_NAME.test(employer)) return 'inconclusive';
+      || NEGATIVE_NAME.test(employer)) return insufficientProof;
   const offer = parseReflineListing(listing.text, { listingHost: host, tenant }).find((entry) =>
     entry.title && entry.workplace && !NEGATIVE_NAME.test(entry.title));
-  if (!offer) return 'inconclusive';
+  if (!offer) return insufficientProof;
   const url = httpsUrl(offer.url);
   if (!url || url.hostname !== host || url.search || url.hash
-      || !new RegExp(`^/${tenant}/[A-Za-z0-9]+/pub/\\d+(?:/index\\.html)?$`).test(url.pathname)) return 'inconclusive';
-  const detail = await read(url);
-  return detail && confirmsDetail(detail.text, url, offer, employer, now)
-    ? 'confirmed_ch' : 'inconclusive';
+      || !new RegExp(`^/${tenant}/[A-Za-z0-9]+/pub/\\d+(?:/index\\.html)?$`).test(url.pathname)) return insufficientProof;
+  return detailOutcome(await read(url), url, offer, employer, now);
 }
 
 /** Fixture-first API. The caller must supply a vetted one-attempt transport. */
 export async function observeHistoricalAtsKeys(keys, snapshots, {
-  fetchImpl, clock = Date.now, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  fetchImpl, sampling, clock = Date.now, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 } = {}) {
   if (typeof fetchImpl !== 'function') throw new Error('Vetted observer transport required');
-  const selected = classifyHistoricalKeys(keys, snapshots);
+  const selected = classifyHistoricalKeys(keys, snapshots, sampling);
   const { get, metrics } = makeReader(fetchImpl, clock, sleep);
   const providers = {};
   for (const provider of PROVIDERS) {
     const { report, selected: candidates } = selected[provider];
     const outcomes = { confirmed_ch: 0, inconclusive: 0, unavailable: 0, aggregator: 0 };
+    const terminalReasons = {};
+    const probe = provider === PERSONIO ? personioProbe : reflineProbe;
     for (const key of candidates) {
-      const probe = provider === PERSONIO ? personioProbe : reflineProbe;
-      let outcome;
-      try {
-        outcome = await probe(key, get, clock());
-      } catch {
-        outcome = 'inconclusive';
-      }
+      const { outcome, reason } = await probe(key, get, clock())
+        .catch(() => ({ outcome: 'inconclusive', reason: 'probe_error' }));
       outcomes[outcome] += 1;
+      terminalReasons[reason] = (terminalReasons[reason] ?? 0) + 1;
     }
-    providers[provider] = { ...report, selected: candidates.length, ...outcomes };
+    providers[provider] = { ...report, selected: candidates.length, ...outcomes, terminal_reasons: terminalReasons };
   }
   return { providers, ...metrics };
 }
