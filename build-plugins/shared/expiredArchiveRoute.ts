@@ -93,32 +93,36 @@ type ExpiredRouteEmissionClaim =
       canton: string;
     };
 
+/** `routeClaims`: the entry's expired route claims (all, or every claim of `slug`), when already derived. */
 export function resolveExpiredCanonicalRouteForEmission(
   entry: ExpiredArchiveRouteSource | null | undefined,
   locale: ExpiredArchiveRouteLocale,
   slug: string,
+  routeClaims?: ExpiredArchiveRouteClaims,
 ): ExpiredRouteEmissionClaim {
-  const claim = resolveExpiredCanonicalRouteClaim(entry, locale, slug);
+  const claim = resolveExpiredCanonicalRouteClaim(entry, locale, slug, routeClaims);
   if (claim.kind === 'missing') return { kind: 'missing' };
   if (claim.kind !== 'resolved') return { kind: 'unknown' };
   const path = `/${claim.path.split('/').filter(Boolean).join('/')}/`;
-  if (resolveArchiveRouteCanton(entry, locale, slug, path) !== claim.canton) {
+  if (resolveArchiveRouteCanton(entry, locale, slug, path, routeClaims) !== claim.canton) {
     return { kind: 'unknown' };
   }
   return { kind: 'resolved', locale, slug, path, canton: claim.canton };
 }
 
+/** `routeClaims`: as in resolveExpiredCanonicalRouteForEmission. */
 export function resolveExpiredRouteForEmission(
   entry: ExpiredArchiveRouteSource | null | undefined,
   locale: ExpiredArchiveRouteLocale,
   slug: string,
+  routeClaims?: ExpiredArchiveRouteClaims,
 ): ExpiredRouteEmissionClaim {
-  const exact = resolveExpiredCanonicalRouteForEmission(entry, locale, slug);
+  const exact = resolveExpiredCanonicalRouteForEmission(entry, locale, slug, routeClaims);
   if (exact.kind !== 'missing') return exact;
-  const canton = resolveArchiveRouteCanton(entry, locale, slug);
+  const canton = resolveArchiveRouteCanton(entry, locale, slug, undefined, routeClaims);
   if (!canton) return { kind: 'unknown' };
   const path = buildCanonicalJobDetailPath(locale, canton, slug);
-  if (resolveArchiveRouteCanton(entry, locale, slug, path) !== canton) {
+  if (resolveArchiveRouteCanton(entry, locale, slug, path, routeClaims) !== canton) {
     return { kind: 'unknown' };
   }
   return { kind: 'resolved', locale, slug, path, canton };
