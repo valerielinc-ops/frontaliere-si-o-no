@@ -290,3 +290,146 @@ class PilotTest(unittest.TestCase):
         paced(LOCATORS[0].path, {"Range": "bytes=-8"})
         paced(LOCATORS[1].path, {"Range": "bytes=-8"})
         self.assertEqual([stamp for _, stamp in starts], [0, 0.5, 1])
+
+
+class HistoricalCensusTest(unittest.TestCase):
+    def setUp(self):
+        from contextlib import contextmanager
+        import gzip
+        from hashlib import sha256
+
+        import commoncrawl_parquet_pilot as pilot
+
+        self.pilot = pilot
+        self.manifests = {}
+        self.shards = {}
+        self.reads = []
+        self.receipts = []
+        for index, crawl in enumerate(("CC-MAIN-2026-51", "CC-MAIN-2026-47")):
+            duplicate = "alpha.jobs.personio.com"
+            distinct = f"fixture-{index}.jobs.personio.com"
+            hosts = [duplicate, distinct, "apply.refline.ch", "apply.refline.ch"]
+            sink = pa.BufferOutputStream()
+            pq.write_table(pa.table({
+                "url": [f"https://{duplicate}/a", f"https://{distinct}/b",
+                        "https://apply.refline.ch/012/c", "https://apply.refline.ch/12/d"],
+                "url_host_name": hosts,
+                "fetch_status": [200] * len(hosts),
+            }), sink, row_group_size=2)
+            content = sink.getvalue().to_pybytes()
+            metadata = pq.read_metadata(pa.BufferReader(content))
+            filename = pilot.LOCATORS[index].filename
+            locators = tuple(pilot.Locator(
+                provider, filename, ETAG, len(content),
+                sum(metadata.row_group(i).column(c).total_compressed_size for c in range(3)), i,
+            ) for i, provider in enumerate(("personio.com", "refline.ch")))
+            prefix = f"/cc-index/table/cc-main/warc/crawl={crawl}/subset=warc/"
+            archive = gzip.compress((prefix[1:] + filename + "\n").encode("ascii"))
+            receipt = pilot.CollectionReceipt(crawl, sha256(archive).hexdigest(), 1, locators)
+            self.receipts.append(receipt)
+            self.manifests[receipt.manifest_path] = archive
+            self.shards[prefix + filename] = FixtureTransport(content)
+
+        @contextmanager
+        def request(path, headers):
+            self.reads.append(path)
+            if path in self.manifests:
+                archive = self.manifests[path]
+                with FakeResponse(archive) as body:
+                    body.status = 200
+                    body.headers = {"Content-Length": str(len(archive))}
+                    body.counts = []
+                    yield body
+            else:
+                with self.shards[path](headers) as body:
+                    yield body
+
+        self.request = request
+
+    def test_dedupes_each_provider_across_collections_and_accounts_for_bytes(self):
+        report = self.pilot.run_historical_census(self.receipts, request=self.request)
+        self.assertEqual(report["providers"], {
+            "personio.com": {"groups": 2, "rows": 4, "matching_http_200": 4, "historical_tenants": 3},
+            "refline.ch": {"groups": 2, "rows": 4, "matching_http_200": 4, "historical_tenants": 2},
+        })
+        self.assertEqual(report["requests"], len(self.reads))
+        self.assertEqual(report["requests"], 26)
+        self.assertEqual(report["groups"], 4)
+        self.assertTrue(report["partial"])
+        self.assertEqual(report["manifest_bytes"], sum(map(len, self.manifests.values())))
+        self.assertEqual(report["total_http_body_bytes"], report["manifest_bytes"] +
+                         sum(hi - lo for transport in self.shards.values() for lo, hi in transport.requests))
+        self.assertNotIn("alpha", repr(report))
+        self.assertNotIn("/012", repr(report))
+        self.assertEqual(report["live_verified"], 0)
+
+    def test_invalid_receipts_fail_before_any_transport(self):
+        from dataclasses import replace
+
+        first, second = self.receipts
+        valid, other = first.locators
+        cases = (
+            ([first], "two collection"),
+            ([first, first], "invalid collection"),
+            ([replace(first, version=2), second], "invalid collection"),
+            ([replace(first, columns=("url",)), second], "invalid collection"),
+            ([replace(first, locators=(replace(valid, filename="../not-allowed"),)), second],
+             "invalid census locator"),
+            ([replace(first, locators=(valid, replace(other, ordinal=valid.ordinal))), second],
+             "duplicate census locator"),
+            ([replace(first, locators=(valid, replace(other, etag='"other"'))), second],
+             "conflicting census shard versions"),
+            ([replace(first, locators=(valid, other, replace(valid, ordinal=2))), second], "budget"),
+            ([replace(first, locators=(replace(valid, size=self.pilot.MAX_BYTES + 1,
+                                             chunk_bytes=self.pilot.MAX_BYTES),)), second], "budget"),
+        )
+        for receipts, reason in cases:
+            with self.subTest(reason=reason), self.assertRaisesRegex(SliceError, reason):
+                self.pilot.run_historical_census(receipts, request=self.request)
+        self.assertEqual(self.reads, [])
+
+    def test_rejects_changed_manifest_or_shard_before_reading_chunks(self):
+        from dataclasses import replace
+
+        first, second = self.receipts
+        with self.assertRaisesRegex(SliceError, "digest mismatch"):
+            self.pilot.run_historical_census(
+                [first, replace(second, manifest_sha256="0" * 64)], request=self.request,
+            )
+        self.assertEqual(self.reads, [first.manifest_path, second.manifest_path])
+        self.reads.clear()
+        transport = next(iter(self.shards.values()))
+        transport.mutate = lambda response: response.headers.update(ETag='"changed"')
+        with self.assertRaisesRegex(SliceError, "ETag mismatch"):
+            self.pilot.run_historical_census(self.receipts, request=self.request)
+        self.assertEqual(len(self.reads), 3)
+        self.assertEqual(transport.read_sizes, [])
+
+    def test_rejects_duplicate_range_headers_from_injected_transport(self):
+        from email.message import Message
+
+        def duplicate(response):
+            headers = Message()
+            for key, value in response.headers.items():
+                headers[key] = value
+            headers["ETag"] = '"ambiguous"'
+            response.headers = headers
+
+        transport = next(iter(self.shards.values()))
+        transport.mutate = duplicate
+        with self.assertRaisesRegex(SliceError, "duplicate response header"):
+            self.pilot.run_historical_census(self.receipts, request=self.request)
+        self.assertEqual(len(self.reads), 3)
+        self.assertEqual(transport.read_sizes, [])
+
+    def test_combined_manifest_and_projection_cap_precedes_all_shard_reads(self):
+        from dataclasses import replace
+
+        first, second = self.receipts
+        valid = first.locators[0]
+        chunks = self.pilot.MAX_BYTES - sum(loc.chunk_bytes for loc in second.locators) - 1
+        oversized = replace(valid, chunk_bytes=chunks, size=chunks + 1)
+        with self.assertRaisesRegex(SliceError, "budget exceeded after manifests"):
+            self.pilot.run_historical_census([replace(first, locators=(oversized,)), second],
+                                              request=self.request)
+        self.assertEqual(self.reads, [first.manifest_path, second.manifest_path])
