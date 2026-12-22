@@ -264,6 +264,7 @@ import { readJobsData, cantonArchivePageCount } from './shared/cantonArchivePlan
 import { markCantonCompanyHub } from './shared/cantonCompanyHubRegistry';
 import { markCantonSectorPage } from './shared/cantonSectorPageRegistry';
 import { COMPANY_CANTON_NOINDEX_BRIDGE_MARKER } from './shared/companyCantonBridgeMarker.mjs';
+import { JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER } from './shared/jobBoardEditorialBridgeMarker.mjs';
 import { buildEditorialBelowFloorBridgeHtml } from './shared/editorialBelowFloorBridge';
 import {
  hasNoindexRobotsMeta,
@@ -7607,11 +7608,19 @@ ${companyFollowHtml}
  // canton-index loop below, which now ships a complete `index,follow` page
  // rather than a threshold-gated bridge -- so it is always a live target.
  let editorialBelowFloorBridges = 0;
- const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string): void => {
+ const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string, localize = false): void => {
  const section = buildCantonAwareSection(locale, canton);
  const targetPath = withSlash(`${localePrefix[locale]}/${section}`.replace(/\/+/g, '/'));
  const canonicalPath = withSlash(`${localePrefix[locale]}/${section}/${slug}`.replace(/\/+/g, '/'));
- const html = buildEditorialBelowFloorBridgeHtml(locale, targetPath);
+ const html = localize
+  ? buildEditorialBelowFloorBridgeHtml(locale, targetPath)
+  : buildCanonicalBridgePage({
+    canonicalUrl: `${BASE_URL}${targetPath}`,
+    pathLabel: targetPath,
+    body: `${JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER} Questa URL ha una versione aggiornata. Apri la pagina canonica per consultare il contenuto corretto.`,
+    lang: locale,
+    noindex: true,
+  });
  const relPath = canonicalPath.slice(1).replace(/\/$/, '');
  const dir = np.join(distDir, relPath);
  const dirIndex = np.join(dir, 'index.html');
@@ -7626,7 +7635,7 @@ ${companyFollowHtml}
  }
  editorialBelowFloorBridges++;
  };
- const reserveAndEmitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string): void => {
+ const reserveAndEmitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string, localize = false): void => {
  // Reserve the route on every locale shard so later search/keyword sitemap
  // decisions see the noindex bridge even when its owning page is elsewhere.
  editorialSearchSlugsByLocale.get(locale)?.add(slug);
@@ -7634,7 +7643,7 @@ ${companyFollowHtml}
   locale,
   withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, canton)}/${slug}`.replace(/\/+/g, '/')),
  );
- if (shouldEmitLocale(locale)) emitEditorialBelowFloorBridge(locale, canton, slug);
+ if (shouldEmitLocale(locale)) emitEditorialBelowFloorBridge(locale, canton, slug, localize);
  };
 
  for (const editorialCanton of EDITORIAL_CANTONS) {
@@ -8298,7 +8307,7 @@ ${staticAnalyticsHtml}
  );
  if (!isIndexableLocalePage('it', intentIndexableLocales)) {
  for (const locale of localeList) {
- reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, getJobIntentLandingSlug(locale, intentKey));
+ reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, getJobIntentLandingSlug(locale, intentKey), intentKey === 'weekend');
  }
  continue;
  }

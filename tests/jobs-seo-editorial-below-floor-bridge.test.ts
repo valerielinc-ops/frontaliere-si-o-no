@@ -30,7 +30,7 @@ const editorialBridgeSource = readFileSync(resolve(__dirname, '../build-plugins/
 
 describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
   it('defines the shared editorial below-floor bridge helper', () => {
-    expect(source).toContain('const emitEditorialBelowFloorBridge = (locale: \'it\' | \'en\' | \'de\' | \'fr\', canton: string, slug: string): void => {');
+    expect(source).toContain('const emitEditorialBelowFloorBridge = (locale: \'it\' | \'en\' | \'de\' | \'fr\', canton: string, slug: string, localize = false): void => {');
   });
 
   it('uses localized copy for a noindex bridge that links back to the canton hub', () => {
@@ -42,7 +42,8 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
 
     expect(buildEditorialBelowFloorBridgeHtml('it', '/cerca-lavoro-ticino/'))
       .toContain('https://frontaliereticino.ch/cerca-lavoro-ticino/');
-    expect(source).toContain('const html = buildEditorialBelowFloorBridgeHtml(locale, targetPath);');
+    expect(source).toContain('? buildEditorialBelowFloorBridgeHtml(locale, targetPath)');
+    expect(source).toContain('body: `${JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER} Questa URL ha una versione aggiornata. Apri la pagina canonica per consultare il contenuto corretto.`');
   });
 
   it('keeps below-floor intent bridges out of the sitemap', () => {
@@ -54,7 +55,9 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
     expect(bridgeStart).toBeGreaterThan(intentStart);
     expect(bridgeContinue).toBeGreaterThan(bridgeStart);
     expect(sitemapEntry).toBeGreaterThan(bridgeContinue);
-    expect(source.slice(bridgeStart, bridgeContinue)).toContain('reserveAndEmitEditorialBelowFloorBridge(');
+    expect(source.slice(bridgeStart, bridgeContinue)).toContain(
+      "reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, getJobIntentLandingSlug(locale, intentKey), intentKey === 'weekend');",
+    );
     expect(source.slice(bridgeStart, bridgeContinue)).not.toContain('pushEditorialSitemapEntry(');
   });
 
@@ -67,7 +70,6 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
     for (const slugGetter of expectedSlugGetters) {
       expect(source).toContain(`reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, ${slugGetter});`);
     }
-    expect(source).toContain('reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, getJobIntentLandingSlug(locale, intentKey));');
     // Care-variant has two distinct below-floor sites (the shared canton
     // floor-check and the cluster-specific zero-jobs check) that both bridge
     // via the same careClusterSlug(...) call -- both must be wired.
@@ -112,14 +114,14 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
 
   it('every below-floor bridge uses the canton-aware section and the right noindex contract', () => {
     for (const helperStart of [
-      "const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string): void => {",
+      "const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string, localize = false): void => {",
       "const emitCompanyCityBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, fullSlug: string): void => {",
     ]) {
       const startIdx = source.indexOf(helperStart);
       expect(startIdx).toBeGreaterThan(-1);
       const body = source.slice(startIdx, startIdx + 800);
       expect(body).toContain('buildCantonAwareSection(locale, canton)');
-      expect(helperStart === "const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string): void => {"
+      expect(helperStart === "const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string, localize = false): void => {"
         ? editorialBridgeSource
         : body).toContain('noindex: true');
     }
@@ -175,7 +177,7 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
     expect(editorialStart).toBeGreaterThan(-1);
     expect(editorialEnd).toBeGreaterThan(editorialStart);
     expect(source.slice(editorialStart, editorialEnd)).toContain(
-      'if (shouldEmitLocale(locale)) emitEditorialBelowFloorBridge(locale, canton, slug);',
+      'if (shouldEmitLocale(locale)) emitEditorialBelowFloorBridge(locale, canton, slug, localize);',
     );
     expect(source.match(/\bemitEditorialBelowFloorBridge\(/g)).toHaveLength(1);
     expect(source.match(/\breserveAndEmitEditorialBelowFloorBridge\(locale, editorialCanton,/g)).toHaveLength(6);
