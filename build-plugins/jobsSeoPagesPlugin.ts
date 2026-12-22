@@ -179,6 +179,7 @@ import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
 import { buildGscKeywordThinBody, GSC_KEYWORD_THIN_HEAD_SCRIPT } from './shared/gscKeywordThinShell';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
+import { composeExpiredJobCoreParts } from './shared/expiredJobCoreHtml';
 import { JOB_SECTION_PATH_RX } from '../scripts/lib/job-section-path.mjs';
 import { resetEdgeServedPaths } from './shared/edgeServedPaths';
 import { editorialSitemapEmitGate } from './shared/editorialSitemapEmitGate';
@@ -16773,6 +16774,15 @@ ${staticAnalyticsHtml}
  ? __slCandidatePaths
  : [...__slCandidatePaths, __slItLegacyMirror];
  const __slKeepProse = trafficFilter.hasTrafficEvidence(__slProsePaths);
+ // Description and facts of this job, the same for the static page and the edge record.
+ const composeExpiredCore = (): string[] => composeExpiredJobCoreParts({
+  locale, esc, hasRealTitle, unknownDetailsHeading: unknownCopy.details,
+  jobTitle, jobCompany, jobLocation, displayCanton, jobDescription, jobRequirements,
+  salaryText: hasRealTitle && jobSalaryMin !== undefined
+   ? formatActiveJobSalaryText(locale, jobSalaryMin, jobSalaryMax ?? Number.NaN, jobSalaryCurrency, jobSalarySource)
+   : '',
+  jobContract, jobSector, jobDatePosted, jobExpiredAt,
+ });
  // Not decideMulti(...).reason === 'has-traffic': that returns 'no-pattern' for a class
  // with no approved pattern (soft-landing-expired has none) and so was always false.
  // In a requested section every expired page gets a record, also when it stays
@@ -16853,6 +16863,11 @@ ${staticAnalyticsHtml}
     ],
     titleByLocale: recordedJobTitleByLocale,
     slugByLocale: ejData?.slugByLocale || gscInfo?.slugByLocale || {},
+    // Only a requested section can be served from the edge: there the record
+    // carries the whole job, elsewhere it would only grow the dataset.
+    ...(expiredJobEdgeRequestedSections.includes(section)
+     ? { contentHtml: composeExpiredCore().join('\n'), payload: expiredDataObj }
+     : {}),
    });
    if (added) {
     expiredJobEdgeRecordCount++;
@@ -17047,27 +17062,7 @@ ${staticAnalyticsHtml}
  // infer tax/permit facts from a location parsed out of a historical slug.
 
  // Static archives retain the full original description, just like active details.
- staticBodyParts.push('<div class="ft-expired-description">');
- if (jobDescription.trim() || jobRequirements.length) {
- staticBodyParts.push(renderJobDescriptionContent(jobDescription, locale, jobRequirements));
- }
- staticBodyParts.push('</div>');
-
- // --- Job details section ---
- const detailsHeading = !hasRealTitle ? unknownCopy.details : locale === 'it' ? 'Dettagli dell\'offerta' : locale === 'en' ? 'Job details' : locale === 'de' ? 'Stellendetails' : 'D\u00e9tails de l\'offre';
- const detailItems: string[] = [];
- if (jobCompany) detailItems.push(`<li><strong>${locale === 'it' ? 'Azienda' : locale === 'en' ? 'Company' : locale === 'de' ? 'Unternehmen' : 'Entreprise'}:</strong> ${esc(jobCompany)}</li>`);
- detailItems.push(`<li><strong>${locale === 'it' ? 'Posizione' : locale === 'en' ? 'Position' : locale === 'de' ? 'Position' : 'Poste'}:</strong> ${esc(jobTitle)}</li>`);
- if (jobLocation) detailItems.push(`<li><strong>${locale === 'it' ? 'Sede' : locale === 'en' ? 'Location' : locale === 'de' ? 'Standort' : 'Lieu'}:</strong> ${esc(jobLocation)}${hasRealTitle ? `, ${esc(displayCanton)}` : ''}</li>`);
- const staticSalaryText = hasRealTitle && jobSalaryMin !== undefined
-  ? formatActiveJobSalaryText(locale, jobSalaryMin, jobSalaryMax ?? Number.NaN, jobSalaryCurrency, jobSalarySource)
-  : '';
- if (staticSalaryText) detailItems.push(`<li><strong>${locale === 'it' ? 'Stipendio' : locale === 'en' ? 'Salary' : locale === 'de' ? 'Gehalt' : 'Salaire'}:</strong> ${esc(staticSalaryText)}</li>`);
- if (hasRealTitle && jobContract) detailItems.push(`<li><strong>${locale === 'it' ? 'Tipo contratto' : locale === 'en' ? 'Contract type' : locale === 'de' ? 'Vertragsart' : 'Type de contrat'}:</strong> ${esc(jobContract)}</li>`);
- if (hasRealTitle && jobSector) detailItems.push(`<li><strong>${locale === 'it' ? 'Settore' : locale === 'en' ? 'Sector' : locale === 'de' ? 'Branche' : 'Secteur'}:</strong> ${esc(jobSector)}</li>`);
- if (hasRealTitle && jobDatePosted) detailItems.push(`<li><strong>${locale === 'it' ? 'Pubblicata il' : locale === 'en' ? 'Posted on' : locale === 'de' ? 'Ver\u00f6ffentlicht am' : 'Publi\u00e9e le'}:</strong> ${esc(jobDatePosted.slice(0, 10))}</li>`);
- if (hasRealTitle && jobExpiredAt) detailItems.push(`<li><strong>${locale === 'it' ? 'Scaduta il' : locale === 'en' ? 'Expired on' : locale === 'de' ? 'Abgelaufen am' : 'Expir\u00e9e le'}:</strong> ${esc(jobExpiredAt.slice(0, 10))}</li>`);
- staticBodyParts.push(`<section class="ft-expired-details"><h2>${esc(detailsHeading)}</h2><ul>${detailItems.join('')}</ul></section>`);
+ staticBodyParts.push(...composeExpiredCore());
 
  // --- Same-company active jobs ---
  if (sameCompanyActiveJobs.length > 0) {
