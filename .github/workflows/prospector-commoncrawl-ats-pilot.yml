@@ -71,6 +71,7 @@ jobs:
             /build-plugins/shared/cantonResolvers.mjs
             /build-plugins/shared/companyHqAddresses.mjs
             /data/canton-municipalities.json
+            /data/canton-url-slugs.json
             /data/swiss-canton-salary-index.json
             /data/swiss-locality-postal-codes.json
             /data/swiss-postal-code-index.json
