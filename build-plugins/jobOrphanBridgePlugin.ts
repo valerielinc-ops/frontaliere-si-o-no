@@ -76,7 +76,7 @@ import { buildBridgeBreadcrumbLd, JOBS_SECTION_LABEL } from './shared/bridgeBrea
 import { renderBridgePageProse } from './shared/bridgePageProse';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
 import { JOB_ORPHAN_NOINDEX_BRIDGE_MARKER } from './shared/jobOrphanNoindexBridgeMarker.mjs';
-import { getJobSitemapAllowlist } from './shared/buildSignals';
+import { getJobSitemapAllowlist, jobsSeoPagesFlushed, shouldAwaitJobsSeoPagesFlushed } from './shared/buildSignals';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import type { Locale } from '../services/i18n';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
@@ -366,6 +366,9 @@ export function jobOrphanBridgePlugin(
       order: 'post',
       sequential: true,
       handler: async () => {
+      // The paths served from the edge dataset are known only when the jobs plugin
+      // is done; a bridge written before that would hide the archived job.
+      if (shouldAwaitJobsSeoPagesFlushed()) await jobsSeoPagesFlushed;
       const dataPath = path.join(rootDir, 'data', 'gsc-job-orphans.json');
       if (!fs.existsSync(dataPath)) {
         console.warn('\x1b[33m[job-orphan-bridge]\x1b[0m data/gsc-job-orphans.json missing — skipping');
