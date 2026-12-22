@@ -12,6 +12,10 @@ const options = { mask, use: 'prospector' };
 const query = { textQuery: 'Synthetic Place' };
 const fixed = Date.parse('2026-12-10T09:00:00Z');
 const root = 'placesSpendLedger';
+const batchId = 'first-lot';
+const batchPath = `${root}/p13/batches/${batchId}`;
+const idMask = 'places.id,nextPageToken';
+const idsOnly = classifyPlacesMask('text', idMask).id;
 
 function storage(initial = {}) {
   const docs = new Map<string, any>(Object.entries(initial));
@@ -54,9 +58,11 @@ function storage(initial = {}) {
 function monthState(requests = 1_000, recurringMicros = 0, limit = 10_000, month = '2026-12') {
   return {
     version: 1, month, reconciled: true, recurringMicros,
-    sku: { [enterprise]: { requests, limit } },
-    usedByUse: { prospector: { [enterprise]: 0 }, seco_backlog: { [enterprise]: 0 } },
-    limitsByUse: { prospector: { [enterprise]: limit }, seco_backlog: { [enterprise]: limit } },
+    sku: { [enterprise]: { requests, limit }, [idsOnly]: { requests: 0, limit } },
+    usedByUse: { prospector: { [enterprise]: 0, [idsOnly]: 0 }, seco_backlog: { [enterprise]: 0, [idsOnly]: 0 } },
+    limitsByUse: {
+      prospector: { [enterprise]: limit, [idsOnly]: limit }, seco_backlog: { [enterprise]: limit, [idsOnly]: limit },
+    },
   };
 }
 
@@ -67,7 +73,7 @@ function setup(state = monthState(), now = () => fixed) {
     [`${root}/seco-backlog`]: { version: 1, enabled: true, spentMicros: 99_965_000 },
   });
   const ledger = createPlacesLedger({ getDb: async () => db, now });
-  return { ledger, docs, monthPath };
+  return { ledger, db, docs, monthPath };
 }
 
 describe('Places SKU', () => {
@@ -178,6 +184,113 @@ describe('atomic Places spend', () => {
     expect(await client.searchText(query, options)).toEqual({ ok: false, reason: 'http', status });
     expect(await client.searchText(query, options)).toEqual({ ok: false, reason: 'stopped', status });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('durable Places batch reservations', () => {
+  const batchOptions = { ...options, batchId };
+  const openBatch = (attempts: number, use = 'prospector', month = '2026-12') => ({
+    version: 1, status: 'open', use, month, attempts, freeOnly: true,
+  });
+
+  it('counts IDs Only and retries and enforces the cap across concurrent runners and restart', async () => {
+    const { db, ledger, docs, monthPath } = setup();
+    docs.set(batchPath, openBatch(498));
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockImplementation(async () => Response.json({ places: [] }));
+    const client = (placesLedger = ledger) => createPlacesClient({
+      apiKey: 'test', enabled: true, ledger: placesLedger, now: () => fixed, fetchImpl, sleep: async () => {},
+    });
+    expect(await client().searchText(query, { ...batchOptions, mask: idMask })).toMatchObject({ ok: true });
+    const before = structuredClone(docs);
+    const restarted = createPlacesLedger({ getDb: async () => db, now: () => fixed });
+    const outcomes = await Promise.all([client(restarted), client()].map(runner =>
+      runner.searchText(query, { ...batchOptions, mask: idMask })));
+    expect(outcomes).toEqual(Array(2).fill({ ok: false, reason: 'batch_limit' }));
+    expect(docs).toEqual(before);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(docs.get(batchPath).attempts).toBe(500);
+    expect(docs.get(monthPath).sku[idsOnly].requests).toBe(2);
+  });
+
+  it('claims only the last remaining reservation across runners and keeps it after an abandoned dispatch', async () => {
+    const { ledger, docs } = setup(monthState(999));
+    docs.set(batchPath, openBatch(499));
+    const last = {
+      id: randomUUID(), skuId: enterprise, use: 'prospector', until: fixed + 10_000, batchId,
+    };
+    expect(await Promise.all([ledger.reserve(last), ledger.reserve({ ...last, id: randomUUID() })])).toEqual([
+      { allowed: true, month: '2026-12', costMicros: 0 }, { allowed: false, reason: 'batch_limit' },
+    ]);
+    const beforeDuplicate = structuredClone(docs);
+    expect(await ledger.reserve(last)).toEqual({ allowed: false, reason: 'duplicate_attempt' });
+    expect(docs).toEqual(beforeDuplicate);
+    expect(docs.get(`${root}/attempts/receipts/${last.id}`)).toMatchObject({ batchId });
+    expect(docs.get(batchPath).attempts).toBe(500);
+  });
+
+  it('checks the shared free units before changing batch, receipt, or SKU state', async () => {
+    const { ledger, docs, monthPath } = setup(monthState(999));
+    docs.set(batchPath, openBatch(0));
+    const request = { skuId: enterprise, until: fixed + 10_000 };
+    expect(await ledger.reserve({ ...request, id: randomUUID(), use: 'seco_backlog' })).toMatchObject({ allowed: true });
+    const before = structuredClone(docs);
+    expect(await ledger.reserve({ ...request, id: randomUUID(), use: 'prospector', batchId })).toEqual({
+      allowed: false, reason: 'batch_free_limit',
+    });
+    expect(docs).toEqual(before);
+    expect(docs.get(monthPath).sku[enterprise].requests).toBe(1_000);
+  });
+
+  it('keeps the batch counter unchanged if the monthly or cumulative budget would be exceeded', async () => {
+    const { ledger, docs } = setup(monthState(1_000, 20_000_000));
+    for (const use of ['prospector', 'seco_backlog']) {
+      docs.set(batchPath, { ...openBatch(0, use), freeOnly: false });
+      const reserve = () => ledger.reserve({ id: randomUUID(), skuId: enterprise, use, until: fixed + 10_000, batchId });
+      if (use === 'seco_backlog') expect(await reserve()).toMatchObject({ allowed: true });
+      const before = structuredClone(docs);
+      expect(await reserve()).toEqual({ allowed: false, reason: use === 'prospector' ? 'monthly_limit' : 'backlog_limit' });
+      expect(docs).toEqual(before);
+    }
+  });
+
+  it('denies an absent, closed, wrong-use, or expired batch and rejects unsafe document IDs', async () => {
+    const { ledger, docs } = setup();
+    const reservation = { id: randomUUID(), skuId: idsOnly, use: 'prospector', until: fixed + 10_000, batchId };
+    expect(await ledger.reserve(reservation)).toEqual({ allowed: false, reason: 'batch_unavailable' });
+    for (const batch of [
+      { ...openBatch(0), status: 'closed' }, openBatch(0, 'seco_backlog'), openBatch(0, 'prospector', '2026-11'),
+    ]) {
+      docs.set(batchPath, batch);
+      expect(await ledger.reserve(reservation)).toEqual({ allowed: false, reason: 'batch_unavailable' });
+    }
+    expect(await ledger.reserve({ ...reservation, batchId: '../bad' })).toEqual({ allowed: false, reason: 'invalid_batch' });
+    expect(await ledger.reserve({ ...reservation, use: 'pharmacy' })).toEqual({ allowed: false, reason: 'invalid_batch' });
+  });
+
+  it('blocks a retry across Pacific midnight even when the new ledger month is provisioned', async () => {
+    const midnight = Date.parse('2027-01-01T08:00:00Z');
+    let current = midnight - 120_000;
+    const now = () => current;
+    const { ledger, docs } = setup(monthState(), now);
+    docs.set(batchPath, openBatch(0));
+    const january = `${root}/month-2027-01`;
+    docs.set(january, monthState(999, 0, 10_000, '2027-01'));
+    const fetchImpl = vi.fn().mockRejectedValueOnce(new Error('network'));
+    let beforeRetry: typeof docs | undefined;
+    const client = createPlacesClient({
+      apiKey: 'test', enabled: true, ledger, now, fetchImpl,
+      sleep: async () => {
+        beforeRetry = structuredClone(docs);
+        current = midnight + 1;
+      },
+    });
+    expect(await client.searchText(query, { ...batchOptions, mask: idMask })).toEqual({ ok: false, reason: 'batch_unavailable' });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(docs).toEqual(beforeRetry);
+    expect(docs.get(batchPath).attempts).toBe(1);
+    expect(docs.get(january).sku[idsOnly].requests).toBe(0);
   });
 });
 
