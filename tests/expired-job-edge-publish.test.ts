@@ -1,9 +1,11 @@
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createExpiredJobEdgeDatasetWriter } from '../scripts/lib/expired-job-edge-dataset-writer.mjs';
-import { createExpiredJobEdgeUploadPlan } from '../scripts/publish-expired-job-edge-dataset.mjs';
+import { createExpiredJobEdgeUploadPlan, supersededExpiredJobEdgeGenerations } from '../scripts/publish-expired-job-edge-dataset.mjs';
 
 const TEMPLATE = [
   '__FT_EDGE_TITLE__',
@@ -89,6 +91,48 @@ describe('expired job edge R2 publisher plan', () => {
     });
   });
 
+  it('removes only generations older than the previous one', () => {
+    const listed = ['run-100-1/', 'run-100-2/', 'run-101-1/', 'run-102-1/', 'run-103-1/', 'local-5-1/', 'manifest.json', ''];
+    expect(supersededExpiredJobEdgeGenerations(listed, 'run-102-1')).toEqual(['run-100-2', 'run-100-1']);
+    expect(supersededExpiredJobEdgeGenerations(['run-101-1/', 'run-102-1/'], 'run-102-1')).toEqual([]);
+    expect(supersededExpiredJobEdgeGenerations(listed, 'local-9-1')).toEqual([]);
+  });
+
+  it('stops the deploy on a failed shard upload only when a section is active', () => {
+    const script = fileURLToPath(new URL('../scripts/publish-expired-job-edge-dataset.mjs', import.meta.url));
+    const publish = (requestedSections: string[]) => {
+      const distDir = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-job-edge-upload-fails-'));
+      tempDirs.push(distDir);
+      const writer = createExpiredJobEdgeDatasetWriter({
+        distDir: path.join(distDir, 'dist'), locale: 'it', generation: 'run-1-1', template: TEMPLATE,
+        coverage: { complete: true }, requestedSections,
+      });
+      writer.addPage('/cerca-lavoro-zurigo/expired-engineer/', 'zurigo', { title: 'Ingegnere' });
+      writer.finish();
+      // No R2 credentials: the directory upload exits 1 before any network call.
+      const result = spawnSync(process.execPath, [script], {
+        cwd: distDir, encoding: 'utf8', env: { PATH: process.env.PATH, BUILD_LOCALE: 'it' },
+      });
+      return { ...result, localDatasetLeft: fs.existsSync(path.join(distDir, 'dist/edge/expired-jobs/v1/it')) };
+    };
+    const inactive = publish([]);
+    expect(inactive.status).toBe(0);
+    expect(inactive.stderr).toContain('no section is active, deploy continues');
+    expect(inactive.localDatasetLeft).toBe(false);
+    const active = publish(['zurigo']);
+    expect(active.status).toBe(1);
+    expect(active.stderr).toContain('R2 upload failed');
+  });
+
+  it('refuses to purge anything that is not a dataset generation', () => {
+    const script = fileURLToPath(new URL('../scripts/lib/upload-cdn-json-dir.sh', import.meta.url));
+    for (const prefix of ['images', 'edge/expired-jobs/v1/it', 'edge/expired-jobs/v1/it/run-1-1/../..', 'edge/expired-jobs/v1/xx/run-1-1']) {
+      const result = spawnSync('bash', [script, 'purge', prefix], { encoding: 'utf8', env: { PATH: process.env.PATH } });
+      expect(result.status, prefix).toBe(1);
+      expect(result.stderr, prefix).toContain('refusing to purge');
+    }
+  });
+
   it('rejects an active manifest whose evidence is incomplete or whose shard is missing', () => {
     const distDir = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-job-edge-publish-invalid-'));
     tempDirs.push(distDir);
@@ -107,7 +151,7 @@ describe('expired job edge R2 publisher plan', () => {
     })).toThrow(/complete evidence/);
     expect(() => createExpiredJobEdgeUploadPlan({
       distDir,
-      manifest: { ...manifest, shardIds: ['00'], pageCount: 1 },
+      manifest: { ...manifest, shardIds: ['000'], pageCount: 1 },
     })).toThrow(/Missing expired-job edge shard/);
   });
 });

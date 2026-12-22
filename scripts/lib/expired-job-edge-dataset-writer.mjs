@@ -9,7 +9,8 @@ import {
   parseExpiredJobEdgeSections,
 } from './expired-job-edge-dataset.mjs';
 
-const SHARD_BUFFER_LIMIT = 128 * 1024;
+// Per shard: with every shard open, the buffers hold at most 64 MB.
+const SHARD_BUFFER_LIMIT = 32 * 1024;
 const SECTION_RE = /^[a-z][a-z0-9-]*$/;
 const GENERATION_RE = /^[a-zA-Z0-9._-]{1,80}$/;
 const LOCALE_RE = /^(it|en|de|fr)$/;
@@ -36,10 +37,6 @@ export function createExpiredJobEdgeDatasetWriter({
   fs.rmSync(generationDir, { recursive: true, force: true });
   fs.mkdirSync(generationDir, { recursive: true });
 
-  // Only pages of a requested section can leave the static output, so only
-  // they are recorded. Without this, complete evidence alone would make every
-  // build write and upload over a million records that no one can be served.
-  const requested = new Set(parseExpiredJobEdgeSections(requestedSections.join(',')));
   const shards = new Map();
   const sectionCounts = new Map();
   let pageCount = 0;
@@ -57,7 +54,6 @@ export function createExpiredJobEdgeDatasetWriter({
       if (finished) throw new Error('Expired-job edge dataset writer is already finished');
       const pathname = normalizeExpiredJobEdgePath(canonicalPath);
       if (!pathname || pathname === '/' || typeof section !== 'string' || !SECTION_RE.test(section)) return false;
-      if (!requested.has(section)) return false;
       if (!page || typeof page !== 'object' || Array.isArray(page)) return false;
       const shardId = expiredJobEdgeShardId(pathname);
       if (!shardId) return false;
@@ -92,6 +88,7 @@ export function createExpiredJobEdgeDatasetWriter({
       }
 
       const availableSections = [...sectionCounts.keys()].sort();
+      const requested = new Set(parseExpiredJobEdgeSections(requestedSections.join(',')));
       const activeSections = coverage.complete === true
         ? availableSections.filter((section) => requested.has(section))
         : [];
