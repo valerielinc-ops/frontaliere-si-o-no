@@ -23,27 +23,27 @@
     "slugByLocale": {
       "it": "cura-responsabile-della-formazione-hf-fh-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban",
       "en": "training-responsible-care-hf-fh-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban",
-      "de": "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban",
+      "de": "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040",
       "fr": "formation-soins-responsables-hf-fh-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-22T09:06:37.561Z",
     "previousSlugs": [
-      "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban",
-      "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040"
+      "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040",
+      "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban",
-        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040"
+        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040",
+        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban"
       ],
       "en": [
-        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban",
-        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040"
+        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040",
+        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban"
       ],
       "fr": [
-        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban",
-        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040"
+        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040",
+        "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban"
       ],
       "de": [
         "ausbildungsverantwortlicher-pflege-hf-fh-w-m-d-80-100-lups-st-urban-61b0b040"
@@ -1601,7 +1601,8 @@
       "fr": [
         "assistenzarzt-m-w-d-80-100-lups-luzern-76a3cbdd",
         "assistenzarzt-m-w-d-80-100-lups-luzern"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -1992,21 +1993,23 @@
       "en": [
         "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8",
         "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern-9248ab66",
         "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern",
         "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern",
         "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern"
       ],
       "fr": [
         "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8",
-        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern",
         "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
         "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern",
+        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern",
         "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern"
       ],
       "de": [
         "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
         "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4",
-        "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern"
+        "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern",
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8"
       ]
     },
     "postalCode": "6003",
@@ -2026,11 +2029,12 @@
       },
       "en": {
         "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern-9248ab66": "LU",
-        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8": "LU"
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8": "LU",
+        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4": "LU"
       },
       "fr": {
-        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern": "LU",
-        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8": "LU"
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8": "LU",
+        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4": "LU"
       },
       "de": {
         "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4": "LU",
@@ -3557,6 +3561,7 @@
         "employee-60-100-m-f-d-luzerner-psychiatrie-lups-st-urban-cfd1ff90",
         "pflegefachperson-m-w-d-80-100-lups-st-urban-2e478aa4",
         "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban",
+        "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban-caa8914d",
         "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban"
       ],
       "de": [
@@ -3657,6 +3662,7 @@
         "employe-60-100-h-f-d-luzerner-psychiatrie-lups-st-urban-87425fc3",
         "pflegefachperson-m-w-d-80-100-lups-st-urban-2e478aa4",
         "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban",
+        "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban-91fcf1ec",
         "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban"
       ]
     },
@@ -3748,18 +3754,21 @@
       "en": [
         "psychologin-60-80-m-w-d-lups-hochdorf-554d0b65",
         "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf",
+        "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf-6e82470d",
         "psychologin-60-80-m-w-d-lups-hochdorf",
         "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf"
       ],
       "fr": [
         "psychologin-60-80-m-w-d-lups-hochdorf-554d0b65",
         "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf",
+        "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf-5c11c276",
         "psychologin-60-80-m-w-d-lups-hochdorf",
         "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf"
       ],
       "de": [
         "psychologist-60-80-m-f-d-luzerner-psychiatrie-lups-hochdorf",
-        "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf"
+        "psychologue-60-80-h-f-d-luzerner-psychiatrie-lups-hochdorf",
+        "psychologin-60-80-m-w-d-lups-hochdorf-554d0b65"
       ]
     },
     "postalCode": "6280",
@@ -7269,12 +7278,13 @@
         "pflegefachperson-w-m-d-60-100-lups-luzern-ce925741": "LU"
       },
       "en": {
-        "dipl-pflegefachperson-hf-80-100-m-w-d-lups-luzern": "LU"
+        "dipl-pflegefachperson-hf-80-100-m-w-d-lups-luzern": "LU",
+        "pflegefachperson-w-m-d-60-100-lups-luzern-ce925741": "LU"
       },
       "fr": {
         "diplome-e-en-soins-infirmiers-hf-80-100-h-f-luzerner-psychiatrie-lups-luzern": "LU",
         "dipl-pflegefachperson-hf-80-100-m-w-d-lups-luzern": "LU",
-        "pflegefachperson-w-m-d-60-100-lups-luzern": "LU"
+        "pflegefachperson-w-m-d-60-100-lups-luzern-ce925741": "LU"
       },
       "de": {
         "pflegefachperson-w-m-d-60-100-lups-luzern-ce925741": "LU"
@@ -7800,8 +7810,8 @@
         "psychologist-80-m-f-d-luzerner-psychiatrie-lups-kriens-82da3544",
         "psicologo-80-m-f-d-luzerner-psychiatrie-lups-kriens",
         "psychologue-80-h-f-d-luzerner-psychiatrie-lups-kriens",
-        "psychologe-80-100-m-w-d-lups-kriens",
-        "psicologo-80-100-m-f-d-luzerner-psychiatrie-lups-kriens"
+        "psicologo-80-100-m-f-d-luzerner-psychiatrie-lups-kriens",
+        "psychologe-80-100-m-w-d-lups-kriens"
       ],
       "de": [
         "arztsekretarin-80-m-w-d-luzerner-psychiatrie-lups-kriens",
@@ -7819,8 +7829,8 @@
         "psychologue-80-h-f-d-luzerner-psychiatrie-lups-kriens-315f3292",
         "psicologo-80-m-f-d-luzerner-psychiatrie-lups-kriens",
         "psychologist-80-m-f-d-luzerner-psychiatrie-lups-kriens",
-        "psychologe-80-100-m-w-d-lups-kriens",
-        "psicologo-80-100-m-f-d-luzerner-psychiatrie-lups-kriens"
+        "psicologo-80-100-m-f-d-luzerner-psychiatrie-lups-kriens",
+        "psychologe-80-100-m-w-d-lups-kriens"
       ]
     },
     "postalCode": "6010",
@@ -7877,7 +7887,8 @@
         "oberarztin-80-100-m-w-d-lups-kriens-2": "LU",
         "arztsekretarin-80-90-m-w-d-luzerner-psychiatrie-lups-kriens": "LU",
         "psychologist-80-m-f-d-luzerner-psychiatrie-lups-kriens-82da3544": "LU",
-        "psicologo-80-100-m-f-d-luzerner-psychiatrie-lups-kriens-6f23713e": "LU"
+        "psicologo-80-100-m-f-d-luzerner-psychiatrie-lups-kriens-6f23713e": "LU",
+        "psychologe-80-100-m-w-d-lups-kriens-72c2f014": "LU"
       },
       "de": {
         "arztsekretarin-80-m-w-d-luzerner-psychiatrie-lups-kriens": "LU",
@@ -7898,7 +7909,8 @@
         "oberarztin-80-100-m-w-d-lups-kriens-2": "LU",
         "arztsekretarin-80-90-m-w-d-luzerner-psychiatrie-lups-kriens": "LU",
         "psychologue-80-h-f-d-luzerner-psychiatrie-lups-kriens-315f3292": "LU",
-        "psicologo-80-100-m-f-d-luzerner-psychiatrie-lups-kriens-6f23713e": "LU"
+        "psicologo-80-100-m-f-d-luzerner-psychiatrie-lups-kriens-6f23713e": "LU",
+        "psychologe-80-100-m-w-d-lups-kriens-72c2f014": "LU"
       }
     }
   },
