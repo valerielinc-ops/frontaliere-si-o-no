@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { publishObservedHistoricalAts } from '../scripts/prospect-publish-commoncrawl-ats.mjs';
 import {
   currentHistoricalAts, publishHistoricalAts,
 } from '../scripts/lib/prospector/sources/commoncrawl-ats-publication.mjs';
@@ -128,5 +129,103 @@ describe('pubblicazione storica Common Crawl ATS', () => {
     expect(settled).toContainEqual(expect.objectContaining({ status: 'rejected', reason: expect.objectContaining({ status: 412 }) }));
     expect((await currentHistoricalAts(store)).key).toBe(success[0].value);
     expect(store.writes.filter(name => name === LATEST)).toHaveLength(1);
+  });
+});
+
+describe('pubblicazione dal dry storico attestato', () => {
+  const step = 'Read historical aggregates from the pinned receipts';
+  const digest = '714170bc695eb2c03df126895b4ec7a054e821f2389c29eb691d37c634f4226e';
+  const source = {
+    databaseId: 50954218221, attempt: 1, workflowDatabaseId: 463297934,
+    headSha: '4d97639011d8946717c102592ff0ef19e2e4efc7', headBranch: 'main',
+    url: 'https://github.com/valerielinc-ops/frontaliere-si-o-no/actions/runs/50954218221/attempts/1',
+    event: 'workflow_dispatch', status: 'completed', conclusion: 'success',
+    jobs: [{ name: 'historical-dry', databaseId: 157300865853, conclusion: 'success',
+      steps: [{ name: step, number: 6, conclusion: 'success' }] }],
+  };
+
+  function observed() {
+    const report = fixture();
+    report.collections[1] = { ...report.collections[1], groups: 2, read_shards: 2 };
+    return {
+      receipt_sha256: digest,
+      groups_by_provider_and_collection: {
+        'CC-MAIN-2026-47': { 'personio.com': 1, 'refline.ch': 1 },
+        'CC-MAIN-2026-51': { 'personio.com': 1, 'refline.ch': 0 },
+      },
+      report: { ...report, groups: 3, requests: 20, chunk_bytes: 64_394_657,
+        total_http_body_bytes: 64_394_957,
+        providers: { ...report.providers, 'refline.ch': { groups: 1, rows: 3, matching_http_200: 2, historical_tenants: 1 } } },
+    };
+  }
+  function log(record: ReturnType<typeof observed>) {
+    const { groups_by_provider_and_collection, ...rest } = record;
+    return 'historical-dry\t' + step + '\t' + new Date().toISOString()
+      + ' ' + JSON.stringify({ groups_by_provider_and_collection, ...rest }) + '\n';
+  }
+  function transport(meta = source, output = log(observed())) {
+    return async (args: string[]) => {
+      expect(args.slice(0, 7)).toEqual(['run', 'view', '50954218221', '--repo',
+        'valerielinc-ops/frontaliere-si-o-no', '--attempt', '1']);
+      if (args.includes('--json')) return JSON.stringify(meta);
+      expect(args.slice(7)).toEqual(['--job', '157300865853', '--log']);
+      return output;
+    };
+  }
+  function checkedBackend() {
+    return Object.assign(backend(), { inspectAccess: async () => ({
+      bucketPermissions: ['storage.objects.get', 'storage.objects.create', 'storage.objects.delete'],
+    }) });
+  }
+
+  it('attesta run, ricevuta, manifest e payload, poi rileva il replay', async () => {
+    const store = checkedBackend();
+    const output = 'historical-dry\t' + step + '\t' + new Date().toISOString() + ' {\n';
+    const first = await publishObservedHistoricalAts({
+      gh: transport(source, output + log(observed())), openStore: async () => store,
+    });
+    expect(first).toMatchObject({ result: 'published', runId: source.databaseId, receiptSha256: digest,
+      sourceSha: source.headSha, attempt: source.attempt, payloadGeneration: '1' });
+    expect(first.payloadSha256).toMatch(/^[a-f0-9]{64}$/u);
+    expect(store.writes).toHaveLength(3);
+    expect(await publishObservedHistoricalAts({ gh: transport(), openStore: async () => store }))
+      .toEqual({ ...first, result: 'unchanged' });
+    expect(store.writes).toHaveLength(3);
+  });
+
+  it.each([
+    ['tentativo diverso', { ...source, attempt: 2 }, log(observed())],
+    ['repository diverso', { ...source, url: 'https://example.test/actions/runs/50954218221' }, log(observed())],
+    ['job diverso', { ...source, jobs: [{ ...source.jobs[0], databaseId: 1 }] }, log(observed())],
+    ['step fallito', { ...source, jobs: [{ ...source.jobs[0],
+      steps: [{ ...source.jobs[0].steps[0], conclusion: 'failure' }] }] }, log(observed())],
+    ['log assente', source, ''],
+    ['log doppio', source, log(observed()) + log(observed())],
+    ['digest diverso', source, log({ ...observed(), receipt_sha256: '0'.repeat(64) })],
+    ['copertura diversa', source, log({ ...observed(), groups_by_provider_and_collection: {
+      ...observed().groups_by_provider_and_collection, 'CC-MAIN-2026-51': { 'personio.com': 0, 'refline.ch': 1 },
+    } })],
+  ])('rifiuta %s prima di aprire GCS', async (_name, meta, output) => {
+    const openStore = vi.fn(async () => checkedBackend());
+    await expect(publishObservedHistoricalAts({ gh: transport(meta, output), openStore })).rejects.toThrow();
+    expect(openStore).not.toHaveBeenCalled();
+  });
+
+  it('non scrive quando il preflight GCS non attesta tutti i permessi', async () => {
+    const store = checkedBackend();
+    store.inspectAccess = async () => ({ bucketPermissions: ['storage.objects.get'] });
+    await expect(publishObservedHistoricalAts({ gh: transport(), openStore: async () => store })).rejects.toThrow('permessi GCS');
+    expect(store.writes).toEqual([]);
+  });
+
+  it('propaga il conflitto CAS senza attestare un puntatore', async () => {
+    const store = checkedBackend();
+    const write = store.write;
+    store.write = async (...args) => {
+      if (args[0] === LATEST) throw new Error('CAS conflict');
+      return write(...args);
+    };
+    await expect(publishObservedHistoricalAts({ gh: transport(), openStore: async () => store })).rejects.toThrow('CAS conflict');
+    expect(store.objects.has(LATEST)).toBe(false);
   });
 });

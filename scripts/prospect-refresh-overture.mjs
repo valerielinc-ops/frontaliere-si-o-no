@@ -114,7 +114,7 @@ export async function inspectPayload(bytes) {
   return { rows, counts, datasets: [...datasets].sort(), licenses: [...licenses].sort() };
 }
 
-function googleStorage(token) {
+export function googleStorage(token) {
   async function request(path, { method = 'GET', params, body, type } = {}) {
     const url = new URL(path, STORAGE);
     url.search = new URLSearchParams(params);
