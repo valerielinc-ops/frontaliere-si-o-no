@@ -179,6 +179,7 @@ import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
 import { buildGscKeywordThinBody, GSC_KEYWORD_THIN_HEAD_SCRIPT } from './shared/gscKeywordThinShell';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
+import { JOB_SECTION_PATH_RX } from '../scripts/lib/job-section-path.mjs';
 import { resetEdgeServedPaths } from './shared/edgeServedPaths';
 import { editorialSitemapEmitGate } from './shared/editorialSitemapEmitGate';
 import {
@@ -2814,7 +2815,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // (`/articoli-frontaliere/*`, `/guida-frontaliere/*`, `/vivere-in-ticino/*`)
  // are NEVER subject to the gate — they hold ~99.9% of the no-slash traffic
  // and keep their 200-OK direct serve.
- const JOB_SECTION_FLAT_SKIP_RX = /^(cerca-lavoro-|en\/find-jobs-|de\/jobs-im-|fr\/trouver-emploi-)/;
  const NOSLASH_KEEP_PATHS: ReadonlySet<string> = (() => {
  try {
  const raw = fs.readFileSync(np.resolve(rootDir, 'data', 'noslash-keep.json'), 'utf8');
@@ -2833,7 +2833,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  }
 
  function shouldEmitFlat(relPath: string): boolean {
- if (!JOB_SECTION_FLAT_SKIP_RX.test(relPath)) return true;
+ if (!JOB_SECTION_PATH_RX.test(relPath)) return true;
  return NOSLASH_KEEP_PATHS.has(relPath);
  }
 

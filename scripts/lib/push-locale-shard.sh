@@ -473,10 +473,20 @@ push_shard() {
     SHARD_SHRINK_GUARD_PCT="${SHARD_SHRINK_GUARD_PCT:-50}"
     shrink_override_var="SHARD_SHRINK_GUARD_OVERRIDE_$(echo "$loc" | tr a-z A-Z)"
     if [ "$prev_n" -gt 0 ] && [ "$(( built_n * 100 ))" -lt "$(( prev_n * (100 - SHARD_SHRINK_GUARD_PCT) ))" ]; then
-      if [ "${!shrink_override_var:-}" = "true" ]; then
-        echo "::warning::$loc shard would shrink $prev_n -> $built_n built files ($n served + $stripped_n section-stripped) (>${SHARD_SHRINK_GUARD_PCT}%) — $shrink_override_var=true set, proceeding with an INTENTIONAL shrink push (verify this was expected)"
+      # A pinned entry under "locale-shard" in section-shard-shrink-acks.json
+      # approves one reviewed transition and expires with it. Fails CLOSED: any
+      # non-zero exit of the checker leaves shrink_acked=0 and the push is refused.
+      shrink_acked=0; ack_msg="$shrink_override_var=true set"
+      if [ "${!shrink_override_var:-}" != "true" ]; then
+        if ack_msg="$(node "$repo_root/scripts/lib/shrink-ack-check.mjs" \
+            --section locale-shard --locale "$loc" --prev "$prev_n" --new "$built_n" 2>&1)"; then
+          shrink_acked=1
+        fi
+      fi
+      if [ "${!shrink_override_var:-}" = "true" ] || [ "$shrink_acked" = 1 ]; then
+        echo "::warning::$loc shard would shrink $prev_n -> $built_n built files ($n served + $stripped_n section-stripped) (>${SHARD_SHRINK_GUARD_PCT}%) — proceeding with an INTENTIONAL shrink push (verify this was expected): $ack_msg"
       else
-        echo "::error::$loc shard would shrink $prev_n -> $built_n built files ($n served + $stripped_n section-stripped) (>${SHARD_SHRINK_GUARD_PCT}%) — refusing push (suspected build regression). If this shrink is verified intentional, set $shrink_override_var=true"
+        echo "::error::$loc shard would shrink $prev_n -> $built_n built files ($n served + $stripped_n section-stripped) (>${SHARD_SHRINK_GUARD_PCT}%) — refusing push (suspected build regression). Not acknowledged: $ack_msg. If this shrink is verified intentional, add a pinned entry under \"locale-shard\" in scripts/lib/section-shard-shrink-acks.json (preferred) or set $shrink_override_var=true"
         exit 1
       fi
     fi

@@ -17,7 +17,7 @@
  * Background:
  *   `_qwFlat` / `_qwFlatFull` in build-plugins/jobsSeoPagesPlugin.ts
  *   normally SKIP the flat `.html` emission for any path under a job
- *   section (`/cerca-lavoro-*`, `/en/find-jobs-*`, `/de/jobs-im-*`,
+ *   section (`/cerca-lavoro-*`, `/en/find-jobs-*`, `/de/jobs-im-*`, `/de/jobs-in-*`,
  *   `/fr/trouver-emploi-*`) — these flats account for ~470 k files
  *   (~2.3 GB raw) and serve only ~0.057 % of GSC impressions.
  *
@@ -57,6 +57,7 @@ import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
 import { GA4_READONLY_SCOPE, getServiceAccountToken, paginateGa4Report } from './lib/ga4-service-account.mjs';
 import { guardCompleteGa4Report } from './lib/ga4-refresh-guard.mjs';
 import { fetchGoogleApi } from './lib/google-api-fetch.mjs';
+import { JOB_SECTION_PATH_RX } from './lib/job-section-path.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -71,7 +72,6 @@ function arg(name, def) {
 const days = parseInt(arg('--days', '90'), 10);
 const minImpressions = parseInt(arg('--min-impressions', '1'), 10);
 
-const JOB_SECTION_RX = /^\/(cerca-lavoro-|en\/find-jobs-|de\/jobs-im-|fr\/trouver-emploi-)/;
 
 function loadServiceAccount() {
   const envPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
@@ -131,7 +131,7 @@ function pathFromUrl(u) {
 }
 
 function isJobNoSlash(p) {
-  return p && !p.endsWith('/') && !p.endsWith('.html') && p !== '/' && JOB_SECTION_RX.test(p);
+  return p && !p.endsWith('/') && !p.endsWith('.html') && p !== '/' && JOB_SECTION_PATH_RX.test(p);
 }
 
 async function fetchGsc(sa, startDate, endDate) {
@@ -213,7 +213,7 @@ async function main() {
         const p = pathFromUrl(row.keys?.[0]);
         if (!p || p.endsWith('/') || p.endsWith('.html') || p === '/') continue;
         noSlashSeen += 1;
-        if (!JOB_SECTION_RX.test(p)) continue;
+        if (!JOB_SECTION_PATH_RX.test(p)) continue;
         if (row.impressions < minImpressions) continue;
         keep.add(p);
         kept += 1;
@@ -243,7 +243,7 @@ async function main() {
           const p = row.path;
           if (!p || p.endsWith('/') || p.endsWith('.html') || p === '/') continue;
           noSlashSeen += 1;
-          if (!JOB_SECTION_RX.test(p)) continue;
+          if (!JOB_SECTION_PATH_RX.test(p)) continue;
           if (row.views < minImpressions) continue;
           keep.add(p);
           kept += 1;
