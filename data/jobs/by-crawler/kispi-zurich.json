@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kispi-zurich",
-  "assembledAt": "2026-12-21T22:56:55.257Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:53:31.489Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "kispi-zurich-d6d4e0ac5eee",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2963/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:40.911Z",
+      "crawledAt": "2026-12-22T10:53:19.553Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,6 +60,12 @@
       "previousSlugsByLocale": {
         "it": [
           "stellvertretende-leitung-pflege-80-100-psa-kispi-zurich-zurich"
+        ],
+        "en": [
+          "stellvertretende-leitung-pflege-80-100-psa-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "stellvertretende-leitung-pflege-80-100-psa-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:32.352Z",
@@ -78,7 +84,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:40.911Z",
+      "validThrough": "2027-01-21T10:53:19.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +118,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2476/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T22:56:38.895Z",
+      "crawledAt": "2026-12-22T10:53:17.548Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -147,7 +153,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:38.895Z",
+      "validThrough": "2027-01-21T10:53:17.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -182,7 +188,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3060/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:36.890Z",
+      "crawledAt": "2026-12-22T10:53:15.549Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -207,6 +213,9 @@
       "previousSlugsByLocale": {
         "it": [
           "senior-windows-engineer-m-w-80-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "senior-windows-engineer-m-w-80-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:28.371Z",
@@ -225,7 +234,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:36.890Z",
+      "validThrough": "2027-01-21T10:53:15.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -260,7 +269,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1231/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:34.879Z",
+      "crawledAt": "2026-12-22T10:53:13.546Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -292,7 +301,11 @@
         "fr": [
           "infirmieres-internes-h-f-100-universitats-kinderspital-zurich-kispi-zurich",
           "stagiaire-infirmiere-h-f-100-universitats-kinderspital-zurich-kispi-zurich",
-          "pflegepraktikantin-m-w-100-universitats-kinderspital-zurich-kispi-zurich"
+          "pflegepraktikantin-m-w-100-universitats-kinderspital-zurich-kispi-zurich",
+          "pflegepraktikantin-m-w-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "pflegepraktikantin-m-w-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:24.358Z",
@@ -311,7 +324,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:34.879Z",
+      "validThrough": "2027-01-21T10:53:13.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -346,7 +359,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2348/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:31.972Z",
+      "crawledAt": "2026-12-22T10:53:10.668Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -371,6 +384,12 @@
       "previousSlugsByLocale": {
         "it": [
           "zusatzmodul-c-zur-dipl-pflegefachfrau-fh-kispi-zurich-zurich"
+        ],
+        "en": [
+          "zusatzmodul-c-zur-dipl-pflegefachfrau-fh-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "zusatzmodul-c-zur-dipl-pflegefachfrau-fh-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:19.203Z",
@@ -389,7 +408,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:31.972Z",
+      "validThrough": "2027-01-21T10:53:10.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -424,7 +443,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1330/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:31.026Z",
+      "crawledAt": "2026-12-22T10:53:09.675Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -451,6 +470,12 @@
         "it": [
           "dipl-pflegefachfrau-dipl-pflegefachmann-per-das-nds-hf-notfall-padiatrie-universitats-kinderspital-zurich-kispi-zurich",
           "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-notfall-padiatrie-kispi-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-notfall-padiatrie-kispi-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-notfall-padiatrie-kispi-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:18.171Z",
@@ -469,7 +494,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:31.026Z",
+      "validThrough": "2027-01-21T10:53:09.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -504,7 +529,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2929/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:29.877Z",
+      "crawledAt": "2026-12-22T10:53:08.551Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -534,7 +559,11 @@
         ],
         "fr": [
           "etudiants-en-radiologie-medico-technique-hf-h-f-100-universitats-kinderspital-zurich-kispi-zurich",
-          "studierende-medizinisch-technische-radiologie-hf-m-w-100-universitats-kinderspital-zurich-kispi-zurich"
+          "studierende-medizinisch-technische-radiologie-hf-m-w-100-universitats-kinderspital-zurich-kispi-zurich",
+          "studierende-medizinisch-technische-radiologie-hf-m-w-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "studierende-medizinisch-technische-radiologie-hf-m-w-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:17.370Z",
@@ -553,7 +582,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:29.877Z",
+      "validThrough": "2027-01-21T10:53:08.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -587,7 +616,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2448/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:27.899Z",
+      "crawledAt": "2026-12-22T10:53:06.567Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -696,7 +725,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:27.899Z",
+      "validThrough": "2027-01-21T10:53:06.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -730,7 +759,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3429/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:25.912Z",
+      "crawledAt": "2026-12-22T10:53:04.566Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -755,6 +784,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-80-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "oberarztin-oberarzt-80-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-80-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:07.368Z",
@@ -773,7 +808,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:25.912Z",
+      "validThrough": "2027-01-21T10:53:04.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -808,7 +843,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1915/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:23.906Z",
+      "crawledAt": "2026-12-22T10:53:02.546Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -859,7 +894,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:23.906Z",
+      "validThrough": "2027-01-21T10:53:02.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -894,7 +929,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3699/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:21.903Z",
+      "crawledAt": "2026-12-22T10:53:00.537Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -976,7 +1011,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:21.903Z",
+      "validThrough": "2027-01-21T10:53:00.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1011,7 +1046,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3502/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:19.909Z",
+      "crawledAt": "2026-12-22T10:52:58.540Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1064,7 +1099,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:19.909Z",
+      "validThrough": "2027-01-21T10:52:58.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1099,7 +1134,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1566/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:15.900Z",
+      "crawledAt": "2026-12-22T10:52:54.536Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1129,7 +1164,11 @@
         ],
         "en": [
           "dipl-expert-in-intensive-care-60-100-universitats-kinderspital-zurich-kispi-zurich",
-          "dipl-expertin-dipl-experte-intensivpflege-60-100-universitats-kinderspital-zurich-kispi-zurich"
+          "dipl-expertin-dipl-experte-intensivpflege-60-100-universitats-kinderspital-zurich-kispi-zurich",
+          "dipl-expertin-dipl-experte-intensivpflege-60-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "dipl-expertin-dipl-experte-intensivpflege-60-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:16:35.368Z",
@@ -1148,7 +1187,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:15.900Z",
+      "validThrough": "2027-01-21T10:52:54.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1183,7 +1222,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/393/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:13.999Z",
+      "crawledAt": "2026-12-22T10:52:52.671Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1236,7 +1275,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:13.999Z",
+      "validThrough": "2027-01-21T10:52:52.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1265,12 +1304,13 @@
         "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 18.09.2026\n\nIn Kombination mit einer Anstellung als dipl. Pflegefachperson auf der IPS\n\nDeine Aufgaben\n• Du übernimmst delegiert Verantwortung für die Ausbildung von Lernenden und Studierenden.\n• Du planst und gestaltest individuelle Lernangebote für Studierende Pflege HF und FH sowie Lernende FaGe.\n• Du führst Ausbildungsgespräche, unterstützt und dokumentierst den Lernprozess und erstellst die Qualifikation der Lernenden und Studierenden.\n• Diese Aufgabe beinhaltet Arbeit im Schichtdienst.\n\nDein Profil\n• Du verfügst über ein abgeschlossenes Diplom Pflege HF / FH\n• Du bringst Berufserfahrung in der pädiatrischen Pflege mit\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Du bist bereit, im Verlauf die SVEB 1-Ausbildung zu absolvieren\n• Ein vertieftes Wissen in evidenzbasierter Pflege rundet dein Profil ab\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
         "fr": "L'hôpital pour enfants Zurich Eleonorenstiftung en ligne depuis : 18.09.2026\n\nEn combinaison avec l'emploi comme dipl. Infirmière à l'IPS\n\nVos tâches\n• Vous déléguerez la responsabilité de la formation des apprenants et des étudiants.\n• Vous planifiez et concevez des possibilités d'apprentissage individuel pour les étudiants Care HF et FH ainsi que le FaGe d'apprentissage.\n• Vous effectuez des entrevues de formation, soutien et documentez le processus d'apprentissage et créez les qualifications des apprenants et des étudiants.\n• Cette tâche implique le travail posté.\n\nVotre profil\n• Vous avez un diplôme complet Care HF / FH\n• Vous apportez une expérience professionnelle en soins pédiatriques\n• Expérience comme compagnon de jour des apprenants / étudiants\n• Vous êtes prêt à suivre le cours SVEB 1\n• Une connaissance approfondie des soins fondés sur des données probantes complète votre profil\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nJe suis intéressé et je voudrais m'inscrire\n\nPrécédent"
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3747/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:12.896Z",
+      "crawledAt": "2026-12-22T10:52:51.541Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1289,27 +1329,30 @@
       "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3747/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
+        "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich-1038c40097",
+        "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
           "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6",
           "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich-1038c40097"
         ],
+        "en": [
+          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6",
+          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
+        ],
         "de": [
           "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6"
         ],
-        "en": [
-          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6"
-        ],
         "fr": [
-          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6"
+          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6",
+          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
         ]
       },
-      "previousSlugs": [
-        "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
-        "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich-1038c40097",
-        "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-ttsne6"
-      ],
+      "firstSeenAt": "2026-09-18T23:11:57.218Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -1325,10 +1368,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:12.896Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-18T23:11:57.218Z",
-      "needsRetranslation": false
+      "validThrough": "2027-01-21T10:52:51.541Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-82318d6e3455",
@@ -1362,7 +1403,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3576/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:10.918Z",
+      "crawledAt": "2026-12-22T10:52:49.559Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1387,6 +1428,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-fachfrau-dipl-fachmann-operationstechnik-60-100-ot-hf-toa-kispi-zurich-zurich"
+        ],
+        "en": [
+          "dipl-fachfrau-dipl-fachmann-operationstechnik-60-100-ot-hf-toa-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "dipl-fachfrau-dipl-fachmann-operationstechnik-60-100-ot-hf-toa-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-24T14:19:04.756Z",
@@ -1405,7 +1452,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:10.918Z",
+      "validThrough": "2027-01-21T10:52:49.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1440,7 +1487,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3592/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:08.915Z",
+      "crawledAt": "2026-12-22T10:52:47.522Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1469,6 +1516,12 @@
           "dipl-radiologiefachfrau-hf-dipl-radiologiefachmann-hf-50-100-kispi-zurich-zurich",
           "specialista-in-radiologia-dipl-sss-specialista-in-radiologia-dipl-sss-50-100-universitats-kinderspital-zurich-kispi",
           "dipl-radiologiefachfrau-hf-dipl-radiologiefachmann-hf-50-100-universitats-kinderspital-zurich-kispi-zurich"
+        ],
+        "en": [
+          "dipl-radiologiefachfrau-hf-dipl-radiologiefachmann-hf-50-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "dipl-radiologiefachfrau-hf-dipl-radiologiefachmann-hf-50-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-28T21:11:45.195Z",
@@ -1487,7 +1540,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:08.915Z",
+      "validThrough": "2027-01-21T10:52:47.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1522,7 +1575,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3599/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:06.905Z",
+      "crawledAt": "2026-12-22T10:52:45.551Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1565,7 +1618,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:06.905Z",
+      "validThrough": "2027-01-21T10:52:45.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1600,7 +1653,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3563/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:04.897Z",
+      "crawledAt": "2026-12-22T10:52:43.544Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1657,7 +1710,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:04.897Z",
+      "validThrough": "2027-01-21T10:52:43.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1745,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3540/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:02.898Z",
+      "crawledAt": "2026-12-22T10:52:41.561Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1735,7 +1788,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:02.898Z",
+      "validThrough": "2027-01-21T10:52:41.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1770,7 +1823,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3196/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:00.898Z",
+      "crawledAt": "2026-12-22T10:52:39.544Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1824,7 +1877,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:56:00.898Z",
+      "validThrough": "2027-01-21T10:52:39.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1859,7 +1912,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3512/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:58.902Z",
+      "crawledAt": "2026-12-22T10:52:37.552Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1884,6 +1937,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufsbildnerin-pflege-m-w-80-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "berufsbildnerin-pflege-m-w-80-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "berufsbildnerin-pflege-m-w-80-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:15.345Z",
@@ -1902,7 +1961,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:58.902Z",
+      "validThrough": "2027-01-21T10:52:37.552Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1937,7 +1996,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3134/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:56.886Z",
+      "crawledAt": "2026-12-22T10:52:35.555Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1977,15 +2036,18 @@
           "pflegepraktikantin-m-w-d-100-kispi-zurich-zurich"
         ],
         "en": [
-          "pflegepraktikantin-m-w-100-kispi-zurich-zurich-2"
+          "pflegepraktikantin-m-w-100-kispi-zurich-zurich-2",
+          "pflegepraktikantin-m-w-d-100-kispi-zurich-zurich"
         ],
         "de": [
-          "pflegepraktikantin-m-w-100-kispi-zurich-zurich-ttsix2"
+          "pflegepraktikantin-m-w-100-kispi-zurich-zurich-ttsix2",
+          "pflegepraktikantin-m-w-d-100-kispi-zurich-zurich"
         ],
         "fr": [
           "pflegepraktikantin-m-w-100-kispi-zurich-zurich-2",
           "infirmiere-interne-h-f-100-universitats-kinderspital-zurich-kispi-zurich",
-          "pflegepraktikantin-m-w-100-universitats-kinderspital-zurich-kispi-zurich"
+          "pflegepraktikantin-m-w-100-universitats-kinderspital-zurich-kispi-zurich",
+          "pflegepraktikantin-m-w-d-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:24.358Z",
@@ -2004,7 +2066,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:56.886Z",
+      "validThrough": "2027-01-21T10:52:35.555Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2039,7 +2101,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3704/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:54.895Z",
+      "crawledAt": "2026-12-22T10:52:33.545Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2074,7 +2136,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:54.895Z",
+      "validThrough": "2027-01-21T10:52:33.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2109,7 +2171,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3629/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:52.910Z",
+      "crawledAt": "2026-12-22T10:52:31.543Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2140,10 +2202,15 @@
           "sozialpadagogin-oder-dipl-pflegefachfrau-dipl-pflegefachmann-w-m-d-80-100-kispi-zurich"
         ],
         "en": [
-          "sozialpadagogin-w-m-d-oder-dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich"
+          "sozialpadagogin-w-m-d-oder-dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich",
+          "sozialpadagogin-oder-dipl-pflegefachfrau-dipl-pflegefachmann-w-m-d-80-100-kispi-zurich"
         ],
         "fr": [
-          "sozialpadagogin-w-m-d-oder-dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich"
+          "sozialpadagogin-w-m-d-oder-dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich",
+          "sozialpadagogin-oder-dipl-pflegefachfrau-dipl-pflegefachmann-w-m-d-80-100-kispi-zurich"
+        ],
+        "de": [
+          "sozialpadagogin-oder-dipl-pflegefachfrau-dipl-pflegefachmann-w-m-d-80-100-kispi-zurich"
         ]
       },
       "firstSeenAt": "2026-10-28T09:20:07.743Z",
@@ -2162,7 +2229,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:55:52.910Z",
+      "validThrough": "2027-01-26T10:52:31.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2197,7 +2264,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3782/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:50.876Z",
+      "crawledAt": "2026-12-22T10:52:29.515Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2248,7 +2315,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:55:50.876Z",
+      "validThrough": "2027-02-15T10:52:29.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2283,7 +2350,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3784/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:48.885Z",
+      "crawledAt": "2026-12-22T10:52:27.549Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2332,7 +2399,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:48.885Z",
+      "validThrough": "2027-02-16T10:52:27.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2367,7 +2434,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1645/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:47.012Z",
+      "crawledAt": "2026-12-22T10:52:25.712Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2397,6 +2464,12 @@
         ],
         "de": [
           "diplomausbildung-hohere-fachschule-operationstechnik-kispi-zurich-zurich"
+        ],
+        "en": [
+          "studierende-diplomausbildung-operationstechnik-hf-m-w-d-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "studierende-diplomausbildung-operationstechnik-hf-m-w-d-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-20T09:28:28.985Z",
@@ -2415,7 +2488,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:47.012Z",
+      "validThrough": "2027-01-21T10:52:25.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2450,7 +2523,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3786/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:45.888Z",
+      "crawledAt": "2026-12-22T10:52:24.547Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2499,7 +2572,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:45.888Z",
+      "validThrough": "2027-01-21T10:52:24.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2534,7 +2607,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3755/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:43.898Z",
+      "crawledAt": "2026-12-22T10:52:22.550Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2561,6 +2634,15 @@
         "it": [
           "medizinische-praxisangestellte-mpa-m-w-30-50-kispi-zurich-zurich",
           "medizinische-praxisangestellte-mpa-m-w-d-30-50-kispi-zurich-zurich"
+        ],
+        "en": [
+          "medizinische-praxisangestellte-mpa-m-w-d-30-50-kispi-zurich-zurich"
+        ],
+        "de": [
+          "medizinische-praxisangestellte-mpa-m-w-d-30-50-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "medizinische-praxisangestellte-mpa-m-w-d-30-50-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-24T14:19:26.546Z",
@@ -2579,7 +2661,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:43.898Z",
+      "validThrough": "2027-01-21T10:52:22.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2588,7 +2670,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
         "fr": "secretaire-medical-h-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -2613,7 +2695,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3789/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:41.904Z",
+      "crawledAt": "2026-12-22T10:52:20.562Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2634,7 +2716,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
+          "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
         ],
         "it": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
@@ -2647,7 +2729,8 @@
         ]
       },
       "previousSlugs": [
-        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
+        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
+        "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
       ],
       "firstSeenAt": "2026-12-03T09:19:23.890Z",
       "salaryMin": 86900,
@@ -2665,7 +2748,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:55:41.904Z",
+      "validThrough": "2027-03-03T10:52:20.562Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2699,7 +2782,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3788/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:39.890Z",
+      "crawledAt": "2026-12-22T10:52:18.546Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2761,7 +2844,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:55:39.890Z",
+      "validThrough": "2027-03-03T10:52:18.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2796,7 +2879,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3340/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:37.895Z",
+      "crawledAt": "2026-12-22T10:52:16.535Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2820,17 +2903,26 @@
         "dipl-pflegefachfrau-dipl-pflegefachmann-per-das-nds-hf-anasthesie-padiatrie-universitats-kinderspital-zurich-kispi-zurich",
         "qualified-nurse-for-the-nds-hf-anaesthesia-paediatrics-universitats-kinderspital-zurich-kispi-zurich",
         "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-kispi-zurich",
-        "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-universitats-kinderspital-zurich-kispi"
+        "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-universitats-kinderspital-zurich-kispi",
+        "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-m-w-d-kispi"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-dipl-pflegefachmann-per-das-nds-hf-anasthesie-padiatrie-universitats-kinderspital-zurich-kispi-zurich",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-kispi-zurich"
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-kispi-zurich",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-m-w-d-kispi"
         ],
         "en": [
           "dipl-nursing-professional-dipl-nursing-professional-for-nds-hf-pediatric-anesthesia-universitats-kinderspital-zurich",
           "qualified-nurse-for-the-nds-hf-anaesthesia-paediatrics-universitats-kinderspital-zurich-kispi-zurich",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-universitats-kinderspital-zurich-kispi"
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-universitats-kinderspital-zurich-kispi",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-m-w-d-kispi"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-m-w-d-kispi"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-fur-das-nds-hf-anasthesie-padiatrie-m-w-d-kispi"
         ]
       },
       "firstSeenAt": "2026-09-29T21:16:55.355Z",
@@ -2849,7 +2941,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:37.895Z",
+      "validThrough": "2027-01-21T10:52:16.535Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2884,7 +2976,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3792/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:35.900Z",
+      "crawledAt": "2026-12-22T10:52:14.544Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2913,10 +3005,15 @@
           "bildungsverantwortliche-pflege-w-m-d-60-80-kispi-zurich-zurich"
         ],
         "en": [
-          "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich"
+          "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich",
+          "bildungsverantwortliche-pflege-w-m-d-60-80-kispi-zurich-zurich"
         ],
         "fr": [
-          "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich"
+          "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich",
+          "bildungsverantwortliche-pflege-w-m-d-60-80-kispi-zurich-zurich"
+        ],
+        "de": [
+          "bildungsverantwortliche-pflege-w-m-d-60-80-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T21:17:00.369Z",
@@ -2935,7 +3032,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:55:35.900Z",
+      "validThrough": "2027-03-04T10:52:14.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2944,7 +3041,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-80-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-80-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "arztsekretarin-m-w-d-80-kispi-zurich-zurich",
         "fr": "secretaire-medical-h-f-d-80-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -2969,7 +3066,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3793/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:33.907Z",
+      "crawledAt": "2026-12-22T10:52:12.540Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2990,7 +3087,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
+          "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich"
         ],
         "it": [
           "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
@@ -3003,7 +3100,8 @@
         ]
       },
       "previousSlugs": [
-        "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
+        "arztsekretarin-m-w-d-80-kispi-zurich-zurich",
+        "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich"
       ],
       "firstSeenAt": "2026-12-07T21:16:58.856Z",
       "salaryMin": 73200,
@@ -3021,7 +3119,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:55:33.907Z",
+      "validThrough": "2027-03-08T10:52:12.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3056,7 +3154,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3780/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:31.925Z",
+      "crawledAt": "2026-12-22T10:52:10.548Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3085,10 +3183,15 @@
           "leiterin-administrative-applications-m-w-d-100-kispi-zurich-zurich"
         ],
         "en": [
-          "leiterin-administrative-applications-m-w-d-kispi-zurich-zurich"
+          "leiterin-administrative-applications-m-w-d-kispi-zurich-zurich",
+          "leiterin-administrative-applications-m-w-d-100-kispi-zurich-zurich"
         ],
         "fr": [
-          "leiterin-administrative-applications-m-w-d-kispi-zurich-zurich"
+          "leiterin-administrative-applications-m-w-d-kispi-zurich-zurich",
+          "leiterin-administrative-applications-m-w-d-100-kispi-zurich-zurich"
+        ],
+        "de": [
+          "leiterin-administrative-applications-m-w-d-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-17T21:24:25.056Z",
@@ -3107,7 +3210,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:31.925Z",
+      "validThrough": "2027-02-16T10:52:10.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3142,7 +3245,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3772/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:29.904Z",
+      "crawledAt": "2026-12-22T10:52:08.557Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3171,10 +3274,15 @@
           "leiterin-ernahrungsberatung-therapie-m-w-d-70-kispi-zurich-zurich"
         ],
         "en": [
-          "leiterin-ernahrungsberatung-therapie-kispi-70-m-w-d-kispi-zurich-zurich"
+          "leiterin-ernahrungsberatung-therapie-kispi-70-m-w-d-kispi-zurich-zurich",
+          "leiterin-ernahrungsberatung-therapie-m-w-d-70-kispi-zurich-zurich"
         ],
         "fr": [
-          "leiterin-ernahrungsberatung-therapie-kispi-70-m-w-d-kispi-zurich-zurich"
+          "leiterin-ernahrungsberatung-therapie-kispi-70-m-w-d-kispi-zurich-zurich",
+          "leiterin-ernahrungsberatung-therapie-m-w-d-70-kispi-zurich-zurich"
+        ],
+        "de": [
+          "leiterin-ernahrungsberatung-therapie-m-w-d-70-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-14T09:13:43.319Z",
@@ -3193,7 +3301,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:55:29.904Z",
+      "validThrough": "2027-02-12T10:52:08.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3227,7 +3335,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3771/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:27.876Z",
+      "crawledAt": "2026-12-22T10:52:06.551Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3255,6 +3363,12 @@
         ],
         "de": [
           "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T09:19:22.110Z",
@@ -3273,7 +3387,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:55:27.876Z",
+      "validThrough": "2027-03-03T10:52:06.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3308,7 +3422,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3684/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:25.901Z",
+      "crawledAt": "2026-12-22T10:52:04.545Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3337,6 +3451,15 @@
           "dipl-pflegefachfrau-m-w-d-per-supportdienst-im-medikamentenrichtdienst-50-universitats-kinderspital-zurich-kispi-zurich",
           "dipl-pflegefachfrau-m-w-fur-supportdienst-im-medikamentenrichtdienst-50-kispi-zurich",
           "dipl-pflegefachfrau-fur-supportdienst-im-medikamentenrichtdienst-m-w-d-20-50-kispi-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-fur-supportdienst-im-medikamentenrichtdienst-m-w-d-20-50-kispi-zurich"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-fur-supportdienst-im-medikamentenrichtdienst-m-w-d-20-50-kispi-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-fur-supportdienst-im-medikamentenrichtdienst-m-w-d-20-50-kispi-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:16:59.371Z",
@@ -3355,7 +3478,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:25.901Z",
+      "validThrough": "2027-01-21T10:52:04.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3390,7 +3513,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3700/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:23.883Z",
+      "crawledAt": "2026-12-22T10:52:02.543Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3426,10 +3549,15 @@
         ],
         "en": [
           "care-expert-care-expert-practice-50-universitats-kinderspital-zurich-kispi-zurich",
-          "pflegeexpertin-pflegeexperte-praxis-50-universitats-kinderspital-zurich-kispi-zurich"
+          "pflegeexpertin-pflegeexperte-praxis-50-universitats-kinderspital-zurich-kispi-zurich",
+          "pflegeexpertin-pflegeexperte-praxis-m-w-d-50-kispi-zurich-zurich"
         ],
         "fr": [
-          "expert-en-soins-infirmiers-pratique-expert-en-soins-infirmiers-50-universitats-kinderspital-zurich-kispi-zurich"
+          "expert-en-soins-infirmiers-pratique-expert-en-soins-infirmiers-50-universitats-kinderspital-zurich-kispi-zurich",
+          "pflegeexpertin-pflegeexperte-praxis-m-w-d-50-kispi-zurich-zurich"
+        ],
+        "de": [
+          "pflegeexpertin-pflegeexperte-praxis-m-w-d-50-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-21T21:17:48.410Z",
@@ -3448,7 +3576,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:55:23.883Z",
+      "validThrough": "2027-02-20T10:52:02.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3483,7 +3611,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3773/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:21.906Z",
+      "crawledAt": "2026-12-22T10:52:00.540Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3532,7 +3660,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:55:21.906Z",
+      "validThrough": "2027-02-01T10:52:00.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3567,7 +3695,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3712/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:21.320Z",
+      "crawledAt": "2026-12-22T10:51:58.594Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3599,7 +3727,14 @@
         ],
         "en": [
           "nursing-expert-apn-m-f-20-universitats-kinderspital-zurich-kispi-zurich",
-          "pflegeexpertin-apn-m-w-20-universitats-kinderspital-zurich-kispi-zurich"
+          "pflegeexpertin-apn-m-w-20-universitats-kinderspital-zurich-kispi-zurich",
+          "pflegeexpertin-pflegeexperte-apn-m-w-d-20-kispi-zurich-zurich"
+        ],
+        "de": [
+          "pflegeexpertin-pflegeexperte-apn-m-w-d-20-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "pflegeexpertin-pflegeexperte-apn-m-w-d-20-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:16:47.349Z",
@@ -3618,7 +3753,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:21.320Z",
+      "validThrough": "2027-01-21T10:51:58.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3653,7 +3788,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3769/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:20.878Z",
+      "crawledAt": "2026-12-22T10:51:56.547Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3686,10 +3821,15 @@
         "en": [
           "pflegeexpertin-praxis-m-w-10-kispi-zurich-zurich",
           "pflegeexpertin-praxis-m-w-10-universitats-kinderspital-zurich-kispi-zurich",
-          "pflegeexpertin-praxis-m-w-d-10-universitats-kinderspital-zurich-kispi-zurich"
+          "pflegeexpertin-praxis-m-w-d-10-universitats-kinderspital-zurich-kispi-zurich",
+          "pflegeexpertin-pflegeexperte-praxis-m-w-d-10-kispi-zurich-zurich"
         ],
         "fr": [
-          "pflegeexpertin-praxis-m-w-10-kispi-zurich-zurich"
+          "pflegeexpertin-praxis-m-w-10-kispi-zurich-zurich",
+          "pflegeexpertin-pflegeexperte-praxis-m-w-d-10-kispi-zurich-zurich"
+        ],
+        "de": [
+          "pflegeexpertin-pflegeexperte-praxis-m-w-d-10-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-10-24T09:17:42.781Z",
@@ -3708,7 +3848,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:55:20.878Z",
+      "validThrough": "2027-01-22T10:51:56.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3743,7 +3883,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3794/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:19.937Z",
+      "crawledAt": "2026-12-22T10:51:52.558Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3790,6 +3930,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fellow-weiterbildungsstelle-padiatrische-kardiologie-kinderkardiologie-m-w-d-80-100-kispi"
+        ],
+        "en": [
+          "fellow-weiterbildungsstelle-padiatrische-kardiologie-kinderkardiologie-m-w-d-80-100-kispi"
+        ],
+        "fr": [
+          "fellow-weiterbildungsstelle-padiatrische-kardiologie-kinderkardiologie-m-w-d-80-100-kispi"
         ]
       },
       "firstSeenAt": "2026-12-15T06:28:16.865Z",
@@ -3808,7 +3954,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:55:19.937Z",
+      "validThrough": "2027-01-29T10:51:52.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3843,7 +3989,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3799/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:19.487Z",
+      "crawledAt": "2026-12-22T10:51:50.543Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3894,7 +4040,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:55:19.487Z",
+      "validThrough": "2027-03-19T10:51:50.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3928,7 +4074,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3452/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:18.943Z",
+      "crawledAt": "2026-12-22T10:51:48.556Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3953,6 +4099,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-room-service-m-w-40-70-kispi-zurich-zurich"
+        ],
+        "en": [
+          "mitarbeiterin-room-service-m-w-40-70-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "mitarbeiterin-room-service-m-w-40-70-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-21T21:17:20.421Z",
@@ -3971,7 +4123,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:55:18.943Z",
+      "validThrough": "2027-02-20T10:51:48.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4005,7 +4157,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3574/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:18.467Z",
+      "crawledAt": "2026-12-22T10:51:40.532Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4030,6 +4182,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-room-service-w-m-20-40-kispi-zurich-zurich"
+        ],
+        "en": [
+          "mitarbeiterin-room-service-w-m-20-40-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "mitarbeiterin-room-service-w-m-20-40-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-10-26T21:16:48.467Z",
@@ -4048,7 +4206,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:55:18.467Z",
+      "validThrough": "2027-01-25T10:51:40.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4077,12 +4235,13 @@
         "en": "Children's Hospital Zurich Eleonorenstiftung | online since : 21.12.2026\n\nInterdisciplinary pediatric emergency unit\n\nYour tasks\n• You provide a professional, professional and patient-oriented care for patients of all ages, taking into account the respective severity of the disease.\n• You work independently and organized in a dynamic, high-frequency environment, identify emergency situations and set the right priorities.\n• In close cooperation with the intra- and interdisciplinary team as well as the families, you will design individual, family-centered care.\n• You are committed to a high quality of care and actively participate in its continuous development.\n• You accompany students Care HF/FH and Learning FaGe in their education.\n\nYour profile\n• Certified nurse with degree HF or FH\n• Postgraduate degree in emergency care\n• Experience in pediatrics and acute care\n• Quick comprehension, flexibility and high resilience in stressful situations, team-oriented working methods\n• High decision-making ability and willingness to take responsibility\n• You enjoy working in a team and are actively involved in order to achieve optimal results together\n• Very good knowledge of German\n\nSonja Schoch HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nI am interested and would like to apply\n\nBack",
         "fr": "L'hôpital des enfants Zurich Eleonorenstiftung en ligne depuis : 21.12.2026\n\nUnité interdisciplinaire d'urgence pédiatrique\n\nVos tâches\n• Vous offrez des soins professionnels, professionnels et axés sur le patient aux patients de tous âges, en tenant compte de la gravité respective de la maladie.\n• Vous travaillez de manière indépendante et organisée dans un environnement dynamique et à haute fréquence, identifiez les situations d'urgence et définissez les bonnes priorités.\n• En étroite collaboration avec l'équipe intra et interdisciplinaire ainsi qu'avec les familles, vous concevrez des soins individuels axés sur la famille.\n• Vous êtes engagé dans une qualité de soins élevée et participez activement à son développement continu.\n• Vous accompagnez les étudiants Care HF/FH et Learning FaGe dans leur éducation.\n\nVotre profil\n• Infirmière agréée avec diplôme HF ou FH\n• Diplôme de troisième cycle en soins d ' urgence\n• Expérience en pédiatrie et soins actifs\n• Compréhension rapide, flexibilité et grande résilience dans les situations stressantes, méthodes de travail axées sur l'équipe\n• Haute capacité de décision et volonté de prendre des responsabilités\n• Vous aimez travailler en équipe et vous impliquer activement pour obtenir des résultats optimaux ensemble\n• Très bonne connaissance de l'allemand\n\nSonja Schoch partenaire d'affaires RH\n\nhttp://www.kispi.uzh.ch\n\nJe suis intéressé et je voudrais m'inscrire\n\nPrécédent"
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3623/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:18.000Z",
+      "crawledAt": "2026-12-22T10:51:34.544Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4100,9 +4259,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3623/Application/CheckLogin/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-dipl-pflegefachmann-mit-oder-ohne-nds-notfall-m-w-d-80-100-kispi",
@@ -4139,7 +4296,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:55:18.000Z",
+      "validThrough": "2027-03-22T10:51:34.544Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-21T22:55:18.000Z"
     },
@@ -4147,9 +4304,9 @@
       "id": "kispi-zurich-0a24be1ea2bf",
       "slug": "salute-professionale-m-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
-        "de": "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich",
         "it": "salute-professionale-m-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
         "en": "professional-health-m-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich",
         "fr": "sante-professionnelle-h-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -4157,24 +4314,25 @@
       "companyDomain": "kispi.uzh.ch",
       "title": "Fachfrau / Fachmann Gesundheit (m/w/d) 80-100%",
       "titleByLocale": {
-        "de": "Fachfrau / Fachmann Gesundheit (m/w/d) 80-100%",
         "it": "Salute professionale (m/f/d) 80-100 %",
         "en": "Professional Health (m/f/d) 80-100 %",
+        "de": "Fachfrau / Fachmann Gesundheit (m/w/d) 80-100%",
         "fr": "Santé professionnelle (h/f/d) 80-100 %"
       },
       "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 21.12.2026\n\nNotfallstation\n\nDeine Aufgaben\n• Du übernimmst delegierte Aufgaben in der Pflege sowie bei der Betreuung unserer Patientinnen und Patienten.\n• Bei der Wundversorgung unterstützt zu unsere Pflegefachpersonen und übernimmst das Gipsen.\n• Du bist für die Materialbewirtschaftung- und wartung zuständig.\n• Du bist in allen Schichten (Früh, Spät- und Nachtschicht) sowie an sieben Tagen in der Woche einsetzbar und flexibel.\n\nDein Profil\n• Abgeschlossende Ausbildung als Fachfrau/-mann Gesundheit mit EFZ in einer Akutklinik\n• Erfahrung und Interesse an der Arbeit mit Kindern und Jugendlichen sowie deren Familien\n• Motivation zur Arbeit in einem interdisziplinären Umfeld\n• Interesse für die Weiterentwicklung im Pflegeberuf\n• Fähigkeit, in hektischen Situationen Ruhe und Übersicht zu bewahren\n• Konzentriertes Arbeiten und sicheres und verständnisvolles Auftreten\n\nSonja Schoch HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
       "descriptionByLocale": {
-        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 21.12.2026\n\nNotfallstation\n\nDeine Aufgaben\n• Du übernimmst delegierte Aufgaben in der Pflege sowie bei der Betreuung unserer Patientinnen und Patienten.\n• Bei der Wundversorgung unterstützt zu unsere Pflegefachpersonen und übernimmst das Gipsen.\n• Du bist für die Materialbewirtschaftung- und wartung zuständig.\n• Du bist in allen Schichten (Früh, Spät- und Nachtschicht) sowie an sieben Tagen in der Woche einsetzbar und flexibel.\n\nDein Profil\n• Abgeschlossende Ausbildung als Fachfrau/-mann Gesundheit mit EFZ in einer Akutklinik\n• Erfahrung und Interesse an der Arbeit mit Kindern und Jugendlichen sowie deren Familien\n• Motivation zur Arbeit in einem interdisziplinären Umfeld\n• Interesse für die Weiterentwicklung im Pflegeberuf\n• Fähigkeit, in hektischen Situationen Ruhe und Übersicht zu bewahren\n• Konzentriertes Arbeiten und sicheres und verständnisvolles Auftreten\n\nSonja Schoch HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
         "it": "Ospedale per bambini Zurigo Eleonorenstiftung | online dal: 21.12.2026\n\nStazione di emergenza\n\nI tuoi compiti\n• Si occupa di compiti delegati nella cura e nella cura dei nostri pazienti.\n• Nella cura delle ferite, sostiene le nostre infermiere e prende il sopravvento.\n• Sei responsabile per la gestione e la manutenzione dei materiali.\n• Puoi essere utilizzato e flessibile in tutti i turni (cambio anteriore, tardivo e notturno) così come sette giorni alla settimana.\n\nIl tuo profilo\n• Formazione completa come specialista in salute con EFZ in una clinica di cura acuta\n• Esperienza e interesse a lavorare con bambini e adolescenti e le loro famiglie\n• Motivazione al lavoro in un ambiente interdisciplinare\n• Interessi in ulteriore sviluppo nella professione di infermiera\n• Capacità di mantenere la calma e la panoramica in situazioni frenetiche\n• Lavoro concentrato e aspetto sicuro e comprensivo\n\nSonja Schoch HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
         "en": "Children's Hospital Zurich Eleonorenstiftung | online since : 21.12.2026\n\nEmergency station\n\nYour tasks\n• You take on delegated tasks in the care and care of our patients.\n• In wound care, supports our nurses and takes over the plastering.\n• You are responsible for material management and maintenance.\n• You can be used and flexible in all shifts (early, late and night shift) as well as seven days a week.\n\nYour profile\n• Completed training as a specialist in health with EFZ in an acute care clinic\n• Experience and interest in working with children and adolescents and their families\n• Motivation to work in an interdisciplinary environment\n• Interest in further development in the nursing profession\n• Ability to maintain calm and overview in hectic situations\n• Concentrated work and safe and understanding appearance\n\nSonja Schoch HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nI am interested and would like to apply\n\nBack",
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 21.12.2026\n\nNotfallstation\n\nDeine Aufgaben\n• Du übernimmst delegierte Aufgaben in der Pflege sowie bei der Betreuung unserer Patientinnen und Patienten.\n• Bei der Wundversorgung unterstützt zu unsere Pflegefachpersonen und übernimmst das Gipsen.\n• Du bist für die Materialbewirtschaftung- und wartung zuständig.\n• Du bist in allen Schichten (Früh, Spät- und Nachtschicht) sowie an sieben Tagen in der Woche einsetzbar und flexibel.\n\nDein Profil\n• Abgeschlossende Ausbildung als Fachfrau/-mann Gesundheit mit EFZ in einer Akutklinik\n• Erfahrung und Interesse an der Arbeit mit Kindern und Jugendlichen sowie deren Familien\n• Motivation zur Arbeit in einem interdisziplinären Umfeld\n• Interesse für die Weiterentwicklung im Pflegeberuf\n• Fähigkeit, in hektischen Situationen Ruhe und Übersicht zu bewahren\n• Konzentriertes Arbeiten und sicheres und verständnisvolles Auftreten\n\nSonja Schoch HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
         "fr": "L'hôpital des enfants Zurich Eleonorenstiftung en ligne depuis : 21.12.2026\n\nStation d'urgence\n\nVos tâches\n• Vous assumez des tâches déléguées dans le soin de nos patients.\n• Dans le soin des plaies, soutient nos infirmières et prend en charge le plâtre.\n• Vous êtes responsable de la gestion et de l'entretien du matériel.\n• Vous pouvez être utilisé et flexible dans tous les quarts (début, tard et nuit) ainsi que sept jours par semaine.\n\nVotre profil\n• Achevé la formation en tant que spécialiste de la santé avec EFZ dans une clinique de soins actifs\n• Expérience et intérêt pour le travail avec les enfants et les adolescents et leur famille\n• Motivation à travailler dans un environnement interdisciplinaire\n• Intérêt pour le développement de la profession infirmière\n• Capacité de maintenir le calme et l'aperçu dans les situations agitées\n• Travail concentré et apparence sûre et compréhensive\n\nSonja Schoch partenaire d'affaires RH\n\nhttp://www.kispi.uzh.ch\n\nJe suis intéressé et je voudrais m'inscrire\n\nPrécédent"
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3191/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:17.527Z",
+      "crawledAt": "2026-12-22T10:51:28.563Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4192,9 +4350,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3191/Application/CheckLogin/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich"
+        ]
       },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich"
+      ],
+      "firstSeenAt": "2026-12-21T22:55:17.527Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -4210,20 +4381,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:55:17.527Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:55:17.527Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich"
-        ],
-        "en": [
-          "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich"
-        ],
-        "fr": [
-          "fachfrau-fachmann-gesundheit-m-w-d-80-100-kispi-zurich-zurich"
-        ]
-      }
+      "validThrough": "2027-03-22T10:51:28.563Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-cic",
-  "assembledAt": "2026-12-21T22:59:29.668Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:54:39.462Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "clinique-cic-75c5d5bcfec6",
@@ -34,7 +34,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/2595683c-c4ce-4b48-85de-374801a645d0/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:57:55.730Z",
+      "crawledAt": "2026-12-22T10:53:38.392Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -92,7 +92,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:57:55.730Z",
+      "validThrough": "2027-02-23T10:53:38.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/bb52bd53-dd6f-442f-b0e3-214ad46703fb/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:57:55.306Z",
+      "crawledAt": "2026-12-22T10:53:37.951Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -179,7 +179,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:57:55.306Z",
+      "validThrough": "2027-02-23T10:53:37.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -214,7 +214,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/f7f6f27d-f1d9-43b2-9e80-c454de4fe77b/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:57:54.847Z",
+      "crawledAt": "2026-12-22T10:53:37.490Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -266,7 +266,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:57:54.847Z",
+      "validThrough": "2027-02-23T10:53:37.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +300,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/e009b67c-d3c5-4bb1-ba8b-323b2d3125a2/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:57:54.358Z",
+      "crawledAt": "2026-12-22T10:53:37.008Z",
       "addressLocality": "Saxon",
       "addressRegion": "VS",
       "streetAddress": "Saxon",
@@ -352,7 +352,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:57:54.358Z",
+      "validThrough": "2027-02-28T10:53:37.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +386,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/d040cfb3-b169-49e6-8da9-9893161e4bc5/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:57:53.878Z",
+      "crawledAt": "2026-12-22T10:53:36.471Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -409,14 +409,17 @@
       "applyUrl": "https://www.jobup.ch/fr/application/create/d040cfb3-b169-49e6-8da9-9893161e4bc5?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-clinique-cic-clarens-2"
-        ]
-      },
       "previousSlugs": [
         "infirmier-ere-clinique-cic-clarens-2"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-clinique-cic-clarens-2"
+        ],
+        "fr": [
+          "infirmier-ere-clinique-cic-clarens-2"
+        ]
+      },
       "firstSeenAt": "2026-07-10T10:50:11.262Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -432,7 +435,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:57:53.878Z",
+      "validThrough": "2027-03-11T10:53:36.471Z",
       "validThroughSource": "last-observed-window"
     }
   ]

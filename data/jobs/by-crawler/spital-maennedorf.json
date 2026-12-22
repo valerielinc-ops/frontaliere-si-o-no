@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-maennedorf",
-  "assembledAt": "2026-12-21T22:55:09.765Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:51:17.132Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "spital-maennedorf-e3b8e098b8c9",
@@ -35,7 +35,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:55:02.063Z",
+      "crawledAt": "2026-12-22T10:51:10.753Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -80,6 +80,12 @@
         "it": [
           "studium-hf-pflege-m-w-d-spital-maennedorf-ch",
           "studium-zur-dipl-pflegefachfrau-hf-m-w-d-spital-maennedorf-ch"
+        ],
+        "en": [
+          "studium-zur-dipl-pflegefachfrau-hf-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "studium-zur-dipl-pflegefachfrau-hf-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -117,7 +123,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:55:02.063Z",
+      "validThrough": "2027-01-21T10:51:10.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -152,7 +158,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:55:01.068Z",
+      "crawledAt": "2026-12-22T10:51:07.760Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -201,6 +207,12 @@
         "it": [
           "studium-radiologie-mtra-hf-m-w-d-spital-maennedorf-ch",
           "studium-zur-dipl-radiologiefachfrau-hf-mtra-m-w-d-spital-maennedorf-ch"
+        ],
+        "en": [
+          "studium-zur-dipl-radiologiefachfrau-hf-mtra-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "studium-zur-dipl-radiologiefachfrau-hf-mtra-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -240,7 +252,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:55:01.068Z",
+      "validThrough": "2027-01-21T10:51:07.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +287,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:55:00.086Z",
+      "crawledAt": "2026-12-22T10:51:05.770Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -332,6 +344,12 @@
         "it": [
           "studium-fh-pflege-zusatzmodul-c-w-m-d-spital-maennedorf-ch",
           "studium-zur-dipl-pflegefachfrau-fh-zusatzmodul-c-m-w-d-spital-maennedorf-ch"
+        ],
+        "en": [
+          "studium-zur-dipl-pflegefachfrau-fh-zusatzmodul-c-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "studium-zur-dipl-pflegefachfrau-fh-zusatzmodul-c-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -369,7 +387,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:55:00.086Z",
+      "validThrough": "2027-01-21T10:51:05.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +421,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1840/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:59.277Z",
+      "crawledAt": "2026-12-22T10:51:04.756Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -465,10 +483,12 @@
         ],
         "en": [
           "senior-consultant-m-w-d-spital-mannedorf-mannedorf",
-          "diploma-in-nursing-hf-fh-in-the-pool-m-f-d-spital-mannedorf-mannedorf"
+          "diploma-in-nursing-hf-fh-in-the-pool-m-f-d-spital-mannedorf-mannedorf",
+          "dipl-pflegefachfrau-hf-fh-im-pool-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
-          "infirmier-diplome-hf-fh-en-pool-m-f-d-spital-mannedorf-mannedorf"
+          "infirmier-diplome-hf-fh-en-pool-m-f-d-spital-mannedorf-mannedorf",
+          "dipl-pflegefachfrau-hf-fh-im-pool-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -510,7 +530,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:59.277Z",
+      "validThrough": "2027-01-21T10:51:04.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -545,7 +565,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:58.728Z",
+      "crawledAt": "2026-12-22T10:51:03.787Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -608,13 +628,16 @@
           "studium-zur-dipl-expertin-intensivpflege-nds-hf-80-100-m-w-d-spital-maennedorf-ch"
         ],
         "en": [
-          "study-nds-intensive-care-80-100-m-f-d-spital-mannedorf-mannedorf"
+          "study-nds-intensive-care-80-100-m-f-d-spital-mannedorf-mannedorf",
+          "studium-zur-dipl-expertin-intensivpflege-nds-hf-80-100-m-w-d-spital-maennedorf-ch"
         ],
         "de": [
-          "studium-nds-intensivpflege-80-100-m-w-d-spital-mannedorf-mannedorf"
+          "studium-nds-intensivpflege-80-100-m-w-d-spital-mannedorf-mannedorf",
+          "studium-zur-dipl-expertin-intensivpflege-nds-hf-80-100-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
-          "etudes-en-soins-intensifs-nds-80-100-m-f-d-spital-mannedorf-mannedorf"
+          "etudes-en-soins-intensifs-nds-80-100-m-f-d-spital-mannedorf-mannedorf",
+          "studium-zur-dipl-expertin-intensivpflege-nds-hf-80-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:56.059Z",
@@ -648,7 +671,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:58.728Z",
+      "validThrough": "2027-01-21T10:51:03.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -683,7 +706,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:58.183Z",
+      "crawledAt": "2026-12-22T10:51:02.779Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -748,7 +771,11 @@
           "dipl-radiologiefachperson-hf-mtra-60-80-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
-          "dipl-radiologiefachfrau-hf-mtra-60-100-m-w-d-spital-mannedorf-mannedorf"
+          "dipl-radiologiefachfrau-hf-mtra-60-100-m-w-d-spital-mannedorf-mannedorf",
+          "dipl-radiologiefachperson-hf-mtra-60-80-m-w-d-spital-maennedorf-ch"
+        ],
+        "en": [
+          "dipl-radiologiefachperson-hf-mtra-60-80-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -788,7 +815,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:58.183Z",
+      "validThrough": "2027-01-21T10:51:02.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -823,7 +850,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:57.626Z",
+      "crawledAt": "2026-12-22T10:51:01.757Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -892,7 +919,14 @@
           "formazione-professionale-dipl-hf-in-cura-acuta-80-100-m-f-d-spital-mannedorf-mannedorf"
         ],
         "de": [
-          "pflegefachfrau-hf-berufsbildnerin-akutgeriatrie-80-100-m-w-d-spital-maennedorf-ch"
+          "pflegefachfrau-hf-berufsbildnerin-akutgeriatrie-80-100-m-w-d-spital-maennedorf-ch",
+          "berufsbildnerin-dipl-pflegefachfrau-hf-in-der-akutgeriatrie-80-100-m-w-d-spital-maennedorf"
+        ],
+        "en": [
+          "berufsbildnerin-dipl-pflegefachfrau-hf-in-der-akutgeriatrie-80-100-m-w-d-spital-maennedorf"
+        ],
+        "fr": [
+          "berufsbildnerin-dipl-pflegefachfrau-hf-in-der-akutgeriatrie-80-100-m-w-d-spital-maennedorf"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:46.027Z",
@@ -926,7 +960,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:57.626Z",
+      "validThrough": "2027-01-21T10:51:01.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -961,7 +995,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:57.081Z",
+      "crawledAt": "2026-12-22T10:51:00.764Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1022,6 +1056,12 @@
         "it": [
           "dipl-pflegefachfrau-hf-fh-im-dauernachtdienst-60-100-m-w-d-spital-maennedorf-ch",
           "dipl-pflegefachfrau-hf-fh-im-dauernachtdienst-akutgeriatrie-60-100-m-w-d-spital-maennedorf"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-hf-fh-im-dauernachtdienst-akutgeriatrie-60-100-m-w-d-spital-maennedorf"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-hf-fh-im-dauernachtdienst-akutgeriatrie-60-100-m-w-d-spital-maennedorf"
         ]
       },
       "previousSlugs": [
@@ -1059,7 +1099,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:57.081Z",
+      "validThrough": "2027-01-21T10:51:00.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1093,7 +1133,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1958/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:56.552Z",
+      "crawledAt": "2026-12-22T10:50:59.785Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1182,7 +1222,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:56.552Z",
+      "validThrough": "2027-01-21T10:50:59.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1216,7 +1256,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1952/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:56.005Z",
+      "crawledAt": "2026-12-22T10:50:58.756Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1261,10 +1301,12 @@
         ],
         "en": [
           "healthcare-professional-fage-efz-in-anesthesia-60-m-w-d-spital-mannedorf-mannedorf",
-          "senior-account-manager-m-w-d-spital-mannedorf-mannedorf"
+          "senior-account-manager-m-w-d-spital-mannedorf-mannedorf",
+          "fachfrau-gesundheit-efz-fage-60-100-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
-          "professionnel-de-sante-fage-efz-en-anesthesie-60-m-w-d-spital-mannedorf-mannedorf"
+          "professionnel-de-sante-fage-efz-en-anesthesie-60-m-w-d-spital-mannedorf-mannedorf",
+          "fachfrau-gesundheit-efz-fage-60-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -1313,7 +1355,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:56.005Z",
+      "validThrough": "2027-01-21T10:50:58.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1348,7 +1390,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:55.411Z",
+      "crawledAt": "2026-12-22T10:50:57.773Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1379,7 +1421,8 @@
           "dipl-pflegefachfrau-hf-hf-privatstation-40-100-m-w-d-spital-maennedorf-ch"
         ],
         "en": [
-          "dipl-pflegefachfrau-hf-hf-privatstation-40-100-m-w-d-spital-mannedorf-mannedorf"
+          "dipl-pflegefachfrau-hf-hf-privatstation-40-100-m-w-d-spital-mannedorf-mannedorf",
+          "dipl-pflegefachfrau-hf-hf-privatstation-40-100-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
           "dipl-pflegefachfrau-hf-hf-privatstation-40-100-m-w-d-spital-maennedorf-ch"
@@ -1416,7 +1459,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:55.411Z",
+      "validThrough": "2027-01-21T10:50:57.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1450,7 +1493,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1904/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:54.883Z",
+      "crawledAt": "2026-12-22T10:50:56.773Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1482,6 +1525,12 @@
           "fachfrau-gesundheit-efz-privatabteilungen-80-100-m-w-d-spital-maennedorf-ch",
           "fachfrau-gesundheit-cfc-privatabteilungen-80-100-m-w-d-spital-mannedorf-mannedorf",
           "fachfrau-gesundheit-efz-fage-80-100-m-w-d-spital-maennedorf-ch",
+          "fachfrau-gesundheit-efz-fage-60-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "en": [
+          "fachfrau-gesundheit-efz-fage-60-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
           "fachfrau-gesundheit-efz-fage-60-100-m-w-d-spital-maennedorf-ch"
         ]
       },
@@ -1522,7 +1571,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:54.883Z",
+      "validThrough": "2027-01-21T10:50:56.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1557,7 +1606,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:54.343Z",
+      "crawledAt": "2026-12-22T10:50:55.781Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1588,10 +1637,12 @@
           "fachfrau-gesundheit-ezf-fage-50-100-m-w-d-spital-maennedorf-ch"
         ],
         "en": [
-          "fachfrau-gesundheit-50-100-m-w-d-spital-maennedorf-ch"
+          "fachfrau-gesundheit-50-100-m-w-d-spital-maennedorf-ch",
+          "fachfrau-gesundheit-ezf-fage-50-100-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
-          "fachfrau-gesundheit-50-100-m-w-d-spital-maennedorf-ch"
+          "fachfrau-gesundheit-50-100-m-w-d-spital-maennedorf-ch",
+          "fachfrau-gesundheit-ezf-fage-50-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -1629,7 +1680,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:54.343Z",
+      "validThrough": "2027-01-21T10:50:55.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1663,7 +1714,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/2001/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:53.791Z",
+      "crawledAt": "2026-12-22T10:50:54.757Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1734,7 +1785,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:53.791Z",
+      "validThrough": "2027-01-21T10:50:54.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1769,7 +1820,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:53.257Z",
+      "crawledAt": "2026-12-22T10:50:53.765Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1824,10 +1875,15 @@
           "dipl-pflegefachfrau-hf-palliative-care-akutmedizin-40-100-m-w-d-spital-maennedorf-ch"
         ],
         "en": [
-          "dipl-pflegefachfrau-hf-palliative-care-akutmedizin-30-50-m-w-d-spital-mannedorf-mannedorf"
+          "dipl-pflegefachfrau-hf-palliative-care-akutmedizin-30-50-m-w-d-spital-mannedorf-mannedorf",
+          "dipl-pflegefachfrau-hf-palliative-care-akutmedizin-40-100-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
-          "dipl-pflegefachfrau-hf-palliative-care-akutmedizin-30-50-m-w-d-spital-maennedorf-ch"
+          "dipl-pflegefachfrau-hf-palliative-care-akutmedizin-30-50-m-w-d-spital-maennedorf-ch",
+          "dipl-pflegefachfrau-hf-palliative-care-akutmedizin-40-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-hf-palliative-care-akutmedizin-40-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-08-20T09:48:43.193Z",
@@ -1861,7 +1917,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:53.257Z",
+      "validThrough": "2027-01-21T10:50:53.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1896,7 +1952,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:52.689Z",
+      "crawledAt": "2026-12-22T10:50:52.778Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -1923,6 +1979,12 @@
           "dipl-expertin-nds-hf-intensivpflege-80-100-m-w-d-spital-maennedorf-ch"
         ],
         "it": [
+          "dipl-expertin-nds-hf-intensivpflege-80-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "en": [
+          "dipl-expertin-nds-hf-intensivpflege-80-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
           "dipl-expertin-nds-hf-intensivpflege-80-100-m-w-d-spital-maennedorf-ch"
         ]
       },
@@ -1960,7 +2022,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:52.689Z",
+      "validThrough": "2027-01-21T10:50:52.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1995,7 +2057,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:52.155Z",
+      "crawledAt": "2026-12-22T10:50:51.776Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2062,7 +2124,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:52.155Z",
+      "validThrough": "2027-01-21T10:50:51.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2097,7 +2159,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:51.612Z",
+      "crawledAt": "2026-12-22T10:50:50.810Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2130,13 +2192,15 @@
           "dipl-fachexperte-per-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf"
         ],
         "en": [
-          "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf"
+          "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf",
+          "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-maennedorf-ch"
         ],
         "de": [
           "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf"
         ],
         "fr": [
-          "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf"
+          "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf",
+          "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-10-13T21:15:07.735Z",
@@ -2170,7 +2234,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:51.612Z",
+      "validThrough": "2027-01-21T10:50:50.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2204,7 +2268,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/2023/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:51.066Z",
+      "crawledAt": "2026-12-22T10:50:49.742Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2237,7 +2301,8 @@
         ],
         "en": [
           "apothekerin-50-60-m-w-d-spital-mannedorf-mannedorf",
-          "apothekerin-50-60-m-w-d-spital-mannedorf"
+          "apothekerin-50-60-m-w-d-spital-mannedorf",
+          "apothekerin-50-60-m-w-d-spital-maennedorf-ch"
         ],
         "de": [
           "apothekerin-50-60-m-w-d-spital-mannedorf-mannedorf"
@@ -2277,7 +2342,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:51.066Z",
+      "validThrough": "2027-01-21T10:50:49.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2311,7 +2376,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1207/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:50.499Z",
+      "crawledAt": "2026-12-22T10:50:48.755Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2341,6 +2406,12 @@
           "praktikum-pflege-bettenstationen-80-100-m-w-d-spital-maennedorf-ch",
           "pflegepraktikantin-bettenstationen-80-100-m-w-d-spital-maennedorf-ch",
           "stations-lits-pour-infirmieres-internes-80-100-m-f-j-spital-mannedorf-mannedorf"
+        ],
+        "en": [
+          "praktikum-pflege-bettenstationen-80-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "praktikum-pflege-bettenstationen-80-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -2379,7 +2450,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:50.499Z",
+      "validThrough": "2027-01-21T10:50:48.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2413,7 +2484,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/2032/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:49.946Z",
+      "crawledAt": "2026-12-22T10:50:47.807Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2441,13 +2512,15 @@
           "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-maennedorf-ch"
         ],
         "en": [
-          "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-mannedorf-mannedorf"
+          "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-mannedorf-mannedorf",
+          "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-maennedorf-ch"
         ],
         "de": [
           "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-mannedorf-mannedorf"
         ],
         "fr": [
-          "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-mannedorf-mannedorf"
+          "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-mannedorf-mannedorf",
+          "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-11-03T21:26:29.215Z",
@@ -2481,7 +2554,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T22:54:49.946Z",
+      "validThrough": "2027-02-02T10:50:47.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2515,7 +2588,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1989/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:49.410Z",
+      "crawledAt": "2026-12-22T10:50:46.774Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2547,13 +2620,15 @@
           "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-mannedorf-mannedorf"
         ],
         "en": [
-          "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-mannedorf-mannedorf"
+          "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-mannedorf-mannedorf",
+          "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-maennedorf"
         ],
         "de": [
           "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-mannedorf-mannedorf"
         ],
         "fr": [
-          "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-mannedorf-mannedorf"
+          "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-mannedorf-mannedorf",
+          "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-maennedorf"
         ]
       },
       "firstSeenAt": "2026-11-05T21:16:49.689Z",
@@ -2587,7 +2662,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T22:54:49.410Z",
+      "validThrough": "2027-02-04T10:50:46.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2622,7 +2697,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:48.845Z",
+      "crawledAt": "2026-12-22T10:50:45.750Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2657,6 +2732,12 @@
         ],
         "de": [
           "oberarzt-anasthesiologie-50-100-anasthesie-intensivmedizin-m-w-d-spital-maennedorf-ch"
+        ],
+        "en": [
+          "oberarzt-anasthesiologie-50-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "oberarzt-anasthesiologie-50-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-08-11T10:08:13.243Z",
@@ -2690,7 +2771,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:48.845Z",
+      "validThrough": "2027-01-21T10:50:45.750Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2724,7 +2805,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1957/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:48.298Z",
+      "crawledAt": "2026-12-22T10:50:44.771Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2828,7 +2909,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:54:48.298Z",
+      "validThrough": "2027-02-20T10:50:44.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2862,7 +2943,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1986/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:47.758Z",
+      "crawledAt": "2026-12-22T10:50:43.755Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -2892,6 +2973,12 @@
         "it": [
           "leitender-arzt-leitende-arztin-nephrologie-100-m-w-d-spital-maennedorf-ch",
           "leitender-arzt-leitende-arztin-nephrologie-100-spital-maennedorf-ch"
+        ],
+        "en": [
+          "leitender-arzt-leitende-arztin-nephrologie-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "leitender-arzt-leitende-arztin-nephrologie-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "previousSlugs": [
@@ -2929,7 +3016,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-12T22:54:47.758Z",
+      "validThrough": "2027-02-12T10:50:43.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2963,7 +3050,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/2018/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:47.211Z",
+      "crawledAt": "2026-12-22T10:50:42.784Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3038,7 +3125,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:47.211Z",
+      "validThrough": "2027-01-21T10:50:42.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3072,7 +3159,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/1900/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:46.649Z",
+      "crawledAt": "2026-12-22T10:50:41.790Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3099,6 +3186,12 @@
           "dipl-pflegefachfrau-hf-fh-50-100-m-w-d-spital-maennedorf-ch"
         ],
         "it": [
+          "dipl-pflegefachfrau-hf-fh-50-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-hf-fh-50-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-hf-fh-50-100-m-w-d-spital-maennedorf-ch"
         ]
       },
@@ -3136,7 +3229,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:46.649Z",
+      "validThrough": "2027-01-21T10:50:41.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3171,7 +3264,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:46.064Z",
+      "crawledAt": "2026-12-22T10:50:40.726Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3203,13 +3296,15 @@
           "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-mannedorf-mannedorf"
         ],
         "en": [
-          "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-mannedorf-mannedorf"
+          "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-mannedorf-mannedorf",
+          "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-maennedorf-ch"
         ],
         "de": [
           "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-mannedorf-mannedorf"
         ],
         "fr": [
-          "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-mannedorf-mannedorf"
+          "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-mannedorf-mannedorf",
+          "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:11.931Z",
@@ -3243,7 +3338,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T22:54:46.064Z",
+      "validThrough": "2027-03-03T10:50:40.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3278,7 +3373,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:45.513Z",
+      "crawledAt": "2026-12-22T10:50:39.730Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3351,7 +3446,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T22:54:45.513Z",
+      "validThrough": "2027-03-03T10:50:39.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3385,7 +3480,7 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/2048/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:44.961Z",
+      "crawledAt": "2026-12-22T10:50:39.129Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3437,6 +3532,15 @@
         "it": [
           "medizinische-praxisassistentin-mpa-endokrinologie-und-angiologie-100-m-w-d-spital",
           "medizinische-praxisassistentin-mpa-endokrinologie-und-angiologie-50-100-m-w-d-spital"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-mpa-endokrinologie-und-angiologie-50-100-m-w-d-spital"
+        ],
+        "de": [
+          "medizinische-praxisassistentin-mpa-endokrinologie-und-angiologie-50-100-m-w-d-spital"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-mpa-endokrinologie-und-angiologie-50-100-m-w-d-spital"
         ]
       },
       "firstSeenAt": "2026-12-15T06:52:37.284Z",
@@ -3470,7 +3574,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:54:44.961Z",
+      "validThrough": "2027-03-15T10:50:39.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3505,7 +3609,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:44.423Z",
+      "crawledAt": "2026-12-22T10:50:38.492Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3556,6 +3660,12 @@
         ],
         "de": [
           "dipl-expertin-nds-hf-notfallpflege-berufsbildung-80-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "en": [
+          "dipl-expertin-nds-hf-notfallpflege-berufsbildung-80-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "dipl-expertin-nds-hf-notfallpflege-berufsbildung-80-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T06:52:36.753Z",
@@ -3589,7 +3699,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:54:44.423Z",
+      "validThrough": "2027-03-15T10:50:38.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3624,7 +3734,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:43.892Z",
+      "crawledAt": "2026-12-22T10:50:37.908Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3690,7 +3800,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T22:54:43.892Z",
+      "validThrough": "2027-03-18T10:50:37.908Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3725,7 +3835,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:43.362Z",
+      "crawledAt": "2026-12-22T10:50:37.311Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3758,13 +3868,15 @@
           "collaboratore-trice-waschelogistik-100-m-w-d-spital-mannedorf"
         ],
         "en": [
-          "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf"
+          "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf",
+          "mitarbeiter-waschelogistik-100-m-w-d-spital-maennedorf-ch"
         ],
         "de": [
           "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf"
         ],
         "fr": [
-          "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf"
+          "mitarbeiter-waschelogistik-100-m-w-d-spital-mannedorf-mannedorf",
+          "mitarbeiter-waschelogistik-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-12-18T01:50:25.634Z",
@@ -3798,7 +3910,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T22:54:43.362Z",
+      "validThrough": "2027-03-18T10:50:37.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3833,7 +3945,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:42.807Z",
+      "crawledAt": "2026-12-22T10:50:36.705Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3865,13 +3977,15 @@
           "fachfrau-operationstechnik-hf-50-100-m-w-d-spital-mannedorf-mannedorf"
         ],
         "en": [
-          "fachfrau-operationstechnik-hf-50-100-m-w-d-spital-mannedorf-mannedorf"
+          "fachfrau-operationstechnik-hf-50-100-m-w-d-spital-mannedorf-mannedorf",
+          "fachfrau-operationstechnik-hf-50-100-m-w-d-spital-maennedorf-ch"
         ],
         "de": [
           "fachfrau-operationstechnik-hf-50-100-m-w-d-spital-mannedorf-mannedorf"
         ],
         "fr": [
-          "fachfrau-operationstechnik-hf-50-100-m-w-d-spital-mannedorf-mannedorf"
+          "fachfrau-operationstechnik-hf-50-100-m-w-d-spital-mannedorf-mannedorf",
+          "fachfrau-operationstechnik-hf-50-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-12-19T01:05:03.475Z",
@@ -3905,7 +4019,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:54:42.807Z",
+      "validThrough": "2027-03-19T10:50:36.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3940,7 +4054,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:42.259Z",
+      "crawledAt": "2026-12-22T10:50:36.081Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -3971,13 +4085,15 @@
           "leiter-in-patientenhotellerie-80-100-m-w-d-spital-maennedorf-ch"
         ],
         "en": [
-          "leiter-in-patientenhotellerie-80-100-m-w-d-spital-mannedorf-mannedorf"
+          "leiter-in-patientenhotellerie-80-100-m-w-d-spital-mannedorf-mannedorf",
+          "leiter-in-patientenhotellerie-80-100-m-w-d-spital-maennedorf-ch"
         ],
         "de": [
           "leiter-in-patientenhotellerie-80-100-m-w-d-spital-mannedorf-mannedorf"
         ],
         "fr": [
-          "leiter-in-patientenhotellerie-80-100-m-w-d-spital-mannedorf-mannedorf"
+          "leiter-in-patientenhotellerie-80-100-m-w-d-spital-mannedorf-mannedorf",
+          "leiter-in-patientenhotellerie-80-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-12-19T01:05:02.913Z",
@@ -4011,7 +4127,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:54:42.259Z",
+      "validThrough": "2027-03-19T10:50:36.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4046,7 +4162,7 @@
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-21T22:54:41.662Z",
+      "crawledAt": "2026-12-22T10:50:35.518Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -4117,7 +4233,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:54:41.662Z",
+      "validThrough": "2027-03-19T10:50:35.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4151,7 +4267,8 @@
       "url": "https://recruitingapp-2736.umantis.com/Vacancies/2055/Description/1",
       "source": "Spital Männedorf Dedicated Parser (Umantis tenant 2736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:41.094Z",
+      "needsRetranslation": false,
+      "crawledAt": "2026-12-22T10:50:34.939Z",
       "addressLocality": "Männedorf",
       "postalCode": "8708",
       "addressCountry": "CH",
@@ -4168,9 +4285,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-2736.umantis.com/Vacancies/2055/Application/CheckLogin/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "department": "Pflege",
       "pensumMin": 70,
       "pensumMax": 70,
@@ -4226,7 +4341,7 @@
       },
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T22:54:41.094Z",
+      "validThrough": "2027-03-22T10:50:34.939Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-21T22:54:41.094Z"
     }

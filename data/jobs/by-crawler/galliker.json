@@ -1,7 +1,7 @@
 {
   "crawlerKey": "galliker",
-  "assembledAt": "2026-12-21T22:58:50.645Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:54:05.619Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "galliker-0e9f5ad88b22",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/878019/0470/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:12.148Z",
+      "crawledAt": "2026-12-22T10:53:00.766Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -67,6 +67,12 @@
         ],
         "de": [
           "teamleiter-a-galliker-transport-ag-altishofen"
+        ],
+        "en": [
+          "teamleiter-a-galliker-altishofen"
+        ],
+        "fr": [
+          "teamleiter-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-10-01T09:14:03.236Z",
@@ -84,7 +90,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:12.148Z",
+      "validThrough": "2027-01-21T10:53:00.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +125,7 @@
       "url": "https://apply.refline.ch/878019/0449/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:11.872Z",
+      "crawledAt": "2026-12-22T10:53:00.489Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -168,7 +174,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:11.872Z",
+      "validThrough": "2027-01-21T10:53:00.489Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +209,7 @@
       "url": "https://apply.refline.ch/878019/0489/pub/2/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:11.595Z",
+      "crawledAt": "2026-12-22T10:53:00.210Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -259,7 +265,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T22:57:11.595Z",
+      "validThrough": "2027-02-24T10:53:00.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -294,7 +300,7 @@
       "url": "https://apply.refline.ch/878019/0416/pub/14/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:11.318Z",
+      "crawledAt": "2026-12-22T10:52:59.932Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -344,7 +350,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:11.318Z",
+      "validThrough": "2027-01-21T10:52:59.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +385,7 @@
       "url": "https://apply.refline.ch/878019/0380/pub/25/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:11.041Z",
+      "crawledAt": "2026-12-22T10:52:59.656Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -410,6 +416,12 @@
           "mitarbeiter-ersatzteillager-lkw-a-galliker-altishofen",
           "dipendente-magazzino-ricambi-autocarri-a-galliker-transport-ag-altishofen",
           "dipendente-magazzino-ricambi-autocarri-a-galliker-transport-ag-altishofen-f5f93fc6a1"
+        ],
+        "en": [
+          "mitarbeiter-ersatzteillager-lkw-a-galliker-altishofen"
+        ],
+        "fr": [
+          "mitarbeiter-ersatzteillager-lkw-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:07.572Z",
@@ -427,7 +439,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:11.041Z",
+      "validThrough": "2027-01-21T10:52:59.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +473,7 @@
       "url": "https://apply.refline.ch/878019/0231/pub/12/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:10.762Z",
+      "crawledAt": "2026-12-22T10:52:59.376Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -492,6 +504,12 @@
           "logistiker-tiefkuhl-a-galliker-altishofen",
           "logisticista-congelato-a-galliker-transport-ag-altishofen",
           "logisticista-congelato-a-galliker-transport-ag-altishofen-c532a1bda6"
+        ],
+        "en": [
+          "logistiker-tiefkuhl-a-galliker-altishofen"
+        ],
+        "fr": [
+          "logistiker-tiefkuhl-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-07-15T10:59:13.016Z",
@@ -509,7 +527,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:10.762Z",
+      "validThrough": "2027-01-21T10:52:59.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -543,7 +561,7 @@
       "url": "https://apply.refline.ch/878019/0056/pub/13/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:10.484Z",
+      "crawledAt": "2026-12-22T10:52:57.984Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -579,11 +597,13 @@
           "logisticista-a-galliker-transport-ag-altishofen-8ec8613a3f"
         ],
         "en": [
-          "logistiker-a-galliker-transport-ag-altishofen"
+          "logistiker-a-galliker-transport-ag-altishofen",
+          "logistiker-a-galliker-altishofen"
         ],
         "fr": [
           "logistiker-a-galliker-transport-ag-altishofen",
-          "logistique-a-galliker-transport-ag-altishofen"
+          "logistique-a-galliker-transport-ag-altishofen",
+          "logistiker-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-02T13:33:22.451Z",
@@ -601,7 +621,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:10.484Z",
+      "validThrough": "2027-01-21T10:52:57.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -635,7 +655,7 @@
       "url": "https://apply.refline.ch/878019/0458/pub/5/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:10.204Z",
+      "crawledAt": "2026-12-22T10:52:57.710Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -670,10 +690,12 @@
           "hgv-o-meccanica-delle-macchine-agricole-a-galliker-transport-ag-schachen"
         ],
         "en": [
-          "hgv-or-agricultural-machinery-mechanic-a-galliker-transport-ag-schachen"
+          "hgv-or-agricultural-machinery-mechanic-a-galliker-transport-ag-schachen",
+          "lkw-oder-landmaschinenmechaniker-a-galliker-schachen"
         ],
         "fr": [
-          "mecanicien-des-vehicules-utilitaires-lourds-ou-des-machines-agricoles-a-galliker-transport-ag-schachen"
+          "mecanicien-des-vehicules-utilitaires-lourds-ou-des-machines-agricoles-a-galliker-transport-ag-schachen",
+          "lkw-oder-landmaschinenmechaniker-a-galliker-schachen"
         ]
       },
       "firstSeenAt": "2026-09-02T13:33:22.073Z",
@@ -691,7 +713,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:10.204Z",
+      "validThrough": "2027-01-21T10:52:57.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -726,7 +748,7 @@
       "url": "https://apply.refline.ch/878019/0150/pub/30/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:09.921Z",
+      "crawledAt": "2026-12-22T10:52:57.429Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -757,6 +779,12 @@
           "lkw-diagnostiker-a-galliker-altishofen",
           "diagnostica-per-camion-a-galliker-transport-ag-altishofen",
           "diagnostica-per-camion-a-galliker-transport-ag-altishofen-9517c69d3d"
+        ],
+        "en": [
+          "lkw-diagnostiker-a-galliker-altishofen"
+        ],
+        "fr": [
+          "lkw-diagnostiker-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:07.185Z",
@@ -774,7 +802,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:09.921Z",
+      "validThrough": "2027-01-21T10:52:57.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -808,7 +836,7 @@
       "url": "https://apply.refline.ch/878019/0456/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:09.642Z",
+      "crawledAt": "2026-12-22T10:52:57.148Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -839,6 +867,12 @@
           "leitstandmitarbeiter-healthcare-a-galliker-altishofen",
           "addetto-al-centro-di-controllo-healthcare-a-galliker-transport-ag-altishofen",
           "addetto-al-centro-di-controllo-healthcare-a-galliker-transport-ag-altishofen-094d4994ab"
+        ],
+        "en": [
+          "leitstandmitarbeiter-healthcare-a-galliker-altishofen"
+        ],
+        "fr": [
+          "leitstandmitarbeiter-healthcare-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-08-27T19:49:13.906Z",
@@ -856,7 +890,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:09.642Z",
+      "validThrough": "2027-01-21T10:52:57.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +925,7 @@
       "url": "https://apply.refline.ch/878019/0225/pub/26/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:09.364Z",
+      "crawledAt": "2026-12-22T10:52:56.871Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -924,6 +958,12 @@
         ],
         "de": [
           "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen"
+        ],
+        "en": [
+          "lastwagenreiniger-10-30-a-galliker-altishofen"
+        ],
+        "fr": [
+          "lastwagenreiniger-10-30-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-11-05T09:16:42.422Z",
@@ -941,7 +981,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:09.364Z",
+      "validThrough": "2027-01-21T10:52:56.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +1015,7 @@
       "url": "https://apply.refline.ch/878019/0414/pub/14/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:08.924Z",
+      "crawledAt": "2026-12-22T10:52:56.593Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1006,6 +1046,12 @@
           "junior-projektleiter-bau-und-unterhalt-galliker-altishofen",
           "junior-project-manager-edilizia-e-manutenzione-galliker-transport-ag-altishofen",
           "junior-project-manager-edilizia-e-manutenzione-galliker-transport-ag-altishofen-a0ee585fa6"
+        ],
+        "en": [
+          "junior-projektleiter-bau-und-unterhalt-galliker-altishofen"
+        ],
+        "fr": [
+          "junior-projektleiter-bau-und-unterhalt-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:06.413Z",
@@ -1023,7 +1069,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:08.924Z",
+      "validThrough": "2027-01-21T10:52:56.593Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1057,7 +1103,7 @@
       "url": "https://apply.refline.ch/878019/0403/pub/20/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:07.827Z",
+      "crawledAt": "2026-12-22T10:52:56.311Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1092,6 +1138,12 @@
         ],
         "de": [
           "fahrzeugschlosser-a-galliker-transport-ag-altishofen"
+        ],
+        "en": [
+          "fahrzeugschlosser-a-galliker-altishofen"
+        ],
+        "fr": [
+          "fahrzeugschlosser-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:05.250Z",
@@ -1109,7 +1161,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:07.827Z",
+      "validThrough": "2027-01-21T10:52:56.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1144,7 +1196,7 @@
       "url": "https://apply.refline.ch/878019/0382/pub/26/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:07.551Z",
+      "crawledAt": "2026-12-22T10:52:56.035Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1179,6 +1231,12 @@
         ],
         "de": [
           "betriebselektriker-a-galliker-transport-ag-altishofen"
+        ],
+        "en": [
+          "betriebselektriker-a-galliker-altishofen"
+        ],
+        "fr": [
+          "betriebselektriker-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:03.309Z",
@@ -1196,7 +1254,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:07.551Z",
+      "validThrough": "2027-01-21T10:52:56.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1231,7 +1289,7 @@
       "url": "https://apply.refline.ch/878019/0046/pub/31/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:07.274Z",
+      "crawledAt": "2026-12-22T10:52:55.757Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1281,7 +1339,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:07.274Z",
+      "validThrough": "2027-01-21T10:52:55.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1374,7 @@
       "url": "https://apply.refline.ch/878019/0451/pub/14/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:06.994Z",
+      "crawledAt": "2026-12-22T10:52:55.477Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1347,6 +1405,12 @@
           "automobilfachmann-mechatroniker-nfz-spatdienst-a-galliker-altishofen",
           "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen",
           "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-2871010718"
+        ],
+        "en": [
+          "automobilfachmann-mechatroniker-nfz-spatdienst-a-galliker-altishofen"
+        ],
+        "fr": [
+          "automobilfachmann-mechatroniker-nfz-spatdienst-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:01.757Z",
@@ -1364,7 +1428,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:06.994Z",
+      "validThrough": "2027-01-21T10:52:55.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1399,7 +1463,7 @@
       "url": "https://apply.refline.ch/878019/0452/pub/10/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:06.717Z",
+      "crawledAt": "2026-12-22T10:52:55.199Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1430,6 +1494,12 @@
           "automobilassistent-fachmann-nfz-a-spatdienst-galliker-altishofen",
           "assistente-automobilistico-specialista-nfz-a-servizio-in-ritardo-galliker-transport-ag-altishofen",
           "assistente-automobilistico-specialista-nfz-a-servizio-in-ritardo-galliker-transport-ag-altishofen-c98cf48a4a"
+        ],
+        "en": [
+          "automobilassistent-fachmann-nfz-a-spatdienst-galliker-altishofen"
+        ],
+        "fr": [
+          "automobilassistent-fachmann-nfz-a-spatdienst-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:01.370Z",
@@ -1447,7 +1517,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:06.717Z",
+      "validThrough": "2027-01-21T10:52:55.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1482,7 +1552,7 @@
       "url": "https://apply.refline.ch/878019/0485/pub/2/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:06.440Z",
+      "crawledAt": "2026-12-22T10:52:54.923Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1536,7 +1606,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T22:57:06.440Z",
+      "validThrough": "2027-02-03T10:52:54.923Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1571,7 +1641,7 @@
       "url": "https://apply.refline.ch/878019/0471/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:06.160Z",
+      "crawledAt": "2026-12-22T10:52:54.646Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1602,6 +1672,12 @@
           "pneumonteur-reifenpraktiker-a-galliker-altishofen",
           "pneumonteur-praticante-del-pneumatico-a-galliker-transport-ag-altishofen-c8d1028b18",
           "pneumonteur-praticante-del-pneumatico-a-galliker-transport-ag-altishofen-14c18ad49c"
+        ],
+        "en": [
+          "pneumonteur-reifenpraktiker-a-galliker-altishofen"
+        ],
+        "fr": [
+          "pneumonteur-reifenpraktiker-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-10-06T09:16:42.391Z",
@@ -1619,7 +1695,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:06.160Z",
+      "validThrough": "2027-01-21T10:52:54.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1654,7 +1730,7 @@
       "url": "https://apply.refline.ch/878019/0475/pub/4/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:05.883Z",
+      "crawledAt": "2026-12-22T10:52:54.370Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1708,7 +1784,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:05.883Z",
+      "validThrough": "2027-01-21T10:52:54.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1743,7 +1819,7 @@
       "url": "https://apply.refline.ch/878019/0126/pub/35/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:05.606Z",
+      "crawledAt": "2026-12-22T10:52:54.092Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1786,12 +1862,14 @@
         ],
         "en": [
           "carrosseriespengler-pw-a-galliker-transport-ag-altishofen",
-          "carrosseriespengler-pw-a-galliker-transport-ag-altishofen-3j6f0c"
+          "carrosseriespengler-pw-a-galliker-transport-ag-altishofen-3j6f0c",
+          "carrosseriespengler-pw-a-galliker-altishofen"
         ],
         "fr": [
           "carrosseriespengler-pw-a-galliker-transport-ag-altishofen",
           "carrosseriespengler-pw-a-galliker-transport-ag-altishofen-3j6f0c",
-          "carrossier-pw-a-galliker-transport-ag-altishofen"
+          "carrossier-pw-a-galliker-transport-ag-altishofen",
+          "carrosseriespengler-pw-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:04.864Z",
@@ -1809,7 +1887,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:05.606Z",
+      "validThrough": "2027-01-21T10:52:54.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1844,7 +1922,7 @@
       "url": "https://apply.refline.ch/878019/0032/pub/30/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:05.330Z",
+      "crawledAt": "2026-12-22T10:52:53.816Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1891,7 +1969,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "carrosserie-painter-nfz-a-galliker-transport-ag-altishofen-94ead7",
           "carrosserielackierer-nfz-a-galliker-altishofen",
           "carrosserie-peintre-nfz-a-galliker-transport-ag-altishofen-94ead7",
           "carrosserie-pittore-nfz-a-galliker-transport-ag-altishofen-a32ca2",
@@ -1910,7 +1987,8 @@
           "pittore-di-carrozzeria-pw-a-galliker-transport-ag-altishofen",
           "carrosserie-painter-pw-a-galliker-transport-ag-altishofen-384a6f",
           "carrosserie-peintre-pw-a-galliker-transport-ag-altishofen-384a6f",
-          "carrosserie-pittore-nfz-a-galliker-transport-ag-altishofen"
+          "carrosserie-pittore-nfz-a-galliker-transport-ag-altishofen",
+          "carrosserie-painter-nfz-a-galliker-transport-ag-altishofen-94ead7"
         ],
         "en": [
           "carrosserielackierer-pw-a-galliker-transport-ag-altishofen",
@@ -1942,7 +2020,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:05.330Z",
+      "validThrough": "2027-01-21T10:52:53.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1977,7 +2055,7 @@
       "url": "https://apply.refline.ch/878019/0219/pub/23/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:05.049Z",
+      "crawledAt": "2026-12-22T10:52:53.539Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2025,7 +2103,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen",
           "automobilfachmann-mechatroniker-nfz-spatdienst-a-galliker-altishofen",
           "automotive-specialist-mechatronics-engineer-nfz-late-service-a-galliker-transport-ag-altishofen-bde84f6d",
           "automotive-specialist-mechatronics-specialist-nfz-spatdienst-a-galliker-transport-ag-altishofen",
@@ -2044,7 +2121,8 @@
           "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-465095fb",
           "specialista-meccatronica-nfz-spatdienst-a-galliker-transport-ag-altishofen",
           "automobilfachmann-mechatroniker-nfz-spatdienst-a-galliker-altishofen-0662d4be",
-          "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-b8235ad7ef"
+          "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen-b8235ad7ef",
+          "specialista-automotive-ingegnere-meccatronico-nfz-servizio-tardivo-a-galliker-transport-ag-altishofen"
         ],
         "en": [
           "automobilfachmann-mechatroniker-pw-a-galliker-altishofen"
@@ -2068,7 +2146,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:05.049Z",
+      "validThrough": "2027-01-21T10:52:53.539Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2103,7 +2181,7 @@
       "url": "https://apply.refline.ch/878019/0468/pub/6/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:04.768Z",
+      "crawledAt": "2026-12-22T10:52:53.262Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2150,7 +2228,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dichiarazione-tecnica-del-impiegato-a-galliker-transport-ag-altishofen",
           "technical-clerk-return-a-galliker-transport-ag-altishofen",
           "rapport-du-commis-technique-a-galliker-transport-ag-altishofen",
           "autoglass-technician-a-galliker-transport-ag-altishofen-bc053c",
@@ -2169,7 +2246,8 @@
           "tecnico-vetraio-a-galliker-transport-ag-altishofen-j1p8x6",
           "tecnico-di-autoglass-a-galliker-transport-ag-altishofen",
           "autoglas-techniker-a-galliker-altishofen-2",
-          "ritorno-tecnico-del-impiegato-a-galliker-transport-ag-altishofen-b178d7"
+          "ritorno-tecnico-del-impiegato-a-galliker-transport-ag-altishofen-b178d7",
+          "dichiarazione-tecnica-del-impiegato-a-galliker-transport-ag-altishofen"
         ],
         "en": [
           "autoglas-techniker-a-galliker-altishofen"
@@ -2193,7 +2271,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:04.768Z",
+      "validThrough": "2027-01-21T10:52:53.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2228,7 +2306,7 @@
       "url": "https://apply.refline.ch/878019/0042/pub/47/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:04.490Z",
+      "crawledAt": "2026-12-22T10:52:52.987Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2267,6 +2345,9 @@
         ],
         "fr": [
           "chauffeurs-c-ce-a-galliker-transport-ag-altishofen"
+        ],
+        "en": [
+          "chauffeure-c-ce-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-07-04T10:54:39.706Z",
@@ -2284,7 +2365,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:04.490Z",
+      "validThrough": "2027-01-21T10:52:52.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2318,7 +2399,7 @@
       "url": "https://apply.refline.ch/878019/0459/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:04.214Z",
+      "crawledAt": "2026-12-22T10:52:52.712Z",
       "addressLocality": "Jona",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2368,7 +2449,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:04.214Z",
+      "validThrough": "2027-01-21T10:52:52.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2402,7 +2483,7 @@
       "url": "https://apply.refline.ch/878019/0294/pub/4/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:03.936Z",
+      "crawledAt": "2026-12-22T10:52:52.434Z",
       "addressLocality": "Pfungen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2454,7 +2535,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:03.936Z",
+      "validThrough": "2027-01-21T10:52:52.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2488,7 +2569,7 @@
       "url": "https://apply.refline.ch/878019/0176/pub/7/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:03.660Z",
+      "crawledAt": "2026-12-22T10:52:52.158Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2540,7 +2621,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:03.660Z",
+      "validThrough": "2027-01-21T10:52:52.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2575,7 +2656,7 @@
       "url": "https://apply.refline.ch/878019/0486/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:03.384Z",
+      "crawledAt": "2026-12-22T10:52:51.882Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2627,7 +2708,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T22:57:03.384Z",
+      "validThrough": "2027-02-12T10:52:51.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2712,7 +2793,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T22:57:03.108Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T10:53:00.776Z"
     },
     {
       "id": "galliker-97994bb7ec4f",
@@ -2745,7 +2828,7 @@
       "url": "https://apply.refline.ch/878019/0264/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:02.831Z",
+      "crawledAt": "2026-12-22T10:52:51.607Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2774,6 +2857,12 @@
         "it": [
           "logistiker-efz-a-schachen-galliker-schachen",
           "logistiker-cfc-a-schachen-galliker-transport-ag-schachen-52d5020a3d"
+        ],
+        "en": [
+          "logistiker-efz-a-schachen-galliker-schachen"
+        ],
+        "fr": [
+          "logistiker-efz-a-schachen-galliker-schachen"
         ]
       },
       "firstSeenAt": "2026-09-18T13:43:07.662Z",
@@ -2791,7 +2880,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:02.831Z",
+      "validThrough": "2027-01-21T10:52:51.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2826,7 +2915,7 @@
       "url": "https://apply.refline.ch/878019/0445/pub/3/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:02.556Z",
+      "crawledAt": "2026-12-22T10:52:51.329Z",
       "addressLocality": "Jona",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2880,7 +2969,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:02.556Z",
+      "validThrough": "2027-01-21T10:52:51.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2966,7 +3055,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T22:57:02.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T10:53:00.776Z"
     },
     {
       "id": "galliker-3e7612cec4b0",
@@ -3000,7 +3091,7 @@
       "url": "https://apply.refline.ch/878019/0479/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:01.995Z",
+      "crawledAt": "2026-12-22T10:52:51.052Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3050,7 +3141,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:57:01.995Z",
+      "validThrough": "2027-02-01T10:52:51.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3084,7 +3175,7 @@
       "url": "https://apply.refline.ch/878019/0478/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:01.717Z",
+      "crawledAt": "2026-12-22T10:52:50.770Z",
       "addressLocality": "Pfungen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3134,7 +3225,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:57:01.717Z",
+      "validThrough": "2027-02-01T10:52:50.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3169,7 +3260,7 @@
       "url": "https://apply.refline.ch/878019/0480/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:01.424Z",
+      "crawledAt": "2026-12-22T10:52:50.494Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3204,6 +3295,12 @@
           "aushilfschauffeur-ce-autotransporte-a-galliker-altishofen-2",
           "temporary-chauffeur-ce-autotransporte-a-galliker-transport-ag-altishofen-49b7a9",
           "chauffeur-temporaire-ce-autotransporte-a-galliker-transport-ag-altishofen-49b7a9"
+        ],
+        "en": [
+          "aushilfschauffeur-ce-autotransporte-a-galliker-altishofen"
+        ],
+        "fr": [
+          "aushilfschauffeur-ce-autotransporte-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:08.979Z",
@@ -3221,7 +3318,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:57:01.424Z",
+      "validThrough": "2027-02-01T10:52:50.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3256,7 +3353,7 @@
       "url": "https://apply.refline.ch/878019/0125/pub/18/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:01.143Z",
+      "crawledAt": "2026-12-22T10:52:50.217Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3317,7 +3414,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:01.143Z",
+      "validThrough": "2027-01-21T10:52:50.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3352,7 +3449,7 @@
       "url": "https://apply.refline.ch/878019/0295/pub/12/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:00.858Z",
+      "crawledAt": "2026-12-22T10:52:49.940Z",
       "addressLocality": "Pfungen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3406,7 +3503,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:00.858Z",
+      "validThrough": "2027-01-21T10:52:49.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3441,7 +3538,7 @@
       "url": "https://apply.refline.ch/878019/0474/pub/1/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:00.575Z",
+      "crawledAt": "2026-12-22T10:52:49.659Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3477,7 +3574,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:00.575Z",
+      "validThrough": "2027-01-21T10:52:49.659Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -3564,7 +3661,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T22:57:00.295Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T10:53:00.776Z"
     },
     {
       "id": "galliker-78136ab40245",
@@ -3598,7 +3697,7 @@
       "url": "https://apply.refline.ch/878019/0409/pub/2/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:57:00.004Z",
+      "crawledAt": "2026-12-22T10:52:49.378Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3625,6 +3724,12 @@
       "previousSlugsByLocale": {
         "it": [
           "chauffeur-kat-ce-kat-c-mit-ausbildung-ce-junior-driver-kat-b-mit-ausbildung-ce-m-w-d"
+        ],
+        "en": [
+          "chauffeur-kat-ce-kat-c-mit-ausbildung-ce-junior-driver-kat-b-mit-ausbildung-ce-m-w-d"
+        ],
+        "fr": [
+          "chauffeur-kat-ce-kat-c-mit-ausbildung-ce-junior-driver-kat-b-mit-ausbildung-ce-m-w-d"
         ]
       },
       "firstSeenAt": "2026-09-16T23:42:41.944Z",
@@ -3642,7 +3747,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:57:00.004Z",
+      "validThrough": "2027-01-21T10:52:49.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3677,7 +3782,7 @@
       "url": "https://apply.refline.ch/878019/0039/pub/55/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:59.723Z",
+      "crawledAt": "2026-12-22T10:52:48.927Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3704,6 +3809,12 @@
       "previousSlugsByLocale": {
         "it": [
           "junior-chauffeur-quereinsteiger-a-galliker-altishofen"
+        ],
+        "en": [
+          "junior-chauffeur-quereinsteiger-a-galliker-altishofen"
+        ],
+        "fr": [
+          "junior-chauffeur-quereinsteiger-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-07-14T22:09:53.878Z",
@@ -3721,7 +3832,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:56:59.723Z",
+      "validThrough": "2027-01-21T10:52:48.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3756,7 +3867,7 @@
       "url": "https://apply.refline.ch/878019/0043/pub/38/index.html",
       "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:59.440Z",
+      "crawledAt": "2026-12-22T10:52:47.800Z",
       "addressLocality": "Altishofen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3783,6 +3894,12 @@
       "previousSlugsByLocale": {
         "it": [
           "chauffeur-ce-autotransporte-a-galliker-altishofen"
+        ],
+        "en": [
+          "chauffeur-ce-autotransporte-a-galliker-altishofen"
+        ],
+        "fr": [
+          "chauffeur-ce-autotransporte-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-07-04T10:54:39.337Z",
@@ -3800,7 +3917,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:56:59.440Z",
+      "validThrough": "2027-01-21T10:52:47.800Z",
       "validThroughSource": "last-observed-window"
     }
   ]

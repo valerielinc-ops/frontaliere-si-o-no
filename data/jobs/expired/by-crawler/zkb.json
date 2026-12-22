@@ -289,7 +289,7 @@
     },
     "slugByLocale": {
       "it": "devops-team-leader-ebanking-services-zurcher-kantonalbank-zurich-d66da1d7",
-      "en": "devops-teamleiter-in-ebanking-services-zkb-zurich",
+      "en": "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000",
       "de": "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000",
       "fr": "devops-chef-d-equipe-services-de-banque-electronique-zurcher-kantonalbank-zurich-a2296e2d"
     },
@@ -300,6 +300,7 @@
         "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000"
       ],
       "fr": [
+        "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000",
         "devops-teamleiter-in-ebanking-services-zkb-zurich"
       ]
     },
@@ -320,9 +321,16 @@
         "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000": "ZH"
       },
       "fr": {
-        "devops-chef-d-equipe-services-de-banque-electronique-zurcher-kantonalbank-zurich-a2296e2d": "ZH"
+        "devops-chef-d-equipe-services-de-banque-electronique-zurcher-kantonalbank-zurich-a2296e2d": "ZH",
+        "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000": "ZH"
+      },
+      "en": {
+        "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "devops-teamleiter-in-ebanking-services-zkb-zurich"
+    ]
   },
   {
     "id": "zkb-cab45d5b13c0",
@@ -347,7 +355,7 @@
     },
     "slugByLocale": {
       "it": "devops-team-leader-mobile-apps-zurcher-kantonalbank-zurich-020ac774",
-      "en": "devops-teamleiter-in-mobile-apps-zkb-zurich",
+      "en": "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10",
       "de": "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10",
       "fr": "devops-team-leader-applications-mobiles-zurcher-kantonalbank-zurich-10708c5c"
     },
@@ -358,6 +366,7 @@
         "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10"
       ],
       "fr": [
+        "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10",
         "devops-teamleiter-in-mobile-apps-zkb-zurich"
       ]
     },
@@ -378,9 +387,16 @@
         "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10": "ZH"
       },
       "fr": {
-        "devops-team-leader-applications-mobiles-zurcher-kantonalbank-zurich-10708c5c": "ZH"
+        "devops-team-leader-applications-mobiles-zurcher-kantonalbank-zurich-10708c5c": "ZH",
+        "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10": "ZH"
+      },
+      "en": {
+        "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "devops-teamleiter-in-mobile-apps-zkb-zurich"
+    ]
   },
   {
     "id": "zkb-b5eedf146003",
@@ -3206,14 +3222,16 @@
         "junior-business-ingegnere-im-asset-management-w-m-d-zurcher-kantonalbank-zurich": "ZH",
         "junior-business-engineer-im-asset-management-w-m-d-zurcher-kantonalbank-zurich": "ZH",
         "junior-business-engineer-im-asset-management-w-m-d-zkb-zurich": "ZH",
-        "junior-business-ingenieur-im-asset-management-w-m-d-zurcher-kantonalbank-zurich": "ZH"
+        "junior-business-ingenieur-im-asset-management-w-m-d-zurcher-kantonalbank-zurich": "ZH",
+        "software-engineer-im-asset-management-m-w-d-zkb-zurich-a31d8aac": "ZH"
       },
       "en": {
         "junior-business-ingegnere-im-asset-management-w-m-d-zurcher-kantonalbank-zurich": "ZH",
         "junior-business-engineer-im-asset-management-w-m-d-zurcher-kantonalbank-zurich": "ZH",
         "junior-business-engineer-im-asset-management-w-m-d-zkb-zurich": "ZH",
         "junior-business-ingenieur-im-asset-management-w-m-d-zurcher-kantonalbank-zurich": "ZH",
-        "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich-2ac13df5": "ZH"
+        "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich-2ac13df5": "ZH",
+        "software-engineer-im-asset-management-m-w-d-zkb-zurich-a31d8aac": "ZH"
       },
       "de": {
         "junior-business-ingegnere-im-asset-management-w-m-d-zurcher-kantonalbank-zurich": "ZH",
@@ -3389,14 +3407,17 @@
       ],
       "en": [
         "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich-a96d3c22",
+        "kundenberater-in-privatkunden-zkb-zurich-855125ff",
         "kundenberater-in-privatkunden-zkb-zurich"
       ],
       "fr": [
         "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich-a96d3c22",
+        "kundenberater-in-privatkunden-zkb-zurich-855125ff",
         "kundenberater-in-privatkunden-zkb-zurich"
       ],
       "de": [
-        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich"
+        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich",
+        "kundenberater-in-privatkunden-zkb-zurich-855125ff"
       ]
     },
     "postalCode": "8001",
@@ -3414,10 +3435,12 @@
         "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich-a96d3c22": "ZH"
       },
       "en": {
-        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich-a96d3c22": "ZH"
+        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich-a96d3c22": "ZH",
+        "kundenberater-in-privatkunden-zkb-zurich-855125ff": "ZH"
       },
       "fr": {
-        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich-a96d3c22": "ZH"
+        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich-a96d3c22": "ZH",
+        "kundenberater-in-privatkunden-zkb-zurich-855125ff": "ZH"
       },
       "de": {
         "kundenberater-in-privatkunden-zkb-zurich-855125ff": "ZH"
@@ -3425,8 +3448,8 @@
     },
     "previousSlugs": [
       "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich-a96d3c22",
-      "kundenberater-in-privatkunden-zkb-zurich",
-      "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich"
+      "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich",
+      "kundenberater-in-privatkunden-zkb-zurich"
     ]
   },
   {
@@ -4978,14 +5001,17 @@
       ],
       "en": [
         "kundenberater-in-direktbank-zurcher-kantonalbank-zurich-2bcd349d",
+        "kundenberater-in-direktbank-zkb-zurich-01980734",
         "kundenberater-in-direktbank-zkb-zurich"
       ],
       "fr": [
         "kundenberater-in-direktbank-zurcher-kantonalbank-zurich-2bcd349d",
+        "kundenberater-in-direktbank-zkb-zurich-01980734",
         "kundenberater-in-direktbank-zkb-zurich"
       ],
       "de": [
-        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich"
+        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich",
+        "kundenberater-in-direktbank-zkb-zurich-01980734"
       ]
     },
     "postalCode": "8001",
@@ -5003,10 +5029,12 @@
         "kundenberater-in-direktbank-zurcher-kantonalbank-zurich-2bcd349d": "ZH"
       },
       "en": {
-        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich-2bcd349d": "ZH"
+        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich-2bcd349d": "ZH",
+        "kundenberater-in-direktbank-zkb-zurich-01980734": "ZH"
       },
       "fr": {
-        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich-2bcd349d": "ZH"
+        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich-2bcd349d": "ZH",
+        "kundenberater-in-direktbank-zkb-zurich-01980734": "ZH"
       },
       "de": {
         "kundenberater-in-direktbank-zkb-zurich-01980734": "ZH"
@@ -5014,8 +5042,8 @@
     },
     "previousSlugs": [
       "kundenberater-in-direktbank-zurcher-kantonalbank-zurich-2bcd349d",
-      "kundenberater-in-direktbank-zkb-zurich",
-      "kundenberater-in-direktbank-zurcher-kantonalbank-zurich"
+      "kundenberater-in-direktbank-zurcher-kantonalbank-zurich",
+      "kundenberater-in-direktbank-zkb-zurich"
     ]
   },
   {
@@ -5689,10 +5717,12 @@
       },
       "en": {
         "business-engineer-digitalization-investment-business-m-f-d-zurcher-kantonalbank-zurich": "ZH",
-        "business-engineer-digitalisierung-anlagegeschaft-m-w-d-zurcher-kantonalbank-zurich": "ZH"
+        "business-engineer-digitalisierung-anlagegeschaft-m-w-d-zurcher-kantonalbank-zurich": "ZH",
+        "senior-business-engineer-digitalisierung-anlagegeschaft-m-w-d-zkb-zurich-6988b854": "ZH"
       },
       "fr": {
-        "business-engineer-digitalisierung-anlagegeschaft-m-w-d-zurcher-kantonalbank-zurich": "ZH"
+        "business-engineer-digitalisierung-anlagegeschaft-m-w-d-zurcher-kantonalbank-zurich": "ZH",
+        "senior-business-engineer-digitalisierung-anlagegeschaft-m-w-d-zkb-zurich-6988b854": "ZH"
       },
       "de": {
         "senior-business-engineer-digitalisierung-anlagegeschaft-m-w-d-zkb-zurich-6988b854": "ZH"
@@ -6553,7 +6583,6 @@
       "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-dietikon-e5696df5",
       "customer-consultant-in-private-customers-affluent-zurcher-kantonalbank-winterthur-a1e6bc87",
       "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-winterthur",
-      "kundenberater-in-privatkunden-affluent-zkb-winterthur",
       "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-dietikon",
       "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur",
       "consultant-client-chez-les-clients-prives-affluent-zurcher-kantonalbank-winterthur-e01b2627",
@@ -6574,7 +6603,8 @@
       "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-019e706f",
       "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-dietikon-b570ee93",
       "customer-consultant-in-private-customers-affluent-zurcher-kantonalbank-winterthur-58da879b",
-      "consultant-client-chez-les-clients-prives-affluent-zurcher-kantonalbank-winterthur-321f8ba5"
+      "consultant-client-chez-les-clients-prives-affluent-zurcher-kantonalbank-winterthur-321f8ba5",
+      "kundenberater-in-privatkunden-affluent-zkb-winterthur"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6603,14 +6633,14 @@
         "customer-consultant-in-private-customers-affluent-zurcher-kantonalbank-winterthur-a1e6bc87",
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-8eec6727",
         "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-winterthur",
-        "kundenberater-in-privatkunden-affluent-zkb-winterthur",
         "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-dietikon",
         "customer-consultant-in-private-customers-affluent-zurcher-kantonalbank-winterthur-b46a27d5",
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-fb7598e5",
         "customer-consultant-in-private-customers-affluent-zurcher-kantonalbank-winterthur-b701e240",
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-f569118f",
         "customer-consultant-in-private-customers-affluent-zurcher-kantonalbank-winterthur-58da879b",
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-019e706f"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-019e706f",
+        "kundenberater-in-privatkunden-affluent-zkb-winterthur"
       ],
       "de": [
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-oerlikon",
@@ -6627,14 +6657,14 @@
         "consultant-client-chez-les-clients-prives-affluent-zurcher-kantonalbank-winterthur-e01b2627",
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-8eec6727",
         "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-winterthur",
-        "kundenberater-in-privatkunden-affluent-zkb-winterthur",
         "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-dietikon",
         "consultant-client-chez-les-clients-prives-affluent-zurcher-kantonalbank-winterthur-0a5586dd",
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-fb7598e5",
         "consultant-client-chez-les-clients-prives-affluent-zurcher-kantonalbank-winterthur-0bd6fc15",
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-f569118f",
         "consultant-client-chez-les-clients-prives-affluent-zurcher-kantonalbank-winterthur-321f8ba5",
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-019e706f"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-019e706f",
+        "kundenberater-in-privatkunden-affluent-zkb-winterthur"
       ]
     },
     "postalCode": "8001",
@@ -6649,16 +6679,20 @@
       "it": {
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-oerlikon": "ZH",
         "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-altstetten": "ZH",
-        "kundenberater-in-privatkunden-affluent-zkb-oerlikon": "ZH"
+        "kundenberater-in-privatkunden-affluent-zkb-oerlikon": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-winterthur-a209f935": "ZH"
       },
       "en": {
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-oerlikon": "ZH"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-oerlikon": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-winterthur-a209f935": "ZH"
       },
       "de": {
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-oerlikon": "ZH"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-oerlikon": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-winterthur-a209f935": "ZH"
       },
       "fr": {
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-oerlikon": "ZH"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-oerlikon": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-winterthur-a209f935": "ZH"
       }
     }
   },
@@ -8984,7 +9018,8 @@
         "kundenberater-in-privatkunden-affluent-zkb-wetzikon-1eb6d84e": "ZH"
       },
       "en": {
-        "kundenberater-in-privatkunden-affluent-filiale-wetzikon-zurcher-kantonalbank-wetzikon": "ZH"
+        "kundenberater-in-privatkunden-affluent-filiale-wetzikon-zurcher-kantonalbank-wetzikon": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-wetzikon-1eb6d84e": "ZH"
       },
       "de": {
         "kundenberater-in-privatkunden-zkb-wetzikon": "ZH",
@@ -8992,7 +9027,8 @@
       },
       "fr": {
         "kundenberater-in-privatkunden-zurcher-kantonalbank-wetzikon": "ZH",
-        "kundenberater-in-privatkunden-affluent-filiale-wetzikon-zurcher-kantonalbank-wetzikon": "ZH"
+        "kundenberater-in-privatkunden-affluent-filiale-wetzikon-zurcher-kantonalbank-wetzikon": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-wetzikon-1eb6d84e": "ZH"
       }
     }
   },
@@ -13067,16 +13103,19 @@
       ],
       "en": [
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba",
+        "kundenberater-in-privatkunden-affluent-zkb-dietikon-a4aadf25",
         "kundenberater-in-privatkunden-affluent-zkb-dietikon",
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon"
       ],
       "fr": [
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba",
+        "kundenberater-in-privatkunden-affluent-zkb-dietikon-a4aadf25",
         "kundenberater-in-privatkunden-affluent-zkb-dietikon",
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon"
       ],
       "de": [
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon",
+        "kundenberater-in-privatkunden-affluent-zkb-dietikon-a4aadf25"
       ]
     },
     "postalCode": "8953",
@@ -13093,10 +13132,12 @@
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba": "ZH"
       },
       "en": {
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba": "ZH"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-dietikon-a4aadf25": "ZH"
       },
       "fr": {
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba": "ZH"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-dietikon-a4aadf25": "ZH"
       },
       "de": {
         "kundenberater-in-privatkunden-affluent-zkb-dietikon-a4aadf25": "ZH"
@@ -13460,10 +13501,12 @@
         "kundenberater-in-privatkunden-affluent-zkb-uster-9604da21": "ZH"
       },
       "en": {
-        "kundenberater-in-privatkunden-affluent-filiale-uster-zurcher-kantonalbank-uster": "ZH"
+        "kundenberater-in-privatkunden-affluent-filiale-uster-zurcher-kantonalbank-uster": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-uster-9604da21": "ZH"
       },
       "fr": {
-        "kundenberater-in-privatkunden-affluent-filiale-uster-zurcher-kantonalbank-uster": "ZH"
+        "kundenberater-in-privatkunden-affluent-filiale-uster-zurcher-kantonalbank-uster": "ZH",
+        "kundenberater-in-privatkunden-affluent-zkb-uster-9604da21": "ZH"
       },
       "de": {
         "kundenberater-in-privatkunden-affluent-zkb-uster-9604da21": "ZH"

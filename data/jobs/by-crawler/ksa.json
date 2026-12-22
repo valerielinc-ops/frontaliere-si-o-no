@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ksa",
-  "assembledAt": "2026-12-21T22:56:36.315Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:52:19.337Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "ksa-e16357aa94bd",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/2897/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -78,7 +78,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5771/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -138,6 +138,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-14-10-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-14-10-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-14-10-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -156,7 +162,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -190,7 +196,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/1493/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.902Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -218,6 +224,12 @@
         "it": [
           "praktikum-fachmaturitat-pflege-e-ergotherapie-kantonsspital-aarau-ksa-aarau",
           "praktikum-fachmaturitat-pflege-und-ergotherapie-ksa-ch"
+        ],
+        "en": [
+          "praktikum-fachmaturitat-pflege-und-ergotherapie-ksa-ch"
+        ],
+        "fr": [
+          "praktikum-fachmaturitat-pflege-und-ergotherapie-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:56.488Z",
@@ -236,7 +248,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -270,7 +282,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/1927/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.902Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -296,6 +308,12 @@
       "previousSlugsByLocale": {
         "it": [
           "praxismodul-wahlpflicht-ksa-ch"
+        ],
+        "en": [
+          "praxismodul-wahlpflicht-ksa-ch"
+        ],
+        "fr": [
+          "praxismodul-wahlpflicht-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-07-10T12:11:07.794Z",
@@ -314,7 +332,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -348,7 +366,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5780/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -374,6 +392,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-06-07-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-06-07-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-06-07-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -392,7 +416,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -426,7 +450,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5778/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -452,6 +476,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-13-07-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-13-07-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-13-07-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -470,7 +500,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -504,7 +534,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5777/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -530,6 +560,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-15-07-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-15-07-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-15-07-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -548,7 +584,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -582,7 +618,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5776/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -608,6 +644,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-20-07-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-20-07-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-20-07-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -626,7 +668,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -660,7 +702,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5775/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -686,6 +728,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-22-07-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-22-07-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-22-07-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -704,7 +752,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -738,7 +786,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5774/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -764,6 +812,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-05-10-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-05-10-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-05-10-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -782,7 +836,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -816,7 +870,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5773/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -842,6 +896,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-07-10-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-07-10-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-07-10-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -860,7 +920,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -894,7 +954,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5772/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.354Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -920,6 +980,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufswahlpraktikum-dentalassistent-dentalassistentin-12-10-2027-ksa-ch"
+        ],
+        "en": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-12-10-2027-ksa-ch"
+        ],
+        "fr": [
+          "berufswahlpraktikum-dentalassistent-dentalassistentin-12-10-2027-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:12:17.979Z",
@@ -938,7 +1004,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.354Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -972,7 +1038,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5742/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1050,7 +1116,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1084,7 +1150,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5791/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.347Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1110,6 +1176,12 @@
       "previousSlugsByLocale": {
         "it": [
           "teamleitung-pflege-ksa-ch"
+        ],
+        "en": [
+          "teamleitung-pflege-ksa-ch"
+        ],
+        "fr": [
+          "teamleitung-pflege-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-17T14:23:50.727Z",
@@ -1128,7 +1200,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.347Z",
+      "validThrough": "2027-01-21T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1162,7 +1234,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5825/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1212,7 +1284,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1246,7 +1318,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5824/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1296,7 +1368,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1330,7 +1402,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5821/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1380,7 +1452,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1414,7 +1486,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5820/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.901Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1464,7 +1536,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1498,7 +1570,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5745/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1550,7 +1622,8 @@
           "professional-health-kantonsspital-aarau-ksa-aarau",
           "health-professional-kantonsspital-aarau-ksa-aarau-656d6a",
           "health-professional-kantonsspital-aarau-ksa-aarau",
-          "professional-health-kantonsspital-aarau-ksa-aarau-d76b02"
+          "professional-health-kantonsspital-aarau-ksa-aarau-d76b02",
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "de": [
           "fachfrau-fachmann-gesundheit-ksa-ch-9zti70",
@@ -1560,7 +1633,8 @@
           "sante-professionnelle-kantonsspital-aarau-ksa-aarau",
           "professionnels-de-la-sante-kantonsspital-aarau-ksa-aarau-656d6a",
           "professionnels-de-la-sante-kantonsspital-aarau-ksa-aarau",
-          "sante-professionnelle-kantonsspital-aarau-ksa-aarau-d76b02"
+          "sante-professionnelle-kantonsspital-aarau-ksa-aarau-d76b02",
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-16T23:40:43.624Z",
@@ -1579,7 +1653,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1613,7 +1687,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5801/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1651,14 +1725,16 @@
           "dipl-ergotherapeut-in-handrehabilitation-kantonsspital-aarau-ksa-aarau",
           "qualified-occupational-therapist-hand-rehabilitation-kantonsspital-aarau-ksa-aarau",
           "dipl-occupational-therapist-kantonsspital-aarau-ksa-aarau",
-          "dipl-ergotherapeut-in-kantonsspital-aarau-ksa-aarau"
+          "dipl-ergotherapeut-in-kantonsspital-aarau-ksa-aarau",
+          "dipl-ergotherapeut-in-ksa-ch"
         ],
         "de": [
           "dipl-ergotherapeut-in-handrehabilitation-ksa-ch",
           "dipl-ergotherapeut-in-kantonsspital-aarau-ksa-aarau"
         ],
         "fr": [
-          "dipl-ergotherapeut-in-handrehabilitation-ksa-ch"
+          "dipl-ergotherapeut-in-handrehabilitation-ksa-ch",
+          "dipl-ergotherapeut-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-10-14T15:35:23.587Z",
@@ -1677,7 +1753,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1711,7 +1787,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5802/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1759,14 +1835,16 @@
           "dipl-physiotherapeut-in-handrehabilitation-kantonsspital-aarau-ksa-aarau",
           "qualified-physiotherapist-hand-rehabilitation-kantonsspital-aarau-ksa-aarau",
           "dipl-physiotherapist-kantonsspital-aarau-ksa-aarau",
-          "dipl-physiotherapeut-in-kantonsspital-aarau-ksa-aarau"
+          "dipl-physiotherapeut-in-kantonsspital-aarau-ksa-aarau",
+          "dipl-physiotherapeut-in-ksa-ch"
         ],
         "de": [
           "dipl-physiotherapeut-in-handrehabilitation-ksa-ch",
           "dipl-physiotherapeut-in-kantonsspital-aarau-ksa-aarau"
         ],
         "fr": [
-          "dipl-physiotherapeut-in-handrehabilitation-ksa-ch"
+          "dipl-physiotherapeut-in-handrehabilitation-ksa-ch",
+          "dipl-physiotherapeut-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:18:05.443Z",
@@ -1785,7 +1863,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1819,7 +1897,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5636/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.347Z",
+      "crawledAt": "2026-12-22T10:51:23.894Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1849,7 +1927,11 @@
           "oberarztin-oberarzt-wirbelsaulenchirurgie-ksa-ch"
         ],
         "fr": [
-          "oberarztin-oberarzt-kantonsspital-aarau-ksa-aarau"
+          "oberarztin-oberarzt-kantonsspital-aarau-ksa-aarau",
+          "oberarztin-oberarzt-wirbelsaulenchirurgie-ksa-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-wirbelsaulenchirurgie-ksa-ch"
         ]
       },
       "previousSlugs": [
@@ -1874,7 +1956,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.347Z",
+      "validThrough": "2027-01-21T10:51:23.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1908,7 +1990,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5664/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.344Z",
+      "crawledAt": "2026-12-22T10:51:23.894Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -1936,6 +2018,12 @@
           "weiterbildung-zur-dipl-expertin-experte-intensivpflege-nds-hf-ksa-ch",
           "weiterbildung-zur-dipl-expertin-zum-dipl-experte-intensivpflege-nds-hf-ksa-ch",
           "weiterbildung-zur-dipl-expertin-zum-dipl-experten-intensivpflege-nds-hf-ksa-ch"
+        ],
+        "en": [
+          "weiterbildung-zur-dipl-expertin-zum-dipl-experten-intensivpflege-nds-hf-ksa-ch"
+        ],
+        "fr": [
+          "weiterbildung-zur-dipl-expertin-zum-dipl-experten-intensivpflege-nds-hf-ksa-ch"
         ]
       },
       "previousSlugs": [
@@ -1959,7 +2047,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.344Z",
+      "validThrough": "2027-01-21T10:51:23.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1993,7 +2081,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5834/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2043,7 +2131,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.353Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2077,7 +2165,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5833/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2127,7 +2215,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.353Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2161,7 +2249,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5826/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2211,7 +2299,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.353Z",
+      "validThrough": "2027-01-21T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2245,7 +2333,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5841/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2295,7 +2383,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.352Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2329,7 +2417,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5840/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2379,7 +2467,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.352Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2413,7 +2501,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5839/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2463,7 +2551,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.352Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2497,7 +2585,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5838/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2547,7 +2635,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.352Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2581,7 +2669,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5837/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2631,7 +2719,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.352Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2665,7 +2753,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5836/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2715,7 +2803,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.353Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2749,7 +2837,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5835/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.353Z",
+      "crawledAt": "2026-12-22T10:51:23.900Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2799,7 +2887,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:55:04.353Z",
+      "validThrough": "2027-01-22T10:51:23.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2833,7 +2921,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5714/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2861,10 +2949,12 @@
           "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "en": [
-          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti9m"
+          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti9m",
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "fr": [
-          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti9m"
+          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti9m",
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ]
       },
       "previousSlugs": [
@@ -2888,7 +2978,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:04.352Z",
+      "validThrough": "2027-02-15T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2922,7 +3012,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5753/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -2952,13 +3042,15 @@
           "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "en": [
-          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti67"
+          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti67",
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "de": [
           "fachfrau-fachmann-gesundheit-ksa-ch-9zti67"
         ],
         "fr": [
-          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti67"
+          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti67",
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-16T23:40:43.624Z",
@@ -2977,7 +3069,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:04.352Z",
+      "validThrough": "2027-02-15T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3011,7 +3103,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5740/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3040,6 +3132,12 @@
         ],
         "de": [
           "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-16T23:40:43.624Z",
@@ -3058,7 +3156,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:04.352Z",
+      "validThrough": "2027-02-15T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3092,7 +3190,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5741/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3122,6 +3220,12 @@
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zti74"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-01T10:13:55.101Z",
@@ -3140,7 +3244,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:04.352Z",
+      "validThrough": "2027-02-15T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3174,7 +3278,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5911/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3205,13 +3309,15 @@
           "collaboratore-trice-sicherheitsdienst-kantonsspital-aarau-ksa-aarau"
         ],
         "en": [
-          "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau"
+          "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau",
+          "mitarbeiter-in-sicherheitsdienst-ksa-ch"
         ],
         "de": [
           "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau"
         ],
         "fr": [
-          "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau"
+          "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau",
+          "mitarbeiter-in-sicherheitsdienst-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-11-13T09:19:00.704Z",
@@ -3230,7 +3336,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:55:04.352Z",
+      "validThrough": "2027-02-11T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3264,7 +3370,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5877/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3311,7 +3417,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:55:04.352Z",
+      "validThrough": "2027-02-08T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3345,7 +3451,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5672/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.346Z",
+      "crawledAt": "2026-12-22T10:51:23.894Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3371,6 +3477,12 @@
         ],
         "it": [
           "ict-projektleiter-in-ksa-ch"
+        ],
+        "en": [
+          "ict-projektleiter-in-ksa-ch"
+        ],
+        "fr": [
+          "ict-projektleiter-in-ksa-ch"
         ]
       },
       "previousSlugs": [
@@ -3392,168 +3504,8 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:55:04.346Z",
+      "validThrough": "2027-02-04T10:51:23.894Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksa-4a3dfe29c57c",
-      "slug": "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau",
-      "slugByLocale": {
-        "it": "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau",
-        "en": "dipl-nursing-professional-nursing-professional-kantonsspital-aarau-ksa-aarau",
-        "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "fr": "dipl-professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-aarau-ksa-aarau"
-      },
-      "company": "Kantonsspital Aarau (KSA)",
-      "companyKey": "ksa",
-      "companyDomain": "ksa.ch",
-      "title": "Dipl. Pflegefachfrau / Pflegefachmann",
-      "titleByLocale": {
-        "it": "Dipl. Infermiera / nurse professionale",
-        "en": "Dipl. Nurse/nurse professional",
-        "de": "Dipl. Pflegefachfrau / Pflegefachmann",
-        "fr": "Dipl. Infirmière/infirmière professionnelle"
-      },
-      "description": "Kardiologie Ambulatorium\n\nStellenantritt: Per 1. Februar 2027 oder nach Vereinbarung, unbefristet\n\nAufgaben:\n• Beratung, Begleitung und Überwachung von Patientinnen und Patienten bei allen kardiologischen Untersuchungen\n\n• Erledigung von anfallenden administrativen Arbeiten\n\n• Organisation des Tagesprogrammes mit ambulanten und stationären Patientinnen und Patienten\n\n• Konstruktive, interdisziplinäre und interprofessionelle Zusammenarbeit\n\n• Ausführung von medizinischen Interventionen gemäss Verordnungen\n\nAnforderungen:\n• Abgeschlossene Berufsausbildung als Pflegefachfrau / Pflegefachmann auf Tertiärstufe und Erfahrung in der Kardiologie / Medizin\n\n• Aufgeschlossene Persönlichkeit, Freude und Engagement für den Pflegeberuf\n\n• Kommunikatives Flair und Teamorientierung\n\n• Flexible, kundenorientierte Arbeitsweise mit Organisationstalent\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
-      "descriptionByLocale": {
-        "it": "Cardiologia Ambulatorium\n\nLavoro: A partire dal 1° febbraio 2027 o per accordo, per un periodo indefinito\n\nCompiti:\n• Consulenza, supporto e monitoraggio dei pazienti in tutti gli esami cardiologici\n\n• Completamento dei lavori amministrativi\n\n• Organizzazione del programma diurno con pazienti ambulatoriali e inpatici\n\n• Cooperazione costruttiva, interdisciplinare e interprofessionale\n\n• Attuazione degli interventi medici secondo i regolamenti\n\nRequisiti\n• Formazione professionale completa come infermiere / infermiere specialista a livello terziario e esperienza in cardiologia / medicina\n\n• Personalità aperta, gioia e impegno per la professione di infermiera\n\n• Fleair e orientamento del team\n\n• Metodo di lavoro flessibile e orientato al cliente con talento organizzativo\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
-        "en": "Cardiology Ambulatorium\n\nJob: As of 1 February 2027 or by arrangement, for an indefinite period\n\nTasks:\n• Counselling, support and monitoring of patients in all cardiological examinations\n\n• Completion of administrative work\n\n• Organization of the day program with ambulatory and inpatient patients\n\n• Constructive, interdisciplinary and interprofessional cooperation\n\n• Implementation of medical interventions in accordance with regulations\n\nRequirements\n• Completed vocational training as a nurse / nurse specialist at tertiary level and experience in cardiology / medicine\n\n• Open-minded personality, joy and commitment to the nursing profession\n\n• Communicative flair and team orientation\n\n• Flexible, customer-oriented working method with organizational talent\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
-        "de": "Kardiologie Ambulatorium\n\nStellenantritt: Per 1. Februar 2027 oder nach Vereinbarung, unbefristet\n\nAufgaben:\n• Beratung, Begleitung und Überwachung von Patientinnen und Patienten bei allen kardiologischen Untersuchungen\n\n• Erledigung von anfallenden administrativen Arbeiten\n\n• Organisation des Tagesprogrammes mit ambulanten und stationären Patientinnen und Patienten\n\n• Konstruktive, interdisziplinäre und interprofessionelle Zusammenarbeit\n\n• Ausführung von medizinischen Interventionen gemäss Verordnungen\n\nAnforderungen:\n• Abgeschlossene Berufsausbildung als Pflegefachfrau / Pflegefachmann auf Tertiärstufe und Erfahrung in der Kardiologie / Medizin\n\n• Aufgeschlossene Persönlichkeit, Freude und Engagement für den Pflegeberuf\n\n• Kommunikatives Flair und Teamorientierung\n\n• Flexible, kundenorientierte Arbeitsweise mit Organisationstalent\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
-        "fr": "Cardiologie Ambulatoire\n\nEmploi: Au 1er février 2027 ou par arrangement, pour une durée indéterminée\n\nTâches :\n• Conseils, soutien et suivi des patients dans tous les examens cardiologiques\n\n• Achèvement des travaux administratifs\n\n• Organisation du programme de jour avec les patients ambulatoires et hospitalisés\n\n• Coopération constructive, interdisciplinaire et interprofessionnelle\n\n• Mise en œuvre des interventions médicales conformément à la réglementation\n\nExigences\n• Formation professionnelle complétée en tant qu'infirmière / infirmière spécialiste au niveau tertiaire et expérience en cardiologie / médecine\n\n• Personnalité ouverte, joie et engagement envers la profession infirmière\n\n• Flair communicatif et orientation de l'équipe\n\n• Méthode de travail flexible et axée sur le client avec talent organisationnel\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
-      },
-      "location": "Aarau",
-      "canton": "AG",
-      "url": "https://recruitingapp-122706.umantis.com/Vacancies/5809/Application/CheckLogin/1",
-      "source": "KSA Dedicated Parser (Umantis tenant 122706)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:53:24.842Z",
-      "addressLocality": "Aarau",
-      "addressRegion": "AG",
-      "postalCode": "5000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-02T12:08:11Z",
-      "postedDate": "2026-11-02T12:08:11Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-122706.umantis.com/Vacancies/5809/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Pilot ohne Motivationsbrief",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn",
-        "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-ddd6b0a66a",
-        "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau-971f25",
-        "dipl-professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-aarau-ksa-aarau-971f25",
-        "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-238cbd22c5",
-        "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed",
-        "dipl-specialista-oncologia-ematologia-kantonsspital-aarau-ksa-aarau",
-        "care-professional-nursing-specialist-oncology-haematology-kantonsspital-aarau-ksa-aarau",
-        "dipl-pflegefachfrau-pflegefachmann-onkologie-hamatologie-ksa-ch",
-        "specialiste-des-soins-infirmiers-et-professionnels-de-l-oncologie-hematologie-kantonsspital-aarau-ksa-aarau",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-5",
-        "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-7",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
-        "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau-8a58cd6c19",
-        "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
-        "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-c78174",
-        "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-59883d",
-        "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-086bd1",
-        "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau",
-        "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-c78174",
-        "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-59883d",
-        "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-086bd1",
-        "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau",
-        "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-c78174",
-        "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-59883d",
-        "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-086bd1"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-          "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-ddd6b0a66a",
-          "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau-971f25",
-          "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-238cbd22c5",
-          "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed",
-          "dipl-specialista-oncologia-ematologia-kantonsspital-aarau-ksa-aarau",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-5",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
-          "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau-8a58cd6c19",
-          "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
-          "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-c78174",
-          "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-59883d",
-          "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-086bd1",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
-        ],
-        "en": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-          "care-professional-nursing-specialist-oncology-haematology-kantonsspital-aarau-ksa-aarau",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-5",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
-          "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau",
-          "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-c78174",
-          "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-59883d",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
-          "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-086bd1",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn",
-          "dipl-pflegefachfrau-pflegefachmann-onkologie-hamatologie-ksa-ch",
-          "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau"
-        ],
-        "fr": [
-          "dipl-professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-aarau-ksa-aarau-971f25",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-          "specialiste-des-soins-infirmiers-et-professionnels-de-l-oncologie-hematologie-kantonsspital-aarau-ksa-aarau",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-7",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
-          "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau",
-          "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-c78174",
-          "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-59883d",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
-          "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-086bd1",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
-        ]
-      },
-      "firstSeenAt": "2026-09-01T10:13:55.101Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Aarau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:53:24.842Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T10:01:44.853Z"
     },
     {
       "id": "ksa-2edaf3a20cf4",
@@ -3586,7 +3538,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5866/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3661,7 +3613,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:55:04.352Z",
+      "validThrough": "2027-01-28T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3695,7 +3647,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5831/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3745,7 +3697,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:55:04.352Z",
+      "validThrough": "2027-01-26T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3779,7 +3731,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/1910/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3812,10 +3764,12 @@
           "infermieristica-professionale-in-formazione-modulo-aggiuntivo-b-o-c-kantonsspital-aarau-ksa-aarau"
         ],
         "en": [
-          "pflegefachfrau-pflegefachmann-in-ausbildung-zusatzmodul-b-oder-c-kantonsspital-aarau-ksa-aarau"
+          "pflegefachfrau-pflegefachmann-in-ausbildung-zusatzmodul-b-oder-c-kantonsspital-aarau-ksa-aarau",
+          "pflegefachfrau-pflegefachmann-in-ausbildung-zusatzmodul-b-oder-c-ksa-ch"
         ],
         "fr": [
-          "pflegefachfrau-pflegefachmann-in-ausbildung-zusatzmodul-b-oder-c-kantonsspital-aarau-ksa-aarau"
+          "pflegefachfrau-pflegefachmann-in-ausbildung-zusatzmodul-b-oder-c-kantonsspital-aarau-ksa-aarau",
+          "pflegefachfrau-pflegefachmann-in-ausbildung-zusatzmodul-b-oder-c-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-09T13:42:13.467Z",
@@ -3834,7 +3788,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.352Z",
+      "validThrough": "2027-01-21T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3868,7 +3822,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5768/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3894,6 +3848,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-ksa-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-ksa-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-07-22T12:48:39.890Z",
@@ -3912,7 +3872,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:55:04.351Z",
+      "validThrough": "2027-02-28T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3946,7 +3906,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5925/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -3998,7 +3958,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:55:04.351Z",
+      "validThrough": "2027-02-26T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4020,11 +3980,11 @@
         "de": "Med. Praxisassistent/in oder Fachfrau / Fachmann Gesundheit",
         "fr": "Assistant(e) médical(e) ou assistant(e) en soins et santé communautaire"
       },
-      "description": "OP Augenklinik\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Sie arbeiten im OP-Eingriffsraum für ambulante Eingriffe.\n\n• Zu Ihren Aufgaben zählen das Instrumentieren und die Assistenz bei den Injektionen und OP-Kleineingriffen, sowie die Vor- und Nachbereitung inkl. Lagerung und Überwachung der Patientinnen und Patienten.\n\n• Sie sind für die Materialbestellung sowie Ver- und Entsorgung verantwortlich.\n\nAnforderungen:\n• Sie verfügen über eine abgeschlossene Ausbildung als Med. Praxisassistent/in oder als Fachfrau/Fachmann Gesundheit.\n\n• Sie besitzen sehr gute Deutschkenntnisse.\n\n• Sie haben Erfahrung in der Chirurgie und technisches Geschick.\n\n• Sie sind eine engagierte, flexible und teamfähige Persönlichkeit.\n\n• Ihr Einsatz ist ganztags von Montag bis Mittwoch (Betrieb OP-Eingriffsraum).\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "description": "OP Augenklinik\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Sie arbeiten im OP-Eingriffsraum für ambulante Eingriffe.\n\n• Zu Ihren Aufgaben zählen das Instrumentieren und die Assistenz bei den Injektionen und OP-Kleineingriffen sowie die Vor- und Nachbereitung inkl. Lagerung und Überwachung der Patientinnen und Patienten.\n\n• Sie sind für die Materialbestellung sowie Ver- und Entsorgung verantwortlich.\n\nAnforderungen:\n• Sie verfügen über eine abgeschlossene Ausbildung als Med. Praxisassistent/in oder als Fachfrau / Fachmann Gesundheit.\n\n• Sie besitzen sehr gute Deutschkenntnisse.\n\n• Sie haben Erfahrung in der Chirurgie und technisches Geschick.\n\n• Sie sind eine engagierte, flexible und teamfähige Persönlichkeit.\n\n• Ihr Einsatz ist ganztags von Montag bis Mittwoch (Betrieb OP-Eingriffsraum).\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
       "descriptionByLocale": {
         "it": "OP Eye Clinic\n\nApertura del lavoro: per accordo, a tempo indeterminato\n\nCompiti:\n• Lavorano nella sala operatoria per le procedure ambulatoriale.\n\n• I suoi compiti includono la strumentazione e l'assistenza in iniezioni e chirurgia su piccola scala, nonché la preparazione e il follow-up incl. Conservazione e monitoraggio dei pazienti.\n\n• Sei responsabile per l'ordinazione di materiali, nonché la fornitura e lo smaltimento.\n\nRequisiti\n• Hai completato l'allenamento come Med. Assistente di pratica o come specialista di salute.\n\n• Hai una buona conoscenza del tedesco.\n\n• Hanno esperienza in chirurgia e abilità tecniche.\n\n• Sei una personalità impegnativa, flessibile e di squadra.\n\n• Il vostro incarico è a tempo pieno da lunedì a mercoledì (sala di intervento operativo).\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
         "en": "OP Eye Clinic\n\nJob opening: by agreement, indefinitely\n\nTasks:\n• They work in the surgery room for outpatient procedures.\n\n• Her tasks include instrumentation and assistance in injections and small-scale surgery, as well as preparation and follow-up incl. Storage and monitoring of patients.\n\n• You are responsible for ordering materials as well as supply and disposal.\n\nRequirements\n• You have completed training as a Med. Practice assistant or as a health specialist.\n\n• You have very good knowledge of German.\n\n• They have experience in surgery and technical skill.\n\n• You are a committed, flexible and team-capable personality.\n\n• Your assignment is full-time from Monday to Wednesday (operational intervention room).\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
-        "de": "OP Augenklinik\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Sie arbeiten im OP-Eingriffsraum für ambulante Eingriffe.\n\n• Zu Ihren Aufgaben zählen das Instrumentieren und die Assistenz bei den Injektionen und OP-Kleineingriffen, sowie die Vor- und Nachbereitung inkl. Lagerung und Überwachung der Patientinnen und Patienten.\n\n• Sie sind für die Materialbestellung sowie Ver- und Entsorgung verantwortlich.\n\nAnforderungen:\n• Sie verfügen über eine abgeschlossene Ausbildung als Med. Praxisassistent/in oder als Fachfrau/Fachmann Gesundheit.\n\n• Sie besitzen sehr gute Deutschkenntnisse.\n\n• Sie haben Erfahrung in der Chirurgie und technisches Geschick.\n\n• Sie sind eine engagierte, flexible und teamfähige Persönlichkeit.\n\n• Ihr Einsatz ist ganztags von Montag bis Mittwoch (Betrieb OP-Eingriffsraum).\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "de": "OP Augenklinik\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Sie arbeiten im OP-Eingriffsraum für ambulante Eingriffe.\n\n• Zu Ihren Aufgaben zählen das Instrumentieren und die Assistenz bei den Injektionen und OP-Kleineingriffen sowie die Vor- und Nachbereitung inkl. Lagerung und Überwachung der Patientinnen und Patienten.\n\n• Sie sind für die Materialbestellung sowie Ver- und Entsorgung verantwortlich.\n\nAnforderungen:\n• Sie verfügen über eine abgeschlossene Ausbildung als Med. Praxisassistent/in oder als Fachfrau / Fachmann Gesundheit.\n\n• Sie besitzen sehr gute Deutschkenntnisse.\n\n• Sie haben Erfahrung in der Chirurgie und technisches Geschick.\n\n• Sie sind eine engagierte, flexible und teamfähige Persönlichkeit.\n\n• Ihr Einsatz ist ganztags von Montag bis Mittwoch (Betrieb OP-Eingriffsraum).\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
         "fr": "OP Clinique des yeux\n\nOuverture d'emploi: par accord, indéfiniment\n\nTâches :\n• Ils travaillent dans la salle de chirurgie pour les interventions ambulatoires.\n\n• Ses tâches comprennent l'instrumentation et l'assistance dans les injections et la chirurgie à petite échelle, ainsi que la préparation et le suivi, y compris. Stockage et surveillance des patients.\n\n• Vous êtes responsable de la commande des matériaux ainsi que de l'approvisionnement et de l'élimination.\n\nExigences\n• Vous avez terminé votre formation en médecine. Assistant de pratique ou spécialiste de la santé.\n\n• Vous connaissez très bien l'allemand.\n\n• Ils ont une expérience en chirurgie et des compétences techniques.\n\n• Vous êtes une personnalité engagée, flexible et capable d'équipe.\n\n• Votre affectation est à temps plein du lundi au mercredi (salle d'intervention opérationnelle).\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
       },
       "location": "Aarau",
@@ -4032,7 +3992,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5685/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.892Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4071,6 +4031,7 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:23:06.414Z",
+      "needsRetranslation": true,
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -4086,7 +4047,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:55:04.351Z",
+      "validThrough": "2027-02-24T10:51:23.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4120,7 +4081,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5922/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4172,7 +4133,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:55:04.351Z",
+      "validThrough": "2027-02-23T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4206,7 +4167,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5917/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4268,7 +4229,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:55:04.351Z",
+      "validThrough": "2027-02-22T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4302,7 +4263,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5862/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4352,7 +4313,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:55:04.351Z",
+      "validThrough": "2027-02-18T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4374,11 +4335,11 @@
         "de": "Arztsekretär/in Augenklinik",
         "fr": "Secrétaire médical·e en clinique ophtalmologique"
       },
-      "description": "Orthoptik\n\nStellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Organisation, Koordination und Vorbereitung von Sprechstunden\n\n• Entgegennahme und Erledigung von internen und externen Telefonanrufen\n\n• Administrative Arbeiten wie Triage der Post, Archivierung, Aktenführung\n\n• Bearbeitung und Verwaltung des Mailverkehrs (Termine, Anfragen, Zuweisungen, etc.)\n\n• Administration und Kommunikation mit externen Krankenkassen, Spitälern und Praxen, Apotheken\n\n• Digitalisieren von Altakten auf Anfrage\n\n• Administration von Berichten sowie Bearbeitung von Anfragen intern/extern\n\nAnforderungen:\n• Sie verfügen über eine abgeschlossene Ausbildung als Kauffrau / Kaufmann oder als Med. Praxisassistent/in mit Weiterbildung zur/zum Arztsekretär/in und weisen idealerweise Erfahrung in einem Klinikbetrieb auf.\n\n• Sie sind eine offene, kommunikative Persönlichkeit mit viel Freude an regelmässigem Patientenkontakt.\n\n• Eine selbständige und exakte Arbeitsweise, medizinische Terminologie, gute IT-Kenntnisse, sowie Flexibilität, Zuverlässigkeit und Belastbarkeit zählen zu Ihren Stärken.\n\n• Wenn die Organisation eines vielseitigen Sekretariatsbetriebes sowie Teamarbeit Ihnen Freude bereiten, dann sind Sie die richtige Person!\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "description": "Orthoptik\n\nStellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Organisation, Koordination und Vorbereitung von Sprechstunden\n\n• Entgegennahme und Erledigung von internen und externen Telefonanrufen\n\n• Administrative Arbeiten wie Triage der Post, Archivierung, Aktenführung\n\n• Bearbeitung und Verwaltung des Mailverkehrs (Termine, Anfragen, Zuweisungen, usw.)\n\n• Administration und Kommunikation mit externen Krankenkassen, Spitälern und Praxen, Apotheken\n\n• Digitalisieren von Altakten auf Anfrage\n\n• Administration von Berichten sowie Bearbeitung von Anfragen intern/extern\n\nAnforderungen:\n• Sie verfügen über eine abgeschlossene Ausbildung als Kauffrau / Kaufmann oder als Med. Praxisassistent/in mit Weiterbildung zur Arztsekretärin / zum Arztsekretär und weisen idealerweise Erfahrung in einem Klinikbetrieb auf.\n\n• Sie sind eine offene, kommunikative Persönlichkeit mit viel Freude an regelmässigem Patientenkontakt.\n\n• Eine selbständige und exakte Arbeitsweise, medizinische Terminologie, gute IT-Kenntnisse sowie Flexibilität, Zuverlässigkeit und Belastbarkeit zählen zu Ihren Stärken.\n\n• Wenn die Organisation eines vielseitigen Sekretariatsbetriebes sowie Teamarbeit Ihnen Freude bereiten, dann sind Sie die richtige Person!\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
       "descriptionByLocale": {
         "it": "Ortoptici\n\nLavoro: Per accordo, per un periodo indefinito\n\nCompiti:\n• Organizzazione, coordinamento e preparazione delle ore di consultazione\n\n• Ricezione e gestione di chiamate telefoniche interne ed esterne\n\n• Lavoro amministrativo come il triage del post, l'archiviazione, la gestione dei file\n\n• Elaborazione e gestione del traffico di posta (date, richieste, incarichi, ecc.)\n\n• Amministrazione e comunicazione con fondi di assicurazione sanitaria esterna, ospedali e pratiche, farmacie\n\n• Digitare Alakten su richiesta\n\n• Amministrazione delle relazioni e del trattamento delle richieste internamente/esterno\n\nRequisiti\n• Hai completato l'addestramento come mercante / mercante o come med. Assistente pratica con ulteriore formazione come segretario medico e idealmente hanno esperienza in una clinica.\n\n• Sei una personalità aperta e comunicativa con un sacco di piacere nel contatto paziente regolare.\n\n• Un metodo di lavoro indipendente ed esatto, terminologia medica, buona conoscenza IT, così come flessibilità, affidabilità e resilienza sono tra i vostri punti di forza.\n\n• Se l'organizzazione di un'operazione di segreteria versatile e il lavoro di squadra ti portano piacere, allora sei la persona giusta!\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
         "en": "Orthoptics\n\nJob: By arrangement, for an indefinite period\n\nTasks:\n• Organisation, coordination and preparation of consultation hours\n\n• Receiving and handling internal and external telephone calls\n\n• Administrative work such as triage of the post, archiving, file management\n\n• Processing and management of mail traffic (dates, inquiries, assignments, etc.)\n\n• Administration and communication with external health insurance funds, hospitals and practices, pharmacies\n\n• Digitizing Alakten on request\n\n• Administration of reports and processing of requests internally/externally\n\nRequirements\n• You have completed training as a merchant / merchant or as a med. Practice assistant with further training as doctor secretary and ideally have experience in a clinic.\n\n• You are an open, communicative personality with a lot of pleasure in regular patient contact.\n\n• An independent and exact working method, medical terminology, good IT knowledge, as well as flexibility, reliability and resilience are among your strengths.\n\n• If the organization of a versatile secretarial operation and teamwork bring you pleasure, then you are the right person!\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
-        "de": "Orthoptik\n\nStellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Organisation, Koordination und Vorbereitung von Sprechstunden\n\n• Entgegennahme und Erledigung von internen und externen Telefonanrufen\n\n• Administrative Arbeiten wie Triage der Post, Archivierung, Aktenführung\n\n• Bearbeitung und Verwaltung des Mailverkehrs (Termine, Anfragen, Zuweisungen, etc.)\n\n• Administration und Kommunikation mit externen Krankenkassen, Spitälern und Praxen, Apotheken\n\n• Digitalisieren von Altakten auf Anfrage\n\n• Administration von Berichten sowie Bearbeitung von Anfragen intern/extern\n\nAnforderungen:\n• Sie verfügen über eine abgeschlossene Ausbildung als Kauffrau / Kaufmann oder als Med. Praxisassistent/in mit Weiterbildung zur/zum Arztsekretär/in und weisen idealerweise Erfahrung in einem Klinikbetrieb auf.\n\n• Sie sind eine offene, kommunikative Persönlichkeit mit viel Freude an regelmässigem Patientenkontakt.\n\n• Eine selbständige und exakte Arbeitsweise, medizinische Terminologie, gute IT-Kenntnisse, sowie Flexibilität, Zuverlässigkeit und Belastbarkeit zählen zu Ihren Stärken.\n\n• Wenn die Organisation eines vielseitigen Sekretariatsbetriebes sowie Teamarbeit Ihnen Freude bereiten, dann sind Sie die richtige Person!\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "de": "Orthoptik\n\nStellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Organisation, Koordination und Vorbereitung von Sprechstunden\n\n• Entgegennahme und Erledigung von internen und externen Telefonanrufen\n\n• Administrative Arbeiten wie Triage der Post, Archivierung, Aktenführung\n\n• Bearbeitung und Verwaltung des Mailverkehrs (Termine, Anfragen, Zuweisungen, usw.)\n\n• Administration und Kommunikation mit externen Krankenkassen, Spitälern und Praxen, Apotheken\n\n• Digitalisieren von Altakten auf Anfrage\n\n• Administration von Berichten sowie Bearbeitung von Anfragen intern/extern\n\nAnforderungen:\n• Sie verfügen über eine abgeschlossene Ausbildung als Kauffrau / Kaufmann oder als Med. Praxisassistent/in mit Weiterbildung zur Arztsekretärin / zum Arztsekretär und weisen idealerweise Erfahrung in einem Klinikbetrieb auf.\n\n• Sie sind eine offene, kommunikative Persönlichkeit mit viel Freude an regelmässigem Patientenkontakt.\n\n• Eine selbständige und exakte Arbeitsweise, medizinische Terminologie, gute IT-Kenntnisse sowie Flexibilität, Zuverlässigkeit und Belastbarkeit zählen zu Ihren Stärken.\n\n• Wenn die Organisation eines vielseitigen Sekretariatsbetriebes sowie Teamarbeit Ihnen Freude bereiten, dann sind Sie die richtige Person!\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
         "fr": "Orthoptique\n\nEmploi: Par arrangement, pour une durée indéterminée\n\nTâches :\n• Organisation, coordination et préparation des heures de consultation\n\n• Réception et traitement des appels téléphoniques internes et externes\n\n• Travaux administratifs tels que triage du poste, archivage, gestion des dossiers\n\n• Traitement et gestion du trafic postal (dates, demandes de renseignements, affectations, etc.)\n\n• Administration et communication avec les caisses d ' assurance maladie externes, les hôpitaux et les cabinets, les pharmacies\n\n• Numérisation Alakten sur demande\n\n• Administration des rapports et traitement des demandes internes/externes\n\nExigences\n• Vous avez suivi une formation de marchand ou de médecin. Assistant de pratique avec une formation continue en tant que secrétaire de médecin et idéalement avoir de l'expérience dans une clinique.\n\n• Vous êtes une personnalité ouverte et communicative avec beaucoup de plaisir en contact régulier avec le patient.\n\n• Une méthode de travail indépendante et exacte, la terminologie médicale, de bonnes connaissances en TI, ainsi que la flexibilité, la fiabilité et la résilience sont parmi vos forces.\n\n• Si l'organisation d'une opération de secrétariat polyvalente et le travail d'équipe vous apportent plaisir, alors vous êtes la bonne personne!\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
       },
       "location": "Aarau",
@@ -4386,7 +4347,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5674/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.893Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4425,6 +4386,7 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:16:13.535Z",
+      "needsRetranslation": true,
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -4440,7 +4402,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:04.351Z",
+      "validThrough": "2027-02-15T10:51:23.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4529,7 +4491,9 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:55:04.351Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T10:51:23.915Z"
     },
     {
       "id": "ksa-e763389f606d",
@@ -4562,7 +4526,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5762/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4588,6 +4552,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-radiologiefachperson-hf-fh-mtra-ksa-ch"
+        ],
+        "en": [
+          "dipl-radiologiefachperson-hf-fh-mtra-ksa-ch"
+        ],
+        "fr": [
+          "dipl-radiologiefachperson-hf-fh-mtra-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-10-05T21:22:50.958Z",
@@ -4606,7 +4576,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.351Z",
+      "validThrough": "2027-01-21T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4640,7 +4610,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4117/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.352Z",
+      "crawledAt": "2026-12-22T10:51:23.899Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4666,6 +4636,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-expertin-experte-anasthesiepflege-nds-hf-ksa-ch"
+        ],
+        "en": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-ksa-ch"
+        ],
+        "fr": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-07-10T12:11:07.792Z",
@@ -4684,7 +4660,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.352Z",
+      "validThrough": "2027-01-21T10:51:23.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4706,11 +4682,11 @@
         "de": "Fachärztin / Facharzt",
         "fr": "Médecin/spécialiste spécialiste"
       },
-      "description": "Allgemeine Innere Medizin\n\nStellenantritt: 01.12.2026 oder nach Vereinbarung, unbefristet\n\nAufgaben:\n• Betreuung von Patientinnen und Patienten in der ambulanten Sprechstunde\n\n• Behandlung in der Walk-in-Notfallsprechstunde\n\n• Betreuung von Patientinnen und Patienten in der hausärztlichen Praxis\n\n• Vielseitiger und abwechslungsreicher Arbeitsalltag\n\n• Selbstständige KG-Dokumentation und Abrechnung\n\n• Arbeiten mit der modernen Praxissoftware Rockethealth\n\n• Nutzung des Point-of-care-Labors\n\n• Möglichkeit zur Durchführung von digitalem Röntgen\n\nAnforderungen:\n• Abgeschlossenes Medizinstudium\n\n• Facharzttitel Allgemeine Innere Medizin\n\n• Selbstständige und zielorientierte Arbeitsweise\n\n• Freude an interdisziplinärer und partnerschaftlicher Zusammenarbeit\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "description": "Allgemeine Innere Medizin\n\nStellenantritt: 01.12.2026 oder nach Vereinbarung, unbefristet\n\nAufgaben:\n• Betreuung von Patientinnen und Patienten in der ambulanten Sprechstunde\n\n• Behandlung in der Walk-in-Notfallsprechstunde\n\n• Betreuung von Patientinnen und Patienten in der hausärztlichen Praxis\n\n• Vielseitiger und abwechslungsreicher Arbeitsalltag\n\n• Selbstständige KG-Dokumentation und Abrechnung\n\n• Arbeiten mit der modernen Praxissoftware Rockethealth\n\n• Nutzung des Point-of-Care-Labors\n\n• Möglichkeit zur Durchführung von digitalem Röntgen\n\nAnforderungen:\n• Abgeschlossenes Medizinstudium\n\n• Facharzttitel Allgemeine Innere Medizin\n\n• Selbstständige und zielorientierte Arbeitsweise\n\n• Freude an interdisziplinärer und partnerschaftlicher Zusammenarbeit\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
       "descriptionByLocale": {
         "it": "Compiti:\n• Cura dei pazienti alla consultazione ambulatoriale\n\n• Orario di escursione di emergenza\n\n• Cura dei pazienti nella pratica familiare\n\n• Lavoro quotidiano versatile e vario\n\n• Documentazione e fatturazione indipendenti KG\n\n• Lavorare con il software di pratica moderna Rockethealth\n\n• Utilizzo del laboratorio di puntamento\n\n• Possibilità di eseguire raggi X digitali\n\nRequisiti\n• Studi medici completi\n\n• Titolo specialistico Medicina Interna Generale\n\n• Metodo di lavoro indipendente e orientato agli obiettivi\n\n• Sfruttamento della cooperazione interdisciplinare e di partenariato\n\n• Molto buona conoscenza del tedesco in parola e scrittura\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
         "en": "Tasks:\n• Care of patients at the outpatient consultation\n\n• Emergency Walk-in Hour\n\n• Care of patients in family practice\n\n• Versatile and varied everyday work\n\n• Independent KG documentation and billing\n\n• Working with the modern practice software Rockethealth\n\n• Use of the point-of-care laboratory\n\n• Possibility of carrying out digital X-rays\n\nRequirements\n• Completed medical studies\n\n• Specialist title General Internal Medicine\n\n• Independent and goal-oriented working method\n\n• Enjoyment of interdisciplinary and partnership cooperation\n\n• Very good knowledge of German in word and writing\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
-        "de": "Allgemeine Innere Medizin\n\nStellenantritt: 01.12.2026 oder nach Vereinbarung, unbefristet\n\nAufgaben:\n• Betreuung von Patientinnen und Patienten in der ambulanten Sprechstunde\n\n• Behandlung in der Walk-in-Notfallsprechstunde\n\n• Betreuung von Patientinnen und Patienten in der hausärztlichen Praxis\n\n• Vielseitiger und abwechslungsreicher Arbeitsalltag\n\n• Selbstständige KG-Dokumentation und Abrechnung\n\n• Arbeiten mit der modernen Praxissoftware Rockethealth\n\n• Nutzung des Point-of-care-Labors\n\n• Möglichkeit zur Durchführung von digitalem Röntgen\n\nAnforderungen:\n• Abgeschlossenes Medizinstudium\n\n• Facharzttitel Allgemeine Innere Medizin\n\n• Selbstständige und zielorientierte Arbeitsweise\n\n• Freude an interdisziplinärer und partnerschaftlicher Zusammenarbeit\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "de": "Allgemeine Innere Medizin\n\nStellenantritt: 01.12.2026 oder nach Vereinbarung, unbefristet\n\nAufgaben:\n• Betreuung von Patientinnen und Patienten in der ambulanten Sprechstunde\n\n• Behandlung in der Walk-in-Notfallsprechstunde\n\n• Betreuung von Patientinnen und Patienten in der hausärztlichen Praxis\n\n• Vielseitiger und abwechslungsreicher Arbeitsalltag\n\n• Selbstständige KG-Dokumentation und Abrechnung\n\n• Arbeiten mit der modernen Praxissoftware Rockethealth\n\n• Nutzung des Point-of-Care-Labors\n\n• Möglichkeit zur Durchführung von digitalem Röntgen\n\nAnforderungen:\n• Abgeschlossenes Medizinstudium\n\n• Facharzttitel Allgemeine Innere Medizin\n\n• Selbstständige und zielorientierte Arbeitsweise\n\n• Freude an interdisziplinärer und partnerschaftlicher Zusammenarbeit\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
         "fr": "Tâches :\n• Soins aux patients lors de la consultation externe\n\n• Heure de marche d'urgence\n\n• Soins aux patients en pratique familiale\n\n• Travail quotidien polyvalent et varié\n\n• Documentation indépendante KG et facturation\n\n• Travailler avec le logiciel de pratique moderne Rockethealth\n\n• Utilisation du laboratoire des centres de soins\n\n• Possibilité de réaliser des radiographies numériques\n\nExigences\n• Études médicales achevées\n\n• Titre du spécialiste Médecine interne générale\n\n• Méthode de travail indépendante et axée sur les objectifs\n\n• Profitez de la coopération interdisciplinaire et de partenariat\n\n• Très bonne connaissance de l'allemand en paroles et en écriture\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
       },
       "location": "Aarau",
@@ -4718,7 +4694,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5682/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.892Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4748,6 +4724,12 @@
         ],
         "de": [
           "facharztin-facharzt-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "facharztin-facharzt-ksa-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-26T09:53:28.950Z",
@@ -4766,7 +4748,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.351Z",
+      "validThrough": "2027-01-21T10:51:23.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4800,7 +4782,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5957/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4852,7 +4834,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:55:04.351Z",
+      "validThrough": "2027-03-02T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4886,7 +4868,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5919/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -4938,7 +4920,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:55:04.351Z",
+      "validThrough": "2027-03-01T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4972,7 +4954,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5861/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5019,7 +5001,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:55:04.351Z",
+      "validThrough": "2027-03-01T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5053,7 +5035,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5934/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5109,7 +5091,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:55:04.351Z",
+      "validThrough": "2027-02-26T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5143,7 +5125,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5896/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5195,7 +5177,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:55:04.351Z",
+      "validThrough": "2027-02-25T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5229,7 +5211,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5895/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5279,7 +5261,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:55:04.351Z",
+      "validThrough": "2027-02-25T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5403,7 +5385,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5949/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5453,7 +5435,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:55:04.350Z",
+      "validThrough": "2027-03-08T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5487,7 +5469,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5743/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5517,6 +5499,12 @@
         ],
         "de": [
           "fachfrau-fachmann-gesundheit-ksa-ch-9zti72"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-16T23:40:43.624Z",
@@ -5535,96 +5523,8 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:55:04.350Z",
+      "validThrough": "2027-03-07T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ksa-9c94a44bc84b",
-      "slug": "segretario-medico-neuroradiologia-kantonsspital-aarau-ksa-aarau",
-      "slugByLocale": {
-        "it": "segretario-medico-neuroradiologia-kantonsspital-aarau-ksa-aarau",
-        "en": "medical-secretary-neuroradiology-kantonsspital-aarau-ksa-aarau",
-        "de": "arztsekretarin-neuroradiologie-ksa-ch",
-        "fr": "secretaire-medical-neuroradiologie-kantonsspital-aarau-ksa-aarau"
-      },
-      "company": "Kantonsspital Aarau (KSA)",
-      "companyKey": "ksa",
-      "companyDomain": "ksa.ch",
-      "title": "Arztsekretärin Neuroradiologie",
-      "titleByLocale": {
-        "it": "Segretario medico Neuroradiologia",
-        "en": "Medical Secretary Neuroradiology",
-        "de": "Arztsekretärin Neuroradiologie",
-        "fr": "Secrétaire médical Neuroradiologie"
-      },
-      "description": "Stellenantritt: 1. Februar 2027 oder nach Vereinbarung, unbefristet\n\nAufgaben:\n• Selbstständige Planung, Koordination und Organisation der neuroradiologischen Sprechstunden\n\n• Organisation und administrative Vorbereitung von Rapporten, Tumorboards und interdisziplinären Besprechungen\n\n• Gewährleistung eines professionellen und reibungslosen Sekretariatsbetriebs im Backoffice der Neuroradiologie\n\n• Freundliche und serviceorientierte Ansprechperson für Patientinnen und Patienten, Zuweisende sowie interne und externe Partner am Telefon\n\n• Administrative und organisatorische Unterstützung des Ärzteteams im Tagesgeschäft\n\n• Koordination und Bearbeitung von internen und externen Zuweisungen\n\n• Einholen und Bereitstellen von externen Befunden und Bildmaterial\n\n• Enge interdisziplinäre Zusammenarbeit mit verschiedenen Fachbereichen und Berufsgruppen\n\n• Mitarbeit bei der Weiterentwicklung und Optimierung administrativer Prozesse und Abläufe\n\nAnforderungen:\n• Abgeschlossene medizinische oder kaufmännische Grundausbildung\n\n• Idealerweise verfügen Sie über eine abgeschlossene Weiterbildung zur Arztsekretärin / zum Arztsekretär sowie über mehrjährige Berufserfahrung im Spital- oder Praxisumfeld\n\n• Fundierte Kenntnisse der medizinischen Terminologie sowie stilsicheres Deutsch in Wort und Schrift\n\n• Sehr gute Anwenderkenntnisse in den gängigen MS-Office-Programmen\n\n• Ausgeprägte Dienstleistungsorientierung sowie Freude am Umgang mit Patientinnen und Patienten, Zuweisenden und internen Ansprechpartnern\n\n• Organisationsgeschick, rasche Auffassungsgabe und die Fähigkeit, auch in einem dynamischen Arbeitsumfeld den Überblick zu behalten\n\n• Selbstständige, effiziente und präzise Arbeitsweise sowie ein hohes Verantwortungsbewusstsein.\n\n• Teamorientierte, empathische und aufgeschlossene Persönlichkeit mit professionellem Auftreten und hoher Sozialkompetenz\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
-      "descriptionByLocale": {
-        "it": "Lavoro: 1 febbraio 2027 o per accordo, indefinitamente\n\nCompiti:\n• Pianificazione indipendente, coordinamento e organizzazione delle ore di consultazione neuroradiologica\n\n• Organizzazione e preparazione amministrativa di rapporti, schede tumorali e riunioni interdisciplinari\n\n• Assicurare operazioni di segreteria professionale e liscia nell'ufficio posteriore della neuroradiologia\n\n• Persona di contatto amichevole e orientata al servizio per i pazienti, arbitri e partner interni ed esterni sul telefono\n\n• Sostegno amministrativo e organizzativo del team medico nel business quotidiano\n\n• Coordinamento e trattamento degli stanziamenti interni ed esterni\n\n• Ottenere e fornire risultati esterni e materiale immagine\n\n• Chiudere la cooperazione interdisciplinare con diverse discipline e gruppi professionali\n\n• Partecipazione all'ulteriore sviluppo e ottimizzazione dei processi e dei processi amministrativi\n\nRequisiti\n• Formazione medica o commerciale di base completata\n\n• Idealmente, si avrà completato ulteriore formazione come segretario del medico e diversi anni di esperienza professionale in ospedale o ambiente di pratica.\n\n• Conoscenza sonora della terminologia medica, così come il tedesco elegante in parola e scrittura\n\n• Molto buona conoscenza degli utenti nei comuni programmi MS Office\n\n• Forte orientamento del servizio e piacere nel trattare con pazienti, refere e contatti interni\n\n• Capacità organizzative, rapida comprensione e capacità di tenere una panoramica anche in un ambiente di lavoro dinamico\n\n• Metodi di lavoro indipendenti, efficienti e precisi, nonché un elevato senso di responsabilità.\n\n• Personalità orientata al team, empatica e aperta con un aspetto professionale e un'alta competenza sociale\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
-        "en": "Job: 1 February 2027 or by arrangement, indefinitely\n\nTasks:\n• Independent planning, coordination and organization of neuroradiological consultation hours\n\n• Organization and administrative preparation of reports, tumor boards and interdisciplinary meetings\n\n• Ensuring professional and smooth secretarial operations in the back office of neuroradiology\n\n• Friendly and service-oriented contact person for patients, referees and internal and external partners on the phone\n\n• Administrative and organizational support of the medical team in day-to-day business\n\n• Coordination and processing of internal and external allocations\n\n• Obtaining and providing external findings and image material\n\n• Close interdisciplinary cooperation with different disciplines and professional groups\n\n• Participation in the further development and optimization of administrative processes and processes\n\nRequirements\n• Basic medical or commercial education completed\n\n• Ideally, you will have completed further training as a doctor's secretary and several years of professional experience in the hospital or practice environment.\n\n• Sound knowledge of medical terminology as well as stylish German in word and writing\n\n• Very good user knowledge in the common MS Office programs\n\n• Strong service orientation and pleasure in dealing with patients, referees and internal contacts\n\n• Organizational skills, rapid comprehension and the ability to keep an overview even in a dynamic working environment\n\n• Independent, efficient and precise working methods as well as a high sense of responsibility.\n\n• Team-oriented, empathetic and open-minded personality with a professional appearance and high social competence\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
-        "de": "Stellenantritt: 1. Februar 2027 oder nach Vereinbarung, unbefristet\n\nAufgaben:\n• Selbstständige Planung, Koordination und Organisation der neuroradiologischen Sprechstunden\n\n• Organisation und administrative Vorbereitung von Rapporten, Tumorboards und interdisziplinären Besprechungen\n\n• Gewährleistung eines professionellen und reibungslosen Sekretariatsbetriebs im Backoffice der Neuroradiologie\n\n• Freundliche und serviceorientierte Ansprechperson für Patientinnen und Patienten, Zuweisende sowie interne und externe Partner am Telefon\n\n• Administrative und organisatorische Unterstützung des Ärzteteams im Tagesgeschäft\n\n• Koordination und Bearbeitung von internen und externen Zuweisungen\n\n• Einholen und Bereitstellen von externen Befunden und Bildmaterial\n\n• Enge interdisziplinäre Zusammenarbeit mit verschiedenen Fachbereichen und Berufsgruppen\n\n• Mitarbeit bei der Weiterentwicklung und Optimierung administrativer Prozesse und Abläufe\n\nAnforderungen:\n• Abgeschlossene medizinische oder kaufmännische Grundausbildung\n\n• Idealerweise verfügen Sie über eine abgeschlossene Weiterbildung zur Arztsekretärin / zum Arztsekretär sowie über mehrjährige Berufserfahrung im Spital- oder Praxisumfeld\n\n• Fundierte Kenntnisse der medizinischen Terminologie sowie stilsicheres Deutsch in Wort und Schrift\n\n• Sehr gute Anwenderkenntnisse in den gängigen MS-Office-Programmen\n\n• Ausgeprägte Dienstleistungsorientierung sowie Freude am Umgang mit Patientinnen und Patienten, Zuweisenden und internen Ansprechpartnern\n\n• Organisationsgeschick, rasche Auffassungsgabe und die Fähigkeit, auch in einem dynamischen Arbeitsumfeld den Überblick zu behalten\n\n• Selbstständige, effiziente und präzise Arbeitsweise sowie ein hohes Verantwortungsbewusstsein.\n\n• Teamorientierte, empathische und aufgeschlossene Persönlichkeit mit professionellem Auftreten und hoher Sozialkompetenz\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
-        "fr": "Emploi: 1er février 2027 ou par arrangement, indéfiniment\n\nTâches :\n• Planification, coordination et organisation indépendantes des heures de consultation neuroradiologique\n\n• Organisation et préparation administrative de rapports, de conseils tumoraux et de réunions interdisciplinaires\n\n• Assurer des opérations de secrétariat professionnelles et en douceur dans le back office de neuroradiologie\n\n• Personne de contact amicale et axée sur le service pour les patients, les arbitres et les partenaires internes et externes au téléphone\n\n• Appui administratif et organisationnel de l ' équipe médicale dans les affaires courantes\n\n• Coordination et traitement des allocations internes et externes\n\n• Obtenir et fournir des résultats externes et du matériel d'image\n\n• Coopération interdisciplinaire étroite avec différentes disciplines et groupes professionnels\n\n• Participation au développement et à l ' optimisation des processus administratifs\n\nExigences\n• Enseignement de base médical ou commercial achevé\n\n• Idéalement, vous aurez suivi une formation complémentaire en tant que secrétaire de médecin et plusieurs années d'expérience professionnelle dans l'hôpital ou l'environnement de pratique.\n\n• Bonne connaissance de la terminologie médicale ainsi que l'allemand élégant en paroles et en écriture\n\n• Très bonne connaissance des utilisateurs dans les programmes communs du Bureau de la SP\n\n• Orientation et plaisir forts en matière de services aux patients, aux arbitres et aux contacts internes\n\n• Compétences organisationnelles, compréhension rapide et capacité de garder un aperçu même dans un environnement de travail dynamique\n\n• Des méthodes de travail indépendantes, efficaces et précises ainsi qu'un sens élevé des responsabilités.\n\n• Personnalité orientée équipe, empathique et ouverte d'esprit avec une apparence professionnelle et une haute compétence sociale\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
-      },
-      "location": "Aarau",
-      "canton": "AG",
-      "url": "https://recruitingapp-122706.umantis.com/Vacancies/5966/Application/CheckLogin/1",
-      "source": "KSA Dedicated Parser (Umantis tenant 122706)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-20T21:53:24.839Z",
-      "addressLocality": "Aarau",
-      "addressRegion": "AG",
-      "postalCode": "5000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T10:00:17Z",
-      "postedDate": "2026-12-07T10:00:17Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-122706.umantis.com/Vacancies/5966/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Kantonsspital Aarau AG",
-      "previousSlugs": [
-        "arztsekretarin-neuroradiologie-ksa-ch",
-        "arztsekretarin-neuroradiologie-kantonsspital-aarau-ksa-aarau"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "arztsekretarin-neuroradiologie-ksa-ch",
-          "arztsekretarin-neuroradiologie-kantonsspital-aarau-ksa-aarau"
-        ],
-        "en": [
-          "arztsekretarin-neuroradiologie-kantonsspital-aarau-ksa-aarau"
-        ],
-        "fr": [
-          "arztsekretarin-neuroradiologie-kantonsspital-aarau-ksa-aarau"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:18:38.487Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Aarau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:53:24.839Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T10:01:44.853Z"
     },
     {
       "id": "ksa-449904ee2560",
@@ -5657,7 +5557,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5940/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5709,7 +5609,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:55:04.350Z",
+      "validThrough": "2027-03-04T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5743,7 +5643,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5954/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5795,7 +5695,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:55:04.350Z",
+      "validThrough": "2027-03-04T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5829,7 +5729,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5932/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5883,7 +5783,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:55:04.351Z",
+      "validThrough": "2027-03-03T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5917,7 +5817,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5432/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -5943,6 +5843,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-dialyse-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-dialyse-ksa-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-dialyse-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-07-10T12:11:07.793Z",
@@ -5961,7 +5867,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:55:04.351Z",
+      "validThrough": "2027-03-03T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5995,7 +5901,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5699/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.351Z",
+      "crawledAt": "2026-12-22T10:51:23.898Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6021,6 +5927,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-patientenhotellerie-ksa-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-patientenhotellerie-ksa-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-patientenhotellerie-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-02T23:07:29.745Z",
@@ -6039,7 +5951,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:55:04.351Z",
+      "validThrough": "2027-03-02T10:51:23.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6073,7 +5985,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/2560/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6104,7 +6016,11 @@
           "dipl-pflegefachfrau-pflegefachmann-nachtdienst-kantonsspital-aarau-ksa-aarau"
         ],
         "fr": [
-          "dipl-infirmiere-service-de-nuit-kantonsspital-aarau-ksa-aarau"
+          "dipl-infirmiere-service-de-nuit-kantonsspital-aarau-ksa-aarau",
+          "dipl-pflegefachfrau-pflegefachmann-nachtdienst-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-nachtdienst-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-11-16T21:14:48.139Z",
@@ -6123,7 +6039,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:55:04.350Z",
+      "validThrough": "2027-02-14T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6157,7 +6073,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/2558/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6208,7 +6124,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:55:04.350Z",
+      "validThrough": "2027-02-14T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6242,7 +6158,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/2913/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6286,7 +6202,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:55:04.350Z",
+      "validThrough": "2027-03-09T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6320,7 +6236,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/2779/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6351,6 +6267,12 @@
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-01T10:13:55.101Z",
@@ -6369,7 +6291,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:55:04.350Z",
+      "validThrough": "2027-03-09T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6403,7 +6325,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/2987/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6434,7 +6356,11 @@
           "dipl-expertin-experte-notfallpflege-nds-hf-kantonsspital-aarau-ksa-aarau"
         ],
         "fr": [
-          "expertin-experte-notfallpflege-nds-hf-kantonsspital-aarau-ksa-aarau"
+          "expertin-experte-notfallpflege-nds-hf-kantonsspital-aarau-ksa-aarau",
+          "nachdiplomstudium-dipl-expertin-experte-notfallpflege-nds-hf-ksa-ch"
+        ],
+        "en": [
+          "nachdiplomstudium-dipl-expertin-experte-notfallpflege-nds-hf-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-07-10T12:11:07.792Z",
@@ -6453,7 +6379,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.350Z",
+      "validThrough": "2027-01-21T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6487,7 +6413,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/2903/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6517,7 +6443,11 @@
         ],
         "en": [
           "diplomierte-expertin-diplomierter-experte-notfallpflege-nds-hf-kantonsspital-aarau-ksa-aarau",
-          "diplomierte-expertin-diplomierter-experte-notfallpflege-nds-hf-ksa-ch"
+          "diplomierte-expertin-diplomierter-experte-notfallpflege-nds-hf-ksa-ch",
+          "dipl-expertin-experte-notfallpflege-nds-hf-ksa-ch"
+        ],
+        "fr": [
+          "dipl-expertin-experte-notfallpflege-nds-hf-ksa-ch"
         ]
       },
       "previousSlugs": [
@@ -6541,7 +6471,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.350Z",
+      "validThrough": "2027-01-21T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6575,7 +6505,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/3602/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6622,7 +6552,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:55:04.350Z",
+      "validThrough": "2027-03-07T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6656,7 +6586,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/3601/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6717,7 +6647,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:55:04.350Z",
+      "validThrough": "2027-02-16T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6751,7 +6681,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4317/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6784,6 +6714,12 @@
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
           "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-11T22:32:44.726Z",
@@ -6802,7 +6738,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:55:04.350Z",
+      "validThrough": "2027-02-08T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6836,7 +6772,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5128/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6862,6 +6798,9 @@
         ],
         "it": [
           "ergotherapeut-in-ksa-ch"
+        ],
+        "en": [
+          "ergotherapeut-in-ksa-ch"
         ]
       },
       "previousSlugs": [
@@ -6883,7 +6822,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:55:04.350Z",
+      "validThrough": "2027-03-10T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6917,7 +6856,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5962/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -6967,7 +6906,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:55:04.350Z",
+      "validThrough": "2027-03-10T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7001,7 +6940,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5964/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7051,7 +6990,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:55:04.350Z",
+      "validThrough": "2027-03-10T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7085,7 +7024,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4814/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7136,7 +7075,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:55:04.350Z",
+      "validThrough": "2027-03-04T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7170,7 +7109,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4675/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7196,6 +7135,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-16T23:40:43.624Z",
@@ -7214,7 +7159,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:04.350Z",
+      "validThrough": "2027-02-15T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7248,7 +7193,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4319/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7276,6 +7221,12 @@
         "it": [
           "fachexpertin-fachexperte-pflege-ksa-ch",
           "fachexpertin-fachexperte-pflege-ksa-ch-9zu87s"
+        ],
+        "en": [
+          "fachexpertin-fachexperte-pflege-ksa-ch"
+        ],
+        "fr": [
+          "fachexpertin-fachexperte-pflege-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-11T22:32:44.726Z",
@@ -7294,7 +7245,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:55:04.350Z",
+      "validThrough": "2027-02-08T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7328,7 +7279,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4582/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.897Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7357,7 +7308,11 @@
           "leitung-kompetenzteam-advanced-nursing-practice-team-ksa-ch"
         ],
         "fr": [
-          "leitung-kompetenzteam-advanced-nursing-practice-team-kantonsspital-aarau-ksa-aarau"
+          "leitung-kompetenzteam-advanced-nursing-practice-team-kantonsspital-aarau-ksa-aarau",
+          "leitung-kompetenzteam-advanced-nursing-practice-team-ksa-ch"
+        ],
+        "en": [
+          "leitung-kompetenzteam-advanced-nursing-practice-team-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-07-23T11:30:45.333Z",
@@ -7376,7 +7331,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:55:04.350Z",
+      "validThrough": "2027-01-25T10:51:23.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7410,7 +7365,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4637/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7438,6 +7393,12 @@
           "dipl-expertin-experte-intensivpflege-o-dipl-pflegefachfrau-pflegefachmann-con-erfahrung-in-neonatologie-kantonsspital-aarau-ksa-aarau",
           "dipl-expertin-experte-intensivpflege-o-dipl-pflegefachfrau-pflegefachmann-con-erfahrung-in-neonatologie-kantonsspital",
           "dipl-expertin-experte-intensivpflege-oder-dipl-pflegefachfrau-pflegefachmann-mit-erfahrung"
+        ],
+        "en": [
+          "dipl-expertin-experte-intensivpflege-oder-dipl-pflegefachfrau-pflegefachmann-mit-erfahrung"
+        ],
+        "fr": [
+          "dipl-expertin-experte-intensivpflege-oder-dipl-pflegefachfrau-pflegefachmann-mit-erfahrung"
         ]
       },
       "previousSlugs": [
@@ -7461,7 +7422,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.350Z",
+      "validThrough": "2027-01-21T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7495,7 +7456,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4798/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.350Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7545,7 +7506,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.350Z",
+      "validThrough": "2027-01-21T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7579,7 +7540,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5553/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.349Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7605,6 +7566,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-ndk-uberwachungspflege-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-ndk-uberwachungspflege-ksa-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-mit-ndk-uberwachungspflege-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-07-10T12:11:07.793Z",
@@ -7623,7 +7590,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:55:04.349Z",
+      "validThrough": "2027-03-11T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7657,7 +7624,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5273/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.349Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7688,10 +7655,12 @@
           "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
         ],
         "en": [
-          "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+          "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+          "med-praxisassistent-in-ksa-ch"
         ],
         "fr": [
-          "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty"
+          "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty",
+          "med-praxisassistent-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-07T01:20:17.707Z",
@@ -7710,7 +7679,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:55:04.349Z",
+      "validThrough": "2027-03-11T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7800,7 +7769,9 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:55:04.349Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T10:51:23.915Z"
     },
     {
       "id": "ksa-26266faec94b",
@@ -7833,7 +7804,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5204/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.349Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7861,6 +7832,12 @@
         "it": [
           "oberarztin-oberarzt-angiologie-ksa-ch",
           "oberarztin-oberarzt-angiologie-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "oberarztin-oberarzt-angiologie-ksa-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-angiologie-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:18:05.442Z",
@@ -7879,7 +7856,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:55:04.349Z",
+      "validThrough": "2027-02-04T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7913,7 +7890,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5487/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.349Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -7941,6 +7918,12 @@
         "it": [
           "berufsbildende-r-pflege-kantonsspital-aarau-ksa-aarau",
           "berufsbildende-r-pflege-ksa-ch"
+        ],
+        "en": [
+          "berufsbildende-r-pflege-ksa-ch"
+        ],
+        "fr": [
+          "berufsbildende-r-pflege-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-11-05T21:14:57.668Z",
@@ -7959,7 +7942,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.349Z",
+      "validThrough": "2027-01-21T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8078,7 +8061,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5903/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.349Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8104,6 +8087,12 @@
         ],
         "it": [
           "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "en": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "fr": [
+          "fachexpertin-fachexperte-ksa-ch"
         ]
       },
       "previousSlugs": [
@@ -8125,7 +8114,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:55:04.349Z",
+      "validThrough": "2027-03-15T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8159,7 +8148,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/3238/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.349Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8185,6 +8174,12 @@
       "previousSlugsByLocale": {
         "it": [
           "nachdiplomstudiengang-dipl-expertin-experte-anasthesiepflege-nds-hf-ksa-ch"
+        ],
+        "en": [
+          "nachdiplomstudiengang-dipl-expertin-experte-anasthesiepflege-nds-hf-ksa-ch"
+        ],
+        "fr": [
+          "nachdiplomstudiengang-dipl-expertin-experte-anasthesiepflege-nds-hf-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-11T22:32:44.725Z",
@@ -8203,7 +8198,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:55:04.349Z",
+      "validThrough": "2027-03-12T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8237,7 +8232,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5958/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.348Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8287,7 +8282,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:55:04.348Z",
+      "validThrough": "2027-03-10T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8321,7 +8316,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5948/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.348Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8371,7 +8366,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:55:04.348Z",
+      "validThrough": "2027-03-10T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8405,7 +8400,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/4451/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.349Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8434,6 +8429,12 @@
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-01T10:13:55.101Z",
@@ -8452,7 +8453,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:55:04.349Z",
+      "validThrough": "2027-02-15T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8486,7 +8487,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/2912/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.349Z",
+      "crawledAt": "2026-12-22T10:51:23.896Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8522,13 +8523,16 @@
           "dipl-pflegefachfrau-pflegefachmann-hf-fh-kantonsspital-aarau-ksa-aarau"
         ],
         "en": [
-          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-fur-intensivmedizin-ksa-ch"
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-fur-intensivmedizin-ksa-ch",
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-ksa-ch"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-fur-intensivmedizin-ksa-ch"
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-fur-intensivmedizin-ksa-ch",
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-ksa-ch"
         ],
         "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-fur-intensivmedizin-ksa-ch"
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-fur-intensivmedizin-ksa-ch",
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-10-14T15:35:23.587Z",
@@ -8547,7 +8551,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:55:04.349Z",
+      "validThrough": "2027-01-21T10:51:23.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8581,7 +8585,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5979/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.348Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8607,6 +8611,12 @@
       "previousSlugsByLocale": {
         "it": [
           "arztsekretar-in-ksa-ch"
+        ],
+        "en": [
+          "arztsekretar-in-ksa-ch"
+        ],
+        "fr": [
+          "arztsekretar-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-14T22:02:55.986Z",
@@ -8625,7 +8635,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:55:04.348Z",
+      "validThrough": "2027-03-17T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8659,7 +8669,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5918/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.348Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8685,6 +8695,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ict-applikationsmanager-in-ksa-ch"
+        ],
+        "en": [
+          "ict-applikationsmanager-in-ksa-ch"
+        ],
+        "fr": [
+          "ict-applikationsmanager-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-09-16T23:40:43.624Z",
@@ -8703,7 +8719,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:55:04.348Z",
+      "validThrough": "2027-03-11T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8737,7 +8753,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/6004/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.348Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8763,6 +8779,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "en": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "fr": [
+          "fachexpertin-fachexperte-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-10-30T21:16:26.914Z",
@@ -8781,7 +8803,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:55:04.348Z",
+      "validThrough": "2027-03-17T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8815,7 +8837,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5863/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.348Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8841,6 +8863,12 @@
       "previousSlugsByLocale": {
         "it": [
           "med-praxisassistent-in-ksa-ch"
+        ],
+        "en": [
+          "med-praxisassistent-in-ksa-ch"
+        ],
+        "fr": [
+          "med-praxisassistent-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-07T01:20:17.707Z",
@@ -8859,7 +8887,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:55:04.348Z",
+      "validThrough": "2027-03-17T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8893,7 +8921,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/6008/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.348Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -8919,6 +8947,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-ksa-ch"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-ksa-ch"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-26T09:53:28.951Z",
@@ -8937,7 +8971,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:55:04.348Z",
+      "validThrough": "2027-03-18T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8971,7 +9005,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/6013/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.347Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -9021,7 +9055,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:55:04.347Z",
+      "validThrough": "2027-03-21T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9055,7 +9089,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/6005/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.348Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -9105,16 +9139,16 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:55:04.348Z",
+      "validThrough": "2027-03-21T10:51:23.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksa-100ee2829b2a",
       "slug": "collaboratore-trice-o-fachfrau-fachmann-op-lagerung-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
-        "de": "mitarbeiter-in-oder-fachfrau-fachmann-op-lagerung-ksa-ch",
         "it": "collaboratore-trice-o-fachfrau-fachmann-op-lagerung-kantonsspital-aarau-ksa-aarau",
         "en": "operating-room-positioning-assistant-or-specialist-kantonsspital-aarau-ksa-aarau",
+        "de": "mitarbeiter-in-oder-fachfrau-fachmann-op-lagerung-ksa-ch",
         "fr": "collaborateur-trice-ou-specialiste-du-positionnement-au-bloc-operatoire-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -9122,16 +9156,16 @@
       "companyDomain": "ksa.ch",
       "title": "Mitarbeiter/in oder Fachfrau / Fachmann OP-Lagerung",
       "titleByLocale": {
-        "de": "Mitarbeiter/in oder Fachfrau / Fachmann OP-Lagerung",
         "it": "Addetto/a o specialista in posizionamento in sala operatoria",
         "en": "Operating Room Positioning Assistant or Specialist",
+        "de": "Mitarbeiter/in oder Fachfrau / Fachmann OP-Lagerung",
         "fr": "Collaborateur/trice ou spécialiste du positionnement au bloc opératoire"
       },
       "description": "Stellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Fachgerechte Lagerung von Patientinnen und Patienten aller Disziplinen nach unseren Lagerungsstandards\n\n• Mitbetreuung der Patientinnen und Patienten bei Eingriffen in Lokalanästhesie gemäss internen Richtlinien\n\n• Selbstständige Reinigung und Wartung sämtlicher Geräte und Materialien im Lagerungsbereich\n\n• Mitverantwortung für Qualitätssicherung und -kontrolle\n\n• Arbeit im Schichtbetrieb inklusive Wochenenddiensten gemäss Diensteinsatzplan eng mit anderen Berufsgruppen im Operationsbereich zusammen.\n\nAnforderungen:\n• Von Vorteil: abgeschlossene Ausbildung als Fachfrau / Fachmann Gesundheit oder Weiterbildung als Fachfrau / Fachmann OP-Lagerung\n\n• Der direkte Patientenkontakt bereitet Ihnen Freude. Sie sind eine zuverlässige, teamfähige und flexible Persönlichkeit mit guter körperlicher Belastbarkeit\n\n• Technisches Verständnis und PC-Anwenderkenntnisse\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Freude daran, Neues zu lernen und sich weiterzubilden\n\n• Flexible, engagierte und pflichtbewusste Persönlichkeit\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
       "descriptionByLocale": {
-        "de": "Stellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Fachgerechte Lagerung von Patientinnen und Patienten aller Disziplinen nach unseren Lagerungsstandards\n\n• Mitbetreuung der Patientinnen und Patienten bei Eingriffen in Lokalanästhesie gemäss internen Richtlinien\n\n• Selbstständige Reinigung und Wartung sämtlicher Geräte und Materialien im Lagerungsbereich\n\n• Mitverantwortung für Qualitätssicherung und -kontrolle\n\n• Arbeit im Schichtbetrieb inklusive Wochenenddiensten gemäss Diensteinsatzplan eng mit anderen Berufsgruppen im Operationsbereich zusammen.\n\nAnforderungen:\n• Von Vorteil: abgeschlossene Ausbildung als Fachfrau / Fachmann Gesundheit oder Weiterbildung als Fachfrau / Fachmann OP-Lagerung\n\n• Der direkte Patientenkontakt bereitet Ihnen Freude. Sie sind eine zuverlässige, teamfähige und flexible Persönlichkeit mit guter körperlicher Belastbarkeit\n\n• Technisches Verständnis und PC-Anwenderkenntnisse\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Freude daran, Neues zu lernen und sich weiterzubilden\n\n• Flexible, engagierte und pflichtbewusste Persönlichkeit\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
         "it": "Apertura del lavoro: per accordo, a tempo indeterminato\n\nCompiti:\n• Conservazione professionale di pazienti di tutte le discipline secondo i nostri standard di stoccaggio\n\n• Assistenza dei pazienti durante interventi in anestesia locale secondo le linee guida interne\n\n• Pulizia e manutenzione indipendenti di tutte le attrezzature e materiali nell'area di stoccaggio\n\n• Condividere la responsabilità dell'assicurazione e del controllo della qualità\n\n• Lavoro a turni compresi i servizi del fine settimana in conformità con il piano di servizio strettamente insieme ad altri gruppi professionali nell'area di funzionamento.\n\nRequisiti\n• Vantaggio: Formazione completa come specialista / specialista di salute o ulteriore formazione come specialista / specialista di stoccaggio chirurgico\n\n• Il contatto diretto del paziente ti dà piacere. Sei una personalità affidabile, capace e flessibile del team con una buona resistenza fisica\n\n• Comprensione tecnica e conoscenza dell'utente del PC\n\n• Molto buona conoscenza del tedesco in parola e scrittura\n\n• Difficoltà nell'apprendimento e nella formazione continua\n\n• Personalità flessibile, impegnata e dutiosa\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
         "en": "Job opening: by agreement, indefinitely\n\nTasks:\n• Professional storage of patients of all disciplines according to our storage standards\n\n• Assistance of patients during interventions in local anesthesia according to internal guidelines\n\n• Independent cleaning and maintenance of all equipment and materials in the storage area\n\n• Share responsibility for quality assurance and control\n\n• Work in shift operation including weekend services in accordance with the service plan closely together with other professional groups in the operation area.\n\nRequirements\n• Advantage: Completed training as a specialist / health specialist or further training as a specialist / surgical storage specialist\n\n• Direct patient contact gives you pleasure. You are a reliable, team capable and flexible personality with good physical resilience\n\n• Technical understanding and PC user knowledge\n\n• Very good knowledge of German in word and writing\n\n• Delight in learning and continuing education\n\n• Flexible, committed and dutiful personality\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
+        "de": "Stellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Fachgerechte Lagerung von Patientinnen und Patienten aller Disziplinen nach unseren Lagerungsstandards\n\n• Mitbetreuung der Patientinnen und Patienten bei Eingriffen in Lokalanästhesie gemäss internen Richtlinien\n\n• Selbstständige Reinigung und Wartung sämtlicher Geräte und Materialien im Lagerungsbereich\n\n• Mitverantwortung für Qualitätssicherung und -kontrolle\n\n• Arbeit im Schichtbetrieb inklusive Wochenenddiensten gemäss Diensteinsatzplan eng mit anderen Berufsgruppen im Operationsbereich zusammen.\n\nAnforderungen:\n• Von Vorteil: abgeschlossene Ausbildung als Fachfrau / Fachmann Gesundheit oder Weiterbildung als Fachfrau / Fachmann OP-Lagerung\n\n• Der direkte Patientenkontakt bereitet Ihnen Freude. Sie sind eine zuverlässige, teamfähige und flexible Persönlichkeit mit guter körperlicher Belastbarkeit\n\n• Technisches Verständnis und PC-Anwenderkenntnisse\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Freude daran, Neues zu lernen und sich weiterzubilden\n\n• Flexible, engagierte und pflichtbewusste Persönlichkeit\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
         "fr": "Ouverture d'emploi: par accord, indéfiniment\n\nTâches :\n• Stockage professionnel des patients de toutes disciplines selon nos normes de stockage\n\n• Assistance aux patients pendant les interventions en anesthésie locale selon les directives internes\n\n• Nettoyage et entretien indépendants de tous les équipements et matériaux de la zone de stockage\n\n• Partage des responsabilités en matière d'assurance et de contrôle de la qualité\n\n• Travailler en équipe, y compris en fin de semaine, conformément au plan de service, en étroite collaboration avec d'autres groupes professionnels de la zone d'opérations.\n\nExigences\n• Avantage: Formation complète en tant que spécialiste / spécialiste de la santé ou formation continue en tant que spécialiste / spécialiste du stockage chirurgical\n\n• Le contact direct avec le patient vous donne plaisir. Vous êtes une personnalité fiable, capable d'équipe et flexible avec une bonne résilience physique\n\n• Compréhension technique et connaissances des utilisateurs de PC\n\n• Très bonne connaissance de l'allemand en paroles et en écriture\n\n• Apprentissage et formation continue\n\n• Personnalité flexible, engagée et respectueuse\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
       },
       "location": "Aarau",
@@ -9139,7 +9173,7 @@
       "url": "https://recruitingapp-122706.umantis.com/Vacancies/5756/Application/CheckLogin/1",
       "source": "KSA Dedicated Parser (Umantis tenant 122706)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:55:04.347Z",
+      "crawledAt": "2026-12-22T10:51:23.895Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "postalCode": "5000",
@@ -9159,6 +9193,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
+      "previousSlugs": [
+        "mitarbeiter-in-oder-fachfrau-fachmann-op-lagerung-ksa-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-oder-fachfrau-fachmann-op-lagerung-ksa-ch"
@@ -9170,9 +9207,7 @@
           "mitarbeiter-in-oder-fachfrau-fachmann-op-lagerung-ksa-ch"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-oder-fachfrau-fachmann-op-lagerung-ksa-ch"
-      ],
+      "firstSeenAt": "2026-12-21T10:01:44.829Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -9188,9 +9223,321 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:55:04.347Z",
+      "validThrough": "2027-03-21T10:51:23.895Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ksa-eba1bc606d3c",
+      "slug": "sachbearbeiter-in-personalgewinnung-kantonsspital-aarau-ksa-aarau",
+      "slugByLocale": {
+        "de": "sachbearbeiter-in-personalgewinnung-ksa-ch",
+        "it": "sachbearbeiter-in-personalgewinnung-kantonsspital-aarau-ksa-aarau",
+        "en": "sachbearbeiter-in-personalgewinnung-kantonsspital-aarau-ksa-aarau",
+        "fr": "sachbearbeiter-in-personalgewinnung-kantonsspital-aarau-ksa-aarau"
+      },
+      "company": "Kantonsspital Aarau (KSA)",
+      "companyKey": "ksa",
+      "companyDomain": "ksa.ch",
+      "title": "Sachbearbeiter/in Personalgewinnung",
+      "titleByLocale": {
+        "de": "Sachbearbeiter/in Personalgewinnung",
+        "it": "Sachbearbeiter/in Personalgewinnung",
+        "en": "Sachbearbeiter/in Personalgewinnung",
+        "fr": "Sachbearbeiter/in Personalgewinnung"
+      },
+      "description": "Stellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Bewerberkorrespondenz, Inseratemanagement, Bewerberkontakt und Bewerbermanagement\n\n• Sicherstellung von operativen Qualitätsaufgaben rund um die Personalgewinnung\n\n• Telefonischer und E-Mailkontakt mit internen und externen Anspruchsgruppen\n\n• Administration von diversen Aufgaben im Bereich Employer Branding\n\n• Unterstützung im Zivildienstwesen\n\nAnforderungen:\n• Kaufmännische Ausbildung ohne ähnliche Ausbildung\n\n• Genaue Arbeitsweise\n\n• Sehr gute Deutsch-Kenntnisse (mündlich und schriftlich)\n\n• Flair für Administration\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "descriptionByLocale": {
+        "de": "Stellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Bewerberkorrespondenz, Inseratemanagement, Bewerberkontakt und Bewerbermanagement\n\n• Sicherstellung von operativen Qualitätsaufgaben rund um die Personalgewinnung\n\n• Telefonischer und E-Mailkontakt mit internen und externen Anspruchsgruppen\n\n• Administration von diversen Aufgaben im Bereich Employer Branding\n\n• Unterstützung im Zivildienstwesen\n\nAnforderungen:\n• Kaufmännische Ausbildung ohne ähnliche Ausbildung\n\n• Genaue Arbeitsweise\n\n• Sehr gute Deutsch-Kenntnisse (mündlich und schriftlich)\n\n• Flair für Administration\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "it": "Stellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Bewerberkorrespondenz, Inseratemanagement, Bewerberkontakt und Bewerbermanagement\n\n• Sicherstellung von operativen Qualitätsaufgaben rund um die Personalgewinnung\n\n• Telefonischer und E-Mailkontakt mit internen und externen Anspruchsgruppen\n\n• Administration von diversen Aufgaben im Bereich Employer Branding\n\n• Unterstützung im Zivildienstwesen\n\nAnforderungen:\n• Kaufmännische Ausbildung ohne ähnliche Ausbildung\n\n• Genaue Arbeitsweise\n\n• Sehr gute Deutsch-Kenntnisse (mündlich und schriftlich)\n\n• Flair für Administration\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "en": "Stellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Bewerberkorrespondenz, Inseratemanagement, Bewerberkontakt und Bewerbermanagement\n\n• Sicherstellung von operativen Qualitätsaufgaben rund um die Personalgewinnung\n\n• Telefonischer und E-Mailkontakt mit internen und externen Anspruchsgruppen\n\n• Administration von diversen Aufgaben im Bereich Employer Branding\n\n• Unterstützung im Zivildienstwesen\n\nAnforderungen:\n• Kaufmännische Ausbildung ohne ähnliche Ausbildung\n\n• Genaue Arbeitsweise\n\n• Sehr gute Deutsch-Kenntnisse (mündlich und schriftlich)\n\n• Flair für Administration\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "fr": "Stellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Bewerberkorrespondenz, Inseratemanagement, Bewerberkontakt und Bewerbermanagement\n\n• Sicherstellung von operativen Qualitätsaufgaben rund um die Personalgewinnung\n\n• Telefonischer und E-Mailkontakt mit internen und externen Anspruchsgruppen\n\n• Administration von diversen Aufgaben im Bereich Employer Branding\n\n• Unterstützung im Zivildienstwesen\n\nAnforderungen:\n• Kaufmännische Ausbildung ohne ähnliche Ausbildung\n\n• Genaue Arbeitsweise\n\n• Sehr gute Deutsch-Kenntnisse (mündlich und schriftlich)\n\n• Flair für Administration\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite."
+      },
+      "location": "Aarau",
+      "canton": "AG",
+      "url": "https://recruitingapp-122706.umantis.com/Vacancies/6022/Application/CheckLogin/1",
+      "source": "KSA Dedicated Parser (Umantis tenant 122706)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:51:23.894Z",
+      "addressLocality": "Aarau",
+      "addressRegion": "AG",
+      "postalCode": "5000",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22T08:28:09Z",
+      "postedDate": "2026-12-22T08:28:09Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-122706.umantis.com/Vacancies/6022/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Kantonsspital Aarau AG",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-personalgewinnung-ksa-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-personalgewinnung-ksa-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-personalgewinnung-ksa-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-personalgewinnung-ksa-ch"
+      ],
+      "salaryMin": 62000,
+      "salaryMax": 94000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 94000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Aarau",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:51:23.894Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ksa-aa02ea919b6b",
+      "slug": "apotheker-in-ksa-ch",
+      "slugByLocale": {
+        "de": "apotheker-in-ksa-ch",
+        "it": "apotheker-in-ksa-ch",
+        "en": "apotheker-in-ksa-ch",
+        "fr": "apotheker-in-ksa-ch"
+      },
+      "company": "Kantonsspital Aarau (KSA)",
+      "companyKey": "ksa",
+      "companyDomain": "ksa.ch",
+      "title": "Apotheker/in",
+      "titleByLocale": {
+        "de": "Apotheker/in",
+        "it": "Apotheker/in",
+        "en": "Apotheker/in",
+        "fr": "Apotheker/in"
+      },
+      "description": "Zytostatika-Herstellung\n\nStellenantritt: 1. März 2027, unbefristet\n\nAufgaben:\nSie sind Teil des Teams zentrale Zytostatika-Herstellung der Spitalpharmazie KSA. Zusammen mit den Apothekerinnen/Apothekern und Laborantinnen/Laboranten der Abteilung verantworten Sie die Herstellung individueller Zytostatika-Therapien unter Verwendung der Software Cato®. Zu Ihren Hauptaufgaben zählen die pharmazeutische Validierung der ärztlichen Verordnungen, die Sicherstellung der zeitgerechten Herstellung unter Berücksichtigung der GMP-Richtlinien sowie die Prüfung und Freigabe der Zubereitungen.\n\nAnforderungen:\nSie verfügen über ein abgeschlossenes Pharmaziestudium. Erste Erfahrungen in einer Zytostatika-Abteilung sind von Vorteil. Sie sind vertraut mit der Arzneimittelherstellung in kleinen Mengen und den PIC/GMP-Richtlinien. Als selbständige, pflichtbewusste. zuverlässige, loyale und flexible Persönlichkeit legen Sie Wert auf eine gute interdisziplinäre Zusammenarbeit in einem kleinen Team. Sie sind belastbar und bereit, Verantwortung zu übernehmen. Gute EDV-Kenntnisse sowie eine gute Kommunikation mit Kolleginnen/Kollegen, Ärztinnen/Ärzten und Pflegenden runden\n• Ihr Profil ab.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "descriptionByLocale": {
+        "de": "Zytostatika-Herstellung\n\nStellenantritt: 1. März 2027, unbefristet\n\nAufgaben:\nSie sind Teil des Teams zentrale Zytostatika-Herstellung der Spitalpharmazie KSA. Zusammen mit den Apothekerinnen/Apothekern und Laborantinnen/Laboranten der Abteilung verantworten Sie die Herstellung individueller Zytostatika-Therapien unter Verwendung der Software Cato®. Zu Ihren Hauptaufgaben zählen die pharmazeutische Validierung der ärztlichen Verordnungen, die Sicherstellung der zeitgerechten Herstellung unter Berücksichtigung der GMP-Richtlinien sowie die Prüfung und Freigabe der Zubereitungen.\n\nAnforderungen:\nSie verfügen über ein abgeschlossenes Pharmaziestudium. Erste Erfahrungen in einer Zytostatika-Abteilung sind von Vorteil. Sie sind vertraut mit der Arzneimittelherstellung in kleinen Mengen und den PIC/GMP-Richtlinien. Als selbständige, pflichtbewusste. zuverlässige, loyale und flexible Persönlichkeit legen Sie Wert auf eine gute interdisziplinäre Zusammenarbeit in einem kleinen Team. Sie sind belastbar und bereit, Verantwortung zu übernehmen. Gute EDV-Kenntnisse sowie eine gute Kommunikation mit Kolleginnen/Kollegen, Ärztinnen/Ärzten und Pflegenden runden\n• Ihr Profil ab.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "it": "Zytostatika-Herstellung\n\nStellenantritt: 1. März 2027, unbefristet\n\nAufgaben:\nSie sind Teil des Teams zentrale Zytostatika-Herstellung der Spitalpharmazie KSA. Zusammen mit den Apothekerinnen/Apothekern und Laborantinnen/Laboranten der Abteilung verantworten Sie die Herstellung individueller Zytostatika-Therapien unter Verwendung der Software Cato®. Zu Ihren Hauptaufgaben zählen die pharmazeutische Validierung der ärztlichen Verordnungen, die Sicherstellung der zeitgerechten Herstellung unter Berücksichtigung der GMP-Richtlinien sowie die Prüfung und Freigabe der Zubereitungen.\n\nAnforderungen:\nSie verfügen über ein abgeschlossenes Pharmaziestudium. Erste Erfahrungen in einer Zytostatika-Abteilung sind von Vorteil. Sie sind vertraut mit der Arzneimittelherstellung in kleinen Mengen und den PIC/GMP-Richtlinien. Als selbständige, pflichtbewusste. zuverlässige, loyale und flexible Persönlichkeit legen Sie Wert auf eine gute interdisziplinäre Zusammenarbeit in einem kleinen Team. Sie sind belastbar und bereit, Verantwortung zu übernehmen. Gute EDV-Kenntnisse sowie eine gute Kommunikation mit Kolleginnen/Kollegen, Ärztinnen/Ärzten und Pflegenden runden\n• Ihr Profil ab.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "en": "Zytostatika-Herstellung\n\nStellenantritt: 1. März 2027, unbefristet\n\nAufgaben:\nSie sind Teil des Teams zentrale Zytostatika-Herstellung der Spitalpharmazie KSA. Zusammen mit den Apothekerinnen/Apothekern und Laborantinnen/Laboranten der Abteilung verantworten Sie die Herstellung individueller Zytostatika-Therapien unter Verwendung der Software Cato®. Zu Ihren Hauptaufgaben zählen die pharmazeutische Validierung der ärztlichen Verordnungen, die Sicherstellung der zeitgerechten Herstellung unter Berücksichtigung der GMP-Richtlinien sowie die Prüfung und Freigabe der Zubereitungen.\n\nAnforderungen:\nSie verfügen über ein abgeschlossenes Pharmaziestudium. Erste Erfahrungen in einer Zytostatika-Abteilung sind von Vorteil. Sie sind vertraut mit der Arzneimittelherstellung in kleinen Mengen und den PIC/GMP-Richtlinien. Als selbständige, pflichtbewusste. zuverlässige, loyale und flexible Persönlichkeit legen Sie Wert auf eine gute interdisziplinäre Zusammenarbeit in einem kleinen Team. Sie sind belastbar und bereit, Verantwortung zu übernehmen. Gute EDV-Kenntnisse sowie eine gute Kommunikation mit Kolleginnen/Kollegen, Ärztinnen/Ärzten und Pflegenden runden\n• Ihr Profil ab.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "fr": "Zytostatika-Herstellung\n\nStellenantritt: 1. März 2027, unbefristet\n\nAufgaben:\nSie sind Teil des Teams zentrale Zytostatika-Herstellung der Spitalpharmazie KSA. Zusammen mit den Apothekerinnen/Apothekern und Laborantinnen/Laboranten der Abteilung verantworten Sie die Herstellung individueller Zytostatika-Therapien unter Verwendung der Software Cato®. Zu Ihren Hauptaufgaben zählen die pharmazeutische Validierung der ärztlichen Verordnungen, die Sicherstellung der zeitgerechten Herstellung unter Berücksichtigung der GMP-Richtlinien sowie die Prüfung und Freigabe der Zubereitungen.\n\nAnforderungen:\nSie verfügen über ein abgeschlossenes Pharmaziestudium. Erste Erfahrungen in einer Zytostatika-Abteilung sind von Vorteil. Sie sind vertraut mit der Arzneimittelherstellung in kleinen Mengen und den PIC/GMP-Richtlinien. Als selbständige, pflichtbewusste. zuverlässige, loyale und flexible Persönlichkeit legen Sie Wert auf eine gute interdisziplinäre Zusammenarbeit in einem kleinen Team. Sie sind belastbar und bereit, Verantwortung zu übernehmen. Gute EDV-Kenntnisse sowie eine gute Kommunikation mit Kolleginnen/Kollegen, Ärztinnen/Ärzten und Pflegenden runden\n• Ihr Profil ab.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite."
+      },
+      "location": "Aarau",
+      "canton": "AG",
+      "url": "https://recruitingapp-122706.umantis.com/Vacancies/5955/Application/CheckLogin/1",
+      "source": "KSA Dedicated Parser (Umantis tenant 122706)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:51:23.894Z",
+      "addressLocality": "Aarau",
+      "addressRegion": "AG",
+      "postalCode": "5000",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22T07:39:41Z",
+      "postedDate": "2026-12-22T07:39:41Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-122706.umantis.com/Vacancies/5955/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Kantonsspital Aarau AG",
+      "needsRetranslation": true,
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Aarau",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:51:23.894Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T10:01:44.829Z"
+      "firstSeenAt": "2026-12-22T10:51:23.894Z"
+    },
+    {
+      "id": "ksa-59b5d924a5ff",
+      "slug": "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
+      "slugByLocale": {
+        "de": "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
+        "it": "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
+        "en": "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
+        "fr": "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch"
+      },
+      "company": "Kantonsspital Aarau (KSA)",
+      "companyKey": "ksa",
+      "companyDomain": "ksa.ch",
+      "title": "Dipl. Pflegefachfrau / Pflegefachmann Chirurgie",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachfrau / Pflegefachmann Chirurgie",
+        "it": "Dipl. Pflegefachfrau / Pflegefachmann Chirurgie",
+        "en": "Dipl. Pflegefachfrau / Pflegefachmann Chirurgie",
+        "fr": "Dipl. Pflegefachfrau / Pflegefachmann Chirurgie"
+      },
+      "description": "Privatbettenstation mit allen Fachgebieten der Chirurgie\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Die Betreuung und Pflege der Patientinnen und Patienten aus allen chirurgischen Fachgebieten gehören zu Ihrem Aufgabenbereich.\n\n• Sie pflegen unsere Patientinnen und Patienten selbstständig, fachgerecht und kompetent.\n\n• Eine konstruktive und interprofessionelle Zusammenarbeit ist wesentlicher Bestandteil Ihres Alltages im 3-Schicht-Dienst\n\nAnforderungen:\n• Sie haben eine AKP-, DN 2-, HF- oder FH-Ausbildung erfolgreich abgeschlossen.\n\n• Sie sind bereit, sich fachlich weiterzuentwickeln und Veränderungsprozesse aktiv mitzugestalten\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "descriptionByLocale": {
+        "de": "Privatbettenstation mit allen Fachgebieten der Chirurgie\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Die Betreuung und Pflege der Patientinnen und Patienten aus allen chirurgischen Fachgebieten gehören zu Ihrem Aufgabenbereich.\n\n• Sie pflegen unsere Patientinnen und Patienten selbstständig, fachgerecht und kompetent.\n\n• Eine konstruktive und interprofessionelle Zusammenarbeit ist wesentlicher Bestandteil Ihres Alltages im 3-Schicht-Dienst\n\nAnforderungen:\n• Sie haben eine AKP-, DN 2-, HF- oder FH-Ausbildung erfolgreich abgeschlossen.\n\n• Sie sind bereit, sich fachlich weiterzuentwickeln und Veränderungsprozesse aktiv mitzugestalten\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "it": "Privatbettenstation mit allen Fachgebieten der Chirurgie\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Die Betreuung und Pflege der Patientinnen und Patienten aus allen chirurgischen Fachgebieten gehören zu Ihrem Aufgabenbereich.\n\n• Sie pflegen unsere Patientinnen und Patienten selbstständig, fachgerecht und kompetent.\n\n• Eine konstruktive und interprofessionelle Zusammenarbeit ist wesentlicher Bestandteil Ihres Alltages im 3-Schicht-Dienst\n\nAnforderungen:\n• Sie haben eine AKP-, DN 2-, HF- oder FH-Ausbildung erfolgreich abgeschlossen.\n\n• Sie sind bereit, sich fachlich weiterzuentwickeln und Veränderungsprozesse aktiv mitzugestalten\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "en": "Privatbettenstation mit allen Fachgebieten der Chirurgie\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Die Betreuung und Pflege der Patientinnen und Patienten aus allen chirurgischen Fachgebieten gehören zu Ihrem Aufgabenbereich.\n\n• Sie pflegen unsere Patientinnen und Patienten selbstständig, fachgerecht und kompetent.\n\n• Eine konstruktive und interprofessionelle Zusammenarbeit ist wesentlicher Bestandteil Ihres Alltages im 3-Schicht-Dienst\n\nAnforderungen:\n• Sie haben eine AKP-, DN 2-, HF- oder FH-Ausbildung erfolgreich abgeschlossen.\n\n• Sie sind bereit, sich fachlich weiterzuentwickeln und Veränderungsprozesse aktiv mitzugestalten\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "fr": "Privatbettenstation mit allen Fachgebieten der Chirurgie\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\n• Die Betreuung und Pflege der Patientinnen und Patienten aus allen chirurgischen Fachgebieten gehören zu Ihrem Aufgabenbereich.\n\n• Sie pflegen unsere Patientinnen und Patienten selbstständig, fachgerecht und kompetent.\n\n• Eine konstruktive und interprofessionelle Zusammenarbeit ist wesentlicher Bestandteil Ihres Alltages im 3-Schicht-Dienst\n\nAnforderungen:\n• Sie haben eine AKP-, DN 2-, HF- oder FH-Ausbildung erfolgreich abgeschlossen.\n\n• Sie sind bereit, sich fachlich weiterzuentwickeln und Veränderungsprozesse aktiv mitzugestalten\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite."
+      },
+      "location": "Aarau",
+      "canton": "AG",
+      "url": "https://recruitingapp-122706.umantis.com/Vacancies/6017/Application/CheckLogin/1",
+      "source": "KSA Dedicated Parser (Umantis tenant 122706)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:51:23.894Z",
+      "addressLocality": "Aarau",
+      "addressRegion": "AG",
+      "postalCode": "5000",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22T07:25:19Z",
+      "postedDate": "2026-12-22T07:25:19Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-122706.umantis.com/Vacancies/6017/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Pilot ohne Motivationsbrief",
+      "needsRetranslation": true,
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Aarau",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:51:23.894Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-08-11T22:32:44.726Z"
+    },
+    {
+      "id": "ksa-d7d7b4941ce0",
+      "slug": "responsabile-di-progetto-sourcing-employer-branding-kantonsspital-aarau-ksa-aarau",
+      "slugByLocale": {
+        "de": "projektleiter-in-sourcing-employer-branding-ksa-ch",
+        "it": "responsabile-di-progetto-sourcing-employer-branding-kantonsspital-aarau-ksa-aarau",
+        "en": "projektleiter-in-sourcing-employer-branding-ksa-ch",
+        "fr": "projektleiter-in-sourcing-employer-branding-ksa-ch"
+      },
+      "company": "Kantonsspital Aarau (KSA)",
+      "companyKey": "ksa",
+      "companyDomain": "ksa.ch",
+      "title": "Projektleiter/in Sourcing & Employer Branding",
+      "titleByLocale": {
+        "de": "Projektleiter/in Sourcing & Employer Branding",
+        "it": "Responsabile di progetto Sourcing & Employer Branding",
+        "en": "Project Manager Sourcing & Employer Branding",
+        "fr": "Chef de projet Sourcing & Employer Branding"
+      },
+      "description": "Stellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Stellvertretung des Leiters Sourcing & Employer Branding\n\n• Konzeption, Planung und Umsetzung von Personalgewinnungs- und Employer Branding -Massnahmen und Projekten\n\n• Koordination und Planung von Events und Veranstaltungen\n\n• Mitverantwortung bei strategischen und operativen HR-Projekten mit Schwerpunkt Sourcing & Employer Branding\n\n• Unterstützung des Leiters Sourcing & Employer Branding im Bereich HR Digital Marketing und HR Social Media\n\nAnforderungen:\n• Betriebswirtschaftliches Studium auf Stufe HF oder FH\n\n• Genaue Arbeitsweise\n\n• Sehr gute Kommunikationsfähigkeiten in Wort und Schrift\n\n• Mehrjährige Berufserfahrung in einer ähnlichen Funktion von Vorteil\n\n• Bereitschaft sich in einem dynamischen Umfeld einzubringen\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "descriptionByLocale": {
+        "de": "Stellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Stellvertretung des Leiters Sourcing & Employer Branding\n\n• Konzeption, Planung und Umsetzung von Personalgewinnungs- und Employer Branding -Massnahmen und Projekten\n\n• Koordination und Planung von Events und Veranstaltungen\n\n• Mitverantwortung bei strategischen und operativen HR-Projekten mit Schwerpunkt Sourcing & Employer Branding\n\n• Unterstützung des Leiters Sourcing & Employer Branding im Bereich HR Digital Marketing und HR Social Media\n\nAnforderungen:\n• Betriebswirtschaftliches Studium auf Stufe HF oder FH\n\n• Genaue Arbeitsweise\n\n• Sehr gute Kommunikationsfähigkeiten in Wort und Schrift\n\n• Mehrjährige Berufserfahrung in einer ähnlichen Funktion von Vorteil\n\n• Bereitschaft sich in einem dynamischen Umfeld einzubringen\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "it": "Stellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Stellvertretung des Leiters Sourcing & Employer Branding\n\n• Konzeption, Planung und Umsetzung von Personalgewinnungs- und Employer Branding -Massnahmen und Projekten\n\n• Koordination und Planung von Events und Veranstaltungen\n\n• Mitverantwortung bei strategischen und operativen HR-Projekten mit Schwerpunkt Sourcing & Employer Branding\n\n• Unterstützung des Leiters Sourcing & Employer Branding im Bereich HR Digital Marketing und HR Social Media\n\nAnforderungen:\n• Betriebswirtschaftliches Studium auf Stufe HF oder FH\n\n• Genaue Arbeitsweise\n\n• Sehr gute Kommunikationsfähigkeiten in Wort und Schrift\n\n• Mehrjährige Berufserfahrung in einer ähnlichen Funktion von Vorteil\n\n• Bereitschaft sich in einem dynamischen Umfeld einzubringen\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "en": "Stellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Stellvertretung des Leiters Sourcing & Employer Branding\n\n• Konzeption, Planung und Umsetzung von Personalgewinnungs- und Employer Branding -Massnahmen und Projekten\n\n• Koordination und Planung von Events und Veranstaltungen\n\n• Mitverantwortung bei strategischen und operativen HR-Projekten mit Schwerpunkt Sourcing & Employer Branding\n\n• Unterstützung des Leiters Sourcing & Employer Branding im Bereich HR Digital Marketing und HR Social Media\n\nAnforderungen:\n• Betriebswirtschaftliches Studium auf Stufe HF oder FH\n\n• Genaue Arbeitsweise\n\n• Sehr gute Kommunikationsfähigkeiten in Wort und Schrift\n\n• Mehrjährige Berufserfahrung in einer ähnlichen Funktion von Vorteil\n\n• Bereitschaft sich in einem dynamischen Umfeld einzubringen\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+        "fr": "Stellenantritt: Nach Vereinbarung, unbefristet\n\nAufgaben:\n• Stellvertretung des Leiters Sourcing & Employer Branding\n\n• Konzeption, Planung und Umsetzung von Personalgewinnungs- und Employer Branding -Massnahmen und Projekten\n\n• Koordination und Planung von Events und Veranstaltungen\n\n• Mitverantwortung bei strategischen und operativen HR-Projekten mit Schwerpunkt Sourcing & Employer Branding\n\n• Unterstützung des Leiters Sourcing & Employer Branding im Bereich HR Digital Marketing und HR Social Media\n\nAnforderungen:\n• Betriebswirtschaftliches Studium auf Stufe HF oder FH\n\n• Genaue Arbeitsweise\n\n• Sehr gute Kommunikationsfähigkeiten in Wort und Schrift\n\n• Mehrjährige Berufserfahrung in einer ähnlichen Funktion von Vorteil\n\n• Bereitschaft sich in einem dynamischen Umfeld einzubringen\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite."
+      },
+      "location": "Aarau",
+      "canton": "AG",
+      "url": "https://recruitingapp-122706.umantis.com/Vacancies/6021/Application/CheckLogin/1",
+      "source": "KSA Dedicated Parser (Umantis tenant 122706)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:51:23.893Z",
+      "addressLocality": "Aarau",
+      "addressRegion": "AG",
+      "postalCode": "5000",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22T08:42:16Z",
+      "postedDate": "2026-12-22T08:42:16Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-122706.umantis.com/Vacancies/6021/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Kantonsspital Aarau AG",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "projektleiter-in-sourcing-employer-branding-ksa-ch"
+        ]
+      },
+      "previousSlugs": [
+        "projektleiter-in-sourcing-employer-branding-ksa-ch"
+      ],
+      "salaryMin": 119000,
+      "salaryMax": 166000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 119000,
+          "maxValue": 166000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Aarau",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:51:23.893Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T10:51:23.893Z"
     }
   ]
 }
