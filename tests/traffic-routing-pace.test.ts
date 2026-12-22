@@ -59,6 +59,40 @@ describe('TomTom routing pace', () => {
     expect(names).toHaveLength(40);
   });
 
+  it('rotates the other cantons so that none stays unmeasured', () => {
+    const measured = new Set<string>();
+    for (let turn = 200; turn > 190; turn--) {
+      const routed = selectRoutedCrossings(BORDER_CROSSINGS, 43, turn);
+      expect(routed.size).toBe(43);
+      for (const crossing of BORDER_CROSSINGS) {
+        if (crossing.canton === 'TI') expect(routed.has(crossing.name)).toBe(true);
+      }
+      routed.forEach((name) => measured.add(String(name)));
+    }
+    expect(measured.size).toBe(BORDER_CROSSINGS.length);
+  });
+
+  it('does not publish when the routed crossings fail, however many were paced out', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(lastDayEvening);
+    readUsage.mockResolvedValue({ used: 17_980, budget: 18_000 });
+    reserveRequest.mockResolvedValue({ allowed: true });
+    let calls = 0;
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      // The preflight answers, then every routed request fails.
+      calls += 1;
+      return calls === 1
+        ? { ok: true, json: async () => ({ routes: [{ summary: { travelTimeInSeconds: 180, trafficDelayInSeconds: 60 } }] }) }
+        : { ok: false, status: 503, text: async () => 'unavailable' };
+    }));
+
+    const collection = runTrafficCollection({ tomtomApiKey: 'tomtom-key', routingMeasurementAt: lastDayEvening });
+    const [outcome] = await Promise.all([collection, vi.runAllTimersAsync()]);
+
+    expect(outcome).toMatchObject({ persisted: false });
+    expect(batchSet).not.toHaveBeenCalled();
+  });
+
   it('spends requests only within the allowance and publishes the rest as unavailable', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(lastDayEvening);
@@ -78,7 +112,9 @@ describe('TomTom routing pace', () => {
     });
     const [outcome] = await Promise.all([collection, vi.runAllTimersAsync()]);
 
-    expect(outcome).toMatchObject({ collected: BORDER_CROSSINGS.length, errors: 0, persisted: true });
+    expect(outcome).toMatchObject({
+      collected: BORDER_CROSSINGS.length, errors: 0, persisted: true, paced: BORDER_CROSSINGS.length - 10,
+    });
     const routing = reserveRequest.mock.calls.filter(([, operation]) => operation === 'route');
     expect(routing).toHaveLength(20);
     expect(routing.every(([provider]) => provider === 'tomtom')).toBe(true);
@@ -90,7 +126,7 @@ describe('TomTom routing pace', () => {
       approachMinutes: null,
       status: null,
       waitQuality: 'unavailable',
-      source: 'unavailable',
+      source: null,
       crossingProvider: null,
     });
   });

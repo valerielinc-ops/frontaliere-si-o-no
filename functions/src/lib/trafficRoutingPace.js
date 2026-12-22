@@ -44,17 +44,26 @@ export function routedCrossingAllowance({ budget, used, now }) {
   return Math.max(share, remaining >= ROUTING_REQUESTS_PER_CROSSING ? 1 : 0);
 }
 
-/** I nomi dei valichi che ricevono il routing di questo giro. */
-export function selectRoutedCrossings(crossings, allowance) {
-  const rank = (crossing) => {
-    const index = PRIORITY_CROSSING_NAMES.indexOf(crossing.name);
-    if (index >= 0) return index;
-    return PRIORITY_CROSSING_NAMES.length + (crossing.canton === 'TI' ? 0 : 1);
-  };
-  return new Set(
-    [...crossings]
-      .sort((a, b) => rank(a) - rank(b))
-      .slice(0, Math.max(0, allowance))
-      .map((crossing) => crossing.name),
-  );
+/**
+ * I nomi dei valichi che ricevono il routing di questo giro. I prioritari sono
+ * fissi; nel primo gruppo che non entra per intero (resto del Ticino, poi gli
+ * altri cantoni) la finestra scorre col turno, così nessun valico resta senza
+ * misura per tutto il mese.
+ *
+ * @param {Array<{name: string, canton?: string}>} crossings
+ * @param {number} allowance
+ * @param {number} [turn] numero che cambia a ogni slot (gli slot rimanenti)
+ */
+export function selectRoutedCrossings(crossings, allowance, turn = 0) {
+  const priority = PRIORITY_CROSSING_NAMES
+    .filter((name) => crossings.some((crossing) => crossing.name === name));
+  const rest = crossings.filter((crossing) => !priority.includes(crossing.name));
+  const selected = priority.slice(0, Math.max(0, allowance));
+  for (const tier of [rest.filter((c) => c.canton === 'TI'), rest.filter((c) => c.canton !== 'TI')]) {
+    const room = Math.min(tier.length, allowance - selected.length);
+    if (room <= 0) continue;
+    const offset = room === tier.length ? 0 : (turn * room) % tier.length;
+    for (let i = 0; i < room; i++) selected.push(tier[(offset + i) % tier.length].name);
+  }
+  return new Set(selected);
 }

@@ -21,7 +21,7 @@ import {
 } from 'firebase-admin/app';
 import { getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { slugifyCrossingName, BORDER_CROSSINGS } from './borderCrossingsData.js';
-import { routedCrossingAllowance, selectRoutedCrossings } from './lib/trafficRoutingPace.js';
+import { remainingCollectionSlots, routedCrossingAllowance, selectRoutedCrossings } from './lib/trafficRoutingPace.js';
 import { borderWaitStatus, trafficMinutes } from './borderWaitQuality.js';
 import {
   TRAFFIC_PROVIDER_SPECS,
@@ -34,7 +34,7 @@ import {
   isTransientProviderRefusal,
   providerBudgetExhaustedError,
   readTrafficProviderUsage,
- reserveTrafficProviderRequest,
+  reserveTrafficProviderRequest,
 } from './trafficProviderMesh.js';
 
 // Re-export so callers that previously imported from this module keep working.
@@ -618,7 +618,7 @@ export async function fetchCrossingTraffic(crossing, options = {}) {
   ? [...observedProviders][0]
   : observedProviders.size > 1
    ? 'traffic-mesh'
-   : options.routingPaced ? 'unavailable' : provider;
+   : options.routingPaced ? null : provider;
 
  // A camera can corroborate an attested route or provide an estimate when
  // routing cannot measure the wait. Keep the latter distinct from live data.
@@ -775,11 +775,13 @@ export function runIsPublishable(collected, errors) {
  * @param {Array<object>} results crossings with usable data
  * @param {number} errors crossings with none
  * @param {string} label collection path, for the operator-facing log line
+ * @param {number} [paced] records written without asking any router: they are
+ *   neither a success nor a failure of the providers
  * @returns {Promise<boolean>} whether the snapshot was written
  */
-async function persistIfPublishable(results, errors, label, onBatchCommitted) {
+async function persistIfPublishable(results, errors, label, onBatchCommitted, paced = 0) {
  if (results.length === 0) return false;
- if (!runIsPublishable(results.length, errors)) {
+ if (!runIsPublishable(results.length - paced, errors)) {
   console.error(
    `⛔ ${label}: ${results.length} crossings collected but NOT persisted — `
    + `${errors}/${results.length + errors} failed, over the ${(MAX_CROSSING_FAILURE_RATE * 100).toFixed(1)}% ceiling. `
@@ -917,7 +919,7 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
   if (usage) {
    const allowance = routedCrossingAllowance({ ...usage, now });
    if (allowance < BORDER_CROSSINGS.length) {
-    routedNames = selectRoutedCrossings(BORDER_CROSSINGS, allowance);
+    routedNames = selectRoutedCrossings(BORDER_CROSSINGS, allowance, remainingCollectionSlots(now));
     console.log(`⏳ TomTom pacing: ${routedNames.size}/${BORDER_CROSSINGS.length} crossings routed this run `
      + `(${usage.used}/${usage.budget} requests used this month)`);
    }
@@ -961,12 +963,13 @@ async function runTrafficCollectionWithProviderMesh(options, providerChain) {
    crossings: routingGeometryCounts,
   }));
  }
- const persisted = await persistIfPublishable(results, errors, 'provider-mesh', options.onBatchCommitted);
+ const paced = routedNames ? results.filter((result) => !routedNames.has(result.crossingName)).length : 0;
+ const persisted = await persistIfPublishable(results, errors, 'provider-mesh', options.onBatchCommitted, paced);
  console.log(
   `✅ Provider-mesh collection done – ${results.length}/${BORDER_CROSSINGS.length} crossings OK, `
   + `${errors} crossings with no usable data`,
  );
- return { collected: results.length, errors, persisted };
+ return { collected: results.length, errors, persisted, paced };
 }
 
 /**
