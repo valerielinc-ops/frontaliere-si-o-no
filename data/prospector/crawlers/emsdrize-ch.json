@@ -1,0 +1,27 @@
+{
+  "companyKey": "emsdrize-ch",
+  "companyName": "Résidence de Drize",
+  "companyHost": "fegems.ch",
+  "verifiedEmployerDomain": "emsdrize.ch",
+  "platform": "fegems.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.fegems.ch/travail/offres-d-emploi/"
+  ],
+  "detailTemplate": "/emplois/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 16,
+  "sampleTitles": [
+    "Infirmière/er diplômé/e en soins généraux à 80 % – CDI",
+    "Chargé·e de formation référent·e du dispositif de formation et d’insertion professionnelle « Auxiliaire d’accompagnement »",
+    "Aide-soignant Qualifié 80%",
+    "Collaborateur.trice Pôle Accompagnement – ASA ou ASQ",
+    "Infirmier.ère 80% en CDI"
+  ],
+  "canton": "GE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-22T13:40:40.896Z",
+  "candidateKey": "emsdrize.ch"
+}

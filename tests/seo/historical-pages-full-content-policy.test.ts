@@ -6,6 +6,7 @@ import { renderJobDescriptionContent } from '../../build-plugins/shared/jobDescr
 const root = path.resolve(__dirname, '../..');
 const policyPath = path.join(root, 'data/url-pruning-approved-patterns.json');
 const jobsSeoPluginPath = path.join(root, 'build-plugins/jobsSeoPagesPlugin.ts');
+const coreComposerPath = path.join(root, 'build-plugins/shared/expiredJobCoreHtml.ts');
 const descriptionSerializerPath = path.join(root, 'build-plugins/shared/jobDescription/toHtml.ts');
 
 describe('historical job page content policy', () => {
@@ -27,7 +28,10 @@ describe('historical job page content policy', () => {
     const archivedDescription = `## Mansioni\n\n${'contenuto archiviato '.repeat(180)}\n\nCoda originale oltre il vecchio limite`;
     const rendered = renderJobDescriptionContent(archivedDescription, 'it');
 
-    expect(source).toContain('staticBodyParts.push(renderJobDescriptionContent(jobDescription, locale, jobRequirements))');
+    // The static page and the edge record share one composer of the job's text.
+    const composer = fs.readFileSync(coreComposerPath, 'utf8');
+    expect(source).toContain('staticBodyParts.push(...composeExpiredCore());');
+    expect(composer).toContain('parts.push(renderJobDescriptionContent(input.jobDescription, locale, input.jobRequirements));');
     expect(source).not.toContain('descText.slice(0, 2000)');
     expect(rendered).toContain('Coda originale oltre il vecchio limite');
     expect(rendered).toContain('<h2>Mansioni</h2>');

@@ -1,0 +1,27 @@
+{
+  "companyKey": "im-sibold-ch",
+  "companyName": "IM Sibold GmbH",
+  "companyHost": "im-sibold.ch",
+  "verifiedEmployerDomain": "im-sibold.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.im-sibold.ch/stellen.html"
+  ],
+  "detailTemplate": "/stellenanzeige/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 7,
+  "sampleTitles": [
+    "Mehr Info",
+    "Mehr Info",
+    "Mehr Info",
+    "Mehr Info",
+    "Mehr Info"
+  ],
+  "canton": "AG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-22T13:44:54.143Z",
+  "candidateKey": "im-sibold@brugg-ag"
+}

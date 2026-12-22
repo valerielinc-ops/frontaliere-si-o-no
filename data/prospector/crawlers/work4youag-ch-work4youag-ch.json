@@ -1,0 +1,26 @@
+{
+  "companyKey": "work4youag-ch-work4youag-ch",
+  "companyName": "Work4You AG",
+  "companyHost": "work4youag.ch",
+  "verifiedEmployerDomain": "work4youag.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://work4youag.ch/"
+  ],
+  "detailTemplate": "/stelleninserat/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Mehr zu Elektrotechnik Energieanlagen Ing. 100%",
+    "Mehr zu Gebäudetechnikplaner (EFZ) Lüftung, Projektleiter Lüftung, Klima 100%",
+    "Mehr zu Konstrukteur / Entwickler",
+    "Mehr zu Servicetechniker auf Heizung"
+  ],
+  "canton": "AR",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-22T13:43:24.257Z",
+  "candidateKey": "work4youag.ch"
+}

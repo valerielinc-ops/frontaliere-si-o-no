@@ -1,0 +1,27 @@
+{
+  "companyKey": "fed-group-ch",
+  "companyName": "Fed Group",
+  "companyHost": "francetravail.fr",
+  "verifiedEmployerDomain": "fed-group.ch",
+  "platform": "francetravail.fr",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.francetravail.fr/candidat/vos-recherches/preparer-votre-candidature/cv-lettre-de-motivation-e-mail/logiciels-de-recrutement-ats-ada.html"
+  ],
+  "detailTemplate": "/candidat/*/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 26,
+  "sampleTitles": [
+    "Allocations et aides : les réponses à vos questions",
+    "L'essentiel à savoir sur l'allocation chômage",
+    "A chaque situation, son allocation",
+    "Aides financières et autres allocations",
+    "L’allocation chômage à l’étranger"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-22T13:38:49.111Z",
+  "candidateKey": "fed@sion"
+}

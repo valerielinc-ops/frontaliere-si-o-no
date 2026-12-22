@@ -1,11 +1,92 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchCrossingTraffic } from '../functions/src/trafficSchedulerCore.js';
+import { BORDER_CROSSINGS, fetchCrossingTraffic, runTrafficCollection } from '../functions/src/trafficSchedulerCore.js';
 import { buildTrafficProviderChain } from '../functions/src/trafficProviderMesh.js';
 
 const { webcamVerdict } = vi.hoisted(() => ({ webcamVerdict: vi.fn() }));
 vi.mock('../scripts/analyze-webcam-frame.mjs', () => ({
   analyzeWebcamForCrossing: (...args: unknown[]) => webcamVerdict(...args),
 }));
+
+const { reserveRequest, batchSet, batchCommit } = vi.hoisted(() => ({
+  reserveRequest: vi.fn(),
+  batchSet: vi.fn(),
+  batchCommit: vi.fn(),
+}));
+vi.mock('../functions/src/trafficProviderMesh.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../functions/src/trafficProviderMesh.js')>(),
+  reserveTrafficProviderRequest: reserveRequest,
+}));
+vi.mock('firebase-admin/app', () => ({
+  getApps: () => [{}],
+  getApp: () => ({}),
+}));
+vi.mock('firebase-admin/firestore', () => {
+  const ref = {
+    collection: () => ref,
+    doc: () => ref,
+  };
+  return {
+    getFirestore: () => ({ ...ref, batch: () => ({ set: batchSet, commit: batchCommit }) }),
+    Timestamp: { now: () => ({ toDate: () => new Date() }) },
+  };
+});
+
+describe('reuse of the provider mesh preflight', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    reserveRequest.mockReset();
+    batchSet.mockClear();
+    batchCommit.mockClear();
+  });
+
+  it.each(['attested', 'unattested', 'transient'] as const)(
+    'keeps 141 crossing and approach measurements after an %s preflight',
+    async (scenario) => {
+      vi.useFakeTimers();
+      reserveRequest.mockResolvedValue({ allowed: true });
+      if (scenario === 'transient') {
+        reserveRequest.mockResolvedValueOnce({ allowed: false, reason: 'quota-check-failed' });
+      }
+      const fetchMock = vi.fn(async (url: unknown) => {
+        const request = String(url);
+        if (request.includes('/traffic/services/')) {
+          return { ok: true, json: async () => ({ flowSegmentData: { currentSpeed: 60, freeFlowSpeed: 60, confidence: 1 } }) };
+        }
+        if (request.includes('mapbox.com')) {
+          return { ok: true, json: async () => ({ routes: [{ duration: 600, duration_typical: 300 }] }) };
+        }
+        const unattested = scenario === 'unattested' && fetchMock.mock.calls.length === 1;
+        return { ok: true, json: async () => ({
+          routes: [{ summary: { travelTimeInSeconds: 180, ...(unattested ? {} : { trafficDelayInSeconds: 60 }) } }],
+        }) };
+      });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const collection = runTrafficCollection({
+        tomtomApiKey: 'tomtom-key',
+        ...(scenario === 'transient' ? { mapboxAccessToken: 'mapbox-key' } : {}),
+      });
+      const [result] = await Promise.all([collection, vi.runAllTimersAsync()]);
+      expect(result).toMatchObject({ collected: 141, errors: 0, persisted: true });
+      const routing = reserveRequest.mock.calls.filter(([, operation]) => operation === 'route');
+      expect(routing).toHaveLength(scenario === 'attested' ? 282 : scenario === 'transient' ? 284 : 283);
+      expect(reserveRequest.mock.calls.filter(([, operation]) => operation === 'flow')).toHaveLength(141);
+      const firstCrossing = BORDER_CROSSINGS[0];
+      const suffix = `/${firstCrossing.lat},${firstCrossing.lng}:${firstCrossing.lat + 0.01},${firstCrossing.lng}/json`;
+      const firstCrossingRequests = fetchMock.mock.calls.filter(([url]) => new URL(String(url)).pathname.endsWith(suffix));
+      expect(firstCrossingRequests).toHaveLength(scenario === 'unattested' ? 2 : 1);
+      expect(batchSet).toHaveBeenCalledTimes(282);
+      for (let index = 0; index < BORDER_CROSSINGS.length; index++) {
+        expect(batchSet.mock.calls[index * 2][1]).toMatchObject({
+          crossingName: BORDER_CROSSINGS[index].name,
+          crossingProvider: 'tomtom', approachProvider: 'tomtom',
+          waitTimeMinutes: 1, approachMinutes: 1, totalCrossingMinutes: 2, waitQuality: 'live',
+        });
+      }
+    },
+  );
+});
 
 describe('traffic provider rotation at crossing level', () => {
   afterEach(() => {

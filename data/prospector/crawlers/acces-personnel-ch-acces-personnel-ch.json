@@ -1,0 +1,27 @@
+{
+  "companyKey": "acces-personnel-ch-acces-personnel-ch",
+  "companyName": "Accès Personnel SA",
+  "companyHost": "acces-personnel.ch",
+  "verifiedEmployerDomain": "acces-personnel.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.acces-personnel.ch/offre-emploi/303244-15946/"
+  ],
+  "detailTemplate": "/offre-emploi/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 16,
+  "sampleTitles": [
+    "Lire la suite",
+    "Lire la suite",
+    "Lire la suite",
+    "Lire la suite",
+    "Lire la suite"
+  ],
+  "canton": "GE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-22T13:38:34.840Z",
+  "candidateKey": "acces-personnel@meyrin"
+}

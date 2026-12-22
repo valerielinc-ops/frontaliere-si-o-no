@@ -49,7 +49,9 @@ describe('anonymous job description budget', () => {
   it('uses the complete renderer in all static detail writers and keeps application links functional', () => {
     const source = readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     expect(source).toContain('renderJobDescriptionVariants(localizedDescriptionRaw, locale, fullRequirements)');
-    expect(source).toContain('renderJobDescriptionContent(jobDescription, locale, jobRequirements)');
+    const composer = readFileSync('build-plugins/shared/expiredJobCoreHtml.ts', 'utf8');
+    expect(composer).toContain('renderJobDescriptionContent(input.jobDescription, locale, input.jobRequirements)');
+    expect(source).toContain('staticBodyParts.push(...composeExpiredCore());');
     expect(source).toContain('renderJobDescriptionContent(description, locale, archive?.requirements || [])');
     expect(source).not.toContain("'#job-auth-gate'");
     expect(source).not.toContain('buildBridgeThinHtml(');

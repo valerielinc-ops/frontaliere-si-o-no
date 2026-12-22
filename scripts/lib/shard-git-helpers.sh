@@ -211,6 +211,7 @@ shard_delta_clone_and_prepare() {
   SHARD_DELTA_DCOUNT=0
   SHARD_DELTA_PREV_N=0
   SHARD_DELTA_FULL_REWRITE=0
+  SHARD_DELTA_WRITE_ALL=0
 
   rm -rf "$stage"
   mkdir -p "$stage" "$out_dir"
@@ -294,6 +295,19 @@ shard_delta_clone_and_prepare() {
       0|1) ;;
       *) SHARD_DELTA_REASON='full rewrite plan marker invalid'; return 1 ;;
     esac
+    if [ ! -s "$out_dir/write-all.txt" ]; then
+      SHARD_DELTA_REASON='write-all plan marker missing'
+      return 1
+    fi
+    IFS= read -r SHARD_DELTA_WRITE_ALL < "$out_dir/write-all.txt" || return 1
+    case "$SHARD_DELTA_WRITE_ALL" in
+      0|1) ;;
+      *) SHARD_DELTA_REASON='write-all plan marker invalid'; return 1 ;;
+    esac
+    # Rollback without a revert: write every blob on any full rewrite again.
+    if [ "${SHARD_DELTA_WRITE_ALL_MODE:-}" = legacy ]; then
+      SHARD_DELTA_WRITE_ALL="$SHARD_DELTA_FULL_REWRITE"
+    fi
   else
     if ! node "$tool" \
         --current="$current" \

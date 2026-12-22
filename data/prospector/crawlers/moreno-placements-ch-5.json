@@ -1,0 +1,27 @@
+{
+  "companyKey": "moreno-placements-ch-5",
+  "companyName": "Moreno Placements",
+  "companyHost": "moreno-placements.ch",
+  "verifiedEmployerDomain": "moreno-placements.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://moreno-placements.ch/emplois"
+  ],
+  "detailTemplate": "/emploi/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 30,
+  "sampleTitles": [
+    "Machiniste M1 / M 2 Yverdon-les-Bains 22 déc.",
+    "Machiniste M1 / M 2 Vevey 22 déc.",
+    "Installateur en chauffage / Installatrice en chauffage Yverdon-les-Bains 22 déc.",
+    "Installateur en chauffage / Installatrice en chauffage Payerne 22 déc.",
+    "Installateur en chauffage / Installatrice en chauffage Lausanne 22 déc."
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-22T13:40:51.097Z",
+  "candidateKey": "moreno-placements@martigny"
+}

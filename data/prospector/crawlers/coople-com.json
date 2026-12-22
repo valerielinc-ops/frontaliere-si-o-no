@@ -1,0 +1,27 @@
+{
+  "companyKey": "coople-com",
+  "companyName": "Coople AG",
+  "companyHost": "coople.com",
+  "verifiedEmployerDomain": "coople.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.coople.com/ch/jobs/de/"
+  ],
+  "detailTemplate": "/ch/jobs/de/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 30,
+  "sampleTitles": [
+    "Details anzeigen",
+    "Details anzeigen",
+    "Details anzeigen",
+    "Details anzeigen",
+    "Details anzeigen"
+  ],
+  "canton": "AG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-22T13:43:00.783Z",
+  "candidateKey": "coople"
+}

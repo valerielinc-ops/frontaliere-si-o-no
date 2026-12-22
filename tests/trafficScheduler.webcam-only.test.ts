@@ -747,10 +747,10 @@ describe('runTrafficCollection — TomTom account exhaustion fallback', () => {
       const routes = requests.filter(({ pathname }) => pathname.includes('calculateRoute'));
       const flows = requests.filter(({ pathname }) => pathname.includes('flowSegmentData'));
       expect(routes[0].pathname).toContain(`/${crossing}/json`);
-      expect(routes.filter(({ pathname }) => pathname.includes(`/${crossing}/json`))).toHaveLength(2);
+      expect(routes.filter(({ pathname }) => pathname.includes(`/${crossing}/json`))).toHaveLength(1);
       expect(routes.filter(({ pathname }) => pathname.includes(`/${approach}/json`))).toHaveLength(1);
       expect(flows.map(({ searchParams }) => searchParams.get('point'))).toContain(providerPoint(chiasso.border));
-      expect(routes).toHaveLength(1 + 2 * 141);
+      expect(routes).toHaveLength(2 * 141);
       expect(flows).toHaveLength(141);
       const provisional = BORDER_CROSSINGS.find((entry) =>
         (routingGeometries.get(slugifyCrossingName(entry.name))?.status ?? '') === 'candidate');

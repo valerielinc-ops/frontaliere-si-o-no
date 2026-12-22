@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T13:11:16.460Z",
+  "generatedAt": "2026-12-22T14:30:08.560Z",
   "totalEvents": 21572,
   "events": [
     {
@@ -697121,11 +697121,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "corpi-in-prestito-2026-12-21"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "corpi-in-prestito-2026-09-16"
         },
         {
@@ -697142,6 +697137,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "corpi-in-prestito-2026-08-21"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "corpi-in-prestito-2026-12-21"
         },
         {
           "canton": "TI",
@@ -701110,7 +701110,15 @@
       },
       "imageSourcePageUrl": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
       "imageCopyrightNotice": "© Shamba Datta",
-      "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/"
+      "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
+      "description": "A Ginevra è previsto un luna park invernale nell'ambito delle attività di animazione. La Plaine de Plainpalais ospita operatori e operatrici del luna park.",
+      "descriptionByLocale": {
+        "it": "A Ginevra è previsto un luna park invernale nell'ambito delle attività di animazione. La Plaine de Plainpalais ospita operatori e operatrici del luna park.",
+        "en": "A winter Luna Park is listed among Geneva's entertainment events. Fairground operators are present at the Plaine de Plainpalais.",
+        "de": "In Genf gehört ein winterlicher Vergnügungspark zum Animationsprogramm. Auf der Plaine de Plainpalais sind Schaustellerinnen und Schausteller vertreten.",
+        "fr": "À Genève, un luna park d'hiver figure au programme des animations. La Plaine de Plainpalais accueille des professionnels des fêtes foraines."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:marche-noel-mont-blanc",
@@ -704611,11 +704619,6 @@
         {
           "canton": "TI",
           "comune": "Bellinzona",
-          "slug": "uomo-e-ambiente-il-distruttore-2026-12-21"
-        },
-        {
-          "canton": "TI",
-          "comune": "Bellinzona",
           "slug": "uomo-e-ambiente-il-distruttore-2026-09-25"
         },
         {
@@ -704627,6 +704630,11 @@
           "canton": "TI",
           "comune": "bellinzona",
           "slug": "uomo-e-ambiente-il-distruttore-2026-09-16"
+        },
+        {
+          "canton": "TI",
+          "comune": "Bellinzona",
+          "slug": "uomo-e-ambiente-il-distruttore-2026-12-21"
         },
         {
           "canton": "TI",
@@ -713856,7 +713864,15 @@
       },
       "imageSourcePageUrl": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
       "imageCopyrightNotice": "© Shamba Datta",
-      "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/"
+      "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
+      "description": "A Losanna, Shrek è al centro di un racconto su un orco che predilige la quiete della propria palude. Il personaggio è burbero e vive in un mondo da fiaba.",
+      "descriptionByLocale": {
+        "it": "A Losanna, Shrek è al centro di un racconto su un orco che predilige la quiete della propria palude. Il personaggio è burbero e vive in un mondo da fiaba.",
+        "en": "In Lausanne, Shrek is at the center of a story about an ogre who prefers the quiet of his swamp. He is portrayed as gruff and lives in a fairy-tale world.",
+        "de": "In Lausanne steht Shrek im Mittelpunkt einer Geschichte über einen Oger, der die Ruhe seines Sumpfes vorzieht. Er erscheint mürrisch und lebt in einer märchenhaften Welt.",
+        "fr": "À Lausanne, Shrek est au cœur d’un récit consacré à un ogre qui préfère la tranquillité de son marais. Il est dépeint comme renfrogné, dans un univers de conte."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AsAFQyc",
@@ -744384,7 +744400,15 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "A Ginevra si tiene un incontro dedicato alla transizione della mobilità. Aurélien Bigo è associato alla conferenza.",
+      "descriptionByLocale": {
+        "it": "A Ginevra si tiene un incontro dedicato alla transizione della mobilità. Aurélien Bigo è associato alla conferenza.",
+        "en": "A conference in Geneva focuses on the transition in mobility. Aurélien Bigo is associated with the event.",
+        "de": "In Genf findet eine Konferenz zur Mobilitätswende statt. Aurélien Bigo ist mit der Veranstaltung verbunden.",
+        "fr": "À Genève, une rencontre porte sur les transformations de la mobilité. Aurélien Bigo est associé à cette conférence."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:94327",
@@ -744802,7 +744826,15 @@
       },
       "imageSourcePageUrl": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
       "imageCopyrightNotice": "© Shamba Datta",
-      "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/"
+      "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
+      "description": "A Ginevra, questa animazione per famiglie invita a immaginare le storie legate agli oggetti del museo. L’attività si svolge all’interno dell’esposizione permanente.",
+      "descriptionByLocale": {
+        "it": "A Ginevra, questa animazione per famiglie invita a immaginare le storie legate agli oggetti del museo. L’attività si svolge all’interno dell’esposizione permanente.",
+        "en": "In Geneva, this family activity invites participants to imagine the stories associated with museum objects. It takes place within the permanent exhibition.",
+        "de": "In Genf regt diese Familienaktivität dazu an, sich Geschichten zu den Museumsobjekten auszudenken. Sie findet in der Dauerausstellung statt.",
+        "fr": "À Genève, cette activité familiale invite à imaginer les récits que pourraient porter les objets du musée. Elle se déroule dans l’exposition permanente."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ASucr9m",
@@ -745249,7 +745281,15 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Visite commentée; data: 2027-01-13. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Visite commentée; data: 2027-01-13. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Genève; canton: GE; category: Visite commentée; date: 2027-01-13. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Genève; kanton: GE; kategorie: Visite commentée; datum: 2027-01-13. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Genève; canton: GE; catégorie: Visite commentée; date: 2027-01-13. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:3fdfa24e46404f61b7484cfc5cfd0eee",
@@ -745514,7 +745554,15 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "A Ginevra è in programma una visita guidata dedicata agli agrumi. Il percorso riguarda la collezione del Jardin botanique de Genève.",
+      "descriptionByLocale": {
+        "it": "A Ginevra è in programma una visita guidata dedicata agli agrumi. Il percorso riguarda la collezione del Jardin botanique de Genève.",
+        "en": "This guided visit in Geneva focuses on citrus fruits. It concerns the collection at the Jardin botanique de Genève.",
+        "de": "Bei dieser Führung in Genf stehen Zitruspflanzen im Mittelpunkt. Thema ist die Sammlung des Jardin botanique de Genève.",
+        "fr": "À Genève, cette visite commentée est consacrée aux agrumes. Elle porte sur la collection du Jardin botanique de Genève."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ow-agenda:92350",
@@ -783351,7 +783399,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento è una performance che si inserisce nel contesto di una mostra. Si svolge a Zurigo.",
+      "descriptionByLocale": {
+        "it": "L’evento è una performance che si inserisce nel contesto di una mostra. Si svolge a Zurigo.",
+        "en": "The event is a performance held as part of an exhibition. It takes place in Zurich.",
+        "de": "Die Veranstaltung ist eine Performance im Rahmen einer Ausstellung. Sie findet in Zürich statt.",
+        "fr": "Cet événement est une performance qui s’inscrit dans le cadre d’une exposition. Il a lieu à Zurich."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AafsWJX",
@@ -785719,7 +785775,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Allschwil, l’appuntamento mette in relazione sculture e fotografia. La presentazione permette di osservare il carattere autonomo di ciascun mezzo e le nuove associazioni che emergono dal loro accostamento.",
+      "descriptionByLocale": {
+        "it": "A Allschwil, l’appuntamento mette in relazione sculture e fotografia. La presentazione permette di osservare il carattere autonomo di ciascun mezzo e le nuove associazioni che emergono dal loro accostamento.",
+        "en": "In Allschwil, the event brings sculpture and photography into conversation. It presents each medium as capable of standing on its own while also showing the different impression created by placing them together.",
+        "de": "In Allschwil werden Skulptur und Fotografie gemeinsam gezeigt. Die Präsentation hebt sowohl die Eigenständigkeit beider Ausdrucksformen als auch die Wirkung ihrer Kombination hervor.",
+        "fr": "À Allschwil, cette rencontre met en regard la sculpture et la photographie. Elle fait ressortir la portée propre de chaque médium ainsi que les effets produits par leur rapprochement."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:85dd7f37ab5049569ed234559e1c9d6f",
@@ -843500,7 +843564,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sörenberg; comune: Flühli; cantone: LU; categoria: Event; partecipante: Barb Grossenbacher von Edelwhite Gin; data: 2027-03-05. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sörenberg; comune: Flühli; cantone: LU; categoria: Event; partecipante: Barb Grossenbacher von Edelwhite Gin; data: 2027-03-05. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Sörenberg; municipality: Flühli; canton: LU; category: Event; participant: Barb Grossenbacher von Edelwhite Gin; date: 2027-03-05. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Sörenberg; gemeinde: Flühli; kanton: LU; kategorie: Event; mitwirkender: Barb Grossenbacher von Edelwhite Gin; datum: 2027-03-05. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Sörenberg; commune: Flühli; canton: LU; catégorie: Event; participant: Barb Grossenbacher von Edelwhite Gin; date: 2027-03-05. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:ecdaa18d31ad42899cd66c9a619856e6",
@@ -918485,7 +918557,15 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zermatt; cantone: VS; categoria: Event; data: 2027-04-24. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zermatt; cantone: VS; categoria: Event; data: 2027-04-24. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Zermatt; canton: VS; category: Event; date: 2027-04-24. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Zermatt; kanton: VS; kategorie: Event; datum: 2027-04-24. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Zermatt; canton: VS; catégorie: Event; date: 2027-04-24. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AXRqVcn",
@@ -973017,7 +973097,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sörenberg; comune: Flühli; cantone: LU; categoria: Event; data: 2027-07-23. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sörenberg; comune: Flühli; cantone: LU; categoria: Event; data: 2027-07-23. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Sörenberg; municipality: Flühli; canton: LU; category: Event; date: 2027-07-23. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Sörenberg; gemeinde: Flühli; kanton: LU; kategorie: Event; datum: 2027-07-23. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Sörenberg; commune: Flühli; canton: LU; catégorie: Event; date: 2027-07-23. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A7S9rbT",

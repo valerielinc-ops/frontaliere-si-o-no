@@ -30,6 +30,8 @@ export const LOCALE_RECEIPT_PREFIX = 'frontaliere/shard-published';
 export const IT_CDN_RECEIPT_PREFIX = 'frontaliere/it-cdn-published';
 /** One IT section group of one source run is pushed (written by each group job). */
 export const IT_GROUP_RECEIPT_PREFIX = 'frontaliere/it-group-published';
+/** Digest of the vacancy plan of one publisher attempt (written by publish-it-cdn). */
+export const VACANCY_PLAN_RECEIPT_PREFIX = 'frontaliere/vacancy-plan';
 /**
  * GitHub keeps at most 1000 statuses per SHA and context. A receipt context is
  * unique per source run (and group), so it only approaches the cap through many
@@ -129,6 +131,35 @@ export function formatItCdnReceiptDescription({ sourceRunId, buildId }) {
   return build && RUN_ID_RE.test(build)
     ? `IT CDN published for source run ${runId} build ${build}`
     : `IT CDN published for source run ${runId}`;
+}
+
+/** Keyed by publisher run AND attempt: a plan is valid only for the attempt that wrote it. */
+export function vacancyPlanReceiptContext(publisherRunId, publisherRunAttempt) {
+  const runId = validateRunId(publisherRunId);
+  const attempt = validateRunId(publisherRunAttempt);
+  return runId && attempt ? `${VACANCY_PLAN_RECEIPT_PREFIX}/${runId}/${attempt}` : '';
+}
+
+export function formatVacancyPlanReceiptDescription(digest) {
+  if (!SHA256_HEX_RE.test(text(digest))) throw new Error('vacancy plan receipt digest must be a sha256 hex string');
+  return `Vacancy plan uploaded; digest=${text(digest)}`;
+}
+
+/**
+ * Digest the CDN job recorded for this publisher attempt, or `''` when it
+ * recorded none (no plan). A receipt that exists but is not a well-formed
+ * success written by this very run throws: it must not read as "no plan".
+ */
+export function resolveVacancyPlanReceipt({ statuses = [], publisherRunId, publisherRunAttempt } = {}) {
+  const context = vacancyPlanReceiptContext(publisherRunId, publisherRunAttempt);
+  if (!context) throw new Error('publisher run id or attempt is missing or malformed');
+  const status = newestStatusFor(statuses, context);
+  if (!status) return '';
+  const digest = /^Vacancy plan uploaded; digest=([0-9a-f]{64})$/.exec(text(status.description))?.[1];
+  if (!statusSucceeded(status, context) || !digest || publisherRunIdOf(status) !== validateRunId(publisherRunId)) {
+    throw new Error(`${context} is not a valid vacancy plan receipt of this run`);
+  }
+  return digest;
 }
 
 function statusContext(status) {
@@ -390,7 +421,7 @@ export function withGithubReadRetry(operation, {
   throw lastError;
 }
 
-function listStatuses(repo, sourceSha) {
+export function listStatuses(repo, sourceSha) {
   const sha = validateSha(sourceSha);
   if (!sha) throw new Error('source SHA is missing or malformed');
   // A long-lived commit can accumulate more than one page of statuses after
@@ -504,6 +535,22 @@ function writeItCdnReceipt({ sourceRunId, sourceSha, buildId, publisherRunId }) 
     targetUrl: `https://github.com/${repo}/actions/runs/${validateRunId(publisherRunId) || runId}`,
   });
   console.log(JSON.stringify({ kind: 'it-cdn', sourceRunId: runId, sourceSha: sha, context }));
+}
+
+function writeVacancyPlanReceipt({ sourceSha, digest, publisherRunId, publisherRunAttempt }) {
+  const { repo } = requireWorkflowContext();
+  const sha = validateSha(sourceSha);
+  if (!sha) throw new Error('source SHA is missing or malformed');
+  const context = vacancyPlanReceiptContext(publisherRunId, publisherRunAttempt);
+  if (!context) throw new Error('publisher run id or attempt is missing or malformed');
+  postSuccessStatus({
+    repo,
+    sha,
+    context,
+    description: formatVacancyPlanReceiptDescription(digest),
+    targetUrl: `https://github.com/${repo}/actions/runs/${validateRunId(publisherRunId)}`,
+  });
+  console.log(JSON.stringify({ kind: 'vacancy-plan', sourceSha: sha, context, digest: text(digest) }));
 }
 
 function writeItGroupReceipt({ sourceRunId, sourceSha, group, planFile, resultsDir, publisherRunId }) {
@@ -641,6 +688,15 @@ function main() {
     });
     return;
   }
+  if (args.write === 'vacancy-plan') {
+    writeVacancyPlanReceipt({
+      sourceSha: args['source-sha'],
+      digest: args.digest,
+      publisherRunId: process.env.GITHUB_RUN_ID,
+      publisherRunAttempt: process.env.GITHUB_RUN_ATTEMPT,
+    });
+    return;
+  }
   if (args.write) {
     writeReceipt({
       kind: text(args.write),
@@ -650,7 +706,7 @@ function main() {
     });
     return;
   }
-  console.error('Usage: publish-receipts.mjs --resolve --source-run-id <id> --source-sha <sha> [--github-output <file>] [--it-plan <file> --build-id <id> [--cdn-manifest-required true]] | --write pages|locale --source-run-id <id> --source-sha <sha> [--locale <locale>] | --write it-cdn --source-run-id <id> --source-sha <sha> --build-id <id> | --write it-group --source-run-id <id> --source-sha <sha> --group <group> --plan <file> --results-dir <dir>');
+  console.error('Usage: publish-receipts.mjs --resolve --source-run-id <id> --source-sha <sha> [--github-output <file>] [--it-plan <file> --build-id <id> [--cdn-manifest-required true]] | --write pages|locale --source-run-id <id> --source-sha <sha> [--locale <locale>] | --write it-cdn --source-run-id <id> --source-sha <sha> --build-id <id> | --write it-group --source-run-id <id> --source-sha <sha> --group <group> --plan <file> --results-dir <dir> | --write vacancy-plan --source-sha <sha> --digest <sha256>');
   process.exitCode = 2;
 }
 

@@ -3,6 +3,7 @@ import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { buildDirection, buildRoutingDataset } from '../scripts/build-border-routing-geometry.mjs';
 import { borderCrossings } from '../data/borderCrossings';
+import { BORDER_CROSSINGS } from '../functions/src/borderCrossingsData.js';
 import { slugifyCrossingName } from '../services/borderCrossingSlug';
 
 // OSM sintetico per il test. Nessun punto della fixture è destinato al dataset.
@@ -192,11 +193,11 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
   });
   expect(`${JSON.stringify(dataset, null, 2)}\n`).toBe(expected);
   const rows = Object.values(dataset.records);
-  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(12);
+  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(13);
   expect(rows.filter(row => row.status === 'verified' && row.method === 'algorithmic')).toHaveLength(7);
   expect(rows.filter(row => row.status === 'candidate')).toHaveLength(26);
-  expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(115);
-  expect(rows.filter(row => row.manualReview)).toHaveLength(27);
+  expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(114);
+  expect(rows.filter(row => row.manualReview)).toHaveLength(28);
   expect(catalogue.filter(crossing => crossing.canton === 'TI' && dataset.records[crossing.slug].manualReview))
     .toHaveLength(26);
 
@@ -272,6 +273,37 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
     expect(direction.map(way => way.id)).not.toEqual(expect.arrayContaining([56924079]));
   }
   expect(dataset.records['konstanz-tagerwilen-gottlieber-strasse'].status).toBe('unavailable');
+
+  const boncourtSlug = 'boncourt-delle';
+  const boncourt = dataset.records[boncourtSlug];
+  const anchor = { lat: 47.493378, lng: 6.9861002 };
+  expect(catalogue.find(crossing => crossing.slug === boncourtSlug)).toMatchObject(anchor);
+  expect(BORDER_CROSSINGS.find(crossing => crossing.name === 'Boncourt-Delle (A16)')).toMatchObject(anchor);
+  expect(boncourt).toMatchObject({ status: 'verified', method: 'manual', manualReview: true });
+  expect(boncourt.fromSwitzerland).toMatchObject({
+    border: [anchor.lng, anchor.lat], distanceMeters: 1000, boundaryWays: [124528865],
+  });
+  expect(boncourt.toSwitzerland).toMatchObject({
+    border: [6.9855346, 47.4935339], distanceMeters: 1000, boundaryWays: [124528865],
+  });
+  for (const [direction, crossing, arc] of [
+    [boncourt.fromSwitzerland, [[365649213, 5, 'A16'], [88991101, 15, 'N 19']], [332234601, 332234602]],
+    [boncourt.toSwitzerland, [[30822390, 14, 'N 19'], [1267177771, 5, 'A16']], [342211573, 332234599]],
+  ] as const) {
+    const offset = direction.ways.findIndex(way => way.id === crossing[0][0]);
+    expect(direction.ways.slice(offset, offset + 2)).toEqual(
+      crossing.map(([id, version]) => ({ id, version, orientation: 1 })),
+    );
+    for (const [id, , ref] of crossing) expect(snapshot.roads[id][1].ref).toBe(ref);
+    expect(direction.ways).toContainEqual({
+      id: 30149166, version: 28, orientation: 1, entryNode: arc[0], exitNode: arc[1],
+    });
+    expect(direction.ways.some(way => way.id === 299872134)).toBe(false);
+  }
+  expect(snapshot.roads[299872134][1].ref).toBe('6');
+  const withoutRoundaboutArc = review[boncourtSlug].fromSwitzerland.map((segment: number[]) =>
+    segment[0] === 30149166 ? [30149166, 1] : segment);
+  expect(() => buildDirection(snapshot, withoutRoundaboutArc, false)).toThrow('non connessa');
 
   expect(rows.filter(row => row.status !== 'verified' && ('toSwitzerland' in row || 'fromSwitzerland' in row)))
     .toHaveLength(0);

@@ -1,0 +1,27 @@
+{
+  "companyKey": "bruno-wickart-ch",
+  "companyName": "Bruno Wickart AG, succursale de Lausanne",
+  "companyHost": "bruno-wickart.ch",
+  "verifiedEmployerDomain": "bruno-wickart.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.bruno-wickart.ch/de/jobs"
+  ],
+  "detailTemplate": "/media/wysiwyg/PDFs/Jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "Klicken Sie hier für das Stelleninserat.",
+    "Klicken Sie hier für das Stelleninserat.",
+    "Klicken Sie hier für das Stelleninserat.",
+    "Klicken Sie hier für das Stelleninserat.",
+    "Klicken Sie hier für das Stelleninserat."
+  ],
+  "canton": "VD",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-22T13:33:14.181Z",
+  "candidateKey": "bruno-wickart-de-lausanne@lausanne"
+}

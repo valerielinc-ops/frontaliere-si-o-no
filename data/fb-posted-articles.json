@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "cure-dentarie-accessibili-ticino-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/cure-dentarie-accessibili-ticino-2026/",
-      "ts": "2026-05-07T22:04:21.974Z",
-      "seed": true
-    },
-    {
-      "id": "dolores-poretti-91-anni-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/dolores-poretti-91-anni-frontalieri/",
-      "ts": "2026-05-07T23:10:44.752Z",
-      "seed": true
-    },
-    {
-      "id": "costruzioni-ticino-impresari-investimenti-rapidi",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/costruzioni-ticino-impresari-investimenti-rapidi/",
-      "ts": "2026-05-07T23:16:19.032Z",
-      "seed": true
-    },
-    {
-      "id": "ex-pazienti-oncologici-aiutano-malati-ticino",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/ex-pazienti-oncologici-aiutano-malati-ticino/",
-      "ts": "2026-05-07T23:58:15.774Z",
-      "seed": true
-    },
-    {
       "id": "picnic-stadio-cornaredo",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/picnic-stadio-cornaredo/",
       "ts": "2026-05-08T00:15:38.773Z",
@@ -6880,6 +6856,74 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Lavoro oltreconfine: leggi la fonte nel suo contesto.",
       "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "karakash-presidenza-commissione",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/karakash-presidenza-commissione/",
+      "ts": "2026-12-22T17:01:39.689Z",
+      "fbPostId": "951226518080080_122134708527272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "workation-copertura-sociale",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/workation-copertura-sociale/",
+      "ts": "2026-12-22T17:01:48.043Z",
+      "fbPostId": "951226518080080_122134708641272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "ricerca-privata-svizzera",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/ricerca-privata-svizzera/",
+      "ts": "2026-12-22T17:01:56.009Z",
+      "fbPostId": "951226518080080_122134708749272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Una guida sui redditi esteri si legge partendo dal riferimento che cita.",
+      "copyCta": "Consulta la fonte indicata nella guida."
+    },
+    {
+      "id": "immobili-tassi-affitti-2027",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/immobili-tassi-affitti-2027/",
+      "ts": "2026-12-22T17:02:04.212Z",
+      "fbPostId": "951226518080080_122134708785272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
     }
   ]
 }
