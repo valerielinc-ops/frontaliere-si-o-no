@@ -140,7 +140,7 @@ import {
 } from './shared/expiredArchiveOwner';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
 import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
-import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
+import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import {
@@ -15903,9 +15903,28 @@ ${staticAnalyticsHtml}
  // leaves for a later emitter. The path key shares an overflow offset when
  // the row is already on disk, and holds no payload in memory otherwise.
  const historicalArchivePayloads = new HistoricalArchivePayloads(archiveOverflow);
+ // Each task checks its record's routes per locale, several times: derive the
+ // record's route claims once for all its tasks (see ExpiredSweepRouteClaims).
+ // A disk record is keyed by its overflow entry, an in-memory row by itself.
+ const expiredSweepRouteClaims = new ExpiredSweepRouteClaims(
+  intFromEnv('EXPIRED_SWEEP_ROUTE_CLAIM_BUDGET', 2_000_000),
+ );
+ const expiredSweepClaimKeyOf = (task: ExpiredSweepTask): object | undefined =>
+  task.owner ?? (task.pathScoped ? undefined : archiveOverflow.recordKey(task.slug));
+ for (const task of expiredSweepTasks) {
+  const key = task.blocked ? undefined : expiredSweepClaimKeyOf(task);
+  if (key) expiredSweepRouteClaims.expect(key);
+ }
+ const expiredSweepClaimKeyByRow = new WeakMap<object, object>();
+ // Every claim of `slug` in the row of the current sweep task, or undefined
+ // (the callee then derives them) for a row outside the sweep.
+ const expiredSweepClaimsOf = (job: ExpiredArchiveRecordWithIdentity | undefined, slug: string) => {
+  const key = job ? expiredSweepClaimKeyByRow.get(job) : undefined;
+  return key && job ? expiredSweepRouteClaims.claimsOf(key, job, slug) : undefined;
+ };
  const recordWasVerifiedForRoute = (job: ExpiredArchiveRecordWithIdentity | undefined, path: string, locale: string, slug: string, exactOnly = false): boolean => {
   const leaf = demandRouteSlug(path);
-  if (!verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly)) return false;
+  if (!verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly, expiredSweepClaimsOf(job, leaf))) return false;
   if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);
   return leaf === slug || !expiredArchiveOwners.hasClaim(leaf) || expiredArchiveOwners.matches(job, leaf);
  };
@@ -15956,6 +15975,8 @@ ${staticAnalyticsHtml}
   }
   progressiveExpiredAliasesByRow.delete(row);
   progressiveExpiredReadersByRow.delete(row);
+  // A compacted row no longer has the fields its claims were derived from.
+  expiredSweepRouteClaims.forget(row);
  };
  if (progressiveExpiredAliasesByRow && progressiveExpiredReadersByRow) {
   for (const [alias, row] of expiredBySlug) {
@@ -15982,6 +16003,8 @@ ${staticAnalyticsHtml}
  }
  const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: ExpiredArchiveRecordWithIdentity | undefined, task: ExpiredSweepTask): void => {
   retainUnclaimedArchiveRoutes(slug, owner, task.routePaths);
+  const claimKey = owner ? expiredSweepClaimKeyByRow.get(owner) : undefined;
+  if (claimKey) expiredSweepRouteClaims.finish(claimKey);
   if (!task.pathScoped) archiveOverflow.delete(slug);
   if (!progressiveExpiredReleaseEnabled) return;
   const archiveRow = task.pathScoped ? owner : expiredBySlug.get(slug);
@@ -16089,9 +16112,12 @@ ${staticAnalyticsHtml}
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
+ const expiredRouteClaimKey = expiredSweepClaimKeyOf(sweepTask);
  const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));
  // The task queue has no further readers of this payload after dispatch.
  sweepTask.owner = undefined;
+ if (expiredRouteOwner && expiredRouteClaimKey) expiredSweepClaimKeyByRow.set(expiredRouteOwner, expiredRouteClaimKey);
+ const expiredRouteSlugClaims = expiredSweepClaimsOf(expiredRouteOwner, slug);
  const trackedPaths = tracking[slug];
  const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };
  for (const locale of localeList) {
@@ -16105,8 +16131,8 @@ ${staticAnalyticsHtml}
   }
   if (sweepTask.pathScoped) continue;
   if (trackedPath && demandRouteSlug(trackedPath) !== slug) continue;
-  if (!verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale)) continue;
-  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug, trackedPath);
+  if (!verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale, false, expiredRouteSlugClaims)) continue;
+  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug, trackedPath, expiredRouteSlugClaims);
   if (routeCanton) {
    routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
    continue;
@@ -16114,7 +16140,7 @@ ${staticAnalyticsHtml}
   // A stale registry section is not evidence against a verified archive's
   // canonical route. Resolve that route separately rather than emitting the
   // archive payload under the stale section.
-  const canonical = resolveExpiredRouteForEmission(expiredRouteOwner, locale, slug);
+  const canonical = resolveExpiredRouteForEmission(expiredRouteOwner, locale, slug, expiredRouteSlugClaims);
   if (canonical.kind === 'resolved') routeAwarePaths[locale] = canonical.path;
  }
  if (restoredArchiveSlugs.has(slug)) {
@@ -16176,7 +16202,7 @@ ${staticAnalyticsHtml}
  const gscInfo = expiredArchiveOwners.hasClaim(slug) ? undefined : orphanGscData.get(slug);
  const __slArchiveIdentity = hasRecordedJobIdentity(ejData) || gscInfo?.recordedIdentity === true;
  const __slArchiveRoute = (routeLocale: JobSeoLocale, routePath?: string): string | null =>
-  archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData, identityRecorded: __slArchiveIdentity });
+  archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData, identityRecorded: __slArchiveIdentity, routeClaims: expiredRouteSlugClaims });
 
  // For orphan slugs with no ejData, extract info from the slug itself
  const slugInfo = !ejData?.title && !hasOffensiveTerm(slug) ? extractInfoFromSlug(slug) : null;
@@ -17287,6 +17313,10 @@ ${staticAnalyticsHtml}
  // tarati sulle fasi iniziali a heap basso.
  await drainExpiredSweepSlot(expiredSlugIndex);
  }
+
+ const expiredSweepClaimStats = { ...expiredSweepRouteClaims.stats, leftover: expiredSweepRouteClaims.size };
+ expiredSweepRouteClaims.clear();
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sweep route claims: ${JSON.stringify(expiredSweepClaimStats)}`);
 
  // Release the final partial chunk before the retained-set checkpoint. The
  // cross-locale pass below will read these pages from disk as needed.
