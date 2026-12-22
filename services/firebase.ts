@@ -22,6 +22,11 @@ import { openIndexedDbWithSchema } from './indexedDbSchema';
 import { isAutomatedAnalyticsVisitor } from './analyticsBotGate';
 import { fetchPublicConfigResponse, getPublicConfigEndpoint } from './publicConfigEndpoint';
 import { PUBLIC_CONFIG_CACHE_TTL_SECONDS } from './publicConfigConstants.mjs';
+import {
+ ARTICLE_DETAIL_LAYOUT_ENABLED,
+ ARTICLE_LAYOUT_PREVIEW_CACHE_KEY,
+ resolveArticleLayoutPreviewExpiry,
+} from '@/packages/articles/engine/shared/articleLayoutExperiment';
 
 const firebaseConfig = {
  // Use the default Firebase auth domain (frontaliere-ticino.firebaseapp.com), NOT the
@@ -43,6 +48,7 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // the allowlisted Remote Config parameter. The page explicitly calls
  // fetchAndActivate() before rendering any submission controls.
  [DIRECT_EMPLOYER_CHANNEL_FLAG]: 'false',
+ [ARTICLE_DETAIL_LAYOUT_ENABLED]: 'false',
  // Experiment controls. These are public, non-secret values delivered by the
  // allowlisted getPublicConfig endpoint. `auto` preserves the deterministic
  // assisted-application split when no global arm is forced.
@@ -782,6 +788,7 @@ export async function refreshRemoteConfig(): Promise<boolean> {
  if (publicConfigFetchPromise) return publicConfigFetchPromise;
 
  const request = (async () => {
+  let previewExpiry: number | null = null;
   try {
    const res = await fetchPublicConfigResponse(PUBLIC_CONFIG_ENDPOINT);
    if (!res.ok) {
@@ -796,8 +803,12 @@ export async function refreshRemoteConfig(): Promise<boolean> {
    }
 
    publicConfig = config;
+   const fetchedAt = Date.now();
+   previewExpiry = resolveArticleLayoutPreviewExpiry(
+    config[ARTICLE_DETAIL_LAYOUT_ENABLED], res.headers, fetchedAt, PUBLIC_CONFIG_CACHE_TTL_MS,
+   );
    if (Object.keys(config).length > 0) {
-    publicConfigFetchedAt = Date.now();
+    publicConfigFetchedAt = fetchedAt;
     writeSessionPublicConfig(config, publicConfigFetchedAt);
    } else {
     publicConfigFetchedAt = 0;
@@ -808,6 +819,18 @@ export async function refreshRemoteConfig(): Promise<boolean> {
    firebaseError('❌ Errore refresh public config:', error);
    reportCaughtError(error, 'firebase.refreshRemoteConfig');
    return false;
+  } finally {
+   try {
+    // Never renew this candidate from the generic in-memory or session cache.
+    if (previewExpiry === null) window.sessionStorage.removeItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY);
+    else window.sessionStorage.setItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY, JSON.stringify({
+     enabled: true,
+     fetchedAt: Date.now(),
+     expiresAt: previewExpiry,
+    }));
+   } catch {
+    // Storage access is optional. It never changes the active document marker.
+   }
   }
  })();
 
