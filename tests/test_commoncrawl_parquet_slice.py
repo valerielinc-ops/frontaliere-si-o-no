@@ -433,3 +433,88 @@ class HistoricalCensusTest(unittest.TestCase):
             self.pilot.run_historical_census([replace(first, locators=(oversized,)), second],
                                               request=self.request)
         self.assertEqual(self.reads, [first.manifest_path, second.manifest_path])
+
+    def dry_payload(self):
+        from dataclasses import asdict
+        import json
+
+        rows = [asdict(receipt) for receipt in self.receipts]
+        for row in rows:
+            del row["version"]
+        return json.dumps({"version": 1, "receipts": rows}).encode()
+
+    def test_dry_uses_pinned_https_transport_and_emits_only_aggregates(self):
+        from hashlib import sha256
+        from unittest.mock import Mock
+
+        from commoncrawl_parquet_census import run_dry
+
+        payload = self.dry_payload()
+        digest = sha256(payload).hexdigest()
+        clock = 0
+        starts = []
+
+        def wait(seconds):
+            nonlocal clock
+            clock += seconds
+
+        def connect(host, timeout):
+            self.assertEqual((host, timeout), (self.pilot.HOST, 20))
+            connection = Mock()
+
+            def request(method, path, headers):
+                self.assertEqual(method, "GET")
+                self.assertEqual(headers["Accept-Encoding"], "identity")
+                self.assertNotIn("Authorization", headers)
+                starts.append(clock)
+                connection.getresponse.return_value = self.request(path, headers)
+
+            connection.request.side_effect = request
+            return connection
+
+        result = run_dry(io.BytesIO(payload), digest, connect=connect, clock=lambda: clock, wait=wait)
+        self.assertEqual(result["receipt_sha256"], digest)
+        self.assertGreater(result["peak_rss_bytes"], 0)
+        self.assertEqual(starts, [i / 2 for i in range(26)])
+        self.assertEqual(result["report"]["providers"]["personio.com"]["historical_tenants"], 3)
+        self.assertEqual(result["groups_by_provider_and_collection"]["CC-MAIN-2026-47"],
+                         {"personio.com": 1, "refline.ch": 1})
+        for private_field in ("fixture-", "alpha", ETAG, "https://"):
+            self.assertNotIn(private_field, repr(result))
+
+    def test_dry_rejects_discordant_receipts_without_transport(self):
+        from hashlib import sha256
+        import json
+        from unittest.mock import Mock
+
+        from commoncrawl_parquet_census import MAX_RECEIPT_BYTES, run_dry
+
+        payload = self.dry_payload()
+        cases = [
+            (payload, "0" * 64),
+            (b" " * (MAX_RECEIPT_BYTES + 1), None),
+            (payload.replace(b'"version": 1', b'"version": 1, "version": 1'), None),
+            (payload.replace(b"CC-MAIN-2026-47", b"CC-MAIN-2026-46"), None),
+        ]
+        invalid = json.loads(payload)
+        invalid["receipts"][0]["locators"][0]["url"] = "https://example.invalid/"
+        cases.append((json.dumps(invalid).encode(), None))
+        connect = Mock()
+        for candidate, checksum in cases:
+            with self.subTest(length=len(candidate)), self.assertRaises(SliceError):
+                run_dry(io.BytesIO(candidate), checksum or sha256(candidate).hexdigest(), connect=connect)
+        connect.assert_not_called()
+
+    def test_census_inventory_excludes_non_parquet_entries(self):
+        from dataclasses import replace
+        import gzip
+        from hashlib import sha256
+
+        first, second = self.receipts
+        archive = gzip.compress(gzip.decompress(self.manifests[first.manifest_path])
+                                + first.parquet_prefix[1:].encode() + b"not-parquet\n")
+        self.manifests[first.manifest_path] = archive
+        first = replace(first, manifest_sha256=sha256(archive).hexdigest(), shard_count=2)
+        with self.assertRaisesRegex(SliceError, "locator absent"):
+            self.pilot.run_historical_census([first, second], request=self.request)
+        self.assertEqual(self.reads, [first.manifest_path])
