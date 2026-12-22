@@ -62,6 +62,22 @@ describe('expired job edge dataset writer', () => {
     expect(() => writer.finish()).toThrow(/already finished/);
   });
 
+  it('records nothing for a section that is not requested', () => {
+    const distDir = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-job-edge-unrequested-'));
+    tempDirs.push(distDir);
+    const options = { distDir, locale: 'it', template: TEMPLATE, coverage: { complete: true, returnedRows: 1, reportedRows: 1 } };
+    const page = { title: 'Ingegnere' };
+
+    const off = createExpiredJobEdgeDatasetWriter({ ...options, generation: 'build-125', requestedSections: [] });
+    expect(off.addPage('/cerca-lavoro-zurigo/a/', 'zurigo', page)).toBe(false);
+    expect(off.finish().manifest).toMatchObject({ pageCount: 0, shardIds: [], availableSections: [], activeSections: [] });
+
+    const one = createExpiredJobEdgeDatasetWriter({ ...options, generation: 'build-126', requestedSections: ['zurigo'] });
+    expect(one.addPage('/cerca-lavoro-berna/a/', 'berna', page)).toBe(false);
+    expect(one.addPage('/cerca-lavoro-zurigo/a/', 'zurigo', page)).toBe(true);
+    expect(one.finish().manifest).toMatchObject({ pageCount: 1, availableSections: ['zurigo'], activeSections: ['zurigo'] });
+  });
+
   it('forces the active section list off when evidence coverage is incomplete', () => {
     const distDir = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-job-edge-incomplete-'));
     tempDirs.push(distDir);
