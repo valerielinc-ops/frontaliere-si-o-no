@@ -40,7 +40,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
       - run: npm ci --ignore-scripts
       - run: node --test tests/seo-monthly-panel.test.mjs
       - name: Leggi la data immutabile del giro
