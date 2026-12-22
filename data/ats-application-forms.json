@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T13:40:12.220Z",
+  "updatedAt": "2026-12-22T13:03:35.823Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -1869,108 +1869,6 @@
         "jobUrl": "https://app.ncoreplat.com/jobposition/816552/senior-planning-manager-ch/csc-costruzioni-sa"
       }
     },
-    "teamtailor:axpo-group-47b25ee1a0f8:9f6c2c92a591": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-47b25ee1a0f8",
-      "jobSlug": "collaboratore-trice-specializzato-a-in-elettrotecnica-west-m-f-d-ckw-luzern",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8708637-fachmitarbeiter-in-elektro-west-w-m-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://ckw.teamtailor.com/jobs/8708637-fachmitarbeiter-in-elektro-west-w-m-d/applications/new",
-        "jobUrl": "https://ckw.teamtailor.com/jobs/8708637-fachmitarbeiter-in-elektro-west-w-m-d",
-        "checkedAt": "2026-12-17T18:20:56.352Z",
-        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "E-Mail der Person, die dich empfohlen hat:",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Weiblich",
-              "Männlich",
-              "Divers"
-            ]
-          },
-          {
-            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
-            "type": "date",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Willst du noch etwas mitteilen?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Bewerbungsschreiben",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "workable:guess-europe-8e36bea1353f:5685aad55ed0": {
       "provider": "workable",
       "jobId": "guess-europe-8e36bea1353f",
@@ -2606,139 +2504,6 @@
             "options": [
               "By continuing, you acknowledge that you have read our Privacy Policy above."
             ]
-          }
-        ]
-      }
-    },
-    "teamtailor:axpo-group-bf63a9d1574b:bd81bd30be2a": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-bf63a9d1574b",
-      "jobSlug": "responsabile-di-progetto-elektro-region-solothurn-hagendorf-m-w-d-ckw-hagendorf",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8705768-projektleiter-in-elektro-region-solothurn-haegendorf-w-m-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://ckw.teamtailor.com/jobs/8705768-projektleiter-in-elektro-region-solothurn-haegendorf-w-m-d/applications/new",
-        "jobUrl": "https://ckw.teamtailor.com/jobs/8705768-projektleiter-in-elektro-region-solothurn-haegendorf-w-m-d",
-        "checkedAt": "2026-12-17T18:20:58.944Z",
-        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "Verfügst du über eine Grundausbildung in Elektroinstallation (EFZ)?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "In welchem Land hast du deine Ausbildung in Elektro absolviert?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Schweiz",
-              "EU / EFTA",
-              "Ausserhalb Europa"
-            ]
-          },
-          {
-            "label": "Hast du eine Anerkennung deiner Ausbildung durch das ESTI erhalten?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Weiblich",
-              "Männlich",
-              "Divers"
-            ]
-          },
-          {
-            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
-            "type": "date",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Willst du noch etwas mitteilen?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail der Person, die dich empfohlen hat:",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Bewerbungsschreiben",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
           }
         ]
       }
@@ -4298,139 +4063,6 @@
             "required": true,
             "kind": "question",
             "section": "Details"
-          }
-        ]
-      }
-    },
-    "teamtailor:axpo-group-e23b9bbca4d6:b9d802d5d105": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-e23b9bbca4d6",
-      "jobSlug": "vice-responsabile-della-sede-elektro-buttisholz-inclusa-la-formazione-professionale-m-f-d-ckw-buttisholz",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8724507-stv-leiter-in-geschaeftsstelle-elektro-buttisholz-inkl-berufsbildung-w-m-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://ckw.teamtailor.com/jobs/8724507-stv-leiter-in-geschaeftsstelle-elektro-buttisholz-inkl-berufsbildung-w-m-d/applications/new",
-        "jobUrl": "https://ckw.teamtailor.com/jobs/8724507-stv-leiter-in-geschaeftsstelle-elektro-buttisholz-inkl-berufsbildung-w-m-d",
-        "checkedAt": "2026-12-17T18:21:08.663Z",
-        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "E-Mail der Person, die dich empfohlen hat:",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Verfügst du über eine Grundausbildung in Elektroinstallation (EFZ)?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "In welchem Land hast du deine Ausbildung in Elektro absolviert?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Schweiz",
-              "EU / EFTA",
-              "Ausserhalb Europa"
-            ]
-          },
-          {
-            "label": "Hast du eine Anerkennung deiner Ausbildung durch das ESTI erhalten?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Weiblich",
-              "Männlich",
-              "Divers"
-            ]
-          },
-          {
-            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
-            "type": "date",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Willst du noch etwas mitteilen?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Bewerbungsschreiben",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
           }
         ]
       }
@@ -39035,6 +38667,556 @@
           }
         ]
       }
+    },
+    "teamtailor:axpo-group-4e2b50dacf5c:9ca6eba06cc7": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-4e2b50dacf5c",
+      "jobSlug": "responsabile-di-progetto-cantiere-rete-di-distribuzione-m-f-d-ckw-luzern",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8913152-projekt-bauleiter-in-verteilnetz-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8913152-projekt-bauleiter-in-verteilnetz-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8913152-projekt-bauleiter-in-verteilnetz-w-m-d",
+        "checkedAt": "2026-12-22T13:03:30.582Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Diese Frage ist freiwillig. Wir erheben diese Information, um die Geschlechterverteilung unter den Bewerbenden einzuschätzen, besser zu verstehen, welche Personen sich von unseren Stellenanzeig",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Frau",
+              "Mann",
+              "Nicht-binär",
+              "Andere Geschlechtsidentität",
+              "Keine Angabe (möchte ich nicht machen)"
+            ]
+          },
+          {
+            "label": "Luzern (Reussbühl)",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "lever:anybotics-1b675b301ccc:46639ca62785": {
+      "provider": "lever",
+      "jobId": "anybotics-1b675b301ccc",
+      "jobSlug": "responsabile-del-successo-del-cliente-anybotics-zurich",
+      "jobUrl": "https://jobs.lever.co/anybotics/9755cc3a-55a6-40eb-9532-61b46221c296",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/anybotics/9755cc3a-55a6-40eb-9532-61b46221c296/apply",
+        "jobUrl": "https://jobs.lever.co/anybotics/9755cc3a-55a6-40eb-9532-61b46221c296",
+        "checkedAt": "2026-12-22T13:03:30.602Z",
+        "stage": "Customer Success Manager",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other website",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Nationality",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Afghanistan",
+              "Albania",
+              "Algeria",
+              "Andorra",
+              "Angola",
+              "Antigua and Barbuda",
+              "Argentina",
+              "Armenia",
+              "Australia",
+              "Austria",
+              "Azerbaijan",
+              "Bahamas",
+              "Bahrain",
+              "Bangladesh",
+              "Barbados",
+              "Belarus",
+              "Belgium",
+              "Belize",
+              "Benin",
+              "Bhutan",
+              "Bolivia",
+              "Bosnia and Herzegovina",
+              "Botswana",
+              "Brazil",
+              "Brunei",
+              "Bulgaria",
+              "Burkina Faso",
+              "Burundi",
+              "Cabo Verde",
+              "Cambodia",
+              "Cameroon",
+              "Canada",
+              "Central African Republic",
+              "Chad",
+              "Chile",
+              "China",
+              "Colombia",
+              "Comoros",
+              "Congo (Congo-Brazzaville)"
+            ]
+          },
+          {
+            "label": "Work Permit",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "No Permit",
+              "B",
+              "C",
+              "L",
+              "Swiss Citizen"
+            ]
+          },
+          {
+            "label": "When are you able to start?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Letter of Motivation",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Reference Letters",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Grade Transcript",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other Uploads",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Yes, ANYbotics can contact me about future job opportunities for up to 2 years",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "teamtailor:mks-pamp-3891d9298c22:e51cee2a40e3": {
+      "provider": "teamtailor",
+      "jobId": "mks-pamp-3891d9298c22",
+      "jobSlug": "supply-chain-project-manager-mks-pamp-castel-san-pietro",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8933305-supply-chain-project-manager",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://careers.mkspamp.com/jobs/8933305-supply-chain-project-manager/applications/new",
+        "jobUrl": "https://careers.mkspamp.com/jobs/8933305-supply-chain-project-manager",
+        "checkedAt": "2026-12-22T13:03:30.605Z",
+        "stage": "This website uses cookies to ensure you get the best experience.",
+        "fields": [
+          {
+            "label": "Descriviti in un minuto",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Sei svizzero/a o dell'UE o titolare di un permesso di lavoro svizzero valido?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Work history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Education history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          },
+          {
+            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "teamtailor:mks-pamp-63bd250e9b9f:a01442810b3b": {
+      "provider": "teamtailor",
+      "jobId": "mks-pamp-63bd250e9b9f",
+      "jobSlug": "buyer-mks-pamp-castel-san-pietro",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8933165-buyer",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://careers.mkspamp.com/jobs/8933165-buyer/applications/new",
+        "jobUrl": "https://careers.mkspamp.com/jobs/8933165-buyer",
+        "checkedAt": "2026-12-22T13:03:31.493Z",
+        "stage": "This website uses cookies to ensure you get the best experience.",
+        "fields": [
+          {
+            "label": "Descriviti in un minuto",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Sei svizzero/a o dell'UE o titolare di un permesso di lavoro svizzero valido?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Work history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Education history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          },
+          {
+            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "teamtailor:mks-pamp-26d9f814ea7c:0f7f1957fb7e": {
+      "provider": "teamtailor",
+      "jobId": "mks-pamp-26d9f814ea7c",
+      "jobSlug": "category-manager-mks-pamp-castel-san-pietro",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager/applications/new",
+        "jobUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager",
+        "checkedAt": "2026-12-22T13:03:30.603Z",
+        "stage": "This website uses cookies to ensure you get the best experience.",
+        "fields": [
+          {
+            "label": "Descriviti in un minuto",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Sei svizzero/a o dell'UE o titolare di un permesso di lavoro svizzero valido?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Work history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Education history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          },
+          {
+            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -39229,14 +39411,6 @@
       "attemptCount": 2,
       "outcome": "empty"
     },
-    "teamtailor:axpo-group-47b25ee1a0f8:9f6c2c92a591": {
-      "provider": "teamtailor",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8708637-fachmitarbeiter-in-elektro-west-w-m-d",
-      "attemptedAt": "2026-12-17T18:20:56.352Z",
-      "nextAttemptAt": "2027-01-16T18:20:58.741Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
     "workable:guess-europe-8e36bea1353f:5685aad55ed0": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/AFEB3F4F52/apply",
@@ -39298,14 +39472,6 @@
       "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/7384378",
       "attemptedAt": "2026-12-17T18:20:56.427Z",
       "nextAttemptAt": "2027-01-16T18:20:58.496Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "teamtailor:axpo-group-bf63a9d1574b:bd81bd30be2a": {
-      "provider": "teamtailor",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8705768-projektleiter-in-elektro-region-solothurn-haegendorf-w-m-d",
-      "attemptedAt": "2026-12-17T18:20:58.944Z",
-      "nextAttemptAt": "2027-01-16T18:21:01.120Z",
       "attemptCount": 2,
       "outcome": "captured"
     },
@@ -39410,14 +39576,6 @@
       "jobUrl": "https://apply.workable.com/sophia-genetics/j/0AC0C60E7E",
       "attemptedAt": "2026-12-17T18:21:14.919Z",
       "nextAttemptAt": "2027-01-16T18:21:16.969Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "teamtailor:axpo-group-e23b9bbca4d6:b9d802d5d105": {
-      "provider": "teamtailor",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8724507-stv-leiter-in-geschaeftsstelle-elektro-buttisholz-inkl-berufsbildung-w-m-d",
-      "attemptedAt": "2026-12-17T18:21:08.663Z",
-      "nextAttemptAt": "2027-01-16T18:21:10.690Z",
       "attemptCount": 2,
       "outcome": "captured"
     },
@@ -41802,6 +41960,46 @@
       "jobUrl": "https://ckw.teamtailor.com/jobs/8916682-stv-leiter-in-geschaeftsstelle-elektro-emmenbruecke-w-m-d",
       "attemptedAt": "2026-12-21T13:40:05.579Z",
       "nextAttemptAt": "2027-01-20T13:40:10.060Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-4e2b50dacf5c:9ca6eba06cc7": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8913152-projekt-bauleiter-in-verteilnetz-w-m-d",
+      "attemptedAt": "2026-12-22T13:03:30.582Z",
+      "nextAttemptAt": "2027-01-21T13:03:31.493Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:anybotics-1b675b301ccc:46639ca62785": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/anybotics/9755cc3a-55a6-40eb-9532-61b46221c296",
+      "attemptedAt": "2026-12-22T13:03:30.602Z",
+      "nextAttemptAt": "2027-01-21T13:03:34.466Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:mks-pamp-3891d9298c22:e51cee2a40e3": {
+      "provider": "teamtailor",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8933305-supply-chain-project-manager",
+      "attemptedAt": "2026-12-22T13:03:30.605Z",
+      "nextAttemptAt": "2027-01-21T13:03:35.243Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:mks-pamp-63bd250e9b9f:a01442810b3b": {
+      "provider": "teamtailor",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8933165-buyer",
+      "attemptedAt": "2026-12-22T13:03:31.493Z",
+      "nextAttemptAt": "2027-01-21T13:03:35.332Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:mks-pamp-26d9f814ea7c:0f7f1957fb7e": {
+      "provider": "teamtailor",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager",
+      "attemptedAt": "2026-12-22T13:03:30.603Z",
+      "nextAttemptAt": "2027-01-21T13:03:35.819Z",
       "attemptCount": 1,
       "outcome": "captured"
     }
