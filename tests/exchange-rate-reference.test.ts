@@ -30,12 +30,28 @@ describe('tasso CHF/EUR di riferimento', () => {
     const exchange = SEO_PAGES_METADATA.exchange;
     const faq = (exchange.structuredData as Array<{ '@type': string; mainEntity?: Array<{ name: string; acceptedAnswer: { text: string } }> }>)
       .find(item => item['@type'] === 'FAQPage')?.mainEntity ?? [];
-    expect(faq).toHaveLength(4);
-    const translations = faq.map(item => locale === 'it' ? item : getFaqTranslation(item.name, locale));
-    expect(translations.every(Boolean)).toBe(true);
+    expect(faq.map(item => item.name)).toEqual(expect.arrayContaining([
+      'Come si calcola il controvalore di riferimento?',
+      'Come si calcola la stima dopo la commissione?',
+      'Come confronto due preventivi di cambio?',
+      'Che cosa mostra lo storico del cambio?',
+    ]));
+    const translations = faq.map(item => locale === 'it'
+      ? { q: item.name, a: item.acceptedAnswer.text }
+      : getFaqTranslation(item.name, locale));
+    for (const [index, item] of faq.entries()) {
+      expect(translations[index], item.name).toMatchObject({
+        q: expect.stringMatching(/\S/),
+        a: expect.stringMatching(/\S/),
+      });
+    }
     expect(JSON.stringify({ exchange, translations })).not.toMatch(/Wise|Revolut|PostFinance|exchangeRateSpread/);
     const copy = read(`services/locales/${locale}-core.ts`).split('\n').filter(line => /'(?:seo\.exchange\.(?:title|description)|exchange\.methodology\.description)'/.test(line));
-    expect(copy).toHaveLength(3);
+    expect(copy).toEqual(expect.arrayContaining([
+      expect.stringContaining("'seo.exchange.title':"),
+      expect.stringContaining("'seo.exchange.description':"),
+      expect.stringContaining("'exchange.methodology.description':"),
+    ]));
     expect(copy.join(' ')).not.toMatch(/Wise|Revolut|PostFinance|tempo reale|real.time|Echtzeit|temps réel/i);
   });
 
