@@ -1,0 +1,23 @@
+{
+  "companyKey": "flexsis-ch-6",
+  "companyName": "Flexsis SA",
+  "companyHost": "flexsis.ch",
+  "verifiedEmployerDomain": "flexsis.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.flexsis.ch/emploi/640556444-responsable-dexploitation-electrique-h-f-x-fr/"
+  ],
+  "detailTemplate": "/emploi/640556444-responsable-dexploitation-electrique-h-f-x-fr/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "RESPONSABLE D’EXPLOITATION ÉLECTRIQUE (H/F/X)"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-22T13:39:03.560Z",
+  "candidateKey": "flexsis@monthey"
+}

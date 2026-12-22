@@ -1,0 +1,27 @@
+{
+  "companyKey": "work24-com-2",
+  "companyName": "work24.com ag",
+  "companyHost": "work24.com",
+  "verifiedEmployerDomain": "work24.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.work24.com/fuer-stellensuchende/jobs/"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 163,
+  "sampleTitles": [
+    "Anlagenführer /-in 9015 St. Gallen per sofort oder nach Vereinbarung",
+    "Schreiner/in 9200 Gossau per sofort oder nach Vereinbarung",
+    "CNC-Abkanter/-in 9464 Ruethi per sofort oder nach Vereinbarung",
+    "Kranführer gesucht 9524 Zuzwil per sofort oder nach Vereinbarung",
+    "Schweisser*in 9204 Andwil per sofort oder nach Vereinbarung"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-22T13:38:47.202Z",
+  "candidateKey": "work24-com@st-gallen"
+}

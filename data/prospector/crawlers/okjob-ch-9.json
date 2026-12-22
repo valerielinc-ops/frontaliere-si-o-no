@@ -1,0 +1,27 @@
+{
+  "companyKey": "okjob-ch-9",
+  "companyName": "OK Job SA",
+  "companyHost": "okjob.ch",
+  "verifiedEmployerDomain": "okjob.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.okjob.ch/offres-demplois/"
+  ],
+  "detailTemplate": "/de/jobangebote/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 15,
+  "sampleTitles": [
+    "22.12.2026 / 43913 Soleure / Temporaire Qualitätsprüfer/in 100% Für unseren renommierten Kunden in der Region Solothurn, welcher im industriellen Bereich tätig",
+    "22.12.2026 / 43948 Soleure / Fixe Elektroinstallateur oder Elektromonteur (m/w/d) Für unseren renommierten Kunden im Raum Solothurn, suchen wir per sofort oder",
+    "22.12.2026 / 44239 Soleure / Try and Hire Mitarbeiter/in Futtermittelproduktion 100% Für unseren renommierten Kunden im Raum Solothurn, welcher im Bereich Erfah",
+    "22.12.2026 / 43902 Soleure / Temporaire Sachbearbeiter/in Stellenbeschreibung: Für unseren renommierten Kunden in der Region Solothurn, welcher sich im Bereich",
+    "22.12.2026 / 43903 Soleure / Temporaire Produktionsmitarbeiter/in Stellenbeschreibung: Für unseren renommierten Kunden im Raum Solothurn, welcher sich im Bereic"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-22T13:38:35.722Z",
+  "candidateKey": "ok-job@la-chaux-de-fonds"
+}

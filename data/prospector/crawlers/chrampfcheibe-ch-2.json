@@ -1,0 +1,27 @@
+{
+  "companyKey": "chrampfcheibe-ch-2",
+  "companyName": "Chrampfcheibe Dommen Nadig AG",
+  "companyHost": "chrampfcheibe.ch",
+  "verifiedEmployerDomain": "chrampfcheibe.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://chrampfcheibe.ch/jobs"
+  ],
+  "detailTemplate": "/stellenbeschreibung/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 643,
+  "sampleTitles": [
+    "Abdichter/in EFZ Luzern Temporär",
+    "Abteilungsleiter/in Service Sanitär Oberdorf NW Festanstellung",
+    "Allrounder Monteur Obwalden Try-and-Hire",
+    "Allrounder Monteur Malters Try-and-Hire",
+    "Allrounder Monteur Emmen Try-and-Hire"
+  ],
+  "canton": "NW",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-22T13:43:12.999Z",
+  "candidateKey": "chrampfcheibe-dommen-nadig@stans"
+}

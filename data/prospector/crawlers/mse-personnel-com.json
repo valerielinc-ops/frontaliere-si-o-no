@@ -1,0 +1,27 @@
+{
+  "companyKey": "mse-personnel-com",
+  "companyName": "Mse Personnel Service",
+  "companyHost": "mse-personal.com",
+  "verifiedEmployerDomain": "mse-personnel.com",
+  "platform": "mse-personal.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.mse-personal.com/mse-seek-find/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 103,
+  "sampleTitles": [
+    "Produktionsleiter/in Schreinerei (m/w/d)",
+    "Baumaschinenmechaniker (m/w/d)",
+    "Fassadenmonteur (m/w/d)",
+    "Steinmetz (m/w/d)",
+    "Oberflächenveredler/Folierer (m/w/d)"
+  ],
+  "canton": "GE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-22T13:38:08.232Z",
+  "candidateKey": "mse-personnel-service@geneve"
+}

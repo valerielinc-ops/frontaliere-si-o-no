@@ -1,0 +1,25 @@
+{
+  "companyKey": "cinema8-ch",
+  "companyName": "Die Cinema 8 AG",
+  "companyHost": "cinema8.ch",
+  "verifiedEmployerDomain": "cinema8.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://cinema8.ch/stellen/"
+  ],
+  "detailTemplate": "/stellen/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Zum Stellenbeschrieb",
+    "Zum Stellenbeschrieb",
+    "Zum Stellenbeschrieb"
+  ],
+  "canton": "AG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-22T13:42:54.650Z",
+  "candidateKey": "die-cinema-8@schoftland"
+}

@@ -1,0 +1,25 @@
+{
+  "companyKey": "monnin-ch",
+  "companyName": "MONNIN SA",
+  "companyHost": "monnin.ch",
+  "verifiedEmployerDomain": "monnin.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.monnin.ch/carrieres/"
+  ],
+  "detailTemplate": "/carrieres/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Voir le poste",
+    "Voir le poste",
+    "Voir le poste"
+  ],
+  "canton": "BE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-22T13:44:50.772Z",
+  "candidateKey": "monnin@sonceboz-sombeval"
+}

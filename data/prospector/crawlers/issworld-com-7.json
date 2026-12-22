@@ -1,0 +1,27 @@
+{
+  "companyKey": "issworld-com-7",
+  "companyName": "ISS Facility Services AG",
+  "companyHost": "jobs.issworld.com",
+  "verifiedEmployerDomain": "issworld.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobs.issworld.com/search/?createNewAlert=false"
+  ],
+  "detailTemplate": "/job/*/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 20,
+  "sampleTitles": [
+    "OTC Accountant",
+    "RTR Accountant",
+    "PTP Junior Associate",
+    "Payroll Controller hos ISS Danmark",
+    "ISS søger en servicemedarbejder til kundelokation i Skanderborg"
+  ],
+  "canton": "AI",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-22T13:43:09.543Z",
+  "candidateKey": "iss-facility-services@st-gallen"
+}
