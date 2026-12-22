@@ -197,6 +197,15 @@ describe('L5 Decision Moments', () => {
     expect(issues).toHaveLength(1);
   });
 
+  it('accepts a crossing nobody measured without a source', () => {
+    const unmeasured = {
+      waitQuality: 'unavailable', waitTimeMinutes: null, approachMinutes: null,
+      totalCrossingMinutes: null, status: null, lastUpdate: NOW.toISOString(),
+    };
+    const verdict = validate({ border: border({ perCrossing: { sempione: unmeasured } }) });
+    expect(verdict.issues.filter((issue: string) => issue.startsWith('border'))).toEqual([]);
+  });
+
   it('exports an explicit partial outcome when telemetry is unavailable', async () => {
     const source = tempSource(null);
     const reportDir = path.join(source.dir, 'report');

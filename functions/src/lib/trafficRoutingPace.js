@@ -47,8 +47,8 @@ export function routedCrossingAllowance({ budget, used, now }) {
 /**
  * I nomi dei valichi che ricevono il routing di questo giro. I prioritari sono
  * fissi; nel primo gruppo che non entra per intero (resto del Ticino, poi gli
- * altri cantoni) la finestra scorre col turno, così nessun valico resta senza
- * misura per tutto il mese.
+ * altri cantoni) la finestra scorre col turno: con un tetto che supera i
+ * prioritari nessun valico resta senza misura per tutto il mese.
  *
  * @param {Array<{name: string, canton?: string}>} crossings
  * @param {number} allowance

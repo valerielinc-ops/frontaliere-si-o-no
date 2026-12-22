@@ -113,10 +113,11 @@ if (collected === 0) {
 // rule: a run that fails here must not have persisted a partial snapshot.
 // Paced crossings asked no router: the failure share is over the others.
 if (!runIsPublishable(collected - paced, errors)) {
-  const failRate = errors / (collected - paced + errors);
+  const polled = collected - paced + errors;
+  const failRate = polled > 0 ? errors / polled : 1;
   console.error(
     `⚠️ High failure rate: ${collected} crossings collected, ${errors} crossings failed `
-    + `of ${collected - paced + errors} polled (${(failRate * 100).toFixed(1)}% of crossings, `
+    + `of ${polled} polled (${(failRate * 100).toFixed(1)}% of crossings, `
     + `ceiling ${(MAX_CROSSING_FAILURE_RATE * 100).toFixed(1)}%)`,
   );
   process.exit(1);
