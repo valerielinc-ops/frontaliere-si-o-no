@@ -8,12 +8,13 @@ export const ARTICLE_LAYOUT_CONFIG_FETCHED_AT_HEADER = 'X-Article-Layout-Config-
 
 export function resolveArticleLayoutPreviewExpiry(
  flag: string | undefined,
- headers: Pick<Headers, 'get'>,
+ headers: Pick<Headers, 'get'> | undefined,
  now: number,
  ttlMs: number,
 ): number | null {
+ if (flag !== 'true' || !headers) return null;
  const fetchedAt = headers.get(ARTICLE_LAYOUT_CONFIG_FETCHED_AT_HEADER);
- if (flag !== 'true' || !fetchedAt || !/^\d+$/.test(fetchedAt)) return null;
+ if (!fetchedAt || !/^\d+$/.test(fetchedAt)) return null;
  const templateTime = Number(fetchedAt);
  if (!Number.isSafeInteger(templateTime) || templateTime <= 0 || templateTime > now) return null;
 
