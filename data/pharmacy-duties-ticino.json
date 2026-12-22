@@ -7,8 +7,8 @@
     "https://www.ofct.ch/biasca-e-valli/",
     "https://www.farmacielocarnese.ch/"
   ],
-  "_fetchedAt": "2026-12-22T22:59:47.411Z",
-  "_lastSuccessfulFetchAt": "2026-12-22T22:59:47.411Z",
+  "_fetchedAt": "2026-12-22T23:50:37.046Z",
+  "_lastSuccessfulFetchAt": "2026-12-22T23:50:37.046Z",
   "_errors": [
     "locarnese: 1 Locarnese row(s) have no unique Ticino catalogue identity"
   ],
@@ -31,6 +31,19 @@
   "_allRegionsFailed": false,
   "duties": [
     {
+      "id": "ti-duty-mendrisiotto-2026-12-15T07-00-00-000Z-ti-nuova-emilio-chiesa-chiasso",
+      "pharmacyId": "ti-nuova-emilio-chiesa-chiasso",
+      "coverageType": "region",
+      "coverageName": "Mendrisiotto",
+      "startsAt": "2026-12-15T07:00:00.000Z",
+      "endsAt": "2026-12-19T07:00:00.000Z",
+      "dutyType": "day",
+      "status": "expired",
+      "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
+      "sourceType": "official",
+      "fetchedAt": "2026-12-22T23:50:37.046Z"
+    },
+    {
       "id": "ti-duty-mendrisiotto-2026-12-19T07-00-00-000Z-ti-amavita-centro-breggia-balerna",
       "pharmacyId": "ti-amavita-centro-breggia-balerna",
       "coverageType": "region",
@@ -41,7 +54,7 @@
       "status": "expired",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2026-12-22T07-00-00-000Z-ti-santa-chiara-vacallo",
@@ -54,8 +67,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2026-12-25T07-00-00-000Z-ti-stazione-mendrisio-mendrisio",
@@ -68,8 +81,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2026-12-26T07-00-00-000Z-ti-coop-vitality-mendrisio-mendrisio",
@@ -82,8 +95,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2026-12-29T07-00-00-000Z-ti-quattrini-mendrisio",
@@ -96,8 +109,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2027-01-01T07-00-00-000Z-ti-ferrari-mendrisio",
@@ -110,8 +123,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2027-01-02T07-00-00-000Z-ti-alchemilla-mendrisio",
@@ -124,8 +137,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2027-01-05T07-00-00-000Z-ti-pestoni-stabio",
@@ -138,8 +151,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2027-01-09T07-00-00-000Z-ti-signer-stabio",
@@ -152,8 +165,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2027-01-12T07-00-00-000Z-ti-accademia-mendrisio",
@@ -166,8 +179,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2027-01-16T07-00-00-000Z-ti-centrale-chiasso-chiasso",
@@ -180,8 +193,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2027-01-19T07-00-00-000Z-ti-bernasconi-coldrerio",
@@ -194,8 +207,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-mendrisiotto-2027-01-23T07-00-00-000Z-ti-santo-stefano-rancate",
@@ -208,22 +221,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
-    },
-    {
-      "id": "ti-duty-mendrisiotto-2027-01-26T07-00-00-000Z-ti-chiassese-farmadomo-chiasso",
-      "pharmacyId": "ti-chiassese-farmadomo-chiasso",
-      "coverageType": "region",
-      "coverageName": "Mendrisiotto",
-      "startsAt": "2027-01-26T07:00:00.000Z",
-      "endsAt": "2027-01-30T07:00:00.000Z",
-      "dutyType": "day",
-      "status": "verified",
-      "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
-      "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2026-12-12T07-00-00-000Z-ti-farmacia-benu-viganello-lugano",
@@ -236,7 +235,7 @@
       "status": "expired",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2026-12-19T07-00-00-000Z-ti-farmacia-centrale-lugano",
@@ -249,8 +248,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2026-12-24T07-00-00-000Z-ti-farmacia-amavita-lugano-lugano",
@@ -263,8 +262,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2026-12-26T07-00-00-000Z-ti-farmacia-victoria-lac-lugano",
@@ -277,8 +276,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2026-12-31T07-00-00-000Z-ti-farmacia-contrada-dei-patrizi-molino-nuovo-lugano",
@@ -291,8 +290,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2027-01-02T07-00-00-000Z-ti-farmacia-luganese-lugano",
@@ -305,8 +304,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2027-01-05T07-00-00-000Z-ti-farmacia-ticinese-lugano",
@@ -319,8 +318,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2027-01-09T07-00-00-000Z-ti-farmacia-san-carlo-breganzona",
@@ -333,8 +332,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2027-01-16T07-00-00-000Z-ti-farmacia-san-nicolao-lugano",
@@ -347,8 +346,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2027-01-23T07-00-00-000Z-ti-farmacia-di-pregassona-pregassona",
@@ -361,8 +360,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2027-01-30T07-00-00-000Z-ti-farmacia-d-antonio-lugano",
@@ -375,8 +374,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-luganese-2027-02-06T07-00-00-000Z-ti-farmacia-torre-lugano",
@@ -389,8 +388,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/luganese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2026-12-11T17-30-00-000Z-ti-nord-sa-bellinzona",
@@ -403,7 +402,7 @@
       "status": "expired",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2026-12-18T17-30-00-000Z-ti-benu-farmacia-sagittario-bellinzona",
@@ -416,8 +415,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2026-12-25T08-00-00-000Z-ti-cugini-giubiasco",
@@ -430,8 +429,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2026-12-26T08-00-00-000Z-ti-fenice-giubiasco",
@@ -444,8 +443,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2026-12-27T08-00-00-000Z-ti-semine-bellinzona",
@@ -458,8 +457,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-01T17-30-00-000Z-ti-s-gottardo-bellinzona",
@@ -472,8 +471,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-03T17-30-00-000Z-ti-mgm-azione-bellinzona",
@@ -486,8 +485,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-05T17-30-00-000Z-ti-camorino-camorino",
@@ -500,8 +499,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-08T17-30-00-000Z-ti-moesa-castione",
@@ -514,8 +513,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-11T17-30-00-000Z-ti-al-ponte-sementina",
@@ -528,8 +527,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-15T17-30-00-000Z-ti-castione-castione",
@@ -542,8 +541,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-18T17-30-00-000Z-ti-san-rocco-bellinzona",
@@ -556,8 +555,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-22T17-30-00-000Z-ti-benu-bellinzona-bellinzona",
@@ -570,8 +569,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-bellinzonese-2027-01-25T17-30-00-000Z-ti-pedrazzetti-giubiasco",
@@ -584,8 +583,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/bellinzonese/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2026-12-11T17-00-00-000Z-ti-rondi-biasca",
@@ -598,7 +597,7 @@
       "status": "expired",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2026-12-18T17-00-00-000Z-ti-stazione-biasca",
@@ -611,8 +610,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2026-12-24T17-00-00-000Z-ti-grassi-faido",
@@ -625,8 +624,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2026-12-25T17-00-00-000Z-ti-visagno-claro",
@@ -639,8 +638,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2026-12-26T17-00-00-000Z-ti-moderna-bodio",
@@ -653,8 +652,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2027-01-01T17-00-00-000Z-ti-farmacia-blenio-malvaglia",
@@ -667,8 +666,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2027-01-02T17-00-00-000Z-ti-delle-alpi-faido",
@@ -681,8 +680,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2027-01-05T17-00-00-000Z-ti-moderna-bodio",
@@ -695,8 +694,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2027-01-08T17-00-00-000Z-ti-amavita-biasca-biasca",
@@ -709,8 +708,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2027-01-15T17-00-00-000Z-ti-pharmantica-biasca",
@@ -723,8 +722,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2027-01-22T17-00-00-000Z-ti-martinoli-dongio",
@@ -737,8 +736,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-biasca-e-valli-2027-01-29T17-00-00-000Z-ti-grassi-faido",
@@ -751,8 +750,8 @@
       "status": "verified",
       "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
       "sourceType": "official",
-      "fetchedAt": "2026-12-22T22:59:47.411Z",
-      "verifiedAt": "2026-12-22T22:59:47.411Z"
+      "fetchedAt": "2026-12-22T23:50:37.046Z",
+      "verifiedAt": "2026-12-22T23:50:37.046Z"
     },
     {
       "id": "ti-duty-locarnese-2026-12-04T17-30-00-000Z-ti-ofct-6648-farmacia-benu-minusio-minusio",
@@ -898,13 +897,13 @@
     "snapshots": {
       "catalogue": {
         "path": "data/pharmacies-ticino-complete.json",
-        "sha256": "d356fab6cae137a577399ce6949b53e3ad969fc72123ddb13c215cd233f1d2a4",
-        "fetchedAt": "2026-12-22T23:00:43.008Z"
+        "sha256": "3241047587c2b165cfff38a559751e97f2bb044de9743d93918557c54df830fc",
+        "fetchedAt": "2026-12-22T23:51:33.858Z"
       },
       "duties": {
         "path": "data/pharmacy-duties-ticino.json",
-        "sha256": "1ee66bf88bfd0992012910cce163a95f096dc889b9c5120939c136cc0b8dddbf",
-        "fetchedAt": "2026-12-22T22:59:47.411Z"
+        "sha256": "8c82258f11e0835cef96f842611c79da7bdde1ee4ba0b9d3ef91ff07100bda3b",
+        "fetchedAt": "2026-12-22T23:50:37.046Z"
       }
     },
     "regions": {
@@ -912,7 +911,7 @@
         "name": "Mendrisiotto",
         "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
         "dutyCount": 14,
-        "fetchedAt": "2026-12-22T22:59:47.411Z",
+        "fetchedAt": "2026-12-22T23:50:37.046Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -922,7 +921,7 @@
         "name": "Luganese",
         "sourceUrl": "https://www.ofct.ch/luganese/",
         "dutyCount": 12,
-        "fetchedAt": "2026-12-22T22:59:47.411Z",
+        "fetchedAt": "2026-12-22T23:50:37.046Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -932,7 +931,7 @@
         "name": "Bellinzonese",
         "sourceUrl": "https://www.ofct.ch/bellinzonese/",
         "dutyCount": 14,
-        "fetchedAt": "2026-12-22T22:59:47.411Z",
+        "fetchedAt": "2026-12-22T23:50:37.046Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -942,7 +941,7 @@
         "name": "Biasca e Valli",
         "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
         "dutyCount": 12,
-        "fetchedAt": "2026-12-22T22:59:47.411Z",
+        "fetchedAt": "2026-12-22T23:50:37.046Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -959,6 +958,6 @@
         "preserved": true
       }
     },
-    "releaseId": "pharmacy-v1-9f8e6ac40d1bb74bf2e81ab19ea82c3f754a078120e0da207da41b52b3f11499"
+    "releaseId": "pharmacy-v1-61ecc18897848f6b183fb3fb92c58a717dd2d81a10cc7753b8acd1331dd0b298"
   }
 }
