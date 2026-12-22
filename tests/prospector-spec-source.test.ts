@@ -4,7 +4,7 @@
  * stesso sito.
  */
 import { describe, expect, it } from 'vitest';
-import { createSourceClaims, specSourceKey } from '../scripts/lib/prospector/spec-source.mjs';
+import { createSourceClaims, onePerSource, specSourceKey } from '../scripts/lib/prospector/spec-source.mjs';
 import { evaluatePromotion, selectForPromotion } from '../scripts/lib/prospector/promotion-gate.mjs';
 
 const LISTING = 'https://www.example-agenzia.ch/offerte/';
@@ -90,5 +90,43 @@ describe('fonte di uno spec', () => {
     expect(blocked).toHaveLength(1);
     expect(blocked[0].checks.sourceFree).toBe(false);
     expect(capped).toBe(0);
+  });
+});
+
+describe('one spec per source in VALIDATE', () => {
+  const spec = (companyKey: string, url = LISTING) => ({ companyKey, seedUrls: [url] });
+  const rows: Record<string, { status: string; validationHistory?: { at: string; verdict: string }[] }> = {
+    'a-nuovo': { status: 'synthesized' },
+    'b-buono': { status: 'validated', validationHistory: [{ at: '2026-10-02T00:00:00Z', verdict: 'good' }] },
+    'c-promosso': { status: 'promoted' },
+    'd-vecchio': { status: 'validated', validationHistory: [{ at: '2026-10-01T00:00:00Z', verdict: 'weak' }] },
+    'e-debole': { status: 'validated', validationHistory: [{ at: '2026-10-05T00:00:00Z', verdict: 'weak' }] },
+  };
+  const candidateFor = (item: { companyKey: string }) => rows[item.companyKey];
+  const keys = (specs: { companyKey: string }[]) => specs.map((item) => item.companyKey);
+
+  it('keeps the promoted one, then the good one, then the longest waiting', () => {
+    const all = Object.keys(rows).map((key) => spec(key));
+    expect(keys(onePerSource(all, { candidateFor }))).toEqual(['c-promosso']);
+    expect(keys(onePerSource(all.filter((s) => s.companyKey !== 'c-promosso'), { candidateFor }))).toEqual(['b-buono']);
+    expect(keys(onePerSource([spec('e-debole'), spec('d-vecchio')], { candidateFor }))).toEqual(['d-vecchio']);
+  });
+
+  it('lets the twin run while the representative is in backoff', () => {
+    const chosen = onePerSource([spec('b-buono'), spec('d-vecchio')], {
+      candidateFor, isDue: (item) => item.companyKey !== 'b-buono',
+    });
+    expect(keys(chosen)).toEqual(['d-vecchio']);
+  });
+
+  it('skips a source read in production, except to clear a promoted candidate', () => {
+    const sourceOwners = new Map([[specSourceKey(spec('x')), 'x-in-produzione']]);
+    expect(keys(onePerSource([spec('b-buono'), spec('c-promosso')], { candidateFor, sourceOwners })))
+      .toEqual(['c-promosso']);
+  });
+
+  it('never merges different pages or specs without a readable source', () => {
+    const specs = [spec('a-nuovo'), spec('b-buono', LISTING + '?sede=2'), { companyKey: 'd-vecchio', seedUrls: [] }];
+    expect(keys(onePerSource(specs, { candidateFor }))).toEqual(['a-nuovo', 'b-buono', 'd-vecchio']);
   });
 });

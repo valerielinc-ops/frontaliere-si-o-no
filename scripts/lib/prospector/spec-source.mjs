@@ -61,6 +61,47 @@ export function createSourceClaims() {
 }
 
 /**
+ * Un solo spec per fonte nel giro di VALIDATE: due spec sulla stessa pagina
+ * annunci misurano le stesse offerte e occupano due slot. Passa prima chi e'
+ * `promoted`, poi chi ha l'ultima misura buona, poi chi aspetta da piu' tempo,
+ * quindi i gemelli si alternano nei giri. Una fonte gia' letta in produzione
+ * non si rimisura, salvo per un `promoted`, che deve poter uscire dalla coda.
+ *
+ * @param {Record<string, any>[]} specs
+ * @param {{ candidateFor: (spec: any) => any, sourceOwners?: Map<string, string>, isDue?: (spec: any) => boolean }} context
+ * @returns {Record<string, any>[]} gli spec scelti, nell'ordine ricevuto
+ */
+export function onePerSource(specs, { candidateFor, sourceOwners = new Map(), isDue = () => true }) {
+  const rank = (spec) => {
+    const candidate = candidateFor(spec);
+    const last = candidate?.validationHistory?.at(-1);
+    let tier = 0;
+    if (candidate?.status === 'promoted') tier = 2;
+    else if (last?.verdict === 'good') tier = 1;
+    return { tier, since: String(last?.date || last?.at || '') };
+  };
+  const better = (a, b) => {
+    const [x, y] = [rank(a), rank(b)];
+    return (y.tier - x.tier || x.since.localeCompare(y.since)
+      || String(a.companyKey).localeCompare(String(b.companyKey))) < 0;
+  };
+  const chosen = new Map();
+  const unkeyed = [];
+  for (const spec of specs) {
+    const sourceKey = specSourceKey(spec);
+    if (!sourceKey) { unkeyed.push(spec); continue; }
+    const owner = sourceOwners.get(sourceKey);
+    if (owner && owner !== spec.companyKey && candidateFor(spec)?.status !== 'promoted') continue;
+    // Chi e' in backoff non toglie il posto al gemello che puo' girare oggi.
+    if (!isDue(spec)) continue;
+    const current = chosen.get(sourceKey);
+    if (!current || better(spec, current)) chosen.set(sourceKey, spec);
+  }
+  const kept = new Set([...unkeyed, ...chosen.values()]);
+  return specs.filter((spec) => kept.has(spec));
+}
+
+/**
  * I candidati `promoted` la cui chiave crawler ha una spec che dichiara, in
  * `candidateKey`, un altro candidato. Nessun giro li rimisura: la loro prova
  * scade e il gate li scarta per sempre.

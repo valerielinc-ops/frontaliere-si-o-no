@@ -63,7 +63,7 @@ import {
   promotionQueueFailures,
 } from './lib/prospector/promotion-gate.mjs';
 import { loadCoverage, tenantHostOwner } from './lib/prospector/coverage.mjs';
-import { findSpeclessPromotedTwins, promotionSourceContext } from './lib/prospector/spec-source.mjs';
+import { findSpeclessPromotedTwins, onePerSource, promotionSourceContext } from './lib/prospector/spec-source.mjs';
 import { loadSourceHostOwnership } from './lib/crawler-source-hosts.mjs';
 import {
   alignCandidateQualityContractVersion,
@@ -306,17 +306,22 @@ const productionAuditSpecs = prioritizeProductionAuditSpecs(productionAuditCandi
   adapterVersionFor: (spec) => sourceAdapterVersionFor(sourceCrawlerAdapterFor(spec)),
   previousValidationForSpec,
 }).slice(0, PRODUCTION_AUDIT_LIMIT);
-const deferredForBackoff = specs.filter((spec) => {
+const inBackoff = (spec) => {
   const retryState = validationRetryStateForSpec(spec);
-  const adapterVersion = sourceAdapterVersionFor(sourceCrawlerAdapterFor(spec));
-  return retryState && !isValidationRetryDue(retryState, scheduledAt, {
+  return Boolean(retryState) && !isValidationRetryDue(retryState, scheduledAt, {
     qualityContractVersion: qualityContractVersionOf(spec),
-    sourceAdapterVersion: adapterVersion,
+    sourceAdapterVersion: sourceAdapterVersionFor(sourceCrawlerAdapterFor(spec)),
   });
-}).length;
+};
+const deferredForBackoff = specs.filter(inBackoff).length;
+const uniqueSpecs = onePerSource(regularSpecs, {
+  candidateFor: candidateForSpec,
+  sourceOwners: promotionContext.sourceOwners,
+  isDue: (spec) => !inBackoff(spec),
+});
 specs = [
   ...productionAuditSpecs,
-  ...prioritizeValidationSpecs(regularSpecs, candidateForSpec, {
+  ...prioritizeValidationSpecs(uniqueSpecs, candidateForSpec, {
   limit,
   date: scheduledAt,
   adapterVersionFor: (spec) => sourceAdapterVersionFor(sourceCrawlerAdapterFor(spec)),
