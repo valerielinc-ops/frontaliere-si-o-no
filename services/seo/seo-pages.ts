@@ -1186,12 +1186,12 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  ]
  },
  exchange: {
- title: 'Cambio Franco Euro 2026: Tasso Oggi, Spread Wise vs Revolut',
- h1: 'Cambio franco-euro 2026: tasso del giorno e confronto spread',
- description: 'Cambio franco-euro 2026: tasso interbancario del giorno, confronto spread Wise, Revolut, PostFinance, UBS. Commissioni 0,3-3%, calcolatore risparmio su stipendio CHF.',
- keywords: 'cambio franco euro, cambio chf eur oggi, cambio franco svizzero euro, tasso franco euro 2026, wise tasso cambio, revolut commissioni, spread cambio valuta, postfinance cambio valuta, ubs cambio, n26 trasferimenti, miglior cambio svizzera italia, commissioni cambio valuta, calcolo risparmio cambio',
- ogTitle: 'Cambio Franco Euro 2026 — Tasso Oggi + Confronto Spread',
- ogDescription: '💱 Cambio franco-euro 2026: tasso interbancario del giorno, spread a confronto tra 6 provider (Wise, Revolut, PostFinance, UBS, Raiffeisen, N26), calcolatore commissioni.',
+ title: "Cambio franco-euro: tasso di riferimento e commissioni",
+ h1: "Cambio franco-euro: tasso di riferimento e commissioni",
+ description: "Converti franchi svizzeri in euro al tasso di riferimento con fonte e data. Consulta lo storico e stima il risultato con una commissione in CHF o EUR.",
+ keywords: "cambio franco euro, conversione chf eur, tasso di riferimento franco euro, storico chf eur, commissioni cambio valuta",
+ ogTitle: "Cambio franco-euro: tasso di riferimento e commissioni",
+ ogDescription: "Converti franchi svizzeri in euro al tasso di riferimento con fonte e data. Consulta lo storico e stima il risultato con una commissione in CHF o EUR.",
  canonicalPath: '/compara-servizi/cambio-franco-euro/',
  structuredData: [
  {
@@ -1199,7 +1199,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Comparatore Cambio Franco Euro",
  "url": `${BASE_URL}/compara-servizi/cambio-franco-euro/`,
- "description": "Confronto tassi di cambio franco-euro tra 6 provider (Wise, Revolut, PostFinance, UBS, Raiffeisen, N26) con tabella spread e calcolatore commissioni.",
+ "description": "Converti franchi svizzeri in euro al tasso di riferimento con fonte e data. Consulta lo storico e stima il risultato con una commissione in CHF o EUR.",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -1221,20 +1221,16 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "value": "1",
  "unitCode": "CHF"
  }
- },
- "exchangeRateSpread": { "@type": "MonetaryAmount", "currency": "CHF", "minValue": 0.3, "maxValue": 3, "description": "Costo in CHF per ogni 100 CHF cambiati, a seconda del provider" }
+ }
  },
  {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Qual è lo spread medio per cambiare franchi svizzeri in euro?", "acceptedAnswer": { "@type": "Answer", "text": "Lo spread medio sul cambio franco-euro varia dallo 0,3% dei servizi online (Wise, Revolut) fino al 3% delle banche tradizionali. Su uno stipendio frontaliere di CHF 5.000/mese la differenza tra spread 0,3% e spread 3% è di CHF 135 al mese (CHF 1.620 all'anno), una somma non trascurabile che giustifica l'apertura di un conto multivaluta online." } },
- { "@type": "Question", "name": "Qual è il miglior servizio per cambiare franchi svizzeri in euro?", "acceptedAnswer": { "@type": "Answer", "text": "Wise e Revolut offrono generalmente i tassi più vantaggiosi con commissioni tra 0,3% e 0,5% sul tasso mid-market. PostFinance applica uno spread dell'1,5-2%, UBS e Credit Suisse dell'1-2,5%. Le casse Raiffeisen cantonali si fermano tipicamente all'1-1,5%. N26 applica un tasso vicino al mid-market con cambio mensile gratuito fino a €30.000 per i piani You/Metal." } },
- { "@type": "Question", "name": "Quanto costa trasferire CHF in EUR con Wise?", "acceptedAnswer": { "@type": "Answer", "text": "Wise applica una commissione trasparente dello 0,3-0,6% sul tasso di cambio mid-market reale. Per un trasferimento di CHF 5.000 il costo tipico è CHF 15-30. Il servizio offre anche un conto multivaluta gratuito con IBAN svizzero e IBAN europeo, permettendo di ricevere lo stipendio in CHF e convertirlo a scelta del titolare." } },
- { "@type": "Question", "name": "Conviene cambiare lo stipendio frontaliere in banca o con servizi online?", "acceptedAnswer": { "@type": "Answer", "text": "I servizi online come Wise e Revolut sono generalmente più convenienti. Su uno stipendio mensile di CHF 5.000 il risparmio rispetto a una banca tradizionale può essere di CHF 50-150 al mese. Tuttavia, le banche offrono strumenti aggiuntivi (piani d'investimento, mutui, conto business) che i servizi online non coprono. Una strategia ottimale è tenere il conto stipendio presso la banca svizzera e cambiare tramite Wise/Revolut solo la quota da trasferire in Italia." } },
- { "@type": "Question", "name": "Quando è il momento migliore per cambiare CHF in EUR?", "acceptedAnswer": { "@type": "Answer", "text": "Il tasso franco-euro fluttua quotidianamente. Il franco tende a rafforzarsi nei periodi di instabilità finanziaria globale. Conviene impostare alert sui provider (Wise Rate Alerts, Revolut Rate Alert) per notifica al superamento di soglie predefinite. Evitare i cambi nei weekend e nelle ore notturne quando gli spread sono più ampi per bassa liquidità interbancaria." } },
- { "@type": "Question", "name": "Quanto si risparmia usando Revolut Premium o Wise Borderless?", "acceptedAnswer": { "@type": "Answer", "text": "Revolut Premium (€9,99/mese) dà cambio al tasso mid-market illimitato e 3 prelievi ATM gratuiti al mese; Wise Borderless è gratuito con commissione per trasferimento. Per frontalieri che trasferiscono CHF 3.000-7.000/mese, Revolut Premium si ripaga oltre i CHF 3.500/mese di cambio grazie all'azzeramento dello spread; per importi minori Wise resta la scelta più economica." } },
- { "@type": "Question", "name": "Le commissioni di cambio sono detraibili dalle tasse italiane?", "acceptedAnswer": { "@type": "Answer", "text": "No, le commissioni di cambio valuta applicate a spese personali (stipendio frontaliere convertito per spese familiari) non sono deducibili dall'IRPEF italiana. Possono invece essere spesabili per chi ha una partita IVA italiana o un'attività professionale: in quel caso la commissione rientra tra le spese bancarie deducibili al 100%. Conservare sempre l'estratto conto che dettaglia la commissione sul cambio per eventuale contraddittorio con l'Agenzia delle Entrate." } }
+ { "@type": "Question", "name": "Come si calcola il controvalore di riferimento?", "acceptedAnswer": { "@type": "Answer", "text": "Moltiplica l’importo in CHF per il tasso espresso in EUR per 1 CHF. La pagina mostra data e fonte dello snapshot." } },
+ { "@type": "Question", "name": "Come si calcola la stima dopo la commissione?", "acceptedAnswer": { "@type": "Answer", "text": "Se la commissione è in CHF, sottraila prima della conversione. Se è in EUR, sottraila dal controvalore già convertito. Il calcolo usa il costo che inserisci." } },
+ { "@type": "Question", "name": "Come confronto due preventivi di cambio?", "acceptedAnswer": { "@type": "Answer", "text": "Richiedi preventivi per lo stesso importo, metodo di pagamento e modalità di accredito. Confronta gli euro accreditati e verifica eventuali costi esterni e validità." } },
+ { "@type": "Question", "name": "Che cosa mostra lo storico del cambio?", "acceptedAnswer": { "@type": "Answer", "text": "Lo storico documenta i tassi di riferimento rilevati nel periodo selezionato. Per conoscere l’importo effettivo di un trasferimento, verifica il preventivo prima di confermare." } }
  ]
  }
  ]

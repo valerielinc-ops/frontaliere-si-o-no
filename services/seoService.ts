@@ -1165,7 +1165,7 @@ const SEO_SECTION_TITLE_KEY_MAP: Record<string, string> = {
  'parental-leave': 'comparators.parentalLeave',
  residency: 'comparators.residency',
  salaryQuiz: 'salaryQuiz.navLabel',
- exchange: 'comparators.exchange',
+ exchange: 'seo.exchange.title',
  traffic: 'comparators.traffic',
  mobile: 'comparators.mobile',
  banks: 'seo.banks.title',

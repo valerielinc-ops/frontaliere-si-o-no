@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
-import { ArrowRightLeft, TrendingDown, TrendingUp, AlertCircle, CheckCircle2, Info, DollarSign, Percent, Calculator, RefreshCw, Share2, Check, ArrowLeftRight, ChartBar, BarChart3 } from 'lucide-react';
+import { ArrowRightLeft, AlertCircle, Info, Calculator, RefreshCw, Share2, Check, ArrowLeftRight, ChartBar, BarChart3 } from 'lucide-react';
 import { Analytics } from '@/services/analytics';
 import { useTranslation, getLocale } from '@/services/i18n';
 import { buildExchangeHubPath } from '@/services/exchangeSsgPaths';
@@ -9,6 +9,7 @@ import AffiliateLink from '@/components/shared/AffiliateLink';
 import RevenueNote from '@/components/shared/RevenueNote';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '@/constants';
+import { source as exchangeReferenceSource } from '@/data/exchange-rate-snapshot.json';
 import { buildSpreadExample } from '@/services/spreadExample';
 import { reportCaughtError } from '@/services/errorReporter';
 import { lazyRetry } from '@/services/lazyRetry';
@@ -71,14 +72,7 @@ import { AD_SLOTS } from '@/services/adsenseSlots';
 interface ExchangeProvider {
  name: string;
  slug: string;
- commission: number; // Flat fee in CHF
- commissionPercent: number; // Percentage fee
- exchangeRateMarkup: number; // Markup over real rate (e.g., 0.01 = 1%)
- minAmount: number;
- maxAmount: number;
- transferTime: string;
  color: string;
- features: string[];
  type: 'neobank' | 'traditional' | 'service';
  referralUrl?: string; // Optional referral link
  /**
@@ -87,8 +81,6 @@ interface ExchangeProvider {
   * instead of linking the referral URL directly. Redirect target unchanged.
   */
  goId?: string;
- transferTimeKey: string;
- featureKeys: string[];
 }
 
 /** /go/-routed href for a referral provider (falls back to the direct URL). */
@@ -104,199 +96,92 @@ const providers: ExchangeProvider[] = [
  {
  name: 'Wise (TransferWise)',
  slug: 'wise',
- commission: 0,
- commissionPercent: 0.25, // Placeholder, calcolato dinamicamente
- exchangeRateMarkup: 0, // Uses real mid-market rate
- minAmount: 1,
- maxAmount: 1000000,
- transferTime: '1-2 giorni lavorativi',
- transferTimeKey: '1_2_business_days',
  color: 'from-success-strong to-info-strong',
- features: ['Tasso medio di mercato reale', 'Trasparenza totale', 'Commissione scalare Wise aggiornata'],
- featureKeys: ['feature_real_market_rate', 'feature_total_transparency', 'feature_wise_volume_discount'],
  type: 'service',
  referralUrl: WISE_REFERRAL_URL,
-    goId: 'wise'
+ goId: 'wise'
  },
  {
  name: 'Revolut',
  slug: 'revolut',
- commission: 0,
- commissionPercent: 0,
- exchangeRateMarkup: 0.005, // ~0.5% fair usage fee over 1000 EUR/month on Standard
- minAmount: 0,
- maxAmount: 50000,
- transferTime: 'Istantaneo',
- transferTimeKey: 'instant',
  color: 'from-accent-strong to-accent-strong-hover',
- features: ['Cambio gratuito fino a 1000 EUR/mese (Standard)', 'Oltre limite: 1% commissione uso corretto', 'Weekend: markup 1%'],
- featureKeys: ['feature_free_exchange_1000', 'feature_fair_usage_1pct', 'feature_weekend_markup_1pct'],
  type: 'neobank',
  referralUrl: REVOLUT_REFERRAL_URL,
-    goId: 'revolut'
+ goId: 'revolut'
  },
  {
  name: 'Yuh',
  slug: 'yuh',
- commission: 0,
- commissionPercent: 0,
- exchangeRateMarkup: 0.009, // ~0.9% markup
- minAmount: 0,
- maxAmount: 100000,
- transferTime: 'Istantaneo',
- transferTimeKey: 'instant',
  color: 'from-danger-strong to-danger-strong',
- features: ['100% digitale', 'Nessuna commissione dichiarata', 'Spread nascosto ~0.9%'],
- featureKeys: ['feature_100_digital', 'feature_no_declared_commission', 'feature_hidden_spread_09'],
  type: 'neobank'
  },
  {
  name: 'PostFinance',
  slug: 'postfinance',
- commission: 0,
- commissionPercent: 0,
- exchangeRateMarkup: 0.025, // ~2.5% markup
- minAmount: 0,
- maxAmount: 500000,
- transferTime: '1-3 giorni lavorativi',
- transferTimeKey: '1_3_business_days',
  color: 'from-warning to-warning-strong',
- features: ['Nessuna commissione dichiarata', 'Tasso sfavorevole', 'Spread nascosto ~2-3%'],
- featureKeys: ['feature_no_declared_commission', 'feature_unfavorable_rate', 'feature_hidden_spread_2_3'],
  type: 'traditional'
  },
  {
  name: 'UBS',
  slug: 'ubs',
- commission: 5,
- commissionPercent: 0.1,
- exchangeRateMarkup: 0.03, // ~3% markup
- minAmount: 0,
- maxAmount: 1000000,
- transferTime: '2-4 giorni lavorativi',
- transferTimeKey: '2_4_business_days',
  color: 'from-danger-strong to-danger-strong',
- features: ['Commissioni fisse + spread', 'Tasso molto sfavorevole', 'Costi nascosti elevati'],
- featureKeys: ['feature_fixed_commission_spread', 'feature_very_unfavorable_rate', 'feature_high_hidden_costs'],
  type: 'traditional'
  },
  {
  name: 'Credit Suisse',
  slug: 'credit-suisse',
- commission: 5,
- commissionPercent: 0.15,
- exchangeRateMarkup: 0.028, // ~2.8% markup
- minAmount: 0,
- maxAmount: 1000000,
- transferTime: '2-4 giorni lavorativi',
- transferTimeKey: '2_4_business_days',
  color: 'from-surface-muted to-surface-muted-hover',
- features: ['Commissioni + spread', 'Servizio tradizionale', 'Poco trasparente'],
- featureKeys: ['feature_commission_spread', 'feature_traditional_service', 'feature_not_transparent'],
  type: 'traditional'
  },
  {
  name: 'Fineco Bank',
  slug: 'fineco',
- commission: 0,
- commissionPercent: 0.5,
- exchangeRateMarkup: 0.018, // ~1.8% markup
- minAmount: 0,
- maxAmount: 100000,
- transferTime: '1-3 giorni lavorativi',
- transferTimeKey: '1_3_business_days',
  color: 'from-info-strong to-accent-strong',
- features: ['Banca digitale italiana', 'Commissione 0.5%', 'Spread nascosto ~1.8%'],
- featureKeys: ['feature_italian_digital_bank', 'feature_commission_05', 'feature_hidden_spread_18'],
  type: 'traditional',
  referralUrl: FINECO_REFERRAL_URL,
-    goId: 'fineco'
+ goId: 'fineco'
  },
  {
  name: 'Intesa Sanpaolo',
  slug: 'intesa-sanpaolo',
- commission: 5,
- commissionPercent: 0.25,
- exchangeRateMarkup: 0.032, // ~3.2% markup
- minAmount: 0,
- maxAmount: 500000,
- transferTime: '2-5 giorni lavorativi',
- transferTimeKey: '2_5_business_days',
  color: 'from-accent-strong to-accent-strong-hover',
- features: ['Commissione fissa + 0.25%', 'Spread molto elevato', 'Servizio bancario classico'],
- featureKeys: ['feature_fixed_commission_025', 'feature_very_high_spread', 'feature_classic_banking'],
  type: 'traditional'
  },
  {
  name: 'Cariparma (Crédit Agricole)',
  slug: 'credit-agricole-it',
- commission: 4,
- commissionPercent: 0.3,
- exchangeRateMarkup: 0.028, // ~2.8% markup
- minAmount: 0,
- maxAmount: 500000,
- transferTime: '2-4 giorni lavorativi',
- transferTimeKey: '2_4_business_days',
  color: 'from-success-strong to-info-strong-hover',
- features: ['Commissione 4 CHF + 0.3%', 'Spread nascosto ~2.8%', 'Gruppo Crédit Agricole'],
- featureKeys: ['feature_commission_4chf_03', 'feature_hidden_spread_28', 'feature_credit_agricole_group'],
  type: 'traditional',
  referralUrl: CREDIT_AGRICOLE_IT_REFERRAL_URL,
-    goId: 'creditagricole'
+ goId: 'creditagricole'
  },
  {
  name: 'UniCredit',
  slug: 'unicredit',
- commission: 5,
- commissionPercent: 0.2,
- exchangeRateMarkup: 0.03, // ~3% markup
- minAmount: 0,
- maxAmount: 500000,
- transferTime: '2-5 giorni lavorativi',
- transferTimeKey: '2_5_business_days',
  color: 'from-danger-strong to-danger-strong-hover',
- features: ['Commissione 5 CHF + 0.2%', 'Spread ~3%', 'Banca europea'],
- featureKeys: ['feature_commission_5chf_02', 'feature_spread_3', 'feature_european_bank'],
  type: 'traditional'
  },
  {
  name: 'Banco BPM',
  slug: 'banco-bpm',
- commission: 4.5,
- commissionPercent: 0.25,
- exchangeRateMarkup: 0.029, // ~2.9% markup
- minAmount: 0,
- maxAmount: 300000,
- transferTime: '2-4 giorni lavorativi',
- transferTimeKey: '2_4_business_days',
  color: 'from-warning-strong to-warning-strong-hover',
- features: ['Commissione 4.5 CHF + 0.25%', 'Spread nascosto ~2.9%', 'Gruppo bancario italiano'],
- featureKeys: ['feature_commission_45chf_025', 'feature_hidden_spread_29', 'feature_italian_banking_group'],
  type: 'traditional'
  },
  {
  name: 'Cambiavalute.ch',
  slug: 'cambiavalute',
- commission: 0,
- commissionPercent: 0,
- exchangeRateMarkup: 0.0035, // ~0.35% spread
- minAmount: 100,
- maxAmount: 500000,
- transferTime: '1-2 giorni lavorativi',
- transferTimeKey: '1_2_business_days',
  color: 'from-info-strong to-accent-strong',
- features: ['Servizio svizzero specializzato', 'Spread competitivo ~0.35%', 'Bonifico diretto su conto italiano', '🎁 Da frontalieticino.ch: 25€ in regalo con 3000 CHF di ordini nei primi 30 giorni'],
- featureKeys: ['feature_swiss_specialized_service', 'feature_competitive_spread_035', 'feature_direct_transfer_italy', 'feature_cambiavalute_referral_bonus'],
  type: 'service',
  referralUrl: CAMBIAVALUTE_REFERRAL_URL,
-    goId: 'cambiavalute'
+ goId: 'cambiavalute'
  }
 ];
 
-
 const CurrencyExchange: React.FC = () => {
  const { t, locale } = useTranslation();
- const [amount, setAmount] = useState<number>(1000);
+ const [amount, setAmount] = useState('1000');
+ const [fee, setFee] = useState('');
+ const [feeCurrency, setFeeCurrency] = useState<'CHF' | 'EUR'>('CHF');
  // Stesso tasso e stessa data di /cambio-franco-euro/: un secondo valore live
  // darebbe a parità di giorno una cifra diversa fra le due pagine.
  const realRate = DEFAULT_EXCHANGE_RATE;
@@ -327,10 +212,8 @@ const CurrencyExchange: React.FC = () => {
  if (isActive()) setHistoryLoading(true);
  try {
  const { fetchExchangeHistory } = await import('@/services/exchangeRateService');
- const points = await fetchExchangeHistory(
- period as import('@/services/exchangeRateService').HistoryPeriod,
- realRate,
- );
+ // The dated reference snapshot is not a live quote for today's history point.
+ const points = await fetchExchangeHistory(period as import('@/services/exchangeRateService').HistoryPeriod);
  if (points.length > 0 && isActive()) {
  setHistoryData(points);
  }
@@ -347,120 +230,24 @@ const CurrencyExchange: React.FC = () => {
  useEffect(() => {
  let active = true;
  void fetchHistory(historyPeriod, () => active);
- Analytics.trackCurrencyExchange('convert', undefined, amount);
+ Analytics.trackCurrencyExchange('convert', undefined, Number(amount));
  return () => {
   active = false;
  };
  }, [historyPeriod]);
 
- const calculateExchange = (provider: ExchangeProvider) => {
- let markup = provider.exchangeRateMarkup;
- let commPct = provider.commissionPercent;
- let extraCommissionEur = 0;
-
- // Revolut: spread always applies; fair-usage fee (1%) on the amount above 1000 EUR/month
- if (provider.name === 'Revolut') {
- const freeLimit = 1000; // EUR/month free tier (Standard plan)
- const amountEur = amount * realRate;
- if (amountEur > freeLimit) {
- // Fair usage: 1% on the amount exceeding free limit
- const excessEur = amountEur - freeLimit;
- extraCommissionEur = excessEur * 0.01;
- }
- }
-
- // Wise: modello scalare commissione
- if (provider.name === 'Wise (TransferWise)') {
- const amountChf = amount;
- // Soglie e percentuali
- const brackets = [
- { limit: 1000, pct: 0.35 },
- { limit: 1500, pct: 0.31 },
- { limit: 2000, pct: 0.29 },
- { limit: 3000, pct: 0.27 },
- { limit: 4000, pct: 0.26 },
- { limit: 5000, pct: 0.255 },
- { limit: 6000, pct: 0.25 },
- { limit: 7000, pct: 0.246 },
- { limit: 8000, pct: 0.244 },
- { limit: 9000, pct: 0.242 },
- { limit: 10000, pct: 0.2415 },
- ];
- let pct = 0.24; // Default sopra 10000
- for (let i = 0; i < brackets.length; i++) {
- if (amountChf <= brackets[i].limit) {
- if (i === 0) {
- pct = brackets[0].pct;
- } else {
- // Media tra bracket superiore e inferiore
- const lower = brackets[i - 1];
- const upper = brackets[i];
- const range = upper.limit - lower.limit;
- const pos = (amountChf - lower.limit) / range;
- pct = lower.pct + (upper.pct - lower.pct) * pos;
- }
- break;
- }
- }
- commPct = pct;
- }
-
- // Conversion model:
- // 1) convert CHF -> EUR at real rate
- // 2) apply provider spread
- // 3) sum provider commissions (flat + percent + dynamic extras)
- // 4) subtract total commissions from post-spread amount
- const grossAtRealRate = amount * realRate;
- const spreadCost = grossAtRealRate * markup;
- const grossAmount = grossAtRealRate - spreadCost;
- const appliedRate = realRate * (1 - markup);
- const commissionFlat = provider.commission * realRate; // provider flat fee is in CHF
- const commissionPercent = grossAmount * (commPct / 100);
- const totalCommission = commissionFlat + commissionPercent + extraCommissionEur;
- const netAmount = grossAmount - totalCommission;
- const declaredCommissionPercent =
- grossAmount > 0 ? ((commissionPercent + extraCommissionEur) / grossAmount) * 100 : 0;
- const effectiveRate = netAmount / amount;
- const totalCost = amount - netAmount / realRate; // Cost in CHF
- const costPercent = (totalCost / amount) * 100;
-
- return {
- appliedMarkup: markup,
- appliedRate,
- spreadCost,
- grossAmount,
- declaredCommissionPercent,
- commissionFlat,
- commissionPercent,
- extraCommissionEur,
- totalCommission,
- netAmount,
- effectiveRate,
- totalCost,
- costPercent
- };
- };
-
- const results = useMemo(() => providers.map(p => ({
- provider: p,
- ...calculateExchange(p)
- })).sort((a, b) => {
- // Compare by displayed net (2 decimals) to avoid float-noise ranking flips
- const netACents = Math.round(a.netAmount * 100);
- const netBCents = Math.round(b.netAmount * 100);
- const diff = netBCents - netACents;
- if (diff !== 0) return diff;
- // At equal net amount, prefer Wise
- if (a.provider.name === 'Wise (TransferWise)') return -1;
- if (b.provider.name === 'Wise (TransferWise)') return 1;
- return 0;
- }), [amount, realRate]);
-
- const best = results[0];
- const worst = results[results.length - 1];
- const savingsVsWorst = worst.totalCost - best.totalCost;
- // A commercial CTA can only claim the actual cost-ranked winner.
- const topAffiliate = best.provider.referralUrl ? best : null;
+ const amountChf = amount === '' ? NaN : Number(amount);
+ const referenceEur = amountChf >= 0 && amountChf <= 10_000_000 ? amountChf * realRate : null;
+ const feeValue = fee === '' ? null : Number(fee);
+ const feeLimit = feeCurrency === 'CHF' ? amountChf : referenceEur;
+ const invalidFee = feeValue !== null && (
+  !Number.isFinite(feeValue) || feeValue < 0 || (feeLimit !== null && feeValue > feeLimit)
+ );
+ const estimatedEur = referenceEur !== null && feeValue !== null && !invalidFee
+  ? feeCurrency === 'CHF' ? (amountChf - feeValue) * realRate : referenceEur - feeValue
+  : null;
+ const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
+ const sourceLabel = exchangeReferenceSource === 'frankfurter' ? 'Frankfurter' : 'Firestore';
 
  return (
  <div className="max-w-7xl mx-auto space-y-6">
@@ -507,11 +294,12 @@ const CurrencyExchange: React.FC = () => {
  <input
  id="exchange-amount"
  type="number"
- inputMode="numeric"
+ inputMode="decimal"
+ step="any"
  min={0}
  max={10_000_000}
  value={amount}
- onChange={(e) => setAmount(Math.max(0, parseFloat(e.target.value) || 0))}
+ onChange={(e) => setAmount(e.target.value)}
  className="w-full pl-14 pr-4 py-3 bg-surface-alt border border-edge rounded-xl focus-visible:border-success focus-visible:ring-2 focus-visible:ring-success/10 outline-none transition-[color,background-color,border-color,box-shadow] font-bold text-strong text-lg"
  placeholder="1000"
  />
@@ -547,116 +335,55 @@ const CurrencyExchange: React.FC = () => {
  type="text"
  value={`${realRate.toFixed(4)} EUR`}
  disabled
- aria-label="Tasso di cambio CHF/EUR"
+ aria-label={t('currency.real_market_rate')}
  className="w-full pl-20 pr-4 py-3 bg-surface-raised border border-edge rounded-xl font-bold text-subtle text-lg"
  />
  </div>
  <p className="text-sm text-muted text-right min-h-[16px]">
- {t('currency.updated')}: {DEFAULT_EXCHANGE_RATE_DATE.split('-').reverse().join('/')}
+ {t('currency.reference_snapshot', { date: DEFAULT_EXCHANGE_RATE_DATE.split('-').reverse().join('/'), source: sourceLabel })}
  </p>
  </div>
  </div>
- </div>
 
- <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
- {best.provider.referralUrl ? (
- <AffiliateLink
- partnerId={best.provider.goId} context="exchange" attribution={providerAttribution('exchange-best-summary')}
- href={providerGoHref(best.provider, 'exchange-best-summary')}
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => { Analytics.trackExternalLink(providerGoHref(best.provider, 'exchange-best-summary'), best.provider.name); }}
- className="bg-success-subtle rounded-xl sm:rounded-2xl border border-success-border p-3 sm:p-5 hover:shadow-md hover:border-success transition-[color,background-color,border-color,box-shadow] cursor-pointer"
- >
- <div className="flex items-center gap-2 mb-2">
- <TrendingUp className="text-success" size={16} />
- <span className="text-xs font-semibold text-success uppercase">{t('currency.best_offer')}</span>
- </div>
- <div className="text-sm font-semibold text-strong mb-1">{best.provider.name}</div>
- <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
- <span className="font-semibold text-success">€ {best.netAmount.toFixed(2)}</span>
- <span className="text-muted">{t('currency.total_cost')}: CHF {best.totalCost.toFixed(2)} ({best.costPercent.toFixed(2)}%)</span>
- </div>
- <div className="text-sm text-success mt-2 font-semibold">
- 👆 {t('currency.click_referral')}
- </div>
- </AffiliateLink>
- ) : (
- <div className="bg-success-subtle rounded-xl sm:rounded-2xl border border-success-border p-3 sm:p-5">
- <div className="flex items-center gap-2 mb-2">
- <TrendingUp className="text-success" size={16} />
- <span className="text-xs font-semibold text-success uppercase">{t('currency.best_offer')}</span>
- </div>
- <div className="text-sm font-semibold text-strong mb-1">{best.provider.name}</div>
- <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
- <span className="font-semibold text-success">€ {best.netAmount.toFixed(2)}</span>
- <span className="text-muted">{t('currency.total_cost')}: CHF {best.totalCost.toFixed(2)} ({best.costPercent.toFixed(2)}%)</span>
- </div>
- </div>
- )}
-
- <div className="bg-danger-subtle rounded-xl sm:rounded-2xl border border-danger-border p-3 sm:p-5">
- <div className="flex items-center gap-2 mb-2">
- <TrendingDown className="text-danger" size={16} />
- <span className="text-xs font-semibold text-danger uppercase">{t('currency.worst_offer')}</span>
- </div>
- <div className="text-sm font-semibold text-strong mb-1">{worst.provider.name}</div>
- <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
- <span className="font-semibold text-danger">€ {worst.netAmount.toFixed(2)}</span>
- <span className="text-muted">{t('currency.total_cost')}: CHF {worst.totalCost.toFixed(2)} ({worst.costPercent.toFixed(2)}%)</span>
- </div>
+ <div className="mt-4 grid gap-4 sm:grid-cols-2">
+  <div>
+   <label htmlFor="exchange-fee" className="block text-sm font-semibold text-strong">{t('currency.optional_fee')}</label>
+   <div className="mt-2 flex gap-2">
+    <input id="exchange-fee" type="number" inputMode="decimal" step="any" min={0}
+     value={fee} onChange={(event) => setFee(event.target.value)}
+     aria-invalid={invalidFee} aria-describedby="exchange-fee-help"
+     className="min-w-0 flex-1 rounded-xl border border-edge bg-surface-alt px-3 py-2 text-strong" />
+    <select aria-label={t('currency.fee_currency')} value={feeCurrency}
+     onChange={(event) => setFeeCurrency(event.target.value === 'EUR' ? 'EUR' : 'CHF')}
+     className="rounded-xl border border-edge bg-surface-alt px-2 text-strong">
+     <option value="CHF">CHF</option>
+     <option value="EUR">EUR</option>
+    </select>
+   </div>
+   <p id="exchange-fee-help" className="mt-2 text-sm text-muted">
+    {t(invalidFee ? 'currency.invalid_fee' : feeCurrency === 'CHF' ? 'currency.fee_before' : 'currency.fee_after')}
+   </p>
+  </div>
+  <div className="rounded-xl border border-edge bg-surface-raised p-3" aria-live="polite">
+   {referenceEur === null ? (
+    <p className="text-sm text-muted">{t('currency.invalid_amount')}</p>
+   ) : (
+    <dl>
+     <dt className="text-sm text-muted">{t('currency.reference_amount')}</dt>
+     <dd className="text-xl font-bold text-strong">{euro.format(referenceEur)}</dd>
+     {estimatedEur !== null && (
+      <>
+       <dt className="mt-2 text-sm text-muted">{t('currency.estimated_amount')}</dt>
+       <dd className="text-xl font-bold text-strong">{euro.format(estimatedEur)}</dd>
+      </>
+     )}
+    </dl>
+   )}
+  </div>
  </div>
  </div>
 
  <RevenueNote />
- {/* Best-offer CTA — prominent affiliate banner for top-ranked partner */}
- {topAffiliate && (
- <AffiliateLink
- partnerId={topAffiliate.provider.goId} context="exchange" attribution={providerAttribution('exchange-best-offer')}
- href={providerGoHref(topAffiliate.provider, 'exchange-best-offer')}
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => { Analytics.trackExternalLink(providerGoHref(topAffiliate.provider, 'exchange-best-offer'), topAffiliate.provider.name); }}
- aria-label={`${t('currency.best_offer_cta')} — ${topAffiliate.provider.name}`}
- className="block rounded-2xl border-2 border-success bg-gradient-to-r from-success-subtle to-info-subtle p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-success-strong transition-all"
- >
- <div className="flex items-center justify-between gap-3 sm:gap-4 flex-wrap">
- <div className="flex items-center gap-3 min-w-0">
- <div className="flex-shrink-0">
- <ProviderLogo slug={topAffiliate.provider.slug} name={topAffiliate.provider.name} size={28} className="rounded" />
- </div>
- <div className="min-w-0">
- <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-success-strong text-on-accent text-[10px] sm:text-xs font-bold rounded-full mb-1">
- <CheckCircle2 size={12} />
- {t('currency.best_offer_badge')}
- </div>
- <div className="text-sm sm:text-base font-bold font-display text-strong truncate">
- {topAffiliate.provider.name}
- </div>
- <div className="text-xs sm:text-sm text-subtle">
- {t('currency.total_cost')}: CHF {topAffiliate.totalCost.toFixed(2)} ({topAffiliate.costPercent.toFixed(2)}%)
- <p>{t('affiliate.conditions.exchange')}</p>
- {partnerDisclosureKey(topAffiliate.provider.goId) && <p>{t(partnerDisclosureKey(topAffiliate.provider.goId)!)}</p>}
- </div>
- </div>
- </div>
- <span className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-xl text-sm font-semibold font-display transition-colors whitespace-nowrap">
- {t('currency.best_offer_cta')}
- <ArrowRightLeft size={16} />
- </span>
- </div>
- </AffiliateLink>
- )}
-
- <div className="bg-gradient-to-r from-warning-subtle to-warning-subtle rounded-2xl border border-warning-border p-4">
- <div className="flex items-start gap-3">
- <DollarSign size={24} className="text-warning flex-shrink-0 mt-0.5" />
- <div className="text-sm text-body">
- <strong>{t('currency.potential_savings')}:</strong> {t('currency.savings_prefix')} <strong>{best.provider.name}</strong> {t('currency.savings_middle')} <strong>{worst.provider.name}</strong> {t('currency.savings_suffix')} <strong className="text-warning">CHF {savingsVsWorst.toFixed(2)}</strong> {t('currency.on_this_conversion')}!
- </div>
- </div>
- </div>
-
  {/* Important Notice — rates disclaimer, demoted below conversion result */}
  <aside role="note" className="flex items-start gap-3 border-l-0 border border-warning-border bg-warning-subtle rounded-xl px-4 py-3">
  <AlertCircle size={20} className="flex-shrink-0 mt-0.5 text-warning" aria-hidden="true" />
@@ -672,7 +399,7 @@ const CurrencyExchange: React.FC = () => {
  <div>
  <div className="flex items-center justify-between mb-4">
  <h2 className="text-lg sm:text-2xl font-bold font-display text-strong flex items-center gap-2">
- <Percent size={20} className="text-success sm:w-6 sm:h-6" />
+ <ArrowRightLeft size={20} className="text-success sm:w-6 sm:h-6" />
  {t('currency.detailed_comparison')}
  </h2>
  <button onClick={handleShare} aria-label={t('common.share')} className="flex items-center gap-2 px-3 py-1.5 min-h-[44px] rounded-lg bg-surface-raised hover:bg-surface-raised transition-colors text-sm font-semibold text-subtle">
@@ -680,118 +407,33 @@ const CurrencyExchange: React.FC = () => {
  </button>
  </div>
  <div className="grid sm:grid-cols-2 gap-3 sm:gap-4 overflow-hidden">
- {results.map((result, idx) => {
- const isBest = idx === 0;
- const isWorst = idx === results.length - 1;
- const position = `exchange-comparison-${idx + 1}`;
- 
- const CardWrapper = result.provider.referralUrl ? AffiliateLink : 'div';
- const cardProps = result.provider.referralUrl ? {
- partnerId: result.provider.goId, context: 'exchange', attribution: providerAttribution(position),
- href: providerGoHref(result.provider, position),
- target: '_blank',
- rel: 'noopener noreferrer',
- onClick: () => { Analytics.trackExternalLink(providerGoHref(result.provider, position), result.provider.name); },
- 'aria-label': result.provider.name,
- className: `block min-w-0 bg-surface rounded-xl sm:rounded-2xl border-2 p-3 sm:p-6 hover:shadow-lg transition-[color,background-color,border-color,box-shadow] cursor-pointer ${
- isBest ? 'border-success ring-2 ring-success/20 hover:ring-success/40' : isWorst ? 'border-danger ring-2 ring-danger/20' : 'border-edge hover:border-success'
- }`
- } : {
- 'aria-label': result.provider.name,
- className: `min-w-0 bg-surface rounded-xl sm:rounded-2xl border-2 p-3 sm:p-6 hover:shadow-lg transition-[color,background-color,border-color,box-shadow] ${
- isBest ? 'border-success ring-2 ring-success/20' : isWorst ? 'border-danger ring-2 ring-danger/20' : 'border-edge'
- }`
- };
- 
- return (
- <CardWrapper
- key={result.provider.name}
- {...cardProps}
- >
- {isBest && (
- <div className="mb-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-success-strong text-on-accent text-xs font-bold rounded-full">
- <CheckCircle2 size={14} />
- {t('currency.best_choice')}
- </div>
- )}
-
- <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
- <div className="flex items-center gap-3 min-w-0">
- <div className={`p-2 sm:p-3 bg-gradient-to-br ${result.provider.color} rounded-xl sm:rounded-2xl shrink-0 flex items-center justify-center`}>
- <ProviderLogo slug={result.provider.slug} name={result.provider.name} size={28} className="rounded" />
- </div>
- <div className="min-w-0">
- <h3 className="text-base sm:text-xl font-bold font-display text-strong">{result.provider.name}</h3>
- <p className="text-xs sm:text-sm text-muted">{t(`currency.${result.provider.transferTimeKey}`)}</p>
- </div>
- </div>
-
- <div className="flex items-center justify-between sm:block sm:text-right pl-11 sm:pl-0">
- <div className="text-xl sm:text-2xl font-bold text-strong">
- € {result.netAmount.toFixed(2)}
- </div>
- <div className="flex sm:flex-col items-center sm:items-end gap-1.5 sm:gap-0">
- <div className="text-xs text-muted hidden sm:block">
- {t('currency.net_after_fees')}
- </div>
- <div className={`text-xs sm:text-sm font-bold ${isBest ? 'text-success' : isWorst ? 'text-danger' : 'text-subtle'}`}>
- {t('currency.cost')}: {result.costPercent.toFixed(2)}%
- </div>
- </div>
- </div>
- </div>
-
- <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-4">
- <div className="p-2 sm:p-3 bg-surface-alt rounded-lg sm:rounded-xl">
- <div className="text-xs text-muted mb-1">{t('currency.applied_rate')}</div>
- <div className="text-sm sm:text-lg font-bold text-strong">
- {result.appliedRate.toFixed(4)}
- </div>
- <div className="text-xs text-muted">
- {result.appliedMarkup > 0 ? (
- <span className="text-danger">-{(result.appliedMarkup * 100).toFixed(2)}%</span>
- ) : (
- <span className="text-success">✓ {t('currency.real_rate')}</span>
- )}
- </div>
- </div>
-
- <div className="p-2 sm:p-3 bg-surface-alt rounded-lg sm:rounded-xl">
- <div className="text-xs text-muted mb-1">{t('currency.declared_commission')}</div>
- <div className="text-sm sm:text-lg font-bold text-strong">
- {result.totalCommission.toFixed(2)} €
- </div>
- <div className="text-xs text-muted">
- {result.provider.commission > 0 && `CHF ${result.provider.commission}+ `}
- {result.declaredCommissionPercent.toFixed(2)}%
- </div>
- </div>
-
- <div className="p-2 sm:p-3 bg-surface-alt rounded-lg sm:rounded-xl">
- <div className="text-xs text-muted mb-1">{t('currency.real_total_cost')}</div>
- <div className="text-sm sm:text-lg font-bold text-strong">
- CHF {result.totalCost.toFixed(2)}
- </div>
- <div className="text-xs text-muted">
- {t('currency.commissions_spread')}
- </div>
- </div>
- </div>
-
- <div className="border-t border-edge pt-2 sm:pt-3">
- <div className="flex flex-wrap gap-1.5 sm:gap-2">
- {result.provider.featureKeys.map((featureKey, fidx) => (
- <span
- key={fidx}
- className="px-2 sm:px-2.5 py-0.5 sm:py-1 bg-surface-raised text-body text-xs font-medium rounded-md sm:rounded-lg"
- >
- {t(`currency.${featureKey}`)}
- </span>
- ))}
- </div>
- </div>
- </CardWrapper>
- );
+ {providers.map((provider, index) => {
+  const position = `exchange-comparison-${index + 1}`;
+  const disclosure = partnerDisclosureKey(provider.goId);
+  return (
+   <article key={provider.slug} className="min-w-0 rounded-xl border border-edge bg-surface p-3 sm:rounded-2xl sm:p-5">
+    <div className="flex items-center gap-3">
+     <div className={`shrink-0 rounded-xl bg-gradient-to-br p-2 ${provider.color}`}>
+      <ProviderLogo slug={provider.slug} name={provider.name} size={28} className="rounded" />
+     </div>
+     <div className="min-w-0">
+      <h3 className="font-bold text-strong">{provider.name}</h3>
+      <p className="text-sm text-muted">{t(`currency.provider_type_${provider.type}`)}</p>
+     </div>
+    </div>
+    {provider.referralUrl && (
+     <AffiliateLink
+      partnerId={provider.goId} context="exchange" attribution={providerAttribution(position)}
+      href={providerGoHref(provider, position)} target="_blank" rel="noopener noreferrer"
+      onClick={() => Analytics.trackExternalLink(providerGoHref(provider, position), provider.name)}
+      aria-label={`${provider.name} — ${t('currency.visit_provider')}`}
+      className="mt-2 inline-flex min-h-[44px] items-center gap-2 font-semibold text-link">
+      {t('currency.visit_provider')} <ArrowRightLeft size={16} />
+     </AffiliateLink>
+    )}
+    {disclosure && <p className="text-sm text-muted">{t(disclosure)}</p>}
+   </article>
+  );
  })}
  </div>
  </div>
@@ -865,19 +507,19 @@ const CurrencyExchange: React.FC = () => {
  <p className="font-bold text-accent mb-2">📊 {t('currency.practical_example_title')}:</p>
  <ul className="space-y-2 ml-4">
  <li><strong>{t('currency.example_real_rate')}:</strong> {t('currency.example_real_rate_text', spreadExample)}</li>
- <li><strong>{t('currency.example_traditional_bank')}:</strong> {t('currency.example_traditional_bank_text', spreadExample)}</li>
+ <li><strong>{t('currency.example_quote')}:</strong> {t('currency.example_quote_text', spreadExample)}</li>
  <li><strong>{t('currency.example_hidden_cost')}:</strong> {t('currency.example_hidden_cost_text', spreadExample)}</li>
- <li><strong>{t('currency.example_wise')}:</strong> {t('currency.example_wise_text', spreadExample)}</li>
- <li><strong>{t('currency.example_savings')}:</strong> <strong className="text-success">{t('currency.example_savings_text', spreadExample)}</strong></li>
+ <li><strong>{t('currency.example_other_quote')}:</strong> {t('currency.example_other_quote_text', spreadExample)}</li>
+ <li><strong>{t('currency.example_difference')}:</strong> <strong className="text-success">{t('currency.example_difference_text', spreadExample)}</strong></li>
  </ul>
  </div>
 
  <div className="p-4 bg-surface/50 rounded-xl">
  <p className="font-bold text-success mb-2">💡 {t('currency.tips_to_save_title')}:</p>
  <ul className="space-y-1 ml-4 list-disc">
- <li>{t('currency.tip_use_wise')}</li>
- <li>{t('currency.tip_revolut_small')}</li>
- <li>{t('currency.tip_avoid_traditional')}</li>
+ <li>{t('currency.tip_compare_quotes')}</li>
+ <li>{t('currency.tip_check_conditions')}</li>
+ <li>{t('currency.tip_check_currency')}</li>
  <li>{t('currency.tip_check_effective_rate')}</li>
  <li>{t('currency.tip_large_amounts')}</li>
  </ul>
@@ -895,8 +537,7 @@ const CurrencyExchange: React.FC = () => {
  <div className="mt-6">
  <DataFreshness
  lastUpdated={DEFAULT_EXCHANGE_RATE_DATE}
- source="TwelveData / BCE"
- sourceUrl="https://twelvedata.com"
+ source={sourceLabel}
  variant="badge"
  />
  </div>
@@ -907,7 +548,7 @@ const CurrencyExchange: React.FC = () => {
  </p>
  </div>
 
- <PartnerRecommendations context="exchange" />
+ <PartnerRecommendations context="exchange" showOfferDetails={false} />
 
  {/*
   Placement del Dynamic Ad Widget di Partnerize: il tag (caricato nel <head>,

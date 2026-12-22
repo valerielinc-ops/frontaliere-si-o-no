@@ -18,6 +18,8 @@ interface PartnerRecommendationsProps {
  context: ComparatorContext;
  /** Max number of partner cards to show */
  maxCards?: number;
+ /** Keep sponsor links without rendering product offer claims. */
+ showOfferDetails?: boolean;
  /** Stable experiment surface and variant; one bounded treatment per card. */
  surface?: string;
  campaign?: string;
@@ -31,7 +33,8 @@ const PartnerCard: React.FC<{
  surface: string;
  campaign: string;
  variant: string;
-}> = ({ partner, context, index, surface, campaign, variant }) => {
+ showOfferDetails: boolean;
+}> = ({ partner, context, index, surface, campaign, variant, showOfferDetails }) => {
  const { t } = useTranslation();
  const position = `${context}-${index + 1}`;
  const href = buildAffiliateLinkHref(partner, { surface, position, campaign, variant });
@@ -59,16 +62,18 @@ const PartnerCard: React.FC<{
  <span className="font-semibold text-sm text-strong">
  {partner.name}
  </span>
- {partner.badgeKey && (
+ {showOfferDetails && partner.badgeKey && (
  <span className="text-xs font-bold px-1.5 py-0.5 rounded-full bg-accent-subtle text-accent">
  {t(partner.badgeKey)}
  </span>
  )}
  </div>
- <p className="text-xs text-muted mb-1">{t(partner.taglineKey)}</p>
- <p className="text-sm text-subtle leading-relaxed">
- {t(partner.descriptionKey)}
- </p>
+ {showOfferDetails && (
+  <>
+   <p className="text-xs text-muted mb-1">{t(partner.taglineKey)}</p>
+   <p className="text-sm text-subtle leading-relaxed">{t(partner.descriptionKey)}</p>
+  </>
+ )}
  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-link group-hover:underline underline-offset-2">
  {cta}
  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -83,6 +88,7 @@ const PartnerCard: React.FC<{
 const PartnerRecommendations: React.FC<PartnerRecommendationsProps> = ({
  context,
  maxCards = 2,
+ showOfferDetails = true,
  surface = 'web',
  campaign = 'g4-contextual',
  variant,
@@ -108,6 +114,7 @@ const PartnerRecommendations: React.FC<PartnerRecommendationsProps> = ({
  surface={surface}
  campaign={campaign}
  variant={effectiveVariant}
+ showOfferDetails={showOfferDetails}
  />
  ))}
  </div>

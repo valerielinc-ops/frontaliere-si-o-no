@@ -134,10 +134,10 @@ describe('the exchange-rate specification', () => {
   const node = (SEO_PAGES_METADATA.exchange.structuredData as Node[])
     .find((item) => item['@type'] === 'ExchangeRateSpecification') as Node;
 
-  it('dates the rate and gives the spread as numbers', () => {
+  it('dates the reference rate without an unsupported spread range', () => {
     expect((node.currentExchangeRate as Node).validFrom).toBe(EXCHANGE_RATE_DATE);
     expect(EXCHANGE_RATE_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(node.exchangeRateSpread).toMatchObject({ '@type': 'MonetaryAmount', currency: 'CHF', minValue: 0.3, maxValue: 3 });
+    expect(node.exchangeRateSpread).toBeUndefined();
   });
 
   it('survives the build-time parse of seo-pages.ts', () => {

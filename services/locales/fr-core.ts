@@ -484,7 +484,7 @@ const frCore: Record<string, string> = {
  'exchange.hack5': '⚡ Évitez le vendredi après-midi — spreads plus élevés avant le weekend',
  'exchange.hack6': '🔔 Configurez des alertes sur Wise pour votre taux cible — ne ratez pas le bon moment',
  'exchange.methodology.title': 'Sources des données :',
- 'exchange.methodology.description': 'Taux de change CHF/EUR en temps réel de TwelveData (taux moyen BCE). Commissions et spreads des fournisseurs mis à jour en avril 2026. Les coûts réels peuvent varier selon l\'abonnement et le montant converti.',
+ 'exchange.methodology.description': "Le cours de référence provient des données datées indiquées ci-dessus. Saisissez vos frais pour obtenir une estimation. Le cours appliqué et le montant crédité dépendent du devis du prestataire.",
  'traffic.refresh': 'Actualiser',
  'traffic.map': 'Carte',
  'traffic.list': 'Liste',
@@ -3415,7 +3415,8 @@ Règles :
 
  // SEO section descriptions
  'seo.health.description': 'Comparez les caisses maladie LAMal pour frontaliers au Tessin : primes, modèles, franchises et économies réelles 2026.',
- 'seo.exchange.description': 'Taux de change CHF/EUR en temps réel pour frontaliers : historique, prévisions et salaire net après conversion.',
+ 'seo.exchange.title': "Change CHF en EUR : cours de référence et frais",
+ 'seo.exchange.description': "Convertissez des francs suisses en euros au cours de référence daté. Consultez l’historique et estimez le résultat avec des frais en CHF ou en EUR.",
  'seo.traffic.description': 'Trafic aux postes-frontière Tessin-Italie en direct : Chiasso, Brogeda, Stabio, Ponte Tresa et temps d\'attente.',
  'seo.pension.description': 'Simulateur retraite AVS/LPP pour frontaliers : calculez votre rente suisse, coordination INPS et stratégies de prévoyance.',
  'seo.pillar3.description': '3e pilier pour frontaliers : déductions fiscales, limites 2026, meilleurs prestataires et stratégies d\'épargne retraite.',

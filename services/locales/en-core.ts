@@ -481,7 +481,7 @@ const enCore: Record<string, string> = {
  'exchange.hack5': '⚡ Avoid Friday afternoons — wider spreads before the weekend',
  'exchange.hack6': '🔔 Set alerts on Wise for your target rate — don\'t miss the right moment',
  'exchange.methodology.title': 'Data sources:',
- 'exchange.methodology.description': 'CHF/EUR exchange rate in real-time from TwelveData (ECB mid-market rate). Provider commissions and spreads updated April 2026. Actual costs may vary based on subscription plan and converted amount.',
+ 'exchange.methodology.description': "The reference rate comes from the dated snapshot shown above. Enter your own fee to estimate the result. The applied rate and amount credited depend on the provider’s quote.",
  'traffic.refresh': 'Refresh',
  'traffic.map': 'Map',
  'traffic.list': 'List',
@@ -3438,7 +3438,8 @@ Rules:
 
  // SEO section descriptions (used for localized meta tags)
  'seo.health.description': 'Compare LAMal health insurance plans for cross-border workers in Canton Ticino: premiums, models, deductibles and real savings for 2026.',
- 'seo.exchange.description': 'Live CHF/EUR exchange rate for cross-border workers: historical data, forecasts, and net salary after currency conversion.',
+ 'seo.exchange.title': "CHF to EUR exchange: reference rate and fees",
+ 'seo.exchange.description': "Convert Swiss francs to euros at the dated reference rate. View exchange history and estimate the result with a fee in CHF or EUR.",
  'seo.traffic.description': 'Live border crossing traffic at Ticino-Italy checkpoints: Chiasso, Brogeda, Stabio, Ponte Tresa — wait times and congestion.',
  'seo.pension.description': 'AVS/LPP pension simulator for cross-border workers: calculate your Swiss pension, INPS coordination and retirement strategies.',
  'seo.pillar3.description': 'Pillar 3a for cross-border workers: tax deductions, 2026 limits, best providers and retirement savings strategies.',

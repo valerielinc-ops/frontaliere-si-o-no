@@ -2,13 +2,15 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 
 // Il tasso vero cambia ogni giorno: qui conta che la costante segua il file.
-vi.mock('../data/exchange-rate-snapshot.json', () => ({ currentRate: 1.0777, rateDate: '2026-10-30' }));
+vi.mock('../data/exchange-rate-snapshot.json', () => ({ currentRate: 1.0777, rateDate: '2026-10-30', default: { currentRate: 1.0777, rateDate: '2026-10-30' } }));
 
 import { SECTION_EDITORIAL } from '../build-plugins/editorialContent';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE, DEFAULT_INPUTS } from '../constants';
 import { calculateSimulation } from '../services/calculationService';
 import { buildSpreadExample } from '../services/spreadExample';
 import { buildReferenceNetScenario } from '../services/referenceNetScenario';
+import SEO_PAGES_METADATA from '../services/seo/seo-pages';
+import { getFaqTranslation } from '../services/seo/faq-translations';
 
 const read = (rel: string) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
@@ -22,6 +24,19 @@ describe('tasso CHF/EUR di riferimento', () => {
     const source = read('components/comparators/CurrencyExchange.tsx');
     expect(source).not.toContain('useExchangeRate');
     expect(source).toContain('const realRate = DEFAULT_EXCHANGE_RATE;');
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('mantiene le FAQ e i metadati del cambio senza tariffe nominative in %s', (locale) => {
+    const exchange = SEO_PAGES_METADATA.exchange;
+    const faq = (exchange.structuredData as Array<{ '@type': string; mainEntity?: Array<{ name: string; acceptedAnswer: { text: string } }> }>)
+      .find(item => item['@type'] === 'FAQPage')?.mainEntity ?? [];
+    expect(faq).toHaveLength(4);
+    const translations = faq.map(item => locale === 'it' ? item : getFaqTranslation(item.name, locale));
+    expect(translations.every(Boolean)).toBe(true);
+    expect(JSON.stringify({ exchange, translations })).not.toMatch(/Wise|Revolut|PostFinance|exchangeRateSpread/);
+    const copy = read(`services/locales/${locale}-core.ts`).split('\n').filter(line => /'(?:seo\.exchange\.(?:title|description)|exchange\.methodology\.description)'/.test(line));
+    expect(copy).toHaveLength(3);
+    expect(copy.join(' ')).not.toMatch(/Wise|Revolut|PostFinance|tempo reale|real.time|Echtzeit|temps réel/i);
   });
 
   it('le pagine non ripetono il cambio rovesciato 0,94', () => {

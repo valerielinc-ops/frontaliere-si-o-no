@@ -511,7 +511,7 @@ const translations: Record<string, string> = {
  'exchange.hack5': '⚡ Evita il venerdì pomeriggio — spread più alti prima del weekend',
  'exchange.hack6': '🔔 Imposta alert su Wise per il tuo tasso target — non perdere il momento giusto',
  'exchange.methodology.title': 'Fonti dati:',
- 'exchange.methodology.description': 'Tasso di cambio CHF/EUR in tempo reale da TwelveData (mid-market rate BCE). Commissioni e spread dei provider aggiornati a aprile 2026. I costi effettivi possono variare in base al piano sottoscritto e all\'importo convertito.',
+ 'exchange.methodology.description': "Il tasso di riferimento proviene dallo snapshot datato mostrato sopra. Puoi stimare il risultato inserendo i tuoi costi. Il tasso applicato e l’importo accreditato dipendono dal preventivo del fornitore.",
 
  // Currency Exchange (new keys)
  'traffic.refresh': 'Aggiorna',
@@ -3527,7 +3527,8 @@ Regole:
 
  // SEO section descriptions (used for localized meta tags)
  'seo.health.description': 'Confronta le casse malati LAMal per frontalieri in Canton Ticino: premi, modelli, franchige e risparmi reali per il 2026.',
- 'seo.exchange.description': 'Tasso di cambio CHF/EUR in tempo reale per frontalieri: storico, previsioni, e calcolo netto dopo la conversione valutaria.',
+ 'seo.exchange.title': "Cambio franco-euro: tasso di riferimento e commissioni",
+ 'seo.exchange.description': "Converti franchi svizzeri in euro al tasso di riferimento con fonte e data. Consulta lo storico e stima il risultato con una commissione in CHF o EUR.",
  'seo.traffic.description': 'Traffico in tempo reale ai valichi di confine Ticino-Italia: Chiasso, Brogeda, Stabio, Ponte Tresa e tempi di attesa.',
  'seo.pension.description': 'Simulatore pensione AVS/LPP per frontalieri: calcola la tua rendita svizzera, coordinamento con INPS e strategie previdenziali.',
  'seo.pillar3.description': 'Terzo pilastro 3a per frontalieri: deducibilità fiscale, limiti 2026, migliori fornitori e strategie di risparmio previdenziale.',

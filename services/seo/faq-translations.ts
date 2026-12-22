@@ -2087,61 +2087,61 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Exchange (Cambio Valuta) FAQs ──
- "Qual è il miglior servizio per cambiare franchi svizzeri in euro?": {
+ "Come si calcola il controvalore di riferimento?": {
  en: {
- q: "What is the best service to exchange Swiss francs to euros?",
- a: "Wise and Revolut generally offer the most favourable rates with fees between 0.3% and 0.5%. Traditional banks (UBS, PostFinance) apply higher spreads, often 1–3%."
+ q: "How do I calculate the reference amount?",
+ a: "Multiply the amount in CHF by the rate in EUR per 1 CHF. The page shows the date and source of the snapshot."
  },
  de: {
- q: "Welcher ist der beste Dienst, um Schweizer Franken in Euro zu wechseln?",
- a: "Wise und Revolut bieten in der Regel die günstigsten Kurse mit Gebühren zwischen 0,3 % und 0,5 %. Traditionelle Banken (UBS, PostFinance) wenden höhere Spreads an, oft 1–3 %."
+ q: "Wie berechne ich den Gegenwert zum Referenzkurs?",
+ a: "Multiplizieren Sie den Betrag in CHF mit dem Kurs in EUR pro 1 CHF. Datum und Quelle stehen beim Datenstand."
  },
  fr: {
- q: "Quel est le meilleur service pour changer des francs suisses en euros ?",
- a: "Wise et Revolut offrent généralement les taux les plus avantageux avec des frais entre 0,3 % et 0,5 %. Les banques traditionnelles (UBS, PostFinance) appliquent des spreads plus élevés, souvent de 1 à 3 %."
- }
+ q: "Comment calculer la contre-valeur de référence ?",
+ a: "Multipliez le montant en CHF par le cours exprimé en EUR pour 1 CHF. La page indique la date et la source des données."
  },
- "Quanto costa trasferire CHF in EUR con Wise?": {
+ },
+ "Come si calcola la stima dopo la commissione?": {
  en: {
- q: "How much does it cost to transfer CHF to EUR with Wise?",
- a: "Wise charges a transparent fee of 0.3–0.6% on the mid-market exchange rate. For a CHF 5,000 transfer, the typical cost is around CHF 15–30."
+ q: "How is the estimate after fees calculated?",
+ a: "Deduct a CHF fee before converting. Deduct an EUR fee after converting. The estimate uses the fee you enter."
  },
  de: {
- q: "Was kostet eine Überweisung von CHF in EUR mit Wise?",
- a: "Wise berechnet eine transparente Gebühr von 0,3–0,6 % auf den Devisenmittelkurs. Bei einer Überweisung von CHF 5.000 betragen die typischen Kosten etwa CHF 15–30."
+ q: "Wie entsteht die Schätzung nach Gebühr?",
+ a: "Ziehen Sie eine CHF-Gebühr vor und eine EUR-Gebühr nach der Umrechnung ab. Die Schätzung verwendet Ihre eingegebene Gebühr."
  },
  fr: {
- q: "Combien coûte un transfert de CHF en EUR avec Wise ?",
- a: "Wise applique des frais transparents de 0,3 à 0,6 % sur le taux moyen du marché. Pour un transfert de CHF 5 000, le coût typique est d'environ CHF 15 à 30."
- }
+ q: "Comment calculer l’estimation après frais ?",
+ a: "Déduisez les frais en CHF avant la conversion et les frais en EUR après. L’estimation utilise les frais que vous saisissez."
  },
- "Conviene cambiare lo stipendio frontaliere in banca o con servizi online?": {
+ },
+ "Come confronto due preventivi di cambio?": {
  en: {
- q: "Is it better to exchange a cross-border worker's salary at a bank or with online services?",
- a: "Online services like Wise and Revolut are generally more cost-effective. On a monthly salary of CHF 5,000, the saving compared to a traditional bank can be CHF 50–150 per month."
+ q: "How can I compare two exchange quotes?",
+ a: "Request quotes for the same amount, payment method and delivery method. Compare the euros credited and check any external costs and the quote validity."
  },
  de: {
- q: "Lohnt es sich, das Grenzgängergehalt bei der Bank oder mit Online-Diensten zu wechseln?",
- a: "Online-Dienste wie Wise und Revolut sind in der Regel günstiger. Bei einem Monatsgehalt von CHF 5.000 kann die Ersparnis gegenüber einer traditionellen Bank CHF 50–150 pro Monat betragen."
+ q: "Wie vergleiche ich zwei Wechselangebote?",
+ a: "Fordern Sie Angebote für den gleichen Betrag, Zahlungsweg und die gleiche Zustellungsart an. Vergleichen Sie die gutgeschriebenen Euro und prüfen Sie Zusatzkosten und Gültigkeit."
  },
  fr: {
- q: "Vaut-il mieux changer le salaire de frontalier en banque ou avec des services en ligne ?",
- a: "Les services en ligne comme Wise et Revolut sont généralement plus avantageux. Sur un salaire mensuel de CHF 5 000, l'économie par rapport à une banque traditionnelle peut atteindre CHF 50 à 150 par mois."
- }
+ q: "Comment comparer deux devis de change ?",
+ a: "Demandez des devis pour le même montant, mode de paiement et mode de versement. Comparez les euros crédités et vérifiez les coûts externes et la validité."
  },
- "Quando è il momento migliore per cambiare CHF in EUR?": {
+ },
+ "Che cosa mostra lo storico del cambio?": {
  en: {
- q: "When is the best time to exchange CHF to EUR?",
- a: "The CHF/EUR rate fluctuates daily. It is best to monitor the rate and exchange when the franc is strong. Avoid exchanging on weekends when spreads are wider."
+ q: "What does the exchange history show?",
+ a: "It shows reference rates recorded during the selected period. For the actual amount of a transfer, check the provider’s quote before confirming."
  },
  de: {
- q: "Wann ist der beste Zeitpunkt, um CHF in EUR zu wechseln?",
- a: "Der CHF/EUR-Kurs schwankt täglich. Am besten den Kurs beobachten und wechseln, wenn der Franken stark ist. Wechsel am Wochenende vermeiden, da die Spreads dann grösser sind."
+ q: "Was zeigt der Kursverlauf?",
+ a: "Er zeigt die Referenzkurse im ausgewählten Zeitraum. Den tatsächlichen Überweisungsbetrag entnehmen Sie dem Angebot vor der Bestätigung."
  },
  fr: {
- q: "Quel est le meilleur moment pour changer des CHF en EUR ?",
- a: "Le taux CHF/EUR fluctue quotidiennement. Il est préférable de surveiller le taux et de changer lorsque le franc est fort. Évitez les changes le week-end lorsque les spreads sont plus larges."
- }
+ q: "Que montre l’historique du change ?",
+ a: "Il présente les cours de référence relevés pendant la période choisie. Vérifiez le devis avant de confirmer pour connaître le montant réel du transfert."
+ },
  },
 
  // ── Mobile operators FAQs ──
