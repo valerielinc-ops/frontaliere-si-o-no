@@ -22,6 +22,18 @@ const PHASES = new Map([
   ['LinkedIn non ha confermato il completamento del media', 'li-read'],
 ]);
 
+/** Forma di un URL di upload per la diagnostica: niente query, niente identificativi. */
+export function urlShape(value) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return 'assente o non è un URL';
+  }
+  const path = url.pathname.split('/').map((part) => (/\d{3,}|.{24,}/u.test(part) ? '…' : part)).join('/');
+  return `${url.protocol}//${url.host}${path}`;
+}
+
 export class VideoApiError extends Error {
   constructor(operation, response, reason = 'validation') {
     super(`${operation}: risposta API non conclusiva o negativa${response ? ` (HTTP ${response.status})` : ''}`);

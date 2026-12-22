@@ -132,6 +132,7 @@ try {
   // Le API di terzi e gli SDK possono includere URL firmate o credenziali
   // nelle proprie eccezioni. Non inoltrare il body o lo stack del provider.
   const phase = error instanceof VideoApiError && error.phase ? ` (${error.phase}/${error.reason})` : '';
-  console.error(`${platform}: il giro video è fallito${phase}${Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : ''}`);
+  const detail = error instanceof VideoApiError && error.detail ? ` [${error.detail}]` : '';
+  console.error(`${platform}: il giro video è fallito${phase}${Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : ''}${detail}`);
   process.exitCode = 1;
 }

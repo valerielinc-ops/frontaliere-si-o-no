@@ -6,9 +6,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { facebookReels } from '../scripts/social-video-publish/facebook.mjs';
-import { VideoApiError } from '../scripts/social-video-publish/http.mjs';
+import { urlShape, VideoApiError } from '../scripts/social-video-publish/http.mjs';
 import { appendVideoLedger, dryFingerprint, readVideoLedger, videoProgress } from '../scripts/social-video-publish/ledger.mjs';
-import { linkedinMemberVideo, linkedinTokenStatus, linkedinUploadParts } from '../scripts/social-video-publish/linkedin.mjs';
+import { linkedinLittleText, linkedinMemberVideo, linkedinTokenStatus, linkedinUploadParts } from '../scripts/social-video-publish/linkedin.mjs';
 import { freshManifest, readVerifiedVideo, videoCaption, videoMode } from '../scripts/social-video-publish/manifest.mjs';
 import { publishVideo, recoverDryVideo } from '../scripts/social-video-publish/publish.mjs';
 import { GRAPH_API_VERSION } from '../scripts/lib/instagram-graph-constants.mjs';
@@ -540,5 +540,43 @@ describe('recupero conservativo dei dry K', () => {
       .rejects.toMatchObject({ phase: 'fb-upload-endpoint', reason: 'validation' });
     expect(checkpoint.mock.calls).toEqual([[{ mediaId: fbId }]]);
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('scrive il commentary LinkedIn nel little text format, lasciando gli hashtag', () => {
+    expect(linkedinLittleText('Operaio (m/f/d) [50%] #frontalieri_ticino https://x.test/a?utm_source=li'))
+      .toBe('Operaio \\(m/f/d\\) \\[50%\\] #frontalieri_ticino https://x.test/a?utm\\_source=li');
+    expect(linkedinLittleText('e-mail@x # solo \\')).toBe('e-mail\\@x \\# solo \\\\');
+  });
+
+  it('descrive un URL di upload senza query né identificativi', () => {
+    expect(urlShape('https://www.linkedin.com/dms-uploads/sp/D5605AQHabc123/uploadedVideo?sau=segreto'))
+      .toBe('https://www.linkedin.com/dms-uploads/sp/…/uploadedVideo');
+    expect(urlShape(undefined)).toBe('assente o non è un URL');
+  });
+
+  it('accetta l’URL di upload Facebook dello stesso media anche con un’altra versione Graph', async () => {
+    const fetchImpl = request(
+      Response.json({ video_id: fbId, upload_url: `https://rupload.facebook.com/video-upload/v99.0/${fbId}` }),
+      Response.json({ success: true }),
+      Response.json({ success: true }),
+      Response.json({
+        id: fbId, from: { id: fbPage }, published: false,
+        status: { uploading_phase: { status: 'complete' }, processing_phase: { status: 'complete' } },
+      }),
+    );
+    const adapter = facebookReels({ accountId: fbPage, token: 'synthetic', fetchImpl });
+    await expect(adapter.create({ mode: 'dry', bytes, caption: 'Fixture', checkpoint: vi.fn(async () => {}) })).resolves.toEqual({ evidence: 'draft' });
+    // il token va solo sull'URL costruito da noi, mai su quello della risposta
+    expect(String(fetchImpl.mock.calls[1][0])).toBe(`https://rupload.facebook.com/video-upload/${GRAPH_API_VERSION}/${fbId}`);
+  });
+
+  it('archivia una bozza Facebook il cui upload non è finito e tiene quella altrui', async () => {
+    const draft = (from: string, status: string) => () => Response.json({ id: fbId, from: { id: from }, published: false, status: { uploading_phase: { status } } });
+    const inspect = (body: () => Response) => facebookReels({
+      accountId: fbPage, token: 'synthetic', fetchImpl: vi.fn<typeof fetch>().mockImplementation(async () => body()),
+    }).inspectDryRecovery({ mode: 'dry', mediaId: fbId });
+    await expect(inspect(draft(fbPage, 'not_started'))).resolves.toEqual({ archivable: true });
+    await expect(inspect(draft('11111111', 'not_started'))).rejects.toThrow('bozza');
+    await expect(inspect(draft(fbPage, 'complete'))).rejects.toThrow('bozza');
   });
 });
