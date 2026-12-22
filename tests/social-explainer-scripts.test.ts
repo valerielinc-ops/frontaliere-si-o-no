@@ -1106,5 +1106,8 @@ describe('spoken job role', () => {
   it('never keeps a bracket the workload cut left open', () => {
     expect(shortJobRole('Impiegata amministrativa (grado d’impiego 50%)')?.role).toBe('impiegata amministrativa');
     expect(shortJobRole('Impiegato contabile (con esperienza nel settore fiduciario svizzero)')?.role).not.toContain('(');
+    const trade = shortJobRole('Addetto (alla produzione di componenti elettronici per l’automotive)')?.role;
+    expect(trade).toContain('produzione');
+    expect(trade).not.toContain('(');
   });
 });

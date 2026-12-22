@@ -189,6 +189,8 @@ function lowerFirst(word, rest) {
   return sentenceCase && /^\p{Lu}\p{Ll}/u.test(word) ? word[0].toLowerCase() + word.slice(1) : word;
 }
 
+const WORKLOAD_NOTE = /\b(?:grado|impiego|tempo|pensum|occupazione|ore)\b/iu;
+
 /**
  * The job as a short role, or null when the posting is not a real vacancy.
  *  - no «Concorso generale 2026», no «Candidature spontanee per…»;
@@ -212,8 +214,10 @@ export function shortJobRole(title, { maxWords = 6, requireTrade = true, company
     .replace(/^[\s,;:–—-]+|[\s,;:–—-]+$/gu, '');
   let words = t.split(' ').filter(Boolean);
   if (words.length > maxWords) words = words.slice(0, maxWords);
-  // a bracket left open by the workload cut or by the word limit («(grado d’impiego») goes with what follows it
-  t = dropDanglingWords(words.join(' ').replace(/\s*[([][^()[\]]*$/u, '')).replace(/[,;:\s-]+$/u, '');
+  // a bracket left open by the workload cut or by the word limit: a note about the workload («(grado d’impiego») goes
+  // with it, anything else is part of the trade and only loses the bracket («addetto alla produzione»)
+  const closed = words.join(' ').replace(/\s*[([]([^()[\]]*)$/u, (_, inner) => (WORKLOAD_NOTE.test(inner) || !inner.trim() ? '' : ` ${inner}`));
+  t = dropDanglingWords(closed).replace(/[,;:\s-]+$/u, '');
   if (t.length < 4 || NOT_A_VACANCY.test(t)) return null;
   // «Permanente 2026»: a contract and a year, not a trade — the job is skipped, whoever the employer is
   if (requireTrade && !namesAJob(t)) return null;
