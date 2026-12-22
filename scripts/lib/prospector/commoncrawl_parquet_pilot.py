@@ -1,19 +1,24 @@
-"""Operator-only, aggregate ATS probe of the two pinned 2026-51 row groups."""
+"""Pinned operator ATS probe and transport-injected historical census."""
 
 import argparse
 from contextlib import contextmanager
 from dataclasses import dataclass
 import gzip
+from hashlib import sha256
 import http.client
 import io
 import json
 import os
+import re
 import stat
 import time
 
 import duckdb
 
-from commoncrawl_parquet_slice import MAX_BYTES, RangeBudget, SliceError, read_projected_group
+from commoncrawl_parquet_slice import (
+    COLUMNS, MAX_BYTES, MAX_CENSUS_RANGE_REQUESTS, STRONG_ETAG,
+    RangeBudget, SliceError, read_projected_group, reject_duplicate_headers,
+)
 
 
 HOST = "data.commoncrawl.org"
@@ -25,6 +30,9 @@ MANIFEST_CAP = 128 * 1024
 MANIFEST_UNPACKED_CAP = 512 * 1024
 PERSONIO_HOST = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.jobs\.personio\.com"
 REFLINE_HOST = "apply.refline.ch"
+CRAWL_ID = re.compile(r"CC-MAIN-[0-9]{4}-(?:0[1-9]|[1-4][0-9]|5[0-3])")
+PARQUET_FILENAME = re.compile(r"part-[0-9]{5}-[0-9a-f-]{36}\.c[0-9]{3}\.zstd\.parquet")
+PROVIDERS = ("personio.com", "refline.ch")
 
 
 @dataclass(frozen=True)
@@ -63,16 +71,18 @@ def get_official(path, headers, connect=http.client.HTTPSConnection):
             **headers,
         })
         with connection.getresponse() as response:
-            for name in ("Content-Range", "Content-Length", "ETag", "Content-Encoding"):
-                if len(response.headers.get_all(name, [])) > 1:
-                    raise SliceError("duplicate response header")
+            reject_duplicate_headers(response.headers)
             yield response
     finally:
         connection.close()
 
 
-def read_manifest(request, locators):
-    with request(MANIFEST_PATH, {}) as response:
+def read_manifest(
+    request, locator_paths, *, manifest_path=MANIFEST_PATH, parquet_prefix=PARQUET_PREFIX,
+    expected_sha256=None, shard_count=300,
+):
+    with request(manifest_path, {}) as response:
+        reject_duplicate_headers(response.headers)
         length = response.headers.get("Content-Length", "")
         if (
             response.status != 200
@@ -85,14 +95,16 @@ def read_manifest(request, locators):
         archive = response.read(int(length))
         if len(archive) != int(length):
             raise SliceError("manifest body length mismatch")
+    if expected_sha256 is not None and sha256(archive).hexdigest() != expected_sha256:
+        raise SliceError("collection manifest digest mismatch")
     with gzip.GzipFile(fileobj=io.BytesIO(archive)) as stream:
         contents = stream.read(MANIFEST_UNPACKED_CAP + 1)
     if len(contents) > MANIFEST_UNPACKED_CAP:
         raise SliceError("manifest expansion exceeds cap")
     entries = contents.decode("ascii").splitlines()
-    paths = ["/" + entry for entry in entries if entry.startswith(PARQUET_PREFIX[1:])]
-    if len(paths) != 300 or len(set(paths)) != 300 or any(loc.path not in paths for loc in locators):
-        raise SliceError("locator absent from fixed 300-shard manifest")
+    paths = ["/" + entry for entry in entries if entry.startswith(parquet_prefix[1:])]
+    if len(paths) != shard_count or len(set(paths)) != shard_count or not set(locator_paths) <= set(paths):
+        raise SliceError("locator absent from pinned collection manifest")
     return len(archive)
 
 
@@ -156,7 +168,7 @@ def _inspect(locator_run, request, *, collect_keys=False):
         raise SliceError("unknown locator run")
     if request is None:
         request = paced_requests(get_official)
-    manifest_bytes = read_manifest(request, LOCATORS)
+    manifest_bytes = read_manifest(request, (loc.path for loc in LOCATORS))
     budget = RangeBudget(max_bytes=MAX_BYTES - manifest_bytes)
     report = {}
     keys = {}
@@ -195,6 +207,141 @@ def collect_pinned_tenant_keys(locator_run, request):
         raise SliceError("observer transport is required")
     return _inspect(locator_run, request, collect_keys=True)
 
+
+
+@dataclass(frozen=True)
+class CollectionReceipt:
+    """Metadata pins for one Common Crawl collection."""
+
+    crawl: str
+    manifest_sha256: str
+    shard_count: int
+    locators: tuple[Locator, ...]
+    version: int = 1
+    columns: tuple[str, ...] = tuple(COLUMNS)
+
+    @property
+    def manifest_path(self):
+        return f"/crawl-data/{self.crawl}/cc-index-table.paths.gz"
+
+    @property
+    def parquet_prefix(self):
+        return f"/cc-index/table/cc-main/warc/crawl={self.crawl}/subset=warc/"
+
+
+def _validate_census_receipts(receipts):
+    if (
+        not isinstance(receipts, (tuple, list)) or len(receipts) != 2
+        or not all(isinstance(receipt, CollectionReceipt) for receipt in receipts)
+    ):
+        raise SliceError("exactly two collection receipts are required")
+
+    seen_crawls = set()
+    groups = 0
+    projected = 0
+    for receipt in receipts:
+        if (
+            type(receipt.version) is not int or receipt.version != 1
+            or receipt.columns != tuple(COLUMNS)
+            or not isinstance(receipt.crawl, str) or not CRAWL_ID.fullmatch(receipt.crawl)
+            or receipt.crawl in seen_crawls
+            or not isinstance(receipt.manifest_sha256, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", receipt.manifest_sha256)
+            or type(receipt.shard_count) is not int or not 0 < receipt.shard_count <= 300
+            or not isinstance(receipt.locators, tuple) or not 1 <= len(receipt.locators) <= 3
+        ):
+            raise SliceError("invalid collection receipt")
+        seen_crawls.add(receipt.crawl)
+        seen_groups = set()
+        shard_versions = {}
+        for loc in receipt.locators:
+            if (
+                not isinstance(loc, Locator) or loc.provider not in PROVIDERS
+                or not isinstance(loc.filename, str) or not PARQUET_FILENAME.fullmatch(loc.filename)
+                or not isinstance(loc.etag, str) or not STRONG_ETAG.fullmatch(loc.etag)
+                or type(loc.size) is not int or not 0 < loc.size
+                or type(loc.chunk_bytes) is not int or not 0 < loc.chunk_bytes < loc.size
+                or type(loc.ordinal) is not int or not 0 <= loc.ordinal
+            ):
+                raise SliceError("invalid census locator")
+            group = (loc.filename, loc.ordinal)
+            if group in seen_groups:
+                raise SliceError("duplicate census locator")
+            seen_groups.add(group)
+            version = (loc.etag, loc.size)
+            if shard_versions.setdefault(loc.filename, version) != version:
+                raise SliceError("conflicting census shard versions")
+            groups += 1
+            projected += loc.chunk_bytes
+    if groups > 4 or projected >= MAX_BYTES:
+        raise SliceError("census budget exceeded by locators")
+    return projected
+
+
+def _accumulate_census_group(connection, table, provider):
+    selection, args = tenant_selection(provider)
+    connection.register("captures", table)
+    try:
+        connection.execute(
+            f"""INSERT INTO historical
+                SELECT ?, tenant, count(*) FROM ({selection}) WHERE tenant <> '' GROUP BY tenant""",
+            [provider, *args],
+        )
+    finally:
+        connection.unregister("captures")
+
+
+def run_historical_census(receipts, *, request):
+    """Read two pinned collections through an injected transport and return only aggregates."""
+    if not callable(request):
+        raise SliceError("census transport is required")
+    projected = _validate_census_receipts(receipts)
+    manifest_bytes = 0
+    collections = []
+    for receipt in receipts:
+        manifest_bytes += read_manifest(
+            request, (receipt.parquet_prefix + loc.filename for loc in receipt.locators),
+            manifest_path=receipt.manifest_path, parquet_prefix=receipt.parquet_prefix,
+            expected_sha256=receipt.manifest_sha256, shard_count=receipt.shard_count,
+        )
+        collections.append({
+            "crawl": receipt.crawl, "manifest_sha256": receipt.manifest_sha256,
+            "inventory_shards": receipt.shard_count,
+            "read_shards": len({loc.filename for loc in receipt.locators}),
+            "groups": len(receipt.locators),
+        })
+    if projected >= MAX_BYTES - manifest_bytes:
+        raise SliceError("census budget exceeded after manifests")
+    budget = RangeBudget(max_bytes=MAX_BYTES - manifest_bytes, max_requests=MAX_CENSUS_RANGE_REQUESTS)
+    providers = {}
+    with duckdb.connect(config={"enable_external_access": "false", "threads": 1}) as connection:
+        connection.execute("CREATE TABLE historical (provider VARCHAR, tenant VARCHAR, hits BIGINT)")
+        for receipt in receipts:
+            for loc in receipt.locators:
+                path = receipt.parquet_prefix + loc.filename
+                table, _ = read_projected_group(
+                    lambda headers: request(path, headers), loc.etag, loc.ordinal, budget,
+                    expected_size=loc.size, expected_chunks=loc.chunk_bytes,
+                )
+                summary = providers.setdefault(loc.provider, {"groups": 0, "rows": 0})
+                summary["groups"] += 1
+                summary["rows"] += table.num_rows
+                _accumulate_census_group(connection, table, loc.provider)
+        for provider, summary in providers.items():
+            matching, tenants = connection.execute(
+                "SELECT coalesce(sum(hits), 0), count(DISTINCT tenant) FROM historical WHERE provider = ?", [provider],
+            ).fetchone()
+            summary.update(matching_http_200=matching, historical_tenants=tenants)
+    return {
+        "version": 1, "mode": "historical-census", "partial": True,
+        "projected_columns": list(COLUMNS), "collections": collections,
+        "groups": sum(item["groups"] for item in collections),
+        "requests": budget.requests + len(collections), "manifest_bytes": manifest_bytes,
+        "max_requests": MAX_CENSUS_RANGE_REQUESTS + 2, "max_bytes": MAX_BYTES,
+        "metadata_range_bytes": budget.metadata_bytes, "chunk_bytes": budget.chunk_bytes,
+        "total_http_body_bytes": manifest_bytes + budget.metadata_bytes + budget.chunk_bytes,
+        "providers": providers, "live_verified": 0,
+    }
 
 def main():
     parser = argparse.ArgumentParser()

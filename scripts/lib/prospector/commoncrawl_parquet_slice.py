@@ -16,11 +16,20 @@ CONTENT_RANGE = re.compile(r"bytes ([0-9]+)-([0-9]+)/([0-9]+)", re.ASCII)
 STRONG_ETAG = re.compile(r'"[!#-~]+"', re.ASCII)
 MAX_BYTES = 64 * 1024**2
 MAX_REQUESTS = 12
+MAX_CENSUS_RANGE_REQUESTS = 24
 MAX_FOOTER = 512 * 1024
 
 
 class SliceError(ValueError):
     """Object, projection or transport violated the slice contract."""
+
+
+def reject_duplicate_headers(headers):
+    get_all = getattr(headers, "get_all", None)
+    if get_all is not None:
+        for name in ("Content-Range", "Content-Length", "ETag", "Content-Encoding"):
+            if len(get_all(name, [])) > 1:
+                raise SliceError("duplicate response header")
 
 
 class RangeBudget:
@@ -29,7 +38,7 @@ class RangeBudget:
             type(max_bytes) is not int
             or type(max_requests) is not int
             or not 0 < max_bytes <= MAX_BYTES
-            or not 0 < max_requests <= MAX_REQUESTS
+            or not 0 < max_requests <= MAX_CENSUS_RANGE_REQUESTS
         ):
             raise SliceError("invalid slice budget")
         self.max_bytes = max_bytes
@@ -52,6 +61,7 @@ def _read_range(request, budget, etag, start, stop, *, total=None, metadata=Fals
     budget.reserve(length)
     headers = {"Range": range_header, "If-Match": etag, "Accept-Encoding": "identity"}
     with request(headers) as response:
+        reject_duplicate_headers(response.headers)
         if response.status != 206 or response.headers.get("ETag") != etag:
             raise SliceError("range status or ETag mismatch")
         match = CONTENT_RANGE.fullmatch(response.headers.get("Content-Range", ""))
