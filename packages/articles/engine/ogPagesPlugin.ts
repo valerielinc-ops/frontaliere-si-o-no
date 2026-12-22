@@ -53,7 +53,8 @@ import {
  ARTICLE_DETAIL_ATF_TREATMENT_VARIANT,
  resolveArticleDetailAtfAdVariant,
 } from './shared/articleAtfAdExperiment';
-import { renderArticleLayoutPreviewBootstrap } from './shared/articleLayoutExperiment';
+import { ARTICLE_LAYOUT_STYLE, renderArticleLayoutPrefixCommit, renderArticleLayoutPreviewBootstrap } from './shared/articleLayoutExperiment';
+import { extractArticleEditorialSummary } from './shared/articleEditorialSummary';
 import { createImageCreditReader, imageObjectCreditFields, renderImageCreditHtml } from './shared/imageCredits.mjs';
 import { computeSectionTopicAssignment } from './articleHubPagesPlugin';
 import { TOPIC_CLUSTERS, TOPIC_HUB_SEGMENT, type TopicLocale } from './topicTaxonomy';
@@ -2036,7 +2037,6 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
 
  const headTags = ` <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- ${isEvent ? '' : renderArticleLayoutPreviewBootstrap()}
  ${FAVICON_LINKS}
  <title>${esc(htmlPageTitle)}</title>
  <meta name="description" content="${esc(metaDescription)}">
@@ -2089,7 +2089,7 @@ ${href}
  // attribute-agnostic (it matches the path, not the surrounding attribute) and
  // therefore already covers src= exactly as it covers the preload's href=.
  const heroFigureHtml =
- `<figure class="my-4"><img src="${en.img}" alt="${esc(heroAlt)}" width="${en.imgW}" height="${en.imgH}" fetchpriority="high" decoding="async" class="w-full h-auto rounded-lg"></figure>`;
+ `<figure class="my-4" data-ft-layout-hero><img src="${en.img}" alt="${esc(heroAlt)}" width="${en.imgW}" height="${en.imgH}" fetchpriority="high" decoding="async" class="w-full h-auto rounded-lg"></figure>`;
 
  // P14: the cover's credit, at the end of the article (owner decision), after
  // the FAQ and before the related articles. Empty for an uncredited cover, so
@@ -2137,6 +2137,37 @@ ${href}
  // Duplicate generic headings (bodyN, n>=3 all map to the third label)
  // collapse to a single visible <h2>; repeats keep content + aria-label (#3521).
  const articleBodyHtml = renderArticleDerivedSectionsHtml(sectionSource);
+ const editorialSummary = isEvent ? null : extractArticleEditorialSummary(allBodyKeys.map(key => localizedBody?.[key] ?? ''));
+ const summaryIndex = editorialSummary
+  ? bodySections.findIndex(({ key }) => key === allBodyKeys[editorialSummary.segmentIndex])
+  : -1;
+ const summaryHtml = editorialSummary && cleanupArticleBodySections(
+  [{ key: 'summary', text: editorialSummary.markdown }],
+  { resolveHref: resolveArticleHref },
+ )[0]?.html;
+ const gatePrefix = Boolean(summaryHtml && summaryIndex >= 0
+  && sectionSource[summaryIndex].html.split(summaryHtml).length === 2);
+ let displayArticleBodyHtml = articleBodyHtml;
+ if (gatePrefix && summaryHtml) {
+  const source = sectionSource.map((section, index) => index === summaryIndex ? {
+   ...section,
+   html: section.html.replace(summaryHtml, () =>
+    `<div data-ft-layout-summary-source>${summaryHtml}</div>${renderArticleLayoutPrefixCommit()}`),
+  } : section);
+  let sectionIndex = 0;
+  // The article section serializer emits these outer tags. Body Markdown is escaped.
+  displayArticleBodyHtml = renderArticleDerivedSectionsHtml(source).replace(
+   /<section(?=[ >])/g,
+   tag => sectionIndex++ <= summaryIndex ? `${tag} data-ft-x1-reflow` : tag,
+  );
+ }
+ const layoutMode = gatePrefix ? 'prefix' : editorialSummary ? 'control' : 'direct';
+ const reflowAttribute = gatePrefix ? ' data-ft-x1-reflow' : '';
+ const shareLabel = {
+  it: 'Condividi su WhatsApp', en: 'Share on WhatsApp',
+  de: 'Auf WhatsApp teilen', fr: 'Partager sur WhatsApp',
+ }[articleBodyLocale];
+ const treatmentShareHtml = isEvent ? '' : `<div data-ft-layout-share><a href="https://wa.me/?text=${encodeURIComponent(effectiveCanonicalUrl)}" target="_blank" rel="noopener noreferrer">${shareLabel}</a></div>`;
  const staticBodyHtml = sectionSource.map((section) => section.html).join(' ');
  const staticBodyText = decodeHtmlText(staticBodyHtml.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
  const articleAtfVariant = resolveArticleDetailAtfAdVariant(
@@ -2158,10 +2189,10 @@ ${href}
   })
   : '';
  const articleAtfBlockerOnlyHtml = articleAtfEligible && !articleAtfAdHtml
-  ? `<div class="ft-article-atf-ad" data-house="article-atf" data-ft-house-blocker-only="true" data-ft-house-height="${ARTICLE_DETAIL_ATF_PLACEHOLDER_HEIGHT}" data-ft-article-atf-slot="true" data-ad-experiment="${ARTICLE_DETAIL_ATF_EXPERIMENT_ID}" data-ad-variant="${articleAtfVariant}" aria-label="advertisement"><div data-ft-house-google=""></div></div>`
+  ? `<div class="ft-article-atf-ad"${reflowAttribute} data-house="article-atf" data-ft-house-blocker-only="true" data-ft-house-height="${ARTICLE_DETAIL_ATF_PLACEHOLDER_HEIGHT}" data-ft-article-atf-slot="true" data-ad-experiment="${ARTICLE_DETAIL_ATF_EXPERIMENT_ID}" data-ad-variant="${articleAtfVariant}" aria-label="advertisement"><div data-ft-house-google=""></div></div>`
   : '';
  const articleAtfMarkup = articleAtfAdHtml
-  ? `<div class="ft-article-atf-ad" data-ft-article-atf-slot="true" data-ad-experiment="${ARTICLE_DETAIL_ATF_EXPERIMENT_ID}" data-ad-variant="${articleAtfVariant}" aria-label="advertisement">${articleAtfAdHtml}</div>`
+  ? `<div class="ft-article-atf-ad"${reflowAttribute} data-ft-article-atf-slot="true" data-ad-experiment="${ARTICLE_DETAIL_ATF_EXPERIMENT_ID}" data-ad-variant="${articleAtfVariant}" aria-label="advertisement">${articleAtfAdHtml}</div>`
   : articleAtfBlockerOnlyHtml;
  const articleAtfDiagMarker = !isEvent && articleAtfVariant === ARTICLE_DETAIL_ATF_TREATMENT_VARIANT
   ? `<meta name="ft-article-atf-variant" data-ad-experiment="${ARTICLE_DETAIL_ATF_EXPERIMENT_ID}" data-ad-variant="${articleAtfVariant}">`
@@ -2171,6 +2202,7 @@ ${href}
  <head>
 ${headTags}
  ${ARTICLE_NARROW_AD_LAYOUT_STYLE}
+ ${isEvent ? '' : `<style>${ARTICLE_LAYOUT_STYLE}</style>${renderArticleLayoutPreviewBootstrap(layoutMode)}`}
  ${articleAtfDiagMarker}
  ${CDN_PRECONNECT_HINT ? `${CDN_PRECONNECT_HINT}\n ` : ''}${blogPreloads}
  <script>if(localStorage.theme==='dark')document.documentElement.classList.add('dark');window.__ARTICLE_TITLE__=${inlineScriptJson(localizedTitle)}</script>
@@ -2189,7 +2221,7 @@ ${headTags}
  ${OFFERWALL_FC_SNIPPET}
  </head>
  <body class="bg-surface-alt text-heading overflow-x-hidden">
-${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blog-article"><h1>${esc(h1Display)}</h1><p class="article-byline s-L_lk4l">${ARTICLE_BYLINE[disclosureLocale(locale)].by} ${en.authorSlug && en.authorName ? `<a href="/autori/${en.authorSlug}/" rel="author">${esc(en.authorName)}</a>` : esc(en.authorName || 'Redazione Frontaliere Ticino')}${articleBylineNote ? ` (${esc(articleBylineNote)})` : ''}${dateByline ? ` · ${dateByline}` : ''}</p>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${articleAtfMarkup}${articleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildArticleTransparencyAside(locale, articleTransparencyAuthorName, articleProvenance, articleBodyHtml)}${buildRelatedArticlesHtml(en.articleId, articleCategoryById[en.articleId] || '', locale, { title: localizedTitle, excerpt: localizedDesc, keywords: en.keywords })}${articleLocaleNav}<nav><a href="/">Simulatore Fiscale</a> | <a href="/compara-servizi/">Confronta Servizi</a> | <a href="/tasse-e-pensione/">Tasse e Pensione</a> | <a href="/guida-frontaliere/">Guida Frontaliere</a> | <a href="/domande-frequenti-frontalieri/">FAQ</a> | <a href="/glossario-frontaliere/">Glossario</a> | <a href="${articleSectionNavPath}">Articoli</a></nav>${buildArticleLegalNav(locale)}</article></main>${ARTICLE_FOOTER_ROOT}
+${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blog-article"${isEvent ? '' : ' data-ft-layout-static'}>${isEvent ? '' : `<div data-ft-layout-opening${reflowAttribute}><div data-ft-layout-header>`}<h1>${esc(h1Display)}</h1>${isEvent ? '' : '</div>'}<p class="article-byline s-L_lk4l">${ARTICLE_BYLINE[disclosureLocale(locale)].by} ${en.authorSlug && en.authorName ? `<a href="/autori/${en.authorSlug}/" rel="author">${esc(en.authorName)}</a>` : esc(en.authorName || 'Redazione Frontaliere Ticino')}${articleBylineNote ? ` (${esc(articleBylineNote)})` : ''}${dateByline ? ` · ${dateByline}` : ''}</p>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${isEvent ? '' : '</div>'}${articleAtfMarkup}${displayArticleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildArticleTransparencyAside(locale, articleTransparencyAuthorName, articleProvenance, articleBodyHtml)}${buildRelatedArticlesHtml(en.articleId, articleCategoryById[en.articleId] || '', locale, { title: localizedTitle, excerpt: localizedDesc, keywords: en.keywords })}${articleLocaleNav}<nav><a href="/">Simulatore Fiscale</a> | <a href="/compara-servizi/">Confronta Servizi</a> | <a href="/tasse-e-pensione/">Tasse e Pensione</a> | <a href="/guida-frontaliere/">Guida Frontaliere</a> | <a href="/domande-frequenti-frontalieri/">FAQ</a> | <a href="/glossario-frontaliere/">Glossario</a> | <a href="${articleSectionNavPath}">Articoli</a></nav>${buildArticleLegalNav(locale)}${treatmentShareHtml}</article></main>${ARTICLE_FOOTER_ROOT}
  <script type="module" crossorigin fetchpriority="high" src="/assets/${entryJs}"></script>
  </body>
 </html>`;

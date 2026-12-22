@@ -265,6 +265,7 @@ it('relocates the editorial summary, keeps inline slots and emits one consented 
     cleanup();
 
     root.setAttribute('data-ft-article-layout-preview', 'eligible');
+    root.setAttribute('data-ft-article-layout-applied', 'article-detail-layout-v1');
     const page = renderArticle(fixture.treatmentId);
     await waitFor(() => expect(page.querySelector('[data-ft-layout-summary]')).not.toBeNull(), WAIT);
     const article = page.querySelector('article[data-ft-layout-live]')!;
@@ -294,6 +295,7 @@ it('relocates the editorial summary, keeps inline slots and emits one consented 
   } finally {
     log.mockClear();
     root.removeAttribute('data-ft-article-layout-preview');
+    root.removeAttribute('data-ft-article-layout-applied');
     delete root.dataset.ftArticleLayoutExposure;
     if (originalConsent === null) localStorage.removeItem(consentKey);
     else localStorage.setItem(consentKey, originalConsent);

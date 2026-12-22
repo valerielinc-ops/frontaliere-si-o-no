@@ -129,6 +129,51 @@ const read = (distDir: string, relative: string) => fs.readFileSync(path.join(di
 const hrefs = (html: string): string[] => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
 const linksTo = (html: string, needle: string): boolean => hrefs(html).some((h) => h.includes(needle));
 
+
+it('emits the editorial summary candidate and WhatsApp canonical for each article locale', async () => {
+  const rootDir = makeRoot([ALPHA, DELTA_COMPLETE]);
+  const distDir = path.join(rootDir, 'dist');
+  const labels = { it: 'In breve', en: 'In short', de: 'Kurz gesagt', fr: 'En bref' };
+  for (const locale of LOCALES) {
+    for (const article of [ALPHA, DELTA_COMPLETE]) {
+      const bodies = Object.fromEntries([1, 2, 3].map(index => {
+        const prose = `Testo di prova ${locale} ${index} `.repeat(50);
+        const text = article === ALPHA && index === 2
+          ? `## ${labels[locale]}\n\nEditorial ${locale}.\n\n## Context\n\n${prose}`
+          : prose;
+        return [`blog.article.${article.id}.body${index}`, text];
+      }));
+      fs.writeFileSync(path.join(rootDir, 'services/locales/blog-body', locale, `${article.id}.ts`), record(bodies));
+    }
+  }
+  const exportDir = process.env.X1_SSR_FIXTURE_OUTPUT;
+  const variants = ['control', 'atf'];
+  const variantKey = 'ARTICLE_DETAIL_ATF_AD_TEST_VARIANT';
+  const previous = process.env[variantKey];
+  try {
+    for (const variant of variants) {
+      process.env[variantKey] = variant;
+      const result = await renderArticlePages({ rootDir, distDir, section: 'frontaliere' });
+      for (const locale of LOCALES) {
+        for (const article of [ALPHA, DELTA_COMPLETE]) {
+          const route = result.entries.find(({ articleId }) => articleId === article.id)!.paths[locale];
+          const html = read(distDir, route);
+          if (exportDir) fs.writeFileSync(path.join(exportDir, `${locale}-${variant}-${article.id}.html`), html);
+          expect(html).toContain('data-ft-layout-static');
+          expect(html).toContain('https://wa.me/?text=');
+          expect((html.match(/<div data-ft-layout-summary-source>/g) ?? []).length).toBe(article === ALPHA ? 1 : 0);
+          expect((html.match(/data-ft-layout-prefix-commit/g) ?? []).length).toBe(article === ALPHA ? 1 : 0);
+          expect((html.match(/ data-ft-x1-reflow/g) ?? []).length).toBe(article === ALPHA ? 4 : 0);
+          expect(html).toContain(`data-ad-variant="${variant}"`);
+        }
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env[variantKey];
+    else process.env[variantKey] = previous;
+  }
+}, 120_000);
+
 describe('isArticleLocaleEmitted · the one rule', () => {
   const row = { it: 'a-it', en: 'a-en', de: 'a-de', fr: 'a-fr' };
   const ids = (it: string[], en: string[], de: string[], fr: string[]) => ({

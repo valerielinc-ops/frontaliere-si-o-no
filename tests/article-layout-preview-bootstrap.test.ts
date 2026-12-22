@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
  ARTICLE_LAYOUT_CONFIG_FETCHED_AT_HEADER,
  ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE,
+ isArticleLayoutTreatment,
  renderArticleLayoutPreviewBootstrap,
  resolveArticleLayoutPreviewExpiry,
 } from '../packages/articles/engine/shared/articleLayoutExperiment';
@@ -64,13 +65,23 @@ describe('article layout prepaint candidate', () => {
   expect(next.root.getAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE)).toBe('control');
  });
 
- it('only injects the article bootstrap after viewport and before ads', () => {
+ it('accepts a layout only after the emitted renderer has marked it applied', () => {
+  const { root } = fixture(() => fresh);
+  root.setAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE, 'eligible');
+  expect(isArticleLayoutTreatment(root)).toBe(false);
+  const freshDocument = fixture(() => fresh);
+  freshDocument.execute();
+  expect(isArticleLayoutTreatment(freshDocument.root)).toBe(true);
+ });
+
+ it('injects the article bootstrap once after the head tags and before ads', () => {
   const plugin = readFileSync(new URL('../packages/articles/engine/ogPagesPlugin.ts', import.meta.url), 'utf8');
-  expect(plugin).toContain(
-   '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n ${isEvent ? \'\' : renderArticleLayoutPreviewBootstrap()}',
-  );
-  expect(plugin).toContain('<head>\n${headTags}');
-  expect(plugin.match(/renderArticleLayoutPreviewBootstrap\(\)/g)).toHaveLength(1);
+  const start = plugin.indexOf('<head>\n${headTags}');
+  const bootstrap = plugin.indexOf('renderArticleLayoutPreviewBootstrap(layoutMode)', start);
+  const ads = plugin.indexOf('${ADSENSE_SNIPPET}', start);
+  expect(bootstrap).toBeGreaterThan(start);
+  expect(ads).toBeGreaterThan(bootstrap);
+  expect(plugin.match(/renderArticleLayoutPreviewBootstrap\(layoutMode\)/g)).toHaveLength(1);
  });
 });
 
