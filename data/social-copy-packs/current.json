@@ -1,9 +1,9 @@
 {
   "schemaVersion": 5,
   "promptVersion": "frontaliere-social-copy-v5",
-  "packId": "044a27e7adb3725e",
-  "generatedAt": "2026-12-17T11:54:08.535Z",
-  "validUntil": "2027-01-31T11:54:08.535Z",
+  "packId": "0f53d68302a47461",
+  "generatedAt": "2026-12-22T00:11:00.966Z",
+  "validUntil": "2027-02-05T00:11:00.966Z",
   "editorialPlan": {
     "pillars": [
       {
@@ -512,64 +512,64 @@
           "id": "ig-art-share-passo",
           "objective": "share",
           "angleId": "passo-pratico",
-          "hook": "Redditi esteri: parti dalla fonte prima di condividere una guida.",
-          "cta": "Condividi la guida sui redditi esteri con chi ne ha bisogno."
+          "hook": "Redditi esteri: quale riferimento della guida vuoi ritrovare?",
+          "cta": "Condividi la guida sui redditi esteri con chi la sta consultando."
         },
         {
           "id": "ig-art-share-contesto",
           "objective": "share",
           "angleId": "contesto-chiaro",
-          "hook": "Lavoro da remoto oltreconfine: leggi il contesto indicato nella fonte.",
+          "hook": "Lavoro oltreconfine: quale parte della fonte va letta nel suo contesto?",
           "cta": "Condividi il tema del lavoro oltreconfine con un collega."
         },
         {
           "id": "ig-art-share-domanda",
           "objective": "share",
           "angleId": "domanda-comune",
-          "hook": "Mobilità: una domanda precisa aiuta a orientare la ricerca.",
-          "cta": "Condividi la guida sulla mobilità con chi viaggia."
+          "hook": "Mobilità oltreconfine: quale fonte vuoi tenere come riferimento?",
+          "cta": "Condividi la guida alla mobilità con chi deve orientarsi."
         },
         {
           "id": "ig-art-save-passo",
           "objective": "save",
           "angleId": "passo-pratico",
-          "hook": "Redditi esteri: conserva il riferimento citato nella guida.",
+          "hook": "Un tema sui redditi esteri? Tieni a portata il riferimento citato.",
           "cta": "Salva la guida sui redditi esteri."
         },
         {
           "id": "ig-art-save-contesto",
           "objective": "save",
           "angleId": "contesto-chiaro",
-          "hook": "Lavoro oltreconfine: tieni a portata il contesto della fonte.",
-          "cta": "Salva il riferimento sul lavoro da remoto."
+          "hook": "Lavoro oltreconfine: conserva la fonte insieme al contesto.",
+          "cta": "Conserva il riferimento sul lavoro oltreconfine."
         },
         {
           "id": "ig-art-save-domanda",
           "objective": "save",
           "angleId": "domanda-comune",
-          "hook": "Un dubbio fiscale? Parti dalla domanda e torna al riferimento.",
-          "cta": "Salva la guida che risponde al tuo dubbio."
+          "hook": "Mobilità: segna la fonte da riaprire quando devi orientarti.",
+          "cta": "Metti da parte la guida alla mobilità."
         },
         {
           "id": "ig-art-conv-passo",
           "objective": "conversation",
           "angleId": "passo-pratico",
-          "hook": "Davanti a una guida sui redditi esteri, quale riferimento controlleresti?",
+          "hook": "Quale riferimento sui redditi esteri controlleresti alla fonte?",
           "cta": "Quale riferimento controlleresti? Raccontalo nei commenti."
         },
         {
           "id": "ig-art-conv-contesto",
           "objective": "conversation",
           "angleId": "contesto-chiaro",
-          "hook": "Per il lavoro da remoto oltreconfine, quale contesto vorresti chiarire?",
-          "cta": "Quale contesto vorresti chiarire? Raccontalo nei commenti."
+          "hook": "Sul lavoro oltreconfine, quale passaggio merita più contesto?",
+          "cta": "Quale passaggio approfondiresti? Scrivilo nei commenti."
         },
         {
           "id": "ig-art-conv-domanda",
           "objective": "conversation",
           "angleId": "domanda-comune",
-          "hook": "Sulla mobilità oltreconfine, quale domanda vuoi approfondire?",
-          "cta": "Quale domanda sulla mobilità resta aperta? Raccontala nei commenti."
+          "hook": "Quale dettaglio di un avviso sulla mobilità vorresti chiarire?",
+          "cta": "Quale dettaglio vuoi chiarire? Raccontalo nei commenti."
         }
       ],
       "job": [
@@ -577,64 +577,64 @@
           "id": "ig-job-share-passo",
           "objective": "share",
           "angleId": "passo-pratico",
-          "hook": "Requisiti e mansioni sono il punto di partenza per leggere un’offerta.",
-          "cta": "Condividi l’offerta con chi cerca un ruolo in Ticino."
+          "hook": "Per un annuncio, leggi requisiti e mansioni nella scheda.",
+          "cta": "Condividi l’offerta con chi valuta un ruolo simile."
         },
         {
           "id": "ig-job-share-contesto",
           "objective": "share",
           "angleId": "contesto-chiaro",
-          "hook": "Un ruolo in Ticino si valuta partendo da ciò che descrive l’annuncio.",
-          "cta": "Condividi la scheda con chi valuta un nuovo impiego."
+          "hook": "Per un ruolo in Ticino, parti da ciò che l’annuncio dichiara.",
+          "cta": "Condividi la scheda con chi confronta offerte in Ticino."
         },
         {
           "id": "ig-job-share-domanda",
           "objective": "share",
           "angleId": "domanda-comune",
-          "hook": "Prima di candidarti, distingui i requisiti dalle competenze dichiarate.",
-          "cta": "Condividi l’annuncio con una persona a cui può servire."
+          "hook": "Prima di candidarti, quale requisito vuoi verificare nella scheda?",
+          "cta": "Condividi l’annuncio con chi cerca un ruolo in Ticino."
         },
         {
           "id": "ig-job-save-passo",
           "objective": "save",
           "angleId": "passo-pratico",
-          "hook": "Un annuncio da riprendere? Tieni a portata i requisiti del ruolo.",
+          "hook": "La sede indicata aiuta a ritrovare il contesto dell’offerta.",
           "cta": "Salva la scheda dei requisiti."
         },
         {
           "id": "ig-job-save-contesto",
           "objective": "save",
           "angleId": "contesto-chiaro",
-          "hook": "Per un ruolo oltreconfine, conserva la scheda da rileggere.",
-          "cta": "Salva la posizione che stai valutando."
+          "hook": "Prima di valutare il ruolo, tieni a portata i requisiti.",
+          "cta": "Conserva i requisiti dichiarati nell’offerta."
         },
         {
           "id": "ig-job-save-domanda",
           "objective": "save",
           "angleId": "domanda-comune",
-          "hook": "Sede e mansioni aiutano a tenere il contesto dell’offerta.",
-          "cta": "Salva l’annuncio del ruolo in Ticino."
+          "hook": "Un annuncio da rileggere? Parti dalle mansioni dichiarate.",
+          "cta": "Metti da parte la posizione che stai valutando."
         },
         {
           "id": "ig-job-conv-passo",
           "objective": "conversation",
           "angleId": "passo-pratico",
-          "hook": "Quale requisito dell’offerta vorresti controllare alla fonte?",
-          "cta": "Quale requisito verificheresti? Raccontalo nei commenti."
+          "hook": "Quale mansione dichiarata vuoi confrontare con il tuo profilo?",
+          "cta": "Quale mansione verificheresti? Raccontalo nei commenti."
         },
         {
           "id": "ig-job-conv-contesto",
           "objective": "conversation",
           "angleId": "contesto-chiaro",
-          "hook": "Quando valuti un ruolo oltreconfine, quale dettaglio guardi per primo?",
-          "cta": "Quale dettaglio guardi per primo? Raccontalo nei commenti."
+          "hook": "Per un ruolo oltreconfine, quale dettaglio manca nella scheda?",
+          "cta": "Quale dettaglio ti manca? Scrivilo nei commenti."
         },
         {
           "id": "ig-job-conv-domanda",
           "objective": "conversation",
           "angleId": "domanda-comune",
-          "hook": "Quale informazione della scheda ti aiuterebbe a confrontare l’offerta?",
-          "cta": "Quale informazione ti manca? Raccontalo nei commenti."
+          "hook": "Quale requisito dell’offerta controlleresti alla fonte?",
+          "cta": "Quale requisito controlleresti? Raccontalo nei commenti."
         }
       ],
       "border": [
@@ -642,64 +642,64 @@
           "id": "ig-border-share-passo",
           "objective": "share",
           "angleId": "passo-pratico",
-          "hook": "Per la mobilità oltreconfine, parti dall’avviso e dalla tratta citata.",
-          "cta": "Condividi la fonte sulla mobilità con chi deve partire."
+          "hook": "Avviso di viabilità: parti dalla tratta descritta nella fonte.",
+          "cta": "Condividi l’avviso con chi viaggia sulla tratta."
         },
         {
           "id": "ig-border-share-contesto",
           "objective": "share",
           "angleId": "contesto-chiaro",
-          "hook": "Un aggiornamento ferroviario va letto nel contesto del collegamento.",
-          "cta": "Condividi l’aggiornamento ferroviario con chi viaggia."
+          "hook": "Un tema ferroviario oltreconfine si legge nel contesto del collegamento.",
+          "cta": "Condividi la guida sulla mobilità con chi viaggia."
         },
         {
           "id": "ig-border-share-domanda",
           "objective": "share",
           "angleId": "domanda-comune",
-          "hook": "Prima di organizzare un viaggio, individua la fonte dell’avviso.",
-          "cta": "Condividi la guida alla mobilità con un collega."
+          "hook": "Prima di organizzare il viaggio, individua la fonte dell’aggiornamento.",
+          "cta": "Condividi il riferimento sulla mobilità con un collega."
         },
         {
           "id": "ig-border-save-passo",
           "objective": "save",
           "angleId": "passo-pratico",
-          "hook": "Conserva la fonte dell’aggiornamento sulla mobilità.",
-          "cta": "Salva la fonte sulla mobilità oltreconfine."
+          "hook": "Un aggiornamento sulla mobilità: conserva la fonte consultata.",
+          "cta": "Salva la fonte dell’aggiornamento."
         },
         {
           "id": "ig-border-save-contesto",
           "objective": "save",
           "angleId": "contesto-chiaro",
-          "hook": "Una tratta da riprendere? Tieni a portata la scheda aggiornata.",
-          "cta": "Salva il riferimento sul collegamento."
+          "hook": "Per un viaggio oltreconfine, tieni a portata il collegamento citato.",
+          "cta": "Conserva la scheda del collegamento."
         },
         {
           "id": "ig-border-save-domanda",
           "objective": "save",
           "angleId": "domanda-comune",
-          "hook": "Per un viaggio oltreconfine, tieni a portata la fonte consultata.",
-          "cta": "Salva la guida al viaggio oltreconfine."
+          "hook": "Se devi riprendere un avviso, segna prima la sua fonte.",
+          "cta": "Metti da parte la guida alla mobilità."
         },
         {
           "id": "ig-border-conv-passo",
           "objective": "conversation",
           "angleId": "passo-pratico",
-          "hook": "Quale informazione dell’avviso ferroviario controlleresti per prima?",
-          "cta": "Quale informazione controlleresti? Raccontalo nei commenti."
+          "hook": "Quale dettaglio della tratta controlleresti alla fonte?",
+          "cta": "Quale dettaglio controlleresti? Raccontalo nei commenti."
         },
         {
           "id": "ig-border-conv-contesto",
           "objective": "conversation",
           "angleId": "contesto-chiaro",
-          "hook": "Quando organizzi un viaggio oltreconfine, quale fonte consulti?",
-          "cta": "Quale fonte consulti? Raccontalo nei commenti."
+          "hook": "Per un collegamento ferroviario, quale informazione vuoi verificare?",
+          "cta": "Quale informazione vuoi verificare? Scrivila nei commenti."
         },
         {
           "id": "ig-border-conv-domanda",
           "objective": "conversation",
           "angleId": "domanda-comune",
-          "hook": "Quale dettaglio della tratta vuoi chiarire prima di partire?",
-          "cta": "Quale dettaglio vuoi chiarire? Raccontalo nei commenti."
+          "hook": "Quale fonte consulti per orientarti prima di un viaggio oltreconfine?",
+          "cta": "Quale fonte consulti? Raccontala nei commenti."
         }
       ],
       "reel": [
@@ -707,22 +707,22 @@
           "id": "ig-reel-passo",
           "objective": "follow",
           "angleId": "passo-pratico",
-          "hook": "Redditi esteri: parti dal quesito e verifica la fonte.",
-          "cta": "Segui Frontaliere Ticino per guide sui redditi esteri."
+          "hook": "Redditi esteri: leggi la guida insieme alla fonte che cita.",
+          "cta": "Segui Frontaliere Ticino sui temi pratici oltreconfine."
         },
         {
           "id": "ig-reel-contesto",
           "objective": "follow",
           "angleId": "contesto-chiaro",
-          "hook": "Lavoro oltreconfine: leggi il contesto prima della conclusione.",
-          "cta": "Segui Frontaliere Ticino per temi sul lavoro oltreconfine."
+          "hook": "Lavoro oltreconfine: inizia dal contesto descritto nella fonte.",
+          "cta": "Segui Frontaliere Ticino sui temi del lavoro oltreconfine."
         },
         {
           "id": "ig-reel-domanda",
           "objective": "follow",
           "angleId": "domanda-comune",
-          "hook": "Mobilità in Ticino: da quale domanda comincia la verifica?",
-          "cta": "Segui Frontaliere Ticino per guide sulla mobilità."
+          "hook": "Mobilità: chiarisci la domanda prima di verificare un avviso.",
+          "cta": "Segui Frontaliere Ticino sui temi della mobilità."
         }
       ]
     },
@@ -731,80 +731,80 @@
         {
           "id": "tt-art-passo",
           "angleId": "passo-pratico",
-          "hook": "Redditi esteri: quale fonte cita la guida?",
-          "cta": "Consulta la guida dal link in bio."
+          "hook": "Redditi esteri: la fonte citata è il riferimento da controllare.",
+          "cta": "Consulta la guida sui redditi esteri dal link in bio."
         },
         {
           "id": "tt-art-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Lavoro da remoto oltreconfine: parti dal contesto della fonte.",
-          "cta": "Leggi il contesto dal link in bio."
+          "hook": "Lavoro oltreconfine: leggi il contesto insieme alla fonte.",
+          "cta": "Leggi il contesto sul lavoro oltreconfine dal link in bio."
         },
         {
           "id": "tt-art-domanda",
           "angleId": "domanda-comune",
-          "hook": "Mobilità: quale dettaglio della fonte vuoi chiarire?",
-          "cta": "Approfondisci il tema dal link in bio."
+          "hook": "Mobilità: quale passaggio della guida vuoi verificare?",
+          "cta": "Approfondisci la guida alla mobilità dal link in bio."
         }
       ],
       "job": [
         {
           "id": "tt-job-passo",
           "angleId": "passo-pratico",
-          "hook": "Prima di candidarti, confronta requisiti e mansioni dell’annuncio.",
-          "cta": "Consulta l’offerta dal link in bio."
+          "hook": "Prima di valutare un’offerta, leggi requisiti e mansioni dichiarati.",
+          "cta": "Consulta l’offerta completa dal link in bio."
         },
         {
           "id": "tt-job-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Una posizione in Ticino: che cosa indica la scheda?",
-          "cta": "Apri la scheda dal link in bio."
+          "hook": "Un ruolo in Ticino si legge partendo dalla scheda completa.",
+          "cta": "Apri la scheda del ruolo dal link in bio."
         },
         {
           "id": "tt-job-domanda",
           "angleId": "domanda-comune",
-          "hook": "Quale requisito del ruolo controlleresti alla fonte?",
-          "cta": "Scopri l’annuncio dal link in bio."
+          "hook": "Quale requisito di un annuncio vorresti verificare?",
+          "cta": "Scopri i dettagli dell’annuncio dal link in bio."
         }
       ],
       "border": [
         {
           "id": "tt-border-passo",
           "angleId": "passo-pratico",
-          "hook": "Per la tratta, parti dall’avviso aggiornato alla fonte.",
-          "cta": "Consulta l’aggiornamento dal link in bio."
+          "hook": "Per un collegamento, parti dalla fonte che pubblica l’avviso.",
+          "cta": "Consulta la fonte sulla mobilità dal link in bio."
         },
         {
           "id": "tt-border-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Un viaggio oltreconfine parte dal contesto del collegamento.",
-          "cta": "Leggi il dettaglio dal link in bio."
+          "hook": "Il contesto della tratta aiuta a leggere un aggiornamento.",
+          "cta": "Leggi il dettaglio del collegamento dal link in bio."
         },
         {
           "id": "tt-border-domanda",
           "angleId": "domanda-comune",
-          "hook": "Quale dettaglio di mobilità vuoi controllare prima di partire?",
-          "cta": "Approfondisci dal link in bio."
+          "hook": "Quale informazione dell’avviso vuoi controllare prima di partire?",
+          "cta": "Approfondisci la guida al viaggio dal link in bio."
         }
       ],
       "video": [
         {
           "id": "tt-video-passo",
           "angleId": "passo-pratico",
-          "hook": "Su un tema fiscale, separa la domanda dal riferimento citato.",
+          "hook": "Redditi esteri: separa la domanda dal riferimento da controllare.",
           "cta": "Consulta la guida dal link in bio."
         },
         {
           "id": "tt-video-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Il lavoro da remoto oltreconfine va letto nel contesto della fonte.",
-          "cta": "Leggi il contesto dal link in bio."
+          "hook": "Per lavoro oltreconfine, parti dal contesto riportato dalla fonte.",
+          "cta": "Leggi la guida sul lavoro dal link in bio."
         },
         {
           "id": "tt-video-domanda",
           "angleId": "domanda-comune",
-          "hook": "Mobilità: quale dettaglio della fonte vuoi capire meglio?",
-          "cta": "Approfondisci il tema dal link in bio."
+          "hook": "Mobilità: quale dettaglio della tratta va verificato alla fonte?",
+          "cta": "Approfondisci il tema della mobilità dal link in bio."
         }
       ]
     },
@@ -813,134 +813,134 @@
         {
           "id": "fb-art-passo",
           "angleId": "passo-pratico",
-          "hook": "Redditi esteri: nella guida, separa il quesito dal riferimento citato.",
-          "cta": "Consulta la guida sui redditi esteri."
+          "hook": "Una guida sui redditi esteri si legge partendo dal riferimento che cita.",
+          "cta": "Consulta la fonte indicata nella guida."
         },
         {
           "id": "fb-art-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Lavoro da remoto oltreconfine: leggi la fonte nel contesto descritto.",
-          "cta": "Leggi il contesto sul lavoro da remoto."
+          "hook": "Lavoro oltreconfine: leggi la fonte nel suo contesto.",
+          "cta": "Leggi il contesto sul lavoro oltreconfine."
         },
         {
           "id": "fb-art-domanda",
           "angleId": "domanda-comune",
-          "hook": "Mobilità: quale passaggio della guida vuoi verificare alla fonte?",
-          "cta": "Approfondisci la guida sulla mobilità."
+          "hook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+          "cta": "Approfondisci la guida alla mobilità."
         }
       ],
       "job": [
         {
           "id": "fb-job-passo-a",
           "angleId": "passo-pratico",
-          "hook": "Prima di candidarti, confronta i requisiti dell’annuncio con la tua esperienza.",
-          "cta": "Consulta i requisiti dell’annuncio."
+          "hook": "Prima di candidarti, individua i requisiti dichiarati nell’annuncio.",
+          "cta": "Consulta i requisiti indicati nella scheda."
         },
         {
           "id": "fb-job-passo-b",
           "angleId": "passo-pratico",
-          "hook": "Per valutare un’offerta, parti dalle mansioni dichiarate nella scheda.",
-          "cta": "Leggi le mansioni indicate."
+          "hook": "Mansioni e competenze: parti da ciò che l’offerta descrive.",
+          "cta": "Leggi le mansioni dichiarate per il ruolo."
         },
         {
           "id": "fb-job-passo-c",
           "angleId": "passo-pratico",
-          "hook": "Un annuncio in Ticino: controlla quali competenze richiede il ruolo.",
-          "cta": "Apri la scheda completa del ruolo."
+          "hook": "Una posizione da valutare? Apri la scheda e guarda il profilo richiesto.",
+          "cta": "Apri il profilo completo del ruolo."
         },
         {
           "id": "fb-job-passo-d",
           "angleId": "passo-pratico",
-          "hook": "Guarda i requisiti dell’offerta prima di decidere se approfondirla.",
-          "cta": "Esplora la posizione disponibile."
+          "hook": "Per confrontare un ruolo, separa requisiti e attività dichiarate.",
+          "cta": "Esplora i dettagli dell’offerta disponibile."
         },
         {
           "id": "fb-job-contesto-a",
           "angleId": "contesto-chiaro",
-          "hook": "Il contesto di un’offerta parte da sede e mansioni dichiarate.",
-          "cta": "Verifica la sede indicata nell’offerta."
+          "hook": "La sede indicata aiuta a leggere l’offerta nel suo contesto.",
+          "cta": "Verifica la sede riportata nell’offerta."
         },
         {
           "id": "fb-job-contesto-b",
           "angleId": "contesto-chiaro",
-          "hook": "Per un lavoro oltreconfine, leggi il ruolo insieme alla sede indicata.",
+          "hook": "Un ruolo oltreconfine va letto insieme alle mansioni descritte.",
           "cta": "Consulta il contesto della posizione."
         },
         {
           "id": "fb-job-contesto-c",
           "angleId": "contesto-chiaro",
-          "hook": "Una posizione in Ticino si racconta nella descrizione completa dell’offerta.",
-          "cta": "Apri la descrizione completa."
+          "hook": "La descrizione completa mostra come viene presentato il ruolo.",
+          "cta": "Apri la descrizione completa del ruolo."
         },
         {
           "id": "fb-job-contesto-d",
           "angleId": "contesto-chiaro",
-          "hook": "Rileggi la scheda per capire come viene descritto il ruolo.",
-          "cta": "Leggi il profilo del ruolo."
+          "hook": "Per capire un’offerta, considera sede e attività indicate nella scheda.",
+          "cta": "Leggi il profilo completo della posizione."
         },
         {
           "id": "fb-job-domanda-a",
           "angleId": "domanda-comune",
-          "hook": "Quale requisito della posizione vuoi verificare alla fonte?",
+          "hook": "Quale requisito dell’offerta vuoi verificare nella fonte originale?",
           "cta": "Visita la scheda dell’offerta."
         },
         {
           "id": "fb-job-domanda-b",
           "angleId": "domanda-comune",
-          "hook": "Che cosa controlleresti prima di candidarti a questo ruolo?",
+          "hook": "Prima di candidarti, che cosa controlleresti nel profilo richiesto?",
           "cta": "Scopri le competenze richieste."
         },
         {
           "id": "fb-job-domanda-c",
           "angleId": "domanda-comune",
-          "hook": "Quale dettaglio della scheda ti manca per valutare l’offerta?",
+          "hook": "Quale informazione ti serve per confrontare questa posizione?",
           "cta": "Consulta il testo completo dell’annuncio."
         },
         {
           "id": "fb-job-domanda-d",
           "angleId": "domanda-comune",
           "hook": "Quale attività dichiarata confronteresti con la tua esperienza?",
-          "cta": "Controlla le attività del ruolo."
+          "cta": "Controlla le attività indicate nel ruolo."
         }
       ],
       "event": [
         {
           "id": "fb-event-musica",
           "angleId": "passo-pratico",
-          "hook": "Musica in Ticino: quale dettaglio verificare nella scheda prima di scegliere?",
-          "cta": "Consulta i dettagli dell’appuntamento."
+          "hook": "Musica in Ticino: quale dettaglio della scheda controllare prima di scegliere?",
+          "cta": "Consulta il programma dell’appuntamento."
         },
         {
           "id": "fb-event-teatro",
           "angleId": "contesto-chiaro",
-          "hook": "Per uno spettacolo locale, controlla luogo e programma alla fonte.",
+          "hook": "Teatro locale: controlla sede e programma nella scheda dell’evento.",
           "cta": "Apri la scheda dello spettacolo."
         },
         {
           "id": "fb-event-cinema",
           "angleId": "domanda-comune",
-          "hook": "Cinema o mercatini: quale informazione serve per orientarti tra gli appuntamenti?",
-          "cta": "Scopri il programma dell’evento."
+          "hook": "Cinema in Ticino: quale informazione vuoi verificare alla fonte?",
+          "cta": "Scopri i dettagli dell’evento."
         }
       ],
       "digest": [
         {
           "id": "fb-digest-passo",
           "angleId": "passo-pratico",
-          "hook": "Nel riepilogo sul lavoro, parti dai requisiti indicati nell’offerta.",
-          "cta": "Consulta le offerte nel riepilogo."
+          "hook": "Nel riepilogo sul lavoro, parti dalle mansioni dichiarate nell’offerta.",
+          "cta": "Consulta le offerte raccolte nel riepilogo."
         },
         {
           "id": "fb-digest-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Un tema fiscale si legge nel contesto della fonte citata.",
-          "cta": "Leggi il contesto nel digest."
+          "hook": "Un tema fiscale si legge nel contesto completo della fonte.",
+          "cta": "Leggi il contesto nel riepilogo."
         },
         {
           "id": "fb-digest-domanda",
           "angleId": "domanda-comune",
-          "hook": "Quale aggiornamento sulla mobilità del riepilogo vuoi verificare?",
-          "cta": "Approfondisci il tema nel riepilogo."
+          "hook": "Quale aggiornamento sulla mobilità vuoi verificare alla fonte?",
+          "cta": "Approfondisci il tema della mobilità."
         }
       ]
     },
@@ -949,19 +949,19 @@
         {
           "id": "li-art-passo",
           "angleId": "passo-pratico",
-          "hook": "Per leggere un tema sui redditi esteri, parti dal quesito e dal riferimento citato.",
-          "cta": "Consulta il riferimento sui redditi esteri."
+          "hook": "Redditi esteri: separa la domanda dal riferimento citato nella guida.",
+          "cta": "Consulta il riferimento riportato nella guida."
         },
         {
           "id": "li-art-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Lavoro da remoto oltreconfine: leggi la fonte nel suo contesto.",
-          "cta": "Leggi il contesto sul lavoro da remoto."
+          "hook": "Lavoro oltreconfine: leggi la fonte senza perdere il contesto.",
+          "cta": "Leggi il contesto sul lavoro oltreconfine."
         },
         {
           "id": "li-art-domanda",
           "angleId": "domanda-comune",
-          "hook": "Quale aspetto di una guida sulla mobilità vorresti verificare meglio?",
+          "hook": "Mobilità oltreconfine: quale passaggio della guida va verificato?",
           "cta": "Approfondisci il tema della mobilità."
         }
       ],
@@ -969,20 +969,20 @@
         {
           "id": "li-job-passo",
           "angleId": "passo-pratico",
-          "hook": "Per valutare un annuncio, distingui requisiti e competenze richieste.",
-          "cta": "Consulta i requisiti dell’offerta."
+          "hook": "Per valutare un annuncio, distingui requisiti e mansioni dichiarati.",
+          "cta": "Consulta i requisiti indicati nell’offerta."
         },
         {
           "id": "li-job-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Per un ruolo in Ticino, leggi le mansioni insieme alla sede indicata.",
-          "cta": "Apri la descrizione della posizione."
+          "hook": "Per un ruolo in Ticino, leggi mansioni e sede nella stessa scheda.",
+          "cta": "Apri la descrizione completa della posizione."
         },
         {
           "id": "li-job-domanda",
           "angleId": "domanda-comune",
-          "hook": "Quale requisito dell’offerta vuoi confrontare con il tuo profilo?",
-          "cta": "Leggi i dettagli dell’annuncio."
+          "hook": "Quale requisito del ruolo vuoi verificare prima di candidarti?",
+          "cta": "Leggi il dettaglio richiesto nell’annuncio."
         }
       ]
     },
@@ -991,19 +991,19 @@
         {
           "id": "tg-job-passo",
           "angleId": "passo-pratico",
-          "hook": "Requisiti e mansioni: da qui puoi iniziare a leggere un’offerta.",
-          "cta": "Apri la scheda completa del ruolo."
+          "hook": "Parti dai requisiti dichiarati, poi leggi le mansioni del ruolo.",
+          "cta": "Apri la scheda completa dell’offerta."
         },
         {
           "id": "tg-job-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Una posizione in Ticino: controlla il contesto descritto nella scheda.",
-          "cta": "Consulta i requisiti dichiarati."
+          "hook": "Sede e descrizione aiutano a orientarsi nell’annuncio.",
+          "cta": "Consulta il contesto indicato nella scheda."
         },
         {
           "id": "tg-job-domanda",
           "angleId": "domanda-comune",
-          "hook": "Quale passaggio dell’annuncio vuoi verificare alla fonte?",
+          "hook": "Quale passaggio del ruolo vuoi ritrovare nella fonte?",
           "cta": "Leggi l’annuncio integrale."
         }
       ],
@@ -1011,20 +1011,20 @@
         {
           "id": "tg-border-passo",
           "angleId": "passo-pratico",
-          "hook": "Un aggiornamento sulla mobilità: individua la tratta citata.",
+          "hook": "Avviso di mobilità: individua prima la tratta a cui si riferisce.",
           "cta": "Consulta la fonte dell’aggiornamento."
         },
         {
           "id": "tg-border-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Collegamenti ferroviari: verifica il contesto prima di condividere.",
-          "cta": "Leggi il dettaglio del collegamento."
+          "hook": "Un collegamento ferroviario si legge insieme al contesto indicato.",
+          "cta": "Leggi i dettagli del collegamento."
         },
         {
           "id": "tg-border-domanda",
           "angleId": "domanda-comune",
-          "hook": "Quale dettaglio del viaggio oltreconfine vuoi controllare?",
-          "cta": "Approfondisci il tema della mobilità."
+          "hook": "Quale informazione sulla mobilità vuoi verificare alla fonte?",
+          "cta": "Approfondisci l’aggiornamento sulla mobilità."
         }
       ]
     },
@@ -1033,28 +1033,28 @@
         {
           "id": "rd-art-passo",
           "angleId": "passo-pratico",
-          "hook": "Quando un tema riguarda redditi esteri, isola la domanda prima di seguire un riferimento.",
-          "cta": "Consulta la guida come riferimento iniziale."
+          "hook": "Per un tema sui redditi esteri, separa il quesito dal riferimento citato.",
+          "cta": "Apri il riferimento originale per controllare il contesto."
         },
         {
           "id": "rd-art-contesto",
           "angleId": "contesto-chiaro",
-          "hook": "Per il lavoro da remoto oltreconfine, distingui il caso descritto dalla fonte citata.",
-          "cta": "Leggi il contesto sul lavoro da remoto."
+          "hook": "Per un tema sul lavoro oltreconfine, distingui il caso descritto dalla fonte citata.",
+          "cta": "Consulta la fonte sul lavoro oltreconfine."
         },
         {
           "id": "rd-art-domanda",
           "angleId": "domanda-comune",
-          "hook": "In una discussione sulla mobilità, chiarire la tratta aiuta a confrontare gli avvisi.",
-          "cta": "Apri la fonte sulla mobilità."
+          "hook": "Sulla mobilità, specificare il collegamento aiuta a leggere l’avviso pertinente.",
+          "cta": "Apri la fonte dell’avviso sulla mobilità."
         }
       ],
       "job": [
         {
           "id": "rd-job-passo",
           "angleId": "passo-pratico",
-          "hook": "Per confrontare offerte, separa requisiti, mansioni e sede dichiarati.",
-          "cta": "Consulta i requisiti dell’offerta."
+          "hook": "Per confrontare offerte, tieni distinti requisiti e mansioni dichiarati.",
+          "cta": "Consulta i requisiti riportati nell’offerta."
         },
         {
           "id": "rd-job-contesto",
@@ -1065,8 +1065,8 @@
         {
           "id": "rd-job-domanda",
           "angleId": "domanda-comune",
-          "hook": "Quale requisito dichiarato useresti per confrontare questo ruolo con un altro?",
-          "cta": "Leggi la descrizione della posizione."
+          "hook": "Un requisito dichiarato offre un punto concreto per confrontare ruoli simili.",
+          "cta": "Leggi la descrizione completa della posizione."
         }
       ]
     }
