@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clariant",
-  "assembledAt": "2026-12-20T22:43:40.749Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:30:18.314Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "clariant-fd13d13ad625",
@@ -34,7 +34,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Head-of-Supplier-Innovation-&-Sustainability/1460539133/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T22:42:28.287Z",
+      "crawledAt": "2026-12-22T09:29:32.289Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -70,7 +70,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:42:28.287Z",
+      "validThrough": "2027-01-21T09:29:32.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -104,7 +104,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Senior-Manager-%28mfd%29-CoE-Accounting-systems-and-Projects/1462951433/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T22:42:27.929Z",
+      "crawledAt": "2026-12-22T09:29:31.764Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -148,7 +148,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:42:27.929Z",
+      "validThrough": "2027-01-21T09:29:31.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -182,7 +182,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Head-of-ESHA-&-IGSM/1450668933/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T22:42:27.563Z",
+      "crawledAt": "2026-12-22T09:29:31.452Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -212,10 +212,15 @@
           "head-of-esha-igsm-clariant-pratteln"
         ],
         "de": [
-          "function-head-esha-igsm-clariant-pratteln"
+          "function-head-esha-igsm-clariant-pratteln",
+          "head-of-esha-igsm-clariant-pratteln"
         ],
         "fr": [
-          "function-head-esha-igsm-clariant-pratteln"
+          "function-head-esha-igsm-clariant-pratteln",
+          "head-of-esha-igsm-clariant-pratteln"
+        ],
+        "en": [
+          "head-of-esha-igsm-clariant-pratteln"
         ]
       },
       "firstSeenAt": "2026-10-23T09:17:57.656Z",
@@ -234,7 +239,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:42:27.563Z",
+      "validThrough": "2027-01-21T09:29:31.452Z",
       "validThroughSource": "last-observed-window"
     }
   ]

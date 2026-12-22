@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ergolz-klinik",
-  "assembledAt": "2026-12-20T22:41:11.965Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:25:44.333Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "ergolz-klinik-9afa70b1ddcc",
@@ -35,7 +35,7 @@
       "url": "https://ergolz.cardiance.com/wp-content/uploads/sites/4/2026/04/Inserat-Anasthesie-Pflege-60-80.pdf",
       "source": "Ergolz Klinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:41:06.872Z",
+      "crawledAt": "2026-12-22T09:25:38.823Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -59,6 +59,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-anasthesie-60-80-ergolz-klinik-liestal"
+        ],
+        "en": [
+          "dipl-pflegefachperson-anasthesie-60-80-ergolz-klinik-liestal"
+        ],
+        "fr": [
           "dipl-pflegefachperson-anasthesie-60-80-ergolz-klinik-liestal"
         ]
       },
@@ -89,7 +95,7 @@
       },
       "streetAddress": "Hammerstrasse 35",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:41:06.872Z",
+      "validThrough": "2027-01-21T09:25:38.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +130,7 @@
       "url": "https://ergolz.cardiance.com/wp-content/uploads/sites/4/2026/12/Inserat-Leitung-Pflege-100.pdf",
       "source": "Ergolz Klinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:41:06.346Z",
+      "crawledAt": "2026-12-22T09:25:38.256Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -180,6 +186,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leitung-pflege-mit-erfahrung-in-der-ausbildungsbegleitung-100-ergolz-klinik-liestal"
+        ],
+        "en": [
+          "leitung-pflege-mit-erfahrung-in-der-ausbildungsbegleitung-100-ergolz-klinik-liestal"
+        ],
+        "fr": [
+          "leitung-pflege-mit-erfahrung-in-der-ausbildungsbegleitung-100-ergolz-klinik-liestal"
         ]
       },
       "firstSeenAt": "2026-12-15T09:00:05.181Z",
@@ -209,7 +221,7 @@
       },
       "streetAddress": "Hammerstrasse 35",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:41:06.346Z",
+      "validThrough": "2027-03-15T09:25:38.256Z",
       "validThroughSource": "last-observed-window"
     }
   ]

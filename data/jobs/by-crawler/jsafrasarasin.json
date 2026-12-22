@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jsafrasarasin",
-  "assembledAt": "2026-12-21T21:44:14.826Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:25:00.972Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "jsafrasarasin-9c72c25f05c4",
@@ -34,7 +34,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/496/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:08.962Z",
+      "crawledAt": "2026-12-22T09:24:56.814Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:44:08.962Z",
+      "validThrough": "2027-01-21T09:24:56.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -91,7 +91,7 @@
       "slug": "auditore-di-piombo-j-safra-sarasin-basel-ch",
       "slugByLocale": {
         "it": "auditore-di-piombo-j-safra-sarasin-basel-ch",
-        "en": "lead-auditor-j-safra-sarasin-basel",
+        "en": "lead-auditor-jsafrasarasin-ch",
         "de": "leitender-auditor-j-safra-sarasin-basel-ch",
         "fr": "auditeur-principal-j-safra-sarasin-basel-ch"
       },
@@ -117,7 +117,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/532/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:08.659Z",
+      "crawledAt": "2026-12-22T09:24:56.511Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -137,7 +137,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "lead-auditor-jsafrasarasin-ch"
+          "lead-auditor-j-safra-sarasin-basel"
         ],
         "it": [
           "lead-auditor-jsafrasarasin-ch"
@@ -150,7 +150,8 @@
         ]
       },
       "previousSlugs": [
-        "lead-auditor-jsafrasarasin-ch"
+        "lead-auditor-jsafrasarasin-ch",
+        "lead-auditor-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-10-08T09:15:49.289Z",
       "salaryMin": 178000,
@@ -169,7 +170,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:44:08.659Z",
+      "validThrough": "2027-01-21T09:24:56.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -177,7 +178,7 @@
       "slug": "auditor-it-j-safra-sarasin-basel",
       "slugByLocale": {
         "it": "auditor-it-j-safra-sarasin-basel",
-        "en": "it-auditor-j-safra-sarasin-basel",
+        "en": "it-auditor-jsafrasarasin-ch",
         "de": "it-prufer-j-safra-sarasin-basel-ch",
         "fr": "auditeur-informatique-j-safra-sarasin-basel-ch"
       },
@@ -203,7 +204,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/542/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:08.358Z",
+      "crawledAt": "2026-12-22T09:24:56.209Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -223,14 +224,21 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "it-auditor-jsafrasarasin-ch"
+          "it-auditor-j-safra-sarasin-basel"
         ],
         "it": [
+          "it-auditor-jsafrasarasin-ch"
+        ],
+        "de": [
+          "it-auditor-jsafrasarasin-ch"
+        ],
+        "fr": [
           "it-auditor-jsafrasarasin-ch"
         ]
       },
       "previousSlugs": [
-        "it-auditor-jsafrasarasin-ch"
+        "it-auditor-jsafrasarasin-ch",
+        "it-auditor-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-11-03T21:27:34.177Z",
       "salaryMin": 64500,
@@ -249,7 +257,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:44:08.358Z",
+      "validThrough": "2027-02-02T09:24:56.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -257,7 +265,7 @@
       "slug": "senior-devops-platform-ingegnere-j-safra-sarasin-basel",
       "slugByLocale": {
         "it": "senior-devops-platform-ingegnere-j-safra-sarasin-basel",
-        "en": "senior-devops-platform-engineer-j-safra-sarasin-basel",
+        "en": "senior-devops-platform-engineer-jsafrasarasin-ch",
         "de": "senior-devops-platform-ingenieur-j-safra-sarasin-basel",
         "fr": "senior-devops-platform-ingenieur-j-safra-sarasin-basel"
       },
@@ -283,7 +291,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/547/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:08.055Z",
+      "crawledAt": "2026-12-22T09:24:55.907Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -303,7 +311,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "senior-devops-platform-engineer-jsafrasarasin-ch"
+          "senior-devops-platform-engineer-j-safra-sarasin-basel"
         ],
         "it": [
           "senior-devops-platform-engineer-jsafrasarasin-ch"
@@ -316,7 +324,8 @@
         ]
       },
       "previousSlugs": [
-        "senior-devops-platform-engineer-jsafrasarasin-ch"
+        "senior-devops-platform-engineer-jsafrasarasin-ch",
+        "senior-devops-platform-engineer-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-11-09T21:17:06.751Z",
       "salaryMin": 99500,
@@ -335,7 +344,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:44:08.055Z",
+      "validThrough": "2027-02-08T09:24:55.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -343,7 +352,7 @@
       "slug": "ufficiale-di-conformita-fiscale-regolamentare-j-safra-sarasin-geneva-ch",
       "slugByLocale": {
         "it": "ufficiale-di-conformita-fiscale-regolamentare-j-safra-sarasin-geneva-ch",
-        "en": "regulatory-tax-compliance-officer-j-safra-sarasin-geneva",
+        "en": "regulatory-tax-compliance-officer-jsafrasarasin-ch",
         "de": "beauftragte-r-fur-die-einhaltung-steuerrechtlicher-vorschriften-j-safra-sarasin-geneva-ch",
         "fr": "agent-de-conformite-fiscale-reglementaire-j-safra-sarasin-geneva-ch"
       },
@@ -369,7 +378,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/558/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:07.753Z",
+      "crawledAt": "2026-12-22T09:24:55.605Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -389,7 +398,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+          "regulatory-tax-compliance-officer-j-safra-sarasin-geneva"
         ],
         "it": [
           "regulatory-tax-compliance-officer-jsafrasarasin-ch"
@@ -402,7 +411,8 @@
         ]
       },
       "previousSlugs": [
-        "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+        "regulatory-tax-compliance-officer-jsafrasarasin-ch",
+        "regulatory-tax-compliance-officer-j-safra-sarasin-geneva"
       ],
       "firstSeenAt": "2026-12-02T14:54:11.131Z",
       "salaryMin": 104500,
@@ -421,7 +431,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:44:07.753Z",
+      "validThrough": "2027-03-03T09:24:55.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -429,7 +439,7 @@
       "slug": "treasury-operations-specialista-j-safra-sarasin-basel-ch",
       "slugByLocale": {
         "it": "treasury-operations-specialista-j-safra-sarasin-basel-ch",
-        "en": "treasury-operations-specialist-j-safra-sarasin-basel",
+        "en": "treasury-operations-specialist-jsafrasarasin-ch",
         "de": "treasury-operations-spezialist-j-safra-sarasin-basel-ch",
         "fr": "treasury-operations-specialiste-j-safra-sarasin-basel-ch"
       },
@@ -455,7 +465,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/559/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:07.450Z",
+      "crawledAt": "2026-12-22T09:24:55.303Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -475,7 +485,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "treasury-operations-specialist-jsafrasarasin-ch"
+          "treasury-operations-specialist-j-safra-sarasin-basel"
         ],
         "it": [
           "treasury-operations-specialist-jsafrasarasin-ch"
@@ -488,7 +498,8 @@
         ]
       },
       "previousSlugs": [
-        "treasury-operations-specialist-jsafrasarasin-ch"
+        "treasury-operations-specialist-jsafrasarasin-ch",
+        "treasury-operations-specialist-j-safra-sarasin-basel"
       ],
       "salaryMin": 69500,
       "salaryMax": 93500,
@@ -506,7 +517,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:44:07.450Z",
+      "validThrough": "2027-03-22T09:24:55.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -540,7 +551,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/482/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:07.147Z",
+      "crawledAt": "2026-12-22T09:24:55.001Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -564,6 +575,12 @@
         ],
         "it": [
           "infrastructure-resilience-engineer-jsafrasarasin-ch"
+        ],
+        "de": [
+          "infrastructure-resilience-engineer-jsafrasarasin-ch"
+        ],
+        "fr": [
+          "infrastructure-resilience-engineer-jsafrasarasin-ch"
         ]
       },
       "previousSlugs": [
@@ -586,7 +603,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:44:07.147Z",
+      "validThrough": "2027-03-04T09:24:55.001Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +637,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/508/Description/1",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:44:06.845Z",
+      "crawledAt": "2026-12-22T09:24:54.699Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -644,6 +661,12 @@
         ],
         "it": [
           "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
+        ],
+        "en": [
+          "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
+        ],
+        "fr": [
+          "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
         ]
       },
       "previousSlugs": [
@@ -666,7 +689,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:44:06.845Z",
+      "validThrough": "2027-03-04T09:24:54.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +697,7 @@
       "slug": "stratega-degli-investimenti-j-safra-sarasin-zurich-ch",
       "slugByLocale": {
         "it": "stratega-degli-investimenti-j-safra-sarasin-zurich-ch",
-        "en": "investment-strategist-j-safra-sarasin-zurich",
+        "en": "investment-strategist-jsafrasarasin-ch",
         "de": "anlagestratege-j-safra-sarasin-zurich-ch",
         "fr": "stratege-en-investissement-j-safra-sarasin-zurich-ch"
       },
@@ -700,7 +723,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/563/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:06.541Z",
+      "crawledAt": "2026-12-22T09:24:54.397Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -720,7 +743,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "investment-strategist-jsafrasarasin-ch"
+          "investment-strategist-j-safra-sarasin-zurich"
         ],
         "it": [
           "investment-strategist-jsafrasarasin-ch"
@@ -733,7 +756,8 @@
         ]
       },
       "previousSlugs": [
-        "investment-strategist-jsafrasarasin-ch"
+        "investment-strategist-jsafrasarasin-ch",
+        "investment-strategist-j-safra-sarasin-zurich"
       ],
       "firstSeenAt": "2026-12-18T01:06:29.275Z",
       "salaryMin": 113000,
@@ -752,7 +776,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:44:06.541Z",
+      "validThrough": "2027-03-18T09:24:54.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -760,7 +784,7 @@
       "slug": "responsabile-cyber-enabled-fraud-j-safra-sarasin-basel",
       "slugByLocale": {
         "it": "responsabile-cyber-enabled-fraud-j-safra-sarasin-basel",
-        "en": "head-of-cyber-enabled-fraud-j-safra-sarasin-basel",
+        "en": "head-of-cyber-enabled-fraud-jsafrasarasin-ch",
         "de": "leiter-cyber-enabled-fraud-j-safra-sarasin-basel",
         "fr": "responsable-cyber-enabled-fraud-j-safra-sarasin-basel"
       },
@@ -786,7 +810,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/564/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:06.237Z",
+      "crawledAt": "2026-12-22T09:24:54.094Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -806,7 +830,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
+          "head-of-cyber-enabled-fraud-j-safra-sarasin-basel"
         ],
         "it": [
           "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
@@ -819,7 +843,8 @@
         ]
       },
       "previousSlugs": [
-        "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
+        "head-of-cyber-enabled-fraud-jsafrasarasin-ch",
+        "head-of-cyber-enabled-fraud-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-12-18T01:06:28.970Z",
       "salaryMin": 85500,
@@ -838,7 +863,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:44:06.237Z",
+      "validThrough": "2027-03-18T09:24:54.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -846,7 +871,7 @@
       "slug": "senior-avaloq-sviluppatore-credit-j-safra-sarasin-basel",
       "slugByLocale": {
         "it": "senior-avaloq-sviluppatore-credit-j-safra-sarasin-basel",
-        "en": "senior-avaloq-developer-credit-j-safra-sarasin-basel",
+        "en": "senior-avaloq-developer-credit-jsafrasarasin-ch",
         "de": "senior-avaloq-entwickler-credit-j-safra-sarasin-basel",
         "fr": "senior-avaloq-developpeur-credit-j-safra-sarasin-basel"
       },
@@ -872,7 +897,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/566/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:44:05.931Z",
+      "crawledAt": "2026-12-22T09:24:53.791Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -892,7 +917,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "senior-avaloq-developer-credit-jsafrasarasin-ch"
+          "senior-avaloq-developer-credit-j-safra-sarasin-basel"
         ],
         "it": [
           "senior-avaloq-developer-credit-jsafrasarasin-ch"
@@ -905,7 +930,8 @@
         ]
       },
       "previousSlugs": [
-        "senior-avaloq-developer-credit-jsafrasarasin-ch"
+        "senior-avaloq-developer-credit-jsafrasarasin-ch",
+        "senior-avaloq-developer-credit-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-12-18T01:06:28.666Z",
       "salaryMin": 99500,
@@ -924,7 +950,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:44:05.931Z",
+      "validThrough": "2027-03-18T09:24:53.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
