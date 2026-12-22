@@ -890,8 +890,8 @@
       "secretaire-medicale-f-h-ehc-vd-morges-32cf0f07",
       "medizinischer-assistent-f-m-ensemble-hospitalier-de-la-cote-ehc-morges",
       "assistenzarzt-innere-medizin-f-h-mai-2028-ensemble-hospitalier-de-la-cote-ehc-morges-7ea5096b",
-      "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges",
-      "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-a267ff7e"
+      "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges-a267ff7e",
+      "medecin-assistant-medecine-interne-f-h-mai-2028-ehc-vd-morges"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3382,6 +3382,9 @@
       "de": [
         "technicien-biomedical-f-h-ehc-vd-morges-c072e922",
         "technicien-biomedical-f-h-ehc-vd-morges"
+      ],
+      "fr": [
+        "technicien-biomedical-f-h-ehc-vd-morges-c072e922"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -11314,14 +11317,14 @@
       "fr": "infirmier-en-pediatrie-f-h-ehc-vd-morges-04767b69",
       "it": "infermiera-pediatrica-m-f-ensemble-hospitalier-de-la-cote-ehc-morges-297584b8",
       "en": "paediatric-nurse-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
-      "de": "kinderkrankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges"
+      "de": "kinderkrankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges-b5dc836c"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-09-24T14:23:05.524Z",
     "previousSlugs": [
-      "kinderkrankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges",
       "paediatric-nurse-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
-      "infirmier-en-pediatrie-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges"
+      "infirmier-en-pediatrie-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
+      "kinderkrankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -11331,10 +11334,15 @@
       ],
       "en": [
         "infirmier-en-pediatrie-f-h-ehc-vd-morges-04767b69",
-        "infirmier-en-pediatrie-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges"
+        "infirmier-en-pediatrie-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "kinderkrankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges"
       ],
       "de": [
-        "infirmier-en-pediatrie-f-h-ehc-vd-morges-04767b69"
+        "infirmier-en-pediatrie-f-h-ehc-vd-morges-04767b69",
+        "kinderkrankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges-b5dc836c"
+      ],
+      "fr": [
+        "kinderkrankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges"
       ]
     },
     "postalCode": "1110",
@@ -11357,7 +11365,8 @@
         "infirmier-en-pediatrie-f-h-ehc-vd-morges-04767b69": "VD"
       },
       "de": {
-        "infirmier-en-pediatrie-f-h-ehc-vd-morges-04767b69": "VD"
+        "infirmier-en-pediatrie-f-h-ehc-vd-morges-04767b69": "VD",
+        "kinderkrankenschwester-m-w-ensemble-hospitalier-de-la-cote-ehc-morges-b5dc836c": "VD"
       },
       "fr": {
         "infirmier-en-pediatrie-f-h-ehc-vd-morges-04767b69": "VD"
