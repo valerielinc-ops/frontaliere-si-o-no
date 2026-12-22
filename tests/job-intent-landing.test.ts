@@ -365,6 +365,13 @@ describe('job intent landings', () => {
   it.each([
     'Wochenendverfügbarkeit erforderlich',
     'Wochenendverfügbarkeit ist erforderlich.',
+    'Wochenendverfügbarkeit ist für unser Team erforderlich',
+    'Wochenendverfügbarkeit ist für dieses Team erforderlich.',
+    'Wochenendverfügbarkeit erforderlich für dieses Team.',
+    'Für dieses Team ist Wochenendverfügbarkeit erforderlich',
+    'Wochenendverfügbarkeit wird vorausgesetzt.',
+    'Für dieses Team wird Wochenendverfügbarkeit vorausgesetzt.',
+    '  Wochenendverfügbarkeit   erforderlich!  ',
   ])('accepts required German compound availability: %s', (description) => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
   });
@@ -373,7 +380,32 @@ describe('job intent landings', () => {
     'Wochenendverfügbarkeit ist freiwillig.',
     'Keine Wochenendverfügbarkeit erforderlich.',
     'Wochenendverfügbarkeit ist nicht erforderlich.',
+    'Wochenendverfügbarkeit ist für unser Team nicht erforderlich.',
+    'Wochenendverfügbarkeit ist für das andere Team erforderlich.',
+    'Wochenendverfügbarkeit ist für unser Team erforderlich, aber nicht für diese Stelle.',
+    'Wochenendverfügbarkeit ist für dieses Team erforderlich. Dies gilt nicht für diese Stelle.',
     'Wochenendverfügbarkeit des anderen Teams erforderlich.',
+    'Nur für andere Teams ist Wochenendverfügbarkeit erforderlich.',
+    'Wochenendverfügbarkeit erforderlich nur für das andere Team.',
+    'Für das andere Team ist Wochenendverfügbarkeit erforderlich.',
+    'Wochenendverfügbarkeit erforderlich, aber nur für das andere Team.',
+    'Wochenendverfügbarkeit erforderlich, jedoch nur für das andere Team.',
+    'Wochenendverfügbarkeit erforderlich, auch für andere Teams.',
+    'Wochenendverfügbarkeit erforderlich, für das andere Team.',
+    'Wochenendverfügbarkeit erforderlich, ausschließlich für andere Teams.',
+    'Wochenendverfügbarkeit erforderlich des anderen Teams.',
+    'Wochenendverfügbarkeit erforderlich, aber nicht für dieses Team.',
+    'Wochenendverfügbarkeit erforderlich, jedoch nicht für dieses Team.',
+    'Wochenendverfügbarkeit erforderlich, aber keine Pflicht für dieses Team.',
+    'Wochenendverfügbarkeit erforderlich, jedoch keine Pflicht für dieses Team.',
+    'Für dieses Team ist Wochenendverfügbarkeit erforderlich, auch für andere Teams.',
+    'Wochenendverfügbarkeit erforderlich, aber nur für das andere Team übernimmt der Leiter die Planung.',
+    'Nur für andere Teams ist Schichtplanung relevant, Wochenendverfügbarkeit erforderlich.',
+    'Wochenendverfügbarkeit erforderlich; nicht für diese Stelle.',
+    'Wochenendverfügbarkeit erforderlich. Dies gilt nicht für diese Stelle.',
+    'Für dieses Team ist Wochenendverfügbarkeit erforderlich. Das gilt auch für andere Teams.',
+    'Wochenendverfügbarkeit erforderlich; nur für das andere Team übernimmt der Leiter die Planung.',
+    'Nur für andere Teams ist Schichtplanung relevant; Wochenendverfügbarkeit erforderlich.',
   ])('excludes German compound availability that is optional, negated or assigned elsewhere: %s', (description) => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
   });
@@ -385,8 +417,9 @@ describe('job intent landings', () => {
       id: `weekend-${index}`,
       slug: `weekend-${index}`,
       description: index === 4
-        ? 'Wochenendverfügbarkeit erforderlich. Deutsch B2.'
+        ? 'Wochenendverfügbarkeit erforderlich'
         : 'Disponibilità al lavoro a turni, domeniche e festivi compresi. Tedesco B2.',
+      requirements: index === 4 ? 'Deutsch B2.' : undefined,
       crawledAt: dates(-1),
       postedDate: dates(-1),
     }));

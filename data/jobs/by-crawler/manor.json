@@ -9881,29 +9881,13 @@
       },
       "titleByLocale": {
         "it": "Addetto/a alla logistica 100%",
-        "en": "Logistics Employee 100%",
         "de": "Mitarbeiter*in Logistik 100%",
+        "en": "Logistics Employee 100%",
         "fr": "Collaborateur·rice en logistique 100%"
       },
       "sourceLang": "de",
-      "id": "manor-49662cf6c217",
-      "previousSlugsByLocale": {
-        "it": [
-          "manor-mitarbeiter-in-logistik-100-spreitenbach"
-        ],
-        "en": [
-          "manor-mitarbeiter-in-logistik-100-spreitenbach"
-        ],
-        "fr": [
-          "manor-mitarbeiter-in-logistik-100-spreitenbach"
-        ]
-      },
-      "previousSlugs": [
-        "manor-mitarbeiter-in-logistik-100-spreitenbach"
-      ],
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-21T22:44:40.105Z",
       "experienceLevel": "junior",
+      "id": "manor-49662cf6c217",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "currency": "CHF",
@@ -9921,7 +9905,22 @@
       "applyUrl": "https://positions.manor.ch/job/Spreitenbach-Mitarbeiterin-Logistik-100/1381940755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T09:48:32.761Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-21T22:44:40.105Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-mitarbeiter-in-logistik-100-spreitenbach"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-logistik-100-spreitenbach"
+        ],
+        "fr": [
+          "manor-mitarbeiter-in-logistik-100-spreitenbach"
+        ]
+      },
+      "previousSlugs": [
+        "manor-mitarbeiter-in-logistik-100-spreitenbach"
+      ]
     },
     {
       "title": "Mitarbeiter*in Merchandising 60%",

@@ -1885,14 +1885,52 @@ jobs:
       # Run artifact checks after removing other locales. The dotfile audit
       # still runs in every owner leg; non-IT JobPosting schema is also checked
       # after finalization by deploy-publish before any shard push.
+      #
+      # The read-only walks of the pruned dist run together: this audit, the IT
+      # JobPosting schema and the section-tree measurement start here in the
+      # background and overlap the hreflang pre-pass below, each on its own
+      # core. In series they cost 244 + 440 + 324 s on the IT leg of deploy
+      # 50744044286, next to a 672 s pre-pass, all single-threaded on a 4 vCPU
+      # host. "Join read-only dist checks" returns every exit code BEFORE the
+      # first step that rewrites, packs or uploads dist, so a red check stops
+      # the leg exactly as the foreground steps did.
       - name: Reject generated HTML under dotfile paths
-        run: npm run audit:no-dotfile-html
+        run: bash scripts/ci/background-step.sh start dotfile-html -- npm run audit:no-dotfile-html
 
       # The Pages payload is published by the IT leg. Check its final locale
       # artifact here instead of reopening every locale's HTML before pruning.
       - name: Validate IT JobPosting schema before artifact upload
         if: matrix.locale == 'it'
-        run: npm run validate:jobposting-schema
+        env:
+          # More fs requests in flight than libuv's default 4.
+          UV_THREADPOOL_SIZE: '16'
+        run: bash scripts/ci/background-step.sh start jobposting-schema -- npm run validate:jobposting-schema
+
+      # The publisher has parallel locale jobs. Persist one compact exact Git
+      # tree-entry measurement per source locale so a single preflight can
+      # choose one sticky layout for the section before any locale pushes.
+      # It reads entry NAMES and types only, and no later step adds or removes a
+      # file under a section (the hreflang rewrite replaces files in place), so
+      # the value is the same as when it ran after that rewrite.
+      - name: Measure section tree layouts for cross-locale preflight
+        env:
+          SECTION_TREE_METRICS_LOCALE: ${{ matrix.locale }}
+          SECTION_TREE_METRICS_SOURCE_RUN_ID: ${{ github.run_id }}
+          SECTION_TREE_METRICS_SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
+          SECTION_TREE_METRICS_SOURCE_SHA: ${{ github.sha }}
+          SHARD_REMOTE_TREE_LIMIT_BYTES: '52428800'
+          SECTION_TREE_METRICS_OUT: ${{ runner.temp }}/section-tree-layout-metrics/${{ matrix.locale }}.json
+        run: |
+          set -euo pipefail
+          bash scripts/ci/background-step.sh start section-tree-metrics -- \
+            node scripts/ci/measure-section-tree-layout-metrics.mjs \
+            --dist dist \
+            --locale "$SECTION_TREE_METRICS_LOCALE" \
+            --source-run-id "$SECTION_TREE_METRICS_SOURCE_RUN_ID" \
+            --source-run-attempt "$SECTION_TREE_METRICS_SOURCE_RUN_ATTEMPT" \
+            --source-sha "$SECTION_TREE_METRICS_SOURCE_SHA" \
+            --tree-limit "$SHARD_REMOTE_TREE_LIMIT_BYTES" \
+            --out "$SECTION_TREE_METRICS_OUT"
 
       # First publish only this leg's complete manifest. Non-IT source artifacts
       # defer the rewrite to deploy-publish.yml, after this build run has ended;
@@ -1913,6 +1951,21 @@ jobs:
             args+=(--prepass-cache .cache/hreflang-index-manifest/it.pages.jsonl)
           fi
           node scripts/ci/hreflang-index-manifest.mjs dist "${args[@]}"
+
+      # Every check is joined even when one is red, so the log shows them all.
+      # `wait` prints the command's own log and returns its own exit code; a
+      # check that never started or died without an exit code fails here too.
+      - name: Join read-only dist checks
+        shell: bash
+        env:
+          CHECKS: ${{ matrix.locale == 'it' && 'dotfile-html jobposting-schema section-tree-metrics' || 'dotfile-html section-tree-metrics' }}
+        run: |
+          set -uo pipefail
+          rc=0
+          for check in $CHECKS; do
+            bash scripts/ci/background-step.sh wait "$check" || { echo "::error::read-only dist check failed: $check"; rc=1; }
+          done
+          exit "$rc"
 
       # Artifacts, not actions/cache: a cache restore turns a download failure
       # into a warning plus a miss, and a workflow cannot retry it. The manifest
@@ -2011,28 +2064,6 @@ jobs:
           JOBPOSTING_COVERAGE_OUT: ${{ runner.temp }}/jobposting-coverage.json
           NODE_OPTIONS: --max-old-space-size=6144
         run: node scripts/ci/assert-active-jobposting-coverage.mjs dist
-
-      # The publisher has parallel locale jobs. Persist one compact exact Git
-      # tree-entry measurement per source locale so a single preflight can
-      # choose one sticky layout for the section before any locale pushes.
-      - name: Measure section tree layouts for cross-locale preflight
-        env:
-          SECTION_TREE_METRICS_LOCALE: ${{ matrix.locale }}
-          SECTION_TREE_METRICS_SOURCE_RUN_ID: ${{ github.run_id }}
-          SECTION_TREE_METRICS_SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
-          SECTION_TREE_METRICS_SOURCE_SHA: ${{ github.sha }}
-          SHARD_REMOTE_TREE_LIMIT_BYTES: '52428800'
-          SECTION_TREE_METRICS_OUT: ${{ runner.temp }}/section-tree-layout-metrics/${{ matrix.locale }}.json
-        run: |
-          set -euo pipefail
-          node scripts/ci/measure-section-tree-layout-metrics.mjs \
-            --dist dist \
-            --locale "$SECTION_TREE_METRICS_LOCALE" \
-            --source-run-id "$SECTION_TREE_METRICS_SOURCE_RUN_ID" \
-            --source-run-attempt "$SECTION_TREE_METRICS_SOURCE_RUN_ATTEMPT" \
-            --source-sha "$SECTION_TREE_METRICS_SOURCE_SHA" \
-            --tree-limit "$SHARD_REMOTE_TREE_LIMIT_BYTES" \
-            --out "$SECTION_TREE_METRICS_OUT"
 
       - name: Upload section tree layout metrics
         id: upload-section-tree-layout-metrics

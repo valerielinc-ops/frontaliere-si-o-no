@@ -349,6 +349,8 @@
         "netzwerktechniker-in-swiss-armed-forces-vtg-sion-wdapzp",
         "tecnico-a-di-rete-swiss-armed-forces-vtg-sion-92fc26"
       ],
+      "salaryMin": 60500,
+      "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -363,9 +365,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:03:30.097Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 60500,
-      "salaryMax": 91500
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-a698qj",
@@ -442,6 +442,8 @@
         "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-swiss-armed-forces-vtg-sumiswald-a698qj",
         "assunzione-medico-dottore-presso-il-centro-di-reclutamento-sumiswald-swiss-armed-forces-vtg-sumiswald"
       ],
+      "salaryMin": 68500,
+      "salaryMax": 104000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -456,9 +458,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:03:30.097Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 68500,
-      "salaryMax": 104000
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-8crlrk",
@@ -534,6 +534,8 @@
         "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-swiss-armed-forces-vtg-bern-8crlrk",
         "sachbearbeiter-in-risorse-umane-admin-2-stellvertretende-r-teamleiter-in-swiss-armed-forces-vtg-bern-8crlrk"
       ],
+      "salaryMin": 105500,
+      "salaryMax": 185000,
       "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -548,9 +550,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:03:30.097Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 105500,
-      "salaryMax": 185000
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-x55283",
@@ -1267,16 +1267,16 @@
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3",
           "meccanico-a-di-macchine-a-motore-hinwil-swiss-armed-forces-vtg-hinwil-360c80"
         ],
-        "de": [
-          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3",
-          "meccanico-a-di-macchine-a-motore-hinwil-swiss-armed-forces-vtg-hinwil-360c80",
-          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil"
-        ],
         "fr": [
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-qq5g2e",
           "mecanicien-mecanicienne-d-appareils-a-moteur-hinwil-swiss-armed-forces-vtg-hinwil",
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3",
           "meccanico-a-di-macchine-a-motore-hinwil-swiss-armed-forces-vtg-hinwil-360c80"
+        ],
+        "de": [
+          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3",
+          "meccanico-a-di-macchine-a-motore-hinwil-swiss-armed-forces-vtg-hinwil-360c80",
+          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil"
         ]
       },
       "previousSlugs": [
@@ -1303,6 +1303,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T09:03:30.097Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
       "experienceLevel": "mid",
       "previousSlugCantonByLocale": {
         "it": {
@@ -1321,9 +1323,7 @@
           "mecanicien-mecanicienne-d-appareils-a-moteur-hinwil-swiss-armed-forces-vtg-hinwil": "ZH",
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3": "ZH"
         }
-      },
-      "salaryMin": 73500,
-      "salaryMax": 111500
+      }
     },
     {
       "id": "company-1zsc2e",
@@ -3265,9 +3265,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-14T09:03:30.097Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "junior",
       "salaryMin": 69500,
-      "salaryMax": 106000
+      "salaryMax": 106000,
+      "experienceLevel": "junior"
     },
     {
       "id": "company-gyu7t7",
