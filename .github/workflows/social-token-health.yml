@@ -27,6 +27,8 @@ jobs:
             scripts
             functions/src/lib
             build-plugins/shared
+            data/canton-url-slugs.json
+            data/canton-municipalities.json
       - uses: actions/setup-node@v7
         with:
           node-version: 22
