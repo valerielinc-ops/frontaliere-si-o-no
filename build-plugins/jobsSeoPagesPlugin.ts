@@ -265,6 +265,7 @@ import { markCantonCompanyHub } from './shared/cantonCompanyHubRegistry';
 import { markCantonSectorPage } from './shared/cantonSectorPageRegistry';
 import { COMPANY_CANTON_NOINDEX_BRIDGE_MARKER } from './shared/companyCantonBridgeMarker.mjs';
 import { JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER } from './shared/jobBoardEditorialBridgeMarker.mjs';
+import { buildEditorialBelowFloorBridgeHtml } from './shared/editorialBelowFloorBridge';
 import {
  hasNoindexRobotsMeta,
  markJobBoardNoindexTargetHtml,
@@ -7244,9 +7245,8 @@ ${companyFollowHtml}
  // SPA-matching cards via the shared renderer. Editorial models now carry
  // the full enrichment payload (salary, contract, posted-date, logo,
  // canton, featured) so we forward every field to the renderer. Missing
- // fields gracefully hide the corresponding chip. Pass `locale='it'`
- // since these editorial landing pages render IT copy regardless of the
- // route locale.
+ // fields hide the corresponding chip. Editorial callers without a
+ // locale keep their existing Italian card rendering.
  const renderJobList = (
    items: Array<{
      title: string;
@@ -7270,6 +7270,7 @@ ${companyFollowHtml}
      slug?: string;
      category?: string;
    }>,
+   locale: JobCardLocale = 'it',
  ) => {
    if (items.length === 0) {
      return '<p class="s-heE-6f">—</p>';
@@ -7299,7 +7300,7 @@ ${companyFollowHtml}
        };
        return { job, href: item.href };
      }),
-     { locale: 'it' },
+     { locale },
    );
  };
 
@@ -7607,17 +7608,19 @@ ${companyFollowHtml}
  // canton-index loop below, which now ships a complete `index,follow` page
  // rather than a threshold-gated bridge -- so it is always a live target.
  let editorialBelowFloorBridges = 0;
- const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string): void => {
+ const emitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string, localize = false): void => {
  const section = buildCantonAwareSection(locale, canton);
  const targetPath = withSlash(`${localePrefix[locale]}/${section}`.replace(/\/+/g, '/'));
  const canonicalPath = withSlash(`${localePrefix[locale]}/${section}/${slug}`.replace(/\/+/g, '/'));
- const html = buildCanonicalBridgePage({
- canonicalUrl: `${BASE_URL}${targetPath}`,
- pathLabel: targetPath,
- body: `${JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER} Questa URL ha una versione aggiornata. Apri la pagina canonica per consultare il contenuto corretto.`,
- lang: locale,
- noindex: true,
- });
+ const html = localize
+  ? buildEditorialBelowFloorBridgeHtml(locale, targetPath)
+  : buildCanonicalBridgePage({
+    canonicalUrl: `${BASE_URL}${targetPath}`,
+    pathLabel: targetPath,
+    body: `${JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER} Questa URL ha una versione aggiornata. Apri la pagina canonica per consultare il contenuto corretto.`,
+    lang: locale,
+    noindex: true,
+  });
  const relPath = canonicalPath.slice(1).replace(/\/$/, '');
  const dir = np.join(distDir, relPath);
  const dirIndex = np.join(dir, 'index.html');
@@ -7632,7 +7635,7 @@ ${companyFollowHtml}
  }
  editorialBelowFloorBridges++;
  };
- const reserveAndEmitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string): void => {
+ const reserveAndEmitEditorialBelowFloorBridge = (locale: 'it' | 'en' | 'de' | 'fr', canton: string, slug: string, localize = false): void => {
  // Reserve the route on every locale shard so later search/keyword sitemap
  // decisions see the noindex bridge even when its owning page is elsewhere.
  editorialSearchSlugsByLocale.get(locale)?.add(slug);
@@ -7640,7 +7643,7 @@ ${companyFollowHtml}
   locale,
   withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, canton)}/${slug}`.replace(/\/+/g, '/')),
  );
- if (shouldEmitLocale(locale)) emitEditorialBelowFloorBridge(locale, canton, slug);
+ if (shouldEmitLocale(locale)) emitEditorialBelowFloorBridge(locale, canton, slug, localize);
  };
 
  for (const editorialCanton of EDITORIAL_CANTONS) {
@@ -8304,7 +8307,7 @@ ${staticAnalyticsHtml}
  );
  if (!isIndexableLocalePage('it', intentIndexableLocales)) {
  for (const locale of localeList) {
- reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, getJobIntentLandingSlug(locale, intentKey));
+ reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, getJobIntentLandingSlug(locale, intentKey), intentKey === 'weekend');
  }
  continue;
  }
@@ -8353,6 +8356,7 @@ ${staticAnalyticsHtml}
  ],
  items: [...model.feed.jobs, ...model.latestJobs],
  });
+ const cardLocale = intentKey === 'weekend' ? locale : undefined;
  const intentHtml = `<!doctype html>
 <html lang="${locale}">
  <head>
@@ -8405,11 +8409,11 @@ ${staticAnalyticsHtml}
  <h2 class="s-CqexyJ">${esc(model.feed.label)}</h2>
  <a class="s-YszcPD" href="${sectionRootUrl}">${esc(model.openAllLabel)}</a>
  </div>
- ${renderJobList(model.feed.jobs)}
+ ${renderJobList(model.feed.jobs, cardLocale)}
  </section>
  ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
- ${renderJobList(model.latestJobs)}
+ ${renderJobList(model.latestJobs, cardLocale)}
  </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(model.relatedLabel)}</h2>
