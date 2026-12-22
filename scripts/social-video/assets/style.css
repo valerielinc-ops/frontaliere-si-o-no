@@ -191,3 +191,50 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#4aa8f0}
 .m-q2{position:absolute;font:700 100px/100px var(--sg);opacity:0;-webkit-text-stroke:8px #fff;paint-order:stroke fill}
 .m-q2.a{left:70px;top:40px;color:#f59e0b}.m-q2.b{left:590px;top:20px;color:#10b981}.m-q2.c{left:560px;top:140px;color:#ec4899}
 .m-qring{position:absolute;left:246px;top:40px;width:240px;height:240px;border-radius:50%;border:8px solid #533afd;opacity:0}
+
+/* Informazioni persistenti, indipendenti dalla card e dalle transizioni. */
+#rhythm{position:absolute;inset:0;z-index:8;pointer-events:none}
+#scene-index{
+  position:absolute;left:84px;top:251px;display:flex;align-items:center;gap:8px;
+  padding:5px 16px;border-radius:999px;background:#fff;color:var(--ink);
+  font:700 28px/1.12 var(--sg);white-space:nowrap;
+}
+.index-count{min-width:57px;font-variant-numeric:tabular-nums}
+.index-count span:not(:first-child){display:none}
+.index-line{width:100px;height:6px;overflow:hidden;background:#e1dbff;border-radius:4px}
+.index-fill{height:100%;border-radius:4px;background:#533afd}
+.save-prompt,.feature-value{
+  position:absolute;left:84px;width:max-content;max-width:560px;opacity:0;
+  font:700 39px/1.05 var(--sg);color:#fff;background:#34249e;border-radius:18px;
+}
+.save-prompt{top:1450px;padding:16px 28px}
+.feature-value{top:1320px;padding:10px 16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.cmp-reveal{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cmp-reveal, 0%)) 0 0)}
+.cmp-handle{
+  position:absolute;left:var(--cmp-reveal, 0%);top:140px;width:8px;height:433px;
+  opacity:0;background:#533afd;border-radius:6px;transform:translateX(-50%);
+}
+.cmp-handle::after{
+  content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;
+  transform:translate(-50%,-50%);border-radius:50%;background:#533afd;border:5px solid #fff;
+}
+
+/* Evidenzia il contenuto corrente prima del successivo attacco del parlato. */
+.reading-mark{
+  position:absolute;left:0;top:0;display:block;opacity:0;pointer-events:none;border-radius:20px;z-index:3;mix-blend-mode:multiply;
+  background:linear-gradient(105deg,transparent 8%,#c4b5fd 33%,#ddd0ff 53%,transparent 74%) no-repeat;
+  background-size:190% 100%;
+}
+[data-theme="collage"] .reading-mark{
+  background-image:linear-gradient(105deg,transparent 8%,#f2cb73 33%,#f5e0a7 53%,transparent 74%);
+}
+
+/* Le clausole dell'articolo occupano una fascia dedicata sotto la scheda. */
+.grp.clause{
+  top:1040px;bottom:auto;height:154px;align-items:center;overflow:hidden;
+  color:#fff;background:#211849;border-radius:22px;
+}
+.clause .gbox{padding:0 8px}
+.clause .cw{padding:0 5px;line-height:1;border-radius:8px;-webkit-text-stroke:0;text-shadow:none}
+[data-theme="collage"] .grp.clause{background:#53201a}

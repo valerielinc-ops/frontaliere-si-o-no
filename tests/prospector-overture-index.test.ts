@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { digest, PREFIX } from '../scripts/lib/prospector/sources/overture.mjs';
-import { openOvertureIndex, prepareOvertureIndex } from '../scripts/lib/prospector/sources/overture-index.mjs';
+import { OVERTURE_DISCOVER_QUERIES, observeOvertureDiscover, openOvertureIndex, prepareOvertureIndex } from '../scripts/lib/prospector/sources/overture-index.mjs';
 
 const entry = {
   id: 'synthetic-place-one',
@@ -19,12 +19,12 @@ const entry = {
 const json = (object: object) => Buffer.from(JSON.stringify(object));
 const payload = gzipSync(JSON.stringify(entry) + '\n');
 
-function generation(release: string, id: string, body = payload) {
+function generation(release: string, id: string, body = payload, rows = 1) {
   const sha256 = digest(body);
   const payloadKey = PREFIX + release + '/places-' + sha256 + '.jsonl.gz';
   const manifest = json({
     version: 1, release, schema: '2.1.0', sha256, payload: payloadKey, payloadGeneration: id,
-    bytes: body.length, rows: 1, counts: { CH: 1, IT: 0 },
+    bytes: body.length, rows, counts: { CH: rows, IT: 0 },
   });
   return { manifest, payloadKey, id, body, key: PREFIX + release + '/manifest-' + digest(manifest) + '.json' };
 }
@@ -168,6 +168,91 @@ describe('indice Overture fissato a una generazione', () => {
         });
         expect(await readdir(dir)).toEqual([]);
       }
+    });
+  });
+});
+
+describe('osservazione Discover Overture', () => {
+  const inputs = {
+    store: {
+      candidates: { candidate: { domain: 'candidato.invalid' } },
+      employerRegistry: { records: { employer: { positive: { result: { domain: 'registro.invalid' } } } } },
+    },
+    coverage: { domains: new Set(['crawler.invalid']), hosts: new Set<string>() },
+    platforms: { 'ats.invalid': { status: 'confirmed' } },
+    webDomains: new Set(['web.invalid']),
+    webOutcome: 'complete',
+  };
+
+  it('limita per categoria e deduplica due sedi senza esporre domini', async () => {
+    await withOutput(async (output) => {
+      const row = (host: string, category = 'hotel', postcode = '6900', locality = 'Lugano', region = 'CH-TI') => ({
+        ...entry, id: host, category, websites: ['https://' + host + '/'],
+        addresses: [{ ...entry.addresses[0], postcode, locality, region }],
+      });
+      const rows = [
+        ...['candidato', 'registro', 'crawler', 'web', 'ats'].map(name => row(name + '.invalid')),
+        row('errore.invalid', 'hotel', '6500'),
+        row('estraneo.invalid', 'hotel', '6900', 'Lugano', 'GE'),
+        row('sottotipo.invalid', 'boutique_hotel'),
+        row('uno.invalid'), row('uno.invalid', 'hotel', '6500', 'Bellinzona'), row('uno.invalid', 'hospital'),
+        ...Array.from({ length: 120 }, (_, i) => row('hotel-' + i + '.invalid')),
+      ];
+      const sample = generation('2026-12-16.0', '101', gzipSync(rows.map(row => JSON.stringify(row)).join('\n') + '\n'), rows.length);
+      const { store, streams } = fakeStore({ entries: [sample] });
+      await expect(prepareOvertureIndex(store, output)).resolves.toMatchObject({ outcome: 'ready' });
+      const result = observeOvertureDiscover(output, inputs);
+      expect(result).toMatchObject({
+        state: 'ready', generation: '101', confirmed: 0, filed: 0,
+        coverage: { p6CachedDomains: true, web: 'complete' },
+        categories: {
+          hotel: { scanned: 17, invalidGeography: 1, excludedDomain: 1, alreadyKnown: 5, potentiallyNew: 10, capReached: true },
+          hospital: { scanned: 1, alreadyKnown: 1, potentiallyNew: 0, capReached: false },
+        },
+      });
+      expect(JSON.stringify(result)).not.toContain('.invalid');
+      expect(streams).toEqual(['101']);
+      const db = new DatabaseSync(output, { readOnly: true });
+      try {
+        for (const category of ['hotel', 'hospital']) {
+          const plan = db.prepare('EXPLAIN QUERY PLAN ' + OVERTURE_DISCOVER_QUERIES[category]).all('CH-TI', 100);
+          expect(plan.map(row => row.detail)).toEqual([
+            expect.stringContaining('SEARCH places USING INDEX place_discover_' + category),
+          ]);
+        }
+      } finally {
+        db.close();
+      }
+    });
+  });
+
+  it('conta i record scartati nel tetto di 100 per categoria', async () => {
+    await withOutput(async (output) => {
+      const rows = Array.from({ length: 101 }, (_, i) => ({
+        ...entry, id: 'sede-' + i, category: 'hotel',
+        addresses: [{ ...entry.addresses[0], postcode: i < 100 ? '6500' : '6900' }],
+      }));
+      const sample = generation('2026-12-16.0', '101', gzipSync(rows.map(row => JSON.stringify(row)).join('\n') + '\n'), rows.length);
+      await expect(prepareOvertureIndex(fakeStore({ entries: [sample] }).store, output)).resolves.toMatchObject({ outcome: 'ready' });
+      expect(observeOvertureDiscover(output, inputs).categories).toMatchObject({
+        hotel: { scanned: 100, invalidGeography: 100, potentiallyNew: 0, capReached: true },
+        hospital: { scanned: 0, potentiallyNew: 0, capReached: false },
+      });
+    });
+  });
+
+  it('segnala l’indice precedente e mantiene operativo il lookup TRACE', async () => {
+    await withOutput(async (output) => {
+      expect(observeOvertureDiscover('', inputs).state).toBe('index_absent');
+      expect(observeOvertureDiscover(output, inputs).state).toBe('index_unavailable');
+      await expect(prepareOvertureIndex(fakeStore().store, output)).resolves.toMatchObject({ outcome: 'ready' });
+      const db = new DatabaseSync(output);
+      try { db.exec('DROP INDEX place_discover_hotel'); } finally { db.close(); }
+      expect(observeOvertureDiscover(output, inputs).state).toBe('index_incompatible');
+      const index = openOvertureIndex(output);
+      try {
+        expect(index.findByIdentity({ name: entry.name, postcode: '6900', locality: 'Lugano' })).toHaveLength(1);
+      } finally { index.close(); }
     });
   });
 });
