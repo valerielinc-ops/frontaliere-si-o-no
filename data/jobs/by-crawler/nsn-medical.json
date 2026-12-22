@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nsn-medical",
-  "assembledAt": "2026-12-21T21:25:26.502Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:50:43.986Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "nsn-medical-75557ee37143",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/750/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:19.931Z",
+      "crawledAt": "2026-12-22T10:50:39.800Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -61,6 +61,12 @@
       "previousSlugsByLocale": {
         "it": [
           "studierende-r-ernahrungsberater-in-zusatzmodul-b-c-60-80-nsn-medical-onkologie"
+        ],
+        "en": [
+          "studierende-r-ernahrungsberater-in-zusatzmodul-b-c-60-80-nsn-medical-onkologie"
+        ],
+        "fr": [
+          "studierende-r-ernahrungsberater-in-zusatzmodul-b-c-60-80-nsn-medical-onkologie"
         ]
       },
       "firstSeenAt": "2026-09-29T21:23:41.107Z",
@@ -79,7 +85,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:25:19.931Z",
+      "validThrough": "2027-01-21T10:50:39.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +120,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/788/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:19.425Z",
+      "crawledAt": "2026-12-22T10:50:39.291Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -164,7 +170,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:25:19.425Z",
+      "validThrough": "2027-01-21T10:50:39.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +205,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/787/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:18.933Z",
+      "crawledAt": "2026-12-22T10:50:38.810Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -255,7 +261,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:25:18.933Z",
+      "validThrough": "2027-01-21T10:50:38.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +295,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/822/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:18.448Z",
+      "crawledAt": "2026-12-22T10:50:38.532Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -315,6 +321,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medizinische-r-praxisassistent-in-80-100-nsn-medical-onkologie"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-80-100-nsn-medical-onkologie"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-80-100-nsn-medical-onkologie"
         ]
       },
       "firstSeenAt": "2026-05-19T21:02:07.348Z",
@@ -333,7 +345,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:25:18.448Z",
+      "validThrough": "2027-01-21T10:50:38.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +380,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/828/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:17.965Z",
+      "crawledAt": "2026-12-22T10:50:38.035Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -436,10 +448,12 @@
           "medizinische-r-praxisassistent-in-oder-fachangestellte-gesundheit-100-zurich-oerlikon-nsn"
         ],
         "en": [
-          "dipl-oncology-nurse-60-100-zurich-with-perspective-zurich-oerlikon-nsn-medical-group-onkologie"
+          "dipl-oncology-nurse-60-100-zurich-with-perspective-zurich-oerlikon-nsn-medical-group-onkologie",
+          "medizinische-r-praxisassistent-in-oder-fachangestellte-gesundheit-100-zurich-oerlikon-nsn"
         ],
         "fr": [
-          "dipl-infirmier-en-oncologie-60-100-zurich-avec-perspective-zurich-oerlikon-nsn-medical-group-onkologie"
+          "dipl-infirmier-en-oncologie-60-100-zurich-avec-perspective-zurich-oerlikon-nsn-medical-group-onkologie",
+          "medizinische-r-praxisassistent-in-oder-fachangestellte-gesundheit-100-zurich-oerlikon-nsn"
         ]
       },
       "previousSlugs": [
@@ -468,7 +482,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:25:17.965Z",
+      "validThrough": "2027-01-21T10:50:38.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -502,7 +516,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/836/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:17.448Z",
+      "crawledAt": "2026-12-22T10:50:37.527Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -540,10 +554,15 @@
           "medizinische-r-praxisassistent-in-50-100-zurichsee-richterswil-nsn-medical-onkologie"
         ],
         "en": [
-          "medizinische-r-praxisassistent-in-100-nsn-medical-onkologie"
+          "medizinische-r-praxisassistent-in-100-nsn-medical-onkologie",
+          "medizinische-r-praxisassistent-in-50-100-zurichsee-richterswil-nsn-medical-onkologie"
         ],
         "fr": [
-          "medizinische-r-praxisassistent-in-100-nsn-medical-onkologie"
+          "medizinische-r-praxisassistent-in-100-nsn-medical-onkologie",
+          "medizinische-r-praxisassistent-in-50-100-zurichsee-richterswil-nsn-medical-onkologie"
+        ],
+        "de": [
+          "medizinische-r-praxisassistent-in-50-100-zurichsee-richterswil-nsn-medical-onkologie"
         ]
       },
       "firstSeenAt": "2026-07-20T11:58:28.705Z",
@@ -562,7 +581,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:25:17.448Z",
+      "validThrough": "2027-01-21T10:50:37.527Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -597,7 +616,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/843/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:16.925Z",
+      "crawledAt": "2026-12-22T10:50:37.031Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -627,13 +646,15 @@
           "dipl-pflegefachfrau-mann-hf-60-90-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical"
         ],
         "en": [
-          "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-90-nsn-medical-zurich"
+          "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-90-nsn-medical-zurich",
+          "dipl-pflegefachfrau-mann-hf-60-90-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical"
         ],
         "de": [
           "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-90-nsn-medical-zurich"
         ],
         "fr": [
-          "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-90-nsn-medical-zurich"
+          "dipl-pflegefachfrau-hf-dipl-pflegefachmann-hf-60-90-nsn-medical-zurich",
+          "dipl-pflegefachfrau-mann-hf-60-90-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical"
         ]
       },
       "firstSeenAt": "2026-10-30T21:24:50.876Z",
@@ -652,7 +673,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:25:16.925Z",
+      "validThrough": "2027-01-28T10:50:37.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -686,7 +707,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/844/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:16.401Z",
+      "crawledAt": "2026-12-22T10:50:36.540Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -736,7 +757,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:25:16.401Z",
+      "validThrough": "2027-02-18T10:50:36.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -770,7 +791,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/845/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:15.865Z",
+      "crawledAt": "2026-12-22T10:50:36.021Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -822,7 +843,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:25:15.865Z",
+      "validThrough": "2027-02-23T10:50:36.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -857,7 +878,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/848/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:15.366Z",
+      "crawledAt": "2026-12-22T10:50:35.532Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -907,7 +928,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:25:15.366Z",
+      "validThrough": "2027-03-16T10:50:35.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -941,7 +962,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/849/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:25:15.081Z",
+      "crawledAt": "2026-12-22T10:50:34.997Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -991,8 +1012,95 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:25:15.081Z",
+      "validThrough": "2027-03-18T10:50:34.997Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nsn-medical-0477713ef5d6",
+      "slug": "medico-specialista-in-anestesiologia-con-responsabilita-di-leadership-vice-direttore-medico-nsn-medical-group-zurich",
+      "slugByLocale": {
+        "de": "facharztin-facharzt-anasthesiologie-mit-fuhrungsverantwortung-stv-arztliche-leitung-nsn",
+        "en": "specialist-physician-in-anesthesiology-with-leadership-responsibility-deputy-medical-director-nsn-medical-group-zurich",
+        "fr": "medecin-specialiste-en-anesthesiologie-avec-responsabilite-de-leadership-directeur-medical-adjoint-nsn-medical-group",
+        "it": "medico-specialista-in-anestesiologia-con-responsabilita-di-leadership-vice-direttore-medico-nsn-medical-group-zurich"
+      },
+      "company": "NSN Medical Group",
+      "companyKey": "nsn-medical",
+      "companyDomain": "nsn.ch",
+      "title": "Fachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)",
+      "titleByLocale": {
+        "de": "Fachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)",
+        "it": "Fachärztin / Facharzt Anästhesiologie con Führungsverantwortung (Stv. Ärztliche Leitung)",
+        "en": "Fachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)",
+        "fr": "Fachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)"
+      },
+      "description": "Wer wir sind\nnarkose.ch ist der führende Anbieter für ambulante Anästhesie in der Schweiz. Wir unterstützen Kliniken, OP-Zentren und Praxen genau dort, wo sie uns brauchen – flexibel, zuverlässig und mit hohem Qualitätsanspruch.\nKurz gesagt:\nDu willst Anästhesie auf hohem Niveau machen – aber ohne Nachtdienste, Wochenenden und Spitalpolitik? Du arbeitest gerne eigenständig, übernimmst Verantwortung und hast Lust, ein Team mitzuprägen? Dann könnte das hier gut passen.\n\nFachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)\n\nWas Du bei uns machst:\n\n• Du führst eigenständig Anästhesien im ambulanten Bereich durch\n• Du betreust deine Patient:innen prä-, intra- und postoperativ\n• Du übernimmst Verantwortung im Team und entwickelst dieses aktiv mit\n• Du bist Ansprechperson für unsere Partner vor Ort und sorgst für eine reibungslose Zusammenarbeit\n• Du vertrittst die ärztliche Leitung und gestaltest Abläufe und Standards mit\n\nWas Du mitbringst:\n\n• Facharzttitel Anästhesiologie (FMH oder äquivalent)\n• Solide klinische Erfahrung und Lust, Verantwortung zu übernehmen\n• Interesse an Führung, egal ob Du schon Erfahrung hast oder reinwachsen willst\n• Freude an Abwechslung und unterschiedlichen Einsatzorten\n• Klare Kommunikation, Verlässlichkeit und ein professionelles Auftreten\n\nWas Du davon hast:\n\n• Keine Nacht-, Wochenend- und Feiertagsdienste\n• Freie Wochenenden\n• Ein Arbeitsalltag, der planbar bleibt\n• Viel Eigenverantwortung und echter Gestaltungsspielraum\n• Eingespieltes und professionelles Team ohne unnötige Hierarchien\n• Kurze Entscheidungswege und direkte Kommunikation\n• Faire und attraktive Anstellungsbedingungen",
+      "descriptionByLocale": {
+        "de": "Wer wir sind\nnarkose.ch ist der führende Anbieter für ambulante Anästhesie in der Schweiz. Wir unterstützen Kliniken, OP-Zentren und Praxen genau dort, wo sie uns brauchen – flexibel, zuverlässig und mit hohem Qualitätsanspruch.\nKurz gesagt:\nDu willst Anästhesie auf hohem Niveau machen – aber ohne Nachtdienste, Wochenenden und Spitalpolitik? Du arbeitest gerne eigenständig, übernimmst Verantwortung und hast Lust, ein Team mitzuprägen? Dann könnte das hier gut passen.\n\nFachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)\n\nWas Du bei uns machst:\n\n• Du führst eigenständig Anästhesien im ambulanten Bereich durch\n• Du betreust deine Patient:innen prä-, intra- und postoperativ\n• Du übernimmst Verantwortung im Team und entwickelst dieses aktiv mit\n• Du bist Ansprechperson für unsere Partner vor Ort und sorgst für eine reibungslose Zusammenarbeit\n• Du vertrittst die ärztliche Leitung und gestaltest Abläufe und Standards mit\n\nWas Du mitbringst:\n\n• Facharzttitel Anästhesiologie (FMH oder äquivalent)\n• Solide klinische Erfahrung und Lust, Verantwortung zu übernehmen\n• Interesse an Führung, egal ob Du schon Erfahrung hast oder reinwachsen willst\n• Freude an Abwechslung und unterschiedlichen Einsatzorten\n• Klare Kommunikation, Verlässlichkeit und ein professionelles Auftreten\n\nWas Du davon hast:\n\n• Keine Nacht-, Wochenend- und Feiertagsdienste\n• Freie Wochenenden\n• Ein Arbeitsalltag, der planbar bleibt\n• Viel Eigenverantwortung und echter Gestaltungsspielraum\n• Eingespieltes und professionelles Team ohne unnötige Hierarchien\n• Kurze Entscheidungswege und direkte Kommunikation\n• Faire und attraktive Anstellungsbedingungen",
+        "it": "Wer wir sind\nnarkose.ch ist der führende Anbieter für ambulante Anästhesie in der Schweiz. Wir unterstützen Kliniken, OP-Zentren und Praxen genau dort, wo sie uns brauchen – flexibel, zuverlässig und mit hohem Qualitätsanspruch.\nKurz gesagt:\nDu willst Anästhesie auf hohem Niveau machen – aber ohne Nachtdienste, Wochenenden und Spitalpolitik? Du arbeitest gerne eigenständig, übernimmst Verantwortung und hast Lust, ein Team mitzuprägen? Dann könnte das hier gut passen.\n\nFachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)\n\nWas Du bei uns machst:\n\n• Du führst eigenständig Anästhesien im ambulanten Bereich durch\n• Du betreust deine Patient:innen prä-, intra- und postoperativ\n• Du übernimmst Verantwortung im Team und entwickelst dieses aktiv mit\n• Du bist Ansprechperson für unsere Partner vor Ort und sorgst für eine reibungslose Zusammenarbeit\n• Du vertrittst die ärztliche Leitung und gestaltest Abläufe und Standards mit\n\nWas Du mitbringst:\n\n• Facharzttitel Anästhesiologie (FMH oder äquivalent)\n• Solide klinische Erfahrung und Lust, Verantwortung zu übernehmen\n• Interesse an Führung, egal ob Du schon Erfahrung hast oder reinwachsen willst\n• Freude an Abwechslung und unterschiedlichen Einsatzorten\n• Klare Kommunikation, Verlässlichkeit und ein professionelles Auftreten\n\nWas Du davon hast:\n\n• Keine Nacht-, Wochenend- und Feiertagsdienste\n• Freie Wochenenden\n• Ein Arbeitsalltag, der planbar bleibt\n• Viel Eigenverantwortung und echter Gestaltungsspielraum\n• Eingespieltes und professionelles Team ohne unnötige Hierarchien\n• Kurze Entscheidungswege und direkte Kommunikation\n• Faire und attraktive Anstellungsbedingungen",
+        "en": "Wer wir sind\nnarkose.ch ist der führende Anbieter für ambulante Anästhesie in der Schweiz. Wir unterstützen Kliniken, OP-Zentren und Praxen genau dort, wo sie uns brauchen – flexibel, zuverlässig und mit hohem Qualitätsanspruch.\nKurz gesagt:\nDu willst Anästhesie auf hohem Niveau machen – aber ohne Nachtdienste, Wochenenden und Spitalpolitik? Du arbeitest gerne eigenständig, übernimmst Verantwortung und hast Lust, ein Team mitzuprägen? Dann könnte das hier gut passen.\n\nFachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)\n\nWas Du bei uns machst:\n\n• Du führst eigenständig Anästhesien im ambulanten Bereich durch\n• Du betreust deine Patient:innen prä-, intra- und postoperativ\n• Du übernimmst Verantwortung im Team und entwickelst dieses aktiv mit\n• Du bist Ansprechperson für unsere Partner vor Ort und sorgst für eine reibungslose Zusammenarbeit\n• Du vertrittst die ärztliche Leitung und gestaltest Abläufe und Standards mit\n\nWas Du mitbringst:\n\n• Facharzttitel Anästhesiologie (FMH oder äquivalent)\n• Solide klinische Erfahrung und Lust, Verantwortung zu übernehmen\n• Interesse an Führung, egal ob Du schon Erfahrung hast oder reinwachsen willst\n• Freude an Abwechslung und unterschiedlichen Einsatzorten\n• Klare Kommunikation, Verlässlichkeit und ein professionelles Auftreten\n\nWas Du davon hast:\n\n• Keine Nacht-, Wochenend- und Feiertagsdienste\n• Freie Wochenenden\n• Ein Arbeitsalltag, der planbar bleibt\n• Viel Eigenverantwortung und echter Gestaltungsspielraum\n• Eingespieltes und professionelles Team ohne unnötige Hierarchien\n• Kurze Entscheidungswege und direkte Kommunikation\n• Faire und attraktive Anstellungsbedingungen",
+        "fr": "Wer wir sind\nnarkose.ch ist der führende Anbieter für ambulante Anästhesie in der Schweiz. Wir unterstützen Kliniken, OP-Zentren und Praxen genau dort, wo sie uns brauchen – flexibel, zuverlässig und mit hohem Qualitätsanspruch.\nKurz gesagt:\nDu willst Anästhesie auf hohem Niveau machen – aber ohne Nachtdienste, Wochenenden und Spitalpolitik? Du arbeitest gerne eigenständig, übernimmst Verantwortung und hast Lust, ein Team mitzuprägen? Dann könnte das hier gut passen.\n\nFachärztin / Facharzt Anästhesiologie mit Führungsverantwortung (Stv. Ärztliche Leitung)\n\nWas Du bei uns machst:\n\n• Du führst eigenständig Anästhesien im ambulanten Bereich durch\n• Du betreust deine Patient:innen prä-, intra- und postoperativ\n• Du übernimmst Verantwortung im Team und entwickelst dieses aktiv mit\n• Du bist Ansprechperson für unsere Partner vor Ort und sorgst für eine reibungslose Zusammenarbeit\n• Du vertrittst die ärztliche Leitung und gestaltest Abläufe und Standards mit\n\nWas Du mitbringst:\n\n• Facharzttitel Anästhesiologie (FMH oder äquivalent)\n• Solide klinische Erfahrung und Lust, Verantwortung zu übernehmen\n• Interesse an Führung, egal ob Du schon Erfahrung hast oder reinwachsen willst\n• Freude an Abwechslung und unterschiedlichen Einsatzorten\n• Klare Kommunikation, Verlässlichkeit und ein professionelles Auftreten\n\nWas Du davon hast:\n\n• Keine Nacht-, Wochenend- und Feiertagsdienste\n• Freie Wochenenden\n• Ein Arbeitsalltag, der planbar bleibt\n• Viel Eigenverantwortung und echter Gestaltungsspielraum\n• Eingespieltes und professionelles Team ohne unnötige Hierarchien\n• Kurze Entscheidungswege und direkte Kommunikation\n• Faire und attraktive Anstellungsbedingungen"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2884.umantis.com/Vacancies/827/Description/1",
+      "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:50:34.693Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "department": "Ärztinnen/Ärzte",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2884.umantis.com/Vacancies/827/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-anasthesiologie-mit-fuhrungsverantwortung-stv-arztliche-leitung-nsn"
+        ],
+        "en": [
+          "facharztin-facharzt-anasthesiologie-mit-fuhrungsverantwortung-stv-arztliche-leitung-nsn"
+        ],
+        "fr": [
+          "facharztin-facharzt-anasthesiologie-mit-fuhrungsverantwortung-stv-arztliche-leitung-nsn"
+        ]
+      },
+      "previousSlugs": [
+        "facharztin-facharzt-anasthesiologie-mit-fuhrungsverantwortung-stv-arztliche-leitung-nsn"
+      ],
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:50:34.693Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-05-19T21:02:06.939Z"
     }
   ]
 }

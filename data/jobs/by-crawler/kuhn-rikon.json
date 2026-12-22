@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kuhn-rikon",
-  "assembledAt": "2026-12-21T10:08:16.746Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T10:52:06.469Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "kuhn-rikon-4edc9ba1b5a5",
@@ -35,7 +35,7 @@
       "url": "https://my.jobalino.ch/job/7ae949ca06781987fbd101ae9e246d6a/verkaufsberater-in-outlet-landquart-w-m",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:08:12.450Z",
+      "crawledAt": "2026-12-22T10:52:01.105Z",
       "addressLocality": "Landquart",
       "streetAddress": "Industriestrasse 1",
       "postalCode": "7302",
@@ -142,6 +142,9 @@
           "assistent-in-der-geschaftsleitung-50-60-rehaklinik-hasliberg-hasliberg-hohfluh",
           "assistent-in-der-geschaftsleitung-50-60-rehaklinik-hasliberg-hohfluh",
           "assistent-in-der-geschaftsleitung-40-60-rehaklinik-hasliberg-hasliberg-hohfluh"
+        ],
+        "fr": [
+          "verkaufsberater-in-outlet-landquart-w-m-50-80-kuhn-rikon-landquart"
         ]
       },
       "firstSeenAt": "2026-07-04T11:54:15.071Z",
@@ -159,7 +162,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:08:12.450Z",
+      "validThrough": "2027-01-21T10:52:01.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +197,7 @@
       "url": "https://my.jobalino.ch/job/093cd182d6b09fd293edc53c732daa2d/lehrstelle-detailhandelsfachmann-frau-efz-gestalten-von-einkaufserlebnissen-haushalt",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:08:12.159Z",
+      "crawledAt": "2026-12-22T10:52:00.807Z",
       "addressLocality": "Rikon im Tösstal",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -224,6 +227,12 @@
         "it": [
           "apprendistato-addetto-a-al-commercio-al-dettaglio-cfc-gestalten-von-einkaufserlebnissen-haushalt-100-kuhn-rikon-im-tosstal",
           "lehrstelle-detailhandelsfachmann-frau-efz-gestalten-von-einkaufserlebnissen-haushalt-100"
+        ],
+        "en": [
+          "lehrstelle-detailhandelsfachmann-frau-efz-gestalten-von-einkaufserlebnissen-haushalt-100"
+        ],
+        "fr": [
+          "lehrstelle-detailhandelsfachmann-frau-efz-gestalten-von-einkaufserlebnissen-haushalt-100"
         ]
       },
       "firstSeenAt": "2026-09-21T16:06:05.694Z",
@@ -241,7 +250,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:08:12.159Z",
+      "validThrough": "2027-01-21T10:52:00.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +284,7 @@
       "url": "https://my.jobalino.ch/job/32d44bf225d93aeca1f2eea1de8acc55/produktionsmitarbeiter-in_1275",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:08:11.865Z",
+      "crawledAt": "2026-12-22T10:52:00.508Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -334,7 +343,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:08:11.865Z",
+      "validThrough": "2027-01-21T10:52:00.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +378,7 @@
       "url": "https://my.jobalino.ch/job/e4d6d5c22448bf0488f22b458dfc3c7b/verkaufsberater-in-im-store-luzern-m-w_9104",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:08:11.569Z",
+      "crawledAt": "2026-12-22T10:52:00.208Z",
       "addressLocality": "Luzern",
       "streetAddress": "Weinmarkt 9",
       "postalCode": "6003",
@@ -421,7 +430,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T10:08:11.569Z",
+      "validThrough": "2027-02-09T10:52:00.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -456,7 +465,7 @@
       "url": "https://my.jobalino.ch/job/c61e58abe5e399c34a90717c1135565a/teamleiter-in-kunden-und-verkaufsinnendienst",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:08:11.277Z",
+      "crawledAt": "2026-12-22T10:51:59.907Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -489,13 +498,15 @@
           "teamleiter-in-kunden-und-verkaufsinnendienst-100-kuhn-rikon-rikon"
         ],
         "en": [
-          "leiter-in-kunden-und-verkaufsinnendienst-100-kuhn-rikon-rikon"
+          "leiter-in-kunden-und-verkaufsinnendienst-100-kuhn-rikon-rikon",
+          "teamleiter-in-kunden-und-verkaufsinnendienst-100-kuhn-rikon-rikon"
         ],
         "de": [
           "leiter-in-kunden-und-verkaufsinnendienst-100-kuhn-rikon-rikon"
         ],
         "fr": [
-          "leiter-in-kunden-und-verkaufsinnendienst-100-kuhn-rikon-rikon"
+          "leiter-in-kunden-und-verkaufsinnendienst-100-kuhn-rikon-rikon",
+          "teamleiter-in-kunden-und-verkaufsinnendienst-100-kuhn-rikon-rikon"
         ]
       },
       "firstSeenAt": "2026-11-24T21:21:37.431Z",
@@ -513,7 +524,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T10:08:11.277Z",
+      "validThrough": "2027-02-22T10:51:59.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -548,7 +559,7 @@
       "url": "https://my.jobalino.ch/job/d88599d7e31642a3df9a96034ccb2b88/sachbearbeiter-in-produktmanagement-80-100_2203",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:08:10.959Z",
+      "crawledAt": "2026-12-22T10:51:59.559Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -600,7 +611,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:08:10.959Z",
+      "validThrough": "2027-03-03T10:51:59.559Z",
       "validThroughSource": "last-observed-window"
     }
   ]

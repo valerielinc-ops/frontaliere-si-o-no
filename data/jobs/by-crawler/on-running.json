@@ -1,7 +1,7 @@
 {
   "crawlerKey": "on-running",
-  "assembledAt": "2026-12-21T10:05:56.229Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T10:48:46.984Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "on-running-dc83e58b998c",
@@ -34,7 +34,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7384378?gh_jid=7384378",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:05:51.319Z",
+      "crawledAt": "2026-12-22T10:48:42.461Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -75,10 +75,12 @@
           "head-of-apparel-materials-development-performance-on-running-ch"
         ],
         "de": [
-          "lead-bekleidungsmaterialentwicklung-performance-on-running-zurich"
+          "lead-bekleidungsmaterialentwicklung-performance-on-running-zurich",
+          "head-of-apparel-materials-development-performance-on-running-ch"
         ],
         "fr": [
-          "plomb-mise-au-point-de-materiaux-pour-vetements-performance-on-running-zurich"
+          "plomb-mise-au-point-de-materiaux-pour-vetements-performance-on-running-zurich",
+          "head-of-apparel-materials-development-performance-on-running-ch"
         ]
       },
       "previousSlugs": [
@@ -105,7 +107,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:05:51.319Z",
+      "validThrough": "2027-01-21T10:48:42.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -139,7 +141,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:05:51.311Z",
+      "crawledAt": "2026-12-22T10:48:42.451Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -170,6 +172,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fit-model-flexible-part-time-opportunity-on-running-ch"
+        ],
+        "de": [
+          "fit-model-flexible-part-time-opportunity-on-running-ch"
+        ],
+        "fr": [
+          "fit-model-flexible-part-time-opportunity-on-running-ch"
         ]
       },
       "firstSeenAt": "2026-07-04T11:36:27.141Z",
@@ -187,7 +195,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:05:51.311Z",
+      "validThrough": "2027-01-21T10:48:42.451Z",
       "validThroughSource": "last-observed-window"
     }
   ]

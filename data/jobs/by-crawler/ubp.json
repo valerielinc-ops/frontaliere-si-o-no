@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ubp",
-  "assembledAt": "2026-12-21T21:24:31.844Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:50:07.867Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "ubp-66596982e1f3",
@@ -34,7 +34,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/383",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:21.476Z",
+      "crawledAt": "2026-12-22T10:49:05.182Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -60,6 +60,12 @@
         "it": [
           "it-business-analyst-risikomanagement-union-bancaire-privee-geneva-switzerland",
           "it-business-analyst-credit-it-ubp-ch"
+        ],
+        "de": [
+          "it-business-analyst-credit-it-ubp-ch"
+        ],
+        "fr": [
+          "it-business-analyst-credit-it-ubp-ch"
         ]
       },
       "previousSlugs": [
@@ -82,7 +88,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:21.476Z",
+      "validThrough": "2027-01-21T10:49:05.182Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +122,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/627",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:21.083Z",
+      "crawledAt": "2026-12-22T10:49:04.784Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -140,6 +146,12 @@
           "structured-product-engineer-ubp-ch"
         ],
         "it": [
+          "structured-product-engineer-ubp-ch"
+        ],
+        "de": [
+          "structured-product-engineer-ubp-ch"
+        ],
+        "fr": [
           "structured-product-engineer-ubp-ch"
         ]
       },
@@ -165,7 +177,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:21.083Z",
+      "validThrough": "2027-01-21T10:49:04.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +211,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1217",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:20.683Z",
+      "crawledAt": "2026-12-22T10:49:04.382Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -233,10 +245,12 @@
           "microsoft-cloud-engineer-consultant-union-bancaire-privee-geneva-switzerland"
         ],
         "de": [
-          "ms-cloud-engineer-ubp-ch"
+          "ms-cloud-engineer-ubp-ch",
+          "microsoft-cloud-engineer-consultant-ubp-ch"
         ],
         "fr": [
-          "ms-cloud-engineer-ubp-ch"
+          "ms-cloud-engineer-ubp-ch",
+          "microsoft-cloud-engineer-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-07-02T12:13:08.373Z",
@@ -255,7 +269,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:20.683Z",
+      "validThrough": "2027-01-21T10:49:04.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +303,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1216",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:20.287Z",
+      "crawledAt": "2026-12-22T10:49:03.980Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -318,6 +332,12 @@
         ],
         "en": [
           "control-m-batch-engineer-consultant-union-bancaire-privee-geneva-switzerland"
+        ],
+        "de": [
+          "control-m-batch-engineer-consultant-ubp-ch"
+        ],
+        "fr": [
+          "control-m-batch-engineer-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-07-09T22:39:12.146Z",
@@ -336,7 +356,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:20.287Z",
+      "validThrough": "2027-01-21T10:49:03.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -370,7 +390,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/504",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:19.890Z",
+      "crawledAt": "2026-12-22T10:49:03.579Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -399,6 +419,12 @@
         ],
         "en": [
           "system-engineer-openshift-consultant-union-bancaire-privee-geneva-switzerland"
+        ],
+        "de": [
+          "system-engineer-openshift-consultant-ubp-ch"
+        ],
+        "fr": [
+          "system-engineer-openshift-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-07-13T12:20:15.376Z",
@@ -417,7 +443,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:19.890Z",
+      "validThrough": "2027-01-21T10:49:03.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +477,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/587",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:19.487Z",
+      "crawledAt": "2026-12-22T10:49:03.185Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -481,13 +507,16 @@
           "qa-engineer-ebanking-private-banking-wealth-management-consultant-ubp-ch"
         ],
         "en": [
-          "qa-engineer-ebanking-private-banking-wealth-management-union-bancaire-privee-geneva-switzerland"
+          "qa-engineer-ebanking-private-banking-wealth-management-union-bancaire-privee-geneva-switzerland",
+          "qa-engineer-ebanking-private-banking-wealth-management-consultant-ubp-ch"
         ],
         "de": [
-          "qa-engineer-ebanking-private-banking-wealth-management-ubp-ch"
+          "qa-engineer-ebanking-private-banking-wealth-management-ubp-ch",
+          "qa-engineer-ebanking-private-banking-wealth-management-consultant-ubp-ch"
         ],
         "fr": [
-          "qa-engineer-ebanking-private-banking-wealth-management-ubp-ch"
+          "qa-engineer-ebanking-private-banking-wealth-management-ubp-ch",
+          "qa-engineer-ebanking-private-banking-wealth-management-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-07-09T22:39:11.548Z",
@@ -506,7 +535,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:19.487Z",
+      "validThrough": "2027-01-21T10:49:03.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -540,7 +569,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1389",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:19.084Z",
+      "crawledAt": "2026-12-22T10:49:02.787Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -569,10 +598,12 @@
           "entreprise-functional-architect-consultant-ubp-ch"
         ],
         "de": [
-          "enterprise-functional-architect-ubp-ch"
+          "enterprise-functional-architect-ubp-ch",
+          "entreprise-functional-architect-consultant-ubp-ch"
         ],
         "fr": [
-          "enterprise-functional-architect-ubp-ch"
+          "enterprise-functional-architect-ubp-ch",
+          "entreprise-functional-architect-consultant-ubp-ch"
         ]
       },
       "previousSlugs": [
@@ -596,7 +627,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:19.084Z",
+      "validThrough": "2027-01-21T10:49:02.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -630,7 +661,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1307",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:18.685Z",
+      "crawledAt": "2026-12-22T10:49:02.380Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -655,6 +686,12 @@
       "previousSlugsByLocale": {
         "it": [
           "it-tooling-devops-specialist-consultant-ubp-ch"
+        ],
+        "de": [
+          "it-tooling-devops-specialist-consultant-ubp-ch"
+        ],
+        "fr": [
+          "it-tooling-devops-specialist-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-07-27T22:10:41.580Z",
@@ -673,7 +710,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:18.685Z",
+      "validThrough": "2027-01-21T10:49:02.380Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +744,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1481",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:18.258Z",
+      "crawledAt": "2026-12-22T10:49:01.925Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -732,6 +769,12 @@
       "previousSlugsByLocale": {
         "it": [
           "security-engineer-ubp-ch"
+        ],
+        "de": [
+          "security-engineer-ubp-ch"
+        ],
+        "fr": [
+          "security-engineer-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-08-18T21:55:15.562Z",
@@ -753,7 +796,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:18.258Z",
+      "validThrough": "2027-01-21T10:49:01.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -787,7 +830,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1382",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:17.858Z",
+      "crawledAt": "2026-12-22T10:49:01.530Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -812,6 +855,12 @@
       "previousSlugsByLocale": {
         "it": [
           "database-oriented-analyst-developer-oracle-banking-sector-ubp-ch"
+        ],
+        "de": [
+          "database-oriented-analyst-developer-oracle-banking-sector-ubp-ch"
+        ],
+        "fr": [
+          "database-oriented-analyst-developer-oracle-banking-sector-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-08-19T09:50:30.227Z",
@@ -830,7 +879,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:17.858Z",
+      "validThrough": "2027-01-21T10:49:01.530Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -864,7 +913,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1472",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:17.463Z",
+      "crawledAt": "2026-12-22T10:49:01.123Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -893,10 +942,12 @@
           "system-engineer-ad-consultant-ubp-ch"
         ],
         "de": [
-          "system-engineer-ubp-ch"
+          "system-engineer-ubp-ch",
+          "system-engineer-ad-consultant-ubp-ch"
         ],
         "fr": [
-          "system-engineer-ubp-ch"
+          "system-engineer-ubp-ch",
+          "system-engineer-ad-consultant-ubp-ch"
         ]
       },
       "previousSlugs": [
@@ -920,7 +971,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:17.463Z",
+      "validThrough": "2027-01-21T10:49:01.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -954,7 +1005,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/657",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:17.069Z",
+      "crawledAt": "2026-12-22T10:49:00.676Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -989,12 +1040,14 @@
           "responsabile-senior-dei-progetti-di-cassa-e-del-coordinamento-union-bancaire-privee-geneva-switzerland"
         ],
         "de": [
-          "programm-pmo-und-delivery-lead-union-bancaire-privee-geneva-switzerland"
+          "programm-pmo-und-delivery-lead-union-bancaire-privee-geneva-switzerland",
+          "senior-cash-projects-coordination-manager-ubp-ch"
         ],
         "fr": [
           "gestionnaire-principal-des-projets-de-tresorerie-et-de-la-coordination-union-bancaire-privee-geneva-switzerland",
           "programme-ogp-et-chef-de-file-union-bancaire-privee-geneva-switzerland",
-          "gestionnaire-principal-des-projets-en-especes-et-de-la-coordination-union-bancaire-privee-geneva-switzerland"
+          "gestionnaire-principal-des-projets-en-especes-et-de-la-coordination-union-bancaire-privee-geneva-switzerland",
+          "senior-cash-projects-coordination-manager-ubp-ch"
         ]
       },
       "previousSlugs": [
@@ -1025,7 +1078,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:17.069Z",
+      "validThrough": "2027-01-21T10:49:00.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1059,7 +1112,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1464",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:24:16.641Z",
+      "crawledAt": "2026-12-22T10:49:00.283Z",
       "addressLocality": "Zurich, Switzerland",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1095,14 +1148,16 @@
           "banklehre-zurich-2027-ubp-ch"
         ],
         "en": [
-          "senior-wealth-planner-zurich-ubp-ch"
+          "senior-wealth-planner-zurich-ubp-ch",
+          "banklehre-zurich-2027-ubp-ch"
         ],
         "de": [
           "banklehre-zurich-2027-union-bancaire-privee-zurich-switzerland",
           "senior-wealth-planner-zurich-union-bancaire-privee-zurich-switzerland"
         ],
         "fr": [
-          "planificateur-principal-de-gestion-patrimoniale-zurich-union-bancaire-privee-zurich-switzerland"
+          "planificateur-principal-de-gestion-patrimoniale-zurich-union-bancaire-privee-zurich-switzerland",
+          "banklehre-zurich-2027-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-08-31T17:10:05.026Z",
@@ -1121,7 +1176,7 @@
       },
       "streetAddress": "Zurich, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:16.641Z",
+      "validThrough": "2027-01-21T10:49:00.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1155,7 +1210,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/380",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:16.244Z",
+      "crawledAt": "2026-12-22T10:48:59.886Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1183,7 +1238,11 @@
           "compliance-officer-sanctions-corporate-due-diligence-ubp-ch"
         ],
         "fr": [
-          "compliance-officer-sanctions-corporate-due-diligence-union-bancaire-privee-geneva-switzerland"
+          "compliance-officer-sanctions-corporate-due-diligence-union-bancaire-privee-geneva-switzerland",
+          "compliance-officer-sanctions-corporate-due-diligence-ubp-ch"
+        ],
+        "de": [
+          "compliance-officer-sanctions-corporate-due-diligence-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-09-02T13:42:24.499Z",
@@ -1202,7 +1261,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:16.244Z",
+      "validThrough": "2027-01-21T10:48:59.886Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1236,7 +1295,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1388",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:15.852Z",
+      "crawledAt": "2026-12-22T10:48:59.493Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1265,6 +1324,12 @@
         ],
         "en": [
           "digital-e-banking-developer-consultant-union-bancaire-privee-geneva-switzerland"
+        ],
+        "de": [
+          "digital-e-banking-developer-consultant-ubp-ch"
+        ],
+        "fr": [
+          "digital-e-banking-developer-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-09-03T13:39:28.587Z",
@@ -1286,7 +1351,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:15.852Z",
+      "validThrough": "2027-01-21T10:48:59.493Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1320,7 +1385,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1558",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:15.451Z",
+      "crawledAt": "2026-12-22T10:48:59.100Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1345,6 +1410,12 @@
       "previousSlugsByLocale": {
         "it": [
           "business-analyst-enterprise-data-management-edm-instrument-data-focus-ubp-ch"
+        ],
+        "de": [
+          "business-analyst-enterprise-data-management-edm-instrument-data-focus-ubp-ch"
+        ],
+        "fr": [
+          "business-analyst-enterprise-data-management-edm-instrument-data-focus-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-09-07T15:12:52.359Z",
@@ -1363,7 +1434,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:15.451Z",
+      "validThrough": "2027-01-21T10:48:59.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1397,7 +1468,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1559",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:15.051Z",
+      "crawledAt": "2026-12-22T10:48:58.702Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1422,6 +1493,12 @@
       "previousSlugsByLocale": {
         "it": [
           "nmp-transversal-ba-consultant-ubp-ch"
+        ],
+        "de": [
+          "nmp-transversal-ba-consultant-ubp-ch"
+        ],
+        "fr": [
+          "nmp-transversal-ba-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-09-09T13:51:58.932Z",
@@ -1440,7 +1517,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:15.051Z",
+      "validThrough": "2027-01-21T10:48:58.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1474,7 +1551,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1526",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:14.651Z",
+      "crawledAt": "2026-12-22T10:48:58.305Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1503,6 +1580,12 @@
         ],
         "en": [
           "murex-treasury-ba-consultant-union-bancaire-privee-geneva-switzerland"
+        ],
+        "de": [
+          "murex-treasury-ba-consultant-ubp-ch"
+        ],
+        "fr": [
+          "murex-treasury-ba-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-08-31T17:10:06.653Z",
@@ -1521,7 +1604,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:14.651Z",
+      "validThrough": "2027-01-21T10:48:58.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1555,7 +1638,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1451",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:14.250Z",
+      "crawledAt": "2026-12-22T10:48:57.910Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1585,10 +1668,12 @@
           "client-documentation-specialist-temporary-7-months-ubp-ch"
         ],
         "de": [
-          "client-data-remediation-temporary-7-months-ubp-ch"
+          "client-data-remediation-temporary-7-months-ubp-ch",
+          "client-documentation-specialist-temporary-7-months-ubp-ch"
         ],
         "fr": [
-          "client-data-remediation-temporary-7-months-ubp-ch"
+          "client-data-remediation-temporary-7-months-ubp-ch",
+          "client-documentation-specialist-temporary-7-months-ubp-ch"
         ]
       },
       "previousSlugs": [
@@ -1612,7 +1697,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:14.250Z",
+      "validThrough": "2027-01-21T10:48:57.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1646,7 +1731,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1656",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:13.851Z",
+      "crawledAt": "2026-12-22T10:48:57.516Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1671,6 +1756,12 @@
       "previousSlugsByLocale": {
         "it": [
           "internship-6-months-compliance-data-quality-control-support-ubp-ch"
+        ],
+        "de": [
+          "internship-6-months-compliance-data-quality-control-support-ubp-ch"
+        ],
+        "fr": [
+          "internship-6-months-compliance-data-quality-control-support-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-10-05T09:17:27.423Z",
@@ -1689,7 +1780,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:13.851Z",
+      "validThrough": "2027-01-21T10:48:57.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1723,7 +1814,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1659",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:13.454Z",
+      "crawledAt": "2026-12-22T10:48:57.113Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1748,6 +1839,12 @@
         ],
         "it": [
           "operations-specialist-ubp-ch",
+          "operations-specialist-12-months-ubp-ch"
+        ],
+        "de": [
+          "operations-specialist-12-months-ubp-ch"
+        ],
+        "fr": [
           "operations-specialist-12-months-ubp-ch"
         ]
       },
@@ -1774,7 +1871,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:13.454Z",
+      "validThrough": "2027-01-21T10:48:57.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1808,7 +1905,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1690",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:13.048Z",
+      "crawledAt": "2026-12-22T10:48:56.718Z",
       "addressLocality": "Luxembourg",
       "addressRegion": "TI",
       "postalCode": "",
@@ -1835,6 +1932,12 @@
         ],
         "en": [
           "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg"
+        ],
+        "de": [
+          "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch"
+        ],
+        "fr": [
+          "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-10-09T21:18:50.661Z",
@@ -1853,7 +1956,7 @@
       },
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:13.048Z",
+      "validThrough": "2027-01-21T10:48:56.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1887,7 +1990,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1271",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:12.634Z",
+      "crawledAt": "2026-12-22T10:48:56.304Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1916,6 +2019,12 @@
         ],
         "en": [
           "head-of-securities-transfer-union-bancaire-privee-geneva-switzerland"
+        ],
+        "de": [
+          "head-of-securities-transfer-ubp-ch"
+        ],
+        "fr": [
+          "head-of-securities-transfer-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-06-29T14:20:43.235Z",
@@ -1937,7 +2046,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:12.634Z",
+      "validThrough": "2027-01-21T10:48:56.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1971,7 +2080,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1711",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:12.234Z",
+      "crawledAt": "2026-12-22T10:48:55.842Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2024,7 +2133,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:12.234Z",
+      "validThrough": "2027-01-21T10:48:55.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2058,7 +2167,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1705",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:11.835Z",
+      "crawledAt": "2026-12-22T10:48:55.446Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2101,10 +2210,12 @@
           "operations-specialist-funds-processing-12-months-union-bancaire-privee-geneva-switzerland"
         ],
         "de": [
-          "funds-processing-operation-specialist-ubp-ch"
+          "funds-processing-operation-specialist-ubp-ch",
+          "operations-specialist-funds-processing-12-months-ubp-ch"
         ],
         "fr": [
-          "funds-processing-operation-specialist-ubp-ch"
+          "funds-processing-operation-specialist-ubp-ch",
+          "operations-specialist-funds-processing-12-months-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-10-19T21:23:25.552Z",
@@ -2126,7 +2237,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:11.835Z",
+      "validThrough": "2027-01-21T10:48:55.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2160,7 +2271,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1728",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:11.440Z",
+      "crawledAt": "2026-12-22T10:48:55.052Z",
       "addressLocality": "Luxembourg",
       "addressRegion": "TI",
       "postalCode": "",
@@ -2214,7 +2325,7 @@
       },
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:24:11.440Z",
+      "validThrough": "2027-01-21T10:48:55.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2248,7 +2359,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1710",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:11.034Z",
+      "crawledAt": "2026-12-22T10:48:54.502Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2284,10 +2395,12 @@
           "it-treasury-trading-developer-business-analyst-union-bancaire-privee-geneva-switzerland"
         ],
         "de": [
-          "it-tt-dev-ba-ubp-ch"
+          "it-tt-dev-ba-ubp-ch",
+          "it-treasury-trading-developer-business-analyst-ubp-ch"
         ],
         "fr": [
-          "it-tt-dev-ba-ubp-ch"
+          "it-tt-dev-ba-ubp-ch",
+          "it-treasury-trading-developer-business-analyst-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T21:18:16.468Z",
@@ -2306,7 +2419,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:24:11.034Z",
+      "validThrough": "2027-01-27T10:48:54.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2340,7 +2453,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1704",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:10.641Z",
+      "crawledAt": "2026-12-22T10:48:54.104Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2376,10 +2489,12 @@
           "corporate-actions-traditional-head-union-bancaire-privee-geneva-switzerland"
         ],
         "de": [
-          "corporate-actions-traditional-manager-ubp-ch"
+          "corporate-actions-traditional-manager-ubp-ch",
+          "corporate-actions-traditional-head-ubp-ch"
         ],
         "fr": [
-          "corporate-actions-traditional-manager-ubp-ch"
+          "corporate-actions-traditional-manager-ubp-ch",
+          "corporate-actions-traditional-head-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T21:18:15.867Z",
@@ -2401,7 +2516,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:24:10.641Z",
+      "validThrough": "2027-01-27T10:48:54.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2435,7 +2550,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1740",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:10.244Z",
+      "crawledAt": "2026-12-22T10:48:53.710Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2467,6 +2582,9 @@
         ],
         "fr": [
           "it-business-analyst-legal-reporting-ubp-ch"
+        ],
+        "de": [
+          "it-business-analyst-legal-reporting-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-02T21:22:12.278Z",
@@ -2488,7 +2606,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:24:10.244Z",
+      "validThrough": "2027-01-31T10:48:53.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2522,7 +2640,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1781",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:09.839Z",
+      "crawledAt": "2026-12-22T10:48:53.311Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2575,7 +2693,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:24:09.839Z",
+      "validThrough": "2027-02-02T10:48:53.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2609,7 +2727,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1772",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:09.439Z",
+      "crawledAt": "2026-12-22T10:48:52.915Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2641,6 +2759,9 @@
         ],
         "de": [
           "program-manager-officer-consultant-ubp-ch"
+        ],
+        "fr": [
+          "program-manager-officer-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-05T21:34:02.394Z",
@@ -2659,7 +2780,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:24:09.439Z",
+      "validThrough": "2027-02-03T10:48:52.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2693,7 +2814,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1771",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:09.043Z",
+      "crawledAt": "2026-12-22T10:48:52.515Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2746,7 +2867,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:24:09.043Z",
+      "validThrough": "2027-02-03T10:48:52.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2780,7 +2901,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1791",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:08.642Z",
+      "crawledAt": "2026-12-22T10:48:52.125Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2814,10 +2935,12 @@
           "network-engineer-consultant-union-bancaire-privee-geneva-switzerland"
         ],
         "de": [
-          "network-engineer-ubp-ch"
+          "network-engineer-ubp-ch",
+          "network-engineer-consultant-ubp-ch"
         ],
         "fr": [
-          "network-engineer-ubp-ch"
+          "network-engineer-ubp-ch",
+          "network-engineer-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-10T21:39:47.863Z",
@@ -2836,7 +2959,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:24:08.642Z",
+      "validThrough": "2027-02-08T10:48:52.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2870,7 +2993,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1789",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:08.156Z",
+      "crawledAt": "2026-12-22T10:48:51.635Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2923,7 +3046,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:24:08.156Z",
+      "validThrough": "2027-02-09T10:48:51.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2957,7 +3080,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1736",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:07.762Z",
+      "crawledAt": "2026-12-22T10:48:51.245Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3010,7 +3133,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:24:07.762Z",
+      "validThrough": "2027-02-14T10:48:51.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3044,7 +3167,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1737",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:07.356Z",
+      "crawledAt": "2026-12-22T10:48:50.850Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3100,7 +3223,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:24:07.356Z",
+      "validThrough": "2027-02-15T10:48:50.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3134,7 +3257,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1820",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:24:06.957Z",
+      "crawledAt": "2026-12-22T10:48:50.438Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3191,7 +3314,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:24:06.957Z",
+      "validThrough": "2027-02-16T10:48:50.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3225,7 +3348,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1306",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:06.565Z",
+      "crawledAt": "2026-12-22T10:48:50.039Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3278,7 +3401,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:24:06.565Z",
+      "validThrough": "2027-02-17T10:48:50.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3312,7 +3435,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1837",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:06.163Z",
+      "crawledAt": "2026-12-22T10:48:49.639Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3368,7 +3491,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:24:06.163Z",
+      "validThrough": "2027-02-18T10:48:49.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3402,7 +3525,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1599",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:05.759Z",
+      "crawledAt": "2026-12-22T10:48:49.223Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3427,6 +3550,12 @@
       "previousSlugsByLocale": {
         "it": [
           "internal-audit-manager-ubp-ch"
+        ],
+        "de": [
+          "internal-audit-manager-ubp-ch"
+        ],
+        "fr": [
+          "internal-audit-manager-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T22:57:53.425Z",
@@ -3445,7 +3574,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:24:05.759Z",
+      "validThrough": "2027-02-21T10:48:49.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3479,7 +3608,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1790",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:05.358Z",
+      "crawledAt": "2026-12-22T10:48:48.826Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3513,10 +3642,12 @@
           "batch-analyst-consultant-union-bancaire-privee-geneva-switzerland"
         ],
         "de": [
-          "batch-analyst-ubp-ch"
+          "batch-analyst-ubp-ch",
+          "batch-analyst-consultant-ubp-ch"
         ],
         "fr": [
-          "batch-analyst-ubp-ch"
+          "batch-analyst-ubp-ch",
+          "batch-analyst-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-24T21:18:31.619Z",
@@ -3535,7 +3666,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:24:05.358Z",
+      "validThrough": "2027-02-22T10:48:48.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3569,7 +3700,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1835",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:04.957Z",
+      "crawledAt": "2026-12-22T10:48:48.434Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3627,7 +3758,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:24:04.957Z",
+      "validThrough": "2027-02-23T10:48:48.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3661,7 +3792,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1556",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:04.557Z",
+      "crawledAt": "2026-12-22T10:48:48.024Z",
       "addressLocality": "Luxembourg",
       "addressRegion": "TI",
       "postalCode": "",
@@ -3713,7 +3844,7 @@
       },
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:24:04.557Z",
+      "validThrough": "2027-02-25T10:48:48.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3747,7 +3878,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1557",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:04.109Z",
+      "crawledAt": "2026-12-22T10:48:47.599Z",
       "addressLocality": "Luxembourg",
       "addressRegion": "TI",
       "postalCode": "",
@@ -3799,7 +3930,7 @@
       },
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:24:04.109Z",
+      "validThrough": "2027-02-25T10:48:47.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3833,7 +3964,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1826",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:03.645Z",
+      "crawledAt": "2026-12-22T10:48:47.131Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3889,7 +4020,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:24:03.645Z",
+      "validThrough": "2027-03-03T10:48:47.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3923,7 +4054,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1888",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:03.237Z",
+      "crawledAt": "2026-12-22T10:48:46.726Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3979,7 +4110,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:24:03.237Z",
+      "validThrough": "2027-03-07T10:48:46.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4013,7 +4144,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1895",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:02.833Z",
+      "crawledAt": "2026-12-22T10:48:46.330Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4055,6 +4186,12 @@
       "previousSlugsByLocale": {
         "it": [
           "soc-engineer-ubp-ch"
+        ],
+        "de": [
+          "soc-engineer-ubp-ch"
+        ],
+        "fr": [
+          "soc-engineer-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T09:08:29.748Z",
@@ -4073,7 +4210,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:24:02.833Z",
+      "validThrough": "2027-03-11T10:48:46.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4107,7 +4244,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1907",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:02.428Z",
+      "crawledAt": "2026-12-22T10:48:45.933Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4157,7 +4294,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:24:02.428Z",
+      "validThrough": "2027-03-15T10:48:45.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4191,7 +4328,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1923",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:02.033Z",
+      "crawledAt": "2026-12-22T10:48:45.485Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4240,7 +4377,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:24:02.033Z",
+      "validThrough": "2027-03-17T10:48:45.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4274,7 +4411,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1922",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:01.630Z",
+      "crawledAt": "2026-12-22T10:48:45.043Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4323,7 +4460,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:24:01.630Z",
+      "validThrough": "2027-03-17T10:48:45.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4357,7 +4494,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1630",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:01.228Z",
+      "crawledAt": "2026-12-22T10:48:44.628Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4382,6 +4519,12 @@
       "previousSlugsByLocale": {
         "it": [
           "internal-audit-data-analyst-ubp-ch"
+        ],
+        "de": [
+          "internal-audit-data-analyst-ubp-ch"
+        ],
+        "fr": [
+          "internal-audit-data-analyst-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T03:33:06.580Z",
@@ -4403,16 +4546,16 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:24:01.228Z",
+      "validThrough": "2027-03-18T10:48:44.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ubp-ce91195e748f",
       "slug": "business-risk-management-officer-1-missione-anno-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
-        "en": "business-risk-management-officer-1-year-mission-ubp-ch",
         "it": "business-risk-management-officer-1-missione-anno-union-bancaire-privee-geneva-switzerland",
-        "de": "business-risk-management-officer-1-year-mission-ubp-ch",
+        "en": "business-risk-management-officer-1-year-mission-ubp-ch",
+        "de": "business-risk-management-officer-1-jahr-mission-union-bancaire-privee-geneva-switzerland",
         "fr": "specialiste-de-la-gestion-des-risques-operationnels-1-an-de-mission-union-bancaire-privee-geneva-switzerland"
       },
       "company": "Union Bancaire Privée",
@@ -4420,24 +4563,24 @@
       "companyDomain": "ubp.com",
       "title": "Business Risk Management Officer (1 year mission)",
       "titleByLocale": {
-        "en": "Business Risk Management Officer (1 year mission)",
         "it": "Business Risk Management Officer (1 missione anno)",
+        "en": "Business Risk Management Officer (1 year mission)",
         "de": "Business Risk Management Officer (1 Jahr Mission)",
         "fr": "Spécialiste de la gestion des risques opérationnels (1 an de mission)"
       },
       "description": "Mission\n The Business Risk Management team plays a key role within the Wealth Management (First Line of Defense). Business Risk Managers (BRM) are the internal referents within Front Office on the subjects of AML, CDB, Risk Appetite and KYC/KYT, and are responsible of opening client accounts. BRM teams are organized by markets and report to the Wealth Management COO function. Each BRM team reports to a Senior BRM in charge of a WM Market/Region.\n As part of the Business Risk Management team, the Business Risk Management Officer will ensure the controls of quality, coherence and accuracy of the client's data in the bank's systems; allowing the efficient and successful completion of the account onboarding process.\n\nMain responsibilities\n\n• Perform 4 eyes controls to ensure that the information entered in the Bank's systems for account onboardings is complete and compliant with applicable regulatory requirements and internal procedures. To this end, review the documentation and verify that it complies with the local and international regulations (e.g. CDB20, Common Reporting Standards (CRS) and FATCA/QI rules) and the Bank's directives and procedures from (i) a formal point of view (e.g. the correct version of the document is signed, all the required fields have been completed) and (ii) that the information is consistent across the documents provided by the clients (IDs, corporate documents, bank's forms, etc…)\n\n• In case of identified gaps / issues, coordinate within Business Risk Management team members, as well as with other internal stakeholders, regarding remediation of errors (missing or incorrect documentation)\n\n• Provide reporting of control results to management\n\nYour Profile\n\n• University degree (Bachelor) or a qualification considered equivalent.\n\n• Central file or WM Compliance or equivalent background with strong understanding of CDB, FATCA / QI and CRS regulations, as well as corporate documentation.\n\n• Min 3 years of experience in a banking environment.\n\n• Strong interpersonal and communication skills with the flexibility to seamlessly interact with different levels of seniority and authority.\n\n• Good command of the Bank’s systems and MS Office suite.\n\n• Fluent in French and English. Any additional language skill is an added value.\n\n• Solution oriented team player, capable of working independently.\n\n• Stress resistant, reliable, and flexible.\n\n• Able and willing to learn, acquire new skills and grow in an agile organization.\n\nOthers\n\n• Swiss Residence mandatory\n\nCore Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
       "descriptionByLocale": {
-        "en": "Mission\n The Business Risk Management team plays a key role within the Wealth Management (First Line of Defense). Business Risk Managers (BRM) are the internal referents within Front Office on the subjects of AML, CDB, Risk Appetite and KYC/KYT, and are responsible of opening client accounts. BRM teams are organized by markets and report to the Wealth Management COO function. Each BRM team reports to a Senior BRM in charge of a WM Market/Region.\n As part of the Business Risk Management team, the Business Risk Management Officer will ensure the controls of quality, coherence and accuracy of the client's data in the bank's systems; allowing the efficient and successful completion of the account onboarding process.\n\nMain responsibilities\n\n• Perform 4 eyes controls to ensure that the information entered in the Bank's systems for account onboardings is complete and compliant with applicable regulatory requirements and internal procedures. To this end, review the documentation and verify that it complies with the local and international regulations (e.g. CDB20, Common Reporting Standards (CRS) and FATCA/QI rules) and the Bank's directives and procedures from (i) a formal point of view (e.g. the correct version of the document is signed, all the required fields have been completed) and (ii) that the information is consistent across the documents provided by the clients (IDs, corporate documents, bank's forms, etc…)\n\n• In case of identified gaps / issues, coordinate within Business Risk Management team members, as well as with other internal stakeholders, regarding remediation of errors (missing or incorrect documentation)\n\n• Provide reporting of control results to management\n\nYour Profile\n\n• University degree (Bachelor) or a qualification considered equivalent.\n\n• Central file or WM Compliance or equivalent background with strong understanding of CDB, FATCA / QI and CRS regulations, as well as corporate documentation.\n\n• Min 3 years of experience in a banking environment.\n\n• Strong interpersonal and communication skills with the flexibility to seamlessly interact with different levels of seniority and authority.\n\n• Good command of the Bank’s systems and MS Office suite.\n\n• Fluent in French and English. Any additional language skill is an added value.\n\n• Solution oriented team player, capable of working independently.\n\n• Stress resistant, reliable, and flexible.\n\n• Able and willing to learn, acquire new skills and grow in an agile organization.\n\nOthers\n\n• Swiss Residence mandatory\n\nCore Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
-        "it": "Missione\n Il team di Business Risk Management svolge un ruolo chiave nella gestione della ricchezza (Prima linea di difesa). Business Risk Managers (BRM) sono i referenti interni all'interno di Front Office sui soggetti di AML, CDB, Risk Appetite e KYC/KYT, e sono responsabili di aprire account client. I team BRM sono organizzati dai mercati e riportano alla funzione COO Wealth Management. Ogni gruppo BRM riferisce ad un Senior BRM responsabile di un WM Market/Region.\n Nell'ambito del team Business Risk Management, il Business Risk Management Officer garantirà i controlli di qualità, coerenza e accuratezza dei dati del cliente nei sistemi della banca, consentendo il completamento efficiente e di successo del processo di onboarding dell'account.\n\nPrincipali responsabilità\n\n• Eseguire controlli 4 occhi per garantire che le informazioni inserite nei sistemi della Banca per gli onboarding siano complete e conformi ai requisiti normativi applicabili e alle procedure interne. A tal fine, rivedere la documentazione e verificare che sia conforme alle normative locali e internazionali (ad esempio CDB20, Common Reporting Standards (CRS) e FATCA/QI) e alle direttive e procedure della Banca da (i) un punto di vista formale (ad esempio, la corretta versione del documento è stata firmata, tutti i campi richiesti sono stati completati) e (iii) che le informazioni sono coerenti tra i documenti aziendali...\n\n• In caso di lacune/problemi identificati, coordinate all'interno dei membri del team di Business Risk Management, nonché con altri stakeholder interni, per quanto riguarda la bonifica degli errori (mancazione o documentazione errata)\n\n• Fornire la segnalazione dei risultati di controllo alla gestione\n\nIl tuo profilo\n\n• Laurea universitaria (Bachelor) o una qualifica considerata equivalente.\n\n• File centrale o conformità WM o sfondo equivalente con una forte comprensione delle normative CDB, FATCA / QI e CRS, così come la documentazione aziendale.\n\n• Min 3 anni di esperienza in un ambiente bancario.\n\n• Forte capacità interpersonali e di comunicazione con la flessibilità di interagire senza soluzione di continuità con diversi livelli di anzianità e autorità.\n\n• Buon comando dei sistemi della Banca e della suite MS Office.\n\n• Fluente in francese e inglese. Qualsiasi abilità linguistica aggiuntiva è un valore aggiunto.\n\n• Giocatore di squadra orientato alla soluzione, capace di lavorare indipendentemente.\n\n• Resistente allo stress, affidabile e flessibile.\n\n• Abile e disposto a imparare, acquisire nuove competenze e crescere in un'organizzazione agile.\n\nAltri\n\n• Residenza svizzera obbligatoria\n\nCompetenze fondamentali: Aderenza ai valori dell’azienda: Dedicazione, Convizione, Agility e Responsabilità - Rispetto dei regolamenti e delle direttive interne",
-        "de": "Mission\n Das Business Risk Management Team spielt eine Schlüsselrolle im Wealth Management (First Line of Defense). Business Risk Manager (BRM) sind die internen Referenten innerhalb von Front Office zu den Themen AML, CDB, Risk Appetite und KYC/KYT und sind für die Eröffnung von Kundenkonten verantwortlich. BRM-Teams sind nach Märkten organisiert und berichten an die Funktion Wealth Management COO. Jedes BRM-Team berichtet an ein Senior BRM, das für einen WM-Markt / eine WM-Region verantwortlich ist.\n Als Teil des Business Risk Management-Teams stellt der Business Risk Management Officer die Kontrolle der Qualität, Kohärenz und Genauigkeit der Kundendaten in den Systemen der Bank sicher und ermöglicht den effizienten und erfolgreichen Abschluss des Onboarding-Prozesses.\n\nHauptzuständigkeiten\n\n• Führen Sie 4-Augenkontrollen durch, um sicherzustellen, dass die in die Systeme der Bank für Account-Onboardings eingegebenen Informationen vollständig sind und den geltenden regulatorischen Anforderungen und internen Verfahren entsprechen. Zu diesem Zweck überprüfen Sie die Dokumentation und überprüfen Sie, ob sie den lokalen und internationalen Vorschriften (z. B. CDB20, Common Reporting Standards (CRS) und FATCA / QI-Regeln) und den Richtlinien und Verfahren der Bank entspricht (i) aus formaler Sicht (z. B. die korrekte Version des Dokuments ist unterzeichnet, alle erforderlichen Felder wurden ausgefüllt) und (ii) dass die Informationen über die von den Kunden bereitgestellten Dokumente (IDs, Unternehmensdokumente, Bankformulare usw.) konsistent sind.\n\n• Bei identifizierten Lücken / Problemen koordinieren Sie innerhalb der Mitglieder des Business Risk Management-Teams sowie mit anderen internen Stakeholdern die Behebung von Fehlern (fehlende oder falsche Dokumentation)\n\n• Meldung der Kontrollergebnisse an das Management\n\nIhr Profil\n\n• Universitätsabschluss (Bachelor) oder eine Qualifikation als gleichwertig angesehen.\n\n• Zentrale Datei oder WM-Compliance oder gleichwertiger Hintergrund mit starkem Verständnis der CDB-, FATCA / QI- und CRS-Vorschriften sowie der Unternehmensdokumentation.\n\n• Min 3 Jahre Erfahrung im Bankenumfeld.\n\n• Starke zwischenmenschliche und kommunikative Fähigkeiten mit der Flexibilität, nahtlos mit verschiedenen Ebenen von Dienstalter und Autorität zu interagieren.\n\n• Gute Beherrschung der Systeme der Bank und MS Office Suite.\n\n• Fließend in Französisch und Englisch. Jede zusätzliche Sprachkompetenz ist ein Mehrwert.\n\n• Lösungsorientierter Teamplayer, der unabhängig arbeiten kann.\n\n• Stressresistent, zuverlässig und flexibel.\n\n• Fähig und bereit zu lernen, neue Fähigkeiten zu erwerben und in einer agilen Organisation zu wachsen.\n\nAndere\n\n• Schweizer Residenz obligatorisch\n\nKernkompetenzen : Einhaltung der Werte des Unternehmens: Hingabe, Überzeugung, Agilität und Verantwortung - Einhaltung von Vorschriften und internen Richtlinien",
-        "fr": "Mission\n L'équipe de gestion des risques d'entreprise joue un rôle clé au sein de la Gestion de patrimoine (Première ligne de défense). Les gestionnaires des risques opérationnels (GRD) sont les référents internes de l'administration centrale sur les sujets de la LMA, de la BDC, de l'appétit des risques et du KYC/KYT, et sont responsables de l'ouverture des comptes clients. Les équipes BRM sont organisées par les marchés et relèvent de la fonction Gestion de patrimoine. Chaque équipe de GRB relève d'une GRB principale chargée d'un marché ou d'une région du MW.\n Dans le cadre de l'équipe de gestion des risques de l'entreprise, l'agent de gestion des risques de l'entreprise assurera le contrôle de la qualité, de la cohérence et de l'exactitude des données du client dans les systèmes de la banque, ce qui permettra de mener à bien efficacement le processus d'embarquement.\n\nPrincipales responsabilités\n\n• Effectuer des contrôles de quatre yeux pour s'assurer que les informations saisies dans les systèmes de la Banque pour les comptes à bord sont complètes et conformes aux exigences réglementaires et aux procédures internes applicables. À cette fin, examiner la documentation et vérifier qu'elle est conforme aux règlements locaux et internationaux (p. ex. CDB20, Normes communes de déclaration (CRS) et règles FATCA/QI) ainsi qu'aux directives et procédures de la Banque (i) d'un point de vue formel (p. ex., la version correcte du document est signée, tous les champs requis ont été remplis) et (ii) que l'information est cohérente entre les documents fournis par les clients (ID, documents corporatifs, formulaires bancaires, etc.)\n\n• En cas de lacunes/problèmes identifiés, coordonner au sein de l'équipe de gestion des risques de l'entreprise, ainsi qu'avec d'autres intervenants internes, en ce qui concerne la correction des erreurs (document manquant ou inexact)\n\n• Faire rapport des résultats du contrôle à la direction\n\nVotre profil\n\n• Diplôme universitaire (Bachelor) ou une qualification considérée comme équivalente.\n\n• Dossier central ou WM Conformité ou contexte équivalent avec une bonne compréhension des règlements de la CDB, de la FATCA / QI et du CS Ex, ainsi que de la documentation ministérielle.\n\n• Min 3 ans d'expérience dans un environnement bancaire.\n\n• Fortes aptitudes interpersonnelles et de communication avec la souplesse nécessaire pour interagir de façon transparente avec différents niveaux d'ancienneté et d'autorité.\n\n• Bonne maîtrise des systèmes de la Banque et de la suite MS Office.\n\n• Fluent en français et en anglais. Toute compétence linguistique supplémentaire est une valeur ajoutée.\n\n• Joueur d'équipe orienté solution, capable de travailler indépendamment.\n\n• Résistant au stress, fiable et flexible.\n\n• Résolu et disposé à apprendre, acquérir de nouvelles compétences et se développer dans une organisation agile.\n\nAutres\n\n• Résidence suisse obligatoire\n\nCompétences de base : Adhérence aux valeurs de l'entreprise : Dédicace, Conviction, Agilité et Responsabilité - Respect des règlements et des directives internes"
+        "it": "Missione\nIl team di Business Risk Management svolge un ruolo chiave nella gestione della ricchezza (Prima linea di difesa). Business Risk Managers (BRM) sono i referenti interni all'interno di Front Office sui soggetti di AML, CDB, Risk Appetite e KYC/KYT, e sono responsabili di aprire account client. I team BRM sono organizzati dai mercati e riportano alla funzione COO Wealth Management. Ogni gruppo BRM riferisce ad un Senior BRM responsabile di un WM Market/Region.\nNell'ambito del team Business Risk Management, il Business Risk Management Officer garantirà i controlli di qualità, coerenza e accuratezza dei dati del cliente nei sistemi della banca, consentendo il completamento efficiente e di successo del processo di onboarding dell'account.\n\nPrincipali responsabilità\n\n• Eseguire controlli 4 occhi per garantire che le informazioni inserite nei sistemi della Banca per gli onboarding siano complete e conformi ai requisiti normativi applicabili e alle procedure interne. A tal fine, rivedere la documentazione e verificare che sia conforme alle normative locali e internazionali (ad esempio CDB20, Common Reporting Standards (CRS) e FATCA/QI) e alle direttive e procedure della Banca da (i) un punto di vista formale (ad esempio, la corretta versione del documento è stata firmata, tutti i campi richiesti sono stati completati) e (iii) che le informazioni sono coerenti tra i documenti aziendali...\n\n• In caso di lacune/problemi identificati, coordinate all'interno dei membri del team di Business Risk Management, nonché con altri stakeholder interni, per quanto riguarda la bonifica degli errori (mancazione o documentazione errata)\n\n• Fornire la segnalazione dei risultati di controllo alla gestione\n\nIl tuo profilo\n\n• Laurea universitaria (Bachelor) o una qualifica considerata equivalente.\n\n• File centrale o conformità WM o sfondo equivalente con una forte comprensione delle normative CDB, FATCA / QI e CRS, così come la documentazione aziendale.\n\n• Min 3 anni di esperienza in un ambiente bancario.\n\n• Forte capacità interpersonali e di comunicazione con la flessibilità di interagire senza soluzione di continuità con diversi livelli di anzianità e autorità.\n\n• Buon comando dei sistemi della Banca e della suite MS Office.\n\n• Fluente in francese e inglese. Qualsiasi abilità linguistica aggiuntiva è un valore aggiunto.\n\n• Giocatore di squadra orientato alla soluzione, capace di lavorare indipendentemente.\n\n• Resistente allo stress, affidabile e flessibile.\n\n• Abile e disposto a imparare, acquisire nuove competenze e crescere in un'organizzazione agile.\n\nAltri\n\n• Residenza svizzera obbligatoria\n\nCompetenze fondamentali: Aderenza ai valori dell’azienda: Dedicazione, Convizione, Agility e Responsabilità - Rispetto dei regolamenti e delle direttive interne",
+        "en": "Mission\nThe Business Risk Management team plays a key role within the Wealth Management (First Line of Defense). Business Risk Managers (BRM) are the internal referents within Front Office on the subjects of AML, CDB, Risk Appetite and KYC/KYT, and are responsible of opening client accounts. BRM teams are organized by markets and report to the Wealth Management COO function. Each BRM team reports to a Senior BRM in charge of a WM Market/Region.\nAs part of the Business Risk Management team, the Business Risk Management Officer will ensure the controls of quality, coherence and accuracy of the client's data in the bank's systems; allowing the efficient and successful completion of the account onboarding process.\n\nMain responsibilities\n\n• Perform 4 eyes controls to ensure that the information entered in the Bank's systems for account onboardings is complete and compliant with applicable regulatory requirements and internal procedures. To this end, review the documentation and verify that it complies with the local and international regulations (e.g. CDB20, Common Reporting Standards (CRS) and FATCA/QI rules) and the Bank's directives and procedures from (i) a formal point of view (e.g. the correct version of the document is signed, all the required fields have been completed) and (ii) that the information is consistent across the documents provided by the clients (IDs, corporate documents, bank's forms, etc…)\n\n• In case of identified gaps / issues, coordinate within Business Risk Management team members, as well as with other internal stakeholders, regarding remediation of errors (missing or incorrect documentation)\n\n• Provide reporting of control results to management\n\nYour Profile\n\n• University degree (Bachelor) or a qualification considered equivalent.\n\n• Central file or WM Compliance or equivalent background with strong understanding of CDB, FATCA / QI and CRS regulations, as well as corporate documentation.\n\n• Min 3 years of experience in a banking environment.\n\n• Strong interpersonal and communication skills with the flexibility to seamlessly interact with different levels of seniority and authority.\n\n• Good command of the Bank’s systems and MS Office suite.\n\n• Fluent in French and English. Any additional language skill is an added value.\n\n• Solution oriented team player, capable of working independently.\n\n• Stress resistant, reliable, and flexible.\n\n• Able and willing to learn, acquire new skills and grow in an agile organization.\n\nOthers\n\n• Swiss Residence mandatory\n\nCore Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
+        "de": "Mission\nDas Business Risk Management Team spielt eine Schlüsselrolle im Wealth Management (First Line of Defense). Business Risk Manager (BRM) sind die internen Referenten innerhalb von Front Office zu den Themen AML, CDB, Risk Appetite und KYC/KYT und sind für die Eröffnung von Kundenkonten verantwortlich. BRM-Teams sind nach Märkten organisiert und berichten an die Funktion Wealth Management COO. Jedes BRM-Team berichtet an ein Senior BRM, das für einen WM-Markt / eine WM-Region verantwortlich ist.\nAls Teil des Business Risk Management-Teams stellt der Business Risk Management Officer die Kontrolle der Qualität, Kohärenz und Genauigkeit der Kundendaten in den Systemen der Bank sicher und ermöglicht den effizienten und erfolgreichen Abschluss des Onboarding-Prozesses.\n\nHauptzuständigkeiten\n\n• Führen Sie 4-Augenkontrollen durch, um sicherzustellen, dass die in die Systeme der Bank für Account-Onboardings eingegebenen Informationen vollständig sind und den geltenden regulatorischen Anforderungen und internen Verfahren entsprechen. Zu diesem Zweck überprüfen Sie die Dokumentation und überprüfen Sie, ob sie den lokalen und internationalen Vorschriften (z. B. CDB20, Common Reporting Standards (CRS) und FATCA / QI-Regeln) und den Richtlinien und Verfahren der Bank entspricht (i) aus formaler Sicht (z. B. die korrekte Version des Dokuments ist unterzeichnet, alle erforderlichen Felder wurden ausgefüllt) und (ii) dass die Informationen über die von den Kunden bereitgestellten Dokumente (IDs, Unternehmensdokumente, Bankformulare usw.) konsistent sind.\n\n• Bei identifizierten Lücken / Problemen koordinieren Sie innerhalb der Mitglieder des Business Risk Management-Teams sowie mit anderen internen Stakeholdern die Behebung von Fehlern (fehlende oder falsche Dokumentation)\n\n• Meldung der Kontrollergebnisse an das Management\n\nIhr Profil\n\n• Universitätsabschluss (Bachelor) oder eine Qualifikation als gleichwertig angesehen.\n\n• Zentrale Datei oder WM-Compliance oder gleichwertiger Hintergrund mit starkem Verständnis der CDB-, FATCA / QI- und CRS-Vorschriften sowie der Unternehmensdokumentation.\n\n• Min 3 Jahre Erfahrung im Bankenumfeld.\n\n• Starke zwischenmenschliche und kommunikative Fähigkeiten mit der Flexibilität, nahtlos mit verschiedenen Ebenen von Dienstalter und Autorität zu interagieren.\n\n• Gute Beherrschung der Systeme der Bank und MS Office Suite.\n\n• Fließend in Französisch und Englisch. Jede zusätzliche Sprachkompetenz ist ein Mehrwert.\n\n• Lösungsorientierter Teamplayer, der unabhängig arbeiten kann.\n\n• Stressresistent, zuverlässig und flexibel.\n\n• Fähig und bereit zu lernen, neue Fähigkeiten zu erwerben und in einer agilen Organisation zu wachsen.\n\nAndere\n\n• Schweizer Residenz obligatorisch\n\nKernkompetenzen : Einhaltung der Werte des Unternehmens: Hingabe, Überzeugung, Agilität und Verantwortung - Einhaltung von Vorschriften und internen Richtlinien",
+        "fr": "Mission\nL'équipe de gestion des risques d'entreprise joue un rôle clé au sein de la Gestion de patrimoine (Première ligne de défense). Les gestionnaires des risques opérationnels (GRD) sont les référents internes de l'administration centrale sur les sujets de la LMA, de la BDC, de l'appétit des risques et du KYC/KYT, et sont responsables de l'ouverture des comptes clients. Les équipes BRM sont organisées par les marchés et relèvent de la fonction Gestion de patrimoine. Chaque équipe de GRB relève d'une GRB principale chargée d'un marché ou d'une région du MW.\nDans le cadre de l'équipe de gestion des risques de l'entreprise, l'agent de gestion des risques de l'entreprise assurera le contrôle de la qualité, de la cohérence et de l'exactitude des données du client dans les systèmes de la banque, ce qui permettra de mener à bien efficacement le processus d'embarquement.\n\nPrincipales responsabilités\n\n• Effectuer des contrôles de quatre yeux pour s'assurer que les informations saisies dans les systèmes de la Banque pour les comptes à bord sont complètes et conformes aux exigences réglementaires et aux procédures internes applicables. À cette fin, examiner la documentation et vérifier qu'elle est conforme aux règlements locaux et internationaux (p. ex. CDB20, Normes communes de déclaration (CRS) et règles FATCA/QI) ainsi qu'aux directives et procédures de la Banque (i) d'un point de vue formel (p. ex., la version correcte du document est signée, tous les champs requis ont été remplis) et (ii) que l'information est cohérente entre les documents fournis par les clients (ID, documents corporatifs, formulaires bancaires, etc.)\n\n• En cas de lacunes/problèmes identifiés, coordonner au sein de l'équipe de gestion des risques de l'entreprise, ainsi qu'avec d'autres intervenants internes, en ce qui concerne la correction des erreurs (document manquant ou inexact)\n\n• Faire rapport des résultats du contrôle à la direction\n\nVotre profil\n\n• Diplôme universitaire (Bachelor) ou une qualification considérée comme équivalente.\n\n• Dossier central ou WM Conformité ou contexte équivalent avec une bonne compréhension des règlements de la CDB, de la FATCA / QI et du CS Ex, ainsi que de la documentation ministérielle.\n\n• Min 3 ans d'expérience dans un environnement bancaire.\n\n• Fortes aptitudes interpersonnelles et de communication avec la souplesse nécessaire pour interagir de façon transparente avec différents niveaux d'ancienneté et d'autorité.\n\n• Bonne maîtrise des systèmes de la Banque et de la suite MS Office.\n\n• Fluent en français et en anglais. Toute compétence linguistique supplémentaire est une valeur ajoutée.\n\n• Joueur d'équipe orienté solution, capable de travailler indépendamment.\n\n• Résistant au stress, fiable et flexible.\n\n• Résolu et disposé à apprendre, acquérir de nouvelles compétences et se développer dans une organisation agile.\n\nAutres\n\n• Résidence suisse obligatoire\n\nCompétences de base : Adhérence aux valeurs de l'entreprise : Dédicace, Conviction, Agilité et Responsabilité - Respect des règlements et des directives internes"
       },
       "location": "Geneva, Switzerland",
       "canton": "GE",
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1931",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:24:00.762Z",
+      "crawledAt": "2026-12-22T10:48:44.224Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4455,9 +4598,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.ubp.com/en/about-us/careers/experienced-professionals",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "business-risk-management-officer-1-year-mission-ubp-ch"
+        ],
+        "fr": [
+          "business-risk-management-officer-1-year-mission-ubp-ch"
+        ],
+        "de": [
+          "business-risk-management-officer-1-year-mission-ubp-ch"
+        ]
       },
+      "previousSlugs": [
+        "business-risk-management-officer-1-year-mission-ubp-ch"
+      ],
+      "firstSeenAt": "2026-12-21T21:24:00.762Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -4476,17 +4632,83 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:24:00.762Z",
+      "validThrough": "2027-03-21T10:48:44.224Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ubp-23c63c827125",
+      "slug": "fees-specialist-ubp-ch",
+      "slugByLocale": {
+        "en": "fees-specialist-ubp-ch",
+        "it": "fees-specialist-ubp-ch",
+        "de": "fees-specialist-ubp-ch",
+        "fr": "fees-specialist-ubp-ch"
+      },
+      "company": "Union Bancaire Privée",
+      "companyKey": "ubp",
+      "companyDomain": "ubp.com",
+      "title": "Fees specialist",
+      "titleByLocale": {
+        "en": "Fees specialist",
+        "it": "Fees Specialista",
+        "de": "Fees Spezialist",
+        "fr": "Fees Spécialiste"
+      },
+      "description": "• Mission\n\n• Integrated within UBP’s Operations department, the Fees team manages the day to day application and collection of fees from clients’ accounts and market counterparties group wise. The team has an interdisciplinary role in a fast-paced environment : it supports the Front Office for fees queries and works in close collaboration with the other departments of the Asset and Wealth management divisions of UBP.\n\n• Main responsibilities\n\n• Create, amend and maintain the base fees schedules group wise.\n\n• Set-up, amend and manage the clients’ fees exceptions.\n\n• Set-up, amend and manage the brokers and other internal counterparties fees exceptions.\n\n• Perform appropriate follow-up on outstanding fee setups or requests.\n\n• Daily support to internal clients, including but not limited to Front Office, WM Business leads, Finance and other teams within the Operations department.\n\n• Prepare and manage the quarterly fees billing, follow-up on quarterly billing tasks, including manual billing exceptions.\n\n• Actively take part in the bank’s repricing initiatives, support WM leads on fees opportunities.\n\n• Actively take part in other projects impacting the Fees team.\n\n• Core competencies\n\n• The successful candidate will possess the following skills:\n\n• Analytical and problem solving skills: be at ease with numbers and larger datasets. Be able to think in “problem-action-results” terms.\n\n• Flexibility: Be proactive and driven. Be able to adjust to urgent requests or shifting priorities, maange time effectively. Adjust decision-making in light of unforeseen circumstances.\n\n• Client service ethic: Professional conduct with strong focus on client service, build lasting relationships with other departments of the group.\n\n• Risk management : Review existing control framework to identify procedural loopholes or enhancement opportunities. Be able to raise concerns and propose mitigations or enhancement solutions. Be able to support audit requests, in coordination with the team’s supervisor or manager.\n\n• Team spirit : Proactively help others and work for a common goal. Be open to others’ ideas, express opinion in a constructive way.\n\n• Your Profile\n\n• French and English speaking mandatory. Other languages is a plus.\n\n• Preferrably knowledgeable in market finance : understands the various financial instruments, the trading and reconciliation flows as well as the custody chain.\n\n• Proficient with Microsoft Office pack, specifically Microsoft Excel. Other VBA/Python/R skills is a plus.\n\n• Others\n\n• Swiss Residence\n\n• Core Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
+      "descriptionByLocale": {
+        "en": "• Mission\n\n• Integrated within UBP’s Operations department, the Fees team manages the day to day application and collection of fees from clients’ accounts and market counterparties group wise. The team has an interdisciplinary role in a fast-paced environment : it supports the Front Office for fees queries and works in close collaboration with the other departments of the Asset and Wealth management divisions of UBP.\n\n• Main responsibilities\n\n• Create, amend and maintain the base fees schedules group wise.\n\n• Set-up, amend and manage the clients’ fees exceptions.\n\n• Set-up, amend and manage the brokers and other internal counterparties fees exceptions.\n\n• Perform appropriate follow-up on outstanding fee setups or requests.\n\n• Daily support to internal clients, including but not limited to Front Office, WM Business leads, Finance and other teams within the Operations department.\n\n• Prepare and manage the quarterly fees billing, follow-up on quarterly billing tasks, including manual billing exceptions.\n\n• Actively take part in the bank’s repricing initiatives, support WM leads on fees opportunities.\n\n• Actively take part in other projects impacting the Fees team.\n\n• Core competencies\n\n• The successful candidate will possess the following skills:\n\n• Analytical and problem solving skills: be at ease with numbers and larger datasets. Be able to think in “problem-action-results” terms.\n\n• Flexibility: Be proactive and driven. Be able to adjust to urgent requests or shifting priorities, maange time effectively. Adjust decision-making in light of unforeseen circumstances.\n\n• Client service ethic: Professional conduct with strong focus on client service, build lasting relationships with other departments of the group.\n\n• Risk management : Review existing control framework to identify procedural loopholes or enhancement opportunities. Be able to raise concerns and propose mitigations or enhancement solutions. Be able to support audit requests, in coordination with the team’s supervisor or manager.\n\n• Team spirit : Proactively help others and work for a common goal. Be open to others’ ideas, express opinion in a constructive way.\n\n• Your Profile\n\n• French and English speaking mandatory. Other languages is a plus.\n\n• Preferrably knowledgeable in market finance : understands the various financial instruments, the trading and reconciliation flows as well as the custody chain.\n\n• Proficient with Microsoft Office pack, specifically Microsoft Excel. Other VBA/Python/R skills is a plus.\n\n• Others\n\n• Swiss Residence\n\n• Core Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
+        "it": "• Mission\n\n• Integrated within UBP’s Operations department, the Fees team manages the day to day application and collection of fees from clients’ accounts and market counterparties group wise. The team has an interdisciplinary role in a fast-paced environment : it supports the Front Office for fees queries and works in close collaboration with the other departments of the Asset and Wealth management divisions of UBP.\n\n• Main responsibilities\n\n• Create, amend and maintain the base fees schedules group wise.\n\n• Set-up, amend and manage the clients’ fees exceptions.\n\n• Set-up, amend and manage the brokers and other internal counterparties fees exceptions.\n\n• Perform appropriate follow-up on outstanding fee setups or requests.\n\n• Daily support to internal clients, including but not limited to Front Office, WM Business leads, Finance and other teams within the Operations department.\n\n• Prepare and manage the quarterly fees billing, follow-up on quarterly billing tasks, including manual billing exceptions.\n\n• Actively take part in the bank’s repricing initiatives, support WM leads on fees opportunities.\n\n• Actively take part in other projects impacting the Fees team.\n\n• Core competencies\n\n• The successful candidate will possess the following skills:\n\n• Analytical and problem solving skills: be at ease with numbers and larger datasets. Be able to think in “problem-action-results” terms.\n\n• Flexibility: Be proactive and driven. Be able to adjust to urgent requests or shifting priorities, maange time effectively. Adjust decision-making in light of unforeseen circumstances.\n\n• Client service ethic: Professional conduct with strong focus on client service, build lasting relationships with other departments of the group.\n\n• Risk management : Review existing control framework to identify procedural loopholes or enhancement opportunities. Be able to raise concerns and propose mitigations or enhancement solutions. Be able to support audit requests, in coordination with the team’s supervisor or manager.\n\n• Team spirit : Proactively help others and work for a common goal. Be open to others’ ideas, express opinion in a constructive way.\n\n• Your Profile\n\n• French and English speaking mandatory. Other languages is a plus.\n\n• Preferrably knowledgeable in market finance : understands the various financial instruments, the trading and reconciliation flows as well as the custody chain.\n\n• Proficient with Microsoft Office pack, specifically Microsoft Excel. Other VBA/Python/R skills is a plus.\n\n• Others\n\n• Swiss Residence\n\n• Core Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
+        "de": "• Mission\n\n• Integrated within UBP’s Operations department, the Fees team manages the day to day application and collection of fees from clients’ accounts and market counterparties group wise. The team has an interdisciplinary role in a fast-paced environment : it supports the Front Office for fees queries and works in close collaboration with the other departments of the Asset and Wealth management divisions of UBP.\n\n• Main responsibilities\n\n• Create, amend and maintain the base fees schedules group wise.\n\n• Set-up, amend and manage the clients’ fees exceptions.\n\n• Set-up, amend and manage the brokers and other internal counterparties fees exceptions.\n\n• Perform appropriate follow-up on outstanding fee setups or requests.\n\n• Daily support to internal clients, including but not limited to Front Office, WM Business leads, Finance and other teams within the Operations department.\n\n• Prepare and manage the quarterly fees billing, follow-up on quarterly billing tasks, including manual billing exceptions.\n\n• Actively take part in the bank’s repricing initiatives, support WM leads on fees opportunities.\n\n• Actively take part in other projects impacting the Fees team.\n\n• Core competencies\n\n• The successful candidate will possess the following skills:\n\n• Analytical and problem solving skills: be at ease with numbers and larger datasets. Be able to think in “problem-action-results” terms.\n\n• Flexibility: Be proactive and driven. Be able to adjust to urgent requests or shifting priorities, maange time effectively. Adjust decision-making in light of unforeseen circumstances.\n\n• Client service ethic: Professional conduct with strong focus on client service, build lasting relationships with other departments of the group.\n\n• Risk management : Review existing control framework to identify procedural loopholes or enhancement opportunities. Be able to raise concerns and propose mitigations or enhancement solutions. Be able to support audit requests, in coordination with the team’s supervisor or manager.\n\n• Team spirit : Proactively help others and work for a common goal. Be open to others’ ideas, express opinion in a constructive way.\n\n• Your Profile\n\n• French and English speaking mandatory. Other languages is a plus.\n\n• Preferrably knowledgeable in market finance : understands the various financial instruments, the trading and reconciliation flows as well as the custody chain.\n\n• Proficient with Microsoft Office pack, specifically Microsoft Excel. Other VBA/Python/R skills is a plus.\n\n• Others\n\n• Swiss Residence\n\n• Core Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
+        "fr": "• Mission\n\n• Integrated within UBP’s Operations department, the Fees team manages the day to day application and collection of fees from clients’ accounts and market counterparties group wise. The team has an interdisciplinary role in a fast-paced environment : it supports the Front Office for fees queries and works in close collaboration with the other departments of the Asset and Wealth management divisions of UBP.\n\n• Main responsibilities\n\n• Create, amend and maintain the base fees schedules group wise.\n\n• Set-up, amend and manage the clients’ fees exceptions.\n\n• Set-up, amend and manage the brokers and other internal counterparties fees exceptions.\n\n• Perform appropriate follow-up on outstanding fee setups or requests.\n\n• Daily support to internal clients, including but not limited to Front Office, WM Business leads, Finance and other teams within the Operations department.\n\n• Prepare and manage the quarterly fees billing, follow-up on quarterly billing tasks, including manual billing exceptions.\n\n• Actively take part in the bank’s repricing initiatives, support WM leads on fees opportunities.\n\n• Actively take part in other projects impacting the Fees team.\n\n• Core competencies\n\n• The successful candidate will possess the following skills:\n\n• Analytical and problem solving skills: be at ease with numbers and larger datasets. Be able to think in “problem-action-results” terms.\n\n• Flexibility: Be proactive and driven. Be able to adjust to urgent requests or shifting priorities, maange time effectively. Adjust decision-making in light of unforeseen circumstances.\n\n• Client service ethic: Professional conduct with strong focus on client service, build lasting relationships with other departments of the group.\n\n• Risk management : Review existing control framework to identify procedural loopholes or enhancement opportunities. Be able to raise concerns and propose mitigations or enhancement solutions. Be able to support audit requests, in coordination with the team’s supervisor or manager.\n\n• Team spirit : Proactively help others and work for a common goal. Be open to others’ ideas, express opinion in a constructive way.\n\n• Your Profile\n\n• French and English speaking mandatory. Other languages is a plus.\n\n• Preferrably knowledgeable in market finance : understands the various financial instruments, the trading and reconciliation flows as well as the custody chain.\n\n• Proficient with Microsoft Office pack, specifically Microsoft Excel. Other VBA/Python/R skills is a plus.\n\n• Others\n\n• Swiss Residence\n\n• Core Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives"
+      },
+      "location": "Geneva, Switzerland",
+      "canton": "GE",
+      "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1964",
+      "source": "Union Bancaire Privée Oracle HCM API",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-22T10:48:43.786Z",
+      "addressLocality": "Geneva, Switzerland",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6900",
+      "category": "finance",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Banca / Gestione patrimoniale",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.ubp.com/en/about-us/careers/experienced-professionals",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "needsRetranslation": true,
+      "classifierHints": {
+        "crossBorder": "unfit"
+      },
+      "salaryMin": 104500,
+      "salaryMax": 183500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 104500,
+          "maxValue": 183500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Geneva, Switzerland",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:48:43.786Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T21:24:00.762Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "business-risk-management-officer-1-year-mission-ubp-ch"
-        ],
-        "fr": [
-          "business-risk-management-officer-1-year-mission-ubp-ch"
-        ]
-      }
+      "firstSeenAt": "2026-12-22T10:48:43.786Z"
     }
   ]
 }

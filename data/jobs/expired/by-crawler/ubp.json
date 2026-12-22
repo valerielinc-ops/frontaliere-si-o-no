@@ -3923,18 +3923,25 @@
     },
     "slugByLocale": {
       "it": "fees-specialista-union-bancaire-privee-geneva-switzerland",
-      "en": "fees-specialist-ubp-ch",
+      "en": "fees-specialist-ubp-ch-5207e63a",
       "de": "fees-spezialist-union-bancaire-privee-geneva-switzerland",
       "fr": "fees-specialiste-union-bancaire-privee-geneva-switzerland"
     },
     "sector": "Banca / Gestione patrimoniale",
     "expiredAt": "2026-10-09T21:19:18.141Z",
-    "previousSlugs": [
-      "fees-specialist-ubp-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fees-specialist-ubp-ch-5207e63a",
         "fees-specialist-ubp-ch"
+      ],
+      "en": [
+        "fees-specialist-ubp-ch-5207e63a"
+      ],
+      "de": [
+        "fees-specialist-ubp-ch-5207e63a"
+      ],
+      "fr": [
+        "fees-specialist-ubp-ch-5207e63a"
       ]
     },
     "postalCode": "6900",
@@ -3947,9 +3954,21 @@
     "canton": "GE",
     "previousSlugCantonByLocale": {
       "it": {
-        "fees-specialist-ubp-ch": "GE"
+        "fees-specialist-ubp-ch-5207e63a": "GE"
+      },
+      "en": {
+        "fees-specialist-ubp-ch-5207e63a": "GE"
+      },
+      "de": {
+        "fees-specialist-ubp-ch-5207e63a": "GE"
+      },
+      "fr": {
+        "fees-specialist-ubp-ch-5207e63a": "GE"
       }
-    }
+    },
+    "previousSlugs": [
+      "fees-specialist-ubp-ch"
+    ]
   },
   {
     "slug": "responsabile-internal-audit-union-bancaire-privee-geneva-switzerland",
