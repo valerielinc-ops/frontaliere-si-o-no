@@ -27,6 +27,9 @@ runStandardCrawlerPipeline({
   isCompanyJob: isP3bChJob,
   isTrustedDomain,
   defaultSourceLang: 'de',
+  // Openings first published under the agency's city now say "Region Bern" or
+  // "Raum Bern": the corrected place must not move their public URL.
+  preserveExistingSlugs: true,
 }).catch((err) => {
   console.error(`❌ p3b ag crawler failed: ${err?.message || err}`);
   process.exit(1);
