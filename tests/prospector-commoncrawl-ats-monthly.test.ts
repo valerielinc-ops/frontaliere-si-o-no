@@ -303,7 +303,7 @@ describe('locator mensile ATS con trasporto simulato', () => {
 
   function scheduledFixture(config = {}) {
     const { deps, calls, inventoryBytes } = transportFixture(config);
-    const objects = new Map<string, { generation: string; bytes: Buffer }>();
+    const objects = new Map<string, { generation: string; bytes: Buffer<ArrayBuffer> }>();
     let generation = 0;
     const store = {
       read: vi.fn(async (key: string, limit: number, pinned?: string) => {
@@ -325,8 +325,11 @@ describe('locator mensile ATS con trasporto simulato', () => {
     };
     const credentials = { client_email: 'fixture@example.test', private_key: 'fixture-key' };
     const accessToken = vi.fn(async (_credentials, scope: string) => scope);
+    const requireWriteScope = async () => { throw new Error('fixture: write scope required'); };
     const storage = vi.fn((token: string) => {
-      if (token === readOnly) return { read: store.read } as ReturnType<typeof import('../scripts/prospect-refresh-overture.mjs').googleStorage>;
+      if (token === readOnly) return {
+        read: store.read, write: requireWriteScope, putImmutable: requireWriteScope, inspectAccess: requireWriteScope,
+      };
       expect(token).toBe(readWrite);
       return store;
     });
