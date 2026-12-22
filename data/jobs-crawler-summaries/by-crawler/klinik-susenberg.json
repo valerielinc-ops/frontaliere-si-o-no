@@ -1,7 +1,7 @@
 {
   "key": "klinik-susenberg",
   "label": "Klinik Susenberg",
-  "generatedAt": "2026-12-21T09:06:02.172Z",
+  "generatedAt": "2026-12-21T23:36:30.160Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 5451,
-  "avgDurationMs": 5451,
+  "durationMs": 6552,
+  "avgDurationMs": 6552,
   "durationHistory": [
-    5451
+    6552
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/17-AGuS_EBA-70-100-2026-12-02.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:05:57.684Z",
+      "crawledAt": "2026-12-21T23:36:24.053Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 134500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:05:57.684Z",
+      "validThrough": "2027-03-02T23:36:24.053Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/12-dipl._Pflegefahprson_HF_FH_40_100-2026-12-02.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:05:57.584Z",
+      "crawledAt": "2026-12-21T23:36:23.926Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:05:57.584Z",
+      "validThrough": "2027-03-02T23:36:23.926Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/13-Berufsbildner-in_HF_FH-40-60-2026-08-28.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:05:57.509Z",
+      "crawledAt": "2026-12-21T23:36:23.834Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salaryMax": 76800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:05:57.509Z",
+      "validThrough": "2027-01-20T23:36:23.834Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -177,7 +177,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/13-dipl._Pflegefachperson_HF_FH_mit_Zusatzfunktion_BB_80-100_2026-08-05.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:05:57.418Z",
+      "crawledAt": "2026-12-21T23:36:23.726Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -201,7 +201,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:05:57.418Z",
+      "validThrough": "2027-01-20T23:36:23.726Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -223,7 +223,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/16-FAGE-BB-80-100-per_sofort_2026-07-02-.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:05:57.323Z",
+      "crawledAt": "2026-12-21T23:36:23.629Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -247,7 +247,7 @@
       "salaryMax": 134500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T09:05:57.323Z",
+      "validThrough": "2027-01-20T23:36:23.629Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -270,7 +270,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/04-Mitarbeiterin-Empfang-WoE_20-30_2026-12-09.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:05:57.178Z",
+      "crawledAt": "2026-12-21T23:36:23.471Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -294,7 +294,7 @@
       "salaryMax": 38400,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T09:05:57.178Z",
+      "validThrough": "2027-03-15T23:36:23.471Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -317,7 +317,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/03-Mitarbeiterin-VerwaltungServices_80-100-2026-11-18.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:05:57.029Z",
+      "crawledAt": "2026-12-21T23:36:23.284Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -341,7 +341,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T09:05:57.029Z",
+      "validThrough": "2027-02-02T23:36:23.284Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -352,5 +352,5 @@
       }
     }
   ],
-  "codeCommit": "cbd0f44c14e576cd8f19c6ba6e9f144c34e59ea3"
+  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
 }
