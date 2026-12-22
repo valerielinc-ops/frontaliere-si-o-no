@@ -161,7 +161,7 @@ export const hookIsGeneric = (say) => HOOK_GENERIC.test(String(say ?? ''));
  *   few words, short sentences, a `follow` scene in the middle).
  * @returns {{ ok: boolean, errors: string[], words: number }}
  */
-export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDistinctTypes = 0, editorial = false } = {}) {
+export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDistinctTypes = 0, editorial = false, sceneRange = SCENES_RANGE } = {}) {
   const errors = [];
   if (!script || typeof script !== 'object') return { ok: false, errors: ['il copione non è un oggetto'], words: 0 };
   if (script.version !== EXPLAINER_SCRIPT_VERSION) errors.push(`version deve essere ${EXPLAINER_SCRIPT_VERSION}`);
@@ -171,8 +171,8 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
   if (!/^https:\/\/frontaliereticino\.ch\//.test(String(script.sourceUrl ?? ''))) errors.push('sourceUrl deve essere un URL di frontaliereticino.ch');
   if (!text(script.sourceLabel)) errors.push('sourceLabel mancante');
   const scenes = Array.isArray(script.scenes) ? script.scenes : [];
-  if (scenes.length < SCENES_RANGE.min || scenes.length > SCENES_RANGE.max) {
-    errors.push(`servono da ${SCENES_RANGE.min} a ${SCENES_RANGE.max} scene (ora ${scenes.length})`);
+  if (scenes.length < sceneRange.min || scenes.length > sceneRange.max) {
+    errors.push(`servono da ${sceneRange.min} a ${sceneRange.max} scene (ora ${scenes.length})`);
   }
   scenes.forEach((scene, index) => {
     const label = `scena ${index + 1}`;
@@ -192,7 +192,7 @@ export function validateScriptStructure(script, { words = SCRIPT_WORDS, minDisti
 
   const total = scriptWordCount(script);
   if (total < words.min || total > words.max) {
-    errors.push(`il parlato deve avere da ${words.min} a ${words.max} parole (ora ${total})${total > words.max ? `: oltre ${words.max} il video supera i ${VIDEO_LIMITS.storyMaxSeconds} secondi e non entra in una storia` : ''}`);
+    errors.push(`il parlato deve avere da ${words.min} a ${words.max} parole (ora ${total})${total > words.max && script.profile !== 'long' ? `: oltre ${words.max} il video supera i ${VIDEO_LIMITS.storyMaxSeconds} secondi e non entra in una storia` : ''}`);
   }
   const distinct = new Set(scenes.map((s) => s?.type)).size;
   if (distinct < minDistinctTypes) errors.push(`servono almeno ${minDistinctTypes} tipi di scena diversi (ora ${distinct})`);

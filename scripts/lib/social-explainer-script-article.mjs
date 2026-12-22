@@ -85,16 +85,24 @@ const CORRECTION_WORD_TARGET = { min: 128, max: TARGET_MAX };
  * Everything the validator applies that the writer must know from the first call, as {{PLACEHOLDER}} values: each is
  * read from the constant the validator itself reads, so the prompt cannot drift from the check.
  */
-export function promptValues() {
+export function promptValues(profile = 'standard') {
+  const long = profile === 'long' ? VIDEO_LIMITS.longProfile : null;
+  const words = long?.words ?? ARTICLE_WORDS;
+  const scenes = long?.scenes ?? ARTICLE_EDITORIAL.sceneCount;
+  const duration = long?.durationSec;
   const values = {
-    MIN_WORDS: ARTICLE_WORDS.min,
-    MAX_WORDS: ARTICLE_WORDS.max,
-    DRAFT_WORD_TARGET,
+    MIN_WORDS: words.min,
+    MAX_WORDS: words.max,
+    DRAFT_WORD_TARGET: long ? `${words.min}-${words.max}` : DRAFT_WORD_TARGET,
+    VIDEO_DURATION_INTRO: duration ? `di ${duration.min}-${duration.max} secondi` : 'di circa 45-60 secondi',
+    VIDEO_DURATION_RULE: duration
+      ? `deve durare da ${duration.min} a ${duration.max} secondi`
+      : `deve stare sotto i ${VIDEO_LIMITS.storyMaxSeconds} secondi perché esce anche come storia`,
     STORY_SECONDS: VIDEO_LIMITS.storyMaxSeconds,
     SENTENCE_MAX_WORDS: ARTICLE_EDITORIAL.sentenceMaxWords,
     HOOK_MAX_WORDS: ARTICLE_EDITORIAL.hookMaxWords,
-    SCENES_MIN: ARTICLE_EDITORIAL.sceneCount.min,
-    SCENES_MAX: ARTICLE_EDITORIAL.sceneCount.max,
+    SCENES_MIN: scenes.min,
+    SCENES_MAX: scenes.max,
     MIN_TYPES: ARTICLE_MIN_DISTINCT_TYPES,
     SAY_MIN: KIT_LIMITS.sayWords.min,
     SAY_MAX: KIT_LIMITS.sayWords.max,
@@ -112,8 +120,8 @@ export function promptValues() {
 }
 
 /** The prompt file, with every {{PLACEHOLDER}} filled from the validator's own constants; an unknown one is an error. */
-export function loadArticlePrompt(file = ARTICLE_PROMPT_PATH) {
-  const values = promptValues();
+export function loadArticlePrompt(file = ARTICLE_PROMPT_PATH, profile = 'standard') {
+  const values = promptValues(profile);
   const text = readFileSync(file, 'utf8').trim().replace(/\{\{([A-Za-z_:.]+)\}\}/g, (whole, key) => {
     if (!(key in values)) throw new Error(`segnaposto sconosciuto nel prompt dell'articolo: ${whole}`);
     return String(values[key]);
@@ -204,15 +212,17 @@ export const MAX_PATCH_SCENES = 2;
 
 function articleCorrection(script, errors, words) {
   const totalError = errors.find((error) => error.startsWith('il parlato deve avere da '));
-  const tooLong = totalError && words > ARTICLE_WORDS.max;
+  const long = script.profile === 'long' ? VIDEO_LIMITS.longProfile : null;
+  const target = long?.words ?? CORRECTION_WORD_TARGET;
+  const tooLong = totalError && words > (long?.words ?? ARTICLE_WORDS).max;
   const scenes = errorScenes(tooLong ? errors.filter((error) => error !== totalError) : errors);
   const patch = scenes && scenes.size <= MAX_PATCH_SCENES ? scenes : null;
   const guidance = [];
 
   if (tooLong) {
     const counts = script.scenes.map((scene, index) => ({ number: index + 1, words: countWords(scene?.say) }));
-    let remaining = words - CORRECTION_WORD_TARGET.max;
-    guidance.push(`Il parlato ha ${words} parole: devi toglierne almeno ${remaining}, obiettivo ${CORRECTION_WORD_TARGET.min}-${CORRECTION_WORD_TARGET.max}. Parole per scena: ${counts.map((scene) => `${scene.number}: ${scene.words}`).join(', ')}. Accorcia prima le scene più lunghe, senza togliere dati.`);
+    let remaining = words - target.max;
+    guidance.push(`Il parlato ha ${words} parole: devi toglierne almeno ${remaining}, obiettivo ${target.min}-${target.max}. Parole per scena: ${counts.map((scene) => `${scene.number}: ${scene.words}`).join(', ')}. Accorcia prima le scene più lunghe, senza togliere dati.`);
 
     if (!scenes && errors.length !== 1) return { patchScenes: null, guidance };
     // Keep the hook and outro intact unless a validator already asked to edit them.
@@ -466,7 +476,13 @@ export function checkArticleEditorial(script, source) {
 
 /** Everything a candidate script must satisfy, structure first, then the facts. */
 export function checkArticleScript(script, source, { hooks, hookChoice, today = null, publishedAt = null } = {}) {
-  const structure = validateScriptStructure(script, { words: ARTICLE_WORDS, minDistinctTypes: ARTICLE_MIN_DISTINCT_TYPES, editorial: ARTICLE_EDITORIAL });
+  const long = script.profile === 'long' ? VIDEO_LIMITS.longProfile : null;
+  const structure = validateScriptStructure(script, {
+    words: long?.words ?? ARTICLE_WORDS,
+    minDistinctTypes: ARTICLE_MIN_DISTINCT_TYPES,
+    editorial: long ? { ...ARTICLE_EDITORIAL, sceneCount: null } : ARTICLE_EDITORIAL,
+    ...(long ? { sceneRange: long.scenes } : {}),
+  });
   const facts = validateScriptFacts(script, source.text);
   const hookErrors = checkHooks(hooks, hookChoice, script);
   const editorial = checkArticleEditorial(script, source);
@@ -631,7 +647,7 @@ export async function reviewMeaning({ script, source, hooks, hookChoice, slug, r
  *
  * @returns {Promise<{ ok: true, script: object, attempts: object[] }|{ ok: false, attempts: object[], unavailable?: boolean, superseded?: boolean }>}
  */
-export async function writeScriptForArticle({ pick, source, day, prompt, generate, verify, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], when = null, search = null, log = () => {} }) {
+export async function writeScriptForArticle({ pick, source, day, prompt, profile = 'standard', generate, verify, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], when = null, search = null, log = () => {} }) {
   let previous = null; // the model's last answer, as sent back to it
   let previousValue = null; // the same, parsed (scenes, hooks, hookChoice)
   let errors = [];
@@ -666,6 +682,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
         sourceUrl: `${SITE_URL}${pick.path}/`,
         sourceLabel: shortLabel(source.title || pick.title),
       }),
+      ...(profile === 'long' ? { profile } : {}),
       scenes: copyChosenHook({ ...parsed.value, scenes: tidyForVoice(parsed.value.scenes) }).scenes
         .map((scene) => ({ ...scene, show: tidyForDisplay(scene.show) })),
       summary: String(parsed.value.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160),
@@ -731,7 +748,7 @@ export async function writeScriptForArticle({ pick, source, day, prompt, generat
  *   generate: (messages: object[], meta: object) => Promise<string>, today?: string|null,
  *   prompt?: string, maxArticles?: number, maxCorrections?: number, log?: Function }} opts
  */
-export async function buildArticleScript({ candidates, recent, day, fetchSource, topSearchQuery, generate, verify, today = null, prompt = loadArticlePrompt(), meaningPrompt = loadMeaningPrompt(), maxArticles = MAX_ARTICLES, maxCorrections = MAX_CORRECTION_ROUNDS, maxModelCalls = MAX_MODEL_CALLS, log = () => {} }) {
+export async function buildArticleScript({ candidates, recent, day, fetchSource, topSearchQuery, generate, verify, today = null, profile = 'standard', prompt = loadArticlePrompt(ARTICLE_PROMPT_PATH, profile), meaningPrompt = loadMeaningPrompt(), maxArticles = MAX_ARTICLES, maxCorrections = MAX_CORRECTION_ROUNDS, maxModelCalls = MAX_MODEL_CALLS, log = () => {} }) {
   const allAttempts = [];
   const budget = createCallBudget(maxModelCalls);
   let tried = 0;
@@ -777,7 +794,7 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
     }
     let result;
     try {
-      result = await writeScriptForArticle({ pick, source, day, prompt, generate, verify, meaningPrompt, budget, maxCorrections, attempts: articleAttempts, when, search, log });
+      result = await writeScriptForArticle({ pick, source, day, prompt, profile, generate, verify, meaningPrompt, budget, maxCorrections, attempts: articleAttempts, when, search, log });
     } catch (error) {
       // a reviewer that is down or incoherent stops the run: keep what was tried for the artifact
       if (error instanceof ExplainerScriptError) {

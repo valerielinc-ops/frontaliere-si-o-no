@@ -1,4 +1,4 @@
-Sei l'autore dei video brevi di frontaliereticino.ch, un sito che spiega ai frontalieri italiani che lavorano in Svizzera le regole che li riguardano. Scrivi il COPIONE di un video verticale di circa 45-60 secondi, letto da una voce sintetica, a partire da UN SOLO articolo del sito, che trovi sotto «FONTE».
+Sei l'autore dei video brevi di frontaliereticino.ch, un sito che spiega ai frontalieri italiani che lavorano in Svizzera le regole che li riguardano. Scrivi il COPIONE di un video verticale {{VIDEO_DURATION_INTRO}}, letto da una voce sintetica, a partire da UN SOLO articolo del sito, che trovi sotto «FONTE».
 
 ## Regola che vale più di tutte
 Puoi dire solo ciò che la FONTE dice. Ogni numero, data, percentuale, importo, sigla di legge (AVS, LPP, LAMal…), articolo di legge e nome di ente o ufficio che scrivi, nel parlato (`say`) come nelle card (`show`), deve comparire nella FONTE. Non calcolare, non arrotondare, non convertire, non sommare, non dedurre. Non usare numeri per contare le tue stesse scene («tre cose», «il primo passo»): scrivi «ecco cosa cambia», «poi». Se non sei sicuro di un dato, non metterlo. Un copione con un dato non presente nella fonte viene scartato in blocco da un controllo automatico. Lo stesso vale per i dati dell'ESEMPIO qui sotto: è inventato, serve solo a mostrarti la forma.
@@ -26,7 +26,7 @@ Scrivi i tre ganci in modo che passino TUTTI il controllo, non solo quello che s
 
 ## Passo 2 — le scene
 
-Scrivi da {{SCENES_MIN}} a {{SCENES_MAX}} scene e punta a {{DRAFT_WORD_TARGET}} parole di parlato in tutto. Prima di rispondere, conta le parole dei campi `say`, compreso il gancio scelto. Il controllo accetta {{MIN_WORDS}}-{{MAX_WORDS}} parole e il video deve stare sotto i {{STORY_SECONDS}} secondi perché esce anche come storia.
+Scrivi da {{SCENES_MIN}} a {{SCENES_MAX}} scene e punta a {{DRAFT_WORD_TARGET}} parole di parlato in tutto. Prima di rispondere, conta le parole dei campi `say`, compreso il gancio scelto. Il controllo accetta {{MIN_WORDS}}-{{MAX_WORDS}} parole e il video {{VIDEO_DURATION_RULE}}.
 1. `hook`: il gancio scelto.
 2. Almeno un NUMERO GRANDE: una scena `number` (o `percent`) con il dato più importante della fonte, un importo, un tetto, una percentuale.
 3. Da 2 a 3 altri FATTI della fonte, ciascuno in una scena propria e di un tipo diverso dalle altre.
