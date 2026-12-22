@@ -452,7 +452,7 @@ export function findOpenPromotionPr(openPrs = [], prefix = 'prospector/promote-'
  * @param {Record<string, any>[]} candidates
  * @param {{ existingKeys?: Set<string>, hostOwners?: Map<string, Set<string>>, sourceOwners?: Map<string, string>, sourceKeyFor?: (crawlerKey: string) => string }} [ctx]
  * @param {Partial<typeof GATE_DEFAULTS>} [opts]
- * @returns {{ promotable: any[], blocked: { candidate: any, reasons: string[], checks: Record<string, boolean> }[], capped: number }}
+ * @returns {{ promotable: any[], blocked: { candidate: any, reasons: string[], checks: Record<string, boolean>, sameRunTwinOf?: string }[], capped: number }}
  */
 export function selectForPromotion(candidates, ctx = {}, opts = {}) {
   const g = { ...GATE_DEFAULTS, ...opts };
@@ -473,7 +473,9 @@ export function selectForPromotion(candidates, ctx = {}, opts = {}) {
     const sourceKey = ctx.sourceKeyFor?.(c.crawlerKey) || '';
     const twin = sourceKey ? claimed.get(sourceKey) : undefined;
     if (twin) {
-      blocked.push({ candidate: c, reasons: [`stessa pagina annunci di ${twin}`], checks: { sourceFree: false } });
+      blocked.push({
+        candidate: c, reasons: [`stessa pagina annunci di ${twin}`], checks: { sourceFree: false }, sameRunTwinOf: twin,
+      });
       continue;
     }
     if (sourceKey) claimed.set(sourceKey, c.crawlerKey);
@@ -523,6 +525,44 @@ export function summarizePromotionBlocks(blocked = []) {
     else other += 1;
   }
   return { stabilityOnly, other };
+}
+
+/** Oltre questi giorni un blocco non dovuto alla stabilita' e' una prova mai rifatta. */
+export const STALE_PROMOTED_DAYS = 3;
+
+/**
+ * I `promoted` fermi per motivi diversi dalla sola stabilita' che VALIDATE non
+ * rimisura da piu' di `maxAgeDays` giorni, o non ha mai misurato. Un giro di
+ * VALIDATE li conferma o li riporta a `validated`: chi resta qui non riceve lo
+ * slot, e gli «0%» del gate non descrivono il suo sito. Chi ha passato il gate
+ * e cede il posto a un gemello dello stesso giro non e' fermo: non conta.
+ *
+ * @param {{ candidate?: Record<string, any>, checks?: Record<string, boolean>, sameRunTwinOf?: string }[]} blocked
+ * @param {{ now?: number, maxAgeDays?: number }} [opts]
+ * @returns {{ key: string, lastValidationAt: string|null }[]}
+ */
+export function stalePromotedBlocks(blocked = [], { now = Date.now(), maxAgeDays = STALE_PROMOTED_DAYS } = {}) {
+  return blocked
+    .filter((item) => !item.sameRunTwinOf && !isStabilityOnly(failedChecksOf(item)))
+    .map((item) => ({
+      key: promotionCandidateKey(item),
+      lastValidationAt: lastValidationAt(item.candidate),
+    }))
+    .filter(({ lastValidationAt: at }) => !at || now - Date.parse(at) > maxAgeDays * 86_400_000)
+    .sort((a, b) => a.key.localeCompare(b.key));
+}
+
+/**
+ * L'ultima validazione registrata, sotto qualunque contratto di qualita'.
+ *
+ * @param {Record<string, any>|null|undefined} candidate
+ * @returns {string|null}
+ */
+export function lastValidationAt(candidate) {
+  const history = Array.isArray(candidate?.validationHistory) ? candidate.validationHistory : [];
+  return history.map((entry) => String(entry?.at || ''))
+    .filter((at) => Number.isFinite(Date.parse(at)))
+    .sort().at(-1) || null;
 }
 
 /**

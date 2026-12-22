@@ -7,10 +7,12 @@ import { observeSpecInProduction, runSpecInProduction } from '../scripts/lib/pro
 import { gradeExtraction, gradeVacancy } from '../scripts/lib/prospector/validate.mjs';
 import { isGenericVacancyTitle, rawDetailTitleEvidence, selectPublishableTitle } from '../scripts/lib/prospector/production-title.mjs';
 import { selectValidationSample } from '../scripts/lib/prospector/validation-sample.mjs';
-import { isValidationRetryDue, prioritizeValidationSpecs, applyValidationRuntimeState } from '../scripts/lib/prospector/validation-schedule.mjs';
+import { isValidationRetryDue, prioritizeValidationSpecs, applyValidationRuntimeState, PROMOTED_REPROOF_SHARE } from '../scripts/lib/prospector/validation-schedule.mjs';
 import { reconcileOpenPromotions } from '../scripts/lib/prospector/promotion-reconciliation.mjs';
-import { candidateStatusAfterValidation, evaluatePromotion } from '../scripts/lib/prospector/promotion-gate.mjs';
-import { requeuePromotedCandidate } from '../scripts/lib/prospector/candidate-store.mjs';
+import { candidateStatusAfterValidation, evaluatePromotion, selectForPromotion, stalePromotedBlocks } from '../scripts/lib/prospector/promotion-gate.mjs';
+import { requeuePromotedCandidate, requeueSpeclessTwinCandidate, specCandidateLookup } from '../scripts/lib/prospector/candidate-store.mjs';
+import { createSourceClaims, findSpeclessPromotedTwins } from '../scripts/lib/prospector/spec-source.mjs';
+import { CURRENT_QUALITY_CONTRACT_VERSION } from '../scripts/lib/prospector/quality-contract.mjs';
 import {
   productionRuntimeOptionsFor,
   sourceAdapterRuntimeObservationFor,
@@ -1176,6 +1178,155 @@ describe('Prospector validation sample and schedule', () => {
       reason: 'runtime snapshot incompleto',
       validationHistory: candidate.validationHistory,
     }, null)?.status).toBe('validated');
+  });
+});
+
+describe('Prospector promoted candidates with an outdated proof', () => {
+  const CURRENT = CURRENT_QUALITY_CONTRACT_VERSION;
+  const DAY_ONE = '2026-10-19T03:00:00Z';
+  const DAY_TWO = '2026-10-20T03:00:00Z';
+  const good = (at: string, qualityContractVersion = CURRENT) => ({
+    at, qualityContractVersion, verdict: 'good', runtimeSnapshotComplete: true, score: 1,
+    sampled: 3, reachableRate: 1, titleMatchRate: 1, contentfulRate: 1, locationSourceRate: 1,
+    distinctRate: 1, jobLikeEvidenceRate: 1, employerIdentityRate: 1, employerIdentityMismatchCount: 0,
+    logoFound: true, vacancyCount: 1,
+  });
+  const promoted = (key: string, history: Record<string, unknown>[]) => ({
+    key, crawlerKey: key, status: 'promoted', canton: 'TI', vacancyCount: 1,
+    qualityContractVersion: CURRENT, validationHistory: history,
+  });
+  const setup = (rows: Record<string, any>[]) => {
+    const byKey = new Map(rows.map((row) => [row.crawlerKey, row]));
+    return {
+      specs: rows.map((row) => ({ companyKey: row.crawlerKey, qualityContractVersion: CURRENT })),
+      candidateFor: (spec: any) => byKey.get(spec.companyKey),
+    };
+  };
+  const fresh = Array.from({ length: 30 }, (_, index) => ({
+    key: `fresh-${index}`, crawlerKey: `fresh-${index}`, status: 'synthesized', canton: 'TI',
+    vacancyCount: 50, firstSeenAt: '2026-10-18T03:00:00Z',
+  }));
+
+  it('gives a low-value promoted candidate graded under an older contract a slot', () => {
+    const { specs, candidateFor } = setup([...fresh, promoted('old-proof', [good('2026-09-20T03:00:00Z', CURRENT - 1)])]);
+    const order = prioritizeValidationSpecs(specs, candidateFor, { limit: 8, date: DAY_ONE });
+    expect(order).toHaveLength(8);
+    expect(order[0].companyKey).toBe('old-proof');
+    // Unused reserved slots stay with the other pools.
+    expect(order.slice(1).every((spec) => spec.companyKey.startsWith('fresh-'))).toBe(true);
+  });
+
+  it('caps the reserve, serves the oldest proof first and leaves the rest to the queue', () => {
+    const old = Array.from({ length: 6 }, (_, index) => promoted(`old-${index}`, [
+      good(`2026-09-2${9 - index}T03:00:00Z`, CURRENT - 1),
+    ]));
+    const { specs, candidateFor } = setup([...fresh, ...old]);
+    const order = prioritizeValidationSpecs(specs, candidateFor, { limit: 8, date: DAY_ONE });
+    const cap = Math.ceil(8 * PROMOTED_REPROOF_SHARE);
+    expect(order.filter((spec) => spec.companyKey.startsWith('old-')).map((spec) => spec.companyKey))
+      .toEqual(['old-5', 'old-4'].slice(0, cap));
+    expect(order.filter((spec) => spec.companyKey.startsWith('fresh-'))).toHaveLength(8 - cap);
+    expect(new Set(order).size).toBe(order.length);
+  });
+
+  it('reserves nothing for a promoted candidate that only waits for stability', () => {
+    const { specs, candidateFor } = setup([...fresh, promoted('today', [good(DAY_ONE)])]);
+    const order = prioritizeValidationSpecs(specs, candidateFor, { limit: 8, date: '2026-10-19T22:00:00Z' });
+    expect(order.map((spec) => spec.companyKey)).not.toContain('today');
+  });
+
+  it('keeps the slot on the second day, ahead of candidates PROMOTE cannot take', () => {
+    const renewed = promoted('renewed', [good('2026-09-20T03:00:00Z', CURRENT - 1), good(DAY_ONE)]);
+    const notPromotable = Array.from({ length: 10 }, (_, index) => ({
+      ...promoted(`blocked-${index}`, [good(DAY_ONE)]), status: 'validated', vacancyCount: 50,
+    }));
+    const { specs, candidateFor } = setup([...fresh, ...notPromotable, renewed]);
+    const order = prioritizeValidationSpecs(specs, candidateFor, { limit: 8, date: DAY_TWO });
+    expect(order[0].companyKey).toBe('renewed');
+    renewed.validationHistory.push(good(DAY_TWO));
+    expect(evaluatePromotion(renewed).passed).toBe(true);
+  });
+
+  const twinStore = () => {
+    const history = [good('2026-09-20T03:00:00Z')];
+    const twin = { ...promoted('datore@lugano', history), crawlerKey: 'datore-ch' };
+    const owner = { ...promoted('datore@locarno', []), crawlerKey: 'datore-ch', status: 'validated' };
+    // The owner comes last, as VALIDATE's fallback on the crawler key wants it.
+    const store = {
+      candidates: { [twin.key]: twin, [owner.key]: owner },
+      candidateAliases: { 'datore@vecchia-sede': owner.key },
+    } as any;
+    return { store, twin, owner, history };
+  };
+
+  it('moves nobody when the spec does not declare its candidate', () => {
+    const { store, twin, owner } = twinStore();
+    const spec = { companyKey: 'datore-ch', seedUrls: ['https://www.datore.example/offerte'] };
+    // The real lookup guesses the last holder of the key: not a proof of ownership.
+    expect(specCandidateLookup(store)(spec)).toBe(owner);
+    expect(findSpeclessPromotedTwins(store, [spec])).toEqual([]);
+    expect(findSpeclessPromotedTwins(store, [{ ...spec, candidateKey: 'datore@sparito' }])).toEqual([]);
+    expect(twin).toMatchObject({ status: 'promoted', crawlerKey: 'datore-ch' });
+    // It stays promoted and PROMOTE keeps naming it.
+    twin.validationHistory[0].qualityContractVersion = CURRENT - 1;
+    const { blocked } = selectForPromotion([twin]);
+    expect(stalePromotedBlocks(blocked, { now: Date.parse(DAY_ONE) }).map(({ key }) => key)).toEqual([twin.key]);
+  });
+
+  it('moves a twin whose spec declares another candidate, on hold behind it and with its history', () => {
+    const { store, twin, owner, history } = twinStore();
+    const spec = {
+      companyKey: 'datore-ch', candidateKey: 'datore@vecchia-sede', seedUrls: ['https://www.datore.example/offerte'],
+    };
+    expect(specCandidateLookup(store)(spec)).toBe(owner);
+    const twins = findSpeclessPromotedTwins(store, [spec]);
+    expect(twins).toEqual([{ candidate: twin, crawlerKey: 'datore-ch', ownerKey: owner.key }]);
+    const moved = requeueSpeclessTwinCandidate(store, twin.key, twins[0], null) as any;
+    expect(moved).toMatchObject({ status: 'traced', duplicateOfCrawlerKey: 'datore-ch', validationHistory: history });
+    expect(moved.validationHistory).toHaveLength(1);
+    expect(moved.crawlerKey).toBeUndefined();
+    expect(moved.reason).toContain(owner.key);
+    expect(findSpeclessPromotedTwins(store, [spec])).toEqual([]);
+    expect(requeueSpeclessTwinCandidate(store, owner.key, { crawlerKey: 'datore-ch', ownerKey: 'x' }, null)).toBeNull();
+
+    // SYNTHESIZE holds it exactly as long as the crawler claims the listing.
+    const claims = createSourceClaims();
+    expect(claims.holds(moved.duplicateOfCrawlerKey)).toBe(false);
+    claims.claim(spec, 'datore-ch');
+    expect(claims.holds(moved.duplicateOfCrawlerKey)).toBe(true);
+  });
+
+  it('does not count the history kept from an earlier spec as the first good day', () => {
+    const rekeyed = { ...promoted('risintetizzato', [good(DAY_ONE)]), status: 'synthesized', rekeyedAt: '2026-10-19T12:00:00Z' };
+    const waiting = { ...promoted('in-attesa', [good(DAY_ONE)]), status: 'validated' };
+    const { specs, candidateFor } = setup([...fresh, rekeyed, waiting]);
+    const order = prioritizeValidationSpecs(specs, candidateFor, { limit: 8, date: DAY_TWO }).map((spec) => spec.companyKey);
+    expect(order).toContain('in-attesa');
+    expect(order).not.toContain('risintetizzato');
+  });
+
+  it('leaves out of the warning a candidate that only yields to a twin of the same run', () => {
+    const proof = [good('2026-10-01T03:00:00Z'), good('2026-10-02T03:00:00Z')];
+    const { promotable, blocked } = selectForPromotion(
+      [promoted('gemello-a', proof), promoted('gemello-b', proof)],
+      { sourceKeyFor: () => 'datore.example/offerte' },
+    );
+    expect(promotable).toHaveLength(1);
+    expect(blocked.map(({ checks }) => checks)).toEqual([{ sourceFree: false }]);
+    expect(stalePromotedBlocks(blocked, { now: Date.parse(DAY_ONE) })).toEqual([]);
+  });
+
+  it('reports blocked promoted candidates VALIDATE has not measured for three days', () => {
+    const { blocked } = selectForPromotion([
+      promoted('stale', [good('2026-09-20T03:00:00Z', CURRENT - 1)]),
+      promoted('never', []),
+      promoted('recent', [good('2026-10-18T03:00:00Z', CURRENT - 1)]),
+      promoted('stability-only', [good('2026-10-01T03:00:00Z')]),
+    ]);
+    expect(stalePromotedBlocks(blocked, { now: Date.parse(DAY_ONE) })).toEqual([
+      { key: 'never', lastValidationAt: null },
+      { key: 'stale', lastValidationAt: '2026-09-20T03:00:00Z' },
+    ]);
   });
 });
 

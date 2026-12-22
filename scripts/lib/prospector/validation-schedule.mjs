@@ -8,6 +8,12 @@ import {
   CURRENT_GENERIC_SOURCE_ADAPTER_VERSION,
   recordedSourceAdapterVersion,
 } from './source-adapter-version.mjs';
+import { lastValidationAt, promotionQueueFailures } from './promotion-gate.mjs';
+
+/** Share of the daily budget reserved for the second distinct-day observation. */
+export const SECOND_DAY_SHARE = 0.25;
+/** Cap, as a share of the daily budget, for promoted candidates to re-prove. */
+export const PROMOTED_REPROOF_SHARE = 0.25;
 
 export function parseValidationLimit(value) {
   const limit = Number(value);
@@ -34,7 +40,10 @@ function historyFor(spec, candidate, adapterVersionFor, previousValidationForSpe
   const adapterVersion = String(adapterVersionFor?.(spec) || '').trim()
     || CURRENT_GENERIC_SOURCE_ADAPTER_VERSION;
   const contractVersion = qualityContractVersionOf(spec);
-  const currentContract = history.filter((entry) => qualityContractVersionOf(entry) === contractVersion);
+  // As in the gate: a re-keyed candidate starts over with its new spec.
+  const rekeyedAt = String(candidate?.rekeyedAt || '');
+  const currentContract = history.filter((entry) => qualityContractVersionOf(entry) === contractVersion
+    && (!rekeyedAt || String(entry?.at || '') > rekeyedAt));
   return currentContract.filter((entry) => recordedSourceAdapterVersion(entry) === adapterVersion);
 }
 
@@ -177,6 +186,11 @@ export function prioritizeProductionAuditSpecs(specs, candidateForSpec, options 
  *
  * A quarter of the daily budget is reserved for candidates whose latest
  * complete result is their first good UTC day and which are now due for day 2.
+ * Promoted candidates come first there: only they can use the second day.
+ * Up to another quarter goes to promoted candidates that PROMOTE holds back for
+ * anything but stability, oldest validation first: their proof predates the
+ * current contract, and one run either renews it or sends them back to
+ * `validated`. Unused reserved slots return to the other pools.
  * Remaining slots rank each validation pool by shared vacancy value,
  * breaking ties by the oldest observation or first-seen time.
  * Candidates with two good days stay in the background
@@ -184,16 +198,17 @@ export function prioritizeProductionAuditSpecs(specs, candidateForSpec, options 
  *
  * @param {any[]} specs
  * @param {(spec: any) => any} candidateForSpec
- * @param {{ limit?: number, date?: Date|string|number, adapterVersionFor?: (spec: any) => string|null, previousValidationForSpec?: (spec: any) => any }} [options]
+ * @param {{ limit?: number, date?: Date|string|number, adapterVersionFor?: (spec: any) => string|null, previousValidationForSpec?: (spec: any) => any, promotionContext?: Parameters<typeof promotionQueueFailures>[1] }} [options]
  * @returns {any[]}
  */
 export function prioritizeValidationSpecs(specs, candidateForSpec, options = {}) {
   const limit = Math.max(0, Math.floor(Number(options.limit ?? specs.length) || 0));
   const now = options.date instanceof Date ? options.date : new Date(options.date ?? Date.now());
   const today = now.toISOString().slice(0, 10);
-  const dueSecondDay = [];
-  const retryable = [];
-  const alreadyStable = [];
+  let dueSecondDay = [];
+  let retryable = [];
+  let alreadyStable = [];
+  const toReprove = [];
 
   for (const spec of specs) {
     const candidate = candidateForSpec(spec);
@@ -202,6 +217,8 @@ export function prioritizeValidationSpecs(specs, candidateForSpec, options = {})
     const retryAt = Date.parse(String(latestAttempt?.retryAfterAt || ''));
     if (latestAttempt?.runtimeSnapshotComplete === false
       && Number.isFinite(retryAt) && retryAt > now.getTime()) continue;
+    if (candidate?.status === 'promoted' && utcDay(lastValidationAt(candidate)) !== today
+      && promotionQueueFailures(candidate, options.promotionContext).length) toReprove.push(spec);
     const lastIncompleteIndex = history.findLastIndex((entry) => entry.runtimeSnapshotComplete === false);
     const stabilityHistory = history.slice(lastIncompleteIndex + 1);
     const latest = stabilityHistory.at(-1);
@@ -233,14 +250,23 @@ export function prioritizeValidationSpecs(specs, candidateForSpec, options = {})
       .localeCompare(validationSortAt(b, candidateForSpec(b), options.adapterVersionFor, options.previousValidationForSpec))
       || String(a.companyKey).localeCompare(String(b.companyKey)),
   );
-  dueSecondDay.sort(compareWithinPool);
+  const promotedFirst = (spec) => Number(candidateForSpec(spec)?.status !== 'promoted');
+  dueSecondDay.sort((a, b) => promotedFirst(a) - promotedFirst(b) || compareWithinPool(a, b));
   retryable.sort(compareWithinPool);
   alreadyStable.sort(compareWithinPool);
+  const provedAt = (spec) => lastValidationAt(candidateForSpec(spec)) || '';
+  toReprove.sort((a, b) => provedAt(a).localeCompare(provedAt(b)) || compareWithinPool(a, b));
 
   const reservedSlots = dueSecondDay.length
-    ? Math.min(limit, Math.max(1, Math.ceil(limit * 0.25)))
+    ? Math.min(limit, Math.max(1, Math.ceil(limit * SECOND_DAY_SHARE)))
     : 0;
-  const reserved = dueSecondDay.slice(0, reservedSlots);
+  const reproofSlots = Math.min(limit - reservedSlots, Math.ceil(limit * PROMOTED_REPROOF_SHARE));
+  const reproof = new Set(toReprove.slice(0, reproofSlots));
+  const notReserved = (spec) => !reproof.has(spec);
+  dueSecondDay = dueSecondDay.filter(notReserved);
+  retryable = retryable.filter(notReserved);
+  alreadyStable = alreadyStable.filter(notReserved);
+  const reserved = [...dueSecondDay.slice(0, reservedSlots), ...reproof];
   const remaining = [
     ...retryable,
     ...dueSecondDay.slice(reservedSlots),

@@ -7,6 +7,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { candidateForKey } from './candidate-store.mjs';
 
 /** @param {unknown} value */
 function normalizeSeed(value) {
@@ -57,6 +58,38 @@ export function createSourceClaims() {
     /** @param {string} key */
     holds: (key) => holders.has(key),
   };
+}
+
+/**
+ * I candidati `promoted` la cui chiave crawler ha una spec che dichiara, in
+ * `candidateKey`, un altro candidato. Nessun giro li rimisura: la loro prova
+ * scade e il gate li scarta per sempre.
+ *
+ * Una spec senza `candidateKey` non prova di chi e': VALIDATE la attribuisce
+ * all'ultimo candidato con quella chiave, che puo' essere quello sbagliato. In
+ * quel caso nessuno si sposta e il candidato resta nell'avviso di PROMOTE.
+ *
+ * @param {Parameters<typeof candidateForKey>[0]} store
+ * @param {Record<string, any>[]} specs
+ * @returns {{ candidate: Record<string, any>, crawlerKey: string, ownerKey: string }[]}
+ */
+export function findSpeclessPromotedTwins(store, specs) {
+  const ownerByCrawlerKey = new Map();
+  const served = new Set();
+  for (const spec of specs) {
+    const owner = spec.candidateKey ? candidateForKey(store, spec.candidateKey) : null;
+    if (!owner) continue;
+    served.add(owner.key);
+    ownerByCrawlerKey.set(spec.companyKey, owner.key);
+  }
+  return Object.values(store.candidates)
+    .filter((candidate) => candidate.status === 'promoted'
+      && ownerByCrawlerKey.has(candidate.crawlerKey) && !served.has(candidate.key))
+    .map((candidate) => ({
+      candidate,
+      crawlerKey: candidate.crawlerKey,
+      ownerKey: ownerByCrawlerKey.get(candidate.crawlerKey),
+    }));
 }
 
 /**

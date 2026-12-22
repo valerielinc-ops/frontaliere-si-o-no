@@ -43,6 +43,8 @@ import {
   selectForPromotion,
   summarizePromotionBlocks,
   diagnosePromotionBlocks,
+  stalePromotedBlocks,
+  STALE_PROMOTED_DAYS,
   clampMinDays,
   findOpenPromotionPr,
   GATE_DEFAULTS,
@@ -377,6 +379,12 @@ function printPromotionDiagnosis({ promotable, blocked, capped, blockedSummary }
   }
   if (blockedDiagnosis.unattributed.length) {
     console.log(`::warning::${blockedDiagnosis.unattributed.length} blocchi del gate senza check fallito o senza ragione: ${blockedDiagnosis.unattributed.slice(0, 20).join(', ')}`);
+  }
+  const stale = stalePromotedBlocks(blocked);
+  if (stale.length) {
+    const listed = stale.slice(0, 20)
+      .map(({ key, lastValidationAt }) => `${key} (${lastValidationAt ? lastValidationAt.slice(0, 10) : 'mai'})`);
+    console.log(`::warning title=Prospector promoted senza rivalidazione::${stale.length} candidati promoted, fermi per motivi diversi dalla sola stabilita', non hanno una validazione negli ultimi ${STALE_PROMOTED_DAYS} giorni: ${listed.join(', ')}${stale.length > listed.length ? ` e altri ${stale.length - listed.length}` : ''}. Verificare gli slot riservati di VALIDATE e a quale candidato attribuisce la loro spec.`);
   }
   console.log('');
 

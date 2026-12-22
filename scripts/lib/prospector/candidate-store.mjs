@@ -432,6 +432,22 @@ export function candidateForKey(store, key) {
   return store.candidates[resolveCandidateKey(store, key)] || null;
 }
 
+/**
+ * The candidate VALIDATE attributes each spec to. Specs written before
+ * `candidateKey` existed fall back to the last candidate holding their crawler
+ * key: with several of them that is a guess, never proof of who owns the spec.
+ *
+ * @param {ReturnType<typeof loadCandidates>} store
+ * @returns {(spec: any) => Record<string, any>|null}
+ */
+export function specCandidateLookup(store) {
+  const byCrawlerKey = new Map();
+  for (const c of Object.values(store.candidates)) if (c.crawlerKey) byCrawlerKey.set(c.crawlerKey, c);
+  return (spec) => (spec.candidateKey && candidateForKey(store, spec.candidateKey))
+    || byCrawlerKey.get(spec.companyKey)
+    || null;
+}
+
 function identityIndexFor(store) {
   let index = IDENTITY_INDEXES.get(store);
   if (index) return index;
@@ -1758,13 +1774,51 @@ export function requeueMiskeyedCandidate(store, key, { from, to }, ledgerFile) {
   key = resolveCandidateKey(store, key);
   const c = store.candidates[key];
   if (!c || !['synthesized', 'validated', 'promoted'].includes(c.status) || c.crawlerKey !== from) return null;
+  return returnToSynthesis(key, c, {
+    reasonCode: 'crawler_key_rekey',
+    reason: `chiave crawler "${from}" e' un'etichetta del vendor: risintesi come "${to}"`,
+  }, ledgerFile);
+}
+
+/**
+ * Take a promoted candidate out of the promotion queue when the spec written
+ * under its crawler key belongs to another candidate. VALIDATE grades one
+ * candidate per spec, so this one can never refresh its proof.
+ *
+ * It ends in the state SYNTHESIZE gives a twin found on the same listing:
+ * `traced` with `duplicateOfCrawlerKey`, on hold while that crawler is alive
+ * and back in the synthesis queue once it is not. The key must go too: a twin
+ * keeping it would count as a live owner and hold itself forever. The
+ * validation history stays as a record: `rekeyedAt` keeps it out of the gate
+ * and of the validation schedule.
+ *
+ * @param {ReturnType<typeof loadCandidates>} store
+ * @param {string} key
+ * @param {{ crawlerKey: string, ownerKey: string }} twin
+ * @param {string|null} [ledgerFile]
+ * @returns {Record<string, any>|null}
+ */
+export function requeueSpeclessTwinCandidate(store, key, { crawlerKey, ownerKey }, ledgerFile) {
+  key = resolveCandidateKey(store, key);
+  const c = store.candidates[key];
+  if (!c || c.status !== 'promoted' || c.crawlerKey !== crawlerKey || ownerKey === key) return null;
+  c.duplicateOfCrawlerKey = crawlerKey;
+  return returnToSynthesis(key, c, {
+    keepHistory: true,
+    reasonCode: 'duplicate_source',
+    reason: `la spec del crawler ${crawlerKey} e' del candidato ${ownerKey}: nessuna spec propria da rivalidare`,
+  }, ledgerFile);
+}
+
+/** Rewind to `traced` and drop everything bound to the crawler key given up. */
+function returnToSynthesis(key, c, { reasonCode, reason, keepHistory = false }, ledgerFile) {
   const at = new Date().toISOString();
   const prev = c.status;
   c.status = 'traced';
-  c.rekeyedFrom = from;
+  c.rekeyedFrom = c.crawlerKey;
   c.rekeyedAt = at;
-  c.reason = `chiave crawler "${from}" e' un'etichetta del vendor: risintesi come "${to}"`;
-  c.validationHistory = [];
+  c.reason = reason;
+  if (!keepHistory) c.validationHistory = [];
   for (const field of ['crawlerKey', 'qualityScore', 'qualityVerdict', 'qualityProblems', 'validationAnomalyIds']) {
     delete c[field];
   }
@@ -1779,8 +1833,8 @@ export function requeueMiskeyedCandidate(store, key, { from, to }, ledgerFile) {
     from: prev,
     to: 'traced',
     at,
-    reasonCode: 'crawler_key_rekey',
-    reason: c.reason,
+    reasonCode,
+    reason,
   }, ledgerFile);
   return c;
 }
