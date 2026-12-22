@@ -450,7 +450,7 @@ export function monthlyMetadataSource({ signal, inspect, fetcher = fetch, interv
     if (available <= 0) throw new MetadataStop('metadata-byte-cap');
     const response = await transport.request(url, { headers: { 'accept-encoding': 'identity' } });
     try {
-      if (response.status !== 200 || ![null, 'identity'].includes(response.headers.get('content-encoding'))) {
+      if (response.status !== 200 || (response.headers.get('content-encoding') ?? 'identity').toLowerCase() !== 'identity') {
         throw new MetadataStop('inventory-response-invalid');
       }
       const limit = Math.min(MAX_CATALOG_MANIFEST_BYTES, available);

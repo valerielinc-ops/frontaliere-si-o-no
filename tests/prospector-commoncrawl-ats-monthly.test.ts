@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
+import type { execFile } from 'node:child_process';
+import { EventEmitter } from 'node:events';
+import { dryMonthlyHistoricalAts, historicalReadStore, readMonthlyAtsSlice } from '../scripts/prospect-dry-monthly-commoncrawl-ats.mjs';
 import { describe, expect, it, vi } from 'vitest';
 import { planMonthlyHistoricalAts } from '../scripts/lib/prospector/sources/commoncrawl-ats-monthly.mjs';
 
@@ -125,7 +128,7 @@ describe('pianificatore storico ATS mensile', () => {
 
 
 describe('locator mensile ATS con trasporto simulato', () => {
-  function transportFixture({ changed = false, shards = 1, unknown = false } = {}) {
+  function transportFixture({ changed = false, shards = 1, unknown = false, encoding = 'Identity' } = {}) {
     const head = Buffer.from('PAR1');
     const footer = Buffer.from([1, 2, 3, 4, 5]);
     const trailer = Buffer.alloc(8);
@@ -145,8 +148,8 @@ describe('locator mensile ATS con trasporto simulato', () => {
       calls.push({ url, range });
       expect(options?.redirect).toBe('error');
       expect(headers.get('accept-encoding')).toBe('identity');
-      if (url.endsWith('/collinfo.json')) return new Response(catalogBytes);
-      if (url.endsWith('.gz')) return new Response(bufferFor(url));
+      if (url.endsWith('/collinfo.json')) return new Response(catalogBytes, { headers: { 'content-encoding': encoding } });
+      if (url.endsWith('.gz')) return new Response(bufferFor(url), { headers: { 'content-encoding': encoding } });
       if (!range) throw new Error('Range atteso');
       const [start, end] = range === 'bytes=-8' ? [73, 80] : range.slice(6).split('-').map(Number);
       if (range !== 'bytes=-8') expect(headers.get('if-match')).toBe('"cafe-10"');
@@ -232,4 +235,62 @@ describe('locator mensile ATS con trasporto simulato', () => {
       .rejects.toThrow('metadata-byte-cap');
     expect(calls).toHaveLength(7);
   });
+
+  it('rifiuta codifiche diverse da Identity prima di leggere i manifest', async () => {
+    const { deps, calls } = transportFixture({ encoding: 'gzip' });
+    await expect(runMonthlyAtsLocator(deps)).rejects.toThrow('inventory-response-invalid');
+    expect(calls).toHaveLength(1);
+  });
+
+  it('nel dry invariato misura un GET catalogo e nessuna chiamata al reader', async () => {
+    const { deps, calls } = transportFixture();
+    const readSlice = vi.fn();
+    const result = await dryMonthlyHistoricalAts({ ...deps, readSlice,
+      readPublication: async () => published(older, current) });
+    expect(result).toMatchObject({ outcome: 'unchanged',
+      requests: { catalog: 1, locatorManifest: 0, locatorRange: 0, reader: 0 } });
+    expect(calls).toHaveLength(1);
+    expect(readSlice).not.toHaveBeenCalled();
+  });
+
+  it('invia al reader la ricevuta, il digest e la coppia verificati con ambiente ristretto', async () => {
+    const { deps } = transportFixture();
+    const execute = vi.fn((file, args, options, callback) => {
+      expect(file).toBe('python3');
+      expect(args.slice(2)).toEqual(['--expected-crawls', current, older]);
+      expect(Object.keys(options.env).sort()).toEqual(['PATH', 'RECEIPT_SHA256']);
+      const stdin = Object.assign(new EventEmitter(), {
+        end(payload: Buffer) {
+          const receipt = JSON.parse(payload.toString());
+          expect(receipt.receipts.map((row: { crawl: string }) => row.crawl)).toEqual([current, older]);
+          expect(createHash('sha256').update(payload).digest('hex')).toBe(options.env.RECEIPT_SHA256);
+          callback(null, JSON.stringify({ receipt_sha256: options.env.RECEIPT_SHA256, report: { requests: 14 } }));
+        },
+      });
+      return { stdin };
+    });
+    const readSlice = (plan: Parameters<typeof readMonthlyAtsSlice>[0]) =>
+      readMonthlyAtsSlice(plan, execute as unknown as typeof execFile);
+    expect(await dryMonthlyHistoricalAts({ ...deps, readSlice })).toMatchObject({ outcome: 'ready',
+      requests: { catalog: 1, locatorManifest: 2, locatorRange: 6, reader: 14 } });
+    expect(execute).toHaveBeenCalledOnce();
+  });
+
+  it('espone solo letture GCS storiche con il token read-only', async () => {
+    const accessToken = vi.fn(async () => 'fixture-token');
+    const read = vi.fn(async () => null);
+    const write = vi.fn();
+    const credentials = {};
+    const store = await historicalReadStore(credentials, {
+      accessToken, storage: () => ({ read, write }) as unknown as ReturnType<typeof import('../scripts/prospect-refresh-overture.mjs').googleStorage>,
+    });
+    expect(accessToken).toHaveBeenCalledWith(credentials, 'https://www.googleapis.com/auth/devstorage.read_only');
+    expect(Object.keys(store)).toEqual(['read']);
+    expect(() => store.read('other/pointer')).toThrow('prefisso');
+    const pointer = 'prospector/commoncrawl-ats/historical/latest.json';
+    await store.read(pointer, 1024);
+    expect(read).toHaveBeenCalledExactlyOnceWith(pointer, 1024);
+    expect(write).not.toHaveBeenCalled();
+  });
+
 });
