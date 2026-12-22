@@ -5,7 +5,7 @@ import { introducesOffensiveTerm, jobOffensiveSourceTitle } from '../../scripts/
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
-import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
+import { ARCHIVE_ROUTE_CLAIM_OPTIONS, jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 import type { ExpiredArchiveRouteClaims } from './expiredArchiveRoute';
 import type { ExpiredJobSlugs } from './expiredSlugVariants';
 import type { JobInput } from './jobPostingSchema';
@@ -115,7 +115,7 @@ export function hasExplicitExpiredRouteOwner(
   job: ExpiredArchiveRecord | undefined, slug: string, locale: string, routeClaims?: ExpiredArchiveRouteClaims,
 ): boolean {
   if (!job) return false;
-  return (routeClaims ?? jobDetailOwnershipRouteClaimsFor(job, { expired: true })).some((claim) => (
+  return (routeClaims ?? jobDetailOwnershipRouteClaimsFor(job, ARCHIVE_ROUTE_CLAIM_OPTIONS)).some((claim) => (
     claim.resolved && claim.routeOwner === true
     && claim.locale === locale && claim.slug === slug
   ));
