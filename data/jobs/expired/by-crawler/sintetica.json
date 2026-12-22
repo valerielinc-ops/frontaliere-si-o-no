@@ -17,7 +17,7 @@
       "en": "spontaneous-application-couvet-site-neuchatel-sintetica"
     },
     "sector": "Farmaceutica",
-    "expiredAt": "2026-12-21T22:49:00.083Z",
+    "expiredAt": "2026-12-22T09:02:44.937Z",
     "previousSlugsByLocale": {
       "it": [
         "applicazione-spontanea-sito-couvet-neuchatel-sintetica-sa-couvet"
@@ -57,6 +57,18 @@
         "slug": "spontaneous-application-couvet-site-neuchatel-sintetica",
         "path": "/cerca-lavoro-ticino/spontaneous-application-couvet-site-neuchatel-sintetica",
         "canton": "TI"
+      },
+      {
+        "locale": "de",
+        "slug": "spontaneous-application-couvet-site-neuchatel-sintetica",
+        "path": "/de/jobs-in-neuenburg/spontaneous-application-couvet-site-neuchatel-sintetica",
+        "canton": "NE"
+      },
+      {
+        "locale": "fr",
+        "slug": "spontaneous-application-couvet-site-neuchatel-sintetica",
+        "path": "/fr/trouver-emploi-neuchatel/spontaneous-application-couvet-site-neuchatel-sintetica",
+        "canton": "NE"
       }
     ],
     "firstSeenAt": "2026-07-07T22:12:17.128Z",
@@ -85,7 +97,7 @@
       "it": "spontaneous-application-mendrisio-site-ticino-sintetica"
     },
     "sector": "Farmaceutica",
-    "expiredAt": "2026-12-21T22:49:00.074Z",
+    "expiredAt": "2026-12-22T09:02:44.933Z",
     "previousSlugsByLocale": {
       "it": [
         "candidatura-spontanea-sede-di-mendrisio-ticino-sintetica-sa-mendrisio"
@@ -123,6 +135,26 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://app.ncoreplat.com/jobposition/286485/spontaneous-application-mendrisio-site-ticino-ch/sintetica",
+    "routeOwners": [
+      {
+        "locale": "en",
+        "slug": "spontaneous-application-mendrisio-site-ticino-sintetica",
+        "path": "/en/find-jobs-ticino/spontaneous-application-mendrisio-site-ticino-sintetica",
+        "canton": "TI"
+      },
+      {
+        "locale": "de",
+        "slug": "spontaneous-application-mendrisio-site-ticino-sintetica",
+        "path": "/de/jobs-im-tessin/spontaneous-application-mendrisio-site-ticino-sintetica",
+        "canton": "TI"
+      },
+      {
+        "locale": "fr",
+        "slug": "spontaneous-application-mendrisio-site-ticino-sintetica",
+        "path": "/fr/trouver-emploi-tessin/spontaneous-application-mendrisio-site-ticino-sintetica",
+        "canton": "TI"
+      }
+    ],
     "firstSeenAt": "2026-07-07T22:12:17.128Z",
     "previousSlugs": [
       "candidatura-spontanea-sede-di-mendrisio-ticino-sintetica-sa-mendrisio",

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sodexo",
-  "assembledAt": "2026-12-21T22:49:24.088Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:03:00.337Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "sodexo-c6850f7a4810",
@@ -35,7 +35,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/a2232b5b6b17429cdff8ddc2f14ea8c9_0/5632/Unterhaltsreiniger_in_m_w_d_auf_Abruf.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:08.011Z",
+      "crawledAt": "2026-12-22T09:02:49.022Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -74,7 +74,11 @@
           "unterhaltsreiniger-in-m-w-d-50-sodexo-luzern"
         ],
         "fr": [
-          "unterhaltsreiniger-in-m-w-d-50-sodexo-suisse-sa-luzern"
+          "unterhaltsreiniger-in-m-w-d-50-sodexo-suisse-sa-luzern",
+          "unterhaltsreiniger-in-m-w-d-auf-abruf-sodexo-luzern"
+        ],
+        "en": [
+          "unterhaltsreiniger-in-m-w-d-auf-abruf-sodexo-luzern"
         ]
       },
       "firstSeenAt": "2026-09-02T13:31:02.415Z",
@@ -92,7 +96,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:49:08.011Z",
+      "validThrough": "2027-01-21T09:02:49.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +131,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/167ccbe15cc1664c9a63c20ac4c6a55a_0/5739/Technischer_Leiter_m_w_d_-_Facility_Management_100.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:07.521Z",
+      "crawledAt": "2026-12-22T09:02:48.537Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -155,6 +159,12 @@
         "it": [
           "technischer-leiter-m-w-d-facility-management-100-sodexo-suisse-sa-basel",
           "technischer-leiter-m-w-d-facility-management-100-sodexo-basel"
+        ],
+        "en": [
+          "technischer-leiter-m-w-d-facility-management-100-sodexo-basel"
+        ],
+        "fr": [
+          "technischer-leiter-m-w-d-facility-management-100-sodexo-basel"
         ]
       },
       "firstSeenAt": "2026-09-19T22:49:29.594Z",
@@ -172,7 +182,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:49:07.521Z",
+      "validThrough": "2027-01-21T09:02:48.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +217,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/31f81674a348511b990af268ca3a8391_0/5743/HLKS-Fachmitarbeiter_m_w_d_100.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:07.040Z",
+      "crawledAt": "2026-12-22T09:02:48.059Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -233,6 +243,12 @@
       "previousSlugsByLocale": {
         "it": [
           "hlks-fachmitarbeiter-m-w-d-100-sodexo-basel"
+        ],
+        "en": [
+          "hlks-fachmitarbeiter-m-w-d-100-sodexo-basel"
+        ],
+        "fr": [
+          "hlks-fachmitarbeiter-m-w-d-100-sodexo-basel"
         ]
       },
       "firstSeenAt": "2026-09-19T22:49:29.067Z",
@@ -250,7 +266,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:49:07.040Z",
+      "validThrough": "2027-01-21T09:02:48.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +301,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/f7dd39d47c6f28f7877155ccffad0192_0/5703/Unterhaltsreiniger_in_m_w_d_15h_pro_Woche.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:06.563Z",
+      "crawledAt": "2026-12-22T09:02:47.580Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -334,7 +350,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:49:06.563Z",
+      "validThrough": "2027-01-21T09:02:47.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +385,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/810462d01f318bd13e628a77fc3f92c0_0/5710/Betriebsmitarbeiter_in_Service_Attache_auf_Abruf.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:06.069Z",
+      "crawledAt": "2026-12-22T09:02:47.155Z",
       "addressLocality": "Zürich Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -395,6 +411,12 @@
       "previousSlugsByLocale": {
         "it": [
           "betriebsmitarbeiter-in-service-attache-auf-abruf-sodexo-zurich-flughafen"
+        ],
+        "en": [
+          "betriebsmitarbeiter-in-service-attache-auf-abruf-sodexo-zurich-flughafen"
+        ],
+        "fr": [
+          "betriebsmitarbeiter-in-service-attache-auf-abruf-sodexo-zurich-flughafen"
         ]
       },
       "firstSeenAt": "2026-09-25T14:41:37.555Z",
@@ -412,7 +434,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:49:06.069Z",
+      "validThrough": "2027-01-21T09:02:47.155Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -421,7 +443,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-pulizie-di-manutenzione-m-f-d-circa-15-sodexo-suisse-sa-luzern",
         "en": "maintenance-cleaner-m-f-d-approx-15-sodexo-suisse-sa-luzern",
-        "de": "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern",
+        "de": "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern",
         "fr": "agent-e-de-nettoyage-d-entretien-h-f-d-env-15-sodexo-suisse-sa-luzern"
       },
       "company": "Sodexo (Suisse) SA",
@@ -447,7 +469,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/8763d72bba4a7ade23f9ae1f09f4efc7_0/5790/Unterhaltsreiniger_in_m_w_d_ca_15.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:05.583Z",
+      "crawledAt": "2026-12-22T09:02:46.705Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -469,17 +491,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern"
+          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern"
         ],
         "it": [
           "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern",
           "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern"
         ],
         "en": [
-          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern"
+          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern",
+          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern"
         ],
         "fr": [
-          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern"
+          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern",
+          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern"
         ]
       },
       "previousSlugs": [
@@ -501,7 +525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:49:05.583Z",
+      "validThrough": "2027-01-21T09:02:46.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -536,7 +560,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/5f11b27f131494a1c014fcced2f13165_0/5795/Koch_Koechin_Premium_Lounge_auf_Abruf.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:05.066Z",
+      "crawledAt": "2026-12-22T09:02:46.253Z",
       "addressLocality": "Zürich Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -585,7 +609,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:49:05.066Z",
+      "validThrough": "2027-01-21T09:02:46.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +644,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/a9e18cb5dd9d3ab420946fa19ebbbf52_0/5820/Unterhaltsreiniger_in_m_w_d_auf_Abruf.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:04.589Z",
+      "crawledAt": "2026-12-22T09:02:45.820Z",
       "addressLocality": "Deredingen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -685,7 +709,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T22:49:04.589Z",
+      "validThrough": "2027-02-11T09:02:45.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -720,7 +744,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/f9322b146574d9da9ad32ad879ad373b_0/5844/Mitarbeiter_in_Automaten_Sandwiches_Service_60.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:04.074Z",
+      "crawledAt": "2026-12-22T09:02:45.333Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -769,7 +793,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:49:04.074Z",
+      "validThrough": "2027-03-02T09:02:45.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -778,7 +802,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-reception-60-80-sodexo-suisse-sa-therwil",
         "en": "receptionist-60-80-sodexo-suisse-sa-therwil",
-        "de": "rezeptionist-in-60-80-sodexo-suisse-sa-therwil",
+        "de": "rezeptionist-in-60-80-sodexo-therwil",
         "fr": "receptionniste-60-80-sodexo-suisse-sa-therwil"
       },
       "company": "Sodexo (Suisse) SA",
@@ -804,7 +828,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/f19c44d068fecac1d6d13a80df4f8e96_0/5848/Rezeptionist_in_60_-_80.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:03.620Z",
+      "crawledAt": "2026-12-22T09:02:44.880Z",
       "addressLocality": "Therwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -826,7 +850,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "rezeptionist-in-60-80-sodexo-therwil"
+          "rezeptionist-in-60-80-sodexo-suisse-sa-therwil"
         ],
         "it": [
           "rezeptionist-in-60-80-sodexo-therwil"
@@ -839,7 +863,8 @@
         ]
       },
       "previousSlugs": [
-        "rezeptionist-in-60-80-sodexo-therwil"
+        "rezeptionist-in-60-80-sodexo-therwil",
+        "rezeptionist-in-60-80-sodexo-suisse-sa-therwil"
       ],
       "firstSeenAt": "2026-12-03T21:13:13.688Z",
       "salaryMin": 49600,
@@ -856,7 +881,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:49:03.620Z",
+      "validThrough": "2027-03-03T09:02:44.880Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +916,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/32508f53f24c46f685870a075eaaa29c_0/5860/Mitarbeiter_in_m_w_d_Postservice_und_Handyman_60_-_80.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:03.070Z",
+      "crawledAt": "2026-12-22T09:02:44.376Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -948,6 +973,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-m-w-d-postservice-handyman-60-80-sodexo-luzern"
+        ],
+        "en": [
+          "mitarbeiter-in-m-w-d-postservice-handyman-60-80-sodexo-luzern"
+        ],
+        "fr": [
+          "mitarbeiter-in-m-w-d-postservice-handyman-60-80-sodexo-luzern"
         ]
       },
       "firstSeenAt": "2026-12-15T07:01:54.893Z",
@@ -965,7 +996,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:49:03.070Z",
+      "validThrough": "2027-03-09T09:02:44.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1000,7 +1031,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/a7471fdc77b3435276507cc8f2dc2569_0/5866/Unterhaltsreiniger_in_GxP_100_oder_nach_Vereinbarung_taeglich_ab_5_Uhr.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:02.606Z",
+      "crawledAt": "2026-12-22T09:02:43.926Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1057,6 +1088,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterhaltsreiniger-in-gxp-100-oder-nach-vereinbarung-taglich-ab-5-uhr-sodexo-visp"
+        ],
+        "en": [
+          "unterhaltsreiniger-in-gxp-100-oder-nach-vereinbarung-taglich-ab-5-uhr-sodexo-visp"
+        ],
+        "fr": [
+          "unterhaltsreiniger-in-gxp-100-oder-nach-vereinbarung-taglich-ab-5-uhr-sodexo-visp"
         ]
       },
       "firstSeenAt": "2026-12-15T07:01:54.426Z",
@@ -1074,7 +1111,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:49:02.606Z",
+      "validThrough": "2027-03-11T09:02:43.926Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1109,7 +1146,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/94f192dee566b018e0acf31e1f99a2d9_0/5872/Unterhaltsreiniger_in_m_w_d_10h_pro_Woche.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:49:02.128Z",
+      "crawledAt": "2026-12-22T09:02:43.479Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1158,7 +1195,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:49:02.128Z",
+      "validThrough": "2027-03-15T09:02:43.479Z",
       "validThroughSource": "last-observed-window"
     }
   ]

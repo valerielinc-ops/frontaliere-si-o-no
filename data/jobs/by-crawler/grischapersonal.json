@@ -1,7 +1,7 @@
 {
   "crawlerKey": "grischapersonal",
-  "assembledAt": "2026-12-21T22:58:59.507Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:11:39.409Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "grischapersonal-b676cd369d35",
@@ -34,7 +34,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=b3db3e633a3c#:~:text=GER%C3%9CSTBAUHELFER%20MIT%20BERUFSERFAHRUNG%20(m%2Fw)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.650Z",
+      "crawledAt": "2026-12-22T09:11:31.640Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -62,13 +62,15 @@
           "gerustbauhelfer-mit-berufserfahrung-m-w-zurich-grischapersonal-ch"
         ],
         "en": [
-          "gerustbauhelfer-mit-berufserfahrung-m-w-grischa-personal-ag-zurich"
+          "gerustbauhelfer-mit-berufserfahrung-m-w-grischa-personal-ag-zurich",
+          "gerustbauhelfer-mit-berufserfahrung-m-w-zurich-grischapersonal-ch"
         ],
         "de": [
           "gerustbauhelfer-mit-berufserfahrung-m-w-grischa-personal-ag-zurich"
         ],
         "fr": [
-          "gerustbauhelfer-mit-berufserfahrung-m-w-grischa-personal-ag-zurich"
+          "gerustbauhelfer-mit-berufserfahrung-m-w-grischa-personal-ag-zurich",
+          "gerustbauhelfer-mit-berufserfahrung-m-w-zurich-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.245Z",
@@ -88,7 +90,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.650Z",
+      "validThrough": "2027-01-21T09:11:31.640Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +124,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=a49cb87c8254#:~:text=GEB%C3%84UDEH%C3%9CLLENGEWERBE%3A%20DACHDECKER%20FLACHDACH%20%2F%20STEILDACH%20%2F%20SPENGLER",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.649Z",
+      "crawledAt": "2026-12-22T09:11:31.639Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -151,11 +153,13 @@
         ],
         "en": [
           "gebaudehullengewerbe-dachdecker-flachdach-steildach-spengler-grischa-personal-ag-graubunden",
-          "building-hose-contract-roograph-flachdach-steildach-spengler-grischa-personal-ag-graubunden"
+          "building-hose-contract-roograph-flachdach-steildach-spengler-grischa-personal-ag-graubunden",
+          "gebaudehullengewerbe-dachdecker-flachdach-steildach-spengler-graubunden-grischapersonal-ch"
         ],
         "fr": [
           "gebaudehullengewerbe-dachdecker-flachdach-steildach-spengler-grischa-personal-ag-graubunden",
-          "renforcement-du-contrat-du-hotel-roograph-flachdach-steildach-spengler-grischa-personal-ag-graubunden"
+          "renforcement-du-contrat-du-hotel-roograph-flachdach-steildach-spengler-grischa-personal-ag-graubunden",
+          "gebaudehullengewerbe-dachdecker-flachdach-steildach-spengler-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -182,7 +186,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.649Z",
+      "validThrough": "2027-01-21T09:11:31.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +220,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=dfeef8f594f1#:~:text=BETRIEBSMITARBEITER%20FLEISCHVERARBEITUNG%20(m%2Fw)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.647Z",
+      "crawledAt": "2026-12-22T09:11:31.638Z",
       "addressLocality": "Region Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -244,13 +248,15 @@
           "betriebsmitarbeiter-fleischverarbeitung-m-w-region-chur-grischapersonal-ch"
         ],
         "en": [
-          "betriebsmitarbeiter-fleischverarbeitung-m-w-grischa-personal-ag-region-chur"
+          "betriebsmitarbeiter-fleischverarbeitung-m-w-grischa-personal-ag-region-chur",
+          "betriebsmitarbeiter-fleischverarbeitung-m-w-region-chur-grischapersonal-ch"
         ],
         "de": [
           "betriebsmitarbeiter-fleischverarbeitung-m-w-grischa-personal-ag-region-chur"
         ],
         "fr": [
-          "betriebsmitarbeiter-fleischverarbeitung-m-w-grischa-personal-ag-region-chur"
+          "betriebsmitarbeiter-fleischverarbeitung-m-w-grischa-personal-ag-region-chur",
+          "betriebsmitarbeiter-fleischverarbeitung-m-w-region-chur-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.244Z",
@@ -270,7 +276,7 @@
       "postalCode": "7000",
       "streetAddress": "Region Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.647Z",
+      "validThrough": "2027-01-21T09:11:31.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -304,7 +310,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=2e2ef90e9506#:~:text=BETRIEBSELEKTRIKER%20PRODUKTIONSANLAGEN%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.643Z",
+      "crawledAt": "2026-12-22T09:11:31.635Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -331,10 +337,12 @@
           "betriebselektriker-produktionsanlagen-m-w-d-basel-grischapersonal-ch"
         ],
         "en": [
-          "betriebselektriker-produktionsanlagen-m-w-d-grischa-personal-ag-basel"
+          "betriebselektriker-produktionsanlagen-m-w-d-grischa-personal-ag-basel",
+          "betriebselektriker-produktionsanlagen-m-w-d-basel-grischapersonal-ch"
         ],
         "fr": [
-          "betriebselektriker-produktionsanlagen-m-w-d-grischa-personal-ag-basel"
+          "betriebselektriker-produktionsanlagen-m-w-d-grischa-personal-ag-basel",
+          "betriebselektriker-produktionsanlagen-m-w-d-basel-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -358,95 +366,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.643Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "grischapersonal-431ea2f43260",
-      "slug": "costruzione-di-costruzione-m-f-d-grischa-personal-ag-zurich",
-      "slugByLocale": {
-        "it": "costruzione-di-costruzione-m-f-d-grischa-personal-ag-zurich",
-        "en": "construction-building-m-f-d-grischa-personal-ag-zurich",
-        "de": "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
-        "fr": "construction-construction-h-f-d-grischa-personal-ag-zurich"
-      },
-      "company": "Grischa Personal AG",
-      "companyKey": "grischapersonal",
-      "companyDomain": "grischapersonal.ch",
-      "title": "BAUFÜHRER GERÜSTBAU (m/w/d)",
-      "titleByLocale": {
-        "it": "COSTRUZIONE DI COSTRUZIONE (m/f/d)",
-        "en": "CONSTRUCTION BUILDING (m/f/d)",
-        "de": "BAUFÜHRER GERÜSTBAU (m/w/d)",
-        "fr": "CONSTRUCTION CONSTRUCTION (h/f/d)"
-      },
-      "description": "Wir suchen per sofort oder nach Vereinbarung eine/n motivierte/n\nBAUFÜHRER GERÜSTBAU (m/w/d)\nArbeitsort: Zürich\nAufgaben:\n- Selbständige Führung der Baustellen von der AVOR bis zur Schlussabnahm\n- Verantwortlich für die Einhaltung der Sicherheitsvorschriften und Qualitätsstandards auf den Baustellen\n- Koordination und Leitung von Montageteams\n- Vor- und Nachkalkulationen, Offertwesen, Auftragsbearbeitung, Ausmasse und Abrechnungen\n- Stärkung und Ausbau der Marktpräsenz, Pflege des bestehenden\n- Kundenportfolios, Networking in der Branche und Neukundengewinnung\nProfil:\n- Abgeschlossene Ausbildung im Bauhaupt-/Baunebengewerbe (Polier-/Bauführerschule/FH) oder gleichwertige Ausbildung\n- Unternehmerische Persönlichkeit mit hoher Sozialkompetenz\n- Erfahrung im Bau zwingend\n- Technische Kompetenz, Interesse an betriebswirtschaftlichen Zusammenhängen\n- Strukturierte und effiziente Arbeitsweise\n- Gute MS-Office-Kenntnisse\n- Interessiert? Dann nehmen Sie noch heute Kontakt mit uns auf!\nIhre vollständigen Bewerbungsunterlagen senden Sie an Ivo Januth, bewerbung@grischapersonal.ch\nBewerbungen per Post werden berücksichtigt jedoch nicht retourniert.\nIvo Januth steht Ihnen für Fragen gerne zur Verfügung: +41 81 382 82 82.\nWir freuen uns, SIE kennenzulernen!",
-      "descriptionByLocale": {
-        "it": "Stiamo cercando una persona motivata immediatamente o d'accordo\nCONSTRUZIONE DI ALIMENTI (m/f/d)\nLuogo di lavoro: Zurigo\nCompiti:\n- Gestione indipendente dei cantieri da AVOR all'accettazione finale\n- Responsabile del rispetto delle normative di sicurezza e degli standard di qualità sui cantieri\n- Coordinamento e gestione dei gruppi di assemblaggio\n- Pregiudiziale e post-calcolo, citazioni, elaborazione degli ordini, estensione e insediamenti\n- Rafforzare e ampliare la presenza di mercato, mantenendo l'esistente\n- Portafogli clienti, networking nel settore e nuova acquisizione clienti\nProfilo:\n- Formazione completa nella costruzione principale/sottostruttura (Polier/Bauführerschule/FH) o formazione equivalente\n- Personalità imprenditoriale con elevata competenza sociale\n- Esperienza obbligatoria nella costruzione\n- Competenza tecnica, interesse nei rapporti commerciali\n- Metodi di lavoro strutturati ed efficienti\n- Buona conoscenza MS-Office\n- Interessante? Allora contattaci oggi!\nSi prega di inviare i documenti di richiesta completa a Ivo Januth, bewerbung@grischapersonal.ch\nLe domande per posta non saranno comunque restituite.\nIvo Januth è a vostra disposizione per qualsiasi domanda: +41 81 382 82 82.\nNon vediamo l'ora di incontrarvi!",
-        "en": "We are looking for a motivated BUYER GERÜSTBAU (m/f/d) place of work: Zurich\n• Tasks: - Self-employed management of construction sites from AVOR to final acceptance - Responsible for compliance with safety regulations and quality standards on construction sites - Coordination and management of assembly teams - Preliminary and post-calculations, offer management, order processing, extent and invoicing - Strengthening and expanding the market presence, maintenance of the existing - Customer portfolio, networking in the industry and new customer acquisition Profile: - Completed training in the construction main/construction secondary industry (Polier-/Builder guide school/FH) or equivalent training - Entrepreneurial personality with high social competence - Experience in construction mandatory - Technical competence, interest in business contexts - Structured and efficient working methods - Good MS-Office knowledge - Interested? Contact us today! You send your complete application documents to Ivo Januth, but applications by post will not be returned. Ivo Januth is at your disposal for any questions: +41 81 382 82 82. We look forward to meeting you!",
-        "de": "Wir suchen per sofort oder nach Vereinbarung eine/n motivierte/n\nBAUFÜHRER GERÜSTBAU (m/w/d)\nArbeitsort: Zürich\nAufgaben:\n- Selbständige Führung der Baustellen von der AVOR bis zur Schlussabnahm\n- Verantwortlich für die Einhaltung der Sicherheitsvorschriften und Qualitätsstandards auf den Baustellen\n- Koordination und Leitung von Montageteams\n- Vor- und Nachkalkulationen, Offertwesen, Auftragsbearbeitung, Ausmasse und Abrechnungen\n- Stärkung und Ausbau der Marktpräsenz, Pflege des bestehenden\n- Kundenportfolios, Networking in der Branche und Neukundengewinnung\nProfil:\n- Abgeschlossene Ausbildung im Bauhaupt-/Baunebengewerbe (Polier-/Bauführerschule/FH) oder gleichwertige Ausbildung\n- Unternehmerische Persönlichkeit mit hoher Sozialkompetenz\n- Erfahrung im Bau zwingend\n- Technische Kompetenz, Interesse an betriebswirtschaftlichen Zusammenhängen\n- Strukturierte und effiziente Arbeitsweise\n- Gute MS-Office-Kenntnisse\n- Interessiert? Dann nehmen Sie noch heute Kontakt mit uns auf!\nIhre vollständigen Bewerbungsunterlagen senden Sie an Ivo Januth, bewerbung@grischapersonal.ch\nBewerbungen per Post werden berücksichtigt jedoch nicht retourniert.\nIvo Januth steht Ihnen für Fragen gerne zur Verfügung: +41 81 382 82 82.\nWir freuen uns, SIE kennenzulernen!",
-        "fr": "Nous sommes à la recherche d'un lieu de travail motivé ACHETER GERÜSTBAU (h/f/d): Zurich\n• Tâches: - Gestion indépendante des chantiers de construction de l'AVOR à l'acceptation finale - Responsable du respect des normes de sécurité et de qualité sur les chantiers de construction - Coordination et gestion des équipes de montage - Calculs préliminaires et postérieurs, gestion de l'offre, traitement des commandes, étendue et facturation - Renforcement et élargissement de la présence sur le marché, entretien du portefeuille client existant, mise en réseau dans l'industrie et nouvelles acquisitions de clients Profil: - Formation complète dans l'industrie secondaire de construction principale/construction (école de guide de Polier/Builder/FH) ou formation équivalente - Personnalité entrepreneuriale à haute compétence sociale - Expérience de la construction obligatoire - Compétence technique, intérêt pour les contextes d'affaires - Méthodes de travail structurées et efficaces - Bonne connaissance du MS-Office - Intéressé? Contactez-nous aujourd'hui! Vous envoyez vos documents de candidature complets à Ivo Januth, mais les demandes par la poste ne seront pas retournées. Ivo Januth est à votre disposition pour toute question: +41 81 382 82 82. Nous sommes impatients de vous rencontrer!"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://grischapersonal.ch/stellen/?jobid=e1b24c878123#:~:text=BAUF%C3%9CHRER%20GER%C3%9CSTBAU%20(m%2Fw%2Fd)",
-      "source": "Grischa Personal AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.642Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2024-09-30T12:00:00+02:00",
-      "postedDate": "2024-09-30T12:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://grischapersonal.ch/stellen/?jobid=e1b24c878123#:~:text=BAUF%C3%9CHRER%20GER%C3%9CSTBAU%20(m%2Fw%2Fd)",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "de": [
-          "baufuhrer-gerustbau-m-w-d-zurich-grischapersonal-ch"
-        ],
-        "it": [
-          "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
-          "baufuhrer-gerustbau-m-w-d-zurich-grischapersonal-ch"
-        ],
-        "en": [
-          "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich"
-        ],
-        "fr": [
-          "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
-        "baufuhrer-gerustbau-m-w-d-zurich-grischapersonal-ch"
-      ],
-      "firstSeenAt": "2026-09-27T05:13:26.242Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.642Z",
+      "validThrough": "2027-01-21T09:11:31.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -480,7 +400,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=bcacbaccad00#:~:text=HEIZUNGSINSTALLATEUR%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.641Z",
+      "crawledAt": "2026-12-22T09:11:31.634Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -508,13 +428,15 @@
           "heizungsinstallateur-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
+          "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden",
+          "heizungsinstallateur-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
+          "heizungsinstallateur-efz-m-w-d-grischa-personal-ag-graubunden",
+          "heizungsinstallateur-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.242Z",
@@ -534,7 +456,97 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.641Z",
+      "validThrough": "2027-01-21T09:11:31.634Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "grischapersonal-431ea2f43260",
+      "slug": "costruzione-di-costruzione-m-f-d-grischa-personal-ag-zurich",
+      "slugByLocale": {
+        "it": "costruzione-di-costruzione-m-f-d-grischa-personal-ag-zurich",
+        "en": "construction-building-m-f-d-grischa-personal-ag-zurich",
+        "de": "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
+        "fr": "construction-construction-h-f-d-grischa-personal-ag-zurich"
+      },
+      "company": "Grischa Personal AG",
+      "companyKey": "grischapersonal",
+      "companyDomain": "grischapersonal.ch",
+      "title": "BAUFÜHRER GERÜSTBAU (m/w/d)",
+      "titleByLocale": {
+        "it": "COSTRUZIONE DI COSTRUZIONE (m/f/d)",
+        "en": "CONSTRUCTION BUILDING (m/f/d)",
+        "de": "BAUFÜHRER GERÜSTBAU (m/w/d)",
+        "fr": "CONSTRUCTION CONSTRUCTION (h/f/d)"
+      },
+      "description": "Wir suchen per sofort oder nach Vereinbarung eine/n motivierte/n\nBAUFÜHRER GERÜSTBAU (m/w/d)\nArbeitsort: Zürich\nAufgaben:\n- Selbständige Führung der Baustellen von der AVOR bis zur Schlussabnahm\n- Verantwortlich für die Einhaltung der Sicherheitsvorschriften und Qualitätsstandards auf den Baustellen\n- Koordination und Leitung von Montageteams\n- Vor- und Nachkalkulationen, Offertwesen, Auftragsbearbeitung, Ausmasse und Abrechnungen\n- Stärkung und Ausbau der Marktpräsenz, Pflege des bestehenden\n- Kundenportfolios, Networking in der Branche und Neukundengewinnung\nProfil:\n- Abgeschlossene Ausbildung im Bauhaupt-/Baunebengewerbe (Polier-/Bauführerschule/FH) oder gleichwertige Ausbildung\n- Unternehmerische Persönlichkeit mit hoher Sozialkompetenz\n- Erfahrung im Bau zwingend\n- Technische Kompetenz, Interesse an betriebswirtschaftlichen Zusammenhängen\n- Strukturierte und effiziente Arbeitsweise\n- Gute MS-Office-Kenntnisse\n- Interessiert? Dann nehmen Sie noch heute Kontakt mit uns auf!\nIhre vollständigen Bewerbungsunterlagen senden Sie an Ivo Januth, bewerbung@grischapersonal.ch\nBewerbungen per Post werden berücksichtigt jedoch nicht retourniert.\nIvo Januth steht Ihnen für Fragen gerne zur Verfügung: +41 81 382 82 82.\nWir freuen uns, SIE kennenzulernen!",
+      "descriptionByLocale": {
+        "it": "Stiamo cercando una persona motivata immediatamente o d'accordo\nCONSTRUZIONE DI ALIMENTI (m/f/d)\nLuogo di lavoro: Zurigo\nCompiti:\n- Gestione indipendente dei cantieri da AVOR all'accettazione finale\n- Responsabile del rispetto delle normative di sicurezza e degli standard di qualità sui cantieri\n- Coordinamento e gestione dei gruppi di assemblaggio\n- Pregiudiziale e post-calcolo, citazioni, elaborazione degli ordini, estensione e insediamenti\n- Rafforzare e ampliare la presenza di mercato, mantenendo l'esistente\n- Portafogli clienti, networking nel settore e nuova acquisizione clienti\nProfilo:\n- Formazione completa nella costruzione principale/sottostruttura (Polier/Bauführerschule/FH) o formazione equivalente\n- Personalità imprenditoriale con elevata competenza sociale\n- Esperienza obbligatoria nella costruzione\n- Competenza tecnica, interesse nei rapporti commerciali\n- Metodi di lavoro strutturati ed efficienti\n- Buona conoscenza MS-Office\n- Interessante? Allora contattaci oggi!\nSi prega di inviare i documenti di richiesta completa a Ivo Januth, bewerbung@grischapersonal.ch\nLe domande per posta non saranno comunque restituite.\nIvo Januth è a vostra disposizione per qualsiasi domanda: +41 81 382 82 82.\nNon vediamo l'ora di incontrarvi!",
+        "en": "We are looking for a motivated BUYER GERÜSTBAU (m/f/d) place of work: Zurich\n• Tasks: - Self-employed management of construction sites from AVOR to final acceptance - Responsible for compliance with safety regulations and quality standards on construction sites - Coordination and management of assembly teams - Preliminary and post-calculations, offer management, order processing, extent and invoicing - Strengthening and expanding the market presence, maintenance of the existing - Customer portfolio, networking in the industry and new customer acquisition Profile: - Completed training in the construction main/construction secondary industry (Polier-/Builder guide school/FH) or equivalent training - Entrepreneurial personality with high social competence - Experience in construction mandatory - Technical competence, interest in business contexts - Structured and efficient working methods - Good MS-Office knowledge - Interested? Contact us today! You send your complete application documents to Ivo Januth, but applications by post will not be returned. Ivo Januth is at your disposal for any questions: +41 81 382 82 82. We look forward to meeting you!",
+        "de": "Wir suchen per sofort oder nach Vereinbarung eine/n motivierte/n\nBAUFÜHRER GERÜSTBAU (m/w/d)\nArbeitsort: Zürich\nAufgaben:\n- Selbständige Führung der Baustellen von der AVOR bis zur Schlussabnahm\n- Verantwortlich für die Einhaltung der Sicherheitsvorschriften und Qualitätsstandards auf den Baustellen\n- Koordination und Leitung von Montageteams\n- Vor- und Nachkalkulationen, Offertwesen, Auftragsbearbeitung, Ausmasse und Abrechnungen\n- Stärkung und Ausbau der Marktpräsenz, Pflege des bestehenden\n- Kundenportfolios, Networking in der Branche und Neukundengewinnung\nProfil:\n- Abgeschlossene Ausbildung im Bauhaupt-/Baunebengewerbe (Polier-/Bauführerschule/FH) oder gleichwertige Ausbildung\n- Unternehmerische Persönlichkeit mit hoher Sozialkompetenz\n- Erfahrung im Bau zwingend\n- Technische Kompetenz, Interesse an betriebswirtschaftlichen Zusammenhängen\n- Strukturierte und effiziente Arbeitsweise\n- Gute MS-Office-Kenntnisse\n- Interessiert? Dann nehmen Sie noch heute Kontakt mit uns auf!\nIhre vollständigen Bewerbungsunterlagen senden Sie an Ivo Januth, bewerbung@grischapersonal.ch\nBewerbungen per Post werden berücksichtigt jedoch nicht retourniert.\nIvo Januth steht Ihnen für Fragen gerne zur Verfügung: +41 81 382 82 82.\nWir freuen uns, SIE kennenzulernen!",
+        "fr": "Nous sommes à la recherche d'un lieu de travail motivé ACHETER GERÜSTBAU (h/f/d): Zurich\n• Tâches: - Gestion indépendante des chantiers de construction de l'AVOR à l'acceptation finale - Responsable du respect des normes de sécurité et de qualité sur les chantiers de construction - Coordination et gestion des équipes de montage - Calculs préliminaires et postérieurs, gestion de l'offre, traitement des commandes, étendue et facturation - Renforcement et élargissement de la présence sur le marché, entretien du portefeuille client existant, mise en réseau dans l'industrie et nouvelles acquisitions de clients Profil: - Formation complète dans l'industrie secondaire de construction principale/construction (école de guide de Polier/Builder/FH) ou formation équivalente - Personnalité entrepreneuriale à haute compétence sociale - Expérience de la construction obligatoire - Compétence technique, intérêt pour les contextes d'affaires - Méthodes de travail structurées et efficaces - Bonne connaissance du MS-Office - Intéressé? Contactez-nous aujourd'hui! Vous envoyez vos documents de candidature complets à Ivo Januth, mais les demandes par la poste ne seront pas retournées. Ivo Januth est à votre disposition pour toute question: +41 81 382 82 82. Nous sommes impatients de vous rencontrer!"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://grischapersonal.ch/stellen/?jobid=e1b24c878123#:~:text=BAUF%C3%9CHRER%20GER%C3%9CSTBAU%20(m%2Fw%2Fd)",
+      "source": "Grischa Personal AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T09:11:31.634Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Risorse Umane",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2024-09-30T12:00:00+02:00",
+      "postedDate": "2024-09-30T12:00:00+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://grischapersonal.ch/stellen/?jobid=e1b24c878123#:~:text=BAUF%C3%9CHRER%20GER%C3%9CSTBAU%20(m%2Fw%2Fd)",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "de": [
+          "baufuhrer-gerustbau-m-w-d-zurich-grischapersonal-ch"
+        ],
+        "it": [
+          "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
+          "baufuhrer-gerustbau-m-w-d-zurich-grischapersonal-ch"
+        ],
+        "en": [
+          "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
+          "baufuhrer-gerustbau-m-w-d-zurich-grischapersonal-ch"
+        ],
+        "fr": [
+          "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
+          "baufuhrer-gerustbau-m-w-d-zurich-grischapersonal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "baufuhrer-gerustbau-m-w-d-grischa-personal-ag-zurich",
+        "baufuhrer-gerustbau-m-w-d-zurich-grischapersonal-ch"
+      ],
+      "firstSeenAt": "2026-09-27T05:13:26.242Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-21T09:11:31.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -568,7 +580,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=0a1b3b10e76b#:~:text=METALLBAUMONTEUR%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.639Z",
+      "crawledAt": "2026-12-22T09:11:31.632Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -599,6 +611,12 @@
         ],
         "de": [
           "metallbaumonteur-m-w-d-grischa-personal-ag-graubunden"
+        ],
+        "en": [
+          "metallbaumonteur-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "fr": [
+          "metallbaumonteur-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.241Z",
@@ -618,7 +636,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.639Z",
+      "validThrough": "2027-01-21T09:11:31.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -652,7 +670,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=21d79ad5ccda#:~:text=ISOLEUR%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.637Z",
+      "crawledAt": "2026-12-22T09:11:31.631Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -683,7 +701,11 @@
           "isoleur-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "isolant-h-f-d-grischa-personal-ag-graubunden"
+          "isolant-h-f-d-grischa-personal-ag-graubunden",
+          "isoleur-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "en": [
+          "isoleur-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.240Z",
@@ -703,7 +725,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.637Z",
+      "validThrough": "2027-01-21T09:11:31.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -737,7 +759,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=c17af59addb5#:~:text=HOLZBAU%20POLIER%20%2F%20TECHNIKER%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.635Z",
+      "crawledAt": "2026-12-22T09:11:31.630Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -764,10 +786,12 @@
           "holzbau-polier-techniker-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "wood-construction-polier-techniker-m-f-d-grischa-personal-ag-graubunden"
+          "wood-construction-polier-techniker-m-f-d-grischa-personal-ag-graubunden",
+          "holzbau-polier-techniker-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "polier-de-construction-de-bois-techniker-h-f-d-grischa-personal-ag-graubunden"
+          "polier-de-construction-de-bois-techniker-h-f-d-grischa-personal-ag-graubunden",
+          "holzbau-polier-techniker-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -793,7 +817,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.635Z",
+      "validThrough": "2027-01-21T09:11:31.630Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +851,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=bc5132ca89a7#:~:text=BAUARBEITER%20LAWINENVERBAUUNGEN%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.632Z",
+      "crawledAt": "2026-12-22T09:11:31.625Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -854,10 +878,12 @@
           "bauarbeiter-lawinenverbauungen-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "bauarbeiter-lawinenverbauungen-m-w-d-grischa-personal-ag-graubunden"
+          "bauarbeiter-lawinenverbauungen-m-w-d-grischa-personal-ag-graubunden",
+          "bauarbeiter-lawinenverbauungen-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "bauarbeiter-lawinenverbauungen-m-w-d-grischa-personal-ag-graubunden"
+          "bauarbeiter-lawinenverbauungen-m-w-d-grischa-personal-ag-graubunden",
+          "bauarbeiter-lawinenverbauungen-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -881,7 +907,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.632Z",
+      "validThrough": "2027-01-21T09:11:31.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -915,7 +941,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=97928a1b821f#:~:text=GER%C3%9CSTBAUER%20%2F%20GER%C3%9CSTMONTEUR%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.627Z",
+      "crawledAt": "2026-12-22T09:11:31.624Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -943,13 +969,15 @@
           "gerustbauer-gerustmonteur-efz-m-w-d-zurich-grischapersonal-ch"
         ],
         "en": [
-          "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich"
+          "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich",
+          "gerustbauer-gerustmonteur-efz-m-w-d-zurich-grischapersonal-ch"
         ],
         "de": [
           "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich"
         ],
         "fr": [
-          "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich"
+          "gerustbauer-gerustmonteur-efz-m-w-d-grischa-personal-ag-zurich",
+          "gerustbauer-gerustmonteur-efz-m-w-d-zurich-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.238Z",
@@ -969,7 +997,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.627Z",
+      "validThrough": "2027-01-21T09:11:31.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1003,7 +1031,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=5cd9d69cb14a#:~:text=SANIT%C3%84RINSTALLATEUR%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.626Z",
+      "crawledAt": "2026-12-22T09:11:31.623Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1033,13 +1061,15 @@
           "sanitarinstallateur-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
+          "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden",
+          "sanitarinstallateur-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden"
+          "sanitarinstallateur-efz-m-w-d-grischa-personal-ag-graubunden",
+          "sanitarinstallateur-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.237Z",
@@ -1059,7 +1089,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.626Z",
+      "validThrough": "2027-01-21T09:11:31.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1093,7 +1123,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=34e311e0657c#:~:text=METZGER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.623Z",
+      "crawledAt": "2026-12-22T09:11:31.622Z",
       "addressLocality": "Region Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1123,13 +1153,15 @@
           "metzger-efz-m-w-d-region-chur-grischapersonal-ch"
         ],
         "en": [
-          "metzger-efz-m-w-d-grischa-personal-ag-region-chur"
+          "metzger-efz-m-w-d-grischa-personal-ag-region-chur",
+          "metzger-efz-m-w-d-region-chur-grischapersonal-ch"
         ],
         "de": [
           "metzger-efz-m-w-d-grischa-personal-ag-region-chur"
         ],
         "fr": [
-          "metzger-efz-m-w-d-grischa-personal-ag-region-chur"
+          "metzger-efz-m-w-d-grischa-personal-ag-region-chur",
+          "metzger-efz-m-w-d-region-chur-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.237Z",
@@ -1149,7 +1181,7 @@
       "postalCode": "7000",
       "streetAddress": "Region Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.623Z",
+      "validThrough": "2027-01-21T09:11:31.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1183,7 +1215,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=ee39a05cf019#:~:text=POLIER%20STRASSENBAU%2FTIEFBAU%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.619Z",
+      "crawledAt": "2026-12-22T09:11:31.619Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1215,7 +1247,11 @@
           "polier-strassenbau-tiefbau-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "polier-strassenbau-tiefbau-m-w-d-grischa-personal-ag-graubunden"
+          "polier-strassenbau-tiefbau-m-w-d-grischa-personal-ag-graubunden",
+          "polier-strassenbau-tiefbau-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "en": [
+          "polier-strassenbau-tiefbau-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.234Z",
@@ -1235,7 +1271,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.619Z",
+      "validThrough": "2027-01-21T09:11:31.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1269,7 +1305,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=019125e7f174#:~:text=GER%C3%9CSTBAUER%20EFZ%20MIT%20LKW%2DF%C3%9CHRERSCHEIN%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.619Z",
+      "crawledAt": "2026-12-22T09:11:31.619Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1298,6 +1334,12 @@
         ],
         "de": [
           "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-grischa-personal-ag-zurich"
+        ],
+        "en": [
+          "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-zurich-grischapersonal-ch"
+        ],
+        "fr": [
+          "gerustbauer-efz-mit-lkw-fuhrerschein-m-w-d-zurich-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.235Z",
@@ -1317,7 +1359,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.619Z",
+      "validThrough": "2027-01-21T09:11:31.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1351,7 +1393,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=1e7165c66c1a#:~:text=BAUMASCHINENF%C3%9CHRER%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.616Z",
+      "crawledAt": "2026-12-22T09:11:31.617Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1378,10 +1420,12 @@
           "baumaschinenfuhrer-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "baumaschinenfuhrer-m-w-d-grischa-personal-ag-graubunden"
+          "baumaschinenfuhrer-m-w-d-grischa-personal-ag-graubunden",
+          "baumaschinenfuhrer-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "baumaschinenfuhrer-m-w-d-grischa-personal-ag-graubunden"
+          "baumaschinenfuhrer-m-w-d-grischa-personal-ag-graubunden",
+          "baumaschinenfuhrer-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -1405,7 +1449,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.616Z",
+      "validThrough": "2027-01-21T09:11:31.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1439,7 +1483,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=ba1896af07b7#:~:text=STRASSENBAUER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.614Z",
+      "crawledAt": "2026-12-22T09:11:31.616Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1467,13 +1511,15 @@
           "strassenbauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden"
+          "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden",
+          "strassenbauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden"
+          "strassenbauer-efz-m-w-d-grischa-personal-ag-graubunden",
+          "strassenbauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.233Z",
@@ -1493,7 +1539,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.614Z",
+      "validThrough": "2027-01-21T09:11:31.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1527,7 +1573,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=b54030455bbb#:~:text=VORARBEITER%20ZIMMERMANN%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.612Z",
+      "crawledAt": "2026-12-22T09:11:31.613Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1556,6 +1602,12 @@
         ],
         "de": [
           "vorarbeiter-zimmermann-efz-m-w-d-grischa-personal-ag-graubunden"
+        ],
+        "en": [
+          "vorarbeiter-zimmermann-efz-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "fr": [
+          "vorarbeiter-zimmermann-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.232Z",
@@ -1575,7 +1627,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.612Z",
+      "validThrough": "2027-01-21T09:11:31.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1609,7 +1661,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=0ac7c2b89d28#:~:text=DACHDECKER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.609Z",
+      "crawledAt": "2026-12-22T09:11:31.611Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1640,6 +1692,12 @@
         "de": [
           "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden-thurgau-zurich",
           "dachdecker-efz-m-w-d-grischa-personal-ag-graubunden"
+        ],
+        "en": [
+          "dachdecker-efz-m-w-d-graubunden-thurgau-zurich-grischapersonal-ch"
+        ],
+        "fr": [
+          "dachdecker-efz-m-w-d-graubunden-thurgau-zurich-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.231Z",
@@ -1659,7 +1717,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.609Z",
+      "validThrough": "2027-01-21T09:11:31.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1693,7 +1751,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=9e7f96cbd38c#:~:text=BAUSPENGLER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.606Z",
+      "crawledAt": "2026-12-22T09:11:31.610Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1726,14 +1784,16 @@
         ],
         "en": [
           "bauspengler-efz-m-w-d-grischa-personal-ag-graubunden",
-          "buspengler-efz-m-f-d-grischa-personal-ag-graubunden"
+          "buspengler-efz-m-f-d-grischa-personal-ag-graubunden",
+          "bauspengler-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "bauspengler-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
           "bauspengler-efz-m-w-d-grischa-personal-ag-graubunden",
-          "buspengler-efz-h-f-d-grischa-personal-ag-graubunden"
+          "buspengler-efz-h-f-d-grischa-personal-ag-graubunden",
+          "bauspengler-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.230Z",
@@ -1753,7 +1813,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.606Z",
+      "validThrough": "2027-01-21T09:11:31.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1787,7 +1847,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=0aee309cb88d#:~:text=Maurer%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.604Z",
+      "crawledAt": "2026-12-22T09:11:31.609Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1816,6 +1876,12 @@
         ],
         "de": [
           "maurer-efz-m-w-d-grischa-personal-ag-graubunden"
+        ],
+        "en": [
+          "maurer-efz-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "fr": [
+          "maurer-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.230Z",
@@ -1835,7 +1901,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.604Z",
+      "validThrough": "2027-01-21T09:11:31.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1869,7 +1935,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=42943d2bbf37#:~:text=METALLBAUER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.602Z",
+      "crawledAt": "2026-12-22T09:11:31.608Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1897,13 +1963,15 @@
           "metallbauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden"
+          "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden",
+          "metallbauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden"
+          "metallbauer-efz-m-w-d-grischa-personal-ag-graubunden",
+          "metallbauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.229Z",
@@ -1923,7 +1991,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.602Z",
+      "validThrough": "2027-01-21T09:11:31.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1957,7 +2025,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=f17adb7c9740#:~:text=GRUPPENLEITER%20GER%C3%9CSTBAU%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.596Z",
+      "crawledAt": "2026-12-22T09:11:31.606Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1984,10 +2052,12 @@
           "gruppenleiter-gerustbau-m-w-d-zurich-grischapersonal-ch"
         ],
         "en": [
-          "gruppenleiter-gerustbau-m-w-d-grischa-personal-ag-zurich"
+          "gruppenleiter-gerustbau-m-w-d-grischa-personal-ag-zurich",
+          "gruppenleiter-gerustbau-m-w-d-zurich-grischapersonal-ch"
         ],
         "fr": [
-          "gruppenleiter-gerustbau-m-w-d-grischa-personal-ag-zurich"
+          "gruppenleiter-gerustbau-m-w-d-grischa-personal-ag-zurich",
+          "gruppenleiter-gerustbau-m-w-d-zurich-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -2011,7 +2081,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.596Z",
+      "validThrough": "2027-01-21T09:11:31.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2045,7 +2115,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=ce5a71eb054c#:~:text=ZIMMERMANN%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.595Z",
+      "crawledAt": "2026-12-22T09:11:31.605Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2074,6 +2144,12 @@
         ],
         "de": [
           "zimmermann-efz-m-w-d-grischa-personal-ag-graubunden"
+        ],
+        "en": [
+          "zimmermann-efz-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "fr": [
+          "zimmermann-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.228Z",
@@ -2093,7 +2169,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.595Z",
+      "validThrough": "2027-01-21T09:11:31.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2127,7 +2203,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=6909d4c416b9#:~:text=GIPSER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.593Z",
+      "crawledAt": "2026-12-22T09:11:31.604Z",
       "addressLocality": "7000 Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2156,6 +2232,12 @@
         ],
         "de": [
           "gipser-efz-m-w-d-grischa-personal-ag-7000-chur"
+        ],
+        "en": [
+          "gipser-efz-m-w-d-7000-chur-grischapersonal-ch"
+        ],
+        "fr": [
+          "gipser-efz-m-w-d-7000-chur-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.227Z",
@@ -2175,7 +2257,7 @@
       "postalCode": "7000",
       "streetAddress": "7000 Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.593Z",
+      "validThrough": "2027-01-21T09:11:31.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2209,7 +2291,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=49229573c0b4#:~:text=MALER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.589Z",
+      "crawledAt": "2026-12-22T09:11:31.601Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2237,13 +2319,15 @@
           "maler-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "maler-efz-m-w-d-grischa-personal-ag-graubunden"
+          "maler-efz-m-w-d-grischa-personal-ag-graubunden",
+          "maler-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "maler-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "maler-efz-m-w-d-grischa-personal-ag-graubunden"
+          "maler-efz-m-w-d-grischa-personal-ag-graubunden",
+          "maler-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.225Z",
@@ -2263,7 +2347,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.589Z",
+      "validThrough": "2027-01-21T09:11:31.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2297,7 +2381,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=2a6b2ad6fada#:~:text=FLACHDACHISOLEUR%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.586Z",
+      "crawledAt": "2026-12-22T09:11:31.600Z",
       "addressLocality": "Zürich oder Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2325,6 +2409,12 @@
         ],
         "de": [
           "flachdachisoleur-efz-m-w-d-grischa-personal-ag-zurich-oder-graubunden"
+        ],
+        "en": [
+          "flachdachisoleur-efz-m-w-d-zurich-oder-graubunden-grischapersonal-ch"
+        ],
+        "fr": [
+          "flachdachisoleur-efz-m-w-d-zurich-oder-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.224Z",
@@ -2344,7 +2434,7 @@
       "postalCode": "7000",
       "streetAddress": "Zürich oder Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.586Z",
+      "validThrough": "2027-01-21T09:11:31.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2378,7 +2468,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=adf9c2d321a4#:~:text=SCHREINER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.578Z",
+      "crawledAt": "2026-12-22T09:11:31.596Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2409,7 +2499,11 @@
           "schreiner-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "schreiner-efz-m-w-d-grischa-personal-ag-graubunden"
+          "schreiner-efz-m-w-d-grischa-personal-ag-graubunden",
+          "schreiner-efz-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "en": [
+          "schreiner-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.225Z",
@@ -2429,7 +2523,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.578Z",
+      "validThrough": "2027-01-21T09:11:31.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2463,7 +2557,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=e3367af786da#:~:text=KRANF%C3%9CHRER%20SUVA%20KAT.%20B%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.576Z",
+      "crawledAt": "2026-12-22T09:11:31.594Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2491,6 +2585,12 @@
         ],
         "de": [
           "kranfuhrer-suva-kat-b-m-w-d-grischa-personal-ag-graubunden"
+        ],
+        "en": [
+          "kranfuhrer-suva-kat-b-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "fr": [
+          "kranfuhrer-suva-kat-b-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.222Z",
@@ -2510,7 +2610,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.576Z",
+      "validThrough": "2027-01-21T09:11:31.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2544,7 +2644,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=3bc35678b9c3#:~:text=ELEKTROINSTALLATEUR%20EFZ%20%2F%20MONTAGEELEKTRIKER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.573Z",
+      "crawledAt": "2026-12-22T09:11:31.592Z",
       "addressLocality": "7000 Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2572,6 +2672,12 @@
         ],
         "de": [
           "elektroinstallateur-efz-montageelektriker-efz-m-w-d-grischa-personal-ag-7000-chur"
+        ],
+        "en": [
+          "elektroinstallateur-efz-montageelektriker-efz-m-w-d-7000-chur-grischapersonal-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-efz-montageelektriker-efz-m-w-d-7000-chur-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.221Z",
@@ -2591,7 +2697,7 @@
       "postalCode": "7000",
       "streetAddress": "7000 Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.573Z",
+      "validThrough": "2027-01-21T09:11:31.592Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2625,7 +2731,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=74e180f1a9c7#:~:text=ZEICHNER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.566Z",
+      "crawledAt": "2026-12-22T09:11:31.589Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2652,13 +2758,15 @@
           "zeichner-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "zeichner-efz-m-w-d-grischa-personal-ag-graubunden"
+          "zeichner-efz-m-w-d-grischa-personal-ag-graubunden",
+          "zeichner-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "zeichner-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "zeichner-efz-m-w-d-grischa-personal-ag-graubunden"
+          "zeichner-efz-m-w-d-grischa-personal-ag-graubunden",
+          "zeichner-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.219Z",
@@ -2678,7 +2786,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.566Z",
+      "validThrough": "2027-01-21T09:11:31.589Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2712,7 +2820,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=5da83c901c61#:~:text=BETRIEBSMECHANIKER%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.563Z",
+      "crawledAt": "2026-12-22T09:11:31.587Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2739,10 +2847,12 @@
           "betriebsmechaniker-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "betriebsmechaniker-m-w-d-grischa-personal-ag-graubunden"
+          "betriebsmechaniker-m-w-d-grischa-personal-ag-graubunden",
+          "betriebsmechaniker-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "betriebsmechaniker-m-w-d-grischa-personal-ag-graubunden"
+          "betriebsmechaniker-m-w-d-grischa-personal-ag-graubunden",
+          "betriebsmechaniker-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -2766,7 +2876,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.563Z",
+      "validThrough": "2027-01-21T09:11:31.587Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2800,7 +2910,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=2e4d80201b5a#:~:text=ELEKTRO%2DSICHERHEITSBERATER%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.560Z",
+      "crawledAt": "2026-12-22T09:11:31.585Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2827,10 +2937,12 @@
           "elektro-sicherheitsberater-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "elektro-sicherheitsberater-m-w-d-grischa-personal-ag-graubunden"
+          "elektro-sicherheitsberater-m-w-d-grischa-personal-ag-graubunden",
+          "elektro-sicherheitsberater-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "elektro-sicherheitsberater-m-w-d-grischa-personal-ag-graubunden"
+          "elektro-sicherheitsberater-m-w-d-grischa-personal-ag-graubunden",
+          "elektro-sicherheitsberater-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -2854,7 +2966,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.560Z",
+      "validThrough": "2027-01-21T09:11:31.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2888,7 +3000,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=84cad7e37d95#:~:text=CNC%2DMASCHINENBEDIENER%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.553Z",
+      "crawledAt": "2026-12-22T09:11:31.583Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2915,10 +3027,12 @@
           "cnc-maschinenbediener-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "cnc-maschinenbediener-m-w-d-grischa-personal-ag-graubunden"
+          "cnc-maschinenbediener-m-w-d-grischa-personal-ag-graubunden",
+          "cnc-maschinenbediener-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "cnc-maschinenbediener-m-w-d-grischa-personal-ag-graubunden"
+          "cnc-maschinenbediener-m-w-d-grischa-personal-ag-graubunden",
+          "cnc-maschinenbediener-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -2942,7 +3056,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.553Z",
+      "validThrough": "2027-01-21T09:11:31.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2976,7 +3090,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=a4ee54123d00#:~:text=NETZELEKTIKER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.550Z",
+      "crawledAt": "2026-12-22T09:11:31.581Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3006,13 +3120,15 @@
           "netzelektiker-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden"
+          "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden",
+          "netzelektiker-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden"
+          "netzelektiker-efz-m-w-d-grischa-personal-ag-graubunden",
+          "netzelektiker-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.214Z",
@@ -3032,7 +3148,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.550Z",
+      "validThrough": "2027-01-21T09:11:31.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3066,7 +3182,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=00a110864d90#:~:text=ANLAGEN%2D%20UND%20APPARATEBAUER%20EFZ%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.547Z",
+      "crawledAt": "2026-12-22T09:11:31.579Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3095,13 +3211,15 @@
           "anlagen-und-apparatebauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden"
+          "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden",
+          "anlagen-und-apparatebauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ],
         "de": [
           "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden"
         ],
         "fr": [
-          "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden"
+          "anlagen-und-apparatebauer-efz-m-w-d-grischa-personal-ag-graubunden",
+          "anlagen-und-apparatebauer-efz-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:13:26.213Z",
@@ -3121,7 +3239,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.547Z",
+      "validThrough": "2027-01-21T09:11:31.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3155,7 +3273,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=a5041a2622ca#:~:text=BAUF%C3%9CHRER%20TIEF%2D%20%2F%20STRASSENBAU%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.543Z",
+      "crawledAt": "2026-12-22T09:11:31.577Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3182,10 +3300,12 @@
           "baufuhrer-tief-strassenbau-m-w-d-graubunden-grischapersonal-ch"
         ],
         "en": [
-          "baufuhrer-tief-strassenbau-m-w-d-grischa-personal-ag-graubunden"
+          "baufuhrer-tief-strassenbau-m-w-d-grischa-personal-ag-graubunden",
+          "baufuhrer-tief-strassenbau-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "baufuhrer-tief-strassenbau-m-w-d-grischa-personal-ag-graubunden"
+          "baufuhrer-tief-strassenbau-m-w-d-grischa-personal-ag-graubunden",
+          "baufuhrer-tief-strassenbau-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -3209,7 +3329,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.543Z",
+      "validThrough": "2027-01-21T09:11:31.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3243,7 +3363,7 @@
       "url": "https://grischapersonal.ch/stellen/?jobid=c51cc0441fec#:~:text=CAD%2DZEICHNER%20(m%2Fw%2Fd)",
       "source": "Grischa Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:58:48.539Z",
+      "crawledAt": "2026-12-22T09:11:31.574Z",
       "addressLocality": "Graubünden",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3270,7 +3390,11 @@
           "cad-zeichner-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "cad-zeichner-m-w-d-grischa-personal-ag-graubunden"
+          "cad-zeichner-m-w-d-grischa-personal-ag-graubunden",
+          "cad-zeichner-m-w-d-graubunden-grischapersonal-ch"
+        ],
+        "en": [
+          "cad-zeichner-m-w-d-graubunden-grischapersonal-ch"
         ]
       },
       "previousSlugs": [
@@ -3294,7 +3418,7 @@
       "postalCode": "7000",
       "streetAddress": "Graubünden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:58:48.539Z",
+      "validThrough": "2027-01-21T09:11:31.574Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "prosenectute-ti",
-  "assembledAt": "2026-12-20T23:14:18.124Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:03:32.117Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "prosenectute-ti-d979e745fd71",
@@ -35,7 +35,7 @@
       "url": "https://ti.prosenectute.ch/dam/jcr:8cf58760-f8fd-4d50-bdda-32a602558644/Concorso%20generale%202026_Infermieri.pdf",
       "source": "Pro Senectute Ticino Dedicated Parser (AEM HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:14:12.281Z",
+      "crawledAt": "2026-12-22T09:03:24.985Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -62,10 +62,15 @@
           "concorso-generale-2026-infermieri-prosenectute-ti"
         ],
         "de": [
-          "allgemeine-ausschreibung-2026-pflegekrafte-pro-senectute-ticino-e-moesano-lugano"
+          "allgemeine-ausschreibung-2026-pflegekrafte-pro-senectute-ticino-e-moesano-lugano",
+          "concorso-generale-2026-infermieri-prosenectute-ti"
         ],
         "fr": [
-          "concours-general-2026-infirmier-pro-senectute-ticino-e-moesano-lugano"
+          "concours-general-2026-infirmier-pro-senectute-ticino-e-moesano-lugano",
+          "concorso-generale-2026-infermieri-prosenectute-ti"
+        ],
+        "en": [
+          "concorso-generale-2026-infermieri-prosenectute-ti"
         ]
       },
       "previousSlugs": [
@@ -90,7 +95,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:14:12.281Z",
+      "validThrough": "2027-01-21T09:03:24.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +130,7 @@
       "url": "https://ti.prosenectute.ch/dam/jcr:a071b88f-e067-4c3d-a090-ae4e7a288402/Concorso%20generale%202026%20educatori.pdf",
       "source": "Pro Senectute Ticino Dedicated Parser (AEM HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:14:12.208Z",
+      "crawledAt": "2026-12-22T09:03:24.902Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -146,6 +151,15 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "concorso-generale-2026-educatori-prosenectute-ti"
+        ],
+        "en": [
+          "concorso-generale-2026-educatori-prosenectute-ti"
+        ],
+        "de": [
+          "concorso-generale-2026-educatori-prosenectute-ti"
+        ],
+        "fr": [
           "concorso-generale-2026-educatori-prosenectute-ti"
         ]
       },
@@ -168,7 +182,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:14:12.208Z",
+      "validThrough": "2027-01-21T09:03:24.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +217,7 @@
       "url": "https://ti.prosenectute.ch/dam/jcr:a5bb2937-0e37-4696-b1fe-abe3c778aa15/Concorso%20generale%202026_Assistenti%20Sociali.pdf",
       "source": "Pro Senectute Ticino Dedicated Parser (AEM HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:14:12.138Z",
+      "crawledAt": "2026-12-22T09:03:24.782Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -233,13 +247,16 @@
           "concorso-generale-2026-assistenti-sociali-prosenectute-ti"
         ],
         "en": [
-          "general-contest-2025-social-workers-pro-senectute-ticino-e-moesano-lugano"
+          "general-contest-2025-social-workers-pro-senectute-ticino-e-moesano-lugano",
+          "concorso-generale-2026-assistenti-sociali-prosenectute-ti"
         ],
         "de": [
-          "allgemeine-ausschreibung-2025-sozialarbeiter-pro-senectute-ticino-e-moesano-lugano"
+          "allgemeine-ausschreibung-2025-sozialarbeiter-pro-senectute-ticino-e-moesano-lugano",
+          "concorso-generale-2026-assistenti-sociali-prosenectute-ti"
         ],
         "fr": [
-          "concours-general-2025-assistants-sociaux-pro-senectute-ticino-e-moesano-lugano"
+          "concours-general-2025-assistants-sociaux-pro-senectute-ticino-e-moesano-lugano",
+          "concorso-generale-2026-assistenti-sociali-prosenectute-ti"
         ]
       },
       "previousSlugs": [
@@ -267,7 +284,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:14:12.138Z",
+      "validThrough": "2027-01-21T09:03:24.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +319,7 @@
       "url": "https://ti.prosenectute.ch/dam/jcr:23640a07-34bb-4681-90f3-c7d9ee01290a/Concorso%20generale%202026_Op.socio-assistenziali.pdf",
       "source": "Pro Senectute Ticino Dedicated Parser (AEM HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T23:14:12.030Z",
+      "crawledAt": "2026-12-22T09:03:24.625Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -323,6 +340,15 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "concorso-generale-2026-op-socio-assistenziali-prosenectute-ti"
+        ],
+        "en": [
+          "concorso-generale-2026-op-socio-assistenziali-prosenectute-ti"
+        ],
+        "de": [
+          "concorso-generale-2026-op-socio-assistenziali-prosenectute-ti"
+        ],
+        "fr": [
           "concorso-generale-2026-op-socio-assistenziali-prosenectute-ti"
         ]
       },
@@ -345,7 +371,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:14:12.030Z",
+      "validThrough": "2027-01-21T09:03:24.625Z",
       "validThroughSource": "last-observed-window"
     }
   ]

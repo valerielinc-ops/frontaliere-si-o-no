@@ -2484,19 +2484,27 @@
       "interaction-designer-sonova-ch",
       "designer-di-interazione-sonova-staefa",
       "conception-de-l-interaction-sonova-staefa",
-      "interaction-designer-sonova-staefa"
+      "interaction-designer-sonova-staefa",
+      "designer-dell-interazione-sonova-staefa",
+      "designer-d-interaction-sonova-staefa",
+      "interaktionsdesigner-sonova-staefa"
     ],
     "previousSlugsByLocale": {
       "it": [
         "interaction-designer-sonova-ch",
-        "designer-di-interazione-sonova-staefa"
+        "designer-di-interazione-sonova-staefa",
+        "designer-dell-interazione-sonova-staefa"
       ],
       "en": [
         "interaction-designer-sonova-staefa"
       ],
       "fr": [
         "interaction-designer-sonova-ch",
-        "conception-de-l-interaction-sonova-staefa"
+        "conception-de-l-interaction-sonova-staefa",
+        "designer-d-interaction-sonova-staefa"
+      ],
+      "de": [
+        "interaktionsdesigner-sonova-staefa"
       ]
     },
     "postalCode": "8001",
@@ -2517,9 +2525,39 @@
       },
       "fr": {
         "interaction-designer-sonova-ch": "ZH",
-        "conception-de-l-interaction-sonova-staefa": "ZH"
+        "conception-de-l-interaction-sonova-staefa": "ZH",
+        "designer-d-interaction-sonova-staefa": "ZH"
+      },
+      "de": {
+        "interaktionsdesigner-sonova-staefa": "ZH"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "designer-dell-interazione-sonova-staefa",
+        "path": "/cerca-lavoro-ticino/designer-dell-interazione-sonova-staefa",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "designer-dell-interazione-sonova-staefa",
+        "path": "/en/find-jobs-zurich/designer-dell-interazione-sonova-staefa",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "designer-dell-interazione-sonova-staefa",
+        "path": "/de/jobs-in-zurich/designer-dell-interazione-sonova-staefa",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "designer-dell-interazione-sonova-staefa",
+        "path": "/fr/trouver-emploi-zurich/designer-dell-interazione-sonova-staefa",
+        "canton": "ZH"
+      }
+    ]
   },
   {
     "slug": "scienziato-dei-dati-m-f-d-sonova-staefa-switzerland",
