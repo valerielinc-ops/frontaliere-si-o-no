@@ -1,6 +1,6 @@
 import { LINKEDIN_REST_VERSION } from '../lib/linkedin-links.mjs';
 import { verifyExactSocialPublishedPost } from '../lib/social-publish-reconciliation.mjs';
-import { apiJson, apiRequest, sleep, VideoApiError } from './http.mjs';
+import { apiJson, apiRequest, sleep, urlShape, VideoApiError } from './http.mjs';
 
 const REST = 'https://api.linkedin.com/rest';
 const MEMBER = /^urn:li:person:[-\w]+$/u;
@@ -22,6 +22,15 @@ export async function linkedinTokenStatus({ token, clientId, clientSecret, now, 
   return { expiring: expiry - now.getTime() <= WARNING_MS, daysLeft: Math.floor((expiry - now.getTime()) / 86_400_000) };
 }
 
+/**
+ * `commentary` di /rest/posts è in «little text format»: i caratteri riservati
+ * vanno preceduti da backslash, altrimenti il testo può uscire troncato (un
+ * ruolo con «(m/f/d)»). Un `#parola` resta un hashtag.
+ */
+export function linkedinLittleText(text) {
+  return String(text).replace(/(#[\p{L}\p{N}_]+)|([\\|{}@[\]()<>#*_~])/gu, (match, hashtag, reserved) => hashtag ?? `\\${reserved}`);
+}
+
 export function linkedinUploadParts(instructions, byteLength) {
   if (!Array.isArray(instructions) || !instructions.length) throw new VideoApiError('Intervalli LinkedIn mancanti');
   let next = 0;
@@ -38,7 +47,7 @@ export function linkedinUploadParts(instructions, byteLength) {
     }
     if (url.origin !== 'https://www.linkedin.com' || url.username || url.password || url.hash
         || !/^\/dms-uploads\/[^/]+\/uploadedVideo$/u.test(url.pathname)) {
-      throw new VideoApiError('Endpoint di upload LinkedIn inatteso');
+      throw Object.assign(new VideoApiError('Endpoint di upload LinkedIn inatteso'), { detail: urlShape(uploadUrl) });
     }
     // LinkedIn può indicare la fine del blocco da 4 MiB anche quando
     // l'ultima parte contiene meno byte (esempio ufficiale a parte unica).
@@ -108,7 +117,7 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
     const posted = await apiRequest(fetchImpl, 'Pubblica post video LinkedIn', `${REST}/posts`, {
       method: 'POST', headers: json, body: JSON.stringify({
         author: accountId,
-        commentary: caption,
+        commentary: linkedinLittleText(caption),
         visibility: 'PUBLIC',
         distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
         content: { media: { id: mediaId } },

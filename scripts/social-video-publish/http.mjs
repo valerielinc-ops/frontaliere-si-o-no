@@ -22,6 +22,21 @@ const PHASES = new Map([
   ['LinkedIn non ha confermato il completamento del media', 'li-read'],
 ]);
 
+// Solo le parti fisse di un percorso di upload, e quelle di al massimo tre lettere: ogni altro segmento è un identificativo.
+const KNOWN_SEGMENT = /^(?:dms-uploads|uploadedVideo|video-upload|v\d{1,3}(?:\.\d{1,3})?|[a-z]{0,3})$/u;
+
+/** Forma di un URL di upload per la diagnostica: niente query, niente identificativi. */
+export function urlShape(value) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return 'assente o non è un URL';
+  }
+  const path = url.pathname.split('/').map((part) => (KNOWN_SEGMENT.test(part) ? part : '…')).join('/');
+  return `${url.protocol}//${url.host}${path}`;
+}
+
 export class VideoApiError extends Error {
   constructor(operation, response, reason = 'validation') {
     super(`${operation}: risposta API non conclusiva o negativa${response ? ` (HTTP ${response.status})` : ''}`);

@@ -1,8 +1,22 @@
 import { GRAPH_API, GRAPH_API_VERSION } from '../lib/instagram-graph-constants.mjs';
 import { verifyExactSocialPublishedPost } from '../lib/social-publish-reconciliation.mjs';
-import { apiJson, sleep, VideoApiError } from './http.mjs';
+import { apiJson, sleep, urlShape, VideoApiError } from './http.mjs';
 
 const FACEBOOK_ID = /^\d{5,32}$/u;
+
+// L'upload va sempre sull'URL costruito qui sotto: quello della risposta serve
+// solo da controllo, quindi conta che sia l'host giusto e lo stesso media, non
+// la versione Graph nel percorso.
+function isReelUploadUrl(value, mediaId) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  return url.origin === 'https://rupload.facebook.com' && !url.username && !url.password && !url.hash
+    && new RegExp(`^/video-upload/v\\d+\\.\\d+/${mediaId}$`, 'u').test(url.pathname);
+}
 
 export function facebookReels({ accountId, token, fetchImpl = fetch, wait = sleep }) {
   if (!FACEBOOK_ID.test(accountId ?? '') || !token) throw new Error('Credenziale Facebook Page assente');
@@ -78,7 +92,20 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
     reconcile,
     async inspectDryRecovery(state) {
       if (state.mediaId === undefined) return { archivable: true };
-      return { proof: await reconcile(state) };
+      try {
+        return { proof: await reconcile(state) };
+      } catch (error) {
+        if (!FACEBOOK_ID.test(state.mediaId ?? '')) throw error;
+        // Una bozza il cui upload non è mai finito non diventerà una prova né un
+        // post: si archivia, come il media LinkedIn rimasto in attesa.
+        const draft = await apiJson(fetchImpl, 'Leggi bozza Facebook', `${GRAPH_API}/${state.mediaId}?fields=id,from,published,status`, { headers: auth });
+        const uploading = draft.status?.uploading_phase?.status;
+        if (draft.id === state.mediaId && draft.published === false && String(draft.from?.id) === accountId
+            && typeof uploading === 'string' && uploading !== 'complete') {
+          return { archivable: true };
+        }
+        throw error;
+      }
     },
     async resumeMediaPreparation({ mediaId, pendingVideo, pendingCaption, uploadConfirmed, checkpoint, download }) {
       if (!FACEBOOK_ID.test(mediaId ?? '') || !pendingVideo || typeof pendingCaption !== 'string') {
@@ -97,9 +124,10 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
       });
       const mediaId = start.video_id;
       if (!FACEBOOK_ID.test(mediaId ?? '')) throw new VideoApiError('ID Reel Facebook mancante');
-      const uploadUrl = `https://rupload.facebook.com/video-upload/${GRAPH_API_VERSION}/${mediaId}`;
       await checkpoint({ mediaId });
-      if (start.upload_url !== uploadUrl) throw new VideoApiError('Endpoint di upload Reel Facebook inatteso');
+      if (!isReelUploadUrl(start.upload_url, mediaId)) {
+        throw Object.assign(new VideoApiError('Endpoint di upload Reel Facebook inatteso'), { detail: urlShape(start.upload_url) });
+      }
       if (mode === 'live') {
         await checkpoint(
           { stage: 'media-preparation', pendingCaption: caption, pendingVideo: video },
