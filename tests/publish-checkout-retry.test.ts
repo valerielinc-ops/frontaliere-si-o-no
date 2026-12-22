@@ -7,7 +7,7 @@ import YAML from 'yaml';
 // (blob:none) checkout: "could not fetch <sha> from promisor remote" after a
 // 300 s connection timeout. actions/checkout does not retry that step, so every
 // sparse checkout of the publisher workflows carries a bounded retry.
-const WORKFLOWS = ['deploy-publish.yml', 'post-deploy-validate-dist.yml'];
+const WORKFLOWS = ['deploy-publish.yml', 'post-deploy-validate-dist.yml', 'post-deploy-validate-live.yml'];
 
 // Worst case of one sparse checkout: the 300 s the action can hang, the wait of 10 s,
 // a round of 60 s fetch + 90 s checkout, the wait of 30 s and a second round.
@@ -32,12 +32,17 @@ const MEASURED_WORK_SECONDS: Record<string, number> = {
   'report-failure': 15,
   'fast-gate': 82,
   'validate-dist-report': 20,
+  // Run 50791949841 (21-12-2026), checkout excluded.
+  'validate-live': 220,
 };
 
 // Jobs whose non-checkout work is bounded by a `timeout-minutes` on the step itself.
 const HARD_CAPPED_STEPS: Record<string, { step: string; seconds: number }> = {
   'recover-legacy-publish-contract': { step: 'Enqueue one current build for the legacy source contract', seconds: 300 },
 };
+
+// A job without `timeout-minutes` gets GitHub's own limit.
+const GITHUB_DEFAULT_TIMEOUT_MINUTES = 360;
 
 // timeout >= retry budget of every sparse checkout + twice the longest measured work + 300 s.
 const requiredSeconds = (checkouts: number, measured: number) => checkouts * CHECKOUT_WORST_CASE_SECONDS + 2 * measured + 300;
@@ -49,7 +54,7 @@ function sparseCheckouts(file: string) {
     const steps: any[] = definition.steps ?? [];
     steps.forEach((step, index) => {
       if (String(step.uses ?? '').startsWith('actions/checkout@') && step.with?.['sparse-checkout']) {
-        rows.push({ job, step, next: steps[index + 1], minutes: Number(definition['timeout-minutes']) });
+        rows.push({ job, step, next: steps[index + 1], minutes: Number(definition['timeout-minutes'] ?? GITHUB_DEFAULT_TIMEOUT_MINUTES) });
       }
     });
   }

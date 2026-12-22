@@ -248,7 +248,9 @@ describe('deploy IT build-to-publish handoff', () => {
       .toBe('${{ fromJSON(needs.resolve-publish-receipts.outputs.pending_it_groups) }}');
     expect([...IT_SHARD_GROUP_IDS]).toEqual(['zurigo', 'svizzera', 'small-1', 'small-2', 'small-3', 'small-4']);
     expect([].concat(groups.needs)).toContain('publish-it-cdn');
-    expect([].concat(publish.jobs['publish-nonit-shards'].needs)).toContain('publish-it-cdn');
+    // The tail prepares its locale in parallel with the CDN job and waits for it
+    // in `cdn-gate`, see tests/deploy-publish-tail-critical-path.test.ts.
+    expect([].concat(publish.jobs['publish-nonit-shards'].needs)).not.toContain('publish-it-cdn');
     expect(cdn.concurrency).toMatchObject({ group: 'it-cdn-assets-publish', 'cancel-in-progress': false });
     expect(groups.concurrency).toMatchObject({
       group: 'it-section-tail-${{ matrix.group }}',
