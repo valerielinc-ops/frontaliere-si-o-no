@@ -118,6 +118,10 @@ describe('gate del tentativo upstream', () => {
     }
   }
 
+  it('considera anche il builder rosso a metà: decide il passo della coda', () => {
+    expect(workflow).toContain("github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'");
+  });
+
   it.each([
     ['dry con RC live', [{ jobs: [{ steps: [queue('skipped')] }] }], false],
     ['passo assente', [{ jobs: [{ steps: [] }] }], false],

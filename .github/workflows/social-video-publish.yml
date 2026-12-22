@@ -35,7 +35,11 @@ permissions: {}
 
 jobs:
   upstream:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    # Il builder chiude in rosso anche quando un solo contenuto non nasce: gli altri sono accodati lo stesso.
+    # Chi decide se c'è qualcosa da pubblicare è il passo della coda, verificato qui sotto.
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' &&
+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
     permissions:
       actions: read
     runs-on: ubuntu-latest
