@@ -25,7 +25,7 @@ import * as qa from '../scripts/social-video/lib/qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { normalizeSpokenValues } from '../scripts/social-video/lib/asr-checks.mjs';
 // @ts-expect-error moduli .mjs senza tipi
-import { paceCedarLongVoice, renderSfxTrack } from '../scripts/social-video/lib/audio.mjs';
+import { paceCedarLongVoice, readWavMono, renderSfxTrack } from '../scripts/social-video/lib/audio.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { writeWav } from '../scripts/social-video/lib/wav.mjs';
 // @ts-expect-error moduli .mjs senza tipi
@@ -89,6 +89,64 @@ describe('tempo della singola presa Cedar long', () => {
       expect(transcode).toHaveBeenCalledExactlyOnceWith(['-y', '-i', cedar.wavPath, '-af', 'atempo=1.091385', '-c:a', 'pcm_s16le', outPath]);
       expect(result.voice).toMatchObject({ wavPath: outPath, durationMs: 85_870, diagnostics: voice.diagnostics });
       expect(result.voice.words).toBeUndefined();
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('misura la presa da 96,50 s e conserva PCM, inizio e coda prima di atempo', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-long-pauses-'));
+    try {
+      const wavPath = path.join(dir, 'cedar.wav');
+      const outPath = path.join(dir, 'paced.wav');
+      const samples = new Float32Array(96_500).fill(0.25);
+      samples.fill(0.002, 0, 700);
+      samples.fill(-0.002, 95_800);
+      samples.fill(0.003, 1500, 2049);
+      samples.fill(-0.007, 3000, 3620);
+      for (let i = 1; i <= 15; i++) samples.fill(0, i * 5500, i * 5500 + 620);
+      writeWav(wavPath, samples, 1000);
+      const original = readWavMono(wavPath).samples;
+      const transcode = vi.fn(async (args: string[]) => {
+        const trimmed = readWavMono(args[2]).samples;
+        const nonzero = (pcm: Float32Array) => pcm.filter((sample) => sample !== 0);
+        expect(Buffer.from(nonzero(trimmed).buffer).equals(Buffer.from(nonzero(original).buffer))).toBe(true);
+        expect(trimmed.subarray(0, 4000)).toEqual(original.subarray(0, 4000));
+        expect(trimmed.subarray(-700)).toEqual(original.subarray(-700));
+        const pauseSizes = Array.from(trimmed.keys())
+          .filter((i) => trimmed[i] === 0 && trimmed[i - 1] !== 0)
+          .map((i) => trimmed.subarray(i).findIndex((sample: number) => sample !== 0));
+        expect(pauseSizes).toHaveLength(15);
+        expect(Math.min(...pauseSizes)).toBeGreaterThanOrEqual(450);
+        expect(original.length - trimmed.length).toBeCloseTo(2268, 0);
+        expect(args[4]).toMatch(/^atempo=1\.09/);
+        writeWav(outPath, new Float32Array(Math.round(trimmed.length / Number(args[4].slice(7)))), 1000);
+      });
+      const result = await paceCedarLongVoice({ ...cedar, wavPath, durationMs: 96_500 }, { ...options, outPath, transcode });
+      expect(result.tempo).toBeLessThanOrEqual(1.1);
+      expect(result.voice.durationMs + 1600).toBeLessThanOrEqual(88_000);
+      expect(transcode).toHaveBeenCalledOnce();
+      expect(fs.existsSync(path.join(dir, 'paced.wav.silence-trimmed.wav'))).toBe(false);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('rifiuta una presa da 96,50 s con pause interne insufficienti', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-short-pauses-'));
+    try {
+      const wavPath = path.join(dir, 'cedar.wav');
+      const outPath = path.join(dir, 'paced.wav');
+      const samples = new Float32Array(96_500).fill(0.25);
+      samples.fill(0, 0, 1900);
+      samples.fill(0, 4000, 4549);
+      samples.fill(0, 7000, 7600);
+      samples.fill(0, 94_600);
+      writeWav(wavPath, samples, 1000);
+      const transcode = vi.fn();
+      await expect(paceCedarLongVoice({ ...cedar, wavPath, durationMs: 96_500 }, { ...options, outPath, transcode })).rejects.toThrow(/oltre il cap 1\.10×/);
+      expect(transcode).not.toHaveBeenCalled();
+      expect(fs.readdirSync(dir)).toEqual(['cedar.wav']);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
