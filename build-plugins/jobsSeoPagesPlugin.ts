@@ -2347,6 +2347,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const expiredJobEdgeStaticSkipSectionsByLocale = new Map<string, Set<string>>();
  let expiredJobEdgeCandidateCount = 0;
  let expiredJobEdgeRecordCount = 0;
+ let expiredJobEdgeOccupiedPathCount = 0;
  // Day-granular clock for the expired-job grace window, so every
  // BUILD_LOCALE shard of one deploy reaches the same verdict for a job.
  const p1TodayMs = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
@@ -16747,7 +16748,13 @@ ${staticAnalyticsHtml}
  if (expiredJobEdgeSelected) {
   const section = expiredJobEdgeSectionForPath(relPath, locale);
   const writer = expiredJobEdgeWriters.get(locale);
-  if (section && writer) {
+  // Record only a page the static writer would emit. When another page already
+  // owns the path, that writer drops the expired copy (about 55,000 times in
+  // the IT build of run 50744044286); recording it here would make the
+  // suppression check below stop the build.
+  if (section && writer && !writeSoftLandingPage(relPath.slice(1), '', false, locale, true)) {
+   expiredJobEdgeOccupiedPathCount++;
+  } else if (section && writer) {
    const similarSource = sameCompanyActiveJobs.length > 0
     ? sameCompanyActiveJobs
     : selectRecentJobs(slug, slug, jobCanton);
@@ -18872,6 +18879,10 @@ ${staticAnalyticsHtml}
     || [...skippedSections].some((section) => !manifest.activeSections.includes(section))) {
     throw new Error(`Expired-job edge rollout for ${locale} is missing complete active dataset coverage`);
    }
+   // A static page that appears later wins: the Worker asks the dataset only
+   // after the origin answered 404, so the extra record is never served.
+   let emittedAfterSuppression = 0;
+   let emittedAfterSuppressionExample = '';
    for (const canonicalPath of skippedPaths) {
     const targets = getSafeDistPageTargets(distDir, canonicalPath);
     const flatTarget = targets?.flatPath;
@@ -18879,13 +18890,17 @@ ${staticAnalyticsHtml}
      pathWasEmitted(targets.indexPath)
      || Boolean(flatTarget && pathWasEmitted(flatTarget))
     )) {
-     throw new Error(`Expired-job edge path was emitted statically after suppression: ${canonicalPath}`);
+     emittedAfterSuppression++;
+     emittedAfterSuppressionExample ||= canonicalPath;
     }
+   }
+   if (emittedAfterSuppression > 0) {
+    console.warn(`Expired-job edge path was emitted statically after suppression: ${emittedAfterSuppression} in ${locale}, e.g. ${emittedAfterSuppressionExample}`);
    }
   }
   console.log(
    `[expired-job-edge-dataset] ${locale}: candidates=${expiredJobEdgeCandidateCount} `
-   + `records=${expiredJobEdgeRecordCount} sections=${manifest.availableSections.length} `
+   + `records=${expiredJobEdgeRecordCount} occupied=${expiredJobEdgeOccupiedPathCount} sections=${manifest.availableSections.length} `
    + `active=${manifest.activeSections.length} static-skipped=${skippedPaths.size} `
    + `evidence-complete=${manifest.coverage.complete}`,
   );

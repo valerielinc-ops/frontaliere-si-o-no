@@ -59,7 +59,10 @@ describe('expired job edge R2 publisher plan', () => {
     const staticSkipCheck = plugin.indexOf('Expired-job edge rollout cannot remove a path already claimed by another page:', staticSkip);
     const finalManifestCheck = plugin.indexOf('Expired-job edge path was emitted statically after suppression:');
     expect(plugin.slice(staticSkip, staticSkipCheck)).toContain('pathWasEmitted(targets.indexPath)');
-    expect(plugin.slice(finalManifestCheck - 300, finalManifestCheck)).toContain('pathWasEmitted(targets.indexPath)');
+    expect(plugin.slice(finalManifestCheck - 500, finalManifestCheck)).toContain('pathWasEmitted(targets.indexPath)');
+    // A path owned by another page is never recorded, so it cannot trip the check above.
+    const freePathCheck = plugin.lastIndexOf("!writeSoftLandingPage(relPath.slice(1), '', false, locale, true)", edgeRecord);
+    expect(freePathCheck).toBeGreaterThan(plugin.lastIndexOf('if (expiredJobEdgeSelected) {', edgeRecord));
     expect(plugin).toContain('const pathWasEmitted = (filePath: string): boolean => pathWasClaimed(filePath) || fs.existsSync(filePath);');
   });
 
