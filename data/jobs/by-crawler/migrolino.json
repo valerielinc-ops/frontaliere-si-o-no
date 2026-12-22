@@ -2150,12 +2150,12 @@
     },
     {
       "id": "migrolino-c367efd21f00",
-      "slug": "verkaufsmitarbeiter-in-migrolino-pfaffikon-zh",
+      "slug": "addetto-a-alle-vendite-migrolino-pfaffikon-zh",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-migrolino-pfaffikon-zh",
-        "it": "verkaufsmitarbeiter-in-migrolino-pfaffikon-zh",
-        "en": "verkaufsmitarbeiter-in-migrolino-pfaffikon-zh",
-        "fr": "verkaufsmitarbeiter-in-migrolino-pfaffikon-zh"
+        "it": "addetto-a-alle-vendite-migrolino-pfaffikon-zh",
+        "en": "sales-associate-migrolino-pfaffikon-zh",
+        "fr": "collaborateur-rice-de-vente-migrolino-pfaffikon-zh"
       },
       "company": "migrolino",
       "companyKey": "migrolino",
@@ -2217,7 +2217,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:27:12.026Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:27:12.026Z"
+      "firstSeenAt": "2026-12-21T22:27:12.026Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-pfaffikon-zh"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-migrolino-pfaffikon-zh"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-migrolino-pfaffikon-zh"
+        ]
+      }
     }
   ]
 }

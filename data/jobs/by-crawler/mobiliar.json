@@ -282,7 +282,7 @@
       "slugByLocale": {
         "it": "apprentissage-d-employe-e-de-commerce-cfc-2027-die-mobiliar-saignelegier",
         "en": "business-employee-learning-swc-2027-die-mobiliar-saignelegier",
-        "de": "apprentissage-d-employe-e-de-commerce-cfc-2027-mobiliar-ch",
+        "de": "kaufmann-frau-efz-in-ausbildung-2027-die-mobiliar-saignelegier",
         "fr": "apprentissage-d-employe-e-de-commerce-cfc-2027-mobiliar-ch"
       },
       "company": "die Mobiliar",
@@ -336,8 +336,12 @@
         ],
         "en": [
           "apprentissage-d-employe-e-de-commerce-cfc-2027-mobiliar-ch"
+        ],
+        "de": [
+          "apprentissage-d-employe-e-de-commerce-cfc-2027-mobiliar-ch"
         ]
       },
+      "needsRetranslation": true,
       "firstSeenAt": "2026-10-06T09:18:15.397Z",
       "salaryMin": 72000,
       "salaryMax": 110500,
@@ -356,8 +360,7 @@
       "streetAddress": "Saignelégier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T23:00:47.739Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mobiliar-f61e2b2fedac",

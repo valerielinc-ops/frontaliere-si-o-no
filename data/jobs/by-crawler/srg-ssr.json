@@ -4444,8 +4444,8 @@
       "slugByLocale": {
         "de": "redaktor-in-und-produzent-in-club-srg-ssr-zurich",
         "it": "redaktor-in-e-produzent-in-club-srg-ssr-zurich",
-        "en": "redaktor-in-und-produzent-in-club-srg-ssr-zurich",
-        "fr": "redaktor-in-und-produzent-in-club-srg-ssr-zurich"
+        "en": "editor-and-producer-club-srg-ssr-zurich",
+        "fr": "redacteur-rice-et-producteur-rice-club-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -4511,6 +4511,12 @@
       "previousSlugsByLocale": {
         "it": [
           "redaktor-in-und-produzent-in-club-srg-ssr-zurich"
+        ],
+        "en": [
+          "redaktor-in-und-produzent-in-club-srg-ssr-zurich"
+        ],
+        "fr": [
+          "redaktor-in-und-produzent-in-club-srg-ssr-zurich"
         ]
       },
       "previousSlugs": [
@@ -4537,12 +4543,12 @@
     },
     {
       "id": "srg-ssr-4563987e4142",
-      "slug": "praktikant-in-redaktion-club-srg-ssr-zurich",
+      "slug": "tirocinante-redazione-club-srg-ssr-zurich",
       "slugByLocale": {
         "de": "praktikant-in-redaktion-club-srg-ssr-zurich",
-        "it": "praktikant-in-redaktion-club-srg-ssr-zurich",
-        "en": "praktikant-in-redaktion-club-srg-ssr-zurich",
-        "fr": "praktikant-in-redaktion-club-srg-ssr-zurich"
+        "it": "tirocinante-redazione-club-srg-ssr-zurich",
+        "en": "editorial-intern-club-srg-ssr-zurich",
+        "fr": "stagiaire-en-redaction-club-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -4622,7 +4628,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T22:23:07.924Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:23:07.924Z"
+      "firstSeenAt": "2026-12-21T22:23:07.924Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-redaktion-club-srg-ssr-zurich"
+        ],
+        "en": [
+          "praktikant-in-redaktion-club-srg-ssr-zurich"
+        ],
+        "fr": [
+          "praktikant-in-redaktion-club-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-534af807d63f",

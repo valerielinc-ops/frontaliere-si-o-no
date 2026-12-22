@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "asanti-ch-059fa0d5e9fe",
-      "slug": "mechanikpraktiker-afp-m-w-d-asanti-ag-8962-bergdietikon",
+      "slug": "operatore-meccanico-eba-m-f-d-asanti-ag-8962-bergdietikon",
       "slugByLocale": {
         "de": "mechanikpraktiker-eba-m-w-d-8962-bergdietikon-asanti-ch-ch",
-        "it": "mechanikpraktiker-afp-m-w-d-asanti-ag-8962-bergdietikon",
+        "it": "operatore-meccanico-eba-m-f-d-asanti-ag-8962-bergdietikon",
         "en": "mechanical-practitioner-eba-m-f-d-asanti-ag-8962-bergdietikon",
         "fr": "mecanicien-eba-h-f-d-asanti-ag-8962-bergdietikon"
       },
@@ -75,24 +75,33 @@
       "firstSeenAt": "2026-12-21T23:20:53.152Z",
       "previousSlugsByLocale": {
         "it": [
-          "mechanikpraktiker-eba-m-w-d-8962-bergdietikon-asanti-ch-ch"
+          "mechanikpraktiker-eba-m-w-d-8962-bergdietikon-asanti-ch-ch",
+          "mechanikpraktiker-afp-m-w-d-asanti-ag-8962-bergdietikon"
         ],
         "en": [
+          "mechanikpraktiker-afp-m-w-d-asanti-ag-8962-bergdietikon",
           "mechanikpraktiker-eba-m-w-d-8962-bergdietikon-asanti-ch-ch"
         ],
         "fr": [
+          "mechanikpraktiker-afp-m-w-d-asanti-ag-8962-bergdietikon",
           "mechanikpraktiker-eba-m-w-d-8962-bergdietikon-asanti-ch-ch"
+        ],
+        "de": [
+          "mechanikpraktiker-afp-m-w-d-asanti-ag-8962-bergdietikon"
         ]
-      }
+      },
+      "previousSlugs": [
+        "mechanikpraktiker-afp-m-w-d-asanti-ag-8962-bergdietikon"
+      ]
     },
     {
       "id": "asanti-ch-e8137dc40e0e",
-      "slug": "betreuer-in-privatkunden-80-100-bank-8000-zurich-asanti-ch-ch",
+      "slug": "consulente-clientela-privata-80-100-banca-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "betreuer-in-privatkunden-80-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "betreuer-in-privatkunden-80-100-bank-8000-zurich-asanti-ch-ch",
-        "en": "betreuer-in-privatkunden-80-100-bank-8000-zurich-asanti-ch-ch",
-        "fr": "betreuer-in-privatkunden-80-100-bank-8000-zurich-asanti-ch-ch"
+        "it": "consulente-clientela-privata-80-100-banca-asanti-ag-8000-zurich",
+        "en": "private-customer-advisor-80-100-bank-asanti-ag-8000-zurich",
+        "fr": "conseiller-conseillere-clientele-privee-80-100-banque-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -154,16 +163,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:20:53.146Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:20:53.146Z"
+      "firstSeenAt": "2026-12-21T23:20:53.146Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betreuer-in-privatkunden-80-100-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "betreuer-in-privatkunden-80-100-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "betreuer-in-privatkunden-80-100-bank-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-d6d3e517662f",
-      "slug": "assistent-in-ceo-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+      "slug": "assistente-del-ceo-100-con-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "assistent-in-ceo-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "it": "assistent-in-ceo-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "en": "assistent-in-ceo-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "fr": "assistent-in-ceo-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        "it": "assistente-del-ceo-100-con-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
+        "en": "assistant-to-ceo-100-banking-experience-required-asanti-ag-8000-zurich",
+        "fr": "assistant-e-du-ceo-100-experience-bancaire-obligatoire-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -225,7 +245,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T23:20:53.144Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:20:53.144Z"
+      "firstSeenAt": "2026-12-21T23:20:53.144Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-ceo-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "assistent-in-ceo-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "assistent-in-ceo-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-1043867d8c76",

@@ -4879,9 +4879,9 @@
       "id": "spitaeler-schaffhausen-0d11f543afed",
       "slug": "specialista-in-servizi-hr-e-consulenza-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
+        "de": "fachspezialist-in-hr-services-amp-beratung-spitaeler-schaffhausen-schaffhausen",
         "it": "specialista-in-servizi-hr-e-consulenza-spitaler-schaffhausen-schaffhausen",
         "en": "hr-services-advisory-specialist-spitaler-schaffhausen-schaffhausen",
-        "de": "fachspezialist-in-hr-services-amp-beratung-spitaeler-schaffhausen-schaffhausen",
         "fr": "specialiste-rh-services-et-conseil-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -4960,12 +4960,12 @@
     },
     {
       "id": "spitaeler-schaffhausen-e9dfdc6a0989",
-      "slug": "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen",
+      "slug": "consulente-senior-hr-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
-        "it": "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen",
-        "en": "senior-hr-consultant-spitaler-schaffhausen-schaffhausen",
         "de": "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
-        "fr": "senior-ressources-humaines-berater-in-spitaler-schaffhausen-schaffhausen"
+        "it": "consulente-senior-hr-spitaler-schaffhausen-schaffhausen",
+        "en": "senior-hr-consultant-spitaler-schaffhausen-schaffhausen",
+        "fr": "conseiller-conseillere-rh-senior-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -5028,17 +5028,26 @@
       "firstSeenAt": "2026-12-21T23:34:39.440Z",
       "previousSlugsByLocale": {
         "it": [
-          "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen"
+          "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
+          "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen"
         ],
         "fr": [
-          "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen"
+          "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen",
+          "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
+          "senior-ressources-humaines-berater-in-spitaler-schaffhausen-schaffhausen"
         ],
         "en": [
-          "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen"
+          "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
+          "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen"
         ]
       },
       "previousSlugs": [
-        "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen"
+        "senior-hr-berater-in-spitaeler-schaffhausen-schaffhausen",
+        "senior-risorse-umane-berater-in-spitaler-schaffhausen-schaffhausen",
+        "senior-ressources-humaines-berater-in-spitaler-schaffhausen-schaffhausen"
       ]
     },
     {

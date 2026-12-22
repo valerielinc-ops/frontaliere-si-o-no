@@ -3345,12 +3345,12 @@
     },
     {
       "id": "hopital-du-valais-d3fea68b287c",
-      "slug": "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig",
+      "slug": "tirocinante-bsc-in-lavoro-sociale-fh-100-hopital-du-valais-brig",
       "slugByLocale": {
         "de": "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig",
-        "it": "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig",
-        "en": "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig",
-        "fr": "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig"
+        "it": "tirocinante-bsc-in-lavoro-sociale-fh-100-hopital-du-valais-brig",
+        "en": "intern-bsc-in-social-work-uas-100-hopital-du-valais-brig",
+        "fr": "stagiaire-bsc-en-travail-social-hes-100-hopital-du-valais-brig"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3415,7 +3415,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:29:56.248Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:29:56.248Z"
+      "firstSeenAt": "2026-12-21T22:29:56.248Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig"
+        ],
+        "en": [
+          "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig"
+        ],
+        "fr": [
+          "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-a069e6ae9c46",

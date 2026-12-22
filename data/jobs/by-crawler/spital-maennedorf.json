@@ -4122,10 +4122,10 @@
     },
     {
       "id": "spital-maennedorf-08c0b0fb5ebc",
-      "slug": "dipl-pflegefachfrau-hf-fh-70-onkologie-e-hamatologie-zentrum-m-w-d-spital-mannedorf",
+      "slug": "infermiera-diplomata-hf-fh-70-centro-di-oncologia-ed-ematologia-m-f-d-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-hf-fh-70-onkologie-und-hamatologie-zentrum-m-w-d-spital-maennedorf-ch",
-        "it": "dipl-pflegefachfrau-hf-fh-70-onkologie-e-hamatologie-zentrum-m-w-d-spital-mannedorf",
+        "it": "infermiera-diplomata-hf-fh-70-centro-di-oncologia-ed-ematologia-m-f-d-spital-mannedorf-mannedorf",
         "en": "dipl-nurse-hf-fh-70-oncology-and-hematology-center-m-f-d-spital-mannedorf-mannedorf",
         "fr": "dipl-infirmiere-hf-fh-70-centre-d-oncologie-et-d-hematologie-h-f-d-spital-mannedorf-mannedorf"
       },
@@ -4177,16 +4177,23 @@
       "pensum": "70%",
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-hf-fh-70-onkologie-und-hamatologie-zentrum-m-w-d-spital-maennedorf-ch"
+          "dipl-pflegefachfrau-hf-fh-70-onkologie-und-hamatologie-zentrum-m-w-d-spital-maennedorf-ch",
+          "dipl-pflegefachfrau-hf-fh-70-onkologie-e-hamatologie-zentrum-m-w-d-spital-mannedorf"
         ],
         "en": [
+          "dipl-pflegefachfrau-hf-fh-70-onkologie-e-hamatologie-zentrum-m-w-d-spital-mannedorf",
           "dipl-pflegefachfrau-hf-fh-70-onkologie-und-hamatologie-zentrum-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
+          "dipl-pflegefachfrau-hf-fh-70-onkologie-e-hamatologie-zentrum-m-w-d-spital-mannedorf",
           "dipl-pflegefachfrau-hf-fh-70-onkologie-und-hamatologie-zentrum-m-w-d-spital-maennedorf-ch"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-hf-fh-70-onkologie-e-hamatologie-zentrum-m-w-d-spital-mannedorf"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachfrau-hf-fh-70-onkologie-e-hamatologie-zentrum-m-w-d-spital-mannedorf",
         "dipl-pflegefachfrau-hf-fh-70-onkologie-und-hamatologie-zentrum-m-w-d-spital-maennedorf-ch"
       ],
       "salaryMin": 64000,

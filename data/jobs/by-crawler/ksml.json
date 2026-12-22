@@ -88,10 +88,10 @@
     },
     {
       "id": "ksml-7d40160c7ce8",
-      "slug": "befristete-anstellung-in-ursellen-per-1-8-2027-sonderschullehrperson-zyklus-3-10-16-52479",
+      "slug": "incarico-a-tempo-determinato-a-ursellen-dal-1-agosto-2027-docente-di-pedagogia-speciale-ciclo-3-10-16-lezioni-il-52479",
       "slugByLocale": {
         "de": "befristete-anstellung-in-ursellen-per-1-8-2027-sonderschullehrperson-zyklus-3-10-16-52479",
-        "it": "befristete-anstellung-in-ursellen-per-1-8-2027-sonderschullehrperson-zyklus-3-10-16-52479",
+        "it": "incarico-a-tempo-determinato-a-ursellen-dal-1-agosto-2027-docente-di-pedagogia-speciale-ciclo-3-10-16-lezioni-il-52479",
         "en": "temporary-employment-in-ursellen-as-of-1-8-2027-special-school-teacher-cycle-3-10-16-lessons-on-monday-wednesday-52479",
         "fr": "emploi-temporaire-a-ursellen-a-partir-du-1-8-2027-cycle-special-d-enseignants-de-l-ecole-3-10-16-lecons-le-lundi-52479"
       },
@@ -162,6 +162,9 @@
           "befristete-anstellung-in-ursellen-per-1-8-2027-sonderschullehrperson-zyklus-3-10-16-52479"
         ],
         "fr": [
+          "befristete-anstellung-in-ursellen-per-1-8-2027-sonderschullehrperson-zyklus-3-10-16-52479"
+        ],
+        "it": [
           "befristete-anstellung-in-ursellen-per-1-8-2027-sonderschullehrperson-zyklus-3-10-16-52479"
         ]
       }
@@ -497,12 +500,12 @@
     },
     {
       "id": "ksml-27212ca17d78",
-      "slug": "schulleiter-in-institutionsleiter-in-80-100-nils-holgersson-wattenwil-52473",
+      "slug": "direttore-trice-scolastico-a-direttore-trice-d-istituto-80-100-nils-holgersson-wattenwil-52473",
       "slugByLocale": {
         "de": "schulleiter-in-institutionsleiter-in-80-100-nils-holgersson-wattenwil-52473",
-        "it": "schulleiter-in-institutionsleiter-in-80-100-nils-holgersson-wattenwil-52473",
-        "en": "schulleiter-in-institutionsleiter-in-80-100-nils-holgersson-wattenwil-52473",
-        "fr": "schulleiter-in-institutionsleiter-in-80-100-nils-holgersson-wattenwil-52473"
+        "it": "direttore-trice-scolastico-a-direttore-trice-d-istituto-80-100-nils-holgersson-wattenwil-52473",
+        "en": "school-principal-institution-director-80-100-nils-holgersson-wattenwil-52473",
+        "fr": "directeur-rice-d-ecole-directeur-rice-d-institution-80-100-nils-holgersson-wattenwil-52473"
       },
       "slugDisambiguator": "52473",
       "company": "Nils Holgersson",
@@ -565,7 +568,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:15:33.948Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:15:33.948Z"
+      "firstSeenAt": "2026-12-21T22:15:33.948Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulleiter-in-institutionsleiter-in-80-100-nils-holgersson-wattenwil-52473"
+        ],
+        "en": [
+          "schulleiter-in-institutionsleiter-in-80-100-nils-holgersson-wattenwil-52473"
+        ],
+        "fr": [
+          "schulleiter-in-institutionsleiter-in-80-100-nils-holgersson-wattenwil-52473"
+        ]
+      }
     },
     {
       "id": "ksml-1dae813abed6",

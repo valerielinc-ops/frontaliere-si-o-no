@@ -20347,10 +20347,10 @@
     },
     {
       "id": "lonza-ae1a8465ebad",
-      "slug": "senior-project-leader-quality-control-g10-gc2371-lonza-ch",
+      "slug": "responsabile-senior-di-progetto-controllo-qualita-g10-gc2371-lonza-visp",
       "slugByLocale": {
         "en": "senior-project-leader-quality-control-g10-gc2371-lonza-ch",
-        "it": "senior-project-leader-quality-control-g10-gc2371-lonza-ch",
+        "it": "responsabile-senior-di-progetto-controllo-qualita-g10-gc2371-lonza-visp",
         "de": "senior-project-leader-quality-control-g10-gc2371-lonza-ch",
         "fr": "senior-project-leader-quality-control-g10-gc2371-lonza-ch"
       },
@@ -20426,7 +20426,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-21T22:47:21.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:47:21.604Z"
+      "firstSeenAt": "2026-12-21T22:47:21.604Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-project-leader-quality-control-g10-gc2371-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-010ec587300b",
@@ -20680,7 +20685,7 @@
       "slugByLocale": {
         "en": "business-process-architect-p2m-cdmo-lonza-ch",
         "it": "business-process-architect-p2m-cdmo-lonza-ch",
-        "de": "business-process-architect-p2m-cdmo-lonza-ch",
+        "de": "geschaftsprozessarchitekt-p2m-cdmo-lonza-basel",
         "fr": "business-process-architect-p2m-cdmo-lonza-ch"
       },
       "company": "Lonza",
@@ -20744,7 +20749,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:47:19.663Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:47:19.663Z"
+      "firstSeenAt": "2026-12-21T22:47:19.663Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "business-process-architect-p2m-cdmo-lonza-ch"
+        ]
+      }
     }
   ]
 }

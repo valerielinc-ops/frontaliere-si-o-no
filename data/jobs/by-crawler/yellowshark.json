@@ -40004,7 +40004,7 @@
       "slugByLocale": {
         "de": "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
         "it": "zimmermann-m-w-d-yellowshark-ag-st-gallen",
-        "en": "zimmermann-m-f-yellowshark-ag-st-gallen-bgtlhk",
+        "en": "zimmermann-m-f-yellowshark-ag-st-gallen",
         "fr": "zimmermann-h-f-yellowshark-ag-st-gallen"
       },
       "company": "yellowshark AG",
@@ -40053,12 +40053,13 @@
           "zimmermann-m-w-st-gallen-sg-yellowshark-ch"
         ],
         "en": [
-          "zimmermann-m-f-yellowshark-ag-st-gallen"
+          "zimmermann-m-f-yellowshark-ag-st-gallen",
+          "zimmermann-m-f-yellowshark-ag-st-gallen-bgtlhk"
         ]
       },
       "previousSlugs": [
         "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
-        "zimmermann-m-f-yellowshark-ag-st-gallen"
+        "zimmermann-m-f-yellowshark-ag-st-gallen-bgtlhk"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -70869,9 +70870,9 @@
       "slug": "zimmermann-m-f-yellowshark-ag-st-gallen",
       "slugByLocale": {
         "it": "zimmermann-m-f-yellowshark-ag-st-gallen",
-        "en": "zimmermann-m-w-d-yellowshark-ag-st-gallen-bgu91p",
+        "en": "zimmermann-m-w-d-yellowshark-ag-st-gallen",
         "de": "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
-        "fr": "zimmermann-m-w-d-yellowshark-ag-st-gallen-bgu91p"
+        "fr": "zimmermann-m-w-d-yellowshark-ag-st-gallen"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70919,7 +70920,8 @@
         "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
         "zimmermann-h-f-yellowshark-ag-st-gallen",
         "zimmermann-m-f-yellowshark-ag-st-gallen",
-        "zimmermann-m-w-d-yellowshark-ag-st-gallen"
+        "zimmermann-m-w-d-yellowshark-ag-st-gallen",
+        "zimmermann-m-w-d-yellowshark-ag-st-gallen-bgu91p"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -70928,7 +70930,8 @@
         "en": [
           "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
           "zimmermann-m-f-yellowshark-ag-st-gallen",
-          "zimmermann-m-w-d-yellowshark-ag-st-gallen"
+          "zimmermann-m-w-d-yellowshark-ag-st-gallen",
+          "zimmermann-m-w-d-yellowshark-ag-st-gallen-bgu91p"
         ],
         "de": [
           "zimmermann-m-w-yellowshark-ag-st-gallen",
@@ -70937,7 +70940,8 @@
         "fr": [
           "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
           "zimmermann-h-f-yellowshark-ag-st-gallen",
-          "zimmermann-m-w-d-yellowshark-ag-st-gallen"
+          "zimmermann-m-w-d-yellowshark-ag-st-gallen",
+          "zimmermann-m-w-d-yellowshark-ag-st-gallen-bgu91p"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.515Z",

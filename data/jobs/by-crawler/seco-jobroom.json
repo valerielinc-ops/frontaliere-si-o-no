@@ -8,9 +8,9 @@
       "slug": "netturbino-citta-di-lugano-risorse-umane-cadro-0141e3ac",
       "slugByLocale": {
         "it": "netturbino-citta-di-lugano-risorse-umane-cadro-0141e3ac",
-        "en": "netturbino-citta-di-lugano-risorse-umane-cadro-0141e3ac",
-        "de": "netturbino-citta-di-lugano-risorse-umane-cadro-0141e3ac",
-        "fr": "netturbino-citta-di-lugano-risorse-umane-cadro-0141e3ac"
+        "en": "garbage-collector-citta-di-lugano-risorse-umane-cadro-0141e3ac",
+        "de": "stra-enkehrer-citta-di-lugano-risorse-umane-cadro-0141e3ac",
+        "fr": "eboueur-citta-di-lugano-risorse-umane-cadro-0141e3ac"
       },
       "slugDisambiguator": "0141e3ac",
       "company": "Città di Lugano, Risorse umane",
@@ -75,7 +75,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-21T23:20:43.021Z",
-      "translationHoldSince": "2026-12-21T23:25:41.810Z"
+      "translationHoldReleasedAt": "2026-12-22T10:26:09.417Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "netturbino-citta-di-lugano-risorse-umane-cadro-0141e3ac"
+        ],
+        "de": [
+          "netturbino-citta-di-lugano-risorse-umane-cadro-0141e3ac"
+        ],
+        "fr": [
+          "netturbino-citta-di-lugano-risorse-umane-cadro-0141e3ac"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-07087f9f-d148-4c2d-b148-a0e197a4e9ea",
@@ -1089,12 +1100,12 @@
     },
     {
       "id": "seco-jobroom-72d2bb44-8f75-4b9e-8f10-8916447e6110",
-      "slug": "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur",
+      "slug": "responsabile-di-progetto-acquisti-impiantistica-equans-switzerland-chur-72d2bb44",
       "slugByLocale": {
         "de": "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44",
-        "it": "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur-301df5a806",
-        "en": "project-manager-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44",
-        "fr": "chef-de-projet-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44"
+        "it": "responsabile-di-progetto-acquisti-impiantistica-equans-switzerland-chur-72d2bb44",
+        "en": "project-manager-procurement-building-technology-equans-switzerland-chur-72d2bb44",
+        "fr": "chef-fe-de-projet-achats-en-technique-du-batiment-equans-switzerland-chur-72d2bb44"
       },
       "slugDisambiguator": "72d2bb44",
       "company": "Equans Switzerland",
@@ -1144,17 +1155,30 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44"
+          "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44",
+          "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur-301df5a806",
+          "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur"
         ],
         "en": [
-          "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44"
+          "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur",
+          "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44",
+          "project-manager-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44"
         ],
         "fr": [
-          "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44"
+          "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur",
+          "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44",
+          "chef-de-projet-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44"
+        ],
+        "de": [
+          "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44"
+        "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur",
+        "projektleiter-in-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44",
+        "responsabile-di-progetto-einkauf-gebaudetechnik-equans-switzerland-chur-301df5a806",
+        "project-manager-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44",
+        "chef-de-projet-einkauf-gebaudetechnik-equans-switzerland-chur-72d2bb44"
       ],
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -1520,10 +1544,10 @@
     },
     {
       "id": "seco-jobroom-948bc397-6f1a-4a59-ba38-8a245ee33935",
-      "slug": "msat-bioconjugates-process-expert-f-m-d-80-100-lonza-ag-visp-948bc397",
+      "slug": "esperto-di-processo-per-bioconiugati-msat-m-f-d-80-100-lonza-ag-visp-948bc397",
       "slugByLocale": {
         "en": "msat-bioconjugates-process-expert-f-m-d-80-100-lonza-ag-visp-948bc397",
-        "it": "msat-bioconjugates-process-expert-f-m-d-80-100-lonza-ag-visp-948bc397",
+        "it": "esperto-di-processo-per-bioconiugati-msat-m-f-d-80-100-lonza-ag-visp-948bc397",
         "de": "msat-biokonjugate-prozessexperte-m-w-d-80-100-lonza-ag-visp-948bc397",
         "fr": "msat-bioconjugates-process-expert-f-m-d-80-100-lonza-ag-visp-948bc397"
       },
@@ -1593,6 +1617,9 @@
       "translationHoldReleasedAt": "2026-12-22T03:37:00.161Z",
       "previousSlugsByLocale": {
         "de": [
+          "msat-bioconjugates-process-expert-f-m-d-80-100-lonza-ag-visp-948bc397"
+        ],
+        "it": [
           "msat-bioconjugates-process-expert-f-m-d-80-100-lonza-ag-visp-948bc397"
         ]
       }

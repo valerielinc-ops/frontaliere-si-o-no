@@ -12498,12 +12498,12 @@
     },
     {
       "id": "roche-b49420639a3d",
-      "slug": "allrounder-in-office-abwaschkuche-m-w-d-100-befristet-per-1-jahr-roche-basel",
+      "slug": "addetto-a-polivalente-d-ufficio-lavaggio-stoviglie-m-f-d-100-a-tempo-determinato-per-1-anno-roche-basel",
       "slugByLocale": {
-        "it": "allrounder-in-office-abwaschkuche-m-w-d-100-befristet-per-1-jahr-roche-basel",
-        "en": "allrounder-in-office-abwaschkuche-w-m-d-100-befristet-fur-1-jahr-roche-ch",
         "de": "allrounder-in-office-abwaschkuche-w-m-d-100-befristet-fur-1-jahr-roche-ch",
-        "fr": "allrounder-in-office-abwaschkuche-w-m-d-100-befristet-fur-1-jahr-roche-ch"
+        "it": "addetto-a-polivalente-d-ufficio-lavaggio-stoviglie-m-f-d-100-a-tempo-determinato-per-1-anno-roche-basel",
+        "en": "office-all-rounder-dishwashing-kitchen-m-f-d-100-fixed-term-for-1-year-roche-basel",
+        "fr": "employe-e-polyvalent-e-de-bureau-plonge-h-f-d-100-a-duree-determinee-pour-1-an-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -12546,10 +12546,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "allrounder-in-office-abwaschkuche-w-m-d-100-befristet-fur-1-jahr-roche-ch",
+          "allrounder-in-office-abwaschkuche-m-w-d-100-befristet-per-1-jahr-roche-basel"
+        ],
+        "en": [
+          "allrounder-in-office-abwaschkuche-m-w-d-100-befristet-per-1-jahr-roche-basel",
           "allrounder-in-office-abwaschkuche-w-m-d-100-befristet-fur-1-jahr-roche-ch"
+        ],
+        "fr": [
+          "allrounder-in-office-abwaschkuche-m-w-d-100-befristet-per-1-jahr-roche-basel",
+          "allrounder-in-office-abwaschkuche-w-m-d-100-befristet-fur-1-jahr-roche-ch"
+        ],
+        "de": [
+          "allrounder-in-office-abwaschkuche-m-w-d-100-befristet-per-1-jahr-roche-basel"
         ]
       },
       "previousSlugs": [
+        "allrounder-in-office-abwaschkuche-m-w-d-100-befristet-per-1-jahr-roche-basel",
         "allrounder-in-office-abwaschkuche-w-m-d-100-befristet-fur-1-jahr-roche-ch"
       ],
       "salaryMin": 67500,
@@ -13241,8 +13254,8 @@
       "id": "roche-9922c0a0c9bd",
       "slug": "responsabile-globale-delle-relazioni-roche-rotkreuz",
       "slugByLocale": {
-        "it": "responsabile-globale-delle-relazioni-roche-rotkreuz",
         "en": "global-engagement-manager-roche-ch",
+        "it": "responsabile-globale-delle-relazioni-roche-rotkreuz",
         "de": "globaler-engagement-manager-roche-rotkreuz",
         "fr": "gestionnaire-de-la-mobilisation-mondiale-roche-rotkreuz"
       },

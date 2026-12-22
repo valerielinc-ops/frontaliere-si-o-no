@@ -583,10 +583,10 @@
     },
     {
       "id": "tertianum-413bdf254adb",
-      "slug": "assc-tertianum-saint-imier",
+      "slug": "asc-tertianum-saint-imier",
       "slugByLocale": {
         "fr": "assc-tertianum-saint-imier",
-        "it": "assc-tertianum-saint-imier",
+        "it": "asc-tertianum-saint-imier",
         "en": "assc-tertianum-saint-imier",
         "de": "assc-tertianum-saint-imier"
       },
@@ -651,7 +651,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:11:23.949Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:11:23.949Z"
+      "firstSeenAt": "2026-12-21T22:11:23.949Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assc-tertianum-saint-imier"
+        ]
+      }
     },
     {
       "id": "tertianum-956b18358d9b",
@@ -739,12 +744,12 @@
     },
     {
       "id": "tertianum-1a83228eeb15",
-      "slug": "fachfrau-mann-gesundheit-50-100-im-nachtdienst-tertianum-thun",
+      "slug": "operatore-operatrice-sociosanitario-a-50-100-nel-turno-notturno-tertianum-thun",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-50-100-im-nachtdienst-tertianum-thun",
-        "it": "fachfrau-mann-gesundheit-50-100-im-nachtdienst-tertianum-thun",
-        "en": "fachfrau-mann-gesundheit-50-100-im-nachtdienst-tertianum-thun",
-        "fr": "fachfrau-mann-gesundheit-50-100-im-nachtdienst-tertianum-thun"
+        "it": "operatore-operatrice-sociosanitario-a-50-100-nel-turno-notturno-tertianum-thun",
+        "en": "healthcare-specialist-50-100-on-night-shift-tertianum-thun",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-50-100-en-service-de-nuit-tertianum-thun"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -806,7 +811,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:11:23.218Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:11:23.218Z"
+      "firstSeenAt": "2026-12-21T22:11:23.218Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-mann-gesundheit-50-100-im-nachtdienst-tertianum-thun"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-50-100-im-nachtdienst-tertianum-thun"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-50-100-im-nachtdienst-tertianum-thun"
+        ]
+      }
     },
     {
       "id": "tertianum-0441fdeab7b0",
@@ -897,8 +913,8 @@
       "slugByLocale": {
         "de": "gruppenleiter-in-pflege-und-betreuung-tertianum-gommiswald",
         "it": "gruppenleiter-in-pflege-e-betreuung-tertianum-gommiswald",
-        "en": "gruppenleiter-in-pflege-und-betreuung-tertianum-gommiswald",
-        "fr": "gruppenleiter-in-pflege-und-betreuung-tertianum-gommiswald"
+        "en": "group-leader-nursing-and-care-tertianum-gommiswald",
+        "fr": "responsable-de-groupe-soins-et-accompagnement-tertianum-gommiswald"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -945,6 +961,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gruppenleiter-in-pflege-und-betreuung-tertianum-gommiswald"
+        ],
+        "en": [
+          "gruppenleiter-in-pflege-und-betreuung-tertianum-gommiswald"
+        ],
+        "fr": [
           "gruppenleiter-in-pflege-und-betreuung-tertianum-gommiswald"
         ]
       },
@@ -1357,12 +1379,12 @@
     },
     {
       "id": "tertianum-b2e0b6ec84b8",
-      "slug": "pflegehelfer-in-srk-nachtwache-tertianum-zurich",
+      "slug": "assistente-di-cura-srk-turno-di-notte-tertianum-zurich",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-nachtwache-tertianum-zurich",
-        "it": "pflegehelfer-in-srk-nachtwache-tertianum-zurich",
-        "en": "pflegehelfer-in-srk-nachtwache-tertianum-zurich",
-        "fr": "pflegehelfer-in-srk-nachtwache-tertianum-zurich"
+        "it": "assistente-di-cura-srk-turno-di-notte-tertianum-zurich",
+        "en": "srk-nursing-assistant-night-shift-tertianum-zurich",
+        "fr": "auxiliaire-de-sante-crs-veille-de-nuit-tertianum-zurich"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -1424,7 +1446,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:11:20.497Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:11:20.497Z"
+      "firstSeenAt": "2026-12-21T22:11:20.497Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-nachtwache-tertianum-zurich"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-nachtwache-tertianum-zurich"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-nachtwache-tertianum-zurich"
+        ]
+      }
     },
     {
       "id": "tertianum-f5653069ccf8",
