@@ -1617,20 +1617,43 @@ export async function ensureInstagramReelOriginalCrop({ page, dialog, step, snap
   }
 }
 
-/** Publish one video through Instagram's Reel composer. */
 const INSTAGRAM_PROFILE_LABEL = /^(profile|profilo|profil|perfil)$/i;
+
+/**
+ * Where the signed-in account's own links lead, outside the feed and any dialog.
+ * The collapsed rail names that link after the avatar, not «Profilo», so both
+ * count; feed and suggestion links never do.
+ */
+async function instagramOwnProfilePaths(page) {
+  return page.locator('a[href]').evaluateAll((links, label) => {
+    const named = new RegExp(label, 'i');
+    return [...new Set(links
+      .filter((link) => link.getClientRects().length > 0
+        && !link.closest('main, [role="main"], article, [role="dialog"]')
+        && (link.querySelector('img') || named.test((link.getAttribute('aria-label') || link.textContent || '').trim())))
+      .map((link) => {
+        // the anchor's own URL parts never throw, whatever the href says
+        return link.origin === window.location.origin ? link.pathname.toLowerCase().replace(/\/?$/, '/') : link.href;
+      }))];
+  }, INSTAGRAM_PROFILE_LABEL.source);
+}
 
 async function ensureInstagramAccount(page, startUrl, step, guard, timeout) {
   const origin = new URL(startUrl).origin;
-  const profile = await findFirst([page.getByRole('link', { name: INSTAGRAM_PROFILE_LABEL })], {
-    guard, timeout, unique: true,
-  });
-  const href = await profile?.getAttribute('href');
-  const target = href ? new URL(href, origin) : null;
+  const deadline = Date.now() + timeout;
+  // The page hydrates in parts: our links alone, twice in a row, are the proof.
+  // Anything else waits until the deadline and is then refused.
+  let matches = 0;
+  for (;;) {
+    if (guard) await guard();
+    const paths = await instagramOwnProfilePaths(page).catch(() => []);
+    matches = paths.length === 1 && paths[0] === '/frontaliereticino/' ? matches + 1 : 0;
+    if (matches >= 2 || Date.now() >= deadline) break;
+    await sleep(250);
+  }
   const cookies = (await page.context().cookies(page.url())).filter(({ name }) => name === 'ds_user_id');
-  if (new URL(page.url()).origin !== origin || target?.origin !== origin
-      || !/^\/frontaliereticino\/?$/i.test(target.pathname) || cookies.length !== 1
-      || !/^\d+$/.test(cookies[0].value)) {
+  if (new URL(page.url()).origin !== origin || matches < 2
+      || cookies.length !== 1 || !/^\d+$/.test(cookies[0].value)) {
     throw new RobotError('account-mismatch', 'the authenticated Instagram profile could not be verified', { step: step.get() });
   }
   return cookies[0].value;
@@ -1694,6 +1717,7 @@ async function pressInstagramShare({ page, share, editor, caption, account, step
   });
 }
 
+/** Publish one video through Instagram's Reel composer. */
 async function instagramReelFlow({ page, files, caption, video, dryRun, human, snap, startUrl = INSTAGRAM_HOME, aiLabelRequired = false, aiLabelMode = 'on', timeouts = {}, step = stepTracker() }) {
   const t = { ...DEFAULT_TIMEOUTS, ...timeouts };
   const guard = instagramGuard(page, step);

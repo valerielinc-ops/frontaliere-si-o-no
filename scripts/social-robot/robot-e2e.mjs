@@ -54,7 +54,7 @@ const normalized = (text) => String(text || '').replace(/\s+/g, ' ').trim();
 
 const page = (title, body, script = '') => `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${title}</title></head><body>${body}<script>${script}</script></body></html>`;
 
-function instagramPage({ confirm = true, afterShare = '', createMenu = true, fallbackCreate = false, rolelessCreateMenu = false, missingUpload = false, bareUpload = false, externalPost = false, reel = false, reelMenu = true, reelNextDelayMs = 0, reelCropStuck = false, confirmText = '', videoReelNotice = false, videoReelNoticeDelayMs = 0, discardPromptBeforeCaption = false, discardPromptOutsideDialog = false, discardPromptMissingSafeAction = false, uploadDialogDelayMs = 0, uploadDialogLoadingForever = false, unsavedPost = false, metaAccountReady = false, aiLabel = '', profile = 'frontaliereticino', responseAuthor = '123456789' } = {}) {
+function instagramPage({ collapsedRail = false, confirm = true, afterShare = '', createMenu = true, fallbackCreate = false, rolelessCreateMenu = false, missingUpload = false, bareUpload = false, externalPost = false, reel = false, reelMenu = true, reelNextDelayMs = 0, reelCropStuck = false, confirmText = '', videoReelNotice = false, videoReelNoticeDelayMs = 0, discardPromptBeforeCaption = false, discardPromptOutsideDialog = false, discardPromptMissingSafeAction = false, uploadDialogDelayMs = 0, uploadDialogLoadingForever = false, unsavedPost = false, metaAccountReady = false, aiLabel = '', profile = 'frontaliereticino', responseAuthor = '123456789' } = {}) {
   const igAiMarkup = aiLabel === 'advanced'
     ? '<div id="ig-advanced" role="button" tabindex="0">Impostazioni avanzate</div><div id="ig-advanced-panel" hidden><span>Aggiungi etichetta IA</span><input id="ig-ai-switch" type="checkbox" role="switch" aria-label="Aggiungi etichetta IA" aria-checked="false"></div>'
     : '';
@@ -114,7 +114,8 @@ function instagramPage({ confirm = true, afterShare = '', createMenu = true, fal
   const createAction = createMenu ? "$('menu').hidden = false;" : openDialog('direct');
   const postAction = createMenu ? `$('post-item').onclick = (e) => { e.preventDefault(); $('menu').hidden = true; ${openDialog('post')} };${reel && reelMenu ? `$('reel-item').onclick = (e) => { e.preventDefault(); $('menu').hidden = true; ${openDialog('reel')} };` : ''}` : '';
   return page('Instagram', `
-<nav><a href="/${profile}/" aria-label="Profilo">Profilo</a>${createMarkup}<a href="/">Home</a><a href="/reels/">Reels</a></nav>
+<nav>${collapsedRail ? (profile ? `<a href="/${profile}/"><img alt="Immagine del profilo di ${profile}" width="24" height="24"></a>` : '') : `<a href="/${profile}/" aria-label="Profilo">Profilo</a>`}${createMarkup}<a href="/">Home</a><a href="/reels/">Reels</a></nav>
+${collapsedRail ? '<main><article><a href="/frontaliereticino/"><img alt="Immagine del profilo di frontaliereticino" width="24" height="24"></a></article>' + (profile ? '<a href="/altro/"><img alt="Immagine del profilo di altro" width="24" height="24"></a>' : '') + '</main>' : ''}
 ${externalPostMarkup}
 ${createMenuMarkup}
 ${dialogMarkup}${noticeMarkup}${discardPromptMarkup}${unsavedPostMarkup}${metaAccountReadyMarkup}`, `
@@ -388,6 +389,9 @@ function fakePlatforms() {
     if (storyRoute(url, send, state.story)) return;
     switch (url.pathname) {
       case '/ig-wrong-profile/': return send(200, instagramPage({ profile: 'other' }));
+      case '/ig-collapsed-rail/': return send(200, instagramPage({ collapsedRail: true }));
+      case '/ig-collapsed-wrong-profile/': return send(200, instagramPage({ collapsedRail: true, profile: 'other' }));
+      case '/ig-feed-only/': return send(200, instagramPage({ collapsedRail: true, profile: null }));
       case '/ig-wrong-author/': return send(200, instagramPage({ responseAuthor: '4321' }));
       case '/tt-retry-open/tiktokstudio/upload':
         state.ttOpenAttempts += 1;
@@ -556,6 +560,12 @@ async function main() {
     const sharesBeforeWrongProfile = state.igShares.length;
     r = await run('instagram', `${base}/ig-wrong-profile/`, { dryRun: false, label: 'ig-wrong-profile' });
     check(r.error?.errorClass === 'account-mismatch' && state.igShares.length === sharesBeforeWrongProfile, 'a different authenticated profile never reaches Share');
+    r = await run('instagram', `${base}/ig-collapsed-wrong-profile/`, { dryRun: false, label: 'ig-collapsed-wrong-profile' });
+    check(r.error?.errorClass === 'account-mismatch' && state.igShares.length === sharesBeforeWrongProfile, 'another account is refused when the rail is icon-only');
+    r = await run('instagram', `${base}/ig-feed-only/`, { dryRun: false, label: 'ig-feed-only' });
+    check(r.error?.errorClass === 'account-mismatch' && state.igShares.length === sharesBeforeWrongProfile, 'our own post in the feed does not stand in for the signed-in profile');
+    r = await run('instagram', `${base}/ig-collapsed-rail/`, { dryRun: true, label: 'ig-collapsed-rail' });
+    check(r.result?.status === 'dry-run', `the icon-only rail is recognised by its avatar link (${r.error?.message || r.result?.status})`);
     r = await run('instagram', `${base}/ig-wrong-author/`, { dryRun: false, label: 'ig-wrong-author' });
     check(r.result?.status === 'published' && !r.result.mediaId, 'visible proof still counts but a different author supplies no native ID');
 
