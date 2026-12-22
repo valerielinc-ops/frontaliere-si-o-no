@@ -1799,9 +1799,9 @@
       "librairie-en-80-100-a-orell-fussli-thalia-bern-65c4280e",
       "buchhandler-in-80-100-a-orell-fuessli-thalia-bern-422aeea1",
       "bookseller-in-80-100-a-orell-fussli-thalia-bern",
-      "buchhandler-in-80-100-a-orell-fuessli-thalia-bern",
       "librairie-en-80-100-a-orell-fussli-thalia-bern",
-      "libreria-in-80-100-a-orell-fussli-thalia-bern"
+      "libreria-in-80-100-a-orell-fussli-thalia-bern",
+      "buchhandler-in-80-100-a-orell-fuessli-thalia-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1927,7 +1927,6 @@
         "librairie-en-80-100-a-orell-fussli-thalia-bern-52461487",
         "libreria-in-80-100-a-orell-fussli-thalia-bern-34f7c97a",
         "bookseller-in-80-100-a-orell-fussli-thalia-bern",
-        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern",
         "librairie-en-80-100-a-orell-fussli-thalia-bern",
         "libreria-in-80-100-a-orell-fussli-thalia-bern-5f8ef9b1",
         "libreria-in-80-100-a-orell-fussli-thalia-bern-5c5c3798",
@@ -1974,7 +1973,8 @@
         "libreria-in-80-100-a-orell-fussli-thalia-bern-ff76c38b",
         "libreria-in-80-100-a-orell-fussli-thalia-bern-aba5203f",
         "libreria-in-80-100-a-orell-fussli-thalia-bern-d86c31f1",
-        "libreria-in-80-100-a-orell-fussli-thalia-bern-d832456d"
+        "libreria-in-80-100-a-orell-fussli-thalia-bern-d832456d",
+        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern"
       ],
       "en": [
         "veranstaltungsmitarbeiter-in-5-a-orell-fussli-thalia-bern",
@@ -2040,7 +2040,6 @@
         "bookseller-in-80-100-a-orell-fussli-thalia-bern-07ead167",
         "buchhandler-in-80-100-a-orell-fuessli-thalia-bern-e77fe4de",
         "bookseller-in-80-100-a-orell-fussli-thalia-bern-3359eeb3",
-        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern",
         "libreria-in-80-100-a-orell-fussli-thalia-bern",
         "librairie-en-80-100-a-orell-fussli-thalia-bern",
         "bookseller-in-80-100-a-orell-fussli-thalia-bern-5f12ef68",
@@ -2088,7 +2087,8 @@
         "bookseller-in-80-100-a-orell-fussli-thalia-bern-0eedb0ae",
         "bookseller-in-80-100-a-orell-fussli-thalia-bern-c38bf76c",
         "bookseller-in-80-100-a-orell-fussli-thalia-bern-62db5c5e",
-        "bookseller-in-80-100-a-orell-fussli-thalia-bern-ed4ed6df"
+        "bookseller-in-80-100-a-orell-fussli-thalia-bern-ed4ed6df",
+        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern"
       ],
       "fr": [
         "veranstaltungsmitarbeiter-in-5-a-orell-fussli-thalia-bern",
@@ -2126,7 +2126,6 @@
         "librairie-en-80-100-a-orell-fussli-thalia-bern-97e90aef",
         "libreria-in-80-100-a-orell-fussli-thalia-bern",
         "bookseller-in-80-100-a-orell-fussli-thalia-bern",
-        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern",
         "librairie-en-80-100-a-orell-fussli-thalia-bern-ee520ed9",
         "librairie-en-80-100-a-orell-fussli-thalia-bern-d8442b9a",
         "librairie-en-80-100-a-orell-fussli-thalia-bern-e27730bd",
@@ -2172,7 +2171,8 @@
         "librairie-en-80-100-a-orell-fussli-thalia-bern-7a01d272",
         "librairie-en-80-100-a-orell-fussli-thalia-bern-d34886e9",
         "librairie-en-80-100-a-orell-fussli-thalia-bern-10a6f4c5",
-        "librairie-en-80-100-a-orell-fussli-thalia-bern-65c4280e"
+        "librairie-en-80-100-a-orell-fussli-thalia-bern-65c4280e",
+        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern"
       ],
       "de": [
         "buchhandler-in-40-a-orell-fuessli-thalia-bern",
@@ -2270,15 +2270,18 @@
       "it": {
         "veranstaltungsmitarbeiter-in-5-a-orell-fuessli-thalia-bern": "BE",
         "veranstaltungsmitarbeiter-in-5-a-orell-fussli-thalia-bern": "BE",
-        "libreria-in-80-100-a-orell-fussli-thalia-bern-96ae49fb": "BE"
+        "libreria-in-80-100-a-orell-fussli-thalia-bern-96ae49fb": "BE",
+        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern-28e00bca": "BE"
       },
       "en": {
         "veranstaltungsmitarbeiter-in-5-a-orell-fussli-thalia-bern": "BE",
-        "bookseller-in-80-100-a-orell-fussli-thalia-bern-3c0402d1": "BE"
+        "bookseller-in-80-100-a-orell-fussli-thalia-bern-3c0402d1": "BE",
+        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern-28e00bca": "BE"
       },
       "fr": {
         "veranstaltungsmitarbeiter-in-5-a-orell-fussli-thalia-bern": "BE",
-        "librairie-en-80-100-a-orell-fussli-thalia-bern-0428e783": "BE"
+        "librairie-en-80-100-a-orell-fussli-thalia-bern-0428e783": "BE",
+        "buchhandler-in-80-100-a-orell-fuessli-thalia-bern-28e00bca": "BE"
       },
       "de": {
         "buchhandler-in-80-100-a-orell-fuessli-thalia-bern-28e00bca": "BE"

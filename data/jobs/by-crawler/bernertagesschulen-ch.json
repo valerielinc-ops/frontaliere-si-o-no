@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bernertagesschulen-ch",
-  "assembledAt": "2026-12-22T09:19:59.505Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T23:27:37.832Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "bernertagesschulen-ch-0b4a106e7af3",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "anstellung-come-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne",
         "en": "employment-as-manager-manager-of-municipal-daycare-centers-bozingen-soleil-verein-berner-tagesschulen-biel-bienne",
-        "de": "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne",
+        "de": "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne",
         "fr": "emploi-en-tant-que-gerant-gestionnaire-de-creches-communales-bozingen-soleil-verein-berner-tagesschulen-biel-bienne"
       },
       "company": "Verein Berner Tagesschulen",
@@ -34,7 +34,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/leiterin-leiter-staedtische-kitas-boezingen-soleil-1151",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:19:15.544Z",
+      "crawledAt": "2026-12-22T23:27:23.096Z",
       "addressLocality": "Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -76,7 +76,7 @@
       },
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
+          "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne"
         ],
         "it": [
           "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
@@ -89,7 +89,8 @@
         ]
       },
       "previousSlugs": [
-        "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
+        "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne",
+        "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-07T21:46:54.872Z",
@@ -107,7 +108,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:19:15.544Z",
+      "validThrough": "2027-03-07T23:27:23.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +117,7 @@
       "slugByLocale": {
         "it": "assunzione-come-professionista-dell-assistenza-all-infanzia-fabek-verein-berner-tagesschulen-spiez",
         "en": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
-        "de": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
+        "de": "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
         "fr": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
       },
       "company": "Verein Berner Tagesschulen",
@@ -141,7 +142,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-betreuung-kind-fabek-1152",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:19:15.543Z",
+      "crawledAt": "2026-12-22T23:27:23.094Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -163,7 +164,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch"
+          "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
         ],
         "it": [
           "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
@@ -178,7 +179,8 @@
       },
       "previousSlugs": [
         "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
-        "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
+        "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
+        "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
       ],
       "firstSeenAt": "2026-12-07T21:46:54.871Z",
       "salaryMin": 85000,
@@ -195,7 +197,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:19:15.543Z",
+      "validThrough": "2027-03-07T23:27:23.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +206,7 @@
       "slugByLocale": {
         "it": "assunzione-come-coach-dell-apprendimento-verein-berner-tagesschulen-thun",
         "en": "learning-coach-position-verein-berner-tagesschulen-thun",
-        "de": "anstellung-als-lerncoach-verein-berner-tagesschulen-thun",
+        "de": "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch",
         "fr": "poste-de-coach-de-l-apprentissage-verein-berner-tagesschulen-thun"
       },
       "company": "Verein Berner Tagesschulen",
@@ -229,7 +231,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/lerncoach-1154",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:19:15.542Z",
+      "crawledAt": "2026-12-22T23:27:23.092Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -273,7 +275,7 @@
       },
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch"
+          "anstellung-als-lerncoach-verein-berner-tagesschulen-thun"
         ],
         "it": [
           "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch"
@@ -286,7 +288,8 @@
         ]
       },
       "previousSlugs": [
-        "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch"
+        "anstellung-als-lerncoach-thun-bernertagesschulen-ch-ch",
+        "anstellung-als-lerncoach-verein-berner-tagesschulen-thun"
       ],
       "firstSeenAt": "2026-12-15T15:40:35.880Z",
       "salaryMin": 68500,
@@ -303,7 +306,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:19:15.542Z",
+      "validThrough": "2027-03-15T23:27:23.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -337,7 +340,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/eine-einen-mitarbeiterin-mitarbeiter-mit-paedagogischer-ausbildung-1155",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:19:15.541Z",
+      "crawledAt": "2026-12-22T23:27:23.091Z",
       "addressLocality": "Grossaffoltern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -386,7 +389,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:19:15.541Z",
+      "validThrough": "2027-03-15T23:27:23.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -395,7 +398,7 @@
       "slugByLocale": {
         "it": "occupazione-come-specialista-nella-prima-infanzia-m-f-d-verein-berner-tagesschulen-bern",
         "en": "employment-as-a-specialist-in-early-childhood-m-f-d-verein-berner-tagesschulen-bern",
-        "de": "anstellung-als-fachperson-fruhe-kindheit-m-f-d-verein-berner-tagesschulen-bern",
+        "de": "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch",
         "fr": "emploi-de-specialiste-de-la-petite-enfance-h-f-d-verein-berner-tagesschulen-bern"
       },
       "company": "Verein Berner Tagesschulen",
@@ -420,7 +423,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-fruehe-kindheit-m-f-d-1156",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:19:15.540Z",
+      "crawledAt": "2026-12-22T23:27:23.088Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -450,14 +453,11 @@
           "You have high organizational skills, you think and act in a networked manner and you are mobile."
         ]
       },
-      "previousSlugs": [
-        "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch"
-        ],
         "de": [
+          "anstellung-als-fachperson-fruhe-kindheit-m-f-d-verein-berner-tagesschulen-bern"
+        ],
+        "it": [
           "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch"
         ],
         "en": [
@@ -467,6 +467,10 @@
           "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "anstellung-als-fachperson-fruhe-kindheit-m-f-d-bern-bernertagesschulen-ch-ch",
+        "anstellung-als-fachperson-fruhe-kindheit-m-f-d-verein-berner-tagesschulen-bern"
+      ],
       "firstSeenAt": "2026-12-15T15:40:35.876Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -482,7 +486,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:19:15.540Z",
+      "validThrough": "2027-03-15T23:27:23.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -491,7 +495,7 @@
       "slugByLocale": {
         "it": "impiego-come-vice-responsabile-di-sede-verein-berner-tagesschulen-koniz",
         "en": "employment-as-deputy-site-manager-verein-berner-tagesschulen-koniz",
-        "de": "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz",
+        "de": "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
         "fr": "poste-de-responsable-adjoint-e-de-site-verein-berner-tagesschulen-koniz"
       },
       "company": "Verein Berner Tagesschulen",
@@ -516,7 +520,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/stellvertretende-standortleitung-1157",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:19:15.538Z",
+      "crawledAt": "2026-12-22T23:27:23.084Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -538,7 +542,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch"
+          "anstellung-als-stellvertretende-standortleitung-verein-berner-tagesschulen-koniz"
         ],
         "it": [
           "anstellung-als-stellvertretende-standortleitung-koniz-bernertagesschulen-ch-ch",
@@ -573,16 +577,16 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:19:15.538Z",
+      "validThrough": "2027-03-19T23:27:23.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "bernertagesschulen-ch-f02cab422a16",
       "slug": "anstellung-come-sozialpadagoge-sozialpadagogin-verein-berner-tagesschulen-toffen",
       "slugByLocale": {
-        "de": "anstellung-als-sozialpadagoge-sozialpadagogin-verein-berner-tagesschulen-toffen",
         "it": "anstellung-come-sozialpadagoge-sozialpadagogin-verein-berner-tagesschulen-toffen",
         "en": "anstellung-als-sozialpadagoge-sozialpadagogin-verein-berner-tagesschulen-toffen",
+        "de": "anstellung-als-sozialpadagoge-sozialpadagogin-toffen-bernertagesschulen-ch-ch",
         "fr": "anstellung-als-sozialpadagoge-sozialpadagogin-verein-berner-tagesschulen-toffen"
       },
       "company": "Verein Berner Tagesschulen",
@@ -590,16 +594,16 @@
       "companyDomain": "oda-soziales-bern.ch",
       "title": "Anstellung als Sozialpädagoge/Sozialpädagogin",
       "titleByLocale": {
-        "de": "Anstellung als Sozialpädagoge/Sozialpädagogin",
         "it": "Occupazione come Pedagogico Sociale",
         "en": "Employment as social/educational teacher",
+        "de": "Anstellung als Sozialpädagoge/Sozialpädagogin",
         "fr": "Emploi en tant qu'enseignant social/éducatif"
       },
       "description": "Zurück zur Übersicht\nAnstellung als Sozialpädagoge/Sozialpädagogin\nFunktion: Sozialpädagoge/Sozialpädagogin\nQualifikation: HF/FH\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: Faragalla Plus\nStelle ab: 1. Februar 2026\nArbeitsort: Toffen\nWer wir sind:\nDas Haus Faragalla ist eine stationäre, sozialpädagogische Wohngruppe mit intensiver Betreuung für Kinder und Jugendliche im Alter von 8 bis 17 Jahren. Unsere Einrichtung begleitet Kinder und Jugendliche, die sich in psychosozial belastenden Lebenssituationen befinden – oft infolge komplexer Beziehungserfahrungen, traumatischer Erlebnisse oder instabiler Betreuungsverhältnisse.\nIn der ruhigen Umgebung des Dorfes Toffen bieten wir jungen Menschen ein sicheres und stabiles Zuhause. Durch sozialpädagogische Begleitung fördern wir ihre persönliche Entwicklung und gestalten unsere Angebote individuell nach ihren Bedürfnissen und Lebenslagen.\nDas Haus Faragalla setzt sich für Kinder und Jugendliche ein, die vorübergehend oder dauerhaft nicht in ihrer bisherigen Wohnform leben können. Es bietet sowohl langfristige Betreuung als auch temporäre Unterbringungslösungen in Übergangsphasen. Je nach individuellem Bedarf – oder wenn keine geeignete Übergangslösung gefunden werden kann – stellt unsere Einrichtung auch langfristige Wohnmöglichkeiten bereit.\nWir bieten:\n- Eine abwechslungsreiche und spannende Tätigkeit mit vielseitigen Herausforderungen\n- Interessante und eigenverantwortliche Aufgaben\n- Ein kollegiales und wertschätzendes Betriebsklima\n- Raum für Eigeninitiative und persönliche Weiterentwicklung\n- Ein motiviertes und hilfsbereites Team\n- Selbstständiges Arbeiten mit viel Gestaltungsspielraum\nIhre Aufgaben:\n- Individuelle Begleitung von Kinder und Jugendlichen in schwierigen Lebenslagen\n- Bezugspersonenarbeit\n- Entwicklung und Umsetzung von individuellen Förderplänen\n- Strukturierung und Koordination des Tagesablaufs\n- Mitgestaltung des pädagogischen Alltags\n- Unterstützung bei schulischen Aufgaben\n- Planung und Koordination von Freizeitaktivitäten für Kinder und Jugendliche\n- Förderung sozialer Kompetenzen (Konfliktlösung, Kommunikation, Zusammenarbeit)\n- Deeskalation bei Konflikten, Notfällen oder Krisensituationen\n- Alltags- und Lebenspraxis vermitteln (Kochen, Haushaltsaufgaben, Selbstorganisation)\n- Hausarbeiten wie Mahlzeitenzubereitung und Reinigungsarbeiten\n- Administrative Aufgaben z. B. Führen von Dokumentationen, Berichten und Protokollen\n- Sicherstellen der Einhaltung von Hausregeln\n- Sicherheit im Haus gewährleisten\n- Zusammenarbeit mit Schulen, Behörden und anderen Institutionen\nAuskünfte:\nHaben wir Dein Interesse geweckt?\nDann freuen wir uns, dich bald kennen zu lernen. Bitte sende deine vollständigen Bewerbungsunterlagen sowie eine Kopie deines Strafregisterauszugs und deines Privatauszugs per E-Mail an sadai faragalla ch .\nWir freuen uns auf deine Bewerbung.\nWir erwarten:\n- Abgeschlossenes oder laufendes Studium der Sozialpädagogik/Sozialen Arbeit\n- Erfahrung in der Arbeit mit Kinder und Jugendlichen\n- Kooperatives und selbständiges Arbeiten\n- Konfliktfähigkeit, Kommunikationsfähigkeit und Empathie\n- Fähigkeit zur Selbstreflexion und zur Arbeit im Team\n- Interesse daran, die Institution aktiv mitzugestalten und weiterzuentwickeln\n- Belastbarkeit und Flexibilität\nWeitere Infos:\nwww.faragalla.ch",
       "descriptionByLocale": {
-        "de": "Zurück zur Übersicht\nAnstellung als Sozialpädagoge/Sozialpädagogin\nFunktion: Sozialpädagoge/Sozialpädagogin\nQualifikation: HF/FH\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: Faragalla Plus\nStelle ab: 1. Februar 2026\nArbeitsort: Toffen\nWer wir sind:\nDas Haus Faragalla ist eine stationäre, sozialpädagogische Wohngruppe mit intensiver Betreuung für Kinder und Jugendliche im Alter von 8 bis 17 Jahren. Unsere Einrichtung begleitet Kinder und Jugendliche, die sich in psychosozial belastenden Lebenssituationen befinden – oft infolge komplexer Beziehungserfahrungen, traumatischer Erlebnisse oder instabiler Betreuungsverhältnisse.\nIn der ruhigen Umgebung des Dorfes Toffen bieten wir jungen Menschen ein sicheres und stabiles Zuhause. Durch sozialpädagogische Begleitung fördern wir ihre persönliche Entwicklung und gestalten unsere Angebote individuell nach ihren Bedürfnissen und Lebenslagen.\nDas Haus Faragalla setzt sich für Kinder und Jugendliche ein, die vorübergehend oder dauerhaft nicht in ihrer bisherigen Wohnform leben können. Es bietet sowohl langfristige Betreuung als auch temporäre Unterbringungslösungen in Übergangsphasen. Je nach individuellem Bedarf – oder wenn keine geeignete Übergangslösung gefunden werden kann – stellt unsere Einrichtung auch langfristige Wohnmöglichkeiten bereit.\nWir bieten:\n- Eine abwechslungsreiche und spannende Tätigkeit mit vielseitigen Herausforderungen\n- Interessante und eigenverantwortliche Aufgaben\n- Ein kollegiales und wertschätzendes Betriebsklima\n- Raum für Eigeninitiative und persönliche Weiterentwicklung\n- Ein motiviertes und hilfsbereites Team\n- Selbstständiges Arbeiten mit viel Gestaltungsspielraum\nIhre Aufgaben:\n- Individuelle Begleitung von Kinder und Jugendlichen in schwierigen Lebenslagen\n- Bezugspersonenarbeit\n- Entwicklung und Umsetzung von individuellen Förderplänen\n- Strukturierung und Koordination des Tagesablaufs\n- Mitgestaltung des pädagogischen Alltags\n- Unterstützung bei schulischen Aufgaben\n- Planung und Koordination von Freizeitaktivitäten für Kinder und Jugendliche\n- Förderung sozialer Kompetenzen (Konfliktlösung, Kommunikation, Zusammenarbeit)\n- Deeskalation bei Konflikten, Notfällen oder Krisensituationen\n- Alltags- und Lebenspraxis vermitteln (Kochen, Haushaltsaufgaben, Selbstorganisation)\n- Hausarbeiten wie Mahlzeitenzubereitung und Reinigungsarbeiten\n- Administrative Aufgaben z. B. Führen von Dokumentationen, Berichten und Protokollen\n- Sicherstellen der Einhaltung von Hausregeln\n- Sicherheit im Haus gewährleisten\n- Zusammenarbeit mit Schulen, Behörden und anderen Institutionen\nAuskünfte:\nHaben wir Dein Interesse geweckt?\nDann freuen wir uns, dich bald kennen zu lernen. Bitte sende deine vollständigen Bewerbungsunterlagen sowie eine Kopie deines Strafregisterauszugs und deines Privatauszugs per E-Mail an sadai faragalla ch .\nWir freuen uns auf deine Bewerbung.\nWir erwarten:\n- Abgeschlossenes oder laufendes Studium der Sozialpädagogik/Sozialen Arbeit\n- Erfahrung in der Arbeit mit Kinder und Jugendlichen\n- Kooperatives und selbständiges Arbeiten\n- Konfliktfähigkeit, Kommunikationsfähigkeit und Empathie\n- Fähigkeit zur Selbstreflexion und zur Arbeit im Team\n- Interesse daran, die Institution aktiv mitzugestalten und weiterzuentwickeln\n- Belastbarkeit und Flexibilität\nWeitere Infos:\nwww.faragalla.ch",
         "it": "Torna alla panoramica\nOccupazione come insegnante sociale/educativo\nFunzione: educatore sociale/educatore sociale\nQualificazione: HF/FH\nLivello di occupazione: 80 - 100%\nDatore di lavoro: Faragalla Plus\nPubblicato: 1 febbraio 2026\nLuogo di lavoro: Toffen\nChi siamo:\nLa casa Faragalla è un gruppo residenziale stazionario e socio-educativo con cura intensiva per bambini e adolescenti di età compresa tra 8 e 17 anni. La nostra istituzione accompagna bambini e adolescenti che sono in situazioni psicosocialmente stressanti – spesso a causa di esperienze di relazione complesse, esperienze traumatiche o condizioni di cura instabili.\nNella zona tranquilla del villaggio di Toffen offriamo ai giovani una casa sicura e stabile. Attraverso il supporto socio-educativo, promuoviamo il loro sviluppo personale e progettiamo le nostre offerte individualmente in base alle loro esigenze e condizioni di vita.\nLa casa Faragalla si impegna a bambini e giovani che non possono vivere temporaneamente o permanentemente nella loro precedente forma di vita. Offre sia assistenza a lungo termine che soluzioni di alloggio temporanee in fasi di transizione. A seconda delle esigenze individuali – o se non è possibile trovare una soluzione transitoria adatta – la nostra struttura fornisce anche opzioni di alloggiamento a lungo termine.\nOffriamo:\n- Un'attività variegata ed emozionante con molte sfide\n- Attività interessanti e auto-responsabili\n- Un'atmosfera di lavoro collaborativa e apprezzata\n- Spazio per iniziativa personale e sviluppo personale\n- Un team motivato e disponibile\n- Lavorare indipendentemente con un sacco di portata creativa\nI loro compiti:\n- Supporto individuale per bambini e adolescenti in situazioni difficili\n- Lavoro di riferimento\n- Sviluppo e realizzazione di piani di sostegno individuali\n- Studio e coordinamento della routine quotidiana\n- Partecipazione alla vita quotidiana pedagogica\n- Sostegno ai compiti scolastici\n- Pianificazione e coordinamento delle attività ricreative per bambini e giovani\n- Promozione delle competenze sociali (soluzione dei conflitti, comunicazione, cooperazione)\n- De-escalation in conflitti, emergenze o situazioni di crisi\n- Impartare la pratica quotidiana e di vita (cooking, compiti domestici, auto-organizzazione)\n- Lavori domestici come la preparazione dei pasti e il lavoro di pulizia\n- Attività amministrative quali la conservazione della documentazione, dei rapporti e dei registri\n- Garantire il rispetto delle regole della casa\n- Assicurare la sicurezza nella casa\n- Cooperazione con scuole, autorità e altre istituzioni\nInformazioni:\nAbbiamo avuto il tuo interesse?\nSaremo lieti di incontrarvi presto. Si prega di inviare i vostri documenti di applicazione completo così come una copia del vostro record penale e dichiarazione privata per e-mail a sadai faragalla ch.\nAttendiamo con ansia la vostra applicazione.\nCi aspettiamo:\n- Studio completo o in corso di pedagogia sociale/lavoro sociale\n- Esperienza di lavoro con bambini e giovani\n- Lavoro cooperativo e indipendente\n- Conflitto, capacità di comunicazione ed empatia\n- Capacità di autoriflettere e lavorare in un team\n- Interessi nella formazione e nello sviluppo attivamente dell'istituzione\n- Resilienza e flessibilità\nUlteriori informazioni:\nwww.faragalla.ch",
         "en": "Back to overview\nEmployment as social/educational teacher\nFunction: social educator/social educator\nQualification: HF/FH\nLevel of employment: 80 - 100%\nEmployer: Faragalla Plus\nPosted: 1 February 2026\nPlace of work: Toffen\nWho we are:\nThe house Faragalla is a stationary, socio-educational residential group with intensive care for children and adolescents aged 8 to 17. Our institution accompanies children and adolescents who are in psychosocially stressful situations – often as a result of complex relationship experiences, traumatic experiences or unstable care conditions.\nIn the quiet surroundings of the village of Toffen we offer young people a safe and stable home. Through socio-educational support, we promote their personal development and design our offers individually according to their needs and living conditions.\nThe house Faragalla is committed to children and young people who cannot live temporarily or permanently in their previous form of living. It offers both long-term care and temporary accommodation solutions in transition phases. Depending on individual needs – or if no suitable transitional solution can be found – our facility also provides long-term housing options.\nWe offer:\n- A varied and exciting activity with many challenges\n- Interesting and self-responsible tasks\n- A collaborative and appreciative working atmosphere\n- Space for personal initiative and personal development\n- A motivated and helpful team\n- Working independently with a lot of creative scope\nTheir tasks:\n- Individual support for children and adolescents in difficult situations\n- Reference work\n- Development and implementation of individual support plans\n- Structuring and coordinating the daily routine\n- Participation in everyday pedagogical life\n- Support for school tasks\n- Planning and coordination of recreational activities for children and young people\n- Promotion of social skills (conflict resolution, communication, cooperation)\n- De-escalation in conflicts, emergencies or crisis situations\n- Impart everyday and life practice (cooking, household tasks, self-organization)\n- Housework such as meal preparation and cleaning work\n- Administrative tasks such as keeping documentation, reports and logs\n- Ensuring compliance with house rules\n- Ensure safety in the house\n- Cooperation with schools, authorities and other institutions\nInformation:\nDid we get your interest?\nWe look forward to meeting you soon. Please send your full application documents as well as a copy of your criminal record and private statement by email to sadai faragalla ch.\nWe look forward to your application.\nWe expect:\n- Completed or ongoing study of social pedagogy/social work\n- Experience working with children and young people\n- Cooperative and independent work\n- Conflict, communication skills and empathy\n- Ability to self-reflection and work in a team\n- Interest in actively shaping and developing the institution\n- Resilience and flexibility\nFurther information:\nwww.faragalla.ch",
+        "de": "Zurück zur Übersicht\nAnstellung als Sozialpädagoge/Sozialpädagogin\nFunktion: Sozialpädagoge/Sozialpädagogin\nQualifikation: HF/FH\nBeschäftigungsgrad: 80 - 100%\nArbeitgeber: Faragalla Plus\nStelle ab: 1. Februar 2026\nArbeitsort: Toffen\nWer wir sind:\nDas Haus Faragalla ist eine stationäre, sozialpädagogische Wohngruppe mit intensiver Betreuung für Kinder und Jugendliche im Alter von 8 bis 17 Jahren. Unsere Einrichtung begleitet Kinder und Jugendliche, die sich in psychosozial belastenden Lebenssituationen befinden – oft infolge komplexer Beziehungserfahrungen, traumatischer Erlebnisse oder instabiler Betreuungsverhältnisse.\nIn der ruhigen Umgebung des Dorfes Toffen bieten wir jungen Menschen ein sicheres und stabiles Zuhause. Durch sozialpädagogische Begleitung fördern wir ihre persönliche Entwicklung und gestalten unsere Angebote individuell nach ihren Bedürfnissen und Lebenslagen.\nDas Haus Faragalla setzt sich für Kinder und Jugendliche ein, die vorübergehend oder dauerhaft nicht in ihrer bisherigen Wohnform leben können. Es bietet sowohl langfristige Betreuung als auch temporäre Unterbringungslösungen in Übergangsphasen. Je nach individuellem Bedarf – oder wenn keine geeignete Übergangslösung gefunden werden kann – stellt unsere Einrichtung auch langfristige Wohnmöglichkeiten bereit.\nWir bieten:\n- Eine abwechslungsreiche und spannende Tätigkeit mit vielseitigen Herausforderungen\n- Interessante und eigenverantwortliche Aufgaben\n- Ein kollegiales und wertschätzendes Betriebsklima\n- Raum für Eigeninitiative und persönliche Weiterentwicklung\n- Ein motiviertes und hilfsbereites Team\n- Selbstständiges Arbeiten mit viel Gestaltungsspielraum\nIhre Aufgaben:\n- Individuelle Begleitung von Kinder und Jugendlichen in schwierigen Lebenslagen\n- Bezugspersonenarbeit\n- Entwicklung und Umsetzung von individuellen Förderplänen\n- Strukturierung und Koordination des Tagesablaufs\n- Mitgestaltung des pädagogischen Alltags\n- Unterstützung bei schulischen Aufgaben\n- Planung und Koordination von Freizeitaktivitäten für Kinder und Jugendliche\n- Förderung sozialer Kompetenzen (Konfliktlösung, Kommunikation, Zusammenarbeit)\n- Deeskalation bei Konflikten, Notfällen oder Krisensituationen\n- Alltags- und Lebenspraxis vermitteln (Kochen, Haushaltsaufgaben, Selbstorganisation)\n- Hausarbeiten wie Mahlzeitenzubereitung und Reinigungsarbeiten\n- Administrative Aufgaben z. B. Führen von Dokumentationen, Berichten und Protokollen\n- Sicherstellen der Einhaltung von Hausregeln\n- Sicherheit im Haus gewährleisten\n- Zusammenarbeit mit Schulen, Behörden und anderen Institutionen\nAuskünfte:\nHaben wir Dein Interesse geweckt?\nDann freuen wir uns, dich bald kennen zu lernen. Bitte sende deine vollständigen Bewerbungsunterlagen sowie eine Kopie deines Strafregisterauszugs und deines Privatauszugs per E-Mail an sadai faragalla ch .\nWir freuen uns auf deine Bewerbung.\nWir erwarten:\n- Abgeschlossenes oder laufendes Studium der Sozialpädagogik/Sozialen Arbeit\n- Erfahrung in der Arbeit mit Kinder und Jugendlichen\n- Kooperatives und selbständiges Arbeiten\n- Konfliktfähigkeit, Kommunikationsfähigkeit und Empathie\n- Fähigkeit zur Selbstreflexion und zur Arbeit im Team\n- Interesse daran, die Institution aktiv mitzugestalten und weiterzuentwickeln\n- Belastbarkeit und Flexibilität\nWeitere Infos:\nwww.faragalla.ch",
         "fr": "Retour à l'aperçu\nEmploi en tant qu'enseignant social/éducatif\nFonction: éducateur social/éducateur social\nQualification: HF/FH\nNiveau d'emploi: 80 - 100%\nEmployeur : Faragalla Plus\nPosté: 1 février 2026\nLieu de travail: Toffen\nQui nous sommes :\nLa maison Faragalla est un groupe résidentiel socio-éducatif fixe avec des soins intensifs pour les enfants et les adolescents âgés de 8 à 17 ans. Notre institution accompagne les enfants et les adolescents qui sont dans des situations psychosociales stressantes – souvent à la suite d'expériences relationnelles complexes, d'expériences traumatisantes ou de soins instables.\nDans les environs calmes du village de Toffen nous offrons aux jeunes une maison sûre et stable. Grâce au soutien socio-éducatif, nous favorisons leur développement personnel et concevons nos offres individuellement en fonction de leurs besoins et de leurs conditions de vie.\nLa maison Faragalla s'adresse aux enfants et aux jeunes qui ne peuvent vivre temporairement ou définitivement dans leur vie antérieure. Il offre des solutions de soins de longue durée et d'hébergement temporaire en phase de transition. Selon les besoins individuels – ou si aucune solution transitoire appropriée n'est trouvée – notre établissement offre également des options de logement à long terme.\nNous offrons:\n- Une activité variée et passionnante avec de nombreux défis\n- Des tâches intéressantes et autoresponsables\n- Une atmosphère de travail collaborative et reconnaissante\n- Espace d'initiative personnelle et de développement personnel\n- Une équipe motivée et serviable\n- Travailler indépendamment avec beaucoup de créativité\nLeurs tâches :\n- Soutien individuel aux enfants et aux adolescents en situation difficile\n- Travaux de référence\n- Élaboration et mise en œuvre de plans d ' appui individuels\n- Structurer et coordonner la routine quotidienne\n- Participation à la vie pédagogique quotidienne\n- Soutien aux tâches scolaires\n- Planification et coordination des activités récréatives pour les enfants et les jeunes\n- Promotion des compétences sociales (résolution des conflits, communication, coopération)\n- Désescalade dans les situations de conflit, d'urgence ou de crise\n- Impart quotidien et pratique de la vie (cuisson, tâches ménagères, auto-organisation)\n- Travaux ménagers tels que préparation des repas et nettoyage\n- Tâches administratives telles que la tenue de documents, de rapports et de registres\n- Assurer le respect des règles du logement\n- Assurer la sécurité dans la maison\n- Coopération avec les écoles, les autorités et les autres institutions\nRenseignements:\nOn a eu votre intérêt ?\nNous avons hâte de vous rencontrer bientôt. Veuillez envoyer vos documents de candidature complets ainsi qu'une copie de votre casier judiciaire et votre déclaration privée par courriel à sadai faragalla ch.\nNous attendons avec impatience votre candidature.\nNous espérons :\n- Etude complète ou en cours de pédagogie sociale/travail social\n- Expérience de travail avec les enfants et les jeunes\n- Travail coopératif et indépendant\n- Conflit, compétences en communication et empathie\n- Capacité de réflexion et de travail en équipe\n- Intérêt à façonner et à développer activement l'institution\n- Résilience et flexibilité\nPour en savoir plus:\nwww.faragalla.ch"
       },
       "location": "Toffen",
@@ -607,7 +611,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/sozialpaedagoge-sozialpaedagogin-1158",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:19:15.536Z",
+      "crawledAt": "2026-12-22T23:27:23.080Z",
       "addressLocality": "Toffen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -626,17 +630,15 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://oda-soziales-bern.ch/stellenportal/detail/sozialpaedagoge-sozialpaedagogin-1158",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "de": [
+          "anstellung-als-sozialpadagoge-sozialpadagogin-verein-berner-tagesschulen-toffen"
+        ],
         "it": [
           "anstellung-als-sozialpadagoge-sozialpadagogin-toffen-bernertagesschulen-ch-ch"
         ],
         "en": [
-          "anstellung-als-sozialpadagoge-sozialpadagogin-toffen-bernertagesschulen-ch-ch"
-        ],
-        "de": [
           "anstellung-als-sozialpadagoge-sozialpadagogin-toffen-bernertagesschulen-ch-ch"
         ],
         "fr": [
@@ -644,8 +646,10 @@
         ]
       },
       "previousSlugs": [
-        "anstellung-als-sozialpadagoge-sozialpadagogin-toffen-bernertagesschulen-ch-ch"
+        "anstellung-als-sozialpadagoge-sozialpadagogin-toffen-bernertagesschulen-ch-ch",
+        "anstellung-als-sozialpadagoge-sozialpadagogin-verein-berner-tagesschulen-toffen"
       ],
+      "firstSeenAt": "2026-12-22T09:19:15.536Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -660,9 +664,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:19:15.536Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T09:19:15.536Z"
+      "validThrough": "2027-03-22T23:27:23.080Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "flury-stiftung",
-  "assembledAt": "2026-12-22T09:16:51.515Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T23:27:03.550Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "flury-stiftung-e3c629d4f6e6",
@@ -34,7 +34,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-02/Lehrstelle%20Fachfperson%20Hotellerie-Hauswirtschaft%202027.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:46.742Z",
+      "crawledAt": "2026-12-22T23:24:55.950Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -112,8 +112,103 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:46.742Z",
+      "validThrough": "2027-01-21T23:24:55.950Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "flury-stiftung-1e11c4dad9c4",
+      "slug": "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers",
+      "slugByLocale": {
+        "de": "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch",
+        "it": "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers",
+        "en": "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch",
+        "fr": "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch"
+      },
+      "company": "Flury Stiftung",
+      "companyKey": "flury-stiftung",
+      "companyDomain": "flurystiftung.ch",
+      "title": "Lehrstelle Köchin/Koch EFZ (ab Sommer 2027)",
+      "titleByLocale": {
+        "de": "Lehrstelle Köchin/Koch EFZ (ab Sommer 2027)",
+        "it": "Apprendistato Köchin/Koch CFC (ab Sommer 2027)",
+        "en": "Lehrstelle Köchin/Koch EFZ (ab Sommer 2027)",
+        "fr": "Lehrstelle Köchin/Koch EFZ (ab Sommer 2027)"
+      },
+      "description": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizi- nischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters sicher. Per 1. August 2027 vergeben wir im Altersheim in Jenaz Lehrstelle Köchin/Koch EFZ\n\nWas Dich erwartet:\n\n- Vorbereitung der Zutaten und Zubereitung der Mahlzeiten für unsere Bewohnerinnen und Bewohner\n\nsowie für unsere Gäste und Mahlzeitendienst\n\n- Erlernen von speziellen Kostformen und diversen Diäten im Bereich Altersverpflegung\n\n- Mithilfe bei der Organisation und Ausführung von Anlässen\n\n- Anwendung von verschiedenen Garmethoden\n\n- Einsatz in der kalten und warmen Küche sowie Patisserie\n\nDas bringst du mit:\n\n- Sekundar- oder guter Realschulabschluss\n\n- Freude im Umgang mit Lebensmitteln und am Kochen\n\n- Gute Auffassungsgabe\n\n- Ausgeprägtes Hygienebewusstsein\n\nWir bieten dir:\n\n- Eine abwechslungsreiche Ausbildung in einem motivierten Team\n\n- Begleitung und Unterstützung während deiner Ausbildung\n\n- Moderne Infrastruktur und geregelte Arbeitszeiten\n\n- 6 Wochen Ferien\n\n- vergünstigte Verpflegungsmöglichkeiten\n\nErstfragen beantwortet dir gerne:\n\nHerr Holger Weissbach, Küchenchef Altersheim Jenaz, Tel + 41 81 308 01 30 Holger.Weissbach@Flurystiftung.ch Weitere Informationen zur Flury Stiftung findest du im Internet: flurystiftung.ch Deine Bewerbung sendest du bitte per Mail an: hr@flurystiftung.ch",
+      "descriptionByLocale": {
+        "de": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizi- nischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters sicher. Per 1. August 2027 vergeben wir im Altersheim in Jenaz Lehrstelle Köchin/Koch EFZ\n\nWas Dich erwartet:\n\n- Vorbereitung der Zutaten und Zubereitung der Mahlzeiten für unsere Bewohnerinnen und Bewohner\n\nsowie für unsere Gäste und Mahlzeitendienst\n\n- Erlernen von speziellen Kostformen und diversen Diäten im Bereich Altersverpflegung\n\n- Mithilfe bei der Organisation und Ausführung von Anlässen\n\n- Anwendung von verschiedenen Garmethoden\n\n- Einsatz in der kalten und warmen Küche sowie Patisserie\n\nDas bringst du mit:\n\n- Sekundar- oder guter Realschulabschluss\n\n- Freude im Umgang mit Lebensmitteln und am Kochen\n\n- Gute Auffassungsgabe\n\n- Ausgeprägtes Hygienebewusstsein\n\nWir bieten dir:\n\n- Eine abwechslungsreiche Ausbildung in einem motivierten Team\n\n- Begleitung und Unterstützung während deiner Ausbildung\n\n- Moderne Infrastruktur und geregelte Arbeitszeiten\n\n- 6 Wochen Ferien\n\n- vergünstigte Verpflegungsmöglichkeiten\n\nErstfragen beantwortet dir gerne:\n\nHerr Holger Weissbach, Küchenchef Altersheim Jenaz, Tel + 41 81 308 01 30 Holger.Weissbach@Flurystiftung.ch Weitere Informationen zur Flury Stiftung findest du im Internet: flurystiftung.ch Deine Bewerbung sendest du bitte per Mail an: hr@flurystiftung.ch",
+        "it": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizi- nischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters sicher. Per 1. August 2027 vergeben wir im Altersheim in Jenaz Lehrstelle Köchin/Koch EFZ\n\nWas Dich erwartet:\n\n- Vorbereitung der Zutaten und Zubereitung der Mahlzeiten für unsere Bewohnerinnen und Bewohner\n\nsowie für unsere Gäste und Mahlzeitendienst\n\n- Erlernen von speziellen Kostformen und diversen Diäten im Bereich Altersverpflegung\n\n- Mithilfe bei der Organisation und Ausführung von Anlässen\n\n- Anwendung von verschiedenen Garmethoden\n\n- Einsatz in der kalten und warmen Küche sowie Patisserie\n\nDas bringst du mit:\n\n- Sekundar- oder guter Realschulabschluss\n\n- Freude im Umgang mit Lebensmitteln und am Kochen\n\n- Gute Auffassungsgabe\n\n- Ausgeprägtes Hygienebewusstsein\n\nWir bieten dir:\n\n- Eine abwechslungsreiche Ausbildung in einem motivierten Team\n\n- Begleitung und Unterstützung während deiner Ausbildung\n\n- Moderne Infrastruktur und geregelte Arbeitszeiten\n\n- 6 Wochen Ferien\n\n- vergünstigte Verpflegungsmöglichkeiten\n\nErstfragen beantwortet dir gerne:\n\nHerr Holger Weissbach, Küchenchef Altersheim Jenaz, Tel + 41 81 308 01 30 Holger.Weissbach@Flurystiftung.ch Weitere Informationen zur Flury Stiftung findest du im Internet: flurystiftung.ch Deine Bewerbung sendest du bitte per Mail an: hr@flurystiftung.ch",
+        "en": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizi- nischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters sicher. Per 1. August 2027 vergeben wir im Altersheim in Jenaz Lehrstelle Köchin/Koch EFZ\n\nWas Dich erwartet:\n\n- Vorbereitung der Zutaten und Zubereitung der Mahlzeiten für unsere Bewohnerinnen und Bewohner\n\nsowie für unsere Gäste und Mahlzeitendienst\n\n- Erlernen von speziellen Kostformen und diversen Diäten im Bereich Altersverpflegung\n\n- Mithilfe bei der Organisation und Ausführung von Anlässen\n\n- Anwendung von verschiedenen Garmethoden\n\n- Einsatz in der kalten und warmen Küche sowie Patisserie\n\nDas bringst du mit:\n\n- Sekundar- oder guter Realschulabschluss\n\n- Freude im Umgang mit Lebensmitteln und am Kochen\n\n- Gute Auffassungsgabe\n\n- Ausgeprägtes Hygienebewusstsein\n\nWir bieten dir:\n\n- Eine abwechslungsreiche Ausbildung in einem motivierten Team\n\n- Begleitung und Unterstützung während deiner Ausbildung\n\n- Moderne Infrastruktur und geregelte Arbeitszeiten\n\n- 6 Wochen Ferien\n\n- vergünstigte Verpflegungsmöglichkeiten\n\nErstfragen beantwortet dir gerne:\n\nHerr Holger Weissbach, Küchenchef Altersheim Jenaz, Tel + 41 81 308 01 30 Holger.Weissbach@Flurystiftung.ch Weitere Informationen zur Flury Stiftung findest du im Internet: flurystiftung.ch Deine Bewerbung sendest du bitte per Mail an: hr@flurystiftung.ch",
+        "fr": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizi- nischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters sicher. Per 1. August 2027 vergeben wir im Altersheim in Jenaz Lehrstelle Köchin/Koch EFZ\n\nWas Dich erwartet:\n\n- Vorbereitung der Zutaten und Zubereitung der Mahlzeiten für unsere Bewohnerinnen und Bewohner\n\nsowie für unsere Gäste und Mahlzeitendienst\n\n- Erlernen von speziellen Kostformen und diversen Diäten im Bereich Altersverpflegung\n\n- Mithilfe bei der Organisation und Ausführung von Anlässen\n\n- Anwendung von verschiedenen Garmethoden\n\n- Einsatz in der kalten und warmen Küche sowie Patisserie\n\nDas bringst du mit:\n\n- Sekundar- oder guter Realschulabschluss\n\n- Freude im Umgang mit Lebensmitteln und am Kochen\n\n- Gute Auffassungsgabe\n\n- Ausgeprägtes Hygienebewusstsein\n\nWir bieten dir:\n\n- Eine abwechslungsreiche Ausbildung in einem motivierten Team\n\n- Begleitung und Unterstützung während deiner Ausbildung\n\n- Moderne Infrastruktur und geregelte Arbeitszeiten\n\n- 6 Wochen Ferien\n\n- vergünstigte Verpflegungsmöglichkeiten\n\nErstfragen beantwortet dir gerne:\n\nHerr Holger Weissbach, Küchenchef Altersheim Jenaz, Tel + 41 81 308 01 30 Holger.Weissbach@Flurystiftung.ch Weitere Informationen zur Flury Stiftung findest du im Internet: flurystiftung.ch Deine Bewerbung sendest du bitte per Mail an: hr@flurystiftung.ch"
+      },
+      "location": "Schiers",
+      "canton": "GR",
+      "url": "https://www.flurystiftung.ch/sites/default/files/2026-12/Lehrstelle%20Koch_K%C3%B6chin%20EFZ%20Jenaz.pdf",
+      "source": "Flury Stiftung Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T23:24:55.527Z",
+      "addressLocality": "Schiers",
+      "postalCode": "7220",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Formazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.flurystiftung.ch/sites/default/files/2026-12/Lehrstelle%20Koch_K%C3%B6chin%20EFZ%20Jenaz.pdf",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Lehrstellen",
+      "pensum": "100%",
+      "pensumMin": 100,
+      "pensumMax": 100,
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch"
+        ]
+      },
+      "previousSlugs": [
+        "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch"
+      ],
+      "salaryMin": 41600,
+      "salaryMax": 76000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 41600,
+          "maxValue": 76000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Flury Stiftung",
+        "streetAddress": "Tersierstrasse",
+        "postalCode": "7220",
+        "addressLocality": "Schiers",
+        "addressRegion": "GR",
+        "checkedAt": "2026-10-31T20:48:57.412Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Tersierstrasse",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-22T23:24:55.527Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T23:24:55.527Z"
     },
     {
       "id": "flury-stiftung-2736465a21b7",
@@ -146,7 +241,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-10/MPA_MZK.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:46.389Z",
+      "crawledAt": "2026-12-22T23:24:55.055Z",
       "addressLocality": "Klosters",
       "postalCode": "7250",
       "addressCountry": "CH",
@@ -199,7 +294,7 @@
       "addressRegion": "GR",
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:16:46.389Z",
+      "validThrough": "2027-01-21T23:24:55.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -233,7 +328,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-03/Praxisassistenz%20Hausarztmedizin%2050-100%25.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:46.045Z",
+      "crawledAt": "2026-12-22T23:24:54.596Z",
       "addressLocality": "Klosters",
       "postalCode": "7250",
       "addressCountry": "CH",
@@ -298,7 +393,7 @@
       "addressRegion": "GR",
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:16:46.045Z",
+      "validThrough": "2027-01-21T23:24:54.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -332,7 +427,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-07/Inserat_Dipl_Pflegefachperson_Fachperson%20Gesundheit_80-100_0.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:45.684Z",
+      "crawledAt": "2026-12-22T23:24:54.162Z",
       "addressLocality": "Jenaz",
       "postalCode": "7233",
       "addressCountry": "CH",
@@ -435,7 +530,7 @@
       "addressRegion": "GR",
       "streetAddress": "Jenaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:16:45.684Z",
+      "validThrough": "2027-01-21T23:24:54.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -469,7 +564,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-10/Dipl.%20Pflegefachperson%20HF_FH%20%28w_m%29%2080-100%25%20AHS.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:45.324Z",
+      "crawledAt": "2026-12-22T23:24:53.648Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -533,7 +628,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:45.324Z",
+      "validThrough": "2027-01-21T23:24:53.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -567,7 +662,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/Assistenzperson%20Pflege%2080%25%20Altersheim%20Jenaz.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:44.956Z",
+      "crawledAt": "2026-12-22T23:24:53.122Z",
       "addressLocality": "Jenaz",
       "postalCode": "7233",
       "addressCountry": "CH",
@@ -619,7 +714,7 @@
       "addressRegion": "GR",
       "streetAddress": "Jenaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:16:44.956Z",
+      "validThrough": "2027-03-22T23:24:53.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -653,7 +748,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/26_11_06_FAGE%20oder%20HF%2080-100%25%20Altersheim%20Klosters_1.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:44.582Z",
+      "crawledAt": "2026-12-22T23:24:52.712Z",
       "addressLocality": "Klosters",
       "postalCode": "7250",
       "addressCountry": "CH",
@@ -708,7 +803,7 @@
       "addressRegion": "GR",
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T09:16:44.582Z",
+      "validThrough": "2027-02-04T23:24:52.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -742,7 +837,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/2026_11_06_Inserat%20FaGe%20Nachtwache%2030-50%25_AHK_0.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:44.200Z",
+      "crawledAt": "2026-12-22T23:24:52.189Z",
       "addressLocality": "Klosters",
       "postalCode": "7250",
       "addressCountry": "CH",
@@ -795,7 +890,7 @@
       "addressRegion": "GR",
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T09:16:44.200Z",
+      "validThrough": "2027-02-04T23:24:52.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -829,7 +924,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/2026_11_%2006_Inserat%20FaGe%20Nachtwache-Splitting_100%25_AHK-AHS.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:43.828Z",
+      "crawledAt": "2026-12-22T23:24:51.671Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -893,8 +988,95 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T09:16:43.828Z",
+      "validThrough": "2027-02-04T23:24:51.671Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "flury-stiftung-e95b9afdba04",
+      "slug": "stationsleitung-pflege-80-100-altersheim-schiers-flury-stiftung-ch",
+      "slugByLocale": {
+        "de": "stationsleitung-pflege-80-100-altersheim-schiers-flury-stiftung-ch",
+        "it": "stationsleitung-pflege-80-100-altersheim-schiers-flury-stiftung-ch",
+        "en": "stationsleitung-pflege-80-100-altersheim-schiers-flury-stiftung-ch",
+        "fr": "stationsleitung-pflege-80-100-altersheim-schiers-flury-stiftung-ch"
+      },
+      "company": "Flury Stiftung",
+      "companyKey": "flury-stiftung",
+      "companyDomain": "flurystiftung.ch",
+      "title": "Stationsleitung Pflege 80 - 100%, Altersheim Schiers",
+      "titleByLocale": {
+        "de": "Stationsleitung Pflege 80 - 100%, Altersheim Schiers",
+        "it": "Stationsleitung Pflege 80 - 100%, Altersheim Schiers",
+        "en": "Stationsleitung Pflege 80 - 100%, Altersheim Schiers",
+        "fr": "Stationsleitung Pflege 80 - 100%, Altersheim Schiers"
+      },
+      "description": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizini- schen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau zwischen Grüsch und Klosters sicher. Das Altersheim Schiers, eingebettet in eine wunderschöne Berglandschaft, bietet rund 50 Bewohnerinnen und Bewohnern ein liebevolles Zuhause. Wir suchen per 1. April 2027 oder nach Vereinbarung eine Stationsleitung Pflege 80 - 100%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Fachliche Führung des Pflegeteams sowie gezielte Mitarbeitendenentwicklung\n\n- Mitverantwortung für Pflegequalität und Pflegeprozesse\n\n- Selbstständige Planung deines Dienstplanes und Ihrer Bürotage\n\n- Stellvertretung der Bereichsleitung Altersheim Schiers\n\n- Mitverantwortung in personellen Aufgaben\n\n- Mitwirkung bei Projekten und Weiterentwicklungen\n\n- Aktive Mitgestaltung des Neubauprojekts Pflegeheim Schiers und der zukünftigen Pflegeorganisation\n\nIhr Profil:\n\n- Ausbildung als Pflegefachperson HF/FH oder Fachperson Gesundheit mit Führungserfahrung bzw. eine\n\ngleichwertige, vom SRK anerkannte Ausbildung\n\n- Freude an Führung, Entwicklung und Teamarbeit\n\n- Hohe Sozialkompetenz, Belastbarkeit und Verantwortungsbewusstsein.\n\n- Organisationsgeschick und selbstständige Arbeitsweise\n\n- Motivation, Veränderungen aktiv mitzugestalten\n\nWir bieten Ihnen:\n\n- Kombination aus Führung, Fachlichkeit und Praxis\n\n- Mitarbeit an einem spannenden Neubauprojekt der Region\n\n- Kurze Entscheidungswege und Raum für eigene Ideen\n\n- Moderne und wertschätzende Unternehmenskultur\n\n- Entwicklungsmöglichkeiten innerhalb der Organisation\n\n- Attraktive Anstellungsbedingungen\n\nErstfragen beantwortet Ihnen gerne Frau Lea Hohbach, Bereichsleitung, Tel. +41 81 308 06 10. Über die Zustellung der Bewerbungsunterlagen an: hr@flurystiftung.ch freuen wir uns!",
+      "descriptionByLocale": {
+        "de": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizini- schen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau zwischen Grüsch und Klosters sicher. Das Altersheim Schiers, eingebettet in eine wunderschöne Berglandschaft, bietet rund 50 Bewohnerinnen und Bewohnern ein liebevolles Zuhause. Wir suchen per 1. April 2027 oder nach Vereinbarung eine Stationsleitung Pflege 80 - 100%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Fachliche Führung des Pflegeteams sowie gezielte Mitarbeitendenentwicklung\n\n- Mitverantwortung für Pflegequalität und Pflegeprozesse\n\n- Selbstständige Planung deines Dienstplanes und Ihrer Bürotage\n\n- Stellvertretung der Bereichsleitung Altersheim Schiers\n\n- Mitverantwortung in personellen Aufgaben\n\n- Mitwirkung bei Projekten und Weiterentwicklungen\n\n- Aktive Mitgestaltung des Neubauprojekts Pflegeheim Schiers und der zukünftigen Pflegeorganisation\n\nIhr Profil:\n\n- Ausbildung als Pflegefachperson HF/FH oder Fachperson Gesundheit mit Führungserfahrung bzw. eine\n\ngleichwertige, vom SRK anerkannte Ausbildung\n\n- Freude an Führung, Entwicklung und Teamarbeit\n\n- Hohe Sozialkompetenz, Belastbarkeit und Verantwortungsbewusstsein.\n\n- Organisationsgeschick und selbstständige Arbeitsweise\n\n- Motivation, Veränderungen aktiv mitzugestalten\n\nWir bieten Ihnen:\n\n- Kombination aus Führung, Fachlichkeit und Praxis\n\n- Mitarbeit an einem spannenden Neubauprojekt der Region\n\n- Kurze Entscheidungswege und Raum für eigene Ideen\n\n- Moderne und wertschätzende Unternehmenskultur\n\n- Entwicklungsmöglichkeiten innerhalb der Organisation\n\n- Attraktive Anstellungsbedingungen\n\nErstfragen beantwortet Ihnen gerne Frau Lea Hohbach, Bereichsleitung, Tel. +41 81 308 06 10. Über die Zustellung der Bewerbungsunterlagen an: hr@flurystiftung.ch freuen wir uns!",
+        "it": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizini- schen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau zwischen Grüsch und Klosters sicher. Das Altersheim Schiers, eingebettet in eine wunderschöne Berglandschaft, bietet rund 50 Bewohnerinnen und Bewohnern ein liebevolles Zuhause. Wir suchen per 1. April 2027 oder nach Vereinbarung eine Stationsleitung Pflege 80 - 100%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Fachliche Führung des Pflegeteams sowie gezielte Mitarbeitendenentwicklung\n\n- Mitverantwortung für Pflegequalität und Pflegeprozesse\n\n- Selbstständige Planung deines Dienstplanes und Ihrer Bürotage\n\n- Stellvertretung der Bereichsleitung Altersheim Schiers\n\n- Mitverantwortung in personellen Aufgaben\n\n- Mitwirkung bei Projekten und Weiterentwicklungen\n\n- Aktive Mitgestaltung des Neubauprojekts Pflegeheim Schiers und der zukünftigen Pflegeorganisation\n\nIhr Profil:\n\n- Ausbildung als Pflegefachperson HF/FH oder Fachperson Gesundheit mit Führungserfahrung bzw. eine\n\ngleichwertige, vom SRK anerkannte Ausbildung\n\n- Freude an Führung, Entwicklung und Teamarbeit\n\n- Hohe Sozialkompetenz, Belastbarkeit und Verantwortungsbewusstsein.\n\n- Organisationsgeschick und selbstständige Arbeitsweise\n\n- Motivation, Veränderungen aktiv mitzugestalten\n\nWir bieten Ihnen:\n\n- Kombination aus Führung, Fachlichkeit und Praxis\n\n- Mitarbeit an einem spannenden Neubauprojekt der Region\n\n- Kurze Entscheidungswege und Raum für eigene Ideen\n\n- Moderne und wertschätzende Unternehmenskultur\n\n- Entwicklungsmöglichkeiten innerhalb der Organisation\n\n- Attraktive Anstellungsbedingungen\n\nErstfragen beantwortet Ihnen gerne Frau Lea Hohbach, Bereichsleitung, Tel. +41 81 308 06 10. Über die Zustellung der Bewerbungsunterlagen an: hr@flurystiftung.ch freuen wir uns!",
+        "en": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizini- schen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau zwischen Grüsch und Klosters sicher. Das Altersheim Schiers, eingebettet in eine wunderschöne Berglandschaft, bietet rund 50 Bewohnerinnen und Bewohnern ein liebevolles Zuhause. Wir suchen per 1. April 2027 oder nach Vereinbarung eine Stationsleitung Pflege 80 - 100%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Fachliche Führung des Pflegeteams sowie gezielte Mitarbeitendenentwicklung\n\n- Mitverantwortung für Pflegequalität und Pflegeprozesse\n\n- Selbstständige Planung deines Dienstplanes und Ihrer Bürotage\n\n- Stellvertretung der Bereichsleitung Altersheim Schiers\n\n- Mitverantwortung in personellen Aufgaben\n\n- Mitwirkung bei Projekten und Weiterentwicklungen\n\n- Aktive Mitgestaltung des Neubauprojekts Pflegeheim Schiers und der zukünftigen Pflegeorganisation\n\nIhr Profil:\n\n- Ausbildung als Pflegefachperson HF/FH oder Fachperson Gesundheit mit Führungserfahrung bzw. eine\n\ngleichwertige, vom SRK anerkannte Ausbildung\n\n- Freude an Führung, Entwicklung und Teamarbeit\n\n- Hohe Sozialkompetenz, Belastbarkeit und Verantwortungsbewusstsein.\n\n- Organisationsgeschick und selbstständige Arbeitsweise\n\n- Motivation, Veränderungen aktiv mitzugestalten\n\nWir bieten Ihnen:\n\n- Kombination aus Führung, Fachlichkeit und Praxis\n\n- Mitarbeit an einem spannenden Neubauprojekt der Region\n\n- Kurze Entscheidungswege und Raum für eigene Ideen\n\n- Moderne und wertschätzende Unternehmenskultur\n\n- Entwicklungsmöglichkeiten innerhalb der Organisation\n\n- Attraktive Anstellungsbedingungen\n\nErstfragen beantwortet Ihnen gerne Frau Lea Hohbach, Bereichsleitung, Tel. +41 81 308 06 10. Über die Zustellung der Bewerbungsunterlagen an: hr@flurystiftung.ch freuen wir uns!",
+        "fr": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizini- schen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau zwischen Grüsch und Klosters sicher. Das Altersheim Schiers, eingebettet in eine wunderschöne Berglandschaft, bietet rund 50 Bewohnerinnen und Bewohnern ein liebevolles Zuhause. Wir suchen per 1. April 2027 oder nach Vereinbarung eine Stationsleitung Pflege 80 - 100%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Fachliche Führung des Pflegeteams sowie gezielte Mitarbeitendenentwicklung\n\n- Mitverantwortung für Pflegequalität und Pflegeprozesse\n\n- Selbstständige Planung deines Dienstplanes und Ihrer Bürotage\n\n- Stellvertretung der Bereichsleitung Altersheim Schiers\n\n- Mitverantwortung in personellen Aufgaben\n\n- Mitwirkung bei Projekten und Weiterentwicklungen\n\n- Aktive Mitgestaltung des Neubauprojekts Pflegeheim Schiers und der zukünftigen Pflegeorganisation\n\nIhr Profil:\n\n- Ausbildung als Pflegefachperson HF/FH oder Fachperson Gesundheit mit Führungserfahrung bzw. eine\n\ngleichwertige, vom SRK anerkannte Ausbildung\n\n- Freude an Führung, Entwicklung und Teamarbeit\n\n- Hohe Sozialkompetenz, Belastbarkeit und Verantwortungsbewusstsein.\n\n- Organisationsgeschick und selbstständige Arbeitsweise\n\n- Motivation, Veränderungen aktiv mitzugestalten\n\nWir bieten Ihnen:\n\n- Kombination aus Führung, Fachlichkeit und Praxis\n\n- Mitarbeit an einem spannenden Neubauprojekt der Region\n\n- Kurze Entscheidungswege und Raum für eigene Ideen\n\n- Moderne und wertschätzende Unternehmenskultur\n\n- Entwicklungsmöglichkeiten innerhalb der Organisation\n\n- Attraktive Anstellungsbedingungen\n\nErstfragen beantwortet Ihnen gerne Frau Lea Hohbach, Bereichsleitung, Tel. +41 81 308 06 10. Über die Zustellung der Bewerbungsunterlagen an: hr@flurystiftung.ch freuen wir uns!"
+      },
+      "location": "Schiers",
+      "canton": "GR",
+      "url": "https://www.flurystiftung.ch/sites/default/files/2026-12/Stationsleitung%20Pflege%20AHS%2080-100%25.pdf",
+      "source": "Flury Stiftung Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T23:24:51.193Z",
+      "addressLocality": "Schiers",
+      "postalCode": "7220",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Infermieristica",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.flurystiftung.ch/sites/default/files/2026-12/Stationsleitung%20Pflege%20AHS%2080-100%25.pdf",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "Altersheime",
+      "pensum": "80 - 100%",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "needsRetranslation": true,
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Flury Stiftung",
+        "streetAddress": "Tersierstrasse",
+        "postalCode": "7220",
+        "addressLocality": "Schiers",
+        "addressRegion": "GR",
+        "checkedAt": "2026-10-31T20:48:57.412Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Tersierstrasse",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-22T23:24:51.193Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T23:24:51.193Z"
     },
     {
       "id": "flury-stiftung-d2d90052d654",
@@ -927,7 +1109,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2022-07/20220719Unterassistenz%20Chirurgie_0.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:43.463Z",
+      "crawledAt": "2026-12-22T23:24:50.734Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -991,7 +1173,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:43.463Z",
+      "validThrough": "2027-01-21T23:24:50.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1025,7 +1207,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2023-06/20230426_unterassistenz_innere_medizin.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:43.092Z",
+      "crawledAt": "2026-12-22T23:24:50.312Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1090,7 +1272,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:43.092Z",
+      "validThrough": "2027-01-21T23:24:50.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1124,7 +1306,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-02/20220719%20Unterassistenz%20An%C3%A4sthesie.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:42.722Z",
+      "crawledAt": "2026-12-22T23:24:49.915Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1194,7 +1376,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:42.722Z",
+      "validThrough": "2027-01-21T23:24:49.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1228,7 +1410,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2023-08/assistenzarzt_innere_medizin_m_w_100.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:42.361Z",
+      "crawledAt": "2026-12-22T23:24:49.497Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1302,7 +1484,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:42.361Z",
+      "validThrough": "2027-01-21T23:24:49.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1336,7 +1518,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-03/Assistenz%C3%A4rztin_Assistenzarzt%20Chirurgie%20%28w_m%29_Neu_0.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:41.967Z",
+      "crawledAt": "2026-12-22T23:24:48.997Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1383,12 +1565,12 @@
           "assistant-physician-surgery-flury-stiftung-schiers",
           "assistenzarztin-assistenzarzt-chirurgie-ab-2028-flury-stiftung-ch"
         ],
+        "de": [
+          "assistenzarztin-assistenzarzt-chirurgie-ab-2028-flury-stiftung-ch"
+        ],
         "fr": [
           "assistenzarztin-assistenzarzt-chirurgie-flury-stiftung-ch",
           "medecin-assistant-en-chirurgie-flury-stiftung-schiers",
-          "assistenzarztin-assistenzarzt-chirurgie-ab-2028-flury-stiftung-ch"
-        ],
-        "de": [
           "assistenzarztin-assistenzarzt-chirurgie-ab-2028-flury-stiftung-ch"
         ]
       },
@@ -1420,7 +1602,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:41.967Z",
+      "validThrough": "2027-01-21T23:24:48.997Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1454,7 +1636,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-10/MPA%20oder%20FaGe%2080%20-%20100%25.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:41.593Z",
+      "crawledAt": "2026-12-22T23:24:48.449Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1512,7 +1694,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T09:16:41.593Z",
+      "validThrough": "2027-01-24T23:24:48.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1546,7 +1728,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-07/Radiologiefachperson_MTRA%2080%20-%20100%25%20Radiologie_Angiologie.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:41.206Z",
+      "crawledAt": "2026-12-22T23:24:47.895Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1610,7 +1792,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:41.206Z",
+      "validThrough": "2027-01-21T23:24:47.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1644,7 +1826,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/Dipl.%20Pflegefachperson%2050%25-100%25%20mit%20Zusatzm%C3%B6glichkeiten.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:40.797Z",
+      "crawledAt": "2026-12-22T23:24:47.267Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1710,7 +1892,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T09:16:40.797Z",
+      "validThrough": "2027-02-04T23:24:47.267Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1744,7 +1926,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-11/Dipl.%20Pflegefachperson%20HF%20in%20Ausbildung.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:40.395Z",
+      "crawledAt": "2026-12-22T23:24:46.673Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1820,33 +2002,33 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:16:40.395Z",
+      "validThrough": "2027-01-21T23:24:46.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "flury-stiftung-72dee60c1f70",
-      "slug": "assistenz-spitex-heime-40-flury-stiftung-ch",
+      "slug": "assistente-spitex-heime-40-flury-stiftung-schiers",
       "slugByLocale": {
+        "it": "assistente-spitex-heime-40-flury-stiftung-schiers",
+        "en": "assistant-spitex-heime-40-flury-stiftung-schiers",
         "de": "assistenz-spitex-heime-40-flury-stiftung-ch",
-        "it": "assistenz-spitex-heime-40-flury-stiftung-ch",
-        "en": "assistenz-spitex-heime-40-flury-stiftung-ch",
-        "fr": "assistenz-spitex-heime-40-flury-stiftung-ch"
+        "fr": "assistant-spitex-heime-40-flury-stiftung-schiers"
       },
       "company": "Flury Stiftung",
       "companyKey": "flury-stiftung",
       "companyDomain": "flurystiftung.ch",
       "title": "Assistenz Spitex & Heime 40%",
       "titleByLocale": {
-        "de": "Assistenz Spitex & Heime 40%",
         "it": "Assistente Spitex & Heime 40 %",
         "en": "Assistant Spitex & Heime 40 %",
+        "de": "Assistenz Spitex & Heime 40%",
         "fr": "Assistant Spitex & Heime 40 %"
       },
       "description": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizinischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters, sicher. Viele Sommer- und Wintersportgebiete, die Bündner Herrschaft, der Walensee oder die Stadt Zürich, sind aus dieser Region innert kürzester Zeit einfach zu erreichen. Zur Unterstützung unserer Spitex Prättigau und unserer drei Altersheime suchen wir per 1. Februar 2027 eine engagierte, zuverlässige und selbstständig arbeitende Persönlichkeit. Assistenz Spitex & Heime 40%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Betreuung des Spitex-Telefons, Erfassung und Weiterleitung von Anliegen sowie Koordination von\n\nKliententerminen\n\n- Administrative und organisatorische Unterstützung des Spitex-Stützpunkts, der Bereichsleitungen und der\n\nDepartementsleitung Heime/APB\n\n- Protokollführung, Archivierung und Dokumentenverwaltung\n\n- Planung und Organisation von Anlässen\n\nIhr Profil:\n\n- Kaufmännische Ausbildung (EFZ) oder gleichwertige Qualifikation\n\n- Sehr gute Deutschkenntnisse und sicherer Umgang mit MS Office und digitalen Anwendungen\n\n- Organisationstalent, Diskretion und Dienstleistungsorientierung\n\n- Freundliches und professionelles Auftreten\n\nWir bieten Ihnen:\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem sinnstiftenden Umfeld\n\n- Eigenverantwortliches Arbeiten mit Gestaltungsspielraum\n\n- Enge Zusammenarbeit mit der Departmentsleitung und Einblick in strategische Themen\n\n- Eine wertschätzende Zusammenarbeit in einem interprofessionellen Team\n\n- Zeitgemässe Anstellungsbedingungen und regelmässige, familienfreundliche Arbeitszeiten\n\n- Individuelle Weiterbildungsmöglichkeiten und eine langfristige berufliche Perspektive bei einer regional\n\nverankerten Arbeitgeberin\n\n- Ein kollegiales Team, das Engagement und Eigenverantwortung schätzt\n\n- Eine betriebseigene Kinderkrippe und weitere attraktive Benefits für Mitarbeitende\n\nIhre Arbeitszeiten:\n\n- Montag bis Donnerstag, jeweils vormittags 3.5 Stunden\n\n- Ergänzend ein bis zwei ganztägige Einsätze pro Monat (Montag) nach Absprache\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre Bewerbung an hr@flurystiftung.ch. Bei Fragen steht Nicole Schneider, Bereichsleitung APB, gerne zur Verfügung: nicole.schneider@flurystiftung.ch oder +41 81 308 08 03. Weitere Informationen zur Flury Stiftung finden Sie im Internet: flurystiftung.ch",
       "descriptionByLocale": {
-        "de": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizinischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters, sicher. Viele Sommer- und Wintersportgebiete, die Bündner Herrschaft, der Walensee oder die Stadt Zürich, sind aus dieser Region innert kürzester Zeit einfach zu erreichen. Zur Unterstützung unserer Spitex Prättigau und unserer drei Altersheime suchen wir per 1. Februar 2027 eine engagierte, zuverlässige und selbstständig arbeitende Persönlichkeit. Assistenz Spitex & Heime 40%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Betreuung des Spitex-Telefons, Erfassung und Weiterleitung von Anliegen sowie Koordination von\n\nKliententerminen\n\n- Administrative und organisatorische Unterstützung des Spitex-Stützpunkts, der Bereichsleitungen und der\n\nDepartementsleitung Heime/APB\n\n- Protokollführung, Archivierung und Dokumentenverwaltung\n\n- Planung und Organisation von Anlässen\n\nIhr Profil:\n\n- Kaufmännische Ausbildung (EFZ) oder gleichwertige Qualifikation\n\n- Sehr gute Deutschkenntnisse und sicherer Umgang mit MS Office und digitalen Anwendungen\n\n- Organisationstalent, Diskretion und Dienstleistungsorientierung\n\n- Freundliches und professionelles Auftreten\n\nWir bieten Ihnen:\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem sinnstiftenden Umfeld\n\n- Eigenverantwortliches Arbeiten mit Gestaltungsspielraum\n\n- Enge Zusammenarbeit mit der Departmentsleitung und Einblick in strategische Themen\n\n- Eine wertschätzende Zusammenarbeit in einem interprofessionellen Team\n\n- Zeitgemässe Anstellungsbedingungen und regelmässige, familienfreundliche Arbeitszeiten\n\n- Individuelle Weiterbildungsmöglichkeiten und eine langfristige berufliche Perspektive bei einer regional\n\nverankerten Arbeitgeberin\n\n- Ein kollegiales Team, das Engagement und Eigenverantwortung schätzt\n\n- Eine betriebseigene Kinderkrippe und weitere attraktive Benefits für Mitarbeitende\n\nIhre Arbeitszeiten:\n\n- Montag bis Donnerstag, jeweils vormittags 3.5 Stunden\n\n- Ergänzend ein bis zwei ganztägige Einsätze pro Monat (Montag) nach Absprache\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre Bewerbung an hr@flurystiftung.ch. Bei Fragen steht Nicole Schneider, Bereichsleitung APB, gerne zur Verfügung: nicole.schneider@flurystiftung.ch oder +41 81 308 08 03. Weitere Informationen zur Flury Stiftung finden Sie im Internet: flurystiftung.ch",
         "it": "KOMPETENT UNA SERZLICA Con oltre 600 dipendenti nell'ospedale Schiers, le tre case di riposo Schiers, Jenaz e Klosters, Spitex, che vivono con il servizio, il crèche, la consulenza genitoriale e il centro medico Klosters, la Flury Foundation garantisce un'assistenza sanitaria completa e integrata nel Prättigau, tra Grüsch e Klosters. Molte aree sportive estive e invernali, la Bundner Herrschaft, la Walensee o la città di Zurigo, sono facilmente raggiungibili da questa regione in pochissimo tempo. Per sostenere la Spitex Prättigau e le nostre tre case di riposo, stiamo cercando 1. Febbraio 2027 una personalità impegnata, affidabile e indipendente. Assistente Spitex & Heime 40%\n\nLe tue responsabilità includono:\n\n- Supporto del telefono Spitex, registrazione e inoltro delle richieste e coordinamento delle\n\nappuntamenti del cliente\n\n- Sostegno amministrativo e organizzativo del centro di supporto Spitex, gestione divisionale e\n\nAmministrazione Dipartimento Heime/APB\n\n- Gestione del protocollo, archiviazione e gestione dei documenti\n\n- Pianificazione e organizzazione degli eventi\n\nIl tuo profilo:\n\n- Istruzione commerciale (EFZ) o qualifica equivalente\n\n- Ottima conoscenza della gestione tedesca e sicura di MS Office e applicazioni digitali\n\n- Talenti organizzativi, discrezione e orientamento al servizio\n\n- Aspetto amichevole e professionale\n\nVi offriamo:\n\n- Un'attività responsabile e varia in un ambiente significativo\n\n- Lavoro auto-responsabile con ambito creativo\n\n- Chiudere la collaborazione con la gestione dei dipartimenti e approfondire argomenti strategici\n\n- Una collaborazione apprezzata in un team interprofessionale\n\n- Condizioni di lavoro contemporanee e orari di lavoro regolari e familiari\n\n- Opportunità di formazione individuale e una prospettiva professionale a lungo termine in una regione\n\ndatore di lavoro ancorato\n\n- Un team collaborativo che valorizza l'impegno e la responsabilità personale\n\n- Un crèche interno e altri benefici interessanti per i dipendenti\n\nLe ore di lavoro:\n\n- Dal lunedì al giovedì, 3,5 ore al mattino\n\n- Inoltre, uno a due assegnazioni giornaliere al mese (lunedì) per accordo\n\nAbbiamo suscitato il vostro interesse? Quindi non vediamo l'ora della tua richiesta a hr@flurystiftung.ch. Se avete domande, Nicole Schneider, Capo Dipartimento APB, è a vostra disposizione: nicole.schneider@flurystiftung.ch o +41 81 308 08 03. Ulteriori informazioni sulla Fondazione Flury possono essere trovate su Internet: flurystiftung. #",
         "en": "KOMPETENT UND HERZLICH With more than 600 employees in the Schiers hospital, the three retirement homes Schiers, Jenaz and Klosters, Spitex, living with service, the crèche, the parental counselling and the Klosters medical center, the Flury Foundation ensures comprehensive and integrated health care in the Prättigau, between Grüsch and Klosters. Many summer and winter sports areas, the Bundner Herrschaft, the Walensee or the city of Zurich, can be easily reached from this region within a very short time. To support our Spitex Prättigau and our three retirement homes, we are looking for 1. February 2027 a committed, reliable and self-employed personality. Assistant Spitex & Heime 40%\n\nYour responsibilities include:\n\n- Support of the Spitex telephone, recording and forwarding of requests as well as coordination of\n\nClient appointments\n\n- Administrative and organizational support of the Spitex support centre, divisional management and the\n\nDepartmental administration Heime/APB\n\n- Protocol management, archiving and document management\n\n- Planning and organisation of events\n\nYour profile:\n\n- Commercial education (EFZ) or equivalent qualification\n\n- Very good knowledge of German and safe handling of MS Office and digital applications\n\n- Organizational talent, discretion and service orientation\n\n- Friendly and professional appearance\n\nWe offer you:\n\n- A responsible and varied activity in a meaningful environment\n\n- Self-responsible working with creative scope\n\n- Close cooperation with department management and insight into strategic topics\n\n- An appreciative cooperation in an interprofessional team\n\n- Contemporary employment conditions and regular, family-friendly working hours\n\n- Individual training opportunities and a long-term professional perspective at a regional\n\nanchored employer\n\n- A collaborative team that values commitment and personal responsibility\n\n- An in-house crèche and other attractive benefits for employees\n\nYour working hours:\n\n- Monday to Thursday, 3.5 hours each morning\n\n- In addition, one to two full-day assignments per month (Monday) by arrangement\n\nHave we aroused your interest? Then we look forward to your application to hr@flurystiftung.ch. If you have any questions, Nicole Schneider, Head of Department APB, is at your disposal: nicole.schneider@flurystiftung.ch or +41 81 308 08 03. Further information about the Flury Foundation can be found on the Internet: flurystiftung.ch",
+        "de": "KOMPETENT UND HERZLICH Die Flury Stiftung stellt mit mehr als 600 Mitarbeitenden im Spital Schiers, den drei Altersheimen Schiers, Jenaz und Klosters, der Spitex, Wohnen mit Service, der Kinderkrippe, der Elternberatung und dem Medizinischen Zentrum Klosters eine umfassende und integrierte Gesundheitsversorgung im Prättigau, zwischen Grüsch und Klosters, sicher. Viele Sommer- und Wintersportgebiete, die Bündner Herrschaft, der Walensee oder die Stadt Zürich, sind aus dieser Region innert kürzester Zeit einfach zu erreichen. Zur Unterstützung unserer Spitex Prättigau und unserer drei Altersheime suchen wir per 1. Februar 2027 eine engagierte, zuverlässige und selbstständig arbeitende Persönlichkeit. Assistenz Spitex & Heime 40%\n\nZu Ihrem Aufgabenbereich gehören:\n\n- Betreuung des Spitex-Telefons, Erfassung und Weiterleitung von Anliegen sowie Koordination von\n\nKliententerminen\n\n- Administrative und organisatorische Unterstützung des Spitex-Stützpunkts, der Bereichsleitungen und der\n\nDepartementsleitung Heime/APB\n\n- Protokollführung, Archivierung und Dokumentenverwaltung\n\n- Planung und Organisation von Anlässen\n\nIhr Profil:\n\n- Kaufmännische Ausbildung (EFZ) oder gleichwertige Qualifikation\n\n- Sehr gute Deutschkenntnisse und sicherer Umgang mit MS Office und digitalen Anwendungen\n\n- Organisationstalent, Diskretion und Dienstleistungsorientierung\n\n- Freundliches und professionelles Auftreten\n\nWir bieten Ihnen:\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem sinnstiftenden Umfeld\n\n- Eigenverantwortliches Arbeiten mit Gestaltungsspielraum\n\n- Enge Zusammenarbeit mit der Departmentsleitung und Einblick in strategische Themen\n\n- Eine wertschätzende Zusammenarbeit in einem interprofessionellen Team\n\n- Zeitgemässe Anstellungsbedingungen und regelmässige, familienfreundliche Arbeitszeiten\n\n- Individuelle Weiterbildungsmöglichkeiten und eine langfristige berufliche Perspektive bei einer regional\n\nverankerten Arbeitgeberin\n\n- Ein kollegiales Team, das Engagement und Eigenverantwortung schätzt\n\n- Eine betriebseigene Kinderkrippe und weitere attraktive Benefits für Mitarbeitende\n\nIhre Arbeitszeiten:\n\n- Montag bis Donnerstag, jeweils vormittags 3.5 Stunden\n\n- Ergänzend ein bis zwei ganztägige Einsätze pro Monat (Montag) nach Absprache\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre Bewerbung an hr@flurystiftung.ch. Bei Fragen steht Nicole Schneider, Bereichsleitung APB, gerne zur Verfügung: nicole.schneider@flurystiftung.ch oder +41 81 308 08 03. Weitere Informationen zur Flury Stiftung finden Sie im Internet: flurystiftung.ch",
         "fr": "KOMPÉTENT UND HERZLICH Avec plus de 600 employés à l'hôpital Schiers, les trois maisons de retraite Schiers, Jenaz et Klosters, Spitex, vivant avec service, la crèche, le conseil parental et le centre médical Klosters, la Fondation Flury assure des soins de santé complets et intégrés dans le Prättigau, entre Grüsch et Klosters. De nombreuses zones de sports d'été et d'hiver, le Bundner Herrschaft, le Walensee ou la ville de Zurich, sont facilement accessibles depuis cette région en très peu de temps. Pour soutenir notre Spitex Prättigau et nos trois maisons de retraite, nous cherchons 1. Février 2027 une personnalité engagée, fiable et indépendante. Assistant Spitex & Heime 40%\n\nVos responsabilités comprennent :\n\n- Soutien au téléphone Spitex, enregistrement et transmission des demandes ainsi que coordination de\n\nNominations de clients\n\n- Appui administratif et organisationnel du centre d ' appui Spitex, de la gestion des divisions et de la\n\nAdministration ministérielle Heime/APB\n\n- Gestion du protocole, archivage et gestion des documents\n\n- Planification et organisation des manifestations\n\nVotre profil:\n\n- Éducation commerciale (EFZ) ou qualification équivalente\n\n- Très bonne connaissance de l'allemand et de la manipulation sûre de MS Office et des applications numériques\n\n- Compétences organisationnelles, discrétion et orientation du service\n\n- Aspect amical et professionnel\n\nNous vous offrons:\n\n- Une activité responsable et variée dans un environnement significatif\n\n- Self-responsable travailler avec une portée créative\n\n- Coopération étroite avec la direction du département et compréhension des sujets stratégiques\n\n- Une coopération reconnaissante dans une équipe interprofessionnelle\n\n- Conditions d'emploi contemporaines et horaires de travail réguliers et favorables à la famille\n\n- Possibilités de formation individuelles et perspectives professionnelles à long terme dans une région\n\nemployeur ancré\n\n- Une équipe collaborative qui valorise l'engagement et la responsabilité personnelle\n\n- Une crèche en interne et d'autres avantages attrayants pour les salariés\n\nVos heures de travail:\n\n- Du lundi au jeudi, 3,5 heures chaque matin\n\n- En outre, une à deux affectations d'une journée complète par mois (lundi) par arrangement\n\nAvons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience votre candidature à hr@flurystiftung.ch. Si vous avez des questions, Nicole Schneider, Chef du Département APB, est à votre disposition : nicole.schneider@flurystiftung.ch ou +41 81 308 08 03. De plus amples informations sur la Fondation Flury sont disponibles sur Internet: flurystiftung. ch"
       },
       "location": "Schiers",
@@ -1854,7 +2036,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-12/Assistenz%20Spitex_Heime%2040%25.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:39.982Z",
+      "crawledAt": "2026-12-22T23:24:46.194Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -1871,13 +2053,26 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.flurystiftung.ch/sites/default/files/2026-12/Assistenz%20Spitex_Heime%2040%25.pdf",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "department": "Flury Stiftung",
       "pensum": "40%",
       "pensumMin": 40,
       "pensumMax": 40,
+      "firstSeenAt": "2026-12-22T09:16:39.982Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenz-spitex-heime-40-flury-stiftung-ch"
+        ],
+        "en": [
+          "assistenz-spitex-heime-40-flury-stiftung-ch"
+        ],
+        "fr": [
+          "assistenz-spitex-heime-40-flury-stiftung-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistenz-spitex-heime-40-flury-stiftung-ch"
+      ],
       "salaryMin": 32600,
       "salaryMax": 45600,
       "salarySource": "estimated",
@@ -1905,9 +2100,8 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T09:16:39.982Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T09:16:39.982Z"
+      "validThrough": "2027-03-22T23:24:46.194Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "flury-stiftung-bb24240d583d",
@@ -1940,7 +2134,7 @@
       "url": "https://www.flurystiftung.ch/sites/default/files/2026-12/Mitarbeiter_in%20Finanzen_40-50.pdf",
       "source": "Flury Stiftung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:16:39.543Z",
+      "crawledAt": "2026-12-22T23:24:45.543Z",
       "addressLocality": "Schiers",
       "postalCode": "7220",
       "addressCountry": "CH",
@@ -2006,7 +2200,7 @@
       },
       "streetAddress": "Tersierstrasse",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T09:16:39.543Z",
+      "validThrough": "2027-03-03T23:24:45.543Z",
       "validThroughSource": "last-observed-window"
     }
   ]
