@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { GRAPH_API } from './lib/instagram-graph-constants.mjs';
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
 import { checkThreadsTokenBinding, updateThreadsToken } from './lib/social-threads-token-store.mjs';
-import { refreshThreadsAccessToken } from './social-video-publish/threads-oauth.mjs';
+import { refreshThreadsAccessToken, THREADS_GRAPH, THREADS_USERNAME } from './social-video-publish/threads-oauth.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { apiJson } from './social-video-publish/http.mjs';
 import { linkedinTokenStatus } from './social-video-publish/linkedin.mjs';
@@ -76,16 +76,17 @@ export async function inspectThreadsToken(env, now, fetchImpl) {
   const { SERVER_THREADS_ACCESS_TOKEN: token, THREADS_APP_ID: app } = env;
   if (!token || !app) return { status: 'missing-config' };
   const options = { headers: { Authorization: 'Bearer ' + token } };
-  const url = new URL('https://graph.threads.net/debug_token');
-  url.searchParams.set('input_token', token);
-  const { data } = await apiJson(fetchImpl, 'Introspezione Threads', url, options);
+  const url = new URL('/debug_token', THREADS_GRAPH);
+  // Il campione ufficiale Meta usa lo stesso grant utente per entrambe le chiavi.
+  url.search = new URLSearchParams({ input_token: token, access_token: token }).toString();
+  const { data } = await apiJson(fetchImpl, 'Introspezione Threads', url);
   if (data?.app_id !== app || !/^\d+$/u.test(data.user_id ?? '') || typeof data.is_valid !== 'boolean') return { status: 'unavailable' };
   if (!Number.isSafeInteger(data.expires_at) || data.expires_at <= 0) return { status: 'expiry-unknown' };
   const expiresAt = data.expires_at * 1000;
   const expiresIn = expiresAt - now.getTime();
   if (!data.is_valid) return { status: expiresIn <= 0 ? 'expiring' : 'invalid' };
-  const profile = await apiJson(fetchImpl, 'Verifica Threads', 'https://graph.threads.net/v1.0/me?fields=id,username', options);
-  if (profile.id !== data.user_id || profile.username !== 'frontaliereticino' || !Array.isArray(data.scopes)
+  const profile = await apiJson(fetchImpl, 'Verifica Threads', THREADS_GRAPH + '/me?fields=id,username', options);
+  if (profile.id !== data.user_id || profile.username !== THREADS_USERNAME || !Array.isArray(data.scopes)
     || !['threads_basic', 'threads_content_publish'].every((scope) => data.scopes.includes(scope))) return { status: 'invalid' };
   const issuedAt = Number.isSafeInteger(data.issued_at) && data.issued_at > 0 ? data.issued_at * 1000 : null;
   return { status: expiresIn < 7 * DAY_MS ? 'expiring' : 'ok', accountId: data.user_id, issuedAt, expiresAt };
@@ -145,7 +146,7 @@ export async function main({ env = process.env, args = process.argv.slice(2) } =
   }
   let threadsRenewal;
   if (mode === 'live' && env.SOCIAL_TOKEN_HEALTH_THREADS_WEEKLY === 'true') {
-    const credentials = JSON.parse(await readFile(env.GOOGLE_APPLICATION_CREDENTIALS, 'utf8'));
+    const credentials = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON ?? '');
     threadsRenewal = {
       refresh: refreshThreadsAccessToken,
       preflight: ({ previous, appId }) => checkThreadsTokenBinding({ credentials, previous, appId }),

@@ -41,10 +41,27 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/social-token-health-sa.json"
-          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS" "$SOCIAL_TOKEN_HEALTH_REPORT"' EXIT
-          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          trap 'rm -f "$SOCIAL_TOKEN_HEALTH_REPORT"' EXIT
+          export REMOTE_CONFIG_PROJECT_ID=frontaliere-ticino
+          REMOTE_CONFIG_ACCESS_TOKEN="$(node --input-type=module <<'NODE'
+          import { getServiceAccountAccessToken } from './scripts/lib/google-service-account-token.mjs';
+          import { REMOTE_CONFIG_SCOPE } from './scripts/lib/remote-config-template-url.mjs';
+          try {
+            const credentials = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON ?? '');
+            if (credentials.project_id !== process.env.REMOTE_CONFIG_PROJECT_ID) throw new Error();
+            process.stdout.write(await getServiceAccountAccessToken(credentials, REMOTE_CONFIG_SCOPE));
+          } catch {
+            console.error('Credenziale Remote Config non disponibile');
+            process.exitCode = 1;
+          }
+          NODE
+          )"
+          export REMOTE_CONFIG_ACCESS_TOKEN
           rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=SOCIAL_TOKEN_REAUTH_MODE,FB_PAGE_ID,FB_PAGE_ACCESS_TOKEN,LINKEDIN_MEMBER_CLIENT_ID,LINKEDIN_MEMBER_CLIENT_SECRET,LINKEDIN_MEMBER_ACCESS_TOKEN,THREADS_APP_ID,SERVER_THREADS_ACCESS_TOKEN,YOUTUBE_CLIENT_ID,SERVER_YOUTUBE_CLIENT_SECRET,SERVER_YOUTUBE_REFRESH_TOKEN)"
           eval "$rc_exports"
+          unset REMOTE_CONFIG_ACCESS_TOKEN rc_exports
+          if [[ "${SOCIAL_TOKEN_REAUTH_MODE:-off}" != live || "$SOCIAL_TOKEN_HEALTH_THREADS_WEEKLY" != true ]]; then
+            unset FIREBASE_SERVICE_ACCOUNT_JSON
+          fi
           node scripts/social-token-health.mjs
           node scripts/social-token-health.mjs --resolve
