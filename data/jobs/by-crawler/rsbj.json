@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rsbj",
-  "assembledAt": "2026-12-21T23:32:21.497Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:02:25.114Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "rsbj-97f459a61e1e",
@@ -35,7 +35,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_18026/fr/des-medecins-porteurs-du-titre-federal-postgradue-de-medecine-interne-generale-fmh",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:32:16.045Z",
+      "crawledAt": "2026-12-22T09:02:19.459Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -66,7 +66,8 @@
           "des-medecins-porteurs-du-titre-federal-postgradue-de-medecine-intern-rsbj-sainte-croix"
         ],
         "de": [
-          "des-medecins-porteurs-du-titre-federal-postgradue-de-medecine-praktikant-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix"
+          "des-medecins-porteurs-du-titre-federal-postgradue-de-medecine-praktikant-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+          "des-medecins-porteurs-du-titre-federal-postgradue-de-medecine-intern-rsbj-sainte-croix"
         ]
       },
       "firstSeenAt": "2026-11-21T21:33:44.934Z",
@@ -85,7 +86,7 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:32:16.045Z",
+      "validThrough": "2027-02-20T09:02:19.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +121,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_42203/fr/un-e-medecin-generaliste-/-medecin-de-famille-independant-taux-a-definir-au-sein-d-un-cabinet-de-groupe",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:32:15.735Z",
+      "crawledAt": "2026-12-22T09:02:19.147Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -170,6 +171,12 @@
       "previousSlugsByLocale": {
         "it": [
           "un-e-medecin-generaliste-medecin-de-famille-independant-taux-a-d-rsbj-sainte-croix"
+        ],
+        "en": [
+          "un-e-medecin-generaliste-medecin-de-famille-independant-taux-a-d-rsbj-sainte-croix"
+        ],
+        "de": [
+          "un-e-medecin-generaliste-medecin-de-famille-independant-taux-a-d-rsbj-sainte-croix"
         ]
       },
       "firstSeenAt": "2026-12-15T15:39:00.936Z",
@@ -188,7 +195,7 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:32:15.735Z",
+      "validThrough": "2027-03-16T09:02:19.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +229,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_54318/fr/infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-soins-epias",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:32:15.408Z",
+      "crawledAt": "2026-12-22T09:02:18.831Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -271,7 +278,7 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:32:15.408Z",
+      "validThrough": "2027-01-21T09:02:18.831Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -305,7 +312,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_58819/fr/assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:32:15.093Z",
+      "crawledAt": "2026-12-22T09:02:18.510Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -354,7 +361,7 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:32:15.093Z",
+      "validThrough": "2027-01-21T09:02:18.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -388,7 +395,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_61046/fr/gestionnaire-en-intendance-gei-h/f",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:32:14.782Z",
+      "crawledAt": "2026-12-22T09:02:18.187Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -439,7 +446,7 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:32:14.782Z",
+      "validThrough": "2027-01-22T09:02:18.187Z",
       "validThroughSource": "last-observed-window"
     }
   ]
