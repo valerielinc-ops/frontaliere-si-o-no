@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ferrari-industria",
-  "assembledAt": "2026-12-20T22:59:28.650Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:13:03.439Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "ferrari-industria-ec8c83a912c7fc8f",
@@ -38,11 +38,23 @@
       "applyUrl": "https://www.ferrari-industria.ch/it/lavora-con-noi/?jobid=5b5856345b093f9c#:~:text=Venditore%20%2F%20Consulente%20commerciale",
       "source": "ferrari-industria-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-20T22:59:19.575Z",
+      "crawledAt": "2026-12-22T09:13:00.265Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:59:19.575Z",
+      "validThrough": "2027-03-21T09:13:00.265Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "venditore-consulente-commerciale-ferrari-industria-ticino"
+        ],
+        "de": [
+          "venditore-consulente-commerciale-ferrari-industria-ticino"
+        ],
+        "fr": [
+          "venditore-consulente-commerciale-ferrari-industria-ticino"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:59:19.575Z",
       "category": "sales",
       "experienceLevel": "junior",
       "salaryMin": 59000,
@@ -64,19 +76,7 @@
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T22:59:19.575Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "venditore-consulente-commerciale-ferrari-industria-ticino"
-        ],
-        "de": [
-          "venditore-consulente-commerciale-ferrari-industria-ticino"
-        ],
-        "fr": [
-          "venditore-consulente-commerciale-ferrari-industria-ticino"
-        ]
-      }
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

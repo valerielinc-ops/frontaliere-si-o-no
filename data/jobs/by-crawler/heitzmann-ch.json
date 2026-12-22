@@ -1,7 +1,7 @@
 {
   "crawlerKey": "heitzmann-ch",
-  "assembledAt": "2026-12-20T22:59:14.868Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:12:50.674Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "heitzmann-ch-b612d53e3b0c",
@@ -34,7 +34,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/lehrstelle-logistikerin-efz",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:59:05.877Z",
+      "crawledAt": "2026-12-22T09:12:45.783Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:59:05.877Z",
+      "validThrough": "2027-01-21T09:12:45.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/servicetechnikerin-fuer-holzheizungen",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:59:05.872Z",
+      "crawledAt": "2026-12-22T09:12:45.782Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -137,26 +137,28 @@
       "applyUrl": "https://www.heitzmann.ch/offene-stellen/servicetechnikerin-fuer-holzheizungen",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+        "servicetechniker-m-w-d-heitzmann-ag-schachen",
+        "servicetechniker-m-w-heitzmann-ag-schachen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
           "servicetechniker-m-w-d-heitzmann-ag-schachen"
         ],
         "en": [
-          "servicetechniker-m-w-heitzmann-ag-schachen"
+          "servicetechniker-m-w-heitzmann-ag-schachen",
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
         ],
         "de": [
           "servicetechniker-m-w-heitzmann-ag-schachen"
         ],
         "fr": [
-          "servicetechniker-m-w-heitzmann-ag-schachen"
+          "servicetechniker-m-w-heitzmann-ag-schachen",
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
-        "servicetechniker-m-w-d-heitzmann-ag-schachen",
-        "servicetechniker-m-w-heitzmann-ag-schachen"
-      ],
       "firstSeenAt": "2026-12-16T23:41:33.879Z",
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -172,7 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:59:05.872Z",
+      "validThrough": "2027-01-21T09:12:45.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +208,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-sachbearbeiterin-verkauf",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:59:05.860Z",
+      "crawledAt": "2026-12-22T09:12:45.774Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -257,7 +259,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:59:05.860Z",
+      "validThrough": "2027-01-21T09:12:45.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +293,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-support-kundendienst-second-level",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:59:05.855Z",
+      "crawledAt": "2026-12-22T09:12:45.772Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -340,7 +342,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:59:05.855Z",
+      "validThrough": "2027-01-21T09:12:45.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +376,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-innendienst-industrieanlagen",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:59:05.848Z",
+      "crawledAt": "2026-12-22T09:12:45.769Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -423,7 +425,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:59:05.848Z",
+      "validThrough": "2027-01-21T09:12:45.769Z",
       "validThroughSource": "last-observed-window"
     }
   ]

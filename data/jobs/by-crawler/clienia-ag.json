@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clienia-ag",
-  "assembledAt": "2026-12-21T22:02:30.591Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:08:34.044Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "clienia-ag-abfd3e9cb6f2",
@@ -34,7 +34,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/springer-oberaerztin-oberarzt-30606893918133/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:27.591Z",
+      "crawledAt": "2026-12-22T09:08:25.538Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:27.591Z",
+      "validThrough": "2027-01-21T09:08:25.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/oberaerztin-oberarzt-30674413931181/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:27.270Z",
+      "crawledAt": "2026-12-22T09:08:25.234Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -150,10 +150,12 @@
           "oberarztin-oberarzt-60-100-clienia-ag-zurich"
         ],
         "en": [
-          "senior-physician-60-100-clienia-ag-pfaffikon"
+          "senior-physician-60-100-clienia-ag-pfaffikon",
+          "oberarztin-oberarzt-60-100-clienia-ag-zurich"
         ],
         "fr": [
-          "medecin-principal-60-100-clienia-ag-pfaffikon"
+          "medecin-principal-60-100-clienia-ag-pfaffikon",
+          "oberarztin-oberarzt-60-100-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -178,7 +180,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:27.270Z",
+      "validThrough": "2027-01-21T09:08:25.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +214,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-30692123934626/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:26.950Z",
+      "crawledAt": "2026-12-22T09:08:24.923Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -278,10 +280,14 @@
           "diplomierte-pflegefachperson-50-80-clienia-ag-zurich"
         ],
         "en": [
-          "qualified-nurse-50-80-clienia-ag-pfaffikon"
+          "qualified-nurse-50-80-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-50-80-clienia-ag-zurich"
         ],
         "de": [
           "diplomierte-pflegefachperson-50-80-clienia-ag-pfaffikon"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-50-80-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T15:06:54.380Z",
@@ -300,7 +306,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:26.950Z",
+      "validThrough": "2027-01-21T09:08:24.923Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -334,7 +340,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/springer-oberaerztin-oberarzt-30693723934984/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:26.636Z",
+      "crawledAt": "2026-12-22T09:08:24.620Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -392,7 +398,11 @@
           "springer-oberarztin-oberarzt-40-80-clienia-ag-zurich"
         ],
         "fr": [
-          "medecin-chef-en-psychiatrie-40-80-clienia-ag-pfaffikon"
+          "medecin-chef-en-psychiatrie-40-80-clienia-ag-pfaffikon",
+          "springer-oberarztin-oberarzt-40-80-clienia-ag-zurich"
+        ],
+        "en": [
+          "springer-oberarztin-oberarzt-40-80-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -427,7 +437,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:26.636Z",
+      "validThrough": "2027-01-21T09:08:24.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -462,7 +472,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-fuer-nachtdienste-im-aushilfepool-30813523958840/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:26.294Z",
+      "crawledAt": "2026-12-22T09:08:24.315Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -521,7 +531,11 @@
           "diplomierte-pflegefachperson-fur-nachtdienste-im-aushilfepool-10-100-clienia-ag-zurich"
         ],
         "fr": [
-          "infirmier-diplome-pour-les-services-de-nuit-dans-le-pool-de-reserve-10-100-clienia-ag-pfaffikon"
+          "infirmier-diplome-pour-les-services-de-nuit-dans-le-pool-de-reserve-10-100-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-fur-nachtdienste-im-aushilfepool-10-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-fur-nachtdienste-im-aushilfepool-10-100-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -545,7 +559,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:26.294Z",
+      "validThrough": "2027-01-21T09:08:24.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -579,7 +593,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/berufsbildner-in-fage-hf-fh-pflege-30900693976009/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:25.912Z",
+      "crawledAt": "2026-12-22T09:08:24.002Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -636,6 +650,12 @@
         "it": [
           "formatore-a-fage-hf-fh-cure-50-100-clienia-ag-pfaffikon",
           "berufsbildner-in-fage-hf-fh-pflege-50-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "berufsbildner-in-fage-hf-fh-pflege-50-100-clienia-ag-zurich"
+        ],
+        "fr": [
+          "berufsbildner-in-fage-hf-fh-pflege-50-100-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -658,7 +678,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:25.912Z",
+      "validThrough": "2027-01-21T09:08:24.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +712,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-hf-30933303982328/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:25.543Z",
+      "crawledAt": "2026-12-22T09:08:23.698Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -758,7 +778,8 @@
           "diplomierte-pflegefachperson-hf-10-100-clienia-ag-zurich"
         ],
         "en": [
-          "diplomierte-pflegefachperson-hf-70-80-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-hf-70-80-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-hf-10-100-clienia-ag-zurich"
         ],
         "de": [
           "diplomierte-pflegefachperson-hf-10-100-clienia-ag-pfaffikon",
@@ -766,7 +787,8 @@
         ],
         "fr": [
           "infirmier-e-diplome-e-hf-10-100-clienia-ag-pfaffikon",
-          "infirmiere-diplomee-hf-70-80-clienia-ag-pfaffikon-zh"
+          "infirmiere-diplomee-hf-70-80-clienia-ag-pfaffikon-zh",
+          "diplomierte-pflegefachperson-hf-10-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T15:06:27.966Z",
@@ -785,7 +807,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:25.543Z",
+      "validThrough": "2027-01-21T09:08:23.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -820,7 +842,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/sozialpaedagogin-sozialpaedagogen-30933313982330/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:25.202Z",
+      "crawledAt": "2026-12-22T09:08:23.395Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -867,7 +889,11 @@
           "sozialpadagogin-sozialpadagogen-10-100-clienia-ag-zurich"
         ],
         "fr": [
-          "travailleur-social-10-100-clienia-ag-pfaffikon"
+          "travailleur-social-10-100-clienia-ag-pfaffikon",
+          "sozialpadagogin-sozialpadagogen-10-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagogen-10-100-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -892,7 +918,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:25.202Z",
+      "validThrough": "2027-01-21T09:08:23.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -927,7 +953,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/fachfrau-fachmann-gesundheit-30933663982282/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:24.865Z",
+      "crawledAt": "2026-12-22T09:08:23.081Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -967,7 +993,11 @@
         ],
         "fr": [
           "specialiste-de-la-sante-m-f-d-80-clienia-ag-pfaffikon",
-          "specialiste-en-sante-60-80-clienia-ag-pfaffikon"
+          "specialiste-en-sante-60-80-clienia-ag-pfaffikon",
+          "fachfrau-fachmann-gesundheit-10-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-10-100-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -993,7 +1023,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:24.865Z",
+      "validThrough": "2027-01-21T09:08:23.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1027,7 +1057,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/assistenzaerztin-assistenzarzt-30981343991793/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:24.526Z",
+      "crawledAt": "2026-12-22T09:08:22.774Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1052,13 +1082,15 @@
           "assistenzarztin-assistenzarzt-100-clienia-ag-zurich"
         ],
         "en": [
-          "assistant-physician-100-clienia-ag-pfaffikon-zh"
+          "assistant-physician-100-clienia-ag-pfaffikon-zh",
+          "assistenzarztin-assistenzarzt-100-clienia-ag-zurich"
         ],
         "de": [
           "assistenzarztin-assistenzarzt-100-clienia-ag-zurich"
         ],
         "fr": [
-          "medecin-adjoint-100-clienia-ag-pfaffikon-zh"
+          "medecin-adjoint-100-clienia-ag-pfaffikon-zh",
+          "assistenzarztin-assistenzarzt-100-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -1083,7 +1115,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:24.526Z",
+      "validThrough": "2027-01-21T09:08:22.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1117,7 +1149,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/assistenzaerztin-assistenzarzt-30829123961802/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:23.874Z",
+      "crawledAt": "2026-12-22T09:08:22.162Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1142,6 +1174,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-80-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-80-100-clienia-ag-zurich"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-08-10T10:56:01.803Z",
@@ -1160,7 +1198,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:23.874Z",
+      "validThrough": "2027-01-21T09:08:22.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1194,7 +1232,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/pflegehelfer-pflegehelferin-srk-und-oder-assistentin-assistent-gesundheit-und-soziales-ags-30998273995034/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:23.561Z",
+      "crawledAt": "2026-12-22T09:08:21.858Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1250,7 +1288,8 @@
           "pflegehelfer-pflegehelferin-srk-und-oder-assistentin-assistent-gesundheit-und-soziales-ags"
         ],
         "en": [
-          "healthcare-assistant-day-shift-m-f-d-50-80-clienia-ag-pfaffikon-zh"
+          "healthcare-assistant-day-shift-m-f-d-50-80-clienia-ag-pfaffikon-zh",
+          "pflegehelfer-pflegehelferin-srk-und-oder-assistentin-assistent-gesundheit-und-soziales-ags"
         ],
         "de": [
           "fachangestellte-n-gesundheit-im-tagdienst-m-w-d-50-80-clienia-ag-zurich"
@@ -1258,7 +1297,8 @@
         "fr": [
           "assistant-e-en-soins-assistant-e-en-soins-srk-et-ou-assistant-e-en-sante-et-social-ags-40-100-clienia-ag-pfaffikon",
           "aide-soignant-e-en-sante-de-jour-h-f-d-50-80-clienia-ag-pfaffikon-zh",
-          "specialiste-en-sante-en-service-diurne-80-100-clienia-ag-pfaffikon"
+          "specialiste-en-sante-en-service-diurne-80-100-clienia-ag-pfaffikon",
+          "pflegehelfer-pflegehelferin-srk-und-oder-assistentin-assistent-gesundheit-und-soziales-ags"
         ]
       },
       "firstSeenAt": "2026-05-19T15:06:00.677Z",
@@ -1277,7 +1317,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:23.561Z",
+      "validThrough": "2027-01-21T09:08:21.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1312,7 +1352,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/fachfrau-fachmann-gesundheit-30998863995101/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:23.252Z",
+      "crawledAt": "2026-12-22T09:08:21.556Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1371,10 +1411,12 @@
           "fachfrau-fachmann-gesundheit-40-100-clienia-ag-zurich"
         ],
         "en": [
-          "healthcare-specialist-40-100-clienia-ag-pfaffikon"
+          "healthcare-specialist-40-100-clienia-ag-pfaffikon",
+          "fachfrau-fachmann-gesundheit-40-100-clienia-ag-zurich"
         ],
         "fr": [
-          "specialiste-en-sante-40-100-clienia-ag-pfaffikon"
+          "specialiste-en-sante-40-100-clienia-ag-pfaffikon",
+          "fachfrau-fachmann-gesundheit-40-100-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -1399,7 +1441,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:23.252Z",
+      "validThrough": "2027-01-21T09:08:21.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1433,7 +1475,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/assistenzaerztin-assistenzarzt-erwachsenenpsychiatrie-30212453838438/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:22.944Z",
+      "crawledAt": "2026-12-22T09:08:21.248Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1479,14 +1521,16 @@
         ],
         "en": [
           "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-80-100-clienia-ag-pfaffikon",
-          "psychiatrists-and-psychotherapists-m-f-d-for-adult-psychiatry-40-100-clienia-ag-pfaffikon-zh"
+          "psychiatrists-and-psychotherapists-m-f-d-for-adult-psychiatry-40-100-clienia-ag-pfaffikon-zh",
+          "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-80-100-clienia-ag-zurich"
         ],
         "de": [
           "facharztinnen-und-facharzte-fur-die-erwachsenenpsychiatrie-und-psychotherapie-m-w-d-40-100"
         ],
         "fr": [
           "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-80-100-clienia-ag-pfaffikon",
-          "psychiatres-et-psychotherapeutes-m-f-d-pour-la-psychiatrie-adulte-40-100-clienia-ag-pfaffikon-zh"
+          "psychiatres-et-psychotherapeutes-m-f-d-pour-la-psychiatrie-adulte-40-100-clienia-ag-pfaffikon-zh",
+          "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-06-02T23:00:05.862Z",
@@ -1505,7 +1549,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:22.944Z",
+      "validThrough": "2027-01-21T09:08:21.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1540,7 +1584,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/studierende-pflege-hf-psychiatrie-mit-studienbeginn-jeweils-im-maerz-und-september-31163754026957/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:22.632Z",
+      "crawledAt": "2026-12-22T09:08:20.945Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1567,6 +1611,12 @@
         "it": [
           "studierende-pflege-hf-psychiatrie-con-studienbeginn-jeweils-im-marz-e-september-100-clienia-ag-pfaffikon",
           "studierende-pflege-hf-psychiatrie-mit-studienbeginn-jeweils-im-marz-und-september-100"
+        ],
+        "en": [
+          "studierende-pflege-hf-psychiatrie-mit-studienbeginn-jeweils-im-marz-und-september-100"
+        ],
+        "fr": [
+          "studierende-pflege-hf-psychiatrie-mit-studienbeginn-jeweils-im-marz-und-september-100"
         ]
       },
       "firstSeenAt": "2026-06-24T21:42:45.989Z",
@@ -1585,7 +1635,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:22.632Z",
+      "validThrough": "2027-01-21T09:08:20.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1620,7 +1670,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/fachverantwortliche-r-pflege-31179064030009/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:22.313Z",
+      "crawledAt": "2026-12-22T09:08:20.646Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1660,7 +1710,8 @@
         "en": [
           "fachverantwortliche-r-pflege-80-100-clienia-ag-pfaffikon",
           "fachverantwortliche-r-pflege-60-80-clienia-ag-pfaffikon",
-          "responsible-care-60-80-clienia-ag-pfaffikon-zh"
+          "responsible-care-60-80-clienia-ag-pfaffikon-zh",
+          "fachverantwortliche-r-pflege-80-100-clienia-ag-zurich"
         ],
         "de": [
           "fachverantwortliche-r-pflege-60-80-clienia-ag-zurich"
@@ -1669,7 +1720,8 @@
           "fachverantwortliche-r-pflege-80-100-clienia-ag-pfaffikon",
           "prise-en-charge-responsable-80-100-clienia-ag-pfaffikon-zh",
           "fachverantwortliche-r-pflege-60-80-clienia-ag-pfaffikon",
-          "soins-responsables-60-80-clienia-ag-pfaffikon-zh"
+          "soins-responsables-60-80-clienia-ag-pfaffikon-zh",
+          "fachverantwortliche-r-pflege-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-06-30T11:05:41.505Z",
@@ -1688,7 +1740,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:22.313Z",
+      "validThrough": "2027-01-21T09:08:20.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1722,7 +1774,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-ergotherapeutin-diplomierten-ergotherapeuten-31213454036332/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:21.998Z",
+      "crawledAt": "2026-12-22T09:08:20.348Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1751,10 +1803,12 @@
           "diplomierte-ergotherapeutin-diplomierten-ergotherapeuten-60-90-clienia-ag-zurich"
         ],
         "en": [
-          "diplomierte-ergotherapeutin-diplomierten-ergotherapeuten-60-90-clienia-ag-pfaffikon"
+          "diplomierte-ergotherapeutin-diplomierten-ergotherapeuten-60-90-clienia-ag-pfaffikon",
+          "diplomierte-ergotherapeutin-diplomierten-ergotherapeuten-60-90-clienia-ag-zurich"
         ],
         "fr": [
-          "diplomierte-ergotherapeutin-diplomierten-ergotherapeuten-60-90-clienia-ag-pfaffikon"
+          "diplomierte-ergotherapeutin-diplomierten-ergotherapeuten-60-90-clienia-ag-pfaffikon",
+          "diplomierte-ergotherapeutin-diplomierten-ergotherapeuten-60-90-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-07-10T22:12:38.551Z",
@@ -1773,7 +1827,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:21.998Z",
+      "validThrough": "2027-01-21T09:08:20.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1808,7 +1862,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/fachaerztinnen-und-fachaerzte-fuer-die-erwachsenenpsychiatrie-und-psychotherapie-m-w-d-31245724042718/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:21.670Z",
+      "crawledAt": "2026-12-22T09:08:20.038Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1868,7 +1922,8 @@
         ],
         "en": [
           "psychiatrists-and-psychotherapists-m-f-d-for-adult-psychiatry-40-100-clienia-ag-pfaffikon-zh",
-          "specialist-for-adult-psychiatry-and-psychotherapy-m-f-d-40-100-clienia-ag-pfaffikon-zh"
+          "specialist-for-adult-psychiatry-and-psychotherapy-m-f-d-40-100-clienia-ag-pfaffikon-zh",
+          "facharztinnen-und-facharzte-fur-die-erwachsenenpsychiatrie-und-psychotherapie-m-w-d-40-100"
         ],
         "de": [
           "facharztin-facharzt-fur-erwachsenenpsychiatrie-und-psychotherapie-m-w-d-40-100-clienia-ag"
@@ -1876,7 +1931,8 @@
         "fr": [
           "psychiatres-et-psychotherapeutes-m-f-d-pour-la-psychiatrie-adulte-40-100-clienia-ag-pfaffikon-zh",
           "specialiste-en-psychiatrie-et-psychotherapie-pour-adultes-m-f-d-40-100-clienia-ag-pfaffikon-zh",
-          "specialiste-en-psychiatrie-et-psychotherapie-pour-adultes-40-100-clienia-ag-pfaffikon"
+          "specialiste-en-psychiatrie-et-psychotherapie-pour-adultes-40-100-clienia-ag-pfaffikon",
+          "facharztinnen-und-facharzte-fur-die-erwachsenenpsychiatrie-und-psychotherapie-m-w-d-40-100"
         ]
       },
       "firstSeenAt": "2026-07-22T12:12:02.373Z",
@@ -1895,7 +1951,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:21.670Z",
+      "validThrough": "2027-01-21T09:08:20.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1930,7 +1986,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/leitende-aerztin-leitender-arzt-oder-oberaerztin-oberarzt-kaderaerztinnen-kaderaerzte-31244564042698/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:21.328Z",
+      "crawledAt": "2026-12-22T09:08:19.719Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1957,6 +2013,12 @@
         "it": [
           "leitende-arztin-leitender-arzt-o-oberarztin-oberarzt-kaderarztinnen-kaderarzte-80-100-clienia-ag-pfaffikon",
           "leitende-arztin-leitender-arzt-oder-oberarztin-oberarzt-kaderarztinnen-kaderarzte-80-100"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-oder-oberarztin-oberarzt-kaderarztinnen-kaderarzte-80-100"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-oder-oberarztin-oberarzt-kaderarztinnen-kaderarzte-80-100"
         ]
       },
       "firstSeenAt": "2026-07-22T12:12:00.372Z",
@@ -1975,7 +2037,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:21.328Z",
+      "validThrough": "2027-01-21T09:08:19.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2009,7 +2071,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/oberaerztin-oberarzt-31244574042700/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:21.000Z",
+      "crawledAt": "2026-12-22T09:08:19.409Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2038,6 +2100,12 @@
         ],
         "de": [
           "oberarztin-oberarzt-80-100-clienia-ag-pfaffikon"
+        ],
+        "en": [
+          "oberarztin-oberarzt-80-100-clienia-ag-zurich"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-09-09T13:50:53.259Z",
@@ -2056,7 +2124,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:21.000Z",
+      "validThrough": "2027-01-21T09:08:19.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2091,7 +2159,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-mit-schwerpunkt-altenpflege-31270484047430/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:20.619Z",
+      "crawledAt": "2026-12-22T09:08:19.097Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2118,6 +2186,12 @@
         "it": [
           "diplomierte-pflegefachperson-mit-schwerpunkt-altenpflege-10-100-clienia-ag-pfaffikon",
           "diplomierte-pflegefachperson-mit-schwerpunkt-altenpflege-10-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-mit-schwerpunkt-altenpflege-10-100-clienia-ag-zurich"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-mit-schwerpunkt-altenpflege-10-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-07-31T22:27:28.783Z",
@@ -2136,7 +2210,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:20.619Z",
+      "validThrough": "2027-01-21T09:08:19.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2170,7 +2244,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-31271654047578/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:20.266Z",
+      "crawledAt": "2026-12-22T09:08:18.789Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2201,10 +2275,12 @@
           "diplomierte-pflegefachperson-60-90-clienia-ag-zurich"
         ],
         "en": [
-          "diplomierte-pflegefachperson-60-90-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-60-90-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-60-90-clienia-ag-zurich"
         ],
         "fr": [
-          "diplomierte-pflegefachperson-60-90-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-60-90-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-60-90-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-07-31T22:27:24.577Z",
@@ -2223,7 +2299,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:20.266Z",
+      "validThrough": "2027-01-21T09:08:18.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2258,7 +2334,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/leitende-aerztin-leitenden-arzt-kjpp-aerztliche-leitung-ambulatorium-pzz-clienia-young-31326434058396/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:19.949Z",
+      "crawledAt": "2026-12-22T09:08:18.488Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2283,6 +2359,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leitende-arztin-leitenden-arzt-kjpp-arztliche-leitung-ambulatorium-pzz-clienia-young-100"
+        ],
+        "en": [
+          "leitende-arztin-leitenden-arzt-kjpp-arztliche-leitung-ambulatorium-pzz-clienia-young-100"
+        ],
+        "fr": [
+          "leitende-arztin-leitenden-arzt-kjpp-arztliche-leitung-ambulatorium-pzz-clienia-young-100"
         ]
       },
       "firstSeenAt": "2026-08-21T21:49:54.287Z",
@@ -2301,7 +2383,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:19.949Z",
+      "validThrough": "2027-01-21T09:08:18.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2336,7 +2418,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/nachtaerztin-nachtarzt-31330064059226/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:19.607Z",
+      "crawledAt": "2026-12-22T09:08:18.181Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2361,6 +2443,12 @@
       "previousSlugsByLocale": {
         "it": [
           "nachtarztin-nachtarzt-50-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "nachtarztin-nachtarzt-50-100-clienia-ag-zurich"
+        ],
+        "fr": [
+          "nachtarztin-nachtarzt-50-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-08-24T21:50:06.444Z",
@@ -2379,7 +2467,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:19.607Z",
+      "validThrough": "2027-01-21T09:08:18.181Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2414,7 +2502,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/ernaehrungsberater-in-bsc-31330394059391/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:19.264Z",
+      "crawledAt": "2026-12-22T09:08:17.861Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2451,10 +2539,12 @@
           "ernahrungsberater-in-bsc-60-clienia-ag-zurich"
         ],
         "en": [
-          "ernahrungsberater-in-bsc-60-clienia-ag-pfaffikon"
+          "ernahrungsberater-in-bsc-60-clienia-ag-pfaffikon",
+          "ernahrungsberater-in-bsc-60-clienia-ag-zurich"
         ],
         "fr": [
-          "ernahrungsberater-in-bsc-60-clienia-ag-pfaffikon"
+          "ernahrungsberater-in-bsc-60-clienia-ag-pfaffikon",
+          "ernahrungsberater-in-bsc-60-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-08-26T10:02:46.533Z",
@@ -2473,7 +2563,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:19.264Z",
+      "validThrough": "2027-01-21T09:08:17.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2508,7 +2598,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/fachverantwortliche-r-pflege-31395644073628/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:18.941Z",
+      "crawledAt": "2026-12-22T09:08:17.553Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2537,10 +2627,12 @@
           "fachverantwortliche-r-pflege-80-clienia-ag-zurich"
         ],
         "en": [
-          "fachverantwortliche-r-pflege-80-clienia-ag-pfaffikon"
+          "fachverantwortliche-r-pflege-80-clienia-ag-pfaffikon",
+          "fachverantwortliche-r-pflege-80-clienia-ag-zurich"
         ],
         "fr": [
-          "fachverantwortliche-r-pflege-80-clienia-ag-pfaffikon"
+          "fachverantwortliche-r-pflege-80-clienia-ag-pfaffikon",
+          "fachverantwortliche-r-pflege-80-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-09-23T23:44:51.386Z",
@@ -2559,7 +2651,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:18.941Z",
+      "validThrough": "2027-01-21T09:08:17.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2593,7 +2685,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/assistenzaerztin-assistenzarzt-31404014075174/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:18.624Z",
+      "crawledAt": "2026-12-22T09:08:17.245Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2622,10 +2714,12 @@
           "assistenzarztin-assistenzarzt-80-100-clienia-ag-zurich"
         ],
         "en": [
-          "assistenzarztin-assistenzarzt-80-100-clienia-ag-pfaffikon"
+          "assistenzarztin-assistenzarzt-80-100-clienia-ag-pfaffikon",
+          "assistenzarztin-assistenzarzt-80-100-clienia-ag-zurich"
         ],
         "fr": [
-          "assistenzarztin-assistenzarzt-80-100-clienia-ag-pfaffikon"
+          "assistenzarztin-assistenzarzt-80-100-clienia-ag-pfaffikon",
+          "assistenzarztin-assistenzarzt-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-08-10T10:56:01.803Z",
@@ -2644,7 +2738,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:18.624Z",
+      "validThrough": "2027-01-21T09:08:17.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2678,7 +2772,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/dipl-pflegefachperson-hf-fh-m-w-d-31406794075847/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:18.312Z",
+      "crawledAt": "2026-12-22T09:08:16.940Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2707,7 +2801,11 @@
           "dipl-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon"
         ],
         "fr": [
-          "dipl-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon"
+          "dipl-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon",
+          "dipl-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T15:06:34.676Z",
@@ -2726,7 +2824,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:18.312Z",
+      "validThrough": "2027-01-21T09:08:16.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2760,7 +2858,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/dipl-ergotherapeutin-ergotherapeut-m-w-d-31410384076487/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:17.995Z",
+      "crawledAt": "2026-12-22T09:08:16.635Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2789,10 +2887,12 @@
           "dipl-ergotherapeutin-ergotherapeut-m-w-d-95-clienia-ag-zurich"
         ],
         "en": [
-          "dipl-ergotherapeutin-ergotherapeut-m-w-d-95-clienia-ag-pfaffikon"
+          "dipl-ergotherapeutin-ergotherapeut-m-w-d-95-clienia-ag-pfaffikon",
+          "dipl-ergotherapeutin-ergotherapeut-m-w-d-95-clienia-ag-zurich"
         ],
         "fr": [
-          "dipl-ergotherapeutin-ergotherapeut-m-w-d-95-clienia-ag-pfaffikon"
+          "dipl-ergotherapeutin-ergotherapeut-m-w-d-95-clienia-ag-pfaffikon",
+          "dipl-ergotherapeutin-ergotherapeut-m-w-d-95-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:19:17.012Z",
@@ -2811,7 +2911,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:17.995Z",
+      "validThrough": "2027-01-21T09:08:16.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2845,7 +2945,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-hf-fh-m-w-d-31415904077736/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:17.673Z",
+      "crawledAt": "2026-12-22T09:08:16.332Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2874,10 +2974,12 @@
           "diplomierte-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-zurich"
         ],
         "en": [
-          "diplomierte-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-zurich"
         ],
         "fr": [
-          "diplomierte-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-06-30T11:05:43.580Z",
@@ -2896,7 +2998,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:17.673Z",
+      "validThrough": "2027-01-21T09:08:16.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2930,7 +3032,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-31425234079866/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:17.348Z",
+      "crawledAt": "2026-12-22T09:08:16.030Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2959,10 +3061,12 @@
           "diplomierte-pflegefachperson-40-60-clienia-ag-zurich"
         ],
         "en": [
-          "diplomierte-pflegefachperson-40-60-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-40-60-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-40-60-clienia-ag-zurich"
         ],
         "fr": [
-          "diplomierte-pflegefachperson-40-60-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-40-60-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-40-60-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-10-05T21:26:51.346Z",
@@ -2981,7 +3085,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:17.348Z",
+      "validThrough": "2027-01-21T09:08:16.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3016,7 +3120,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/leitung-der-psychologischen-psychotherapie-m-w-d-31435304081948/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:17.031Z",
+      "crawledAt": "2026-12-22T09:08:15.717Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3045,13 +3149,15 @@
           "leitung-der-psychologischen-psychotherapie-m-w-d-60-100-clienia-ag-zurich"
         ],
         "en": [
-          "leitung-der-psychologischen-psychotherapie-m-w-d-60-100-clienia-ag-pfaffikon"
+          "leitung-der-psychologischen-psychotherapie-m-w-d-60-100-clienia-ag-pfaffikon",
+          "leitung-der-psychologischen-psychotherapie-m-w-d-60-100-clienia-ag-zurich"
         ],
         "de": [
           "leitung-der-psychologischen-psychotherapie-m-w-d-60-100-clienia-ag-pfaffikon"
         ],
         "fr": [
-          "leitung-der-psychologischen-psychotherapie-m-w-d-60-100-clienia-ag-pfaffikon"
+          "leitung-der-psychologischen-psychotherapie-m-w-d-60-100-clienia-ag-pfaffikon",
+          "leitung-der-psychologischen-psychotherapie-m-w-d-60-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-10-07T21:23:57.235Z",
@@ -3070,7 +3176,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:17.031Z",
+      "validThrough": "2027-01-21T09:08:15.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3105,7 +3211,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/dipl-ergotherapeut-in-hf-fh-m-w-d-im-fachbereich-psychiatrie-und-psychotherapie-31439274082574/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:16.724Z",
+      "crawledAt": "2026-12-22T09:08:15.411Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3156,7 +3262,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:16.724Z",
+      "validThrough": "2027-01-21T09:08:15.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3190,7 +3296,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/lehrstelle-als-koechin-koch-efz-31457794086941/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:16.409Z",
+      "crawledAt": "2026-12-22T09:08:15.110Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3243,7 +3349,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:16.409Z",
+      "validThrough": "2027-01-21T09:08:15.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3278,7 +3384,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/ict-system-security-engineer-m-w-d-31459874087143/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:16.068Z",
+      "crawledAt": "2026-12-22T09:08:14.805Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3312,7 +3418,11 @@
           "ict-system-security-engineer-m-w-d-80-100-clienia-ag-pfaffikon"
         ],
         "fr": [
-          "ict-security-engineer-m-w-d-80-100-clienia-ag-zurich"
+          "ict-security-engineer-m-w-d-80-100-clienia-ag-zurich",
+          "ict-system-security-engineer-m-w-d-80-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "ict-system-security-engineer-m-w-d-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-06-16T22:32:29.470Z",
@@ -3331,7 +3441,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:16.068Z",
+      "validThrough": "2027-01-21T09:08:14.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3366,7 +3476,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/fachaerztin-facharzt-erwachsenenpsychiatrie-und-psychotherapie-m-w-d-31462044088026/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:15.760Z",
+      "crawledAt": "2026-12-22T09:08:14.490Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3423,7 +3533,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:15.760Z",
+      "validThrough": "2027-01-21T09:08:14.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3457,7 +3567,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/sozialarbeiterin-sozialarbeiter-bsc-fh-31468164088865/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:15.136Z",
+      "crawledAt": "2026-12-22T09:08:13.870Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3486,7 +3596,11 @@
           "sozialarbeiterin-sozialarbeiter-bsc-fh-50-80-clienia-ag-pfaffikon"
         ],
         "fr": [
-          "sozialarbeiterin-sozialarbeiter-bsc-fh-50-80-clienia-ag-pfaffikon"
+          "sozialarbeiterin-sozialarbeiter-bsc-fh-50-80-clienia-ag-pfaffikon",
+          "sozialarbeiterin-sozialarbeiter-bsc-fh-50-80-clienia-ag-zurich"
+        ],
+        "en": [
+          "sozialarbeiterin-sozialarbeiter-bsc-fh-50-80-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-10-21T09:26:32.702Z",
@@ -3505,7 +3619,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:15.136Z",
+      "validThrough": "2027-01-21T09:08:13.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3540,7 +3654,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/facharzt-fachaerztin-fuer-psychiatrie-und-psychotherapie-oder-assistenzaerztin-assistenzarzt-mit-ausgewiesener-erfahrung-im-fachgebiet-m-w-d-31469574089062/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:14.822Z",
+      "crawledAt": "2026-12-22T09:08:13.549Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3591,7 +3705,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:14.822Z",
+      "validThrough": "2027-01-21T09:08:13.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3626,7 +3740,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/pflegedirektor-in-clienia-littenheid-ag-m-w-d-31470724089265/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:14.493Z",
+      "crawledAt": "2026-12-22T09:08:13.246Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3657,7 +3771,8 @@
           "pflegedirektor-in-clienia-littenheid-ag-m-w-d-80-100-clienia-ag-zurich"
         ],
         "fr": [
-          "pflegedirektor-in-clienia-littenheid-ag-m-w-d-80-100-clienia-ag-pfaffikon"
+          "pflegedirektor-in-clienia-littenheid-ag-m-w-d-80-100-clienia-ag-pfaffikon",
+          "pflegedirektor-in-clienia-littenheid-ag-m-w-d-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-10-21T09:26:31.041Z",
@@ -3676,7 +3791,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:01:14.493Z",
+      "validThrough": "2027-01-21T09:08:13.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3711,7 +3826,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/dipl-pflegefachperson-hf-im-nachtdienst-m-w-d-31477204091120/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:13.822Z",
+      "crawledAt": "2026-12-22T09:08:12.609Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3740,10 +3855,12 @@
           "dipl-pflegefachperson-hf-im-nachtdienst-m-w-d-50-70-clienia-ag-pfaffikon"
         ],
         "en": [
-          "dipl-pflegefachperson-hf-im-nachtdienst-m-w-d-50-70-clienia-ag-pfaffikon"
+          "dipl-pflegefachperson-hf-im-nachtdienst-m-w-d-50-70-clienia-ag-pfaffikon",
+          "dipl-pflegefachperson-hf-im-nachtdienst-m-w-d-50-70-clienia-ag-zurich"
         ],
         "fr": [
-          "dipl-pflegefachperson-hf-im-nachtdienst-m-w-d-50-70-clienia-ag-pfaffikon"
+          "dipl-pflegefachperson-hf-im-nachtdienst-m-w-d-50-70-clienia-ag-pfaffikon",
+          "dipl-pflegefachperson-hf-im-nachtdienst-m-w-d-50-70-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-07-22T12:12:10.947Z",
@@ -3762,7 +3879,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:01:13.822Z",
+      "validThrough": "2027-01-21T09:08:12.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3796,7 +3913,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/assistentin-assistent-gesundheit-und-soziales-ags-oder-pflegehelfer-pflegehelferin-srk-31489424093241/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:13.179Z",
+      "crawledAt": "2026-12-22T09:08:11.995Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3831,6 +3948,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistentin-assistent-gesundheit-und-soziales-ags-oder-pflegehelfer-pflegehelferin-srk-10"
+        ],
+        "en": [
+          "assistentin-assistent-gesundheit-und-soziales-ags-oder-pflegehelfer-pflegehelferin-srk-10"
+        ],
+        "fr": [
+          "assistentin-assistent-gesundheit-und-soziales-ags-oder-pflegehelfer-pflegehelferin-srk-10"
         ]
       },
       "firstSeenAt": "2026-05-19T15:06:28.826Z",
@@ -3849,7 +3972,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:01:13.179Z",
+      "validThrough": "2027-01-26T09:08:11.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3884,7 +4007,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/oberaerztin-oberarzt-fmh-allgemeine-innere-medizin-31490244093380/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:12.868Z",
+      "crawledAt": "2026-12-22T09:08:11.689Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3937,7 +4060,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:01:12.868Z",
+      "validThrough": "2027-01-26T09:08:11.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3972,7 +4095,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-als-dauernachtwache-mit-triagefunktion-31505194096708/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:12.562Z",
+      "crawledAt": "2026-12-22T09:08:11.384Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4002,10 +4125,12 @@
           "diplomierte-pflegefachperson-come-dauernachtwache-con-triagefunktion-80-clienia-ag-pfaffikon"
         ],
         "en": [
-          "diplomierte-pflegefachperson-als-dauernachtwache-mit-triagefunktion-80-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-als-dauernachtwache-mit-triagefunktion-80-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-als-dauernachtwache-mit-triagefunktion-80-clienia-ag-zurich"
         ],
         "fr": [
-          "diplomierte-pflegefachperson-als-dauernachtwache-mit-triagefunktion-80-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-als-dauernachtwache-mit-triagefunktion-80-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-als-dauernachtwache-mit-triagefunktion-80-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-11-04T09:26:23.138Z",
@@ -4024,7 +4149,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:01:12.562Z",
+      "validThrough": "2027-02-01T09:08:11.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4059,7 +4184,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/stellvertretende-stationsleitung-pflegefachperson-hf-fh-m-w-d-31511564098036/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:12.258Z",
+      "crawledAt": "2026-12-22T09:08:11.074Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4088,10 +4213,12 @@
           "stellvertretende-stationsleitung-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon"
         ],
         "en": [
-          "stellvertretende-stationsleitung-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon"
+          "stellvertretende-stationsleitung-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon",
+          "stellvertretende-stationsleitung-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-zurich"
         ],
         "fr": [
-          "stellvertretende-stationsleitung-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon"
+          "stellvertretende-stationsleitung-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-pfaffikon",
+          "stellvertretende-stationsleitung-pflegefachperson-hf-fh-m-w-d-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-11-05T21:27:07.067Z",
@@ -4110,7 +4237,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:01:12.258Z",
+      "validThrough": "2027-02-03T09:08:11.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4144,7 +4271,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/leitende-aerztin-leitender-arzt-oder-oberaerztin-oberarzt-akutpsychiatrie-31513014098617/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:11.941Z",
+      "crawledAt": "2026-12-22T09:08:10.770Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4199,7 +4326,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:01:11.941Z",
+      "validThrough": "2027-02-04T09:08:10.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4234,7 +4361,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/hotelfachfrau-hotelfachmann-31516894099189/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:11.629Z",
+      "crawledAt": "2026-12-22T09:08:10.468Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4283,7 +4410,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:01:11.629Z",
+      "validThrough": "2027-02-07T09:08:10.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4317,7 +4444,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-hf-fh-m-w-d-31518484099446/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:11.315Z",
+      "crawledAt": "2026-12-22T09:08:10.166Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4346,10 +4473,12 @@
           "diplomierte-pflegefachperson-hf-fh-m-w-d-70-90-clienia-ag-pfaffikon"
         ],
         "en": [
-          "diplomierte-pflegefachperson-hf-fh-m-w-d-70-90-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-hf-fh-m-w-d-70-90-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-hf-fh-m-w-d-70-90-clienia-ag-zurich"
         ],
         "fr": [
-          "diplomierte-pflegefachperson-hf-fh-m-w-d-70-90-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-hf-fh-m-w-d-70-90-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-hf-fh-m-w-d-70-90-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-11-09T21:23:59.661Z",
@@ -4368,7 +4497,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:01:11.315Z",
+      "validThrough": "2027-02-07T09:08:10.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4403,7 +4532,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/peer-mitarbeiterin-peer-mitarbeiter-ex-in-31530414102364/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:11.000Z",
+      "crawledAt": "2026-12-22T09:08:09.853Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4431,10 +4560,12 @@
           "peer-mitarbeiterin-peer-mitarbeiter-ex-in-20-clienia-ag-zurich"
         ],
         "en": [
-          "peer-mitarbeiterin-peer-mitarbeiter-ex-in-20-clienia-ag-pfaffikon"
+          "peer-mitarbeiterin-peer-mitarbeiter-ex-in-20-clienia-ag-pfaffikon",
+          "peer-mitarbeiterin-peer-mitarbeiter-ex-in-20-clienia-ag-zurich"
         ],
         "fr": [
-          "peer-mitarbeiterin-peer-mitarbeiter-ex-in-20-clienia-ag-pfaffikon"
+          "peer-mitarbeiterin-peer-mitarbeiter-ex-in-20-clienia-ag-pfaffikon",
+          "peer-mitarbeiterin-peer-mitarbeiter-ex-in-20-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-09-23T23:44:52.140Z",
@@ -4453,7 +4584,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:01:11.000Z",
+      "validThrough": "2027-02-11T09:08:09.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4488,7 +4619,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/leitende-aerztin-leitenden-arzt-stv-chefaerztin-chefarzt-31538534103579/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:10.690Z",
+      "crawledAt": "2026-12-22T09:08:09.548Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4537,7 +4668,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:01:10.690Z",
+      "validThrough": "2027-02-15T09:08:09.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4572,7 +4703,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/oberaerztin-arzt-m-w-d-31503314095935/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:10.367Z",
+      "crawledAt": "2026-12-22T09:08:09.226Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4601,6 +4732,12 @@
           "oberarztin-arzt-m-w-d-80-100-clienia-ag-zurich",
           "medico-senior-m-f-d-80-100-clienia-ag-pfaffikon",
           "medico-senior-m-f-d-80-100-clienia-ag-pfaffikon-6948cef45b"
+        ],
+        "en": [
+          "oberarztin-arzt-m-w-d-80-100-clienia-ag-zurich"
+        ],
+        "fr": [
+          "oberarztin-arzt-m-w-d-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-07-22T12:12:09.194Z",
@@ -4619,7 +4756,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:01:10.367Z",
+      "validThrough": "2027-02-17T09:08:09.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4653,7 +4790,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/psychologische-psychotherapeutin-psychologischen-psychotherapeuten-m-w-d-31547674105445/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:10.046Z",
+      "crawledAt": "2026-12-22T09:08:08.918Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4716,7 +4853,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:01:10.046Z",
+      "validThrough": "2027-02-18T09:08:08.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4751,7 +4888,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/oberaerztin-oberarzt-kinder-und-jugendpsychiatrie-m-w-d-31548054105294/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:09.737Z",
+      "crawledAt": "2026-12-22T09:08:08.614Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4788,11 +4925,13 @@
         ],
         "en": [
           "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-m-w-d-60-100-clienia-ag-pfaffikon",
-          "senior-physician-child-and-adolescent-psychiatry-m-f-d-60-100-clienia-ag-pfaffikon-zh"
+          "senior-physician-child-and-adolescent-psychiatry-m-f-d-60-100-clienia-ag-pfaffikon-zh",
+          "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-m-w-d-60-100-clienia-ag-zurich"
         ],
         "fr": [
           "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-m-w-d-60-100-clienia-ag-pfaffikon",
-          "medecin-aine-psychiatrie-enfant-et-adolescent-h-f-d-60-100-clienia-ag-pfaffikon-zh"
+          "medecin-aine-psychiatrie-enfant-et-adolescent-h-f-d-60-100-clienia-ag-pfaffikon-zh",
+          "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-m-w-d-60-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-08-24T10:14:23.466Z",
@@ -4811,7 +4950,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T22:01:09.737Z",
+      "validThrough": "2027-02-20T09:08:08.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4845,7 +4984,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/oberaerztin-oberarzt-m-w-d-31390634072344/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:09.422Z",
+      "crawledAt": "2026-12-22T09:08:08.301Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4879,13 +5018,15 @@
           "medico-senior-m-f-d-60-100-clienia-ag-pfaffikon-zh-762990"
         ],
         "en": [
-          "senior-physician-m-f-d-60-100-clienia-ag-pfaffikon-zh-762990"
+          "senior-physician-m-f-d-60-100-clienia-ag-pfaffikon-zh-762990",
+          "oberarztin-oberarzt-m-w-d-60-100-clienia-ag-zurich"
         ],
         "de": [
           "oberarztin-oberarzt-m-w-d-60-100-clienia-ag-pfaffikon"
         ],
         "fr": [
-          "medecin-principal-h-f-d-60-100-clienia-ag-pfaffikon-zh"
+          "medecin-principal-h-f-d-60-100-clienia-ag-pfaffikon-zh",
+          "oberarztin-oberarzt-m-w-d-60-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-08-25T10:19:56.023Z",
@@ -4904,7 +5045,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:01:09.422Z",
+      "validThrough": "2027-02-21T09:08:08.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4939,7 +5080,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/primar-oder-sekundarlehrperson-shp-31562144108839/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:08.791Z",
+      "crawledAt": "2026-12-22T09:08:07.683Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4964,6 +5105,12 @@
       "previousSlugsByLocale": {
         "it": [
           "primar-oder-sekundarlehrperson-shp-60-90-clienia-ag-zurich"
+        ],
+        "en": [
+          "primar-oder-sekundarlehrperson-shp-60-90-clienia-ag-zurich"
+        ],
+        "fr": [
+          "primar-oder-sekundarlehrperson-shp-60-90-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-11-27T21:20:39.058Z",
@@ -4982,7 +5129,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:01:08.791Z",
+      "validThrough": "2027-02-25T09:08:07.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5016,7 +5163,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/psychotherapeutin-psychotherapeut-oder-psychologin-psychologe-m-w-d-31547234106001/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:08.480Z",
+      "crawledAt": "2026-12-22T09:08:07.378Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5045,6 +5192,12 @@
           "psychotherapeutin-psychotherapeut-oder-psychologin-psychologe-m-w-d-40-100-clienia-ag",
           "psicoterapeuta-o-psicologa-psicologo-m-f-d-40-100-clienia-ag-pfaffikon",
           "psicoterapeuta-o-psicologa-psicologo-m-f-d-40-100-clienia-ag-pfaffikon-9719dd6809"
+        ],
+        "en": [
+          "psychotherapeutin-psychotherapeut-oder-psychologin-psychologe-m-w-d-40-100-clienia-ag"
+        ],
+        "fr": [
+          "psychotherapeutin-psychotherapeut-oder-psychologin-psychologe-m-w-d-40-100-clienia-ag"
         ]
       },
       "firstSeenAt": "2026-07-02T21:27:59.193Z",
@@ -5063,7 +5216,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-27T22:01:08.480Z",
+      "validThrough": "2027-02-27T09:08:07.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5098,7 +5251,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/primar-sekundarlehrperson-shp-mit-sport-im-profil-31566814109747/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:08.167Z",
+      "crawledAt": "2026-12-22T09:08:07.064Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5127,10 +5280,12 @@
           "primar-sekundarlehrperson-shp-mit-sport-im-profil-80-clienia-ag-pfaffikon"
         ],
         "en": [
-          "primar-sekundarlehrperson-shp-mit-sport-im-profil-80-clienia-ag-pfaffikon"
+          "primar-sekundarlehrperson-shp-mit-sport-im-profil-80-clienia-ag-pfaffikon",
+          "primar-sekundarlehrperson-shp-mit-sport-im-profil-80-clienia-ag-zurich"
         ],
         "fr": [
-          "primar-sekundarlehrperson-shp-mit-sport-im-profil-80-clienia-ag-pfaffikon"
+          "primar-sekundarlehrperson-shp-mit-sport-im-profil-80-clienia-ag-pfaffikon",
+          "primar-sekundarlehrperson-shp-mit-sport-im-profil-80-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-11-27T21:20:41.498Z",
@@ -5149,7 +5304,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:01:08.167Z",
+      "validThrough": "2027-03-01T09:08:07.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5183,7 +5338,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/lehrperson-vikariat-sekundarstufe-l-oder-shp-31570464110166/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:07.861Z",
+      "crawledAt": "2026-12-22T09:08:06.761Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5240,7 +5395,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:01:07.861Z",
+      "validThrough": "2027-03-01T09:08:06.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5275,7 +5430,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-im-tagdienst-31569874110083/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:07.552Z",
+      "crawledAt": "2026-12-22T09:08:06.452Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5300,6 +5455,12 @@
       "previousSlugsByLocale": {
         "it": [
           "diplomierte-pflegefachperson-im-tagdienst-80-90-clienia-ag-zurich"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-im-tagdienst-80-90-clienia-ag-zurich"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-im-tagdienst-80-90-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-12-02T15:02:30.353Z",
@@ -5318,7 +5479,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:01:07.552Z",
+      "validThrough": "2027-03-01T09:08:06.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5353,7 +5514,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-31575704111157/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:06.914Z",
+      "crawledAt": "2026-12-22T09:08:05.835Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5378,6 +5539,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T21:24:14.542Z",
@@ -5396,7 +5563,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:01:06.914Z",
+      "validThrough": "2027-03-03T09:08:05.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5430,7 +5597,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/psychologin-psychologen-31580694112381/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:06.595Z",
+      "crawledAt": "2026-12-22T09:08:05.529Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5479,7 +5646,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:01:06.595Z",
+      "validThrough": "2027-03-04T09:08:05.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5513,7 +5680,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-hf-31588434114400/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:06.278Z",
+      "crawledAt": "2026-12-22T09:08:05.219Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5541,7 +5708,11 @@
           "diplomierte-pflegefachperson-hf-70-80-clienia-ag-zurich"
         ],
         "fr": [
-          "diplomierte-pflegefachperson-hf-70-80-clienia-ag-pfaffikon"
+          "diplomierte-pflegefachperson-hf-70-80-clienia-ag-pfaffikon",
+          "diplomierte-pflegefachperson-hf-70-80-clienia-ag-zurich"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-hf-70-80-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T15:06:22.115Z",
@@ -5560,7 +5731,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:01:06.278Z",
+      "validThrough": "2027-03-09T09:08:05.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5595,7 +5766,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-31591304114426/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:05.960Z",
+      "crawledAt": "2026-12-22T09:08:04.909Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5620,6 +5791,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T15:05:46.162Z",
@@ -5638,7 +5815,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:01:05.960Z",
+      "validThrough": "2027-03-09T09:08:04.909Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5673,7 +5850,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/psychologin-psychologen-behandlungsschwerpunkt-dbt-a-31594714115440/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:05.644Z",
+      "crawledAt": "2026-12-22T09:08:04.598Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5698,6 +5875,12 @@
       "previousSlugsByLocale": {
         "it": [
           "psychologin-psychologen-behandlungsschwerpunkt-dbt-a-80-clienia-ag-zurich"
+        ],
+        "en": [
+          "psychologin-psychologen-behandlungsschwerpunkt-dbt-a-80-clienia-ag-zurich"
+        ],
+        "fr": [
+          "psychologin-psychologen-behandlungsschwerpunkt-dbt-a-80-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-12-16T23:41:22.300Z",
@@ -5716,7 +5899,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T22:01:05.644Z",
+      "validThrough": "2027-03-12T09:08:04.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5751,7 +5934,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/musiktherapeutin-musiktherapeut-31594044115304/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:05.330Z",
+      "crawledAt": "2026-12-22T09:08:04.287Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5776,6 +5959,12 @@
       "previousSlugsByLocale": {
         "it": [
           "musiktherapeutin-musiktherapeut-60-70-clienia-ag-zurich"
+        ],
+        "en": [
+          "musiktherapeutin-musiktherapeut-60-70-clienia-ag-zurich"
+        ],
+        "fr": [
+          "musiktherapeutin-musiktherapeut-60-70-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-12-16T23:41:21.967Z",
@@ -5794,7 +5983,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T22:01:05.330Z",
+      "validThrough": "2027-03-12T09:08:04.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5829,7 +6018,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-oder-sozialpaedagogin-sozialpaedagoge-31594554115252/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:04.043Z",
+      "crawledAt": "2026-12-22T09:08:03.977Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5854,6 +6043,12 @@
       "previousSlugsByLocale": {
         "it": [
           "diplomierte-pflegefachperson-oder-sozialpadagogin-sozialpadagoge-60-70-clienia-ag-zurich"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-oder-sozialpadagogin-sozialpadagoge-60-70-clienia-ag-zurich"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-oder-sozialpadagogin-sozialpadagoge-60-70-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-12-16T23:41:21.649Z",
@@ -5872,7 +6067,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T22:01:04.043Z",
+      "validThrough": "2027-03-12T09:08:03.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5907,7 +6102,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-im-tagdienst-31593204115346/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:03.725Z",
+      "crawledAt": "2026-12-22T09:08:03.673Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5932,6 +6127,12 @@
       "previousSlugsByLocale": {
         "it": [
           "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T15:06:29.678Z",
@@ -5950,7 +6151,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T22:01:03.725Z",
+      "validThrough": "2027-03-12T09:08:03.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5985,7 +6186,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/fachfrau-fachmann-gesundheit-31594924115392/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:03.405Z",
+      "crawledAt": "2026-12-22T09:08:03.366Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6038,7 +6239,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T22:01:03.405Z",
+      "validThrough": "2027-03-12T09:08:03.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6072,7 +6273,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/assistenzarzt-aerztin-m-w-d-31606984118054/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:03.083Z",
+      "crawledAt": "2026-12-22T09:08:03.048Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6121,7 +6322,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:01:03.083Z",
+      "validThrough": "2027-03-16T09:08:03.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6156,7 +6357,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/oberaerztin-oberarzt-31607004118160/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:02.752Z",
+      "crawledAt": "2026-12-22T09:08:02.734Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6205,7 +6406,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:01:02.752Z",
+      "validThrough": "2027-03-17T09:08:02.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6240,7 +6441,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/diplomierte-pflegefachperson-als-quer-oder-wiedereinsteiger-in-31609544118649/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:02.437Z",
+      "crawledAt": "2026-12-22T09:08:02.432Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6265,6 +6466,12 @@
       "previousSlugsByLocale": {
         "it": [
           "diplomierte-pflegefachperson-als-quer-oder-wiedereinsteiger-in-40-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-als-quer-oder-wiedereinsteiger-in-40-100-clienia-ag-zurich"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-als-quer-oder-wiedereinsteiger-in-40-100-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T15:06:32.954Z",
@@ -6283,7 +6490,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:01:02.437Z",
+      "validThrough": "2027-03-17T09:08:02.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6292,7 +6499,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-contabilita-m-f-d-50-70-clienia-ag-pfaffikon-zh",
         "en": "accounting-clerk-m-f-d-50-70-clienia-ag-pfaffikon-zh",
-        "de": "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon",
+        "de": "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich",
         "fr": "collaborateur-collaboratrice-comptable-h-f-d-50-70-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
@@ -6318,7 +6525,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/sachbearbeiter-in-rechnungswesen-m-w-d-31610084118818/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:02.126Z",
+      "crawledAt": "2026-12-22T09:08:02.115Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6339,17 +6546,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich"
+          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon"
         ],
         "it": [
           "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich",
           "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon"
         ],
         "en": [
-          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon"
+          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon",
+          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon"
+          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon",
+          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -6372,7 +6581,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:01:02.126Z",
+      "validThrough": "2027-03-18T09:08:02.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6406,7 +6615,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/dipl-pflegefachperson-hf-fh-m-w-d-31613544119629/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:01.802Z",
+      "crawledAt": "2026-12-22T09:08:01.802Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6436,6 +6645,12 @@
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-m-w-d-70-clienia-ag-pfaffikon"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-m-w-d-70-clienia-ag-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-m-w-d-70-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-09-25T14:51:56.099Z",
@@ -6454,16 +6669,16 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:01:01.802Z",
+      "validThrough": "2027-03-18T09:08:01.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "clienia-ag-6926a3ff1c84",
       "slug": "farmacista-sostituto-a-40-clienia-ag-pfaffikon-zh",
       "slugByLocale": {
-        "de": "stellvertretende-r-apotheker-in-40-clienia-ag-zurich",
         "it": "farmacista-sostituto-a-40-clienia-ag-pfaffikon-zh",
         "en": "deputy-pharmacist-40-clienia-ag-pfaffikon-zh",
+        "de": "stellvertretende-r-apotheker-in-40-clienia-ag-zurich",
         "fr": "pharmacien-ne-adjoint-e-40-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
@@ -6471,16 +6686,16 @@
       "companyDomain": "clienia.ch",
       "title": "Stellvertretende/r Apotheker/in (40%)",
       "titleByLocale": {
-        "de": "Stellvertretende/r Apotheker/in (40%)",
         "it": "Farmacista sostituto/a (40%)",
         "en": "Deputy Pharmacist (40%)",
+        "de": "Stellvertretende/r Apotheker/in (40%)",
         "fr": "Pharmacien·ne adjoint·e (40%)"
       },
       "description": "Die Clienia-Gruppe gehört zu den grössten privaten Anbieterinnen psychiatrischer Dienstleistungen in der Schweiz.\nMit über 20 Standorten – darunter die Privatkliniken Clienia Littenheid und Clienia Schlössli sowie das gerontopsychiatrische Angebot der Clienia Bergheim – bietet sie ein vielfältiges Spektrum an psychiatrischen und psychotherapeutischen Behandlungsmethoden im ambulanten, tagesklinischen und stationären Rahmen an.\n\nFür die Spitalapotheke suchen wir per 1. Februar 2027 oder nach Vereinbarung ein/e\n\nArbeitsort ist Littenheid\n\nIhre Aufgaben\n\n• Stellvertretung der fachtechnisch verantwortlichen Apothekerin\n\n• Fachliche Unterstützung des Teams bei pharmazeutischen Anfragen\n\n• Sie koordinieren den Tagesbetrieb der pharmazeutischen Logistik, bearbeiten Lieferengpässe und Chargenrückrufe\n\n• Durchführen von Kontrollen der Stationsapotheken\n\n• Aktive Mitwirkung beim Ausbau, Unterhalt und der kontinuierlichen Weiterentwicklung des Qualitätsmanagementsystems\n\n• Sie optimieren betriebliche Prozesse\n\n• Mitarbeit bei der Kontrolle von Betäubungsmittelprozessen und Sicherstellung der gesetzlichen Vorgaben\n\n• Sie arbeiten bei Projekten mit und führen interne Schulungen durch\n\nIhr Profil\n\n• Abgeschlossenes Pharmaziestudium mit eidg. oder anerkanntem ausländischen Diplom\n\n• Berufsausübungsbewilligung im Kanton Thurgau\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Sie verfügen über ein ausgeprägtes Qualitäts- und Verantwortungsbewusstsein\n\n• Erfahrung in der Spitalpharmazie erwünscht\n\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n\n• Sie sind Teamfähig und haben Freude an der interprofessionellen Zusammenarbeit\n\nUnser Angebot\n\n• Abwechslungsreiche und verantwortungsvolle Tätigkeit in einem kollegialen und motivierten Team\n\n• Sinnstiftendes Arbeitsumfeld\n\n• Spannende Tätigkeit mit viel Gestaltungsfreiraum\n\n• Attraktive Arbeitszeiten von Montag bis Freitag von 7 Uhr bis 16 Uhr\n\n• Fixer Arbeitstag ist Mittwoch, weitere Einsätze nach Absprache\n\n• Kein Wochenend- oder Pikettdienst\n\n• Zeitgemässe Anstellungsbedingungen\n\nFür weitere Auskünfte steht Ihnen Corinne Menzi, Leiterin Apotheke, +41 71 929 61 39, zur Verfügung.\n\nWir freuen uns auf Ihre Bewerbung via Bewerbungstool.",
       "descriptionByLocale": {
-        "de": "Die Clienia-Gruppe gehört zu den grössten privaten Anbieterinnen psychiatrischer Dienstleistungen in der Schweiz.\nMit über 20 Standorten – darunter die Privatkliniken Clienia Littenheid und Clienia Schlössli sowie das gerontopsychiatrische Angebot der Clienia Bergheim – bietet sie ein vielfältiges Spektrum an psychiatrischen und psychotherapeutischen Behandlungsmethoden im ambulanten, tagesklinischen und stationären Rahmen an.\n\nFür die Spitalapotheke suchen wir per 1. Februar 2027 oder nach Vereinbarung ein/e\n\nArbeitsort ist Littenheid\n\nIhre Aufgaben\n\n• Stellvertretung der fachtechnisch verantwortlichen Apothekerin\n\n• Fachliche Unterstützung des Teams bei pharmazeutischen Anfragen\n\n• Sie koordinieren den Tagesbetrieb der pharmazeutischen Logistik, bearbeiten Lieferengpässe und Chargenrückrufe\n\n• Durchführen von Kontrollen der Stationsapotheken\n\n• Aktive Mitwirkung beim Ausbau, Unterhalt und der kontinuierlichen Weiterentwicklung des Qualitätsmanagementsystems\n\n• Sie optimieren betriebliche Prozesse\n\n• Mitarbeit bei der Kontrolle von Betäubungsmittelprozessen und Sicherstellung der gesetzlichen Vorgaben\n\n• Sie arbeiten bei Projekten mit und führen interne Schulungen durch\n\nIhr Profil\n\n• Abgeschlossenes Pharmaziestudium mit eidg. oder anerkanntem ausländischen Diplom\n\n• Berufsausübungsbewilligung im Kanton Thurgau\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Sie verfügen über ein ausgeprägtes Qualitäts- und Verantwortungsbewusstsein\n\n• Erfahrung in der Spitalpharmazie erwünscht\n\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n\n• Sie sind Teamfähig und haben Freude an der interprofessionellen Zusammenarbeit\n\nUnser Angebot\n\n• Abwechslungsreiche und verantwortungsvolle Tätigkeit in einem kollegialen und motivierten Team\n\n• Sinnstiftendes Arbeitsumfeld\n\n• Spannende Tätigkeit mit viel Gestaltungsfreiraum\n\n• Attraktive Arbeitszeiten von Montag bis Freitag von 7 Uhr bis 16 Uhr\n\n• Fixer Arbeitstag ist Mittwoch, weitere Einsätze nach Absprache\n\n• Kein Wochenend- oder Pikettdienst\n\n• Zeitgemässe Anstellungsbedingungen\n\nFür weitere Auskünfte steht Ihnen Corinne Menzi, Leiterin Apotheke, +41 71 929 61 39, zur Verfügung.\n\nWir freuen uns auf Ihre Bewerbung via Bewerbungstool.",
         "it": "Il Gruppo Clienia è uno dei maggiori fornitori privati di servizi psichiatrici in Svizzera.\nCon più di 20 sedi – tra cui le cliniche private Clienia Littenheid e Clienia Schlössli e l'offerta gerontopsichiatrica di Clienia Bergheim – offre una vasta gamma di metodi di trattamento psichiatrico e psicoterapeutico in ambienti ambulatoriali, giorno-clinici e inpatici.\n\nPer la farmacia ospedaliera stiamo cercando 1. Febbraio 2027 o d'accordo\n\nLuogo di lavoro è Littenheid\n\nI loro compiti\n\n• Vice farmacista responsabile delle questioni tecniche\n\n• Supporto professionale del team per le indagini farmaceutiche\n\n• Coordinano il funzionamento quotidiano della logistica farmaceutica, dei colli di bottiglia di consegna di processo e dei richiami in batch\n\n• Effettuare controlli delle farmacie della stazione\n\n• Partecipazione attiva allo sviluppo, manutenzione e sviluppo continuo del sistema di gestione della qualità\n\n• Ottimizzare i processi operativi\n\n• Cooperazione nel controllo dei processi narcotici e garanzia di requisiti legali\n\n• Lavori in progetti e conduci una formazione interna\n\nIl tuo profilo\n\n• Studi di farmacia completi con diploma federale o riconosciuto straniero\n\n• Permesso professionale nel Canton Thurgau\n\n• Molto buona conoscenza del tedesco in parola e scrittura\n\n• Hanno un forte senso di qualità e responsabilità\n\n• Esperienza in farmacia ospedaliera desiderata\n\n• Metodo di lavoro indipendente, strutturato e affidabile\n\n• Sono in grado di lavorare di squadra e di godere della cooperazione interprofessionale\n\nLa nostra offerta\n\n• Lavoro vario e responsabile in un team collegiale e motivato\n\n• Ambiente di lavoro significativo\n\n• Attività emozionante con un sacco di libertà di progettazione\n\n• Ore lavorative interessanti da lunedì a venerdì dalle 7 alle 16\n\n• Giorno di lavoro fisso è mercoledì, ulteriori incarichi per accordo\n\n• Nessun fine settimana o servizio piquet\n\n• Condizioni di lavoro attuali\n\nPer ulteriori informazioni, rivolgersi a Corinne Menzi, Responsabile Farmacia, +41 71 929 61 39.\n\nAttendiamo con ansia la vostra applicazione tramite strumento di applicazione.",
         "en": "The Clienia Group is one of the largest private providers of psychiatric services in Switzerland.\nWith more than 20 locations – including the private clinics Clienia Littenheid and Clienia Schlössli as well as the gerontopsychiatric offer of Clienia Bergheim – it offers a diverse range of psychiatric and psychotherapeutic treatment methods in ambulatory, day-clinical and inpatient settings.\n\nFor the hospital pharmacy we are looking for 1. February 2027 or by agreement\n\nPlace of work is Littenheid\n\nTheir tasks\n\n• Deputy pharmacist responsible for technical matters\n\n• Professional support of the team for pharmaceutical inquiries\n\n• They coordinate the day-to-day operation of pharmaceutical logistics, process delivery bottlenecks and batch recalls\n\n• Performing checks of station pharmacies\n\n• Active participation in the development, maintenance and continuous development of the quality management system\n\n• Optimize operational processes\n\n• Cooperation in the control of narcotics processes and ensuring legal requirements\n\n• You work on projects and conduct internal training\n\nYour profile\n\n• Completed pharmacy studies with federal or recognized foreign diploma\n\n• Professional Permit in the Canton of Thurgau\n\n• Very good knowledge of German in word and writing\n\n• They have a strong sense of quality and responsibility\n\n• Experience in hospital pharmacy desired\n\n• Independent, structured and reliable working method\n\n• They are capable of teamwork and enjoy interprofessional cooperation\n\nOur offer\n\n• Varied and responsible work in a collegial and motivated team\n\n• Meaningful working environment\n\n• Exciting activity with a lot of design freedom\n\n• Attractive working hours from Monday to Friday from 7 am to 4 pm\n\n• Fixed working day is Wednesday, further assignments by arrangement\n\n• No weekend or piquet service\n\n• Current employment conditions\n\nFor further information, please contact Corinne Menzi, Head of Pharmacy, +41 71 929 61 39.\n\nWe look forward to your application via application tool.",
+        "de": "Die Clienia-Gruppe gehört zu den grössten privaten Anbieterinnen psychiatrischer Dienstleistungen in der Schweiz.\nMit über 20 Standorten – darunter die Privatkliniken Clienia Littenheid und Clienia Schlössli sowie das gerontopsychiatrische Angebot der Clienia Bergheim – bietet sie ein vielfältiges Spektrum an psychiatrischen und psychotherapeutischen Behandlungsmethoden im ambulanten, tagesklinischen und stationären Rahmen an.\n\nFür die Spitalapotheke suchen wir per 1. Februar 2027 oder nach Vereinbarung ein/e\n\nArbeitsort ist Littenheid\n\nIhre Aufgaben\n\n• Stellvertretung der fachtechnisch verantwortlichen Apothekerin\n\n• Fachliche Unterstützung des Teams bei pharmazeutischen Anfragen\n\n• Sie koordinieren den Tagesbetrieb der pharmazeutischen Logistik, bearbeiten Lieferengpässe und Chargenrückrufe\n\n• Durchführen von Kontrollen der Stationsapotheken\n\n• Aktive Mitwirkung beim Ausbau, Unterhalt und der kontinuierlichen Weiterentwicklung des Qualitätsmanagementsystems\n\n• Sie optimieren betriebliche Prozesse\n\n• Mitarbeit bei der Kontrolle von Betäubungsmittelprozessen und Sicherstellung der gesetzlichen Vorgaben\n\n• Sie arbeiten bei Projekten mit und führen interne Schulungen durch\n\nIhr Profil\n\n• Abgeschlossenes Pharmaziestudium mit eidg. oder anerkanntem ausländischen Diplom\n\n• Berufsausübungsbewilligung im Kanton Thurgau\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Sie verfügen über ein ausgeprägtes Qualitäts- und Verantwortungsbewusstsein\n\n• Erfahrung in der Spitalpharmazie erwünscht\n\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n\n• Sie sind Teamfähig und haben Freude an der interprofessionellen Zusammenarbeit\n\nUnser Angebot\n\n• Abwechslungsreiche und verantwortungsvolle Tätigkeit in einem kollegialen und motivierten Team\n\n• Sinnstiftendes Arbeitsumfeld\n\n• Spannende Tätigkeit mit viel Gestaltungsfreiraum\n\n• Attraktive Arbeitszeiten von Montag bis Freitag von 7 Uhr bis 16 Uhr\n\n• Fixer Arbeitstag ist Mittwoch, weitere Einsätze nach Absprache\n\n• Kein Wochenend- oder Pikettdienst\n\n• Zeitgemässe Anstellungsbedingungen\n\nFür weitere Auskünfte steht Ihnen Corinne Menzi, Leiterin Apotheke, +41 71 929 61 39, zur Verfügung.\n\nWir freuen uns auf Ihre Bewerbung via Bewerbungstool.",
         "fr": "Le Groupe Clienia est l'un des plus grands prestataires privés de services psychiatriques en Suisse.\nAvec plus de 20 sites – y compris les cliniques privées Clienia Littenheid et Clienia Schlössli ainsi que l'offre gérontopsychiatrique de Clienia Bergheim – il offre une gamme variée de méthodes de traitement psychiatrique et psychothérapeutique en milieu ambulatoire, clinique de jour et hospitalier.\n\nPour la pharmacie de l'hôpital, nous cherchons 1. Février 2027 ou par accord\n\nLe lieu de travail est Littenheid\n\nLeurs tâches\n\n• Pharmacie adjoint responsable des questions techniques\n\n• Soutien professionnel de l'équipe pour les enquêtes pharmaceutiques\n\n• Ils coordonnent le fonctionnement quotidien de la logistique pharmaceutique, les goulets d'étranglement dans la livraison des procédés et les rappels de lots\n\n• Contrôle des pharmacies de gare\n\n• Participation active au développement, à la maintenance et au développement continu du système de gestion de la qualité\n\n• Optimiser les processus opérationnels\n\n• Coopération en matière de contrôle des procédés de fabrication de stupéfiants et respect des prescriptions légales\n\n• Vous travaillez sur des projets et effectuez une formation interne\n\nVotre profil\n\n• Études de pharmacie terminées avec un diplôme fédéral ou étranger reconnu\n\n• Permis professionnel dans le canton de Thurgau\n\n• Très bonne connaissance de l'allemand en paroles et en écriture\n\n• Ils ont un fort sens de la qualité et de la responsabilité\n\n• Expérience en pharmacie hospitalière souhaitée\n\n• Méthode de travail indépendante, structurée et fiable\n\n• Ils sont capables de travailler en équipe et bénéficient d'une coopération interprofessionnelle\n\nNotre offre\n\n• Travail varié et responsable dans une équipe collégiale et motivée\n\n• Environnement de travail significatif\n\n• Activité passionnante avec beaucoup de liberté de conception\n\n• Horaires de travail attractifs du lundi au vendredi de 7h à 16h\n\n• Le jour ouvrable fixe est le mercredi, d'autres affectations par arrangement\n\n• Pas de service de week-end ou de piquet\n\n• Conditions d'emploi actuelles\n\nPour plus d'informations, veuillez contacter Corinne Menzi, Responsable Pharmacie, +41 71 929 61 39.\n\nNous attendons avec impatience votre application via l'outil d'application."
       },
       "location": "Pfäffikon ZH",
@@ -6488,7 +6703,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/stellvertretende-r-apotheker-in-31616004120114/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:01.485Z",
+      "crawledAt": "2026-12-22T09:08:01.487Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6506,25 +6721,26 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.clienia.ch/de/jobs-karriere/jobs/stellvertretende-r-apotheker-in-31616004120114/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "stellvertretende-r-apotheker-in-40-clienia-ag-zurich",
+        "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stellvertretende-r-apotheker-in-40-clienia-ag-zurich",
           "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon"
         ],
         "en": [
-          "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon"
+          "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon",
+          "stellvertretende-r-apotheker-in-40-clienia-ag-zurich"
         ],
         "fr": [
-          "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon"
+          "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon",
+          "stellvertretende-r-apotheker-in-40-clienia-ag-zurich"
         ]
       },
-      "previousSlugs": [
-        "stellvertretende-r-apotheker-in-40-clienia-ag-zurich",
-        "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon"
-      ],
+      "firstSeenAt": "2026-12-21T22:01:01.485Z",
       "salaryMin": 36600,
       "salaryMax": 51200,
       "salarySource": "estimated",
@@ -6540,17 +6756,16 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:01:01.485Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:01:01.485Z"
+      "validThrough": "2027-03-21T09:08:01.487Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "clienia-ag-53311d9e2ac2",
       "slug": "addetto-a-alla-farmacia-50-clienia-ag-pfaffikon-zh",
       "slugByLocale": {
-        "de": "mitarbeiter-in-apotheke-50-clienia-ag-zurich",
         "it": "addetto-a-alla-farmacia-50-clienia-ag-pfaffikon-zh",
         "en": "pharmacy-assistant-50-clienia-ag-pfaffikon-zh",
+        "de": "mitarbeiter-in-apotheke-50-clienia-ag-zurich",
         "fr": "collaborateur-rice-en-pharmacie-50-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
@@ -6558,16 +6773,16 @@
       "companyDomain": "clienia.ch",
       "title": "Mitarbeiter/in Apotheke (50%)",
       "titleByLocale": {
-        "de": "Mitarbeiter/in Apotheke (50%)",
         "it": "Addetto/a alla farmacia (50%)",
         "en": "Pharmacy Assistant (50%)",
+        "de": "Mitarbeiter/in Apotheke (50%)",
         "fr": "Collaborateur·rice en pharmacie (50%)"
       },
       "description": "Die Clienia-Gruppe gehört zu den grössten privaten Anbieterinnen psychiatrischer Dienstleistungen in der Schweiz.\nMit über 20 Standorten – darunter die Privatkliniken Clienia Littenheid und Clienia Schlössli sowie das gerontopsychiatrische Angebot der Clienia Bergheim – bietet sie ein vielfältiges Spektrum an psychiatrischen und psychotherapeutischen Behandlungsmethoden im ambulanten, tagesklinischen und stationären Rahmen an.\n\nFür die Spitalapotheke suchen wir per 1. Februar 2027 oder nach Vereinbarung eine/n\n\nIhre Aufgaben\n\n• Versorgen sämtlicher Stationen mit Medikamenten und medizinischem Material\n\n• Bewirtschaftung des Warenlagers\n\n• Ausführen von Lieferantenbestellungen, Kontrolle der Wareneingänge und verarbeiten von Lieferantenrechnungen\n\n• Sie sind die Ansprechperson für telefonische Auskünfte und den internen Schalterbetrieb\n\n• Bearbeiten von Retouren und Kontrolle interner Betäubungsmittelprozesse\n\n• Sie stellen weitere pharmazeutische Dienstleistungen sicher\n\nIhr Profil\n\n• Sie verfügen über eine Ausbildung als Pharma-Assistent/in EFZ oder Fachfrau/Fachmann Apotheke EFZ\n\n• Sie bringen Berufserfahrung, gute Deutschkenntnisse und gute EDV-Kenntnisse (MS-Office) mit\n\n• Ihre Persönlichkeit zeichnet sich durch Belastbarkeit, sorgfältige Arbeitsweise und Qualitätsbewusstsein aus\n\n• Hohe Sozialkompetenz und Teamfähigkeit\n\nUnser Angebot\n\n• Abwechslungsreiche und verantwortungsvolle Tätigkeit in einem kollegialen und motivierten Team\n\n• Sinnstiftendes Arbeitsumfeld\n\n• Attraktive Arbeitszeiten von Montag bis Freitag von 7 Uhr bis 16 Uhr\n\n• Fixer Arbeitstag ist Freitag, der Rest nach Absprache\n\n• Kein Wochenend- oder Pikettdienst\n\n• Zeitgemässe Anstellungsbedingungen\n\nFür weitere Auskünfte steht Ihnen Corinne Menzi, Leiterin Apotheke, +41 79 929 61 39, zur Verfügung.\n\nWir freuen uns auf Ihre Online-Bewerbung.",
       "descriptionByLocale": {
-        "de": "Die Clienia-Gruppe gehört zu den grössten privaten Anbieterinnen psychiatrischer Dienstleistungen in der Schweiz.\nMit über 20 Standorten – darunter die Privatkliniken Clienia Littenheid und Clienia Schlössli sowie das gerontopsychiatrische Angebot der Clienia Bergheim – bietet sie ein vielfältiges Spektrum an psychiatrischen und psychotherapeutischen Behandlungsmethoden im ambulanten, tagesklinischen und stationären Rahmen an.\n\nFür die Spitalapotheke suchen wir per 1. Februar 2027 oder nach Vereinbarung eine/n\n\nIhre Aufgaben\n\n• Versorgen sämtlicher Stationen mit Medikamenten und medizinischem Material\n\n• Bewirtschaftung des Warenlagers\n\n• Ausführen von Lieferantenbestellungen, Kontrolle der Wareneingänge und verarbeiten von Lieferantenrechnungen\n\n• Sie sind die Ansprechperson für telefonische Auskünfte und den internen Schalterbetrieb\n\n• Bearbeiten von Retouren und Kontrolle interner Betäubungsmittelprozesse\n\n• Sie stellen weitere pharmazeutische Dienstleistungen sicher\n\nIhr Profil\n\n• Sie verfügen über eine Ausbildung als Pharma-Assistent/in EFZ oder Fachfrau/Fachmann Apotheke EFZ\n\n• Sie bringen Berufserfahrung, gute Deutschkenntnisse und gute EDV-Kenntnisse (MS-Office) mit\n\n• Ihre Persönlichkeit zeichnet sich durch Belastbarkeit, sorgfältige Arbeitsweise und Qualitätsbewusstsein aus\n\n• Hohe Sozialkompetenz und Teamfähigkeit\n\nUnser Angebot\n\n• Abwechslungsreiche und verantwortungsvolle Tätigkeit in einem kollegialen und motivierten Team\n\n• Sinnstiftendes Arbeitsumfeld\n\n• Attraktive Arbeitszeiten von Montag bis Freitag von 7 Uhr bis 16 Uhr\n\n• Fixer Arbeitstag ist Freitag, der Rest nach Absprache\n\n• Kein Wochenend- oder Pikettdienst\n\n• Zeitgemässe Anstellungsbedingungen\n\nFür weitere Auskünfte steht Ihnen Corinne Menzi, Leiterin Apotheke, +41 79 929 61 39, zur Verfügung.\n\nWir freuen uns auf Ihre Online-Bewerbung.",
         "it": "Il Gruppo Clienia è uno dei maggiori fornitori privati di servizi psichiatrici in Svizzera.\nCon più di 20 sedi – tra cui le cliniche private Clienia Littenheid e Clienia Schlössli e l'offerta gerontopsichiatrica di Clienia Bergheim – offre una vasta gamma di metodi di trattamento psichiatrico e psicoterapeutico in ambienti ambulatoriali, giorno-clinici e inpatici.\n\nSiamo alla ricerca di una farmacia ospedaliera entro il 1 febbraio 2027 o d'accordo\n\nI loro compiti\n\n• Fornire tutte le stazioni con farmaci e forniture mediche\n\n• Gestione del magazzino\n\n• Esecuzione degli ordini dei fornitori, controllo delle ricevute e elaborazione delle fatture dei fornitori\n\n• Lei è la persona di contatto per informazioni telefoniche e controoperazione interna\n\n• Elaborazione dei ritorni e controllo dei processi di narcotici interni\n\n• Essi forniscono servizi farmaceutici aggiuntivi\n\nIl tuo profilo\n\n• Hai la formazione come assistente farmaceutico o farmacia specializzata EFZ\n\n• Hai esperienza professionale, buona conoscenza delle competenze IT tedesche e buone (MS-Office)\n\n• La vostra personalità è caratterizzata da resistenza, lavoro attento e consapevolezza di qualità\n\n• Alta capacità sociale e competenze di squadra\n\nLa nostra offerta\n\n• Lavoro vario e responsabile in un team collegiale e motivato\n\n• Ambiente di lavoro significativo\n\n• Ore lavorative interessanti da lunedì a venerdì dalle 7 alle 16\n\n• Giorno di lavoro fisso è Venerdì, il resto per accordo\n\n• Nessun fine settimana o servizio piquet\n\n• Condizioni di lavoro attuali\n\nPer ulteriori informazioni, si prega di contattare Corinne Menzi, Responsabile Farmacia, +41 79 929 61 39.\n\nAttendiamo con ansia la vostra applicazione online.",
         "en": "The Clienia Group is one of the largest private providers of psychiatric services in Switzerland.\nWith more than 20 locations – including the private clinics Clienia Littenheid and Clienia Schlössli as well as the gerontopsychiatric offer of Clienia Bergheim – it offers a diverse range of psychiatric and psychotherapeutic treatment methods in ambulatory, day-clinical and inpatient settings.\n\nWe are looking for a hospital pharmacy by 1 February 2027 or by agreement\n\nTheir tasks\n\n• Provide all stations with medicines and medical supplies\n\n• Warehouse management\n\n• Execution of supplier orders, control of receipts and processing of supplier invoices\n\n• You are the contact person for telephone information and internal counter operation\n\n• Processing of returns and control of internal narcotics processes\n\n• They provide additional pharmaceutical services\n\nYour profile\n\n• You have training as a pharmaceutical assistant or specialist pharmacy EFZ\n\n• You have professional experience, good knowledge of German and good IT skills (MS-Office)\n\n• Your personality is characterized by resilience, careful work and quality awareness\n\n• High social skills and team skills\n\nOur offer\n\n• Varied and responsible work in a collegial and motivated team\n\n• Meaningful working environment\n\n• Attractive working hours from Monday to Friday from 7 am to 4 pm\n\n• Fixed working day is Friday, the rest by arrangement\n\n• No weekend or piquet service\n\n• Current employment conditions\n\nFor further information, please contact Corinne Menzi, Head of Pharmacy, +41 79 929 61 39.\n\nWe look forward to your online application.",
+        "de": "Die Clienia-Gruppe gehört zu den grössten privaten Anbieterinnen psychiatrischer Dienstleistungen in der Schweiz.\nMit über 20 Standorten – darunter die Privatkliniken Clienia Littenheid und Clienia Schlössli sowie das gerontopsychiatrische Angebot der Clienia Bergheim – bietet sie ein vielfältiges Spektrum an psychiatrischen und psychotherapeutischen Behandlungsmethoden im ambulanten, tagesklinischen und stationären Rahmen an.\n\nFür die Spitalapotheke suchen wir per 1. Februar 2027 oder nach Vereinbarung eine/n\n\nIhre Aufgaben\n\n• Versorgen sämtlicher Stationen mit Medikamenten und medizinischem Material\n\n• Bewirtschaftung des Warenlagers\n\n• Ausführen von Lieferantenbestellungen, Kontrolle der Wareneingänge und verarbeiten von Lieferantenrechnungen\n\n• Sie sind die Ansprechperson für telefonische Auskünfte und den internen Schalterbetrieb\n\n• Bearbeiten von Retouren und Kontrolle interner Betäubungsmittelprozesse\n\n• Sie stellen weitere pharmazeutische Dienstleistungen sicher\n\nIhr Profil\n\n• Sie verfügen über eine Ausbildung als Pharma-Assistent/in EFZ oder Fachfrau/Fachmann Apotheke EFZ\n\n• Sie bringen Berufserfahrung, gute Deutschkenntnisse und gute EDV-Kenntnisse (MS-Office) mit\n\n• Ihre Persönlichkeit zeichnet sich durch Belastbarkeit, sorgfältige Arbeitsweise und Qualitätsbewusstsein aus\n\n• Hohe Sozialkompetenz und Teamfähigkeit\n\nUnser Angebot\n\n• Abwechslungsreiche und verantwortungsvolle Tätigkeit in einem kollegialen und motivierten Team\n\n• Sinnstiftendes Arbeitsumfeld\n\n• Attraktive Arbeitszeiten von Montag bis Freitag von 7 Uhr bis 16 Uhr\n\n• Fixer Arbeitstag ist Freitag, der Rest nach Absprache\n\n• Kein Wochenend- oder Pikettdienst\n\n• Zeitgemässe Anstellungsbedingungen\n\nFür weitere Auskünfte steht Ihnen Corinne Menzi, Leiterin Apotheke, +41 79 929 61 39, zur Verfügung.\n\nWir freuen uns auf Ihre Online-Bewerbung.",
         "fr": "Le Groupe Clienia est l'un des plus grands prestataires privés de services psychiatriques en Suisse.\nAvec plus de 20 sites – y compris les cliniques privées Clienia Littenheid et Clienia Schlössli ainsi que l'offre gérontopsychiatrique de Clienia Bergheim – il offre une gamme variée de méthodes de traitement psychiatrique et psychothérapeutique en milieu ambulatoire, clinique de jour et hospitalier.\n\nNous sommes à la recherche d'une pharmacie d'hôpital au 1er février 2027 ou par accord\n\nLeurs tâches\n\n• Fournir à toutes les stations des médicaments et des fournitures médicales\n\n• Gestion des entrepôts\n\n• Exécution des commandes des fournisseurs, contrôle des reçus et traitement des factures des fournisseurs\n\n• Vous êtes la personne-ressource pour les informations téléphoniques et l'opération de comptoir interne\n\n• Traitement des retours et contrôle des processus internes de narcotiques\n\n• Ils fournissent des services pharmaceutiques supplémentaires\n\nVotre profil\n\n• Vous avez une formation en tant qu'assistant pharmaceutique ou pharmacie spécialisée EFZ\n\n• Vous avez une expérience professionnelle, une bonne connaissance de l'allemand et de bonnes compétences informatiques (MS-Office)\n\n• Votre personnalité se caractérise par la résilience, le travail soigné et la sensibilisation à la qualité\n\n• Compétences sociales élevées et compétences en équipe\n\nNotre offre\n\n• Travail varié et responsable dans une équipe collégiale et motivée\n\n• Environnement de travail significatif\n\n• Horaires de travail attractifs du lundi au vendredi de 7h à 16h\n\n• Jour ouvrable fixe est vendredi, le reste par arrangement\n\n• Pas de service de week-end ou de piquet\n\n• Conditions d'emploi actuelles\n\nPour de plus amples informations, veuillez contacter Corinne Menzi, Responsable Pharmacie, +41 79 929 61 39.\n\nNous nous réjouissons de votre candidature en ligne."
       },
       "location": "Pfäffikon ZH",
@@ -6575,7 +6790,7 @@
       "url": "https://www.clienia.ch/de/jobs-karriere/jobs/mitarbeiter-in-apotheke-31617264120231/",
       "source": "Clienia AG Dedicated Parser (WP REST + Elementor detail)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:01:01.167Z",
+      "crawledAt": "2026-12-22T09:08:01.180Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6593,26 +6808,27 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.clienia.ch/de/jobs-karriere/jobs/mitarbeiter-in-apotheke-31617264120231/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-apotheke-50-clienia-ag-zurich",
+        "collaboratore-trice-apotheke-50-clienia-ag-pfaffikon",
+        "mitarbeiter-in-apotheke-50-clienia-ag-pfaffikon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-apotheke-50-clienia-ag-zurich",
           "collaboratore-trice-apotheke-50-clienia-ag-pfaffikon"
         ],
         "en": [
-          "mitarbeiter-in-apotheke-50-clienia-ag-pfaffikon"
+          "mitarbeiter-in-apotheke-50-clienia-ag-pfaffikon",
+          "mitarbeiter-in-apotheke-50-clienia-ag-zurich"
         ],
         "fr": [
-          "mitarbeiter-in-apotheke-50-clienia-ag-pfaffikon"
+          "mitarbeiter-in-apotheke-50-clienia-ag-pfaffikon",
+          "mitarbeiter-in-apotheke-50-clienia-ag-zurich"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-apotheke-50-clienia-ag-zurich",
-        "collaboratore-trice-apotheke-50-clienia-ag-pfaffikon",
-        "mitarbeiter-in-apotheke-50-clienia-ag-pfaffikon"
-      ],
+      "firstSeenAt": "2026-12-21T22:01:01.167Z",
       "salaryMin": 45800,
       "salaryMax": 64000,
       "salarySource": "estimated",
@@ -6628,9 +6844,8 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:01:01.167Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:01:01.167Z"
+      "validThrough": "2027-03-21T09:08:01.180Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

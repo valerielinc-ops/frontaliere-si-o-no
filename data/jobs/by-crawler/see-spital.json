@@ -1,7 +1,7 @@
 {
   "crawlerKey": "see-spital",
-  "assembledAt": "2026-12-20T22:58:05.162Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T09:11:40.887Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "see-spital-5c7a070a875d",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/301/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:55.862Z",
+      "crawledAt": "2026-12-22T09:11:32.513Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -66,10 +66,14 @@
           "sub-assistant-pj-graduate-surgery-see-spital-horgen"
         ],
         "en": [
-          "pj-absolvent-in-chirurgies-see-spital-horgen"
+          "pj-absolvent-in-chirurgies-see-spital-horgen",
+          "unterassistent-in-pj-absolvent-in-chirurgie-see-spital-ch"
         ],
         "de": [
           "pj-absolvens-in-chirurgie-see-spital-horgen"
+        ],
+        "fr": [
+          "unterassistent-in-pj-absolvent-in-chirurgie-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:09.180Z",
@@ -103,7 +107,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:55.862Z",
+      "validThrough": "2027-01-21T09:11:32.513Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -138,7 +142,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:55.059Z",
+      "crawledAt": "2026-12-22T09:11:31.647Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -176,6 +180,12 @@
         ],
         "de": [
           "dipl-pflegefachperson-hf-fur-den-pflegepool-max-60-see-spital-horgen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fur-den-pflegepool-max-60-see-spital-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fur-den-pflegepool-max-60-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:08.177Z",
@@ -209,7 +219,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:55.059Z",
+      "validThrough": "2027-01-21T09:11:31.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -244,7 +254,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:54.211Z",
+      "crawledAt": "2026-12-22T09:11:30.782Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -272,6 +282,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "fachfrauen-manner-gesundheit-fur-den-pflegepool-max-60-see-spital-ch"
+        ],
+        "en": [
+          "fachfrauen-manner-gesundheit-fur-den-pflegepool-max-60-see-spital-ch"
+        ],
+        "fr": [
           "fachfrauen-manner-gesundheit-fur-den-pflegepool-max-60-see-spital-ch"
         ]
       },
@@ -306,7 +322,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:54.211Z",
+      "validThrough": "2027-01-21T09:11:30.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -340,7 +356,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/688/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:53.365Z",
+      "crawledAt": "2026-12-22T09:11:29.890Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -425,13 +441,15 @@
           "praxisassistent-in-policlinic-see-spital-ch"
         ],
         "en": [
-          "practical-assistant-see-spital-horgen"
+          "practical-assistant-see-spital-horgen",
+          "unterassistent-in-pj-absolvent-in-medizin-see-spital-ch"
         ],
         "de": [
           "praxisassistent-in-see-spital-ch"
         ],
         "fr": [
-          "assistant-pratique-see-spital-horgen"
+          "assistant-pratique-see-spital-horgen",
+          "unterassistent-in-pj-absolvent-in-medizin-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:06.182Z",
@@ -465,7 +483,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:53.365Z",
+      "validThrough": "2027-01-21T09:11:29.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -499,7 +517,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/851/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:52.541Z",
+      "crawledAt": "2026-12-22T09:11:29.024Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -575,15 +593,18 @@
         ],
         "en": [
           "dipl-care-specialist-mann-hf-excellence-mainly-in-night-service-see-spital-horgen",
-          "dipl-career-mann-hf-gynecology-and-weekbed-see-spital-horgen"
+          "dipl-career-mann-hf-gynecology-and-weekbed-see-spital-horgen",
+          "dipl-pflegefachfrau-mann-hf-im-nachtdienst-tertianum-see-spital-ch"
         ],
         "de": [
           "dipl-pflegefachfrau-mann-hf-excellence-uberwiegend-im-nachtdienst-see-spital-ch",
-          "dipl-pflegefachfrau-mann-hf-gynakologie-und-wochenbett-see-spital-ch"
+          "dipl-pflegefachfrau-mann-hf-gynakologie-und-wochenbett-see-spital-ch",
+          "dipl-pflegefachfrau-mann-hf-im-nachtdienst-tertianum-see-spital-ch"
         ],
         "fr": [
           "dipl-specialiste-des-soins-mann-hf-excellence-principalement-en-service-de-nuit-see-spital-horgen",
-          "dipl-carriere-mann-hf-gynecologie-see-spital-horgen"
+          "dipl-carriere-mann-hf-gynecologie-see-spital-horgen",
+          "dipl-pflegefachfrau-mann-hf-im-nachtdienst-tertianum-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:05.177Z",
@@ -617,7 +638,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:52.541Z",
+      "validThrough": "2027-01-21T09:11:29.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -652,7 +673,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:51.708Z",
+      "crawledAt": "2026-12-22T09:11:28.173Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -700,6 +721,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-fachfrau-mann-operationstechnik-hf-see-spital-ch"
+        ],
+        "en": [
+          "dipl-fachfrau-mann-operationstechnik-hf-see-spital-ch"
+        ],
+        "fr": [
+          "dipl-fachfrau-mann-operationstechnik-hf-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:04.181Z",
@@ -733,7 +760,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:51.708Z",
+      "validThrough": "2027-01-21T09:11:28.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -768,7 +795,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:50.891Z",
+      "crawledAt": "2026-12-22T09:11:27.290Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -828,7 +855,11 @@
           "dipl-pflegefachperson-hf-chirurgie-see-spital-ch"
         ],
         "en": [
-          "dipl-pflegefachperson-hf-chirurgie-see-spital-horgen"
+          "dipl-pflegefachperson-hf-chirurgie-see-spital-horgen",
+          "dipl-pflegefachperson-hf-chirurgie-see-spital-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-chirurgie-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:02.178Z",
@@ -862,7 +893,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:50.891Z",
+      "validThrough": "2027-01-21T09:11:27.290Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -897,7 +928,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:50.538Z",
+      "crawledAt": "2026-12-22T09:11:26.432Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -958,10 +989,12 @@
           "rettungssanitater-in-in-ausbildung-see-spital-ch"
         ],
         "en": [
-          "senior-physician-pediatric-rehabilitation-and-intervention-80-100-see-spital-horgen"
+          "senior-physician-pediatric-rehabilitation-and-intervention-80-100-see-spital-horgen",
+          "rettungssanitater-in-in-ausbildung-see-spital-ch"
         ],
         "fr": [
-          "medecin-chef-reeducation-pediatrique-et-intervention-80-100-see-spital-horgen"
+          "medecin-chef-reeducation-pediatrique-et-intervention-80-100-see-spital-horgen",
+          "rettungssanitater-in-in-ausbildung-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:01.176Z",
@@ -995,7 +1028,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:50.538Z",
+      "validThrough": "2027-01-21T09:11:26.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1030,7 +1063,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:49.674Z",
+      "crawledAt": "2026-12-22T09:11:25.575Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1084,6 +1117,12 @@
       "previousSlugsByLocale": {
         "it": [
           "studierende-r-radiologiefachfrau-mann-hf-see-spital-ch"
+        ],
+        "en": [
+          "studierende-r-radiologiefachfrau-mann-hf-see-spital-ch"
+        ],
+        "fr": [
+          "studierende-r-radiologiefachfrau-mann-hf-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:59.812Z",
@@ -1117,7 +1156,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:49.674Z",
+      "validThrough": "2027-01-21T09:11:25.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,7 +1191,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:48.821Z",
+      "crawledAt": "2026-12-22T09:11:24.736Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1202,6 +1241,15 @@
         "it": [
           "stellvertretung-stationsleitung-akutgeriatrie-see-spital-ch",
           "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
+        ],
+        "en": [
+          "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
+        ],
+        "de": [
+          "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
+        ],
+        "fr": [
+          "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:59.370Z",
@@ -1235,7 +1283,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:48.821Z",
+      "validThrough": "2027-01-21T09:11:24.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1270,7 +1318,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:48.022Z",
+      "crawledAt": "2026-12-22T09:11:23.869Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1327,6 +1375,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-expert-in-anasthesiepflege-see-spital-ch"
+        ],
+        "en": [
+          "dipl-expert-in-anasthesiepflege-see-spital-ch"
+        ],
+        "fr": [
+          "dipl-expert-in-anasthesiepflege-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:58.768Z",
@@ -1360,7 +1414,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:48.022Z",
+      "validThrough": "2027-01-21T09:11:23.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1395,7 +1449,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:47.179Z",
+      "crawledAt": "2026-12-22T09:11:23.073Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1452,6 +1506,9 @@
         ],
         "it": [
           "dipl-pflegefachperson-hf-excellence-see-spital-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-excellence-see-spital-ch"
         ]
       },
       "previousSlugs": [
@@ -1488,7 +1545,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:47.179Z",
+      "validThrough": "2027-01-21T09:11:23.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1522,7 +1579,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/717/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:46.364Z",
+      "crawledAt": "2026-12-22T09:11:22.234Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1582,6 +1639,9 @@
         ],
         "en": [
           "dipl-pflegefachperson-hf-medizin-see-spital-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-medizin-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:57.138Z",
@@ -1615,7 +1675,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:46.364Z",
+      "validThrough": "2027-01-21T09:11:22.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1649,7 +1709,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1137/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:45.514Z",
+      "crawledAt": "2026-12-22T09:11:21.425Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1697,6 +1757,15 @@
         "it": [
           "sportarztin-arzt-see-spital-ch",
           "sportarztin-arzt-policlinic-see-spital-ch"
+        ],
+        "en": [
+          "sportarztin-arzt-policlinic-see-spital-ch"
+        ],
+        "de": [
+          "sportarztin-arzt-policlinic-see-spital-ch"
+        ],
+        "fr": [
+          "sportarztin-arzt-policlinic-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:56.535Z",
@@ -1730,7 +1799,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:45.514Z",
+      "validThrough": "2027-01-21T09:11:21.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1764,7 +1833,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1129/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:44.662Z",
+      "crawledAt": "2026-12-22T09:11:20.609Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1818,13 +1887,15 @@
           "medico-di-medicina-interna-nefrologia-see-spital-horgen"
         ],
         "en": [
-          "assistant-physician-nephrology-see-spital-horgen"
+          "assistant-physician-nephrology-see-spital-horgen",
+          "assistenzarzt-arztin-nephrologie-see-spital-ch"
         ],
         "de": [
           "assistenzarzt-arztin-nephrologie-see-spital-ch"
         ],
         "fr": [
-          "assistant-en-medecine-interne-nephrologie-see-spital-horgen"
+          "assistant-en-medecine-interne-nephrologie-see-spital-horgen",
+          "assistenzarzt-arztin-nephrologie-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:55.950Z",
@@ -1858,7 +1929,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:44.662Z",
+      "validThrough": "2027-01-21T09:11:20.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1893,7 +1964,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:43.800Z",
+      "crawledAt": "2026-12-22T09:11:19.703Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1949,6 +2020,12 @@
       "previousSlugsByLocale": {
         "it": [
           "studierende-r-operationstechnik-hf-see-spital-ch"
+        ],
+        "en": [
+          "studierende-r-operationstechnik-hf-see-spital-ch"
+        ],
+        "fr": [
+          "studierende-r-operationstechnik-hf-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:55.490Z",
@@ -1982,7 +2059,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:43.800Z",
+      "validThrough": "2027-01-21T09:11:19.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2016,7 +2093,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1198/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:42.987Z",
+      "crawledAt": "2026-12-22T09:11:18.857Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2073,6 +2150,12 @@
         "it": [
           "fachfrau-mann-gesundheit-efz-excellence-see-spital-ch",
           "fachfrau-mann-gesundheit-cfc-excellence-see-spital-horgen"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-efz-excellence-see-spital-ch"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-efz-excellence-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:55.019Z",
@@ -2106,7 +2189,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:42.987Z",
+      "validThrough": "2027-01-21T09:11:18.857Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2141,7 +2224,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:42.163Z",
+      "crawledAt": "2026-12-22T09:11:18.042Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2196,6 +2279,12 @@
       "previousSlugsByLocale": {
         "it": [
           "studierende-r-pflegefachfrau-mann-hf-see-spital-ch"
+        ],
+        "en": [
+          "studierende-r-pflegefachfrau-mann-hf-see-spital-ch"
+        ],
+        "fr": [
+          "studierende-r-pflegefachfrau-mann-hf-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:53.834Z",
@@ -2229,7 +2318,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:42.163Z",
+      "validThrough": "2027-01-21T09:11:18.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2264,7 +2353,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:41.343Z",
+      "crawledAt": "2026-12-22T09:11:17.131Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2328,13 +2417,15 @@
           "dipl-soins-professionnels-hf-oncologie-see-spital-horgen"
         ],
         "en": [
-          "dipl-care-professional-hf-oncology-see-spital-horgen"
+          "dipl-care-professional-hf-oncology-see-spital-horgen",
+          "dipl-pflegefachperson-hf-interdisziplinar-see-spital-ch"
         ],
         "de": [
           "dipl-pflegefachperson-hf-onkologie-see-spital-ch"
         ],
         "fr": [
-          "dipl-soins-professionnels-hf-oncologie-see-spital-horgen"
+          "dipl-soins-professionnels-hf-oncologie-see-spital-horgen",
+          "dipl-pflegefachperson-hf-interdisziplinar-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:51.108Z",
@@ -2368,7 +2459,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:41.343Z",
+      "validThrough": "2027-01-21T09:11:17.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2402,7 +2493,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1256/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:40.548Z",
+      "crawledAt": "2026-12-22T09:11:16.305Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2463,6 +2554,15 @@
           "specialista-in-radiologia-hf-see-spital-horgen",
           "radiologiefachfrau-mann-hf-see-spital-horgen",
           "radiologiefachfrau-mann-hf-mit-fachverantwortung-see-spital-ch"
+        ],
+        "en": [
+          "radiologiefachfrau-mann-hf-mit-fachverantwortung-see-spital-ch"
+        ],
+        "de": [
+          "radiologiefachfrau-mann-hf-mit-fachverantwortung-see-spital-ch"
+        ],
+        "fr": [
+          "radiologiefachfrau-mann-hf-mit-fachverantwortung-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:44.131Z",
@@ -2496,7 +2596,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:40.548Z",
+      "validThrough": "2027-01-21T09:11:16.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2530,7 +2630,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1278/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:39.735Z",
+      "crawledAt": "2026-12-22T09:11:15.490Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2595,7 +2695,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:39.735Z",
+      "validThrough": "2027-01-21T09:11:15.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2630,7 +2730,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:38.870Z",
+      "crawledAt": "2026-12-22T09:11:14.665Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2695,7 +2795,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:38.870Z",
+      "validThrough": "2027-01-21T09:11:14.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2730,7 +2830,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:38.050Z",
+      "crawledAt": "2026-12-22T09:11:13.811Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2795,7 +2895,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:38.050Z",
+      "validThrough": "2027-01-21T09:11:13.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2830,7 +2930,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:37.278Z",
+      "crawledAt": "2026-12-22T09:11:12.963Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2897,7 +2997,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:37.278Z",
+      "validThrough": "2027-01-21T09:11:12.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2931,7 +3031,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1290/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:36.403Z",
+      "crawledAt": "2026-12-22T09:11:12.124Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3011,7 +3111,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:36.403Z",
+      "validThrough": "2027-01-21T09:11:12.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3046,7 +3146,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:35.588Z",
+      "crawledAt": "2026-12-22T09:11:11.262Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3111,7 +3211,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:35.588Z",
+      "validThrough": "2027-01-21T09:11:11.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3146,7 +3246,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:34.786Z",
+      "crawledAt": "2026-12-22T09:11:10.407Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3211,7 +3311,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:34.786Z",
+      "validThrough": "2027-01-21T09:11:10.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3245,7 +3345,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1311/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:33.974Z",
+      "crawledAt": "2026-12-22T09:11:09.581Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3275,10 +3375,15 @@
           "medizinische-r-praxisassistent-in-uroviva-see-spital-ch"
         ],
         "en": [
-          "medizinische-r-praxisassistent-in-see-spital-ch"
+          "medizinische-r-praxisassistent-in-see-spital-ch",
+          "medizinische-r-praxisassistent-in-uroviva-see-spital-ch"
         ],
         "fr": [
-          "medizinische-r-praxisassistent-in-see-spital-ch"
+          "medizinische-r-praxisassistent-in-see-spital-ch",
+          "medizinische-r-praxisassistent-in-uroviva-see-spital-ch"
+        ],
+        "de": [
+          "medizinische-r-praxisassistent-in-uroviva-see-spital-ch"
         ]
       },
       "firstSeenAt": "2026-10-09T21:24:41.157Z",
@@ -3312,7 +3417,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:33.974Z",
+      "validThrough": "2027-01-21T09:11:09.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3346,7 +3451,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1312/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:33.144Z",
+      "crawledAt": "2026-12-22T09:11:08.728Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3413,7 +3518,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T22:57:33.144Z",
+      "validThrough": "2027-01-21T09:11:08.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3448,7 +3553,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:32.374Z",
+      "crawledAt": "2026-12-22T09:11:07.865Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3513,7 +3618,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:57:32.374Z",
+      "validThrough": "2027-02-20T09:11:07.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3548,7 +3653,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:31.511Z",
+      "crawledAt": "2026-12-22T09:11:06.988Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3613,7 +3718,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T22:57:31.511Z",
+      "validThrough": "2027-01-26T09:11:06.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3647,7 +3752,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1318/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:30.712Z",
+      "crawledAt": "2026-12-22T09:11:06.115Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3714,7 +3819,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T22:57:30.712Z",
+      "validThrough": "2027-02-03T09:11:06.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3749,7 +3854,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:29.887Z",
+      "crawledAt": "2026-12-22T09:11:05.266Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3818,7 +3923,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T22:57:29.887Z",
+      "validThrough": "2027-02-11T09:11:05.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3853,7 +3958,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:29.113Z",
+      "crawledAt": "2026-12-22T09:11:04.435Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3920,7 +4025,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T22:57:29.113Z",
+      "validThrough": "2027-02-11T09:11:04.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3955,7 +4060,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:28.263Z",
+      "crawledAt": "2026-12-22T09:11:03.569Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4020,7 +4125,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T22:57:28.263Z",
+      "validThrough": "2027-02-16T09:11:03.569Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4054,7 +4159,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1138/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:27.401Z",
+      "crawledAt": "2026-12-22T09:11:02.712Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4084,9 +4189,13 @@
           "arztsekretar-in-medizin-see-spital-horgen"
         ],
         "en": [
-          "arztsekretar-in-medizin-see-spital-horgen"
+          "arztsekretar-in-medizin-see-spital-horgen",
+          "arztsekretar-in-medizin-see-spital-ch"
         ],
         "de": [
+          "arztsekretar-in-medizin-see-spital-ch"
+        ],
+        "fr": [
           "arztsekretar-in-medizin-see-spital-ch"
         ]
       },
@@ -4121,7 +4230,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T22:57:27.401Z",
+      "validThrough": "2027-02-16T09:11:02.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4156,7 +4265,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:26.590Z",
+      "crawledAt": "2026-12-22T09:11:01.895Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4235,7 +4344,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T22:57:26.590Z",
+      "validThrough": "2027-02-18T09:11:01.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4269,7 +4378,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1322/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:25.731Z",
+      "crawledAt": "2026-12-22T09:11:01.047Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4336,7 +4445,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-21T22:57:25.731Z",
+      "validThrough": "2027-02-22T09:11:01.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4371,7 +4480,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:24.889Z",
+      "crawledAt": "2026-12-22T09:11:00.197Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4436,7 +4545,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T22:57:24.889Z",
+      "validThrough": "2027-03-03T09:11:00.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4470,7 +4579,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1331/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:24.074Z",
+      "crawledAt": "2026-12-22T09:10:59.381Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4535,7 +4644,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T22:57:24.074Z",
+      "validThrough": "2027-03-08T09:10:59.381Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4570,7 +4679,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:23.243Z",
+      "crawledAt": "2026-12-22T09:10:58.556Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4635,7 +4744,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T22:57:23.243Z",
+      "validThrough": "2027-03-18T09:10:58.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4670,7 +4779,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-20T22:57:22.394Z",
+      "crawledAt": "2026-12-22T09:10:57.737Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4735,7 +4844,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T22:57:22.394Z",
+      "validThrough": "2027-03-18T09:10:57.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4769,7 +4878,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1300/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:21.576Z",
+      "crawledAt": "2026-12-22T09:10:56.880Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4834,8 +4943,200 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:57:21.576Z",
+      "validThrough": "2027-03-19T09:10:56.880Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "see-spital-7149e90aa275",
+      "slug": "collaboratore-trice-in-projektadministration-see-spital-horgen",
+      "slugByLocale": {
+        "de": "mitarbeiter-in-projektadministration-see-spital-ch",
+        "it": "collaboratore-trice-in-projektadministration-see-spital-horgen",
+        "en": "mitarbeiter-in-projektadministration-see-spital-ch",
+        "fr": "mitarbeiter-in-projektadministration-see-spital-ch"
+      },
+      "company": "See-Spital",
+      "companyKey": "see-spital",
+      "companyDomain": "see-spital.ch",
+      "title": "Mitarbeiter*in Projektadministration",
+      "titleByLocale": {
+        "de": "Mitarbeiter*in Projektadministration",
+        "it": "Collaboratore/trice*in Projektadministration",
+        "en": "Mitarbeiter*in Projektadministration",
+        "fr": "Mitarbeiter*in Projektadministration"
+      },
+      "description": "Per sofort oder nach Vereinbarung suchen wir eine*n Mitarbeiter*in Projektadministration\n40-60%\n\nIhr Aufgabengebiet\nSitzungs- und Terminadministration\n• Organisation und Koordination von Sitzungen und Workshops inklusive Terminplanung sowie Vor- und Nachbereitung\n• Erstellung und Versand von Agenden und Protokollen sowie Pflege der Projektkalender, Kontaktlisten und Sitzungsunterlagen Dokumenten- und Listenpflege\n• Strukturierte Ablage, Pflege und Versionierung von Projektunterlagen sowie Nachführung von Beschluss- und Massnahmenlisten\n• Aktualisierung von Termin- und Meilensteinübersichten sowie Aufbereitung von Informationen, Tabellen und Präsentationen für Projekt- und Statusberichte Pendenzenmanagement\n• Führung und laufende Aktualisierung von Pendenzenlisten mit Zuständigkeiten, Fristen und Bearbeitungsstand\n• Einholen von Rückmeldungen, Nachverfolgung offener Pendenzen und Information der Projektleitung bei Verzögerungen Projektadministration\n• Administrative Unterstützung bei Offerten, Bestellungen, Rechnungen und Materialanforderungen sowie bei der Erstellung von Abnahme-, Übergabe- und Abschlussunterlagen inklusive Projektarchivierung\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene kaufmännische oder vergleichbare Ausbildung . Berufserfahrung in der Administration, Assistenz oder Projektunterstützung ist von Vorteil.\n• Sie bringen sehr gute MS-Office-Kenntnisse (Outlook, Word, Excel und PowerPoint) mit und bewegen sich sicher in digitalen Ablage- und Kollaborationstools\n• Sie zeichnen sich durch ausgeprägte organisatorische Fähigkeiten, eine strukturierte und sorgfältige Arbeitsweise sowie ein hohes Qualitätsbewusstsein aus\n• Sie arbeiten zuverlässig und dienstleistungsorientiert\n• Sie verfügen über eine gute mündliche und schriftliche Ausdrucksfähigkeit, sind teamorientiert und gehen mit vertraulichen Informationen diskret um\n• Sie interessieren sich für bereichsübergreifende Projekte und die vielfältigen organisatorischen Abläufe in einem Akutspital\n\nWas wir Ihnen bieten\n\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – von tollen Mitarbeitendenrabatten bis hin zu Weiterbildungsangeboten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
+      "descriptionByLocale": {
+        "de": "Per sofort oder nach Vereinbarung suchen wir eine*n Mitarbeiter*in Projektadministration\n40-60%\n\nIhr Aufgabengebiet\nSitzungs- und Terminadministration\n• Organisation und Koordination von Sitzungen und Workshops inklusive Terminplanung sowie Vor- und Nachbereitung\n• Erstellung und Versand von Agenden und Protokollen sowie Pflege der Projektkalender, Kontaktlisten und Sitzungsunterlagen Dokumenten- und Listenpflege\n• Strukturierte Ablage, Pflege und Versionierung von Projektunterlagen sowie Nachführung von Beschluss- und Massnahmenlisten\n• Aktualisierung von Termin- und Meilensteinübersichten sowie Aufbereitung von Informationen, Tabellen und Präsentationen für Projekt- und Statusberichte Pendenzenmanagement\n• Führung und laufende Aktualisierung von Pendenzenlisten mit Zuständigkeiten, Fristen und Bearbeitungsstand\n• Einholen von Rückmeldungen, Nachverfolgung offener Pendenzen und Information der Projektleitung bei Verzögerungen Projektadministration\n• Administrative Unterstützung bei Offerten, Bestellungen, Rechnungen und Materialanforderungen sowie bei der Erstellung von Abnahme-, Übergabe- und Abschlussunterlagen inklusive Projektarchivierung\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene kaufmännische oder vergleichbare Ausbildung . Berufserfahrung in der Administration, Assistenz oder Projektunterstützung ist von Vorteil.\n• Sie bringen sehr gute MS-Office-Kenntnisse (Outlook, Word, Excel und PowerPoint) mit und bewegen sich sicher in digitalen Ablage- und Kollaborationstools\n• Sie zeichnen sich durch ausgeprägte organisatorische Fähigkeiten, eine strukturierte und sorgfältige Arbeitsweise sowie ein hohes Qualitätsbewusstsein aus\n• Sie arbeiten zuverlässig und dienstleistungsorientiert\n• Sie verfügen über eine gute mündliche und schriftliche Ausdrucksfähigkeit, sind teamorientiert und gehen mit vertraulichen Informationen diskret um\n• Sie interessieren sich für bereichsübergreifende Projekte und die vielfältigen organisatorischen Abläufe in einem Akutspital\n\nWas wir Ihnen bieten\n\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – von tollen Mitarbeitendenrabatten bis hin zu Weiterbildungsangeboten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
+        "it": "Per sofort oder nach Vereinbarung suchen wir eine*n Mitarbeiter*in Projektadministration\n40-60%\n\nIhr Aufgabengebiet\nSitzungs- und Terminadministration\n• Organisation und Koordination von Sitzungen und Workshops inklusive Terminplanung sowie Vor- und Nachbereitung\n• Erstellung und Versand von Agenden und Protokollen sowie Pflege der Projektkalender, Kontaktlisten und Sitzungsunterlagen Dokumenten- und Listenpflege\n• Strukturierte Ablage, Pflege und Versionierung von Projektunterlagen sowie Nachführung von Beschluss- und Massnahmenlisten\n• Aktualisierung von Termin- und Meilensteinübersichten sowie Aufbereitung von Informationen, Tabellen und Präsentationen für Projekt- und Statusberichte Pendenzenmanagement\n• Führung und laufende Aktualisierung von Pendenzenlisten mit Zuständigkeiten, Fristen und Bearbeitungsstand\n• Einholen von Rückmeldungen, Nachverfolgung offener Pendenzen und Information der Projektleitung bei Verzögerungen Projektadministration\n• Administrative Unterstützung bei Offerten, Bestellungen, Rechnungen und Materialanforderungen sowie bei der Erstellung von Abnahme-, Übergabe- und Abschlussunterlagen inklusive Projektarchivierung\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene kaufmännische oder vergleichbare Ausbildung . Berufserfahrung in der Administration, Assistenz oder Projektunterstützung ist von Vorteil.\n• Sie bringen sehr gute MS-Office-Kenntnisse (Outlook, Word, Excel und PowerPoint) mit und bewegen sich sicher in digitalen Ablage- und Kollaborationstools\n• Sie zeichnen sich durch ausgeprägte organisatorische Fähigkeiten, eine strukturierte und sorgfältige Arbeitsweise sowie ein hohes Qualitätsbewusstsein aus\n• Sie arbeiten zuverlässig und dienstleistungsorientiert\n• Sie verfügen über eine gute mündliche und schriftliche Ausdrucksfähigkeit, sind teamorientiert und gehen mit vertraulichen Informationen diskret um\n• Sie interessieren sich für bereichsübergreifende Projekte und die vielfältigen organisatorischen Abläufe in einem Akutspital\n\nWas wir Ihnen bieten\n\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – von tollen Mitarbeitendenrabatten bis hin zu Weiterbildungsangeboten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
+        "en": "Per sofort oder nach Vereinbarung suchen wir eine*n Mitarbeiter*in Projektadministration\n40-60%\n\nIhr Aufgabengebiet\nSitzungs- und Terminadministration\n• Organisation und Koordination von Sitzungen und Workshops inklusive Terminplanung sowie Vor- und Nachbereitung\n• Erstellung und Versand von Agenden und Protokollen sowie Pflege der Projektkalender, Kontaktlisten und Sitzungsunterlagen Dokumenten- und Listenpflege\n• Strukturierte Ablage, Pflege und Versionierung von Projektunterlagen sowie Nachführung von Beschluss- und Massnahmenlisten\n• Aktualisierung von Termin- und Meilensteinübersichten sowie Aufbereitung von Informationen, Tabellen und Präsentationen für Projekt- und Statusberichte Pendenzenmanagement\n• Führung und laufende Aktualisierung von Pendenzenlisten mit Zuständigkeiten, Fristen und Bearbeitungsstand\n• Einholen von Rückmeldungen, Nachverfolgung offener Pendenzen und Information der Projektleitung bei Verzögerungen Projektadministration\n• Administrative Unterstützung bei Offerten, Bestellungen, Rechnungen und Materialanforderungen sowie bei der Erstellung von Abnahme-, Übergabe- und Abschlussunterlagen inklusive Projektarchivierung\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene kaufmännische oder vergleichbare Ausbildung . Berufserfahrung in der Administration, Assistenz oder Projektunterstützung ist von Vorteil.\n• Sie bringen sehr gute MS-Office-Kenntnisse (Outlook, Word, Excel und PowerPoint) mit und bewegen sich sicher in digitalen Ablage- und Kollaborationstools\n• Sie zeichnen sich durch ausgeprägte organisatorische Fähigkeiten, eine strukturierte und sorgfältige Arbeitsweise sowie ein hohes Qualitätsbewusstsein aus\n• Sie arbeiten zuverlässig und dienstleistungsorientiert\n• Sie verfügen über eine gute mündliche und schriftliche Ausdrucksfähigkeit, sind teamorientiert und gehen mit vertraulichen Informationen diskret um\n• Sie interessieren sich für bereichsübergreifende Projekte und die vielfältigen organisatorischen Abläufe in einem Akutspital\n\nWas wir Ihnen bieten\n\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – von tollen Mitarbeitendenrabatten bis hin zu Weiterbildungsangeboten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
+        "fr": "Per sofort oder nach Vereinbarung suchen wir eine*n Mitarbeiter*in Projektadministration\n40-60%\n\nIhr Aufgabengebiet\nSitzungs- und Terminadministration\n• Organisation und Koordination von Sitzungen und Workshops inklusive Terminplanung sowie Vor- und Nachbereitung\n• Erstellung und Versand von Agenden und Protokollen sowie Pflege der Projektkalender, Kontaktlisten und Sitzungsunterlagen Dokumenten- und Listenpflege\n• Strukturierte Ablage, Pflege und Versionierung von Projektunterlagen sowie Nachführung von Beschluss- und Massnahmenlisten\n• Aktualisierung von Termin- und Meilensteinübersichten sowie Aufbereitung von Informationen, Tabellen und Präsentationen für Projekt- und Statusberichte Pendenzenmanagement\n• Führung und laufende Aktualisierung von Pendenzenlisten mit Zuständigkeiten, Fristen und Bearbeitungsstand\n• Einholen von Rückmeldungen, Nachverfolgung offener Pendenzen und Information der Projektleitung bei Verzögerungen Projektadministration\n• Administrative Unterstützung bei Offerten, Bestellungen, Rechnungen und Materialanforderungen sowie bei der Erstellung von Abnahme-, Übergabe- und Abschlussunterlagen inklusive Projektarchivierung\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene kaufmännische oder vergleichbare Ausbildung . Berufserfahrung in der Administration, Assistenz oder Projektunterstützung ist von Vorteil.\n• Sie bringen sehr gute MS-Office-Kenntnisse (Outlook, Word, Excel und PowerPoint) mit und bewegen sich sicher in digitalen Ablage- und Kollaborationstools\n• Sie zeichnen sich durch ausgeprägte organisatorische Fähigkeiten, eine strukturierte und sorgfältige Arbeitsweise sowie ein hohes Qualitätsbewusstsein aus\n• Sie arbeiten zuverlässig und dienstleistungsorientiert\n• Sie verfügen über eine gute mündliche und schriftliche Ausdrucksfähigkeit, sind teamorientiert und gehen mit vertraulichen Informationen diskret um\n• Sie interessieren sich für bereichsübergreifende Projekte und die vielfältigen organisatorischen Abläufe in einem Akutspital\n\nWas wir Ihnen bieten\n\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – von tollen Mitarbeitendenrabatten bis hin zu Weiterbildungsangeboten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant"
+      },
+      "location": "Horgen",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2939.umantis.com/Vacancies/1336/Description/1",
+      "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
+      "sourceLang": "de",
+      "needsRetranslation": true,
+      "crawledAt": "2026-12-22T09:10:55.990Z",
+      "addressLocality": "Horgen",
+      "postalCode": "8810",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2939.umantis.com/Vacancies/1336/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "See-Spital",
+      "contractDuration": "permanent",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-projektadministration-see-spital-ch"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-projektadministration-see-spital-ch"
+      ],
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "See-Spital",
+        "streetAddress": "Asylstrasse 19",
+        "postalCode": "8810",
+        "registeredName": "See-Spital",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "8810",
+        "addressLocality": "Horgen",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-11-09T15:43:28.819Z"
+      },
+      "streetAddress": "Asylstrasse 19",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-22T09:10:55.990Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T09:10:55.990Z"
+    },
+    {
+      "id": "see-spital-83bb1e71d022",
+      "slug": "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
+      "slugByLocale": {
+        "de": "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital",
+        "it": "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
+        "en": "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital",
+        "fr": "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
+      },
+      "company": "See-Spital",
+      "companyKey": "see-spital",
+      "companyDomain": "see-spital.ch",
+      "title": "Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie",
+        "it": "Dipl. Pflegefachfrau*mann HF o Medizinische*r Praxisassistent*in Endoskopie",
+        "en": "Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie",
+        "fr": "Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie"
+      },
+      "description": "Per 1. April 2027 oder nach Vereinbarung suchen wir im Rahmen einer befristeten Sabbatical-Vertretung eine*n Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie\n60-80% (befristet für ca. 4-5 Monate)\n\nIhr Aufgabengebiet\n\n• Sie unterstützen unser Team bei der Durchführung von endoskopischen Untersuchungen (Gastroskopien, Koloskopien, Bronchoskopien, EUS, EBUS, Dilatationen)\n• Unter ärztlicher Verantwortung übernehmen Sie die Sedation der Patient*innen und sorgen so für deren Wohlbefinden\n• Sie betreuen die Patient*innen vor, während und nach der Untersuchung und schaffen eine vertrauensvolle Atmosphäre\n• Die Aufbereitung von endoskopischen Geräten und Zubehör gehört ebenso zu Ihren Aufgaben wie die Assistenz bei Leberbiopsien, Aszitespunktionen oder Kontrastmittelsonographien\n• Sie übernehmen die Dokumentation und Abrechnung der Materialien und stellen sicher, dass alle Qualitätsvorgaben gemäss SGGSSG und hausinternen Hygienerichtlinien eingehalten werden\n\nIhr Profil\n\n• Eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege (HF) oder als Medizinische Praxisassistent*in (MPA)\n• Erfahrung in der gastroenterologischen und pneumologischen Endoskopie sowie im Umgang mit medizinischen Geräten\n• Fundierte Kenntnisse im Umgang mit den gängigen PC-Programmen sowie eine präzise und selbstständige Arbeitsweise\n• Sie sind eine verantwortungsbewusste, flexible und motivierte Persönlichkeit\n• Ihre hohe Lernbereitschaft, Belastbarkeit und Teamfähigkeit zeichnen Sie aus\n• Die Bereitschaft zur Übernahme von Pikettdiensten ist von Vorteil\n\nWas wir Ihnen bieten\n\n• Regelmässige Arbeitszeiten und eine s trukturierte Einarbeitung in unsere Abläufe und Geräte\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr, sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – mit tollen Mitarbeitendenrabatten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
+      "descriptionByLocale": {
+        "de": "Per 1. April 2027 oder nach Vereinbarung suchen wir im Rahmen einer befristeten Sabbatical-Vertretung eine*n Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie\n60-80% (befristet für ca. 4-5 Monate)\n\nIhr Aufgabengebiet\n\n• Sie unterstützen unser Team bei der Durchführung von endoskopischen Untersuchungen (Gastroskopien, Koloskopien, Bronchoskopien, EUS, EBUS, Dilatationen)\n• Unter ärztlicher Verantwortung übernehmen Sie die Sedation der Patient*innen und sorgen so für deren Wohlbefinden\n• Sie betreuen die Patient*innen vor, während und nach der Untersuchung und schaffen eine vertrauensvolle Atmosphäre\n• Die Aufbereitung von endoskopischen Geräten und Zubehör gehört ebenso zu Ihren Aufgaben wie die Assistenz bei Leberbiopsien, Aszitespunktionen oder Kontrastmittelsonographien\n• Sie übernehmen die Dokumentation und Abrechnung der Materialien und stellen sicher, dass alle Qualitätsvorgaben gemäss SGGSSG und hausinternen Hygienerichtlinien eingehalten werden\n\nIhr Profil\n\n• Eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege (HF) oder als Medizinische Praxisassistent*in (MPA)\n• Erfahrung in der gastroenterologischen und pneumologischen Endoskopie sowie im Umgang mit medizinischen Geräten\n• Fundierte Kenntnisse im Umgang mit den gängigen PC-Programmen sowie eine präzise und selbstständige Arbeitsweise\n• Sie sind eine verantwortungsbewusste, flexible und motivierte Persönlichkeit\n• Ihre hohe Lernbereitschaft, Belastbarkeit und Teamfähigkeit zeichnen Sie aus\n• Die Bereitschaft zur Übernahme von Pikettdiensten ist von Vorteil\n\nWas wir Ihnen bieten\n\n• Regelmässige Arbeitszeiten und eine s trukturierte Einarbeitung in unsere Abläufe und Geräte\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr, sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – mit tollen Mitarbeitendenrabatten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
+        "it": "Per 1. April 2027 oder nach Vereinbarung suchen wir im Rahmen einer befristeten Sabbatical-Vertretung eine*n Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie\n60-80% (befristet für ca. 4-5 Monate)\n\nIhr Aufgabengebiet\n\n• Sie unterstützen unser Team bei der Durchführung von endoskopischen Untersuchungen (Gastroskopien, Koloskopien, Bronchoskopien, EUS, EBUS, Dilatationen)\n• Unter ärztlicher Verantwortung übernehmen Sie die Sedation der Patient*innen und sorgen so für deren Wohlbefinden\n• Sie betreuen die Patient*innen vor, während und nach der Untersuchung und schaffen eine vertrauensvolle Atmosphäre\n• Die Aufbereitung von endoskopischen Geräten und Zubehör gehört ebenso zu Ihren Aufgaben wie die Assistenz bei Leberbiopsien, Aszitespunktionen oder Kontrastmittelsonographien\n• Sie übernehmen die Dokumentation und Abrechnung der Materialien und stellen sicher, dass alle Qualitätsvorgaben gemäss SGGSSG und hausinternen Hygienerichtlinien eingehalten werden\n\nIhr Profil\n\n• Eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege (HF) oder als Medizinische Praxisassistent*in (MPA)\n• Erfahrung in der gastroenterologischen und pneumologischen Endoskopie sowie im Umgang mit medizinischen Geräten\n• Fundierte Kenntnisse im Umgang mit den gängigen PC-Programmen sowie eine präzise und selbstständige Arbeitsweise\n• Sie sind eine verantwortungsbewusste, flexible und motivierte Persönlichkeit\n• Ihre hohe Lernbereitschaft, Belastbarkeit und Teamfähigkeit zeichnen Sie aus\n• Die Bereitschaft zur Übernahme von Pikettdiensten ist von Vorteil\n\nWas wir Ihnen bieten\n\n• Regelmässige Arbeitszeiten und eine s trukturierte Einarbeitung in unsere Abläufe und Geräte\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr, sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – mit tollen Mitarbeitendenrabatten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
+        "en": "Per 1. April 2027 oder nach Vereinbarung suchen wir im Rahmen einer befristeten Sabbatical-Vertretung eine*n Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie\n60-80% (befristet für ca. 4-5 Monate)\n\nIhr Aufgabengebiet\n\n• Sie unterstützen unser Team bei der Durchführung von endoskopischen Untersuchungen (Gastroskopien, Koloskopien, Bronchoskopien, EUS, EBUS, Dilatationen)\n• Unter ärztlicher Verantwortung übernehmen Sie die Sedation der Patient*innen und sorgen so für deren Wohlbefinden\n• Sie betreuen die Patient*innen vor, während und nach der Untersuchung und schaffen eine vertrauensvolle Atmosphäre\n• Die Aufbereitung von endoskopischen Geräten und Zubehör gehört ebenso zu Ihren Aufgaben wie die Assistenz bei Leberbiopsien, Aszitespunktionen oder Kontrastmittelsonographien\n• Sie übernehmen die Dokumentation und Abrechnung der Materialien und stellen sicher, dass alle Qualitätsvorgaben gemäss SGGSSG und hausinternen Hygienerichtlinien eingehalten werden\n\nIhr Profil\n\n• Eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege (HF) oder als Medizinische Praxisassistent*in (MPA)\n• Erfahrung in der gastroenterologischen und pneumologischen Endoskopie sowie im Umgang mit medizinischen Geräten\n• Fundierte Kenntnisse im Umgang mit den gängigen PC-Programmen sowie eine präzise und selbstständige Arbeitsweise\n• Sie sind eine verantwortungsbewusste, flexible und motivierte Persönlichkeit\n• Ihre hohe Lernbereitschaft, Belastbarkeit und Teamfähigkeit zeichnen Sie aus\n• Die Bereitschaft zur Übernahme von Pikettdiensten ist von Vorteil\n\nWas wir Ihnen bieten\n\n• Regelmässige Arbeitszeiten und eine s trukturierte Einarbeitung in unsere Abläufe und Geräte\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr, sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – mit tollen Mitarbeitendenrabatten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
+        "fr": "Per 1. April 2027 oder nach Vereinbarung suchen wir im Rahmen einer befristeten Sabbatical-Vertretung eine*n Dipl. Pflegefachfrau*mann HF oder Medizinische*r Praxisassistent*in Endoskopie\n60-80% (befristet für ca. 4-5 Monate)\n\nIhr Aufgabengebiet\n\n• Sie unterstützen unser Team bei der Durchführung von endoskopischen Untersuchungen (Gastroskopien, Koloskopien, Bronchoskopien, EUS, EBUS, Dilatationen)\n• Unter ärztlicher Verantwortung übernehmen Sie die Sedation der Patient*innen und sorgen so für deren Wohlbefinden\n• Sie betreuen die Patient*innen vor, während und nach der Untersuchung und schaffen eine vertrauensvolle Atmosphäre\n• Die Aufbereitung von endoskopischen Geräten und Zubehör gehört ebenso zu Ihren Aufgaben wie die Assistenz bei Leberbiopsien, Aszitespunktionen oder Kontrastmittelsonographien\n• Sie übernehmen die Dokumentation und Abrechnung der Materialien und stellen sicher, dass alle Qualitätsvorgaben gemäss SGGSSG und hausinternen Hygienerichtlinien eingehalten werden\n\nIhr Profil\n\n• Eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege (HF) oder als Medizinische Praxisassistent*in (MPA)\n• Erfahrung in der gastroenterologischen und pneumologischen Endoskopie sowie im Umgang mit medizinischen Geräten\n• Fundierte Kenntnisse im Umgang mit den gängigen PC-Programmen sowie eine präzise und selbstständige Arbeitsweise\n• Sie sind eine verantwortungsbewusste, flexible und motivierte Persönlichkeit\n• Ihre hohe Lernbereitschaft, Belastbarkeit und Teamfähigkeit zeichnen Sie aus\n• Die Bereitschaft zur Übernahme von Pikettdiensten ist von Vorteil\n\nWas wir Ihnen bieten\n\n• Regelmässige Arbeitszeiten und eine s trukturierte Einarbeitung in unsere Abläufe und Geräte\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr, sowie kostengünstige Personalparkplätze\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive\n• Vielfältige Benefits – mit tollen Mitarbeitendenrabatten\n• Ein angenehmes Arbeitsklima an einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant"
+      },
+      "location": "Horgen",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2939.umantis.com/Vacancies/1337/Description/1",
+      "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
+      "sourceLang": "de",
+      "needsRetranslation": true,
+      "crawledAt": "2026-12-22T09:10:55.135Z",
+      "addressLocality": "Horgen",
+      "postalCode": "8810",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2939.umantis.com/Vacancies/1337/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "See-Spital",
+      "contractDuration": "temporary",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
+      ],
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "See-Spital",
+        "streetAddress": "Asylstrasse 19",
+        "postalCode": "8810",
+        "registeredName": "See-Spital",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "8810",
+        "addressLocality": "Horgen",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-11-09T15:43:28.819Z"
+      },
+      "streetAddress": "Asylstrasse 19",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-22T09:10:55.135Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T09:10:55.135Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-21T21:56:54.850Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:05:56.540Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "nord-anglia-d72a0f43e761",
@@ -34,7 +34,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-After-School-Care-Assistant/1461698833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:40.154Z",
+      "crawledAt": "2026-12-22T09:04:24.919Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:55:40.154Z",
+      "validThrough": "2027-03-03T09:04:24.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Infirmier-%C3%A8re-scolaire-80/1462049933/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:55:40.131Z",
+      "crawledAt": "2026-12-22T09:04:24.875Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -165,7 +165,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:55:40.131Z",
+      "validThrough": "2027-03-03T09:04:24.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-Learning-Support-Assistants/1079699301/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:40.106Z",
+      "crawledAt": "2026-12-22T09:04:24.839Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -226,6 +226,9 @@
       "previousSlugsByLocale": {
         "it": [
           "learning-support-assistants-nord-anglia-aubonne"
+        ],
+        "fr": [
+          "learning-support-assistants-nord-anglia-aubonne"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:13.924Z",
@@ -243,7 +246,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:55:40.106Z",
+      "validThrough": "2027-01-21T09:04:24.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,7 +280,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-MoniteursMonitrices-SkiSnowboard/1443646733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:55:40.083Z",
+      "crawledAt": "2026-12-22T09:04:24.821Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -304,6 +307,9 @@
       "previousSlugsByLocale": {
         "it": [
           "moniteurs-monitrices-ski-snowboard-nord-anglia-pully"
+        ],
+        "de": [
+          "moniteurs-monitrices-ski-snowboard-nord-anglia-pully"
         ]
       },
       "firstSeenAt": "2026-10-02T09:22:59.223Z",
@@ -321,7 +327,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:55:40.083Z",
+      "validThrough": "2027-01-21T09:04:24.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -355,7 +361,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-IT-Service-Technician-80/1462981833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:40.054Z",
+      "crawledAt": "2026-12-22T09:04:24.793Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -376,6 +382,9 @@
       "jobReqId": "1462981833",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "it-service-technician-80-nord-anglia-villars-sur-ollon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "it-service-technician-80-nord-anglia-villars-sur-ollon"
@@ -387,9 +396,6 @@
           "it-service-technician-80-nord-anglia-villars-sur-ollon"
         ]
       },
-      "previousSlugs": [
-        "it-service-technician-80-nord-anglia-villars-sur-ollon"
-      ],
       "firstSeenAt": "2026-12-21T09:47:13.630Z",
       "salaryMin": 40800,
       "salaryMax": 75600,
@@ -405,7 +411,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:55:40.054Z",
+      "validThrough": "2027-03-22T09:04:24.793Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +445,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Summer-Leadership-Camp-Internship-6-months/1029039901/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:40.002Z",
+      "crawledAt": "2026-12-22T09:04:24.740Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -489,7 +495,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:55:40.002Z",
+      "validThrough": "2027-03-04T09:04:24.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -523,7 +529,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Enseignants-es-Primaire/1145233801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:55:39.974Z",
+      "crawledAt": "2026-12-22T09:04:24.721Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -576,7 +582,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:55:39.974Z",
+      "validThrough": "2027-01-21T09:04:24.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -610,7 +616,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.949Z",
+      "crawledAt": "2026-12-22T09:04:24.701Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -637,6 +643,12 @@
       "previousSlugsByLocale": {
         "it": [
           "teachers-primary-nord-anglia-pully"
+        ],
+        "de": [
+          "teachers-primary-nord-anglia-pully"
+        ],
+        "fr": [
+          "teachers-primary-nord-anglia-pully"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:24.772Z",
@@ -654,7 +666,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:55:39.949Z",
+      "validThrough": "2027-01-21T09:04:24.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -664,7 +676,7 @@
         "it": "coordinatore-tecnico-nord-anglia-education-switzerland-geneve",
         "en": "technical-coordinator-nord-anglia-education-switzerland-geneve",
         "de": "technischer-koordinator-nord-anglia-education-switzerland-geneve",
-        "fr": "coordinateur-technique-nord-anglia-education-switzerland-geneve"
+        "fr": "coordinateur-technique-nord-anglia-geneva"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -688,7 +700,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Coordinateur-Technique/1464784733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:55:39.923Z",
+      "crawledAt": "2026-12-22T09:04:24.678Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -720,14 +732,21 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "coordinateur-technique-nord-anglia-geneva"
+          "coordinateur-technique-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
+          "coordinateur-technique-nord-anglia-geneva"
+        ],
+        "en": [
+          "coordinateur-technique-nord-anglia-geneva"
+        ],
+        "de": [
           "coordinateur-technique-nord-anglia-geneva"
         ]
       },
       "previousSlugs": [
-        "coordinateur-technique-nord-anglia-geneva"
+        "coordinateur-technique-nord-anglia-geneva",
+        "coordinateur-technique-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.827Z",
       "salaryMin": 51100,
@@ -744,7 +763,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:55:39.923Z",
+      "validThrough": "2027-03-16T09:04:24.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -752,7 +771,7 @@
       "slug": "docente-a-tempo-determinato-di-storia-e-o-sociologia-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "docente-a-tempo-determinato-di-storia-e-o-sociologia-nord-anglia-education-switzerland-geneve",
-        "en": "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve",
+        "en": "temporary-history-and-or-sociology-teacher-nord-anglia-geneva",
         "de": "aushilfslehrer-fur-geschichte-und-oder-soziologie-nord-anglia-education-switzerland-geneve",
         "fr": "professeur-temporaire-d-histoire-et-ou-de-sociologie-nord-anglia-education-switzerland-geneve"
       },
@@ -778,7 +797,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Temporary-History-andor-Sociology-Teacher/1464801233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.910Z",
+      "crawledAt": "2026-12-22T09:04:24.665Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -810,14 +829,21 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
+          "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
+          "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
+        ],
+        "de": [
+          "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
+        ],
+        "fr": [
           "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
         ]
       },
       "previousSlugs": [
-        "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
+        "temporary-history-and-or-sociology-teacher-nord-anglia-geneva",
+        "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.836Z",
       "salaryMin": 51100,
@@ -834,7 +860,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:55:39.910Z",
+      "validThrough": "2027-03-16T09:04:24.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -868,7 +894,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-IB-Teachers/1142314801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.900Z",
+      "crawledAt": "2026-12-22T09:04:24.658Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -895,6 +921,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ib-teachers-nord-anglia-pully"
+        ],
+        "de": [
+          "ib-teachers-nord-anglia-pully"
+        ],
+        "fr": [
+          "ib-teachers-nord-anglia-pully"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:23.422Z",
@@ -912,7 +944,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:55:39.900Z",
+      "validThrough": "2027-01-21T09:04:24.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -946,7 +978,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.874Z",
+      "crawledAt": "2026-12-22T09:04:24.638Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -977,6 +1009,12 @@
       "previousSlugsByLocale": {
         "it": [
           "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
+        ],
+        "de": [
+          "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
+        ],
+        "fr": [
+          "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
         ]
       },
       "firstSeenAt": "2026-12-15T10:34:42.740Z",
@@ -994,48 +1032,48 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:55:39.874Z",
+      "validThrough": "2027-03-16T09:04:24.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "nord-anglia-1e45d48c1162",
-      "slug": "coordinatore-dell-animazione-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
+      "id": "nord-anglia-8af166a43eb0",
+      "slug": "gestione-della-manutenzione-nord-anglia-education-switzerland-villars-sur-ollon",
       "slugByLocale": {
-        "it": "coordinatore-dell-animazione-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
-        "en": "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon",
-        "de": "koordinator-fur-sommercamp-unterhaltung-nord-anglia-education-switzerland-villars-sur-ollon",
-        "fr": "coordinateur-des-divertissements-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
+        "it": "gestione-della-manutenzione-nord-anglia-education-switzerland-villars-sur-ollon",
+        "en": "maintenance-manager-nord-anglia-villars-sur-ollon",
+        "de": "instandhaltungsleiter-nord-anglia-education-switzerland-villars-sur-ollon",
+        "fr": "maintenance-manager-nord-anglia-villars-sur-ollon"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
       "companyDomain": "nordangliaeducation.com",
-      "title": "Summer Camp Entertainment Coordinator",
+      "title": "Maintenance Manager",
       "titleByLocale": {
-        "it": "Coordinatore dell'animazione del campo estivo",
-        "en": "Summer Camp Entertainment Coordinator",
-        "de": "Koordinator für Sommercamp-Unterhaltung",
-        "fr": "Coordinateur des divertissements du camp d'été"
+        "it": "Gestione della manutenzione",
+        "en": "Maintenance Manager",
+        "de": "Instandhaltungsleiter",
+        "fr": "Maintenance Manager"
       },
-      "description": "From 28th June to 09 August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nAre you ready to bring energy and creativity to this summer? As an Entertainment Coordinator, you will play a key role in supporting the Head and Deputy Head of Entertainment in delivering engaging evening activities and Sunday games for campers aged 8 to 17.\n In this dynamic position, you’ll help prepare and run a variety of fun events, lead activities with enthusiasm, and contribute fresh ideas to the entertainment programme. Your involvement will help create a lively, positive atmosphere that makes every moment on campus unforgettable. If you’re excited to inspire joy, teamwork, and memorable experiences, we’d love to hear from you!\n\nYOUR RESPONSABILITIES\n\n• Support the Entertainment leadership in planning and running evening activities, free-time events, and Sunday games\n\n• Help set up, organise, and ensure smooth, safe execution of all entertainement events\n\n• Actively lead and animate events, encouraging participation and creating a fun atmosphere\n\n• Contribute creative ideas and assist with logistics (materials, setup, timing, transitions)\n\n• Collaborate with the Entertainment team and monitors, to ensure communication and coordination, maintaining a positive and inclusive environment\n\n• Help manage minor issues and keep all entertainment areas safe and tidy\n\nYOUR PROFILE\n\n• Minimum age 18, with EU citizenship or Swiss residency\n\n• Fluent in English; other languages are a plus\n\n• Experience in camps, youth work, entertainment leadership, or activity facilitation is an asset\n\n• Energetic, creative, and enthusiastic about working with children and teenagers\n\n• Strong team player with solid communication skills\n\n• Well-organized, reliable, and able to manage time efficiently while staying positive and adaptable in a fast-paced environment\n\n• Comfortable leading groups, taking initiative, and contributing creative ideas\n\n• Experience in multicultural environments is appreciated\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 31 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+      "description": "À PROPOS DE NOUS\n\nLe Collège Alpin Beau Soleil est une communauté scolaire unique dans les Alpes suisses : l’internat accueille 300 élèves âgés de 11 à 18 ans provenant de 60 pays du monde entier et offre une expérience éducative unique. Nous pensons que c’est ce que vous faites qui compte, et nos élèves relèvent des défis 7 jours par semaine, en classe et en dehors, qui les aident à devenir des jeunes capables de conquérir le monde.\n\nLes programmes d’études, en anglais et en français, basés sur le diplôme de l’IB, constituent la base de la réussite scolaire dans les universités du monde entier. Ajoutée à cela, l’expérience de la vie et du travail avec des amis de plusieurs origines fait de nos élèves de véritables citoyens du monde prêts pour l’avenir. Chacun est un individu ici, mais nous faisons partie d’une communauté unique.\n\nNOTRE ENVIRONNEMENT\n\nNotre campus est situé au coeur de Villars-sur-Ollon, en Suisse. Ce village offre un style de vie enviable avec un domaine skiable à deux pas pendant les mois d’hiver et une multitude d’activités sportives et de plein air disponibles tout au long de l’année. Les villes de Montreux, Lausanne et Genève sont toutes à portée de main pour des excursions culturelles ou les loisirs, mais nous voyageons aussi à travers l’Europe et le monde.\n\nBeau Soleil est un lieu de travail inspirant, avec des infrastructures qui n’ont pas leur pareil. Les élèves et le personnel s’épanouissent dans un environnement dont ils sont fiers, et qui incite à faire mieux chaque jour.\n\nVOTRE PROFIL\n\nEn tant que Maintenance Manager, vous pilotez la maintenance préventive des bâtiments et des équipements de l’école et de l’internat. Sous la responsabilité du Director of Facilities, vous coordonnez une équipe de quatre techniciens, supervisez les interventions correctives et participez aux travaux sur le terrain. Vous planifiez les contrôles et les entretiens pour prévenir les pannes, prolonger la durée de vie des équipements et assurer la continuité des activités du campus.\n\nVous pilotez également les projets de rénovation, coordonnez la préparation technique des événements de fin d’année scolaire et contribuez au suivi financier du service. Vous travaillez en étroite collaboration avec les prestataires externes et les équipes de l’établissement, notamment celles de la restauration et de l’enseignement, pour organiser les interventions en tenant compte de leurs besoins et veiller à la qualité des travaux.\n\nVOS TÂCHES PRINCIPALES\n\n• Piloter le plan annuel de maintenance préventive, programmer les contrôles et les entretiens, et tenir à jour l’inventaire des équipements\n\n• Répartir les interventions entre les techniciens et les prestataires, suivre les demandes dans le système de tickets et participer aux travaux sur le terrain\n\n• Coordonner les interventions urgentes, organiser les astreintes et y participer selon le planning établi\n\n• Piloter les projets de rénovation et veiller au respect des délais, des exigences de qualité et des règles de sécurité\n\n• Organiser l’entretien des appartements de l’école et coordonner la préparation technique des événements avec les équipes concernées\n\n• Suivre les stocks, les devis et les commandes, et contribuer à la préparation du budget et au suivi des dépenses de maintenance\n\nQUALITÉS REQUISES\n\nSavoir-faire\n\n• CFC d’agent d’exploitation ou formation équivalente\n\n• Au moins 3 ans dans un poste similaire et 3 ans dans l’encadrement d’une équipe\n\n• Solides connaissances du bâtiment et expérience en maintenance préventive\n\n• Très bon français oral et écrit, bon anglais oral\n\n• Aisance avec Excel, Outlook et les outils de suivi des interventions\n\n• Brevet fédéral de conciergerie ou formation en santé et sécurité au travail, un atout\n\nCompétences relationnelles\n\n• Capacité à fédérer et à accompagner une équipe sur le terrain\n\n• Sens du service et aisance dans les échanges avec les équipes et les prestataires\n\n• Rigueur, autonomie et sens des priorités\n\nSTART DATE\n\nStart date à partir du 1er mars 2027 ou à convenir.\n\nCOMMENT POSTULER\n\nDéposez votre candidature sur notre site de recrutement avec votre CV , votre lettre de motivation et les coordonnées de deux références professionnelles .\n Postuler sur le site de Beau Soleil\n\nDate limite de candidature · Vendredi 15 janvier 2027\n\nLes candidats présélectionnés seront contactés à partir du lundi 11 janvier 2027. Les candidatures pourront être déposées jusqu’à la date limite indiquée.\n\nLe Collège Alpin Beau Soleil s’engage à protéger les enfants et les jeunes et à promouvoir leur bien-être. Un extrait du casier judiciaire sera demandé avant l’engagement.\n\nBeau Soleil est membre du groupe d’écoles Nord Anglia Education qui offre au personnel la possibilité de faire partie d’un réseau mondial d’écoles et de bénéficier des opportunités de formation professionnelle de la première organisation mondiale d’écoles de haut niveau.",
       "descriptionByLocale": {
-        "it": "Dal 28 giugno al 09 agosto 2027\n\nA Beau Soleil, il nostro Summer Camp è davvero divertente! Accogliamo bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale in cui vengono messi alla prova, incoraggiati e supportati attraverso un'ampia gamma di attività ed esperienze. Il Beau Soleil Summer Camp è un'esperienza unica in cui nascono amicizie internazionali e si sviluppa la fiducia in sé dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nSei pronto a portare energia e creatività in quest'estate? Come Coordinatore dell'Intrattenimento, svolgerai un ruolo chiave nel supportare il Capo e il Vice Responsabile dell'Intrattenimento, nell'organizzazione di attività serali coinvolgenti e giochi domenicali per i campeggiatori dagli 8 ai 17 anni.\nIn questa posizione dinamica, aiuterai a preparare e gestire una varietà di eventi divertenti, condurre le attività con entusiasmo e contribuire con idee fresche al programma di intrattenimento. Il tuo coinvolgimento contribuirà a creare un'atmosfera vivace e positiva che renderà ogni momento nel campus indimenticabile. Se sei entusiasta di ispirare gioia, lavoro di squadra ed esperienze memorabili, ci farebbe piacere sentirti!\n\nLE VOSTRE RESPONSABILITÀ\n\n• Supporta la leadership dell'intrattenimento nell'organizzazione e nell'organizzazione di attività serali, eventi per il tempo libero e partite domenicali\n\n• Aiuta a organizzare, organizzare e garantire un'esecuzione fluida e sicura di tutti gli eventi di intrattenimento\n\n• Guida e anima attivamente gli eventi, incoraggiando la partecipazione e creando un'atmosfera divertente\n\n• Contribuire con idee creative e aiutare con la logistica (materiali, allestimento, tempistiche, transizioni)\n\n• Collaborare con il team di animazione e i monitor, per garantire comunicazione e coordinamento, mantenendo un ambiente positivo e inclusivo\n\n• Aiuta a gestire problemi minori e a mantenere tutte le aree di intrattenimento sicure e ordinate\n\nIL TUO PROFILO\n\n• Età minima 18 anni, con cittadinanza UE o residenza svizzera\n\n• Ottima conoscenza dell'inglese; altre lingue sono un vantaggio\n\n• L'esperienza nei campi escampati, nel lavoro giovanile, nella leadership nell'intrattenimento o nella facilitazione di attività è un punto di forza\n\n• Energico, creativo ed entusiasta nel lavorare con bambini e adolescenti\n\n• Forte giocatore di squadra con solide capacità di comunicazione\n\n• Ben organizzato, affidabile e in grado di gestire il tempo in modo efficiente pur rimanendo positivo e adattabile in un ambiente frenetico\n\n• A suo agio nel guidare gruppi, prendere l'iniziativa e contribuire con idee creative\n\n• L'esperienza in ambienti multiculturali è apprezzata\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 31 gennaio 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
-        "en": "From 28th June to 09 August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nAre you ready to bring energy and creativity to this summer? As an Entertainment Coordinator, you will play a key role in supporting the Head and Deputy Head of Entertainment in delivering engaging evening activities and Sunday games for campers aged 8 to 17.\nIn this dynamic position, you’ll help prepare and run a variety of fun events, lead activities with enthusiasm, and contribute fresh ideas to the entertainment programme. Your involvement will help create a lively, positive atmosphere that makes every moment on campus unforgettable. If you’re excited to inspire joy, teamwork, and memorable experiences, we’d love to hear from you!\n\nYOUR RESPONSABILITIES\n\n• Support the Entertainment leadership in planning and running evening activities, free-time events, and Sunday games\n\n• Help set up, organise, and ensure smooth, safe execution of all entertainement events\n\n• Actively lead and animate events, encouraging participation and creating a fun atmosphere\n\n• Contribute creative ideas and assist with logistics (materials, setup, timing, transitions)\n\n• Collaborate with the Entertainment team and monitors, to ensure communication and coordination, maintaining a positive and inclusive environment\n\n• Help manage minor issues and keep all entertainment areas safe and tidy\n\nYOUR PROFILE\n\n• Minimum age 18, with EU citizenship or Swiss residency\n\n• Fluent in English; other languages are a plus\n\n• Experience in camps, youth work, entertainment leadership, or activity facilitation is an asset\n\n• Energetic, creative, and enthusiastic about working with children and teenagers\n\n• Strong team player with solid communication skills\n\n• Well-organized, reliable, and able to manage time efficiently while staying positive and adaptable in a fast-paced environment\n\n• Comfortable leading groups, taking initiative, and contributing creative ideas\n\n• Experience in multicultural environments is appreciated\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 31 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
-        "de": "Vom 28. Juni bis 9. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir begrüßen Kinder im Alter von 8 bis 17 Jahren aus aller Welt in einer außergewöhnlichen Umgebung, in der sie durch eine Vielzahl von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist das Erlebnis ihres Lebens, in dem internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gewachsen ist. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nDEINE MISSION\n\nSind Sie bereit, Energie und Kreativität in diesen Sommer einzubringen? Als Entertainment-Koordinator werden Sie eine Schlüsselrolle dabei spielen, den Leiter und den stellvertretenden Leiter der Unterhaltung bei der Durchführung spannender Abendaktivitäten und Sonntagsspiele für Camper im Alter von 8 bis 17 Jahren zu unterstützen.\nIn dieser dynamischen Position helfen Sie bei der Vorbereitung und Durchführung einer Vielzahl unterhaltsamer Veranstaltungen, leiten Aktivitäten mit Begeisterung und bringen frische Ideen zum Unterhaltungsprogramm bei. Ihr Engagement wird dazu beitragen, eine lebendige, positive Atmosphäre zu schaffen, die jeden Moment auf dem Campus unvergesslich macht. Wenn Sie sich darauf freuen, Freude, Teamarbeit und unvergessliche Erfahrungen zu inspirieren, würden wir uns freuen, von Ihnen zu hören!\n\nIHRE VERANTWORTUNG\n\n• Unterstützen Sie die Führung von Entertainment bei der Planung und Durchführung von Abendaktivitäten, Freizeitveranstaltungen und Sonntagsspielen\n\n• Hilf bei der Einrichtung, Organisation und sicheren reibungslosen und sicheren Durchführung aller Unterhaltungsveranstaltungen\n\n• Führen und animieren Sie aktiv Veranstaltungen, fördern Sie die Teilnahme und schaffen Sie eine unterhaltsame Atmosphäre\n\n• Bringen Sie kreative Ideen ein und helfen Sie bei der Logistik (Materialien, Einrichtung, Zeitplanung, Übergänge)\n\n• Arbeiten Sie mit dem Unterhaltungsteam und den Monitoren zusammen, um Kommunikation und Koordination sicherzustellen und ein positives und integratives Umfeld aufrechtzuerhalten\n\n• Helfen Sie bei der Bewältigung kleinerer Probleme und sorgen Sie für Sicherheit und Ordnung in allen Unterhaltungsbereichen\n\nIHR PROFIL\n\n• Mindestalter 18 Jahre, EU-Staatsbürgerschaft oder Wohnsitz in der Schweiz\n\n• Fließend Englisch; Weitere Sprachen sind von Vorteil\n\n• Erfahrung in Camps, Jugendarbeit, Unterhaltungsleitung oder Aktivitätsleitung ist ein großer Vorteil\n\n• Energiegeladen, kreativ und begeistert von der Arbeit mit Kindern und Jugendlichen\n\n• Starker Teamplayer mit soliden Kommunikationsfähigkeiten\n\n• Gut organisiert, zuverlässig und in der Lage, die Zeit effizient zu verwalten und gleichzeitig in einem schnelllebigen Umfeld positiv und anpassungsfähig zu bleiben\n\n• Fühlt sich wohl, Gruppen zu leiten, Initiative zu ergreifen und kreative Ideen einzubringen\n\n• Erfahrung in multikulturellen Umgebungen wird geschätzt\n\nSo bewerben Sie sich\n\nBitte senden Sie uns Ihre vollständige Bewerbung (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 31. Januar 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich für den Schutz und die Förderung des Wohlergehens von Kindern und Jugendlichen ein. Vor der Terminvereinbarung ist eine polizeiliche Kontrolle erforderlich.",
-        "fr": "Du 28 juin au 9 août 2027\n\nÀ Beau Soleil, notre camp d'été est un immense divertissement ! Nous accueillons des enfants de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers une large gamme d'activités et d'expériences. Le camp d'été Beau Soleil est une expérience unique dans la vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre réussite réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nÊtes-vous prêt à apporter énergie et créativité à cet été? En tant que coordinatrice du divertissement, vous jouerez un rôle clé en soutenant le directeur et le directeur adjoint du service divertissement à la réalisation d'activités du soir captivantes et de jeux du dimanche pour les campeurs âgés de 8 à 17 ans.\nDans ce poste dynamique, vous aiderez à préparer et organiser une variété d'événements amusants, animerez les activités avec enthousiasme et apporterez des idées nouvelles au programme de divertissement. Votre implication contribuera à créer une atmosphère dynamique et positive qui rendra chaque moment sur le campus inoubliable. Si vous êtes enthousiaste à l'idée d'inspirer la joie, le travail d'équipe et des expériences mémorables, nous serions ravis de vous entendre !\n\nVOS RESPONSABILITÉS\n\n• Soutenez la direction du secteur du divertissement dans la planification et l'organisation des activités du soir, des événements pour le temps libre et des matchs du dimanche\n\n• Aider à organiser, organiser et garantir une exécution fluide et sécurisée de tous les événements de divertissement\n\n• Dirigez et animez activement les événements, encourageant la participation et créant une ambiance conviviale\n\n• Apportez des idées créatives et aidez à la logistique (matériaux, mise en place, timing, transitions)\n\n• Collaborer avec l'équipe d'animation et les moniteurs, pour assurer la communication et la coordination, en maintenant un environnement positif et inclusif.\n\n• Aidez à gérer les problèmes mineurs et à garder toutes les zones de divertissement sûres et bien rangées\n\nVOTRE PROFIL\n\n• Âge minimum de 18 ans, avec citoyenneté de l'UE ou résidence en Suisse\n\n• Anglais courant ; d'autres langues sont un plus\n\n• L'expérience dans les camps, le travail auprès des jeunes, le leadership dans le divertissement ou la facilitation d'activités est un atout\n\n• Énergique, créatif et enthousiaste à l'idée de travailler avec les enfants et les adolescents\n\n• Un bon joueur d'équipe avec de solides compétences en communication\n\n• Bien organisé, fiable et capable de gérer son temps efficacement tout en restant positif et adaptable dans un environnement en évolution rapide\n\n• À l'aise à diriger des groupes, à prendre des initiatives et à apporter des idées créatives\n\n• L'expérience dans des environnements multiculturels est appréciée\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 31 janvier 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
+        "it": "A proposito di\n\nIl Alpine Beau Soleil College è una comunità scolastica unica nelle Alpi Svizzere: la scuola di imbarco accoglie 300 studenti di età pari a 11-18 provenienti da 60 paesi in tutto il mondo e offre un'esperienza educativa unica. Pensiamo sia quello che stai facendo che conta, e i nostri studenti affrontano le sfide 7 giorni alla settimana, dentro e fuori classe, che li aiutano a diventare giovani capaci di conquistare il mondo.\n\nI curricula in inglese e francese, basati sulla laurea IB, costituiscono la base per il successo accademico nelle università di tutto il mondo. Aggiunto a questo, l'esperienza di vita e di lavoro con gli amici di molte origini rende i nostri studenti veri cittadini del mondo pronti per il futuro. Ognuno è un individuo qui, ma siamo parte di una comunità unica.\n\nIl nostro AMBIENTE\n\nIl nostro campus si trova nel cuore di Villars-sur-Ollon, Svizzera. Questo villaggio offre uno stile di vita invidiabile con una zona sciistica a pochi passi durante i mesi invernali e una moltitudine di attività sportive e all'aperto disponibili durante tutto l'anno. Le città di Montreux, Losanna e Ginevra sono tutte raggiungibili per escursioni culturali o per il tempo libero, ma viaggiamo anche in Europa e nel mondo.\n\nBeau Soleil è un posto di lavoro stimolante, con infrastrutture che non hanno lo stesso. Studenti e personale prosperano in un ambiente di cui sono orgogliosi e che li incoraggia a fare meglio ogni giorno.\n\nIl tuo progetto\n\nCome Manutenzione Manager, gestisci la manutenzione preventiva di edifici scolastici e di imbarco e attrezzature. Sotto la responsabilità del direttore delle strutture, coordina un team di quattro tecnici, supervisiona azioni correttive e partecipa al lavoro sul campo. Pianifichi controlli e manutenzione per evitare interruzioni, prolungare la vita delle attrezzature e garantire la continuità delle operazioni del campus.\n\nConduci anche progetti di ristrutturazione, coordina la preparazione tecnica degli eventi di fine scuola e contribuisci al monitoraggio finanziario del servizio. Lavorate a stretto contatto con i fornitori di servizi esterni e i team dell'istituzione, inclusi i team di catering e di insegnamento, per organizzare gli interventi tenendo conto delle loro esigenze e per garantire la qualità del lavoro.\n\nLe tue domande principali\n\n• Pilotare il piano di manutenzione preventiva annuale, i controlli di pianificazione e la manutenzione e mantenere l'inventario delle attrezzature\n\n• Distribuire interventi tra tecnici e fornitori di servizi, monitorare le applicazioni dei biglietti e partecipare al lavoro sul campo\n\n• Coordinare gli interventi urgenti, organizzare e partecipare a pagamenti periodici di penalità secondo il programma stabilito\n\n• Progetti di ristrutturazione pilota e garantire il rispetto delle scadenze, requisiti di qualità e regole di sicurezza\n\n• Organizzare la manutenzione degli appartamenti scolastici e coordinare la preparazione tecnica degli eventi con i team rilevanti\n\n• Monitorare le scorte, le stime e gli ordini, e contribuire alla preparazione di bilancio e monitoraggio delle spese di manutenzione\n\nPRESCRIZIONI DI QUALITÀ\n\nKnow-how\n\n• Agente operativo CFC o formazione equivalente\n\n• Almeno 3 anni in una posizione simile e 3 anni in un team\n\n• Forte conoscenza ed esperienza nella manutenzione preventiva\n\n• Molto buono orale e scritto francese, buon inglese orale\n\n• Aisance con Excel, Outlook e strumenti di monitoraggio degli interventi\n\n• Brevetto federale di servizio o formazione professionale per la salute e la sicurezza, un bene\n\nCapacità di relazione\n\n• Capacità di federazione e accompagnare una squadra a terra\n\n• Senso di servizio e facilità di comunicazione con team e fornitori\n\n• Rigueur, autonomia e direzione delle priorità\n\nDATA DI STATO\n\nData di inizio dal 1° marzo 2027 o da concordare.\n\nCOME POST\n\nApplicare sul nostro sito di reclutamento con il vostro CV, lettera di copertura e dettagli di contatto di due riferimenti professionali.\nApplicare sul sito Beau Soleil\n\nTermine per l'applicazione · Venerdì 15 gennaio 2027\n\nI candidati selezionati saranno contattati a partire da lunedì 11 gennaio 2027. Le domande possono essere presentate entro la scadenza indicata.\n\nAlpine Beau Soleil College si impegna a proteggere i bambini e i giovani e promuovere il loro benessere. Un estratto del verbale penale sarà richiesto prima dell'appuntamento.\n\nBeau Soleil è membro del gruppo Nord Anglia Education, che offre al personale l'opportunità di far parte di una rete globale di scuole e di beneficiare delle opportunità di formazione professionale della principale organizzazione mondiale di scuole di alto livello.",
+        "en": "ABOUT US\n\nThe Alpine Beau Soleil College is a unique school community in the Swiss Alps: the boarding school welcomes 300 students aged 11-18 from 60 countries around the world and offers a unique educational experience. We think it's what you're doing that matters, and our students face the challenges 7 days a week, in and out of class, that help them become young people capable of conquering the world.\n\nThe curricula in English and French, based on the IB degree, form the basis for academic success in universities around the world. Added to this, the experience of life and work with friends of many origins makes our students real citizens of the world ready for the future. Everyone is an individual here, but we are part of a unique community.\n\nOUR ENVIRONMENT\n\nOur campus is located in the heart of Villars-sur-Ollon, Switzerland. This village offers an enviable lifestyle with a ski area within walking distance during the winter months and a multitude of sports and outdoor activities available throughout the year. The cities of Montreux, Lausanne and Geneva are all within reach for cultural excursions or leisure, but we also travel across Europe and the world.\n\nBeau Soleil is an inspiring workplace, with infrastructures that don't have the same. Students and staff thrive in an environment of which they are proud and which encourages them to do better every day.\n\nYOUR PROFILE\n\nAs Maintenance Manager, you manage the preventive maintenance of school and boarding school buildings and equipment. Under the responsibility of the Director of Facilities, you coordinate a team of four technicians, supervise corrective actions and participate in field work. You plan controls and maintenance to prevent outages, extend the life of equipment and ensure the continuity of campus operations.\n\nYou also lead renovation projects, coordinate the technical preparation of end-of-school events and contribute to the financial monitoring of the service. You work closely with external service providers and the institution's teams, including the catering and teaching teams, to organize the interventions taking into account their needs and to ensure the quality of the work.\n\nYOUR MAIN TASKS\n\n• Pilot the annual preventive maintenance plan, schedule controls and maintenance, and maintain equipment inventory\n\n• Distribute interventions between technicians and service providers, monitor ticket applications and participate in field work\n\n• Coordinate urgent interventions, organize and participate in periodic penalty payments according to established schedule\n\n• Pilot renovation projects and ensure compliance with deadlines, quality requirements and safety rules\n\n• Organize maintenance of school apartments and coordinate the technical preparation of events with relevant teams\n\n• Monitor stocks, estimates and orders, and contribute to budget preparation and maintenance expenditure tracking\n\nQUALITY REQUIREMENTS\n\nKnow-how\n\n• CFC operating agent or equivalent training\n\n• At least 3 years in a similar position and 3 years in a team\n\n• Strong building knowledge and experience in preventive maintenance\n\n• Very good oral and written French, good oral English\n\n• Aisance with Excel, Outlook and intervention tracking tools\n\n• Federal concierge patent or occupational health and safety training, an asset\n\nRelationship skills\n\n• Ability to federate and accompany a team on the ground\n\n• Service sense and ease of communication with teams and providers\n\n• Rigueur, autonomy and direction of priorities\n\nSTART DATE\n\nStart date from 1 March 2027 or to be agreed.\n\nHOW TO POST\n\nApply to our recruitment site with your CV, cover letter and contact details of two professional references.\nApply on the Beau Soleil website\n\nApplication deadline · Friday 15 January 2027\n\nSelected candidates will be contacted as of Monday, January 11, 2027. Applications may be submitted by the deadline indicated.\n\nAlpine Beau Soleil College is committed to protecting children and young people and promoting their well-being. An extract of the criminal record will be requested prior to the appointment.\n\nBeau Soleil is a member of the Nord Anglia Education group, which offers staff the opportunity to be part of a global network of schools and to benefit from the vocational training opportunities of the world's leading organisation of high-level schools.",
+        "de": "Über uns\n\nDas Alpine Beau Soleil College ist eine einzigartige Schulgemeinschaft in den Schweizer Alpen: Das Internat begrüßt 300 Schüler im Alter von 11-18 Jahren aus 60 Ländern der Welt und bietet ein einzigartiges Bildungserlebnis. Wir denken, dass es wichtig ist, was Sie tun, und unsere Schüler stehen 7 Tage die Woche vor den Herausforderungen, in und außerhalb des Unterrichts, die ihnen helfen, junge Menschen zu werden, die in der Lage sind, die Welt zu erobern.\n\nDie Curricula in Englisch und Französisch, basierend auf dem IB-Abschluss, bilden die Grundlage für den akademischen Erfolg an Universitäten auf der ganzen Welt. Hinzu kommt, dass die Erfahrung des Lebens und der Arbeit mit Freunden vieler Herkunft unsere Schüler zu echten Bürgern der Welt macht, die für die Zukunft bereit sind. Jeder ist hier ein Individuum, aber wir sind Teil einer einzigartigen Gemeinschaft.\n\nUNSERE UMWELT\n\nUnser Campus befindet sich im Herzen von Villars-sur-Ollon, Schweiz. Dieses Dorf bietet einen beneidenswerten Lebensstil mit einem Skigebiet in den Wintermonaten zu Fuß erreichbar und eine Vielzahl von Sport- und Outdoor-Aktivitäten das ganze Jahr über zur Verfügung. Die Städte Montreux, Lausanne und Genf sind alle in Reichweite für kulturelle Ausflüge oder Freizeit, aber wir reisen auch durch Europa und die Welt.\n\nBeau Soleil ist ein inspirierender Arbeitsplatz mit Infrastrukturen, die nicht dasselbe haben. Studenten und Mitarbeiter gedeihen in einem Umfeld, auf das sie stolz sind und das sie ermutigt, es jeden Tag besser zu machen.\n\nIHR PROFIL\n\nAls Maintenance Manager betreuen Sie die vorbeugende Instandhaltung von Schul- und Internatsgebäuden und Geräten. Unter der Verantwortung des Direktors der Einrichtungen koordinieren Sie ein Team von vier Technikern, überwachen Korrekturmaßnahmen und beteiligen sich an der Feldarbeit. Sie planen Kontrollen und Wartung, um Ausfälle zu verhindern, die Lebensdauer der Geräte zu verlängern und die Kontinuität des Campusbetriebs zu gewährleisten.\n\nSie leiten auch Renovierungsprojekte, koordinieren die technische Vorbereitung von Schulabschlussveranstaltungen und tragen zur finanziellen Überwachung des Dienstes bei. Sie arbeiten eng mit externen Dienstleistern und den Teams der Institution, einschließlich der Catering- und Lehrteams, zusammen, um die Interventionen unter Berücksichtigung ihrer Bedürfnisse zu organisieren und die Qualität der Arbeit zu gewährleisten.\n\nIhre wichtigsten Aufgaben\n\n• Pilotierung des jährlichen präventiven Wartungsplans, Zeitplankontrollen und Wartung sowie Wartung des Ausrüstungsbestands\n\n• Verteilen Sie Interventionen zwischen Technikern und Dienstleistern, überwachen Sie Ticketanträge und nehmen Sie an Feldarbeiten teil\n\n• Koordinieren Sie dringende Interventionen, organisieren und beteiligen Sie sich an periodischen Strafzahlungen nach festgelegtem Zeitplan\n\n• Pilotrenovierungsprojekte und Gewährleistung der Einhaltung von Fristen, Qualitätsanforderungen und Sicherheitsvorschriften\n\n• Organisieren Sie die Wartung von Schulwohnungen und koordinieren Sie die technische Vorbereitung von Veranstaltungen mit relevanten Teams\n\n• Überwachen Sie Bestände, Schätzungen und Aufträge und tragen Sie zur Überwachung der Haushaltsvorbereitung und -wartung bei\n\nQUALITÄTSANFORDERUNGEN\n\nKnowhow\n\n• CFC Operating Agent oder gleichwertige Schulung\n\n• Mindestens 3 Jahre in einer ähnlichen Position und 3 Jahre in einem Team\n\n• Starkes Bauwissen und Erfahrung in der präventiven Instandhaltung\n\n• Sehr gutes mündliches und schriftliches Französisch, gutes mündliches Englisch\n\n• Aisance mit Excel, Outlook und Intervention Tracking Tools\n\n• Bundes-Concierge-Patent oder Arbeitsschutztraining, ein Asset\n\nBeziehungskompetenz\n\n• Fähigkeit zur Vereinigung und Begleitung eines Teams vor Ort\n\n• Service Sinn und einfache Kommunikation mit Teams und Anbietern\n\n• Rigueur, Autonomie und Ausrichtung der Prioritäten\n\nSTARTDAT\n\nStartdatum ab 1. März 2027 oder noch zu vereinbaren.\n\nWIE ZU POSTEN\n\nBewerben Sie sich auf unserer Rekrutierungsseite mit Ihrem Lebenslauf, Anschreiben und Kontaktdaten von zwei professionellen Referenzen.\nBewerben Sie sich auf der Beau Soleil Website\n\nBewerbungsfrist · Freitag 15. Januar 2027\n\nAusgewählte Kandidaten werden ab Montag, dem 11. Januar 2027 kontaktiert. Anträge können fristgerecht eingereicht werden.\n\nDas Alpine Beau Soleil College setzt sich für den Schutz von Kindern und Jugendlichen und deren Wohlergehen ein. Ein Auszug aus dem Strafregister wird vor der Ernennung angefordert.\n\nBeau Soleil ist Mitglied der Gruppe Nord Anglia Education, die Mitarbeitern die Möglichkeit bietet, Teil eines globalen Netzwerks von Schulen zu sein und von den Ausbildungsmöglichkeiten der weltweit führenden Organisation von High-Level-Schulen zu profitieren.",
+        "fr": "À PROPOS DE NOUS\n\nLe Collège Alpin Beau Soleil est une communauté scolaire unique dans les Alpes suisses : l’internat accueille 300 élèves âgés de 11 à 18 ans provenant de 60 pays du monde entier et offre une expérience éducative unique. Nous pensons que c’est ce que vous faites qui compte, et nos élèves relèvent des défis 7 jours par semaine, en classe et en dehors, qui les aident à devenir des jeunes capables de conquérir le monde.\n\nLes programmes d’études, en anglais et en français, basés sur le diplôme de l’IB, constituent la base de la réussite scolaire dans les universités du monde entier. Ajoutée à cela, l’expérience de la vie et du travail avec des amis de plusieurs origines fait de nos élèves de véritables citoyens du monde prêts pour l’avenir. Chacun est un individu ici, mais nous faisons partie d’une communauté unique.\n\nNOTRE ENVIRONNEMENT\n\nNotre campus est situé au coeur de Villars-sur-Ollon, en Suisse. Ce village offre un style de vie enviable avec un domaine skiable à deux pas pendant les mois d’hiver et une multitude d’activités sportives et de plein air disponibles tout au long de l’année. Les villes de Montreux, Lausanne et Genève sont toutes à portée de main pour des excursions culturelles ou les loisirs, mais nous voyageons aussi à travers l’Europe et le monde.\n\nBeau Soleil est un lieu de travail inspirant, avec des infrastructures qui n’ont pas leur pareil. Les élèves et le personnel s’épanouissent dans un environnement dont ils sont fiers, et qui incite à faire mieux chaque jour.\n\nVOTRE PROFIL\n\nEn tant que Maintenance Manager, vous pilotez la maintenance préventive des bâtiments et des équipements de l’école et de l’internat. Sous la responsabilité du Director of Facilities, vous coordonnez une équipe de quatre techniciens, supervisez les interventions correctives et participez aux travaux sur le terrain. Vous planifiez les contrôles et les entretiens pour prévenir les pannes, prolonger la durée de vie des équipements et assurer la continuité des activités du campus.\n\nVous pilotez également les projets de rénovation, coordonnez la préparation technique des événements de fin d’année scolaire et contribuez au suivi financier du service. Vous travaillez en étroite collaboration avec les prestataires externes et les équipes de l’établissement, notamment celles de la restauration et de l’enseignement, pour organiser les interventions en tenant compte de leurs besoins et veiller à la qualité des travaux.\n\nVOS TÂCHES PRINCIPALES\n\n• Piloter le plan annuel de maintenance préventive, programmer les contrôles et les entretiens, et tenir à jour l’inventaire des équipements\n\n• Répartir les interventions entre les techniciens et les prestataires, suivre les demandes dans le système de tickets et participer aux travaux sur le terrain\n\n• Coordonner les interventions urgentes, organiser les astreintes et y participer selon le planning établi\n\n• Piloter les projets de rénovation et veiller au respect des délais, des exigences de qualité et des règles de sécurité\n\n• Organiser l’entretien des appartements de l’école et coordonner la préparation technique des événements avec les équipes concernées\n\n• Suivre les stocks, les devis et les commandes, et contribuer à la préparation du budget et au suivi des dépenses de maintenance\n\nQUALITÉS REQUISES\n\nSavoir-faire\n\n• CFC d’agent d’exploitation ou formation équivalente\n\n• Au moins 3 ans dans un poste similaire et 3 ans dans l’encadrement d’une équipe\n\n• Solides connaissances du bâtiment et expérience en maintenance préventive\n\n• Très bon français oral et écrit, bon anglais oral\n\n• Aisance avec Excel, Outlook et les outils de suivi des interventions\n\n• Brevet fédéral de conciergerie ou formation en santé et sécurité au travail, un atout\n\nCompétences relationnelles\n\n• Capacité à fédérer et à accompagner une équipe sur le terrain\n\n• Sens du service et aisance dans les échanges avec les équipes et les prestataires\n\n• Rigueur, autonomie et sens des priorités\n\nSTART DATE\n\nStart date à partir du 1er mars 2027 ou à convenir.\n\nCOMMENT POSTULER\n\nDéposez votre candidature sur notre site de recrutement avec votre CV , votre lettre de motivation et les coordonnées de deux références professionnelles .\nPostuler sur le site de Beau Soleil\n\nDate limite de candidature · Vendredi 15 janvier 2027\n\nLes candidats présélectionnés seront contactés à partir du lundi 11 janvier 2027. Les candidatures pourront être déposées jusqu’à la date limite indiquée.\n\nLe Collège Alpin Beau Soleil s’engage à protéger les enfants et les jeunes et à promouvoir leur bien-être. Un extrait du casier judiciaire sera demandé avant l’engagement.\n\nBeau Soleil est membre du groupe d’écoles Nord Anglia Education qui offre au personnel la possibilité de faire partie d’un réseau mondial d’écoles et de bénéficier des opportunités de formation professionnelle de la première organisation mondiale d’écoles de haut niveau."
       },
       "location": "Villars-sur-Ollon",
       "canton": "VD",
-      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
+      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.824Z",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T09:04:24.600Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
       "postalCode": "1884",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Istruzione",
+      "category": "Tecnica",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1045,38 +1083,38 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
-      "jobReqId": "1465918833",
+      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
+      "jobReqId": "1465907133",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": [
-          "Un bon joueur d'équipe avec de solides compétences en communication"
-        ]
-      },
+      "requirementsByLocale": {},
       "previousSlugs": [
-        "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+        "maintenance-manager-nord-anglia-villars-sur-ollon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+          "maintenance-manager-nord-anglia-villars-sur-ollon"
+        ],
+        "de": [
+          "maintenance-manager-nord-anglia-villars-sur-ollon"
         ]
       },
-      "firstSeenAt": "2026-12-15T10:34:42.789Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-21T09:47:13.452Z",
+      "salaryMin": 97500,
+      "salaryMax": 148000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 97500,
+          "maxValue": 148000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:55:39.824Z",
+      "validThrough": "2027-03-22T09:04:24.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1110,7 +1148,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Assistant-e-Administration-et-Communications/1465976633/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:55:39.775Z",
+      "crawledAt": "2026-12-22T09:04:24.552Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -1147,6 +1185,9 @@
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-administration-et-communications-nord-anglia-pully"
+        ],
+        "de": [
+          "assistant-e-administration-et-communications-nord-anglia-pully"
         ]
       },
       "firstSeenAt": "2026-12-15T10:34:42.805Z",
@@ -1164,123 +1205,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:55:39.775Z",
+      "validThrough": "2027-03-16T09:04:24.552Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "nord-anglia-8af166a43eb0",
-      "slug": "gestione-della-manutenzione-nord-anglia-education-switzerland-villars-sur-ollon",
+      "id": "nord-anglia-1e45d48c1162",
+      "slug": "coordinatore-dell-animazione-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
       "slugByLocale": {
-        "it": "gestione-della-manutenzione-nord-anglia-education-switzerland-villars-sur-ollon",
-        "en": "maintenance-manager-nord-anglia-villars-sur-ollon",
-        "de": "instandhaltungsleiter-nord-anglia-education-switzerland-villars-sur-ollon",
-        "fr": "maintenance-manager-nord-anglia-villars-sur-ollon"
+        "it": "coordinatore-dell-animazione-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
+        "en": "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon",
+        "de": "koordinator-fur-sommercamp-unterhaltung-nord-anglia-education-switzerland-villars-sur-ollon",
+        "fr": "coordinateur-des-divertissements-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
       "companyDomain": "nordangliaeducation.com",
-      "title": "Maintenance Manager",
+      "title": "Summer Camp Entertainment Coordinator",
       "titleByLocale": {
-        "it": "Gestione della manutenzione",
-        "en": "Maintenance Manager",
-        "de": "Instandhaltungsleiter",
-        "fr": "Maintenance Manager"
+        "it": "Coordinatore dell'animazione del campo estivo",
+        "en": "Summer Camp Entertainment Coordinator",
+        "de": "Koordinator für Sommercamp-Unterhaltung",
+        "fr": "Coordinateur des divertissements du camp d'été"
       },
-      "description": "À PROPOS DE NOUS\n\nLe Collège Alpin Beau Soleil est une communauté scolaire unique dans les Alpes suisses : l’internat accueille 300 élèves âgés de 11 à 18 ans provenant de 60 pays du monde entier et offre une expérience éducative unique. Nous pensons que c’est ce que vous faites qui compte, et nos élèves relèvent des défis 7 jours par semaine, en classe et en dehors, qui les aident à devenir des jeunes capables de conquérir le monde.\n\nLes programmes d’études, en anglais et en français, basés sur le diplôme de l’IB, constituent la base de la réussite scolaire dans les universités du monde entier. Ajoutée à cela, l’expérience de la vie et du travail avec des amis de plusieurs origines fait de nos élèves de véritables citoyens du monde prêts pour l’avenir. Chacun est un individu ici, mais nous faisons partie d’une communauté unique.\n\nNOTRE ENVIRONNEMENT\n\nNotre campus est situé au coeur de Villars-sur-Ollon, en Suisse. Ce village offre un style de vie enviable avec un domaine skiable à deux pas pendant les mois d’hiver et une multitude d’activités sportives et de plein air disponibles tout au long de l’année. Les villes de Montreux, Lausanne et Genève sont toutes à portée de main pour des excursions culturelles ou les loisirs, mais nous voyageons aussi à travers l’Europe et le monde.\n\nBeau Soleil est un lieu de travail inspirant, avec des infrastructures qui n’ont pas leur pareil. Les élèves et le personnel s’épanouissent dans un environnement dont ils sont fiers, et qui incite à faire mieux chaque jour.\n\nVOTRE PROFIL\n\nEn tant que Maintenance Manager, vous pilotez la maintenance préventive des bâtiments et des équipements de l’école et de l’internat. Sous la responsabilité du Director of Facilities, vous coordonnez une équipe de quatre techniciens, supervisez les interventions correctives et participez aux travaux sur le terrain. Vous planifiez les contrôles et les entretiens pour prévenir les pannes, prolonger la durée de vie des équipements et assurer la continuité des activités du campus.\n\nVous pilotez également les projets de rénovation, coordonnez la préparation technique des événements de fin d’année scolaire et contribuez au suivi financier du service. Vous travaillez en étroite collaboration avec les prestataires externes et les équipes de l’établissement, notamment celles de la restauration et de l’enseignement, pour organiser les interventions en tenant compte de leurs besoins et veiller à la qualité des travaux.\n\nVOS TÂCHES PRINCIPALES\n\n• Piloter le plan annuel de maintenance préventive, programmer les contrôles et les entretiens, et tenir à jour l’inventaire des équipements\n\n• Répartir les interventions entre les techniciens et les prestataires, suivre les demandes dans le système de tickets et participer aux travaux sur le terrain\n\n• Coordonner les interventions urgentes, organiser les astreintes et y participer selon le planning établi\n\n• Piloter les projets de rénovation et veiller au respect des délais, des exigences de qualité et des règles de sécurité\n\n• Organiser l’entretien des appartements de l’école et coordonner la préparation technique des événements avec les équipes concernées\n\n• Suivre les stocks, les devis et les commandes, et contribuer à la préparation du budget et au suivi des dépenses de maintenance\n\nQUALITÉS REQUISES\n\nSavoir-faire\n\n• CFC d’agent d’exploitation ou formation équivalente\n\n• Au moins 3 ans dans un poste similaire et 3 ans dans l’encadrement d’une équipe\n\n• Solides connaissances du bâtiment et expérience en maintenance préventive\n\n• Très bon français oral et écrit, bon anglais oral\n\n• Aisance avec Excel, Outlook et les outils de suivi des interventions\n\n• Brevet fédéral de conciergerie ou formation en santé et sécurité au travail, un atout\n\nCompétences relationnelles\n\n• Capacité à fédérer et à accompagner une équipe sur le terrain\n\n• Sens du service et aisance dans les échanges avec les équipes et les prestataires\n\n• Rigueur, autonomie et sens des priorités\n\nSTART DATE\n\nStart date à partir du 1er mars 2027 ou à convenir.\n\nCOMMENT POSTULER\n\nDéposez votre candidature sur notre site de recrutement avec votre CV , votre lettre de motivation et les coordonnées de deux références professionnelles .\n Postuler sur le site de Beau Soleil\n\nDate limite de candidature · Vendredi 15 janvier 2027\n\nLes candidats présélectionnés seront contactés à partir du lundi 11 janvier 2027. Les candidatures pourront être déposées jusqu’à la date limite indiquée.\n\nLe Collège Alpin Beau Soleil s’engage à protéger les enfants et les jeunes et à promouvoir leur bien-être. Un extrait du casier judiciaire sera demandé avant l’engagement.\n\nBeau Soleil est membre du groupe d’écoles Nord Anglia Education qui offre au personnel la possibilité de faire partie d’un réseau mondial d’écoles et de bénéficier des opportunités de formation professionnelle de la première organisation mondiale d’écoles de haut niveau.",
+      "description": "From 28th June to 09 August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nAre you ready to bring energy and creativity to this summer? As an Entertainment Coordinator, you will play a key role in supporting the Head and Deputy Head of Entertainment in delivering engaging evening activities and Sunday games for campers aged 8 to 17.\n In this dynamic position, you’ll help prepare and run a variety of fun events, lead activities with enthusiasm, and contribute fresh ideas to the entertainment programme. Your involvement will help create a lively, positive atmosphere that makes every moment on campus unforgettable. If you’re excited to inspire joy, teamwork, and memorable experiences, we’d love to hear from you!\n\nYOUR RESPONSABILITIES\n\n• Support the Entertainment leadership in planning and running evening activities, free-time events, and Sunday games\n\n• Help set up, organise, and ensure smooth, safe execution of all entertainement events\n\n• Actively lead and animate events, encouraging participation and creating a fun atmosphere\n\n• Contribute creative ideas and assist with logistics (materials, setup, timing, transitions)\n\n• Collaborate with the Entertainment team and monitors, to ensure communication and coordination, maintaining a positive and inclusive environment\n\n• Help manage minor issues and keep all entertainment areas safe and tidy\n\nYOUR PROFILE\n\n• Minimum age 18, with EU citizenship or Swiss residency\n\n• Fluent in English; other languages are a plus\n\n• Experience in camps, youth work, entertainment leadership, or activity facilitation is an asset\n\n• Energetic, creative, and enthusiastic about working with children and teenagers\n\n• Strong team player with solid communication skills\n\n• Well-organized, reliable, and able to manage time efficiently while staying positive and adaptable in a fast-paced environment\n\n• Comfortable leading groups, taking initiative, and contributing creative ideas\n\n• Experience in multicultural environments is appreciated\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 31 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
       "descriptionByLocale": {
-        "it": "A proposito di\n\nIl Alpine Beau Soleil College è una comunità scolastica unica nelle Alpi Svizzere: la scuola di imbarco accoglie 300 studenti di età pari a 11-18 provenienti da 60 paesi in tutto il mondo e offre un'esperienza educativa unica. Pensiamo sia quello che stai facendo che conta, e i nostri studenti affrontano le sfide 7 giorni alla settimana, dentro e fuori classe, che li aiutano a diventare giovani capaci di conquistare il mondo.\n\nI curricula in inglese e francese, basati sulla laurea IB, costituiscono la base per il successo accademico nelle università di tutto il mondo. Aggiunto a questo, l'esperienza di vita e di lavoro con gli amici di molte origini rende i nostri studenti veri cittadini del mondo pronti per il futuro. Ognuno è un individuo qui, ma siamo parte di una comunità unica.\n\nIl nostro AMBIENTE\n\nIl nostro campus si trova nel cuore di Villars-sur-Ollon, Svizzera. Questo villaggio offre uno stile di vita invidiabile con una zona sciistica a pochi passi durante i mesi invernali e una moltitudine di attività sportive e all'aperto disponibili durante tutto l'anno. Le città di Montreux, Losanna e Ginevra sono tutte raggiungibili per escursioni culturali o per il tempo libero, ma viaggiamo anche in Europa e nel mondo.\n\nBeau Soleil è un posto di lavoro stimolante, con infrastrutture che non hanno lo stesso. Studenti e personale prosperano in un ambiente di cui sono orgogliosi e che li incoraggia a fare meglio ogni giorno.\n\nIl tuo progetto\n\nCome Manutenzione Manager, gestisci la manutenzione preventiva di edifici scolastici e di imbarco e attrezzature. Sotto la responsabilità del direttore delle strutture, coordina un team di quattro tecnici, supervisiona azioni correttive e partecipa al lavoro sul campo. Pianifichi controlli e manutenzione per evitare interruzioni, prolungare la vita delle attrezzature e garantire la continuità delle operazioni del campus.\n\nConduci anche progetti di ristrutturazione, coordina la preparazione tecnica degli eventi di fine scuola e contribuisci al monitoraggio finanziario del servizio. Lavorate a stretto contatto con i fornitori di servizi esterni e i team dell'istituzione, inclusi i team di catering e di insegnamento, per organizzare gli interventi tenendo conto delle loro esigenze e per garantire la qualità del lavoro.\n\nLe tue domande principali\n\n• Pilotare il piano di manutenzione preventiva annuale, i controlli di pianificazione e la manutenzione e mantenere l'inventario delle attrezzature\n\n• Distribuire interventi tra tecnici e fornitori di servizi, monitorare le applicazioni dei biglietti e partecipare al lavoro sul campo\n\n• Coordinare gli interventi urgenti, organizzare e partecipare a pagamenti periodici di penalità secondo il programma stabilito\n\n• Progetti di ristrutturazione pilota e garantire il rispetto delle scadenze, requisiti di qualità e regole di sicurezza\n\n• Organizzare la manutenzione degli appartamenti scolastici e coordinare la preparazione tecnica degli eventi con i team rilevanti\n\n• Monitorare le scorte, le stime e gli ordini, e contribuire alla preparazione di bilancio e monitoraggio delle spese di manutenzione\n\nPRESCRIZIONI DI QUALITÀ\n\nKnow-how\n\n• Agente operativo CFC o formazione equivalente\n\n• Almeno 3 anni in una posizione simile e 3 anni in un team\n\n• Forte conoscenza ed esperienza nella manutenzione preventiva\n\n• Molto buono orale e scritto francese, buon inglese orale\n\n• Aisance con Excel, Outlook e strumenti di monitoraggio degli interventi\n\n• Brevetto federale di servizio o formazione professionale per la salute e la sicurezza, un bene\n\nCapacità di relazione\n\n• Capacità di federazione e accompagnare una squadra a terra\n\n• Senso di servizio e facilità di comunicazione con team e fornitori\n\n• Rigueur, autonomia e direzione delle priorità\n\nDATA DI STATO\n\nData di inizio dal 1° marzo 2027 o da concordare.\n\nCOME POST\n\nApplicare sul nostro sito di reclutamento con il vostro CV, lettera di copertura e dettagli di contatto di due riferimenti professionali.\nApplicare sul sito Beau Soleil\n\nTermine per l'applicazione · Venerdì 15 gennaio 2027\n\nI candidati selezionati saranno contattati a partire da lunedì 11 gennaio 2027. Le domande possono essere presentate entro la scadenza indicata.\n\nAlpine Beau Soleil College si impegna a proteggere i bambini e i giovani e promuovere il loro benessere. Un estratto del verbale penale sarà richiesto prima dell'appuntamento.\n\nBeau Soleil è membro del gruppo Nord Anglia Education, che offre al personale l'opportunità di far parte di una rete globale di scuole e di beneficiare delle opportunità di formazione professionale della principale organizzazione mondiale di scuole di alto livello.",
-        "en": "ABOUT US\n\nThe Alpine Beau Soleil College is a unique school community in the Swiss Alps: the boarding school welcomes 300 students aged 11-18 from 60 countries around the world and offers a unique educational experience. We think it's what you're doing that matters, and our students face the challenges 7 days a week, in and out of class, that help them become young people capable of conquering the world.\n\nThe curricula in English and French, based on the IB degree, form the basis for academic success in universities around the world. Added to this, the experience of life and work with friends of many origins makes our students real citizens of the world ready for the future. Everyone is an individual here, but we are part of a unique community.\n\nOUR ENVIRONMENT\n\nOur campus is located in the heart of Villars-sur-Ollon, Switzerland. This village offers an enviable lifestyle with a ski area within walking distance during the winter months and a multitude of sports and outdoor activities available throughout the year. The cities of Montreux, Lausanne and Geneva are all within reach for cultural excursions or leisure, but we also travel across Europe and the world.\n\nBeau Soleil is an inspiring workplace, with infrastructures that don't have the same. Students and staff thrive in an environment of which they are proud and which encourages them to do better every day.\n\nYOUR PROFILE\n\nAs Maintenance Manager, you manage the preventive maintenance of school and boarding school buildings and equipment. Under the responsibility of the Director of Facilities, you coordinate a team of four technicians, supervise corrective actions and participate in field work. You plan controls and maintenance to prevent outages, extend the life of equipment and ensure the continuity of campus operations.\n\nYou also lead renovation projects, coordinate the technical preparation of end-of-school events and contribute to the financial monitoring of the service. You work closely with external service providers and the institution's teams, including the catering and teaching teams, to organize the interventions taking into account their needs and to ensure the quality of the work.\n\nYOUR MAIN TASKS\n\n• Pilot the annual preventive maintenance plan, schedule controls and maintenance, and maintain equipment inventory\n\n• Distribute interventions between technicians and service providers, monitor ticket applications and participate in field work\n\n• Coordinate urgent interventions, organize and participate in periodic penalty payments according to established schedule\n\n• Pilot renovation projects and ensure compliance with deadlines, quality requirements and safety rules\n\n• Organize maintenance of school apartments and coordinate the technical preparation of events with relevant teams\n\n• Monitor stocks, estimates and orders, and contribute to budget preparation and maintenance expenditure tracking\n\nQUALITY REQUIREMENTS\n\nKnow-how\n\n• CFC operating agent or equivalent training\n\n• At least 3 years in a similar position and 3 years in a team\n\n• Strong building knowledge and experience in preventive maintenance\n\n• Very good oral and written French, good oral English\n\n• Aisance with Excel, Outlook and intervention tracking tools\n\n• Federal concierge patent or occupational health and safety training, an asset\n\nRelationship skills\n\n• Ability to federate and accompany a team on the ground\n\n• Service sense and ease of communication with teams and providers\n\n• Rigueur, autonomy and direction of priorities\n\nSTART DATE\n\nStart date from 1 March 2027 or to be agreed.\n\nHOW TO POST\n\nApply to our recruitment site with your CV, cover letter and contact details of two professional references.\nApply on the Beau Soleil website\n\nApplication deadline · Friday 15 January 2027\n\nSelected candidates will be contacted as of Monday, January 11, 2027. Applications may be submitted by the deadline indicated.\n\nAlpine Beau Soleil College is committed to protecting children and young people and promoting their well-being. An extract of the criminal record will be requested prior to the appointment.\n\nBeau Soleil is a member of the Nord Anglia Education group, which offers staff the opportunity to be part of a global network of schools and to benefit from the vocational training opportunities of the world's leading organisation of high-level schools.",
-        "de": "Über uns\n\nDas Alpine Beau Soleil College ist eine einzigartige Schulgemeinschaft in den Schweizer Alpen: Das Internat begrüßt 300 Schüler im Alter von 11-18 Jahren aus 60 Ländern der Welt und bietet ein einzigartiges Bildungserlebnis. Wir denken, dass es wichtig ist, was Sie tun, und unsere Schüler stehen 7 Tage die Woche vor den Herausforderungen, in und außerhalb des Unterrichts, die ihnen helfen, junge Menschen zu werden, die in der Lage sind, die Welt zu erobern.\n\nDie Curricula in Englisch und Französisch, basierend auf dem IB-Abschluss, bilden die Grundlage für den akademischen Erfolg an Universitäten auf der ganzen Welt. Hinzu kommt, dass die Erfahrung des Lebens und der Arbeit mit Freunden vieler Herkunft unsere Schüler zu echten Bürgern der Welt macht, die für die Zukunft bereit sind. Jeder ist hier ein Individuum, aber wir sind Teil einer einzigartigen Gemeinschaft.\n\nUNSERE UMWELT\n\nUnser Campus befindet sich im Herzen von Villars-sur-Ollon, Schweiz. Dieses Dorf bietet einen beneidenswerten Lebensstil mit einem Skigebiet in den Wintermonaten zu Fuß erreichbar und eine Vielzahl von Sport- und Outdoor-Aktivitäten das ganze Jahr über zur Verfügung. Die Städte Montreux, Lausanne und Genf sind alle in Reichweite für kulturelle Ausflüge oder Freizeit, aber wir reisen auch durch Europa und die Welt.\n\nBeau Soleil ist ein inspirierender Arbeitsplatz mit Infrastrukturen, die nicht dasselbe haben. Studenten und Mitarbeiter gedeihen in einem Umfeld, auf das sie stolz sind und das sie ermutigt, es jeden Tag besser zu machen.\n\nIHR PROFIL\n\nAls Maintenance Manager betreuen Sie die vorbeugende Instandhaltung von Schul- und Internatsgebäuden und Geräten. Unter der Verantwortung des Direktors der Einrichtungen koordinieren Sie ein Team von vier Technikern, überwachen Korrekturmaßnahmen und beteiligen sich an der Feldarbeit. Sie planen Kontrollen und Wartung, um Ausfälle zu verhindern, die Lebensdauer der Geräte zu verlängern und die Kontinuität des Campusbetriebs zu gewährleisten.\n\nSie leiten auch Renovierungsprojekte, koordinieren die technische Vorbereitung von Schulabschlussveranstaltungen und tragen zur finanziellen Überwachung des Dienstes bei. Sie arbeiten eng mit externen Dienstleistern und den Teams der Institution, einschließlich der Catering- und Lehrteams, zusammen, um die Interventionen unter Berücksichtigung ihrer Bedürfnisse zu organisieren und die Qualität der Arbeit zu gewährleisten.\n\nIhre wichtigsten Aufgaben\n\n• Pilotierung des jährlichen präventiven Wartungsplans, Zeitplankontrollen und Wartung sowie Wartung des Ausrüstungsbestands\n\n• Verteilen Sie Interventionen zwischen Technikern und Dienstleistern, überwachen Sie Ticketanträge und nehmen Sie an Feldarbeiten teil\n\n• Koordinieren Sie dringende Interventionen, organisieren und beteiligen Sie sich an periodischen Strafzahlungen nach festgelegtem Zeitplan\n\n• Pilotrenovierungsprojekte und Gewährleistung der Einhaltung von Fristen, Qualitätsanforderungen und Sicherheitsvorschriften\n\n• Organisieren Sie die Wartung von Schulwohnungen und koordinieren Sie die technische Vorbereitung von Veranstaltungen mit relevanten Teams\n\n• Überwachen Sie Bestände, Schätzungen und Aufträge und tragen Sie zur Überwachung der Haushaltsvorbereitung und -wartung bei\n\nQUALITÄTSANFORDERUNGEN\n\nKnowhow\n\n• CFC Operating Agent oder gleichwertige Schulung\n\n• Mindestens 3 Jahre in einer ähnlichen Position und 3 Jahre in einem Team\n\n• Starkes Bauwissen und Erfahrung in der präventiven Instandhaltung\n\n• Sehr gutes mündliches und schriftliches Französisch, gutes mündliches Englisch\n\n• Aisance mit Excel, Outlook und Intervention Tracking Tools\n\n• Bundes-Concierge-Patent oder Arbeitsschutztraining, ein Asset\n\nBeziehungskompetenz\n\n• Fähigkeit zur Vereinigung und Begleitung eines Teams vor Ort\n\n• Service Sinn und einfache Kommunikation mit Teams und Anbietern\n\n• Rigueur, Autonomie und Ausrichtung der Prioritäten\n\nSTARTDAT\n\nStartdatum ab 1. März 2027 oder noch zu vereinbaren.\n\nWIE ZU POSTEN\n\nBewerben Sie sich auf unserer Rekrutierungsseite mit Ihrem Lebenslauf, Anschreiben und Kontaktdaten von zwei professionellen Referenzen.\nBewerben Sie sich auf der Beau Soleil Website\n\nBewerbungsfrist · Freitag 15. Januar 2027\n\nAusgewählte Kandidaten werden ab Montag, dem 11. Januar 2027 kontaktiert. Anträge können fristgerecht eingereicht werden.\n\nDas Alpine Beau Soleil College setzt sich für den Schutz von Kindern und Jugendlichen und deren Wohlergehen ein. Ein Auszug aus dem Strafregister wird vor der Ernennung angefordert.\n\nBeau Soleil ist Mitglied der Gruppe Nord Anglia Education, die Mitarbeitern die Möglichkeit bietet, Teil eines globalen Netzwerks von Schulen zu sein und von den Ausbildungsmöglichkeiten der weltweit führenden Organisation von High-Level-Schulen zu profitieren.",
-        "fr": "À PROPOS DE NOUS\n\nLe Collège Alpin Beau Soleil est une communauté scolaire unique dans les Alpes suisses : l’internat accueille 300 élèves âgés de 11 à 18 ans provenant de 60 pays du monde entier et offre une expérience éducative unique. Nous pensons que c’est ce que vous faites qui compte, et nos élèves relèvent des défis 7 jours par semaine, en classe et en dehors, qui les aident à devenir des jeunes capables de conquérir le monde.\n\nLes programmes d’études, en anglais et en français, basés sur le diplôme de l’IB, constituent la base de la réussite scolaire dans les universités du monde entier. Ajoutée à cela, l’expérience de la vie et du travail avec des amis de plusieurs origines fait de nos élèves de véritables citoyens du monde prêts pour l’avenir. Chacun est un individu ici, mais nous faisons partie d’une communauté unique.\n\nNOTRE ENVIRONNEMENT\n\nNotre campus est situé au coeur de Villars-sur-Ollon, en Suisse. Ce village offre un style de vie enviable avec un domaine skiable à deux pas pendant les mois d’hiver et une multitude d’activités sportives et de plein air disponibles tout au long de l’année. Les villes de Montreux, Lausanne et Genève sont toutes à portée de main pour des excursions culturelles ou les loisirs, mais nous voyageons aussi à travers l’Europe et le monde.\n\nBeau Soleil est un lieu de travail inspirant, avec des infrastructures qui n’ont pas leur pareil. Les élèves et le personnel s’épanouissent dans un environnement dont ils sont fiers, et qui incite à faire mieux chaque jour.\n\nVOTRE PROFIL\n\nEn tant que Maintenance Manager, vous pilotez la maintenance préventive des bâtiments et des équipements de l’école et de l’internat. Sous la responsabilité du Director of Facilities, vous coordonnez une équipe de quatre techniciens, supervisez les interventions correctives et participez aux travaux sur le terrain. Vous planifiez les contrôles et les entretiens pour prévenir les pannes, prolonger la durée de vie des équipements et assurer la continuité des activités du campus.\n\nVous pilotez également les projets de rénovation, coordonnez la préparation technique des événements de fin d’année scolaire et contribuez au suivi financier du service. Vous travaillez en étroite collaboration avec les prestataires externes et les équipes de l’établissement, notamment celles de la restauration et de l’enseignement, pour organiser les interventions en tenant compte de leurs besoins et veiller à la qualité des travaux.\n\nVOS TÂCHES PRINCIPALES\n\n• Piloter le plan annuel de maintenance préventive, programmer les contrôles et les entretiens, et tenir à jour l’inventaire des équipements\n\n• Répartir les interventions entre les techniciens et les prestataires, suivre les demandes dans le système de tickets et participer aux travaux sur le terrain\n\n• Coordonner les interventions urgentes, organiser les astreintes et y participer selon le planning établi\n\n• Piloter les projets de rénovation et veiller au respect des délais, des exigences de qualité et des règles de sécurité\n\n• Organiser l’entretien des appartements de l’école et coordonner la préparation technique des événements avec les équipes concernées\n\n• Suivre les stocks, les devis et les commandes, et contribuer à la préparation du budget et au suivi des dépenses de maintenance\n\nQUALITÉS REQUISES\n\nSavoir-faire\n\n• CFC d’agent d’exploitation ou formation équivalente\n\n• Au moins 3 ans dans un poste similaire et 3 ans dans l’encadrement d’une équipe\n\n• Solides connaissances du bâtiment et expérience en maintenance préventive\n\n• Très bon français oral et écrit, bon anglais oral\n\n• Aisance avec Excel, Outlook et les outils de suivi des interventions\n\n• Brevet fédéral de conciergerie ou formation en santé et sécurité au travail, un atout\n\nCompétences relationnelles\n\n• Capacité à fédérer et à accompagner une équipe sur le terrain\n\n• Sens du service et aisance dans les échanges avec les équipes et les prestataires\n\n• Rigueur, autonomie et sens des priorités\n\nSTART DATE\n\nStart date à partir du 1er mars 2027 ou à convenir.\n\nCOMMENT POSTULER\n\nDéposez votre candidature sur notre site de recrutement avec votre CV , votre lettre de motivation et les coordonnées de deux références professionnelles .\nPostuler sur le site de Beau Soleil\n\nDate limite de candidature · Vendredi 15 janvier 2027\n\nLes candidats présélectionnés seront contactés à partir du lundi 11 janvier 2027. Les candidatures pourront être déposées jusqu’à la date limite indiquée.\n\nLe Collège Alpin Beau Soleil s’engage à protéger les enfants et les jeunes et à promouvoir leur bien-être. Un extrait du casier judiciaire sera demandé avant l’engagement.\n\nBeau Soleil est membre du groupe d’écoles Nord Anglia Education qui offre au personnel la possibilité de faire partie d’un réseau mondial d’écoles et de bénéficier des opportunités de formation professionnelle de la première organisation mondiale d’écoles de haut niveau."
+        "it": "Dal 28 giugno al 09 agosto 2027\n\nA Beau Soleil, il nostro Summer Camp è davvero divertente! Accogliamo bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale in cui vengono messi alla prova, incoraggiati e supportati attraverso un'ampia gamma di attività ed esperienze. Il Beau Soleil Summer Camp è un'esperienza unica in cui nascono amicizie internazionali e si sviluppa la fiducia in sé dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nSei pronto a portare energia e creatività in quest'estate? Come Coordinatore dell'Intrattenimento, svolgerai un ruolo chiave nel supportare il Capo e il Vice Responsabile dell'Intrattenimento, nell'organizzazione di attività serali coinvolgenti e giochi domenicali per i campeggiatori dagli 8 ai 17 anni.\nIn questa posizione dinamica, aiuterai a preparare e gestire una varietà di eventi divertenti, condurre le attività con entusiasmo e contribuire con idee fresche al programma di intrattenimento. Il tuo coinvolgimento contribuirà a creare un'atmosfera vivace e positiva che renderà ogni momento nel campus indimenticabile. Se sei entusiasta di ispirare gioia, lavoro di squadra ed esperienze memorabili, ci farebbe piacere sentirti!\n\nLE VOSTRE RESPONSABILITÀ\n\n• Supporta la leadership dell'intrattenimento nell'organizzazione e nell'organizzazione di attività serali, eventi per il tempo libero e partite domenicali\n\n• Aiuta a organizzare, organizzare e garantire un'esecuzione fluida e sicura di tutti gli eventi di intrattenimento\n\n• Guida e anima attivamente gli eventi, incoraggiando la partecipazione e creando un'atmosfera divertente\n\n• Contribuire con idee creative e aiutare con la logistica (materiali, allestimento, tempistiche, transizioni)\n\n• Collaborare con il team di animazione e i monitor, per garantire comunicazione e coordinamento, mantenendo un ambiente positivo e inclusivo\n\n• Aiuta a gestire problemi minori e a mantenere tutte le aree di intrattenimento sicure e ordinate\n\nIL TUO PROFILO\n\n• Età minima 18 anni, con cittadinanza UE o residenza svizzera\n\n• Ottima conoscenza dell'inglese; altre lingue sono un vantaggio\n\n• L'esperienza nei campi escampati, nel lavoro giovanile, nella leadership nell'intrattenimento o nella facilitazione di attività è un punto di forza\n\n• Energico, creativo ed entusiasta nel lavorare con bambini e adolescenti\n\n• Forte giocatore di squadra con solide capacità di comunicazione\n\n• Ben organizzato, affidabile e in grado di gestire il tempo in modo efficiente pur rimanendo positivo e adattabile in un ambiente frenetico\n\n• A suo agio nel guidare gruppi, prendere l'iniziativa e contribuire con idee creative\n\n• L'esperienza in ambienti multiculturali è apprezzata\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 31 gennaio 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
+        "en": "From 28th June to 09 August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nAre you ready to bring energy and creativity to this summer? As an Entertainment Coordinator, you will play a key role in supporting the Head and Deputy Head of Entertainment in delivering engaging evening activities and Sunday games for campers aged 8 to 17.\nIn this dynamic position, you’ll help prepare and run a variety of fun events, lead activities with enthusiasm, and contribute fresh ideas to the entertainment programme. Your involvement will help create a lively, positive atmosphere that makes every moment on campus unforgettable. If you’re excited to inspire joy, teamwork, and memorable experiences, we’d love to hear from you!\n\nYOUR RESPONSABILITIES\n\n• Support the Entertainment leadership in planning and running evening activities, free-time events, and Sunday games\n\n• Help set up, organise, and ensure smooth, safe execution of all entertainement events\n\n• Actively lead and animate events, encouraging participation and creating a fun atmosphere\n\n• Contribute creative ideas and assist with logistics (materials, setup, timing, transitions)\n\n• Collaborate with the Entertainment team and monitors, to ensure communication and coordination, maintaining a positive and inclusive environment\n\n• Help manage minor issues and keep all entertainment areas safe and tidy\n\nYOUR PROFILE\n\n• Minimum age 18, with EU citizenship or Swiss residency\n\n• Fluent in English; other languages are a plus\n\n• Experience in camps, youth work, entertainment leadership, or activity facilitation is an asset\n\n• Energetic, creative, and enthusiastic about working with children and teenagers\n\n• Strong team player with solid communication skills\n\n• Well-organized, reliable, and able to manage time efficiently while staying positive and adaptable in a fast-paced environment\n\n• Comfortable leading groups, taking initiative, and contributing creative ideas\n\n• Experience in multicultural environments is appreciated\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 31 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+        "de": "Vom 28. Juni bis 9. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir begrüßen Kinder im Alter von 8 bis 17 Jahren aus aller Welt in einer außergewöhnlichen Umgebung, in der sie durch eine Vielzahl von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist das Erlebnis ihres Lebens, in dem internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gewachsen ist. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nDEINE MISSION\n\nSind Sie bereit, Energie und Kreativität in diesen Sommer einzubringen? Als Entertainment-Koordinator werden Sie eine Schlüsselrolle dabei spielen, den Leiter und den stellvertretenden Leiter der Unterhaltung bei der Durchführung spannender Abendaktivitäten und Sonntagsspiele für Camper im Alter von 8 bis 17 Jahren zu unterstützen.\nIn dieser dynamischen Position helfen Sie bei der Vorbereitung und Durchführung einer Vielzahl unterhaltsamer Veranstaltungen, leiten Aktivitäten mit Begeisterung und bringen frische Ideen zum Unterhaltungsprogramm bei. Ihr Engagement wird dazu beitragen, eine lebendige, positive Atmosphäre zu schaffen, die jeden Moment auf dem Campus unvergesslich macht. Wenn Sie sich darauf freuen, Freude, Teamarbeit und unvergessliche Erfahrungen zu inspirieren, würden wir uns freuen, von Ihnen zu hören!\n\nIHRE VERANTWORTUNG\n\n• Unterstützen Sie die Führung von Entertainment bei der Planung und Durchführung von Abendaktivitäten, Freizeitveranstaltungen und Sonntagsspielen\n\n• Hilf bei der Einrichtung, Organisation und sicheren reibungslosen und sicheren Durchführung aller Unterhaltungsveranstaltungen\n\n• Führen und animieren Sie aktiv Veranstaltungen, fördern Sie die Teilnahme und schaffen Sie eine unterhaltsame Atmosphäre\n\n• Bringen Sie kreative Ideen ein und helfen Sie bei der Logistik (Materialien, Einrichtung, Zeitplanung, Übergänge)\n\n• Arbeiten Sie mit dem Unterhaltungsteam und den Monitoren zusammen, um Kommunikation und Koordination sicherzustellen und ein positives und integratives Umfeld aufrechtzuerhalten\n\n• Helfen Sie bei der Bewältigung kleinerer Probleme und sorgen Sie für Sicherheit und Ordnung in allen Unterhaltungsbereichen\n\nIHR PROFIL\n\n• Mindestalter 18 Jahre, EU-Staatsbürgerschaft oder Wohnsitz in der Schweiz\n\n• Fließend Englisch; Weitere Sprachen sind von Vorteil\n\n• Erfahrung in Camps, Jugendarbeit, Unterhaltungsleitung oder Aktivitätsleitung ist ein großer Vorteil\n\n• Energiegeladen, kreativ und begeistert von der Arbeit mit Kindern und Jugendlichen\n\n• Starker Teamplayer mit soliden Kommunikationsfähigkeiten\n\n• Gut organisiert, zuverlässig und in der Lage, die Zeit effizient zu verwalten und gleichzeitig in einem schnelllebigen Umfeld positiv und anpassungsfähig zu bleiben\n\n• Fühlt sich wohl, Gruppen zu leiten, Initiative zu ergreifen und kreative Ideen einzubringen\n\n• Erfahrung in multikulturellen Umgebungen wird geschätzt\n\nSo bewerben Sie sich\n\nBitte senden Sie uns Ihre vollständige Bewerbung (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 31. Januar 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich für den Schutz und die Förderung des Wohlergehens von Kindern und Jugendlichen ein. Vor der Terminvereinbarung ist eine polizeiliche Kontrolle erforderlich.",
+        "fr": "Du 28 juin au 9 août 2027\n\nÀ Beau Soleil, notre camp d'été est un immense divertissement ! Nous accueillons des enfants de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers une large gamme d'activités et d'expériences. Le camp d'été Beau Soleil est une expérience unique dans la vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre réussite réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nÊtes-vous prêt à apporter énergie et créativité à cet été? En tant que coordinatrice du divertissement, vous jouerez un rôle clé en soutenant le directeur et le directeur adjoint du service divertissement à la réalisation d'activités du soir captivantes et de jeux du dimanche pour les campeurs âgés de 8 à 17 ans.\nDans ce poste dynamique, vous aiderez à préparer et organiser une variété d'événements amusants, animerez les activités avec enthousiasme et apporterez des idées nouvelles au programme de divertissement. Votre implication contribuera à créer une atmosphère dynamique et positive qui rendra chaque moment sur le campus inoubliable. Si vous êtes enthousiaste à l'idée d'inspirer la joie, le travail d'équipe et des expériences mémorables, nous serions ravis de vous entendre !\n\nVOS RESPONSABILITÉS\n\n• Soutenez la direction du secteur du divertissement dans la planification et l'organisation des activités du soir, des événements pour le temps libre et des matchs du dimanche\n\n• Aider à organiser, organiser et garantir une exécution fluide et sécurisée de tous les événements de divertissement\n\n• Dirigez et animez activement les événements, encourageant la participation et créant une ambiance conviviale\n\n• Apportez des idées créatives et aidez à la logistique (matériaux, mise en place, timing, transitions)\n\n• Collaborer avec l'équipe d'animation et les moniteurs, pour assurer la communication et la coordination, en maintenant un environnement positif et inclusif.\n\n• Aidez à gérer les problèmes mineurs et à garder toutes les zones de divertissement sûres et bien rangées\n\nVOTRE PROFIL\n\n• Âge minimum de 18 ans, avec citoyenneté de l'UE ou résidence en Suisse\n\n• Anglais courant ; d'autres langues sont un plus\n\n• L'expérience dans les camps, le travail auprès des jeunes, le leadership dans le divertissement ou la facilitation d'activités est un atout\n\n• Énergique, créatif et enthousiaste à l'idée de travailler avec les enfants et les adolescents\n\n• Un bon joueur d'équipe avec de solides compétences en communication\n\n• Bien organisé, fiable et capable de gérer son temps efficacement tout en restant positif et adaptable dans un environnement en évolution rapide\n\n• À l'aise à diriger des groupes, à prendre des initiatives et à apporter des idées créatives\n\n• L'expérience dans des environnements multiculturels est appréciée\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 31 janvier 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
       },
       "location": "Villars-sur-Ollon",
       "canton": "VD",
-      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
-      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:55:39.749Z",
-      "addressLocality": "Villars-sur-Ollon",
-      "addressRegion": "VD",
-      "streetAddress": "Villars-sur-Ollon",
-      "postalCode": "1884",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Istruzione / Scuole internazionali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
-      "jobReqId": "1465907133",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "maintenance-manager-nord-anglia-villars-sur-ollon"
-        ],
-        "de": [
-          "maintenance-manager-nord-anglia-villars-sur-ollon"
-        ]
-      },
-      "previousSlugs": [
-        "maintenance-manager-nord-anglia-villars-sur-ollon"
-      ],
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-21T09:47:13.452Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:55:39.749Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "nord-anglia-1285a3d982fa",
-      "slug": "osservatore-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
-      "slugByLocale": {
-        "it": "osservatore-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
-        "en": "summer-camp-monitor-nord-anglia-villars-sur-ollon",
-        "de": "sommercamp-monitor-nord-anglia-education-switzerland-villars-sur-ollon",
-        "fr": "moniteur-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
-      },
-      "company": "Nord Anglia Education Switzerland",
-      "companyKey": "nord-anglia",
-      "companyDomain": "nordangliaeducation.com",
-      "title": "Summer Camp Monitor",
-      "titleByLocale": {
-        "it": "Osservatore del campo estivo",
-        "en": "Summer Camp Monitor",
-        "de": "Sommercamp-Monitor",
-        "fr": "Moniteur du camp d'été"
-      },
-      "description": "From 28th June to 1st August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nOur summer camp staff are enthusiastic, happy, motivated and above all, have a desire to share their spirit of fun with the children at camp. Monitors lead and share with children a huge variety of fun activities, all set in the spectacular surroundings of the Swiss Alps. Our monitors are role models for our campers, creating a friendly, warm and safe environment at camp and contributing their energy and sense of fun to ensure a happy and energetic atmosphere.\n\nYOUR RESPONSABILITIES\n\n• Ensure campers’ safety and well-being during activities\n\n• Take full responsibility for 10-12 campers, ensuring their safety and well-being\n\n• Plan and lead recreational, on-campus, and offcampus activities\n\n• Provide 24/7 care, emotional support, and guidance for campers\n\n• Assist campers, resolve conflicts, and promote positive interactions\n\n• Enforce camp rules and safety guidelines\n\n• Act as the main contact for families, addressing concerns directly\n\n• Communicate with campers, parents, and staff about schedules and concerns\n\n• Respond calmly and effectively in emergencies\n\nYOUR PROFILE\n\n• Minimum age of 20, with EU citizenship or Swiss residency\n\n• At least 2 years of experience supervising and entertaining children/teens (8-17 years old)\n\n• Fluent in English, with additional language skills as a plus\n\n• Skilled in leading activities such as sports, arts, drama, dance, and leadership programs\n\n• Demonstrates leadership, a positive attitude, and the ability to remain calm under stress\n\n• Creative, flexible, and a strong team player with a high workload capacity\n\n• Experience working in multicultural environments\n\n• Comfortable performing on stage or in front of groups\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 1 March 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
-      "descriptionByLocale": {
-        "it": "Dal 28 giugno al 1° agosto 2027\n\nA Beau Soleil, il nostro Summer Camp è davvero divertente! Accogliamo bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale in cui vengono messi alla prova, incoraggiati e supportati attraverso un'ampia gamma di attività ed esperienze. Il Beau Soleil Summer Camp è un'esperienza unica in cui nascono amicizie internazionali e si sviluppa la fiducia in sé dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nIl personale del nostro campo estivo è entusiasta, felice, motivato e, soprattutto, ha il desiderio di condividere il proprio spirito di divertimento con i bambini al campo. I monitor guidano e condividono con i bambini un'enorme varietà di attività divertenti, tutte ambientate negli ambienti spettacolari delle Alpi svizzere. I nostri monitor sono modelli di riferimento per i nostri campeggiatori, creando un ambiente amichevole, caldo e sicuro al campo e mettendo a disposizione la loro energia e il loro senso del divertimento per garantire un'atmosfera allegra ed energica.\n\nLE VOSTRE RESPONSABILITÀ\n\n• Garantire la sicurezza e il benessere dei campeggiatori durante le attività\n\n• Assumiti la piena responsabilità per i 10-12 campeggiatori, garantendo la loro sicurezza e il loro benessere\n\n• Pianificare e condurre attività ricreative, all'interno e all'esterno del campus\n\n• Fornire assistenza 24 ore su 24, 7 giorni su 7, supporto emotivo e guida ai campeggiatori\n\n• Assistere i campeggiatori, risolvere i conflitti e promuovere interazioni positive\n\n• Applicare le regole del campo e le linee guida sulla sicurezza\n\n• Agire come contatto principale per le famiglie, affrontando direttamente le preoccupazioni\n\n• Comunicare con i campeggiatori, i genitori e il personale in merito a orari e preoccupazioni\n\n• Rispondere con calma ed efficacia alle emergenze\n\nIL TUO PROFILO\n\n• Età minima di 20 anni, con cittadinanza UE o residenza svizzera\n\n• Almeno 2 anni di esperienza nella supervisione e nell'intrattenimento di bambini/ragazzi (8-17 anni)\n\n• Ottima conoscenza dell'inglese, con ulteriori competenze linguistiche come plus\n\n• Abile nella conduzione di attività quali sport, arte, teatro, danza e programmi di leadership\n\n• Dimostra leadership, un atteggiamento positivo e la capacità di mantenere la calma sotto stress\n\n• Creativo, flessibile e un forte giocatore di squadra con un'elevata capacità di carico di lavoro\n\n• Esperienza di lavoro in ambienti multiculturali\n\n• Comoda esibizione sul palco o davanti a gruppi\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 1 marzo 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
-        "en": "From 28th June to 1st August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nOur summer camp staff are enthusiastic, happy, motivated and above all, have a desire to share their spirit of fun with the children at camp. Monitors lead and share with children a huge variety of fun activities, all set in the spectacular surroundings of the Swiss Alps. Our monitors are role models for our campers, creating a friendly, warm and safe environment at camp and contributing their energy and sense of fun to ensure a happy and energetic atmosphere.\n\nYOUR RESPONSABILITIES\n\n• Ensure campers’ safety and well-being during activities\n\n• Take full responsibility for 10-12 campers, ensuring their safety and well-being\n\n• Plan and lead recreational, on-campus, and offcampus activities\n\n• Provide 24/7 care, emotional support, and guidance for campers\n\n• Assist campers, resolve conflicts, and promote positive interactions\n\n• Enforce camp rules and safety guidelines\n\n• Act as the main contact for families, addressing concerns directly\n\n• Communicate with campers, parents, and staff about schedules and concerns\n\n• Respond calmly and effectively in emergencies\n\nYOUR PROFILE\n\n• Minimum age of 20, with EU citizenship or Swiss residency\n\n• At least 2 years of experience supervising and entertaining children/teens (8-17 years old)\n\n• Fluent in English, with additional language skills as a plus\n\n• Skilled in leading activities such as sports, arts, drama, dance, and leadership programs\n\n• Demonstrates leadership, a positive attitude, and the ability to remain calm under stress\n\n• Creative, flexible, and a strong team player with a high workload capacity\n\n• Experience working in multicultural environments\n\n• Comfortable performing on stage or in front of groups\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 1 March 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
-        "de": "Vom 28. Juni bis 1. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir begrüßen Kinder im Alter von 8 bis 17 Jahren aus aller Welt in einer außergewöhnlichen Umgebung, in der sie durch eine Vielzahl von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist das Erlebnis ihres Lebens, in dem internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gewachsen ist. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nDEINE MISSION\n\nUnser Personal im Sommercamp ist begeistert, glücklich, motiviert und vor allem das Bedürfnis, ihren Spaßgeist mit den Kindern im Camp zu teilen. Wachmannen leiten und teilen mit Kindern eine große Vielfalt an spaßigen Aktivitäten, die alle in der spektakulären Umgebung der Schweizer Alpen stattfinden. Unsere Monitore sind Vorbilder für unsere Camper, schaffen eine freundliche, warme und sichere Umgebung im Camp und bringen ihre Energie und ihren Spaß ein, um eine fröhliche und energiegeladene Atmosphäre zu gewährleisten.\n\nIHRE VERANTWORTUNG\n\n• Sicherstellen Sie die Sicherheit und das Wohlbefinden der Camper während der Aktivitäten\n\n• Übernimm die volle Verantwortung für 10–12 Camper und sichere deren Sicherheit und ihr Wohlbefinden\n\n• Planen und leiten Sie Freizeitaktivitäten sowie Aktivitäten auf dem Campus und außerhalb des Campus\n\n• Bieten Sie Campern rund um die Uhr Betreuung, emotionale Unterstützung und Anleitung\n\n• Unterstützen Sie Camper, lösen Sie Konflikte und fördern Sie positive Interaktionen\n\n• Setzen Sie die Campregeln und Sicherheitsrichtlinien durch\n\n• Als Hauptansprechpartner für Familien fungieren und Anliegen direkt ansprechen\n\n• Kommunizieren Sie mit Campern, Eltern und Mitarbeitern über Zeitpläne und Bedenken\n\n• Reagieren Sie in Notfällen ruhig und effektiv\n\nIHR PROFIL\n\n• Mindestalter 20 Jahre, EU-Staatsbürgerschaft oder Schweizer Wohnsitz\n\n• Mindestens 2 Jahre Erfahrung in der Betreuung und Unterhaltung von Kindern/Jugendlichen (8–17 Jahre)\n\n• Fließende Englischkenntnisse, zusätzliche Sprachkenntnisse von Vorteil\n\n• Erfahren in der Leitung von Aktivitäten wie Sport, Kunst, Theater, Tanz und Führungsprogrammen\n\n• Zeigt Führungsqualitäten, eine positive Einstellung und die Fähigkeit, unter Stress ruhig zu bleiben\n\n• Kreativ, flexibel und ein starker Teamplayer mit hoher Arbeitsbelastung\n\n• Erfahrung in der Arbeit in multikulturellen Umgebungen\n\n• Bequemes Auftreten auf der Bühne oder vor Gruppen\n\nSo bewerben Sie sich\n\nBitte senden Sie uns Ihre vollständige Bewerbung (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 1. März 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich dafür ein, das Wohlergehen von Kindern und Jugendlichen zu schützen und zu fördern. Eine polizeiliche Überprüfung ist vor der Terminvereinbarung erforderlich.",
-        "fr": "Du 28 juin au 1er août 2027\n\nÀ Beau Soleil, notre camp d'été est un immense divertissement ! Nous accueillons des enfants de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers une large gamme d'activités et d'expériences. Le camp d'été Beau Soleil est une expérience unique dans la vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre réussite réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nLe personnel de notre camp d'été est enthousiaste, heureux, motivé et, surtout, désireux de partager son esprit de plaisir avec les enfants du camp. Les moniteurs dirigent et partagent avec les enfants une grande variété d'activités ludiques, le tout dans le cadre spectaculaire des Alpes suisses. Nos moniteurs sont des modèles pour nos campeurs, créant un environnement convivial, chaleureux et sûr au camp et apportant leur énergie et leur sens du plaisir pour garantir une atmosphère heureuse et énergique.\n\nVOS RESPONSABILITÉS\n\n• Assurer la sécurité et le bien-être des campeurs pendant les activités\n\n• Assumez l'entière responsabilité des 10 à 12 campeurs, en veillant à leur sécurité et à leur bien-être\n\n• Planifier et diriger des activités récréatives, sur le campus et hors campus\n\n• Fournir des soins 24h/24 et 7j/7, un soutien émotionnel et des conseils aux campeurs\n\n• Aider les campeurs, résoudre les conflits et promouvoir les interactions positives\n\n• Appliquer les règles du camp et les consignes de sécurité\n\n• Agir en tant que contact principal pour les familles, en répondant directement aux préoccupations\n\n• Communiquer avec les campeurs, les parents et le personnel au sujet des horaires et des préoccupations\n\n• Répondre calmement et efficacement aux situations d’urgence\n\nVOTRE PROFIL\n\n• Âge minimum de 20 ans, avec citoyenneté européenne ou résidence suisse\n\n• Au moins 2 ans d'expérience dans l'encadrement et le divertissement d'enfants/adolescents (8-17 ans)\n\n• Fluent en anglais, avec des compétences linguistiques supplémentaires en plus\n\n• Compétent dans la direction d'activités telles que les sports, les arts, le théâtre, la danse et les programmes de leadership\n\n• Fait preuve de leadership, d’une attitude positive et de la capacité à rester calme sous le stress\n\n• Créatif, flexible et fort esprit d'équipe avec une capacité de charge de travail élevée\n\n• Expérience de travail dans des environnements multiculturels\n\n• À l’aise sur scène ou devant des groupes\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 1er mars 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
-      },
-      "location": "Villars-sur-Ollon",
-      "canton": "VD",
-      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
+      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.690Z",
+      "crawledAt": "2026-12-22T09:04:24.514Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1297,24 +1256,29 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
-      "jobReqId": "1465919533",
+      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
+      "jobReqId": "1465918833",
       "requirements": [],
       "requirementsByLocale": {
-        "it": [
-          "Almeno 2 anni di esperienza nella supervisione e nell'intrattenimento di bambini/ragazzi (8-17 anni)",
-          "Esperienza di lavoro in ambienti multiculturali"
+        "fr": [
+          "Un bon joueur d'équipe avec de solides compétences en communication"
         ]
       },
       "previousSlugs": [
-        "summer-camp-monitor-nord-anglia-villars-sur-ollon"
+        "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
+          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+        ],
+        "de": [
+          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+        ],
+        "fr": [
+          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
         ]
       },
-      "firstSeenAt": "2026-12-15T10:34:42.765Z",
+      "firstSeenAt": "2026-12-15T10:34:42.789Z",
       "salaryMin": 51000,
       "salaryMax": 94500,
       "salarySource": "estimated",
@@ -1329,7 +1293,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:55:39.690Z",
+      "validThrough": "2027-03-16T09:04:24.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1337,7 +1301,7 @@
       "slug": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
-        "en": "part-time-house-parent-nord-anglia-education-switzerland-geneve",
+        "en": "part-time-house-parent-nord-anglia-geneva",
         "de": "teilzeit-hauselternteil-nord-anglia-education-switzerland-geneve",
         "fr": "parent-a-domicile-a-temps-partiel-nord-anglia-education-switzerland-geneve"
       },
@@ -1363,7 +1327,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.639Z",
+      "crawledAt": "2026-12-22T09:04:24.426Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1399,14 +1363,21 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "part-time-house-parent-nord-anglia-geneva"
+          "part-time-house-parent-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
+          "part-time-house-parent-nord-anglia-geneva"
+        ],
+        "de": [
+          "part-time-house-parent-nord-anglia-geneva"
+        ],
+        "fr": [
           "part-time-house-parent-nord-anglia-geneva"
         ]
       },
       "previousSlugs": [
-        "part-time-house-parent-nord-anglia-geneva"
+        "part-time-house-parent-nord-anglia-geneva",
+        "part-time-house-parent-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.811Z",
       "salaryMin": 51100,
@@ -1423,7 +1394,96 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:55:39.639Z",
+      "validThrough": "2027-03-16T09:04:24.426Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nord-anglia-1285a3d982fa",
+      "slug": "osservatore-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
+      "slugByLocale": {
+        "it": "osservatore-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
+        "en": "summer-camp-monitor-nord-anglia-villars-sur-ollon",
+        "de": "sommercamp-monitor-nord-anglia-education-switzerland-villars-sur-ollon",
+        "fr": "moniteur-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
+      },
+      "company": "Nord Anglia Education Switzerland",
+      "companyKey": "nord-anglia",
+      "companyDomain": "nordangliaeducation.com",
+      "title": "Summer Camp Monitor",
+      "titleByLocale": {
+        "it": "Osservatore del campo estivo",
+        "en": "Summer Camp Monitor",
+        "de": "Sommercamp-Monitor",
+        "fr": "Moniteur du camp d'été"
+      },
+      "description": "From 28th June to 1st August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nOur summer camp staff are enthusiastic, happy, motivated and above all, have a desire to share their spirit of fun with the children at camp. Monitors lead and share with children a huge variety of fun activities, all set in the spectacular surroundings of the Swiss Alps. Our monitors are role models for our campers, creating a friendly, warm and safe environment at camp and contributing their energy and sense of fun to ensure a happy and energetic atmosphere.\n\nYOUR RESPONSABILITIES\n\n• Ensure campers’ safety and well-being during activities\n\n• Take full responsibility for 10-12 campers, ensuring their safety and well-being\n\n• Plan and lead recreational, on-campus, and offcampus activities\n\n• Provide 24/7 care, emotional support, and guidance for campers\n\n• Assist campers, resolve conflicts, and promote positive interactions\n\n• Enforce camp rules and safety guidelines\n\n• Act as the main contact for families, addressing concerns directly\n\n• Communicate with campers, parents, and staff about schedules and concerns\n\n• Respond calmly and effectively in emergencies\n\nYOUR PROFILE\n\n• Minimum age of 20, with EU citizenship or Swiss residency\n\n• At least 2 years of experience supervising and entertaining children/teens (8-17 years old)\n\n• Fluent in English, with additional language skills as a plus\n\n• Skilled in leading activities such as sports, arts, drama, dance, and leadership programs\n\n• Demonstrates leadership, a positive attitude, and the ability to remain calm under stress\n\n• Creative, flexible, and a strong team player with a high workload capacity\n\n• Experience working in multicultural environments\n\n• Comfortable performing on stage or in front of groups\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 1 March 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+      "descriptionByLocale": {
+        "it": "Dal 28 giugno al 1° agosto 2027\n\nA Beau Soleil, il nostro Summer Camp è davvero divertente! Accogliamo bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale in cui vengono messi alla prova, incoraggiati e supportati attraverso un'ampia gamma di attività ed esperienze. Il Beau Soleil Summer Camp è un'esperienza unica in cui nascono amicizie internazionali e si sviluppa la fiducia in sé dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nIl personale del nostro campo estivo è entusiasta, felice, motivato e, soprattutto, ha il desiderio di condividere il proprio spirito di divertimento con i bambini al campo. I monitor guidano e condividono con i bambini un'enorme varietà di attività divertenti, tutte ambientate negli ambienti spettacolari delle Alpi svizzere. I nostri monitor sono modelli di riferimento per i nostri campeggiatori, creando un ambiente amichevole, caldo e sicuro al campo e mettendo a disposizione la loro energia e il loro senso del divertimento per garantire un'atmosfera allegra ed energica.\n\nLE VOSTRE RESPONSABILITÀ\n\n• Garantire la sicurezza e il benessere dei campeggiatori durante le attività\n\n• Assumiti la piena responsabilità per i 10-12 campeggiatori, garantendo la loro sicurezza e il loro benessere\n\n• Pianificare e condurre attività ricreative, all'interno e all'esterno del campus\n\n• Fornire assistenza 24 ore su 24, 7 giorni su 7, supporto emotivo e guida ai campeggiatori\n\n• Assistere i campeggiatori, risolvere i conflitti e promuovere interazioni positive\n\n• Applicare le regole del campo e le linee guida sulla sicurezza\n\n• Agire come contatto principale per le famiglie, affrontando direttamente le preoccupazioni\n\n• Comunicare con i campeggiatori, i genitori e il personale in merito a orari e preoccupazioni\n\n• Rispondere con calma ed efficacia alle emergenze\n\nIL TUO PROFILO\n\n• Età minima di 20 anni, con cittadinanza UE o residenza svizzera\n\n• Almeno 2 anni di esperienza nella supervisione e nell'intrattenimento di bambini/ragazzi (8-17 anni)\n\n• Ottima conoscenza dell'inglese, con ulteriori competenze linguistiche come plus\n\n• Abile nella conduzione di attività quali sport, arte, teatro, danza e programmi di leadership\n\n• Dimostra leadership, un atteggiamento positivo e la capacità di mantenere la calma sotto stress\n\n• Creativo, flessibile e un forte giocatore di squadra con un'elevata capacità di carico di lavoro\n\n• Esperienza di lavoro in ambienti multiculturali\n\n• Comoda esibizione sul palco o davanti a gruppi\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 1 marzo 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
+        "en": "From 28th June to 1st August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nOur summer camp staff are enthusiastic, happy, motivated and above all, have a desire to share their spirit of fun with the children at camp. Monitors lead and share with children a huge variety of fun activities, all set in the spectacular surroundings of the Swiss Alps. Our monitors are role models for our campers, creating a friendly, warm and safe environment at camp and contributing their energy and sense of fun to ensure a happy and energetic atmosphere.\n\nYOUR RESPONSABILITIES\n\n• Ensure campers’ safety and well-being during activities\n\n• Take full responsibility for 10-12 campers, ensuring their safety and well-being\n\n• Plan and lead recreational, on-campus, and offcampus activities\n\n• Provide 24/7 care, emotional support, and guidance for campers\n\n• Assist campers, resolve conflicts, and promote positive interactions\n\n• Enforce camp rules and safety guidelines\n\n• Act as the main contact for families, addressing concerns directly\n\n• Communicate with campers, parents, and staff about schedules and concerns\n\n• Respond calmly and effectively in emergencies\n\nYOUR PROFILE\n\n• Minimum age of 20, with EU citizenship or Swiss residency\n\n• At least 2 years of experience supervising and entertaining children/teens (8-17 years old)\n\n• Fluent in English, with additional language skills as a plus\n\n• Skilled in leading activities such as sports, arts, drama, dance, and leadership programs\n\n• Demonstrates leadership, a positive attitude, and the ability to remain calm under stress\n\n• Creative, flexible, and a strong team player with a high workload capacity\n\n• Experience working in multicultural environments\n\n• Comfortable performing on stage or in front of groups\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 1 March 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+        "de": "Vom 28. Juni bis 1. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir begrüßen Kinder im Alter von 8 bis 17 Jahren aus aller Welt in einer außergewöhnlichen Umgebung, in der sie durch eine Vielzahl von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist das Erlebnis ihres Lebens, in dem internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gewachsen ist. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nDEINE MISSION\n\nUnser Personal im Sommercamp ist begeistert, glücklich, motiviert und vor allem das Bedürfnis, ihren Spaßgeist mit den Kindern im Camp zu teilen. Wachmannen leiten und teilen mit Kindern eine große Vielfalt an spaßigen Aktivitäten, die alle in der spektakulären Umgebung der Schweizer Alpen stattfinden. Unsere Monitore sind Vorbilder für unsere Camper, schaffen eine freundliche, warme und sichere Umgebung im Camp und bringen ihre Energie und ihren Spaß ein, um eine fröhliche und energiegeladene Atmosphäre zu gewährleisten.\n\nIHRE VERANTWORTUNG\n\n• Sicherstellen Sie die Sicherheit und das Wohlbefinden der Camper während der Aktivitäten\n\n• Übernimm die volle Verantwortung für 10–12 Camper und sichere deren Sicherheit und ihr Wohlbefinden\n\n• Planen und leiten Sie Freizeitaktivitäten sowie Aktivitäten auf dem Campus und außerhalb des Campus\n\n• Bieten Sie Campern rund um die Uhr Betreuung, emotionale Unterstützung und Anleitung\n\n• Unterstützen Sie Camper, lösen Sie Konflikte und fördern Sie positive Interaktionen\n\n• Setzen Sie die Campregeln und Sicherheitsrichtlinien durch\n\n• Als Hauptansprechpartner für Familien fungieren und Anliegen direkt ansprechen\n\n• Kommunizieren Sie mit Campern, Eltern und Mitarbeitern über Zeitpläne und Bedenken\n\n• Reagieren Sie in Notfällen ruhig und effektiv\n\nIHR PROFIL\n\n• Mindestalter 20 Jahre, EU-Staatsbürgerschaft oder Schweizer Wohnsitz\n\n• Mindestens 2 Jahre Erfahrung in der Betreuung und Unterhaltung von Kindern/Jugendlichen (8–17 Jahre)\n\n• Fließende Englischkenntnisse, zusätzliche Sprachkenntnisse von Vorteil\n\n• Erfahren in der Leitung von Aktivitäten wie Sport, Kunst, Theater, Tanz und Führungsprogrammen\n\n• Zeigt Führungsqualitäten, eine positive Einstellung und die Fähigkeit, unter Stress ruhig zu bleiben\n\n• Kreativ, flexibel und ein starker Teamplayer mit hoher Arbeitsbelastung\n\n• Erfahrung in der Arbeit in multikulturellen Umgebungen\n\n• Bequemes Auftreten auf der Bühne oder vor Gruppen\n\nSo bewerben Sie sich\n\nBitte senden Sie uns Ihre vollständige Bewerbung (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 1. März 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich dafür ein, das Wohlergehen von Kindern und Jugendlichen zu schützen und zu fördern. Eine polizeiliche Überprüfung ist vor der Terminvereinbarung erforderlich.",
+        "fr": "Du 28 juin au 1er août 2027\n\nÀ Beau Soleil, notre camp d'été est un immense divertissement ! Nous accueillons des enfants de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers une large gamme d'activités et d'expériences. Le camp d'été Beau Soleil est une expérience unique dans la vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre réussite réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nLe personnel de notre camp d'été est enthousiaste, heureux, motivé et, surtout, désireux de partager son esprit de plaisir avec les enfants du camp. Les moniteurs dirigent et partagent avec les enfants une grande variété d'activités ludiques, le tout dans le cadre spectaculaire des Alpes suisses. Nos moniteurs sont des modèles pour nos campeurs, créant un environnement convivial, chaleureux et sûr au camp et apportant leur énergie et leur sens du plaisir pour garantir une atmosphère heureuse et énergique.\n\nVOS RESPONSABILITÉS\n\n• Assurer la sécurité et le bien-être des campeurs pendant les activités\n\n• Assumez l'entière responsabilité des 10 à 12 campeurs, en veillant à leur sécurité et à leur bien-être\n\n• Planifier et diriger des activités récréatives, sur le campus et hors campus\n\n• Fournir des soins 24h/24 et 7j/7, un soutien émotionnel et des conseils aux campeurs\n\n• Aider les campeurs, résoudre les conflits et promouvoir les interactions positives\n\n• Appliquer les règles du camp et les consignes de sécurité\n\n• Agir en tant que contact principal pour les familles, en répondant directement aux préoccupations\n\n• Communiquer avec les campeurs, les parents et le personnel au sujet des horaires et des préoccupations\n\n• Répondre calmement et efficacement aux situations d’urgence\n\nVOTRE PROFIL\n\n• Âge minimum de 20 ans, avec citoyenneté européenne ou résidence suisse\n\n• Au moins 2 ans d'expérience dans l'encadrement et le divertissement d'enfants/adolescents (8-17 ans)\n\n• Fluent en anglais, avec des compétences linguistiques supplémentaires en plus\n\n• Compétent dans la direction d'activités telles que les sports, les arts, le théâtre, la danse et les programmes de leadership\n\n• Fait preuve de leadership, d’une attitude positive et de la capacité à rester calme sous le stress\n\n• Créatif, flexible et fort esprit d'équipe avec une capacité de charge de travail élevée\n\n• Expérience de travail dans des environnements multiculturels\n\n• À l’aise sur scène ou devant des groupes\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 1er mars 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
+      },
+      "location": "Villars-sur-Ollon",
+      "canton": "VD",
+      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
+      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-22T09:04:24.406Z",
+      "addressLocality": "Villars-sur-Ollon",
+      "addressRegion": "VD",
+      "streetAddress": "Villars-sur-Ollon",
+      "postalCode": "1884",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Istruzione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Istruzione / Scuole internazionali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
+      "jobReqId": "1465919533",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Almeno 2 anni di esperienza nella supervisione e nell'intrattenimento di bambini/ragazzi (8-17 anni)",
+          "Esperienza di lavoro in ambienti multiculturali"
+        ]
+      },
+      "previousSlugs": [
+        "summer-camp-monitor-nord-anglia-villars-sur-ollon"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
+        ],
+        "de": [
+          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
+        ],
+        "fr": [
+          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T10:34:42.765Z",
+      "salaryMin": 51000,
+      "salaryMax": 94500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51000,
+          "maxValue": 94500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-16T09:04:24.406Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1431,7 +1491,7 @@
       "slug": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
-        "en": "administrative-assistant-50-nord-anglia-education-switzerland-geneve",
+        "en": "administrative-assistant-50-nord-anglia-geneva",
         "de": "administrative-assistent-50-nord-anglia-education-switzerland-geneva",
         "fr": "assistante-administrative-nord-anglia-education-switzerland-geneva"
       },
@@ -1457,7 +1517,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Administrative-Assistant-50/1466344533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.628Z",
+      "crawledAt": "2026-12-22T09:04:24.341Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1480,7 +1540,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "administrative-assistant-50-nord-anglia-geneva"
+          "administrative-assistant-50-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
           "administrative-assistant-50-nord-anglia-geneva",
@@ -1495,7 +1555,8 @@
       },
       "previousSlugs": [
         "administrative-assistant-50-nord-anglia-geneva",
-        "assistente-aggiunto-nord-anglia-education-switzerland-geneva"
+        "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
+        "administrative-assistant-50-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.544Z",
       "salaryMin": 25600,
@@ -1512,7 +1573,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:55:39.628Z",
+      "validThrough": "2027-03-19T09:04:24.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1520,7 +1581,7 @@
       "slug": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
-        "en": "activity-leader-on-call-nord-anglia-education-switzerland-geneve",
+        "en": "activity-leader-on-call-nord-anglia-geneva",
         "de": "aktivitatsleiter-auf-abruf-nord-anglia-education-switzerland-geneva",
         "fr": "responsable-d-activite-de-garde-nord-anglia-education-switzerland-geneva"
       },
@@ -1546,7 +1607,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Activity-Leader-on-call/1466739233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.607Z",
+      "crawledAt": "2026-12-22T09:04:24.324Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1569,7 +1630,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "activity-leader-on-call-nord-anglia-geneva"
+          "activity-leader-on-call-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
           "activity-leader-on-call-nord-anglia-geneva",
@@ -1584,7 +1645,8 @@
       },
       "previousSlugs": [
         "activity-leader-on-call-nord-anglia-geneva",
-        "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva"
+        "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
+        "activity-leader-on-call-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.524Z",
       "salaryMin": 77500,
@@ -1601,7 +1663,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:55:39.607Z",
+      "validThrough": "2027-03-19T09:04:24.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1635,7 +1697,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-EHL-Administrative-Intern/1450843433/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T21:55:39.584Z",
+      "crawledAt": "2026-12-22T09:04:24.288Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1685,94 +1747,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:55:39.584Z",
+      "validThrough": "2027-01-21T09:04:24.288Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "nord-anglia-2ddaeb9dcedc",
-      "slug": "assistente-di-imbarco-2027-2028-nord-anglia-education-switzerland-villars-sur-ollon",
-      "slugByLocale": {
-        "it": "assistente-di-imbarco-2027-2028-nord-anglia-education-switzerland-villars-sur-ollon",
-        "en": "boarding-assistant-2027-2028-nord-anglia-villars-sur-ollon",
-        "de": "boarding-assistent-2027-2028-nord-anglia-education-switzerland-villars-sur-ollon",
-        "fr": "assistant-a-l-embarquement-2027-2028-nord-anglia-education-switzerland-villars-sur-ollon"
-      },
-      "company": "Nord Anglia Education Switzerland",
-      "companyKey": "nord-anglia",
-      "companyDomain": "nordangliaeducation.com",
-      "title": "Boarding Assistant 2027.2028",
-      "titleByLocale": {
-        "it": "Assistente di imbarco 2027.2028",
-        "en": "Boarding Assistant 2027.2028",
-        "de": "Boarding Assistent 2027.2028",
-        "fr": "Assistant à l'embarquement 2027.2028"
-      },
-      "description": "From September 2027 to June 2028\n\nOUR PHILOSOPHY\n\nAt Beau Soleil, we believe it’s what you do that counts. This philosophy holds true in all that we do as staff and for our students. We are a community that believes in the power of action, engagement and participation, inside and outside of the classroom.\n\nOur unique holistic education is built around four core values: Respect, Responsibility, Ambition and Determination, which provide a framework to community life for our international student body. Our students come from over sixty different countries, with diverse academic backgrounds and a wide range of future aspirations.\n\nWith curricular programmes in both English and French, students graduate with an IB or High School Diploma. Within this framework, small class sizes allow for a flexible programme and staff are encouraged and supported to bring new ideas to all that they do.\n\nOUR COMMUNITY\n\nOur location in the heart of Villars-sur-Ollon, offers an enviable lifestyle with access to skiing in the winter months and a multitude of outdoor and sporting activities throughout the year. Montreux, Lausanne and Geneva are all within easy reach for cultural adventures and inspiration.\n\nThe Beau Soleil campus is an inspiring place to work with facilities that are second to none. Our ongoing campus development and maintenence programme ensures that our students and staff thrive in an environment of which they can be rightly proud.\n\nYOUR PROFILE\n\nWe are looking for a caring, reliable and enthusiastic Boarding Assistant to join our community.\n\nWorking closely with the Housemaster/mistress (HM) and Deputy Housemaster/mistress (DHM), you will help foster a warm and supportive atmosphere — a true “home away from home” where students feel comfortable, respected and motivated to reach their full potential.\n\nAs a constant presence in the house, you will play an essential role in the daily life of our students — offering guidance, encouragement and a listening ear. Whether you are helping with studies, joining in evening activities or simply sharing everyday moments, your contribution will help make boarding life both meaningful and memorable.\n\nThis residential position offers a unique opportunity to become part of a vibrant international community and to gain valuable experience in pastoral care, education and youth development. It’s particularly suited to recent graduates or young professionals who are compassionate, responsible and eager to make a positive difference in the lives of young people.\n\nAt Beau Soleil, you’ll help shape an environment where kindness and effort are celebrated, curiosity is encouraged, and every student feels truly at home — a place where both students and staff can grow and flourish.\n\nKEY RESPONSIBILITIES\n\n• Working with the HM and DHM to ensure the successful running of the house to provide the best possible care and experience for the students in the house\n\n• Getting to know the students in the house and supporting them as individuals\n\n• Being an active, positive presence in the house during the day and evening, participating in daily boarding life, including cooking and baking and planning house activities\n\n• Assisting with house administration as required\n\n• Extensive involvement in the weekend programme\n\n• 6-8 lessons a week supporting in lessons\n\n• Supporting two activities or sports teams across the year\n\n• Overnight supervision in the Boarding House\n\n• Helping at La Sionnaire during the Winter season (chalet on the ski slopes)\n\n• Study supervision\n\n• Working alongside the Health Centre team to provide support and take students to doctors/dental appointments\n\n• Reception duties\n\n• Airport transfers\n\n• Attend weekly Training and Support Meetings\n\n• Any other duties which may be required from time to time by the School\n\nEDUCATION AND PROFESSIONAL QUALIFICATIONS\n\n• Qualified to degree level\n\n• English native speaker or high level of English comprehension. Good level of French is helpful but not essential\n\n• Good IT skills\n\nEXPERIENCE\n\n• Experience of working with young people in a residential setting is helpful but not essential\n\nPERSON SPECIFICATION\n\n• Enthusiasm and willingness to get involved in a wide variety of activities\n\n• A team player\n\n• Proactive and willing to take the initiative\n\n• Confident communication skills\n\n• Good organisation and planning skills\n\n• A good sense of humour\n\n• Ability to form good working relationships within the house team, boarding team and across the school\n\n• Willingness to follow an internal CPD programme during the course of the year\n\n• European passport holder for compliance with Swiss work permit regulations\n\nWHAT WE OFFER\n\n• A 10 month fixed contract, from September 2027 to June 2028\n\n• Accommodation is included for the duration of your contract (subject to social charges)\n\n• Food is included during term time (subject to social charges)\n\n• Basic health insurance (Lamal) is provided and paid for by the College\n\n• Full season ski pass and equipment hire provided\n\nSTART DATE\n\nFrom 01 September 2027 to 30 June 2028.\n\nHOW TO APPLY\n\nApplications should be made via Beau Soleil recruitment website, https://www.beausoleil.ch/careers and should contain a CV, letter of application and the details of two professional referees.\n\nThe closing date for applications is Sunday, 31 January 2027 .\n\nShortlisted candidates will have an initial online interview, followed by a selection weekend at Beau Soleil to experience boarding life and understand the role and commitment required.\n Collège Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. A police check is required prior to appointment.",
-      "descriptionByLocale": {
-        "it": "Dal settembre 2027 al giugno 2028 A Beau Soleil, crediamo che sia quello che fate che conta. Questa filosofia vale in tutto ciò che facciamo come personale e per i nostri studenti. Siamo una comunità che crede nel potere di azione, impegno e partecipazione, dentro e fuori della classe. La nostra formazione olistica unica è costruita intorno a quattro valori fondamentali: Rispetto, Responsabilità, Ambizione e Determinazione, che forniscono un quadro per la vita comunitaria per il nostro corpo studentesco internazionale. I nostri studenti provengono da oltre sessanta paesi diversi, con diversi background accademici e una vasta gamma di aspirazioni future. Con programmi curriculari sia in inglese che in francese, gli studenti si diplomano con un diploma di IB o High School. All'interno di questo quadro, le piccole dimensioni di classe permettono un programma flessibile e il personale è incoraggiato e sostenuto per portare nuove idee a tutto ciò che fanno. LA NOSTRA COMUNITÀ La nostra posizione nel cuore di Villars-sur-Ollon, offre uno stile di vita invidiabile con accesso allo sci nei mesi invernali e una moltitudine di attività all'aperto e sportive durante tutto l'anno. Montreux, Losanna e Ginevra sono tutti facilmente raggiungibili per avventure culturali e ispirazione. Il campus Beau Soleil è un luogo ispiratore per lavorare con strutture che non sono seconda a nessuno. Il nostro continuo programma di sviluppo e manutenzione del campus assicura che i nostri studenti e personale prosperano in un ambiente di cui possono essere giustamente orgogliosi. Il tuo progetto Stiamo cercando un assistente di imbarco affidabile ed entusiasta per unirsi alla nostra comunità. Lavorando a stretto contatto con Housemaster/mistress (HM) e Vice Housemaster/mistress (DHM), si contribuirà a promuovere un'atmosfera calda e solidale — una vera “casa lontano da casa” dove gli studenti si sentono a proprio agio, rispettati e motivati per raggiungere il loro pieno potenziale. Come costante presenza in casa, si svolgerà un ruolo essenziale nella vita quotidiana dei nostri studenti - offrendo guida, incoraggiamento e un orecchio di ascolto. Che tu stia aiutando con gli studi, unendoti alle attività serali o semplicemente condividendo i momenti quotidiani, il tuo contributo contribuirà a rendere la vita d'imbarco sia significativa che memorabile. Questa posizione residenziale offre un'opportunità unica per entrare a far parte di una vivace comunità internazionale e per acquisire una preziosa esperienza nella pastorale, nell'educazione e nello sviluppo giovanile. È particolarmente adatto a laureati recenti o giovani professionisti che sono compassionevoli, responsabili e desiderosi di fare una differenza positiva nella vita dei giovani. A Beau Soleil, contribuirete a plasmare un ambiente dove la gentilezza e lo sforzo sono celebrati, la curiosità è incoraggiata, e ogni studente si sente veramente a casa — un luogo dove sia gli studenti che il personale possono crescere e fiorire. RISPOSTE DI LAVORO\n• Lavorare con HM e DHM per garantire il successo della gestione della casa per fornire la migliore assistenza possibile e l'esperienza per gli studenti in casa\n• Conoscere gli studenti in casa e supportarli come individui\n• Essendo una presenza attiva e positiva in casa durante il giorno e la sera, partecipando alla vita di imbarco quotidiana, tra cui cucinare e cucinare e pianificare le attività della casa\n• Assistere con l'amministrazione domestica come richiesto\n• Ampia partecipazione al programma del fine settimana\n• 6-8 lezioni a settimana di supporto nelle lezioni\n• Sostenere due attività o squadre sportive durante tutto l'anno\n• Sorveglianza notturna nella Boarding House\n• Aiutare a La Sionnaire durante la stagione invernale (chalet sulle piste da sci)\n• Supervisione dello studio\n• Lavorare insieme al team del Centro Salute per fornire supporto e portare gli studenti a medici / appuntamentidentali\n• Doveri di ricezione\n• Collegamenti aeroportuali\n• Partecipa alle riunioni settimanali di formazione e sostegno\n• Eventuali altri doveri che possono essere richiesti di volta in volta dalla ISTRUZIONE E QUALIFICAZIONI PROFESSIONALI\n• Livello di qualificazione\n• Altoparlante nativo inglese o alto livello di comprensione inglese. Buon livello di francese è utile ma non essenziale\n• Buone competenze IT ESPERIENZA\n• L'esperienza di lavorare con i giovani in un ambiente residenziale è utile ma non essenziale PERSONA SPECIFICA\n• Entusiasmo e volontà di farsi coinvolgere in una vasta gamma di attività\n• Un giocatore di squadra\n• Proattivo e disposto a prendere l'iniziativa\n• Capacità di comunicazione fiduciosa\n• Buone capacità organizzative e di pianificazione\n• Un buon senso dell'umorismo\n• Capacità di formare buoni rapporti di lavoro all'interno della squadra di casa, squadra di imbarco e attraverso la scuola\n• Volontà di seguire un programma CPD interno durante il corso dell'anno\n• Porta passaporto europeo per il rispetto dei regolamenti sui permessi di lavoro svizzeri\n• Un contratto fisso di 10 mesi, da settembre 2027 a giugno 2028\n• L'alloggio è incluso per tutta la durata del contratto (a pagamento delle spese sociali)\n• Il cibo è incluso durante il periodo di tempo (soggetto a spese sociali)\n• L'assicurazione sanitaria di base (Lamal) è fornita e pagata dal College\n• Noleggio skipass e attrezzatura a stagione completa fornito START DATE Dal 01 settembre 2027 al 30 giugno 2028. COME APPLICARE Le domande devono essere effettuate tramite il sito di reclutamento Beau Soleil, https://www.beausoleil.ch/careers e dovrebbero contenere un CV, una lettera di domanda e i dettagli di due arbitri professionali. La data di chiusura delle domande è domenica 31 gennaio 2027 . I candidati a lista corta avranno una prima intervista online, seguita da un fine settimana di selezione a Beau Soleil per sperimentare la vita di imbarco e capire il ruolo e l'impegno richiesto. Collège Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Un controllo della polizia è richiesto prima dell'appuntamento.",
-        "en": "From September 2027 to June 2028\n\nOUR PHILOSOPHY\n\nAt Beau Soleil, we believe it’s what you do that counts. This philosophy holds true in all that we do as staff and for our students. We are a community that believes in the power of action, engagement and participation, inside and outside of the classroom.\n\nOur unique holistic education is built around four core values: Respect, Responsibility, Ambition and Determination, which provide a framework to community life for our international student body. Our students come from over sixty different countries, with diverse academic backgrounds and a wide range of future aspirations.\n\nWith curricular programmes in both English and French, students graduate with an IB or High School Diploma. Within this framework, small class sizes allow for a flexible programme and staff are encouraged and supported to bring new ideas to all that they do.\n\nOUR COMMUNITY\n\nOur location in the heart of Villars-sur-Ollon, offers an enviable lifestyle with access to skiing in the winter months and a multitude of outdoor and sporting activities throughout the year. Montreux, Lausanne and Geneva are all within easy reach for cultural adventures and inspiration.\n\nThe Beau Soleil campus is an inspiring place to work with facilities that are second to none. Our ongoing campus development and maintenence programme ensures that our students and staff thrive in an environment of which they can be rightly proud.\n\nYOUR PROFILE\n\nWe are looking for a caring, reliable and enthusiastic Boarding Assistant to join our community.\n\nWorking closely with the Housemaster/mistress (HM) and Deputy Housemaster/mistress (DHM), you will help foster a warm and supportive atmosphere — a true “home away from home” where students feel comfortable, respected and motivated to reach their full potential.\n\nAs a constant presence in the house, you will play an essential role in the daily life of our students — offering guidance, encouragement and a listening ear. Whether you are helping with studies, joining in evening activities or simply sharing everyday moments, your contribution will help make boarding life both meaningful and memorable.\n\nThis residential position offers a unique opportunity to become part of a vibrant international community and to gain valuable experience in pastoral care, education and youth development. It’s particularly suited to recent graduates or young professionals who are compassionate, responsible and eager to make a positive difference in the lives of young people.\n\nAt Beau Soleil, you’ll help shape an environment where kindness and effort are celebrated, curiosity is encouraged, and every student feels truly at home — a place where both students and staff can grow and flourish.\n\nKEY RESPONSIBILITIES\n\n• Working with the HM and DHM to ensure the successful running of the house to provide the best possible care and experience for the students in the house\n\n• Getting to know the students in the house and supporting them as individuals\n\n• Being an active, positive presence in the house during the day and evening, participating in daily boarding life, including cooking and baking and planning house activities\n\n• Assisting with house administration as required\n\n• Extensive involvement in the weekend programme\n\n• 6-8 lessons a week supporting in lessons\n\n• Supporting two activities or sports teams across the year\n\n• Overnight supervision in the Boarding House\n\n• Helping at La Sionnaire during the Winter season (chalet on the ski slopes)\n\n• Study supervision\n\n• Working alongside the Health Centre team to provide support and take students to doctors/dental appointments\n\n• Reception duties\n\n• Airport transfers\n\n• Attend weekly Training and Support Meetings\n\n• Any other duties which may be required from time to time by the School\n\nEDUCATION AND PROFESSIONAL QUALIFICATIONS\n\n• Qualified to degree level\n\n• English native speaker or high level of English comprehension. Good level of French is helpful but not essential\n\n• Good IT skills\n\nEXPERIENCE\n\n• Experience of working with young people in a residential setting is helpful but not essential\n\nPERSON SPECIFICATION\n\n• Enthusiasm and willingness to get involved in a wide variety of activities\n\n• A team player\n\n• Proactive and willing to take the initiative\n\n• Confident communication skills\n\n• Good organisation and planning skills\n\n• A good sense of humour\n\n• Ability to form good working relationships within the house team, boarding team and across the school\n\n• Willingness to follow an internal CPD programme during the course of the year\n\n• European passport holder for compliance with Swiss work permit regulations\n\nWHAT WE OFFER\n\n• A 10 month fixed contract, from September 2027 to June 2028\n\n• Accommodation is included for the duration of your contract (subject to social charges)\n\n• Food is included during term time (subject to social charges)\n\n• Basic health insurance (Lamal) is provided and paid for by the College\n\n• Full season ski pass and equipment hire provided\n\nSTART DATE\n\nFrom 01 September 2027 to 30 June 2028.\n\nHOW TO APPLY\n\nApplications should be made via Beau Soleil recruitment website, https://www.beausoleil.ch/careers and should contain a CV, letter of application and the details of two professional referees.\n\nThe closing date for applications is Sunday, 31 January 2027 .\n\nShortlisted candidates will have an initial online interview, followed by a selection weekend at Beau Soleil to experience boarding life and understand the role and commitment required.\nCollège Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. A police check is required prior to appointment.",
-        "de": "Von September 2027 bis Juni 2028 UNSERE PHILOSOPHIE Bei Beau Soleil glauben wir, dass es zählt, was Sie tun. Diese Philosophie gilt für alles, was wir als Mitarbeiter und für unsere Studenten tun. Wir sind eine Gemeinschaft, die an die Kraft des Handelns, des Engagements und der Beteiligung innerhalb und außerhalb des Klassenzimmers glaubt. Unsere einzigartige ganzheitliche Ausbildung basiert auf vier Kernwerten: Respekt, Verantwortung, Ehrgeiz und Entschlossenheit, die einen Rahmen für das Gemeinschaftsleben für unsere internationale Studentenschaft bieten. Unsere Studenten kommen aus über sechzig verschiedenen Ländern, mit unterschiedlichen akademischen Hintergründen und einer breiten Palette von zukünftigen Ambitionen. Mit curricularen Programmen in Englisch und Französisch absolvieren die Schüler ein IB- oder High School-Diplom. Innerhalb dieses Rahmens ermöglichen kleine Klassengrößen ein flexibles Programm, und die Mitarbeiter werden ermutigt und unterstützt, neue Ideen in all das einzubringen, was sie tun. UNSERE GEMEINSCHAFT Unsere Lage im Herzen von Villars-sur-Ollon bietet einen beneidenswerten Lebensstil mit Zugang zum Skifahren in den Wintermonaten und einer Vielzahl von Outdoor- und Sportaktivitäten das ganze Jahr über. Montreux, Lausanne und Genf sind alle leicht zu erreichen für kulturelle Abenteuer und Inspiration. Der Beau Soleil Campus ist ein inspirierender Ort, um mit Einrichtungen zu arbeiten, die unübertroffen sind. Unser fortlaufendes Campus-Entwicklungs- und Wartungsprogramm stellt sicher, dass unsere Studenten und Mitarbeiter in einem Umfeld gedeihen, auf das sie zu Recht stolz sein können. IHR PROFIL Wir suchen einen fürsorglichen, zuverlässigen und begeisterten Boarding Assistant, der unserer Community beitritt. In enger Zusammenarbeit mit dem Hausmeister / der Herrin (HM) und dem stellvertretenden Hausmeister / der Herrin (DHM) werden Sie dazu beitragen, eine warme und unterstützende Atmosphäre zu schaffen - ein echtes \"Zuhause weg von zu Hause\", in dem sich die Schüler wohl fühlen, respektiert und motiviert, ihr volles Potenzial zu entfalten. Als ständige Präsenz im Haus werden Sie eine wesentliche Rolle im täglichen Leben unserer Schüler spielen - Führung, Ermutigung und ein offenes Ohr. Egal, ob Sie mit dem Studium helfen, an Abendaktivitäten teilnehmen oder einfach alltägliche Momente teilen, Ihr Beitrag wird dazu beitragen, das Boardingleben sowohl sinnvoll als auch unvergesslich zu machen. Diese Wohnlage bietet eine einzigartige Gelegenheit, Teil einer lebendigen internationalen Gemeinschaft zu werden und wertvolle Erfahrungen in der Seelsorge, Bildung und Jugendentwicklung zu sammeln. Es eignet sich besonders für Absolventen oder junge Berufstätige, die mitfühlend, verantwortungsbewusst und bestrebt sind, das Leben junger Menschen positiv zu verändern. Bei Beau Soleil tragen Sie dazu bei, ein Umfeld zu gestalten, in dem Freundlichkeit und Anstrengung gefeiert, Neugier gefördert und jeder Schüler sich wirklich zu Hause fühlt - ein Ort, an dem sowohl Studenten als auch Mitarbeiter wachsen und gedeihen können. WICHTIGKEITEN\n• Zusammenarbeit mit der HM und der DHM, um den erfolgreichen Betrieb des Hauses zu gewährleisten und den Schülern im Haus die bestmögliche Betreuung und Erfahrung zu bieten\n• Lernen Sie die Schüler im Haus kennen und unterstützen Sie sie als Einzelpersonen\n• Eine aktive, positive Präsenz im Haus während des Tages und des Abends, Teilnahme am täglichen Boardingleben, einschließlich Kochen und Backen und Planung von Hausaktivitäten\n• Unterstützung bei der Hausverwaltung nach Bedarf\n• Umfangreiches Engagement im Wochenendprogramm\n• 6-8 Lektionen pro Woche Unterstützung im Unterricht\n• Unterstützung von zwei Aktivitäten oder Sportteams im Laufe des Jahres\n• Übernachtung im Boarding House\n• Hilfe in La Sionnaire während der Wintersaison (Chalet auf den Skipisten)\n• Studienaufsicht\n• Zusammenarbeit mit dem Health Center-Team, um Unterstützung zu bieten und Studenten zu Ärzten / Zahnarztterminen zu bringen\n• Eingangsabgaben\n• Flughafentransfers\n• Nehmen Sie an wöchentlichen Trainings- und Support-Meetings teil\n• Alle anderen Aufgaben, die von Zeit zu Zeit von der Schulbildung und der beruflichen Qualifizierung verlangt werden können\n• Qualifiziert auf Gradstufe\n• Englischer Muttersprachler oder ein hohes Maß an Englischverständnis. Gutes Französisch ist hilfreich, aber nicht unbedingt notwendig\n• Gute IT Fähigkeiten Erfahrung\n• Erfahrung in der Arbeit mit jungen Menschen in einer Wohnumgebung ist hilfreich, aber nicht unbedingt notwendig PERSON SPEZIFIKATION\n• Begeisterung und Bereitschaft, sich an einer Vielzahl von Aktivitäten zu beteiligen\n• Ein Teamplayer\n• Proaktiv und bereit, die Initiative zu ergreifen\n• Vertrauensvolle Kommunikationsfähigkeiten\n• Gute Organisation und Planungskompetenz\n• Ein guter Sinn für Humor\n• Fähigkeit, gute Arbeitsbeziehungen innerhalb des Hausteams, des Internatsteams und in der gesamten Schule aufzubauen\n• Bereitschaft, im Laufe des Jahres ein internes CPD-Programm zu verfolgen\n• Europäischer Passinhaber für die Einhaltung der schweizerischen Arbeitserlaubnisbestimmungen, WAS WIR BEFREIEN\n• Ein 10-monatiger fester Vertrag, von September 2027 bis Juni 2028\n• Die Unterkunft ist für die Dauer Ihres Vertrages inbegriffen (vorbehaltlich Sozialabgaben)\n• Essen ist während der Semesterzeit inbegriffen (abhängig von Sozialabgaben)\n• Grundkrankenversicherung (Lamal) wird vom College zur Verfügung gestellt und bezahlt\n• Vollsaison Skipass und Ausrüstungsverleih zur Verfügung gestellt START DATUM Vom 1. September 2027 bis zum 30. Juni 2028. Die Bewerbungen sollten über die Rekrutierungswebsite von Beau Soleil, https://www.beausoleil.ch/careers, erfolgen und einen Lebenslauf, ein Bewerbungsschreiben und die Angaben zu zwei professionellen Schiedsrichtern enthalten. Bewerbungsschluss ist Sonntag, der 31. Januar 2027. Die Kandidaten werden ein erstes Online-Interview haben, gefolgt von einem Auswahlwochenende bei Beau Soleil, um das Leben im Boarding zu erleben und die Rolle und das erforderliche Engagement zu verstehen. Das Collège Alpin Beau Soleil setzt sich für den Schutz und die Förderung des Wohlergehens von Kindern und Jugendlichen ein. Eine Polizeikontrolle ist vor dem Termin erforderlich.",
-        "fr": "De septembre 2027 à juin 2028 NOTRE PHILOSOPHIE Chez Beau Soleil, nous croyons que c'est ce que vous faites qui compte. Cette philosophie est vraie dans tout ce que nous faisons en tant que personnel et pour nos étudiants. Nous sommes une communauté qui croit au pouvoir d'action, d'engagement et de participation, à l'intérieur et à l'extérieur de la classe. Notre éducation holistique unique s'articule autour de quatre valeurs fondamentales : le respect, la responsabilité, l'ambition et la détermination, qui constituent un cadre de vie communautaire pour notre corps étudiant international. Nos étudiants viennent de plus d'une soixantaine de pays, avec des parcours académiques variés et un large éventail d'aspirations futures. Avec des programmes d'études en anglais et en français, les étudiants obtiennent un diplôme d'IB ou de lycée. Dans ce cadre, de petites classes permettent un programme flexible et le personnel est encouragé et soutenu pour apporter de nouvelles idées à tout ce qu'il fait. NOTRE COMMUNAUTÉ Notre emplacement au cœur de Villars-sur-Ollon offre un style de vie enviable avec un accès au ski en hiver et une multitude d'activités sportives et de plein air tout au long de l'année. Montreux, Lausanne et Genève sont tous facilement accessibles aux aventures culturelles et à l'inspiration. Le campus de Beau Soleil est un endroit inspirant pour travailler avec des installations qui sont sans pareil. Notre programme de développement et d'entretien continus du campus permet à nos étudiants et à notre personnel de prospérer dans un environnement dont ils peuvent être fiers à juste titre. VOTRE PROFIL Nous sommes à la recherche d'un adjoint à l'embarquement bienveillant, fiable et enthousiaste pour rejoindre notre communauté. En travaillant en étroite collaboration avec le maître de maison/maîtrise (HM) et le maître de maison adjoint/maîtrise (DHM), vous favoriserez une atmosphère chaleureuse et favorable, un véritable foyer loin de chez vous où les étudiants se sentent à l'aise, respectés et motivés pour atteindre leur plein potentiel. En tant que présence constante dans la maison, vous jouerez un rôle essentiel dans la vie quotidienne de nos élèves, en leur offrant conseils, encouragement et écoute. Que vous aidiez aux études, que vous participiez aux activités du soir ou que vous partagiez simplement des moments quotidiens, votre contribution aidera à rendre la vie d'embarquement à la fois significative et mémorable. Cette position résidentielle offre une occasion unique de faire partie d'une communauté internationale dynamique et d'acquérir une expérience précieuse en matière de soins pastoraux, d'éducation et de développement des jeunes. Il est particulièrement adapté aux jeunes diplômés ou aux jeunes professionnels qui sont compatissants, responsables et désireux de faire une différence positive dans la vie des jeunes. Au Beau Soleil, vous aiderez à façonner un environnement où la gentillesse et l'effort sont célébrés, la curiosité est encouragée, et chaque élève se sent vraiment chez lui, un endroit où les étudiants et le personnel peuvent grandir et prospérer. PRINCIPALES RESPONSABILITÉS\n• Travailler avec le HM et le DHM pour assurer le bon fonctionnement de la maison afin de fournir le meilleur soin et l'expérience possible aux étudiants dans la maison\n• Apprendre à connaître les élèves de la maison et les soutenir en tant qu'individus\n• Être une présence active et positive dans la maison pendant la journée et la soirée, participer à la vie quotidienne d'embarquement, y compris la cuisine et la cuisson et planifier des activités maison\n• Assistance à l'administration des logements au besoin\n• Participation importante au programme du week-end\n• 6-8 leçons par semaine de soutien aux leçons\n• Soutenir deux activités ou équipes sportives tout au long de l'année\n• Supervision de nuit au Boarding House\n• Aider à La Sionnaire pendant la saison d'hiver (chalet sur les pistes de ski)\n• Surveillance des études\n• Collaborer avec l'équipe du Centre de santé pour offrir un soutien aux étudiants et les amener à des rendez-vous de médecin ou de dentiste\n• Fonctions de réception\n• Transferts aéroportuaires\n• Assister à des réunions hebdomadaires de formation et de soutien\n• Toute autre tâche qui peut être exigée de temps à autre par l'École ET LES QUALIFICATIONS PROFESSIONNELLES\n• Qualifié au niveau du diplôme\n• Locuteur natif anglais ou niveau élevé de compréhension anglaise. Un bon niveau de français est utile mais pas essentiel\n• Bonnes compétences en TI EXPÉRIENCE\n• L'expérience de travail avec les jeunes en milieu résidentiel est utile, mais pas essentielle.\n• L'enthousiasme et la volonté de s'impliquer dans une grande variété d'activités\n• Un joueur d'équipe\n• Proactive et disposée à prendre l'initiative\n• Compétences en communication confidentielle\n• Bonne organisation et bonne planification\n• Bon sens de l'humour\n• Capacité d'établir de bonnes relations de travail au sein de l'équipe de la maison, de l'équipe d'internat et de toute l'école\n• Volonté de suivre un programme CPD interne au cours de l'année\n• Détenteur d'un passeport européen pour se conformer aux règlements suisses en matière de permis de travail\n• Un contrat de 10 mois, de septembre 2027 à juin 2028\n• L'hébergement est inclus pour la durée de votre contrat (sous réserve de charges sociales)\n• La nourriture est incluse pendant la durée (sous réserve de charges sociales)\n• L'assurance maladie de base (Lamal) est assurée et payée par l'Ordre.\n• Location de forfait de ski et d'équipement pour toute la saison fournie DATE DE START Du 1er septembre 2027 au 30 juin 2028. COMMENT S'APPLIQUER Les demandes doivent être faites sur le site Web de recrutement de Beau Soleil, à l'adresse https://www.beausoleil.ch/careers et contenir un CV, une lettre de candidature et les détails de deux arbitres professionnels. La date de clôture des demandes est le dimanche 31 janvier 2027. Les candidats présélectionnés auront une entrevue initiale en ligne, suivie d'une fin de semaine de sélection à Beau Soleil pour vivre l'embarquement et comprendre le rôle et l'engagement requis. Le Collège Alpin Beau Soleil s'engage à protéger et à promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
-      },
-      "location": "Villars-sur-Ollon",
-      "canton": "VD",
-      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Boarding-Assistant-2027_2028/1452579533/",
-      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-20T22:51:40.652Z",
-      "addressLocality": "Villars-sur-Ollon",
-      "addressRegion": "VD",
-      "streetAddress": "Villars-sur-Ollon",
-      "postalCode": "1884",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Istruzione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Istruzione / Scuole internazionali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-29T00:00:00Z",
-      "postedDate": "2026-10-29T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Boarding-Assistant-2027_2028/1452579533/",
-      "jobReqId": "1452579533",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "boarding-assistant-2027-2028-nord-anglia-villars-sur-ollon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "boarding-assistant-2027-2028-nord-anglia-villars-sur-ollon"
-        ],
-        "de": [
-          "boarding-assistant-2027-2028-nord-anglia-villars-sur-ollon"
-        ],
-        "fr": [
-          "boarding-assistant-2027-2028-nord-anglia-villars-sur-ollon"
-        ]
-      },
-      "firstSeenAt": "2026-11-02T09:28:30.622Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:51:40.652Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:47:13.711Z"
     }
   ]
 }

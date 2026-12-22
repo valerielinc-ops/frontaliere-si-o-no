@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-siloah",
-  "assembledAt": "2026-12-21T21:59:22.849Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T09:07:46.600Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "klinik-siloah-01cb5b2f7dcb",
@@ -37,7 +37,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162460319-dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation",
       "source": "Privatklinik Siloah Dedicated Parser (SMN public board PKS)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:58:22.266Z",
+      "crawledAt": "2026-12-22T09:07:42.847Z",
       "addressLocality": "Muri bei Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -55,11 +55,18 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah",
+        "dipl-pflegefachperson-hf-fh-40-100-per-la-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern",
+        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern",
+        "dipl-care-specialist-hf-fh-40-100-for-the-surgical-bed-station-privatklinik-siloah-muri-bei-bern",
+        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah-d27bf830",
+        "dipl-specialiste-des-soins-hf-fh-40-100-pour-le-poste-de-lit-chirurgical-privatklinik-siloah-muri-bei-bern",
+        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-swiss-medical-network",
+        "dipl-pflegefachperson-hf-fh-40-100-per-la-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern-5dbccb4e",
+        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern-3c97dcd6"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah-d27bf830",
-          "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah",
           "dipl-pflegefachperson-hf-fh-40-100-per-la-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern",
@@ -72,24 +79,19 @@
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern",
-          "dipl-care-specialist-hf-fh-40-100-for-the-surgical-bed-station-privatklinik-siloah-muri-bei-bern"
+          "dipl-care-specialist-hf-fh-40-100-for-the-surgical-bed-station-privatklinik-siloah-muri-bei-bern",
+          "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah-d27bf830",
+          "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern",
-          "dipl-specialiste-des-soins-hf-fh-40-100-pour-le-poste-de-lit-chirurgical-privatklinik-siloah-muri-bei-bern"
+          "dipl-specialiste-des-soins-hf-fh-40-100-pour-le-poste-de-lit-chirurgical-privatklinik-siloah-muri-bei-bern",
+          "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah",
-        "dipl-pflegefachperson-hf-fh-40-100-per-la-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern",
-        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern",
-        "dipl-care-specialist-hf-fh-40-100-for-the-surgical-bed-station-privatklinik-siloah-muri-bei-bern",
-        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-klinik-siloah-d27bf830",
-        "dipl-specialiste-des-soins-hf-fh-40-100-pour-le-poste-de-lit-chirurgical-privatklinik-siloah-muri-bei-bern",
-        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-swiss-medical-network",
-        "dipl-pflegefachperson-hf-fh-40-100-per-la-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern-5dbccb4e",
-        "dipl-pflegefachperson-hf-fh-40-100-fur-die-chirurgische-bettenstation-privatklinik-siloah-muri-bei-bern-3c97dcd6"
-      ],
       "firstSeenAt": "2026-08-25T21:43:58.452Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -105,7 +107,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:58:22.266Z",
+      "validThrough": "2027-02-17T09:07:42.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +116,7 @@
       "slugByLocale": {
         "it": "linea-operativa-80-100-privatklinik-siloah-muri-bei-bern",
         "en": "operational-line-80-100-privatklinik-siloah-muri-bei-bern",
-        "de": "op-leitung-80-100-privatklinik-siloah-muri-bei-bern",
+        "de": "op-leitung-80-100-klinik-siloah",
         "fr": "ligne-operationnelle-80-100-privatklinik-siloah-muri-bei-bern"
       },
       "company": "Privatklinik Siloah",
@@ -142,7 +144,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165732585-op-leitung-80-100-",
       "source": "Privatklinik Siloah Dedicated Parser (SMN public board PKS)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:58:22.260Z",
+      "crawledAt": "2026-12-22T09:07:42.843Z",
       "addressLocality": "Muri bei Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -162,7 +164,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "op-leitung-80-100-klinik-siloah"
+          "op-leitung-80-100-privatklinik-siloah-muri-bei-bern"
         ],
         "it": [
           "op-leitung-80-100-klinik-siloah"
@@ -175,7 +177,8 @@
         ]
       },
       "previousSlugs": [
-        "op-leitung-80-100-klinik-siloah"
+        "op-leitung-80-100-klinik-siloah",
+        "op-leitung-80-100-privatklinik-siloah-muri-bei-bern"
       ],
       "firstSeenAt": "2026-12-07T21:30:56.380Z",
       "salaryMin": 85000,
@@ -192,16 +195,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:58:22.260Z",
+      "validThrough": "2027-03-08T09:07:42.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "klinik-siloah-fa7dd03e88bb",
       "slug": "infermiere-a-diplomato-a-sss-sup-con-funzione-di-formatore-trice-professionale-80-100-privatklinik-siloah-muri-bei-bern",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
         "it": "infermiere-a-diplomato-a-sss-sup-con-funzione-di-formatore-trice-professionale-80-100-privatklinik-siloah-muri-bei-bern",
         "en": "dipl-nursing-professional-hf-fh-with-vocational-trainer-function-80-100-privatklinik-siloah-muri-bei-bern",
+        "de": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
         "fr": "dipl-infirmiere-professionnelle-hf-fh-avec-fonction-de-formateur-professionnel-80-100-privatklinik-siloah-muri-bei-bern"
       },
       "company": "Privatklinik Siloah",
@@ -210,25 +213,26 @@
       "hiringOrganizationName": "Swiss Medical Network",
       "title": "Dipl. Pflegefachperson HF/FH mit Berufsbildnerfunktion 80%-100%",
       "titleByLocale": {
-        "de": "Dipl. Pflegefachperson HF/FH mit Berufsbildnerfunktion 80%-100%",
         "it": "Infermiere/a diplomato/a SSS/SUP con funzione di formatore/trice professionale 80%-100%",
         "en": "Dipl. Nursing professional HF/FH with vocational trainer function 80%-100 %",
+        "de": "Dipl. Pflegefachperson HF/FH mit Berufsbildnerfunktion 80%-100%",
         "fr": "Dipl. Infirmière professionnelle HF/FH avec fonction de formateur professionnel 80%-100 %"
       },
       "description": "Unternehmensbeschreibung Die Privatklinik Siloah in Gümligen kommt dank ihrer langjährigen, ausgewiesenen Expertise und Kompetenz in den verschiedenen Sparten der Chirurgie im Gesundheitssektor der Region Bern eine tragende Rolle zu. Dabei setzen wir uns für eine qualitativ hochstehende, innovative und patientenorientierte Versorgung ein. Rund 50 Belegärztinnen und Belegärzte und mehr als 70 Mitarbeitende bieten Patientinnen und Patienten erstklassige medizinische Betreuung in den Fachgebieten Orthopädie, Neurochirurgie, HNO und Allgemein- und Viszeralchirurgie an. Wir sind ein aufgestelltes, motiviertes Team und suchen zur Ergänzung eine engagierte, kompetente sowie teamfähige Persönlichkeit. Stellenbeschreibung hre \n• Aufgaben - Sie behandeln und betreuen Patientinnen und Patienten auf einer chirurgischen Abteilung mit den Fachgebieten Orthopädie, Urologie, Allgemeinchirurgie, Viszeralchirurgie und HNO - Sie helfen mit bei der Sicherstellung einer individuellen und kompetenten Pflege - Als Berufsbildner/-in betreuen und unterstützen Sie die Studierenden HF sowie die Lernenden FaGe Qualifikationen Ihr Anforderungsprofil - Sie verfügen über eine Ausbildung als Pflegefachperson HF/FH und haben bereits Berufserfahrungen in einem Akutspital gesammelt - Sie sind eine selbständige, kompetente und innovative Persönlichkeit, die bereit ist, Verantwortung zu übernehmen und kooperativ in einem Team mitzuwirken - Ihre Arbeitsweise ist sorgfältig, exakt und selbständig - Gute organisatorische und kommunikative Fähigkeiten zeichnen Sie aus - Für Interessent/innen geeignet, die in die Berufsbildung einsteigen und einen Berufsbildner/innen-Kurs besuchen möchten Zusätzliche Informationen Unser Angebot - Ein tolles Team, in dem hohe Pflegequalität und eine gute Zusammenarbeit grossgeschrieben wird - Interessante, vielseitige und verantwortungsvolle Tätigkeiten - Entwicklungsmöglichkeiten in einem expandierenden Arbeitsumfeld - Breites Angebot an Aus- und Weiterbildungskursen - Kindertagesstätte direkt auf dem Siloah-Areal - Mindestens 5 Wochen Ferien - 5 bezahlte Umkleidetage - 2 zusätzliche Ferien-Flexitage - Fr. 50.- Flexibonus bei einer Übernahme von ungeplanten Diensten innert 5 Tagen vor dem Einsatz - Fünfliber Menü im Bistro - Vergünstigter Zugang zum Fitnessraum und weitere Fringe Benefits Für zusätzliche Informationen steht Ihnen Frau Kim-Sina Meyer, Leitung Pflege, Telefon +41 31 958 10 21, gerne zur Verfügung.",
       "descriptionByLocale": {
-        "de": "Unternehmensbeschreibung Die Privatklinik Siloah in Gümligen kommt dank ihrer langjährigen, ausgewiesenen Expertise und Kompetenz in den verschiedenen Sparten der Chirurgie im Gesundheitssektor der Region Bern eine tragende Rolle zu. Dabei setzen wir uns für eine qualitativ hochstehende, innovative und patientenorientierte Versorgung ein. Rund 50 Belegärztinnen und Belegärzte und mehr als 70 Mitarbeitende bieten Patientinnen und Patienten erstklassige medizinische Betreuung in den Fachgebieten Orthopädie, Neurochirurgie, HNO und Allgemein- und Viszeralchirurgie an. Wir sind ein aufgestelltes, motiviertes Team und suchen zur Ergänzung eine engagierte, kompetente sowie teamfähige Persönlichkeit. Stellenbeschreibung hre \n• Aufgaben - Sie behandeln und betreuen Patientinnen und Patienten auf einer chirurgischen Abteilung mit den Fachgebieten Orthopädie, Urologie, Allgemeinchirurgie, Viszeralchirurgie und HNO - Sie helfen mit bei der Sicherstellung einer individuellen und kompetenten Pflege - Als Berufsbildner/-in betreuen und unterstützen Sie die Studierenden HF sowie die Lernenden FaGe Qualifikationen Ihr Anforderungsprofil - Sie verfügen über eine Ausbildung als Pflegefachperson HF/FH und haben bereits Berufserfahrungen in einem Akutspital gesammelt - Sie sind eine selbständige, kompetente und innovative Persönlichkeit, die bereit ist, Verantwortung zu übernehmen und kooperativ in einem Team mitzuwirken - Ihre Arbeitsweise ist sorgfältig, exakt und selbständig - Gute organisatorische und kommunikative Fähigkeiten zeichnen Sie aus - Für Interessent/innen geeignet, die in die Berufsbildung einsteigen und einen Berufsbildner/innen-Kurs besuchen möchten Zusätzliche Informationen Unser Angebot - Ein tolles Team, in dem hohe Pflegequalität und eine gute Zusammenarbeit grossgeschrieben wird - Interessante, vielseitige und verantwortungsvolle Tätigkeiten - Entwicklungsmöglichkeiten in einem expandierenden Arbeitsumfeld - Breites Angebot an Aus- und Weiterbildungskursen - Kindertagesstätte direkt auf dem Siloah-Areal - Mindestens 5 Wochen Ferien - 5 bezahlte Umkleidetage - 2 zusätzliche Ferien-Flexitage - Fr. 50.- Flexibonus bei einer Übernahme von ungeplanten Diensten innert 5 Tagen vor dem Einsatz - Fünfliber Menü im Bistro - Vergünstigter Zugang zum Fitnessraum und weitere Fringe Benefits Für zusätzliche Informationen steht Ihnen Frau Kim-Sina Meyer, Leitung Pflege, Telefon +41 31 958 10 21, gerne zur Verfügung.",
         "it": "La clinica privata di Siloah a Gümligen svolge un ruolo chiave grazie alla sua lunga, comprovata competenza e competenza nei vari campi di intervento nel settore sanitario della regione di Berna. Siamo impegnati nella cura di alta qualità, innovativa e orientata al paziente. Circa 50 medici e più di 70 dipendenti offrono ai pazienti cure mediche di prima classe nei campi dell'ortopedia, neurochirurgia, ENT e chirurgia generale e viscerale. Siamo un team consolidato, motivato e stiamo cercando una personalità impegnata, competente e responsabile del team per completarlo. Descrizione del lavoro hre\n• Compiti\n- Trattano e curano i pazienti in un reparto chirurgico con i campi di ortopedia, urologia, chirurgia generale, chirurgia viscerale e ENT\n- Aiutano a garantire cure individuali e competenti\n- Come formatore professionale, supervisioni e supporti gli studenti HF e le qualifiche di apprendimento FaGe il tuo profilo di requisiti\n- Hai la formazione come infermiera HF/FH e hai già acquisito esperienza professionale in un ospedale acuto\n- Sei una personalità indipendente, competente e innovativa che è pronta ad assumersi la responsabilità e lavorare in collaborazione in un team\n- Il loro modo di lavorare è attento, esatto e indipendente\n- Buone capacità organizzative e di comunicazione ti distinguono\n- Adatto agli interessati che entrano nella formazione professionale e desiderano frequentare un corso di formazione professionale Informazioni aggiuntive La nostra offerta\n- Un grande team, in cui l'alta qualità della cura e una buona cooperazione è importante\n- Attività interessanti, versatili e responsabili\n- Opportunità di sviluppo in un ambiente di lavoro in espansione\n- Ampia gamma di corsi di formazione\n- Centro di assistenza direttamente sul sito di Siloah\n- Almeno 5 settimane di vacanza\n- 5 spogliatoi a pagamento\n- 2 maggiore flessibilità di vacanza\n- P. 50.- Flexibonus per l'acquisizione di servizi non pianificati entro 5 giorni prima dell'uso\n- Cinque libre menu nel bistro\n- Per ulteriori informazioni, la signora Kim-Sina Meyer, responsabile della cura, telefono +41 31 958 10 21, è a vostra disposizione.",
         "en": "The Siloah private clinic in Gümligen plays a key role thanks to its long-standing, proven expertise and competence in the various fields of surgery in the health sector of the Berne region. We are committed to high-quality, innovative and patient-oriented care. Around 50 medical doctors and more than 70 employees offer patients first-class medical care in the fields of orthopedics, neurosurgery, ENT and general and visceral surgery. We are an established, motivated team and are looking for a committed, competent and team-capable personality to complement it. Job description hre\n• Tasks\n- They treat and care for patients in a surgical department with the fields of orthopedics, urology, general surgery, visceral surgery and ENT\n- They help to ensure individual and competent care\n- As a vocational trainer, you supervise and support the students HF as well as the learning FaGe qualifications your requirement profile\n- You have training as a nurse HF/FH and have already gained professional experience in an acute hospital\n- You are an independent, competent and innovative personality who is ready to take on responsibility and work cooperatively in a team\n- Their way of working is careful, exact and independent\n- Good organizational and communication skills distinguish you\n- Suitable for interested parties who are entering vocational training and would like to attend a vocational trainer course Additional information Our offer\n- A great team, in which high quality of care and a good cooperation is important\n- Interesting, versatile and responsible activities\n- Development opportunities in an expanding working environment\n- Broad range of training courses\n- Daycare center directly on the Siloah site\n- At least 5 weeks of vacation\n- 5 paid changing rooms\n- 2 additional holiday flexibility\n- Fr. 50.- Flexibonus for a takeover of unplanned services within 5 days before use\n- Five libre menu in the bistro\n- Discounted access to the fitness room and other Fringe Benefits For additional information, Mrs. Kim-Sina Meyer, Head of Care, telephone +41 31 958 10 21, is at your disposal.",
+        "de": "Unternehmensbeschreibung Die Privatklinik Siloah in Gümligen kommt dank ihrer langjährigen, ausgewiesenen Expertise und Kompetenz in den verschiedenen Sparten der Chirurgie im Gesundheitssektor der Region Bern eine tragende Rolle zu. Dabei setzen wir uns für eine qualitativ hochstehende, innovative und patientenorientierte Versorgung ein. Rund 50 Belegärztinnen und Belegärzte und mehr als 70 Mitarbeitende bieten Patientinnen und Patienten erstklassige medizinische Betreuung in den Fachgebieten Orthopädie, Neurochirurgie, HNO und Allgemein- und Viszeralchirurgie an. Wir sind ein aufgestelltes, motiviertes Team und suchen zur Ergänzung eine engagierte, kompetente sowie teamfähige Persönlichkeit. Stellenbeschreibung hre \n• Aufgaben - Sie behandeln und betreuen Patientinnen und Patienten auf einer chirurgischen Abteilung mit den Fachgebieten Orthopädie, Urologie, Allgemeinchirurgie, Viszeralchirurgie und HNO - Sie helfen mit bei der Sicherstellung einer individuellen und kompetenten Pflege - Als Berufsbildner/-in betreuen und unterstützen Sie die Studierenden HF sowie die Lernenden FaGe Qualifikationen Ihr Anforderungsprofil - Sie verfügen über eine Ausbildung als Pflegefachperson HF/FH und haben bereits Berufserfahrungen in einem Akutspital gesammelt - Sie sind eine selbständige, kompetente und innovative Persönlichkeit, die bereit ist, Verantwortung zu übernehmen und kooperativ in einem Team mitzuwirken - Ihre Arbeitsweise ist sorgfältig, exakt und selbständig - Gute organisatorische und kommunikative Fähigkeiten zeichnen Sie aus - Für Interessent/innen geeignet, die in die Berufsbildung einsteigen und einen Berufsbildner/innen-Kurs besuchen möchten Zusätzliche Informationen Unser Angebot - Ein tolles Team, in dem hohe Pflegequalität und eine gute Zusammenarbeit grossgeschrieben wird - Interessante, vielseitige und verantwortungsvolle Tätigkeiten - Entwicklungsmöglichkeiten in einem expandierenden Arbeitsumfeld - Breites Angebot an Aus- und Weiterbildungskursen - Kindertagesstätte direkt auf dem Siloah-Areal - Mindestens 5 Wochen Ferien - 5 bezahlte Umkleidetage - 2 zusätzliche Ferien-Flexitage - Fr. 50.- Flexibonus bei einer Übernahme von ungeplanten Diensten innert 5 Tagen vor dem Einsatz - Fünfliber Menü im Bistro - Vergünstigter Zugang zum Fitnessraum und weitere Fringe Benefits Für zusätzliche Informationen steht Ihnen Frau Kim-Sina Meyer, Leitung Pflege, Telefon +41 31 958 10 21, gerne zur Verfügung.",
         "fr": "La clinique privée Siloah de Gümligen joue un rôle clé grâce à son expertise et sa compétence éprouvées dans les différents domaines de la chirurgie dans le secteur de la santé de la région de Berne. Nous nous engageons à offrir des soins de qualité, innovants et axés sur le patient. Environ 50 médecins et plus de 70 employés offrent des soins médicaux de première classe aux patients dans les domaines de l'orthopédie, de la neurochirurgie, de l'ENT et de la chirurgie générale et viscérale. Nous sommes une équipe établie, motivée et sommes à la recherche d'une personnalité engagée, compétente et capable d'équipe pour la compléter. Description du travail\n• Tâche\n- Ils traitent et soignent les patients dans un service chirurgical dans les domaines de l'orthopédie, urologie, chirurgie générale, chirurgie viscérale et ENT\n- Ils aident à assurer des soins individuels et compétents\n- En tant que formateur professionnel, vous supervisez et soutenez les étudiants HF ainsi que les qualifications d'apprentissage FaGe votre profil d'exigence\n- Vous avez une formation en tant qu'infirmière HF/FH et avez déjà acquis une expérience professionnelle dans un hôpital aigu\n- Vous êtes une personnalité indépendante, compétente et innovante qui est prête à assumer ses responsabilités et à travailler en collaboration dans une équipe\n- Leur façon de travailler est prudente, exacte et indépendante\n- De bonnes compétences en matière d'organisation et de communication vous distinguent\n- Convient aux personnes intéressées qui suivent une formation professionnelle et souhaitent suivre un cours de formateur professionnel Informations complémentaires Notre offre\n- Une grande équipe, dans laquelle la haute qualité des soins et une bonne coopération est importante\n- Activités intéressantes, polyvalentes et responsables\n- Possibilités de développement dans un environnement de travail en expansion\n- Large gamme de cours de formation\n- Centre de garderie directement sur le site de Siloah\n- Au moins 5 semaines de vacances\n- 5 vestiaires payants\n- 2 flexibilité supplémentaire pour les vacances\n- Fr. 50.- Flexibonus pour une reprise de services imprévus dans les 5 jours précédant l'utilisation\n- Cinq menus libres dans le bistro\n- Accès réduit à la salle de fitness et autres prestations Fringe Pour plus d'informations, Mme Kim-Sina Meyer, Chef de service, téléphone +41 31 958 10 21, est à votre disposition."
       },
+      "needsRetranslation": false,
       "location": "Muri bei Bern",
       "canton": "BE",
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168188625-dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-",
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168188625-dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-",
       "source": "Privatklinik Siloah Dedicated Parser (SMN public board PKS)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:58:22.258Z",
+      "crawledAt": "2026-12-22T09:07:42.841Z",
       "addressLocality": "Muri bei Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -245,27 +249,29 @@
       "postedDate": "2026-12-21T09:22:39.629Z",
       "postingDateSource": "reported",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
+        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
         ],
         "en": [
-          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
-        ],
-        "de": [
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah"
         ],
         "fr": [
-          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah"
+        "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
+        "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
       ],
+      "firstSeenAt": "2026-09-30T21:17:08.487Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -280,9 +286,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:58:22.258Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-30T21:17:08.487Z"
+      "validThrough": "2027-03-22T09:07:42.841Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

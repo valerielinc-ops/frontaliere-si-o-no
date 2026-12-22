@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bls",
-  "assembledAt": "2026-12-21T09:55:38.495Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T09:12:19.285Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "bls-51b460542d68",
@@ -34,7 +34,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automobilmechatroniker-in/c7029b2b-7cd9-4af7-a3d8-12abd433a6ec",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:43.530Z",
+      "crawledAt": "2026-12-22T09:11:13.065Z",
       "addressLocality": "Givisiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -79,10 +79,12 @@
           "automobilmechatroniker-in-bls-ag-givisiez"
         ],
         "en": [
-          "automobilmechatroniker-in-bls-ag-givisiez"
+          "automobilmechatroniker-in-bls-ag-givisiez",
+          "automobilmechatroniker-in-bls-ch"
         ],
         "fr": [
-          "automobilmechatroniker-in-bls-ag-givisiez"
+          "automobilmechatroniker-in-bls-ag-givisiez",
+          "automobilmechatroniker-in-bls-ch"
         ]
       },
       "needsRetranslation": true,
@@ -135,7 +137,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/f4d119f5-398c-4a7a-838e-4c6f00650242",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:42.715Z",
+      "crawledAt": "2026-12-22T09:11:12.463Z",
       "addressLocality": "Givisiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -178,10 +180,12 @@
           "automatiker-in-bls-ch"
         ],
         "en": [
-          "automatiker-in-bls-ch-3"
+          "automatiker-in-bls-ch-3",
+          "automatiker-in-bls-ch"
         ],
         "fr": [
-          "automatiker-in-bls-ch-3"
+          "automatiker-in-bls-ch-3",
+          "automatiker-in-bls-ch"
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
@@ -233,7 +237,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/fahrzeugbereitsteller-in/1551113a-17b7-47ef-998b-26edfb135584",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:40.671Z",
+      "crawledAt": "2026-12-22T09:11:11.869Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -272,6 +276,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "fahrzeugbereitsteller-in-bls-ch"
+        ],
+        "en": [
+          "fahrzeugbereitsteller-in-bls-ch"
+        ],
+        "fr": [
           "fahrzeugbereitsteller-in-bls-ch"
         ]
       },
@@ -324,7 +334,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automobilmechatroniker-in/fd43f484-1b53-4d33-bb30-0e5e2eed029a",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:38.993Z",
+      "crawledAt": "2026-12-22T09:11:11.253Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -367,10 +377,12 @@
           "automobilmechatroniker-in-bls-ag-spiez"
         ],
         "en": [
-          "automobilmechatroniker-in-bls-ag-spiez"
+          "automobilmechatroniker-in-bls-ag-spiez",
+          "automobilmechatroniker-in-bls-ch"
         ],
         "fr": [
-          "automobilmechatroniker-in-bls-ag-spiez"
+          "automobilmechatroniker-in-bls-ag-spiez",
+          "automobilmechatroniker-in-bls-ch"
         ]
       },
       "needsRetranslation": true,
@@ -423,7 +435,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/baumaschinenmechaniker-in/2db798a9-a4ab-4e5a-b0aa-68a9eb566081",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:38.366Z",
+      "crawledAt": "2026-12-22T09:11:10.655Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -468,10 +480,12 @@
           "baumaschinenmechaniker-in-bls-ag-spiez"
         ],
         "en": [
-          "baumaschinenmechaniker-in-bls-ag-spiez"
+          "baumaschinenmechaniker-in-bls-ag-spiez",
+          "baumaschinenmechaniker-in-bls-ch"
         ],
         "fr": [
-          "baumaschinenmechaniker-in-bls-ag-spiez"
+          "baumaschinenmechaniker-in-bls-ag-spiez",
+          "baumaschinenmechaniker-in-bls-ch"
         ]
       },
       "needsRetranslation": true,
@@ -524,7 +538,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/0c294731-e3fd-486b-b0cd-1d3145ae20da",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:36.454Z",
+      "crawledAt": "2026-12-22T09:11:10.061Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -570,10 +584,12 @@
           "automatiker-in-bls-ch"
         ],
         "en": [
-          "automatiker-in-bls-ch-2"
+          "automatiker-in-bls-ch-2",
+          "automatiker-in-bls-ch"
         ],
         "fr": [
-          "automatiker-in-bls-ch-2"
+          "automatiker-in-bls-ch-2",
+          "automatiker-in-bls-ch"
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
@@ -592,106 +608,6 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
-    },
-    {
-      "id": "bls-11d6a28966e3",
-      "slug": "meccanico-a-di-veicoli-bls-ag-bonigen",
-      "slugByLocale": {
-        "it": "meccanico-a-di-veicoli-bls-ag-bonigen",
-        "en": "vehicle-mechanic-bls-ag-bonigen",
-        "de": "fahrzeugmechaniker-in-bls-ch",
-        "fr": "mecanicien-ne-de-vehicules-bls-ag-bonigen"
-      },
-      "company": "BLS AG",
-      "companyKey": "bls",
-      "companyDomain": "bls.ch",
-      "title": "Fahrzeugmechaniker:in",
-      "titleByLocale": {
-        "it": "Meccanico/a di veicoli",
-        "en": "Vehicle Mechanic",
-        "de": "Fahrzeugmechaniker:in",
-        "fr": "Mécanicien(ne) de véhicules"
-      },
-      "description": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-      "descriptionByLocale": {
-        "it": "La tecnologia ti eccita. In generale. Non deve sempre essere auto o camion? I nostri veicoli ferroviari sono imballati con tecnologia moderna abbinata a parti pneumatiche, idrauliche e meccaniche collaudate. In questa combinazione, i veicoli sono comodi e affidabili cava di lavoro al servizio dei nostri clienti. E voi, come parte di un team di manutenzione ben consolidato, siete un collegamento importante nella catena di trasporto.\n\nTi aspetta:\n\n• Effettuare e documentare revisioni, riparazioni e modifiche ai veicoli infrastrutturali termici\n\n• Eseguire i lavori di manutenzione e prendere le operazioni mobili\n\n• Eseguire le attività di analisi, diagnosi e test\n\n• Assegnazioni di lavoro in altre sedi BLS e fornire servizi di piquetting\n\nQuesto è ciò che portate con voi:\n\n• Allenamento meccanico-tecnico completo, ad esempio come macchinari agricoli, macchine edili o meccanica del veicolo commerciale:\n\n• Buona conoscenza meccanica, idraulica e pneumatica, conoscenza elettrica di vantaggio\n\n• Metodi di lavoro indipendenti, esatti e affidabili, nonché il desiderio di formarsi regolarmente e sono fisicamente in forma\n\n• Buona conoscenza della lingua tedesca\n\n• Titolo di guida della categoria B\n\nInformazioni sulla BLS\n\nCon quasi 4.000 dipendenti, BLS è la seconda più grande compagnia ferroviaria in Svizzera. Inoltre, siamo anche una compagnia di navigazione, un'azienda immobiliare, una ferrovia di trasporto internazionale, una compagnia di autobus e auto di trasporto in sicurezza attraverso il Lötschberg e il Simplon. Cosa ci collega? L'orgoglio di quello che facciamo ogni giorno. La mobilità ha molte sfaccettature per noi. E un sacco di lavori interessanti.",
-        "en": "Technology excites you. Generally speaking. Doesn’t it always have to be cars or trucks? Our rail vehicles are packed with modern technology paired with proven pneumatic, hydraulic and mechanical parts. In this combination, the vehicles are comfortable and reliable workhorses at the service of our customers. And you, as part of a well-established maintenance team, are an important link in the transport chain.\n\nThis is waiting for you:\n\n• Carry out and document challenging revisions, repairs and modifications to thermal infrastructure vehicles\n\n• Carry out maintenance work and take over mobile operations\n\n• Perform analysis, diagnosis and testing tasks\n\n• Working assignments at other BLS locations and providing piquetting services\n\nThis is what you bring with you:\n\n• Completed mechanical-technical training, for example as agricultural machinery, construction machinery or commercial vehicle mechanic:\n\n• Good mechanical, hydraulic and pneumatic knowledge, electrical knowledge of advantage\n\n• Independent, exact and reliable working methods as well as the desire to train yourself regularly and are physically fit\n\n• Good knowledge of German language\n\n• Category B driving licence\n\nAbout the BLS\n\nWith almost 4,000 employees, BLS is the second largest railway company in Switzerland. Moreover, we are also a shipping company, a real estate company, an international freight railway, a bus company and transport cars safely through the Lötschberg and the Simplon. What connects us? The pride of what we do every day. Mobility has many facets for us. And lots of exciting jobs.",
-        "de": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-        "fr": "La technologie vous excite. D'une manière générale. Est-ce que ça doit toujours être des voitures ou des camions ? Nos véhicules ferroviaires sont emballés avec une technologie moderne jumelée à des pièces pneumatiques, hydrauliques et mécaniques éprouvées. Dans cette combinaison, les véhicules sont confortables et fiables au service de nos clients. Et vous, dans le cadre d'une équipe de maintenance bien établie, êtes un maillon important de la chaîne de transport.\n\nCeci vous attend :\n\n• Effectuer et documenter des révisions, des réparations et des modifications difficiles aux véhicules d'infrastructure thermique\n\n• Effectuer des travaux de maintenance et reprendre les opérations mobiles\n\n• Effectuer des tâches d'analyse, de diagnostic et de test\n\n• Affectations de travail à d'autres bureaux du BLS et prestation de services de picettage\n\nVoici ce que vous apportez avec vous :\n\n• Formation mécanique et technique terminée, par exemple en machines agricoles, en machines de construction ou en mécanicien de véhicules utilitaires:\n\n• Bonne connaissance mécanique, hydraulique et pneumatique, connaissance électrique de l'avantage\n\n• Méthodes de travail indépendantes, exactes et fiables ainsi que le désir de s'entraîner régulièrement et d'être physiquement en forme\n\n• Bonne connaissance de la langue allemande\n\n• Permis de conduire de catégorie B\n\nA propos du BLS\n\nAvec près de 4 000 employés, BLS est la deuxième compagnie ferroviaire en Suisse. En outre, nous sommes également une compagnie maritime, une société immobilière, un chemin de fer international de fret, une compagnie de bus et de transport de voitures en toute sécurité à travers le Lötschberg et le Simplon. Qu'est-ce qui nous relie ? La fierté de ce que nous faisons tous les jours. La mobilité a de nombreuses facettes pour nous. Et beaucoup d'emplois passionnants."
-      },
-      "location": "Bönigen",
-      "canton": "BE",
-      "url": "https://jobs.bls.ch/offene-stellen/fahrzeugmechaniker-in/92db5fa0-b2e3-42fb-b03a-55e3b319d1b7",
-      "source": "BLS AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:34.365Z",
-      "addressLocality": "Bönigen",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3806",
-      "category": "engineering",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Trasporti / Ferrovia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-15",
-      "postedDate": "2026-10-15",
-      "postingDateSource": "reported",
-      "validThrough": "2027-01-12T23:59:59.999Z",
-      "pensum": "80-100%",
-      "salary": "88418",
-      "applyUrl": "https://jobs.bls.ch/apply/ats/92db5fa0-b2e3-42fb-b03a-55e3b319d1b7",
-      "requirements": [
-        "Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in",
-        "Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil",
-        "Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit",
-        "Gute Kenntnisse in deutscher Sprache",
-        "Führerausweis der Kategorie B"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil",
-          "Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit",
-          "Gute Kenntnisse in deutscher Sprache",
-          "Führerausweis der Kategorie B"
-        ]
-      },
-      "previousSlugs": [
-        "fahrzeugmechaniker-in-bls-ch",
-        "fahrzeugmechaniker-in-bls-ag-bonigen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fahrzeugmechaniker-in-bls-ch",
-          "fahrzeugmechaniker-in-bls-ag-bonigen"
-        ],
-        "en": [
-          "fahrzeugmechaniker-in-bls-ag-bonigen"
-        ],
-        "fr": [
-          "fahrzeugmechaniker-in-bls-ag-bonigen"
-        ]
-      },
-      "firstSeenAt": "2026-10-15T09:26:10.450Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "BE",
-      "streetAddress": "Bönigen",
-      "streetAddressSource": "to-enrich",
       "validThroughSource": "source"
     },
     {
@@ -725,7 +641,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/eisenbahnmechatroniker-in/44c605fc-4cc9-40d7-aff3-3180f0000853",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:33.767Z",
+      "crawledAt": "2026-12-22T09:11:09.441Z",
       "addressLocality": "Oberburg",
       "addressCountry": "CH",
       "country": "CH",
@@ -766,6 +682,12 @@
         "it": [
           "eisenbahnmechatroniker-in-bls-ch",
           "meccatronico-a-ferroviario-a-bls-ag-oberburg"
+        ],
+        "en": [
+          "eisenbahnmechatroniker-in-bls-ch"
+        ],
+        "fr": [
+          "eisenbahnmechatroniker-in-bls-ch"
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:55.176Z",
@@ -817,7 +739,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/f5fe3c08-5cb8-4525-a629-e1104e13d9b1",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:33.172Z",
+      "crawledAt": "2026-12-22T09:11:08.848Z",
       "addressLocality": "Oberburg",
       "addressCountry": "CH",
       "country": "CH",
@@ -858,6 +780,12 @@
         "it": [
           "automatiker-in-bls-ch",
           "automatista-bls-ag-oberburg"
+        ],
+        "en": [
+          "automatiker-in-bls-ch"
+        ],
+        "fr": [
+          "automatiker-in-bls-ch"
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
@@ -909,7 +837,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/vorarbeiter-in/3e576f40-8d9e-4ae0-ae34-5b730ceefdd6",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:31.256Z",
+      "crawledAt": "2026-12-22T09:11:08.255Z",
       "addressLocality": "Hasle bei Burgdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -1013,7 +941,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/elektroinstallateur-in/e5299e61-dc02-4c1c-92cf-0ff8cd6897b0",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:28.931Z",
+      "crawledAt": "2026-12-22T09:11:07.661Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -1058,13 +986,15 @@
           "elektroinstallateur-in-bls-ch"
         ],
         "en": [
-          "elektroinstallateur-in-bls-ag-spiez"
+          "elektroinstallateur-in-bls-ag-spiez",
+          "elektroinstallateur-in-bls-ch"
         ],
         "de": [
           "elektroinstallateur-in-bls-ag-spiez"
         ],
         "fr": [
-          "elektroinstallateur-in-bls-ag-spiez"
+          "elektroinstallateur-in-bls-ag-spiez",
+          "elektroinstallateur-in-bls-ch"
         ]
       },
       "firstSeenAt": "2026-09-09T14:06:15.744Z",
@@ -1084,106 +1014,6 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source"
-    },
-    {
-      "id": "bls-d0583afbc1ae",
-      "slug": "tecnologia-di-condizionamento-dell-aria-bls-ag-bonigen",
-      "slugByLocale": {
-        "it": "tecnologia-di-condizionamento-dell-aria-bls-ag-bonigen",
-        "en": "specialist-air-conditioning-technology-bls-ag-bonigen",
-        "de": "fachperson-klimatechnik-bls-ch",
-        "fr": "technologie-specialisee-de-climatisation-bls-ag-bonigen"
-      },
-      "company": "BLS AG",
-      "companyKey": "bls",
-      "companyDomain": "bls.ch",
-      "title": "Fachperson Klimatechnik",
-      "titleByLocale": {
-        "it": "Tecnologia di condizionamento dell'aria",
-        "en": "Specialist air conditioning technology",
-        "de": "Fachperson Klimatechnik",
-        "fr": "Technologie spécialisée de climatisation"
-      },
-      "description": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-      "descriptionByLocale": {
-        "it": "Sei affascinato dalla tecnologia? Allora adorerai i nostri treni! Perché sono molto più di acciaio e rotaie – sono veri capolavori di elettronica, meccanica e pneumatica. Con il tuo impegno, ti assicuri che il clima in ogni carrozza sia giusto – piacevolmente fresco d'estate e confortevolmente caldo in inverno. In questo modo, aiuti a garantire che i nostri passeggeri arrivino rilassati e che BLS rappresenti affidabilità e comfort.\n\nQuesto ti aspetta:\n\n• Effettuare lavori di revisione e riparazione dei sistemi di condizionamento dei nostri treni secondo specifiche precise\n\n• Padroneggiare la risoluzione dei guasti nell'area del controllo e della regolamentazione dell'aria condizionata con abilità tecnica\n\n• Crea documenti di specifica e istruzioni di lavoro per mantenere il team in onda\n\n• Ottenere il meglio dai nostri veicoli con elettronica moderna e meccanica comprovata\n\n• Garantire con affidabilità clienti soddisfatti in un team di manutenzione ben preparato\n\nCosa porti tu:\n\n• Ha completato la formazione come installatore di sistemi di refrigerazione EFZ o qualifica comparabile\n\n• Esperienza nel campo della climatizzazione, tecnologia di controllo o regolamentazione, idealmente nell'ambiente veicolare\n\n• Familiare con MS Office e strumenti digitali\n\n• Entusiasmo per il mondo affascinante della tecnologia ferroviaria\n\nI tuoi benefici – ecco cosa puoi aspettarti:\n\n• Prendi una GA travel card 2. Classe, una GA travel card 1. Classe o una carta a mezza tariffa.\n\n• Organizza liberamente le tue ore di lavoro. Promuoviamo il lavoro part-time, la condivisione di lavoro e la top e la condivisione del lavoro\n\n• È possibile acquistare da cinque a dieci giorni di ferie aggiuntivi all'anno\n\n• È disponibile per te supporto finanziario per corsi di formazione esterni, così come una gamma entusiasmante di apprendimento e corsi interni.\n\n• Sosteniamo la tua salute con eventi stagionali e corsi.\n\n• 18 giorni di congedo di paternità e 18 settimane di congedo di maternità con la possibilità di prorogarlo per altri 6 mesi come congedo non retribuito.\n\nCon quasi 4000 dipendenti, BLS è la seconda compagnia ferroviaria più grande della Svizzera. Inoltre, siamo anche una compagnia di navigazione, una società immobiliare, una ferrovia merci internazionale, una compagnia di autobus e trasportano auto in sicurezza attraverso il Lötschberg e il Simplon. Cosa ci unisce? L'orgoglio per ciò che facciamo ogni giorno. La mobilità ha molti aspetti per noi. E molti lavori entusiasmanti.",
-        "en": "Are you fascinated by technology? Then you'll love our trains! Because they are much more than steel and rails – they are true masterpieces of electronics, mechanics and pneumatics. With your commitment, you ensure that the climate in every carriage is right – pleasantly cool in summer and comfortably warm in winter. In this way, you help to ensure that our passengers arrive relaxed and that BLS stands for reliability and comfort.\n\nThis is waiting for you:\n\n• Carry out overhaul and repair work on our trains' air conditioning systems according to precise specifications\n\n• Mastering fault troubleshooting in the air conditioning control and regulation area with technical skill\n\n• Create specification documents and work instructions to keep the team running smoothly\n\n• Getting the best out of our vehicles with modern electronics and proven mechanics\n\n• Reliably ensure satisfied customers in a well-rehearsed maintenance team\n\nWhat you bring to the table:\n\n• Completed training as a refrigeration system fitter EFZ or comparable qualification\n\n• Experience in the field of air conditioning, control or regulation technology, ideally in the vehicle environment\n\n• Familiar with MS Office and digital tools\n\n• Enthusiasm for the fascinating world of railway technology\n\nYour benefits – here's what you can look forward to:\n\n• Get a GA travelcard 2. Class, a GA travelcard 1. Class or a half-fare card.\n\n• Organize your working hours freely. We promote part-time work, top and job sharing\n\n• It is possible to buy five to ten additional vacation days per year\n\n• Financial support for external training courses as well as an exciting range of internal learning and courses are available to you.\n\n• We support your health with seasonal events and courses.\n\n• 18 days of paternity leave and 18 weeks of maternity leave with the option to extend it for another 6 months as unpaid leave.\n\nWith almost 4000 employees, BLS is the second largest railway company in Switzerland. What's more, we are also a shipping company, a real estate company, an international freight railway, a bus company and transport cars safely through the Lötschberg and the Simplon. What unites us? Pride in what we do every day. Mobility has many facets for us. And many exciting jobs.",
-        "de": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-        "fr": "Êtes-vous fasciné par la technologie? Alors vous adorerez nos trains ! Parce qu'ils sont bien plus que de l'acier et des rails – ce sont de véritables chefs-d'œuvre d'électronique, de mécanique et de pneumatique. Avec votre engagement, vous veillez à ce que le climat de chaque voiture soit idéal – agréablement frais en été et agréablement chaud en hiver. De cette façon, vous contribuez à ce que nos passagers arrivent détendus et que BLS signifie fiabilité et confort.\n\nCeci vous attend :\n\n• Effectuons des travaux de révision et de réparation des systèmes de climatisation de nos trains selon les spécifications précises\n\n• Maîtriser le dépannage des pannes dans le domaine du contrôle et de la régulation de la climatisation avec une maîtrise technique\n\n• Créer des documents de cahier des charges et des instructions de travail pour assurer le bon fonctionnement de l'équipe\n\n• Tirer le meilleur parti de nos véhicules avec une électronique moderne et des mécaniques éprouvées\n\n• Assurer de manière fiable la satisfaction des clients dans une équipe de maintenance bien entraînée\n\nCe que vous apportez :\n\n• Formation en tant que monteur de systèmes de réfrigération EFZ ou qualification comparable\n\n• Expérience dans le domaine de la climatisation, des technologies de contrôle ou de régulation, idéalement dans l'environnement automobile\n\n• Familier avec MS Office et les outils numériques\n\n• Enthousiasme pour le monde fascinant de la technologie ferroviaire\n\nVos avantages – voici ce à quoi vous pouvez vous attendre :\n\n• Obtenez une carte de voyage de la Garde Générale 2. Classe, une carte de voyage de l'Assemblée générale 1. Classe ou une carte de demi-tarif.\n\n• Organisez librement vos horaires de travail. Nous promouvons le travail à temps partiel, le top et le partage des emplois\n\n• Il est possible d'acheter cinq à dix jours de congé supplémentaires par an\n\n• Un soutien financier pour des formations externes ainsi qu'une gamme enthousiasmante d'apprentissage interne et de cours sont disponibles pour vous.\n\n• Nous soutenons votre santé avec des événements et des cours saisonniers.\n\n• 18 jours de congé paternité et 18 semaines de congé maternité avec la possibilité de le prolonger de 6 mois supplémentaires en congé non payé.\n\nAvec près de 4000 employés, BLS est la deuxième plus grande compagnie ferroviaire de Suisse. De plus, nous sommes aussi une compagnie maritime, une société immobilière, un chemin de fer international de fret, une société de bus et transportons des voitures en toute sécurité à travers le Lötschberg et le Simplon. Qu'est-ce qui nous unit? La fierté de ce que nous faisons chaque jour. La mobilité a de nombreux aspects pour nous. Et de nombreux emplois passionnants."
-      },
-      "location": "Bönigen",
-      "canton": "BE",
-      "url": "https://jobs.bls.ch/offene-stellen/fachperson-klimatechnik/adfd303b-90a8-4c69-807e-475295da4b5c",
-      "source": "BLS AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:28.335Z",
-      "addressLocality": "Bönigen",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3806",
-      "category": "engineering",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Trasporti / Ferrovia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12",
-      "postedDate": "2026-11-12",
-      "postingDateSource": "reported",
-      "validThrough": "2027-02-10T09:54:28.335Z",
-      "pensum": "80-100%",
-      "applyUrl": "https://jobs.bls.ch/apply/ats/adfd303b-90a8-4c69-807e-475295da4b5c",
-      "requirements": [
-        "Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation",
-        "Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld",
-        "Vertraut im Umgang mit MS Office und digitalen Tools",
-        "Begeisterung für die faszinierende Welt der Eisenbahntechnik"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation",
-          "Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld",
-          "Vertraut im Umgang mit MS Office und digitalen Tools",
-          "Begeisterung für die faszinierende Welt der Eisenbahntechnik"
-        ]
-      },
-      "previousSlugs": [
-        "fachperson-klimatechnik-bls-ch",
-        "fachperson-klimatechnik-bls-ag-bonigen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachperson-klimatechnik-bls-ch"
-        ],
-        "en": [
-          "fachperson-klimatechnik-bls-ch"
-        ],
-        "de": [
-          "fachperson-klimatechnik-bls-ag-bonigen"
-        ],
-        "fr": [
-          "fachperson-klimatechnik-bls-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-12T22:00:10.297Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "BE",
-      "streetAddress": "Bönigen",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bls-33d8b2b9b428",
@@ -1216,7 +1046,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/berufsbilder-in-automatiker/56257a07-bc72-48bc-92eb-dea9fc243fc5",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:26.262Z",
+      "crawledAt": "2026-12-22T09:11:07.069Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -1316,7 +1146,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/it-unternehmensarchitekt-in/438ada8a-ee65-48f3-8e68-897490921dc9",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:25.664Z",
+      "crawledAt": "2026-12-22T09:11:06.460Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1357,10 +1187,12 @@
           "it-unternehmensarchitekt-in-bls-ag-bern"
         ],
         "en": [
-          "it-unternehmensarchitekt-in-bls-ag-bern"
+          "it-unternehmensarchitekt-in-bls-ag-bern",
+          "it-unternehmensarchitekt-in-bls-ch"
         ],
         "fr": [
-          "it-unternehmensarchitekt-in-bls-ag-bern"
+          "it-unternehmensarchitekt-in-bls-ag-bern",
+          "it-unternehmensarchitekt-in-bls-ch"
         ]
       },
       "previousSlugs": [
@@ -1416,7 +1248,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/unternehmensenwickler-in-als-lead-project-management-office/24df9236-4688-4707-81fa-5ad75debe9d8",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:25.070Z",
+      "crawledAt": "2026-12-22T09:11:05.838Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1514,7 +1346,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/operator-in-bahntechnik-quereinstieg/1581571d-7bed-44fe-b136-88472ef47950",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:22.681Z",
+      "crawledAt": "2026-12-22T09:11:05.213Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -1583,6 +1415,106 @@
       "validThroughSource": "source"
     },
     {
+      "id": "bls-000ffa1b6e09",
+      "slug": "responsabile-dell-acquisizione-di-terreni-bls-ag-bern",
+      "slugByLocale": {
+        "it": "responsabile-dell-acquisizione-di-terreni-bls-ag-bern",
+        "en": "land-acquisition-specialist-bls-ag-bern",
+        "de": "landerwerber-in-bls-ch",
+        "fr": "charge-e-d-acquisition-fonciere-bls-ag-bern"
+      },
+      "company": "BLS AG",
+      "companyKey": "bls",
+      "companyDomain": "bls.ch",
+      "title": "Landerwerber: in",
+      "titleByLocale": {
+        "it": "Responsabile dell’acquisizione di terreni",
+        "en": "Land Acquisition Specialist",
+        "de": "Landerwerber: in",
+        "fr": "Chargé·e d’acquisition foncière"
+      },
+      "description": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+      "descriptionByLocale": {
+        "it": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "en": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "de": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "fr": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs."
+      },
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.bls.ch/offene-stellen/landerwerber-in/9ffa37cf-e4c5-4e11-8879-adc699c5fc1d",
+      "source": "BLS AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T09:11:04.596Z",
+      "addressLocality": "Bern",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Freiburgstrasse 130",
+      "category": "Altro",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Trasporti / Ferrovia",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14",
+      "postedDate": "2026-12-14",
+      "postingDateSource": "reported",
+      "validThrough": "2027-01-03T23:59:59.999Z",
+      "pensum": "50-100%",
+      "applyUrl": "https://jobs.bls.ch/apply/ats/9ffa37cf-e4c5-4e11-8879-adc699c5fc1d",
+      "requirements": [
+        "Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)",
+        "Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen",
+        "Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil",
+        "Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln",
+        "Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen",
+        "Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen",
+          "Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil",
+          "Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln",
+          "Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen",
+          "Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen"
+        ]
+      },
+      "previousSlugs": [
+        "landerwerber-in-bls-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "landerwerber-in-bls-ch"
+        ],
+        "en": [
+          "landerwerber-in-bls-ch"
+        ],
+        "fr": [
+          "landerwerber-in-bls-ch"
+        ]
+      },
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T01:43:26.796Z",
+      "salaryMin": 94500,
+      "salaryMax": 143000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 94500,
+          "maxValue": 143000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "BE",
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "source"
+    },
+    {
       "id": "bls-6fe9385d103c",
       "slug": "tirocinante-universitario-a-in-gestione-della-customer-experience-bls-ag-bern",
       "slugByLocale": {
@@ -1613,7 +1545,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/hochschulpraktikant-in-customer-experience-management/c4b291dc-0433-4f4b-b672-7ead4a7fa942",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:12.121Z",
+      "crawledAt": "2026-12-22T09:11:03.986Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1710,7 +1642,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/senior-sap-applikations-manager-in-bw/0ffcba57-5497-4386-b9f6-ad7687fe1803",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:07.011Z",
+      "crawledAt": "2026-12-22T09:11:03.358Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1805,7 +1737,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/bauingenieur-in-kunstbauten-und-geotechnik/5d8f8e97-bdbe-4772-ad8d-a42a5d828883",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:06.386Z",
+      "crawledAt": "2026-12-22T09:11:02.737Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1903,7 +1835,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/einsatzleiter-in-intervention-feuerwehr-bls/3cddb154-3e16-4106-a25c-f8641910a7ca",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:05.740Z",
+      "crawledAt": "2026-12-22T09:11:02.105Z",
       "addressLocality": "Frutigen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1977,9 +1909,9 @@
       "id": "bls-20994840d5dc",
       "slug": "diagnostico-a-bls-ag-bonigen-2ba0ea912e",
       "slugByLocale": {
-        "de": "diagnostiker-in-bls-ch",
         "it": "diagnostico-a-bls-ag-bonigen-2ba0ea912e",
         "en": "diagnostician-in-bls-ag-bonigen",
+        "de": "diagnostiker-in-bls-ch",
         "fr": "diagnosticien-in-bls-ag-bonigen"
       },
       "company": "BLS AG",
@@ -2004,7 +1936,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/diagnostiker-in/6e50f4ee-7301-4fd2-a95b-1950067bf3e6",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T09:54:05.106Z",
+      "crawledAt": "2026-12-22T09:11:01.488Z",
       "addressLocality": "Bönigen",
       "addressCountry": "CH",
       "country": "CH",
@@ -2038,108 +1970,14 @@
           "Bereitschaft ca. 1 mal im Monat Pikettdienst zu leisten"
         ]
       },
-      "previousSlugsByLocale": {
-        "it": [
-          "diagnostiker-in-bls-ch",
-          "diagnostico-a-bls-ag-bonigen"
-        ]
-      },
       "previousSlugs": [
         "diagnostiker-in-bls-ch",
         "diagnostico-a-bls-ag-bonigen"
       ],
-      "salaryMin": 77000,
-      "salaryMax": 116500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "BE",
-      "streetAddress": "Bönigen",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-09-26T23:39:56.296Z"
-    },
-    {
-      "id": "bls-94cb060b4355",
-      "slug": "diagnostico-a-bls-ag-bonigen",
-      "slugByLocale": {
-        "it": "diagnostico-a-bls-ag-bonigen",
-        "en": "diagnostician-in-bls-ag-bonigen",
-        "de": "diagnostiker-in-bls-ch",
-        "fr": "diagnosticien-in-bls-ag-bonigen"
-      },
-      "company": "BLS AG",
-      "companyKey": "bls",
-      "companyDomain": "bls.ch",
-      "title": "Diagnostiker :in",
-      "titleByLocale": {
-        "it": "Diagnostico/a",
-        "en": "Diagnostician :in",
-        "de": "Diagnostiker :in",
-        "fr": "Diagnosticien :in"
-      },
-      "description": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Elektronik gepaart mit bewährten pneumatischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Lokalisieren von komplexen Störungen an Eisenbahnfahrzeugen und deren Komponenten\n\n• Selbständiges Ausführen von anspruchsvoller Reparatur-, Revisions- und Prüfarbeiten unter Berücksichtigung der Vorschriften\n\n• Verfolgen, beobachten und analysieren des Verlaufs von Fahrzeugstörungen und Erstellen von Berichten für die Behebung der Störungen\n\n• Enge Zusammenarbeit mit der verantwortlichen Stelle für Eisenbahntechnik\n\n• Teilnahme an den technischen Fachgruppen\n\n• Beraten, unterstützen und schulen von Teamleitenden und Mitarbeitenden\n\nDas bringst du mit:\n\n• Grundausbildung EFZ als Automobil-Mechatroniker:in Fachrichtung Nutzfahrzeuge, Landmaschinenmechaniker:in oder gleichwertiger Abschluss sowie mehrjährige Berufserfahrung\n\n• Weiterbildung im technischen Bereich\n\n• Kenntnisse in Elektrotechnik, Pneumatik, Hydraulik und Bahntechnik von Vorteil\n\n• Analytische und menschenverbindende Persönlichkeit\n\n• Bereitschaft ca. 1 mal im Monat Pikettdienst zu leisten\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-      "descriptionByLocale": {
-        "it": "La tecnica ti appassiona. E in generale. Quindi non devono per forza essere sempre auto o camion?! I nostri veicoli ferroviari sono pieni di elettronica moderna, abbinata a componenti pneumatici e meccanici collaudati. Questa combinazione rende i veicoli mezzi da lavoro confortevoli e affidabili al servizio dei nostri clienti. E tu, come parte di una squadra di manutenzione affiatata, sei un anello importante della catena di trasporto.\n\nQuesto ti aspetta:\n\n• Individuare guasti complessi nei veicoli ferroviari e nei loro componenti\n\n• Eseguire autonomamente interventi impegnativi di riparazione, revisione e controllo nel rispetto delle disposizioni\n\n• Seguire, osservare e analizzare l'andamento dei guasti ai veicoli e redigere rapporti per la loro risoluzione\n\n• Stretta collaborazione con l’ente responsabile della tecnica ferroviaria\n\n• Partecipazione ai gruppi tecnici specialistici\n\n• Consigliare, supportare e formare i responsabili dei team e i collaboratori\n\nCosa porti con te:\n\n• Formazione di base EFZ come meccatronico/a d’automobili, specializzazione veicoli commerciali, meccanico/a di macchine agricole o titolo equivalente, nonché pluriennale esperienza professionale\n\n• Formazione continua in ambito tecnico\n\n• La conoscenza di elettrotecnica, pneumatica, idraulica e tecnica ferroviaria costituisce un vantaggio\n\n• Personalità analitica e capace di mettere in relazione le persone\n\n• Disponibilità a svolgere il servizio di picchetto circa 1 volta al mese\n\nI tuoi vantaggi – ecco cosa ti aspetta:\n\n• Ottieni un abbonamento generale (GA) 2. Ottimo, un GA 1. Classe o un abbonamento metà-prezzo.\n\n• Organizza liberamente il tuo orario di lavoro. Promuoviamo il lavoro a tempo parziale, il top sharing e il job sharing\n\n• È possibile acquistare da cinque a dieci giorni di ferie aggiuntivi all’anno\n\n• Hai a disposizione un sostegno finanziario per la formazione continua esterna, oltre a un’interessante offerta interna di apprendimento e corsi.\n\n• Con eventi e corsi stagionali sosteniamo la tua salute.\n\n• 18 giorni di congedo di paternità e 18 settimane di congedo di maternità, con la possibilità di prolungarlo di ulteriori 6 mesi come congedo non retribuito.\n\nInformazioni su BLS\n\nCon quasi 4000 collaboratrici e collaboratori, BLS è la seconda più grande impresa ferroviaria della Svizzera. E non solo: siamo anche una compagnia di navigazione, una società immobiliare, un’impresa ferroviaria internazionale per il trasporto merci, un’azienda di autobus e trasportiamo auto in tutta sicurezza attraverso il Lötschberg e il Sempione. Cosa ci accomuna? L’orgoglio per ciò che facciamo ogni giorno. Per noi la mobilità ha molte sfaccettature. E tanti lavori stimolanti.",
-        "en": "Engineering fascinates you. In general, that is. So it doesn't always have to be cars or trucks?! Our rail vehicles are packed with modern electronics combined with proven pneumatic and mechanical components. This combination makes the vehicles comfortable and reliable workhorses in the service of our customers. And as part of a well-coordinated maintenance team, you are an important link in the transport chain.\n\nHere's what awaits you:\n\n• Locating complex faults in rail vehicles and their components\n\n• Independently carrying out demanding repair, overhaul and inspection work in compliance with regulations\n\n• Monitoring, observing and analyzing the progression of vehicle faults and preparing reports to resolve them\n\n• Close collaboration with the department responsible for railway technology\n\n• Participation in technical working groups\n\n• Advising, supporting and training team leaders and employees\n\nWhat you bring:\n\n• Basic vocational qualification (EFZ) as an automotive mechatronics technician specializing in commercial vehicles, agricultural machinery mechanic, or an equivalent qualification, as well as several years of professional experience\n\n• Further training in a technical field\n\n• Knowledge of electrical engineering, pneumatics, hydraulics and railway technology is an advantage\n\n• An analytical, people-oriented personality\n\n• Willingness to be on call approximately once a month\n\nYour benefits — things to look forward to:\n\n• Receive a GA travelcard 2. Great, a GA 1. Class or a half-taxabo.\n\n• Organize your working hours flexibly. We support part-time work, top sharing and job sharing\n\n• You have the option of purchasing an additional five to ten vacation days per year\n\n• Financial support for external further training and an exciting range of internal learning and courses are available to you.\n\n• We support your health with seasonal events and courses.\n\n• 18 days of paternity leave and 18 weeks of maternity leave, with the option to extend this by a further 6 months as unpaid leave.\n\nAbout BLS\n\nWith almost 4000 employees, BLS is Switzerland’s second-largest railway company. More than that: We are also a shipping company, a real estate company, an international freight railway, a bus company, and transport cars safely through the Lötschberg and the Simplon. What connects us? Pride in what we do every day. Mobility has many facets for us. And many exciting jobs.",
-        "de": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Elektronik gepaart mit bewährten pneumatischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Lokalisieren von komplexen Störungen an Eisenbahnfahrzeugen und deren Komponenten\n\n• Selbständiges Ausführen von anspruchsvoller Reparatur-, Revisions- und Prüfarbeiten unter Berücksichtigung der Vorschriften\n\n• Verfolgen, beobachten und analysieren des Verlaufs von Fahrzeugstörungen und Erstellen von Berichten für die Behebung der Störungen\n\n• Enge Zusammenarbeit mit der verantwortlichen Stelle für Eisenbahntechnik\n\n• Teilnahme an den technischen Fachgruppen\n\n• Beraten, unterstützen und schulen von Teamleitenden und Mitarbeitenden\n\nDas bringst du mit:\n\n• Grundausbildung EFZ als Automobil-Mechatroniker:in Fachrichtung Nutzfahrzeuge, Landmaschinenmechaniker:in oder gleichwertiger Abschluss sowie mehrjährige Berufserfahrung\n\n• Weiterbildung im technischen Bereich\n\n• Kenntnisse in Elektrotechnik, Pneumatik, Hydraulik und Bahntechnik von Vorteil\n\n• Analytische und menschenverbindende Persönlichkeit\n\n• Bereitschaft ca. 1 mal im Monat Pikettdienst zu leisten\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-        "fr": "La technique vous passionne. Et ce, de manière générale. Alors, il ne s’agit pas toujours forcément de voitures ou de camions, n’est-ce pas ?! Nos véhicules ferroviaires sont bourrés d’électronique moderne, associée à des composants pneumatiques et mécaniques éprouvés. Cette combinaison fait de ces véhicules des bêtes de travail confortables et fiables, au service de nos clients. Et vous, en tant que membre d’une équipe de maintenance bien rodée, êtes un maillon important de la chaîne de transport.\n\nCe qui vous attend :\n\n• Localiser des pannes complexes sur des véhicules ferroviaires et leurs composants\n\n• Exécuter de manière autonome des travaux exigeants de réparation, de révision et de contrôle, dans le respect des prescriptions\n\n• Suivre, observer et analyser l’évolution des pannes des véhicules et établir des rapports en vue de leur résolution\n\n• Collaborer étroitement avec le service responsable de la technique ferroviaire\n\n• Participer aux groupes techniques spécialisés\n\n• Conseiller, soutenir et former les responsables d’équipe et les collaborateurs\n\nCe que vous apportez :\n\n• Formation initiale CFC de mécatronicien·ne d’automobiles, spécialisation véhicules utilitaires, de mécanicien·ne en machines agricoles ou titre équivalent, ainsi que plusieurs années d’expérience professionnelle\n\n• Formation continue dans le domaine technique\n\n• Des connaissances en électrotechnique, pneumatique, hydraulique et technique ferroviaire constituent un atout\n\n• Personnalité analytique et à l’aise dans les relations humaines\n\n• Disposition à assurer un service de piquet environ 1 fois par mois\n\nVos avantages – voici ce qui vous attend :\n\n• Recevez un AG 2. Classe, une GA 1. Classe ou demi-taxabo.\n\n• Organisez librement votre temps de travail. Nous encourageons le travail à temps partiel, le partage de poste de direction et le partage d’emploi\n\n• Il est possible d’acheter cinq à dix jours de vacances supplémentaires par an.\n\n• Un soutien financier pour les formations continues externes ainsi qu’une offre interne de formation et de cours passionnante sont à votre disposition.\n\n• Nous soutenons votre santé grâce à des événements et des cours saisonniers.\n\n• 18 jours de congé de paternité et 18 semaines de congé de maternité, avec la possibilité de prolonger ce dernier de 6 mois supplémentaires sous forme de congé non rémunéré.\n\nÀ propos de BLS\n\nAvec près de 4000 collaborateurs, BLS est la deuxième plus grande entreprise ferroviaire de Suisse. Mais pas seulement : nous sommes aussi une compagnie de navigation, une société immobilière, une entreprise ferroviaire internationale de transport de marchandises, une entreprise de bus et transportons des voitures en toute sécurité à travers le Lötschberg et le Simplon. Qu’est-ce qui nous relie dans tout cela ? La fierté de ce que nous faisons chaque jour. Pour nous, la mobilité a de multiples facettes. Et elle offre de nombreux emplois passionnants."
-      },
-      "location": "Bönigen",
-      "canton": "BE",
-      "url": "https://jobs.bls.ch/offene-stellen/diagnostiker-in/6ed4c352-52be-442b-b0e2-1dca0703e59c",
-      "source": "BLS AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:54.158Z",
-      "addressLocality": "Bönigen",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3806",
-      "category": "engineering",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Trasporti / Ferrovia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-25",
-      "postedDate": "2026-11-25",
-      "postingDateSource": "reported",
-      "validThrough": "2026-12-24T23:59:59.999Z",
-      "pensum": "80-100%",
-      "salary": "101898",
-      "applyUrl": "https://jobs.bls.ch/apply/ats/6ed4c352-52be-442b-b0e2-1dca0703e59c",
-      "requirements": [
-        "Grundausbildung EFZ als Automobil-Mechatroniker:in Fachrichtung Nutzfahrzeuge, Landmaschinenmechaniker:in oder gleichwertiger Abschluss sowie mehrjährige Berufserfahrung",
-        "Weiterbildung im technischen Bereich",
-        "Kenntnisse in Elektrotechnik, Pneumatik, Hydraulik und Bahntechnik von Vorteil",
-        "Analytische und menschenverbindende Persönlichkeit",
-        "Bereitschaft ca. 1 mal im Monat Pikettdienst zu leisten"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "Weiterbildung im technischen Bereich",
-          "Kenntnisse in Elektrotechnik, Pneumatik, Hydraulik und Bahntechnik von Vorteil",
-          "Analytische und menschenverbindende Persönlichkeit",
-          "Bereitschaft ca. 1 mal im Monat Pikettdienst zu leisten"
-        ]
-      },
-      "previousSlugs": [
-        "diagnostiker-in-bls-ch",
-        "diagnostico-a-bls-ag-bonigen-dd4a0bc783"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "diagnostiker-in-bls-ch",
-          "diagnostico-a-bls-ag-bonigen-dd4a0bc783"
+          "diagnostico-a-bls-ag-bonigen"
         ],
         "en": [
           "diagnostiker-in-bls-ch"
@@ -2165,47 +2003,142 @@
       "addressRegion": "BE",
       "streetAddress": "Bönigen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:54:44.041Z"
+      "validThroughSource": "source"
     },
     {
-      "id": "bls-7400c8de8c44",
-      "slug": "addetto-a-alla-pulizia-dei-veicoli-bls-ag-bern",
+      "id": "bls-ab5797eae16a",
+      "slug": "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
       "slugByLocale": {
-        "it": "addetto-a-alla-pulizia-dei-veicoli-bls-ag-bern",
-        "en": "vehicle-cleaning-employee-bls-ag-bern",
-        "de": "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern",
-        "fr": "agent-e-de-nettoyage-de-vehicules-bls-ag-bern"
+        "de": "techniker-in-schienenfahrzeuge-bls-ch",
+        "it": "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
+        "en": "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
+        "fr": "techniker-in-schienenfahrzeuge-bls-ag-bonigen"
       },
       "company": "BLS AG",
       "companyKey": "bls",
       "companyDomain": "bls.ch",
-      "title": "Mitarbeiter:in Fahrzeugreinigung",
+      "title": "Techniker :in Schienenfahrzeuge",
       "titleByLocale": {
-        "it": "Addetto/a alla pulizia dei veicoli",
-        "en": "Vehicle Cleaning Employee",
-        "de": "Mitarbeiter:in Fahrzeugreinigung",
-        "fr": "Agent·e de nettoyage de véhicules"
+        "de": "Techniker :in Schienenfahrzeuge",
+        "it": "Techniker :in Schienenfahrzeuge",
+        "en": "Techniker :in Schienenfahrzeuge",
+        "fr": "Techniker :in Schienenfahrzeuge"
       },
-      "description": "Möchtest du unsere Busse zum Glänzen bringen? Mit deinem Einsatz sorgst du dafür, dass unsere Fahrgäste in sauberen und gepflegten Fahrzeugen unterwegs sind.\n\nDas wartet auf dich:\n\n• Du reinigst unsere Busse gemäss Reinigungskonzept und sorgst für eine sorgfältige und zuverlässige Ausführung.\n\n• Deine Einsätze finden vorwiegend abends ab ca. 20 Uhr bis nach Mitternacht statt – abhängig davon, wann die letzten Busse ins Depot zurückkehren.\n\n• Ein- bis zweimal pro Monat arbeitest du auch am Samstag und/oder Sonntag.\n\nDas bringst du mit:\n\n• Du hast Erfahrung in der Reinigung und Freude an sauberen, gepflegten Fahrzeugen.\n\n• Du bist flexibel, belastbar und bereit, zu unregelmässigen Zeiten zu arbeiten.\n\n• Du arbeitest selbstständig und sorgfältig und bist gerne Teil eines Teams.\n\n• Du kannst dich auf Deutsch mündlich und schriftlich gut verständigen.\n\n• Ein Führerausweis der Kategorie B ist von Vorteil, denn nach deinen Arbeitszeiten schläft der ÖV oft schon.\n\nÜber Busland\n\nDie Busland AG erbringt als konzessionierte Transportunternehmung öffentlichen regionalen Personenverkehr und Ortsverkehr im Emmental und Oberaargau. Aus den drei Depots Burgdorf, Langnau und Sumiswald werden 20 Linien mit über 600 Haltestellen bedient. Die 37 modernen Busse der Busland AG ergänzen die Bahn zu einer optimal abgestimmten Mobilitätskette. Der BLS-Wanderbus erschliesst in den Sommermonaten auch touristische Ziele im Emmental. In Langnau i.E. betreibt die Unternehmung die Garage Ilfis, ein Zentrum für Nutzfahrzeuge mit einer LKW-Prüfstrasse. Die Busland AG mit Geschäftssitz in Burgdorf wurde 2006 gegründet und beschäftigt heute rund 150 Mitarbeitende.",
+      "description": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
       "descriptionByLocale": {
-        "it": "Vuoi far brillare i nostri autobus? Con il vostro impegno, assicuratevi che i nostri passeggeri sono sulla strada in veicoli puliti e ben tenuti.\n\nTi aspetta:\n\n• Pulisci i nostri autobus secondo il concetto di pulizia e assicurati un'esecuzione attenta e affidabile.\n\n• Le tue scommesse si svolgeranno principalmente la sera da ca. 20 fino a mezzanotte – a seconda di quando gli ultimi autobus tornano al deposito.\n\n• Una o due volte al mese lavori anche sabato e/o domenica.\n\nQuesto è ciò che portate con voi:\n\n• Avete esperienza nella pulizia e godendo di veicoli puliti e ben tenuti.\n\n• Sei flessibile, resiliente e disposto a lavorare in tempi irregolari.\n\n• Si lavora in modo indipendente e con attenzione e piace essere parte di una squadra.\n\n• È possibile comunicare bene per via orale e per iscritto in tedesco.\n\n• Una licenza del conducente di categoria B è un vantaggio, perché i trasporti pubblici spesso dormono già dopo le ore di lavoro.\n\nVia Busland\n\nIn qualità di società di trasporto con licenza, Busland AG fornisce trasporto pubblico regionale passeggeri e trasporti locali nell'Emmental e nell'Oberaargau. Dai tre depositi Burgdorf, Langnau e Sumiswald, vengono servite 20 linee con oltre 600 fermate. I 37 moderni autobus di Busland AG completano la ferrovia ad una catena di mobilità perfettamente coordinata. L'autobus escursionistico BLS apre anche destinazioni turistiche nell'Emmental durante i mesi estivi. A Langnau i.E., la società gestisce il Garage Ilfis, un centro per veicoli commerciali con una strada di prova camion. Busland AG, con sede a Burgdorf, è stata fondata nel 2006 e oggi impiega circa 150 persone.",
-        "en": "Want to make our buses shine? With your commitment, you ensure that our passengers are on the road in clean and well-kept vehicles.\n\nThis is waiting for you:\n\n• You clean our buses according to the cleaning concept and ensure a careful and reliable execution.\n\n• Your bets will mainly take place in the evening from approx. 8 pm until after midnight – depending on when the last buses return to the depot.\n\n• Once or twice a month you also work on Saturday and/or Sunday.\n\nThis is what you bring with you:\n\n• You have experience in cleaning and enjoying clean, well-kept vehicles.\n\n• You are flexible, resilient and willing to work at irregular times.\n\n• You work independently and carefully and like to be part of a team.\n\n• You can communicate well orally and in writing in German.\n\n• A category B driver’s license is an advantage, because public transport often already sleeps after your working hours.\n\nVia Busland\n\nAs a licensed transport company, Busland AG provides public regional passenger transport and local transport in the Emmental and Oberaargau. From the three depots Burgdorf, Langnau and Sumiswald, 20 lines with over 600 stops are served. The 37 modern buses of Busland AG complement the railway to an optimally coordinated mobility chain. The BLS hiking bus also opens up tourist destinations in the Emmental during the summer months. In Langnau i.E., the company operates the Garage Ilfis, a center for commercial vehicles with a truck test road. Busland AG, headquartered in Burgdorf, was founded in 2006 and today employs around 150 people.",
-        "de": "Möchtest du unsere Busse zum Glänzen bringen? Mit deinem Einsatz sorgst du dafür, dass unsere Fahrgäste in sauberen und gepflegten Fahrzeugen unterwegs sind.\n\nDas wartet auf dich:\n\n• Du reinigst unsere Busse gemäss Reinigungskonzept und sorgst für eine sorgfältige und zuverlässige Ausführung.\n\n• Deine Einsätze finden vorwiegend abends ab ca. 20 Uhr bis nach Mitternacht statt – abhängig davon, wann die letzten Busse ins Depot zurückkehren.\n\n• Ein- bis zweimal pro Monat arbeitest du auch am Samstag und/oder Sonntag.\n\nDas bringst du mit:\n\n• Du hast Erfahrung in der Reinigung und Freude an sauberen, gepflegten Fahrzeugen.\n\n• Du bist flexibel, belastbar und bereit, zu unregelmässigen Zeiten zu arbeiten.\n\n• Du arbeitest selbstständig und sorgfältig und bist gerne Teil eines Teams.\n\n• Du kannst dich auf Deutsch mündlich und schriftlich gut verständigen.\n\n• Ein Führerausweis der Kategorie B ist von Vorteil, denn nach deinen Arbeitszeiten schläft der ÖV oft schon.\n\nÜber Busland\n\nDie Busland AG erbringt als konzessionierte Transportunternehmung öffentlichen regionalen Personenverkehr und Ortsverkehr im Emmental und Oberaargau. Aus den drei Depots Burgdorf, Langnau und Sumiswald werden 20 Linien mit über 600 Haltestellen bedient. Die 37 modernen Busse der Busland AG ergänzen die Bahn zu einer optimal abgestimmten Mobilitätskette. Der BLS-Wanderbus erschliesst in den Sommermonaten auch touristische Ziele im Emmental. In Langnau i.E. betreibt die Unternehmung die Garage Ilfis, ein Zentrum für Nutzfahrzeuge mit einer LKW-Prüfstrasse. Die Busland AG mit Geschäftssitz in Burgdorf wurde 2006 gegründet und beschäftigt heute rund 150 Mitarbeitende.",
-        "fr": "Tu veux faire briller nos bus ? Avec votre engagement, vous assurez que nos passagers sont sur la route dans des véhicules propres et bien entretenus.\n\nCeci vous attend :\n\n• Vous nettoyez nos bus selon le concept de nettoyage et assurez une exécution soignée et fiable.\n\n• Vos paris auront principalement lieu le soir à partir d'environ. 20h jusqu'après minuit – selon le retour des derniers bus au dépôt.\n\n• Une ou deux fois par mois, vous travaillez également le samedi et/ou le dimanche.\n\nVoici ce que vous apportez avec vous :\n\n• Vous avez de l'expérience dans le nettoyage et profiter de véhicules propres et bien entretenus.\n\n• Vous êtes flexible, résilient et prêt à travailler à des moments irréguliers.\n\n• Vous travaillez de manière indépendante et soigneuse et aimez faire partie d'une équipe.\n\n• Vous pouvez bien communiquer oralement et par écrit en allemand.\n\n• Un permis de conduire de catégorie B est un avantage, car les transports en commun dorment souvent déjà après vos heures de travail.\n\nVia Busland\n\nEn tant que société de transport agréée, Busland AG assure le transport public régional de voyageurs et le transport local dans l'Emmental et Oberaargau. Des trois dépôts Burgdorf, Langnau et Sumiswald, 20 lignes avec plus de 600 arrêts sont desservies. Les 37 bus modernes de Busland AG complètent le chemin de fer à une chaîne de mobilité parfaitement coordonnée. Le bus de randonnée BLS ouvre également des destinations touristiques dans l'Emmental pendant les mois d'été. À Langnau i.E., la société exploite le Garage Ilvis, un centre pour véhicules utilitaires avec une route d'essai de camion. Busland AG, basée à Burgdorf, a été fondée en 2006 et emploie aujourd'hui environ 150 personnes."
+        "de": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "it": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "en": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "fr": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs."
+      },
+      "location": "Bönigen",
+      "canton": "BE",
+      "url": "https://jobs.bls.ch/offene-stellen/techniker-in-schienenfahrzeuge/6829389f-253a-4d70-a7d7-6c69fb7e508a",
+      "source": "BLS AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T09:11:00.891Z",
+      "addressLocality": "Bönigen",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3806",
+      "category": "Tecnica",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Trasporti / Ferrovia",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-21",
+      "postedDate": "2026-12-21",
+      "postingDateSource": "reported",
+      "validThrough": "2027-03-21T09:11:00.891Z",
+      "pensum": "80-100%",
+      "applyUrl": "https://jobs.bls.ch/apply/ats/6829389f-253a-4d70-a7d7-6c69fb7e508a",
+      "requirements": [
+        "Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation",
+        "Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld",
+        "Vertraut im Umgang mit MS Office und digitalen Tools",
+        "Begeisterung für die faszinierende Welt der Eisenbahntechnik"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation",
+          "Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld",
+          "Vertraut im Umgang mit MS Office und digitalen Tools",
+          "Begeisterung für die faszinierende Welt der Eisenbahntechnik"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "techniker-in-schienenfahrzeuge-bls-ch"
+        ],
+        "en": [
+          "techniker-in-schienenfahrzeuge-bls-ch"
+        ],
+        "fr": [
+          "techniker-in-schienenfahrzeuge-bls-ch"
+        ]
+      },
+      "previousSlugs": [
+        "techniker-in-schienenfahrzeuge-bls-ch"
+      ],
+      "salaryMin": 77000,
+      "salaryMax": 116500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77000,
+          "maxValue": 116500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "BE",
+      "streetAddress": "Bönigen",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T09:11:00.891Z"
+    },
+    {
+      "id": "bls-6dca32918eb4",
+      "slug": "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch",
+      "slugByLocale": {
+        "de": "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch",
+        "it": "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch",
+        "en": "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch",
+        "fr": "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
+      },
+      "company": "BLS AG",
+      "companyKey": "bls",
+      "companyDomain": "bls.ch",
+      "title": "Projektmanager :in Strategie & Steuerung Produktion",
+      "titleByLocale": {
+        "de": "Projektmanager :in Strategie & Steuerung Produktion",
+        "it": "Projektmanager :in Strategie & Steuerung Produktion",
+        "en": "Projektmanager :in Strategie & Steuerung Produktion",
+        "fr": "Projektmanager :in Strategie & Steuerung Produktion"
+      },
+      "description": "Du führst das strategische Handlungsfeld \"Stärkung der mittel- und langfristigen Steuerungsfähigkeit\" für das operative Geschäft der BLS, von der Konzeption bis zur nachhaltigen Umsetzung. Du schaffst die Grundlagen für eine vorausschauende Produktions- und Kapazitätssteuerung, die wirtschaftliche Ausrichtung unserer Werkstätten und nachhaltiges Wachstum im Drittgeschäft. In dieser Schlüsselrolle rapportierst du direkt an die Bereichsleitung Kapazitäts- und Kostensteuerung .\n\nDas wartet auf dich:\n\n• Strategische Transformation gestalten: du verantwortest die Konzeption, Umsetzung und nachhaltige Verankerung einer integrierten mittel- und langfristigen Produktions-, Kapazitäts- und Kostensteuerung, abgestimmt auf das zukünftige Auftragsportfolio\n\n• Gemeinsam mit der Linie und Finanzen entwickelst du die notwendigen Prozesse, Datengrundlagen und digitalen Instrumente für eine vorausschauende und wirksame Steuerung\n\n• Du schaffst mit aussagekräftigen Kennzahlen Transparenz über Kapazitäten, Auslastung und Wirtschaftlichkeit und erarbeitest fundierte Entscheidungsgrundlagen\n\n• Mit konzeptionellen Grundlagen unterstützt du die Bereichsleitung bei der Weiterentwicklung des Drittkundengeschäfts\n\nDas bringst du mit:\n\n• Hochschulabschluss (Uni/FH) in Betriebswirtschaft, Ingenieurwesen oder eine vergleichbare Qualifikation, beziehungsweise entsprechende Berufserfahrung\n\n• Nachweisbare Erfolge in der Konzeption und Umsetzung komplexer Transformationsvorhaben\n\n• Erfahrung im Produktionsumfeld der Industrie oder bei Eisenbahnverkehrsunternehmen, idealerweise in der Produktionsplanung oder Kapazitätssteuerung\n\n• Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge\n\n• Leadership-Qualitäten, hohe Umsetzungskompetenz und die Fähigkeit, Veränderungen auch ohne direkte Weisungsbefugnis erfolgreich voranzutreiben\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen und alle sieben Jahre ein Sabbatical von 40 Arbeitstagen zu beziehen.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen, ein Führungskräfteentwicklungs-Programm sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+      "descriptionByLocale": {
+        "de": "Du führst das strategische Handlungsfeld \"Stärkung der mittel- und langfristigen Steuerungsfähigkeit\" für das operative Geschäft der BLS, von der Konzeption bis zur nachhaltigen Umsetzung. Du schaffst die Grundlagen für eine vorausschauende Produktions- und Kapazitätssteuerung, die wirtschaftliche Ausrichtung unserer Werkstätten und nachhaltiges Wachstum im Drittgeschäft. In dieser Schlüsselrolle rapportierst du direkt an die Bereichsleitung Kapazitäts- und Kostensteuerung .\n\nDas wartet auf dich:\n\n• Strategische Transformation gestalten: du verantwortest die Konzeption, Umsetzung und nachhaltige Verankerung einer integrierten mittel- und langfristigen Produktions-, Kapazitäts- und Kostensteuerung, abgestimmt auf das zukünftige Auftragsportfolio\n\n• Gemeinsam mit der Linie und Finanzen entwickelst du die notwendigen Prozesse, Datengrundlagen und digitalen Instrumente für eine vorausschauende und wirksame Steuerung\n\n• Du schaffst mit aussagekräftigen Kennzahlen Transparenz über Kapazitäten, Auslastung und Wirtschaftlichkeit und erarbeitest fundierte Entscheidungsgrundlagen\n\n• Mit konzeptionellen Grundlagen unterstützt du die Bereichsleitung bei der Weiterentwicklung des Drittkundengeschäfts\n\nDas bringst du mit:\n\n• Hochschulabschluss (Uni/FH) in Betriebswirtschaft, Ingenieurwesen oder eine vergleichbare Qualifikation, beziehungsweise entsprechende Berufserfahrung\n\n• Nachweisbare Erfolge in der Konzeption und Umsetzung komplexer Transformationsvorhaben\n\n• Erfahrung im Produktionsumfeld der Industrie oder bei Eisenbahnverkehrsunternehmen, idealerweise in der Produktionsplanung oder Kapazitätssteuerung\n\n• Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge\n\n• Leadership-Qualitäten, hohe Umsetzungskompetenz und die Fähigkeit, Veränderungen auch ohne direkte Weisungsbefugnis erfolgreich voranzutreiben\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen und alle sieben Jahre ein Sabbatical von 40 Arbeitstagen zu beziehen.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen, ein Führungskräfteentwicklungs-Programm sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "it": "Du führst das strategische Handlungsfeld \"Stärkung der mittel- und langfristigen Steuerungsfähigkeit\" für das operative Geschäft der BLS, von der Konzeption bis zur nachhaltigen Umsetzung. Du schaffst die Grundlagen für eine vorausschauende Produktions- und Kapazitätssteuerung, die wirtschaftliche Ausrichtung unserer Werkstätten und nachhaltiges Wachstum im Drittgeschäft. In dieser Schlüsselrolle rapportierst du direkt an die Bereichsleitung Kapazitäts- und Kostensteuerung .\n\nDas wartet auf dich:\n\n• Strategische Transformation gestalten: du verantwortest die Konzeption, Umsetzung und nachhaltige Verankerung einer integrierten mittel- und langfristigen Produktions-, Kapazitäts- und Kostensteuerung, abgestimmt auf das zukünftige Auftragsportfolio\n\n• Gemeinsam mit der Linie und Finanzen entwickelst du die notwendigen Prozesse, Datengrundlagen und digitalen Instrumente für eine vorausschauende und wirksame Steuerung\n\n• Du schaffst mit aussagekräftigen Kennzahlen Transparenz über Kapazitäten, Auslastung und Wirtschaftlichkeit und erarbeitest fundierte Entscheidungsgrundlagen\n\n• Mit konzeptionellen Grundlagen unterstützt du die Bereichsleitung bei der Weiterentwicklung des Drittkundengeschäfts\n\nDas bringst du mit:\n\n• Hochschulabschluss (Uni/FH) in Betriebswirtschaft, Ingenieurwesen oder eine vergleichbare Qualifikation, beziehungsweise entsprechende Berufserfahrung\n\n• Nachweisbare Erfolge in der Konzeption und Umsetzung komplexer Transformationsvorhaben\n\n• Erfahrung im Produktionsumfeld der Industrie oder bei Eisenbahnverkehrsunternehmen, idealerweise in der Produktionsplanung oder Kapazitätssteuerung\n\n• Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge\n\n• Leadership-Qualitäten, hohe Umsetzungskompetenz und die Fähigkeit, Veränderungen auch ohne direkte Weisungsbefugnis erfolgreich voranzutreiben\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen und alle sieben Jahre ein Sabbatical von 40 Arbeitstagen zu beziehen.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen, ein Führungskräfteentwicklungs-Programm sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "en": "Du führst das strategische Handlungsfeld \"Stärkung der mittel- und langfristigen Steuerungsfähigkeit\" für das operative Geschäft der BLS, von der Konzeption bis zur nachhaltigen Umsetzung. Du schaffst die Grundlagen für eine vorausschauende Produktions- und Kapazitätssteuerung, die wirtschaftliche Ausrichtung unserer Werkstätten und nachhaltiges Wachstum im Drittgeschäft. In dieser Schlüsselrolle rapportierst du direkt an die Bereichsleitung Kapazitäts- und Kostensteuerung .\n\nDas wartet auf dich:\n\n• Strategische Transformation gestalten: du verantwortest die Konzeption, Umsetzung und nachhaltige Verankerung einer integrierten mittel- und langfristigen Produktions-, Kapazitäts- und Kostensteuerung, abgestimmt auf das zukünftige Auftragsportfolio\n\n• Gemeinsam mit der Linie und Finanzen entwickelst du die notwendigen Prozesse, Datengrundlagen und digitalen Instrumente für eine vorausschauende und wirksame Steuerung\n\n• Du schaffst mit aussagekräftigen Kennzahlen Transparenz über Kapazitäten, Auslastung und Wirtschaftlichkeit und erarbeitest fundierte Entscheidungsgrundlagen\n\n• Mit konzeptionellen Grundlagen unterstützt du die Bereichsleitung bei der Weiterentwicklung des Drittkundengeschäfts\n\nDas bringst du mit:\n\n• Hochschulabschluss (Uni/FH) in Betriebswirtschaft, Ingenieurwesen oder eine vergleichbare Qualifikation, beziehungsweise entsprechende Berufserfahrung\n\n• Nachweisbare Erfolge in der Konzeption und Umsetzung komplexer Transformationsvorhaben\n\n• Erfahrung im Produktionsumfeld der Industrie oder bei Eisenbahnverkehrsunternehmen, idealerweise in der Produktionsplanung oder Kapazitätssteuerung\n\n• Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge\n\n• Leadership-Qualitäten, hohe Umsetzungskompetenz und die Fähigkeit, Veränderungen auch ohne direkte Weisungsbefugnis erfolgreich voranzutreiben\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen und alle sieben Jahre ein Sabbatical von 40 Arbeitstagen zu beziehen.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen, ein Führungskräfteentwicklungs-Programm sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "fr": "Du führst das strategische Handlungsfeld \"Stärkung der mittel- und langfristigen Steuerungsfähigkeit\" für das operative Geschäft der BLS, von der Konzeption bis zur nachhaltigen Umsetzung. Du schaffst die Grundlagen für eine vorausschauende Produktions- und Kapazitätssteuerung, die wirtschaftliche Ausrichtung unserer Werkstätten und nachhaltiges Wachstum im Drittgeschäft. In dieser Schlüsselrolle rapportierst du direkt an die Bereichsleitung Kapazitäts- und Kostensteuerung .\n\nDas wartet auf dich:\n\n• Strategische Transformation gestalten: du verantwortest die Konzeption, Umsetzung und nachhaltige Verankerung einer integrierten mittel- und langfristigen Produktions-, Kapazitäts- und Kostensteuerung, abgestimmt auf das zukünftige Auftragsportfolio\n\n• Gemeinsam mit der Linie und Finanzen entwickelst du die notwendigen Prozesse, Datengrundlagen und digitalen Instrumente für eine vorausschauende und wirksame Steuerung\n\n• Du schaffst mit aussagekräftigen Kennzahlen Transparenz über Kapazitäten, Auslastung und Wirtschaftlichkeit und erarbeitest fundierte Entscheidungsgrundlagen\n\n• Mit konzeptionellen Grundlagen unterstützt du die Bereichsleitung bei der Weiterentwicklung des Drittkundengeschäfts\n\nDas bringst du mit:\n\n• Hochschulabschluss (Uni/FH) in Betriebswirtschaft, Ingenieurwesen oder eine vergleichbare Qualifikation, beziehungsweise entsprechende Berufserfahrung\n\n• Nachweisbare Erfolge in der Konzeption und Umsetzung komplexer Transformationsvorhaben\n\n• Erfahrung im Produktionsumfeld der Industrie oder bei Eisenbahnverkehrsunternehmen, idealerweise in der Produktionsplanung oder Kapazitätssteuerung\n\n• Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge\n\n• Leadership-Qualitäten, hohe Umsetzungskompetenz und die Fähigkeit, Veränderungen auch ohne direkte Weisungsbefugnis erfolgreich voranzutreiben\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen und alle sieben Jahre ein Sabbatical von 40 Arbeitstagen zu beziehen.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen, ein Führungskräfteentwicklungs-Programm sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs."
       },
       "location": "Bern",
       "canton": "BE",
-      "url": "https://jobs.bls.ch/offene-stellen/mitarbeiter-in-fahrzeugreinigung/8d5e6421-9c82-43b8-a184-c963371aaa49",
+      "url": "https://jobs.bls.ch/offene-stellen/projektmanager-in-strategie-steuerung-produktion/c962334c-6466-45a4-87bd-d8ecf29c7f0f",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:52.358Z",
+      "crawledAt": "2026-12-22T09:11:00.251Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "3004",
-      "streetAddress": "Freiburgstrasse 130",
+      "streetAddress": "Europaplatz",
       "category": "Altro",
       "contract": "part-time",
       "employmentType": "PART_TIME",
@@ -2213,49 +2146,29 @@
       "sector": "Trasporti / Ferrovia",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-08",
-      "postedDate": "2026-12-08",
-      "postingDateSource": "reported",
-      "validThrough": "2027-01-06T23:59:59.999Z",
-      "pensum": "20-30%",
-      "applyUrl": "https://jobs.bls.ch/apply/ats/8d5e6421-9c82-43b8-a184-c963371aaa49",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-01-19T23:59:59.999Z",
+      "pensum": "70-100%",
+      "applyUrl": "https://jobs.bls.ch/apply/ats/c962334c-6466-45a4-87bd-d8ecf29c7f0f",
       "requirements": [
-        "Du hast Erfahrung in der Reinigung und Freude an sauberen, gepflegten Fahrzeugen.",
-        "Du bist flexibel, belastbar und bereit, zu unregelmässigen Zeiten zu arbeiten.",
-        "Du arbeitest selbstständig und sorgfältig und bist gerne Teil eines Teams.",
-        "Du kannst dich auf Deutsch mündlich und schriftlich gut verständigen.",
-        "Ein Führerausweis der Kategorie B ist von Vorteil, denn nach deinen Arbeitszeiten schläft der ÖV oft schon."
+        "Hochschulabschluss (Uni/FH) in Betriebswirtschaft, Ingenieurwesen oder eine vergleichbare Qualifikation, beziehungsweise entsprechende Berufserfahrung",
+        "Nachweisbare Erfolge in der Konzeption und Umsetzung komplexer Transformationsvorhaben",
+        "Erfahrung im Produktionsumfeld der Industrie oder bei Eisenbahnverkehrsunternehmen, idealerweise in der Produktionsplanung oder Kapazitätssteuerung",
+        "Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge",
+        "Leadership-Qualitäten, hohe Umsetzungskompetenz und die Fähigkeit, Veränderungen auch ohne direkte Weisungsbefugnis erfolgreich voranzutreiben"
       ],
       "requirementsByLocale": {
         "de": [
-          "Du hast Erfahrung in der Reinigung und Freude an sauberen, gepflegten Fahrzeugen.",
-          "Du bist flexibel, belastbar und bereit, zu unregelmässigen Zeiten zu arbeiten.",
-          "Du arbeitest selbstständig und sorgfältig und bist gerne Teil eines Teams.",
-          "Du kannst dich auf Deutsch mündlich und schriftlich gut verständigen.",
-          "Ein Führerausweis der Kategorie B ist von Vorteil, denn nach deinen Arbeitszeiten schläft der ÖV oft schon."
+          "Hochschulabschluss (Uni/FH) in Betriebswirtschaft, Ingenieurwesen oder eine vergleichbare Qualifikation, beziehungsweise entsprechende Berufserfahrung",
+          "Nachweisbare Erfolge in der Konzeption und Umsetzung komplexer Transformationsvorhaben",
+          "Erfahrung im Produktionsumfeld der Industrie oder bei Eisenbahnverkehrsunternehmen, idealerweise in der Produktionsplanung oder Kapazitätssteuerung",
+          "Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge",
+          "Leadership-Qualitäten, hohe Umsetzungskompetenz und die Fähigkeit, Veränderungen auch ohne direkte Weisungsbefugnis erfolgreich voranzutreiben"
         ]
       },
-      "previousSlugsByLocale": {
-        "de": [
-          "mitarbeiter-in-fahrzeugreinigung-bls-ch"
-        ],
-        "it": [
-          "mitarbeiter-in-fahrzeugreinigung-bls-ch",
-          "collaboratore-trice-fahrzeugreinigung-bls-ag-bern"
-        ],
-        "en": [
-          "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern"
-        ],
-        "fr": [
-          "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern"
-        ]
-      },
-      "previousSlugs": [
-        "mitarbeiter-in-fahrzeugreinigung-bls-ch",
-        "collaboratore-trice-fahrzeugreinigung-bls-ag-bern",
-        "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern"
-      ],
-      "firstSeenAt": "2026-12-08T21:22:38.441Z",
+      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -2272,110 +2185,311 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:54:44.041Z"
+      "firstSeenAt": "2026-12-22T09:11:00.251Z"
     },
     {
-      "id": "bls-000ffa1b6e09",
-      "slug": "responsabile-dell-acquisizione-di-terreni-bls-ag-bern",
+      "id": "bls-cddd130f88d4",
+      "slug": "fahrzeugmechaniker-in-bls-ag-bonigen",
       "slugByLocale": {
-        "it": "responsabile-dell-acquisizione-di-terreni-bls-ag-bern",
-        "en": "land-acquisition-specialist-bls-ag-bern",
-        "de": "landerwerber-in-bls-ch",
-        "fr": "charge-e-d-acquisition-fonciere-bls-ag-bern"
+        "de": "fahrzeugmechaniker-in-bls-ch",
+        "it": "fahrzeugmechaniker-in-bls-ag-bonigen",
+        "en": "fahrzeugmechaniker-in-bls-ag-bonigen",
+        "fr": "fahrzeugmechaniker-in-bls-ag-bonigen"
       },
       "company": "BLS AG",
       "companyKey": "bls",
       "companyDomain": "bls.ch",
-      "title": "Landerwerber: in",
+      "title": "Fahrzeugmechaniker :in",
       "titleByLocale": {
-        "it": "Responsabile dell’acquisizione di terreni",
-        "en": "Land Acquisition Specialist",
-        "de": "Landerwerber: in",
-        "fr": "Chargé·e d’acquisition foncière"
+        "de": "Fahrzeugmechaniker :in",
+        "it": "Fahrzeugmechaniker :in",
+        "en": "Fahrzeugmechaniker :in",
+        "fr": "Fahrzeugmechaniker :in"
       },
-      "description": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+      "description": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
       "descriptionByLocale": {
-        "it": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-        "en": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-        "de": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
-        "fr": "Damit wir unsere Bahninfrastruktur weiterentwickeln können, brauchen wir nicht nur gute Bauprojekte, sondern auch Menschen, die unterschiedliche Interessen zusammenbringen. Mit deinem Verhandlungsgeschick, deinem Gespür für Menschen und deinem Verständnis für rechtliche Zusammenhänge schaffst du die Voraussetzungen dafür, dass aus geplanten Infrastrukturprojekten Realität wird.\n\nDas wartet auf dich:\n\n• Übernimm die Teilprojektleitung für den Landerwerb bei Infrastrukturprojekten\n\n• Sichere Grundstücke und Rechte, die für den Ausbau und die Weiterentwicklung unserer Bahninfrastruktur benötigt werden\n\n• Begleite Plangenehmigungsverfahren in bau- und enteignungsrechtlichen Fragen\n\n• Führe eigenständig Verhandlungen und vertrete die Interessen der BLS gegenüber Nachbar:innen, Vertragspartner:innen und weiteren Anspruchsgruppen\n\n• Sei Teil eines interdisziplinären Teams bestehend aus Landerwerber:innen und Jurist:innen\n\n• Übernimm bei entsprechenden sprachlichen Kenntnissen den Landerwerb für das Grossprojekt Marin\n\nDas bringst du mit:\n\n• Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)\n\n• Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen\n\n• Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil\n\n• Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln\n\n• Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen\n\n• Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Arbeite dort, wo es für dich am besten passt. Egal ob im Homeoffice oder im Büro.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs."
+        "de": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "it": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "en": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "fr": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs."
       },
-      "location": "Bern",
+      "location": "Bönigen",
       "canton": "BE",
-      "url": "https://jobs.bls.ch/offene-stellen/landerwerber-in/9ffa37cf-e4c5-4e11-8879-adc699c5fc1d",
+      "url": "https://jobs.bls.ch/offene-stellen/fahrzeugmechaniker-in/72230b1a-f935-4e48-b55c-b803b3b82fe2",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:57:50.571Z",
-      "addressLocality": "Bern",
+      "crawledAt": "2026-12-22T09:10:59.606Z",
+      "addressLocality": "Bönigen",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Freiburgstrasse 130",
-      "category": "Altro",
+      "postalCode": "3806",
+      "category": "engineering",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
       "sector": "Trasporti / Ferrovia",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-14",
-      "postedDate": "2026-12-14",
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-03T23:59:59.999Z",
-      "pensum": "50-100%",
-      "applyUrl": "https://jobs.bls.ch/apply/ats/9ffa37cf-e4c5-4e11-8879-adc699c5fc1d",
+      "validThrough": "2027-03-21T23:59:59.999Z",
+      "pensum": "80-100%",
+      "salary": "88418",
+      "applyUrl": "https://jobs.bls.ch/apply/ats/72230b1a-f935-4e48-b55c-b803b3b82fe2",
       "requirements": [
-        "Kaufmännische, technische oder planerische Grundausbildung, idealerweise mit Bezug zu Immobilien, Bauwesen, Raumplanung oder Recht (Paralegal, HF Recht o.ä.)",
-        "Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen",
-        "Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil",
-        "Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln",
-        "Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen",
-        "Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen"
+        "Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in",
+        "Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil",
+        "Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit",
+        "Gute Kenntnisse in deutscher Sprache",
+        "Führerausweis der Kategorie B"
       ],
       "requirementsByLocale": {
         "de": [
-          "Erfahrung in Verhandlungen, Baurecht, Projektarbeit oder im Umgang mit unterschiedlichen Anspruchsgruppen",
-          "Sehr gute Deutschkenntnisse, verhandlungssichere Französischkenntnisse sind von Vorteil",
-          "Freude daran, Interessen zusammenzuführen und tragfähige Lösungen zu entwickeln",
-          "Kommunikationsstärke, Fingerspitzengefühl und gesundes Durchsetzungsvermögen",
-          "Selbstständige und strukturierte Arbeitsweise sowie die Bereitschaft, Verantwortung zu übernehmen"
-        ]
-      },
-      "previousSlugs": [
-        "landerwerber-in-bls-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "landerwerber-in-bls-ch"
-        ],
-        "en": [
-          "landerwerber-in-bls-ch"
-        ],
-        "fr": [
-          "landerwerber-in-bls-ch"
+          "Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in",
+          "Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil",
+          "Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit",
+          "Gute Kenntnisse in deutscher Sprache",
+          "Führerausweis der Kategorie B"
         ]
       },
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-18T01:43:26.796Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "previousSlugsByLocale": {
+        "it": [
+          "fahrzeugmechaniker-in-bls-ch"
+        ],
+        "en": [
+          "fahrzeugmechaniker-in-bls-ch"
+        ],
+        "fr": [
+          "fahrzeugmechaniker-in-bls-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fahrzeugmechaniker-in-bls-ch"
+      ],
+      "salaryMin": 77000,
+      "salaryMax": 116500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 77000,
+          "maxValue": 116500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
-      "streetAddressSource": "listing-source",
+      "streetAddress": "Bönigen",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-10-15T09:26:10.450Z"
+    },
+    {
+      "id": "bls-11d6a28966e3",
+      "slug": "meccanico-a-di-veicoli-bls-ag-bonigen",
+      "slugByLocale": {
+        "it": "meccanico-a-di-veicoli-bls-ag-bonigen",
+        "en": "vehicle-mechanic-bls-ag-bonigen",
+        "de": "fahrzeugmechaniker-in-bls-ch",
+        "fr": "mecanicien-ne-de-vehicules-bls-ag-bonigen"
+      },
+      "company": "BLS AG",
+      "companyKey": "bls",
+      "companyDomain": "bls.ch",
+      "title": "Fahrzeugmechaniker:in",
+      "titleByLocale": {
+        "it": "Meccanico/a di veicoli",
+        "en": "Vehicle Mechanic",
+        "de": "Fahrzeugmechaniker:in",
+        "fr": "Mécanicien(ne) de véhicules"
+      },
+      "description": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+      "descriptionByLocale": {
+        "it": "La tecnologia ti eccita. In generale. Non deve sempre essere auto o camion? I nostri veicoli ferroviari sono imballati con tecnologia moderna abbinata a parti pneumatiche, idrauliche e meccaniche collaudate. In questa combinazione, i veicoli sono comodi e affidabili cava di lavoro al servizio dei nostri clienti. E voi, come parte di un team di manutenzione ben consolidato, siete un collegamento importante nella catena di trasporto.\n\nTi aspetta:\n\n• Effettuare e documentare revisioni, riparazioni e modifiche ai veicoli infrastrutturali termici\n\n• Eseguire i lavori di manutenzione e prendere le operazioni mobili\n\n• Eseguire le attività di analisi, diagnosi e test\n\n• Assegnazioni di lavoro in altre sedi BLS e fornire servizi di piquetting\n\nQuesto è ciò che portate con voi:\n\n• Allenamento meccanico-tecnico completo, ad esempio come macchinari agricoli, macchine edili o meccanica del veicolo commerciale:\n\n• Buona conoscenza meccanica, idraulica e pneumatica, conoscenza elettrica di vantaggio\n\n• Metodi di lavoro indipendenti, esatti e affidabili, nonché il desiderio di formarsi regolarmente e sono fisicamente in forma\n\n• Buona conoscenza della lingua tedesca\n\n• Titolo di guida della categoria B\n\nInformazioni sulla BLS\n\nCon quasi 4.000 dipendenti, BLS è la seconda più grande compagnia ferroviaria in Svizzera. Inoltre, siamo anche una compagnia di navigazione, un'azienda immobiliare, una ferrovia di trasporto internazionale, una compagnia di autobus e auto di trasporto in sicurezza attraverso il Lötschberg e il Simplon. Cosa ci collega? L'orgoglio di quello che facciamo ogni giorno. La mobilità ha molte sfaccettature per noi. E un sacco di lavori interessanti.",
+        "en": "Technology excites you. Generally speaking. Doesn’t it always have to be cars or trucks? Our rail vehicles are packed with modern technology paired with proven pneumatic, hydraulic and mechanical parts. In this combination, the vehicles are comfortable and reliable workhorses at the service of our customers. And you, as part of a well-established maintenance team, are an important link in the transport chain.\n\nThis is waiting for you:\n\n• Carry out and document challenging revisions, repairs and modifications to thermal infrastructure vehicles\n\n• Carry out maintenance work and take over mobile operations\n\n• Perform analysis, diagnosis and testing tasks\n\n• Working assignments at other BLS locations and providing piquetting services\n\nThis is what you bring with you:\n\n• Completed mechanical-technical training, for example as agricultural machinery, construction machinery or commercial vehicle mechanic:\n\n• Good mechanical, hydraulic and pneumatic knowledge, electrical knowledge of advantage\n\n• Independent, exact and reliable working methods as well as the desire to train yourself regularly and are physically fit\n\n• Good knowledge of German language\n\n• Category B driving licence\n\nAbout the BLS\n\nWith almost 4,000 employees, BLS is the second largest railway company in Switzerland. Moreover, we are also a shipping company, a real estate company, an international freight railway, a bus company and transport cars safely through the Lötschberg and the Simplon. What connects us? The pride of what we do every day. Mobility has many facets for us. And lots of exciting jobs.",
+        "de": "Technik begeistert dich. Und zwar ganz allgemein. Also müssen es ja nicht immer Autos oder Lastwagen sein?! Unsere Schienenfahrzeuge sind vollgestopft mit moderner Technik gepaart mit bewährten pneumatischen, hydraulischen und mechanischen Teilen. In dieser Kombination sind die Fahrzeuge komfortable und zuverlässige Arbeitstiere im Dienste unserer Kunden. Und du als Teil einer eingespielten Instandhaltungs-Mannschaft bist ein wichtiges Bindeglied der Transportkette.\n\nDas wartet auf dich:\n\n• Anspruchsvolle Revisionen, Reparaturen und Modifikationen an thermischen Infrastrukturfahrzeugen durchführen und dokumentieren\n\n• Instandhaltungsarbeiten ausführen sowie mobile Einsätze übernehmen\n\n• Analyse-, Diagnose- und Prüfaufgaben durchführen\n\n• Arbeitseinsätze an anderen BLS Standorten mitwirken und Pikettdienst leisten\n\nDas bringst du mit:\n\n• Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in\n\n• Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil\n\n• Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit\n\n• Gute Kenntnisse in deutscher Sprache\n\n• Führerausweis der Kategorie B\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "fr": "La technologie vous excite. D'une manière générale. Est-ce que ça doit toujours être des voitures ou des camions ? Nos véhicules ferroviaires sont emballés avec une technologie moderne jumelée à des pièces pneumatiques, hydrauliques et mécaniques éprouvées. Dans cette combinaison, les véhicules sont confortables et fiables au service de nos clients. Et vous, dans le cadre d'une équipe de maintenance bien établie, êtes un maillon important de la chaîne de transport.\n\nCeci vous attend :\n\n• Effectuer et documenter des révisions, des réparations et des modifications difficiles aux véhicules d'infrastructure thermique\n\n• Effectuer des travaux de maintenance et reprendre les opérations mobiles\n\n• Effectuer des tâches d'analyse, de diagnostic et de test\n\n• Affectations de travail à d'autres bureaux du BLS et prestation de services de picettage\n\nVoici ce que vous apportez avec vous :\n\n• Formation mécanique et technique terminée, par exemple en machines agricoles, en machines de construction ou en mécanicien de véhicules utilitaires:\n\n• Bonne connaissance mécanique, hydraulique et pneumatique, connaissance électrique de l'avantage\n\n• Méthodes de travail indépendantes, exactes et fiables ainsi que le désir de s'entraîner régulièrement et d'être physiquement en forme\n\n• Bonne connaissance de la langue allemande\n\n• Permis de conduire de catégorie B\n\nA propos du BLS\n\nAvec près de 4 000 employés, BLS est la deuxième compagnie ferroviaire en Suisse. En outre, nous sommes également une compagnie maritime, une société immobilière, un chemin de fer international de fret, une compagnie de bus et de transport de voitures en toute sécurité à travers le Lötschberg et le Simplon. Qu'est-ce qui nous relie ? La fierté de ce que nous faisons tous les jours. La mobilité a de nombreuses facettes pour nous. Et beaucoup d'emplois passionnants."
+      },
+      "location": "Bönigen",
+      "canton": "BE",
+      "url": "https://jobs.bls.ch/offene-stellen/fahrzeugmechaniker-in/92db5fa0-b2e3-42fb-b03a-55e3b319d1b7",
+      "source": "BLS AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T09:54:34.365Z",
+      "addressLocality": "Bönigen",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3806",
+      "category": "engineering",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Trasporti / Ferrovia",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-15",
+      "postedDate": "2026-10-15",
+      "postingDateSource": "reported",
+      "validThrough": "2027-01-12T23:59:59.999Z",
+      "pensum": "80-100%",
+      "salary": "88418",
+      "applyUrl": "https://jobs.bls.ch/apply/ats/92db5fa0-b2e3-42fb-b03a-55e3b319d1b7",
+      "requirements": [
+        "Abgeschlossene mechanisch-technische Ausbildung, zum Beispiel als Landmaschinen-, Baumaschinen- oder Nutzfahrzeugmechaniker:in",
+        "Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil",
+        "Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit",
+        "Gute Kenntnisse in deutscher Sprache",
+        "Führerausweis der Kategorie B"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "Gute mechanische, hydraulische und pneumatische Kenntnisse, elektrische Kenntnisse von Vorteil",
+          "Selbstständige, exakte und zuverlässige Arbeitsweise sowie Lust, sich regelmässig weiterzubilden und bist körperlich fit",
+          "Gute Kenntnisse in deutscher Sprache",
+          "Führerausweis der Kategorie B"
+        ]
+      },
+      "previousSlugs": [
+        "fahrzeugmechaniker-in-bls-ch",
+        "fahrzeugmechaniker-in-bls-ag-bonigen"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fahrzeugmechaniker-in-bls-ch",
+          "fahrzeugmechaniker-in-bls-ag-bonigen"
+        ],
+        "en": [
+          "fahrzeugmechaniker-in-bls-ag-bonigen"
+        ],
+        "fr": [
+          "fahrzeugmechaniker-in-bls-ag-bonigen"
+        ]
+      },
+      "firstSeenAt": "2026-10-15T09:26:10.450Z",
+      "salaryMin": 77000,
+      "salaryMax": 116500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77000,
+          "maxValue": 116500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "BE",
+      "streetAddress": "Bönigen",
+      "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:54:44.041Z"
+      "crawlerMissAt": "2026-12-22T09:11:13.580Z"
+    },
+    {
+      "id": "bls-d0583afbc1ae",
+      "slug": "tecnologia-di-condizionamento-dell-aria-bls-ag-bonigen",
+      "slugByLocale": {
+        "it": "tecnologia-di-condizionamento-dell-aria-bls-ag-bonigen",
+        "en": "specialist-air-conditioning-technology-bls-ag-bonigen",
+        "de": "fachperson-klimatechnik-bls-ch",
+        "fr": "technologie-specialisee-de-climatisation-bls-ag-bonigen"
+      },
+      "company": "BLS AG",
+      "companyKey": "bls",
+      "companyDomain": "bls.ch",
+      "title": "Fachperson Klimatechnik",
+      "titleByLocale": {
+        "it": "Tecnologia di condizionamento dell'aria",
+        "en": "Specialist air conditioning technology",
+        "de": "Fachperson Klimatechnik",
+        "fr": "Technologie spécialisée de climatisation"
+      },
+      "description": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+      "descriptionByLocale": {
+        "it": "Sei affascinato dalla tecnologia? Allora adorerai i nostri treni! Perché sono molto più di acciaio e rotaie – sono veri capolavori di elettronica, meccanica e pneumatica. Con il tuo impegno, ti assicuri che il clima in ogni carrozza sia giusto – piacevolmente fresco d'estate e confortevolmente caldo in inverno. In questo modo, aiuti a garantire che i nostri passeggeri arrivino rilassati e che BLS rappresenti affidabilità e comfort.\n\nQuesto ti aspetta:\n\n• Effettuare lavori di revisione e riparazione dei sistemi di condizionamento dei nostri treni secondo specifiche precise\n\n• Padroneggiare la risoluzione dei guasti nell'area del controllo e della regolamentazione dell'aria condizionata con abilità tecnica\n\n• Crea documenti di specifica e istruzioni di lavoro per mantenere il team in onda\n\n• Ottenere il meglio dai nostri veicoli con elettronica moderna e meccanica comprovata\n\n• Garantire con affidabilità clienti soddisfatti in un team di manutenzione ben preparato\n\nCosa porti tu:\n\n• Ha completato la formazione come installatore di sistemi di refrigerazione EFZ o qualifica comparabile\n\n• Esperienza nel campo della climatizzazione, tecnologia di controllo o regolamentazione, idealmente nell'ambiente veicolare\n\n• Familiare con MS Office e strumenti digitali\n\n• Entusiasmo per il mondo affascinante della tecnologia ferroviaria\n\nI tuoi benefici – ecco cosa puoi aspettarti:\n\n• Prendi una GA travel card 2. Classe, una GA travel card 1. Classe o una carta a mezza tariffa.\n\n• Organizza liberamente le tue ore di lavoro. Promuoviamo il lavoro part-time, la condivisione di lavoro e la top e la condivisione del lavoro\n\n• È possibile acquistare da cinque a dieci giorni di ferie aggiuntivi all'anno\n\n• È disponibile per te supporto finanziario per corsi di formazione esterni, così come una gamma entusiasmante di apprendimento e corsi interni.\n\n• Sosteniamo la tua salute con eventi stagionali e corsi.\n\n• 18 giorni di congedo di paternità e 18 settimane di congedo di maternità con la possibilità di prorogarlo per altri 6 mesi come congedo non retribuito.\n\nCon quasi 4000 dipendenti, BLS è la seconda compagnia ferroviaria più grande della Svizzera. Inoltre, siamo anche una compagnia di navigazione, una società immobiliare, una ferrovia merci internazionale, una compagnia di autobus e trasportano auto in sicurezza attraverso il Lötschberg e il Simplon. Cosa ci unisce? L'orgoglio per ciò che facciamo ogni giorno. La mobilità ha molti aspetti per noi. E molti lavori entusiasmanti.",
+        "en": "Are you fascinated by technology? Then you'll love our trains! Because they are much more than steel and rails – they are true masterpieces of electronics, mechanics and pneumatics. With your commitment, you ensure that the climate in every carriage is right – pleasantly cool in summer and comfortably warm in winter. In this way, you help to ensure that our passengers arrive relaxed and that BLS stands for reliability and comfort.\n\nThis is waiting for you:\n\n• Carry out overhaul and repair work on our trains' air conditioning systems according to precise specifications\n\n• Mastering fault troubleshooting in the air conditioning control and regulation area with technical skill\n\n• Create specification documents and work instructions to keep the team running smoothly\n\n• Getting the best out of our vehicles with modern electronics and proven mechanics\n\n• Reliably ensure satisfied customers in a well-rehearsed maintenance team\n\nWhat you bring to the table:\n\n• Completed training as a refrigeration system fitter EFZ or comparable qualification\n\n• Experience in the field of air conditioning, control or regulation technology, ideally in the vehicle environment\n\n• Familiar with MS Office and digital tools\n\n• Enthusiasm for the fascinating world of railway technology\n\nYour benefits – here's what you can look forward to:\n\n• Get a GA travelcard 2. Class, a GA travelcard 1. Class or a half-fare card.\n\n• Organize your working hours freely. We promote part-time work, top and job sharing\n\n• It is possible to buy five to ten additional vacation days per year\n\n• Financial support for external training courses as well as an exciting range of internal learning and courses are available to you.\n\n• We support your health with seasonal events and courses.\n\n• 18 days of paternity leave and 18 weeks of maternity leave with the option to extend it for another 6 months as unpaid leave.\n\nWith almost 4000 employees, BLS is the second largest railway company in Switzerland. What's more, we are also a shipping company, a real estate company, an international freight railway, a bus company and transport cars safely through the Lötschberg and the Simplon. What unites us? Pride in what we do every day. Mobility has many facets for us. And many exciting jobs.",
+        "de": "Technik fasziniert dich? Dann wirst du unsere Züge lieben! Denn sie sind weit mehr als Stahl und Schienen – sie sind wahre Meisterwerke aus Elektronik, Mechanik und Pneumatik. Mit deinem Einsatz sorgst du dafür, dass in jedem Wagen das Klima stimmt – im Sommer angenehm kühl, im Winter wohlig warm. So trägst du dazu bei, dass unsere Fahrgäste entspannt ankommen und die BLS für Verlässlichkeit und Komfort steht.\n\nDas wartet auf dich:\n\n• Revisions- und Reparaturarbeiten an Klimasystemen unserer Züge nach präzisen Vorgaben durchführen\n\n• Störungssuche im Steuer- und Regelbereich Klima mit technischem Geschick meistern\n\n• Vorgabedokumente und Arbeitsanweisungen erstellen, damit im Team alles rund läuft\n\n• Mit moderner Elektronik und bewährter Mechanik das Beste aus unseren Fahrzeugen herausholen\n\n• In einer eingespielten Instandhaltungsmannschaft zuverlässig für zufriedene Kund:innen sorgen\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation\n\n• Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld\n\n• Vertraut im Umgang mit MS Office und digitalen Tools\n\n• Begeisterung für die faszinierende Welt der Eisenbahntechnik\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Teile deine Arbeitszeit frei ein. Wir fördern Teilzeitarbeit, Top- und Jobsharing\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen\n\n• Finanzielle Unterstützung bei externen Weiterbildungen sowie ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit.\n\n• 18 Tage Vaterschaftsurlaub und 18 Wochen Mutterschaftsurlaub mit Option, diesen um weitere 6 Monate als unbezahlten Urlaub zu verlängern.\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "fr": "Êtes-vous fasciné par la technologie? Alors vous adorerez nos trains ! Parce qu'ils sont bien plus que de l'acier et des rails – ce sont de véritables chefs-d'œuvre d'électronique, de mécanique et de pneumatique. Avec votre engagement, vous veillez à ce que le climat de chaque voiture soit idéal – agréablement frais en été et agréablement chaud en hiver. De cette façon, vous contribuez à ce que nos passagers arrivent détendus et que BLS signifie fiabilité et confort.\n\nCeci vous attend :\n\n• Effectuons des travaux de révision et de réparation des systèmes de climatisation de nos trains selon les spécifications précises\n\n• Maîtriser le dépannage des pannes dans le domaine du contrôle et de la régulation de la climatisation avec une maîtrise technique\n\n• Créer des documents de cahier des charges et des instructions de travail pour assurer le bon fonctionnement de l'équipe\n\n• Tirer le meilleur parti de nos véhicules avec une électronique moderne et des mécaniques éprouvées\n\n• Assurer de manière fiable la satisfaction des clients dans une équipe de maintenance bien entraînée\n\nCe que vous apportez :\n\n• Formation en tant que monteur de systèmes de réfrigération EFZ ou qualification comparable\n\n• Expérience dans le domaine de la climatisation, des technologies de contrôle ou de régulation, idéalement dans l'environnement automobile\n\n• Familier avec MS Office et les outils numériques\n\n• Enthousiasme pour le monde fascinant de la technologie ferroviaire\n\nVos avantages – voici ce à quoi vous pouvez vous attendre :\n\n• Obtenez une carte de voyage de la Garde Générale 2. Classe, une carte de voyage de l'Assemblée générale 1. Classe ou une carte de demi-tarif.\n\n• Organisez librement vos horaires de travail. Nous promouvons le travail à temps partiel, le top et le partage des emplois\n\n• Il est possible d'acheter cinq à dix jours de congé supplémentaires par an\n\n• Un soutien financier pour des formations externes ainsi qu'une gamme enthousiasmante d'apprentissage interne et de cours sont disponibles pour vous.\n\n• Nous soutenons votre santé avec des événements et des cours saisonniers.\n\n• 18 jours de congé paternité et 18 semaines de congé maternité avec la possibilité de le prolonger de 6 mois supplémentaires en congé non payé.\n\nAvec près de 4000 employés, BLS est la deuxième plus grande compagnie ferroviaire de Suisse. De plus, nous sommes aussi une compagnie maritime, une société immobilière, un chemin de fer international de fret, une société de bus et transportons des voitures en toute sécurité à travers le Lötschberg et le Simplon. Qu'est-ce qui nous unit? La fierté de ce que nous faisons chaque jour. La mobilité a de nombreux aspects pour nous. Et de nombreux emplois passionnants."
+      },
+      "location": "Bönigen",
+      "canton": "BE",
+      "url": "https://jobs.bls.ch/offene-stellen/fachperson-klimatechnik/adfd303b-90a8-4c69-807e-475295da4b5c",
+      "source": "BLS AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-21T09:54:28.335Z",
+      "addressLocality": "Bönigen",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3806",
+      "category": "engineering",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Trasporti / Ferrovia",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-12",
+      "postedDate": "2026-11-12",
+      "postingDateSource": "reported",
+      "validThrough": "2027-02-10T09:54:28.335Z",
+      "pensum": "80-100%",
+      "applyUrl": "https://jobs.bls.ch/apply/ats/adfd303b-90a8-4c69-807e-475295da4b5c",
+      "requirements": [
+        "Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation",
+        "Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld",
+        "Vertraut im Umgang mit MS Office und digitalen Tools",
+        "Begeisterung für die faszinierende Welt der Eisenbahntechnik"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "Abgeschlossene Ausbildung als Kältesystem-Monteur:in EFZ oder vergleichbare Qualifikation",
+          "Erfahrung im Klima-, Steuer- oder Regeltechnikbereich, idealerweise im Fahrzeugumfeld",
+          "Vertraut im Umgang mit MS Office und digitalen Tools",
+          "Begeisterung für die faszinierende Welt der Eisenbahntechnik"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-klimatechnik-bls-ch",
+        "fachperson-klimatechnik-bls-ag-bonigen"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-klimatechnik-bls-ch"
+        ],
+        "en": [
+          "fachperson-klimatechnik-bls-ch"
+        ],
+        "de": [
+          "fachperson-klimatechnik-bls-ag-bonigen"
+        ],
+        "fr": [
+          "fachperson-klimatechnik-bls-ch"
+        ]
+      },
+      "firstSeenAt": "2026-11-12T22:00:10.297Z",
+      "salaryMin": 77000,
+      "salaryMax": 116500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77000,
+          "maxValue": 116500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "BE",
+      "streetAddress": "Bönigen",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T09:11:13.580Z"
     }
   ]
 }
