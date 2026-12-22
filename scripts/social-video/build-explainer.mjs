@@ -19,7 +19,7 @@ import { synthesizeExplainerVoice } from './lib/tts.mjs';
 import { alignSpoken, alignWords, scriptWords } from './lib/align.mjs';
 import { requiresExplainerAiDisclosure } from './lib/ai-disclosure.mjs';
 import { composeExplainer, explainerLayout, FPS, TAIL_SEC } from './lib/compose.mjs';
-import { LEAD_SILENCE_SEC, muxAudio, paceCedarLongVoice, padVoice } from './lib/audio.mjs';
+import { LEAD_SILENCE_SEC, muxAudio, padVoice } from './lib/audio.mjs';
 import { detectSilences, probe } from './lib/media.mjs';
 import { runHyperframes } from './lib/hf.mjs';
 import { transcribe } from './lib/asr.mjs';
@@ -81,13 +81,9 @@ export async function buildExplainer(script, opts = {}) {
   // 1) voce
   let t = Date.now();
   log(`voce: ${s.scenes.length} scene`);
-  const originalVoice = await synthesize(s.scenes.map((x, i) => ({ index: i, text: x.say, type: x.type })), { voiceId, outDir: work, env, ...(s.language ? { language: s.language } : {}) });
-  if (!originalVoice?.wavPath || !(originalVoice.durationMs > 0)) throw new Error('synthesize: manca wavPath/durationMs');
-  const { voice, tempo } = await paceCedarLongVoice(originalVoice, {
-    profile: s.profile, outPath: path.join(work, 'voice-cedar-paced.wav'), tailSec: TAIL_SEC,
-  });
-  const cedarLong = tempo !== null;
-  if (cedarLong && tempo !== 1) log(`voce Cedar long: tempo ${tempo.toFixed(4)}×, ${r2(originalVoice.durationMs / 1000)} → ${r2(voice.durationMs / 1000)} s`);
+  const voice = await synthesize(s.scenes.map((x, i) => ({ index: i, text: x.say, type: x.type })), { voiceId, outDir: work, env, ...(s.language ? { language: s.language } : {}) });
+  if (!voice?.wavPath || !(voice.durationMs > 0)) throw new Error('synthesize: manca wavPath/durationMs');
+  const cedarLong = s.profile === 'long' && voice.provider === 'openai-realtime' && voice.voice === 'cedar';
   const padded = path.join(work, 'voice-padded.wav');
   await padVoice(voice.wavPath, padded, { tailSec: TAIL_SEC + 0.2 });
   lap('voce', t);
@@ -197,7 +193,6 @@ export async function buildExplainer(script, opts = {}) {
     ? { version: CONFIG.voice.direction.version, style: CONFIG.voice.direction.style }
     : null);
   qa.voiceCostUsd = voice.diagnostics?.estimatedUsd ?? null;
-  if (cedarLong) qa.voiceTempo = { factor: tempo, originalMs: originalVoice.durationMs, alignedInputMs: voice.durationMs };
   qa.coverT = r2(coverT);
   qa.asr = tr?.asr ?? null; // motore e tempi della trascrizione del video finito (primario, eventuale secondo parere)
   qa.voiceAsr = voice.diagnostics?.asr ?? null; // motore della trascrizione delle prese durante la sintesi

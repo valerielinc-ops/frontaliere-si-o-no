@@ -25,9 +25,7 @@ import * as qa from '../scripts/social-video/lib/qa.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { normalizeSpokenValues } from '../scripts/social-video/lib/asr-checks.mjs';
 // @ts-expect-error moduli .mjs senza tipi
-import { paceCedarLongVoice, readWavMono, renderSfxTrack } from '../scripts/social-video/lib/audio.mjs';
-// @ts-expect-error moduli .mjs senza tipi
-import { writeWav } from '../scripts/social-video/lib/wav.mjs';
+import { renderSfxTrack } from '../scripts/social-video/lib/audio.mjs';
 // @ts-expect-error moduli .mjs senza tipi
 import { sheetTimes, hookTimes } from '../scripts/social-video/tools/contact-sheet.mjs';
 // @ts-expect-error moduli .mjs senza tipi
@@ -64,139 +62,62 @@ function longArticle(scenes: number, words: number) {
   };
 }
 
-describe('tempo della singola presa Cedar long', () => {
-  const cedar = { provider: 'openai-realtime', voice: 'cedar', wavPath: 'original.wav', durationMs: 93_750 };
-  const options = { profile: 'long', outPath: 'paced.wav', tailSec: 1.3 };
-
-  it('conserva a 1× una presa già entro finestra e lascia intatti standard e altre voci', async () => {
-    const transcode = vi.fn();
-    const within = { ...cedar, durationMs: 86_400 };
-    expect(await paceCedarLongVoice(within, { ...options, transcode })).toEqual({ voice: within, tempo: 1 });
-    expect(await paceCedarLongVoice(cedar, { ...options, profile: undefined, transcode })).toEqual({ voice: cedar, tempo: null });
-    const other = { ...cedar, provider: 'supertonic', voice: 'M4' };
-    expect(await paceCedarLongVoice(other, { ...options, transcode })).toEqual({ voice: other, tempo: null });
-    expect(transcode).not.toHaveBeenCalled();
-  });
-
-  it('usa atempo circa 1,091×, misura il nuovo WAV e scarta i vecchi tempi parola', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-tempo-'));
-    try {
-      const outPath = path.join(dir, 'paced.wav');
-      const transcode = vi.fn(async () => writeWav(outPath, new Float32Array(85_870), 1000));
-      const voice = { ...cedar, words: [{ text: 'parola', start: 0, end: 0.5 }], diagnostics: { estimatedUsd: 0.0391422 } };
-      const result = await paceCedarLongVoice(voice, { ...options, outPath, transcode });
-      expect(result.tempo).toBeCloseTo(1.09139, 5);
-      expect(transcode).toHaveBeenCalledExactlyOnceWith(['-y', '-i', cedar.wavPath, '-af', 'atempo=1.091385', '-c:a', 'pcm_s16le', outPath]);
-      expect(result.voice).toMatchObject({ wavPath: outPath, durationMs: 85_870, diagnostics: voice.diagnostics });
-      expect(result.voice.words).toBeUndefined();
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('misura la presa da 96,50 s e conserva PCM, inizio e coda prima di atempo', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-long-pauses-'));
-    try {
-      const wavPath = path.join(dir, 'cedar.wav');
-      const outPath = path.join(dir, 'paced.wav');
-      const samples = new Float32Array(96_500).fill(0.25);
-      samples.fill(0.002, 0, 700);
-      samples.fill(-0.002, 95_800);
-      samples.fill(0.003, 1500, 2049);
-      samples.fill(-0.007, 3000, 3620);
-      for (let i = 1; i <= 15; i++) samples.fill(0, i * 5500, i * 5500 + 620);
-      writeWav(wavPath, samples, 1000);
-      const original = readWavMono(wavPath).samples;
-      const transcode = vi.fn(async (args: string[]) => {
-        const trimmed = readWavMono(args[2]).samples;
-        const nonzero = (pcm: Float32Array) => pcm.filter((sample) => sample !== 0);
-        expect(Buffer.from(nonzero(trimmed).buffer).equals(Buffer.from(nonzero(original).buffer))).toBe(true);
-        expect(trimmed.subarray(0, 4000)).toEqual(original.subarray(0, 4000));
-        expect(trimmed.subarray(-700)).toEqual(original.subarray(-700));
-        const pauseSizes = Array.from(trimmed.keys())
-          .filter((i) => trimmed[i] === 0 && trimmed[i - 1] !== 0)
-          .map((i) => trimmed.subarray(i).findIndex((sample: number) => sample !== 0));
-        expect(pauseSizes).toHaveLength(15);
-        expect(Math.min(...pauseSizes)).toBeGreaterThanOrEqual(450);
-        expect(original.length - trimmed.length).toBeCloseTo(2268, 0);
-        expect(args[4]).toMatch(/^atempo=1\.09/);
-        writeWav(outPath, new Float32Array(Math.round(trimmed.length / Number(args[4].slice(7)))), 1000);
-      });
-      const result = await paceCedarLongVoice({ ...cedar, wavPath, durationMs: 96_500 }, { ...options, outPath, transcode });
-      expect(result.tempo).toBeLessThanOrEqual(1.1);
-      expect(result.voice.durationMs + 1600).toBeLessThanOrEqual(88_000);
-      expect(transcode).toHaveBeenCalledOnce();
-      expect(fs.existsSync(path.join(dir, 'paced.wav.silence-trimmed.wav'))).toBe(false);
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('rifiuta una presa da 96,50 s con pause interne insufficienti', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-short-pauses-'));
-    try {
-      const wavPath = path.join(dir, 'cedar.wav');
-      const outPath = path.join(dir, 'paced.wav');
-      const samples = new Float32Array(96_500).fill(0.25);
-      samples.fill(0, 0, 1900);
-      samples.fill(0, 4000, 4549);
-      samples.fill(0, 7000, 7600);
-      samples.fill(0, 94_600);
-      writeWav(wavPath, samples, 1000);
-      const transcode = vi.fn();
-      await expect(paceCedarLongVoice({ ...cedar, wavPath, durationMs: 96_500 }, { ...options, outPath, transcode })).rejects.toThrow(/oltre il cap 1\.10×/);
-      expect(transcode).not.toHaveBeenCalled();
-      expect(fs.readdirSync(dir)).toEqual(['cedar.wav']);
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('rifiuta una presa da 100 secondi al cap prima di avviare FFmpeg', async () => {
-    const transcode = vi.fn();
-    await expect(paceCedarLongVoice({ ...cedar, durationMs: 100_000 }, { ...options, transcode })).rejects.toThrow(/oltre il cap 1\.10×/);
-    expect(transcode).not.toHaveBeenCalled();
-  });
-
-  it('riallinea il WAV adattato e rifiuta il risultato corto prima della composizione', async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-aligned-tempo-'));
+describe('presa Cedar long a velocità naturale', () => {
+  it.each([
+    [79, false], [80, true], [88, true], [89, false],
+  ])('usa la presa originale e applica il gate pre-render per %i s (valido: %s)', async (seconds, allowed) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-cedar-original-'));
     const work = path.join(dir, 'work');
-    const paced = path.join(work, 'voice-cedar-paced.wav');
+    const original = path.join(work, 'cedar-original.wav');
     const padded = path.join(work, 'voice-padded.wav');
     const script = longArticle(8, 200);
-    const synthesize = vi.fn(async () => ({ ...cedar, words: [{ text: 'tempo originale', start: 0, end: 93 }] }));
-    const transcode = vi.fn(async () => writeWav(paced, new Float32Array(85_900), 1000));
+    const words = scriptWords(script.scenes);
+    // Mi tengo un centesimo dentro l'ultimo frame, prima dell'arrotondamento a 30 fps.
+    const lastEnd = seconds - 1.31;
+    const synthesize = vi.fn(async () => ({
+      provider: 'openai-realtime', voice: 'cedar', wavPath: original,
+      durationMs: Math.round((lastEnd - 0.29) * 1000),
+    }));
     const pad = vi.fn(async () => undefined);
-    const transcribe = vi.fn(async () => scriptWords(script.scenes).map((word: { text: string }, index: number) => ({
-      text: word.text, start: 0.3 + index * 0.37, end: 0.5 + index * 0.37,
-    })));
+    const transcribe = vi.fn(async () => words.map((word: { text: string }, index: number) => {
+      const end = 0.5 + index * (lastEnd - 0.5) / (words.length - 1);
+      return { text: word.text, start: end - 0.2, end };
+    }));
+    const enteredChecks = new Error('progetto pronto per il controllo HyperFrames');
+    const check = vi.fn(async () => { throw enteredChecks; });
     vi.resetModules();
-    vi.doMock('../scripts/social-video/lib/audio.mjs', async (importOriginal) => {
-      const audio = await importOriginal<{ paceCedarLongVoice: typeof paceCedarLongVoice }>();
-      return {
-        ...audio,
-        padVoice: pad,
-        paceCedarLongVoice: (voice: typeof cedar, opts: typeof options) => audio.paceCedarLongVoice(voice, { ...opts, transcode }),
-      };
-    });
+    vi.doMock('../scripts/social-video/lib/audio.mjs', async (importOriginal) => ({
+      ...await importOriginal<Record<string, unknown>>(), padVoice: pad,
+    }));
     vi.doMock('../scripts/social-video/lib/media.mjs', async (importOriginal) => ({
       ...await importOriginal<Record<string, unknown>>(), detectSilences: async () => [],
     }));
     vi.doMock('../scripts/social-video/lib/asr.mjs', async (importOriginal) => ({
       ...await importOriginal<Record<string, unknown>>(), transcribe,
     }));
+    vi.doMock('../scripts/social-video/lib/qa.mjs', async (importOriginal) => ({
+      ...await importOriginal<Record<string, unknown>>(), runHyperframesCheck: check,
+    }));
     try {
       // @ts-expect-error modulo .mjs senza tipi
       const { buildExplainer } = await import('../scripts/social-video/build-explainer.mjs');
-      await expect(buildExplainer(script, { outDir: dir, synthesize })).rejects.toThrow(/voce Cedar long dopo allineamento/);
-      expect(synthesize).toHaveBeenCalledTimes(1);
-      expect(pad).toHaveBeenCalledExactlyOnceWith(paced, padded, { tailSec: 1.5 });
+      const build = buildExplainer(script, { outDir: dir, synthesize });
+      if (allowed) {
+        await expect(build).rejects.toBe(enteredChecks);
+        expect(check).toHaveBeenCalledOnce();
+      } else {
+        await expect(build).rejects.toThrow(/voce Cedar long dopo allineamento/);
+        expect(check).not.toHaveBeenCalled();
+        expect(fs.existsSync(path.join(work, 'project'))).toBe(false);
+      }
+      expect(synthesize).toHaveBeenCalledOnce();
+      expect(pad).toHaveBeenCalledExactlyOnceWith(original, padded, { tailSec: 1.5 });
       expect(transcribe).toHaveBeenCalledExactlyOnceWith(padded, expect.any(Object));
-      expect(fs.existsSync(path.join(work, 'project'))).toBe(false);
     } finally {
       vi.doUnmock('../scripts/social-video/lib/audio.mjs');
       vi.doUnmock('../scripts/social-video/lib/media.mjs');
       vi.doUnmock('../scripts/social-video/lib/asr.mjs');
+      vi.doUnmock('../scripts/social-video/lib/qa.mjs');
       vi.resetModules();
       fs.rmSync(dir, { recursive: true, force: true });
     }
