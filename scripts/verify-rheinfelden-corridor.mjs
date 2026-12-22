@@ -11,16 +11,21 @@ const ANCHOR_RADIUS_METERS = 8;
 const SAMPLE_GAP_METERS = 32;
 
 const profiles = geometry.profiles.map(profile => {
-  const firstWay = geometry.ways[profile.ways[0]];
-  const lastWay = geometry.ways[profile.ways.at(-1)];
-  const commonAnchor = profile.direction === 'to-ch' ? firstWay.points[0] : lastWay.points.at(-1);
+  const enteringSwitzerland = profile.direction === 'to-ch';
+  const bridge = geometry.ways[profile.ways.at(enteringSwitzerland ? 0 : -1)].points;
+  const swissApproach = geometry.ways[profile.ways.at(enteringSwitzerland ? 1 : -2)].points;
+  // The Swiss bridge end is less than one anchor radius from boundary way 1558647247.
+  // The adjacent A3 point attests a sample farther inside Switzerland.
+  const bridgeAnchors = enteringSwitzerland
+    ? [bridge[0], bridge.at(-1), swissApproach.at(-1)]
+    : [swissApproach[0], bridge[0], bridge.at(-1)];
   const discriminators = profile.discriminators.map(({ way, pointIndex }) => geometry.ways[way].points[pointIndex]);
   return {
     corridorId: profile.corridorId,
     direction: profile.direction,
-    anchors: profile.direction === 'to-ch'
-      ? [commonAnchor, ...discriminators]
-      : [...discriminators, commonAnchor],
+    anchors: enteringSwitzerland
+      ? [...bridgeAnchors, ...discriminators]
+      : [...discriminators, ...bridgeAnchors],
   };
 });
 

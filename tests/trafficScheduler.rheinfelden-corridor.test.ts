@@ -70,6 +70,20 @@ describe('verifica offline del corridoio Rheinfelden', () => {
     expect(verifyRheinfeldenCorridor(response(dense([...points, ...points.toReversed()])), direction)).toBeNull();
   });
 
+  it.each(directions)('rifiuta una traccia con il solo estremo tedesco del ponte verso %s', direction => {
+    const points = surveyed('rheinfelden-basel', direction);
+    const germanEnd = direction === 'to-ch' ? points[0] : points.at(-1)!;
+    const swissSection = direction === 'to-ch' ? points.slice(3) : points.slice(0, -3);
+    const swissEnd = direction === 'to-ch' ? swissSection[0] : swissSection.at(-1)!;
+    // A sampled synthetic detour retains the former anchor and the branch proof
+    // but bypasses the Swiss end of the surveyed bridge.
+    const detour = [germanEnd[0] + 0.001, (germanEnd[1] + swissEnd[1]) / 2];
+    const withoutBridge = direction === 'to-ch'
+      ? [germanEnd, detour, ...swissSection]
+      : [...swissSection, detour, germanEnd];
+    expect(verifyRheinfeldenCorridor(response(dense(withoutBridge)), direction)).toBeNull();
+  });
+
   it('rifiuta più alternative, due prove nella stessa traccia, riepiloghi e punti invalidi', () => {
     const basel = surveyed('rheinfelden-basel', 'to-ch');
     const zurich = surveyed('rheinfelden-zurich', 'to-ch');
