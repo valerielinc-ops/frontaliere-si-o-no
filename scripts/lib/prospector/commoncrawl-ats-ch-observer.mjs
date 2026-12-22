@@ -1,4 +1,11 @@
 /** Private observational pass over the P11 slice, with no output of tenant keys. */
+import { spawn } from 'node:child_process';
+import { lstat, readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { fetch as undiciFetch } from 'undici';
+import { isInvokedDirectly } from '../is-invoked-directly.mjs';
+import { createSpecUrlPolicy } from './public-fetch-policy.mjs';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { normalizePersonioJob } from '../ats-clients/personio-client.mjs';
 import { extractJobPostingNodes } from '../jobposting-jsonld.mjs';
@@ -270,4 +277,163 @@ export async function observeHistoricalAtsKeys(keys, snapshots, {
     providers[provider] = { ...report, selected: candidates.length, ...outcomes };
   }
   return { providers, ...metrics };
+}
+
+const LOCATOR_RUN = '50923451028';
+const PRIVATE_EXTRACTOR = fileURLToPath(new URL('./commoncrawl_parquet_pilot.py', import.meta.url));
+const MAX_PRIVATE_BYTES = 256 * 1024;
+const EXTRACTOR_TIMEOUT_MS = 420_000;
+const INDEX_FIELDS = ['groups', 'requests', 'manifest_bytes', 'metadata_range_bytes', 'chunk_bytes', 'total_http_body_bytes'];
+
+function requireLocator(locatorRun) {
+  if (locatorRun !== LOCATOR_RUN) throw new Error('Unknown observation locator');
+}
+
+/** Capture only the private descriptor. Child stdout/stderr are discarded. */
+export function readPrivateObservation(locatorRun, {
+  executable = 'python', args = ['-B', PRIVATE_EXTRACTOR, '--locator-run', locatorRun, '--private-observer'],
+} = {}) {
+  requireLocator(locatorRun);
+  return new Promise((resolve, reject) => {
+    const failed = () => new Error('Private ATS extraction failed');
+    let child;
+    try {
+      child = spawn(executable, args, { stdio: ['ignore', 'ignore', 'ignore', 'pipe'] });
+    } catch {
+      reject(failed());
+      return;
+    }
+    const pipe = child.stdio[3];
+    const chunks = [];
+    let received = 0;
+    const stop = () => {
+      clearTimeout(timer);
+      pipe.destroy();
+      child.kill('SIGKILL');
+      reject(failed());
+    };
+    const timer = setTimeout(stop, EXTRACTOR_TIMEOUT_MS);
+    pipe.on('data', (chunk) => {
+      received += chunk.length;
+      if (received > MAX_PRIVATE_BYTES) stop();
+      else chunks.push(chunk);
+    });
+    pipe.once('error', stop);
+    child.once('error', stop);
+    child.once('close', (code) => {
+      clearTimeout(timer);
+      if (code !== 0 || received > MAX_PRIVATE_BYTES) {
+        reject(failed());
+        return;
+      }
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch {
+        reject(failed());
+      }
+    });
+  });
+}
+
+async function readTrackedJson(path, limit) {
+  const info = await lstat(path);
+  if (!info.isFile() || info.size > limit) throw new Error('Invalid tracked ATS inventory');
+  return JSON.parse(await readFile(path, 'utf8'));
+}
+
+/** Read only the three tracked inventories in this Actions checkout. */
+export async function loadTrackedAtsInventory(repo, checkoutSha) {
+  if (!/^[a-f0-9]{40}$/.test(checkoutSha ?? '')) throw new Error('Missing inventory checkout SHA');
+  const root = join(repo, 'data', 'prospector');
+  const crawlDir = join(root, 'crawlers');
+  const filenames = (await readdir(crawlDir, { withFileTypes: true }))
+    .filter((entry) => entry.name.endsWith('.json'));
+  if (!filenames.length || filenames.length > 4096 || filenames.some((entry) => !entry.isFile())) {
+    throw new Error('Invalid crawler descriptor inventory');
+  }
+  const platforms = await readTrackedJson(join(root, 'platforms.json'), 16 * 1024 * 1024);
+  const candidates = await readTrackedJson(join(root, 'candidates.json'), 128 * 1024 * 1024);
+  const crawlers = [];
+  for (const file of filenames) {
+    crawlers.push(await readTrackedJson(join(crawlDir, file.name), 128 * 1024));
+  }
+  if (!candidates?.candidates || !Object.keys(candidates.candidates).length) {
+    throw new Error('Empty tracked candidate inventory');
+  }
+  return { platforms, candidates, crawlers, checkoutSha };
+}
+
+function validatedIndexReceipt(index) {
+  if (index?.locator_run !== LOCATOR_RUN || index?.crawl !== 'CC-MAIN-2026-51'
+      || INDEX_FIELDS.some((field) => !Number.isSafeInteger(index[field]) || index[field] <= 0)
+      || index.groups !== 2 || index.requests !== 13
+      || index.total_http_body_bytes > 64 * 1024 * 1024
+      || index.total_http_body_bytes !== index.manifest_bytes + index.metadata_range_bytes + index.chunk_bytes) {
+    throw new Error('Invalid ATS index receipt');
+  }
+  return {
+    locator_run: LOCATOR_RUN,
+    crawl: 'CC-MAIN-2026-51',
+    ...Object.fromEntries(INDEX_FIELDS.map((field) => [field, index[field]])),
+  };
+}
+
+export async function runVerifyCh(locatorRun, { loadInventory, extract = readPrivateObservation, observe } = {}) {
+  requireLocator(locatorRun);
+  const snapshots = await loadInventory();
+  // Validate inventory presence before opening the Parquet fetch.
+  classifyHistoricalKeys({ [PERSONIO]: [], [REFLINE]: [] }, snapshots);
+  const { keys, index } = await extract(locatorRun);
+  const receipt = validatedIndexReceipt(index);
+  const selected = classifyHistoricalKeys(keys, snapshots);
+  const observed = await observe(keys, snapshots, selected);
+  return {
+    mode: 'verify-ch',
+    parquet: receipt,
+    inventory: {
+      git_sha: snapshots.checkoutSha,
+      candidates: Object.keys(snapshots.candidates.candidates).length,
+      crawler_descriptors: snapshots.crawlers.length,
+      scope: 'tracked_checkout_only',
+      complete_production_inventory: false,
+      novelty: 'unseen_in_loaded_inventories_only',
+    },
+    live: observed,
+    candidate_writes: 0,
+  };
+}
+
+async function observeWithPinnedDns(keys, snapshots, selected) {
+  const seedUrls = [
+    ...selected[PERSONIO].selected.map((host) => `https://${host}/`),
+    `https://${REFLINE_HOST}/`,
+  ];
+  const policy = createSpecUrlPolicy({ seedUrls });
+  try {
+    return await observeHistoricalAtsKeys(keys, snapshots, {
+      fetchImpl: async (url, options) => undiciFetch(await policy(url), {
+        ...options, headers: { ...options.headers, Connection: 'close' },
+        dispatcher: policy.dispatcher, redirect: 'manual',
+      }),
+    });
+  } finally {
+    await policy.dispatcher.destroy();
+  }
+}
+
+if (isInvokedDirectly(import.meta.url)) {
+  try {
+    if (process.env.GITHUB_ACTIONS !== 'true' || process.env.GITHUB_REF !== 'refs/heads/main'
+        || process.argv.length !== 4 || process.argv[2] !== '--locator-run') {
+      throw new Error('Invalid runner invocation');
+    }
+    const report = await runVerifyCh(process.argv[3], {
+      loadInventory: () => loadTrackedAtsInventory(process.cwd(), process.env.GITHUB_SHA),
+      observe: observeWithPinnedDns,
+    });
+    console.log(JSON.stringify(report));
+  } catch {
+    console.error('P11 CH observation failed');
+    process.exitCode = 1;
+  }
 }

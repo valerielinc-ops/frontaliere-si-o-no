@@ -7,6 +7,8 @@ import gzip
 import http.client
 import io
 import json
+import os
+import stat
 import time
 
 import duckdb
@@ -168,20 +170,19 @@ def _inspect(locator_run, request, *, collect_keys=False):
                 keys[loc.provider] = collect_candidate_keys(connection, table, loc.provider)
             else:
                 report[loc.provider] = counts(connection, table, loc.provider)
-    if collect_keys:
-        return keys
-    return {
+    receipt = {
         "locator_run": LOCATOR_RUN,
         "crawl": CRAWL,
-        "groups": len(report),
+        "groups": len(keys) if collect_keys else len(report),
         "requests": budget.requests + 1,
         "manifest_bytes": manifest_bytes,
         "metadata_range_bytes": budget.metadata_bytes,
         "chunk_bytes": budget.chunk_bytes,
         "total_http_body_bytes": manifest_bytes + budget.metadata_bytes + budget.chunk_bytes,
-        "providers": report,
-        "live_verified": 0,
     }
+    if collect_keys:
+        return {"keys": keys, "index": receipt}
+    return {**receipt, "providers": report, "live_verified": 0}
 
 
 def run_pilot(locator_run, request=None):
@@ -198,9 +199,21 @@ def collect_pinned_tenant_keys(locator_run, request):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--locator-run", required=True, choices=[LOCATOR_RUN])
+    parser.add_argument("--private-observer", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
-        print(json.dumps(run_pilot(args.locator_run), sort_keys=True))
+        if args.private_observer:
+            mode = os.fstat(3).st_mode
+            if not (stat.S_ISFIFO(mode) or stat.S_ISSOCK(mode)):
+                raise SliceError("private observer pipe required")
+            with os.fdopen(3, "w", encoding="ascii") as pipe:
+                result = collect_pinned_tenant_keys(args.locator_run, paced_requests(get_official))
+                payload = json.dumps(result, sort_keys=True, separators=(",", ":"))
+                if len(payload) > 256 * 1024:
+                    raise SliceError("private observer payload cap exceeded")
+                pipe.write(payload)
+        else:
+            print(json.dumps(run_pilot(args.locator_run), sort_keys=True))
     except Exception as error:
         # HTTP errors and parser exceptions can carry raw response or captured URL text.
         parser.exit(1, f"P11 pilot failed ({type(error).__name__})\n")

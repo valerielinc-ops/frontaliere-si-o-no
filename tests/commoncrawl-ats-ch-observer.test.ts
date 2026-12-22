@@ -169,3 +169,94 @@ describe('P11 onboard CH observation', () => {
     expect(output.requests).toBe(5);
   });
 });
+
+describe('P11 private Parquet bridge', () => {
+  const fakeRun = '50923451028';
+  const index = {
+    locator_run: fakeRun, crawl: 'CC-MAIN-2026-51', groups: 2, requests: 13,
+    manifest_bytes: 10, metadata_range_bytes: 20, chunk_bytes: 70, total_http_body_bytes: 100,
+  };
+
+  it('captures only the private descriptor with bounded size and redacts child failures', async () => {
+    const { readPrivateObservation } = await import('../scripts/lib/prospector/commoncrawl-ats-ch-observer.mjs');
+    const placeholder = 'synthetic-private-child-output';
+    const payload = { keys: { [personio]: [personioHost('hidden')], [refline]: ['0012'] }, index };
+    const fixture = `const {writeFileSync}=require('node:fs'); process.stdout.write('${placeholder}'); process.stderr.write('${placeholder}'); writeFileSync(3, ${JSON.stringify(JSON.stringify(payload))});`;
+    await expect(readPrivateObservation(fakeRun, { executable: process.execPath, args: ['-e', fixture] })).resolves.toEqual(payload);
+    const pythonFixture = [
+      'import os, stat, sys',
+      'mode = os.fstat(3).st_mode',
+      'assert stat.S_ISFIFO(mode) or stat.S_ISSOCK(mode)',
+      'os.write(3, sys.argv[1].encode("ascii"))',
+    ].join('\n');
+    await expect(readPrivateObservation(fakeRun, {
+      executable: 'python3', args: ['-I', '-c', pythonFixture, JSON.stringify(payload)],
+    })).resolves.toEqual(payload);
+    const secretError = `process.stderr.write('${placeholder}'); process.exitCode = 2;`;
+    await expect(readPrivateObservation(fakeRun, { executable: process.execPath, args: ['-e', secretError] }))
+      .rejects.toThrow(/^Private ATS extraction failed$/);
+    const oversize = "require('node:fs').writeFileSync(3, Buffer.alloc(262145, 97));";
+    await expect(readPrivateObservation(fakeRun, { executable: process.execPath, args: ['-e', oversize] }))
+      .rejects.toThrow(/^Private ATS extraction failed$/);
+    expect(() => readPrivateObservation(placeholder)).toThrow(/^Unknown observation locator$/);
+  });
+
+  it('uses a tracked-only receipt and reports separate index and live budgets', async () => {
+    const { runVerifyCh } = await import('../scripts/lib/prospector/commoncrawl-ats-ch-observer.mjs');
+    const host = personioHost('privatefixture');
+    const t = transport({
+      [`https://${host}/xml`]: feed(),
+      [`https://${host}/job/0012`]: detail(),
+    });
+    const raw = {
+      keys: { [personio]: [host, personioHost('p4')], [refline]: ['03'] },
+      index: { ...index, unused: 'https://fixture.invalid/private' },
+    };
+    const loadInventory = vi.fn(async () => ({ ...snapshots, checkoutSha: 'a'.repeat(40) }));
+    const extract = vi.fn(async () => raw);
+    const observe = vi.fn(async (keys, sources) => observeHistoricalAtsKeys(keys, sources, t));
+    const output = await runVerifyCh(fakeRun, { loadInventory, extract, observe });
+    expect(output.inventory).toMatchObject({
+      scope: 'tracked_checkout_only',
+      complete_production_inventory: false,
+      novelty: 'unseen_in_loaded_inventories_only',
+    });
+    expect(output.parquet).toEqual(index);
+    expect(output.candidate_writes).toBe(0);
+    expect(output.live.providers[personio]).toMatchObject({ p4_sample: 1, confirmed_ch: 1 });
+    expect(output.live.providers[refline].p4_sample).toBe(1);
+    expect(output.live.requests).toBe(3);
+    expect(JSON.stringify(output)).not.toMatch(/privatefixture|localhost|https:/);
+    await expect(runVerifyCh('other', { loadInventory, extract, observe })).rejects.toThrow('Unknown observation locator');
+    expect(extract).toHaveBeenCalledTimes(1);
+  });
+
+  it('preserves the historical workflow as the default', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const workflow = await readFile(new URL('../.github/workflows/prospector-commoncrawl-ats-pilot.yml', import.meta.url), 'utf8');
+    expect(workflow).toMatch(/default: historical/);
+    expect(workflow).toMatch(/inputs\.mode == 'historical'[\s\S]*--locator-run "\$LOCATOR_RUN"\n\n+  verify-ch:/);
+    expect(workflow).toMatch(/verify-ch:[\s\S]*github\.ref == 'refs\/heads\/main' && inputs\.mode == 'verify-ch'/);
+  });
+});
+
+it('loads the three snapshot sources and stays closed after an inventory disappears', async () => {
+  const { loadTrackedAtsInventory } = await import('../scripts/lib/prospector/commoncrawl-ats-ch-observer.mjs');
+  const { mkdtemp, mkdir, rm, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const scratch = await mkdtemp(join(tmpdir(), 'p11-inventory-fixture-'));
+  try {
+    const root = join(scratch, 'data', 'prospector');
+    await mkdir(join(root, 'crawlers'), { recursive: true });
+    await writeFile(join(root, 'platforms.json'), JSON.stringify(snapshots.platforms));
+    await writeFile(join(root, 'candidates.json'), JSON.stringify(snapshots.candidates));
+    await writeFile(join(root, 'crawlers', 'fixture.json'), JSON.stringify(snapshots.crawlers[0]));
+    const sha = 'b'.repeat(40);
+    await expect(loadTrackedAtsInventory(scratch, sha)).resolves.toEqual({ ...snapshots, checkoutSha: sha });
+    await rm(join(root, 'crawlers', 'fixture.json'));
+    await expect(loadTrackedAtsInventory(scratch, sha)).rejects.toThrow('Invalid crawler descriptor inventory');
+  } finally {
+    await rm(scratch, { recursive: true });
+  }
+});
