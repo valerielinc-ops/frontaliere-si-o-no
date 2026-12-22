@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vitrea-gesundheit",
-  "assembledAt": "2026-12-21T10:50:01.672Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T11:03:08.696Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "vitrea-gesundheit-36103ee93865",
@@ -35,7 +35,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/ijtpydc0gr820gvfx9siyd09k4pd9rl",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:14.133Z",
+      "crawledAt": "2026-12-22T11:02:15.554Z",
       "addressLocality": "Tschugg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:49:14.133Z",
+      "validThrough": "2027-03-09T11:02:15.554Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/8r8ixkzkm4mhu829ani83iakzttvhmb",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:13.306Z",
+      "crawledAt": "2026-12-22T11:02:14.781Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -175,6 +175,14 @@
         "de": [
           "physiotherapeutin-a-ambulantes-therapiezentrum-40-60-vitrea-gesundheit-zihlschlacht",
           "logopadin-logopaden-60-100-vitrea-gesundheit-biel"
+        ],
+        "en": [
+          "physiotherapeutin-a-ambulantes-therapiezentrum-40-60-vitrea-gesundheit-zihlschlacht",
+          "logopadin-logopaden-60-100-vitrea-gesundheit-biel"
+        ],
+        "fr": [
+          "physiotherapeutin-a-ambulantes-therapiezentrum-40-60-vitrea-gesundheit-zihlschlacht",
+          "logopadin-logopaden-60-100-vitrea-gesundheit-biel"
         ]
       },
       "previousSlugs": [
@@ -197,7 +205,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:49:13.306Z",
+      "validThrough": "2027-03-16T11:02:14.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +239,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/ozyxmfg0mvla1sddshtcdk6oopkj7o1",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:12.491Z",
+      "crawledAt": "2026-12-22T11:02:13.950Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -278,6 +286,12 @@
       "previousSlugsByLocale": {
         "it": [
           "diatkoch-diatkochin-a-80-100-vitrea-gesundheit-zihlschlacht-sitterdorf"
+        ],
+        "en": [
+          "diatkoch-diatkochin-a-80-100-vitrea-gesundheit-zihlschlacht-sitterdorf"
+        ],
+        "fr": [
+          "diatkoch-diatkochin-a-80-100-vitrea-gesundheit-zihlschlacht-sitterdorf"
         ]
       },
       "firstSeenAt": "2026-12-15T12:35:54.652Z",
@@ -296,7 +310,7 @@
       },
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:49:12.491Z",
+      "validThrough": "2027-03-16T11:02:13.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -331,7 +345,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/vcc3xx20h0vngnuhujzx9f19w0ziugt",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:11.734Z",
+      "crawledAt": "2026-12-22T11:02:12.993Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -382,6 +396,12 @@
       "previousSlugsByLocale": {
         "it": [
           "bildungsverantwortliche-pflege-70-90-a-vitrea-gesundheit-dussnang"
+        ],
+        "en": [
+          "bildungsverantwortliche-pflege-70-90-a-vitrea-gesundheit-dussnang"
+        ],
+        "fr": [
+          "bildungsverantwortliche-pflege-70-90-a-vitrea-gesundheit-dussnang"
         ]
       },
       "firstSeenAt": "2026-12-15T12:35:53.845Z",
@@ -400,7 +420,7 @@
       },
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:49:11.734Z",
+      "validThrough": "2027-03-16T11:02:12.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -435,7 +455,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/s0pcauomkl4rwuxttk4ej48fhqqdx2r",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:10.984Z",
+      "crawledAt": "2026-12-22T11:02:12.229Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -471,6 +491,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ressortleitungen-pflege-fur-geriatrie-und-muskuloskelettale-rehabilitation-80-100-a-vitrea"
+        ],
+        "en": [
+          "ressortleitungen-pflege-fur-geriatrie-und-muskuloskelettale-rehabilitation-80-100-a-vitrea"
+        ],
+        "fr": [
+          "ressortleitungen-pflege-fur-geriatrie-und-muskuloskelettale-rehabilitation-80-100-a-vitrea"
         ]
       },
       "firstSeenAt": "2026-12-15T12:35:52.994Z",
@@ -489,7 +515,7 @@
       },
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:49:10.984Z",
+      "validThrough": "2027-03-16T11:02:12.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -524,7 +550,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/hv8ypak26ofafvjzzans360lost6bim",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:10.156Z",
+      "crawledAt": "2026-12-22T11:02:11.511Z",
       "addressLocality": "Tschugg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -575,7 +601,7 @@
       },
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:49:10.156Z",
+      "validThrough": "2027-03-19T11:02:11.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -609,7 +635,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/yhysya7ff10oomkh2u5e11r6sdstwg5",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:09.340Z",
+      "crawledAt": "2026-12-22T11:02:10.611Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -652,7 +678,7 @@
       },
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:49:09.340Z",
+      "validThrough": "2027-02-16T11:02:10.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -686,7 +712,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/cnptgo4qurv07y4muj1sfkda4p3qra8",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:08.547Z",
+      "crawledAt": "2026-12-22T11:02:09.787Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -735,7 +761,7 @@
       },
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:49:08.547Z",
+      "validThrough": "2027-03-19T11:02:09.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -769,7 +795,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/lcajedfrydbkwbzwp6q8n54uan1okro",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:49:07.758Z",
+      "crawledAt": "2026-12-22T11:02:08.902Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -818,7 +844,7 @@
       },
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:49:07.758Z",
+      "validThrough": "2027-03-19T11:02:08.902Z",
       "validThroughSource": "last-observed-window"
     }
   ]
