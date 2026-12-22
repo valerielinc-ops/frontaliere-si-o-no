@@ -1,7 +1,7 @@
 {
   "crawlerKey": "arsante-clinique-de-carouge",
-  "assembledAt": "2026-12-20T22:49:56.219Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T11:35:39.906Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "arsante-clinique-de-carouge-32da6f6e8dee",
@@ -34,7 +34,7 @@
       "url": "https://arsante.ch/emploi/medecin-assistant-en-pediatrie-4",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:49.035Z",
+      "crawledAt": "2026-12-22T11:35:35.291Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -59,6 +59,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medecin-assistant-en-pediatrie-arsante-clinique-de-carouge-onex"
+        ],
+        "en": [
+          "medecin-assistant-en-pediatrie-arsante-clinique-de-carouge-onex"
+        ],
+        "de": [
+          "medecin-assistant-en-pediatrie-arsante-clinique-de-carouge-onex"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:31.319Z",
@@ -77,7 +83,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:49.035Z",
+      "validThrough": "2027-01-21T11:35:35.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +118,7 @@
       "url": "https://arsante.ch/emploi/medecin-expert-18",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:48.595Z",
+      "crawledAt": "2026-12-22T11:35:34.852Z",
       "addressLocality": "Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -140,7 +146,11 @@
           "medecin-expert-arsante-clinique-de-carouge-lancy"
         ],
         "en": [
-          "expert-doctor-arsante-clinique-de-carouge-centre-d-expertise-medicale-lancy-lancy"
+          "expert-doctor-arsante-clinique-de-carouge-centre-d-expertise-medicale-lancy-lancy",
+          "medecin-expert-arsante-clinique-de-carouge-lancy"
+        ],
+        "de": [
+          "medecin-expert-arsante-clinique-de-carouge-lancy"
         ]
       },
       "firstSeenAt": "2026-07-23T22:10:06.191Z",
@@ -159,7 +169,7 @@
       },
       "streetAddress": "Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:48.595Z",
+      "validThrough": "2027-01-21T11:35:34.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -193,7 +203,7 @@
       "url": "https://arsante.ch/emploi/apprenti-e-assistant-e-medical-e-20",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:48.117Z",
+      "crawledAt": "2026-12-22T11:35:34.417Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -299,7 +309,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:48.117Z",
+      "validThrough": "2027-01-21T11:35:34.417Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -334,7 +344,7 @@
       "url": "https://arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:47.678Z",
+      "crawledAt": "2026-12-22T11:35:33.985Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -390,6 +400,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medecin-interniste-generaliste-fmh-arsante-clinique-de-carouge-onex"
+        ],
+        "en": [
+          "medecin-interniste-generaliste-fmh-arsante-clinique-de-carouge-onex"
+        ],
+        "de": [
+          "medecin-interniste-generaliste-fmh-arsante-clinique-de-carouge-onex"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:28.888Z",
@@ -408,7 +424,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:47.678Z",
+      "validThrough": "2027-01-21T11:35:33.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -443,7 +459,7 @@
       "url": "https://arsante.ch/emploi/medecin-specialiste-fmh-72",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:47.181Z",
+      "crawledAt": "2026-12-22T11:35:33.550Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -505,11 +521,13 @@
         ],
         "en": [
           "pediatrician-fmh-arsante-clinique-de-carouge-centre-medical-de-meyrin-carouge",
-          "specialist-in-diabetology-and-endocrinology-arsante-clinique-de-carouge-centre-medical-de-crissier-carouge"
+          "specialist-in-diabetology-and-endocrinology-arsante-clinique-de-carouge-centre-medical-de-crissier-carouge",
+          "medecin-specialiste-fmh-arsante-clinique-de-carouge-carouge"
         ],
         "de": [
           "padiater-fmh-arsante-clinique-de-carouge-centre-medical-de-meyrin-carouge",
-          "facharzt-fur-diabetologie-und-endokrinologie-arsante-clinique-de-carouge-centre-medical-de-crissier-carouge"
+          "facharzt-fur-diabetologie-und-endokrinologie-arsante-clinique-de-carouge-centre-medical-de-crissier-carouge",
+          "medecin-specialiste-fmh-arsante-clinique-de-carouge-carouge"
         ],
         "fr": [
           "pediatre-fmh-arsante-clinique-de-carouge-carouge",
@@ -532,7 +550,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:47.181Z",
+      "validThrough": "2027-01-21T11:35:33.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -567,7 +585,7 @@
       "url": "https://arsante.ch/emploi/medecin-interniste-generaliste-73",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:46.736Z",
+      "crawledAt": "2026-12-22T11:35:33.112Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -628,10 +646,12 @@
           "medecin-interniste-generaliste-arsante-clinique-de-carouge-onex"
         ],
         "en": [
-          "general-internal-medicine-physician-arsante-clinique-de-carouge-centre-medical-de-meyrin-carouge"
+          "general-internal-medicine-physician-arsante-clinique-de-carouge-centre-medical-de-meyrin-carouge",
+          "medecin-interniste-generaliste-arsante-clinique-de-carouge-onex"
         ],
         "de": [
-          "facharzt-fur-innere-medizin-arsante-clinique-de-carouge-centre-medical-de-meyrin-carouge"
+          "facharzt-fur-innere-medizin-arsante-clinique-de-carouge-centre-medical-de-meyrin-carouge",
+          "medecin-interniste-generaliste-arsante-clinique-de-carouge-onex"
         ],
         "fr": [
           "medecin-interniste-generaliste-arsante-clinique-de-carouge-carouge"
@@ -653,7 +673,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:46.736Z",
+      "validThrough": "2027-01-21T11:35:33.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -688,7 +708,7 @@
       "url": "https://arsante.ch/emploi/specialiste-en-medecine-interne-generale-74",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:46.278Z",
+      "crawledAt": "2026-12-22T11:35:32.666Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -765,7 +785,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:46.278Z",
+      "validThrough": "2027-01-21T11:35:32.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -799,7 +819,7 @@
       "url": "https://arsante.ch/emploi/medecin-mebeko-fmh-unite-de-soins-intermediaires-uatm-83",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:45.814Z",
+      "crawledAt": "2026-12-22T11:35:32.226Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -853,6 +873,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medecin-mebeko-fmh-unite-de-soins-intermediaires-uatm-arsante-clinique-de-carouge-onex"
+        ],
+        "en": [
+          "medecin-mebeko-fmh-unite-de-soins-intermediaires-uatm-arsante-clinique-de-carouge-onex"
+        ],
+        "de": [
+          "medecin-mebeko-fmh-unite-de-soins-intermediaires-uatm-arsante-clinique-de-carouge-onex"
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:19.321Z",
@@ -871,7 +897,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:45.814Z",
+      "validThrough": "2027-01-21T11:35:32.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -906,7 +932,7 @@
       "url": "https://arsante.ch/emploi/medecin-specialiste-fmh-en-gynecologie-et-obstetrique-90",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:45.341Z",
+      "crawledAt": "2026-12-22T11:35:31.790Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -931,6 +957,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medecin-specialiste-fmh-en-gynecologie-et-obstetrique-arsante-clinique-de-carouge-carouge"
+        ],
+        "en": [
+          "medecin-specialiste-fmh-en-gynecologie-et-obstetrique-arsante-clinique-de-carouge-carouge"
+        ],
+        "de": [
+          "medecin-specialiste-fmh-en-gynecologie-et-obstetrique-arsante-clinique-de-carouge-carouge"
         ]
       },
       "firstSeenAt": "2026-07-13T12:40:13.188Z",
@@ -949,7 +981,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:45.341Z",
+      "validThrough": "2027-01-21T11:35:31.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -984,7 +1016,7 @@
       "url": "https://arsante.ch/emploi/experts-medicaux-93",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:44.887Z",
+      "crawledAt": "2026-12-22T11:35:31.361Z",
       "addressLocality": "Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1019,10 +1051,12 @@
           "experts-medicaux-arsante-clinique-de-carouge-lancy"
         ],
         "en": [
-          "physiotherapist-arsante-clinique-de-carouge-centre-medical-de-lancy-lancy"
+          "physiotherapist-arsante-clinique-de-carouge-centre-medical-de-lancy-lancy",
+          "experts-medicaux-arsante-clinique-de-carouge-lancy"
         ],
         "de": [
-          "physiotherapeut-arsante-clinique-de-carouge-centre-medical-de-lancy-lancy"
+          "physiotherapeut-arsante-clinique-de-carouge-centre-medical-de-lancy-lancy",
+          "experts-medicaux-arsante-clinique-de-carouge-lancy"
         ],
         "fr": [
           "physiotherapeute-arsante-clinique-de-carouge-lancy"
@@ -1044,7 +1078,7 @@
       },
       "streetAddress": "Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:44.887Z",
+      "validThrough": "2027-01-21T11:35:31.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1078,7 +1112,7 @@
       "url": "https://arsante.ch/emploi/psychologue-psychotherapeute-fsp-94",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:44.429Z",
+      "crawledAt": "2026-12-22T11:35:30.930Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1115,10 +1149,12 @@
         ],
         "en": [
           "licensed-psychologist-psychotherapist-arsante-clinique-de-carouge-clinique-de-carouge-carouge",
-          "psychologue-psychotherapeute-fsp-arsante-clinique-de-carouge-centre-medical-du-lignon-carouge"
+          "psychologue-psychotherapeute-fsp-arsante-clinique-de-carouge-centre-medical-du-lignon-carouge",
+          "psychologue-psychotherapeute-fsp-arsante-clinique-de-carouge-carouge"
         ],
         "de": [
-          "zugelassene-r-psychologe-psychotherapeut-in-arsante-clinique-de-carouge-clinique-de-carouge-carouge"
+          "zugelassene-r-psychologe-psychotherapeut-in-arsante-clinique-de-carouge-clinique-de-carouge-carouge",
+          "psychologue-psychotherapeute-fsp-arsante-clinique-de-carouge-carouge"
         ],
         "fr": [
           "psychologue-psychotherapeute-diplome-e-arsante-clinique-de-carouge-carouge"
@@ -1140,7 +1176,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:44.429Z",
+      "validThrough": "2027-01-21T11:35:30.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1175,7 +1211,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-pediatrique-95",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:43.975Z",
+      "crawledAt": "2026-12-22T11:35:30.493Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1214,6 +1250,12 @@
           "pflegefachkraft-ips-arsante-clinique-de-carouge-clinique-et-permanence-d-onex-onex",
           "infirmier-ere-ips-arsante-clinique-de-carouge-onex",
           "infirmier-ere-pediatrique-arsante-clinique-de-carouge-onex"
+        ],
+        "en": [
+          "infirmier-ere-pediatrique-arsante-clinique-de-carouge-onex"
+        ],
+        "de": [
+          "infirmier-ere-pediatrique-arsante-clinique-de-carouge-onex"
         ]
       },
       "firstSeenAt": "2026-08-03T12:43:21.220Z",
@@ -1232,7 +1274,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:43.975Z",
+      "validThrough": "2027-01-21T11:35:30.493Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1266,7 +1308,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-98",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:43.511Z",
+      "crawledAt": "2026-12-22T11:35:30.047Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1291,6 +1333,9 @@
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-medical-e-arsante-clinique-de-carouge-onex"
+        ],
+        "de": [
+          "assistant-e-medical-e-arsante-clinique-de-carouge-onex"
         ]
       },
       "firstSeenAt": "2026-08-24T10:04:02.869Z",
@@ -1309,7 +1354,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:43.511Z",
+      "validThrough": "2027-01-21T11:35:30.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1343,7 +1388,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-102",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:43.039Z",
+      "crawledAt": "2026-12-22T11:35:29.604Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1373,10 +1418,15 @@
           "assistant-e-medical-e-arsante-clinique-de-carouge-carouge"
         ],
         "de": [
-          "assistant-e-medical-e-arsante-clinique-de-carouge-carouge-2"
+          "assistant-e-medical-e-arsante-clinique-de-carouge-carouge-2",
+          "assistant-e-medical-e-arsante-clinique-de-carouge-carouge"
         ],
         "fr": [
-          "assistant-e-medical-e-arsante-clinique-de-carouge-carouge-ydqtll"
+          "assistant-e-medical-e-arsante-clinique-de-carouge-carouge-ydqtll",
+          "assistant-e-medical-e-arsante-clinique-de-carouge-carouge"
+        ],
+        "en": [
+          "assistant-e-medical-e-arsante-clinique-de-carouge-carouge"
         ]
       },
       "firstSeenAt": "2026-09-11T13:36:14.773Z",
@@ -1395,7 +1445,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:43.039Z",
+      "validThrough": "2027-01-21T11:35:29.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1430,7 +1480,7 @@
       "url": "https://arsante.ch/emploi/pharmacien-ne-responsable-a-100-103",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:42.551Z",
+      "crawledAt": "2026-12-22T11:35:29.132Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1479,7 +1529,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:42.551Z",
+      "validThrough": "2027-01-21T11:35:29.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1513,7 +1563,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-105",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:41.977Z",
+      "crawledAt": "2026-12-22T11:35:28.676Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1564,7 +1614,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:49:41.977Z",
+      "validThrough": "2027-01-21T11:35:28.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1598,7 +1648,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-a-70-106",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:41.500Z",
+      "crawledAt": "2026-12-22T11:35:28.228Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1649,7 +1699,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:49:41.500Z",
+      "validThrough": "2027-01-25T11:35:28.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1683,7 +1733,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-a-60-107",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:41.008Z",
+      "crawledAt": "2026-12-22T11:35:27.764Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1729,7 +1779,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:49:41.008Z",
+      "validThrough": "2027-01-31T11:35:27.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1763,7 +1813,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medicale-a-50-108",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:40.477Z",
+      "crawledAt": "2026-12-22T11:35:27.299Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1812,7 +1862,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:49:40.477Z",
+      "validThrough": "2027-01-31T11:35:27.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1846,7 +1896,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-a-50-80-109",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:39.993Z",
+      "crawledAt": "2026-12-22T11:35:26.861Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1892,7 +1942,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:49:39.993Z",
+      "validThrough": "2027-01-31T11:35:26.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1926,7 +1976,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-a-80-110",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:39.526Z",
+      "crawledAt": "2026-12-22T11:35:26.382Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1972,7 +2022,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:49:39.526Z",
+      "validThrough": "2027-01-31T11:35:26.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2006,7 +2056,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-en-pharmacie-111",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:39.055Z",
+      "crawledAt": "2026-12-22T11:35:25.938Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2052,7 +2102,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:49:39.055Z",
+      "validThrough": "2027-01-31T11:35:25.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2086,7 +2136,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-en-hematologie-112",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:38.575Z",
+      "crawledAt": "2026-12-22T11:35:25.485Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2135,7 +2185,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:49:38.575Z",
+      "validThrough": "2027-02-01T11:35:25.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2170,7 +2220,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-pour-le-service-de-cardiologie-80-113",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:38.082Z",
+      "crawledAt": "2026-12-22T11:35:25.019Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2219,7 +2269,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:49:38.082Z",
+      "validThrough": "2027-02-21T11:35:25.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2254,7 +2304,7 @@
       "url": "https://arsante.ch/emploi/specialiste-en-medecine-interne-generale-fmh-114",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:37.552Z",
+      "crawledAt": "2026-12-22T11:35:24.548Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2303,7 +2353,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:49:37.552Z",
+      "validThrough": "2027-02-23T11:35:24.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2338,7 +2388,7 @@
       "url": "https://arsante.ch/emploi/installation-en-cabinet-a-thonex-115",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:37.021Z",
+      "crawledAt": "2026-12-22T11:35:23.791Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2384,7 +2434,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:49:37.021Z",
+      "validThrough": "2027-02-23T11:35:23.791Z",
       "validThroughSource": "last-observed-window"
     }
   ]

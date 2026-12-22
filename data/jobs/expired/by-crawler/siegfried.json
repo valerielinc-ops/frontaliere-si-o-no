@@ -406,7 +406,7 @@
     "slugByLocale": {
       "it": "tecnico-di-laboratorio-ad-siegfried-evionnaz",
       "en": "lab-technician-ad-siegfried-evionnaz",
-      "de": "lab-techniker-ad-siegfried-evionnaz",
+      "de": "lab-techniker-ad-siegfried-evionnaz-907064a2",
       "fr": "lab-technician-ad-siegfried-ch-98f8cdad"
     },
     "sector": "Farmaceutica / Biotecnologia",
@@ -418,7 +418,8 @@
       "changement-de-technicien-3-8-siegfried-evionnaz",
       "tecnico-di-cambio-3-8-siegfried-evionnaz",
       "nb-t-a-siegfried-evionnaz",
-      "lab-technician-ad-siegfried-ch"
+      "lab-technician-ad-siegfried-ch",
+      "lab-techniker-ad-siegfried-evionnaz"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -427,14 +428,18 @@
       ],
       "en": [
         "nb-t-a-siegfried-evionnaz",
+        "lab-technician-ad-siegfried-ch-98f8cdad",
         "lab-technician-ad-siegfried-ch"
       ],
       "de": [
         "labotechniker-ad-siegfried-evionnaz",
-        "lab-technician-ad-siegfried-ch"
+        "lab-technician-ad-siegfried-ch-98f8cdad",
+        "lab-technician-ad-siegfried-ch",
+        "lab-techniker-ad-siegfried-evionnaz"
       ],
       "fr": [
-        "technicien-de-laboratoire-ad-siegfried-evionnaz"
+        "technicien-de-laboratoire-ad-siegfried-evionnaz",
+        "lab-technician-ad-siegfried-ch-98f8cdad"
       ]
     },
     "postalCode": "1902",
@@ -457,13 +462,16 @@
         "nb-t-a-siegfried-evionnaz": "VS",
         "change-over-techniker-3-8-siegfried-evionnaz": "VS",
         "changement-de-technicien-3-8-siegfried-evionnaz": "VS",
-        "tecnico-di-cambio-3-8-siegfried-evionnaz": "VS"
+        "tecnico-di-cambio-3-8-siegfried-evionnaz": "VS",
+        "lab-technician-ad-siegfried-ch-98f8cdad": "VS"
       },
       "de": {
         "labotechniker-ad-siegfried-evionnaz": "VS",
         "change-over-techniker-3-8-siegfried-evionnaz": "VS",
         "changement-de-technicien-3-8-siegfried-evionnaz": "VS",
-        "tecnico-di-cambio-3-8-siegfried-evionnaz": "VS"
+        "tecnico-di-cambio-3-8-siegfried-evionnaz": "VS",
+        "lab-techniker-ad-siegfried-evionnaz-907064a2": "VS",
+        "lab-technician-ad-siegfried-ch-98f8cdad": "VS"
       },
       "fr": {
         "technicien-de-laboratoire-ad-siegfried-evionnaz": "VS",

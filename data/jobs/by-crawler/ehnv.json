@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ehnv",
-  "assembledAt": "2026-12-21T22:32:19.203Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:36:43.022Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "ehnv-0bb13e86b14a",
@@ -35,7 +35,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4094/une-medecin-agreee-ou-associe-interniste-bariatrique-a-100-min-60",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:10.833Z",
+      "crawledAt": "2026-12-22T11:36:38.298Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -71,10 +71,12 @@
           "un-e-medecin-agree-e-ou-associe-interniste-bariatrique-a-100-min-60-ehnv-yverdon-les-bains"
         ],
         "en": [
-          "a-50-medical-secretary-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains"
+          "a-50-medical-secretary-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+          "un-e-medecin-agree-e-ou-associe-interniste-bariatrique-a-100-min-60-ehnv-yverdon-les-bains"
         ],
         "de": [
-          "eine-50-medizinische-sekretarin-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains"
+          "eine-50-medizinische-sekretarin-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+          "un-e-medecin-agree-e-ou-associe-interniste-bariatrique-a-100-min-60-ehnv-yverdon-les-bains"
         ],
         "fr": [
           "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
@@ -96,7 +98,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:32:10.833Z",
+      "validThrough": "2027-01-21T11:36:38.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +133,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4719/une-infirmierere-a-70-80",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:10.392Z",
+      "crawledAt": "2026-12-22T11:36:37.850Z",
       "addressLocality": "Pompaples",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -157,6 +159,12 @@
       "previousSlugsByLocale": {
         "it": [
           "un-e-infirmier-ere-a-70-80-ehnv-pompaples"
+        ],
+        "en": [
+          "un-e-infirmier-ere-a-70-80-ehnv-pompaples"
+        ],
+        "de": [
+          "un-e-infirmier-ere-a-70-80-ehnv-pompaples"
         ]
       },
       "firstSeenAt": "2026-10-09T09:17:27.025Z",
@@ -175,7 +183,7 @@
       },
       "streetAddress": "Pompaples",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:32:10.392Z",
+      "validThrough": "2027-01-21T11:36:37.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +218,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/2624/une-neuropsychologue-a-60",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:09.899Z",
+      "crawledAt": "2026-12-22T11:36:37.404Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -236,6 +244,12 @@
         ],
         "it": [
           "un-e-neuropsychologue-a-60-ehnv-orbe"
+        ],
+        "en": [
+          "un-e-neuropsychologue-a-60-ehnv-orbe"
+        ],
+        "de": [
+          "un-e-neuropsychologue-a-60-ehnv-orbe"
         ]
       },
       "previousSlugs": [
@@ -257,7 +271,7 @@
       },
       "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:32:09.899Z",
+      "validThrough": "2027-01-21T11:36:37.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +306,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4786/une-medecin-cheffe-a-80-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:09.391Z",
+      "crawledAt": "2026-12-22T11:36:36.938Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -342,7 +356,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:32:09.391Z",
+      "validThrough": "2027-01-21T11:36:36.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,7 +391,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4861/une-candidate-pour-la-formation-de-technicienne-en-salle-doperation-tso",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:08.935Z",
+      "crawledAt": "2026-12-22T11:36:36.471Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -427,7 +441,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:32:08.935Z",
+      "validThrough": "2027-02-04T11:36:36.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +475,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4604/une-infirmierere-clinicienne-specialisee-icls-a-80-100-40-de-clinique",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:08.457Z",
+      "crawledAt": "2026-12-22T11:36:36.028Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -487,6 +501,12 @@
       "previousSlugsByLocale": {
         "it": [
           "un-e-infirmier-ere-clinicien-ne-specialise-e-icls-a-80-100-40-de-clinique-ehnv-yverdon-les"
+        ],
+        "en": [
+          "un-e-infirmier-ere-clinicien-ne-specialise-e-icls-a-80-100-40-de-clinique-ehnv-yverdon-les"
+        ],
+        "de": [
+          "un-e-infirmier-ere-clinicien-ne-specialise-e-icls-a-80-100-40-de-clinique-ehnv-yverdon-les"
         ]
       },
       "firstSeenAt": "2026-09-18T23:15:46.562Z",
@@ -505,7 +525,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:32:08.457Z",
+      "validThrough": "2027-02-23T11:36:36.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -540,7 +560,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4958/une-assistante-sociale-a-50-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:07.987Z",
+      "crawledAt": "2026-12-22T11:36:35.571Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -590,7 +610,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:32:07.987Z",
+      "validThrough": "2027-02-24T11:36:35.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -624,7 +644,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4970/une-hr-business-partner-a-50-60",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:07.530Z",
+      "crawledAt": "2026-12-22T11:36:35.130Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -660,7 +680,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:32:07.530Z",
+      "validThrough": "2027-02-28T11:36:35.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -695,7 +715,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4976/des-assc-a-80",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:07.079Z",
+      "crawledAt": "2026-12-22T11:36:34.642Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -745,7 +765,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:32:07.079Z",
+      "validThrough": "2027-03-01T11:36:34.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -779,7 +799,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/5021/une-assistante-medicale-a-70",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:06.623Z",
+      "crawledAt": "2026-12-22T11:36:34.184Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -836,6 +856,9 @@
       "previousSlugsByLocale": {
         "it": [
           "un-e-assistant-e-medical-e-a-70-ehnv-yverdon-les-bains"
+        ],
+        "de": [
+          "un-e-assistant-e-medical-e-a-70-ehnv-yverdon-les-bains"
         ]
       },
       "firstSeenAt": "2026-12-15T14:05:00.138Z",
@@ -854,7 +877,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:32:06.623Z",
+      "validThrough": "2027-03-11T11:36:34.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -889,7 +912,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/5028/une-ergotherapeute-a-80",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:06.147Z",
+      "crawledAt": "2026-12-22T11:36:33.729Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -939,6 +962,12 @@
       "previousSlugsByLocale": {
         "it": [
           "un-e-ergotherapeute-a-80-ehnv-yverdon-les-bains"
+        ],
+        "en": [
+          "un-e-ergotherapeute-a-80-ehnv-yverdon-les-bains"
+        ],
+        "de": [
+          "un-e-ergotherapeute-a-80-ehnv-yverdon-les-bains"
         ]
       },
       "firstSeenAt": "2026-12-15T14:04:59.695Z",
@@ -957,7 +986,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:32:06.147Z",
+      "validThrough": "2027-03-14T11:36:33.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -991,7 +1020,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/5035/une-psychologue-cadre-a-60-80",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:05.702Z",
+      "crawledAt": "2026-12-22T11:36:33.275Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1041,7 +1070,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:32:05.702Z",
+      "validThrough": "2027-03-16T11:36:33.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1076,7 +1105,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/5040/une-cheffe-de-clinique-adjointe-a-80-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:05.249Z",
+      "crawledAt": "2026-12-22T11:36:32.828Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1128,7 +1157,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:32:05.249Z",
+      "validThrough": "2027-03-17T11:36:32.828Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1163,7 +1192,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/5056/une-medecin-associee-en-radiologie-a-80-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:04.792Z",
+      "crawledAt": "2026-12-22T11:36:32.375Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1213,7 +1242,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:32:04.792Z",
+      "validThrough": "2027-03-18T11:36:32.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1248,7 +1277,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/5055/une-collaborateurtrice-de-facturation-a-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:04.331Z",
+      "crawledAt": "2026-12-22T11:36:31.931Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1298,41 +1327,41 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:32:04.331Z",
+      "validThrough": "2027-03-18T11:36:31.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ehnv-631d33251376",
       "slug": "a-50-segretario-medico-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
       "slugByLocale": {
-        "fr": "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains",
         "it": "a-50-segretario-medico-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
         "en": "a-50-medical-secretary-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "de": "eine-50-medizinische-sekretarin-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains"
+        "de": "eine-50-medizinische-sekretarin-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+        "fr": "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
       },
       "company": "Étab. Hospitaliers du Nord Vaudois (eHnv)",
       "companyKey": "ehnv",
       "companyDomain": "ehnv.ch",
       "title": "Un.e secrétaire médical.e à 50 %",
       "titleByLocale": {
-        "fr": "Un.e secrétaire médical.e à 50 %",
         "it": "A 50 % segretario medico",
         "en": "A 50 % medical secretary",
-        "de": "Eine 50 % medizinische Sekretärin"
+        "de": "Eine 50 % medizinische Sekretärin",
+        "fr": "Un.e secrétaire médical.e à 50 %"
       },
       "description": "LE SERVICE DES URGENCES DE L’HÔPITAL D’YVERDON RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Accueil et admission des patients aux urgences\n\n• Gestion des dossiers médicaux et documents administratifs\n\n• Collaboration avec les médecins et l’équipe pluridisciplinaire\n\n• Gestion de la facturation et traitement des assurances\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Posséder un CFC d’employé.e de commerce ou équivalent\n\n• Avoir un diplôme de secrétaire médical.e souhaité\n\n• Posséder une expérience dans le domaine médical souhaité\n\n• Démontrer un sens de l’accueil, de la bienveillance et une attitude positive\n\n• Aisance dans la gestion du stress et la gestion des priorités\n\n• Sens du travail en équipe\n\n• Horaires irréguliers, y compris en soirée et le weekend (en moyenne 1x/mois)\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Joëlle Garcias Mtir, Gestionnaire direction médicale, T +41 24 424 53 17.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 17 janvier 2027.",
       "descriptionByLocale": {
-        "fr": "LE SERVICE DES URGENCES DE L’HÔPITAL D’YVERDON RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Accueil et admission des patients aux urgences\n\n• Gestion des dossiers médicaux et documents administratifs\n\n• Collaboration avec les médecins et l’équipe pluridisciplinaire\n\n• Gestion de la facturation et traitement des assurances\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Posséder un CFC d’employé.e de commerce ou équivalent\n\n• Avoir un diplôme de secrétaire médical.e souhaité\n\n• Posséder une expérience dans le domaine médical souhaité\n\n• Démontrer un sens de l’accueil, de la bienveillance et une attitude positive\n\n• Aisance dans la gestion du stress et la gestion des priorités\n\n• Sens du travail en équipe\n\n• Horaires irréguliers, y compris en soirée et le weekend (en moyenne 1x/mois)\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Joëlle Garcias Mtir, Gestionnaire direction médicale, T +41 24 424 53 17.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 17 janvier 2027.",
         "it": "LA SERVIZIO DI RICERCA OSPITALE\n\nATTIVITÀ PRINCIPALI\n\n• Accoglienza e ammissione dei pazienti alle emergenze\n\n• Documenti medici e gestione dei registri amministrativi\n\n• Collaborazione con medici e team multidisciplinare\n\n• Gestione della fatturazione e trattamento delle assicurazioni\n\nSKILLS – PRESCRIZIONI\n\n• Possedere un EFA o equivalente\n\n• Avere un grado di segretaria medica desiderato\n\n• Avere esperienza nel campo medico desiderato\n\n• Dimostrare un senso di accoglienza, benevolenza e atteggiamento positivo\n\n• Gestione dello stress e gestione prioritaria\n\n• Un senso del lavoro di squadra\n\n• Ore irregolari, comprese le serate e i fine settimana (media 1x/mese)\n\nUFFICIO\n\n• Una variegata attività\n\n• Opportunità di formazione continua\n\n• Uno stipendio secondo la scala della Federazione Ospedaliera Vaudiana (FHV)\n\n• Vantaggi sociali eccellenti\n\nDICHIARAZIONE: DA CONVENERE\n\nUlteriori informazioni possono essere ottenute dalla sig.ra Joëlle Garcias Mtir, direttore medico, T +41 24 424 53 17.\n\nSei interessato?\n\nLe offerte con documenti standard devono essere inviate entro il 17 gennaio 2027.",
         "en": "THE HOSPITAL RESEARCH URGENCY SERVICE\n\nMAIN ACTIVITIES\n\n• Reception and admission of patients to emergencies\n\n• Medical records and administrative records management\n\n• Collaboration with doctors and multidisciplinary team\n\n• Invoicing management and insurance processing\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• Owning an EFA or equivalent\n\n• Have a medical secretary degree desired\n\n• Have experience in the desired medical field\n\n• Demonstrate a sense of welcome, benevolence and positive attitude\n\n• Stress management and priority management\n\n• A sense of teamwork\n\n• Irregular hours, including evenings and weekends (average 1x/month)\n\nWE OFFER\n\n• A varied activity\n\n• Opportunities for continuing training\n\n• A salary according to the scale of the Vaudian Hospital Federation (FHV)\n\n• Excellent social benefits\n\nDATE OF ENTRY: TO BE AGREED\n\nFurther information may be obtained from Ms. Joëlle Garcias Mtir, Medical Manager, T +41 24 424 53 17.\n\nAre you interested?\n\nOffers with standard documents should be sent by 17 January 2027.",
-        "de": "DAS HOSPITAL FORSCHUNGSDIENST\n\nWICHTIGKEITEN\n\n• Aufnahme und Aufnahme von Patienten in Notfälle\n\n• Verwaltung von Krankenakten\n\n• Zusammenarbeit mit Ärzten und multidisziplinärem Team\n\n• Rechnungsverwaltung und Versicherungsabwicklung\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• Besitz einer EFA oder eines gleichwertigen Unternehmens\n\n• Haben Sie einen medizinischen Sekretär Grad gewünscht\n\n• Erfahrung im gewünschten medizinischen Bereich haben\n\n• Demonstrieren Sie ein Gefühl der Aufnahme, Wohlwollen und positive Einstellung\n\n• Stressmanagement und Priority Management\n\n• Ein Gefühl von Teamwork\n\n• Unregelmäßige Stunden, einschließlich Abende und Wochenenden (durchschnittlich 1x/Monat)\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche Aktivität\n\n• Weiterbildungsmöglichkeiten\n\n• Ein Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\n• Hervorragende Sozialleistungen\n\nEINFUHRDATUM: ZU VEREINBAREN\n\nWeitere Informationen erhalten Sie bei Frau Joëlle Garcias Mtir, Medical Manager, T +41 24 424 53 17.\n\nSind Sie interessiert?\n\nAngebote mit Standarddokumenten sollten bis zum 17. Januar 2027 übermittelt werden."
+        "de": "DAS HOSPITAL FORSCHUNGSDIENST\n\nWICHTIGKEITEN\n\n• Aufnahme und Aufnahme von Patienten in Notfälle\n\n• Verwaltung von Krankenakten\n\n• Zusammenarbeit mit Ärzten und multidisziplinärem Team\n\n• Rechnungsverwaltung und Versicherungsabwicklung\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• Besitz einer EFA oder eines gleichwertigen Unternehmens\n\n• Haben Sie einen medizinischen Sekretär Grad gewünscht\n\n• Erfahrung im gewünschten medizinischen Bereich haben\n\n• Demonstrieren Sie ein Gefühl der Aufnahme, Wohlwollen und positive Einstellung\n\n• Stressmanagement und Priority Management\n\n• Ein Gefühl von Teamwork\n\n• Unregelmäßige Stunden, einschließlich Abende und Wochenenden (durchschnittlich 1x/Monat)\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche Aktivität\n\n• Weiterbildungsmöglichkeiten\n\n• Ein Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\n• Hervorragende Sozialleistungen\n\nEINFUHRDATUM: ZU VEREINBAREN\n\nWeitere Informationen erhalten Sie bei Frau Joëlle Garcias Mtir, Medical Manager, T +41 24 424 53 17.\n\nSind Sie interessiert?\n\nAngebote mit Standarddokumenten sollten bis zum 17. Januar 2027 übermittelt werden.",
+        "fr": "LE SERVICE DES URGENCES DE L’HÔPITAL D’YVERDON RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Accueil et admission des patients aux urgences\n\n• Gestion des dossiers médicaux et documents administratifs\n\n• Collaboration avec les médecins et l’équipe pluridisciplinaire\n\n• Gestion de la facturation et traitement des assurances\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Posséder un CFC d’employé.e de commerce ou équivalent\n\n• Avoir un diplôme de secrétaire médical.e souhaité\n\n• Posséder une expérience dans le domaine médical souhaité\n\n• Démontrer un sens de l’accueil, de la bienveillance et une attitude positive\n\n• Aisance dans la gestion du stress et la gestion des priorités\n\n• Sens du travail en équipe\n\n• Horaires irréguliers, y compris en soirée et le weekend (en moyenne 1x/mois)\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Joëlle Garcias Mtir, Gestionnaire direction médicale, T +41 24 424 53 17.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 17 janvier 2027."
       },
       "location": "Yverdon-les-Bains",
       "canton": "VD",
       "url": "https://www.ehnv.ch/emplois#offer/5067/une-secretaire-medicale-a-50",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:32:03.861Z",
+      "crawledAt": "2026-12-22T11:36:31.483Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1350,10 +1379,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.ehnv.ch/emplois#offer/5067/une-secretaire-medicale-a-50",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "externalId": "5067",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
+        ],
+        "en": [
+          "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
+        ],
+        "de": [
+          "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
+        ]
+      },
+      "previousSlugs": [
+        "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
+      ],
+      "firstSeenAt": "2026-12-21T22:32:03.861Z",
       "salaryMin": 43300,
       "salaryMax": 60300,
       "salarySource": "estimated",
@@ -1369,106 +1411,80 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:32:03.861Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:32:03.861Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
-        ],
-        "en": [
-          "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
-        ],
-        "de": [
-          "un-e-secretaire-medical-e-a-50-ehnv-yverdon-les-bains"
-        ]
-      }
+      "validThrough": "2027-03-21T11:36:31.483Z",
+      "validThroughSource": "last-observed-window"
     },
     {
-      "id": "ehnv-e13322b32fd4",
-      "slug": "un-70-di-segretaria-medica-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+      "id": "ehnv-afe286ba5855",
+      "slug": "un-e-infirmier-ere-80-100-ehnv-orbe",
       "slugByLocale": {
-        "it": "un-70-di-segretaria-medica-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "en": "a-70-medical-secretary-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "de": "eine-70-medizinische-sekretarin-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "fr": "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains"
+        "fr": "un-e-infirmier-ere-80-100-ehnv-orbe",
+        "it": "un-e-infirmier-ere-80-100-ehnv-orbe",
+        "en": "un-e-infirmier-ere-80-100-ehnv-orbe",
+        "de": "un-e-infirmier-ere-80-100-ehnv-orbe"
       },
       "company": "Étab. Hospitaliers du Nord Vaudois (eHnv)",
       "companyKey": "ehnv",
       "companyDomain": "ehnv.ch",
-      "title": "Un.e secrétaire médical.e à 70 %",
+      "title": "Un.e infirmier.ère 80-100 %",
       "titleByLocale": {
-        "it": "Un 70% di segretaria medica",
-        "en": "A 70% medical secretary",
-        "de": "Eine 70% medizinische Sekretärin",
-        "fr": "Un.e secrétaire médical.e à 70 %"
+        "fr": "Un.e infirmier.ère 80-100 %",
+        "it": "Un.e infirmier.ère 80-100 %",
+        "en": "Un.e infirmier.ère 80-100 %",
+        "de": "Un.e infirmier.ère 80-100 %"
       },
-      "description": "LE SECRETARIAT TRANSVERSE DE READAPTATION ET GERIATRIE DES EHNV RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Frappe des rapports médicaux, gestion des lettres de sorties\n\n• Gestion et suivi administratif des dossiers patients\n\n• Permanence téléphonique et traitement des e-mails\n\n• Soutien aux médecins assistants du service\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• CFC d’employé.e de commerce ou titre jugé équivalent\n\n• Diplôme de secrétaire médical.e exigé\n\n• Minimum 3 ans d’expérience dans un cabinet médical ou en milieu hospitalier\n\n• Maîtrise des outils informatiques usuels et spécialisés (Opale – Soarian – Medex – Winscrib -UGpro, un atout)\n\n• Maîtrise de la terminologie médicale, de la langue française, excellente orthographe et sens de la communication\n\n• Capacité à travailler de manière autonome tout en sachant collaborer en équipe multidisciplinaire\n\n• Sens de l’organisation et capacité à établir les priorités\n\n• Grande flexibilité\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme I. Hugot responsable administration des patients, T +41 21 866 55 59.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à adresser d’ici au 20 décembre 2026.",
+      "description": "LE CENTRE DE TRAITEMENT ET READAPTATION D’ORBE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Réadaptation\n\n• Suite de traitement\n\n• Collaboration interdisciplinaire\n\n• Accompagnement des patients et des familles\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Diplôme d’infirmier.ère HES ou titre jugé équivalent reconnu par la Croix Rouge Suisse\n\n• Expérience en réadaptation et/ou en gériatrie serait un atout\n\n• Sens de l’organisation et des priorités, autonomie\n\n• Capacité d’adaptation et ouverture aux changements\n\n• Collaboration interdisciplinaire et esprit d’équipe\n\n• Sens de la communication\n\n• Personnalité dynamique, ouverte et serviable\n\n• Horaires irréguliers y compris des veilles\n\nNOUS OFFRONS\n\n• Une activité variée dans un environnement de travail permettant la mise en valeur de vos compétences\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Raphaëlle Meylan, T. +41 24 442 60 60\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à transmette d’ici au 31 janvier 2027.",
       "descriptionByLocale": {
-        "it": "SEGRETARIATO DEI TRASVERSI DELLA READATTAZIONE E DELLA GERIATERIA DI RICERCA EHNV\n\nATTIVITÀ PRINCIPALI\n\n• Relazioni mediche, gestione delle lettere di uscita\n\n• Gestione e controllo amministrativo dei registri dei pazienti\n\n• Permanenza del telefono e elaborazione e-mail\n\n• Supporto per assistenti medici in servizio\n\nSKILLS – PRESCRIZIONI\n\n• SWC o equivalente\n\n• Diploma di segretaria medica richiesto\n\n• Minimo 3 anni di esperienza in una pratica medica o in ospedale\n\n• Mastery degli strumenti informatici abituali e specializzati (Opale – Soarian – Medex – Winscrib -UGpro, un bene)\n\n• Mastery di terminologia medica, lingua francese, eccellente ortografia e senso di comunicazione\n\n• Capacità di lavorare in modo indipendente collaborando in un team multidisciplinare\n\n• Senso organizzativo e capacità di priorità\n\n• Alta flessibilità\n\nUFFICIO\n\n• Una variegata attività\n\n• Opportunità di formazione continua\n\n• Uno stipendio secondo la scala della Federazione Ospedaliera Vaudiana (FHV)\n\n• Vantaggi sociali eccellenti\n\nDATE ENTRY: APRILE 1, 2027 O DA CONVENERE\n\nUlteriori informazioni possono essere ottenute dalla signora I. Hugot responsabile dell'amministrazione del paziente, T +41 21 866 55 59.\n\nSei interessato?\n\nLe offerte con documenti abituali (lettera di motivazione, CV, diplomi e certificati di lavoro) devono essere inviate entro il 20 dicembre 2026.",
-        "en": "THE TRANSVERSE SECRETARIAT OF READAPTATION AND GERIATRY OF EHNV RESEARCH\n\nMAIN ACTIVITIES\n\n• Medical reports, exit letter management\n\n• Management and administrative follow-up of patient records\n\n• Telephone permanence and e-mail processing\n\n• Support for medical assistants in the service\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• SWC or equivalent\n\n• Diploma of medical secretary required\n\n• Minimum 3 years of experience in a medical practice or hospital\n\n• Mastery of the usual and specialized computer tools (Opale – Soarian – Medex – Winscrib -UGpro, an asset)\n\n• Mastery of medical terminology, French language, excellent spelling and sense of communication\n\n• Ability to work independently while collaborating in a multidisciplinary team\n\n• Organizational sense and ability to prioritize\n\n• High flexibility\n\nWE OFFER\n\n• A varied activity\n\n• Opportunities for continuing training\n\n• A salary according to the scale of the Vaudian Hospital Federation (FHV)\n\n• Excellent social benefits\n\nDATE ENTRY: APRIL 1, 2027 OR TO BE AGREED\n\nFurther information may be obtained from Mrs I. Hugot in charge of patient administration, T +41 21 866 55 59.\n\nAre you interested?\n\nOffers with usual documents (motivation letter, CV, diplomas and certificates of employment) are to be sent by 20 December 2026.",
-        "de": "DAS TRANSVERSEKRETARIAT DER READAPTATION UND GERIATRIE DER EHNV-FORSCHUNG\n\nWICHTIGKEITEN\n\n• Medizinische Berichte, Exit Letter Management\n\n• Verwaltung und administrative Nachverfolgung von Patientenakten\n\n• Dauerhaftigkeit der Telefonie und E-Mail-Verarbeitung\n\n• Unterstützung für medizinische Assistenten im Service\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• SWC oder gleichwertig\n\n• Diplom des medizinischen Sekretärs erforderlich\n\n• Mindestens 3 Jahre Erfahrung in einer Arztpraxis oder einem Krankenhaus\n\n• Beherrschung der üblichen und spezialisierten Computer-Tools (Opale - Soarian - Medex - Winscrib -UGpro, ein Asset)\n\n• Beherrschung der medizinischen Terminologie, Französisch Sprache, ausgezeichnete Rechtschreibung und Sinn für Kommunikation\n\n• Fähigkeit, in einem multidisziplinären Team unabhängig zu arbeiten\n\n• Organisatorischer Sinn und Fähigkeit, Prioritäten zu setzen\n\n• Hohe Flexibilität\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche Aktivität\n\n• Weiterbildungsmöglichkeiten\n\n• Ein Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\n• Hervorragende Sozialleistungen\n\nDATUM EINTRAG: APRIL 1, 2027 ODER ZU ÜBEREINKOMMEN\n\nWeitere Informationen erhalten Sie bei Frau I. Hugot, zuständig für die Patientenverwaltung, T +41 21 866 55 59.\n\nSind Sie interessiert?\n\nAngebote mit üblichen Unterlagen (Motivationsschreiben, Lebenslauf, Diplome und Arbeitsbescheinigungen) sind bis zum 20. Dezember 2026 zu übermitteln.",
-        "fr": "LE SECRETARIAT TRANSVERSE DE READAPTATION ET GERIATRIE DES EHNV RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Frappe des rapports médicaux, gestion des lettres de sorties\n\n• Gestion et suivi administratif des dossiers patients\n\n• Permanence téléphonique et traitement des e-mails\n\n• Soutien aux médecins assistants du service\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• CFC d’employé.e de commerce ou titre jugé équivalent\n\n• Diplôme de secrétaire médical.e exigé\n\n• Minimum 3 ans d’expérience dans un cabinet médical ou en milieu hospitalier\n\n• Maîtrise des outils informatiques usuels et spécialisés (Opale – Soarian – Medex – Winscrib -UGpro, un atout)\n\n• Maîtrise de la terminologie médicale, de la langue française, excellente orthographe et sens de la communication\n\n• Capacité à travailler de manière autonome tout en sachant collaborer en équipe multidisciplinaire\n\n• Sens de l’organisation et capacité à établir les priorités\n\n• Grande flexibilité\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme I. Hugot responsable administration des patients, T +41 21 866 55 59.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à adresser d’ici au 20 décembre 2026."
+        "fr": "LE CENTRE DE TRAITEMENT ET READAPTATION D’ORBE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Réadaptation\n\n• Suite de traitement\n\n• Collaboration interdisciplinaire\n\n• Accompagnement des patients et des familles\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Diplôme d’infirmier.ère HES ou titre jugé équivalent reconnu par la Croix Rouge Suisse\n\n• Expérience en réadaptation et/ou en gériatrie serait un atout\n\n• Sens de l’organisation et des priorités, autonomie\n\n• Capacité d’adaptation et ouverture aux changements\n\n• Collaboration interdisciplinaire et esprit d’équipe\n\n• Sens de la communication\n\n• Personnalité dynamique, ouverte et serviable\n\n• Horaires irréguliers y compris des veilles\n\nNOUS OFFRONS\n\n• Une activité variée dans un environnement de travail permettant la mise en valeur de vos compétences\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Raphaëlle Meylan, T. +41 24 442 60 60\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à transmette d’ici au 31 janvier 2027.",
+        "it": "LE CENTRE DE TRAITEMENT ET READAPTATION D’ORBE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Réadaptation\n\n• Suite de traitement\n\n• Collaboration interdisciplinaire\n\n• Accompagnement des patients et des familles\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Diplôme d’infirmier.ère HES ou titre jugé équivalent reconnu par la Croix Rouge Suisse\n\n• Expérience en réadaptation et/ou en gériatrie serait un atout\n\n• Sens de l’organisation et des priorités, autonomie\n\n• Capacité d’adaptation et ouverture aux changements\n\n• Collaboration interdisciplinaire et esprit d’équipe\n\n• Sens de la communication\n\n• Personnalité dynamique, ouverte et serviable\n\n• Horaires irréguliers y compris des veilles\n\nNOUS OFFRONS\n\n• Une activité variée dans un environnement de travail permettant la mise en valeur de vos compétences\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Raphaëlle Meylan, T. +41 24 442 60 60\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à transmette d’ici au 31 janvier 2027.",
+        "en": "LE CENTRE DE TRAITEMENT ET READAPTATION D’ORBE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Réadaptation\n\n• Suite de traitement\n\n• Collaboration interdisciplinaire\n\n• Accompagnement des patients et des familles\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Diplôme d’infirmier.ère HES ou titre jugé équivalent reconnu par la Croix Rouge Suisse\n\n• Expérience en réadaptation et/ou en gériatrie serait un atout\n\n• Sens de l’organisation et des priorités, autonomie\n\n• Capacité d’adaptation et ouverture aux changements\n\n• Collaboration interdisciplinaire et esprit d’équipe\n\n• Sens de la communication\n\n• Personnalité dynamique, ouverte et serviable\n\n• Horaires irréguliers y compris des veilles\n\nNOUS OFFRONS\n\n• Une activité variée dans un environnement de travail permettant la mise en valeur de vos compétences\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Raphaëlle Meylan, T. +41 24 442 60 60\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à transmette d’ici au 31 janvier 2027.",
+        "de": "LE CENTRE DE TRAITEMENT ET READAPTATION D’ORBE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Réadaptation\n\n• Suite de traitement\n\n• Collaboration interdisciplinaire\n\n• Accompagnement des patients et des familles\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Diplôme d’infirmier.ère HES ou titre jugé équivalent reconnu par la Croix Rouge Suisse\n\n• Expérience en réadaptation et/ou en gériatrie serait un atout\n\n• Sens de l’organisation et des priorités, autonomie\n\n• Capacité d’adaptation et ouverture aux changements\n\n• Collaboration interdisciplinaire et esprit d’équipe\n\n• Sens de la communication\n\n• Personnalité dynamique, ouverte et serviable\n\n• Horaires irréguliers y compris des veilles\n\nNOUS OFFRONS\n\n• Une activité variée dans un environnement de travail permettant la mise en valeur de vos compétences\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Raphaëlle Meylan, T. +41 24 442 60 60\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à transmette d’ici au 31 janvier 2027."
       },
-      "location": "Yverdon-les-Bains",
+      "needsRetranslation": true,
+      "location": "Orbe",
       "canton": "VD",
-      "url": "https://www.ehnv.ch/emplois#offer/4996/une-secretaire-medicale-a-70",
+      "url": "https://www.ehnv.ch/emplois#offer/5075/une-infirmierere-80-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:51:03.972Z",
-      "addressLocality": "Yverdon-les-Bains",
+      "crawledAt": "2026-12-22T11:36:31.024Z",
+      "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "1400",
+      "postalCode": "1350",
       "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.ehnv.ch/emplois#offer/4996/une-secretaire-medicale-a-70",
+      "applyUrl": "https://www.ehnv.ch/emplois#offer/5075/une-infirmierere-80-100",
       "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4996",
-      "previousSlugs": [
-        "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains"
-        ],
-        "en": [
-          "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains"
-        ],
-        "de": [
-          "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains"
-        ]
+      "requirementsByLocale": {
+        "fr": []
       },
-      "firstSeenAt": "2026-12-04T09:18:43.182Z",
-      "salaryMin": 60500,
-      "salaryMax": 84400,
+      "externalId": "5075",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 84400,
+          "minValue": 86500,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
-      "streetAddress": "Yverdon-les-Bains",
+      "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:51:03.972Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:51:53.239Z"
+      "validThrough": "2027-03-22T11:36:31.024Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

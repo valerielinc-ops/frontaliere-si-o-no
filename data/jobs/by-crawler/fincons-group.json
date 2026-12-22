@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fincons-group",
-  "assembledAt": "2026-12-21T22:29:25.170Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:35:09.635Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "title": "BPMN Process Modeler (Flowable)",
@@ -77,7 +77,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -104,7 +104,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-09-23",
-      "validThrough": "2026-12-22T23:59:59.999Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Konzeption, Weiterentwicklung und Betrieb von Datenbank-Services für PostgreSQL, MongoDB und MS SQL auf Azure und AWS\n- Bereitstellung der Datenbank-Services über GitOps, Operatoren und ein Self-Service-Portal\n- Unterstützung der Anwendungsteams bei der Nutzung und Anbindung der Datenbanken\n- Begleitung von Service-Umstellungen sowie Umsetzung von neuen Anforderungen und Verbesserungen\n- Wartung und Betrieb der Datenbank-Services in Zusammenarbeit mit externen Betriebsteams\n\n## Anforderungen\n\n- Erfahrung in der Softwareentwicklung mit Go und Node.js, idealerweise für die Automatisierung von Infrastrukturprozessen\n- Gute praktische Erfahrung im Bmit Infrastructure as Code und Automatisierungstools wie Terraform und Crossplane\n- Kenntnisse in CI/CD- und GitOps-Umgebungen mit Git, ArgoCD und Tekton\n- Erfahrung mit Kubernetes oder OpenShift\n- Gute Kenntnisse von Cloud-Plattformen, insbesondere AWS oder Azure\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -127,8 +127,8 @@
         "fr": "devops-ingenieur-cloud-datenbanken-80-100-fincons-group-bern"
       },
       "metadata": {
-        "experienceRequirements": "Experienced",
-        "uniqueJobCode": "job_20260804132535_LRRJNMBUFN1IY7PE",
+        "experienceRequirements": "",
+        "uniqueJobCode": "",
         "listingLocation": "Bern, Bern, Switzerland",
         "listingDepartment": ""
       },
@@ -151,14 +151,20 @@
       "datePosted": "2026-09-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "validThroughSource": "last-observed-window",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
-          "devops-engineer-cloud-datenbanken-80-100-fincons-group-full-time"
+          "devops-engineer-cloud-datenbanken-80-100-fincons-group-full-time",
+          "devops-ingegnere-cloud-datenbanken-80-100-fincons-group-bern"
         ],
         "fr": [
+          "devops-engineer-cloud-datenbanken-80-100-fincons-group-full-time",
+          "devops-ingegnere-cloud-datenbanken-80-100-fincons-group-bern"
+        ],
+        "en": [
+          "devops-ingegnere-cloud-datenbanken-80-100-fincons-group-bern",
           "devops-engineer-cloud-datenbanken-80-100-fincons-group-full-time"
         ],
         "it": [
@@ -166,7 +172,8 @@
         ]
       },
       "previousSlugs": [
-        "devops-engineer-cloud-datenbanken-80-100-fincons-group-full-time"
+        "devops-engineer-cloud-datenbanken-80-100-fincons-group-full-time",
+        "devops-ingegnere-cloud-datenbanken-80-100-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/pirbmdzes2/devops-engineer-cloud-datenbanken-80-100"
     },
@@ -239,13 +246,19 @@
       "firstSeenAt": "2026-10-06T09:19:26.553Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
-          "devops-engineer-with-java-fincons-group-full-time"
+          "devops-engineer-with-java-fincons-group-full-time",
+          "devops-ingegnere-with-java-fincons-group-lugano"
         ],
         "fr": [
+          "devops-engineer-with-java-fincons-group-full-time",
+          "devops-ingegnere-with-java-fincons-group-lugano"
+        ],
+        "en": [
+          "devops-ingegnere-with-java-fincons-group-lugano",
           "devops-engineer-with-java-fincons-group-full-time"
         ],
         "it": [
@@ -253,7 +266,8 @@
         ]
       },
       "previousSlugs": [
-        "devops-engineer-with-java-fincons-group-full-time"
+        "devops-engineer-with-java-fincons-group-full-time",
+        "devops-ingegnere-with-java-fincons-group-lugano"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/k7dfw19vf0/devops-engineer-with-java"
     },
@@ -323,24 +337,30 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-24T21:16:21.695Z",
       "previousSlugsByLocale": {
         "de": [
-          "full-stack-engineer-angular-java-fincons-group-lugano-ticino-switzerland"
+          "full-stack-engineer-angular-java-fincons-group-lugano-ticino-switzerland",
+          "full-stack-ingegnere-angular-java-fincons-group-lugano"
         ],
         "fr": [
-          "full-stack-engineer-angular-java-fincons-group-lugano-ticino-switzerland"
+          "full-stack-engineer-angular-java-fincons-group-lugano-ticino-switzerland",
+          "full-stack-ingegnere-angular-java-fincons-group-lugano"
+        ],
+        "en": [
+          "full-stack-ingegnere-angular-java-fincons-group-lugano"
         ],
         "it": [
           "full-stack-engineer-angular-java-fincons-group-lugano-ticino-switzerland"
         ]
       },
       "previousSlugs": [
-        "full-stack-engineer-angular-java-fincons-group-lugano-ticino-switzerland"
+        "full-stack-engineer-angular-java-fincons-group-lugano-ticino-switzerland",
+        "full-stack-ingegnere-angular-java-fincons-group-lugano"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/aizsg5wivb/fullstack-engineer--angularjava"
     },
@@ -365,7 +385,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-07-07",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "## Company Overview\n\nFincons Group is an IT consulting company that has been shaping the digital future of leading businesses in international markets for over 40 years. The company has built its reputation by anticipating and successfully interpreting new business models and the rapid evolution of IT systems. To achieve this, it has developed a comprehensive portfolio of services, ranging from research and consulting to design and development, from the system integration of leading software solutions to application management. Fincons supports its clients step by step throughout their digital transformation journey.\n\nFincons is a multinational company with more than 2,600 employees and offices around the world, including Italy, Switzerland, Germany, France, the United Kingdom, Belgium, and the United States. At its core, however, it remains a family business, where the founders continue to play a strategic role with commitment and passion, building the company on the values of unity, care, and collaboration.\n\nAs a motivated and innovative Software Engineer within one of Switzerland's largest IT organizations, you will actively contribute to shaping the digital future of the Banking industry.\n\n## Responsibilities Your responsibilities will include\n\n- Design, develop, and maintain enterprise integration solutions using REST and SOAP APIs, JSON-based services, and event-driven architectures to enable seamless system communication.\n- Implement, monitor, and optimize API and messaging platforms, supporting reliable data exchange across business-critical applications and banking systems.\n- Collaborate with cross-functional Agile/Scrum teams to analyze requirements, deliver integration components, and ensure high-quality software releases.\n- Troubleshoot integration issues, support system performance improvements, and contribute to the continuous enhancement of integration frameworks, database interactions, and automation processes.\n\n## Requirements The requirements for the role\n\n- Completed higher education degree in Computer Science (ETH, University of Applied Sciences, Higher Technical School, or equivalent)\n- 4-7 years of practical experience in integration engineering, with strong expertise in REST, SOAP, JSON, and event-driven architectures\n- Extensive knowledge of API and integration architectures, with exposure to Spring and Kafka\n- Excellent English language skills (C1/C2 level)\n\nApply Now!\n\nAll qualified applicants will be considered for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, protected veteran status, or any other legally protected characteristic, in accordance with applicable law.\n\nPersonal data will be processed and stored exclusively for the purposes of this recruitment process or future selection procedures, with full respect for the rights established under Article 13 of Legislative Decree 196/03 and Regulation (EU) 2016/679 (GDPR).",
@@ -413,13 +433,19 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
-          "java-software-engineer-banking-80-100-fincons-group-full-time"
+          "java-software-engineer-banking-80-100-fincons-group-full-time",
+          "java-software-ingegnere-banking-80-100-fincons-group-bern"
         ],
         "fr": [
+          "java-software-engineer-banking-80-100-fincons-group-full-time",
+          "java-software-ingegnere-banking-80-100-fincons-group-bern"
+        ],
+        "en": [
+          "java-software-ingegnere-banking-80-100-fincons-group-bern",
           "java-software-engineer-banking-80-100-fincons-group-full-time"
         ],
         "it": [
@@ -427,7 +453,8 @@
         ]
       },
       "previousSlugs": [
-        "java-software-engineer-banking-80-100-fincons-group-full-time"
+        "java-software-engineer-banking-80-100-fincons-group-full-time",
+        "java-software-ingegnere-banking-80-100-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/nmikildmkg/java-software-engineer-banking-80-100"
     },
@@ -452,7 +479,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-07-20",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Mitwirkung bei der Konzeption und Weiterentwicklung anwendungsspezifischer UX/UI-Konzepte und Designprinzipien unter Berücksichtigung definierter Design- und Usability-Standards.\n- Entwicklung, Weiterentwicklung und Wartung des Frontends einer zentralen Anwendung im Bereich Vulnerability Management.\n- Fachlicher Sparringspartner für Architekturthemen sowie aktive Unterstützung bei der Bewertung und Weiterentwicklung technischer Lösungsansätze.\n- Entwicklung und Bereitstellung von APIs mit PHP sowie Integration und Anbindung von Backend-Schnittstellen in Angular-Applikationen.\n- Sicherstellung einer hohen Softwarequalität durch die Einhaltung von Coding-, Architektur- und Design-Standards sowie die kontinuierliche Optimierung des Quellcodes.\n\n## Anforderungen\n\n- Fundierte Kenntnisse in Angular, HTML, CSS und JavaScript sowie Erfahrung in UX/UI-Design und der API-Entwicklung mit PHP.\n- Ausgeprägte Teamfähigkeit und Kommunikationsstärke sowie die Fähigkeit, effektiv mit unterschiedlichen Stakeholdern und interdisziplinären Teams zusammenzuarbeiten.\n- Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise mit hoher Eigeninitiative.\n- Hohe Lernbereitschaft und schnelle Auffassungsgabe, um sich in komplexe fachliche und technische Zusammenhänge einzuarbeiten.\n- Enge Zusammenarbeit mit verschiedenen Fach- und Projektrollen, um eine konsistente und benutzerzentrierte User Experience sicherzustellen.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -500,13 +527,19 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "en": [
-          "professional-applikations-entwickler-in-60-100-fincons-group-full-time"
+          "professional-applikations-entwickler-in-60-100-fincons-group-full-time",
+          "sviluppatore-di-applicazioni-professionali-60-100-fincons-group-bern"
         ],
         "fr": [
+          "professional-applikations-entwickler-in-60-100-fincons-group-full-time",
+          "sviluppatore-di-applicazioni-professionali-60-100-fincons-group-bern"
+        ],
+        "de": [
+          "sviluppatore-di-applicazioni-professionali-60-100-fincons-group-bern",
           "professional-applikations-entwickler-in-60-100-fincons-group-full-time"
         ],
         "it": [
@@ -514,7 +547,8 @@
         ]
       },
       "previousSlugs": [
-        "professional-applikations-entwickler-in-60-100-fincons-group-full-time"
+        "professional-applikations-entwickler-in-60-100-fincons-group-full-time",
+        "sviluppatore-di-applicazioni-professionali-60-100-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/kklsxhrfjx/professional-applikationsentwicklerin-60-100"
     },
@@ -539,7 +573,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-07-08",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Analyse der technischen Machbarkeit von Automatisierungslösungen für Service- und Supportprozesse\n- Konzeption und kontinuierliche Weiterentwicklung von Zielarchitekturen für System- und Plattformintegrationen\n- Entwicklung, Implementierung und Optimierung von Schnittstellenlösungen (APIs sowie ereignisbasierte Integrationen, z. B. mit Kafka)\n- Realisierung von End-to-End-Automatisierungen unter Einbezug moderner Agentic-AI-Ansätze\n- Integration und Weiterentwicklung bestehender Plattformen wie Microsoft Power Platform, Dynamics oder ServiceNow\n- Aktive Unterstützung, Befähigung und Begleitung interner Engineers durch Hands-on-Coaching, Pair Programming und Wissenstransfer\n\n## Anforderungen\n\n- Mehrjährige praktische Erfahrung im Bereich komplexer Systemintegrationen und Automatisierungsarchitekturen auf Professional Level\n- Fundierte Kenntnisse moderner Integrationskonzepte wie API-first, eventgetriebene Architekturen und Microservices\n- Nachweisbare Erfahrung in der Entwicklung, Implementierung und Weiterentwicklung von APIs sowie Integrationslösungen\n- Erfahrung in der Konzeption und Umsetzung von End-to-End-Automatisierungslösungen\n- Erfahrung mit Microsoft-Technologien wie Power Automate, Dynamics, Copilot Studio und Azure Services\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -592,11 +626,17 @@
         "en": [
           "professional-applikations-entwickler-in-80-100-fincons-group-full-time-t3ssxj",
           "professional-application-developer-80-100-fincons-group-bern",
-          "professional-applikations-entwickler-in-80-100-fincons-group-full-time"
+          "professional-applikations-entwickler-in-80-100-fincons-group-full-time",
+          "sviluppatore-di-applicazioni-professionali-80-100-fincons-group-bern-42b293"
         ],
         "fr": [
           "developpeur-d-applications-professionnelles-dans-80-100-fincons-group-bern",
           "developpeur-euse-d-applications-professionnel-le-80-100-fincons-group-bern",
+          "professional-applikations-entwickler-in-80-100-fincons-group-full-time",
+          "sviluppatore-di-applicazioni-professionali-80-100-fincons-group-bern-42b293"
+        ],
+        "de": [
+          "sviluppatore-di-applicazioni-professionali-80-100-fincons-group-bern-42b293",
           "professional-applikations-entwickler-in-80-100-fincons-group-full-time"
         ]
       },
@@ -606,13 +646,14 @@
         "professional-application-developer-80-100-fincons-group-bern",
         "developpeur-d-applications-professionnelles-dans-80-100-fincons-group-bern",
         "developpeur-euse-d-applications-professionnel-le-80-100-fincons-group-bern",
-        "professional-applikations-entwickler-in-80-100-fincons-group-full-time"
+        "professional-applikations-entwickler-in-80-100-fincons-group-full-time",
+        "sviluppatore-di-applicazioni-professionali-80-100-fincons-group-bern-42b293"
       ],
       "datePosted": "2026-07-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/ine6woc7j2/professional-applikationsentwicklerin-80-100"
     },
@@ -690,7 +731,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -771,7 +812,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -852,7 +893,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -882,7 +923,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Entwicklung von Anwendungen im Frontend und Backend in Zusammenarbeit mit einem erfahrenen Team.\n- Erstellung und Pflege technischer Dokumentationen sowie Vorbereitung und Durchführung von Tests.\n- Umsetzung von User Stories in enger Zusammenarbeit mit Entwicklern, Analysten und Fachbereichen.\n- Unterstützung im Support bei der Analyse und Behebung technischer Probleme sowie Betreuung der Anwender.\n- Mitarbeit in agilen Entwicklungsprozessen nach Scrum und SAFe.\n- Analyse, Konzeption und Design komplexer technischer Systeme.\n\n## Anforderungen\n\n- Mindestens 3 Jahre Erfahrung als Fullstack Developer mit Java und TypeScript.\n- Gute Kenntnisse in Angular, Spring Boot sowie modernen Entwicklungsstandards und Frameworks.\n- Erfahrung mit OpenShift oder vergleichbaren Kubernetes-Plattformen.\n- Fundierte Kenntnisse in Kafka, MongoDB oder ähnlichen Technologien für Datenverarbeitung und Messaging.\n- Erfahrung mit agilen Methoden (Scrum/SAFe), CI/CD-Umgebungen sowie eine hohe Eigenverantwortung und Teamfähigkeit.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -914,6 +955,15 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
+          "professional-software-ingenieur-in-80-100-fincons-group-full-time",
+          "ingegnere-di-software-professionale-80-100-fincons-group-bern"
+        ],
+        "en": [
+          "ingegnere-di-software-professionale-80-100-fincons-group-bern",
+          "professional-software-ingenieur-in-80-100-fincons-group-full-time"
+        ],
+        "fr": [
+          "ingegnere-di-software-professionale-80-100-fincons-group-bern",
           "professional-software-ingenieur-in-80-100-fincons-group-full-time"
         ],
         "it": [
@@ -921,7 +971,8 @@
         ]
       },
       "previousSlugs": [
-        "professional-software-ingenieur-in-80-100-fincons-group-full-time"
+        "professional-software-ingenieur-in-80-100-fincons-group-full-time",
+        "ingegnere-di-software-professionale-80-100-fincons-group-bern"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -937,7 +988,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
@@ -1009,7 +1060,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -1022,21 +1073,25 @@
         "fr": [
           "ingenieur-logiciel-professionnel-80-100-fincons-group-bern",
           "professional-software-ingenieur-in-80-100-fincons-group-full-time",
-          "ingegnere-di-software-professionale-80-100-fincons-group-bern"
+          "ingegnere-di-software-professionale-80-100-fincons-group-bern",
+          "ingegnere-a-software-professionista-80-100-fincons-group-bern"
         ],
         "en": [
           "professional-software-ingenieur-in-80-100-fincons-group-full-time",
-          "ingegnere-di-software-professionale-80-100-fincons-group-bern"
+          "ingegnere-di-software-professionale-80-100-fincons-group-bern",
+          "ingegnere-a-software-professionista-80-100-fincons-group-bern"
         ],
         "de": [
           "professional-software-ingenieur-in-80-100-fincons-group-full-time",
-          "ingegnere-di-software-professionale-80-100-fincons-group-bern"
+          "ingegnere-di-software-professionale-80-100-fincons-group-bern",
+          "ingegnere-a-software-professionista-80-100-fincons-group-bern"
         ]
       },
       "previousSlugs": [
         "ingegnere-di-software-professionale-80-100-fincons-group-bern",
         "ingenieur-logiciel-professionnel-80-100-fincons-group-bern",
-        "professional-software-ingenieur-in-80-100-fincons-group-full-time"
+        "professional-software-ingenieur-in-80-100-fincons-group-full-time",
+        "ingegnere-a-software-professionista-80-100-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/f2fhid91sp/professional-softwareingenieurin-80-100",
       "previousSlugCantonByLocale": {
@@ -1073,7 +1128,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-08-19",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Konzeption und Entwicklung zentraler Komponenten eines Rail Control Systems sowie Analyse technischer Störungen zur Sicherstellung von Stabilität und Betriebsbereitschaft.\n- Umsetzung von Backend-Features von der Analyse über die Implementierung bis hin zum Testing, um neue Funktionen produktiv bereitzustellen.\n- Mitarbeit bei Aktivitäten zur Sicherstellung von Verfügbarkeit, Performance, Kontinuität und effizientem Ressourcenverbrauch der Applikation.\n- Erstellung und Pflege von Dokumentationen zur Unterstützung der Wartbarkeit, Skalierbarkeit und des Wissenstransfers.\n- Mitarbeit in einem skalierten agilen Umfeld sowie Übernahme von Aufgaben in unterschiedlichen Bereichen wie Business Analyse, Testing und weiteren Teamaktivitäten.\n\n## Anforderungen\n\n- Mehrjährige praktische Erfahrung in der Java-Backend-Entwicklung in komplexen Projekten mit hohen Verfügbarkeitsanforderungen\n- Fundierte Kenntnisse in Java 21 und Spring Boot\n- Erfahrung mit SQL und Hibernate\n- Praxiserfahrung in der Cloud-nativen Entwicklung mit OpenShift, Helm, Docker und Git\n- Erfahrung mit Messaging-Lösungen und Event-Driven Architekturen\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1124,21 +1179,28 @@
         ],
         "en": [
           "professional-software-ingenieur-in-80-100-fincons-group-full-time-c9mn17",
-          "professional-software-ingenieur-in-80-100-fincons-group-full-time"
+          "professional-software-ingenieur-in-80-100-fincons-group-full-time",
+          "ingegnere-software-professionale-80-100-fincons-group-bern"
         ],
         "fr": [
+          "professional-software-ingenieur-in-80-100-fincons-group-full-time",
+          "ingegnere-software-professionale-80-100-fincons-group-bern"
+        ],
+        "de": [
+          "ingegnere-software-professionale-80-100-fincons-group-bern",
           "professional-software-ingenieur-in-80-100-fincons-group-full-time"
         ]
       },
       "previousSlugs": [
         "professional-software-ingenieur-in-80-100-fincons-group-full-time-c9mn17",
-        "professional-software-ingenieur-in-80-100-fincons-group-full-time"
+        "professional-software-ingenieur-in-80-100-fincons-group-full-time",
+        "ingegnere-software-professionale-80-100-fincons-group-bern"
       ],
       "datePosted": "2026-08-19",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/egmdovqm0v/professional-softwareingenieurin-80-100"
     },
@@ -1196,20 +1258,24 @@
       "id": "fincons-group-a201f93f7e99",
       "previousSlugsByLocale": {
         "en": [
-          "qa-software-test-engineer-fincons-group-full-time"
+          "qa-software-test-engineer-fincons-group-full-time",
+          "qa-software-test-ingegnere-fincons-group-lugano"
         ],
         "de": [
-          "qa-software-test-engineer-fincons-group-full-time"
+          "qa-software-test-engineer-fincons-group-full-time",
+          "qa-software-test-ingegnere-fincons-group-lugano"
         ],
         "fr": [
-          "qa-software-test-engineer-fincons-group-full-time"
+          "qa-software-test-engineer-fincons-group-full-time",
+          "qa-software-test-ingegnere-fincons-group-lugano"
         ],
         "it": [
           "qa-software-test-engineer-fincons-group-full-time"
         ]
       },
       "previousSlugs": [
-        "qa-software-test-engineer-fincons-group-full-time"
+        "qa-software-test-engineer-fincons-group-full-time",
+        "qa-software-test-ingegnere-fincons-group-lugano"
       ],
       "salaryMin": 51500,
       "salaryMax": 88000,
@@ -1225,7 +1291,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -1252,7 +1318,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Du arbeitest als Full-Stack Software Engineer über den gesamten Software-Lifecycle hinweg – von der Anforderungsanalyse und Softwarearchitektur über die Entwicklung und Testautomatisierung bis hin zum Betrieb und Support der Anwendungen.\n- Zu deinen Aufgaben gehören die Spezifikation, Entwicklung und Qualitätssicherung von Domain-Modellen, Fachlogik, APIs und Benutzeroberflächen unter Einsatz moderner Technologien und Entwicklungswerkzeuge.\n- Du unterstützt den stabilen Betrieb der Anwendungen durch Fehleranalysen, Bugfixing, Vulnerability-Patching sowie die Bearbeitung komplexer Supportanfragen.\n- In einem agilen Scrum-Team arbeitest du eng mit Business Analysten, Software Engineers, Betriebsverantwortlichen und Fachexperten zusammen und bringst dich aktiv in die Umsetzung fachlicher und technischer Anforderungen ein.\n- Mit deinem Know-how trägst du zur Entwicklung professioneller, robuster und wartbarer Softwarelösungen bei und unterstützt das Team bei der kontinuierlichen Verbesserung von Architektur, Qualität und Entwicklungsprozessen.\n\n## Anforderungen\n\n- Mehrjährige Erfahrung in der professionellen Full-Stack-Softwareentwicklung (mindestens 5 Jahre).\n- Fundierte Kenntnisse in Java, Spring, PostgreSQL sowie im Umgang mit Cloud-Plattformen.\n- Gute Kenntnisse in Angular sowie Erfahrung mit modernen Microservice-Architekturen.\n- Agiles Mindset sowie Freude an der Zusammenarbeit in interdisziplinären Teams.\n- Hohe Lernbereitschaft und Interesse an komplexen fachlichen Themen, idealerweise im Bereich Bahninfrastruktur, Leittechnik oder Asset Management.\n- Sehr gute Deutschkenntnisse (C1/C2)\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1304,19 +1370,26 @@
           "senior-applikations-entwickler-in-80-100-fincons-group-full-time"
         ],
         "en": [
-          "senior-applikations-entwickler-in-80-100-fincons-group-full-time"
+          "senior-applikations-entwickler-in-80-100-fincons-group-full-time",
+          "senior-application-developer-nell-80-100-fincons-group-bern"
         ],
         "fr": [
+          "senior-applikations-entwickler-in-80-100-fincons-group-full-time",
+          "senior-application-developer-nell-80-100-fincons-group-bern"
+        ],
+        "de": [
+          "senior-application-developer-nell-80-100-fincons-group-bern",
           "senior-applikations-entwickler-in-80-100-fincons-group-full-time"
         ]
       },
       "previousSlugs": [
         "sviluppatore-di-applicazioni-senior-in-80-100-fincons-group-bern",
-        "senior-applikations-entwickler-in-80-100-fincons-group-full-time"
+        "senior-applikations-entwickler-in-80-100-fincons-group-full-time",
+        "senior-application-developer-nell-80-100-fincons-group-bern"
       ],
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/hepemkc7c1/senior-applikationsentwickler-in-80-100"
     },
@@ -1375,7 +1448,8 @@
       "previousSlugsByLocale": {
         "de": [
           "senior-applikations-entwickler-in-80-100-fincons-group-full-time",
-          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7"
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7",
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-3dfe9db0f1"
         ],
         "it": [
           "senior-applikations-entwickler-in-80-100-fincons-group-bern-c96307c232",
@@ -1387,11 +1461,13 @@
         ],
         "en": [
           "senior-applikations-entwickler-in-80-100-fincons-group-full-time",
-          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7"
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7",
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-3dfe9db0f1"
         ],
         "fr": [
           "senior-applikations-entwickler-in-80-100-fincons-group-full-time",
-          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7"
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7",
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-3dfe9db0f1"
         ]
       },
       "previousSlugs": [
@@ -1400,7 +1476,8 @@
         "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7",
         "senior-sviluppatore-sviluppatrice-di-applicazioni-80-100-fincons-group-bern-9d81c612b8",
         "senior-sviluppatore-sviluppatrice-di-applicazioni-80-100-fincons-group-bern",
-        "senior-sviluppatore-sviluppatrice-di-applicazioni-80-100-fincons-group-bern-7f2bc36101"
+        "senior-sviluppatore-sviluppatrice-di-applicazioni-80-100-fincons-group-bern-7f2bc36101",
+        "senior-applikations-entwickler-in-80-100-fincons-group-bern-3dfe9db0f1"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -1416,7 +1493,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -1472,7 +1549,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Entwicklung von Datenmodellen auf einer Enterprise Analytics Plattform (Snowflake und Microsoft Azure).\n- ​​​​​​​Bereitstellung von Reporting-Applikationen in Microsoft Power BI oder Streamlit sowie Unterstützung der Fachbereiche im Self-Service.\n- Mitarbeit im BizDevOps-Team mit Fokus auf Entwicklung, Betrieb und kontinuierliche Optimierung der Lösungen.\n- Mitarbeit in der Anforderungsanalyse, Erarbeitung von Lösungsvorschlägen sowie Umsetzung fachlicher Anforderungen.\n\n## Anforderungen\n\n- Fundierte Kenntnisse in SQL sowie in der relationalen Datenmodellierung.\n- ​​​​​​​Fundierte Erfahrung in der Erstellung von Berichten und Dashboards mit Microsoft Power BI.\n- Grundlegende Kenntnisse von Cloud-Plattformen, idealerweise im Microsoft-Umfeld.\n- Kenntnisse in der Programmiersprache Python.\n- Nachgewiesene Erfahrung im Stakeholder-Management.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1504,16 +1581,24 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
-          "senior-applikations-entwickler-in-80-100-fincons-group-full-time"
+          "senior-applikations-entwickler-in-80-100-fincons-group-full-time",
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7"
         ],
         "it": [
           "senior-applikations-entwickler-in-80-100-fincons-group-full-time-3zmlg0",
           "senior-applikations-entwickler-in-80-100-fincons-group-full-time"
+        ],
+        "en": [
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7"
+        ],
+        "fr": [
+          "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7"
         ]
       },
       "previousSlugs": [
         "senior-applikations-entwickler-in-80-100-fincons-group-full-time",
-        "senior-applikations-entwickler-in-80-100-fincons-group-full-time-3zmlg0"
+        "senior-applikations-entwickler-in-80-100-fincons-group-full-time-3zmlg0",
+        "senior-applikations-entwickler-in-80-100-fincons-group-bern-95fa6611a7"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -1529,7 +1614,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
@@ -1556,7 +1641,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-07-28",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Entwicklung, Erweiterung und Optimierung cloud-nativer Microservices auf Basis von Java und Spring Boot.\n- Konzeption und Implementierung hochperformanter Anwendungen mit asynchroner Programmierung, reaktiven Systemen und Vert.X.\n- Sicherstellung hoher Softwarequalität durch automatisierte End-to-End-Tests, Codequalitätsanalysen sowie Anwendung von Clean-Code-Prinzipien.\n- Design und Weiterentwicklung von event-driven und API-first Architekturen für performante und skalierbare Anwendungen.\n- Aufbau, Automatisierung und Betrieb der AWS-Infrastruktur (EKS, Aurora, S3) mittels Terraform sowie Entwicklung und Pflege von CI/CD-Pipelines mit GitHub Actions.\n- Implementierung und Optimierung von Monitoring-, Logging- und Observability-Lösungen sowie Unterstützung von Cloud-Migrationen, Infrastrukturmodernisierung und FinOps-Initiativen.\n\n## Anforderungen\n\n- Mehrjährige, fundierte Erfahrung in der Softwareentwicklung mit Java sowie vertiefte Kenntnisse im Spring Boot Umfeld.\n- Erfahrung mit asynchroner Programmierung, reaktiven Systemen, Vert.X oder vergleichbaren Frameworks sowie mit Event-Driven-Architekturen und Microservices.\n- Fundierte Praxiserfahrung mit AWS, Terraform und dem Aufbau moderner CI/CD-Pipelines mit GitHub Actions.\n- Gute Kenntnisse in Kubernetes (EKS), OpenSearch/Elasticsearch sowie Monitoring- und Logging-Lösungen wie VictoriaMetrics und FluentBit.\n- Verständnis von FinOps und Cloud-Kostenoptimierung, sehr gute Deutsch- und Englischkenntnisse sowie ausgeprägte Kommunikations- und Stakeholder-Management-Fähigkeiten.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1592,15 +1677,23 @@
         ],
         "en": [
           "senior-applikationsentwickler-in-fincons-group-bern",
-          "senior-applikationsentwickler-in-fincons-group-full-time"
+          "senior-applikationsentwickler-in-fincons-group-full-time",
+          "sviluppatore-di-applicazioni-senior-fincons-group-bern"
         ],
         "fr": [
-          "senior-applikationsentwickler-in-fincons-group-bern"
+          "senior-applikationsentwickler-in-fincons-group-bern",
+          "sviluppatore-di-applicazioni-senior-fincons-group-bern",
+          "senior-applikationsentwickler-in-fincons-group-full-time"
+        ],
+        "de": [
+          "sviluppatore-di-applicazioni-senior-fincons-group-bern",
+          "senior-applikationsentwickler-in-fincons-group-full-time"
         ]
       },
       "previousSlugs": [
         "senior-applikationsentwickler-in-fincons-group-bern",
-        "senior-applikationsentwickler-in-fincons-group-full-time"
+        "senior-applikationsentwickler-in-fincons-group-full-time",
+        "sviluppatore-di-applicazioni-senior-fincons-group-bern"
       ],
       "salaryMin": 113000,
       "salaryMax": 192000,
@@ -1621,7 +1714,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/r6flkfxkkm/senior-applikationsentwicklerin"
     },
@@ -1699,91 +1792,11 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-18T02:11:24.238Z"
-    },
-    {
-      "title": "Senior Frontend Engineer (React)",
-      "slug": "senior-frontend-engineer-react-fincons-group-full-time",
-      "url": "https://fincons.applytojob.com/apply/uBHQPnR2wJ/Senior-Frontend-Engineer-React",
-      "applyUrl": "https://fincons.applytojob.com/apply/uBHQPnR2wJ/Senior-Frontend-Engineer-React",
-      "company": "Fincons Group",
-      "companyKey": "fincons-group",
-      "companyDomain": "finconsgroup.com",
-      "location": "Lugano",
-      "addressLocality": "Lugano",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "postalCode": "6900",
-      "streetAddress": "Piazza Riforma 1",
-      "canton": "TI",
-      "country": "CH",
-      "category": "tech",
-      "sector": "Tecnologia & IT",
-      "source": "fincons-dedicated-crawler",
-      "sourceLang": "en",
-      "datePosted": "2026-12-17",
-      "postedDate": "2026-12-17",
-      "postingDateSource": "reported",
-      "validThrough": "2027-03-17T23:59:59.999Z",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "description": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family.\n\nWe firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people.\n\nFor our Lugano Branch we are looking for a Senior Front End Engineer (React) to be part of our team.\n\nResponsibilities and Duties\n\n- Design and implement scalable and reliable web applications\n- Develop and maintain thought-out solutions within the team’s responsibility\n- Improve and optimize existing functionalities\n- Ensure high-quality code and performance\n- Work on technical innovation and continuous improvement\n- Knowledge sharing and support other team members in an AGILE and international environment\n\nQualifications and Skills\n\n- Bachelor's/Master's degree preferably in computer science or engineering\n- At least 5+ years of experience in frontend development using React.js and TypeScript, with a deep understanding of modern web technologies and frameworks\n- Advanced practical skills with Redux, React Router, React Query, React-hook-form\n- Hands-on proficiency in software testing tools, such as Jest\n- Good understanding of HTML5, SCSS, and experience in implementing responsive UI designs\n- Experience with Java and REST APIs would be considered a strong plus\n- Good command of spoken and written Italian and English is a must\n\n## Location Requirement\n\n- Fully remote work is not available for this position\n- Candidates must be willing to relocate to Switzerland or to a nearby border area in Italy, such as Como\n- Hybrid working arrangements may be possible, depending on the Client’s policy\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR).",
-      "titleByLocale": {
-        "it": "Senior Frontend Ingegnere (React)",
-        "en": "Senior Frontend Engineer (React)",
-        "de": "Senior Frontend Ingenieur (React)",
-        "fr": "Senior Frontend Ingénieur (React)"
-      },
-      "descriptionByLocale": {
-        "it": "Fincons Group è una società di consulenza aziendale in ambito IT che da 40 anni progetta il futuro digitale delle aziende leader sui mercati internazionali. Fincons Group si è costruita una reputazione prevedendo e interpretando nuovi modelli di business e la rapida evoluzione dei sistemi IT, offrendo una gamma completa di servizi: dalla ricerca e consulenza alla progettazione e allo sviluppo, dall'integrazione di sistema di soluzioni software dei principali fornitori fino alla gestione delle applicazioni, supportando i clienti passo dopo passo nel loro percorso di trasformazione digitale. Fincons è una multinazionale con oltre 2.600 persone e diverse sedi in tutto il mondo (in Italia, Svizzera, Germania, Francia, Regno Unito, Belgio e USA), ma soprattutto è un'azienda a conduzione familiare in cui i fondatori svolgono un ruolo strategico con impegno e passione, fondando l'azienda sugli stessi principi di una famiglia unita e premurosa.\n\nCrediamo fermamente nel valore della collaborazione e nel contributo che ogni idea e intuizione può apportare. Crediamo che l'impegno di ciascuno possa fare la differenza. Trasformare la conoscenza in una risorsa strategica è la missione della nostra azienda, e la perseguiamo con l'aiuto della nostra risorsa più strategica: le nostre persone.\n\nPer la nostra sede di Lugano cerchiamo un Senior Front End Engineer (React) che entri a far parte del nostro team.\n\nResponsabilità e mansioni\n\n- Progettare e implementare applicazioni web scalabili e affidabili\n- Sviluppare e mantenere soluzioni ben ponderate nell'ambito delle responsabilità del team\n- Migliorare e ottimizzare le funzionalità esistenti\n- Garantire codice e prestazioni di alta qualità\n- Lavorare all'innovazione tecnica e al miglioramento continuo\n- Condividere le conoscenze e supportare gli altri membri del team in un ambiente AGILE e internazionale\n\nQualifiche e competenze\n\n- Laurea triennale/magistrale, preferibilmente in informatica o ingegneria\n- Almeno 5+ anni di esperienza nello sviluppo frontend con React.js e TypeScript, con una conoscenza approfondita delle moderne tecnologie e dei framework web\n- Competenze pratiche avanzate con Redux, React Router, React Query, React-hook-form\n- Esperienza pratica con strumenti di test del software, come Jest\n- Buona conoscenza di HTML5, SCSS ed esperienza nell'implementazione di interfacce utente responsive\n- L'esperienza con Java e API REST costituirà un importante valore aggiunto\n- È indispensabile una buona conoscenza dell'italiano e dell'inglese parlati e scritti\n\n## Requisiti relativi alla sede\n\n- Per questa posizione non è disponibile il lavoro completamente da remoto\n- I candidati devono essere disposti a trasferirsi in Svizzera o in una zona di confine limitrofa in Italia, come Como\n- È possibile adottare modalità di lavoro ibride, in base alle politiche del Cliente\n\nLa nostra ricerca di personale è rivolta a candidati di tutti i generi. I dati saranno trattati e conservati esclusivamente ai fini di questa o di future selezioni, in conformità alla Legge federale sulla protezione dei dati (LPD) e garantendo i diritti di cui all'art. 13 del Decreto Legislativo 196/03 e al Regolamento UE 679/2016 (GDPR).",
-        "en": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family.\n\nWe firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people.\n\nFor our Lugano Branch we are looking for a Senior Front End Engineer (React) to be part of our team.\n\nResponsibilities and Duties\n\n- Design and implement scalable and reliable web applications\n- Develop and maintain thought-out solutions within the team’s responsibility\n- Improve and optimize existing functionalities\n- Ensure high-quality code and performance\n- Work on technical innovation and continuous improvement\n- Knowledge sharing and support other team members in an AGILE and international environment\n\nQualifications and Skills\n\n- Bachelor's/Master's degree preferably in computer science or engineering\n- At least 5+ years of experience in frontend development using React.js and TypeScript, with a deep understanding of modern web technologies and frameworks\n- Advanced practical skills with Redux, React Router, React Query, React-hook-form\n- Hands-on proficiency in software testing tools, such as Jest\n- Good understanding of HTML5, SCSS, and experience in implementing responsive UI designs\n- Experience with Java and REST APIs would be considered a strong plus\n- Good command of spoken and written Italian and English is a must\n\n## Location Requirement\n\n- Fully remote work is not available for this position\n- Candidates must be willing to relocate to Switzerland or to a nearby border area in Italy, such as Como\n- Hybrid working arrangements may be possible, depending on the Client’s policy\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR).",
-        "de": "Fincons Group ist ein IT-Beratungsunternehmen, das seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Fincons Group hat seinen Ruf darauf aufgebaut, neue Geschäftsmodelle und die rasante Entwicklung von IT-Systemen vorauszusehen und zu interpretieren. Dafür hat das Unternehmen ein umfassendes Leistungsspektrum entwickelt: von Forschung und Beratung über Design und Entwicklung bis hin zur Systemintegration führender Softwarelösungen und zum Anwendungsmanagement. So unterstützt es Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation. Fincons ist ein multinationales Unternehmen mit über 2,600 Mitarbeitenden und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den Grundsätzen einer geeinten und fürsorglichen Familie aufbauen.\n\nWir sind fest davon überzeugt, dass Zusammenarbeit wertvoll ist und jeder Beitrag, jede Idee und jede Intuition etwas bewirken kann. Wir glauben, dass der Einsatz jedes Einzelnen einen Unterschied machen kann. Wissen in eine strategische Ressource zu verwandeln, ist unsere Unternehmensmission. Dabei setzen wir auf unser wichtigstes strategisches Kapital: unsere Mitarbeitenden.\n\nFür unsere Niederlassung in Lugano suchen wir eine:n Senior-Frontend-Engineer (React) als Mitglied unseres Teams.\n\nVerantwortlichkeiten und Aufgaben\n\n- Entwerfen und implementieren Sie skalierbare und zuverlässige Webanwendungen\n- Entwickeln und pflegen Sie durchdachte Lösungen innerhalb des Verantwortungsbereichs des Teams\n- Verbessern und optimieren Sie bestehende Funktionen\n- Sorgen Sie für hochwertigen Code und eine hohe Leistungsfähigkeit\n- Arbeiten Sie an technischen Innovationen und kontinuierlichen Verbesserungen\n- Wissensaustausch und Unterstützung anderer Teammitglieder in einem AGILE- und internationalen Umfeld\n\nQualifikationen und Kenntnisse\n\n- Bachelor- oder Masterabschluss, vorzugsweise in Informatik oder Ingenieurwissenschaften\n- Mindestens 5+ Jahre Erfahrung in der Frontend-Entwicklung mit React.js und TypeScript sowie fundierte Kenntnisse moderner Webtechnologien und Frameworks\n- Fortgeschrittene praktische Kenntnisse in Redux, React Router, React Query und React-hook-form\n- Praktische Erfahrung mit Softwaretestwerkzeugen wie Jest\n- Gutes Verständnis von HTML5 und SCSS sowie Erfahrung mit der Umsetzung responsiver UI-Designs\n- Erfahrung mit Java und REST APIs wäre ein großer Vorteil\n- Gute mündliche und schriftliche Italienisch- und Englischkenntnisse sind zwingend erforderlich\n\n## Standortanforderungen\n\n- Vollständig remote zu arbeiten ist in dieser Position nicht möglich\n- Bewerberinnen und Bewerber müssen bereit sein, in die Schweiz oder in ein nahegelegenes Grenzgebiet in Italien, etwa nach Como, umzuziehen\n- Hybride Arbeitsmodelle können abhängig von den Richtlinien des Kunden möglich sein\n\nUnsere Personalsuche richtet sich an Kandidatinnen und Kandidaten aller Geschlechter. Die Daten werden ausschließlich zum Zweck dieser oder künftiger Auswahlverfahren gemäß dem Bundesgesetz über den Datenschutz (LPD) verarbeitet und gespeichert; dabei werden die in Art. 13 des Gesetzesdekrets 196/03 und der EU-Verordnung 679/2016 (DSGVO) genannten Rechte gewährleistet.",
-        "fr": "Fincons Group est une société de conseil en informatique qui façonne l’avenir numérique des grandes entreprises sur les marchés internationaux depuis 40 ans. Fincons Group s’est forgé une réputation en anticipant et en interprétant les nouveaux modèles économiques ainsi que l’évolution rapide des systèmes informatiques, grâce à une gamme complète de services : de la recherche et du conseil à la conception et au développement, en passant par l’intégration de systèmes reposant sur les solutions logicielles de grands fournisseurs, jusqu’à la gestion des applications, en accompagnant les clients à chaque étape de leur parcours de transformation numérique. Fincons est une multinationale qui compte plus de 2 600 personnes et plusieurs bureaux dans le monde (en Italie, en Suisse, en Allemagne, en France, au Royaume-Uni, en Belgique et aux États-Unis), mais c’est avant tout une entreprise familiale dont les fondateurs jouent un rôle stratégique avec engagement et passion, en ancrant l’entreprise dans les mêmes principes qu’une famille unie et solidaire.\n\nNous croyons fermement à la valeur de la coopération et à l’apport de chaque idée et intuition. Nous sommes convaincus que les efforts de chacun peuvent faire la différence. Transformer les connaissances en ressource stratégique est la mission de notre entreprise, et nous la poursuivons avec l’aide de notre atout le plus stratégique : nos collaborateurs.\n\nPour notre succursale de Lugano, nous recherchons un ingénieur front-end senior (React) pour rejoindre notre équipe.\n\nResponsabilités et fonctions\n\n- Concevoir et mettre en œuvre des applications web évolutives et fiables\n- Développer et maintenir des solutions bien pensées dans le périmètre de responsabilité de l’équipe\n- Améliorer et optimiser les fonctionnalités existantes\n- Garantir la qualité du code et des performances\n- Travailler sur l’innovation technique et l’amélioration continue\n- Partager les connaissances et soutenir les autres membres de l’équipe dans un environnement AGILE et international\n\nQualifications et compétences\n\n- Diplôme de bachelor/master, de préférence en informatique ou en ingénierie\n- Au moins 5+ ans d’expérience en développement front-end avec React.js et TypeScript, et une connaissance approfondie des technologies et frameworks web modernes\n- Compétences pratiques avancées avec Redux, React Router, React Query et React-hook-form\n- Maîtrise pratique d’outils de test logiciel tels que Jest\n- Bonne connaissance de HTML5 et SCSS, et expérience dans la mise en œuvre de conceptions d’interfaces utilisateur adaptatives\n- Une expérience de Java et des API REST serait un atout majeur\n- La maîtrise de l’italien et de l’anglais, à l’oral comme à l’écrit, est indispensable\n\n## Exigences relatives au lieu de travail\n\n- Le télétravail à 100 % n’est pas possible pour ce poste\n- Les candidats doivent être disposés à s’installer en Suisse ou dans une zone frontalière proche en Italie, par exemple à Côme\n- Des modalités de travail hybrides peuvent être possibles, selon la politique du client\n\nNotre recherche de personnel s’adresse aux candidats de tous les genres. Les données seront traitées et conservées exclusivement aux fins de cette sélection ou de futures sélections, conformément à la loi fédérale sur la protection des données (LPD) et dans le respect des droits visés à l’art. 13 du décret législatif 196/03 et au règlement européen 679/2016 (RGPD)."
-      },
-      "slugByLocale": {
-        "it": "senior-frontend-engineer-react-fincons-group-full-time",
-        "en": "senior-frontend-engineer-react-fincons-group-lugano",
-        "de": "senior-frontend-engineer-react-fincons-group-full-time",
-        "fr": "senior-frontend-engineer-react-fincons-group-full-time"
-      },
-      "metadata": {
-        "experienceRequirements": "Mid Level",
-        "uniqueJobCode": "job_20261217131304_K7FZPYG4DPOMONHZ",
-        "listingLocation": "Lugano, Ticino, Switzerland",
-        "listingDepartment": ""
-      },
-      "id": "fincons-group-2e371721f1a9",
-      "previousSlugsByLocale": {
-        "en": [
-          "senior-frontend-engineer-react-fincons-group-full-time"
-        ]
-      },
-      "previousSlugs": [
-        "senior-frontend-engineer-react-fincons-group-full-time"
-      ],
-      "salaryMin": 79500,
-      "salaryMax": 135000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79500,
-          "maxValue": 135000,
-          "unitText": "YEAR"
-        }
-      },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-10-06T21:12:53.461Z"
     },
     {
       "title": "Senior ICT-Architekt (m/w/d) 60%",
@@ -1859,7 +1872,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -1886,7 +1899,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-07-29",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Verantwortung für die Konzeption, den Aufbau und den Betrieb moderner Container-Plattformen auf Basis von Kubernetes und OpenShift in einem grossen und anspruchsvollen Infrastrukturumfeld\n- Verwaltung und Weiterentwicklung der Server- und Cloud-Infrastruktur nach Infrastructure-as-Code-Prinzipien mit einem hohen Automatisierungsgrad\n- Enge Zusammenarbeit mit internen Stakeholdern zur Aufnahme neuer Anforderungen, Entwicklung passender Lösungen und deren Umsetzung in der Plattformlandschaft\n- Bearbeitung von Supportanfragen, Pflege technischer Dokumentationen sowie kontinuierliche Optimierung und Weiterentwicklung der Plattform-Services\n- Beteiligung am rotierenden Bereitschaftsdienst zur Sicherstellung eines stabilen und zuverlässigen Plattformbetriebs nach modernen SRE-Prinzipien (ca. eine Woche alle sieben Wochen)\n\n## Anforderungen\n\n- Erfahrung in der Administration und Automatisierung von Kubernetes- und OpenShift-Umgebungen\n- Kenntnisse im Umgang mit Cloud-Plattformen wie AWS, Azure oder OpenStack\n- Ausgeprägte Linux-Kenntnisse sowie starke Fähigkeiten in der Netzwerkanalyse und im Troubleshooting\n- Fähigkeit, auch in komplexen und dynamischen Situationen strukturiert, ruhig und lösungsorientiert zu handeln\n- Teamorientierte Persönlichkeit mit hoher Motivation und Engagement für gemeinsame Ziele und eine stabile Plattform\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1934,13 +1947,19 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "en": [
-          "senior-ict-system-spezialist-in-80-100-fincons-group-full-time"
+          "senior-ict-system-spezialist-in-80-100-fincons-group-full-time",
+          "specialista-del-sistema-ict-senior-80-100-fincons-group-bern"
         ],
         "fr": [
+          "senior-ict-system-spezialist-in-80-100-fincons-group-full-time",
+          "specialista-del-sistema-ict-senior-80-100-fincons-group-bern"
+        ],
+        "de": [
+          "specialista-del-sistema-ict-senior-80-100-fincons-group-bern",
           "senior-ict-system-spezialist-in-80-100-fincons-group-full-time"
         ],
         "it": [
@@ -1948,7 +1967,8 @@
         ]
       },
       "previousSlugs": [
-        "senior-ict-system-spezialist-in-80-100-fincons-group-full-time"
+        "senior-ict-system-spezialist-in-80-100-fincons-group-full-time",
+        "specialista-del-sistema-ict-senior-80-100-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/m7orfjsqeh/senior-ictsystemspezialistin-80-100"
     },
@@ -1973,7 +1993,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Entwicklung von Java-basierten Microservices für die PostAuto-Flotte\n- Konzeption, Entwicklung und Implementierung von REST/JSON-basierten Services\n- Entwicklung und Integration hardwarenaher Geräteanbindungen\n- Testautomatisierung auf allen Ebenen mit modernen Test-Frameworks\n- Betrieb und Weiterentwicklung von Anwendungen in Linux-, Docker- und DevOps-Umgebungen\n- Anbindung und Abstraktion von Hardware inkl. serieller Schnittstellen, binärer Serialisierung und Timing-Management\n\n## Anforderungen\n\n- Mehrjährige Erfahrung in der Java-Entwicklung, insbesondere mit Microservices\n- Fundierte Kenntnisse im Umgang mit Hardware und hardwarenaher Softwareentwicklung\n- Abgeschlossenes Informatikstudium (HF/FH/Universität) oder vergleichbare Ausbildung\n- Erfahrung mit Linux, Docker, GitHub Actions sowie Testautomatisierung (Selenium, Cypress, Cucumber)\n- ausgeprägte Teamfähigkeit\n- Sehr gute Deutschkenntnisse (C1/C2)\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2024,21 +2044,29 @@
         ],
         "en": [
           "senior-java-applikationsentwickler-80-100-fincons-group-bern",
-          "senior-java-applikationsentwickler-80-100-fincons-group-full-time"
+          "senior-java-applikationsentwickler-80-100-fincons-group-full-time",
+          "sviluppatore-di-applicazioni-java-senior-80-100-fincons-group-bern"
         ],
         "fr": [
-          "senior-java-applikationsentwickler-80-100-fincons-group-bern"
+          "senior-java-applikationsentwickler-80-100-fincons-group-bern",
+          "sviluppatore-di-applicazioni-java-senior-80-100-fincons-group-bern",
+          "senior-java-applikationsentwickler-80-100-fincons-group-full-time"
+        ],
+        "de": [
+          "sviluppatore-di-applicazioni-java-senior-80-100-fincons-group-bern",
+          "senior-java-applikationsentwickler-80-100-fincons-group-full-time"
         ]
       },
       "previousSlugs": [
         "senior-java-applikationsentwickler-80-100-fincons-group-bern",
-        "senior-java-applikationsentwickler-80-100-fincons-group-full-time"
+        "senior-java-applikationsentwickler-80-100-fincons-group-full-time",
+        "sviluppatore-di-applicazioni-java-senior-80-100-fincons-group-bern"
       ],
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/lglbmddouw/senior-java-applikationsentwickler-80-100"
     },
@@ -2062,7 +2090,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-11",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium, and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family. We firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people. Job Overview We are looking for a highly skilled Senior Software Engineer with strong expertise in Java backend development , who will join an Agile Release Train (ART) in a SAFe context. The role involves contributing to innovative projects in the CRM field, the development of new trasversal features and bugfixing activities on enterprise system. What you'll do:\n\n- Development & Integration: Design, develop, integrate, and test Java-based backend solutions, microservices architectures, and REST APIs\n- Expertise in Java/Microservices/API Solutions: Act as a subject matter expert, supporting the lifecycle management and development of robust Java solutions\n- Collaboration: Work closely with Agile teams, providing expert consultation and support to product owners to gather requirements and document solutions that align with business objectives\n- Secure Coding: Apply best practices in secure coding to ensure all solutions are robust, secure, and aligned with regulatory requirements\n\n## What you bring\n\n- Bachelor's/Master's degree, preferably in computer science or engineering\n- At least 5 years of experience in software design and development of Java 21+ (up to v.25), with excellent command of Stream, Lambda, Try-with-resources\n- Excellent knowledge of microservices architecture\n- Advanced practical skills with Spring Boot, Spring Framework, Spring Data and RESTful API design and implementation\n- Solid knowledge of JPA and Hibernate, including entity modeling, query optimization, transaction management, and persistence layer best practices\n- Test automation: JUnit, TDD; BDD with Cucumber is a plus\n- Experience with relational databases (Oracle, PostgreSQL), including stored procedures\n- Versioning and CI/CD with Git and GitHub Actions\n- Knowledge of SwaggerHub and ability to understand and manage API payloads (JSON)\n- Experience in Agile and SAFe (Scaled Agile Framework) environments\n- Proficiency in Italian and English is a must\n\nLocation and Work Flexibility\n\n- Please note that a fully remote work policy is not offered for this role\n- Candidates should be prepared to relocate to Canton Ticino/Switzerland or Italian border areas close to Switzerland (ex. Como)\n- Work-from-home days may be possible according to the Client's policy\n\nDo not hesitate and apply now! Our personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR)",
@@ -2114,24 +2142,30 @@
           "senior-java-developer-fincons-group-lugano-ticino-switzerland"
         ],
         "de": [
-          "senior-java-developer-fincons-group-lugano-ticino-switzerland"
+          "senior-java-developer-fincons-group-lugano-ticino-switzerland",
+          "senior-java-sviluppatore-fincons-group-lugano"
         ],
         "fr": [
-          "senior-java-developer-fincons-group-lugano-ticino-switzerland"
+          "senior-java-developer-fincons-group-lugano-ticino-switzerland",
+          "senior-java-sviluppatore-fincons-group-lugano"
+        ],
+        "en": [
+          "senior-java-sviluppatore-fincons-group-lugano"
         ]
       },
       "previousSlugs": [
         "sviluppatore-senior-di-appway-fincons-group-lugano",
         "ingegnere-java-senior-fincons-group-lugano",
         "ingegnere-senior-java-fincons-group-lugano",
-        "senior-java-developer-fincons-group-lugano-ticino-switzerland"
+        "senior-java-developer-fincons-group-lugano-ticino-switzerland",
+        "senior-java-sviluppatore-fincons-group-lugano"
       ],
       "streetAddress": "Piazza Riforma 1",
       "datePosted": "2026-09-11",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/qepomku4de/senior-java-developer"
     },
@@ -2209,7 +2243,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -2286,13 +2320,19 @@
       "needsRetranslation": true,
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
-          "senior-security-iam-platform-engineer-60-100-fincons-group-full-time"
+          "senior-security-iam-platform-engineer-60-100-fincons-group-full-time",
+          "senior-security-iam-platform-ingegnere-60-100-fincons-group-bern"
         ],
         "fr": [
+          "senior-security-iam-platform-engineer-60-100-fincons-group-full-time",
+          "senior-security-iam-platform-ingegnere-60-100-fincons-group-bern"
+        ],
+        "en": [
+          "senior-security-iam-platform-ingegnere-60-100-fincons-group-bern",
           "senior-security-iam-platform-engineer-60-100-fincons-group-full-time"
         ],
         "it": [
@@ -2300,7 +2340,8 @@
         ]
       },
       "previousSlugs": [
-        "senior-security-iam-platform-engineer-60-100-fincons-group-full-time"
+        "senior-security-iam-platform-engineer-60-100-fincons-group-full-time",
+        "senior-security-iam-platform-ingegnere-60-100-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/bbqdtcxawi/senior-security-iam-platform-engineer-60-100",
       "retranslationAttempts": 1
@@ -2379,7 +2420,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -2406,7 +2447,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-08-10",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Fachliche und technische Führung eines agilen Entwicklungsteams ohne disziplinarische Personalverantwortung\n- Entwicklung und Weiterentwicklung moderner Backend-Anwendungen auf Basis von Python\n- Konzeption, Design und Implementierung cloud-nativer Microservice-Lösungen\n- Mitwirkung bei der Definition und Weiterentwicklung der Zielarchitektur\n- Entwicklung leistungsfähiger REST-APIs mit FastAPI sowie Umsetzung eventgetriebener Anwendungen mit Apache Kafka\n- Deployment und Betrieb containerisierter Anwendungen auf OpenShift- und Kubernetes-Plattformen\n\n## Anforderungen\n\n- Mindestens acht Jahre praktische Erfahrung in der professionellen Softwareentwicklung\n- Mehrjährige Tätigkeit als Senior Developer, Technical Lead oder Lead Engineer\n- Sehr fundierte Kenntnisse in Python sowie modernen Python-Frameworks, insbesondere FastAPI\n- Umfangreiche Erfahrung in der Entwicklung und dem Betrieb von Microservice-Architekturen\n- Mehrjährige Erfahrung mit Kubernetes und OpenShift\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2456,21 +2497,28 @@
           "senior-software-ingenieur-in-100-fincons-group-full-time"
         ],
         "en": [
-          "senior-software-ingenieur-in-100-fincons-group-full-time"
+          "senior-software-ingenieur-in-100-fincons-group-full-time",
+          "ingegnere-di-software-senior-100-fincons-group-bern"
         ],
         "fr": [
+          "senior-software-ingenieur-in-100-fincons-group-full-time",
+          "ingegnere-di-software-senior-100-fincons-group-bern"
+        ],
+        "de": [
+          "ingegnere-di-software-senior-100-fincons-group-bern",
           "senior-software-ingenieur-in-100-fincons-group-full-time"
         ]
       },
       "previousSlugs": [
         "ingenieur-logiciel-senior-java-fincons-group-lugano",
-        "senior-software-ingenieur-in-100-fincons-group-full-time"
+        "senior-software-ingenieur-in-100-fincons-group-full-time",
+        "ingegnere-di-software-senior-100-fincons-group-bern"
       ],
       "datePosted": "2026-08-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/46gvjw8sfx/senior-softwareingenieurin-100"
     },
@@ -2540,24 +2588,30 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:07:22.652Z",
       "previousSlugsByLocale": {
         "de": [
-          "software-engineer-java-python-fincons-group-lugano-ticino-switzerland"
+          "software-engineer-java-python-fincons-group-lugano-ticino-switzerland",
+          "software-ingegnere-java-python-fincons-group-lugano"
         ],
         "fr": [
-          "software-engineer-java-python-fincons-group-lugano-ticino-switzerland"
+          "software-engineer-java-python-fincons-group-lugano-ticino-switzerland",
+          "software-ingegnere-java-python-fincons-group-lugano"
+        ],
+        "en": [
+          "software-ingegnere-java-python-fincons-group-lugano"
         ],
         "it": [
           "software-engineer-java-python-fincons-group-lugano-ticino-switzerland"
         ]
       },
       "previousSlugs": [
-        "software-engineer-java-python-fincons-group-lugano-ticino-switzerland"
+        "software-engineer-java-python-fincons-group-lugano-ticino-switzerland",
+        "software-ingegnere-java-python-fincons-group-lugano"
       ]
     },
     {
@@ -2581,7 +2635,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-09-11",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Mitarbeit im vollständigen Entwicklungszyklus vom Refinement der Anforderungen bis zur Produktivsetzung inkl. Testing und Betrieb\n- Planung und Refinement von Stories und Tasks im Rahmen der agilen Zeremonien\n- Analyse, Überwachung, Verfolgung und Lösung von Problemen\n- Mitarbeit bei Testing der Anwendungen\n- Mitarbeit beim Betrieb der Anwendungen\n\n## Anforderungen\n\n- Erfahrung als Backend Entwickler:in\n- Kenntnisse in Spring Boot\n- Kenntnisse in JPA / Hibernate\n- Erfahrung mit REST Services (Server und Client)\n- Kenntnisse in Docker und Jenkins Pipelines für Build und Deployment\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2629,13 +2683,19 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
-          "software-entwickler-in-backend-50-fincons-group-part-time"
+          "software-entwickler-in-backend-50-fincons-group-part-time",
+          "sviluppatore-software-backend-50-fincons-group-bern"
         ],
         "fr": [
+          "software-entwickler-in-backend-50-fincons-group-part-time",
+          "sviluppatore-software-backend-50-fincons-group-bern"
+        ],
+        "en": [
+          "sviluppatore-software-backend-50-fincons-group-bern",
           "software-entwickler-in-backend-50-fincons-group-part-time"
         ],
         "it": [
@@ -2643,7 +2703,8 @@
         ]
       },
       "previousSlugs": [
-        "software-entwickler-in-backend-50-fincons-group-part-time"
+        "software-entwickler-in-backend-50-fincons-group-part-time",
+        "sviluppatore-software-backend-50-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/7bmv2b4yiq/softwareentwicklerin-backend-50"
     },
@@ -2668,7 +2729,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-09-01",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Du betreibst und optimierst gemeinsam mit deinem Team zentrale Plattformen und Werkzeuge für die Softwareentwicklung.\n- Du unterstützt Entwicklungsteams im 2nd- und 3rd-Level-Support bei der Nutzung des eingesetzten Tool-Stacks.\n- Du analysierst Störungen, bearbeitest Benutzeranfragen und sorgst für eine schnelle und nachhaltige Problemlösung.\n- Du erstellst und pflegst technische Dokumentationen, Anleitungen, Checklisten sowie Best Practices für den Betrieb und die Nutzung der Plattformen.\n- Du wirkst aktiv an der Weiterentwicklung von Plattformen, Prozessen und Automatisierungslösungen mit und bringst eigene Ideen ein.\n- Du teilst dein Fachwissen im Team und nutzt die Möglichkeit, dich kontinuierlich fachlich und persönlich weiterzuentwickeln.\n\n## Anforderungen\n\n- Abgeschlossene höhere Ausbildung im Bereich Informatik (ETH, FH, HF) oder vergleichbare mehrjährige Berufserfahrung.\n- Fundierte Kenntnisse in der IT sowie praktische Erfahrung im DevOps- oder BizDevOps-Umfeld.\n- Erfahrung mit Git, Ansible, Terraform, Docker und/oder Kubernetes.\n- Kenntnisse von Cloud-Plattformen, idealerweise AWS.\n- Selbstständige und verantwortungsbewusste Arbeitsweise mit der Bereitschaft, Verantwortung für technische Themen zu übernehmen.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2717,13 +2778,19 @@
       "needsRetranslation": true,
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
-          "system-devops-engineer-80-fincons-group-part-time"
+          "system-devops-engineer-80-fincons-group-part-time",
+          "system-devops-ingegnere-80-fincons-group-bern"
         ],
         "fr": [
+          "system-devops-engineer-80-fincons-group-part-time",
+          "system-devops-ingegnere-80-fincons-group-bern"
+        ],
+        "en": [
+          "system-devops-ingegnere-80-fincons-group-bern",
           "system-devops-engineer-80-fincons-group-part-time"
         ],
         "it": [
@@ -2731,7 +2798,8 @@
         ]
       },
       "previousSlugs": [
-        "system-devops-engineer-80-fincons-group-part-time"
+        "system-devops-engineer-80-fincons-group-part-time",
+        "system-devops-ingegnere-80-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/pdfnurasub/system-devops-engineer-80",
       "retranslationAttempts": 1
@@ -2757,7 +2825,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "",
-      "validThrough": "2027-01-20T22:29:24.284Z",
+      "validThrough": "2027-01-21T11:35:09.218Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Abstimmung mit dem Entwicklungsteam zur Erarbeitung und Weiterentwicklung von Teststrategien\n- Prüfung und Auswertung von Anforderungen und Spezifikationen als Grundlage für manuelle und automatisierte Testfälle\n- Durchführung manueller und automatisierter Tests sowie Bewertung der Testergebnisse\n- Erfassung und Dokumentation von Testergebnissen sowie Meldung und Nachverfolgung von Defekten gegenüber dem Entwicklungsteam\n- Gemeinsame Erarbeitung und Konkretisierung von Anforderungen mit dem Entwicklungsteam\n- Unterstützung bei der Analyse und Lösung auftretender Probleme\n\n## Anforderungen\n\n- Abgeschlossenes Studium der Informatik (Universität, ETH, Fachhochschule) oder eine gleichwertige Qualifikation\n- Erfahrung als Testerin bzw. Tester in einem agilen Entwicklungsumfeld (Scrum/Kanban)\n- Nachweisbare Kenntnisse im manuellen Testen sowie in der Testautomatisierung und im Test-Scripting, vorzugsweise mit Cucumber\n- Fundierte Kenntnisse im Testmanagement sowie in Testmethoden und -verfahren\n- Praktische Erfahrung im Testen grosser und komplexer Bahnsysteme, idealerweise in den Bereichen Disposition, Steuerung, Leittechnik oder Stellwerklogik\n- n sowie selbstständige und verantwortungsbewusste Arbeitsweise\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2805,13 +2873,18 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-21T22:29:24.284Z",
+      "crawledAt": "2026-12-22T11:35:09.218Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "en": [
           "test-ingenieur-in-80-100-fincons-group-part-time"
         ],
         "fr": [
+          "test-ingenieur-in-80-100-fincons-group-part-time",
+          "test-engineer-80-100-fincons-group-bern"
+        ],
+        "de": [
+          "test-engineer-80-100-fincons-group-bern",
           "test-ingenieur-in-80-100-fincons-group-part-time"
         ],
         "it": [
@@ -2819,9 +2892,164 @@
         ]
       },
       "previousSlugs": [
-        "test-ingenieur-in-80-100-fincons-group-part-time"
+        "test-ingenieur-in-80-100-fincons-group-part-time",
+        "test-engineer-80-100-fincons-group-bern"
       ],
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/yris6qkcan/testingenieurin-80-100"
+    },
+    {
+      "title": "Senior Frontend Engineer (React)",
+      "slug": "senior-frontend-engineer-react-fincons-group-full-time",
+      "url": "https://fincons.applytojob.com/apply/FxO0wDa1qF/Senior-Frontend-Engineer-React",
+      "applyUrl": "https://fincons.applytojob.com/apply/FxO0wDa1qF/Senior-Frontend-Engineer-React",
+      "company": "Fincons Group",
+      "companyKey": "fincons-group",
+      "companyDomain": "finconsgroup.com",
+      "location": "Lugano",
+      "addressLocality": "Lugano",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "postalCode": "6900",
+      "streetAddress": "Piazza Riforma 1",
+      "canton": "TI",
+      "country": "CH",
+      "category": "tech",
+      "sector": "Tecnologia & IT",
+      "source": "fincons-dedicated-crawler",
+      "sourceLang": "en",
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "validThrough": "2027-03-22T23:59:59.999Z",
+      "employmentType": "full-time",
+      "contractType": "full-time",
+      "description": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family.\n\nWe firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people.\n\nFor our Lugano Branch we are looking for a Senior Front End Engineer (React) to be part of our team.\n\nResponsibilities and Duties\n\n- Design and implement scalable and reliable web applications\n- Develop and maintain thought-out solutions within the team’s responsibility\n- Improve and optimize existing functionalities\n- Ensure high-quality code and performance\n- Work on technical innovation and continuous improvement\n- Knowledge sharing and support other team members in an AGILE and international environment\n\nQualifications and Skills\n\n- Bachelor's/Master's degree preferably in computer science or engineering\n- At least 5+ years of experience in frontend development using React.js and TypeScript, with a deep understanding of modern web technologies and frameworks\n- Advanced practical skills with Redux, React Router, React Query, React-hook-form\n- Hands-on proficiency in software testing tools, such as Jest\n- Good understanding of HTML5, SCSS, and experience in implementing responsive UI designs\n- Experience with Java and REST APIs would be considered a strong plus\n- Good command of spoken and written Italian and English is a must\n\n## Location Requirement\n\n- Fully remote work is not available for this position\n- Candidates must be willing to relocate to Switzerland or to a nearby border area in Italy, such as Como\n- Hybrid working arrangements may be possible, depending on the Client’s policy\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR).",
+      "titleByLocale": {
+        "en": "Senior Frontend Engineer (React)",
+        "it": "Senior Frontend Ingegnere (React)",
+        "de": "Senior Frontend Ingenieur (React)",
+        "fr": "Senior Frontend Ingénieur (React)"
+      },
+      "descriptionByLocale": {
+        "en": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family.\n\nWe firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people.\n\nFor our Lugano Branch we are looking for a Senior Front End Engineer (React) to be part of our team.\n\nResponsibilities and Duties\n\n- Design and implement scalable and reliable web applications\n- Develop and maintain thought-out solutions within the team’s responsibility\n- Improve and optimize existing functionalities\n- Ensure high-quality code and performance\n- Work on technical innovation and continuous improvement\n- Knowledge sharing and support other team members in an AGILE and international environment\n\nQualifications and Skills\n\n- Bachelor's/Master's degree preferably in computer science or engineering\n- At least 5+ years of experience in frontend development using React.js and TypeScript, with a deep understanding of modern web technologies and frameworks\n- Advanced practical skills with Redux, React Router, React Query, React-hook-form\n- Hands-on proficiency in software testing tools, such as Jest\n- Good understanding of HTML5, SCSS, and experience in implementing responsive UI designs\n- Experience with Java and REST APIs would be considered a strong plus\n- Good command of spoken and written Italian and English is a must\n\n## Location Requirement\n\n- Fully remote work is not available for this position\n- Candidates must be willing to relocate to Switzerland or to a nearby border area in Italy, such as Como\n- Hybrid working arrangements may be possible, depending on the Client’s policy\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR).",
+        "it": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family.\n\nWe firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people.\n\nFor our Lugano Branch we are looking for a Senior Front End Engineer (React) to be part of our team.\n\nResponsibilities and Duties\n\n- Design and implement scalable and reliable web applications\n- Develop and maintain thought-out solutions within the team’s responsibility\n- Improve and optimize existing functionalities\n- Ensure high-quality code and performance\n- Work on technical innovation and continuous improvement\n- Knowledge sharing and support other team members in an AGILE and international environment\n\nQualifications and Skills\n\n- Bachelor's/Master's degree preferably in computer science or engineering\n- At least 5+ years of experience in frontend development using React.js and TypeScript, with a deep understanding of modern web technologies and frameworks\n- Advanced practical skills with Redux, React Router, React Query, React-hook-form\n- Hands-on proficiency in software testing tools, such as Jest\n- Good understanding of HTML5, SCSS, and experience in implementing responsive UI designs\n- Experience with Java and REST APIs would be considered a strong plus\n- Good command of spoken and written Italian and English is a must\n\n## Location Requirement\n\n- Fully remote work is not available for this position\n- Candidates must be willing to relocate to Switzerland or to a nearby border area in Italy, such as Como\n- Hybrid working arrangements may be possible, depending on the Client’s policy\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR).",
+        "de": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family.\n\nWe firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people.\n\nFor our Lugano Branch we are looking for a Senior Front End Engineer (React) to be part of our team.\n\nResponsibilities and Duties\n\n- Design and implement scalable and reliable web applications\n- Develop and maintain thought-out solutions within the team’s responsibility\n- Improve and optimize existing functionalities\n- Ensure high-quality code and performance\n- Work on technical innovation and continuous improvement\n- Knowledge sharing and support other team members in an AGILE and international environment\n\nQualifications and Skills\n\n- Bachelor's/Master's degree preferably in computer science or engineering\n- At least 5+ years of experience in frontend development using React.js and TypeScript, with a deep understanding of modern web technologies and frameworks\n- Advanced practical skills with Redux, React Router, React Query, React-hook-form\n- Hands-on proficiency in software testing tools, such as Jest\n- Good understanding of HTML5, SCSS, and experience in implementing responsive UI designs\n- Experience with Java and REST APIs would be considered a strong plus\n- Good command of spoken and written Italian and English is a must\n\n## Location Requirement\n\n- Fully remote work is not available for this position\n- Candidates must be willing to relocate to Switzerland or to a nearby border area in Italy, such as Como\n- Hybrid working arrangements may be possible, depending on the Client’s policy\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR).",
+        "fr": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family.\n\nWe firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people.\n\nFor our Lugano Branch we are looking for a Senior Front End Engineer (React) to be part of our team.\n\nResponsibilities and Duties\n\n- Design and implement scalable and reliable web applications\n- Develop and maintain thought-out solutions within the team’s responsibility\n- Improve and optimize existing functionalities\n- Ensure high-quality code and performance\n- Work on technical innovation and continuous improvement\n- Knowledge sharing and support other team members in an AGILE and international environment\n\nQualifications and Skills\n\n- Bachelor's/Master's degree preferably in computer science or engineering\n- At least 5+ years of experience in frontend development using React.js and TypeScript, with a deep understanding of modern web technologies and frameworks\n- Advanced practical skills with Redux, React Router, React Query, React-hook-form\n- Hands-on proficiency in software testing tools, such as Jest\n- Good understanding of HTML5, SCSS, and experience in implementing responsive UI designs\n- Experience with Java and REST APIs would be considered a strong plus\n- Good command of spoken and written Italian and English is a must\n\n## Location Requirement\n\n- Fully remote work is not available for this position\n- Candidates must be willing to relocate to Switzerland or to a nearby border area in Italy, such as Como\n- Hybrid working arrangements may be possible, depending on the Client’s policy\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR)."
+      },
+      "slugByLocale": {
+        "en": "senior-frontend-engineer-react-fincons-group-lugano",
+        "it": "senior-frontend-engineer-react-fincons-group-full-time",
+        "de": "senior-frontend-engineer-react-fincons-group-full-time",
+        "fr": "senior-frontend-engineer-react-fincons-group-full-time"
+      },
+      "metadata": {
+        "experienceRequirements": "Mid Level",
+        "uniqueJobCode": "job_20261222110119_AHDLW9LW0HO9EYBB",
+        "listingLocation": "Lugano, Ticino, Switzerland",
+        "listingDepartment": ""
+      },
+      "id": "fincons-group-ab46da10cd81",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "en": [
+          "senior-frontend-engineer-react-fincons-group-full-time"
+        ]
+      },
+      "previousSlugs": [
+        "senior-frontend-engineer-react-fincons-group-full-time"
+      ],
+      "salaryMin": 79500,
+      "salaryMax": 135000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79500,
+          "maxValue": 135000,
+          "unitText": "YEAR"
+        }
+      },
+      "crawledAt": "2026-12-22T11:35:09.218Z",
+      "crawledAtSource": "slice-writer",
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-10-06T21:12:53.461Z"
+    },
+    {
+      "title": "Software Engineer (Java & Python)",
+      "slug": "software-engineer-java-python-fincons-group-lugano-ticino-switzerland",
+      "url": "https://fincons.applytojob.com/apply/u6fu58PAeS/Software-Engineer-Java-Python",
+      "applyUrl": "https://fincons.applytojob.com/apply/u6fu58PAeS/Software-Engineer-Java-Python",
+      "company": "Fincons Group",
+      "companyKey": "fincons-group",
+      "companyDomain": "finconsgroup.com",
+      "location": "Lugano",
+      "addressLocality": "Lugano",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "postalCode": "6900",
+      "streetAddress": "Piazza Riforma 1",
+      "canton": "TI",
+      "country": "CH",
+      "category": "tech",
+      "sector": "Tecnologia & IT",
+      "source": "fincons-dedicated-crawler",
+      "sourceLang": "en",
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "validThrough": "2027-03-22T23:59:59.999Z",
+      "employmentType": "full-time",
+      "contractType": "full-time",
+      "description": "#Innovation and Technology #Permanent Position #International Mind-set #Challenging Projects\n\nFincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all, a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family. We firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people\n\nJob Overview We are looking for a talented Software Engineer (Java & Pyhon) to join an international team delivering mission-critical solutions within a highly regulated and technology-driven environment. The successful candidate will contribute to the design, development, and evolution of complex software applications, working closely with cross-functional teams to build scalable, reliable, and high-quality solutions. What you'll do:\n\n- Design, develop, and maintain software applications according to business and technical requirements\n- Contribute to the implementation and evolution of backend services and system integrations\n- Participate in application troubleshooting, incident analysis, and issue resolution activities\n- Support application stability, performance, and scalability initiatives\n- Contribute to the adoption of best practices in software development, testing, and DevOps\n- Participate in the analysis and implementation of technical improvements and new functionalities\n- Work within Agile and collaborative delivery environments\n\n## What you bring\n\n- Bachelor's/Master's degree, preferably in computer science or engineering\n- At least 5 years of experience with Java/Spring Boot and Python\n\n- Solid understanding of distributed microservices architectures and proven experience designing and integrating RESTful APIs and web services\n- Good knowledge of relational databases such as Oracle and PostgreSQL\n- Familiarity with cloud-native concepts, distributed systems, and modern software development practices\n- Previous experience in payments, card processing, or digital payment solutions would be a plus\n- Work in a collaborative DevOps environment, partnering closely with cross-functional teams to support development and deployment activities.\n- Proficiency in Italian and English is a must\n\nLocation and Work Flexibility\n\n- Please note that this position does not offer a fully remote working arrangement\n- Candidates must be willing to work in Canton Ticino, Switzerland, or live within a reasonable commuting distance of the Swiss-Italian border\n\n- A fully onsite working arrangement is required.\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR)",
+      "titleByLocale": {
+        "en": "Software Engineer (Java & Python)",
+        "it": "Software Ingegnere (Java & Python)",
+        "de": "Software Ingenieur (Java & Python)",
+        "fr": "Software Ingénieur (Java & Python)"
+      },
+      "descriptionByLocale": {
+        "en": "#Innovation and Technology #Permanent Position #International Mind-set #Challenging Projects\n\nFincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all, a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family. We firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people\n\nJob Overview We are looking for a talented Software Engineer (Java & Pyhon) to join an international team delivering mission-critical solutions within a highly regulated and technology-driven environment. The successful candidate will contribute to the design, development, and evolution of complex software applications, working closely with cross-functional teams to build scalable, reliable, and high-quality solutions. What you'll do:\n\n- Design, develop, and maintain software applications according to business and technical requirements\n- Contribute to the implementation and evolution of backend services and system integrations\n- Participate in application troubleshooting, incident analysis, and issue resolution activities\n- Support application stability, performance, and scalability initiatives\n- Contribute to the adoption of best practices in software development, testing, and DevOps\n- Participate in the analysis and implementation of technical improvements and new functionalities\n- Work within Agile and collaborative delivery environments\n\n## What you bring\n\n- Bachelor's/Master's degree, preferably in computer science or engineering\n- At least 5 years of experience with Java/Spring Boot and Python\n\n- Solid understanding of distributed microservices architectures and proven experience designing and integrating RESTful APIs and web services\n- Good knowledge of relational databases such as Oracle and PostgreSQL\n- Familiarity with cloud-native concepts, distributed systems, and modern software development practices\n- Previous experience in payments, card processing, or digital payment solutions would be a plus\n- Work in a collaborative DevOps environment, partnering closely with cross-functional teams to support development and deployment activities.\n- Proficiency in Italian and English is a must\n\nLocation and Work Flexibility\n\n- Please note that this position does not offer a fully remote working arrangement\n- Candidates must be willing to work in Canton Ticino, Switzerland, or live within a reasonable commuting distance of the Swiss-Italian border\n\n- A fully onsite working arrangement is required.\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR)",
+        "it": "#Innovation and Technology #Permanent Position #International Mind-set #Challenging Projects\n\nFincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all, a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family. We firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people\n\nJob Overview We are looking for a talented Software Engineer (Java & Pyhon) to join an international team delivering mission-critical solutions within a highly regulated and technology-driven environment. The successful candidate will contribute to the design, development, and evolution of complex software applications, working closely with cross-functional teams to build scalable, reliable, and high-quality solutions. What you'll do:\n\n- Design, develop, and maintain software applications according to business and technical requirements\n- Contribute to the implementation and evolution of backend services and system integrations\n- Participate in application troubleshooting, incident analysis, and issue resolution activities\n- Support application stability, performance, and scalability initiatives\n- Contribute to the adoption of best practices in software development, testing, and DevOps\n- Participate in the analysis and implementation of technical improvements and new functionalities\n- Work within Agile and collaborative delivery environments\n\n## What you bring\n\n- Bachelor's/Master's degree, preferably in computer science or engineering\n- At least 5 years of experience with Java/Spring Boot and Python\n\n- Solid understanding of distributed microservices architectures and proven experience designing and integrating RESTful APIs and web services\n- Good knowledge of relational databases such as Oracle and PostgreSQL\n- Familiarity with cloud-native concepts, distributed systems, and modern software development practices\n- Previous experience in payments, card processing, or digital payment solutions would be a plus\n- Work in a collaborative DevOps environment, partnering closely with cross-functional teams to support development and deployment activities.\n- Proficiency in Italian and English is a must\n\nLocation and Work Flexibility\n\n- Please note that this position does not offer a fully remote working arrangement\n- Candidates must be willing to work in Canton Ticino, Switzerland, or live within a reasonable commuting distance of the Swiss-Italian border\n\n- A fully onsite working arrangement is required.\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR)",
+        "de": "#Innovation and Technology #Permanent Position #International Mind-set #Challenging Projects\n\nFincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all, a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family. We firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people\n\nJob Overview We are looking for a talented Software Engineer (Java & Pyhon) to join an international team delivering mission-critical solutions within a highly regulated and technology-driven environment. The successful candidate will contribute to the design, development, and evolution of complex software applications, working closely with cross-functional teams to build scalable, reliable, and high-quality solutions. What you'll do:\n\n- Design, develop, and maintain software applications according to business and technical requirements\n- Contribute to the implementation and evolution of backend services and system integrations\n- Participate in application troubleshooting, incident analysis, and issue resolution activities\n- Support application stability, performance, and scalability initiatives\n- Contribute to the adoption of best practices in software development, testing, and DevOps\n- Participate in the analysis and implementation of technical improvements and new functionalities\n- Work within Agile and collaborative delivery environments\n\n## What you bring\n\n- Bachelor's/Master's degree, preferably in computer science or engineering\n- At least 5 years of experience with Java/Spring Boot and Python\n\n- Solid understanding of distributed microservices architectures and proven experience designing and integrating RESTful APIs and web services\n- Good knowledge of relational databases such as Oracle and PostgreSQL\n- Familiarity with cloud-native concepts, distributed systems, and modern software development practices\n- Previous experience in payments, card processing, or digital payment solutions would be a plus\n- Work in a collaborative DevOps environment, partnering closely with cross-functional teams to support development and deployment activities.\n- Proficiency in Italian and English is a must\n\nLocation and Work Flexibility\n\n- Please note that this position does not offer a fully remote working arrangement\n- Candidates must be willing to work in Canton Ticino, Switzerland, or live within a reasonable commuting distance of the Swiss-Italian border\n\n- A fully onsite working arrangement is required.\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR)",
+        "fr": "#Innovation and Technology #Permanent Position #International Mind-set #Challenging Projects\n\nFincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium and the USA), but above all, a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family. We firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people\n\nJob Overview We are looking for a talented Software Engineer (Java & Pyhon) to join an international team delivering mission-critical solutions within a highly regulated and technology-driven environment. The successful candidate will contribute to the design, development, and evolution of complex software applications, working closely with cross-functional teams to build scalable, reliable, and high-quality solutions. What you'll do:\n\n- Design, develop, and maintain software applications according to business and technical requirements\n- Contribute to the implementation and evolution of backend services and system integrations\n- Participate in application troubleshooting, incident analysis, and issue resolution activities\n- Support application stability, performance, and scalability initiatives\n- Contribute to the adoption of best practices in software development, testing, and DevOps\n- Participate in the analysis and implementation of technical improvements and new functionalities\n- Work within Agile and collaborative delivery environments\n\n## What you bring\n\n- Bachelor's/Master's degree, preferably in computer science or engineering\n- At least 5 years of experience with Java/Spring Boot and Python\n\n- Solid understanding of distributed microservices architectures and proven experience designing and integrating RESTful APIs and web services\n- Good knowledge of relational databases such as Oracle and PostgreSQL\n- Familiarity with cloud-native concepts, distributed systems, and modern software development practices\n- Previous experience in payments, card processing, or digital payment solutions would be a plus\n- Work in a collaborative DevOps environment, partnering closely with cross-functional teams to support development and deployment activities.\n- Proficiency in Italian and English is a must\n\nLocation and Work Flexibility\n\n- Please note that this position does not offer a fully remote working arrangement\n- Candidates must be willing to work in Canton Ticino, Switzerland, or live within a reasonable commuting distance of the Swiss-Italian border\n\n- A fully onsite working arrangement is required.\n\nOur personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR)"
+      },
+      "slugByLocale": {
+        "en": "software-engineer-java-python-fincons-group-lugano-ticino-switzerland",
+        "it": "software-engineer-java-python-fincons-group-lugano-ticino-switzerland",
+        "de": "software-engineer-java-python-fincons-group-lugano-ticino-switzerland",
+        "fr": "software-engineer-java-python-fincons-group-lugano-ticino-switzerland"
+      },
+      "metadata": {
+        "experienceRequirements": "Experienced",
+        "uniqueJobCode": "job_20261222110723_EKJ04H8VRKPQH3IG",
+        "listingLocation": "Lugano, Ticino, Switzerland",
+        "listingDepartment": "Lugano"
+      },
+      "id": "fincons-group-6d02065a5b43",
+      "needsRetranslation": true,
+      "salaryMin": 51500,
+      "salaryMax": 88000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51500,
+          "maxValue": 88000,
+          "unitText": "YEAR"
+        }
+      },
+      "crawledAt": "2026-12-22T11:35:09.218Z",
+      "crawledAtSource": "slice-writer",
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-12-02T15:07:22.652Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-du-valais",
-  "assembledAt": "2026-12-21T22:31:29.025Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:36:19.051Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "hopital-du-valais-0e0fba549d45",
@@ -47,7 +47,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/022404fb83d9c39417a39d20ceaad393/ATSANN0004721/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:06.072Z",
+      "crawledAt": "2026-12-22T11:35:30.430Z",
       "_hvsMeta": {
         "number": "ATSANN0004721",
         "sysId": "022404fb83d9c39417a39d20ceaad393",
@@ -88,7 +88,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:06.072Z",
+      "validThrough": "2027-01-21T11:35:30.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4efe0cbb87918f54dbd6ebd30cbb35be/ATSANN0004722/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:05.830Z",
+      "crawledAt": "2026-12-22T11:35:30.184Z",
       "_hvsMeta": {
         "number": "ATSANN0004722",
         "sysId": "4efe0cbb87918f54dbd6ebd30cbb35be",
@@ -176,7 +176,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:05.830Z",
+      "validThrough": "2027-01-21T11:35:30.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3706103387958f54dbd6ebd30cbb35f5/ATSANN0004728/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:05.583Z",
+      "crawledAt": "2026-12-22T11:35:29.945Z",
       "_hvsMeta": {
         "number": "ATSANN0004728",
         "sysId": "3706103387958f54dbd6ebd30cbb35f5",
@@ -238,6 +238,15 @@
       "previousSlugsByLocale": {
         "it": [
           "koch-kochin-efz-hopital-du-valais-brig",
+          "lehrstelle-als-koch-kochin-efz-hopital-du-valais-brig"
+        ],
+        "en": [
+          "lehrstelle-als-koch-kochin-efz-hopital-du-valais-brig"
+        ],
+        "de": [
+          "lehrstelle-als-koch-kochin-efz-hopital-du-valais-brig"
+        ],
+        "fr": [
           "lehrstelle-als-koch-kochin-efz-hopital-du-valais-brig"
         ]
       },
@@ -260,7 +269,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:05.583Z",
+      "validThrough": "2027-01-21T11:35:29.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -307,7 +316,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/470810f387d58f54dbd6ebd30cbb3533/ATSANN0004731/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:05.295Z",
+      "crawledAt": "2026-12-22T11:35:29.652Z",
       "_hvsMeta": {
         "number": "ATSANN0004731",
         "sysId": "470810f387d58f54dbd6ebd30cbb3533",
@@ -325,10 +334,15 @@
           "lehrstelle-als-fachmann-frau-hauswirtschaft-hotellerie-efz-hopital-du-valais-brig"
         ],
         "en": [
-          "fachmann-frau-hauswirtschaft-hotellerie-efz-hopital-du-valais-brig"
+          "fachmann-frau-hauswirtschaft-hotellerie-efz-hopital-du-valais-brig",
+          "lehrstelle-als-fachmann-frau-hauswirtschaft-hotellerie-efz-hopital-du-valais-brig"
         ],
         "fr": [
-          "fachmann-frau-hauswirtschaft-hotellerie-efz-hopital-du-valais-brig"
+          "fachmann-frau-hauswirtschaft-hotellerie-efz-hopital-du-valais-brig",
+          "lehrstelle-als-fachmann-frau-hauswirtschaft-hotellerie-efz-hopital-du-valais-brig"
+        ],
+        "de": [
+          "lehrstelle-als-fachmann-frau-hauswirtschaft-hotellerie-efz-hopital-du-valais-brig"
         ]
       },
       "firstSeenAt": "2026-07-31T11:43:36.846Z",
@@ -350,7 +364,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:05.295Z",
+      "validThrough": "2027-01-21T11:35:29.652Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -397,7 +411,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7659a0d287f20f50dbd6ebd30cbb35ab/ATSANN0004855/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:05.048Z",
+      "crawledAt": "2026-12-22T11:35:29.379Z",
       "_hvsMeta": {
         "number": "ATSANN0004855",
         "sysId": "7659a0d287f20f50dbd6ebd30cbb35ab",
@@ -410,6 +424,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-60-100-interdisziplinare-privatabteilung-lean-bettenstation-hopital-du"
+        ],
+        "en": [
+          "pflegefachperson-60-100-interdisziplinare-privatabteilung-lean-bettenstation-hopital-du"
+        ],
+        "fr": [
           "pflegefachperson-60-100-interdisziplinare-privatabteilung-lean-bettenstation-hopital-du"
         ]
       },
@@ -431,7 +451,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:05.048Z",
+      "validThrough": "2027-01-21T11:35:29.379Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,7 +498,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fb1bef51470f8310296bd1eb736d4347/ATSANN0004869/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:04.780Z",
+      "crawledAt": "2026-12-22T11:35:29.139Z",
       "_hvsMeta": {
         "number": "ATSANN0004869",
         "sysId": "fb1bef51470f8310296bd1eb736d4347",
@@ -494,6 +514,9 @@
           "psychologin-psychologe-40-60-schmerzklinik-hopital-du-valais-brig"
         ],
         "fr": [
+          "psychologin-psychologe-40-60-schmerzklinik-hopital-du-valais-brig"
+        ],
+        "en": [
           "psychologin-psychologe-40-60-schmerzklinik-hopital-du-valais-brig"
         ]
       },
@@ -516,7 +539,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:04.780Z",
+      "validThrough": "2027-01-21T11:35:29.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -563,7 +586,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dfdd86de976626501b87322f2153af9d/ATSANN0004228/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:04.531Z",
+      "crawledAt": "2026-12-22T11:35:28.834Z",
       "_hvsMeta": {
         "number": "ATSANN0004228",
         "sysId": "dfdd86de976626501b87322f2153af9d",
@@ -576,6 +599,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "ausbildungsplatz-dipl-radiologiefachmann-frau-hf-hopital-du-valais-brig"
+        ],
+        "en": [
+          "ausbildungsplatz-dipl-radiologiefachmann-frau-hf-hopital-du-valais-brig"
+        ],
+        "fr": [
           "ausbildungsplatz-dipl-radiologiefachmann-frau-hf-hopital-du-valais-brig"
         ]
       },
@@ -598,7 +627,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:04.531Z",
+      "validThrough": "2027-01-21T11:35:28.834Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -645,7 +674,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3925254147538354ff8065f8736d4338/ATSANN0004899/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:04.238Z",
+      "crawledAt": "2026-12-22T11:35:28.557Z",
       "_hvsMeta": {
         "number": "ATSANN0004899",
         "sysId": "3925254147538354ff8065f8736d4338",
@@ -659,6 +688,12 @@
         ],
         "it": [
           "ausbildungsplatz-zum-r-dipl-experte-in-anasthesiepflege-nds-hf-hopital-du-valais-brig",
+          "ausbildungsplatz-zum-r-dipl-experte-in-anasthesiepflege-nds-hf-hopital-du-valais-visp"
+        ],
+        "en": [
+          "ausbildungsplatz-zum-r-dipl-experte-in-anasthesiepflege-nds-hf-hopital-du-valais-visp"
+        ],
+        "fr": [
           "ausbildungsplatz-zum-r-dipl-experte-in-anasthesiepflege-nds-hf-hopital-du-valais-visp"
         ]
       },
@@ -684,7 +719,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:04.238Z",
+      "validThrough": "2027-01-21T11:35:28.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -731,7 +766,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/17bdd6924757cb14296bd1eb736d4385/ATSANN0004919/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:03.988Z",
+      "crawledAt": "2026-12-22T11:35:28.314Z",
       "_hvsMeta": {
         "number": "ATSANN0004919",
         "sysId": "17bdd6924757cb14296bd1eb736d4385",
@@ -771,7 +806,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:03.988Z",
+      "validThrough": "2027-01-21T11:35:28.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -818,7 +853,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6886e7be47570354296bd1eb736d43b3/ATSANN0004921/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:03.735Z",
+      "crawledAt": "2026-12-22T11:35:28.069Z",
       "_hvsMeta": {
         "number": "ATSANN0004921",
         "sysId": "6886e7be47570354296bd1eb736d43b3",
@@ -831,6 +866,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-experte-in-notfallpflege-80-100-hopital-du-valais-visp"
+        ],
+        "en": [
+          "pflegefachperson-experte-in-notfallpflege-80-100-hopital-du-valais-visp"
+        ],
+        "fr": [
           "pflegefachperson-experte-in-notfallpflege-80-100-hopital-du-valais-visp"
         ]
       },
@@ -853,7 +894,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:03.735Z",
+      "validThrough": "2027-01-21T11:35:28.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -900,7 +941,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8f38b372974e0390316bb0b71153afa1/ATSANN0004805/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:03.486Z",
+      "crawledAt": "2026-12-22T11:35:27.801Z",
       "_hvsMeta": {
         "number": "ATSANN0004805",
         "sysId": "8f38b372974e0390316bb0b71153afa1",
@@ -941,7 +982,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:03.486Z",
+      "validThrough": "2027-01-21T11:35:27.801Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -988,7 +1029,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dd66a35bc3ab0f18a043be4c05013142/ATSANN0004943/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:30:03.234Z",
+      "crawledAt": "2026-12-22T11:35:27.556Z",
       "_hvsMeta": {
         "number": "ATSANN0004943",
         "sysId": "dd66a35bc3ab0f18a043be4c05013142",
@@ -1029,7 +1070,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:03.234Z",
+      "validThrough": "2027-01-21T11:35:27.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1076,7 +1117,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cf1d6c8a477f8350ff8065f8736d4390/ATSANN0004961/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:30:02.984Z",
+      "crawledAt": "2026-12-22T11:35:27.312Z",
       "_hvsMeta": {
         "number": "ATSANN0004961",
         "sysId": "cf1d6c8a477f8350ff8065f8736d4390",
@@ -1094,10 +1135,15 @@
           "medecin-chef-fe-de-service-pour-le-service-de-nephrologie-a-100-hopital-du-valais-sion"
         ],
         "en": [
-          "medecin-chef-fe-pour-le-service-de-nephrologie-a-100-hopital-du-valais-sion"
+          "medecin-chef-fe-pour-le-service-de-nephrologie-a-100-hopital-du-valais-sion",
+          "medecin-chef-fe-de-service-pour-le-service-de-nephrologie-a-100-hopital-du-valais-sion"
         ],
         "de": [
-          "medecin-chef-fe-pour-le-service-de-nephrologie-a-100-hopital-du-valais-sion"
+          "medecin-chef-fe-pour-le-service-de-nephrologie-a-100-hopital-du-valais-sion",
+          "medecin-chef-fe-de-service-pour-le-service-de-nephrologie-a-100-hopital-du-valais-sion"
+        ],
+        "fr": [
+          "medecin-chef-fe-de-service-pour-le-service-de-nephrologie-a-100-hopital-du-valais-sion"
         ]
       },
       "firstSeenAt": "2026-10-09T09:19:01.224Z",
@@ -1119,7 +1165,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:02.984Z",
+      "validThrough": "2027-01-21T11:35:27.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1166,7 +1212,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/984d5d11470853d0ff8065f8736d4347/ATSANN0004973/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:02.688Z",
+      "crawledAt": "2026-12-22T11:35:27.072Z",
       "_hvsMeta": {
         "number": "ATSANN0004973",
         "sysId": "984d5d11470853d0ff8065f8736d4347",
@@ -1207,7 +1253,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:02.688Z",
+      "validThrough": "2027-01-21T11:35:27.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1254,7 +1300,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4cd23cbe4747cb90ff8065f8736d43a7/ATSANN0004885/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:02.423Z",
+      "crawledAt": "2026-12-22T11:35:26.824Z",
       "_hvsMeta": {
         "number": "ATSANN0004885",
         "sysId": "4cd23cbe4747cb90ff8065f8736d43a7",
@@ -1267,6 +1313,12 @@
           "pflegefachperson-80-100-erwachsenenpsychiatrie-hopital-du-valais-brig"
         ],
         "it": [
+          "pflegefachperson-80-100-erwachsenenpsychiatrie-hopital-du-valais-brig"
+        ],
+        "en": [
+          "pflegefachperson-80-100-erwachsenenpsychiatrie-hopital-du-valais-brig"
+        ],
+        "fr": [
           "pflegefachperson-80-100-erwachsenenpsychiatrie-hopital-du-valais-brig"
         ]
       },
@@ -1291,7 +1343,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:30:02.423Z",
+      "validThrough": "2027-01-21T11:35:26.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1338,7 +1390,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e771404b8301cb9017a39d20ceaad319/ATSANN0004696/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:02.175Z",
+      "crawledAt": "2026-12-22T11:35:26.580Z",
       "_hvsMeta": {
         "number": "ATSANN0004696",
         "sysId": "e771404b8301cb9017a39d20ceaad319",
@@ -1351,6 +1403,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "stationsleitung-frau-kind-80-100-hopital-du-valais-visp"
+        ],
+        "en": [
+          "stationsleitung-frau-kind-80-100-hopital-du-valais-visp"
+        ],
+        "fr": [
           "stationsleitung-frau-kind-80-100-hopital-du-valais-visp"
         ]
       },
@@ -1373,7 +1431,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:30:02.175Z",
+      "validThrough": "2027-02-14T11:35:26.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1420,7 +1478,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9e8ded2a97a0df10e7ce346e2153af72/ATSANN0005038/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:30:01.928Z",
+      "crawledAt": "2026-12-22T11:35:26.278Z",
       "_hvsMeta": {
         "number": "ATSANN0005038",
         "sysId": "9e8ded2a97a0df10e7ce346e2153af72",
@@ -1461,7 +1519,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:30:01.928Z",
+      "validThrough": "2027-02-15T11:35:26.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1508,7 +1566,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bc1392ab97a09b90316bb0b71153affe/ATSANN0005047/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:30:01.681Z",
+      "crawledAt": "2026-12-22T11:35:26.028Z",
       "_hvsMeta": {
         "number": "ATSANN0005047",
         "sysId": "bc1392ab97a09b90316bb0b71153affe",
@@ -1549,7 +1607,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:30:01.681Z",
+      "validThrough": "2027-02-18T11:35:26.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1596,7 +1654,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/94afc23883f8931017a39d20ceaad3dc/ATSANN0005065/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:01.437Z",
+      "crawledAt": "2026-12-22T11:35:25.529Z",
       "_hvsMeta": {
         "number": "ATSANN0005065",
         "sysId": "94afc23883f8931017a39d20ceaad3dc",
@@ -1637,7 +1695,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:30:01.437Z",
+      "validThrough": "2027-02-22T11:35:25.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1684,7 +1742,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e65dc27497fc5310e7ce346e2153af30/ATSANN0005059/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:01.194Z",
+      "crawledAt": "2026-12-22T11:35:25.043Z",
       "_hvsMeta": {
         "number": "ATSANN0005059",
         "sysId": "e65dc27497fc5310e7ce346e2153af30",
@@ -1722,7 +1780,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:30:01.194Z",
+      "validThrough": "2027-02-22T11:35:25.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1769,7 +1827,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7f41da34833c931017a39d20ceaad366/ATSANN0005071/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:00.946Z",
+      "crawledAt": "2026-12-22T11:35:25.768Z",
       "_hvsMeta": {
         "number": "ATSANN0005071",
         "sysId": "7f41da34833c931017a39d20ceaad366",
@@ -1807,7 +1865,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:30:00.946Z",
+      "validThrough": "2027-02-22T11:35:25.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1854,7 +1912,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8ebf06b097309310e7ce346e2153af81/ATSANN0005068/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:00.697Z",
+      "crawledAt": "2026-12-22T11:35:25.288Z",
       "_hvsMeta": {
         "number": "ATSANN0005068",
         "sysId": "8ebf06b097309310e7ce346e2153af81",
@@ -1888,7 +1946,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:30:00.697Z",
+      "validThrough": "2027-02-22T11:35:25.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1935,7 +1993,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/18ece4478350575017a39d20ceaad370/ATSANN0004996/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:00.438Z",
+      "crawledAt": "2026-12-22T11:35:24.796Z",
       "_hvsMeta": {
         "number": "ATSANN0004996",
         "sysId": "18ece4478350575017a39d20ceaad370",
@@ -1975,7 +2033,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:30:00.438Z",
+      "validThrough": "2027-02-03T11:35:24.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2022,7 +2080,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/848d1bbe87e98b90dbd6ebd30cbb3527/ATSANN0004749/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:30:00.192Z",
+      "crawledAt": "2026-12-22T11:35:24.545Z",
       "_hvsMeta": {
         "number": "ATSANN0004749",
         "sysId": "848d1bbe87e98b90dbd6ebd30cbb3527",
@@ -2035,6 +2093,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-40-100-medizin-3-west-hopital-du-valais-visp"
+        ],
+        "en": [
+          "pflegefachperson-40-100-medizin-3-west-hopital-du-valais-visp"
+        ],
+        "fr": [
           "pflegefachperson-40-100-medizin-3-west-hopital-du-valais-visp"
         ]
       },
@@ -2057,7 +2121,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:30:00.192Z",
+      "validThrough": "2027-03-01T11:35:24.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2104,7 +2168,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1eb0817b47b89310339c9146736d434d/ATSANN0005089/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:59.934Z",
+      "crawledAt": "2026-12-22T11:35:24.304Z",
       "_hvsMeta": {
         "number": "ATSANN0005089",
         "sysId": "1eb0817b47b89310339c9146736d434d",
@@ -2144,7 +2208,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:29:59.934Z",
+      "validThrough": "2027-03-03T11:35:24.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2191,7 +2255,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1d524df747f89310339c9146736d4303/ATSANN0005092/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:59.690Z",
+      "crawledAt": "2026-12-22T11:35:24.060Z",
       "_hvsMeta": {
         "number": "ATSANN0005092",
         "sysId": "1d524df747f89310339c9146736d4303",
@@ -2231,7 +2295,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:29:59.690Z",
+      "validThrough": "2027-03-03T11:35:24.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2278,7 +2342,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/5fe8ca048309db9017a39d20ceaad322/ATSANN0005104/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:29:59.414Z",
+      "crawledAt": "2026-12-22T11:35:23.790Z",
       "_hvsMeta": {
         "number": "ATSANN0005104",
         "sysId": "5fe8ca048309db9017a39d20ceaad322",
@@ -2320,7 +2384,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:29:59.414Z",
+      "validThrough": "2027-03-04T11:35:23.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2367,7 +2431,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/29dbf22587c11350dbd6ebd30cbb3565/ATSANN0005107/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:59.140Z",
+      "crawledAt": "2026-12-22T11:35:23.546Z",
       "_hvsMeta": {
         "number": "ATSANN0005107",
         "sysId": "29dbf22587c11350dbd6ebd30cbb3565",
@@ -2413,6 +2477,12 @@
       "previousSlugsByLocale": {
         "it": [
           "responsable-du-service-des-admissions-et-receptions-a-80-pour-la-clinique-st-ame-a-st"
+        ],
+        "en": [
+          "responsable-du-service-des-admissions-et-receptions-a-80-pour-la-clinique-st-ame-a-st"
+        ],
+        "de": [
+          "responsable-du-service-des-admissions-et-receptions-a-80-pour-la-clinique-st-ame-a-st"
         ]
       },
       "firstSeenAt": "2026-12-15T14:11:04.661Z",
@@ -2434,7 +2504,7 @@
       "addressRegion": "VS",
       "streetAddress": "St-maurice",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:29:59.140Z",
+      "validThrough": "2027-03-09T11:35:23.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2481,7 +2551,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3a78580e87051750dbd6ebd30cbb3530/ATSANN0005113/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:29:58.807Z",
+      "crawledAt": "2026-12-22T11:35:23.029Z",
       "_hvsMeta": {
         "number": "ATSANN0005113",
         "sysId": "3a78580e87051750dbd6ebd30cbb3530",
@@ -2515,6 +2585,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzpsychologe-in-80-100-hopital-du-valais-brig"
+        ],
+        "en": [
+          "assistenzpsychologe-in-80-100-hopital-du-valais-brig"
+        ],
+        "fr": [
+          "assistenzpsychologe-in-80-100-hopital-du-valais-brig"
         ]
       },
       "firstSeenAt": "2026-12-15T14:11:04.420Z",
@@ -2535,7 +2611,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:29:58.807Z",
+      "validThrough": "2027-03-10T11:35:23.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2582,7 +2658,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/23c310068389131417a39d20ceaad330/ATSANN0005110/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:58.542Z",
+      "crawledAt": "2026-12-22T11:35:23.304Z",
       "_hvsMeta": {
         "number": "ATSANN0005110",
         "sysId": "23c310068389131417a39d20ceaad330",
@@ -2622,6 +2698,12 @@
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-entre-70-et-80-pour-un-cdd-de-6-mois-pour-son-service-de-psychiatrie"
+        ],
+        "en": [
+          "infirmier-ere-entre-70-et-80-pour-un-cdd-de-6-mois-pour-son-service-de-psychiatrie"
+        ],
+        "de": [
+          "infirmier-ere-entre-70-et-80-pour-un-cdd-de-6-mois-pour-son-service-de-psychiatrie"
         ]
       },
       "firstSeenAt": "2026-12-15T14:11:04.167Z",
@@ -2643,7 +2725,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:29:58.542Z",
+      "validThrough": "2027-03-10T11:35:23.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2690,7 +2772,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fd24f61e4749df50339c9146736d435b/ATSANN0005119/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:58.296Z",
+      "crawledAt": "2026-12-22T11:35:22.778Z",
       "_hvsMeta": {
         "number": "ATSANN0005119",
         "sysId": "fd24f61e4749df50339c9146736d435b",
@@ -2704,6 +2786,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "medecin-assistant-e-a-100-pour-son-centre-du-traitement-de-la-douleur-hopital-du-valais"
+        ],
+        "en": [
+          "medecin-assistant-e-a-100-pour-son-centre-du-traitement-de-la-douleur-hopital-du-valais"
+        ],
+        "de": [
           "medecin-assistant-e-a-100-pour-son-centre-du-traitement-de-la-douleur-hopital-du-valais"
         ]
       },
@@ -2726,7 +2814,7 @@
       "addressRegion": "VS",
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:58.296Z",
+      "validThrough": "2027-03-11T11:35:22.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2773,7 +2861,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bfd574538381135417a39d20ceaad375/ATSANN0005122/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:58.049Z",
+      "crawledAt": "2026-12-22T11:35:22.533Z",
       "_hvsMeta": {
         "number": "ATSANN0005122",
         "sysId": "bfd574538381135417a39d20ceaad375",
@@ -2797,6 +2885,12 @@
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-a-60-pour-une-duree-determinee-de-8-mois-pour-le-service-d-oncologie"
+        ],
+        "en": [
+          "infirmier-ere-a-60-pour-une-duree-determinee-de-8-mois-pour-le-service-d-oncologie"
+        ],
+        "de": [
+          "infirmier-ere-a-60-pour-une-duree-determinee-de-8-mois-pour-le-service-d-oncologie"
         ]
       },
       "firstSeenAt": "2026-12-15T14:11:03.636Z",
@@ -2818,7 +2912,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:29:58.049Z",
+      "validThrough": "2027-03-14T11:35:22.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2865,7 +2959,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cbbf536f878dd790dbd6ebd30cbb35b8/ATSANN0005125/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:29:57.789Z",
+      "crawledAt": "2026-12-22T11:35:22.292Z",
       "_hvsMeta": {
         "number": "ATSANN0005125",
         "sysId": "cbbf536f878dd790dbd6ebd30cbb35b8",
@@ -2906,7 +3000,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:29:57.789Z",
+      "validThrough": "2027-03-15T11:35:22.292Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2953,7 +3047,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/56597bad97b387941b87322f2153affa/ATSANN0004959/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:57.546Z",
+      "crawledAt": "2026-12-22T11:35:22.042Z",
       "_hvsMeta": {
         "number": "ATSANN0004959",
         "sysId": "56597bad97b387941b87322f2153affa",
@@ -2966,6 +3060,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "medecin-chef-fe-de-clinique-en-oncologie-medicale-a-80-100-hopital-du-valais-sion"
+        ],
+        "en": [
+          "medecin-chef-fe-de-clinique-en-oncologie-medicale-a-80-100-hopital-du-valais-sion"
+        ],
+        "de": [
           "medecin-chef-fe-de-clinique-en-oncologie-medicale-a-80-100-hopital-du-valais-sion"
         ]
       },
@@ -2988,7 +3088,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:29:57.546Z",
+      "validThrough": "2027-03-16T11:35:22.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3035,7 +3135,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fef958dc97155f90e7ce346e2153af16/ATSANN0005128/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:29:57.273Z",
+      "crawledAt": "2026-12-22T11:35:21.490Z",
       "_hvsMeta": {
         "number": "ATSANN0005128",
         "sysId": "fef958dc97155f90e7ce346e2153af16",
@@ -3076,7 +3176,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:29:57.273Z",
+      "validThrough": "2027-03-17T11:35:21.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3123,7 +3223,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/046e09dc83dddb5417a39d20ceaad32b/ATSANN0005134/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:57.031Z",
+      "crawledAt": "2026-12-22T11:35:21.731Z",
       "_hvsMeta": {
         "number": "ATSANN0005134",
         "sysId": "046e09dc83dddb5417a39d20ceaad32b",
@@ -3164,7 +3264,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:29:57.031Z",
+      "validThrough": "2027-03-17T11:35:21.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3211,7 +3311,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/ed0b891083dddb5417a39d20ceaad348/ATSANN0005131/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:56.777Z",
+      "crawledAt": "2026-12-22T11:35:21.242Z",
       "_hvsMeta": {
         "number": "ATSANN0005131",
         "sysId": "ed0b891083dddb5417a39d20ceaad348",
@@ -3252,7 +3352,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:29:56.777Z",
+      "validThrough": "2027-03-17T11:35:21.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3299,7 +3399,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/71a185e9979d1310e7ce346e2153af0e/ATSANN0005140/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:56.528Z",
+      "crawledAt": "2026-12-22T11:35:19.978Z",
       "_hvsMeta": {
         "number": "ATSANN0005140",
         "sysId": "71a185e9979d1310e7ce346e2153af0e",
@@ -3307,20 +3407,20 @@
         "famille": "Administratif, Soins",
         "site": "SIERRE"
       },
+      "previousSlugs": [
+        "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais"
         ],
-        "de": [
+        "en": [
           "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais"
         ],
-        "en": [
+        "de": [
           "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais"
         ]
       },
-      "previousSlugs": [
-        "assistant-e-medical-e-a-60-pour-le-secretariat-polyvalent-de-sierre-hopital-du-valais"
-      ],
       "firstSeenAt": "2026-12-21T09:50:05.813Z",
       "experienceLevel": "mid",
       "salaryMin": 51900,
@@ -3340,16 +3440,16 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:29:56.528Z",
+      "validThrough": "2027-03-21T11:35:19.978Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-d3fea68b287c",
       "slug": "tirocinante-bsc-in-lavoro-sociale-fh-100-hopital-du-valais-brig",
       "slugByLocale": {
-        "de": "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig",
         "it": "tirocinante-bsc-in-lavoro-sociale-fh-100-hopital-du-valais-brig",
         "en": "intern-bsc-in-social-work-uas-100-hopital-du-valais-brig",
+        "de": "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig",
         "fr": "stagiaire-bsc-en-travail-social-hes-100-hopital-du-valais-brig"
       },
       "company": "Hôpital du Valais",
@@ -3387,7 +3487,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/221f752187519310dbd6ebd30cbb35d7/ATSANN0004668/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:29:56.248Z",
+      "crawledAt": "2026-12-22T11:35:21.000Z",
       "_hvsMeta": {
         "number": "ATSANN0004668",
         "sysId": "221f752187519310dbd6ebd30cbb35d7",
@@ -3395,6 +3495,7 @@
         "famille": "Administratif",
         "site": "BRIG"
       },
+      "needsRetranslation": false,
       "experienceLevel": "intern",
       "salaryMin": 51000,
       "salaryMax": 77500,
@@ -3413,7 +3514,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:29:56.248Z",
+      "validThrough": "2027-03-21T11:35:21.000Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-21T22:29:56.248Z",
       "previousSlugsByLocale": {
@@ -3426,33 +3527,36 @@
         "fr": [
           "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig"
         ]
-      }
+      },
+      "previousSlugs": [
+        "praktikant-in-bsc-in-sozialer-arbeit-fh-100-hopital-du-valais-brig"
+      ]
     },
     {
       "id": "hopital-du-valais-a069e6ae9c46",
       "slug": "segretario-generale-aggiunto-50-al-70-hopital-du-valais-sion-piscine",
       "slugByLocale": {
-        "fr": "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine",
         "it": "segretario-generale-aggiunto-50-al-70-hopital-du-valais-sion-piscine",
         "en": "deputy-secretary-general-50-to-70-hopital-du-valais-sion-piscine",
-        "de": "stellvertretender-generalsekretar-50-bis-70-hopital-du-valais-sion-piscine"
+        "de": "stellvertretender-generalsekretar-50-bis-70-hopital-du-valais-sion-piscine",
+        "fr": "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
       "companyDomain": "hopitalvs.ch",
       "title": "Secrétaire général-e adjoint-e 50% à 70%",
       "titleByLocale": {
-        "fr": "Secrétaire général-e adjoint-e 50% à 70%",
         "it": "Segretario generale aggiunto 50% al 70%",
         "en": "Deputy Secretary General 50% to 70%",
-        "de": "Stellvertretender Generalsekretär 50% bis 70%"
+        "de": "Stellvertretender Generalsekretär 50% bis 70%",
+        "fr": "Secrétaire général-e adjoint-e 50% à 70%"
       },
       "description": "L’Hôpital du Valais cherche un-e :\n\nSecrétaire général-e adjoint-e 50 à 70%\n\nVous souhaitez contribuer à la conduite stratégique d’une institution de santé d’envergure et participer activement à son développement ?\n\nEn tant que membre de l’État-major de la Direction générale, vous secondez le Secrétaire général et participez activement à la conduite et à la coordination des dossiers institutionnels et des projets stratégiques de l’Hôpital du Valais.\n\nMission:\n• Seconder le Secrétaire général dans ses fonctions et assurer sa suppléance et contribuer à la coordination des activités de l’État-major de la Direction générale ;\n\n• conseiller et soutenir la Direction générale et son État-major dans le traitement des dossiers stratégiques et institutionnels ;\n\n• participer aux négociations avec les partenaires sociaux et aux travaux liés aux conventions collectives de travail ;\n\n• coordonner les relations et les conventions avec les partenaires institutionnels et externes ;\n\n• assurer le suivi des dossiers liés aux autorités et instances cantonales, aux affaires parlementaires et à la planification hospitalière ;\n\n• conduire et coordonner des projets transversaux sur mandat de la Direction générale ou du Secrétaire général.\n\nProfil:\n• Formation universitaire en droit, administration publique, sciences économiques, organisation d’entreprise ou titre jugé équivalent ;\n\n• formation complémentaire ou expérience confirmée en relations sociales, management ou gestion de projets ;\n\n• expérience confirmée dans la gestion de dossiers institutionnels complexes et la conduite de projets, idéalement dans le domaine hospitalier ;\n\n• excellente connaissance du fonctionnement de l’HVS et du système sanitaire suisse ;\n\n• excellentes capacités d’analyse, de synthèse, de rédaction et de communication ;\n\n• leadership, sens politique, diplomatie et excellentes compétences relationnelles ;\n\n• autonomie, esprit d’initiative, rigueur et capacité à travailler en équipe ;\n\n• maîtrise de l’une des deux langues cantonales et très bonnes connaissances de l’autre.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
       "descriptionByLocale": {
-        "fr": "L’Hôpital du Valais cherche un-e :\n\nSecrétaire général-e adjoint-e 50 à 70%\n\nVous souhaitez contribuer à la conduite stratégique d’une institution de santé d’envergure et participer activement à son développement ?\n\nEn tant que membre de l’État-major de la Direction générale, vous secondez le Secrétaire général et participez activement à la conduite et à la coordination des dossiers institutionnels et des projets stratégiques de l’Hôpital du Valais.\n\nMission:\n• Seconder le Secrétaire général dans ses fonctions et assurer sa suppléance et contribuer à la coordination des activités de l’État-major de la Direction générale ;\n\n• conseiller et soutenir la Direction générale et son État-major dans le traitement des dossiers stratégiques et institutionnels ;\n\n• participer aux négociations avec les partenaires sociaux et aux travaux liés aux conventions collectives de travail ;\n\n• coordonner les relations et les conventions avec les partenaires institutionnels et externes ;\n\n• assurer le suivi des dossiers liés aux autorités et instances cantonales, aux affaires parlementaires et à la planification hospitalière ;\n\n• conduire et coordonner des projets transversaux sur mandat de la Direction générale ou du Secrétaire général.\n\nProfil:\n• Formation universitaire en droit, administration publique, sciences économiques, organisation d’entreprise ou titre jugé équivalent ;\n\n• formation complémentaire ou expérience confirmée en relations sociales, management ou gestion de projets ;\n\n• expérience confirmée dans la gestion de dossiers institutionnels complexes et la conduite de projets, idéalement dans le domaine hospitalier ;\n\n• excellente connaissance du fonctionnement de l’HVS et du système sanitaire suisse ;\n\n• excellentes capacités d’analyse, de synthèse, de rédaction et de communication ;\n\n• leadership, sens politique, diplomatie et excellentes compétences relationnelles ;\n\n• autonomie, esprit d’initiative, rigueur et capacité à travailler en équipe ;\n\n• maîtrise de l’une des deux langues cantonales et très bonnes connaissances de l’autre.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
         "it": "L'Ospedale Vallese sta cercando un:\n\nSegretario generale aggiunto 50-70%\n\nVuoi contribuire alla leadership strategica di una grande istituzione sanitaria e partecipare attivamente al suo sviluppo?\n\nCome membro dello Staff Generale, Lei sostiene il Segretario Generale e partecipa attivamente alla conduzione e al coordinamento dei file istituzionali e dei progetti strategici dell'Ospedale Vallese.\n\nMissione:\n• assistere il segretario generale nelle sue funzioni e nella sua sostituzione e contribuire al coordinamento delle attività del personale della Direzione generale;\n\n• consigliare e sostenere il Branch e il suo Staff nel trattamento dei file strategici e istituzionali;\n\n• partecipare ai negoziati con le parti sociali e ai lavori relativi agli accordi collettivi di lavoro;\n\n• coordinare le relazioni e gli accordi con partner istituzionali ed esterni;\n\n• monitorare i casi relativi alle autorità cantonali e alle autorità, agli affari parlamentari e alla pianificazione ospedaliera;\n\n• condurre e coordinare i progetti di taglio incrociato sotto il mandato della Direzione generale o del Segretario generale.\n\nProfilo:\n• Formazione universitaria in diritto, pubblica amministrazione, economia, organizzazione aziendale o equivalente;\n\n• ulteriore formazione o esperienza nelle relazioni sociali, nella gestione o nella gestione dei progetti;\n\n• comprovata esperienza nella gestione di file istituzionali complessi e progetti di conduzione, idealmente nel settore ospedaliero;\n\n• ottima conoscenza del funzionamento di HVS e del sistema sanitario svizzero;\n\n• eccellenti capacità di analisi, sintesi, scrittura e comunicazione;\n\n• leadership, senso politico, diplomazia e eccellenti capacità relazionali;\n\n• autonomia, iniziativa, rigore e capacità di lavorare come squadra;\n\n• Masterizzazione di una delle due lingue cantonali e conoscenza molto buona dell'altra.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
         "en": "The Valais Hospital is looking for a:\n\nDeputy Secretary-General 50-70%\n\nDo you want to contribute to the strategic leadership of a large health institution and participate actively in its development?\n\nAs a member of the General Staff, you support the Secretary General and actively participate in the conduct and coordination of the institutional files and strategic projects of the Valais Hospital.\n\nMission:\n• To assist the Secretary-General in his duties and in his replacement and to contribute to the coordination of the activities of the Directorate-General's Staff;\n\n• advise and support the Branch and its Staff in the processing of strategic and institutional files;\n\n• participate in negotiations with the social partners and work related to collective labour agreements;\n\n• coordinate relations and agreements with institutional and external partners;\n\n• to monitor cases relating to cantonal authorities and authorities, parliamentary affairs and hospital planning;\n\n• conduct and coordinate cross-cutting projects under the mandate of the Directorate-General or the Secretary-General.\n\nProfile:\n• University training in law, public administration, economics, business organization or equivalent;\n\n• further training or experience in social relations, management or project management;\n\n• proven experience in managing complex institutional files and conducting projects, ideally in the hospital field;\n\n• excellent knowledge of the functioning of HVS and the Swiss health system;\n\n• excellent analytical, synthesis, writing and communication capabilities;\n\n• leadership, political sense, diplomacy and excellent relational skills;\n\n• autonomy, initiative, rigour and ability to work as a team;\n\n• Mastery of one of the two cantonal languages and very good knowledge of the other.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Das Walliser Krankenhaus sucht eine:\n\nStellvertretender Generalsekretär 50-70%\n\nMöchten Sie zur strategischen Führung einer großen Gesundheitseinrichtung beitragen und sich aktiv an deren Entwicklung beteiligen?\n\nAls Mitglied des Generalstabs unterstützen Sie den Generalsekretär und beteiligen sich aktiv an der Durchführung und Koordination der institutionellen Akten und strategischen Projekte des Walliser Krankenhauses.\n\nMission:\n• Unterstützung des Generalsekretärs bei seinen Aufgaben und seiner Vertretung sowie Beitrag zur Koordinierung der Tätigkeiten des Personals der Generaldirektion;\n\n• Beratung und Unterstützung der Zweigstelle und ihres Personals bei der Bearbeitung strategischer und institutioneller Akten;\n\n• an Verhandlungen mit den Sozialpartnern und an Arbeiten im Zusammenhang mit Tarifverträgen teilnehmen;\n\n• Koordinierung der Beziehungen und Vereinbarungen mit institutionellen und externen Partnern;\n\n• Überwachung von Fällen, die kantonale Behörden und Behörden, parlamentarische Angelegenheiten und Krankenhausplanung betreffen;\n\n• Durchführung und Koordinierung bereichsübergreifender Projekte im Auftrag der Generaldirektion oder des Generalsekretärs.\n\nProfil:\n• Universitätsausbildung in Recht, öffentlicher Verwaltung, Wirtschaft, Unternehmensorganisation oder gleichwertigem Bereich;\n\n• Weiterbildung oder Erfahrung in Sozialbeziehungen, Management oder Projektmanagement;\n\n• nachgewiesene Erfahrung in der Verwaltung komplexer institutioneller Dateien und der Durchführung von Projekten, idealerweise im Krankenhausbereich;\n\n• exzellente Kenntnisse der Funktionsweise von HVS und des Schweizer Gesundheitssystems;\n\n• ausgezeichnete Analyse-, Synthese-, Schreib- und Kommunikationsfähigkeiten;\n\n• Führung, politischer Sinn, Diplomatie und ausgezeichnete Beziehungsfähigkeiten;\n\n• Autonomie, Initiative, Strenge und Teamfähigkeit;\n\n• Beherrschung einer der beiden kantonalen Sprachen und sehr gute Kenntnisse der anderen.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter."
+        "de": "Das Walliser Krankenhaus sucht eine:\n\nStellvertretender Generalsekretär 50-70%\n\nMöchten Sie zur strategischen Führung einer großen Gesundheitseinrichtung beitragen und sich aktiv an deren Entwicklung beteiligen?\n\nAls Mitglied des Generalstabs unterstützen Sie den Generalsekretär und beteiligen sich aktiv an der Durchführung und Koordination der institutionellen Akten und strategischen Projekte des Walliser Krankenhauses.\n\nMission:\n• Unterstützung des Generalsekretärs bei seinen Aufgaben und seiner Vertretung sowie Beitrag zur Koordinierung der Tätigkeiten des Personals der Generaldirektion;\n\n• Beratung und Unterstützung der Zweigstelle und ihres Personals bei der Bearbeitung strategischer und institutioneller Akten;\n\n• an Verhandlungen mit den Sozialpartnern und an Arbeiten im Zusammenhang mit Tarifverträgen teilnehmen;\n\n• Koordinierung der Beziehungen und Vereinbarungen mit institutionellen und externen Partnern;\n\n• Überwachung von Fällen, die kantonale Behörden und Behörden, parlamentarische Angelegenheiten und Krankenhausplanung betreffen;\n\n• Durchführung und Koordinierung bereichsübergreifender Projekte im Auftrag der Generaldirektion oder des Generalsekretärs.\n\nProfil:\n• Universitätsausbildung in Recht, öffentlicher Verwaltung, Wirtschaft, Unternehmensorganisation oder gleichwertigem Bereich;\n\n• Weiterbildung oder Erfahrung in Sozialbeziehungen, Management oder Projektmanagement;\n\n• nachgewiesene Erfahrung in der Verwaltung komplexer institutioneller Dateien und der Durchführung von Projekten, idealerweise im Krankenhausbereich;\n\n• exzellente Kenntnisse der Funktionsweise von HVS und des Schweizer Gesundheitssystems;\n\n• ausgezeichnete Analyse-, Synthese-, Schreib- und Kommunikationsfähigkeiten;\n\n• Führung, politischer Sinn, Diplomatie und ausgezeichnete Beziehungsfähigkeiten;\n\n• Autonomie, Initiative, Strenge und Teamfähigkeit;\n\n• Beherrschung einer der beiden kantonalen Sprachen und sehr gute Kenntnisse der anderen.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
+        "fr": "L’Hôpital du Valais cherche un-e :\n\nSecrétaire général-e adjoint-e 50 à 70%\n\nVous souhaitez contribuer à la conduite stratégique d’une institution de santé d’envergure et participer activement à son développement ?\n\nEn tant que membre de l’État-major de la Direction générale, vous secondez le Secrétaire général et participez activement à la conduite et à la coordination des dossiers institutionnels et des projets stratégiques de l’Hôpital du Valais.\n\nMission:\n• Seconder le Secrétaire général dans ses fonctions et assurer sa suppléance et contribuer à la coordination des activités de l’État-major de la Direction générale ;\n\n• conseiller et soutenir la Direction générale et son État-major dans le traitement des dossiers stratégiques et institutionnels ;\n\n• participer aux négociations avec les partenaires sociaux et aux travaux liés aux conventions collectives de travail ;\n\n• coordonner les relations et les conventions avec les partenaires institutionnels et externes ;\n\n• assurer le suivi des dossiers liés aux autorités et instances cantonales, aux affaires parlementaires et à la planification hospitalière ;\n\n• conduire et coordonner des projets transversaux sur mandat de la Direction générale ou du Secrétaire général.\n\nProfil:\n• Formation universitaire en droit, administration publique, sciences économiques, organisation d’entreprise ou titre jugé équivalent ;\n\n• formation complémentaire ou expérience confirmée en relations sociales, management ou gestion de projets ;\n\n• expérience confirmée dans la gestion de dossiers institutionnels complexes et la conduite de projets, idéalement dans le domaine hospitalier ;\n\n• excellente connaissance du fonctionnement de l’HVS et du système sanitaire suisse ;\n\n• excellentes capacités d’analyse, de synthèse, de rédaction et de communication ;\n\n• leadership, sens politique, diplomatie et excellentes compétences relationnelles ;\n\n• autonomie, esprit d’initiative, rigueur et capacité à travailler en équipe ;\n\n• maîtrise de l’une des deux langues cantonales et très bonnes connaissances de l’autre.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
       },
       "location": "Sion piscine",
       "canton": "VS",
@@ -3472,7 +3576,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/ac7125e147d15310339c9146736d435f/ATSANN0005143/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:56.002Z",
+      "crawledAt": "2026-12-22T11:35:20.756Z",
       "_hvsMeta": {
         "number": "ATSANN0005143",
         "sysId": "ac7125e147d15310339c9146736d435f",
@@ -3480,6 +3584,21 @@
         "famille": "Management",
         "site": "SION Piscine"
       },
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
+        ],
+        "en": [
+          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
+        ],
+        "de": [
+          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
+        ]
+      },
+      "previousSlugs": [
+        "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
+      ],
+      "firstSeenAt": "2026-12-21T22:29:56.002Z",
       "experienceLevel": "senior",
       "salaryMin": 60500,
       "salaryMax": 84400,
@@ -3498,20 +3617,8 @@
       "addressRegion": "VS",
       "streetAddress": "Sion piscine",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:29:56.002Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:29:56.002Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
-        ],
-        "en": [
-          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
-        ],
-        "de": [
-          "secretaire-general-e-adjoint-e-50-a-70-hopital-du-valais-sion-piscine"
-        ]
-      }
+      "validThrough": "2027-03-21T11:35:20.756Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-ef1421befeb4",
@@ -3557,7 +3664,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c5600de1979d1310e7ce346e2153af1c/ATSANN0005137/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:55.754Z",
+      "crawledAt": "2026-12-22T11:35:20.505Z",
       "_hvsMeta": {
         "number": "ATSANN0005137",
         "sysId": "c5600de1979d1310e7ce346e2153af1c",
@@ -3565,20 +3672,20 @@
         "famille": "Administratif, Soins",
         "site": "SIERRE"
       },
+      "previousSlugs": [
+        "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l"
         ],
-        "de": [
+        "en": [
           "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l"
         ],
-        "en": [
+        "de": [
           "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l"
         ]
       },
-      "previousSlugs": [
-        "assistant-e-medical-e-a-50-pour-le-secretariat-de-consultations-dermatologiques-de-l"
-      ],
       "firstSeenAt": "2026-12-21T09:50:05.562Z",
       "experienceLevel": "mid",
       "salaryMin": 43300,
@@ -3598,34 +3705,34 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:29:55.754Z",
+      "validThrough": "2027-03-21T11:35:20.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "hopital-du-valais-0c728d50d598",
-      "slug": "infermiere-cliniche-al-30-per-il-servizio-pediatrico-settore-ospedaliero-hopital-du-valais-sion",
+      "id": "hopital-du-valais-d41167855697",
+      "slug": "pharmacien-ne-specialiste-en-pharmacie-hospitaliere-100-hopital-du-valais-sion",
       "slugByLocale": {
-        "it": "infermiere-cliniche-al-30-per-il-servizio-pediatrico-settore-ospedaliero-hopital-du-valais-sion",
-        "en": "clinician-nurse-at-30-for-the-paediatric-service-hospitalisation-sector-hopital-du-valais-sion",
-        "de": "kliniker-krankenschwester-bei-30-fur-den-padiatrischen-dienst-krankenhausaufenthalt-sektor-hopital-du-valais-sion",
-        "fr": "infirmier-ere-clinicien-ne-a-30-pour-le-service-de-pediatrie-secteur-hospitalisation"
+        "fr": "pharmacien-ne-specialiste-en-pharmacie-hospitaliere-100-hopital-du-valais-sion",
+        "it": "pharmacien-ne-specialiste-en-pharmacie-hospitaliere-100-hopital-du-valais-sion",
+        "en": "pharmacien-ne-specialiste-en-pharmacie-hospitaliere-100-hopital-du-valais-sion",
+        "de": "pharmacien-ne-specialiste-en-pharmacie-hospitaliere-100-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
       "companyDomain": "hopitalvs.ch",
-      "title": "Infirmier-ére clinicien-ne à 30% pour le service de pédiatrie, secteur hospitalisation",
+      "title": "Pharmacien-ne spécialiste en pharmacie hospitalière 100%",
       "titleByLocale": {
-        "it": "Infermiere cliniche al 30% per il servizio pediatrico, settore ospedaliero",
-        "en": "Clinician nurse at 30% for the paediatric service, hospitalisation sector",
-        "de": "Kliniker Krankenschwester bei 30% für den pädiatrischen Dienst, Krankenhausaufenthalt Sektor",
-        "fr": "Infirmier-ére clinicien-ne à 30% pour le service de pédiatrie, secteur hospitalisation"
+        "fr": "Pharmacien-ne spécialiste en pharmacie hospitalière 100%",
+        "it": "Pharmacien-ne spécialiste en pharmacie hospitalière 100%",
+        "en": "Pharmacien-ne spécialiste en pharmacie hospitalière 100%",
+        "de": "Pharmacien-ne spécialiste en pharmacie hospitalière 100%"
       },
-      "description": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ére clinicien-ne à 30%\n pour le service de pédiatrie, secteur hospitalisation\n\nMission:\n• Soutenir la mise en application de la charte des soins.\n\n• Administrer des soins dans des situations de complexité variable dans le cadre du concept des soins intégraux.\n\n• Accompagner les membres de l’équipe soignante dans la maîtrise des situations de soins et contribuer aux changements au sein de l’équipe au travers d’une démarche participative.\n\n• Favoriser l’intégration des nouveaux collaborateurs dans l’unité de soins.\n\n• Identifier les différentes problématiques influençant la qualité des soins et proposer des solutions.\n\n• Participer à des programmes de recherche dans le domaine des soins.\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix-Rouge suisse) o\n\n• Formation d’infirmier-ère clinicien-ne ou volonté de la réaliser dans les deux années qui suivent la prise de poste\n\n• Expérience professionnelle d’au moins trois ans dans un service de pédiatrie\n\n• Compétences relationnelles et savoir-être\n\n• Capacité à s’adapter à l’évolution des soins\n\n• Compétences pédagogiques et de leadership\n\n• Maîtrise des outils informatiques de base\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
+      "description": "L’Hôpital du Valais cherche pour la pharmacie de l'Institut Central des Hôpitaux un-e\n\nPharmacien-ne spécialiste en pharmacie hospitalière 100%\n\nMission:\nAu sein de l’équipe de pharmacie clinique, vous participez aux visites dans les unités de soins de l’Hôpital du Valais ou des établissements clients, vous collaborez au centre d’information sur le médicament et vous contribuez à l’encadrement des pharmaciens en formation postgrade. Vous participez au service de piquet.\n\nProfil:\nVous avez un diplôme de pharmacien-ne, une spécialisation en pharmacie hospitalière ou une formation jugée équivalente. Vous avez une expérience de quelques années en pharmacie clinique. Vous appréciez le travail en équipe et adoptez une approche centrée sur le patient. Doté-e de bonnes capacités de communication, vous êtes de langue maternelle française ou allemande. Des connaissances de l’autre langue représentent un atout.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
       "descriptionByLocale": {
-        "it": "Il primo datore di lavoro del cantone, Hôpital du Valais, ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste quasi 6703.300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\nInfermiere clinica al 30%\nper servizi pedonali, settore ospedaliero\n\nMissione:\n• Sostenere l'attuazione della carta di assistenza.\n\n• Amministrare la cura in situazioni di varia complessità all'interno del concetto di cura completa.\n\n• Sostenere i membri del team di assistenza nella gestione delle situazioni di assistenza e contribuire a cambiamenti all'interno del team attraverso un approccio partecipativo.\n\n• Promuovere l'integrazione di nuovi dipendenti nell'unità di assistenza.\n\n• Identificare le varie questioni che riguardano la qualità della cura e proporre soluzioni.\n\n• Partecipa a programmi di ricerca sanitaria.\n\nProfilo:\n• Diploma di infermiera terziaria (assistenza generale riconosciuta dalla Croce Rossa svizzera)\n\n• Formazione infermieristica clinica o disponibilità a completarlo entro due anni a prendere la posizione\n\n• Esperienza professionale di almeno tre anni in un servizio pediatrico\n\n• Capacità di relazione e conoscenze\n\n• Capacità di adattarsi al cambiamento della cura\n\n• Abilità di insegnamento e leadership\n\n• Mastery di strumenti informatici di base\n\nVerranno elaborate solo offerte che rispondono al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare la vostra conoscenza e l'esperienza; condizioni interessanti di occupazione; opportunità di formazione continua e formazione ulteriore. Trova qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The canton's first employer, Hôpital du Valais, has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 6703,300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\nClinician nurse at 30%\nfor paediatric services, hospitalization sector\n\nMission:\n• Support the implementation of the care charter.\n\n• Administer care in situations of varying complexity within the concept of comprehensive care.\n\n• To support the care team members in managing care situations and contribute to changes within the team through a participatory approach.\n\n• Promote the integration of new employees into the care unit.\n\n• Identify the various issues affecting the quality of care and propose solutions.\n\n• Participate in health care research programs.\n\nProfile:\n• Diploma of tertiary nurse (general care recognised by the Swiss Red Cross)\n\n• Clinical nurse training or willingness to complete it within two years of taking up the position\n\n• Professional experience of at least three years in a paediatric service\n\n• Relationship skills and knowledge\n\n• Ability to adapt to changing care\n\n• Teaching and Leadership Skills\n\n• Mastery of basic computer tools\n\nOnly offers responding to the profile will be processed.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Der erste Arbeitgeber des Kantons, Hôpital du Wallis, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut und fast 6703.300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhaus Romand.\n\nKlinikkrankenschwester bei 30%\nfür pädiatrische Dienstleistungen, Krankenhausaufenthalt\n\nMission:\n• Unterstützung der Umsetzung der Care Charter.\n\n• Pflege in Situationen unterschiedlicher Komplexität innerhalb des Konzepts der umfassenden Pflege.\n\n• Unterstützung der Pflegeteammitglieder beim Management von Pflegesituationen und Beitrag zu Veränderungen innerhalb des Teams durch einen partizipativen Ansatz.\n\n• Förderung der Integration neuer Mitarbeiter in die Pflegeeinheit.\n\n• Identifizieren Sie die verschiedenen Probleme, die die Qualität der Pflege beeinflussen, und schlagen Sie Lösungen vor.\n\n• Beteiligen Sie sich an Gesundheitsforschungsprogrammen.\n\nProfil:\n• Diplom der tertiären Krankenschwester (allgemeine Pflege vom Schweizerischen Roten Kreuz anerkannt)\n\n• Klinische Krankenschwester Ausbildung oder Bereitschaft, es innerhalb von zwei Jahren nach der Aufnahme abzuschließen\n\n• Berufserfahrung von mindestens drei Jahren in einem pädiatrischen Dienst\n\n• Beziehungsfähigkeiten und Wissen\n\n• Fähigkeit, sich an veränderte Pflege anzupassen\n\n• Lehr- und Führungskompetenzen\n\n• Beherrschung der grundlegenden Computer-Tools\n\nNur Angebote, die auf das Profil antworten, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ére clinicien-ne à 30%\npour le service de pédiatrie, secteur hospitalisation\n\nMission:\n• Soutenir la mise en application de la charte des soins.\n\n• Administrer des soins dans des situations de complexité variable dans le cadre du concept des soins intégraux.\n\n• Accompagner les membres de l’équipe soignante dans la maîtrise des situations de soins et contribuer aux changements au sein de l’équipe au travers d’une démarche participative.\n\n• Favoriser l’intégration des nouveaux collaborateurs dans l’unité de soins.\n\n• Identifier les différentes problématiques influençant la qualité des soins et proposer des solutions.\n\n• Participer à des programmes de recherche dans le domaine des soins.\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix-Rouge suisse) o\n\n• Formation d’infirmier-ère clinicien-ne ou volonté de la réaliser dans les deux années qui suivent la prise de poste\n\n• Expérience professionnelle d’au moins trois ans dans un service de pédiatrie\n\n• Compétences relationnelles et savoir-être\n\n• Capacité à s’adapter à l’évolution des soins\n\n• Compétences pédagogiques et de leadership\n\n• Maîtrise des outils informatiques de base\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
+        "fr": "L’Hôpital du Valais cherche pour la pharmacie de l'Institut Central des Hôpitaux un-e\n\nPharmacien-ne spécialiste en pharmacie hospitalière 100%\n\nMission:\nAu sein de l’équipe de pharmacie clinique, vous participez aux visites dans les unités de soins de l’Hôpital du Valais ou des établissements clients, vous collaborez au centre d’information sur le médicament et vous contribuez à l’encadrement des pharmaciens en formation postgrade. Vous participez au service de piquet.\n\nProfil:\nVous avez un diplôme de pharmacien-ne, une spécialisation en pharmacie hospitalière ou une formation jugée équivalente. Vous avez une expérience de quelques années en pharmacie clinique. Vous appréciez le travail en équipe et adoptez une approche centrée sur le patient. Doté-e de bonnes capacités de communication, vous êtes de langue maternelle française ou allemande. Des connaissances de l’autre langue représentent un atout.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
+        "it": "L’Hôpital du Valais cherche pour la pharmacie de l'Institut Central des Hôpitaux un-e\n\nPharmacien-ne spécialiste en pharmacie hospitalière 100%\n\nMission:\nAu sein de l’équipe de pharmacie clinique, vous participez aux visites dans les unités de soins de l’Hôpital du Valais ou des établissements clients, vous collaborez au centre d’information sur le médicament et vous contribuez à l’encadrement des pharmaciens en formation postgrade. Vous participez au service de piquet.\n\nProfil:\nVous avez un diplôme de pharmacien-ne, une spécialisation en pharmacie hospitalière ou une formation jugée équivalente. Vous avez une expérience de quelques années en pharmacie clinique. Vous appréciez le travail en équipe et adoptez une approche centrée sur le patient. Doté-e de bonnes capacités de communication, vous êtes de langue maternelle française ou allemande. Des connaissances de l’autre langue représentent un atout.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
+        "en": "L’Hôpital du Valais cherche pour la pharmacie de l'Institut Central des Hôpitaux un-e\n\nPharmacien-ne spécialiste en pharmacie hospitalière 100%\n\nMission:\nAu sein de l’équipe de pharmacie clinique, vous participez aux visites dans les unités de soins de l’Hôpital du Valais ou des établissements clients, vous collaborez au centre d’information sur le médicament et vous contribuez à l’encadrement des pharmaciens en formation postgrade. Vous participez au service de piquet.\n\nProfil:\nVous avez un diplôme de pharmacien-ne, une spécialisation en pharmacie hospitalière ou une formation jugée équivalente. Vous avez une expérience de quelques années en pharmacie clinique. Vous appréciez le travail en équipe et adoptez une approche centrée sur le patient. Doté-e de bonnes capacités de communication, vous êtes de langue maternelle française ou allemande. Des connaissances de l’autre langue représentent un atout.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
+        "de": "L’Hôpital du Valais cherche pour la pharmacie de l'Institut Central des Hôpitaux un-e\n\nPharmacien-ne spécialiste en pharmacie hospitalière 100%\n\nMission:\nAu sein de l’équipe de pharmacie clinique, vous participez aux visites dans les unités de soins de l’Hôpital du Valais ou des établissements clients, vous collaborez au centre d’information sur le médicament et vous contribuez à l’encadrement des pharmaciens en formation postgrade. Vous participez au service de piquet.\n\nProfil:\nVous avez un diplôme de pharmacien-ne, une spécialisation en pharmacie hospitalière ou une formation jugée équivalente. Vous avez une expérience de quelques années en pharmacie clinique. Vous appréciez le travail en équipe et adoptez une approche centrée sur le patient. Doté-e de bonnes capacités de communication, vous êtes de langue maternelle française ou allemande. Des connaissances de l’autre langue représentent un atout.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
       },
       "location": "Sion",
       "canton": "VS",
@@ -3633,313 +3740,30 @@
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1950",
-      "category": "healthcare-nursing",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "30%",
-      "featured": false,
-      "datePosted": "2026-11-22",
-      "postedDate": "2026-11-22",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1b00242487f4d3d0dbd6ebd30cbb35b7/ATSANN0005053/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1b00242487f4d3d0dbd6ebd30cbb35b7/ATSANN0005053/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:40.337Z",
-      "_hvsMeta": {
-        "number": "ATSANN0005053",
-        "sysId": "1b00242487f4d3d0dbd6ebd30cbb35b7",
-        "societe": "Centre Hospitalier du Valais romand",
-        "famille": "Soins",
-        "site": "SION"
-      },
-      "previousSlugs": [
-        "infirmier-ere-clinicien-ne-a-30-pour-le-service-de-pediatrie-secteur-hospitalisation"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-clinicien-ne-a-30-pour-le-service-de-pediatrie-secteur-hospitalisation"
-        ],
-        "en": [
-          "infirmier-ere-clinicien-ne-a-30-pour-le-service-de-pediatrie-secteur-hospitalisation"
-        ],
-        "de": [
-          "infirmier-ere-clinicien-ne-a-30-pour-le-service-de-pediatrie-secteur-hospitalisation"
-        ]
-      },
-      "firstSeenAt": "2026-11-23T09:26:06.679Z",
-      "experienceLevel": "mid",
-      "salaryMin": 26000,
-      "salaryMax": 36200,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 26000,
-          "maxValue": 36200,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T22:49:40.337Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:50:15.563Z"
-    },
-    {
-      "id": "hopital-du-valais-1e72f654df99",
-      "slug": "infermiere-al-100-per-un-cdd-di-6-mesi-per-il-reparto-ginecologia-hopital-du-valais-sion",
-      "slugByLocale": {
-        "it": "infermiere-al-100-per-un-cdd-di-6-mesi-per-il-reparto-ginecologia-hopital-du-valais-sion",
-        "en": "100-nurse-for-a-6-month-cdd-for-the-gynaecology-department-hopital-du-valais-sion",
-        "de": "100-krankenschwester-fur-eine-6-monatige-cdd-fur-die-gynakologie-abteilung-hopital-du-valais-sion",
-        "fr": "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Infirmier-ère à 100% pour un CDD de 6 mois pour le service de gynécologie.",
-      "titleByLocale": {
-        "it": "Infermiere al 100% per un CDD di 6 mesi per il reparto ginecologia.",
-        "en": "100% nurse for a 6 month CDD for the gynaecology department.",
-        "de": "100% Krankenschwester für eine 6-monatige CDD für die Gynäkologie-Abteilung.",
-        "fr": "Infirmier-ère à 100% pour un CDD de 6 mois pour le service de gynécologie."
-      },
-      "description": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 100% pour un CDD de 6 mois\n pour le service de gynécologie.\n\nMission:\n• Etre responsable de promouvoir et de prodiguer des soins de qualité selon le modèle de pratique professionnelle (MPP) des soins de l’Hôpital du Valais et dans le respect de la charte des soins\n\n• Prendre en charge dans le service les patientes hospitalisées ou ambulatoire.\n\n• Assurer les consultations et les urgences gynécologiques en dehors des heures ouvrables de la polyclinique.\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse)\n\n• Expérience pratique de quelques années dans un service de gynécologie, de médecine ou de chirurgie serait un atout\n\n• Aptitude à promouvoir et à développer des soins de qualité\n\n• Qualités relationnelles, sens de l’écoute et de la communication\n\n• Maîtrise des outils informatiques et de la bureautique générale\n\n• Connaissance de la langue allemande, un atout\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-      "descriptionByLocale": {
-        "it": "Il primo datore di lavoro del cantone, l'Hôpital du Valais ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste circa 670 300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\n100% infermiera per un CDD di 6 mesi\nper il dipartimento di ginecologia.\n\nMissione:\n• Essere responsabile della promozione e della cura della qualità secondo il modello di pratica professionale (MPP) della cura dell'Ospedale Vallese e in conformità con la carta di cura\n\n• Cura degli ospedali e degli ambulatori.\n\n• Fornire consultazioni e emergenze ginecologiche al di fuori delle ore lavorative del policlinico.\n\nProfilo:\n• Diploma di infermiera terziaria (assistenza generale riconosciuta dalla Croce Rossa svizzera)\n\n• Esperienza pratica di alcuni anni in un servizio ginecologia, medicina o chirurgia sarebbe un bene\n\n• Capacità di promuovere e sviluppare la cura della qualità\n\n• Qualità relazionali, senso di ascolto e comunicazione\n\n• Masterizzazione degli strumenti IT e automazione generale degli uffici\n\n• Conoscenza della lingua tedesca, un bene\n\nVerranno elaborate solo offerte che rispondono al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The canton's first employer, the Hôpital du Valais has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 670 300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\n100% nurse for a 6 month CDD\nfor the gynaecology department.\n\nMission:\n• To be responsible for promoting and providing quality care according to the professional practice model (MPP) of the care of the Valais Hospital and in accordance with the care charter\n\n• Care for inpatients and outpatients.\n\n• Provide consultations and gynaecological emergencies outside the working hours of the polyclinic.\n\nProfile:\n• Diploma of tertiary nurse (general care recognized by the Swiss Red Cross)\n\n• Practical experience of a few years in a gynaecology, medicine or surgery service would be an asset\n\n• Ability to promote and develop quality care\n\n• Relationship qualities, meaning of listening and communication\n\n• Mastery of IT tools and general office automation\n\n• Knowledge of the German language, an asset\n\nOnly offers responding to the profile will be processed.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Der erste Arbeitgeber des Kantons, das Walliser Hôpital, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut, und es werden fast 670 300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhauszentrum Romand.\n\n100% Krankenschwester für 6 Monate CDD\nfür die gynäkologische Abteilung.\n\nMission:\n• Verantwortung für die Förderung und Bereitstellung einer qualitativ hochwertigen Versorgung gemäß dem Berufspraxismodell (MPP) der Pflege des Walliser Krankenhauses und gemäß der Pflegecharta\n\n• Pflege von stationären und ambulanten Patienten.\n\n• Beratung und gynäkologische Notfälle außerhalb der Arbeitszeit der Poliklinik.\n\nProfil:\n• Diplom der tertiären Krankenschwester (allgemeine Pflege vom Schweizerischen Roten Kreuz anerkannt)\n\n• Praktische Erfahrung von ein paar Jahren in einer Gynäkologie, Medizin oder Chirurgie Service wäre ein Vorteil\n\n• Fähigkeit, Qualitätspflege zu fördern und zu entwickeln\n\n• Beziehungsqualitäten, Bedeutung von Zuhören und Kommunikation\n\n• Beherrschung von IT-Tools und allgemeine Büroautomation\n\n• Deutschkenntnisse, ein Asset\n\nNur Angebote, die auf das Profil reagieren, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 100% pour un CDD de 6 mois\npour le service de gynécologie.\n\nMission:\n• Etre responsable de promouvoir et de prodiguer des soins de qualité selon le modèle de pratique professionnelle (MPP) des soins de l’Hôpital du Valais et dans le respect de la charte des soins\n\n• Prendre en charge dans le service les patientes hospitalisées ou ambulatoire.\n\n• Assurer les consultations et les urgences gynécologiques en dehors des heures ouvrables de la polyclinique.\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse)\n\n• Expérience pratique de quelques années dans un service de gynécologie, de médecine ou de chirurgie serait un atout\n\n• Aptitude à promouvoir et à développer des soins de qualité\n\n• Qualités relationnelles, sens de l’écoute et de la communication\n\n• Maîtrise des outils informatiques et de la bureautique générale\n\n• Connaissance de la langue allemande, un atout\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
-      },
-      "location": "Sion",
-      "canton": "VS",
-      "addressLocality": "Sion",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1950",
-      "category": "healthcare-nursing",
+      "category": "logistics",
       "sector": "Santé / Hôpital",
       "contract": "full-time",
       "employmentType": "100%",
       "featured": false,
-      "datePosted": "2026-12-01",
-      "postedDate": "2026-12-01",
+      "datePosted": "2026-12-21",
+      "postedDate": "2026-12-21",
       "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9f0f2a8f87f81390dbd6ebd30cbb358b/ATSANN0005083/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9f0f2a8f87f81390dbd6ebd30cbb358b/ATSANN0005083/params/language/fr",
+      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/13e6b53947111710339c9146736d4300/ATSANN0005149/params/language/fr",
+      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/13e6b53947111710339c9146736d4300/ATSANN0005149/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:38.759Z",
+      "crawledAt": "2026-12-22T11:35:20.256Z",
       "_hvsMeta": {
-        "number": "ATSANN0005083",
-        "sysId": "9f0f2a8f87f81390dbd6ebd30cbb358b",
-        "societe": "Centre Hospitalier du Valais romand",
-        "famille": "Soins",
+        "number": "ATSANN0005149",
+        "sysId": "13e6b53947111710339c9146736d4300",
+        "societe": "Institut central des hôpitaux",
+        "famille": "Médico-technique",
         "site": "SION"
       },
-      "previousSlugs": [
-        "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-        ],
-        "en": [
-          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-        ],
-        "de": [
-          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-        ]
-      },
+      "needsRetranslation": true,
       "experienceLevel": "mid",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:49:38.759Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:50:15.563Z"
-    },
-    {
-      "id": "hopital-du-valais-46b3b886b8b5",
-      "slug": "personale-di-funzione-polmonare-medicina-del-sonno-al-100-per-il-reparto-pneumonologia-centro-di-sonno-hopital-du-valais",
-      "slugByLocale": {
-        "it": "personale-di-funzione-polmonare-medicina-del-sonno-al-100-per-il-reparto-pneumonologia-centro-di-sonno-hopital-du-valais",
-        "en": "pulmonary-function-technician-100-sleep-medicine-for-the-pneumonology-department-center-of-sleep-hopital-du-valais",
-        "de": "lungenfunktionstechniker-100-schlafmedizin-fur-die-abteilung-pneumonologie-schlafzentrum-hopital-du-valais-martigny",
-        "fr": "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Technicien-ne de fonctions pulmonaires - médecine du sommeil à 100% pour le service de pneumologie - centre du sommeil",
-      "titleByLocale": {
-        "it": "Personale di funzione polmonare - medicina del sonno al 100% per il reparto pneumonologia - centro di sonno",
-        "en": "Pulmonary function technician - 100% sleep medicine for the pneumonology department - center of sleep",
-        "de": "Lungenfunktionstechniker - 100% Schlafmedizin für die Abteilung Pneumonologie - Schlafzentrum",
-        "fr": "Technicien-ne de fonctions pulmonaires - médecine du sommeil à 100% pour le service de pneumologie - centre du sommeil"
-      },
-      "description": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nTechnicien-ne de fonctions pulmonaires - médecine du sommeil à 100%\n pour le service de pneumologie - centre du sommeil\n\nLe service de pneumologie du CHVR est reconnu comme centre formateur ISFM pour la pneumologie et conduit ou participe à la recherche clinique dans ses domaines d’excellence. Son centre du sommeil et sa réhabilitation respiratoire sont accrédités. Il offre de manière structurée une formation continue interne et externe dans les domaines spécifiques de la physiologie respiratoire et de la somnologie.\n\nMission:\n• Réalisation d’épreuves fonctionnelles respiratoires\n\n• Validation d’épreuves respiratoires simples et complexes (CPET)\n\n• Tenir à jour les rapports administratifs et les dossiers statistiques\n\n• Pose et lecture de polygraphies respiratoires et lecture de polysomnographies respiratoires\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse) ou de technicien(ne) ou de physiothérapeute\n\n• Expérience dans la réalisation de fonctions pulmonaires\n\n• Expérience pratique de quelques années dans un service correspondant\n\n• Expérience dans le domaine de la lecture du sommeil\n\n• Capacité à travailler de manière autonome et à s’adapter à l’évolution des techniques\n\n• Maîtrise des outils informatiques liés à la fonction\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-      "descriptionByLocale": {
-        "it": "Il primo datore di lavoro del cantone, l'Hôpital du Valais ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste circa 670 300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\nTecnico funzione polmonare - medicina del sonno 100%\nper il reparto pneumonologia - centro di sonno\n\nIl dipartimento di pneumonologia del CHVR è riconosciuto come centro di formazione ISFM per la pneumologia e conduce o partecipa alla ricerca clinica nei suoi settori di eccellenza. Il suo centro di sonno e riabilitazione respiratoria sono accreditati. Offre in modo strutturato formazione continua interna ed esterna nei settori specifici della fisiologia respiratoria e della somnologia.\n\nMissione:\n• Esecuzione dei test delle funzioni respiratorie\n\n• Validazione dei test respiratori semplici e complessi (CPET)\n\n• Mantenere le relazioni amministrative e le registrazioni statistiche\n\n• Installazione e lettura di poligrafi respiratori e lettura della polisomnografia respiratoria\n\nProfilo:\n• Diploma di infermiera terziaria (assistenza generale riconosciuta dalla Croce Rossa svizzera) o tecnico o fisioterapista\n\n• Esperienza nelle funzioni polmonari\n\n• Esperienza pratica di alcuni anni in un servizio corrispondente\n\n• Esperienza nella lettura del sonno\n\n• Capacità di lavorare in modo indipendente e adattarsi alle tecniche mutevoli\n\n• Mastery di strumenti informatici relativi alla funzione\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The canton's first employer, the Hôpital du Valais has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 670 300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\nPulmonary function technician - 100% sleep medicine\nfor the pneumonology department - center of sleep\n\nCHVR's pneumonology department is recognized as an ISFM training centre for pneumology and conducts or participates in clinical research in its areas of excellence. His sleep centre and respiratory rehabilitation are accredited. It offers in a structured way internal and external continuing training in the specific fields of respiratory physiology and somnology.\n\nMission:\n• Performance of respiratory function tests\n\n• Validation of Simple and Complex Respiratory Tests (CPET)\n\n• Maintain administrative reports and statistical records\n\n• Installation and reading of respiratory polygraphs and reading of respiratory polysomnography\n\nProfile:\n• Diploma of tertiary nurse (general care recognized by the Swiss Red Cross) or technician or physiotherapist\n\n• Experience in performing lung functions\n\n• Practical experience of a few years in a corresponding service\n\n• Experience in sleeping reading\n\n• Ability to work independently and adapt to changing techniques\n\n• Mastery of computer tools related to the function\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Der erste Arbeitgeber des Kantons, das Walliser Hôpital, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut, und es werden fast 670 300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhauszentrum Romand.\n\nLungenfunktionstechniker - 100% Schlafmedizin\nfür die Abteilung Pneumonologie - Zentrum des Schlafes\n\nDie Pneumonologieabteilung des CHVR ist als ISFM-Ausbildungszentrum für Pneumologie anerkannt und führt oder beteiligt sich an der klinischen Forschung in ihren Exzellenzbereichen. Sein Schlafzentrum und seine respiratorische Rehabilitation sind akkreditiert. Es bietet strukturiert interne und externe Weiterbildungen in den spezifischen Bereichen Atemwegsphysiologie und Somnologie.\n\nMission:\n• Durchführung von Atemfunktionstests\n\n• Validierung von einfachen und komplexen Atemwegstests (CPET)\n\n• Führen Sie Verwaltungsberichte und statistische Aufzeichnungen\n\n• Installation und Lesen von Atmungspolygraphen und Lesen von Atmungspolysomnographie\n\nProfil:\n• Diplom der tertiären Krankenschwester (allgemeine Pflege vom Schweizerischen Roten Kreuz anerkannt) oder Techniker oder Physiotherapeut\n\n• Erfahrung in der Durchführung von Lungenfunktionen\n\n• Praxiserfahrung von wenigen Jahren in einer entsprechenden Dienstleistung\n\n• Erfahrung im Schlafen Lesen\n\n• Fähigkeit, unabhängig zu arbeiten und sich an wechselnde Techniken anzupassen\n\n• Beherrschung von Computer-Tools im Zusammenhang mit der Funktion\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nTechnicien-ne de fonctions pulmonaires - médecine du sommeil à 100%\npour le service de pneumologie - centre du sommeil\n\nLe service de pneumologie du CHVR est reconnu comme centre formateur ISFM pour la pneumologie et conduit ou participe à la recherche clinique dans ses domaines d’excellence. Son centre du sommeil et sa réhabilitation respiratoire sont accrédités. Il offre de manière structurée une formation continue interne et externe dans les domaines spécifiques de la physiologie respiratoire et de la somnologie.\n\nMission:\n• Réalisation d’épreuves fonctionnelles respiratoires\n\n• Validation d’épreuves respiratoires simples et complexes (CPET)\n\n• Tenir à jour les rapports administratifs et les dossiers statistiques\n\n• Pose et lecture de polygraphies respiratoires et lecture de polysomnographies respiratoires\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse) ou de technicien(ne) ou de physiothérapeute\n\n• Expérience dans la réalisation de fonctions pulmonaires\n\n• Expérience pratique de quelques années dans un service correspondant\n\n• Expérience dans le domaine de la lecture du sommeil\n\n• Capacité à travailler de manière autonome et à s’adapter à l’évolution des techniques\n\n• Maîtrise des outils informatiques liés à la fonction\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
-      },
-      "location": "Martigny",
-      "canton": "VS",
-      "addressLocality": "Martigny",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1920",
-      "category": "healthcare-nursing",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "100%",
-      "featured": false,
-      "datePosted": "2026-12-02",
-      "postedDate": "2026-12-02",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/0fd60b5397f49390e7ce346e2153af2f/ATSANN0005086/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/0fd60b5397f49390e7ce346e2153af2f/ATSANN0005086/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:38.268Z",
-      "_hvsMeta": {
-        "number": "ATSANN0005086",
-        "sysId": "0fd60b5397f49390e7ce346e2153af2f",
-        "societe": "Centre Hospitalier du Valais romand",
-        "famille": "Soins",
-        "site": "MARTIGNY"
-      },
-      "previousSlugs": [
-        "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-        ],
-        "en": [
-          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-        ],
-        "de": [
-          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T15:03:29.745Z",
-      "experienceLevel": "mid",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Martigny",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:49:38.268Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:50:15.563Z"
-    },
-    {
-      "id": "hopital-du-valais-f3eb715096ea",
-      "slug": "70-infermiera-per-un-cdd-di-5-mesi-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
-      "slugByLocale": {
-        "it": "70-infermiera-per-un-cdd-di-5-mesi-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
-        "en": "70-nurse-for-a-5-month-cdd-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion",
-        "de": "70-krankenschwester-fur-eine-5-monatige-cdd-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du",
-        "fr": "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Infirmier-ère à 70% pour un CDD de 5 mois pour le service de médecine générale (H4) de l’Hôpital de Sion",
-      "titleByLocale": {
-        "it": "70% infermiera per un CDD di 5 mesi per il Servizio Medico Generale (H4) dell'Ospedale Sion",
-        "en": "70% nurse for a 5-month CDD for the General Medical Service (H4) of the Sion Hospital",
-        "de": "70% Krankenschwester für eine 5-monatige CDD für den Allgemeinen Medizinischen Dienst (H4) des Sion Hospital",
-        "fr": "Infirmier-ère à 70% pour un CDD de 5 mois pour le service de médecine générale (H4) de l’Hôpital de Sion"
-      },
-      "description": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 70% pour un CDD de 5 mois pour le service de médecine générale (H4) de l’Hôpital de Sion\n\nMission:\nGarantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle.\n\nGarantir le bon fonctionnement du service, la qualité et la sécurité des soins, l’intégration des besoins des patients.\n\nFavoriser une approche interdisciplinaire des soins.\n\nProfil:\nDiplôme d'infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge, HES, DNII)\n\nAptitude à promouvoir et à développer des soins de qualité\n\nQualités relationnelles, sens de l’écoute et de la communication\n\nMaîtrise des outils informatiques et de la bureautique générale\n\nDynamisme, une grande flexibilité et ouverture d’esprit\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-      "descriptionByLocale": {
-        "it": "Il primo datore di lavoro del cantone, Hôpital du Valais ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste quasi 6703.300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\n70% infermiera per un CDD di 5 mesi per il Servizio Medico Generale (H4) dell'Ospedale Sion\n\nMissione:\nAssicurare la cura del paziente nel servizio secondo la strategia HVS e il modello di pratica professionale.\n\nAssicurare il corretto funzionamento del servizio, la qualità e la sicurezza della cura, l'integrazione delle esigenze del paziente.\n\nPromuovere un approccio interdisciplinare alla cura.\n\nProfilo:\nDiploma di Terziario Infermiera (assistenza generale riconosciuta dalla Croce Rossa, HES, DNII)\n\nCapacità di promuovere e sviluppare la cura della qualità\n\nQualità relazionali, ascolto e comunicazione\n\nMasterizzazione degli strumenti IT e automazione generale degli uffici\n\nDynamism, grande flessibilità e apertura\n\nVerranno elaborate solo offerte che rispondono al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare la vostra conoscenza e l'esperienza; condizioni interessanti di occupazione; opportunità di formazione continua e formazione ulteriore. Trova qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The canton's first employer, Hôpital du Valais has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 6703,300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\n70% nurse for a 5-month CDD for the General Medical Service (H4) of the Sion Hospital\n\nMission:\nEnsure patient care in the service according to the HVS strategy and the Professional Practice Model.\n\nEnsure the proper functioning of the service, quality and safety of care, integration of patient needs.\n\nPromote an interdisciplinary approach to care.\n\nProfile:\nDiploma of Tertiary Nurse (general care recognized by the Red Cross, HES, DNII)\n\nAbility to promote and develop quality care\n\nRelationship qualities, listening and communication\n\nMastery of IT tools and general office automation\n\nDynamism, great flexibility and openness\n\nOnly offers responding to the profile will be processed.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Der erste Arbeitgeber des Kantons, Hôpital du Wallis, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut und fast 6703.300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhaus Romand.\n\n70% Krankenschwester für eine 5-monatige CDD für den Allgemeinen Medizinischen Dienst (H4) des Sion Hospital\n\nMission:\nGewährleistung der Patientenversorgung im Service gemäß der HVS-Strategie und dem Professional Practice Model.\n\nGewährleistung des ordnungsgemäßen Funktionierens der Dienstleistung, der Qualität und Sicherheit der Versorgung und der Integration der Bedürfnisse der Patienten.\n\nFörderung eines interdisziplinären Ansatzes für die Pflege.\n\nProfil:\nDiplom der tertiären Krankenschwester (allgemeine Pflege vom Roten Kreuz, HES, DNII anerkannt)\n\nFähigkeit, Qualitätspflege zu fördern und zu entwickeln\n\nBeziehungsqualitäten, Zuhören und Kommunikation\n\nBeherrschung von IT-Tools und allgemeine Büroautomation\n\nDynamik, große Flexibilität und Offenheit\n\nNur Angebote, die auf das Profil antworten, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 70% pour un CDD de 5 mois pour le service de médecine générale (H4) de l’Hôpital de Sion\n\nMission:\nGarantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle.\n\nGarantir le bon fonctionnement du service, la qualité et la sécurité des soins, l’intégration des besoins des patients.\n\nFavoriser une approche interdisciplinaire des soins.\n\nProfil:\nDiplôme d'infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge, HES, DNII)\n\nAptitude à promouvoir et à développer des soins de qualité\n\nQualités relationnelles, sens de l’écoute et de la communication\n\nMaîtrise des outils informatiques et de la bureautique générale\n\nDynamisme, une grande flexibilité et ouverture d’esprit\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
-      },
-      "location": "Sion",
-      "canton": "VS",
-      "addressLocality": "Sion",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1950",
-      "category": "healthcare-nursing",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "70%",
-      "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/54f3f5c4870d5310dbd6ebd30cbb3513/ATSANN0005101/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/54f3f5c4870d5310dbd6ebd30cbb3513/ATSANN0005101/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:37.233Z",
-      "_hvsMeta": {
-        "number": "ATSANN0005101",
-        "sysId": "54f3f5c4870d5310dbd6ebd30cbb3513",
-        "societe": "Centre Hospitalier du Valais romand",
-        "famille": "Soins",
-        "site": "SION"
-      },
-      "previousSlugs": [
-        "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
-        ],
-        "en": [
-          "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
-        ],
-        "de": [
-          "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T21:18:06.696Z",
-      "experienceLevel": "junior",
       "salaryMin": 60500,
-      "salaryMax": 84400,
+      "salaryMax": 91500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3948,102 +3772,16 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 60500,
-          "maxValue": 84400,
+          "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:49:37.233Z",
+      "validThrough": "2027-03-21T11:35:20.256Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:50:15.563Z"
-    },
-    {
-      "id": "hopital-du-valais-ca908429174f",
-      "slug": "infermiere-a-all-80-per-il-reparto-di-medicina-generale-h4-dell-ospedale-di-sion-hopital-du-valais-sion-1f6f1acdfc",
-      "slugByLocale": {
-        "it": "infermiere-a-all-80-per-il-reparto-di-medicina-generale-h4-dell-ospedale-di-sion-hopital-du-valais-sion-1f6f1acdfc",
-        "en": "nurse-at-80-for-the-general-medicine-department-h4-at-sion-hospital-hopital-du-valais-sion",
-        "de": "pflegefachperson-zu-80-fur-die-abteilung-fur-allgemeine-medizin-h4-des-spitals-sion-hopital-du-valais-sion",
-        "fr": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Infirmier-ère à 80% pour le service de médecine générale (H4) de l’Hôpital de Sion",
-      "titleByLocale": {
-        "it": "Infermiere/a all'80% per il reparto di medicina generale (H4) dell’Ospedale di Sion",
-        "en": "Nurse at 80% for the general medicine department (H4) at Sion Hospital",
-        "de": "Pflegefachperson zu 80 % für die Abteilung für Allgemeine Medizin (H4) des Spitals Sion",
-        "fr": "Infirmier-ère à 80% pour le service de médecine générale (H4) de l’Hôpital de Sion"
-      },
-      "description": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 80% pour le service de médecine générale (H4) de l’Hôpital de Sion\n\nMission:\nGarantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle.\n\nGarantir le bon fonctionnement du service, la qualité et la sécurité des soins, l’intégration des besoins des patients.\n\nFavoriser une approche interdisciplinaire des soins.\n\nProfil:\nDiplôme d'infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge, HES, DNII)\n\nAptitude à promouvoir et à développer des soins de qualité\n\nQualités relationnelles, sens de l’écoute et de la communication\n\nMaîtrise des outils informatiques et de la bureautique générale\n\nDynamisme, une grande flexibilité et ouverture d’esprit\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-      "descriptionByLocale": {
-        "it": "Primo datore di lavoro del Cantone, l’Hôpital du Valais conta 6'260 collaboratori e collaboratrici. Ogni anno vengono presi in carico 41’800 pazienti e vengono effettuate quasi 670’300 visite ambulatoriali.\n\nL’Hôpital du Valais cerca per il Centre Hospitalier du Valais Romand un/una\n\nInfermiere/a all’80% per il servizio di medicina generale (H4) dell’Hôpital de Sion\n\nMissione:\nGarantire la presa in carico dei pazienti nel servizio secondo la strategia dell’HVS e il Modello di Pratica Professionale.\n\nGarantire il buon funzionamento del servizio, la qualità e la sicurezza delle cure, l’integrazione dei bisogni dei pazienti.\n\nFavorire un approccio interdisciplinare alle cure.\n\nProfilo:\nDiploma infermieristico di livello terziario (cure generali riconosciuto dalla Croce Rossa, HES, DNII)\n\nCapacità di promuovere e sviluppare cure di qualità\n\nQualità relazionali, capacità di ascolto e di comunicazione\n\nPadronanza degli strumenti informatici e dei programmi per l’ufficio in generale\n\nDinamismo, grande flessibilità e apertura mentale\n\nSaranno prese in considerazione solo le candidature corrispondenti al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con la possibilità di mettere a frutto le vostre conoscenze e la vostra esperienza; condizioni di impiego interessanti; possibilità di formazione continua e perfezionamento. Scoprite qui tutti i vantaggi per i nostri collaboratori e collaboratrici.",
-        "en": "The canton’s No. 1 employer, Hôpital du Valais has 6'260 employees. Every year, 41’800 patients are cared for and nearly 670’300 outpatient visits are provided.\n\nHôpital du Valais is seeking for the Centre Hospitalier du Valais Romand a\n\nNurse (80%) for the general medicine department (H4) at Hôpital de Sion\n\nMission:\nEnsure patient care in the department in accordance with the HVS strategy and the Professional Practice Model.\n\nEnsure the smooth running of the department, the quality and safety of care, and the integration of patients’ needs.\n\nPromote an interdisciplinary approach to care.\n\nProfile:\nTertiary nursing diploma (general nursing recognized by the Red Cross, HES, DNII)\n\nAbility to promote and develop quality care\n\nInterpersonal skills, listening and communication skills\n\nProficiency with IT tools and general office software\n\nDynamism, great flexibility and an open mind\n\nOnly applications that meet the profile requirements will be considered.\n\nOffer:\nA stimulating and varied environment with the opportunity to put your knowledge and experience to use; attractive employment conditions; opportunities for continuing education and professional development. Find all the benefits for our employees here.",
-        "de": "Als grösster Arbeitgeber des Kantons zählt das Hôpital du Valais 6'260 Mitarbeitende. Jedes Jahr werden 41’800 Patientinnen und Patienten betreut und fast 670’300 ambulante Besuche durchgeführt.\n\nDas Hôpital du Valais sucht für das Centre Hospitalier du Valais Romand eine\n\nPflegefachperson zu 80% für die Abteilung für Allgemeinmedizin (H4) am Hôpital de Sion\n\nAufgabe:\nDie Betreuung der Patientinnen und Patienten in der Abteilung gemäss der Strategie des HVS und dem Modell der professionellen Praxis gewährleisten.\n\nDen reibungslosen Betrieb der Abteilung sowie die Qualität und Sicherheit der Pflege gewährleisten und die Bedürfnisse der Patientinnen und Patienten berücksichtigen.\n\nEinen interdisziplinären Pflegeansatz fördern.\n\nProfil:\nDiplom als Pflegefachperson auf Tertiärstufe (allgemeine Pflege, vom Schweizerischen Roten Kreuz anerkannt, HES, DNII)\n\nFähigkeit, eine hochwertige Pflege zu fördern und weiterzuentwickeln\n\nAusgeprägte Sozialkompetenz sowie Zuhör- und Kommunikationsfähigkeit\n\nSicherer Umgang mit Informatikwerkzeugen und allgemeinen Büroanwendungen\n\nDynamik, grosse Flexibilität und Aufgeschlossenheit\n\nNur Bewerbungen, die dem Profil entsprechen, werden berücksichtigt.\n\nAngebot:\nEin anregendes und vielfältiges Arbeitsumfeld mit der Möglichkeit, Ihre Kenntnisse und Erfahrungen einzubringen; attraktive Anstellungsbedingungen; Möglichkeiten zur Fort- und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeitenden.",
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 80% pour le service de médecine générale (H4) de l’Hôpital de Sion\n\nMission:\nGarantir la prise en charge des patients dans le service selon la stratégie de l’HVS et le Modèle de Pratique Professionnelle.\n\nGarantir le bon fonctionnement du service, la qualité et la sécurité des soins, l’intégration des besoins des patients.\n\nFavoriser une approche interdisciplinaire des soins.\n\nProfil:\nDiplôme d'infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge, HES, DNII)\n\nAptitude à promouvoir et à développer des soins de qualité\n\nQualités relationnelles, sens de l’écoute et de la communication\n\nMaîtrise des outils informatiques et de la bureautique générale\n\nDynamisme, une grande flexibilité et ouverture d’esprit\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
-      },
-      "location": "Sion",
-      "canton": "VS",
-      "addressLocality": "Sion",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1950",
-      "category": "healthcare-nursing",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "80%",
-      "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/d4b271c0870d5310dbd6ebd30cbb35d3/ATSANN0005098/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/d4b271c0870d5310dbd6ebd30cbb35d3/ATSANN0005098/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-20T22:49:36.991Z",
-      "_hvsMeta": {
-        "number": "ATSANN0005098",
-        "sysId": "d4b271c0870d5310dbd6ebd30cbb35d3",
-        "societe": "Centre Hospitalier du Valais romand",
-        "famille": "Soins",
-        "site": "SION"
-      },
-      "previousSlugs": [
-        "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "infermiere-a-all-80-per-il-reparto-di-medicina-generale-h4-dell-ospedale-di-sion-hopital-du-valais-sion"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-          "infermiere-a-all-80-per-il-reparto-di-medicina-generale-h4-dell-ospedale-di-sion-hopital-du-valais-sion"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T21:18:07.930Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:49:36.991Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:50:15.563Z"
+      "firstSeenAt": "2026-12-22T11:35:20.256Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vicollective-ag",
-  "assembledAt": "2026-12-20T22:53:15.597Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T11:37:13.602Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "vicollective-ag-3ca6fa99ff62",
@@ -34,7 +34,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2923875",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:53:10.605Z",
+      "crawledAt": "2026-12-22T11:37:09.749Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:53:10.605Z",
+      "validThrough": "2027-03-07T11:37:09.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2900296",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:53:10.602Z",
+      "crawledAt": "2026-12-22T11:37:09.747Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:53:10.602Z",
+      "validThrough": "2027-03-02T11:37:09.747Z",
       "validThroughSource": "last-observed-window"
     }
   ]

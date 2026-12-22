@@ -1,7 +1,7 @@
 {
   "crawlerKey": "srg-ssr",
-  "assembledAt": "2026-12-21T22:24:39.815Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:30:34.588Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "srg-ssr-25dd75af254b",
@@ -35,7 +35,7 @@
       "sourceLang": "rm",
       "sourceLangOriginal": "rm",
       "needsRetranslation": true,
-      "crawledAt": "2026-12-21T22:23:31.061Z",
+      "crawledAt": "2026-12-22T11:29:39.495Z",
       "addressLocality": "Cuira",
       "addressCountry": "CH",
       "country": "CH",
@@ -69,6 +69,15 @@
           "fufragnadi-emprendissadi-da-prova-srg-ssr-cuira",
           "posizione-srg-ssr-cuira",
           "posizione-srg-ssr-cuira-44wrsa"
+        ],
+        "en": [
+          "fufragnadi-emprendissadi-da-prova-srg-ssr-cuira"
+        ],
+        "de": [
+          "fufragnadi-emprendissadi-da-prova-srg-ssr-cuira"
+        ],
+        "fr": [
+          "fufragnadi-emprendissadi-da-prova-srg-ssr-cuira"
         ]
       },
       "firstSeenAt": "2026-06-29T11:35:51.857Z",
@@ -87,7 +96,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:23:31.061Z",
+      "validThrough": "2027-01-21T11:29:39.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +131,7 @@
       "sourceLang": "rm",
       "sourceLangOriginal": "rm",
       "needsRetranslation": true,
-      "crawledAt": "2026-12-21T22:23:30.578Z",
+      "crawledAt": "2026-12-22T11:29:39.000Z",
       "addressLocality": "Cuira",
       "addressCountry": "CH",
       "country": "CH",
@@ -168,13 +177,16 @@
           "posizione-srg-ssr-cuira-e3c3f88d8a"
         ],
         "en": [
-          "job-opening-srg-ssr-cuira-375fc0d7"
+          "job-opening-srg-ssr-cuira-375fc0d7",
+          "praticanta-praticant-srg-ssr-cuira"
         ],
         "de": [
-          "stellenangebot-srg-ssr-cuira-e61e9882"
+          "stellenangebot-srg-ssr-cuira-e61e9882",
+          "praticanta-praticant-srg-ssr-cuira"
         ],
         "fr": [
-          "offre-d-emploi-srg-ssr-cuira-9d66efec"
+          "offre-d-emploi-srg-ssr-cuira-9d66efec",
+          "praticanta-praticant-srg-ssr-cuira"
         ]
       },
       "localeMismatchSuppressed": true,
@@ -196,7 +208,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:23:30.578Z",
+      "validThrough": "2027-01-21T11:29:39.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -230,7 +242,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/grundausbildung-als-fachfrau-fachmann-information-und-dokumentation-efz/91370784-d240-4500-8efe-5f54893b9dfa",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:30.008Z",
+      "crawledAt": "2026-12-22T11:29:38.470Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -272,6 +284,15 @@
       "previousSlugsByLocale": {
         "it": [
           "grundausbildung-als-fachfrau-fachmann-information-und-dokumentation-efz-srg-ssr-zurich"
+        ],
+        "en": [
+          "grundausbildung-als-fachfrau-fachmann-information-und-dokumentation-efz-srg-ssr-zurich"
+        ],
+        "de": [
+          "grundausbildung-als-fachfrau-fachmann-information-und-dokumentation-efz-srg-ssr-zurich"
+        ],
+        "fr": [
+          "grundausbildung-als-fachfrau-fachmann-information-und-dokumentation-efz-srg-ssr-zurich"
         ]
       },
       "firstSeenAt": "2026-08-17T21:37:03.185Z",
@@ -290,7 +311,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:23:30.008Z",
+      "validThrough": "2027-01-21T11:29:38.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -324,7 +345,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/product-owner-erp-technologie/91256988-dc3b-43fa-8779-5a8c7f034f08",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:29.524Z",
+      "crawledAt": "2026-12-22T11:29:37.957Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -384,7 +405,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:23:29.524Z",
+      "validThrough": "2027-01-21T11:29:37.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -418,7 +439,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/cdab3202-3570-4d61-98a2-13659a1b7814",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:29.022Z",
+      "crawledAt": "2026-12-22T11:29:37.438Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -507,7 +528,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:23:29.022Z",
+      "validThrough": "2027-02-10T11:29:37.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +562,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-data-engineer-data-hub/9e715710-6b86-4ae5-b2aa-f01b012b1e20",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:28.510Z",
+      "crawledAt": "2026-12-22T11:29:36.951Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -590,7 +611,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:23:28.510Z",
+      "validThrough": "2027-02-10T11:29:36.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -624,7 +645,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/assistent-in-accessibility-services/fe7a7fe9-883b-4e35-94aa-1ea94c9194bb",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:28.054Z",
+      "crawledAt": "2026-12-22T11:29:36.491Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -693,7 +714,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:23:28.054Z",
+      "validThrough": "2027-02-18T11:29:36.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +748,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-product-manager-digital-workplace-f-m-d/3f3f6da2-69ad-476f-b9bd-3fb2ccd5a757",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:27.520Z",
+      "crawledAt": "2026-12-22T11:29:35.931Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -769,6 +790,9 @@
         "it": [
           "senior-product-manager-digital-workplace-f-m-d-srg-ssr-zurich",
           "senior-product-manager-ambiente-digitale-m-f-d-srg-ssr-zurich"
+        ],
+        "de": [
+          "senior-product-manager-digital-workplace-f-m-d-srg-ssr-zurich"
         ]
       },
       "needsRetranslation": true,
@@ -788,7 +812,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:23:27.520Z",
+      "validThrough": "2027-02-21T11:29:35.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -822,7 +846,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-produktmanager-in-digital-workplace/831c3379-8762-48fb-9be4-0549ffd6396f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:27.019Z",
+      "crawledAt": "2026-12-22T11:29:35.422Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -867,7 +891,11 @@
           "senior-responsabile-di-prodotto-digital-workplace-srg-ssr-zurich"
         ],
         "en": [
-          "senior-product-manager-digital-workplace-srg-ssr-zurich-9fs6hq"
+          "senior-product-manager-digital-workplace-srg-ssr-zurich-9fs6hq",
+          "senior-produktmanager-in-digital-workplace-srg-ssr-zurich"
+        ],
+        "fr": [
+          "senior-produktmanager-in-digital-workplace-srg-ssr-zurich"
         ]
       },
       "firstSeenAt": "2026-11-13T21:15:58.920Z",
@@ -886,7 +914,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:23:27.019Z",
+      "validThrough": "2027-02-21T11:29:35.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -920,7 +948,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-product-manager-digital-workplace/cd862341-c886-464d-9694-a79deacf5a05",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T22:23:26.519Z",
+      "crawledAt": "2026-12-22T11:29:34.930Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -983,7 +1011,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:23:26.519Z",
+      "validThrough": "2027-02-21T11:29:34.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1017,7 +1045,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/8ea5fe64-0de6-40ce-b87f-0cfef1d878a2",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:25.995Z",
+      "crawledAt": "2026-12-22T11:29:34.422Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1056,6 +1084,12 @@
       "previousSlugsByLocale": {
         "it": [
           "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+        ],
+        "en": [
+          "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+        ],
+        "de": [
+          "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
         ]
       },
       "needsRetranslation": true,
@@ -1075,7 +1109,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:23:25.995Z",
+      "validThrough": "2027-02-10T11:29:34.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1109,7 +1143,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/993744af-40f7-4f75-835e-2a8938d004f0",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:25.512Z",
+      "crawledAt": "2026-12-22T11:29:33.946Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1153,6 +1187,12 @@
       "previousSlugsByLocale": {
         "it": [
           "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+        ],
+        "en": [
+          "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+        ],
+        "fr": [
+          "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
         ]
       },
       "needsRetranslation": true,
@@ -1172,7 +1212,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:23:25.512Z",
+      "validThrough": "2027-02-10T11:29:33.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1206,7 +1246,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/8810aeb1-e256-4d86-8e75-8957b6ad74e8",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T22:23:25.016Z",
+      "crawledAt": "2026-12-22T11:29:33.427Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1264,7 +1304,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:23:25.016Z",
+      "validThrough": "2027-02-10T11:29:33.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1298,7 +1338,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/fachspezialist-in-projekte-und-jugendschutz/b6616a03-88b6-4af0-86b3-da897128cb22",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:24.516Z",
+      "crawledAt": "2026-12-22T11:29:32.916Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1369,7 +1409,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:23:24.516Z",
+      "validThrough": "2027-03-03T11:29:32.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1403,7 +1443,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/betriebswirtschafter-in-finance-sap-befristet-bis-31-12-2027/bd5cd1b4-e060-4cdc-bcf7-31c07c142a17",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:24.011Z",
+      "crawledAt": "2026-12-22T11:29:32.440Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1473,7 +1513,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:23:24.011Z",
+      "validThrough": "2027-03-05T11:29:32.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1507,7 +1547,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/creative-producer-projektmanager-in-art-direction/65715f4b-15aa-4552-9b30-876697a2a51d",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:23.551Z",
+      "crawledAt": "2026-12-22T11:29:31.948Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1562,7 +1602,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:23:23.551Z",
+      "validThrough": "2027-03-07T11:29:31.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1596,7 +1636,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-kanaele-kommunikation-dialog-srf/54069303-ad15-44b5-9670-8feb1a39844f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:23.025Z",
+      "crawledAt": "2026-12-22T11:29:31.442Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1657,7 +1697,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:23:23.025Z",
+      "validThrough": "2027-03-08T11:29:31.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1691,7 +1731,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/art-director-digital-design/38b1152f-ef22-495f-86c0-ebd2946f4f4c",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:22.533Z",
+      "crawledAt": "2026-12-22T11:29:30.930Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1739,7 +1779,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T22:23:22.533Z",
+      "validThrough": "2027-03-08T11:29:30.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1773,7 +1813,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/strategischer-einkaeufer-enterprise-software/697018f8-1f96-4066-8fd0-7e80f570b36e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:22.013Z",
+      "crawledAt": "2026-12-22T11:29:30.450Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1840,7 +1880,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:23:22.013Z",
+      "validThrough": "2027-03-09T11:29:30.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1874,7 +1914,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/acheteureuse-strategique-software-enterprise/b1c51a7d-7eed-45a5-9d52-52e312b5f333",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:21.503Z",
+      "crawledAt": "2026-12-22T11:29:29.964Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1940,7 +1980,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:23:21.503Z",
+      "validThrough": "2027-03-09T11:29:29.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1974,7 +2014,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/portfoliomanager-in-angebot/02aefd12-ce67-44f6-abe6-959292d19d4c",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:20.975Z",
+      "crawledAt": "2026-12-22T11:29:29.465Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2041,7 +2081,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:23:20.975Z",
+      "validThrough": "2027-03-09T11:29:29.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2075,7 +2115,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/dubbing-ia-editor-tedesco-svizzero-tedesco-italiano/5632a4e5-7f3f-4ceb-b045-96cbd9179180",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T22:23:20.469Z",
+      "crawledAt": "2026-12-22T11:29:28.908Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2117,7 +2157,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:20.469Z",
+      "validThrough": "2027-03-18T11:29:28.908Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2151,7 +2191,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikum-rundschau-recherche-hintergrund/90cc175f-a14b-4474-adfe-d21878f7efc3",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:19.954Z",
+      "crawledAt": "2026-12-22T11:29:28.423Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2220,7 +2260,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:19.954Z",
+      "validThrough": "2027-03-18T11:29:28.423Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2254,7 +2294,7 @@
       "url": "https://jobs.srgssr.ch/rsi/offene-stellen/accademia-srg-ssr-praticantato-giornalistico-informazione-rsi-cultura-societa-scienze-rsi/4969ef8b-a851-47e1-8597-bcf64ab9c8a3",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T22:23:19.494Z",
+      "crawledAt": "2026-12-22T11:29:27.932Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "country": "CH",
@@ -2336,7 +2376,7 @@
       },
       "addressRegion": "TI",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:23:19.494Z",
+      "validThrough": "2027-03-18T11:29:27.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2370,7 +2410,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz/36dd710e-a49f-4679-abe9-9029723e1330",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:18.936Z",
+      "crawledAt": "2026-12-22T11:29:27.399Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2449,7 +2489,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:23:18.936Z",
+      "validThrough": "2027-03-15T11:29:27.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2484,7 +2524,7 @@
       "sourceLang": "rm",
       "sourceLangOriginal": "rm",
       "needsRetranslation": true,
-      "crawledAt": "2026-12-21T22:23:18.466Z",
+      "crawledAt": "2026-12-22T11:29:26.930Z",
       "addressLocality": "Cuira",
       "addressCountry": "CH",
       "country": "CH",
@@ -2540,6 +2580,15 @@
         "it": [
           "academia-srg-ssr-stage-schurnalistic-tar-rtr-srg-ssr-cuira",
           "posizione-srg-ssr-cuira"
+        ],
+        "en": [
+          "academia-srg-ssr-stage-schurnalistic-tar-rtr-srg-ssr-cuira"
+        ],
+        "de": [
+          "academia-srg-ssr-stage-schurnalistic-tar-rtr-srg-ssr-cuira"
+        ],
+        "fr": [
+          "academia-srg-ssr-stage-schurnalistic-tar-rtr-srg-ssr-cuira"
         ]
       },
       "firstSeenAt": "2026-12-18T02:05:49.430Z",
@@ -2558,7 +2607,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:23:18.466Z",
+      "validThrough": "2027-03-15T11:29:26.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2592,7 +2641,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr/d1453d35-49c5-4ac4-9c76-1e7c11ba13d9",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:17.953Z",
+      "crawledAt": "2026-12-22T11:29:26.400Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2670,7 +2719,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:23:17.953Z",
+      "validThrough": "2027-03-15T11:29:26.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2704,7 +2753,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/specialiste-en-politique-du-personnel-et-partenariat-social/ef7e7fac-50fe-486e-9cbb-2fbd27a5600a",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:17.479Z",
+      "crawledAt": "2026-12-22T11:29:25.927Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2774,7 +2823,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:23:17.479Z",
+      "validThrough": "2027-03-15T11:29:25.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2808,7 +2857,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/fachspezialist-in-sozialpartnermanagement-und-employment-relations/2d605ced-25a8-4853-9fe9-69db4cfd873d",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:16.971Z",
+      "crawledAt": "2026-12-22T11:29:25.383Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2879,7 +2928,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:23:16.971Z",
+      "validThrough": "2027-03-15T11:29:25.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2913,7 +2962,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/specialista-in-relazioni-con-le-parti-sociali-e-rapporti-di-lavoro/d688e59a-ce7c-4999-b11d-977d0771fe12",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T22:23:16.471Z",
+      "crawledAt": "2026-12-22T11:29:24.918Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2969,7 +3018,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:23:16.471Z",
+      "validThrough": "2027-03-15T11:29:24.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3003,7 +3052,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/fachspezialist-in-employer-branding-hr-projekte/76f47027-1d0c-4019-81b1-0ebe75e968c7",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:15.967Z",
+      "crawledAt": "2026-12-22T11:29:24.392Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3072,7 +3121,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:15.967Z",
+      "validThrough": "2027-03-18T11:29:24.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3106,7 +3155,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/specialista-employer-branding-e-progetti-hr/fd1deb2f-03cc-48f5-9935-301121aa494e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T22:23:15.477Z",
+      "crawledAt": "2026-12-22T11:29:23.869Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3155,7 +3204,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:23:15.477Z",
+      "validThrough": "2027-03-15T11:29:23.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3189,7 +3238,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/specialiste-employer-branding-projets-rh/be79f848-105d-4894-9d2d-e2d61770f6d4",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:14.957Z",
+      "crawledAt": "2026-12-22T11:29:23.392Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3252,7 +3301,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:14.957Z",
+      "validThrough": "2027-03-18T11:29:23.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3286,7 +3335,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/redaktor-in-puls/1bc68e21-f43e-48fb-9e4a-cd9d1164cc16",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:14.419Z",
+      "crawledAt": "2026-12-22T11:29:22.851Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -3353,7 +3402,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:14.419Z",
+      "validThrough": "2027-03-18T11:29:22.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3387,7 +3436,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/dubbing-ia-editor-italien-francais/5a6fc06f-2a09-4b9a-8b93-1a778760ae7e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:13.929Z",
+      "crawledAt": "2026-12-22T11:29:22.383Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3457,7 +3506,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:13.929Z",
+      "validThrough": "2027-03-18T11:29:22.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3491,7 +3540,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/dubbing-ia-editor-suisse-allemand-francais/40f023b9-9422-41b7-a512-1e0627af3ef7",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:13.468Z",
+      "crawledAt": "2026-12-22T11:29:21.863Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3561,7 +3610,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:13.468Z",
+      "validThrough": "2027-03-18T11:29:21.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3595,7 +3644,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/journaliste-talk-immersion-tataki-cdd/47b00487-f4e4-4d5e-872b-fc008c27df02",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:12.945Z",
+      "crawledAt": "2026-12-22T11:29:21.348Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3663,7 +3712,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:12.945Z",
+      "validThrough": "2027-03-18T11:29:21.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3697,7 +3746,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/producteur-rice-responsable-formats-courts-tataki/22bad900-d9ff-4e05-b9ad-98869ae3b0f8",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:12.444Z",
+      "crawledAt": "2026-12-22T11:29:20.879Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3766,7 +3815,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:12.444Z",
+      "validThrough": "2027-03-18T11:29:20.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3800,7 +3849,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/producteur-rice-responsable-formats-longs-tataki/a8d0e0f6-e804-4034-ba7c-cc282a044c0e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:11.943Z",
+      "crawledAt": "2026-12-22T11:29:20.351Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3870,7 +3919,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:11.943Z",
+      "validThrough": "2027-03-18T11:29:20.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3904,7 +3953,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/application-engineer-media-production/473ab842-e6d0-4475-b9c9-e89cea78236f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:11.418Z",
+      "crawledAt": "2026-12-22T11:29:19.863Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3961,7 +4010,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:11.418Z",
+      "validThrough": "2027-03-18T11:29:19.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3995,7 +4044,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/programm-fachsupport-musik-klassik-jazz-srf/7ca344f1-a1b8-4dc6-beb2-abef42910086",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:10.918Z",
+      "crawledAt": "2026-12-22T11:29:19.374Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -4061,7 +4110,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:23:10.918Z",
+      "validThrough": "2027-03-18T11:29:19.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4095,7 +4144,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-channelmanagement-video-srf/f4394bfa-2782-4001-90ad-1c8950217e8f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:10.426Z",
+      "crawledAt": "2026-12-22T11:29:18.851Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -4133,6 +4182,9 @@
         "pensumMin": 80,
         "pensumMax": 100
       },
+      "previousSlugs": [
+        "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich"
@@ -4144,9 +4196,6 @@
           "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich"
         ]
       },
-      "previousSlugs": [
-        "praktikant-in-channelmanagement-video-srf-srg-ssr-zurich"
-      ],
       "firstSeenAt": "2026-12-21T09:45:22.549Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -4163,7 +4212,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:23:10.426Z",
+      "validThrough": "2027-03-21T11:29:18.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4197,7 +4246,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/vulnerability-management-engineer/9a44e6ef-1d9d-4555-8298-19af428e5e47",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:09.946Z",
+      "crawledAt": "2026-12-22T11:29:18.355Z",
       "addressLocality": "Bern 16",
       "addressCountry": "CH",
       "country": "CH",
@@ -4246,7 +4295,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:23:09.946Z",
+      "validThrough": "2027-03-21T11:29:18.355Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4280,7 +4329,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/csirt-engineer-cyber-security-incident-response/7e82ebae-a465-4f7a-b435-5ce5e57a68f3",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:09.467Z",
+      "crawledAt": "2026-12-22T11:29:17.852Z",
       "addressLocality": "Bern 16",
       "addressCountry": "CH",
       "country": "CH",
@@ -4330,41 +4379,41 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:23:09.467Z",
+      "validThrough": "2027-03-21T11:29:17.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "srg-ssr-6db104caea00",
       "slug": "crm-manager-sostituzione-del-congedo-di-maternita-srg-ssr-bern",
       "slugByLocale": {
-        "fr": "crm-manager-remplacement-conge-maternite-srg-ssr-bern",
         "it": "crm-manager-sostituzione-del-congedo-di-maternita-srg-ssr-bern",
         "en": "crm-manager-maternity-leave-replacement-srg-ssr-bern",
-        "de": "crm-manager-mutterschaftsurlaub-ersatz-srg-ssr-bern"
+        "de": "crm-manager-mutterschaftsurlaub-ersatz-srg-ssr-bern",
+        "fr": "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
       "companyDomain": "srgssr.ch",
       "title": "CRM Manager – remplacement congé maternité",
       "titleByLocale": {
-        "fr": "CRM Manager – remplacement congé maternité",
         "it": "CRM Manager – Sostituzione del congedo di maternità",
         "en": "CRM Manager – Maternity Leave Replacement",
-        "de": "CRM Manager – Mutterschaftsurlaub Ersatz"
+        "de": "CRM Manager – Mutterschaftsurlaub Ersatz",
+        "fr": "CRM Manager – remplacement congé maternité"
       },
       "description": "La RTS promeut ses contenus et sa marque, acquiert et fidélise ses publics, dans le respect de son mandat de service public. Rattaché·e au service Marketing au sein du département Distribution & Public, vous prenez en charge, pour une durée déterminée, l'exploitation de notre CRM Salesforce.\n\n## Votre mission\n\nEn tant que CRM Manager, vous êtes responsable de la gestion et de l'exploitation de notre outil CRM Salesforce (Marketing Cloud / Service Cloud).\n\nVous recueillez, analysez et priorisez les besoins des équipes métiers afin de les traduire en cas d'usage et de définir la feuille de route CRM.\n\nEn étroite collaboration avec le Product Owner, l'administrateur Salesforce et notre prestataire intégrateur, vous contribuez à la configuration et à l'évolution des solutions. Vous travaillez avec les API, testez les nouvelles fonctionnalités dans un environnement Sandbox et participez à leur mise en œuvre. Vous assurez également la gestion des workflows et des droits d'accès.\n\nVous participez à la segmentation de la base utilisateurs ainsi qu'à la mise en œuvre et au suivi des campagnes d'activation et de réactivation. Vous suivez les indicateurs de performance de la stratégie CRM et analysez, en collaboration avec les Data Analysts, les comportements des utilisateurs.\n\nVous garantissez la qualité et la fiabilité des données CRM et accompagnez les utilisateurs internes en les formant à la prise en main et à l'utilisation des outils.\n\nEnfin, vous veillez à la sécurité et à la protection des données et collaborez avec le département juridique afin de garantir le respect des exigences légales en vigueur, notamment celles relatives à la loi fédérale sur la protection des données (LPD).\n\n## Votre profil\n\n• Formation supérieure en marketing, informatique de gestion ou sciences de la communication.\n\n• Expérience avérée en CRM, en gestion de projets et en développement de systèmes CRM.\n\n• Très bonne connaissance de Salesforce (Marketing Cloud / Service Cloud). Des notions de SQL et la maîtrise d'un outil de visualisation (Tableau, etc.) sont un plus.\n\n• Aisance dans un environnement agile et intérêt marqué pour le monde des médias.\n\n• Esprit d'analyse et sens du détail, avec une approche à la fois conceptuelle et analytique.\n\n• Personnalité dynamique, multitâche, flexible, avec un fort esprit d'équipe et le sens de l'initiative.\n\n• Français et anglais courants. L'allemand est un plus.\n\n## Ce que nous vous offrons\n\n• Des responsabilités variées au sein d'une équipe motivée.\n\n• Une passation structurée, pour une prise de poste rapide.\n\n• Un cadre de travail moderne et un environnement dynamique, au cœur d'un média de service public.\n\n• Télétravail possible\n\nContrat : CDD du 1er mars au 31 décembre 2027\nTaux d'activité : 80%-100%\nLieu de travail: Genève\nEntrée en fonction : à convenir\nDélai de candidature : 15 janvier 2027\n\n## Notre promesse\nToucher l'ensemble de la population suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la RTS!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
       "descriptionByLocale": {
-        "fr": "La RTS promeut ses contenus et sa marque, acquiert et fidélise ses publics, dans le respect de son mandat de service public. Rattaché·e au service Marketing au sein du département Distribution & Public, vous prenez en charge, pour une durée déterminée, l'exploitation de notre CRM Salesforce.\n\n## Votre mission\n\nEn tant que CRM Manager, vous êtes responsable de la gestion et de l'exploitation de notre outil CRM Salesforce (Marketing Cloud / Service Cloud).\n\nVous recueillez, analysez et priorisez les besoins des équipes métiers afin de les traduire en cas d'usage et de définir la feuille de route CRM.\n\nEn étroite collaboration avec le Product Owner, l'administrateur Salesforce et notre prestataire intégrateur, vous contribuez à la configuration et à l'évolution des solutions. Vous travaillez avec les API, testez les nouvelles fonctionnalités dans un environnement Sandbox et participez à leur mise en œuvre. Vous assurez également la gestion des workflows et des droits d'accès.\n\nVous participez à la segmentation de la base utilisateurs ainsi qu'à la mise en œuvre et au suivi des campagnes d'activation et de réactivation. Vous suivez les indicateurs de performance de la stratégie CRM et analysez, en collaboration avec les Data Analysts, les comportements des utilisateurs.\n\nVous garantissez la qualité et la fiabilité des données CRM et accompagnez les utilisateurs internes en les formant à la prise en main et à l'utilisation des outils.\n\nEnfin, vous veillez à la sécurité et à la protection des données et collaborez avec le département juridique afin de garantir le respect des exigences légales en vigueur, notamment celles relatives à la loi fédérale sur la protection des données (LPD).\n\n## Votre profil\n\n• Formation supérieure en marketing, informatique de gestion ou sciences de la communication.\n\n• Expérience avérée en CRM, en gestion de projets et en développement de systèmes CRM.\n\n• Très bonne connaissance de Salesforce (Marketing Cloud / Service Cloud). Des notions de SQL et la maîtrise d'un outil de visualisation (Tableau, etc.) sont un plus.\n\n• Aisance dans un environnement agile et intérêt marqué pour le monde des médias.\n\n• Esprit d'analyse et sens du détail, avec une approche à la fois conceptuelle et analytique.\n\n• Personnalité dynamique, multitâche, flexible, avec un fort esprit d'équipe et le sens de l'initiative.\n\n• Français et anglais courants. L'allemand est un plus.\n\n## Ce que nous vous offrons\n\n• Des responsabilités variées au sein d'une équipe motivée.\n\n• Une passation structurée, pour une prise de poste rapide.\n\n• Un cadre de travail moderne et un environnement dynamique, au cœur d'un média de service public.\n\n• Télétravail possible\n\nContrat : CDD du 1er mars au 31 décembre 2027\nTaux d'activité : 80%-100%\nLieu de travail: Genève\nEntrée en fonction : à convenir\nDélai de candidature : 15 janvier 2027\n\n## Notre promesse\nToucher l'ensemble de la population suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la RTS!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
         "it": "La RTS promuove il suo contenuto e il suo marchio, acquisisce e mantiene il suo pubblico, rispettando il suo mandato di servizio pubblico. Attaccato al reparto Marketing all'interno del reparto Distribuzione e Pubblica, si prende il controllo del funzionamento del nostro Salesforce CRM per un periodo di tempo fisso.\n\n## La tua missione\n\nCome CRM Manager, sei responsabile della gestione e del funzionamento del nostro strumento Salesforce CRM (Marketing Cloud / Cloud Service).\n\nRaccogli, analizza e prioritizza le esigenze dei team aziendali per tradurli in caso di utilizzo e definire la roadmap CRM.\n\nIn stretta collaborazione con Product Owner, Salesforce Administrator e il nostro fornitore di integratori, contribuisce alla configurazione e all'evoluzione delle soluzioni. Si lavora con API, testare nuove funzionalità in un ambiente Sandbox e partecipare alla loro implementazione. Gestisci anche flussi di lavoro e diritti di accesso.\n\nPartecipa alla segmentazione della base utente e all'implementazione e monitoraggio delle campagne di attivazione e riattivazione. Segui gli indicatori di performance della strategia CRM e, in collaborazione con Data Analysts, analizza il comportamento degli utenti.\n\nGarantisci la qualità e l'affidabilità dei dati CRM e accompagni gli utenti interni formandoli nella gestione e nell'utilizzo degli strumenti.\n\nInfine, assicura la sicurezza e la protezione dei dati e lavora con il dipartimento legale per garantire il rispetto dei requisiti legali in vigore, in particolare quelli relativi alla legge federale sulla protezione dei dati (LPD).\n\n## Il tuo profilo\n\n• Formazione avanzata nelle scienze del marketing, del management computing o della comunicazione.\n\n• Esperienza in CRM, gestione del progetto e sviluppo del sistema CRM.\n\n• Ottima conoscenza di Salesforce (Marketing Cloud / Cloud Service). I concetti di SQL e mastering uno strumento di visualizzazione (Tabella, ecc.) sono un vantaggio.\n\n• Esperienza in un ambiente agile e forte interesse per il mondo dei media.\n\n• Spirito di analisi e senso di dettaglio, con un approccio concettuale e analitico.\n\n• Dinamica, multitasking, personalità flessibile, con un forte spirito di squadra e senso di iniziativa.\n\n• Francese comune e inglese. Il tedesco e' un vantaggio.\n\n## Cosa ti offriamo\n\n• Diverse responsabilità all'interno di un team motivato.\n\n• Un trasferimento strutturato, per un rapido rientro.\n\n• Un ambiente di lavoro moderno e un ambiente dinamico, nel cuore di un mezzo di servizio pubblico.\n\n• Possibilità di telelavoro\n\nContratto: CSD dal 1 marzo al 31 dicembre 2027\nTasso di partecipazione: 80%-100%\nLuogo di lavoro: Ginevra\nEntrata in ufficio: da concordare\nTermine ultimo per le domande: 15 gennaio 2027\n\n## La nostra promessa\nRaggiungere l'intera popolazione svizzera con formati di alta qualità richiede competenze, entusiasmo e un ambiente stimolante e creativo in cui tutti possono investire ed evolvere. Per il meglio per dare il meglio di se stessi, hanno bisogno di un'ispirazione: Benvenuti nel mondo di RTS!\n- Crea contenuti: Il giornalismo di qualità è il cuore della nostra attività e della nostra passione. Ci piace la libertà completa di scrittura, incoraggiare la creatività e concedere l'autonomia per l'innovazione e la qualità.\n- Living digital: Nel nostro paese, il giornalismo di qualità può anche assumere una forma digitale. Ecco perché stiamo esplorando nuove opportunità e sperimentando nuovi formati e pratiche: digitale, interattivo e cross-media. Il nostro contenuto fa parte dell'aria del tempo e risponde alle preoccupazioni pubbliche.\n- Essere umano: manteniamo relazioni informali, lavoriamo in modo indipendente e contribuiamo ad una buona atmosfera di lavoro. Il nostro successo si basa sui punti di forza di tutti e sulle competenze tecniche di tutti i nostri dipendenti.\n- Ha senso: Con il nostro programma, raggiungiamo tutta la Svizzera. Agiamo in modo indipendente e rispettoso per incoraggiare la formazione di opinione e rafforzare la diversità culturale. Siamo orgogliosi del nostro lavoro e del nostro contributo alla Svizzera.",
         "en": "The RTS promotes its content and brand, acquires and maintains its audiences, while respecting its public service mandate. Attached to the Marketing department within the Distribution & Public department, you take over the operation of our Salesforce CRM for a fixed period of time.\n\n## Your Mission\n\nAs CRM Manager, you are responsible for managing and operating our Salesforce CRM (Marketing Cloud / Cloud Service) tool.\n\nYou collect, analyze and prioritize the needs of business teams to translate them in case of use and define the CRM roadmap.\n\nIn close collaboration with Product Owner, Salesforce Administrator and our integrator provider, you contribute to the configuration and evolution of solutions. You work with APIs, test new features in a Sandbox environment and participate in their implementation. You also manage workflows and access rights.\n\nYou participate in the segmentation of the user base and in the implementation and monitoring of activation and reactivation campaigns. You follow the performance indicators of the CRM strategy and, in collaboration with Data Analysts, analyze user behaviour.\n\nYou guarantee the quality and reliability of CRM data and accompany internal users by training them in the handling and use of tools.\n\nFinally, you ensure the security and protection of data and work with the legal department to ensure compliance with the legal requirements in force, in particular those relating to the Federal Data Protection Act (LPD).\n\n## Your profile\n\n• Advanced training in marketing, management computing or communication sciences.\n\n• Experience in CRM, project management and CRM system development.\n\n• Very good knowledge of Salesforce (Marketing Cloud / Cloud Service). Concepts of SQL and mastering a visualization tool (Table, etc.) are a plus.\n\n• Experience in an agile environment and strong interest in the media world.\n\n• Spirit of analysis and sense of detail, with a conceptual and analytical approach.\n\n• Dynamic, multitasking, flexible personality, with a strong team spirit and sense of initiative.\n\n• Common French and English. German is a plus.\n\n## What we offer you\n\n• Various responsibilities within a motivated team.\n\n• A structured transfer, for quick take-over.\n\n• A modern working environment and a dynamic environment, at the heart of a public service medium.\n\n• Telework possible\n\nContract: CSD from March 1 to December 31, 2027\nParticipation rate: 80%-100%\nWorkplace: Geneva\nEntry into office: to be agreed\nDeadline for applications: 15 January 2027\n\n## Our promise\nReaching the entire Swiss population with high quality formats requires expertise, enthusiasm and a stimulating and creative environment in which everyone can invest and evolve. For the best to give the best of themselves, they need an inspiration: Welcome to the world of RTS!\n- Create Content: Quality journalism is the core of our activity and passion. We enjoy complete freedom of writing, encourage creativity and grant autonomy for innovation and quality.\n- Living digital: In our country, quality journalism can also take a digital form. This is why we are exploring new opportunities and experimenting with new formats and practices: digital, interactive and cross-media. Our content is part of the air of time and responds to public concerns.\n- Human being: We maintain informal relations, work independently and contribute to a good working atmosphere. Our success is based on the strengths of everyone and on the technical skills of all our employees.\n- Make sense: With our program, we reach all of Switzerland. We act independently and respectfully to encourage the formation of opinion and strengthen cultural diversity. We are proud of our work and our contribution to Switzerland.",
-        "de": "Der RTS fördert seine Inhalte und seine Marke, erwirbt und pflegt sein Publikum unter Einhaltung seines öffentlich-rechtlichen Auftrags. Angebunden an die Marketingabteilung der Abteilung Distribution & Public übernehmen Sie für einen festgelegten Zeitraum den Betrieb unseres Salesforce CRM.\n\n## Deine Mission\n\nAls CRM Manager sind Sie für die Verwaltung und den Betrieb unseres Salesforce CRM (Marketing Cloud / Cloud Service) Tools verantwortlich.\n\nSie sammeln, analysieren und priorisieren die Bedürfnisse von Geschäftsteams, um sie im Falle der Nutzung zu übersetzen und die CRM-Roadmap zu definieren.\n\nIn enger Zusammenarbeit mit Product Owner, Salesforce Administrator und unserem Integrator-Anbieter tragen Sie zur Konfiguration und Weiterentwicklung von Lösungen bei. Sie arbeiten mit APIs, testen neue Features in einer Sandbox-Umgebung und beteiligen sich an deren Implementierung. Sie verwalten auch Workflows und Zugriffsrechte.\n\nSie beteiligen sich an der Segmentierung der Nutzerbasis sowie an der Umsetzung und Überwachung von Aktivierungs- und Reaktivierungskampagnen. Sie folgen den Leistungsindikatoren der CRM-Strategie und analysieren in Zusammenarbeit mit Data Analysts das Nutzerverhalten.\n\nSie garantieren die Qualität und Zuverlässigkeit von CRM-Daten und begleiten interne Anwender durch Schulungen im Umgang und Einsatz von Tools.\n\nSchließlich gewährleisten Sie die Sicherheit und den Schutz der Daten und arbeiten mit der Rechtsabteilung zusammen, um die Einhaltung der geltenden gesetzlichen Anforderungen, insbesondere des Bundesdatenschutzgesetzes (LPD), zu gewährleisten.\n\n## Dein Profil\n\n• Fortgeschrittene Ausbildung in Marketing, Management Computing oder Kommunikationswissenschaften.\n\n• Erfahrung in CRM, Projektmanagement und CRM-Systementwicklung.\n\n• Sehr gute Kenntnisse von Salesforce (Marketing Cloud / Cloud Service). Konzepte von SQL und die Beherrschung eines Visualisierungstools (Tabelle usw.) sind ein Plus.\n\n• Erfahrung in einem agilen Umfeld und starkes Interesse an der Medienwelt.\n\n• Geist der Analyse und Sinn für Details, mit einem konzeptionellen und analytischen Ansatz.\n\n• Dynamisch, multitasking, flexibel, mit einem starken Teamgeist und Eigeninitiative.\n\n• Gemeinsames Französisch und Englisch. Deutsch ist ein Plus.\n\n## Was wir Ihnen bieten\n\n• Verschiedene Verantwortlichkeiten innerhalb eines motivierten Teams.\n\n• Eine strukturierte Übertragung, für eine schnelle Übernahme.\n\n• Ein modernes Arbeitsumfeld und ein dynamisches Umfeld, im Herzen eines öffentlichen Mediums.\n\n• Telearbeit möglich\n\nVertrag: CSD vom 1. März bis 31. Dezember 2027\nTeilnahmequote: 80%-100%\nArbeitsplatz: Genf\nAmtsantritt: noch zu vereinbaren\nBewerbungsfrist: 15. Januar 2027\n\n## Unser Versprechen\nUm die gesamte Schweizer Bevölkerung mit hochwertigen Formaten zu erreichen, braucht es Expertise, Begeisterung und ein anregendes und kreatives Umfeld, in das jeder investieren und sich weiterentwickeln kann. Damit die Besten das Beste von sich geben können, brauchen sie eine Inspiration: Willkommen in der Welt von RTS!\n- Content erstellen: Qualitätsjournalismus ist der Kern unserer Tätigkeit und Leidenschaft. Wir genießen völlige Schreibfreiheit, fördern Kreativität und gewähren Autonomie für Innovation und Qualität.\n- Digital leben: In unserem Land kann Qualitätsjournalismus auch eine digitale Form annehmen. Deshalb erforschen wir neue Möglichkeiten und experimentieren mit neuen Formaten und Praktiken: digital, interaktiv und crossmedial. Unsere Inhalte sind Teil der Luft der Zeit und reagieren auf öffentliche Anliegen.\n- Mensch: Wir pflegen informelle Beziehungen, arbeiten selbstständig und tragen zu einer guten Arbeitsatmosphäre bei. Unser Erfolg basiert auf den Stärken aller und auf den technischen Fähigkeiten aller unserer Mitarbeiter.\n- Sinnvoll: Mit unserem Programm erreichen wir die ganze Schweiz. Wir handeln unabhängig und respektvoll, um die Meinungsbildung zu fördern und die kulturelle Vielfalt zu stärken. Wir sind stolz auf unsere Arbeit und unseren Beitrag für die Schweiz."
+        "de": "Der RTS fördert seine Inhalte und seine Marke, erwirbt und pflegt sein Publikum unter Einhaltung seines öffentlich-rechtlichen Auftrags. Angebunden an die Marketingabteilung der Abteilung Distribution & Public übernehmen Sie für einen festgelegten Zeitraum den Betrieb unseres Salesforce CRM.\n\n## Deine Mission\n\nAls CRM Manager sind Sie für die Verwaltung und den Betrieb unseres Salesforce CRM (Marketing Cloud / Cloud Service) Tools verantwortlich.\n\nSie sammeln, analysieren und priorisieren die Bedürfnisse von Geschäftsteams, um sie im Falle der Nutzung zu übersetzen und die CRM-Roadmap zu definieren.\n\nIn enger Zusammenarbeit mit Product Owner, Salesforce Administrator und unserem Integrator-Anbieter tragen Sie zur Konfiguration und Weiterentwicklung von Lösungen bei. Sie arbeiten mit APIs, testen neue Features in einer Sandbox-Umgebung und beteiligen sich an deren Implementierung. Sie verwalten auch Workflows und Zugriffsrechte.\n\nSie beteiligen sich an der Segmentierung der Nutzerbasis sowie an der Umsetzung und Überwachung von Aktivierungs- und Reaktivierungskampagnen. Sie folgen den Leistungsindikatoren der CRM-Strategie und analysieren in Zusammenarbeit mit Data Analysts das Nutzerverhalten.\n\nSie garantieren die Qualität und Zuverlässigkeit von CRM-Daten und begleiten interne Anwender durch Schulungen im Umgang und Einsatz von Tools.\n\nSchließlich gewährleisten Sie die Sicherheit und den Schutz der Daten und arbeiten mit der Rechtsabteilung zusammen, um die Einhaltung der geltenden gesetzlichen Anforderungen, insbesondere des Bundesdatenschutzgesetzes (LPD), zu gewährleisten.\n\n## Dein Profil\n\n• Fortgeschrittene Ausbildung in Marketing, Management Computing oder Kommunikationswissenschaften.\n\n• Erfahrung in CRM, Projektmanagement und CRM-Systementwicklung.\n\n• Sehr gute Kenntnisse von Salesforce (Marketing Cloud / Cloud Service). Konzepte von SQL und die Beherrschung eines Visualisierungstools (Tabelle usw.) sind ein Plus.\n\n• Erfahrung in einem agilen Umfeld und starkes Interesse an der Medienwelt.\n\n• Geist der Analyse und Sinn für Details, mit einem konzeptionellen und analytischen Ansatz.\n\n• Dynamisch, multitasking, flexibel, mit einem starken Teamgeist und Eigeninitiative.\n\n• Gemeinsames Französisch und Englisch. Deutsch ist ein Plus.\n\n## Was wir Ihnen bieten\n\n• Verschiedene Verantwortlichkeiten innerhalb eines motivierten Teams.\n\n• Eine strukturierte Übertragung, für eine schnelle Übernahme.\n\n• Ein modernes Arbeitsumfeld und ein dynamisches Umfeld, im Herzen eines öffentlichen Mediums.\n\n• Telearbeit möglich\n\nVertrag: CSD vom 1. März bis 31. Dezember 2027\nTeilnahmequote: 80%-100%\nArbeitsplatz: Genf\nAmtsantritt: noch zu vereinbaren\nBewerbungsfrist: 15. Januar 2027\n\n## Unser Versprechen\nUm die gesamte Schweizer Bevölkerung mit hochwertigen Formaten zu erreichen, braucht es Expertise, Begeisterung und ein anregendes und kreatives Umfeld, in das jeder investieren und sich weiterentwickeln kann. Damit die Besten das Beste von sich geben können, brauchen sie eine Inspiration: Willkommen in der Welt von RTS!\n- Content erstellen: Qualitätsjournalismus ist der Kern unserer Tätigkeit und Leidenschaft. Wir genießen völlige Schreibfreiheit, fördern Kreativität und gewähren Autonomie für Innovation und Qualität.\n- Digital leben: In unserem Land kann Qualitätsjournalismus auch eine digitale Form annehmen. Deshalb erforschen wir neue Möglichkeiten und experimentieren mit neuen Formaten und Praktiken: digital, interaktiv und crossmedial. Unsere Inhalte sind Teil der Luft der Zeit und reagieren auf öffentliche Anliegen.\n- Mensch: Wir pflegen informelle Beziehungen, arbeiten selbstständig und tragen zu einer guten Arbeitsatmosphäre bei. Unser Erfolg basiert auf den Stärken aller und auf den technischen Fähigkeiten aller unserer Mitarbeiter.\n- Sinnvoll: Mit unserem Programm erreichen wir die ganze Schweiz. Wir handeln unabhängig und respektvoll, um die Meinungsbildung zu fördern und die kulturelle Vielfalt zu stärken. Wir sind stolz auf unsere Arbeit und unseren Beitrag für die Schweiz.",
+        "fr": "La RTS promeut ses contenus et sa marque, acquiert et fidélise ses publics, dans le respect de son mandat de service public. Rattaché·e au service Marketing au sein du département Distribution & Public, vous prenez en charge, pour une durée déterminée, l'exploitation de notre CRM Salesforce.\n\n## Votre mission\n\nEn tant que CRM Manager, vous êtes responsable de la gestion et de l'exploitation de notre outil CRM Salesforce (Marketing Cloud / Service Cloud).\n\nVous recueillez, analysez et priorisez les besoins des équipes métiers afin de les traduire en cas d'usage et de définir la feuille de route CRM.\n\nEn étroite collaboration avec le Product Owner, l'administrateur Salesforce et notre prestataire intégrateur, vous contribuez à la configuration et à l'évolution des solutions. Vous travaillez avec les API, testez les nouvelles fonctionnalités dans un environnement Sandbox et participez à leur mise en œuvre. Vous assurez également la gestion des workflows et des droits d'accès.\n\nVous participez à la segmentation de la base utilisateurs ainsi qu'à la mise en œuvre et au suivi des campagnes d'activation et de réactivation. Vous suivez les indicateurs de performance de la stratégie CRM et analysez, en collaboration avec les Data Analysts, les comportements des utilisateurs.\n\nVous garantissez la qualité et la fiabilité des données CRM et accompagnez les utilisateurs internes en les formant à la prise en main et à l'utilisation des outils.\n\nEnfin, vous veillez à la sécurité et à la protection des données et collaborez avec le département juridique afin de garantir le respect des exigences légales en vigueur, notamment celles relatives à la loi fédérale sur la protection des données (LPD).\n\n## Votre profil\n\n• Formation supérieure en marketing, informatique de gestion ou sciences de la communication.\n\n• Expérience avérée en CRM, en gestion de projets et en développement de systèmes CRM.\n\n• Très bonne connaissance de Salesforce (Marketing Cloud / Service Cloud). Des notions de SQL et la maîtrise d'un outil de visualisation (Tableau, etc.) sont un plus.\n\n• Aisance dans un environnement agile et intérêt marqué pour le monde des médias.\n\n• Esprit d'analyse et sens du détail, avec une approche à la fois conceptuelle et analytique.\n\n• Personnalité dynamique, multitâche, flexible, avec un fort esprit d'équipe et le sens de l'initiative.\n\n• Français et anglais courants. L'allemand est un plus.\n\n## Ce que nous vous offrons\n\n• Des responsabilités variées au sein d'une équipe motivée.\n\n• Une passation structurée, pour une prise de poste rapide.\n\n• Un cadre de travail moderne et un environnement dynamique, au cœur d'un média de service public.\n\n• Télétravail possible\n\nContrat : CDD du 1er mars au 31 décembre 2027\nTaux d'activité : 80%-100%\nLieu de travail: Genève\nEntrée en fonction : à convenir\nDélai de candidature : 15 janvier 2027\n\n## Notre promesse\nToucher l'ensemble de la population suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la RTS!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse."
       },
       "location": "Bern",
       "canton": "BE",
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/crm-manager-remplacement-conge-maternite/7225e36c-7b53-4f16-b089-1e130b60a987",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:23:08.924Z",
+      "crawledAt": "2026-12-22T11:29:17.369Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -4394,7 +4443,6 @@
         "fr": [
           "Formation supérieure en marketing, informatique de gestion ou sciences de la communication.",
           "Expérience avérée en CRM, en gestion de projets et en développement de systèmes CRM.",
-          "Très bonne connaissance de Salesforce (Marketing Cloud / Service Cloud). Des notions de SQL et la maîtrise d'un outil de visualisation (Tableau, etc.) sont un plus.",
           "Aisance dans un environnement agile et intérêt marqué pour le monde des médias.",
           "Esprit d'analyse et sens du détail, avec une approche à la fois conceptuelle et analytique.",
           "Personnalité dynamique, multitâche, flexible, avec un fort esprit d'équipe et le sens de l'initiative.",
@@ -4408,6 +4456,21 @@
         "pensumMin": 80,
         "pensumMax": 100
       },
+      "previousSlugsByLocale": {
+        "it": [
+          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
+        ],
+        "en": [
+          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
+        ],
+        "de": [
+          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
+        ]
+      },
+      "previousSlugs": [
+        "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
+      ],
+      "firstSeenAt": "2026-12-21T22:23:08.924Z",
       "salaryMin": 105500,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -4423,20 +4486,8 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:23:08.924Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T22:23:08.924Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
-        ],
-        "en": [
-          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
-        ],
-        "de": [
-          "crm-manager-remplacement-conge-maternite-srg-ssr-bern"
-        ]
-      }
+      "validThrough": "2027-03-21T11:29:17.369Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "srg-ssr-de7b1aa6c387",
@@ -4469,7 +4520,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/redaktor-in-und-produzent-in-club/713d051b-a472-41a8-b667-a2d28e834a41",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:08.415Z",
+      "crawledAt": "2026-12-22T11:29:16.869Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -4492,14 +4543,7 @@
         "Ein fundiertes geopolitisches und zeitgeschichtliches Hintergrundwissen sowie sehr gute Kenntnisse der Schweizer Politik, Wirtschaft und Gesellschaft und ihrer wichtigsten Persönlichkeiten",
         "Fähigkeit, komplexe nationale und internationale Zusammenhänge verständlich und publikumsnah eizuordnen und aufzubereiten, verbunden mit einem hohen Mass an Selbstständigkeit, zeitliche Flexibilität und grosser Einsatzbereitschaft"
       ],
-      "requirementsByLocale": {
-        "de": [
-          "Mehrjährige journalistische Erfahrung im Newsbereich, idealerweise mit Erfahrung in der Produktion von Live-Sendungen und/oder Talk-Erfahrung",
-          "Ausgeprägte konzeptionelle Fähigkeiten, ein Gespür für relevante Fragestellungen und die Fähigkeit, auch in kurzer Zeit klare journalistische Schwerpunkte zu setzen",
-          "Ein fundiertes geopolitisches und zeitgeschichtliches Hintergrundwissen sowie sehr gute Kenntnisse der Schweizer Politik, Wirtschaft und Gesellschaft und ihrer wichtigsten Persönlichkeiten",
-          "Fähigkeit, komplexe nationale und internationale Zusammenhänge verständlich und publikumsnah eizuordnen und aufzubereiten, verbunden mit einem hohen Mass an Selbstständigkeit, zeitliche Flexibilität und grosser Einsatzbereitschaft"
-        ]
-      },
+      "requirementsByLocale": {},
       "_srgMeta": {
         "uuid": "713d051b-a472-41a8-b667-a2d28e834a41",
         "org": "srf",
@@ -4537,7 +4581,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:23:08.415Z",
+      "validThrough": "2027-03-21T11:29:16.869Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-21T22:23:08.415Z"
     },
@@ -4545,9 +4589,9 @@
       "id": "srg-ssr-4563987e4142",
       "slug": "tirocinante-redazione-club-srg-ssr-zurich",
       "slugByLocale": {
-        "de": "praktikant-in-redaktion-club-srg-ssr-zurich",
         "it": "tirocinante-redazione-club-srg-ssr-zurich",
         "en": "editorial-intern-club-srg-ssr-zurich",
+        "de": "praktikant-in-redaktion-club-srg-ssr-zurich",
         "fr": "stagiaire-en-redaction-club-srg-ssr-zurich"
       },
       "company": "SRG SSR",
@@ -4572,7 +4616,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-redaktion-club/82a09126-0a15-4735-8ca6-d977c2128da1",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:23:07.924Z",
+      "crawledAt": "2026-12-22T11:29:16.367Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -4626,7 +4670,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:23:07.924Z",
+      "validThrough": "2027-03-21T11:29:16.367Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-21T22:23:07.924Z",
       "previousSlugsByLocale": {
@@ -4639,106 +4683,10 @@
         "fr": [
           "praktikant-in-redaktion-club-srg-ssr-zurich"
         ]
-      }
-    },
-    {
-      "id": "srg-ssr-534af807d63f",
-      "slug": "responsabile-informazione-rsi-br-unita-d-39-offerta-regionale-membro-del-comitato-di",
-      "slugByLocale": {
-        "it": "responsabile-informazione-rsi-br-unita-d-39-offerta-regionale-membro-del-comitato-di",
-        "en": "rsi-head-of-information-br-regional-offering-unit-member-of-the-rsi-management-committee-srg-ssr-lugano",
-        "de": "leiter-in-information-rsi-br-regionale-angebotseinheit-mitglied-des-direktionskomitees-rsi-srg-ssr-lugano",
-        "fr": "responsable-de-l-information-rsi-br-unite-d-offres-regionale-membre-du-comite-de-direction-rsi-srg-ssr-lugano"
-      },
-      "company": "SRG SSR",
-      "companyKey": "srg-ssr",
-      "companyDomain": "srgssr.ch",
-      "title": "Responsabile Informazione RSI <br/>(Unità d'offerta regionale / Membro del Comitato di Direzione RSI)",
-      "titleByLocale": {
-        "it": "Responsabile Informazione RSI <br/>(Unità d'offerta regionale / Membro del Comitato di Direzione RSI)",
-        "en": "RSI Head of Information <br/>(Regional offering unit / Member of the RSI Management Committee)",
-        "de": "Leiter/in Information RSI <br/>(Regionale Angebotseinheit / Mitglied des Direktionskomitees RSI)",
-        "fr": "Responsable de l’information RSI <br/>(Unité d’offres régionale / Membre du Comité de direction RSI)"
-      },
-      "description": "L'unità d'offerta regionale Informazione RSI offre al pubblico contenuti autorevoli, indipendenti e di qualità, accompagnando la comprensione dei grandi temi che influenzano la società. Un ruolo al centro del servizio pubblico, dove innovazione, rigore giornalistico e vicinanza alle persone si uniscono per costruire il futuro dell'informazione.\n\n## Compiti, competenze e responsabilità\n\nNell'ambito della nuova configurazione strategica e organizzativa introdotta dal progetto Enavant SRG SSR, la/il Responsabile dell'unità d'offerta Informazione RSI farà parte del Comitato di Direzione dell'unità regionale RSI. In un contesto caratterizzato da una profonda trasformazione delle modalità di produzione, fruizione e distribuzione dell'informazione, da una crescente pressione competitiva e dalla necessità di sviluppare sinergie a livello nazionale, tale ruolo assumerà una responsabilità centrale nel garantire la qualità editoriale, la rilevanza giornalistica e l'innovazione dell'offerta informativa RSI, contribuendo al contempo allo sviluppo della strategia regionale e nazionale del servizio pubblico mediatico. Sarà inoltre centrale nell'assicurare la specificità e l'autonomia editoriale dell'informazione nella Svizzera italiana, accanto alla necessaria collaborazione e alle sinergie a livello nazionale.\nIn questa funzione strategica, con entrata in servizio prevista per il 1° settembre 2027 o da concordare, la/il Responsabile dell'Informazione RSI assumerà, insieme al suo team, le seguenti principali responsabilità:\n\n• Garantire la responsabilità complessiva della definizione, dello sviluppo e della gestione strategica dell'intera offerta informativa RSI su tutte le piattaforme, garantendone qualità editoriale, rilevanza per il pubblico e coerenza con la strategia aziendale.\n\n• Garantire e sviluppare la linea editoriale, gli standard qualitativi e le priorità tematiche dell'informazione RSI, assicurando il rispetto dei principi del servizio pubblico e delle direttive editoriali SRG SSR.\n\n• Assumere la responsabilità delle risorse umane e finanziarie dell'area Informazione, incluse la pianificazione strategica del personale, l'allocazione delle risorse e il raggiungimento degli obiettivi economici in collaborazione con i Business Partner di riferimento.\n\n• Promuovere e realizzare sinergie editoriali e operative sia tra le regioni linguistiche sia tra i diversi generi editoriali della SRG SSR.\n\n• Guidare il cambiamento culturale, organizzativo e digitale dell'unità Informazione, sostenendo l'innovazione giornalistica e l'evoluzione delle competenze professionali.\n\n• Rappresentare l'Informazione RSI negli organi direttivi regionali e nazionali e nei confronti degli interlocutori interni ed esterni rilevanti, contribuendo allo sviluppo della strategia complessiva della SRG SSR.\n\n## Cosa ci aspettiamo da lei\n\n• Ottima base culturale acquisita tramite formazione accademica, preferibilmente in giornalismo, scienze della comunicazione, scienze politiche, scienze sociali o discipline equivalenti, coadiuvata da una formazione manageriale o da esperienza dirigenziale equivalente nel settore dei media, in particolare elettronici.\n\n• Approfondita conoscenza del panorama mediatico svizzero e internazionale, del giornalismo multimediale e delle dinamiche di trasformazione digitale dell'informazione.\n\n• Comprovata esperienza manageriale in funzioni di direzione nell'ambito di organizzazioni editoriali complesse, con responsabilità nella guida di team di dimensioni rilevanti, nella promozione e nello sviluppo delle risorse umane, nella gestione del cambiamento e nell'amministrazione di budget importanti.\n\n• Solide competenze strategiche e capacità di sviluppare offerte editoriali innovative, orientate al pubblico e basate su una logica multipiattaforma e data-informed.\n\n• Spiccate capacità di leadership, negoziazione e gestione delle relazioni, unite a una forte attitudine alla collaborazione e alla costruzione di sinergie a livello regionale e nazionale.\n\n• Ottima conoscenza della lingua italiana parlata e scritta; buona padronanza del tedesco o del francese; conoscenza dell'inglese.\n\n## Cosa offriamo\n\n• L'opportunità di contribuire in prima persona alla ridefinizione del giornalismo di servizio pubblico nell'ambito della più importante trasformazione organizzativa della storia della SRG SSR.\n\n• Un ruolo dirigenziale di primo piano, con ampia autonomia e responsabilità, in un contesto professionale altamente stimolante e in rapida evoluzione.\n\n• La possibilità di incidere concretamente sul futuro dell'informazione nella Svizzera italiana e di contribuire allo sviluppo dell'offerta giornalistica a livello nazionale.\n\n• Un ambiente di lavoro fondato su collaborazione, fiducia, responsabilità e innovazione, nel quale il contributo individuale viene valorizzato e sostenuto.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della RSI!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera.",
-      "descriptionByLocale": {
-        "it": "L'unità d'offerta regionale Informazione RSI offre al pubblico contenuti autorevoli, indipendenti e di qualità, accompagnando la comprensione dei grandi temi che influenzano la società. Un ruolo al centro del servizio pubblico, dove innovazione, rigore giornalistico e vicinanza alle persone si uniscono per costruire il futuro dell'informazione.\n\n## Compiti, competenze e responsabilità\n\nNell'ambito della nuova configurazione strategica e organizzativa introdotta dal progetto Enavant SRG SSR, la/il Responsabile dell'unità d'offerta Informazione RSI farà parte del Comitato di Direzione dell'unità regionale RSI. In un contesto caratterizzato da una profonda trasformazione delle modalità di produzione, fruizione e distribuzione dell'informazione, da una crescente pressione competitiva e dalla necessità di sviluppare sinergie a livello nazionale, tale ruolo assumerà una responsabilità centrale nel garantire la qualità editoriale, la rilevanza giornalistica e l'innovazione dell'offerta informativa RSI, contribuendo al contempo allo sviluppo della strategia regionale e nazionale del servizio pubblico mediatico. Sarà inoltre centrale nell'assicurare la specificità e l'autonomia editoriale dell'informazione nella Svizzera italiana, accanto alla necessaria collaborazione e alle sinergie a livello nazionale.\nIn questa funzione strategica, con entrata in servizio prevista per il 1° settembre 2027 o da concordare, la/il Responsabile dell'Informazione RSI assumerà, insieme al suo team, le seguenti principali responsabilità:\n\n• Garantire la responsabilità complessiva della definizione, dello sviluppo e della gestione strategica dell'intera offerta informativa RSI su tutte le piattaforme, garantendone qualità editoriale, rilevanza per il pubblico e coerenza con la strategia aziendale.\n\n• Garantire e sviluppare la linea editoriale, gli standard qualitativi e le priorità tematiche dell'informazione RSI, assicurando il rispetto dei principi del servizio pubblico e delle direttive editoriali SRG SSR.\n\n• Assumere la responsabilità delle risorse umane e finanziarie dell'area Informazione, incluse la pianificazione strategica del personale, l'allocazione delle risorse e il raggiungimento degli obiettivi economici in collaborazione con i Business Partner di riferimento.\n\n• Promuovere e realizzare sinergie editoriali e operative sia tra le regioni linguistiche sia tra i diversi generi editoriali della SRG SSR.\n\n• Guidare il cambiamento culturale, organizzativo e digitale dell'unità Informazione, sostenendo l'innovazione giornalistica e l'evoluzione delle competenze professionali.\n\n• Rappresentare l'Informazione RSI negli organi direttivi regionali e nazionali e nei confronti degli interlocutori interni ed esterni rilevanti, contribuendo allo sviluppo della strategia complessiva della SRG SSR.\n\n## Cosa ci aspettiamo da lei\n\n• Ottima base culturale acquisita tramite formazione accademica, preferibilmente in giornalismo, scienze della comunicazione, scienze politiche, scienze sociali o discipline equivalenti, coadiuvata da una formazione manageriale o da esperienza dirigenziale equivalente nel settore dei media, in particolare elettronici.\n\n• Approfondita conoscenza del panorama mediatico svizzero e internazionale, del giornalismo multimediale e delle dinamiche di trasformazione digitale dell'informazione.\n\n• Comprovata esperienza manageriale in funzioni di direzione nell'ambito di organizzazioni editoriali complesse, con responsabilità nella guida di team di dimensioni rilevanti, nella promozione e nello sviluppo delle risorse umane, nella gestione del cambiamento e nell'amministrazione di budget importanti.\n\n• Solide competenze strategiche e capacità di sviluppare offerte editoriali innovative, orientate al pubblico e basate su una logica multipiattaforma e data-informed.\n\n• Spiccate capacità di leadership, negoziazione e gestione delle relazioni, unite a una forte attitudine alla collaborazione e alla costruzione di sinergie a livello regionale e nazionale.\n\n• Ottima conoscenza della lingua italiana parlata e scritta; buona padronanza del tedesco o del francese; conoscenza dell'inglese.\n\n## Cosa offriamo\n\n• L'opportunità di contribuire in prima persona alla ridefinizione del giornalismo di servizio pubblico nell'ambito della più importante trasformazione organizzativa della storia della SRG SSR.\n\n• Un ruolo dirigenziale di primo piano, con ampia autonomia e responsabilità, in un contesto professionale altamente stimolante e in rapida evoluzione.\n\n• La possibilità di incidere concretamente sul futuro dell'informazione nella Svizzera italiana e di contribuire allo sviluppo dell'offerta giornalistica a livello nazionale.\n\n• Un ambiente di lavoro fondato su collaborazione, fiducia, responsabilità e innovazione, nel quale il contributo individuale viene valorizzato e sostenuto.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della RSI!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera.",
-        "en": "The regional supply unit Information RSI offers the public authoritative, independent and quality content, accompanying the understanding of the great themes that influence society. A role at the centre of public service, where innovation, journalistic rigour and closeness to people join to build the future of information.\n\n## Tasks, skills and responsibilities\n\nAs part of the new strategic and organizational configuration introduced by the Enavant SRG SRG SSR project, the RSI Information Supply Unit Manager will be part of the RSI Regional Unit Management Committee. In a context characterized by a profound transformation of the modes of production, use and distribution of information, a growing competitive pressure and the need to develop synergies at national level, this role will assume a central responsibility in ensuring editorial quality, journalistic relevance and innovation of the information offer RSI, while contributing to the development of the regional and national strategy of public media service. It will also be central to ensuring the specificity and editorial autonomy of information in Italian Switzerland, along with the necessary collaboration and synergies at national level.\nIn this strategic function, with scheduled entry into service for 1 September 2027 or to be agreed, the RSI Information Manager will assume, together with his team, the following main responsibilities:\n\n• Ensure the overall responsibility for the definition, development and strategic management of the entire RSI information offer on all platforms, ensuring editorial quality, relevance to the public and consistency with the company strategy.\n\n• Ensuring and developing the editorial line, quality standards and thematic priorities of RSI information, ensuring compliance with the principles of public service and SRG SSR editorial directives.\n\n• Take responsibility for the human and financial resources of the Information Area, including strategic staff planning, allocation of resources and achieving economic goals in collaboration with the Business Partners.\n\n• Promote and implement editorial and operational synergies between language regions and among the different editorial genres of SRG SSR.\n\n• Guide the cultural, organizational and digital change of Information Unit, supporting journalistic innovation and the evolution of professional skills.\n\n• Representing RSI information in regional and national management bodies and relevant internal and external stakeholders, contributing to the development of the overall SRG SSR strategy.\n\n## What we expect from her\n\n• Excellent cultural base acquired through academic training, preferably in journalism, communication sciences, political sciences, social sciences or equivalent disciplines, supported by managerial training or equivalent management experience in the media sector, in particular electronics.\n\n• In-depth knowledge of the Swiss and international media scene, multimedia journalism and the dynamics of digital transformation of information.\n\n• Comprehensive managerial experience in management functions within complex editorial organizations, with responsibility in leading relevant teams, in promoting and developing human resources, managing change and managing important budgets.\n\n• Solid strategic skills and ability to develop innovative publishing offerings, oriented to the public and based on a multiplatform and data-informed logic.\n\n• Excluded leadership, negotiation and relationship management skills, combined with a strong attitude to collaboration and building synergies at regional and national level.\n\n• Excellent knowledge of the Italian language spoken and written; good mastery of German or French; knowledge of English.\n\n## What we offer\n\n• The opportunity to contribute firsthand to the redefinition of public service journalism as part of the most important organizational transformation in the history of SRG SSR.\n\n• A leading executive role, with wide autonomy and responsibility, in a highly stimulating and rapidly evolving professional context.\n\n• The possibility of impacting concretely on the future of information in Italian Switzerland and of contributing to the development of the journalistic offer at national level.\n\n• A working environment based on collaboration, trust, responsibility and innovation, in which individual contributions are valued and supported.\n\n## Our promise\nWhat are the ingredients to reach the inhabitants of Switzerland with quality format? Know-how, enthusiasm and an environment rich in stimuli, in which everyone can grow. To give the best it takes a source of inspiration: Welcome to the world of RSI!\n- Produce content: Quality journalism is our main activity and our passion. We enjoy editorial freedom, promote creativity and give ample space to the production of new and high-level content.\n- Give shape to digital: Quality journalism is also digital. We explore new possibilities and experience innovative forms: digital, interactive and crossmedia. A look at tomorrow for our spectators today.\n- Valorize the person: We cultivate solidarity relations, work independently and contribute together with a good working climate. Our success is also based on the personal and professional qualities of all employees.\n- Make sense: With our programs we reach and thrill Switzerland. We act with respect and sense of independence; we promote the free formation of opinions and strengthen pluralism. We are proud of the contribution we make to Switzerland.",
-        "de": "Die regionale Versorgungseinheit Information RSI bietet der Öffentlichkeit autoritative, unabhängige und qualitativ hochwertige Inhalte, die das Verständnis der großen Themen, die die Gesellschaft beeinflussen, begleiten. Eine Rolle im Zentrum des öffentlichen Dienstes, wo Innovation, journalistische Strenge und Nähe zu den Menschen zusammenkommen, um die Zukunft der Information zu gestalten.\n\n## Aufgaben, Fähigkeiten und Verantwortlichkeiten\n\nIm Rahmen der neuen strategischen und organisatorischen Konfiguration, die durch das Projekt Enavant SRG SRG SSR eingeführt wurde, wird der RSI Information Supply Unit Manager Teil des RSI Regional Unit Management Committee sein. In einem Kontext, der durch eine tiefgreifende Transformation der Produktions-, Nutzungs- und Verbreitungsarten von Informationen, einen wachsenden Wettbewerbsdruck und die Notwendigkeit, Synergien auf nationaler Ebene zu entwickeln, gekennzeichnet ist, wird diese Rolle eine zentrale Verantwortung für die Gewährleistung der redaktionellen Qualität, der journalistischen Relevanz und der Innovation des Informationsangebots RSI übernehmen und gleichzeitig zur Entwicklung der regionalen und nationalen Strategie des öffentlichen Mediendienstes beitragen. Es wird auch von zentraler Bedeutung sein, um die Spezifität und redaktionelle Autonomie von Informationen in der italienischen Schweiz zu gewährleisten, zusammen mit der notwendigen Zusammenarbeit und Synergien auf nationaler Ebene.\nIn dieser strategischen Funktion, mit der geplanten Inbetriebnahme zum 1. September 2027 oder noch zu vereinbaren, übernimmt der RSI Information Manager zusammen mit seinem Team die folgenden Hauptaufgaben:\n\n• Gewährleistung der Gesamtverantwortung für die Definition, Entwicklung und strategische Verwaltung des gesamten RSI-Informationsangebots auf allen Plattformen, Gewährleistung der redaktionellen Qualität, Relevanz für die Öffentlichkeit und Kohärenz mit der Unternehmensstrategie.\n\n• Sicherstellung und Entwicklung der redaktionellen Linie, der Qualitätsstandards und der thematischen Prioritäten der RSI-Informationen, Gewährleistung der Einhaltung der Grundsätze des öffentlichen Dienstes und der Redaktionsrichtlinien der SRG SSR.\n\n• Übernehmen Sie Verantwortung für die personellen und finanziellen Ressourcen des Informationsbereichs, einschließlich der strategischen Personalplanung, der Ressourcenverteilung und der Erreichung wirtschaftlicher Ziele in Zusammenarbeit mit den Geschäftspartnern.\n\n• Förderung und Umsetzung redaktioneller und operativer Synergien zwischen Sprachregionen und zwischen den verschiedenen redaktionellen Genres der SRG SSR.\n\n• Führen Sie die kulturelle, organisatorische und digitale Change of Information Unit, die Unterstützung der journalistischen Innovation und die Entwicklung der beruflichen Fähigkeiten.\n\n• Vertretung von RSI-Informationen in regionalen und nationalen Leitungsorganen und relevanten internen und externen Interessenträgern, Beitrag zur Entwicklung der Gesamtstrategie der SRG SSR.\n\n## Was wir von ihr erwarten\n\n• Hervorragende kulturelle Basis, die durch akademische Ausbildung, vorzugsweise in Journalismus, Kommunikationswissenschaften, Politikwissenschaften, Sozialwissenschaften oder gleichwertigen Disziplinen, erworben wurde, unterstützt durch Managementausbildung oder gleichwertige Managementerfahrung im Mediensektor, insbesondere in der Elektronik.\n\n• Tiefes Wissen über die Schweizer und internationale Medienszene, Multimedia-Journalismus und die Dynamik der digitalen Transformation von Informationen.\n\n• Umfassende Führungserfahrung in Managementfunktionen in komplexen Redaktionsorganisationen, mit Verantwortung in der Leitung relevanter Teams, in der Förderung und Entwicklung von Humanressourcen, im Management von Veränderungen und im Management wichtiger Budgets.\n\n• Solide strategische Fähigkeiten und Fähigkeit, innovative Publishing-Angebote zu entwickeln, die sich an der Öffentlichkeit orientieren und auf einer Multiplattform- und datengestützten Logik basieren.\n\n• Ausgeschlossen Führungs-, Verhandlungs- und Beziehungsmanagementfähigkeiten, kombiniert mit einer starken Einstellung zur Zusammenarbeit und zum Aufbau von Synergien auf regionaler und nationaler Ebene.\n\n• Ausgezeichnete Kenntnisse der italienischen Sprache gesprochen und geschrieben; gute Beherrschung der deutschen oder französischen; Kenntnisse der englischen Sprache.\n\n## Was wir anbieten\n\n• Die Möglichkeit, aus erster Hand zur Neudefinition des Public Service Journalismus als Teil der wichtigsten organisatorischen Transformation in der Geschichte der SRG SSR beizutragen.\n\n• Eine Führungsrolle mit großer Autonomie und Verantwortung in einem sehr anregenden und sich schnell entwickelnden beruflichen Kontext.\n\n• Die Möglichkeit, die Zukunft der Information in der italienischen Schweiz konkret zu beeinflussen und zur Entwicklung des journalistischen Angebots auf nationaler Ebene beizutragen.\n\n• Ein Arbeitsumfeld, das auf Zusammenarbeit, Vertrauen, Verantwortung und Innovation basiert, in dem individuelle Beiträge geschätzt und unterstützt werden.\n\n## Unser Versprechen\nWas sind die Zutaten, um die Einwohner der Schweiz mit Qualitätsformat zu erreichen? Know-how, Begeisterung und ein Umfeld reich an Reizen, in dem jeder wachsen kann. Um das Beste zu geben, braucht es eine Quelle der Inspiration: Willkommen in der Welt von RSI!\n- Content produzieren: Qualitätsjournalismus ist unsere Haupttätigkeit und unsere Leidenschaft. Wir genießen redaktionelle Freiheit, fördern Kreativität und geben der Produktion neuer und hochrangiger Inhalte viel Raum.\n- Digital gestalten: Qualitätsjournalismus ist auch digital. Wir erkunden neue Möglichkeiten und erleben innovative Formen: digital, interaktiv und crossmedial. Ein Blick auf morgen für unsere Zuschauer heute.\n- Die Person wertschätzen: Wir pflegen solidarische Beziehungen, arbeiten selbstständig und tragen gemeinsam zu einem guten Arbeitsklima bei. Unser Erfolg basiert auch auf den persönlichen und beruflichen Qualitäten aller Mitarbeiter.\n- Sinnvoll: Mit unseren Programmen erreichen und begeistern wir die Schweiz. Wir handeln mit Respekt und Unabhängigkeit; wir fördern die freie Meinungsbildung und stärken den Pluralismus. Wir sind stolz auf den Beitrag, den wir für die Schweiz leisten.",
-        "fr": "L'unité régionale d'approvisionnement Information RSI offre au public un contenu faisant autorité, indépendant et de qualité, accompagnant la compréhension des grands thèmes qui influencent la société. Un rôle au centre de la fonction publique, où l'innovation, la rigueur journalistique et la proximité des gens se joignent pour construire l'avenir de l'information.\n\n## Tâches, compétences et responsabilités\n\nDans le cadre de la nouvelle configuration stratégique et organisationnelle introduite par le projet SSR du GRS d'Enavant, le gestionnaire de l'unité d'approvisionnement en information de l'ISR fera partie du comité de gestion de l'unité régionale de l'ISR. Dans un contexte caractérisé par une profonde transformation des modes de production, d'utilisation et de diffusion de l'information, une pression concurrentielle croissante et la nécessité de développer des synergies au niveau national, ce rôle assumera une responsabilité centrale en assurant la qualité éditoriale, la pertinence journalistique et l'innovation de l'offre d'information RSI, tout en contribuant au développement de la stratégie régionale et nationale du service public des médias. Elle sera également essentielle pour garantir la spécificité et l'autonomie éditoriale de l'information en Suisse italienne, ainsi que la collaboration et les synergies nécessaires au niveau national.\nDans le cadre de cette fonction stratégique, avec une mise en service prévue pour le 1er septembre 2027 ou à convenir, le gestionnaire de l'information RSI assumera, avec son équipe, les principales responsabilités suivantes :\n\n• Assurer la responsabilité globale de la définition, du développement et de la gestion stratégique de l'ensemble de l'offre d'information RSI sur toutes les plateformes, en assurant la qualité éditoriale, la pertinence pour le public et la cohérence avec la stratégie de l'entreprise.\n\n• Assurer et développer la ligne éditoriale, les normes de qualité et les priorités thématiques de l'information RSI, en veillant au respect des principes de service public et des directives de la SSR du GRS.\n\n• Prendre en charge les ressources humaines et financières du Secteur de l'information, y compris la planification stratégique du personnel, l'affectation des ressources et la réalisation des objectifs économiques en collaboration avec les partenaires commerciaux.\n\n• Promouvoir et mettre en œuvre des synergies rédactionnelles et opérationnelles entre les régions linguistiques et entre les différents genres rédactionnels du SSR du GRS.\n\n• Guider l'unité de changement culturel, organisationnel et numérique de l'information, soutenir l'innovation journalistique et l'évolution des compétences professionnelles.\n\n• Représenter les informations de l'ISR dans les organes de gestion régionaux et nationaux et les parties prenantes internes et externes pertinentes, contribuant ainsi à l'élaboration de la stratégie globale de RSS du GRS.\n\n## Ce que nous attendons d'elle\n\n• Excellente base culturelle acquise grâce à une formation universitaire, de préférence en journalisme, en sciences de la communication, en sciences politiques, en sciences sociales ou dans des disciplines équivalentes, soutenue par une formation en gestion ou une expérience équivalente en gestion dans le secteur des médias, en particulier l'électronique.\n\n• Connaissance approfondie de la scène médiatique suisse et internationale, du journalisme multimédia et de la dynamique de la transformation numérique de l'information.\n\n• Expérience de gestion complète dans les fonctions de gestion au sein d'organismes de rédaction complexes, avec la responsabilité de diriger les équipes compétentes, dans la promotion et le développement des ressources humaines, la gestion du changement et la gestion des budgets importants.\n\n• Des compétences stratégiques solides et la capacité de développer des offres d'édition innovantes, orientées vers le public et basées sur une logique multiplateforme et fondée sur les données.\n\n• Exclut les compétences en leadership, en négociation et en gestion des relations, associées à une forte attitude à l'égard de la collaboration et au renforcement des synergies aux niveaux régional et national.\n\n• Excellente connaissance de la langue italienne parlée et écrite; bonne maîtrise de l'allemand ou du français; connaissance de l'anglais.\n\n## Ce que nous offrons\n\n• L'occasion de contribuer directement à la redéfinition du journalisme de la fonction publique dans le cadre de la transformation organisationnelle la plus importante de l'histoire du SRG SSR.\n\n• Un rôle dirigeant, avec une large autonomie et responsabilité, dans un contexte professionnel très stimulant et en évolution rapide.\n\n• La possibilité d'influer concrètement sur l'avenir de l'information en Suisse italienne et de contribuer au développement de l'offre journalistique au niveau national.\n\n• Un environnement de travail fondé sur la collaboration, la confiance, la responsabilité et l'innovation, dans lequel les contributions individuelles sont appréciées et soutenues.\n\n## Notre promesse\nQuels sont les ingrédients pour atteindre les habitants de Suisse avec un format de qualité? Savoir-faire, enthousiasme et environnement riche en stimuli, dans lequel chacun peut grandir. Pour donner le meilleur il faut une source d'inspiration: Bienvenue dans le monde de RSI!\n- Produire du contenu: Le journalisme de qualité est notre activité principale et notre passion. Nous jouissons de la liberté éditoriale, promouvons la créativité et donnons une large place à la production de contenus nouveaux et de haut niveau.\n- Donner forme au numérique : Le journalisme de qualité est aussi numérique. Nous explorons de nouvelles possibilités et expérimenterons des formes innovantes : digitales, interactives et crossmedia. Un regard sur demain pour nos spectateurs aujourd'hui.\n- Valoriser la personne: Nous cultivons les relations de solidarité, travaillons de manière indépendante et contribuons ensemble avec un bon climat de travail. Notre succès repose également sur les qualités personnelles et professionnelles de tous les employés.\n- C'est logique : avec nos programmes, nous atteignons et palpitons la Suisse. Nous agissons dans le respect et le sens de l'indépendance; nous favorisons la libre formation des opinions et renforçons le pluralisme. Nous sommes fiers de la contribution que nous apportons à la Suisse."
-      },
-      "location": "Lugano",
-      "canton": "TI",
-      "url": "https://jobs.srgssr.ch/rsi/offene-stellen/responsabile-informazione-rsi-br-unita-d-offerta-regionale-membro-del-comitato-di-direzione-rsi/8923e354-1990-4b0e-a39e-c7834c7bed98",
-      "source": "SRG SSR Dedicated Parser",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-20T22:43:52.966Z",
-      "addressLocality": "Lugano",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6900",
-      "streetAddress": "Casella postale",
-      "category": "Produzione Media",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Media / Broadcasting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.srgssr.ch/rsi/offene-stellen/responsabile-informazione-rsi-br-unita-d-offerta-regionale-membro-del-comitato-di-direzione-rsi/8923e354-1990-4b0e-a39e-c7834c7bed98",
-      "requirements": [
-        "Ottima base culturale acquisita tramite formazione accademica, preferibilmente in giornalismo, scienze della comunicazione, scienze politiche, scienze sociali o discipline equivalenti, coadiuvata da una formazione manageriale o da esperienza dirigenziale equivalente nel settore dei media, in particolare elettronici.",
-        "Approfondita conoscenza del panorama mediatico svizzero e internazionale, del giornalismo multimediale e delle dinamiche di trasformazione digitale dell'informazione.",
-        "Comprovata esperienza manageriale in funzioni di direzione nell'ambito di organizzazioni editoriali complesse, con responsabilità nella guida di team di dimensioni rilevanti, nella promozione e nello sviluppo delle risorse umane, nella gestione del cambiamento e nell'amministrazione di budget importanti.",
-        "Solide competenze strategiche e capacità di sviluppare offerte editoriali innovative, orientate al pubblico e basate su una logica multipiattaforma e data-informed.",
-        "Spiccate capacità di leadership, negoziazione e gestione delle relazioni, unite a una forte attitudine alla collaborazione e alla costruzione di sinergie a livello regionale e nazionale.",
-        "Ottima conoscenza della lingua italiana parlata e scritta; buona padronanza del tedesco o del francese; conoscenza dell'inglese."
-      ],
-      "requirementsByLocale": {},
-      "_srgMeta": {
-        "uuid": "8923e354-1990-4b0e-a39e-c7834c7bed98",
-        "org": "rsi",
-        "orgLabel": "RSI",
-        "pensumMin": 80,
-        "pensumMax": 100
       },
       "previousSlugs": [
-        "responsabile-informazione-rsi-br-unita-d-39-offerta-regionale-membro-del-comitato-di"
-      ],
-      "previousSlugsByLocale": {
-        "en": [
-          "responsabile-informazione-rsi-br-unita-d-39-offerta-regionale-membro-del-comitato-di"
-        ],
-        "de": [
-          "responsabile-informazione-rsi-br-unita-d-39-offerta-regionale-membro-del-comitato-di"
-        ],
-        "fr": [
-          "responsabile-informazione-rsi-br-unita-d-39-offerta-regionale-membro-del-comitato-di"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T09:16:24.304Z",
-      "salaryMin": 75500,
-      "salaryMax": 133000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 133000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "TI",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:43:52.966Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T09:45:43.828Z"
+        "praktikant-in-redaktion-club-srg-ssr-zurich"
+      ]
     }
   ]
 }
