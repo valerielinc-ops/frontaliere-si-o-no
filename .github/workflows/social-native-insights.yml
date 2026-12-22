@@ -3,7 +3,8 @@ name: Social native insights
 on:
   schedule:
     # Keeps exact-age post windows and daily audience snapshots; TikTok remains policy-gated.
-    - cron: '15 */6 * * *'
+    - cron: '15 0 * * *'
+    - cron: '15 6,12,18 * * *'
   workflow_dispatch:
     inputs:
       tiktok_public_counters_dry:
@@ -129,6 +130,8 @@ jobs:
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.tiktok_public_counters_dry) || (always() && github.event_name == 'schedule' && steps.collect.outcome != 'skipped') }}
         env:
           TIKTOK_PUBLIC_COUNTERS_DRY: ${{ inputs.tiktok_public_counters_dry }}
+          TIKTOK_NOMINAL_SCHEDULE: ${{ github.event.schedule }}
+          TIKTOK_RUN_ATTEMPT: ${{ github.run_attempt }}
         shell: bash
         run: |
           set -euo pipefail
@@ -136,7 +139,8 @@ jobs:
             if [ "$TIKTOK_PUBLIC_COUNTERS_DRY" = true ]; then
               node scripts/tiktok-public-counters.mjs --dry-run
             fi
-          elif [ "$(date -u +%H)" = 00 ]; then
+          elif [ "$TIKTOK_NOMINAL_SCHEDULE" = "15 0 * * *" ] && [ "$TIKTOK_RUN_ATTEMPT" = 1 ]; then
+            printf "TikTok slot=%s started=%s\n" "$TIKTOK_NOMINAL_SCHEDULE" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=TIKTOK_PUBLIC_COUNTERS_APPROVED)"
             eval "$rc_exports"
             node scripts/tiktok-public-counters.mjs
