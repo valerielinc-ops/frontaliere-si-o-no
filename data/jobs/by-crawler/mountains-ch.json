@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mountains-ch",
-  "assembledAt": "2026-12-21T23:23:32.745Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:31:25.508Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "mountains-ch-6d792f65e734",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-contabilita-e-finanza-engadin-st-moritz-mountains-ag-7500-st-moritz",
         "en": "finance-accounting-employee-engadin-st-moritz-mountains-ag-7500-st-moritz",
-        "de": "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz",
+        "de": "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch",
         "fr": "collaborateur-collaboratrice-finances-et-comptabilite-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -34,7 +34,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/mitarbeiterin-finanz-and-rechnungswesen",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:23:26.594Z",
+      "crawledAt": "2026-12-22T11:31:22.146Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -56,17 +56,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch"
+          "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "it": [
           "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch",
           "collaboratore-trice-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "en": [
-          "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
+          "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz",
+          "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch"
         ],
         "fr": [
-          "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
+          "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz",
+          "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -103,7 +105,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T23:23:26.594Z",
+      "validThrough": "2027-03-19T11:31:22.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +114,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-engadin-st-moritz-mountains-ag-st-moritz",
         "en": "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz",
-        "de": "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz",
+        "de": "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch",
         "fr": "collaborateur-trice-en-ressources-humaines-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -137,7 +139,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/mitarbeiterin-human-ressources",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:23:26.593Z",
+      "crawledAt": "2026-12-22T11:31:22.145Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -159,13 +161,17 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch"
+          "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "it": [
           "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch"
         ],
         "fr": [
-          "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz"
+          "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz",
+          "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -201,7 +207,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:23:26.593Z",
+      "validThrough": "2027-02-03T11:31:22.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +216,7 @@
       "slugByLocale": {
         "it": "stage-d-orientamento-per-meccatronico-a-di-impianti-a-fune-afc-engadin-st-moritz-mountains-ag-7500-st-moritz",
         "en": "test-gauge-cableway-mechatronics-engineer-efz-engadin-st-moritz-mountains-ag-7500-st-moritz",
-        "de": "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz",
+        "de": "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch",
         "fr": "manometre-d-essai-ingenieur-mecatronique-a-cables-efz-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -235,7 +241,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/schnupperlehre-seilbahnmechatronikerin-efz",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:23:26.591Z",
+      "crawledAt": "2026-12-22T11:31:22.143Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -257,17 +263,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch"
+          "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "it": [
           "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch",
           "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "en": [
-          "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
+          "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz",
+          "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch"
         ],
         "fr": [
-          "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
+          "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz",
+          "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -303,7 +311,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:23:26.591Z",
+      "validThrough": "2027-02-03T11:31:22.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -312,7 +320,7 @@
       "slugByLocale": {
         "it": "responsabile-della-reception-e-dei-banchetti-engadin-st-moritz-mountains-ag-7500-st-moritz",
         "en": "management-of-reception-and-banquets-engadin-st-moritz-mountains-ag-7500-st-moritz",
-        "de": "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz",
+        "de": "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch",
         "fr": "gestion-de-la-reception-et-des-banquets-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -337,7 +345,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/leitung-rezeption-und-bankette",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:23:26.589Z",
+      "crawledAt": "2026-12-22T11:31:22.141Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -359,7 +367,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch"
+          "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "it": [
           "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch",
@@ -374,7 +382,8 @@
       },
       "previousSlugs": [
         "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch",
-        "leitung-rezeption-e-bankette-engadin-st-moritz-mountains-ag-st-moritz"
+        "leitung-rezeption-e-bankette-engadin-st-moritz-mountains-ag-st-moritz",
+        "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz"
       ],
       "firstSeenAt": "2026-11-04T21:50:30.511Z",
       "salaryMin": 83500,
@@ -405,7 +414,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:23:26.589Z",
+      "validThrough": "2027-02-03T11:31:22.141Z",
       "validThroughSource": "last-observed-window"
     }
   ]

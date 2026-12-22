@@ -1,7 +1,7 @@
 {
   "crawlerKey": "skan-com",
-  "assembledAt": "2026-12-21T10:41:34.194Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T11:31:43.365Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "skan-com-365940e05744",
@@ -34,7 +34,7 @@
       "url": "https://jobs.skan.com/job/allschwil-field-engineer/1374656857",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.289Z",
+      "crawledAt": "2026-12-22T11:31:39.507Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T10:41:29.289Z",
+      "validThrough": "2027-02-23T11:31:39.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://jobs.skan.com/job/allschwil-process-validation-engineer/1348986457",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.287Z",
+      "crawledAt": "2026-12-22T11:31:39.506Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -167,10 +167,12 @@
           "process-validation-engineer-allschwil-skan-ch"
         ],
         "de": [
-          "process-validation-engineer-allschwil-skan-ch"
+          "process-validation-engineer-allschwil-skan-ch",
+          "process-validation-engineer-allschwil-skan-com-ch"
         ],
         "fr": [
-          "process-validation-engineer-allschwil-skan-ch"
+          "process-validation-engineer-allschwil-skan-ch",
+          "process-validation-engineer-allschwil-skan-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-16T21:37:17.258Z",
@@ -202,7 +204,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T10:41:29.287Z",
+      "validThrough": "2027-02-15T11:31:39.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -236,7 +238,7 @@
       "url": "https://jobs.skan.com/job/allschwil-commissioning-&-qualification-engineer-%28inhouse-&-onsite%29/1369906157",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.286Z",
+      "crawledAt": "2026-12-22T11:31:39.505Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -270,10 +272,12 @@
           "commissioning-qualification-engineer-inhouse-onsite-allschwil-skan-ch"
         ],
         "de": [
-          "commissioning-qualification-ingenieur-inhouse-onsite-skan-ag-allschwil"
+          "commissioning-qualification-ingenieur-inhouse-onsite-skan-ag-allschwil",
+          "commissioning-qualification-engineer-inhouse-onsite-allschwil-skan-com-ch"
         ],
         "fr": [
-          "commissioning-qualification-ingenieur-inhouse-onsite-skan-ag-allschwil"
+          "commissioning-qualification-ingenieur-inhouse-onsite-skan-ag-allschwil",
+          "commissioning-qualification-engineer-inhouse-onsite-allschwil-skan-com-ch"
         ]
       },
       "firstSeenAt": "2026-11-23T21:49:36.199Z",
@@ -305,7 +309,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T10:41:29.286Z",
+      "validThrough": "2027-02-22T11:31:39.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -339,7 +343,7 @@
       "url": "https://jobs.skan.com/job/allschwil-head-process-validation-microbiology-%28mwd%29/1378841257",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.284Z",
+      "crawledAt": "2026-12-22T11:31:39.503Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -405,7 +409,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:41:29.284Z",
+      "validThrough": "2027-03-03T11:31:39.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +443,7 @@
       "url": "https://jobs.skan.com/job/allschwil-technical-complaint-manager-80-100/1378888457",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.283Z",
+      "crawledAt": "2026-12-22T11:31:39.502Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -505,7 +509,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:41:29.283Z",
+      "validThrough": "2027-03-03T11:31:39.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -539,7 +543,7 @@
       "url": "https://jobs.skan.com/job/allschwil-quality-controller/829322202",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.280Z",
+      "crawledAt": "2026-12-22T11:31:39.501Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -564,6 +568,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "quality-controller-allschwil-skan-com-ch"
+        ],
+        "de": [
+          "quality-controller-allschwil-skan-com-ch"
+        ],
+        "fr": [
           "quality-controller-allschwil-skan-com-ch"
         ]
       },
@@ -596,7 +606,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T10:41:29.280Z",
+      "validThrough": "2027-03-15T11:31:39.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -630,7 +640,7 @@
       "url": "https://jobs.skan.com/job/allschwil-team-lead-ict-engineering-&-operations/1361640957",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.279Z",
+      "crawledAt": "2026-12-22T11:31:39.500Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -658,6 +668,12 @@
           "team-lead-ict-engineering-operations-allschwil-skan-com-ch"
         ],
         "en": [
+          "team-lead-ict-engineering-operations-allschwil-skan-com-ch"
+        ],
+        "de": [
+          "team-lead-ict-engineering-operations-allschwil-skan-com-ch"
+        ],
+        "fr": [
           "team-lead-ict-engineering-operations-allschwil-skan-com-ch"
         ]
       },
@@ -690,7 +706,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T10:41:29.279Z",
+      "validThrough": "2027-02-07T11:31:39.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -724,7 +740,7 @@
       "url": "https://jobs.skan.com/job/allschwil-head-facility-management/1366581857",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.270Z",
+      "crawledAt": "2026-12-22T11:31:39.497Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -749,6 +765,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "head-facility-management-allschwil-skan-com-ch"
+        ],
+        "fr": [
           "head-facility-management-allschwil-skan-com-ch"
         ]
       },
@@ -781,7 +800,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T10:41:29.270Z",
+      "validThrough": "2027-03-15T11:31:39.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -815,7 +834,7 @@
       "url": "https://jobs.skan.com/job/allschwil-senior-ict-system-engineer-technical-project-lead-%28mwd%29/1370336957",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T10:41:29.267Z",
+      "crawledAt": "2026-12-22T11:31:39.495Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -881,110 +900,8 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T10:41:29.267Z",
+      "validThrough": "2027-02-07T11:31:39.495Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "skan-com-0974d4fe3abf",
-      "slug": "financial-contabile-100-skan-ag-allschwil",
-      "slugByLocale": {
-        "it": "financial-contabile-100-skan-ag-allschwil",
-        "en": "financial-accountant-100-allschwil-skan-ch",
-        "de": "financial-buchhalter-100-skan-ag-allschwil",
-        "fr": "financial-comptable-100-skan-ag-allschwil"
-      },
-      "company": "SKAN AG",
-      "companyKey": "skan-com",
-      "companyDomain": "jobs.skan.com",
-      "title": "Financial Accountant 100%",
-      "titleByLocale": {
-        "it": "Financial Contabile 100%",
-        "en": "Financial Accountant 100%",
-        "de": "Financial Buchhalter 100%",
-        "fr": "Financial Comptable 100%"
-      },
-      "description": "Founded in 1968, SKAN is a pioneer in cleanroom equipment and the development of isolators for the pharmaceutical industry. Innovative products, tailor-made solutions and an effective service organization have made SKAN a market leader and a key partner to industry and research laboratories.\nOverview\nWe are looking for an experienced Financial Accountant to join our Finance & Controlling (FICO) team. The FICO team is responsible for finance and controlling matters relating to SKAN's entities. Location either Allschwil, Switzerland or Görlitz, Germany.\nResponsibilities\nFinancial accounting for various entities including but not limited to\n・Cash management\n・A/R and A/P management\n・Expense reimbursement\n・Journal entry\n・Fixed asset management\n・Monthly closing / Annual closing\n・Budget and forecast preparation\nHardskills\n- Completed commercial apprenticeship with a focus on finance and controlling\n- Further training in controlling (e.g., expert in accounting and controlling) desirable\n- SAP knowledge (FICO modules essential), additional SAP module knowledge such as PP, SD, MM advantageous\n- Very good knowledge of MS Office, especially Excel\n- Strong conceptual and analytical skills\n- High affinity for IT and applications\n- Several years of professional experience in controlling in a manufacturing company is an advantage\n- Good knowledge of accounting standards (Swiss, Gemany, Japan)\n- Business fluent German, English, and Japanese, both written and spoken\nSoftskills\n- Team spirit and high level of commitment\n- Ability to work independently with a structured approach\n- Strong service orientation\nWe offer you\n- An open and collaborative corporate culture\n- Freedom to contribute and develop ideas\n- Opportunities to participate in sports and social activities\n- Professional development and continuous learning opportunities\n- Comprehensive and career-focused onboarding\n- Quick decision-making paths and flat hierarchies\n- Transparent and open communication\n- Defined weeks of vacation (depending on the location)\nAdditional information\nWe look forward to receiving your complete application documents (CV, diplomas and employment references) via our career page.\nFor this position, we are focusing on direct applications and are not working with external agencies. Any dossiers submitted by agencies will not be processed.\nFor questions please contact Viviane Braxton.",
-      "descriptionByLocale": {
-        "it": "Fondata nel 1968, SKAN è un pioniere nell'attrezzatura da cleanroom e nello sviluppo di isolatori per l'industria farmaceutica. I prodotti innovativi, soluzioni su misura e un'efficace organizzazione di servizi hanno reso SKAN un leader di mercato e un partner chiave per i laboratori di industria e ricerca.\nPanoramica\nStiamo cercando un esperto contabile finanziario per aderire al nostro team Finance & Controlling (FICO). Il team FICO è responsabile della finanza e del controllo delle questioni relative alle entità di SKAN. Ubicazione o Allschwil, Svizzera o Görlitz, Germania.\nresponsabilità\nContabilità finanziaria per vari enti, inclusi ma non limitati\n・Gestione dei contatti\nGestione A/R e A/P\n・Rimborso spese\n・Introduzione\n・Gestione patrimoniale\n・Chiusura mensile / Chiusura annuale\n・Costruire e prevedere la preparazione\nHardskills\n- Apprendistato commerciale completo con un focus sulla finanza e il controllo\n- Un'ulteriore formazione nel controllo (ad esempio, esperto in contabilità e controllo) auspicabile\n- SAP Knowledge (FICO moduli essenziali), ulteriori conoscenze del modulo SAP come PP, SD, MM vantaggiosa\n- Conoscenza molto buona di MS Office, in particolare Excel\n- Forte capacità concettuali e analitiche\n- Alta affinità per IT e applicazioni\n- Diversi anni di esperienza professionale nel controllo in una società di produzione è un vantaggio\n- Buona conoscenza degli standard contabili (Swiss, Gemany, Giappone)\n- Commercio fluente tedesco, inglese e giapponese, sia scritto che parlato\nSoftskills\n- Spirito di squadra e alto livello di impegno\n- Capacità di lavorare indipendentemente con un approccio strutturato\n- Forte orientamento al servizio\nVi offriamo\n- Una cultura aziendale aperta e collaborativa\n- Libertà di contribuire e sviluppare idee\n- Opportunità di partecipare alle attività sportive e sociali\n- Sviluppo professionale e opportunità di apprendimento continuo\n- Integrato e orientato alla carriera a bordo\n- Rapidi percorsi decisionali e gerarchie piatte\n- Comunicazione trasparente e aperta\n- Settimane definite di vacanza (a seconda della posizione)\nUlteriori informazioni\nNon vediamo l'ora di ricevere i vostri documenti applicativi completi (CV, diplomi e riferimenti di lavoro) attraverso la nostra pagina di carriera.\nPer questa posizione, ci concentriamo sulle applicazioni dirette e non stiamo lavorando con le agenzie esterne. Eventuali dossier presentati dalle agenzie non saranno trattati.\nPer domande si prega di contattare Viviane Braxton.",
-        "en": "Founded in 1968, SKAN is a pioneer in cleanroom equipment and the development of isolators for the pharmaceutical industry. Innovative products, tailor-made solutions and an effective service organization have made SKAN a market leader and a key partner to industry and research laboratories.\nOverview\nWe are looking for an experienced Financial Accountant to join our Finance & Controlling (FICO) team. The FICO team is responsible for finance and controlling matters relating to SKAN's entities. Location either Allschwil, Switzerland or Görlitz, Germany.\nResponsibilities\nFinancial accounting for various entities including but not limited to\n・Cash management\n・A/R and A/P management\n・Expense reimbursement\n・Journal entry\n・Fixed asset management\n・Monthly closing / Annual closing\n・Budget and forecast preparation\nHardskills\n- Completed commercial apprenticeship with a focus on finance and controlling\n- Further training in controlling (e.g., expert in accounting and controlling) desirable\n- SAP knowledge (FICO modules essential), additional SAP module knowledge such as PP, SD, MM advantageous\n- Very good knowledge of MS Office, especially Excel\n- Strong conceptual and analytical skills\n- High affinity for IT and applications\n- Several years of professional experience in controlling in a manufacturing company is an advantage\n- Good knowledge of accounting standards (Swiss, Gemany, Japan)\n- Business fluent German, English, and Japanese, both written and spoken\nSoftskills\n- Team spirit and high level of commitment\n- Ability to work independently with a structured approach\n- Strong service orientation\nWe offer you\n- An open and collaborative corporate culture\n- Freedom to contribute and develop ideas\n- Opportunities to participate in sports and social activities\n- Professional development and continuous learning opportunities\n- Comprehensive and career-focused onboarding\n- Quick decision-making paths and flat hierarchies\n- Transparent and open communication\n- Defined weeks of vacation (depending on the location)\nAdditional information\nWe look forward to receiving your complete application documents (CV, diplomas and employment references) via our career page.\nFor this position, we are focusing on direct applications and are not working with external agencies. Any dossiers submitted by agencies will not be processed.\nFor questions please contact Viviane Braxton.",
-        "de": "SKAN wurde 1968 gegründet und ist ein Pionier in der Reinraumausstattung und der Entwicklung von Isolatoren für die Pharmaindustrie. Innovative Produkte, maßgeschneiderte Lösungen und eine effektive Serviceorganisation haben SKAN zum Marktführer und wichtigen Partner für Industrie und Forschungslabore gemacht.\nÜbersicht\nWir suchen einen erfahrenen Finanzbuchhalter, der unserem Finance & Controlling (FICO) Team beitritt. Das FICO-Team ist für die Finanzierung und Kontrolle der Unternehmen von SKAN verantwortlich. Standort entweder Allschwil, Schweiz oder Görlitz, Deutschland.\nZuständigkeiten\nFinanzbuchhaltung für verschiedene Unternehmen, einschließlich, aber nicht beschränkt auf\n• Cash Management\n・A/R und A/P Management\n• Kostenerstattung\n・Journaleintrag\n・Fixed Asset Management\n・Monatsschluss / Jahresschluss\n• Budget und Prognosevorbereitung\nHardskills\n- Absolvierte kaufmännische Ausbildung mit Schwerpunkt Finanzen und Controlling\n- Weiterbildung im Controlling (z.B. Experte für Accounting und Controlling) wünschenswert\n- SAP-Wissen (FICO-Module unerlässlich), zusätzliche SAP-Modulkenntnisse wie PP, SD, MM vorteilhaft\n- Sehr gute Kenntnisse von MS Office, insbesondere Excel\n- Starke konzeptionelle und analytische Fähigkeiten\n- Hohe Affinität für IT und Anwendungen\n- Mehrjährige Berufserfahrung im Controlling in einem produzierenden Unternehmen ist von Vorteil\n- Gute Kenntnisse der Rechnungslegungsstandards (Schweizer, Gemany, Japan)\n- Business fließend Deutsch, Englisch und Japanisch, beide geschrieben und gesprochen\nSoftskills\n- Teamgeist und hohes Engagement\n- Fähigkeit, unabhängig mit einem strukturierten Ansatz zu arbeiten\n- Starke Serviceorientierung\nWir bieten Ihnen\n- Eine offene und kollaborative Unternehmenskultur\n- Freiheit, Ideen einzubringen und zu entwickeln\n- Möglichkeiten zur Teilnahme an sportlichen und sozialen Aktivitäten\n- Berufliche Entwicklung und kontinuierliche Lernmöglichkeiten\n- Umfassendes und karriereorientiertes Onboarding\n- Schnelle Entscheidungswege und flache Hierarchien\n- Transparente und offene Kommunikation\n- Definierte Urlaubswochen (abhängig vom Standort)\nZusätzliche Angaben\nWir freuen uns auf Ihre vollständigen Bewerbungsunterlagen (Lebenslauf, Diplome und Arbeitsbezüge) über unsere Karriereseite.\nFür diese Position konzentrieren wir uns auf direkte Anwendungen und arbeiten nicht mit externen Agenturen zusammen. Von Agenturen eingereichte Dossiers werden nicht bearbeitet.\nBei Fragen wenden Sie sich bitte an Viviane Braxton.",
-        "fr": "Fondé en 1968, SKAN est un pionnier dans les équipements propres et le développement d'isoleurs pour l'industrie pharmaceutique. Des produits innovants, des solutions sur mesure et une organisation de services efficace ont fait de SKAN un leader du marché et un partenaire clé de l'industrie et des laboratoires de recherche.\nAperçu général\nNous recherchons un comptable financier expérimenté pour rejoindre notre équipe Finance & Contrôle (FICO). L'équipe du FICO est responsable du financement et du contrôle des questions relatives aux entités de SKAN. Lieu : Allschwil, Suisse ou Görlitz, Allemagne.\nResponsabilités\nComptabilité financière de diverses entités, y compris\n・Gestion des liquidités\n:: Gestion A/R et A/P\n:: Remboursement des dépenses\n・Entrée officielle\n・Gestion des actifs fixes\n・ Clôture mensuelle / Clôture annuelle\n・Préparation du budget et des prévisions\nCrèches\n- Apprentissage commercial terminé avec un accent sur la finance et le contrôle\n- Une formation complémentaire au contrôle (par exemple, expert en comptabilité et contrôle) souhaitable\n- Connaissances SAP (modules FICO essentiels), connaissances supplémentaires du module SAP telles que PP, SD, MM avantageux\n- Très bonne connaissance de MS Office, en particulier Excel\n- Fortes compétences conceptuelles et analytiques\n- Haute affinité pour l'informatique et les applications\n- Plusieurs années d'expérience professionnelle dans le contrôle dans une entreprise de fabrication est un avantage\n- Bonne connaissance des normes comptables (Suisse, Gemany, Japon)\n- Affaires couramment allemand, anglais et japonais, écrits et parlés\nCompétences diverses\n- Esprit d'équipe et haut niveau d'engagement\n- Capacité de travailler de manière indépendante selon une approche structurée\n- Une forte orientation vers les services\nNous vous offrons\n- Une culture d'entreprise ouverte et collaborative\n- Liberté de contribuer et de développer des idées\n- Possibilités de participer aux activités sportives et sociales\n- Développement professionnel et possibilités d'apprentissage continu\n- Compréhension et orientation professionnelle\n- Voies de décision rapides et hiérarchies plates\n- Communication transparente et ouverte\n- Semaines de vacances définies (selon l'emplacement)\nInformations complémentaires\nNous sommes impatients de recevoir vos documents de candidature complets (CV, diplômes et références professionnelles) via notre page carrière.\nPour cette position, nous nous concentrons sur les applications directes et ne travaillons pas avec des organismes externes. Les dossiers soumis par les agences ne seront pas traités.\nPour toute question, veuillez contacter Viviane Braxton."
-      },
-      "location": "Allschwil",
-      "canton": "BL",
-      "url": "https://jobs.skan.com/job/allschwil-financial-accountant-100/1378782457",
-      "source": "SKAN AG Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:21:31.300Z",
-      "addressLocality": "Allschwil",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4123",
-      "streetAddress": "Kreuzstrasse 5",
-      "category": "Amministrazione",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.skan.com/job/allschwil-financial-accountant-100/1378782457",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "financial-accountant-100-allschwil-skan-com-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "financial-accountant-100-allschwil-skan-com-ch"
-        ],
-        "en": [
-          "financial-accountant-100-allschwil-skan-com-ch"
-        ],
-        "de": [
-          "financial-accountant-100-allschwil-skan-com-ch"
-        ],
-        "fr": [
-          "financial-accountant-100-allschwil-skan-com-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T15:28:31.876Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "SKAN AG",
-        "streetAddress": "Kreuzstrasse 5",
-        "postalCode": "4123",
-        "registeredName": "Skan AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "4123",
-        "addressLocality": "Allschwil",
-        "addressRegion": "BL",
-        "checkedAt": "2026-11-09T15:43:20.118Z"
-      },
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T23:21:31.300Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T10:41:29.295Z"
     }
   ]
 }

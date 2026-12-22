@@ -1,10 +1,10 @@
 {
   "key": "unidistance-ch",
   "label": "UniDistance Suisse",
-  "generatedAt": "2026-12-21T23:24:41.551Z",
-  "total": 2,
-  "discovered": 3,
-  "parsed": 2,
+  "generatedAt": "2026-12-22T11:33:12.070Z",
+  "total": 3,
+  "discovered": 4,
+  "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "unidistance-ch",
@@ -12,7 +12,7 @@
       "https://fernuni.ch/jobs"
     ],
     "phase": "detail",
-    "pages": 4,
+    "pages": 5,
     "httpStatuses": [
       {
         "status": 200,
@@ -21,6 +21,10 @@
       {
         "status": 200,
         "url": "https://fernuni.ch/jobs/mehr/assistant-e-doctorant-e-de-recherche-et-denseignement-en-droit-international-droit-europeen-70"
+      },
+      {
+        "status": 200,
+        "url": "https://fernuni.ch/jobs/mehr/lehr-forschungsassistent-staats-verwaltungsrecht"
       },
       {
         "status": 200,
@@ -39,23 +43,70 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 2,
-  "detailCandidates": 3,
+  "written": 3,
+  "detailCandidates": 4,
   "detailGone": 0,
   "detailRejected": 1,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 10123,
-  "avgDurationMs": 10123,
+  "durationMs": 50219,
+  "avgDurationMs": 50219,
   "durationHistory": [
-    10123
+    50219
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "id": "unidistance-ch-a7e68ef5bce3",
+      "slug": "lehr-e-forschungsassistent-in-staats-e-verwaltungsrecht-60-80-unidistance-suisse-brig",
+      "company": "UniDistance Suisse",
+      "companyKey": "unidistance-ch",
+      "companyDomain": "fernuni.ch",
+      "title": "Lehr- und Forschungsassistent/in - Staats- und Verwaltungsrecht (60 – 80 %)",
+      "location": "Brig (teilweise Telearbeit möglich) | Arbeitsbeginn: 1",
+      "canton": "VS",
+      "url": "https://fernuni.ch/jobs/mehr/lehr-forschungsassistent-staats-verwaltungsrecht",
+      "source": "UniDistance Suisse Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:32:27.270Z",
+      "addressLocality": "Brig",
+      "addressRegion": "VS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3900",
+      "streetAddress": "Brig",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://fernuni.ch/jobs/mehr/lehr-forschungsassistent-staats-verwaltungsrecht",
+      "needsRetranslation": true,
+      "salaryMin": 48400,
+      "salaryMax": 73200,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T11:32:27.270Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T11:32:27.270Z",
+      "_qualityScore": 89,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 19,
+        "completeness": 23
+      }
+    }
+  ],
   "updatedJobs": [
     {
       "id": "unidistance-ch-a0fe6cb42cc1",
@@ -69,7 +120,7 @@
       "url": "https://fernuni.ch/jobs/mehr/faculty-manager-geschichte-befristet",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:24:35.549Z",
+      "crawledAt": "2026-12-22T11:32:27.275Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -92,7 +143,7 @@
       "salaryMax": 75900,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T23:24:35.549Z",
+      "validThrough": "2027-02-07T11:32:27.275Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -114,7 +165,7 @@
       "url": "https://fernuni.ch/jobs/mehr/3-doktorandinnen-in-geschichte",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:24:35.540Z",
+      "crawledAt": "2026-12-22T11:32:27.273Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -138,7 +189,7 @@
       "salaryMax": 91500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:24:35.540Z",
+      "validThrough": "2027-03-15T11:32:27.273Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -151,5 +202,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

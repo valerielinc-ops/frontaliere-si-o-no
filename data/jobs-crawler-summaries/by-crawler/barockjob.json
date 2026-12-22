@@ -1,7 +1,7 @@
 {
   "key": "barockjob",
   "label": "Barock Job AG",
-  "generatedAt": "2026-12-21T23:26:06.435Z",
+  "generatedAt": "2026-12-22T11:33:30.222Z",
   "total": 1,
   "discovered": 25,
   "parsed": 21,
@@ -138,10 +138,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 36358,
-  "avgDurationMs": 36358,
+  "durationMs": 32150,
+  "avgDurationMs": 32150,
   "durationHistory": [
-    36358
+    32150
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -157,7 +157,7 @@
       "url": "https://barockjob.ch/jobs/2026/11/23/carrosserie-maler-lackierer-in",
       "source": "Barock Job AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:25:57.071Z",
+      "crawledAt": "2026-12-22T11:33:26.122Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -180,7 +180,7 @@
       "salaryMax": 116500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:25:57.071Z",
+      "validThrough": "2027-01-21T11:33:26.122Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -193,5 +193,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }
