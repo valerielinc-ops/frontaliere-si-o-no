@@ -1,7 +1,7 @@
 {
   "crawlerKey": "privatklinik-meiringen",
-  "assembledAt": "2026-12-21T22:27:57.638Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:11:53.379Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "privatklinik-meiringen-e49253db5204",
@@ -35,7 +35,7 @@
       "url": "https://my.jobalino.ch/job/035950189120e31370e457a0629fb201/studium-pflege-hf-jaehrlich-im-maerz-und-september",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:45.595Z",
+      "crawledAt": "2026-12-22T11:11:49.076Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -65,6 +65,12 @@
         "it": [
           "studium-pflege-hf-jahrlich-im-marz-und-september-100-privatklinik-meiringen-meiringen",
           "studium-pflege-hf-jahrlich-im-marz-und-september-privatklinik-meiringen-meiringen"
+        ],
+        "en": [
+          "studium-pflege-hf-jahrlich-im-marz-und-september-100-privatklinik-meiringen-meiringen"
+        ],
+        "fr": [
+          "studium-pflege-hf-jahrlich-im-marz-und-september-100-privatklinik-meiringen-meiringen"
         ]
       },
       "firstSeenAt": "2026-05-19T14:36:50.263Z",
@@ -83,7 +89,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:45.595Z",
+      "validThrough": "2027-01-21T11:11:49.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +124,7 @@
       "url": "https://my.jobalino.ch/job/453571095a143d4e14101543b66c1a32/praxismodul-wahlpflicht-oder-zusatzmodul-b-fuer-studierende-bachelor-of-science-in-pflege",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:45.299Z",
+      "crawledAt": "2026-12-22T11:11:48.781Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -145,6 +151,12 @@
       "previousSlugsByLocale": {
         "it": [
           "praxismodul-wahlpflicht-oder-zusatzmodul-b-fur-studierende-bachelor-of-science-in-pflege"
+        ],
+        "en": [
+          "praxismodul-wahlpflicht-oder-zusatzmodul-b-fur-studierende-bachelor-of-science-in-pflege"
+        ],
+        "fr": [
+          "praxismodul-wahlpflicht-oder-zusatzmodul-b-fur-studierende-bachelor-of-science-in-pflege"
         ]
       },
       "firstSeenAt": "2026-05-19T14:36:50.847Z",
@@ -163,7 +175,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:45.299Z",
+      "validThrough": "2027-01-21T11:11:48.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +210,7 @@
       "url": "https://my.jobalino.ch/job/9791b7322d221f506716e491e148c9f5/dipl-pflegefachperson-hf-fh-fuer-pflegepool-tiefprozentige-teilzeitpensen-moeglich",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:45.001Z",
+      "crawledAt": "2026-12-22T11:11:48.490Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -261,7 +273,11 @@
           "dipl-pflegefachperson-hf-fh-fur-pflegepool-tiefprozentige-teilzeitpensen-moglich"
         ],
         "fr": [
-          "dipl-specialiste-des-soins-hf-dipl-specialiste-des-soins-hf-pour-piscine-d-infirmieres-stylos-a-temps-partiel-depressifs"
+          "dipl-specialiste-des-soins-hf-dipl-specialiste-des-soins-hf-pour-piscine-d-infirmieres-stylos-a-temps-partiel-depressifs",
+          "dipl-pflegefachperson-hf-fh-fur-pflegepool-tiefprozentige-teilzeitpensen-moglich-20-100"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-fur-pflegepool-tiefprozentige-teilzeitpensen-moglich-20-100"
         ]
       },
       "previousSlugs": [
@@ -287,7 +303,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:45.001Z",
+      "validThrough": "2027-01-21T11:11:48.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -321,7 +337,7 @@
       "url": "https://my.jobalino.ch/job/21fcff0838b51d164628c2cdf9a9e195/assistenzaerztin-assistenzarzt-fuer-das-zentrum-fuer-alterspsychiatrie_1847",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:44.700Z",
+      "crawledAt": "2026-12-22T11:11:48.190Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -381,7 +397,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:44.700Z",
+      "validThrough": "2027-01-21T11:11:48.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -416,7 +432,7 @@
       "url": "https://my.jobalino.ch/job/dafa113a80264a41153d356dae4d1be2/dipl-pflegefachperson-hf-fh-schwerpunkt-akutaufnahme-offen-und-geschuetzt",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:44.368Z",
+      "crawledAt": "2026-12-22T11:11:47.893Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -473,7 +489,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:44.368Z",
+      "validThrough": "2027-01-21T11:11:47.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -508,7 +524,7 @@
       "url": "https://my.jobalino.ch/job/b6e0739784a24d866d1592eb56304071/dipl-pflegefachperson-hf-fh-mit-der-zusatzfunktion-stv-schwerpunktleiter-in",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:44.076Z",
+      "crawledAt": "2026-12-22T11:11:47.590Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -541,6 +557,12 @@
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-mit-der-zusatzfunktion-stv-schwerpunktleiter-in-privatklinik"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-mit-der-zusatzfunktion-stv-schwerpunktleiter-in-80-100"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-mit-der-zusatzfunktion-stv-schwerpunktleiter-in-80-100"
         ]
       },
       "firstSeenAt": "2026-08-31T17:21:38.145Z",
@@ -559,7 +581,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:44.076Z",
+      "validThrough": "2027-01-21T11:11:47.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -594,7 +616,7 @@
       "url": "https://my.jobalino.ch/job/86210ca400ffbe80d0e35c01ce0c2d88/dipl-pflegefachperson-hf-fh-mit-der-zusatzfunktion-fachverantwortliche-r",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:43.784Z",
+      "crawledAt": "2026-12-22T11:11:47.293Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -627,6 +649,12 @@
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-mit-der-zusatzfunktion-fachverantwortliche-r-privatklinik"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-mit-der-zusatzfunktion-fachverantwortliche-r-80-100"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-mit-der-zusatzfunktion-fachverantwortliche-r-80-100"
         ]
       },
       "firstSeenAt": "2026-06-05T22:39:46.469Z",
@@ -645,7 +673,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:43.784Z",
+      "validThrough": "2027-01-21T11:11:47.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -680,7 +708,7 @@
       "url": "https://my.jobalino.ch/job/ced8215d1bcbd5baaf8136f3ad50439e/dipl-pflegefachperson-hf-fh-zentrum-fuer-stressfolgeerkrankungen-burnout",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:43.489Z",
+      "crawledAt": "2026-12-22T11:11:46.994Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -736,7 +764,7 @@
       },
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:27:43.489Z",
+      "validThrough": "2027-02-11T11:11:46.994Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -770,7 +798,7 @@
       "url": "https://my.jobalino.ch/job/5f4892eda56765ec984926533ddab18a/dipl-pflegefachperson-hf-fh-psychiatriezentrum-fuer-junge-erwachsene-pzje",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:43.195Z",
+      "crawledAt": "2026-12-22T11:11:46.690Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -808,7 +836,11 @@
           "dipl-pflegefachperson-hf-fh-psychiatriezentrum-fur-junge-erwachsene-pzje-privatklinik"
         ],
         "en": [
-          "diet-cook-diet-cook-m-f-d-80-100-klinik-schonberg-ag-gunten"
+          "diet-cook-diet-cook-m-f-d-80-100-klinik-schonberg-ag-gunten",
+          "dipl-pflegefachperson-hf-fh-psychiatriezentrum-fur-junge-erwachsene-pzje-80-100"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-psychiatriezentrum-fur-junge-erwachsene-pzje-80-100"
         ]
       },
       "previousSlugs": [
@@ -837,7 +869,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:43.195Z",
+      "validThrough": "2027-01-21T11:11:46.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -872,7 +904,7 @@
       "url": "https://my.jobalino.ch/job/93216b18db5fd33fb182b185509b1d31/dipl-pflegefachperson-hf-fh-vorwiegend-nachtdienst-zentrum-des-alpes-prive",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:42.883Z",
+      "crawledAt": "2026-12-22T11:11:46.387Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -905,6 +937,12 @@
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-vorwiegend-nachtdienst-zentrum-des-alpes-prive-privatklinik"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-vorwiegend-nachtdienst-zentrum-des-alpes-prive-60-100"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-vorwiegend-nachtdienst-zentrum-des-alpes-prive-60-100"
         ]
       },
       "firstSeenAt": "2026-07-29T22:25:07.818Z",
@@ -923,7 +961,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:42.883Z",
+      "validThrough": "2027-01-21T11:11:46.387Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -957,7 +995,7 @@
       "url": "https://my.jobalino.ch/job/92ed61cdc7e5aac7cba5729b9d507abc/co-schwerpunktleiter-in",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:42.590Z",
+      "crawledAt": "2026-12-22T11:11:46.070Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -993,6 +1031,12 @@
         "de": [
           "co-schwerpunkteleiter-in-80-100-privatklinik-meiringen-meiringen",
           "co-schwerpunktleiter-in-privatklinik-meiringen-meiringen"
+        ],
+        "en": [
+          "co-schwerpunktleiter-in-80-100-privatklinik-meiringen-meiringen"
+        ],
+        "fr": [
+          "co-schwerpunktleiter-in-80-100-privatklinik-meiringen-meiringen"
         ]
       },
       "firstSeenAt": "2026-10-03T09:28:36.441Z",
@@ -1011,7 +1055,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:42.590Z",
+      "validThrough": "2027-01-21T11:11:46.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1045,7 +1089,7 @@
       "url": "https://my.jobalino.ch/job/cf37866b5c1bd2a316279eeb9e662bf8/assistenzaerztin-assistenzarzt-fuer-psychiatrie-und-psychotherapie_9336",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:42.293Z",
+      "crawledAt": "2026-12-22T11:11:45.765Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1101,7 +1145,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:42.293Z",
+      "validThrough": "2027-01-21T11:11:45.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1135,7 +1179,7 @@
       "url": "https://my.jobalino.ch/job/1d991810344cccb46bd66587de7fb38a/sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich-psychiatrie",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:41.988Z",
+      "crawledAt": "2026-12-22T11:11:45.464Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1173,10 +1217,12 @@
           "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen"
         ],
         "en": [
-          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen"
+          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
+          "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich"
         ],
         "fr": [
-          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen"
+          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
+          "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich"
         ]
       },
       "firstSeenAt": "2026-05-21T12:59:31.442Z",
@@ -1195,7 +1241,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:41.988Z",
+      "validThrough": "2027-01-21T11:11:45.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1229,7 +1275,7 @@
       "url": "https://my.jobalino.ch/job/3af45a295054705430d0b0a7c91b1b13/assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:41.656Z",
+      "crawledAt": "2026-12-22T11:11:45.168Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1263,10 +1309,12 @@
           "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31"
         ],
         "en": [
-          "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31"
+          "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
+          "assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe-80"
         ],
         "fr": [
-          "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31"
+          "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
+          "assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe-80"
         ]
       },
       "previousSlugs": [
@@ -1290,7 +1338,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:27:41.656Z",
+      "validThrough": "2027-01-21T11:11:45.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1324,7 +1372,7 @@
       "url": "https://my.jobalino.ch/job/669ddff219e478114998d28e169dd40b/assistenzaerztin-assistenzarzt_8481",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:41.315Z",
+      "crawledAt": "2026-12-22T11:11:44.865Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1352,6 +1400,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-80-100-privatklinik-meiringen-thun"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-80-100-privatklinik-meiringen-thun"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-80-100-privatklinik-meiringen-thun"
         ]
       },
       "firstSeenAt": "2026-08-18T21:40:14.206Z",
@@ -1370,7 +1424,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:27:41.315Z",
+      "validThrough": "2027-03-10T11:11:44.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1404,7 +1458,7 @@
       "url": "https://my.jobalino.ch/job/eceb87a4db7dae31ac58f85b109b9414/physiotherapeut-in-hf-fh-bsc-msc_4140",
       "source": "Privatklinik Meiringen Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:27:41.003Z",
+      "crawledAt": "2026-12-22T11:11:44.570Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1440,6 +1494,12 @@
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-hf-fh-bsc-msc-50-70-privatklinik-meiringen-meiringen"
+        ],
+        "en": [
+          "physiotherapeut-in-hf-fh-bsc-msc-50-70-privatklinik-meiringen-meiringen"
+        ],
+        "fr": [
+          "physiotherapeut-in-hf-fh-bsc-msc-50-70-privatklinik-meiringen-meiringen"
         ]
       },
       "firstSeenAt": "2026-12-15T14:55:29.249Z",
@@ -1458,7 +1518,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:27:41.003Z",
+      "validThrough": "2027-03-15T11:11:44.570Z",
       "validThroughSource": "last-observed-window"
     }
   ]

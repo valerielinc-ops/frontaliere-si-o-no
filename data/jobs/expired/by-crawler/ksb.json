@@ -965,7 +965,6 @@
       "assistenzarzt-arztin-innere-medizin-ksb-ch-a4b60749",
       "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-63a758ff",
       "assistente-medico-medicina-interna-kantonsspital-baden-ksb-baden",
-      "assistenzarzt-arztin-innere-medizin-ksb-ch",
       "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-12ba3759",
       "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-6c3d1eea",
       "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-0ac8e78e",
@@ -1030,7 +1029,8 @@
       "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-8fe29edc",
       "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-1e09cc73",
       "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-7df40e79",
-      "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-638b9d8d"
+      "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-638b9d8d",
+      "assistenzarzt-arztin-innere-medizin-ksb-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1800,7 +1800,6 @@
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-85f170ba",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-63a758ff",
         "assistente-medico-medicina-interna-kantonsspital-baden-ksb-baden",
-        "assistenzarzt-arztin-innere-medizin-ksb-ch",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-12ba3759",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-6c3d1eea",
@@ -1838,7 +1837,8 @@
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-56d87aba",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-0a4f9e19",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-6d7902a9",
-        "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-ac68ada7"
+        "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-ac68ada7",
+        "assistenzarzt-arztin-innere-medizin-ksb-ch"
       ],
       "de": [
         "assistente-medico-medicina-interna-kantonsspital-baden-ksb-baden-168d6a64",
@@ -2224,7 +2224,6 @@
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-6ffdb0de",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-4ef8e594",
         "assistente-medico-medicina-interna-kantonsspital-baden-ksb-baden",
-        "assistenzarzt-arztin-innere-medizin-ksb-ch",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-afe1ba3b",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-0b14e29b",
@@ -2261,7 +2260,8 @@
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-feb41bfe",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-0af466d5",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-e1b8c376",
-        "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-638b9d8d"
+        "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-638b9d8d",
+        "assistenzarzt-arztin-innere-medizin-ksb-ch"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -3032,7 +3032,6 @@
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-85f170ba": "AG",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-63a758ff": "AG",
         "assistente-medico-medicina-interna-kantonsspital-baden-ksb-baden": "AG",
-        "assistenzarzt-arztin-innere-medizin-ksb-ch": "AG",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden": "AG",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-12ba3759": "AG",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-6c3d1eea": "AG",
@@ -3070,7 +3069,8 @@
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-56d87aba": "AG",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-0a4f9e19": "AG",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-6d7902a9": "AG",
-        "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-ac68ada7": "AG"
+        "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden-ac68ada7": "AG",
+        "assistenzarzt-arztin-innere-medizin-ksb-ch-a4b60749": "AG"
       },
       "de": {
         "assistente-medico-medicina-interna-kantonsspital-baden-ksb-baden-168d6a64": "AG",
@@ -3456,7 +3456,6 @@
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-6ffdb0de": "AG",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-4ef8e594": "AG",
         "assistente-medico-medicina-interna-kantonsspital-baden-ksb-baden": "AG",
-        "assistenzarzt-arztin-innere-medizin-ksb-ch": "AG",
         "assistant-physician-internal-medicine-kantonsspital-baden-ksb-baden": "AG",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-afe1ba3b": "AG",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-0b14e29b": "AG",
@@ -3493,7 +3492,8 @@
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-feb41bfe": "AG",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-0af466d5": "AG",
         "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-e1b8c376": "AG",
-        "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-638b9d8d": "AG"
+        "medecin-adjoint-medecine-interne-kantonsspital-baden-ksb-baden-638b9d8d": "AG",
+        "assistenzarzt-arztin-innere-medizin-ksb-ch-a4b60749": "AG"
       }
     },
     "postalCode": "5400",
@@ -5512,10 +5512,15 @@
         "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d"
       ],
       "en": [
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d",
         "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch"
       ],
       "fr": [
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d",
         "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch"
+      ],
+      "de": [
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d"
       ]
     },
     "postalCode": "5400",
@@ -5537,10 +5542,12 @@
         "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d": "AG"
       },
       "en": {
-        "dipl-nursing-woman-mann-hf-fh-paediatrics-60-100-kantonsspital-baden-ksb-baden-1f9c0ba1": "AG"
+        "dipl-nursing-woman-mann-hf-fh-paediatrics-60-100-kantonsspital-baden-ksb-baden-1f9c0ba1": "AG",
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d": "AG"
       },
       "fr": {
-        "dipl-femmes-allaitantes-en-hf-fh-pediatrie-60-100-kantonsspital-baden-ksb-baden-85d58838": "AG"
+        "dipl-femmes-allaitantes-en-hf-fh-pediatrie-60-100-kantonsspital-baden-ksb-baden-85d58838": "AG",
+        "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch-85f7517d": "AG"
       }
     }
   },
@@ -5768,14 +5775,16 @@
         "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610": "AG"
       },
       "en": {
-        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden": "AG"
+        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden": "AG",
+        "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610": "AG"
       },
       "de": {
         "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden-027426cb": "AG",
         "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610": "AG"
       },
       "fr": {
-        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden": "AG"
+        "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden": "AG",
+        "biomedizinische-r-analytiker-in-i-a-ksb-ch-a4815610": "AG"
       }
     }
   },

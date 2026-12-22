@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vontobel",
-  "assembledAt": "2026-12-20T23:00:25.330Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T11:11:47.181Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "vontobel-7604724ba14b",
@@ -35,7 +35,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/AML-Application-Engineer_9480",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:13.934Z",
+      "crawledAt": "2026-12-22T11:11:42.431Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:13.934Z",
+      "validThrough": "2027-01-21T11:11:42.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Avaloq---ACPR-Platform-Engineer--80-100--_9268-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:13.468Z",
+      "crawledAt": "2026-12-22T11:11:42.037Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -145,6 +145,12 @@
       "previousSlugsByLocale": {
         "it": [
           "avaloq-acpr-platform-engineer-80-100-vontobel-ch"
+        ],
+        "en": [
+          "avaloq-acpr-platform-engineer-80-100-vontobel-ch"
+        ],
+        "fr": [
+          "avaloq-acpr-platform-engineer-80-100-vontobel-ch"
         ]
       },
       "firstSeenAt": "2026-08-11T10:28:20.974Z",
@@ -164,7 +170,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:00:13.468Z",
+      "validThrough": "2027-01-28T11:11:42.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +205,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/Senior-RFP-Specialist--100--_9539-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:13.072Z",
+      "crawledAt": "2026-12-22T11:11:41.658Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -249,7 +255,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:00:13.072Z",
+      "validThrough": "2027-01-31T11:11:41.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +289,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Team-Lead-Software-Engineer-for-Process-Platforms_9545-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:12.679Z",
+      "crawledAt": "2026-12-22T11:11:41.279Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -308,6 +314,12 @@
       "previousSlugsByLocale": {
         "it": [
           "team-lead-software-engineer-for-process-platforms-vontobel-ch"
+        ],
+        "de": [
+          "team-lead-software-engineer-for-process-platforms-vontobel-ch"
+        ],
+        "fr": [
+          "team-lead-software-engineer-for-process-platforms-vontobel-ch"
         ]
       },
       "firstSeenAt": "2026-11-03T09:45:41.615Z",
@@ -327,7 +339,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:00:12.679Z",
+      "validThrough": "2027-02-01T11:11:41.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +374,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/AI-Security-Engineer_9151-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:12.287Z",
+      "crawledAt": "2026-12-22T11:11:40.901Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -387,6 +399,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ai-security-engineer-vontobel-ch"
+        ],
+        "de": [
+          "ai-security-engineer-vontobel-ch"
+        ],
+        "fr": [
+          "ai-security-engineer-vontobel-ch"
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:50.412Z",
@@ -406,7 +424,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:00:12.287Z",
+      "validThrough": "2027-02-08T11:11:40.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -441,7 +459,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Investment-Advisor_9608-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:11.897Z",
+      "crawledAt": "2026-12-22T11:11:40.521Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -494,7 +512,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T23:00:11.897Z",
+      "validThrough": "2027-02-11T11:11:40.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +547,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-44/Relationship-Manager-EAM_9612-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:11.500Z",
+      "crawledAt": "2026-12-22T11:11:40.144Z",
       "addressLocality": "Zürich / Gotthardstrasse 44",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -556,6 +574,12 @@
         "it": [
           "relationship-manager-eam-vontobel-ch",
           "responsabile-relazioni-eam-vontobel-zurich-gotthardstrasse-44"
+        ],
+        "de": [
+          "relationship-manager-eam-vontobel-ch"
+        ],
+        "fr": [
+          "relationship-manager-eam-vontobel-ch"
         ]
       },
       "firstSeenAt": "2026-10-19T09:59:21.259Z",
@@ -575,7 +599,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 44",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:00:11.500Z",
+      "validThrough": "2027-02-14T11:11:40.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -610,7 +634,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-44/Junior-Compliance-Officer-Digital-Assets-Crypto--100--_9646-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:11.105Z",
+      "crawledAt": "2026-12-22T11:11:39.778Z",
       "addressLocality": "Zürich / Gotthardstrasse 44",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -657,7 +681,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 44",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:00:11.105Z",
+      "validThrough": "2027-02-16T11:11:39.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +716,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Strategic-Business-Development-Key-Clients---Family-Offices_9252-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:10.712Z",
+      "crawledAt": "2026-12-22T11:11:39.402Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -721,10 +745,15 @@
           "strategic-business-development-key-clients-family-offices-dach-vontobel-ch"
         ],
         "de": [
-          "strategic-business-development-key-clients-family-offices-vontobel-ch"
+          "strategic-business-development-key-clients-family-offices-vontobel-ch",
+          "strategic-business-development-key-clients-family-offices-dach-vontobel-ch"
         ],
         "fr": [
-          "strategic-business-development-key-clients-family-offices-vontobel-ch"
+          "strategic-business-development-key-clients-family-offices-vontobel-ch",
+          "strategic-business-development-key-clients-family-offices-dach-vontobel-ch"
+        ],
+        "en": [
+          "strategic-business-development-key-clients-family-offices-dach-vontobel-ch"
         ]
       },
       "firstSeenAt": "2026-07-23T22:12:52.485Z",
@@ -744,7 +773,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:10.712Z",
+      "validThrough": "2027-01-21T11:11:39.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -778,7 +807,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/Business-Management-Specialist--DACH-business--100--_9361-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:10.319Z",
+      "crawledAt": "2026-12-22T11:11:39.025Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -803,6 +832,12 @@
       "previousSlugsByLocale": {
         "it": [
           "business-management-specialist-institutional-clients-dach-business-100-vontobel-ch"
+        ],
+        "de": [
+          "business-management-specialist-institutional-clients-dach-business-100-vontobel-ch"
+        ],
+        "fr": [
+          "business-management-specialist-institutional-clients-dach-business-100-vontobel-ch"
         ]
       },
       "firstSeenAt": "2026-08-31T17:19:50.193Z",
@@ -822,7 +857,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:00:10.319Z",
+      "validThrough": "2027-02-21T11:11:39.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -856,7 +891,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Quantitative-Risk-Specialist--Temporary---8-months-_9640",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:09.924Z",
+      "crawledAt": "2026-12-22T11:11:38.648Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -906,7 +941,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:00:09.924Z",
+      "validThrough": "2027-02-22T11:11:38.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,7 +975,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Business-Engineer---Quality---Rollout-Management-Digital-Client-Channels--80-100--_8362-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:09.513Z",
+      "crawledAt": "2026-12-22T11:11:38.282Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -965,6 +1000,12 @@
       "previousSlugsByLocale": {
         "it": [
           "business-analyst-e-banking-80-100-vontobel-ch"
+        ],
+        "en": [
+          "business-analyst-e-banking-80-100-vontobel-ch"
+        ],
+        "fr": [
+          "business-analyst-e-banking-80-100-vontobel-ch"
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:48.982Z",
@@ -984,7 +1025,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:09.513Z",
+      "validThrough": "2027-01-21T11:11:38.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1018,7 +1059,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Senior-Account-Manager_9580-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:09.118Z",
+      "crawledAt": "2026-12-22T11:11:37.906Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1065,7 +1106,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:00:09.118Z",
+      "validThrough": "2027-02-23T11:11:37.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1100,7 +1141,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Lugano--Via-Ferruccio-Pelli-1/Client-Associate_8901",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:08.729Z",
+      "crawledAt": "2026-12-22T11:11:37.528Z",
       "addressLocality": "Lugano / Via Ferruccio Pelli 1",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1128,6 +1169,9 @@
         ],
         "de": [
           "junior-relationship-manager-vontobel-ch"
+        ],
+        "fr": [
+          "junior-relationship-manager-vontobel-ch"
         ]
       },
       "firstSeenAt": "2026-09-07T23:40:55.209Z",
@@ -1147,7 +1191,7 @@
       "postalCode": "6900",
       "streetAddress": "Lugano / Via Ferruccio Pelli 1",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:08.729Z",
+      "validThrough": "2027-01-21T11:11:37.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1181,7 +1225,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Quant-Rates-Modelling-Analyst_9590-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:08.336Z",
+      "crawledAt": "2026-12-22T11:11:37.149Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1231,7 +1275,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:00:08.336Z",
+      "validThrough": "2027-03-01T11:11:37.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1265,7 +1309,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/GIPS---Benchmark-Analyst_9692-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:07.944Z",
+      "crawledAt": "2026-12-22T11:11:36.772Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1312,7 +1356,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:00:07.944Z",
+      "validThrough": "2027-03-01T11:11:36.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1347,7 +1391,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Credit-Officer-Swiss-Mortgages_9695-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:07.555Z",
+      "crawledAt": "2026-12-22T11:11:36.395Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1397,7 +1441,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:00:07.555Z",
+      "validThrough": "2027-03-02T11:11:36.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1432,7 +1476,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Lehrstelle-EFZ-als-Applikationsentwickler-in-in-Zurich_9100",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:07.152Z",
+      "crawledAt": "2026-12-22T11:11:36.018Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1457,6 +1501,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-efz-als-applikationsentwickler-in-in-zurich-vontobel-ch"
+        ],
+        "en": [
+          "lehrstelle-efz-als-applikationsentwickler-in-in-zurich-vontobel-ch"
+        ],
+        "fr": [
+          "lehrstelle-efz-als-applikationsentwickler-in-in-zurich-vontobel-ch"
         ]
       },
       "salaryMin": 71000,
@@ -1475,7 +1525,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:00:07.152Z",
+      "validThrough": "2027-03-03T11:11:36.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1510,7 +1560,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Senior-Estate-Planner--Focus-Romandie--80-100--_9600-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:06.755Z",
+      "crawledAt": "2026-12-22T11:11:35.641Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1560,7 +1610,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:00:06.755Z",
+      "validThrough": "2027-03-04T11:11:35.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1594,7 +1644,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Fullstack-SW-Engineer-E-Banking_9360-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:06.327Z",
+      "crawledAt": "2026-12-22T11:11:35.273Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1622,10 +1672,12 @@
           "senior-full-stack-sw-engineer-e-banking-vontobel-ch"
         ],
         "en": [
-          "fullstack-sw-engineer-e-banking-vontobel-ch"
+          "fullstack-sw-engineer-e-banking-vontobel-ch",
+          "senior-full-stack-sw-engineer-e-banking-vontobel-ch"
         ],
         "fr": [
-          "fullstack-sw-engineer-e-banking-vontobel-ch"
+          "fullstack-sw-engineer-e-banking-vontobel-ch",
+          "senior-full-stack-sw-engineer-e-banking-vontobel-ch"
         ]
       },
       "previousSlugs": [
@@ -1649,7 +1701,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:06.327Z",
+      "validThrough": "2027-01-21T11:11:35.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1683,7 +1735,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Portfolio-Manager-Vontobel-SFA--80-100--_9616-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:05.936Z",
+      "crawledAt": "2026-12-22T11:11:34.893Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1733,7 +1785,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:00:05.936Z",
+      "validThrough": "2027-03-10T11:11:34.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1768,7 +1820,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-8/Digital-Growth-and-Web-Publishing-Manager_9521-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:05.543Z",
+      "crawledAt": "2026-12-22T11:11:34.527Z",
       "addressLocality": "Zürich / Genferstrasse 8",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1796,10 +1848,12 @@
           "senior-digital-marketing-manager-vontobel-ch"
         ],
         "de": [
-          "digital-growth-and-web-publishing-manager-vontobel-ch"
+          "digital-growth-and-web-publishing-manager-vontobel-ch",
+          "senior-digital-marketing-manager-vontobel-ch"
         ],
         "fr": [
-          "digital-growth-and-web-publishing-manager-vontobel-ch"
+          "digital-growth-and-web-publishing-manager-vontobel-ch",
+          "senior-digital-marketing-manager-vontobel-ch"
         ]
       },
       "previousSlugs": [
@@ -1823,7 +1877,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 8",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:00:05.543Z",
+      "validThrough": "2027-01-21T11:11:34.527Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1858,7 +1912,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Head-Service-Center-IT_9651-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:05.149Z",
+      "crawledAt": "2026-12-22T11:11:34.152Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1905,7 +1959,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:00:05.149Z",
+      "validThrough": "2027-03-16T11:11:34.152Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1940,7 +1994,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Transactional----Regulatory-Tax---Working-Student_9681-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:04.757Z",
+      "crawledAt": "2026-12-22T11:11:33.775Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1990,7 +2044,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:00:04.757Z",
+      "validThrough": "2027-03-17T11:11:33.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2025,7 +2079,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-8/XMLNAME-1st-Level-Front-Support-Specialist--1-Year-Fixed-Term-Position-_9588-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:04.375Z",
+      "crawledAt": "2026-12-22T11:11:33.396Z",
       "addressLocality": "Zürich / Genferstrasse 8",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2075,7 +2129,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 8",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:00:04.375Z",
+      "validThrough": "2027-03-17T11:11:33.396Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2109,7 +2163,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Know-Your-Customer--KYC--Specialist--Temporary-until-15-Dec-2027-_9738-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:03.968Z",
+      "crawledAt": "2026-12-22T11:11:33.017Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2159,7 +2213,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:00:03.968Z",
+      "validThrough": "2027-03-18T11:11:33.017Z",
       "validThroughSource": "last-observed-window"
     }
   ]

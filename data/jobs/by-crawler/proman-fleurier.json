@@ -1,7 +1,7 @@
 {
   "crawlerKey": "proman-fleurier",
-  "assembledAt": "2026-12-21T22:29:57.965Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:13:33.547Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "proman-fleurier-5d8fd7f6d8a8",
@@ -35,7 +35,7 @@
       "url": "https://www.proman-group.ch/job/26481/Constructeurtrice-metallique-CFC-Atelier-Pose-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.912Z",
+      "crawledAt": "2026-12-22T11:13:29.406Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:29:50.912Z",
+      "validThrough": "2027-03-08T11:13:29.406Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.proman-group.ch/job/26548/Acheteur-confirme-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.911Z",
+      "crawledAt": "2026-12-22T11:13:29.405Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -171,6 +171,12 @@
       "previousSlugsByLocale": {
         "it": [
           "acheteur-confirme-h-f-la-chaux-de-fonds-proman-d8bbba6b"
+        ],
+        "en": [
+          "acheteur-confirme-h-f-la-chaux-de-fonds-proman-d8bbba6b"
+        ],
+        "de": [
+          "acheteur-confirme-h-f-la-chaux-de-fonds-proman-d8bbba6b"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.139Z",
@@ -190,202 +196,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.911Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-93884a65d909",
-      "slug": "tecnico-della-qualita-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-93884a65",
-      "slugByLocale": {
-        "it": "tecnico-della-qualita-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-93884a65",
-        "en": "quality-technician-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-93884a65",
-        "de": "qualitatstechniker-m-w-d-proman-bm-emploi-sa-fleurier-val-de-travers-93884a65",
-        "fr": "technicien-qualite-h-f-x-val-de-travers-proman-93884a65"
-      },
-      "slugDisambiguator": "93884a65",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Technicien qualité (H/F/X)",
-      "titleByLocale": {
-        "it": "Tecnico della qualità (H/F/X)",
-        "en": "Quality Technician (m/f/x)",
-        "de": "Qualitätstechniker (m/w/d)",
-        "fr": "Technicien qualité (H/F/X)"
-      },
-      "description": "Technicien qualité (H/F/X)\nTechnicien qualité (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Diplôme en tant qu'Ingénieur ou formation jugée équivalente\n- Expérience de minimum 2 ans dans le domaine, secteur de l'horlogerie un plus\n- Maîtrise de logiciel de programmation 3D\n- Excellentes aptitudes en lecture de plans et en cotation ISO\n- Bonnes connaissances des outils qualité et statistiques de suivi de production\n- Maitrise des règles de métrologie et de qualité\nVos tâches\n- Effectuer les contrôles de conformité/contrôles spécifiques à chaque demande de client\n- Valider les préséries et les encours de séries spécifiques\n- Réaliser et modifier les programmes de contrôle 3D\n- Identifier et enregistrer les moyens de contrôles dans une base de données\n- Assurer la conformité des pièces en production et le suivi périodique\n- Veiller à la bonne utilisation des moyens par les collaborateurs\n- Analyser et mettre en place des actions d'améliorations dans les ateliers\nDate de début\nDe suite\nRéférence\n5120-100717-113-1\nPersonne de contact\nLaetitia Dengler\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Tecnico della qualità (M/F/X)\n\nPubblicato il 11.12.2026\n\n- posto\nVal di Travers\n- Tipo di posizione\nTemporaneo - Risolto\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Diploma di Ingegnere o formazione ritenuta equivalente\n- Esperienza minima di 2 anni nel settore, settore orologeria costituisce un plus\n- Padronanza dei software di programmazione 3D\n- Eccellenti capacità di lettura del piano e di classificazione ISO\n- Buona conoscenza degli strumenti di qualità e delle statistiche di monitoraggio della produzione\n- Padronanza della metrologia e delle regole di qualità\n\nI tuoi compiti\n\n- Effettuare verifiche/verifiche di conformità specifiche per ciascuna richiesta del cliente\n- Convalidare le pre-serie e le serie specifiche in circolazione\n- Crea e modifica programmi di controllo 3D\n- Identificare e registrare i mezzi di controllo in un database\n- Garantire la conformità delle parti in produzione e il monitoraggio periodico\n- Garantire il corretto utilizzo delle risorse da parte dei dipendenti\n- Analizzare e implementare azioni di miglioramento nei workshop\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-113-1\n\nReferente\n\nLetitia Dengler\n\nCondividi",
-        "en": "Quality Technician (M/F/X)\n\nPublished on 11.12.2026\n\n- place\nVal de Travers\n- Position type\nTemporary - Fixed\n- Activity rate\n100 %\n\nYour profile\n\n- Diploma as an Engineer or training considered equivalent\n- Minimum 2 years experience in the field, watchmaking sector a plus\n- Mastery of 3D programming software\n- Excellent plan reading and ISO rating skills\n- Good knowledge of quality tools and production monitoring statistics\n- Mastery of metrology and quality rules\n\nYour tasks\n\n- Carry out compliance checks/checks specific to each customer request\n- Validate pre-series and specific series outstandings\n- Create and modify 3D control programs\n- Identify and record the means of control in a database\n- Ensure the conformity of parts in production and periodic monitoring\n- Ensure the proper use of resources by employees\n- Analyze and implement improvement actions in the workshops\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-113-1\n\nContact person\n\nLetitia Dengler\n\nShare on",
-        "de": "Qualitätstechniker (M/W/X)\n\nVeröffentlicht am 11.12.2026\n\n- Ort\nVal de Travers\n- Positionstyp\nVorübergehend – Behoben\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- Diplom als Ingenieur oder gleichwertige Ausbildung\n- Mindestens 2 Jahre Erfahrung in diesem Bereich, Uhrenbranche von Vorteil\n- Beherrschung der 3D-Programmiersoftware\n- Hervorragende Fähigkeiten im Planlesen und in der ISO-Bewertung\n- Gute Kenntnisse über Qualitätswerkzeuge und Produktionsüberwachungsstatistiken\n- Beherrschung der Messtechnik und Qualitätsregeln\n\nIhre Aufgaben\n\n- Führen Sie für jede Kundenanfrage spezifische Compliance-Prüfungen/Prüfungen durch\n- Validieren Sie Vorserien- und spezifische Serienausstände\n- Erstellen und ändern Sie 3D-Steuerungsprogramme\n- Identifizieren und erfassen Sie die Kontrollmittel in einer Datenbank\n- Stellen Sie die Konformität der Teile in der Produktion und der regelmäßigen Überwachung sicher\n- Stellen Sie sicher, dass die Mitarbeiter die Ressourcen ordnungsgemäß nutzen\n- In den Workshops Verbesserungsmaßnahmen analysieren und umsetzen\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-113-1\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
-        "fr": "Technicien qualité (H/F/X)\nTechnicien qualité (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Diplôme en tant qu'Ingénieur ou formation jugée équivalente\n- Expérience de minimum 2 ans dans le domaine, secteur de l'horlogerie un plus\n- Maîtrise de logiciel de programmation 3D\n- Excellentes aptitudes en lecture de plans et en cotation ISO\n- Bonnes connaissances des outils qualité et statistiques de suivi de production\n- Maitrise des règles de métrologie et de qualité\nVos tâches\n- Effectuer les contrôles de conformité/contrôles spécifiques à chaque demande de client\n- Valider les préséries et les encours de séries spécifiques\n- Réaliser et modifier les programmes de contrôle 3D\n- Identifier et enregistrer les moyens de contrôles dans une base de données\n- Assurer la conformité des pièces en production et le suivi périodique\n- Veiller à la bonne utilisation des moyens par les collaborateurs\n- Analyser et mettre en place des actions d'améliorations dans les ateliers\nDate de début\nDe suite\nRéférence\n5120-100717-113-1\nPersonne de contact\nLaetitia Dengler\nPartager sur"
-      },
-      "location": "Val de Travers",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26549/Technicien-qualite-HFX",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.910Z",
-      "addressLocality": "Val de Travers",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Temporaire - Fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26549/Technicien-qualite-HFX",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Diploma di ingegnere o formazione considerata equivalente",
-          "Esperienza minima di 2 anni nel settore, il settore orologiero è un plus",
-          "Padronanza di un software di programmazione 3D",
-          "Eccellenti capacità nella lettura dei disegni e nella quotatura ISO",
-          "Buone conoscenze degli strumenti qualità e delle statistiche di monitoraggio della produzione",
-          "Padronanza delle regole di metrologia e di qualità"
-        ],
-        "en": [
-          "Degree as an Engineer or training deemed equivalent",
-          "Minimum 2 years' experience in the field, watchmaking industry a plus",
-          "Mastery of 3D programming software",
-          "Excellent skills in reading drawings and ISO dimensioning",
-          "Good knowledge of quality tools and production monitoring statistics",
-          "Mastery of metrology and quality rules"
-        ],
-        "de": [
-          "Diplom als Ingenieur oder als gleichwertig angesehene Ausbildung",
-          "Mindestens 2 Jahre Erfahrung im Bereich, Uhrmacherbranche von Vorteil",
-          "Beherrschung einer 3D-Programmier-Software",
-          "Ausgezeichnete Fähigkeiten im Lesen von Zeichnungen und in der ISO-Bemaßung",
-          "Gute Kenntnisse der Qualitätswerkzeuge und der statistischen Produktionsüberwachung",
-          "Beherrschung der Regeln der Messtechnik und der Qualität"
-        ]
-      },
-      "previousSlugs": [
-        "technicien-qualite-h-f-x-val-de-travers-proman-93884a65"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technicien-qualite-h-f-x-val-de-travers-proman-93884a65"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:01:12.138Z",
-      "category": "engineering",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2105",
-      "streetAddress": "Val de Travers",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.910Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-76b559c51bdd",
-      "slug": "regolatore-cnc-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-76b559c5",
-      "slugByLocale": {
-        "it": "regolatore-cnc-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-76b559c5",
-        "en": "cnc-setter-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-76b559c5",
-        "de": "cnc-ruster-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-76b559c5",
-        "fr": "regleur-cnc-h-f-x-val-de-travers-proman-76b559c5"
-      },
-      "slugDisambiguator": "76b559c5",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Régleur CNC (H/F/X)",
-      "titleByLocale": {
-        "it": "Regolatore CNC (H/F/X)",
-        "en": "CNC Setter (H/F/X)",
-        "de": "CNC-Rüster (H/F/X)",
-        "fr": "Régleur CNC (H/F/X)"
-      },
-      "description": "Régleur CNC (H/F/X)\nRégleur CNC (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice d'un CFC de polymécanicien, micromécanicien ou titre jugé équivalent\n- Personne autonome et rigoureuse avec un excellent esprit d'équipe\n- Vous justifiez d'une première expérience en usinage CNC\nVos tâches\n- Réglage, mise en train et suivi de machines CNC\n- Réaliser les réglages en fonction des plans techniques\n- Utilisation, optimisation et surveillance de centres d'usinages\n- Effectuer la maintenance de premier niveau des machines\n- Collaboration active à l'amélioration continue des processus de production\nDate de début\nDe suite\nRéférence\n5120-100717-110-2\nPersonne de contact\nLaetitia Dengler\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Regolatore CNC (M/F/X)\n\nPubblicato il 11.12.2026\n\n- ubicazione: Val de Travers\n- Tipologia di posizione: Temporanea - Fissa\n- Tasso di attività: 100%\n\nIl tuo profilo\n\n- Possiedi un CFC come polimeccanico, micromeccanico o titolo ritenuto equivalente\n- Persona autonoma e rigorosa con ottimo spirito di squadra\n- Hai una prima esperienza nella lavorazione CNC\n\nI tuoi compiti\n\n- Regolazione, setup e monitoraggio di macchine CNC\n- Apportare modifiche secondo i piani tecnici\n- Utilizzo, ottimizzazione e monitoraggio dei centri di lavoro\n- Eseguire la manutenzione di primo livello sulle macchine\n- Collaborazione attiva nel miglioramento continuo dei processi produttivi\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-110-2\n\nReferente\n\nLetitia Dengler\n\nCondividi",
-        "en": "CNC adjuster (M/F/X)\n\nPublished on 11.12.2026\n\n- location: Val de Travers\n- Position type: Temporary - Fixed\n- Activity rate: 100%\n\nYour profile\n\n- You have a CFC as a polymechanic, micromechanic or title deemed equivalent\n- Autonomous and rigorous person with excellent team spirit\n- You have initial experience in CNC machining\n\nYour tasks\n\n- Adjustment, setup and monitoring of CNC machines\n- Make adjustments according to technical plans\n- Use, optimization and monitoring of machining centers\n- Perform first level maintenance on machines\n- Active collaboration in the continuous improvement of production processes\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-110-2\n\nContact person\n\nLetitia Dengler\n\nShare on",
-        "de": "CNC-Einsteller (M/W/X)\n\nVeröffentlicht am 11.12.2026\n\n- Standort: Val de Travers\n- Positionstyp: Temporär – Fest\n- Aktivitätsrate: 100 %\n\nIhr Profil\n\n- Sie verfügen über einen Abschluss als Polymechaniker, Mikromechaniker oder einen gleichwertigen Titel\n- Autonome und zielstrebige Person mit ausgezeichnetem Teamgeist\n- Sie verfügen über erste Erfahrungen in der CNC-Bearbeitung\n\nIhre Aufgaben\n\n- Einstellung, Einrichtung und Überwachung von CNC-Maschinen\n- Nehmen Sie Anpassungen gemäß den technischen Plänen vor\n- Einsatz, Optimierung und Überwachung von Bearbeitungszentren\n- Führen Sie Wartungsarbeiten der ersten Ebene an Maschinen durch\n- Aktive Mitarbeit bei der kontinuierlichen Verbesserung der Produktionsprozesse\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-110-2\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
-        "fr": "Régleur CNC (H/F/X)\nRégleur CNC (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice d'un CFC de polymécanicien, micromécanicien ou titre jugé équivalent\n- Personne autonome et rigoureuse avec un excellent esprit d'équipe\n- Vous justifiez d'une première expérience en usinage CNC\nVos tâches\n- Réglage, mise en train et suivi de machines CNC\n- Réaliser les réglages en fonction des plans techniques\n- Utilisation, optimisation et surveillance de centres d'usinages\n- Effectuer la maintenance de premier niveau des machines\n- Collaboration active à l'amélioration continue des processus de production\nDate de début\nDe suite\nRéférence\n5120-100717-110-2\nPersonne de contact\nLaetitia Dengler\nPartager sur"
-      },
-      "location": "Val de Travers",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26558/Regleur-CNC-HFX",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.909Z",
-      "addressLocality": "Val de Travers",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Temporaire - Fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26558/Regleur-CNC-HFX",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "CFC di polimeccanico, micromeccanico o titolo equivalente",
-          "Persona autonoma e rigorosa con eccellente spirito di squadra",
-          "Prima esperienza nella lavorazione CNC"
-        ],
-        "en": [
-          "CFC in polymechanics, micromechanics or equivalent qualification",
-          "Autonomous and rigorous, with excellent team spirit",
-          "First experience in CNC machining"
-        ],
-        "de": [
-          "CFC als Polymechaniker, Mikromechaniker oder gleichwertiger Titel",
-          "Autonom und gewissenhaft mit ausgeprägtem Teamgeist",
-          "Erste Erfahrung in der CNC-Bearbeitung"
-        ]
-      },
-      "previousSlugs": [
-        "regleur-cnc-h-f-x-val-de-travers-proman-76b559c5"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "regleur-cnc-h-f-x-val-de-travers-proman-76b559c5"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:01:12.137Z",
-      "category": "engineering",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2105",
-      "streetAddress": "Val de Travers",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.909Z",
+      "validThrough": "2027-03-11T11:13:29.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -420,7 +231,7 @@
       "url": "https://www.proman-group.ch/job/26566/Operatrice-en-Salle-Blanche-HFX",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.908Z",
+      "crawledAt": "2026-12-22T11:13:29.404Z",
       "addressLocality": "Le Locle",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -468,6 +279,12 @@
         ],
         "fr": [
           "operatrice-en-salle-blanche-m-w-d-proman-bm-emploi-sa-fleurier-le-locle"
+        ],
+        "en": [
+          "operatrice-en-salle-blanche-h-f-x-le-locle-proman-6626a5df"
+        ],
+        "de": [
+          "operatrice-en-salle-blanche-h-f-x-le-locle-proman-6626a5df"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.137Z",
@@ -487,7 +304,214 @@
       "postalCode": "2400",
       "streetAddress": "Le Locle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.908Z",
+      "validThrough": "2027-03-11T11:13:29.404Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "proman-fleurier-76b559c51bdd",
+      "slug": "regolatore-cnc-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-76b559c5",
+      "slugByLocale": {
+        "it": "regolatore-cnc-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-76b559c5",
+        "en": "cnc-setter-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-76b559c5",
+        "de": "cnc-ruster-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-76b559c5",
+        "fr": "regleur-cnc-h-f-x-val-de-travers-proman-76b559c5"
+      },
+      "slugDisambiguator": "76b559c5",
+      "company": "PROMAN BM-EMPLOI SA — Fleurier",
+      "companyKey": "proman-fleurier",
+      "companyDomain": "proman.ch",
+      "title": "Régleur CNC (H/F/X)",
+      "titleByLocale": {
+        "it": "Regolatore CNC (H/F/X)",
+        "en": "CNC Setter (H/F/X)",
+        "de": "CNC-Rüster (H/F/X)",
+        "fr": "Régleur CNC (H/F/X)"
+      },
+      "description": "Régleur CNC (H/F/X)\nRégleur CNC (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice d'un CFC de polymécanicien, micromécanicien ou titre jugé équivalent\n- Personne autonome et rigoureuse avec un excellent esprit d'équipe\n- Vous justifiez d'une première expérience en usinage CNC\nVos tâches\n- Réglage, mise en train et suivi de machines CNC\n- Réaliser les réglages en fonction des plans techniques\n- Utilisation, optimisation et surveillance de centres d'usinages\n- Effectuer la maintenance de premier niveau des machines\n- Collaboration active à l'amélioration continue des processus de production\nDate de début\nDe suite\nRéférence\n5120-100717-110-2\nPersonne de contact\nLaetitia Dengler\nPartager sur",
+      "descriptionByLocale": {
+        "it": "Regolatore CNC (M/F/X)\n\nPubblicato il 11.12.2026\n\n- ubicazione: Val de Travers\n- Tipologia di posizione: Temporanea - Fissa\n- Tasso di attività: 100%\n\nIl tuo profilo\n\n- Possiedi un CFC come polimeccanico, micromeccanico o titolo ritenuto equivalente\n- Persona autonoma e rigorosa con ottimo spirito di squadra\n- Hai una prima esperienza nella lavorazione CNC\n\nI tuoi compiti\n\n- Regolazione, setup e monitoraggio di macchine CNC\n- Apportare modifiche secondo i piani tecnici\n- Utilizzo, ottimizzazione e monitoraggio dei centri di lavoro\n- Eseguire la manutenzione di primo livello sulle macchine\n- Collaborazione attiva nel miglioramento continuo dei processi produttivi\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-110-2\n\nReferente\n\nLetitia Dengler\n\nCondividi",
+        "en": "CNC adjuster (M/F/X)\n\nPublished on 11.12.2026\n\n- location: Val de Travers\n- Position type: Temporary - Fixed\n- Activity rate: 100%\n\nYour profile\n\n- You have a CFC as a polymechanic, micromechanic or title deemed equivalent\n- Autonomous and rigorous person with excellent team spirit\n- You have initial experience in CNC machining\n\nYour tasks\n\n- Adjustment, setup and monitoring of CNC machines\n- Make adjustments according to technical plans\n- Use, optimization and monitoring of machining centers\n- Perform first level maintenance on machines\n- Active collaboration in the continuous improvement of production processes\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-110-2\n\nContact person\n\nLetitia Dengler\n\nShare on",
+        "de": "CNC-Einsteller (M/W/X)\n\nVeröffentlicht am 11.12.2026\n\n- Standort: Val de Travers\n- Positionstyp: Temporär – Fest\n- Aktivitätsrate: 100 %\n\nIhr Profil\n\n- Sie verfügen über einen Abschluss als Polymechaniker, Mikromechaniker oder einen gleichwertigen Titel\n- Autonome und zielstrebige Person mit ausgezeichnetem Teamgeist\n- Sie verfügen über erste Erfahrungen in der CNC-Bearbeitung\n\nIhre Aufgaben\n\n- Einstellung, Einrichtung und Überwachung von CNC-Maschinen\n- Nehmen Sie Anpassungen gemäß den technischen Plänen vor\n- Einsatz, Optimierung und Überwachung von Bearbeitungszentren\n- Führen Sie Wartungsarbeiten der ersten Ebene an Maschinen durch\n- Aktive Mitarbeit bei der kontinuierlichen Verbesserung der Produktionsprozesse\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-110-2\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
+        "fr": "Régleur CNC (H/F/X)\nRégleur CNC (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice d'un CFC de polymécanicien, micromécanicien ou titre jugé équivalent\n- Personne autonome et rigoureuse avec un excellent esprit d'équipe\n- Vous justifiez d'une première expérience en usinage CNC\nVos tâches\n- Réglage, mise en train et suivi de machines CNC\n- Réaliser les réglages en fonction des plans techniques\n- Utilisation, optimisation et surveillance de centres d'usinages\n- Effectuer la maintenance de premier niveau des machines\n- Collaboration active à l'amélioration continue des processus de production\nDate de début\nDe suite\nRéférence\n5120-100717-110-2\nPersonne de contact\nLaetitia Dengler\nPartager sur"
+      },
+      "location": "Val de Travers",
+      "canton": "NE",
+      "url": "https://www.proman-group.ch/job/26558/Regleur-CNC-HFX",
+      "source": "PROMAN Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T11:13:29.404Z",
+      "addressLocality": "Val de Travers",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "employmentType": "Temporaire - Fixe",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.proman-group.ch/job/26558/Regleur-CNC-HFX",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "CFC di polimeccanico, micromeccanico o titolo equivalente",
+          "Persona autonoma e rigorosa con eccellente spirito di squadra",
+          "Prima esperienza nella lavorazione CNC"
+        ],
+        "en": [
+          "CFC in polymechanics, micromechanics or equivalent qualification",
+          "Autonomous and rigorous, with excellent team spirit",
+          "First experience in CNC machining"
+        ],
+        "de": [
+          "CFC als Polymechaniker, Mikromechaniker oder gleichwertiger Titel",
+          "Autonom und gewissenhaft mit ausgeprägtem Teamgeist",
+          "Erste Erfahrung in der CNC-Bearbeitung"
+        ]
+      },
+      "previousSlugs": [
+        "regleur-cnc-h-f-x-val-de-travers-proman-76b559c5"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "regleur-cnc-h-f-x-val-de-travers-proman-76b559c5"
+        ],
+        "en": [
+          "regleur-cnc-h-f-x-val-de-travers-proman-76b559c5"
+        ],
+        "de": [
+          "regleur-cnc-h-f-x-val-de-travers-proman-76b559c5"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T13:01:12.137Z",
+      "category": "engineering",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "2105",
+      "streetAddress": "Val de Travers",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T11:13:29.404Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "proman-fleurier-93884a65d909",
+      "slug": "tecnico-della-qualita-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-93884a65",
+      "slugByLocale": {
+        "it": "tecnico-della-qualita-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-93884a65",
+        "en": "quality-technician-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-93884a65",
+        "de": "qualitatstechniker-m-w-d-proman-bm-emploi-sa-fleurier-val-de-travers-93884a65",
+        "fr": "technicien-qualite-h-f-x-val-de-travers-proman-93884a65"
+      },
+      "slugDisambiguator": "93884a65",
+      "company": "PROMAN BM-EMPLOI SA — Fleurier",
+      "companyKey": "proman-fleurier",
+      "companyDomain": "proman.ch",
+      "title": "Technicien qualité (H/F/X)",
+      "titleByLocale": {
+        "it": "Tecnico della qualità (H/F/X)",
+        "en": "Quality Technician (m/f/x)",
+        "de": "Qualitätstechniker (m/w/d)",
+        "fr": "Technicien qualité (H/F/X)"
+      },
+      "description": "Technicien qualité (H/F/X)\nTechnicien qualité (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Diplôme en tant qu'Ingénieur ou formation jugée équivalente\n- Expérience de minimum 2 ans dans le domaine, secteur de l'horlogerie un plus\n- Maîtrise de logiciel de programmation 3D\n- Excellentes aptitudes en lecture de plans et en cotation ISO\n- Bonnes connaissances des outils qualité et statistiques de suivi de production\n- Maitrise des règles de métrologie et de qualité\nVos tâches\n- Effectuer les contrôles de conformité/contrôles spécifiques à chaque demande de client\n- Valider les préséries et les encours de séries spécifiques\n- Réaliser et modifier les programmes de contrôle 3D\n- Identifier et enregistrer les moyens de contrôles dans une base de données\n- Assurer la conformité des pièces en production et le suivi périodique\n- Veiller à la bonne utilisation des moyens par les collaborateurs\n- Analyser et mettre en place des actions d'améliorations dans les ateliers\nDate de début\nDe suite\nRéférence\n5120-100717-113-1\nPersonne de contact\nLaetitia Dengler\nPartager sur",
+      "descriptionByLocale": {
+        "it": "Tecnico della qualità (M/F/X)\n\nPubblicato il 11.12.2026\n\n- posto\nVal di Travers\n- Tipo di posizione\nTemporaneo - Risolto\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Diploma di Ingegnere o formazione ritenuta equivalente\n- Esperienza minima di 2 anni nel settore, settore orologeria costituisce un plus\n- Padronanza dei software di programmazione 3D\n- Eccellenti capacità di lettura del piano e di classificazione ISO\n- Buona conoscenza degli strumenti di qualità e delle statistiche di monitoraggio della produzione\n- Padronanza della metrologia e delle regole di qualità\n\nI tuoi compiti\n\n- Effettuare verifiche/verifiche di conformità specifiche per ciascuna richiesta del cliente\n- Convalidare le pre-serie e le serie specifiche in circolazione\n- Crea e modifica programmi di controllo 3D\n- Identificare e registrare i mezzi di controllo in un database\n- Garantire la conformità delle parti in produzione e il monitoraggio periodico\n- Garantire il corretto utilizzo delle risorse da parte dei dipendenti\n- Analizzare e implementare azioni di miglioramento nei workshop\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-113-1\n\nReferente\n\nLetitia Dengler\n\nCondividi",
+        "en": "Quality Technician (M/F/X)\n\nPublished on 11.12.2026\n\n- place\nVal de Travers\n- Position type\nTemporary - Fixed\n- Activity rate\n100 %\n\nYour profile\n\n- Diploma as an Engineer or training considered equivalent\n- Minimum 2 years experience in the field, watchmaking sector a plus\n- Mastery of 3D programming software\n- Excellent plan reading and ISO rating skills\n- Good knowledge of quality tools and production monitoring statistics\n- Mastery of metrology and quality rules\n\nYour tasks\n\n- Carry out compliance checks/checks specific to each customer request\n- Validate pre-series and specific series outstandings\n- Create and modify 3D control programs\n- Identify and record the means of control in a database\n- Ensure the conformity of parts in production and periodic monitoring\n- Ensure the proper use of resources by employees\n- Analyze and implement improvement actions in the workshops\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-113-1\n\nContact person\n\nLetitia Dengler\n\nShare on",
+        "de": "Qualitätstechniker (M/W/X)\n\nVeröffentlicht am 11.12.2026\n\n- Ort\nVal de Travers\n- Positionstyp\nVorübergehend – Behoben\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- Diplom als Ingenieur oder gleichwertige Ausbildung\n- Mindestens 2 Jahre Erfahrung in diesem Bereich, Uhrenbranche von Vorteil\n- Beherrschung der 3D-Programmiersoftware\n- Hervorragende Fähigkeiten im Planlesen und in der ISO-Bewertung\n- Gute Kenntnisse über Qualitätswerkzeuge und Produktionsüberwachungsstatistiken\n- Beherrschung der Messtechnik und Qualitätsregeln\n\nIhre Aufgaben\n\n- Führen Sie für jede Kundenanfrage spezifische Compliance-Prüfungen/Prüfungen durch\n- Validieren Sie Vorserien- und spezifische Serienausstände\n- Erstellen und ändern Sie 3D-Steuerungsprogramme\n- Identifizieren und erfassen Sie die Kontrollmittel in einer Datenbank\n- Stellen Sie die Konformität der Teile in der Produktion und der regelmäßigen Überwachung sicher\n- Stellen Sie sicher, dass die Mitarbeiter die Ressourcen ordnungsgemäß nutzen\n- In den Workshops Verbesserungsmaßnahmen analysieren und umsetzen\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-113-1\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
+        "fr": "Technicien qualité (H/F/X)\nTechnicien qualité (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Diplôme en tant qu'Ingénieur ou formation jugée équivalente\n- Expérience de minimum 2 ans dans le domaine, secteur de l'horlogerie un plus\n- Maîtrise de logiciel de programmation 3D\n- Excellentes aptitudes en lecture de plans et en cotation ISO\n- Bonnes connaissances des outils qualité et statistiques de suivi de production\n- Maitrise des règles de métrologie et de qualité\nVos tâches\n- Effectuer les contrôles de conformité/contrôles spécifiques à chaque demande de client\n- Valider les préséries et les encours de séries spécifiques\n- Réaliser et modifier les programmes de contrôle 3D\n- Identifier et enregistrer les moyens de contrôles dans une base de données\n- Assurer la conformité des pièces en production et le suivi périodique\n- Veiller à la bonne utilisation des moyens par les collaborateurs\n- Analyser et mettre en place des actions d'améliorations dans les ateliers\nDate de début\nDe suite\nRéférence\n5120-100717-113-1\nPersonne de contact\nLaetitia Dengler\nPartager sur"
+      },
+      "location": "Val de Travers",
+      "canton": "NE",
+      "url": "https://www.proman-group.ch/job/26549/Technicien-qualite-HFX",
+      "source": "PROMAN Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T11:13:29.404Z",
+      "addressLocality": "Val de Travers",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "employmentType": "Temporaire - Fixe",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.proman-group.ch/job/26549/Technicien-qualite-HFX",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Diploma di ingegnere o formazione considerata equivalente",
+          "Esperienza minima di 2 anni nel settore, il settore orologiero è un plus",
+          "Padronanza di un software di programmazione 3D",
+          "Eccellenti capacità nella lettura dei disegni e nella quotatura ISO",
+          "Buone conoscenze degli strumenti qualità e delle statistiche di monitoraggio della produzione",
+          "Padronanza delle regole di metrologia e di qualità"
+        ],
+        "en": [
+          "Degree as an Engineer or training deemed equivalent",
+          "Minimum 2 years' experience in the field, watchmaking industry a plus",
+          "Mastery of 3D programming software",
+          "Excellent skills in reading drawings and ISO dimensioning",
+          "Good knowledge of quality tools and production monitoring statistics",
+          "Mastery of metrology and quality rules"
+        ],
+        "de": [
+          "Diplom als Ingenieur oder als gleichwertig angesehene Ausbildung",
+          "Mindestens 2 Jahre Erfahrung im Bereich, Uhrmacherbranche von Vorteil",
+          "Beherrschung einer 3D-Programmier-Software",
+          "Ausgezeichnete Fähigkeiten im Lesen von Zeichnungen und in der ISO-Bemaßung",
+          "Gute Kenntnisse der Qualitätswerkzeuge und der statistischen Produktionsüberwachung",
+          "Beherrschung der Regeln der Messtechnik und der Qualität"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-qualite-h-f-x-val-de-travers-proman-93884a65"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-qualite-h-f-x-val-de-travers-proman-93884a65"
+        ],
+        "en": [
+          "technicien-qualite-h-f-x-val-de-travers-proman-93884a65"
+        ],
+        "de": [
+          "technicien-qualite-h-f-x-val-de-travers-proman-93884a65"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T13:01:12.138Z",
+      "category": "engineering",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "2105",
+      "streetAddress": "Val de Travers",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T11:13:29.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -522,7 +546,7 @@
       "url": "https://www.proman-group.ch/job/26570/Regleur-CNC-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.906Z",
+      "crawledAt": "2026-12-22T11:13:29.403Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -571,6 +595,12 @@
       "previousSlugsByLocale": {
         "it": [
           "regleur-cnc-h-f-la-chaux-de-fonds-proman-7ca352b2"
+        ],
+        "en": [
+          "regleur-cnc-h-f-la-chaux-de-fonds-proman-7ca352b2"
+        ],
+        "de": [
+          "regleur-cnc-h-f-la-chaux-de-fonds-proman-7ca352b2"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.136Z",
@@ -591,84 +621,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.906Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-641bc5b81103",
-      "slug": "lucidatrice-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
-      "slugByLocale": {
-        "it": "lucidatrice-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
-        "en": "polisher-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
-        "de": "polierer-m-w-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
-        "fr": "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
-      },
-      "slugDisambiguator": "641bc5b8",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Polisseur (H/F/X)",
-      "titleByLocale": {
-        "it": "Lucidatrice (M/F/X)",
-        "en": "Polisher (M/F/X)",
-        "de": "Polierer (M/W/X)",
-        "fr": "Polisseur (H/F/X)"
-      },
-      "description": "Polisseur (H/F/X)\nPolisseur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice de plusieurs années d'expériences dans le polissage\n- Vous êtes rigoureux et soigneux, rapide et précis\n- Vous avez un bon état d'esprit pour travailler en équipe\n- Vous êtes autonome et avez le sens des responsabilités\nIl ne sera répondu qu'aux dossiers correspondant au profil recherché.\nVos tâches\n- Vous réalisez diverses opérations de polissage et de terminaison sur composants horlogers\n- Vous effectuer les étapes de préparation avant polissage\n- Vous assurez l'autocontrôle de votre production ( esthétique et dimensionnel )\n- Vous contribuez à l'amélioration continue de votre environnement de travail\nDate de début\nDe suite\nRéférence\n5120-100717-112-1\nPersonne de contact\nLaetitia Dengler\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Lucidatrice (M/F/X)\nLucidatrice (M/F/X)\nPubblicato il 11.12.2026\n\n- posto\nVal di Travers\n- Tipo di posizione\nTemporaneo - Risolto\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Approfittate di diversi anni di esperienza nella lucidatura\n- Sei rigoroso e attento, veloce e preciso\n- Hai una buona mentalità per lavorare in squadra\n- Sei autonomo e hai senso di responsabilità\n\nVerrà data risposta solo ai file corrispondenti al profilo ricercato.\n\nI tuoi compiti\n\n- Eseguite varie operazioni di lucidatura e finitura sui componenti degli orologi\n- Si eseguono le fasi di preparazione prima della lucidatura\n- Ti assicuri l'autocontrollo della tua produzione (estetica e dimensionale)\n- Contribuisci al miglioramento continuo del tuo ambiente di lavoro\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-112-1\n\nReferente\n\nLetitia Dengler\n\nCondividi",
-        "en": "Polisher (M/F/X)\nPolisher (M/F/X)\nPublished on 11.12.2026\n\n- place\nVal de Travers\n- Position type\nTemporary - Fixed\n- Activity rate\n100 %\n\nYour profile\n\n- You benefit from several years of experience in polishing\n- You are rigorous and careful, fast and precise\n- You have a good mindset for working in a team\n- You are autonomous and have a sense of responsibility\n\nOnly files corresponding to the profile sought will be responded to.\n\nYour tasks\n\n- You carry out various polishing and finishing operations on watch components\n- You carry out the preparation steps before polishing\n- You ensure self-control of your production (aesthetic and dimensional)\n- You contribute to the continuous improvement of your work environment\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-112-1\n\nContact person\n\nLetitia Dengler\n\nShare on",
-        "de": "Polierer (M/W/X)\nPolierer (M/W/X)\nVeröffentlicht am 11.12.2026\n\n- Standort\nVal de Travers\n- Positionstyp\nVorübergehend – Behoben\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- Sie profitieren von mehrjähriger Erfahrung im Polieren\n- Sie sind streng und sorgfältig, schnell und präzise\n- Du verfügst über eine gute Einstellung zur Teamarbeit\n- Du bist autonom und verfügst über Verantwortungsbewusstsein\n\nEs werden nur Dateien beantwortet, die dem gesuchten Profil entsprechen.\n\nIhre Aufgaben\n\n- Du führst verschiedene Polier- und Endbearbeitungsarbeiten an Uhrenkomponenten durch\n- Sie führen die Vorbereitungsschritte vor dem Polieren durch\n- Sie sorgen für die Selbstkontrolle Ihrer Produktion (ästhetisch und dimensional)\n- Sie tragen zur kontinuierlichen Verbesserung Ihres Arbeitsumfelds bei\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-112-1\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
-        "fr": "Polisseur (H/F/X)\nPolisseur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice de plusieurs années d'expériences dans le polissage\n- Vous êtes rigoureux et soigneux, rapide et précis\n- Vous avez un bon état d'esprit pour travailler en équipe\n- Vous êtes autonome et avez le sens des responsabilités\nIl ne sera répondu qu'aux dossiers correspondant au profil recherché.\nVos tâches\n- Vous réalisez diverses opérations de polissage et de terminaison sur composants horlogers\n- Vous effectuer les étapes de préparation avant polissage\n- Vous assurez l'autocontrôle de votre production ( esthétique et dimensionnel )\n- Vous contribuez à l'amélioration continue de votre environnement de travail\nDate de début\nDe suite\nRéférence\n5120-100717-112-1\nPersonne de contact\nLaetitia Dengler\nPartager sur"
-      },
-      "location": "Val de Travers",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26574/Polisseur-HFX",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.903Z",
-      "addressLocality": "Val de Travers",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Temporaire - Fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26574/Polisseur-HFX",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:01:12.135Z",
-      "category": "engineering",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2105",
-      "streetAddress": "Val de Travers",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.903Z",
+      "validThrough": "2027-03-11T11:13:29.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -703,7 +656,7 @@
       "url": "https://www.proman-group.ch/job/26576/Decolleteurs-CNC-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.898Z",
+      "crawledAt": "2026-12-22T11:13:29.402Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -744,6 +697,12 @@
       "previousSlugsByLocale": {
         "it": [
           "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
+        ],
+        "en": [
+          "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
+        ],
+        "de": [
+          "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.134Z",
@@ -764,42 +723,42 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.898Z",
+      "validThrough": "2027-03-11T11:13:29.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "proman-fleurier-fce16346cb6f",
-      "slug": "tornitore-su-automatici-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-fce16346",
+      "id": "proman-fleurier-641bc5b81103",
+      "slug": "lucidatrice-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
       "slugByLocale": {
-        "it": "tornitore-su-automatici-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-fce16346",
-        "en": "cnc-turning-operator-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-fce16346",
-        "de": "automatendreher-m-w-x-proman-bm-emploi-sa-fleurier-val-de-travers-fce16346",
-        "fr": "decolleteur-h-f-x-val-de-travers-proman-fce16346"
+        "it": "lucidatrice-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
+        "en": "polisher-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
+        "de": "polierer-m-w-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
+        "fr": "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
       },
-      "slugDisambiguator": "fce16346",
+      "slugDisambiguator": "641bc5b8",
       "company": "PROMAN BM-EMPLOI SA — Fleurier",
       "companyKey": "proman-fleurier",
       "companyDomain": "proman.ch",
-      "title": "Décolleteur (H/F/X)",
+      "title": "Polisseur (H/F/X)",
       "titleByLocale": {
-        "it": "Tornitore su automatici (H/F/X)",
-        "en": "CNC Turning Operator (m/f/x)",
-        "de": "Automatendreher (m/w/x)",
-        "fr": "Décolleteur (H/F/X)"
+        "it": "Lucidatrice (M/F/X)",
+        "en": "Polisher (M/F/X)",
+        "de": "Polierer (M/W/X)",
+        "fr": "Polisseur (H/F/X)"
       },
-      "description": "Décolleteur (H/F/X)\nDécolleteur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- CFC de Mécanicien de production / Polymécanicien ou titre jugé équivalent\n- Première expérience dans le domaine du décolletage\n- Expérience sur composants horlogers un plus\n- Sens de la qualité et de l'amélioration continue\n- Autonome et bon esprit d'équipe\nVos tâches\n- Réglage, mise en train et suivi de décolleteuses CNC\n- Suivi de production et autocontrôle\n- Affûtage et changements des outils de coupe, entretien de l'outil de production\n- Réalisation de prototypes et de petites séries\nDate de début\nDe suite\nRéférence\n5120-100717-109-2\nPersonne de contact\nLaetitia Dengler\nPartager sur",
+      "description": "Polisseur (H/F/X)\nPolisseur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice de plusieurs années d'expériences dans le polissage\n- Vous êtes rigoureux et soigneux, rapide et précis\n- Vous avez un bon état d'esprit pour travailler en équipe\n- Vous êtes autonome et avez le sens des responsabilités\nIl ne sera répondu qu'aux dossiers correspondant au profil recherché.\nVos tâches\n- Vous réalisez diverses opérations de polissage et de terminaison sur composants horlogers\n- Vous effectuer les étapes de préparation avant polissage\n- Vous assurez l'autocontrôle de votre production ( esthétique et dimensionnel )\n- Vous contribuez à l'amélioration continue de votre environnement de travail\nDate de début\nDe suite\nRéférence\n5120-100717-112-1\nPersonne de contact\nLaetitia Dengler\nPartager sur",
       "descriptionByLocale": {
-        "it": "Tenditore (M/F/X)\nTenditore (M/F/X)\nPubblicato il 11.12.2026\n\n- posto\nVal di Travers\n- Tipo di posizione\nTemporaneo - Risolto\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Meccanico/Polimeccanico di produzione CFC o titolo ritenuto equivalente\n- Prima esperienza nel campo della tornitura da barra\n- L'esperienza con i componenti dell'orologio è un vantaggio\n- Senso di qualità e miglioramento continuo\n- Autonomia e buon spirito di squadra\n\nI tuoi compiti\n\n- Regolazione, setup e monitoraggio di torni CNC\n- Monitoraggio e autocontrollo della produzione\n- Affilatura e sostituzione degli utensili da taglio, manutenzione degli strumenti di produzione\n- Realizzazione di prototipi e piccole serie\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-109-2\n\nReferente\n\nLetitia Dengler\n\nCondividi",
-        "en": "Turnbuckle (M/F/X)\nTurnbuckle (M/F/X)\nPublished on 11.12.2026\n\n- place\nVal de Travers\n- Position type\nTemporary - Fixed\n- Activity rate\n100 %\n\nYour profile\n\n- CFC Production Mechanic / Polymechanic or title deemed equivalent\n- First experience in the field of bar turning\n- Experience with watch components a plus\n- Sense of quality and continuous improvement\n- Autonomous and good team spirit\n\nYour tasks\n\n- Adjustment, setup and monitoring of CNC turning machines\n- Production monitoring and self-control\n- Sharpening and changing cutting tools, maintenance of production tools\n- Creation of prototypes and small series\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-109-2\n\nContact person\n\nLetitia Dengler\n\nShare on",
-        "de": "Spannschloss (M/W/X)\nSpannschloss (M/W/X)\nVeröffentlicht am 11.12.2026\n\n- Ort\nVal de Travers\n- Positionstyp\nVorübergehend – Behoben\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- CFC-Produktionsmechaniker/Polymechaniker oder gleichwertiger Titel\n- Erste Erfahrung im Bereich Automatendrehen\n- Erfahrung mit Uhrenkomponenten von Vorteil\n- Sinn für Qualität und kontinuierliche Verbesserung\n- Eigenverantwortung und guter Teamgeist\n\nIhre Aufgaben\n\n- Einstellung, Einrichtung und Überwachung von CNC-Drehmaschinen\n- Produktionsüberwachung und Selbstkontrolle\n- Schärfen und Wechseln von Schneidwerkzeugen, Wartung von Produktionswerkzeugen\n- Erstellung von Prototypen und Kleinserien\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-109-2\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
-        "fr": "Décolleteur (H/F/X)\nDécolleteur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- CFC de Mécanicien de production / Polymécanicien ou titre jugé équivalent\n- Première expérience dans le domaine du décolletage\n- Expérience sur composants horlogers un plus\n- Sens de la qualité et de l'amélioration continue\n- Autonome et bon esprit d'équipe\nVos tâches\n- Réglage, mise en train et suivi de décolleteuses CNC\n- Suivi de production et autocontrôle\n- Affûtage et changements des outils de coupe, entretien de l'outil de production\n- Réalisation de prototypes et de petites séries\nDate de début\nDe suite\nRéférence\n5120-100717-109-2\nPersonne de contact\nLaetitia Dengler\nPartager sur"
+        "it": "Lucidatrice (M/F/X)\nLucidatrice (M/F/X)\nPubblicato il 11.12.2026\n\n- posto\nVal di Travers\n- Tipo di posizione\nTemporaneo - Risolto\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Approfittate di diversi anni di esperienza nella lucidatura\n- Sei rigoroso e attento, veloce e preciso\n- Hai una buona mentalità per lavorare in squadra\n- Sei autonomo e hai senso di responsabilità\n\nVerrà data risposta solo ai file corrispondenti al profilo ricercato.\n\nI tuoi compiti\n\n- Eseguite varie operazioni di lucidatura e finitura sui componenti degli orologi\n- Si eseguono le fasi di preparazione prima della lucidatura\n- Ti assicuri l'autocontrollo della tua produzione (estetica e dimensionale)\n- Contribuisci al miglioramento continuo del tuo ambiente di lavoro\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-112-1\n\nReferente\n\nLetitia Dengler\n\nCondividi",
+        "en": "Polisher (M/F/X)\nPolisher (M/F/X)\nPublished on 11.12.2026\n\n- place\nVal de Travers\n- Position type\nTemporary - Fixed\n- Activity rate\n100 %\n\nYour profile\n\n- You benefit from several years of experience in polishing\n- You are rigorous and careful, fast and precise\n- You have a good mindset for working in a team\n- You are autonomous and have a sense of responsibility\n\nOnly files corresponding to the profile sought will be responded to.\n\nYour tasks\n\n- You carry out various polishing and finishing operations on watch components\n- You carry out the preparation steps before polishing\n- You ensure self-control of your production (aesthetic and dimensional)\n- You contribute to the continuous improvement of your work environment\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-112-1\n\nContact person\n\nLetitia Dengler\n\nShare on",
+        "de": "Polierer (M/W/X)\nPolierer (M/W/X)\nVeröffentlicht am 11.12.2026\n\n- Standort\nVal de Travers\n- Positionstyp\nVorübergehend – Behoben\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- Sie profitieren von mehrjähriger Erfahrung im Polieren\n- Sie sind streng und sorgfältig, schnell und präzise\n- Du verfügst über eine gute Einstellung zur Teamarbeit\n- Du bist autonom und verfügst über Verantwortungsbewusstsein\n\nEs werden nur Dateien beantwortet, die dem gesuchten Profil entsprechen.\n\nIhre Aufgaben\n\n- Du führst verschiedene Polier- und Endbearbeitungsarbeiten an Uhrenkomponenten durch\n- Sie führen die Vorbereitungsschritte vor dem Polieren durch\n- Sie sorgen für die Selbstkontrolle Ihrer Produktion (ästhetisch und dimensional)\n- Sie tragen zur kontinuierlichen Verbesserung Ihres Arbeitsumfelds bei\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-112-1\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
+        "fr": "Polisseur (H/F/X)\nPolisseur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice de plusieurs années d'expériences dans le polissage\n- Vous êtes rigoureux et soigneux, rapide et précis\n- Vous avez un bon état d'esprit pour travailler en équipe\n- Vous êtes autonome et avez le sens des responsabilités\nIl ne sera répondu qu'aux dossiers correspondant au profil recherché.\nVos tâches\n- Vous réalisez diverses opérations de polissage et de terminaison sur composants horlogers\n- Vous effectuer les étapes de préparation avant polissage\n- Vous assurez l'autocontrôle de votre production ( esthétique et dimensionnel )\n- Vous contribuez à l'amélioration continue de votre environnement de travail\nDate de début\nDe suite\nRéférence\n5120-100717-112-1\nPersonne de contact\nLaetitia Dengler\nPartager sur"
       },
       "location": "Val de Travers",
       "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26579/Decolleteur-HFX",
+      "url": "https://www.proman-group.ch/job/26574/Polisseur-HFX",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.896Z",
+      "crawledAt": "2026-12-22T11:13:29.402Z",
       "addressLocality": "Val de Travers",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -812,40 +771,24 @@
       "datePosted": "2026-12-11",
       "postedDate": "2026-12-11",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26579/Decolleteur-HFX",
+      "applyUrl": "https://www.proman-group.ch/job/26574/Polisseur-HFX",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "CFC di Meccanico di produzione / Polimeccanico o titolo ritenuto equivalente",
-          "Prima esperienza nel campo della lavorazione su automatici (décolletage)",
-          "Esperienza su componenti orologieri: un plus",
-          "Senso della qualità e del miglioramento continuo",
-          "Autonomo e con buon spirito di squadra"
-        ],
-        "en": [
-          "CFC as Production Mechanic / Polymechanic or equivalent qualification",
-          "First experience in Swiss-type automatic turning (décolletage)",
-          "Experience with watch components is a plus",
-          "Sense of quality and continuous improvement",
-          "Autonomous and with a good team spirit"
-        ],
-        "de": [
-          "CFC als Produktionsmechaniker / Polymechaniker oder gleichwertiger Abschluss",
-          "Erste Erfahrung im Bereich Drehteile (Décolletage)",
-          "Erfahrung mit Uhrkomponenten von Vorteil",
-          "Qualitätsbewusstsein und kontinuierliche Verbesserung",
-          "Selbstständig und mit gutem Teamgeist"
-        ]
-      },
+      "requirementsByLocale": {},
       "previousSlugs": [
-        "decolleteur-h-f-x-val-de-travers-proman-fce16346"
+        "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "decolleteur-h-f-x-val-de-travers-proman-fce16346"
+          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
+        ],
+        "en": [
+          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
+        ],
+        "de": [
+          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
         ]
       },
-      "firstSeenAt": "2026-12-15T13:01:12.133Z",
+      "firstSeenAt": "2026-12-15T13:01:12.135Z",
       "category": "engineering",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -863,7 +806,7 @@
       "postalCode": "2105",
       "streetAddress": "Val de Travers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.896Z",
+      "validThrough": "2027-03-11T11:13:29.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -898,7 +841,7 @@
       "url": "https://www.proman-group.ch/job/26581/Polisseur-HFX",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.895Z",
+      "crawledAt": "2026-12-22T11:13:29.401Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -942,6 +885,12 @@
       "previousSlugsByLocale": {
         "it": [
           "polisseur-h-f-x-la-chaux-de-fonds-proman-cf4fec16"
+        ],
+        "en": [
+          "polisseur-h-f-x-la-chaux-de-fonds-proman-cf4fec16"
+        ],
+        "de": [
+          "polisseur-h-f-x-la-chaux-de-fonds-proman-cf4fec16"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.133Z",
@@ -961,7 +910,195 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.895Z",
+      "validThrough": "2027-03-11T11:13:29.401Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "proman-fleurier-fce16346cb6f",
+      "slug": "tornitore-su-automatici-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-fce16346",
+      "slugByLocale": {
+        "it": "tornitore-su-automatici-h-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-fce16346",
+        "en": "cnc-turning-operator-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-fce16346",
+        "de": "automatendreher-m-w-x-proman-bm-emploi-sa-fleurier-val-de-travers-fce16346",
+        "fr": "decolleteur-h-f-x-val-de-travers-proman-fce16346"
+      },
+      "slugDisambiguator": "fce16346",
+      "company": "PROMAN BM-EMPLOI SA — Fleurier",
+      "companyKey": "proman-fleurier",
+      "companyDomain": "proman.ch",
+      "title": "Décolleteur (H/F/X)",
+      "titleByLocale": {
+        "it": "Tornitore su automatici (H/F/X)",
+        "en": "CNC Turning Operator (m/f/x)",
+        "de": "Automatendreher (m/w/x)",
+        "fr": "Décolleteur (H/F/X)"
+      },
+      "description": "Décolleteur (H/F/X)\nDécolleteur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- CFC de Mécanicien de production / Polymécanicien ou titre jugé équivalent\n- Première expérience dans le domaine du décolletage\n- Expérience sur composants horlogers un plus\n- Sens de la qualité et de l'amélioration continue\n- Autonome et bon esprit d'équipe\nVos tâches\n- Réglage, mise en train et suivi de décolleteuses CNC\n- Suivi de production et autocontrôle\n- Affûtage et changements des outils de coupe, entretien de l'outil de production\n- Réalisation de prototypes et de petites séries\nDate de début\nDe suite\nRéférence\n5120-100717-109-2\nPersonne de contact\nLaetitia Dengler\nPartager sur",
+      "descriptionByLocale": {
+        "it": "Tenditore (M/F/X)\nTenditore (M/F/X)\nPubblicato il 11.12.2026\n\n- posto\nVal di Travers\n- Tipo di posizione\nTemporaneo - Risolto\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Meccanico/Polimeccanico di produzione CFC o titolo ritenuto equivalente\n- Prima esperienza nel campo della tornitura da barra\n- L'esperienza con i componenti dell'orologio è un vantaggio\n- Senso di qualità e miglioramento continuo\n- Autonomia e buon spirito di squadra\n\nI tuoi compiti\n\n- Regolazione, setup e monitoraggio di torni CNC\n- Monitoraggio e autocontrollo della produzione\n- Affilatura e sostituzione degli utensili da taglio, manutenzione degli strumenti di produzione\n- Realizzazione di prototipi e piccole serie\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-109-2\n\nReferente\n\nLetitia Dengler\n\nCondividi",
+        "en": "Turnbuckle (M/F/X)\nTurnbuckle (M/F/X)\nPublished on 11.12.2026\n\n- place\nVal de Travers\n- Position type\nTemporary - Fixed\n- Activity rate\n100 %\n\nYour profile\n\n- CFC Production Mechanic / Polymechanic or title deemed equivalent\n- First experience in the field of bar turning\n- Experience with watch components a plus\n- Sense of quality and continuous improvement\n- Autonomous and good team spirit\n\nYour tasks\n\n- Adjustment, setup and monitoring of CNC turning machines\n- Production monitoring and self-control\n- Sharpening and changing cutting tools, maintenance of production tools\n- Creation of prototypes and small series\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-109-2\n\nContact person\n\nLetitia Dengler\n\nShare on",
+        "de": "Spannschloss (M/W/X)\nSpannschloss (M/W/X)\nVeröffentlicht am 11.12.2026\n\n- Ort\nVal de Travers\n- Positionstyp\nVorübergehend – Behoben\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- CFC-Produktionsmechaniker/Polymechaniker oder gleichwertiger Titel\n- Erste Erfahrung im Bereich Automatendrehen\n- Erfahrung mit Uhrenkomponenten von Vorteil\n- Sinn für Qualität und kontinuierliche Verbesserung\n- Eigenverantwortung und guter Teamgeist\n\nIhre Aufgaben\n\n- Einstellung, Einrichtung und Überwachung von CNC-Drehmaschinen\n- Produktionsüberwachung und Selbstkontrolle\n- Schärfen und Wechseln von Schneidwerkzeugen, Wartung von Produktionswerkzeugen\n- Erstellung von Prototypen und Kleinserien\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-109-2\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
+        "fr": "Décolleteur (H/F/X)\nDécolleteur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- CFC de Mécanicien de production / Polymécanicien ou titre jugé équivalent\n- Première expérience dans le domaine du décolletage\n- Expérience sur composants horlogers un plus\n- Sens de la qualité et de l'amélioration continue\n- Autonome et bon esprit d'équipe\nVos tâches\n- Réglage, mise en train et suivi de décolleteuses CNC\n- Suivi de production et autocontrôle\n- Affûtage et changements des outils de coupe, entretien de l'outil de production\n- Réalisation de prototypes et de petites séries\nDate de début\nDe suite\nRéférence\n5120-100717-109-2\nPersonne de contact\nLaetitia Dengler\nPartager sur"
+      },
+      "location": "Val de Travers",
+      "canton": "NE",
+      "url": "https://www.proman-group.ch/job/26579/Decolleteur-HFX",
+      "source": "PROMAN Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T11:13:29.401Z",
+      "addressLocality": "Val de Travers",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "employmentType": "Temporaire - Fixe",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.proman-group.ch/job/26579/Decolleteur-HFX",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "CFC di Meccanico di produzione / Polimeccanico o titolo ritenuto equivalente",
+          "Prima esperienza nel campo della lavorazione su automatici (décolletage)",
+          "Esperienza su componenti orologieri: un plus",
+          "Senso della qualità e del miglioramento continuo",
+          "Autonomo e con buon spirito di squadra"
+        ],
+        "en": [
+          "CFC as Production Mechanic / Polymechanic or equivalent qualification",
+          "First experience in Swiss-type automatic turning (décolletage)",
+          "Experience with watch components is a plus",
+          "Sense of quality and continuous improvement",
+          "Autonomous and with a good team spirit"
+        ],
+        "de": [
+          "CFC als Produktionsmechaniker / Polymechaniker oder gleichwertiger Abschluss",
+          "Erste Erfahrung im Bereich Drehteile (Décolletage)",
+          "Erfahrung mit Uhrkomponenten von Vorteil",
+          "Qualitätsbewusstsein und kontinuierliche Verbesserung",
+          "Selbstständig und mit gutem Teamgeist"
+        ]
+      },
+      "previousSlugs": [
+        "decolleteur-h-f-x-val-de-travers-proman-fce16346"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "decolleteur-h-f-x-val-de-travers-proman-fce16346"
+        ],
+        "en": [
+          "decolleteur-h-f-x-val-de-travers-proman-fce16346"
+        ],
+        "de": [
+          "decolleteur-h-f-x-val-de-travers-proman-fce16346"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T13:01:12.133Z",
+      "category": "engineering",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "2105",
+      "streetAddress": "Val de Travers",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T11:13:29.401Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "proman-fleurier-51b84f970f38",
+      "slug": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
+      "slugByLocale": {
+        "it": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
+        "en": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
+        "de": "zimmermann-m-w-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
+        "fr": "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+      },
+      "slugDisambiguator": "51b84f97",
+      "company": "PROMAN BM-EMPLOI SA — Fleurier",
+      "companyKey": "proman-fleurier",
+      "companyDomain": "proman.ch",
+      "title": "Menuisier (H/F)",
+      "titleByLocale": {
+        "it": "Carpenter (M/F)",
+        "en": "Carpenter (M/F)",
+        "de": "Zimmermann (M/W)",
+        "fr": "Menuisier (H/F)"
+      },
+      "description": "Menuisier (H/F)\nMenuisier (H/F)\nPublié le 14.12.2026\n- lieu\nLA CHAUX-DE-FONDS\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Être titulaire du CFC en menuiserie ou titre jugé équivalent.\n- Avoir si possible quelque année d'expérience dans une fonction similaire.\n- Apte à travailler de manière soignée et autonome.\n- Posséder une bonne condition physique et faire preuve d'initiative.\n- De nature ambitieux, votre polyvalence et votre sens des priorités sont vos atouts\n- Posséder le permis de conduire.\n- De bonne présentation et aimant le contact humain.\nVos tâches\n- Pose de diverses menuiseries intérieures et extérieures sur chantiers.\n- Pose d'éléments de cuisine.\n- Lecture de plans.\n- Respect des consignes et des normes de qualité et de sécurité.\n- Contribution au bon développement de l'entreprise.\nNous avons suscité votre intérêt et vous êtes prêt à relever un nouveau défi? C'est avec plaisir que nous attendons avec impatience votre dossier complet de candidature!\nDiscrétion assurée.\nDate de début\nDe suite\nRéférence\n5120-100505-1-95\nPersonne de contact\nDavid Mitté\nPartager sur",
+      "descriptionByLocale": {
+        "it": "Carpenter (M/F)\nCarpenter (M/F)\nPubblicato il 19.10.2026\n- posizione\nDISPOSIZIONI\n- Tipo di post\nTemporaneo - Fisso\n- Tasso di attività\n100 %\nIl tuo profilo\n- Titolare del CFC in carpenteria o equivalente.\n- Avere se possibile qualche anno di esperienza in una funzione simile.\n- Capacità di lavorare in modo ordinato e autonomo.\n- Avere una buona condizione fisica e l'iniziativa di esercizio.\n- Ambiziosi in natura, la vostra versatilità e il vostro senso di priorità sono i vostri beni\n- Prendi la patente.\n- Buona presentazione e amorevole contatto umano.\nI tuoi compiti\n- Posizionare vari carpenteria interna ed esterna in loco.\n- Imposta elementi cucina.\n- I piani di lettura.\n- Rispetto alle linee guida e agli standard di qualità e sicurezza.\n- Contributo al buon sviluppo dell'azienda.\nAbbiamo sollevato il vostro interesse e siete pronti ad affrontare una nuova sfida? Attendiamo con ansia la vostra applicazione completa!\nCerto.\nData di inizio\nImmediatamente\nRiferimento\n5120-100505-1-91\nPersona di contatto\nDavid Mitté\nCondividi su",
+        "en": "Carpenter (M/F)\nCarpenter (M/F)\nPublished on 19.10.2026\n- location\nFUND CHALS\n- Type of post\nTemporary - Fixed\n- Activity rate\n100 %\nYour profile\n- Holder of the CFC in carpentry or equivalent.\n- Have if possible some year of experience in a similar function.\n- Ability to work neatly and autonomously.\n- Have good physical condition and exercise initiative.\n- Ambitious in nature, your versatility and your sense of priority are your assets\n- Have the driver's license.\n- Good presentation and loving human contact.\nYour tasks\n- Place various interior and exterior carpentry on site.\n- Sets up kitchen elements.\n- Reading plans.\n- Compliance with quality and safety guidelines and standards.\n- Contribution to the good development of the company.\nWe have raised your interest and are you ready to take on a new challenge? We look forward to your full application!\nSure.\nStart date\nImmediately\nReference\n5120-100505-1-91\nContact person\nDavid Mitté\nShare on",
+        "de": "Zimmermann (M/W)\nZimmermann (M/W)\nVeröffentlicht am 19.10.2026\n- Standort\nFONDSÄTZE\n- Art der Post\nVorübergehend - Fix\n- Aktivitätsrate\n100 %\nDein Profil\n- Halter des FCKW in Tischlerei oder einem gleichwertigen Gerät.\n- Haben Sie, wenn möglich, einige Jahre Erfahrung in einer ähnlichen Funktion.\n- Fähigkeit, sauber und autonom zu arbeiten.\n- Haben Sie eine gute körperliche Verfassung und Übung Initiative.\n- Ehrgeizig in der Natur, Ihre Vielseitigkeit und Ihr Sinn für Priorität sind Ihr Vermögen\n- Haben Sie den Führerschein.\n- Gute Präsentation und liebevoller menschlicher Kontakt.\nIhre Aufgaben\n- Platzieren Sie verschiedene innere und äußere Schreinerei vor Ort.\n- Richtet Küchenelemente ein.\n- Lesepläne.\n- Einhaltung von Qualitäts- und Sicherheitsrichtlinien und -normen.\n- Beitrag zur guten Entwicklung des Unternehmens.\nWir haben Ihr Interesse geweckt und sind Sie bereit, eine neue Herausforderung anzunehmen? Wir freuen uns auf Ihre vollständige Bewerbung!\nKlar.\nStartdatum\nSofort\nReferenznummer\n5120-100505-1-91\nKontaktperson\nDavid Mitté\nAnteil am",
+        "fr": "Menuisier (H/F)\nMenuisier (H/F)\nPublié le 14.12.2026\n- lieu\nLA CHAUX-DE-FONDS\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Être titulaire du CFC en menuiserie ou titre jugé équivalent.\n- Avoir si possible quelque année d'expérience dans une fonction similaire.\n- Apte à travailler de manière soignée et autonome.\n- Posséder une bonne condition physique et faire preuve d'initiative.\n- De nature ambitieux, votre polyvalence et votre sens des priorités sont vos atouts\n- Posséder le permis de conduire.\n- De bonne présentation et aimant le contact humain.\nVos tâches\n- Pose de diverses menuiseries intérieures et extérieures sur chantiers.\n- Pose d'éléments de cuisine.\n- Lecture de plans.\n- Respect des consignes et des normes de qualité et de sécurité.\n- Contribution au bon développement de l'entreprise.\nNous avons suscité votre intérêt et vous êtes prêt à relever un nouveau défi? C'est avec plaisir que nous attendons avec impatience votre dossier complet de candidature!\nDiscrétion assurée.\nDate de début\nDe suite\nRéférence\n5120-100505-1-95\nPersonne de contact\nDavid Mitté\nPartager sur"
+      },
+      "location": "LA CHAUX-DE-FONDS",
+      "canton": "NE",
+      "url": "https://www.proman-group.ch/job/26603/Menuisier-HF",
+      "source": "PROMAN Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T11:13:29.400Z",
+      "addressLocality": "LA CHAUX-DE-FONDS",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "employmentType": "Temporaire - Fixe",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14",
+      "postedDate": "2026-12-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.proman-group.ch/job/26603/Menuisier-HF",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+        ],
+        "en": [
+          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+        ],
+        "de": [
+          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T13:01:12.131Z",
+      "category": "engineering",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "2300",
+      "streetAddress": "LA CHAUX-DE-FONDS",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-14T11:13:29.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -996,7 +1133,7 @@
       "url": "https://www.proman-group.ch/job/26582/Regleur-machines-automatique-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.894Z",
+      "crawledAt": "2026-12-22T11:13:29.400Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1040,6 +1177,12 @@
       "previousSlugsByLocale": {
         "it": [
           "regleur-machines-automatique-h-f-la-chaux-de-fonds-proman-e460b554"
+        ],
+        "en": [
+          "regleur-machines-automatique-h-f-la-chaux-de-fonds-proman-e460b554"
+        ],
+        "de": [
+          "regleur-machines-automatique-h-f-la-chaux-de-fonds-proman-e460b554"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.132Z",
@@ -1060,161 +1203,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:50.894Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-51b84f970f38",
-      "slug": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
-      "slugByLocale": {
-        "it": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
-        "en": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
-        "de": "zimmermann-m-w-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
-        "fr": "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
-      },
-      "slugDisambiguator": "51b84f97",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Menuisier (H/F)",
-      "titleByLocale": {
-        "it": "Carpenter (M/F)",
-        "en": "Carpenter (M/F)",
-        "de": "Zimmermann (M/W)",
-        "fr": "Menuisier (H/F)"
-      },
-      "description": "Menuisier (H/F)\nMenuisier (H/F)\nPublié le 14.12.2026\n- lieu\nLA CHAUX-DE-FONDS\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Être titulaire du CFC en menuiserie ou titre jugé équivalent.\n- Avoir si possible quelque année d'expérience dans une fonction similaire.\n- Apte à travailler de manière soignée et autonome.\n- Posséder une bonne condition physique et faire preuve d'initiative.\n- De nature ambitieux, votre polyvalence et votre sens des priorités sont vos atouts\n- Posséder le permis de conduire.\n- De bonne présentation et aimant le contact humain.\nVos tâches\n- Pose de diverses menuiseries intérieures et extérieures sur chantiers.\n- Pose d'éléments de cuisine.\n- Lecture de plans.\n- Respect des consignes et des normes de qualité et de sécurité.\n- Contribution au bon développement de l'entreprise.\nNous avons suscité votre intérêt et vous êtes prêt à relever un nouveau défi? C'est avec plaisir que nous attendons avec impatience votre dossier complet de candidature!\nDiscrétion assurée.\nDate de début\nDe suite\nRéférence\n5120-100505-1-95\nPersonne de contact\nDavid Mitté\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Carpenter (M/F)\nCarpenter (M/F)\nPubblicato il 19.10.2026\n- posizione\nDISPOSIZIONI\n- Tipo di post\nTemporaneo - Fisso\n- Tasso di attività\n100 %\nIl tuo profilo\n- Titolare del CFC in carpenteria o equivalente.\n- Avere se possibile qualche anno di esperienza in una funzione simile.\n- Capacità di lavorare in modo ordinato e autonomo.\n- Avere una buona condizione fisica e l'iniziativa di esercizio.\n- Ambiziosi in natura, la vostra versatilità e il vostro senso di priorità sono i vostri beni\n- Prendi la patente.\n- Buona presentazione e amorevole contatto umano.\nI tuoi compiti\n- Posizionare vari carpenteria interna ed esterna in loco.\n- Imposta elementi cucina.\n- I piani di lettura.\n- Rispetto alle linee guida e agli standard di qualità e sicurezza.\n- Contributo al buon sviluppo dell'azienda.\nAbbiamo sollevato il vostro interesse e siete pronti ad affrontare una nuova sfida? Attendiamo con ansia la vostra applicazione completa!\nCerto.\nData di inizio\nImmediatamente\nRiferimento\n5120-100505-1-91\nPersona di contatto\nDavid Mitté\nCondividi su",
-        "en": "Carpenter (M/F)\nCarpenter (M/F)\nPublished on 19.10.2026\n- location\nFUND CHALS\n- Type of post\nTemporary - Fixed\n- Activity rate\n100 %\nYour profile\n- Holder of the CFC in carpentry or equivalent.\n- Have if possible some year of experience in a similar function.\n- Ability to work neatly and autonomously.\n- Have good physical condition and exercise initiative.\n- Ambitious in nature, your versatility and your sense of priority are your assets\n- Have the driver's license.\n- Good presentation and loving human contact.\nYour tasks\n- Place various interior and exterior carpentry on site.\n- Sets up kitchen elements.\n- Reading plans.\n- Compliance with quality and safety guidelines and standards.\n- Contribution to the good development of the company.\nWe have raised your interest and are you ready to take on a new challenge? We look forward to your full application!\nSure.\nStart date\nImmediately\nReference\n5120-100505-1-91\nContact person\nDavid Mitté\nShare on",
-        "de": "Zimmermann (M/W)\nZimmermann (M/W)\nVeröffentlicht am 19.10.2026\n- Standort\nFONDSÄTZE\n- Art der Post\nVorübergehend - Fix\n- Aktivitätsrate\n100 %\nDein Profil\n- Halter des FCKW in Tischlerei oder einem gleichwertigen Gerät.\n- Haben Sie, wenn möglich, einige Jahre Erfahrung in einer ähnlichen Funktion.\n- Fähigkeit, sauber und autonom zu arbeiten.\n- Haben Sie eine gute körperliche Verfassung und Übung Initiative.\n- Ehrgeizig in der Natur, Ihre Vielseitigkeit und Ihr Sinn für Priorität sind Ihr Vermögen\n- Haben Sie den Führerschein.\n- Gute Präsentation und liebevoller menschlicher Kontakt.\nIhre Aufgaben\n- Platzieren Sie verschiedene innere und äußere Schreinerei vor Ort.\n- Richtet Küchenelemente ein.\n- Lesepläne.\n- Einhaltung von Qualitäts- und Sicherheitsrichtlinien und -normen.\n- Beitrag zur guten Entwicklung des Unternehmens.\nWir haben Ihr Interesse geweckt und sind Sie bereit, eine neue Herausforderung anzunehmen? Wir freuen uns auf Ihre vollständige Bewerbung!\nKlar.\nStartdatum\nSofort\nReferenznummer\n5120-100505-1-91\nKontaktperson\nDavid Mitté\nAnteil am",
-        "fr": "Menuisier (H/F)\nMenuisier (H/F)\nPublié le 14.12.2026\n- lieu\nLA CHAUX-DE-FONDS\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Être titulaire du CFC en menuiserie ou titre jugé équivalent.\n- Avoir si possible quelque année d'expérience dans une fonction similaire.\n- Apte à travailler de manière soignée et autonome.\n- Posséder une bonne condition physique et faire preuve d'initiative.\n- De nature ambitieux, votre polyvalence et votre sens des priorités sont vos atouts\n- Posséder le permis de conduire.\n- De bonne présentation et aimant le contact humain.\nVos tâches\n- Pose de diverses menuiseries intérieures et extérieures sur chantiers.\n- Pose d'éléments de cuisine.\n- Lecture de plans.\n- Respect des consignes et des normes de qualité et de sécurité.\n- Contribution au bon développement de l'entreprise.\nNous avons suscité votre intérêt et vous êtes prêt à relever un nouveau défi? C'est avec plaisir que nous attendons avec impatience votre dossier complet de candidature!\nDiscrétion assurée.\nDate de début\nDe suite\nRéférence\n5120-100505-1-95\nPersonne de contact\nDavid Mitté\nPartager sur"
-      },
-      "location": "LA CHAUX-DE-FONDS",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26603/Menuisier-HF",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.892Z",
-      "addressLocality": "LA CHAUX-DE-FONDS",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Temporaire - Fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-14",
-      "postedDate": "2026-12-14",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26603/Menuisier-HF",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:01:12.131Z",
-      "category": "engineering",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2300",
-      "streetAddress": "LA CHAUX-DE-FONDS",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:29:50.892Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-fa3a749737e4",
-      "slug": "facilita-della-salute-m-f-proman-bm-emploi-sa-fleurier-neuchatel-fa3a7497",
-      "slugByLocale": {
-        "it": "facilita-della-salute-m-f-proman-bm-emploi-sa-fleurier-neuchatel-fa3a7497",
-        "en": "health-facility-m-f-proman-bm-emploi-sa-fleurier-neuchatel-fa3a7497",
-        "de": "gesundheitseinrichtung-m-w-proman-bm-emploi-sa-fleurier-neuchatel-fa3a7497",
-        "fr": "installateur-sanitaire-h-f-neuchatel-proman-fa3a7497"
-      },
-      "slugDisambiguator": "fa3a7497",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Installateur sanitaire (H/F)",
-      "titleByLocale": {
-        "it": "Facilità della salute (M/F)",
-        "en": "Health Facility (M/F)",
-        "de": "Gesundheitseinrichtung (M/W)",
-        "fr": "Installateur sanitaire (H/F)"
-      },
-      "description": "Installateur sanitaire (H/F)\nInstallateur sanitaire (H/F)\nPublié le 14.12.2026\n- lieu\nNeuchâtel\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Expérience dans le domaine du sanitaire et si possible avec un CFC ou expérience de plusieurs années\n- Sens de l'organisation, méthodique et autonome\n- Esprit d'équipe\n- Véhiculé\nVos tâches\n- Installations d'appareils\n- Lecture de plans\n- Pose de conduites\n- Brassage, sertissage, soudure\n- Dépannage sanitaire\nDate de début\nDe suite\nRéférence\n5120-101643-4-82\nPersonne de contact\nDavid Mitté\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Facilità della salute (M/F)\nInstallatore sanitario (M/F)\nPubblicato il 19.10.2026\n- posizione\nNeuchâtel\n- Tipo di post\nTemporaneo - Fisso\n- Tasso di attività\n100 %\nIl tuo profilo\n- Esperienza di salute e se possibile con un CFC o un'esperienza pluriennale\n- Senso organizzativo, metodologico e autonomo\n- Spirito di squadra\n- Veicolo\nI tuoi compiti\n- Apparatus\n- Piani di lettura\n- Installazione di tubi\n- Ottone, crimping, saldatura\n- Risoluzione dei problemi di salute\nData di inizio\nImmediatamente\nRiferimento\n5120-101643-4-78\nPersona di contatto\nDavid Mitté\nCondividi su",
-        "en": "Health Facility (M/F)\n(M/F) sanitary installer\nPublished on 19.10.2026\n- location\nNeuchâtel\n- Type of post\nTemporary - Fixed\n- Activity rate\n100 %\nYour profile\n- Health experience and if possible with a CFC or multi-year experience\n- Organizational sense, methodical and autonomous\n- Team spirit\n- Vehicle\nYour tasks\n- Apparatus\n- Reading plans\n- Installation of pipes\n- Brassing, crimping, welding\n- Health troubleshooting\nStart date\nImmediately\nReference\n5120-101643-4-78\nContact person\nDavid Mitté\nShare on",
-        "de": "Gesundheitseinrichtung (M/W)\nSanitärinstallateur (M/W)\nVeröffentlicht am 19.10.2026\n- Standort\nNeuenburg\n- Art der Post\nVorübergehend - Fix\n- Aktivitätsrate\n100 %\nDein Profil\n- Gesundheitserfahrung und wenn möglich mit einer CFC oder mehrjährigen Erfahrung\n- Organisatorischer Sinn, methodisch und autonom\n- Teamgeist\n- Fahrzeug\nIhre Aufgaben\n- Apparatur\n- Lesepläne\n- Installation von Rohrleitungen\n- Messing, Crimpen, Schweißen\n- Gesundheitliche Fehlersuche\nStartdatum\nSofort\nReferenznummer\n5120-101643-4-78\nKontaktperson\nDavid Mitté\nAnteil am",
-        "fr": "Installateur sanitaire (H/F)\nInstallateur sanitaire (H/F)\nPublié le 14.12.2026\n- lieu\nNeuchâtel\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Expérience dans le domaine du sanitaire et si possible avec un CFC ou expérience de plusieurs années\n- Sens de l'organisation, méthodique et autonome\n- Esprit d'équipe\n- Véhiculé\nVos tâches\n- Installations d'appareils\n- Lecture de plans\n- Pose de conduites\n- Brassage, sertissage, soudure\n- Dépannage sanitaire\nDate de début\nDe suite\nRéférence\n5120-101643-4-82\nPersonne de contact\nDavid Mitté\nPartager sur"
-      },
-      "location": "Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26605/Installateur-sanitaire-HF",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.890Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Temporaire - Fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-14",
-      "postedDate": "2026-12-14",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26605/Installateur-sanitaire-HF",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "installateur-sanitaire-h-f-neuchatel-proman-fa3a7497"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "installateur-sanitaire-h-f-neuchatel-proman-fa3a7497"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:01:12.131Z",
-      "category": "engineering",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:29:50.890Z",
+      "validThrough": "2027-03-11T11:13:29.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1249,7 +1238,7 @@
       "url": "https://www.proman-group.ch/job/26606/Charpentiers-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.889Z",
+      "crawledAt": "2026-12-22T11:13:29.399Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1271,6 +1260,12 @@
       "previousSlugsByLocale": {
         "it": [
           "charpentiers-h-f-neuchatel-proman-493a61d5"
+        ],
+        "en": [
+          "charpentiers-h-f-neuchatel-proman-493a61d5"
+        ],
+        "de": [
+          "charpentiers-h-f-neuchatel-proman-493a61d5"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.130Z",
@@ -1291,7 +1286,90 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:29:50.889Z",
+      "validThrough": "2027-03-14T11:13:29.399Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "proman-fleurier-fa3a749737e4",
+      "slug": "facilita-della-salute-m-f-proman-bm-emploi-sa-fleurier-neuchatel-fa3a7497",
+      "slugByLocale": {
+        "it": "facilita-della-salute-m-f-proman-bm-emploi-sa-fleurier-neuchatel-fa3a7497",
+        "en": "health-facility-m-f-proman-bm-emploi-sa-fleurier-neuchatel-fa3a7497",
+        "de": "gesundheitseinrichtung-m-w-proman-bm-emploi-sa-fleurier-neuchatel-fa3a7497",
+        "fr": "installateur-sanitaire-h-f-neuchatel-proman-fa3a7497"
+      },
+      "slugDisambiguator": "fa3a7497",
+      "company": "PROMAN BM-EMPLOI SA — Fleurier",
+      "companyKey": "proman-fleurier",
+      "companyDomain": "proman.ch",
+      "title": "Installateur sanitaire (H/F)",
+      "titleByLocale": {
+        "it": "Facilità della salute (M/F)",
+        "en": "Health Facility (M/F)",
+        "de": "Gesundheitseinrichtung (M/W)",
+        "fr": "Installateur sanitaire (H/F)"
+      },
+      "description": "Installateur sanitaire (H/F)\nInstallateur sanitaire (H/F)\nPublié le 14.12.2026\n- lieu\nNeuchâtel\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Expérience dans le domaine du sanitaire et si possible avec un CFC ou expérience de plusieurs années\n- Sens de l'organisation, méthodique et autonome\n- Esprit d'équipe\n- Véhiculé\nVos tâches\n- Installations d'appareils\n- Lecture de plans\n- Pose de conduites\n- Brassage, sertissage, soudure\n- Dépannage sanitaire\nDate de début\nDe suite\nRéférence\n5120-101643-4-82\nPersonne de contact\nDavid Mitté\nPartager sur",
+      "descriptionByLocale": {
+        "it": "Facilità della salute (M/F)\nInstallatore sanitario (M/F)\nPubblicato il 19.10.2026\n- posizione\nNeuchâtel\n- Tipo di post\nTemporaneo - Fisso\n- Tasso di attività\n100 %\nIl tuo profilo\n- Esperienza di salute e se possibile con un CFC o un'esperienza pluriennale\n- Senso organizzativo, metodologico e autonomo\n- Spirito di squadra\n- Veicolo\nI tuoi compiti\n- Apparatus\n- Piani di lettura\n- Installazione di tubi\n- Ottone, crimping, saldatura\n- Risoluzione dei problemi di salute\nData di inizio\nImmediatamente\nRiferimento\n5120-101643-4-78\nPersona di contatto\nDavid Mitté\nCondividi su",
+        "en": "Health Facility (M/F)\n(M/F) sanitary installer\nPublished on 19.10.2026\n- location\nNeuchâtel\n- Type of post\nTemporary - Fixed\n- Activity rate\n100 %\nYour profile\n- Health experience and if possible with a CFC or multi-year experience\n- Organizational sense, methodical and autonomous\n- Team spirit\n- Vehicle\nYour tasks\n- Apparatus\n- Reading plans\n- Installation of pipes\n- Brassing, crimping, welding\n- Health troubleshooting\nStart date\nImmediately\nReference\n5120-101643-4-78\nContact person\nDavid Mitté\nShare on",
+        "de": "Gesundheitseinrichtung (M/W)\nSanitärinstallateur (M/W)\nVeröffentlicht am 19.10.2026\n- Standort\nNeuenburg\n- Art der Post\nVorübergehend - Fix\n- Aktivitätsrate\n100 %\nDein Profil\n- Gesundheitserfahrung und wenn möglich mit einer CFC oder mehrjährigen Erfahrung\n- Organisatorischer Sinn, methodisch und autonom\n- Teamgeist\n- Fahrzeug\nIhre Aufgaben\n- Apparatur\n- Lesepläne\n- Installation von Rohrleitungen\n- Messing, Crimpen, Schweißen\n- Gesundheitliche Fehlersuche\nStartdatum\nSofort\nReferenznummer\n5120-101643-4-78\nKontaktperson\nDavid Mitté\nAnteil am",
+        "fr": "Installateur sanitaire (H/F)\nInstallateur sanitaire (H/F)\nPublié le 14.12.2026\n- lieu\nNeuchâtel\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Expérience dans le domaine du sanitaire et si possible avec un CFC ou expérience de plusieurs années\n- Sens de l'organisation, méthodique et autonome\n- Esprit d'équipe\n- Véhiculé\nVos tâches\n- Installations d'appareils\n- Lecture de plans\n- Pose de conduites\n- Brassage, sertissage, soudure\n- Dépannage sanitaire\nDate de début\nDe suite\nRéférence\n5120-101643-4-82\nPersonne de contact\nDavid Mitté\nPartager sur"
+      },
+      "location": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.proman-group.ch/job/26605/Installateur-sanitaire-HF",
+      "source": "PROMAN Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-22T11:13:29.399Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "employmentType": "Temporaire - Fixe",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14",
+      "postedDate": "2026-12-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.proman-group.ch/job/26605/Installateur-sanitaire-HF",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "installateur-sanitaire-h-f-neuchatel-proman-fa3a7497"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-sanitaire-h-f-neuchatel-proman-fa3a7497"
+        ],
+        "en": [
+          "installateur-sanitaire-h-f-neuchatel-proman-fa3a7497"
+        ],
+        "de": [
+          "installateur-sanitaire-h-f-neuchatel-proman-fa3a7497"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T13:01:12.131Z",
+      "category": "engineering",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-14T11:13:29.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1326,7 +1404,7 @@
       "url": "https://www.proman-group.ch/job/26611/Macon-coffreur-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.888Z",
+      "crawledAt": "2026-12-22T11:13:29.398Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1348,6 +1426,12 @@
       "previousSlugsByLocale": {
         "it": [
           "macon-coffreur-h-f-neuchatel-proman-0edd8608"
+        ],
+        "en": [
+          "macon-coffreur-h-f-neuchatel-proman-0edd8608"
+        ],
+        "de": [
+          "macon-coffreur-h-f-neuchatel-proman-0edd8608"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.129Z",
@@ -1368,7 +1452,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:29:50.888Z",
+      "validThrough": "2027-03-14T11:13:29.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1403,7 +1487,7 @@
       "url": "https://www.proman-group.ch/job/26615/Macons-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:29:50.883Z",
+      "crawledAt": "2026-12-22T11:13:29.397Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1425,6 +1509,12 @@
       "previousSlugsByLocale": {
         "it": [
           "macons-h-f-neuchatel-proman-b518c9be"
+        ],
+        "en": [
+          "macons-h-f-neuchatel-proman-b518c9be"
+        ],
+        "de": [
+          "macons-h-f-neuchatel-proman-b518c9be"
         ]
       },
       "firstSeenAt": "2026-12-15T13:01:12.127Z",
@@ -1445,7 +1535,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:29:50.883Z",
+      "validThrough": "2027-03-14T11:13:29.397Z",
       "validThroughSource": "last-observed-window"
     }
   ]

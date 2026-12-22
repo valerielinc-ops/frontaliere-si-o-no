@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bcvs",
-  "assembledAt": "2026-12-21T10:16:54.315Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T11:12:59.468Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "bcvs-9887e8d5b2a3",
@@ -34,7 +34,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/gestionnaire-back-office-credits-2513",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:16:07.174Z",
+      "crawledAt": "2026-12-22T11:12:55.261Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -109,7 +109,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T10:16:07.174Z",
+      "validThrough": "2027-01-21T11:12:55.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -143,7 +143,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/expert-ia-2693",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:16:04.856Z",
+      "crawledAt": "2026-12-22T11:12:54.874Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -180,6 +180,9 @@
       "previousSlugsByLocale": {
         "it": [
           "expert-ia-bcvs-sion"
+        ],
+        "de": [
+          "expert-ia-bcvs-sion"
         ]
       },
       "firstSeenAt": "2026-10-02T09:30:19.972Z",
@@ -210,7 +213,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T10:16:04.856Z",
+      "validThrough": "2027-01-21T11:12:54.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -244,7 +247,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/conseiller-ere-clientele-des-prives-individuelle-2671",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:16:02.570Z",
+      "crawledAt": "2026-12-22T11:12:54.486Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -321,7 +324,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T10:16:02.570Z",
+      "validThrough": "2027-01-21T11:12:54.486Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -355,7 +358,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/specialiste-tresorerie-devises-1-2732",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:15:59.783Z",
+      "crawledAt": "2026-12-22T11:12:54.113Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -427,7 +430,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T10:15:59.783Z",
+      "validThrough": "2027-02-01T11:12:54.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +464,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/gerant-e-dimmeubles-2743",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:15:57.523Z",
+      "crawledAt": "2026-12-22T11:12:53.722Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -540,7 +543,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T10:15:57.523Z",
+      "validThrough": "2027-02-11T11:12:53.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -574,7 +577,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/responsable-data-ia-2691",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:15:55.128Z",
+      "crawledAt": "2026-12-22T11:12:53.338Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -609,6 +612,9 @@
       "previousSlugsByLocale": {
         "it": [
           "responsable-data-ia-bcvs-sion"
+        ],
+        "en": [
+          "responsable-data-ia-bcvs-sion"
         ]
       },
       "firstSeenAt": "2026-09-28T21:29:52.591Z",
@@ -639,7 +645,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T10:15:55.128Z",
+      "validThrough": "2027-01-21T11:12:53.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -673,7 +679,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/chef-fe-de-projets-it-business-analyste-2752",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:15:52.769Z",
+      "crawledAt": "2026-12-22T11:12:52.954Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -708,6 +714,12 @@
       "previousSlugsByLocale": {
         "it": [
           "chef-fe-de-projets-it-business-analyste-bcvs-sion"
+        ],
+        "en": [
+          "chef-fe-de-projets-it-business-analyste-bcvs-sion"
+        ],
+        "de": [
+          "chef-fe-de-projets-it-business-analyste-bcvs-sion"
         ]
       },
       "firstSeenAt": "2026-09-30T21:25:25.329Z",
@@ -738,7 +750,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T10:15:52.769Z",
+      "validThrough": "2027-01-21T11:12:52.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +784,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/privatkundenberater-in-2762",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:15:50.404Z",
+      "crawledAt": "2026-12-22T11:12:52.570Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -797,6 +809,12 @@
       "previousSlugsByLocale": {
         "it": [
           "privatkundenberater-in-bcvs-visp"
+        ],
+        "en": [
+          "privatkundenberater-in-bcvs-visp"
+        ],
+        "fr": [
+          "privatkundenberater-in-bcvs-visp"
         ]
       },
       "firstSeenAt": "2026-12-20T23:02:23.789Z",
@@ -816,27 +834,27 @@
       "postalCode": "3930",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:15:50.404Z",
+      "validThrough": "2027-03-21T11:12:52.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcvs-8300e36d9281",
       "slug": "centro-commerciale-advisor-ere-clientele-banque-cantonale-du-valais-sion",
       "slugByLocale": {
-        "fr": "conseiller-ere-clientele-sales-center-bcvs-sion",
         "it": "centro-commerciale-advisor-ere-clientele-banque-cantonale-du-valais-sion",
         "en": "advisor-ere-clientele-sales-center-banque-cantonale-du-valais-sion",
-        "de": "advisor-ere-clientele-verkaufszentrum-banque-cantonale-du-valais-sion"
+        "de": "advisor-ere-clientele-verkaufszentrum-banque-cantonale-du-valais-sion",
+        "fr": "conseiller-ere-clientele-sales-center-bcvs-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
       "companyDomain": "bcvs.ch",
       "title": "Conseiller-ère Clientèle Sales Center",
       "titleByLocale": {
-        "fr": "Conseiller-ère Clientèle Sales Center",
         "it": "Centro commerciale Advisor-ère Clientèle",
         "en": "Advisor-ère Clientèle Sales Center",
-        "de": "Advisor-ère Clientèle Verkaufszentrum"
+        "de": "Advisor-ère Clientèle Verkaufszentrum",
+        "fr": "Conseiller-ère Clientèle Sales Center"
       },
       "description": "Pas de résultats\n\n•\n\nContacter un conseiller Contacter un conseiller\n\nChat\n\nConseiller-ère Clientèle Sales Center\n\n• Sion\n\n• 80-100%\n\nVous êtes au bénéfice d’une formation commerciale et disposez d’une expérience du monde bancaire ? Si vous recherchez une opportunité où valoriser vos compétences, ce poste est fait pour vous. Rejoindre le Sales Center auprès de la nouvelle entité Customer & Sales Center, c’est participer à la création d’une nouvelle entité stratégique au cœur de notre développement commercial et omnicanal.\n\nVous contribuez directement à son fonctionnement, à sa culture et à son succès. Aux côtés d’une équipe engagée, vous développez un nouveau canal de distribution bancaire alliant expertise humaine, proximité à distance, exploitation de la donnée et intelligence artificielle. Vous êtes à la fois conseiller bancaire, développeur de la clientèle et acteur du changement.\n\nConcrètement ?\n\n• Vous conseillez et accompagnez à distance les clientes et clients privés dans les domaines des produits du quotidien, des placements, de la prévoyance et de la planification patrimoniale.\n\n• Vous menez des entretiens de conseil par téléphone, visioconférence et canaux digitaux, de l’identification des besoins jusqu’à la recommandation et, lorsque le cadre le permet, à la conclusion de la vente.\n\n• Vous prenez en charge, développez et transformez les leads et opportunités commerciales issus des canaux digitaux, du Customer Center, du réseau d’agences, des campagnes commerciales et des autres points de contact avec la Banque.\n\n• Vous identifiez de manière proactive les besoins et le potentiel de la clientèle dans le cadre de votre travail de portefeuille régulier et développez les affaires grâce à des actions de cross-selling, d’up-selling, d’acquisition et de réactivation.\n\n• Vous conduisez des campagnes commerciales ciblées, en inbound comme en outbound, en vous appuyant sur les données disponibles afin d’en extraire la valeur ajoutée.\n\n• Vous développez des relations durables avec les clientes et clients, assurez le suivi rigoureux des offres et opportunités et veillez à offrir une expérience fluide et cohérente sur l’ensemble des canaux.\n\n• Vous garantissez la qualité et l’actualisation des données clients, contribuez au pilotage de la performance commerciale et participez activement à l’atteinte des objectifs du Sales Center en matière de conversion, de développement des volumes et revenus ainsi que d’acquisitions et activations clientèle.\n\n• Vous maintenez un haut niveau de maîtrise des produits, processus, exigences réglementaires et principes de gestion des risques, tout en orientant les clientes et clients vers les spécialistes lorsque leur situation le nécessite.\n\nLe défi vous tente ?\n Ce poste est fait pour vous si…\n\n• Vous disposez d’une formation commerciale ou bancaire ainsi que d’une expérience confirmée dans le conseil à la clientèle privée.\n\n• Vous maîtrisez les produits bancaires du quotidien, le financement, les placements, la prévoyance et le conseil patrimonial.\n\n• Vous êtes particulièrement à l’aise dans le conseil et la vente à distance et savez conclure des opportunités commerciales avec succès tout en identifiant rapidement les risques et les opportunités.\n\n• Vous êtes orienté-e résultats et appréciez évoluer dans un environnement piloté par des objectifs de développement et de performance.\n\n• Vous maîtrisez les techniques d’entretien commercial, la gestion de leads ainsi que les activités inbound et outbound.\n\n• Vous êtes curieux-se des nouvelles technologies et souhaitez participer à la transformation du conseil bancaire grâce à l’intelligence artificielle et à la donnée.\n\n• Vous êtes une personne dynamique, collaborative et entreprenante, capable d’évoluer dans un environnement en construction où l’initiative et l’amélioration continue sont encouragées.\n\n• Vous vous exprimez avec aisance en français. Toute langue supplémentaire au français constitue un atout.\n\nRencontrons-nous !\n Vous souhaitez nous rejoindre ?\n Nous nous réjouissons de découvrir votre candidature.\nPour ce faire, envoyez votre dossier complet à l’adresse : recrutement@bcvs.ch .",
       "descriptionByLocale": {
@@ -850,7 +868,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/conseiller-ere-clientele-sales-center-2766",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:15:48.184Z",
+      "crawledAt": "2026-12-22T11:12:52.189Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -878,6 +896,21 @@
         "Vous maintenez un haut niveau de maîtrise des produits, processus, exigences réglementaires et principes de gestion des risques, tout en orientant les clientes et clients vers les spécialistes lorsque leur situation le nécessite."
       ],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "conseiller-ere-clientele-sales-center-bcvs-sion"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-clientele-sales-center-bcvs-sion"
+        ],
+        "en": [
+          "conseiller-ere-clientele-sales-center-bcvs-sion"
+        ],
+        "de": [
+          "conseiller-ere-clientele-sales-center-bcvs-sion"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T23:02:23.384Z",
       "salaryMin": 72000,
       "salaryMax": 111000,
       "salarySource": "estimated",
@@ -905,23 +938,8 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T10:15:48.184Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:02:23.384Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "conseiller-ere-clientele-sales-center-bcvs-sion"
-        ],
-        "de": [
-          "conseiller-ere-clientele-sales-center-bcvs-sion"
-        ],
-        "en": [
-          "conseiller-ere-clientele-sales-center-bcvs-sion"
-        ]
-      },
-      "previousSlugs": [
-        "conseiller-ere-clientele-sales-center-bcvs-sion"
-      ]
+      "validThrough": "2027-03-21T11:12:52.189Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcvs-6559ceb5bdc2",
@@ -930,7 +948,7 @@
         "it": "trader-trading-desk-banque-cantonale-du-valais-sion",
         "en": "trading-desk-trader-banque-cantonale-du-valais-sion",
         "de": "handler-in-trading-desk-banque-cantonale-du-valais-sion",
-        "fr": "negociant-e-trading-desk-banque-cantonale-du-valais-sion"
+        "fr": "negociant-e-trading-desk-bcvs-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -954,7 +972,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/negociant-e-trading-desk-2777",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:15:47.800Z",
+      "crawledAt": "2026-12-22T11:12:51.809Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -989,7 +1007,7 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "negociant-e-trading-desk-bcvs-sion"
+          "negociant-e-trading-desk-banque-cantonale-du-valais-sion"
         ],
         "it": [
           "negociant-e-trading-desk-bcvs-sion"
@@ -1002,7 +1020,8 @@
         ]
       },
       "previousSlugs": [
-        "negociant-e-trading-desk-bcvs-sion"
+        "negociant-e-trading-desk-bcvs-sion",
+        "negociant-e-trading-desk-banque-cantonale-du-valais-sion"
       ],
       "firstSeenAt": "2026-12-18T02:38:22.771Z",
       "salaryMin": 104500,
@@ -1032,7 +1051,7 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T10:15:47.800Z",
+      "validThrough": "2027-03-18T11:12:51.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1049,10 +1068,10 @@
       "companyDomain": "bcvs.ch",
       "title": "Responsable Produits",
       "titleByLocale": {
-        "fr": "Responsable Produits",
         "it": "Responsabile del prodotto",
         "en": "Product Manager",
-        "de": "Produktmanager"
+        "de": "Produktmanager",
+        "fr": "Responsable Produits"
       },
       "description": "Pas de résultats\n\n•\n\nContacter un conseiller Contacter un conseiller\n\nChat\n\nResponsable Produits\n\n• Sion\n\n• 80-100%\n\nPassionné-e par le développement de solutions bancaires innovantes et orientées clients, vous souhaitez façonner l'offre produits d'une banque régionale en pleine évolution ? Ce défi stratégique est fait pour vous.\n\nConcrètement ?\n\n• Vous piloterez l'offre de produits et services bancaires tout au long de leur cycle de vie, de la conception à l'évolution de leur proposition de valeur.\n\n• Vous analyserez les tendances du marché, les besoins de la clientèle et les pratiques concurrentes afin d'orienter les priorités de développement produits.\n\n• En tant qu'expert-e reconnu-e, vous accompagnerez les équipes, assurerez la formation des utilisateurs et contribuerez à l'amélioration continue de l'expérience client.\n\n• Vous coordonnerez les projets liés aux produits, suivrez leur performance et garantirez la conformité réglementaire, la qualité et la maîtrise des risques.\n\nLe défi vous tente ?\n Ce poste est fait pour vous si…\n\n• Vous disposez d'une formation commerciale supérieure complétée idéalement par une spécialisation en marketing, vente ou gestion de produits.\n\n• Vous bénéficiez d'une expérience confirmée dans la gestion de produits bancaires, le digital banking et la conduite de projets.\n\n• Vous combinez vision stratégique, orientation client et capacité à transformer des analyses complexes en solutions concrètes.\n\n• Vous êtes à l'aise en allemand et en anglais et appréciez les environnements collaboratifs et multidisciplinaires.\n\n• Reconnu-e pour votre leadership, votre curiosité et votre orientation résultats, vous savez fédérer les équipes autour d'objectifs communs.\n\nRencontrons-nous !\n Vous souhaitez nous rejoindre ?\n Nous nous réjouissons de découvrir votre candidature.\nPour ce faire, envoyez votre dossier complet à l’adresse : recrutement@bcvs.ch .",
       "descriptionByLocale": {
@@ -1066,7 +1085,7 @@
       "url": "https://www.bcvs.ch/la-bcvs/carriere/ressources-humaines/offres-demploi/job/responsable-produits-2779",
       "source": "Banque Cantonale du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T10:15:45.700Z",
+      "crawledAt": "2026-12-22T11:12:51.432Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1090,6 +1109,21 @@
         "Vous coordonnerez les projets liés aux produits, suivrez leur performance et garantirez la conformité réglementaire, la qualité et la maîtrise des risques."
       ],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-produits-bcvs-sion"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-produits-bcvs-sion"
+        ],
+        "en": [
+          "responsable-produits-bcvs-sion"
+        ],
+        "de": [
+          "responsable-produits-bcvs-sion"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T23:02:22.591Z",
       "salaryMin": 174500,
       "salaryMax": 306000,
       "salarySource": "estimated",
@@ -1117,23 +1151,8 @@
       },
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T10:15:45.700Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-20T23:02:22.591Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-produits-bcvs-sion"
-        ],
-        "en": [
-          "responsable-produits-bcvs-sion"
-        ],
-        "de": [
-          "responsable-produits-bcvs-sion"
-        ]
-      },
-      "previousSlugs": [
-        "responsable-produits-bcvs-sion"
-      ]
+      "validThrough": "2027-03-21T11:12:51.432Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

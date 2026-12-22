@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kliniken-valens",
-  "assembledAt": "2026-12-21T22:26:47.222Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:11:15.868Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "kliniken-valens-e99ada05315e",
@@ -34,7 +34,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-nachtwache-m-w-a/b76836d1-38cb-4cf7-9103-3a9e3b456a4c",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.147Z",
+      "crawledAt": "2026-12-22T11:10:31.784Z",
       "addressLocality": "Davos Clavadel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -90,6 +90,15 @@
           "dipl-infirmier-ere-hf-fh-m-f-a-60-80-kliniken-valens-davos-clavadel",
           "dipl-pflegefachfrau-mann-hf-fh-m-w-a-60-80-kliniken-valens-davos-clavadel",
           "dipl-pflegefachfrau-mann-hf-fh-nachtwache-50-m-w-a-kliniken-valens-davos-clavadel"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-nachtwache-50-m-w-a-kliniken-valens-davos-clavadel"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-hf-fh-nachtwache-50-m-w-a-kliniken-valens-davos-clavadel"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-fh-nachtwache-50-m-w-a-kliniken-valens-davos-clavadel"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.766Z",
@@ -107,7 +116,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.147Z",
+      "validThrough": "2027-01-21T11:10:31.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +150,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-mann-service-m-w-a/7616ecb3-e195-403c-8f2b-59af64cdc357",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.141Z",
+      "crawledAt": "2026-12-22T11:10:31.782Z",
       "addressLocality": "Walzenhausen",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -167,6 +176,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-mann-service-m-w-a-80-100-kliniken-valens-walzenhausen"
+        ],
+        "en": [
+          "fachfrau-mann-service-m-w-a-80-100-kliniken-valens-walzenhausen"
+        ],
+        "fr": [
+          "fachfrau-mann-service-m-w-a-80-100-kliniken-valens-walzenhausen"
         ]
       },
       "firstSeenAt": "2026-08-05T11:36:27.627Z",
@@ -184,7 +199,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.141Z",
+      "validThrough": "2027-01-21T11:10:31.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +233,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/teamleiter-in-logopaedie-fachverantwortung-m-w-a/ee5b70d9-d9d8-47c5-8f2c-42c23ab6d7b7",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.138Z",
+      "crawledAt": "2026-12-22T11:10:31.781Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -244,6 +259,12 @@
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-logopadie-amp-fachverantwortung-m-w-a-80-100-kliniken-valens-zurich"
+        ],
+        "en": [
+          "teamleiter-in-logopadie-amp-fachverantwortung-m-w-a-80-100-kliniken-valens-zurich"
+        ],
+        "fr": [
+          "teamleiter-in-logopadie-amp-fachverantwortung-m-w-a-80-100-kliniken-valens-zurich"
         ]
       },
       "firstSeenAt": "2026-08-06T11:51:37.844Z",
@@ -261,7 +282,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.138Z",
+      "validThrough": "2027-01-21T11:10:31.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +317,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/flexibel-im-pflegeberuf-arbeiten-wann-und-wie-viel-du-willst/b10f9290-03b7-4c50-a2d0-94fa2f183f93",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.131Z",
+      "crawledAt": "2026-12-22T11:10:31.779Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -343,6 +364,12 @@
       "previousSlugsByLocale": {
         "it": [
           "flexibel-im-pflegeberuf-arbeiten-wann-und-wie-viel-du-willst-kliniken-valens-valens"
+        ],
+        "en": [
+          "flexibel-im-pflegeberuf-arbeiten-wann-und-wie-viel-du-willst-kliniken-valens-valens"
+        ],
+        "fr": [
+          "flexibel-im-pflegeberuf-arbeiten-wann-und-wie-viel-du-willst-kliniken-valens-valens"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.827Z",
@@ -360,7 +387,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.131Z",
+      "validThrough": "2027-01-21T11:10:31.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -394,7 +421,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-mann-gesundheit-m-w-a/312929fe-a4ca-4056-a25a-193c2969ed74",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.125Z",
+      "crawledAt": "2026-12-22T11:10:31.777Z",
       "addressLocality": "Walenstadtberg",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -420,6 +447,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-mann-gesundheit-m-w-a-100-kliniken-valens-walenstadtberg"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-m-w-a-100-kliniken-valens-walenstadtberg"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-m-w-a-100-kliniken-valens-walenstadtberg"
         ]
       },
       "firstSeenAt": "2026-08-13T10:37:52.531Z",
@@ -437,7 +470,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.125Z",
+      "validThrough": "2027-01-21T11:10:31.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -472,7 +505,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/pflegefachfrau-mann-hf-fh-berufsbildner-in-m-w-a/5039931e-4dc7-4d17-93c1-1f3a1658d35c",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.119Z",
+      "crawledAt": "2026-12-22T11:10:31.775Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -498,6 +531,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachfrau-mann-hf-fh-berufsbildner-in-m-w-a-60-100-kliniken-valens-gais"
+        ],
+        "en": [
+          "pflegefachfrau-mann-hf-fh-berufsbildner-in-m-w-a-60-100-kliniken-valens-gais"
+        ],
+        "fr": [
+          "pflegefachfrau-mann-hf-fh-berufsbildner-in-m-w-a-60-100-kliniken-valens-gais"
         ]
       },
       "firstSeenAt": "2026-07-31T12:00:58.480Z",
@@ -515,7 +554,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.119Z",
+      "validThrough": "2027-01-21T11:10:31.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -550,7 +589,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-m-w-a/9bf7a835-54fe-412e-838f-7a89633f0875",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.116Z",
+      "crawledAt": "2026-12-22T11:10:31.773Z",
       "addressLocality": "Walenstadtberg",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -599,7 +638,8 @@
         ],
         "en": [
           "diploma-in-nursing-hf-fh-m-f-a-80-100-kliniken-valens-bad-ragaz",
-          "diploma-in-nursing-hf-fh-m-f-a-50-100-kliniken-valens-davos-clavadel"
+          "diploma-in-nursing-hf-fh-m-f-a-50-100-kliniken-valens-davos-clavadel",
+          "dipl-pflegefachfrau-mann-hf-fh-m-w-a-80-100-kliniken-valens-walenstadtberg"
         ],
         "de": [
           "dipl-pflegefachfrau-mann-hf-fh-w-m-a-80-100-kliniken-valens-bad-ragaz",
@@ -607,7 +647,8 @@
         ],
         "fr": [
           "diplome-e-en-soins-infirmiers-hf-fh-h-f-80-100-kliniken-valens-bad-ragaz",
-          "diplome-e-en-soins-infirmiers-hf-fh-m-f-a-50-100-kliniken-valens-davos-clavadel"
+          "diplome-e-en-soins-infirmiers-hf-fh-m-f-a-50-100-kliniken-valens-davos-clavadel",
+          "dipl-pflegefachfrau-mann-hf-fh-m-w-a-80-100-kliniken-valens-walenstadtberg"
         ]
       },
       "firstSeenAt": "2026-06-05T22:17:55.659Z",
@@ -625,7 +666,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.116Z",
+      "validThrough": "2027-01-21T11:10:31.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -660,7 +701,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/unterassistent-in-neurologie-m-w-a/25cfc53e-8a29-47bc-8e79-6b9b21023eab",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.110Z",
+      "crawledAt": "2026-12-22T11:10:31.771Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -715,6 +756,12 @@
         ],
         "de": [
           "neurologie-m-w-a-kliniken-valens-valens"
+        ],
+        "en": [
+          "unterassistent-in-neurologie-m-w-a-kliniken-valens-valens"
+        ],
+        "fr": [
+          "unterassistent-in-neurologie-m-w-a-kliniken-valens-valens"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.837Z",
@@ -732,7 +779,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.110Z",
+      "validThrough": "2027-01-21T11:10:31.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -767,7 +814,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/assistent-in-gesundheit-und-soziales-m-w-a/e08006e7-b449-4d4d-8f79-e515cf2ae9cd",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.105Z",
+      "crawledAt": "2026-12-22T11:10:31.768Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -816,7 +863,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.105Z",
+      "validThrough": "2027-01-21T11:10:31.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -850,7 +897,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-psychosomatik-psychiatrie-m-w-a/308609ce-1aa4-4855-b8d9-140fd765ab8c",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.098Z",
+      "crawledAt": "2026-12-22T11:10:31.765Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -876,6 +923,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-psychosomatik-psychiatrie-m-w-a-70-90-kliniken-valens-gais"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-psychosomatik-psychiatrie-m-w-a-70-90-kliniken-valens-gais"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-psychosomatik-psychiatrie-m-w-a-70-90-kliniken-valens-gais"
         ]
       },
       "firstSeenAt": "2026-10-06T09:33:51.190Z",
@@ -893,7 +946,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.098Z",
+      "validThrough": "2027-01-21T11:10:31.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -928,7 +981,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/unterassistenzarztstelle-cand-med-m-w-a/a8010e3d-595e-4521-9423-aa1d20ab25ae",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.095Z",
+      "crawledAt": "2026-12-22T11:10:31.764Z",
       "addressLocality": "Davos Clavadel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -983,6 +1036,9 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistenzarztstelle-cand-med-m-w-a-100-kliniken-valens-davos-clavadel"
+        ],
+        "en": [
+          "unterassistenzarztstelle-cand-med-m-w-a-100-kliniken-valens-davos-clavadel"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.805Z",
@@ -1000,7 +1056,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.095Z",
+      "validThrough": "2027-01-21T11:10:31.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1034,7 +1090,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/arztsekretaer-in-montag-fix/3f8f0ae3-a4b9-438d-8b6b-91f9d172f9a9",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.089Z",
+      "crawledAt": "2026-12-22T11:10:31.761Z",
       "addressLocality": "Wald",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1062,6 +1118,12 @@
         "it": [
           "arztsekretar-in-40-montag-fix-kliniken-valens-wald",
           "arztsekretar-in-40-montag-fix-kliniken-valens-wald-e0101fda"
+        ],
+        "en": [
+          "arztsekretar-in-40-montag-fix-kliniken-valens-wald"
+        ],
+        "fr": [
+          "arztsekretar-in-40-montag-fix-kliniken-valens-wald"
         ]
       },
       "firstSeenAt": "2026-09-24T14:41:05.648Z",
@@ -1079,7 +1141,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.089Z",
+      "validThrough": "2027-01-21T11:10:31.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1113,7 +1175,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/sozialberater-in-m-w-a/b8deb4bb-dfa3-4815-85df-cce8e92eb05b",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.083Z",
+      "crawledAt": "2026-12-22T11:10:31.759Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1139,6 +1201,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sozialberater-in-m-w-a-20-50-kliniken-valens-zurich"
+        ],
+        "en": [
+          "sozialberater-in-m-w-a-20-50-kliniken-valens-zurich"
+        ],
+        "fr": [
+          "sozialberater-in-m-w-a-20-50-kliniken-valens-zurich"
         ]
       },
       "firstSeenAt": "2026-08-06T11:51:37.857Z",
@@ -1156,7 +1224,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.083Z",
+      "validThrough": "2027-01-21T11:10:31.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1190,7 +1258,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/pflegefachfrau-mann-hf-fh-m-w-a/2d729b4b-0e02-402b-80ab-2acfaaac11c2",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.070Z",
+      "crawledAt": "2026-12-22T11:10:31.756Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1216,6 +1284,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachfrau-mann-hf-fh-m-w-a-50-100-kliniken-valens-zurich"
+        ],
+        "en": [
+          "pflegefachfrau-mann-hf-fh-m-w-a-50-100-kliniken-valens-zurich"
+        ],
+        "fr": [
+          "pflegefachfrau-mann-hf-fh-m-w-a-50-100-kliniken-valens-zurich"
         ]
       },
       "firstSeenAt": "2026-07-10T10:23:49.445Z",
@@ -1233,7 +1307,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.070Z",
+      "validThrough": "2027-01-21T11:10:31.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1267,7 +1341,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachverantwortliche-r-pflege-neurologie-m-w-a/f9fe9bc6-96b7-4f62-926e-cdfd23b7baec",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.054Z",
+      "crawledAt": "2026-12-22T11:10:31.754Z",
       "addressLocality": "Wald",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1295,6 +1369,12 @@
         "it": [
           "neurologia-responsabile-dell-allattamento-m-f-a-80-100-kliniken-valens-wald",
           "fachverantwortliche-r-pflege-neurologie-m-w-a-80-100-kliniken-valens-wald"
+        ],
+        "en": [
+          "fachverantwortliche-r-pflege-neurologie-m-w-a-80-100-kliniken-valens-wald"
+        ],
+        "fr": [
+          "fachverantwortliche-r-pflege-neurologie-m-w-a-80-100-kliniken-valens-wald"
         ]
       },
       "firstSeenAt": "2026-06-26T11:44:40.681Z",
@@ -1312,7 +1392,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.054Z",
+      "validThrough": "2027-01-21T11:10:31.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1346,7 +1426,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ergotherapeut-in-m-w-a/b71910cf-7233-4e6f-ae20-3130c2cbcb82",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.048Z",
+      "crawledAt": "2026-12-22T11:10:31.751Z",
       "addressLocality": "Walenstadtberg",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1380,7 +1460,11 @@
           "ergotherapeut-in-m-w-a-70-100-kliniken-valens-walenstadtberg-2"
         ],
         "fr": [
-          "therapeute-en-ergotherapie-h-f-70-100-kliniken-valens-walenstadtberg"
+          "therapeute-en-ergotherapie-h-f-70-100-kliniken-valens-walenstadtberg",
+          "ergotherapeut-in-m-w-a-70-100-kliniken-valens-walenstadtberg"
+        ],
+        "en": [
+          "ergotherapeut-in-m-w-a-70-100-kliniken-valens-walenstadtberg"
         ]
       },
       "firstSeenAt": "2026-11-21T21:33:28.190Z",
@@ -1398,7 +1482,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:25:32.048Z",
+      "validThrough": "2027-02-20T11:10:31.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1433,7 +1517,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-mann-gesundheit-efz-m-w-a/b70ccc81-8e31-419c-96f2-4efd0e65589e",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.043Z",
+      "crawledAt": "2026-12-22T11:10:31.748Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1459,6 +1543,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-mann-gesundheit-efz-m-w-a-60-100-kliniken-valens-zurich"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-efz-m-w-a-60-100-kliniken-valens-zurich"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-efz-m-w-a-60-100-kliniken-valens-zurich"
         ]
       },
       "firstSeenAt": "2026-07-10T10:23:49.464Z",
@@ -1476,7 +1566,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.043Z",
+      "validThrough": "2027-01-21T11:10:31.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1510,7 +1600,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/logopaedin-logopaede-m-w-a/5d99c881-97d1-4712-af9a-e288018c3295",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.034Z",
+      "crawledAt": "2026-12-22T11:10:31.745Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1536,6 +1626,12 @@
       "previousSlugsByLocale": {
         "it": [
           "logopadin-logopade-m-w-a-50-70-kliniken-valens-zurich"
+        ],
+        "en": [
+          "logopadin-logopade-m-w-a-50-70-kliniken-valens-zurich"
+        ],
+        "fr": [
+          "logopadin-logopade-m-w-a-50-70-kliniken-valens-zurich"
         ]
       },
       "firstSeenAt": "2026-08-06T11:51:37.865Z",
@@ -1553,7 +1649,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.034Z",
+      "validThrough": "2027-01-21T11:10:31.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1587,7 +1683,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/teamleiter-in-ergotherapie-m-w-a/a7420cfb-3faa-42b8-a875-60480b7d8d95",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.028Z",
+      "crawledAt": "2026-12-22T11:10:31.742Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -1625,13 +1721,15 @@
           "teamleiter-in-ergotherapie-m-w-a-80-90-kliniken-valens-gais"
         ],
         "en": [
-          "team-leader-occupational-therapy-m-f-a-80-100-kliniken-valens-walenstadtberg"
+          "team-leader-occupational-therapy-m-f-a-80-100-kliniken-valens-walenstadtberg",
+          "teamleiter-in-ergotherapie-m-w-a-80-90-kliniken-valens-gais"
         ],
         "de": [
           "teamleiter-in-ergotherapie-m-w-a-80-100-kliniken-valens-walenstadtberg"
         ],
         "fr": [
-          "responsable-d-equipe-en-ergotherapie-h-f-80-100-kliniken-valens-walenstadtberg"
+          "responsable-d-equipe-en-ergotherapie-h-f-80-100-kliniken-valens-walenstadtberg",
+          "teamleiter-in-ergotherapie-m-w-a-80-90-kliniken-valens-gais"
         ]
       },
       "firstSeenAt": "2026-07-23T11:45:33.818Z",
@@ -1649,7 +1747,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.028Z",
+      "validThrough": "2027-01-21T11:10:31.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1683,7 +1781,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a/21fce8c6-b218-4715-8ad9-9b3d6dc3e837",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.024Z",
+      "crawledAt": "2026-12-22T11:10:31.741Z",
       "addressLocality": "Walenstadtberg",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1709,6 +1807,12 @@
       "previousSlugsByLocale": {
         "it": [
           "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens"
+        ],
+        "en": [
+          "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens"
+        ],
+        "fr": [
+          "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.832Z",
@@ -1726,7 +1830,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.024Z",
+      "validThrough": "2027-01-21T11:10:31.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1760,7 +1864,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ergotherapeut-in-m-w-a/f364fcde-3116-44fe-b7c6-1f9efe976cc4",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.019Z",
+      "crawledAt": "2026-12-22T11:10:31.739Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1786,6 +1890,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ergotherapeut-in-m-w-a-50-100-kliniken-valens-zurich"
+        ],
+        "en": [
+          "ergotherapeut-in-m-w-a-50-100-kliniken-valens-zurich"
+        ],
+        "fr": [
+          "ergotherapeut-in-m-w-a-50-100-kliniken-valens-zurich"
         ]
       },
       "firstSeenAt": "2026-10-02T21:28:41.025Z",
@@ -1803,7 +1913,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.019Z",
+      "validThrough": "2027-01-21T11:10:31.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1838,7 +1948,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-mann-gastronomie-m-w-a/007e3fbb-bddb-4d0a-ad68-d93459485aaa",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.013Z",
+      "crawledAt": "2026-12-22T11:10:31.734Z",
       "addressLocality": "Walenstadtberg",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1868,10 +1978,15 @@
           "fachfrau-mann-gastronomie-m-w-a-60-100-kliniken-valens-walenstadtberg"
         ],
         "en": [
-          "fachfrau-mann-gastronomie-60-100-kliniken-valens-walenstadtberg"
+          "fachfrau-mann-gastronomie-60-100-kliniken-valens-walenstadtberg",
+          "fachfrau-mann-gastronomie-m-w-a-60-100-kliniken-valens-walenstadtberg"
         ],
         "fr": [
-          "fachfrau-mann-gastronomie-60-100-kliniken-valens-walenstadtberg"
+          "fachfrau-mann-gastronomie-60-100-kliniken-valens-walenstadtberg",
+          "fachfrau-mann-gastronomie-m-w-a-60-100-kliniken-valens-walenstadtberg"
+        ],
+        "de": [
+          "fachfrau-mann-gastronomie-m-w-a-60-100-kliniken-valens-walenstadtberg"
         ]
       },
       "firstSeenAt": "2026-10-16T09:28:50.440Z",
@@ -1889,7 +2004,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.013Z",
+      "validThrough": "2027-01-21T11:10:31.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1924,7 +2039,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-ueberwachungspflichtige-neurologische-rehabilitation-m-w-a/d598efbd-d58f-41a6-b2d4-b8af92b7eb23",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.008Z",
+      "crawledAt": "2026-12-22T11:10:31.732Z",
       "addressLocality": "Wald ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1987,7 +2102,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.008Z",
+      "validThrough": "2027-01-21T11:10:31.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2021,7 +2136,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-mann-service-m-w-a/981143ea-c9df-4796-b130-26c39628bdd2",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:32.003Z",
+      "crawledAt": "2026-12-22T11:10:31.730Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2051,6 +2166,15 @@
           "fachfrau-mann-service-m-w-a-50-kliniken-valens",
           "fachfrau-mann-service-m-w-a-50-kliniken-valens-valens",
           "fachfrau-mann-service-m-w-a-40-60-kliniken-valens-valens"
+        ],
+        "en": [
+          "fachfrau-mann-service-m-w-a-40-60-kliniken-valens-valens"
+        ],
+        "de": [
+          "fachfrau-mann-service-m-w-a-40-60-kliniken-valens-valens"
+        ],
+        "fr": [
+          "fachfrau-mann-service-m-w-a-40-60-kliniken-valens-valens"
         ]
       },
       "firstSeenAt": "2026-08-04T11:52:08.534Z",
@@ -2068,7 +2192,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:32.003Z",
+      "validThrough": "2027-01-21T11:10:31.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2102,7 +2226,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/leitende-n-aerztin-arzt-oder-oberaerztin-oberarzt-internistisch-onkologische-rehabilitation-m-w-a-60/293e322d-9bd5-4810-a5ad-1d198e9926d5",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.997Z",
+      "crawledAt": "2026-12-22T11:10:31.728Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -2163,7 +2287,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:25:31.997Z",
+      "validThrough": "2027-02-20T11:10:31.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2198,7 +2322,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-oder-eba-m-w-a-mit-lehrbeginn-2027/1c7f5533-e8e9-4bd7-ba70-e000143fa5d5",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.994Z",
+      "crawledAt": "2026-12-22T11:10:31.727Z",
       "addressLocality": "Wald",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2224,6 +2348,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-oder-eba-m-w-a-mit-lehrbeginn"
+        ],
+        "en": [
+          "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-oder-eba-m-w-a-mit-lehrbeginn"
+        ],
+        "fr": [
+          "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-oder-eba-m-w-a-mit-lehrbeginn"
         ]
       },
       "firstSeenAt": "2026-07-31T12:00:58.546Z",
@@ -2241,7 +2371,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.994Z",
+      "validThrough": "2027-01-21T11:10:31.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2275,7 +2405,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-mit-start-ab-maerz-oder-september/cad99368-c1ff-417c-bf34-7ba6dcc7e392",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.989Z",
+      "crawledAt": "2026-12-22T11:10:31.726Z",
       "addressLocality": "Wald",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2321,6 +2451,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-mit-start-ab-marz-oder-september-kliniken"
+        ],
+        "en": [
+          "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-mit-start-ab-marz-oder-september-kliniken"
+        ],
+        "fr": [
+          "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-mit-start-ab-marz-oder-september-kliniken"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.703Z",
@@ -2338,7 +2474,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.989Z",
+      "validThrough": "2027-01-21T11:10:31.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2373,7 +2509,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027/fd9f17ae-426e-402e-9f60-ed6e683c3878",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.983Z",
+      "crawledAt": "2026-12-22T11:10:31.724Z",
       "addressLocality": "Wald",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2399,6 +2535,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-wald"
+        ],
+        "en": [
+          "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-wald"
+        ],
+        "fr": [
+          "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-wald"
         ]
       },
       "firstSeenAt": "2026-06-05T12:07:47.137Z",
@@ -2416,7 +2558,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.983Z",
+      "validThrough": "2027-01-21T11:10:31.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2450,7 +2592,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/praktikant-in-sporttherapie-m-w-a/ea7149b6-49a6-4d2b-bdca-578c9505d48b",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.977Z",
+      "crawledAt": "2026-12-22T11:10:31.722Z",
       "addressLocality": "Wald ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2476,6 +2618,12 @@
       "previousSlugsByLocale": {
         "it": [
           "praktikant-in-sporttherapie-m-w-a-100-kliniken-valens-wald-zh"
+        ],
+        "en": [
+          "praktikant-in-sporttherapie-m-w-a-100-kliniken-valens-wald-zh"
+        ],
+        "fr": [
+          "praktikant-in-sporttherapie-m-w-a-100-kliniken-valens-wald-zh"
         ]
       },
       "firstSeenAt": "2026-07-16T11:34:24.792Z",
@@ -2493,7 +2641,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.977Z",
+      "validThrough": "2027-01-21T11:10:31.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2528,7 +2676,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-mann-service-m-w-a/fa46e29e-d901-4d5f-bca3-986b3fed30ea",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.966Z",
+      "crawledAt": "2026-12-22T11:10:31.720Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2577,7 +2725,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:25:31.966Z",
+      "validThrough": "2027-01-29T11:10:31.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2612,7 +2760,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/idem-freiwilligenengagement/c4c701c4-ad0a-42cc-87af-e3cc4cb2cc51",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.960Z",
+      "crawledAt": "2026-12-22T11:10:31.717Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -2667,6 +2815,12 @@
       "previousSlugsByLocale": {
         "it": [
           "idem-freiwilligenengagement-kliniken-valens-gais"
+        ],
+        "en": [
+          "idem-freiwilligenengagement-kliniken-valens-gais"
+        ],
+        "fr": [
+          "idem-freiwilligenengagement-kliniken-valens-gais"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.735Z",
@@ -2684,7 +2838,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.960Z",
+      "validThrough": "2027-01-21T11:10:31.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2719,7 +2873,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027/e99c2228-b1a6-4682-ad1d-9dafe1eed153",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.957Z",
+      "crawledAt": "2026-12-22T11:10:31.715Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2767,6 +2921,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-chur"
+        ],
+        "en": [
+          "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-chur"
+        ],
+        "fr": [
+          "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-chur"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.754Z",
@@ -2784,7 +2944,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.957Z",
+      "validThrough": "2027-01-21T11:10:31.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2818,7 +2978,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-koechin-koch-efz-m-w-a-mit-lehrbeginn-2027/30726f1a-c8dd-44d8-ba23-ab6676fc117e",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.952Z",
+      "crawledAt": "2026-12-22T11:10:31.713Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -2870,6 +3030,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-kochin-koch-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-gais"
+        ],
+        "en": [
+          "lehrstelle-als-kochin-koch-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-gais"
+        ],
+        "fr": [
+          "lehrstelle-als-kochin-koch-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-gais"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.780Z",
@@ -2887,7 +3053,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.952Z",
+      "validThrough": "2027-01-21T11:10:31.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2922,7 +3088,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a/b96947b5-9fa6-44ff-a13d-58bf5e3622a9",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.949Z",
+      "crawledAt": "2026-12-22T11:10:31.712Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -2967,6 +3133,12 @@
       "previousSlugsByLocale": {
         "it": [
           "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens-chur"
+        ],
+        "en": [
+          "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens-chur"
+        ],
+        "fr": [
+          "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens-chur"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.755Z",
@@ -2984,7 +3156,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.949Z",
+      "validThrough": "2027-01-21T11:10:31.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3019,7 +3191,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-kauffrau-mann-efz-m-w-a-e-profil-oder-mit-berufsmatura-mit-lehrbeginn-2028/16be42e6-8d38-4c49-aec7-5d04dcd1b5b5",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.944Z",
+      "crawledAt": "2026-12-22T11:10:31.709Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -3070,7 +3242,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.944Z",
+      "validThrough": "2027-01-21T11:10:31.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3105,7 +3277,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/praktikant-in-pflege-m-w-a-zivildienst-einsatz-moeglich/8217d521-627d-43ed-838f-7754f1cd0cb0",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.941Z",
+      "crawledAt": "2026-12-22T11:10:31.708Z",
       "addressLocality": "Davos Clavadel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3161,6 +3333,12 @@
       "previousSlugsByLocale": {
         "it": [
           "praktikant-in-pflege-m-w-a-100-zivildienst-einsatz-moglich-kliniken-valens-davos-clavadel"
+        ],
+        "en": [
+          "praktikant-in-pflege-m-w-a-100-zivildienst-einsatz-moglich-kliniken-valens-davos-clavadel"
+        ],
+        "fr": [
+          "praktikant-in-pflege-m-w-a-100-zivildienst-einsatz-moglich-kliniken-valens-davos-clavadel"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.775Z",
@@ -3178,7 +3356,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.941Z",
+      "validThrough": "2027-01-21T11:10:31.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3213,7 +3391,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/infotag-zur-ausbildung-als-kauffrau-mann-efz-m-w-a/4a6d8415-8ea7-4163-a3c1-0d28807d09e6",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.935Z",
+      "crawledAt": "2026-12-22T11:10:31.705Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -3239,6 +3417,12 @@
       "previousSlugsByLocale": {
         "it": [
           "infotag-zur-ausbildung-als-kauffrau-mann-efz-m-w-a-kliniken-valens-gais"
+        ],
+        "en": [
+          "infotag-zur-ausbildung-als-kauffrau-mann-efz-m-w-a-kliniken-valens-gais"
+        ],
+        "fr": [
+          "infotag-zur-ausbildung-als-kauffrau-mann-efz-m-w-a-kliniken-valens-gais"
         ]
       },
       "firstSeenAt": "2026-06-04T15:15:01.632Z",
@@ -3256,7 +3440,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.935Z",
+      "validThrough": "2027-01-21T11:10:31.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3291,7 +3475,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-w-m-a-mit-lehrbeginn-2027/226a354d-8484-4966-8721-5ed905d69f2c",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.931Z",
+      "crawledAt": "2026-12-22T11:10:31.703Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -3359,6 +3543,12 @@
         ],
         "de": [
           "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-w-m-a-mit-lehrbeginn-2026"
+        ],
+        "en": [
+          "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-w-m-a-mit-lehrbeginn-2027"
+        ],
+        "fr": [
+          "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-w-m-a-mit-lehrbeginn-2027"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.787Z",
@@ -3376,7 +3566,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.931Z",
+      "validThrough": "2027-01-21T11:10:31.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3410,7 +3600,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/praktikant-in-sport-und-bewegungstherapie-m-w-a/df4a11b4-228d-46aa-a3fc-56cf99da202d",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.928Z",
+      "crawledAt": "2026-12-22T11:10:31.702Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -3436,6 +3626,12 @@
       "previousSlugsByLocale": {
         "it": [
           "praktikant-in-sport-und-bewegungstherapie-m-w-a-kliniken-valens-gais"
+        ],
+        "en": [
+          "praktikant-in-sport-und-bewegungstherapie-m-w-a-kliniken-valens-gais"
+        ],
+        "fr": [
+          "praktikant-in-sport-und-bewegungstherapie-m-w-a-kliniken-valens-gais"
         ]
       },
       "firstSeenAt": "2026-08-17T21:48:18.793Z",
@@ -3453,7 +3649,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.928Z",
+      "validThrough": "2027-01-21T11:10:31.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3487,7 +3683,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-maerz-september/80b491aa-d9ab-4938-abbc-6f0a3f865daf",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.926Z",
+      "crawledAt": "2026-12-22T11:10:31.701Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3541,6 +3737,12 @@
           "formazione-come-dipl-infermiere-a-hf-m-f-a-in-corso-con-inizio-da-marzo-settembre-kliniken-valens-walenstadtberg",
           "training-as-dipl-nursing-professional-hf-m-f-a-ongoing-with-start-from-march-september-kliniken-valens-walenstadtberg",
           "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-marz-september"
+        ],
+        "en": [
+          "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-marz-september"
+        ],
+        "fr": [
+          "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-marz-september"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.798Z",
@@ -3558,7 +3760,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.926Z",
+      "validThrough": "2027-01-21T11:10:31.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3593,7 +3795,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-maerz-september/0856bf4a-1868-4377-b92c-2da7758b615c",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.916Z",
+      "crawledAt": "2026-12-22T11:10:31.700Z",
       "addressLocality": "Walenstadtberg",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3648,7 +3850,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.916Z",
+      "validThrough": "2027-01-21T11:10:31.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3682,7 +3884,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-koch-koechin-efz-m-w-a-mit-lehrbeginn-2028/4a739213-05ae-4548-be95-5432143466a9",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.904Z",
+      "crawledAt": "2026-12-22T11:10:31.698Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3734,6 +3936,12 @@
         "it": [
           "lehrstelle-als-koch-kochin-efz-m-w-a-mit-lehrbeginn-2026-kliniken-valens-valens",
           "lehrstelle-als-koch-kochin-efz-m-w-a-mit-lehrbeginn-2028-kliniken-valens-valens"
+        ],
+        "en": [
+          "lehrstelle-als-koch-kochin-efz-m-w-a-mit-lehrbeginn-2028-kliniken-valens-valens"
+        ],
+        "fr": [
+          "lehrstelle-als-koch-kochin-efz-m-w-a-mit-lehrbeginn-2028-kliniken-valens-valens"
         ]
       },
       "previousSlugs": [
@@ -3755,7 +3963,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.904Z",
+      "validThrough": "2027-01-21T11:10:31.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3790,7 +3998,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a/b682923a-b0ef-49b1-ab07-02074bec07d7",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.893Z",
+      "crawledAt": "2026-12-22T11:10:31.696Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3816,6 +4024,12 @@
       "previousSlugsByLocale": {
         "it": [
           "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens-valens"
+        ],
+        "en": [
+          "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens-valens"
+        ],
+        "fr": [
+          "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-m-w-a-kliniken-valens-valens"
         ]
       },
       "firstSeenAt": "2026-08-17T21:48:18.796Z",
@@ -3833,7 +4047,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.893Z",
+      "validThrough": "2027-01-21T11:10:31.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3868,7 +4082,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-m-w-a-mit-start-ab-sommer-2027/23738dee-56b2-49bf-9517-5150c9eb07bf",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.878Z",
+      "crawledAt": "2026-12-22T11:10:31.694Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3924,6 +4138,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-m-w-a-100-mit-start-ab-sommer"
+        ],
+        "en": [
+          "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-m-w-a-100-mit-start-ab-sommer"
+        ],
+        "fr": [
+          "lehrstelle-als-fachfrau-mann-hotellerie-hauswirtschaft-efz-m-w-a-100-mit-start-ab-sommer"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.838Z",
@@ -3941,7 +4161,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.878Z",
+      "validThrough": "2027-01-21T11:10:31.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3976,7 +4196,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/vorpraktikum-therapien-m-w-a-ab-januar-2027-wieder-freie-plaetze/16a85991-e0ed-40a5-ba68-1a1c49ca7021",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.870Z",
+      "crawledAt": "2026-12-22T11:10:31.691Z",
       "addressLocality": "Walzenhausen",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -4025,7 +4245,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:25:31.870Z",
+      "validThrough": "2027-01-27T11:10:31.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4059,7 +4279,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz/f0c137e0-5528-421b-a52c-6b2c1fc003e7",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.867Z",
+      "crawledAt": "2026-12-22T11:10:31.690Z",
       "addressLocality": "Walzenhausen",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -4104,6 +4324,12 @@
       "previousSlugsByLocale": {
         "it": [
           "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-kliniken-valens-walzenhausen"
+        ],
+        "en": [
+          "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-kliniken-valens-walzenhausen"
+        ],
+        "fr": [
+          "schnuppertage-zur-ausbildung-als-fachmann-frau-gesundheit-efz-kliniken-valens-walzenhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.740Z",
@@ -4121,7 +4347,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.867Z",
+      "validThrough": "2027-01-21T11:10:31.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4156,7 +4382,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-start-ab-2027/ae87e087-c56d-4c5c-ae71-20505f45a100",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.864Z",
+      "crawledAt": "2026-12-22T11:10:31.689Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4204,6 +4430,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-start-ab-2027-kliniken-valens-valens"
+        ],
+        "en": [
+          "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-start-ab-2027-kliniken-valens-valens"
+        ],
+        "fr": [
+          "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-start-ab-2027-kliniken-valens-valens"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.767Z",
@@ -4221,7 +4453,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.864Z",
+      "validThrough": "2027-01-21T11:10:31.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4255,7 +4487,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-maerz-oder-september/58d38e55-622f-4e62-8c1f-d8a053dfa056",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.855Z",
+      "crawledAt": "2026-12-22T11:10:31.685Z",
       "addressLocality": "Walzenhausen",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -4296,6 +4528,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-marz-oder-september"
+        ],
+        "en": [
+          "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-marz-oder-september"
+        ],
+        "fr": [
+          "ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a-laufend-mit-start-ab-marz-oder-september"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.750Z",
@@ -4313,7 +4551,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.855Z",
+      "validThrough": "2027-01-21T11:10:31.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4348,7 +4586,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027/c701259d-7665-43f8-b833-e45a75c86cd7",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.851Z",
+      "crawledAt": "2026-12-22T11:10:31.684Z",
       "addressLocality": "Walenstadtberg",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4381,6 +4619,12 @@
         ],
         "de": [
           "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-y3csqp"
+        ],
+        "en": [
+          "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens"
+        ],
+        "fr": [
+          "lehrstelle-als-fachfrau-mann-gesundheit-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.757Z",
@@ -4398,7 +4642,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.851Z",
+      "validThrough": "2027-01-21T11:10:31.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4433,7 +4677,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/vorpraktikum-physiotherapie-ergotherapie-m-w-a-ab-juli-2027-wieder-freie-plaetze/0dc7350a-8506-4a62-be5d-68ca4989a871",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.846Z",
+      "crawledAt": "2026-12-22T11:10:31.682Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4485,7 +4729,14 @@
         ],
         "en": [
           "vorpraktikum-physiotherapie-ergotherapie-m-w-a-100-ab-april-2027-wieder-freie-platze",
-          "vorpraktikum-physiotherapie-ergotherapie-m-w-a-100-ab-juli-2027-wieder-freie-platze-kliniken-valens-valens"
+          "vorpraktikum-physiotherapie-ergotherapie-m-w-a-100-ab-juli-2027-wieder-freie-platze-kliniken-valens-valens",
+          "vorpraktikum-physiotherapie-ergotherapie-m-w-a-100-ab-juli-2027-wieder-freie-platze"
+        ],
+        "de": [
+          "vorpraktikum-physiotherapie-ergotherapie-m-w-a-100-ab-juli-2027-wieder-freie-platze"
+        ],
+        "fr": [
+          "vorpraktikum-physiotherapie-ergotherapie-m-w-a-100-ab-juli-2027-wieder-freie-platze"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.811Z",
@@ -4503,7 +4754,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.846Z",
+      "validThrough": "2027-01-21T11:10:31.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4538,7 +4789,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachspezialist-in-finanzen-hauptbuch-m-w-a/34ac51c8-cb52-4412-a74c-d0ffa1ebf4e5",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.840Z",
+      "crawledAt": "2026-12-22T11:10:31.678Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4587,7 +4838,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:25:31.840Z",
+      "validThrough": "2027-01-29T11:10:31.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4621,7 +4872,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-koechin-koch-efz-mit-lehrbeginn-2027/56346c1a-4213-4976-a080-ef37e76be7d0",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.833Z",
+      "crawledAt": "2026-12-22T11:10:31.675Z",
       "addressLocality": "Wald ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4672,7 +4923,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:25:31.833Z",
+      "validThrough": "2027-02-01T11:10:31.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4706,7 +4957,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-mann-gesundheit-efz-w-m-a/1394a1b0-1531-4444-92c5-1cc068f08dc2",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.828Z",
+      "crawledAt": "2026-12-22T11:10:31.673Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -4757,7 +5008,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:25:31.828Z",
+      "validThrough": "2027-02-02T11:10:31.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4791,7 +5042,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/pflegefachfrau-mann-ueberwachungspflichtige-rehabilitation-m-w-a/93544611-e29a-47a6-8bda-2681f1f1c0b7",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.822Z",
+      "crawledAt": "2026-12-22T11:10:31.671Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -4842,7 +5093,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:25:31.822Z",
+      "validThrough": "2027-02-02T11:10:31.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4876,7 +5127,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-ueberwachungspflichtige-rehabilitation-w-m-a/0838f761-9567-4ad9-962c-e9cab4c49175",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.817Z",
+      "crawledAt": "2026-12-22T11:10:31.669Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4927,7 +5178,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:25:31.817Z",
+      "validThrough": "2027-02-08T11:10:31.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4962,7 +5213,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-kardiovaskulaere-rehabilitation-w-m-a/5e19d537-abc9-4afa-9e6a-9e0b868af9bd",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.812Z",
+      "crawledAt": "2026-12-22T11:10:31.667Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -5013,7 +5264,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:25:31.812Z",
+      "validThrough": "2027-02-08T11:10:31.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5048,7 +5299,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/pflegefachfrau-mann-nachtwache-m-w-a/ab57eb58-a098-45b5-a2fd-41a4f58a7b4e",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.809Z",
+      "crawledAt": "2026-12-22T11:10:31.666Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5097,7 +5348,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:25:31.809Z",
+      "validThrough": "2027-02-09T11:10:31.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5132,7 +5383,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/pflegehelfer-in-srk-m-w-a/b2edb0e6-0759-4c97-ab6c-acc451d4bff5",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.801Z",
+      "crawledAt": "2026-12-22T11:10:31.663Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -5180,7 +5431,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:25:31.801Z",
+      "validThrough": "2027-03-22T11:10:31.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5215,7 +5466,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/medizinische-r-praxisassistent-in-efz-jobsharing-moeglich/126e2b15-37f8-4762-8273-e53afa20aa7b",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.796Z",
+      "crawledAt": "2026-12-22T11:10:31.662Z",
       "addressLocality": "Wald ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5264,7 +5515,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:25:31.796Z",
+      "validThrough": "2027-02-11T11:10:31.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5298,7 +5549,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ausbildung-als-dipl-pflegefachmann-frau-hf-m-w-a-laufend-mit-start-ab-maerz-oder-september/69b68985-5c31-4a2f-af5b-3bce270a2b45",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.790Z",
+      "crawledAt": "2026-12-22T11:10:31.660Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -5348,6 +5599,12 @@
       "previousSlugsByLocale": {
         "it": [
           "ausbildung-als-dipl-pflegefachmann-frau-hf-m-w-a-laufend-mit-start-ab-marz-oder-september"
+        ],
+        "en": [
+          "ausbildung-als-dipl-pflegefachmann-frau-hf-m-w-a-laufend-mit-start-ab-marz-oder-september"
+        ],
+        "fr": [
+          "ausbildung-als-dipl-pflegefachmann-frau-hf-m-w-a-laufend-mit-start-ab-marz-oder-september"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.784Z",
@@ -5365,7 +5622,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.790Z",
+      "validThrough": "2027-01-21T11:10:31.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5399,7 +5656,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachkraft-service-m-w-a/7e80f151-51f8-47a7-bb78-fa5792836d79",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.785Z",
+      "crawledAt": "2026-12-22T11:10:31.658Z",
       "addressLocality": "Walzenhausen",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -5448,7 +5705,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:25:31.785Z",
+      "validThrough": "2027-02-16T11:10:31.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5482,7 +5739,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-m-w-a/ca8831fa-28ea-4f2e-b528-2daf1ad791cc",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.782Z",
+      "crawledAt": "2026-12-22T11:10:31.657Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -5531,7 +5788,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.782Z",
+      "validThrough": "2027-01-21T11:10:31.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5565,7 +5822,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-m-w-a/512d3f48-5e02-444a-a730-8b3e1b085a1f",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.776Z",
+      "crawledAt": "2026-12-22T11:10:31.655Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -5614,7 +5871,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.776Z",
+      "validThrough": "2027-01-21T11:10:31.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5648,7 +5905,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-m-w-a/4612258b-f630-4f73-8125-dc86d44ef8d0",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.770Z",
+      "crawledAt": "2026-12-22T11:10:31.653Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -5697,7 +5954,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:25:31.770Z",
+      "validThrough": "2027-02-02T11:10:31.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5732,7 +5989,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-fachmann-gesundheit-efz-neuromuskuloskelettale-rehabilitation-m-w-a/5742f9c5-eecb-40bd-9286-3cf4d1bf425d",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.764Z",
+      "crawledAt": "2026-12-22T11:10:31.651Z",
       "addressLocality": "Wald",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5781,7 +6038,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:25:31.764Z",
+      "validThrough": "2027-02-18T11:10:31.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5816,7 +6073,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachmann-fachfrau-hauswirtschaft-m-w-a-mit-besonderen-aufgaben-davon-pikettdienst-im-technischen-dienst/4d97add8-b4d7-4130-afc4-f31949b4d47e",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.759Z",
+      "crawledAt": "2026-12-22T11:10:31.649Z",
       "addressLocality": "Walzenhausen",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -5865,7 +6122,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:25:31.759Z",
+      "validThrough": "2027-02-18T11:10:31.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5900,7 +6157,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/pflegefachfrau-mann-hf-fh-ueberwachungspflichtige-rehabilitation-m-w-a-50/40a36490-5069-4187-b451-bd0b310e01bb",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.755Z",
+      "crawledAt": "2026-12-22T11:10:31.648Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5928,6 +6185,12 @@
         "it": [
           "pflegefachfrau-mann-hf-fh-uberwachungspflichtige-rehabilitation-m-w-a-50-100-kliniken-valens-zurich",
           "pflegefachfrau-mann-hf-fh-uberwachungspflichtige-rehabilitation-m-w-a-50-100-kliniken"
+        ],
+        "en": [
+          "pflegefachfrau-mann-hf-fh-uberwachungspflichtige-rehabilitation-m-w-a-50-100-kliniken"
+        ],
+        "fr": [
+          "pflegefachfrau-mann-hf-fh-uberwachungspflichtige-rehabilitation-m-w-a-50-100-kliniken"
         ]
       },
       "firstSeenAt": "2026-07-10T10:23:49.448Z",
@@ -5945,7 +6208,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.755Z",
+      "validThrough": "2027-01-21T11:10:31.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5979,7 +6242,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/mitarbeitende-r-diagnostik-m-w-a/ef33bd84-3304-4508-be08-ca15dfa64193",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.749Z",
+      "crawledAt": "2026-12-22T11:10:31.645Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -6008,10 +6271,12 @@
           "mitarbeitende-r-diagnostik-m-w-a-40-70-kliniken-valens-gais"
         ],
         "en": [
-          "fachexpertin-fachexperte-diagnostik-m-w-a-40-70-kliniken-valens-gais"
+          "fachexpertin-fachexperte-diagnostik-m-w-a-40-70-kliniken-valens-gais",
+          "mitarbeitende-r-diagnostik-m-w-a-40-70-kliniken-valens-gais"
         ],
         "fr": [
-          "fachexpertin-fachexperte-diagnostik-m-w-a-40-70-kliniken-valens-gais"
+          "fachexpertin-fachexperte-diagnostik-m-w-a-40-70-kliniken-valens-gais",
+          "mitarbeitende-r-diagnostik-m-w-a-40-70-kliniken-valens-gais"
         ]
       },
       "previousSlugs": [
@@ -6033,7 +6298,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:25:31.749Z",
+      "validThrough": "2027-02-08T11:10:31.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6068,7 +6333,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachkraft-hauswirtschaft-m-w-a/07a1cf32-e86c-410f-99b8-5e3666595b93",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.745Z",
+      "crawledAt": "2026-12-22T11:10:31.644Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -6117,7 +6382,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T22:25:31.745Z",
+      "validThrough": "2027-02-26T11:10:31.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6151,7 +6416,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ernaehrungsberater-in-w-m-a/01de9d28-e3e1-467d-b5c9-9f356f87d5e5",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.740Z",
+      "crawledAt": "2026-12-22T11:10:31.642Z",
       "addressLocality": "St.Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -6181,6 +6446,15 @@
           "ernahrungsberater-in-w-m-a-30-50-kliniken-valens-st-gallen",
           "ernahrungsberater-in-w-m-a-30-80-kliniken-valens-st-gallen",
           "ernahrungsberater-in-w-m-a-br-30-80-kliniken-valens-st-gallen"
+        ],
+        "en": [
+          "ernahrungsberater-in-w-m-a-br-30-80-kliniken-valens-st-gallen"
+        ],
+        "de": [
+          "ernahrungsberater-in-w-m-a-br-30-80-kliniken-valens-st-gallen"
+        ],
+        "fr": [
+          "ernahrungsberater-in-w-m-a-br-30-80-kliniken-valens-st-gallen"
         ]
       },
       "firstSeenAt": "2026-09-03T13:48:55.853Z",
@@ -6198,7 +6472,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.740Z",
+      "validThrough": "2027-01-21T11:10:31.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6233,7 +6507,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/bereichsleiter-in-therapien-m-w-a/37ce8da5-f394-418e-86db-507dadf10da7",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.731Z",
+      "crawledAt": "2026-12-22T11:10:31.641Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -6282,7 +6556,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:25:31.731Z",
+      "validThrough": "2027-02-25T11:10:31.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6317,7 +6591,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a/fbe44f64-6fd3-4a4e-8777-ab5998a081a1",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.727Z",
+      "crawledAt": "2026-12-22T11:10:31.639Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -6366,7 +6640,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:25:31.727Z",
+      "validThrough": "2027-03-03T11:10:31.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6400,7 +6674,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/physiotherapeut-in-oder-sporttherapeut-in-mit-zusatzausbildung-herztherapeut-in-scprs-m-w-a/73c9eaf3-f26d-4b1f-8c61-74a65a1646f3",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.720Z",
+      "crawledAt": "2026-12-22T11:10:31.637Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6451,7 +6725,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:25:31.720Z",
+      "validThrough": "2027-02-09T11:10:31.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6486,7 +6760,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/stv-stationsleitung-allgemeinabteilung-w-m-a/4084a3c6-7202-47bb-aa2b-88ca45c1d829",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.711Z",
+      "crawledAt": "2026-12-22T11:10:31.634Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -6535,7 +6809,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:25:31.711Z",
+      "validThrough": "2027-01-28T11:10:31.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6569,7 +6843,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/physiotherapeut-in-m-w-a/13f5cfd8-744e-454b-bb8a-aba609dfefb0",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.705Z",
+      "crawledAt": "2026-12-22T11:10:31.629Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6618,7 +6892,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:25:31.705Z",
+      "validThrough": "2027-03-03T11:10:31.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6652,7 +6926,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-psychologin-psychologe-m-w-a/5427810f-4157-4913-900d-f0041402ba2a",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.697Z",
+      "crawledAt": "2026-12-22T11:10:31.627Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -6680,6 +6954,15 @@
         "it": [
           "dipl-psychologin-psychologe-m-w-a-80-90-kliniken-valens-davos-clavdel",
           "dipl-psychologin-psychologe-m-w-a-40-90-kliniken-valens-davos-clavdel"
+        ],
+        "en": [
+          "dipl-psychologin-psychologe-m-w-a-40-90-kliniken-valens-davos-clavdel"
+        ],
+        "de": [
+          "dipl-psychologin-psychologe-m-w-a-40-90-kliniken-valens-davos-clavdel"
+        ],
+        "fr": [
+          "dipl-psychologin-psychologe-m-w-a-40-90-kliniken-valens-davos-clavdel"
         ]
       },
       "firstSeenAt": "2026-10-06T21:30:31.292Z",
@@ -6697,7 +6980,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.697Z",
+      "validThrough": "2027-01-21T11:10:31.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6732,7 +7015,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/assistenz-neuropsycholog-in-m-w-a/b0a16e16-f4c7-4557-8bd9-188cc3c82547",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.691Z",
+      "crawledAt": "2026-12-22T11:10:31.625Z",
       "addressLocality": "Wald ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6781,7 +7064,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:25:31.691Z",
+      "validThrough": "2027-03-03T11:10:31.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6815,7 +7098,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a/8c70896d-8d74-4fb6-b282-db66d2929a82",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.686Z",
+      "crawledAt": "2026-12-22T11:10:31.623Z",
       "addressLocality": "Wald ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6864,7 +7147,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:25:31.686Z",
+      "validThrough": "2027-03-03T11:10:31.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6898,7 +7181,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachexpert-in-infektionspraevention-m-w-a/cf37b623-d618-47f5-8d6b-576be367d51d",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.680Z",
+      "crawledAt": "2026-12-22T11:10:31.620Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -6924,6 +7207,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachexpert-in-infektionspravention-m-w-a-50-100-kliniken-valens-sargans"
+        ],
+        "en": [
+          "fachexpert-in-infektionspravention-m-w-a-50-100-kliniken-valens-sargans"
+        ],
+        "fr": [
+          "fachexpert-in-infektionspravention-m-w-a-50-100-kliniken-valens-sargans"
         ]
       },
       "firstSeenAt": "2026-09-19T23:05:37.547Z",
@@ -6941,7 +7230,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.680Z",
+      "validThrough": "2027-01-21T11:10:31.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6975,7 +7264,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/elektrikerin-elektriker-w-m-a/65472140-4785-4d78-a6c2-67f43bb92dbe",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.673Z",
+      "crawledAt": "2026-12-22T11:10:31.617Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -7024,7 +7313,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:25:31.673Z",
+      "validThrough": "2027-03-04T11:10:31.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7059,7 +7348,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/praktikant-in-hms-m-w-a-1-jaehriges-kaufmaennisches-praktikum/e75d4068-5132-40d1-b450-3c8ce8b02d2b",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.667Z",
+      "crawledAt": "2026-12-22T11:10:31.615Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -7108,7 +7397,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:25:31.667Z",
+      "validThrough": "2027-02-22T11:10:31.615Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7142,7 +7431,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ausbildung-als-dipl-pflegefachfrau-mann-hf-m-w-a/e2700571-db66-4f42-a545-3a0091132d55",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.655Z",
+      "crawledAt": "2026-12-22T11:10:31.613Z",
       "addressLocality": "Davos Clavadel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -7212,7 +7501,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.655Z",
+      "validThrough": "2027-01-21T11:10:31.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7246,7 +7535,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/physiotherapeut-in-m-w-a/ea774184-bcc5-490d-8173-bdbeb1d3fea4",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.649Z",
+      "crawledAt": "2026-12-22T11:10:31.610Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7276,13 +7565,15 @@
           "physiotherapeut-in-m-w-a-80-100-kliniken-valens-st-gallen"
         ],
         "en": [
-          "physiotherapeut-in-m-w-a-80-100-kliniken-valens-gais"
+          "physiotherapeut-in-m-w-a-80-100-kliniken-valens-gais",
+          "physiotherapeut-in-m-w-a-80-100-kliniken-valens-st-gallen"
         ],
         "de": [
           "physiotherapeut-in-m-w-a-80-100-kliniken-valens-gais"
         ],
         "fr": [
-          "physiotherapeut-in-m-w-a-80-100-kliniken-valens-gais"
+          "physiotherapeut-in-m-w-a-80-100-kliniken-valens-gais",
+          "physiotherapeut-in-m-w-a-80-100-kliniken-valens-st-gallen"
         ]
       },
       "firstSeenAt": "2026-11-09T21:36:29.710Z",
@@ -7300,7 +7591,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:25:31.649Z",
+      "validThrough": "2027-02-08T11:10:31.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7334,7 +7625,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/physiotherapeut-in-m-w-a/b5bd32ff-f5bb-42ce-8214-344e75997804",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.640Z",
+      "crawledAt": "2026-12-22T11:10:31.608Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7383,7 +7674,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:25:31.640Z",
+      "validThrough": "2027-03-09T11:10:31.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7418,7 +7709,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-als-kauffrau-mann-e-profil-oder-mit-berufsmatura/9dffe1ff-16c5-4b45-8719-57c37c6b0d60",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.636Z",
+      "crawledAt": "2026-12-22T11:10:31.607Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7444,6 +7735,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-kauffrau-mann-e-profil-oder-mit-berufsmatura-kliniken-valens-sargans"
+        ],
+        "en": [
+          "lehrstelle-als-kauffrau-mann-e-profil-oder-mit-berufsmatura-kliniken-valens-sargans"
+        ],
+        "fr": [
+          "lehrstelle-als-kauffrau-mann-e-profil-oder-mit-berufsmatura-kliniken-valens-sargans"
         ]
       },
       "firstSeenAt": "2026-07-29T22:23:59.539Z",
@@ -7461,7 +7758,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.636Z",
+      "validThrough": "2027-01-21T11:10:31.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7496,7 +7793,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-mann-service-m-w-a/67ace09f-a5d4-4b8c-ae65-dc7cb20307cb",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.629Z",
+      "crawledAt": "2026-12-22T11:10:31.604Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7545,7 +7842,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:31.629Z",
+      "validThrough": "2027-03-17T11:10:31.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7579,7 +7876,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-pulmonale-rehabilitation-dauernachtwache-m-w-a/c0f3f5e4-4dbb-4ea2-acb9-084b6ccf8f97",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.624Z",
+      "crawledAt": "2026-12-22T11:10:31.602Z",
       "addressLocality": "Wald",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7630,7 +7927,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:31.624Z",
+      "validThrough": "2027-03-17T11:10:31.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7665,7 +7962,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/stv-stationsleiter-in-pflege-fruehrehabilitation-m-w-a/576f2de0-bf43-4b6f-ae92-04997adc0863",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.618Z",
+      "crawledAt": "2026-12-22T11:10:31.599Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7714,7 +8011,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:31.618Z",
+      "validThrough": "2027-03-17T11:10:31.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7748,7 +8045,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/oberaerztin-oberarzt-innere-medizin-m-w-a/67e35d2b-8952-4ef2-994b-2f2cd5835393",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.613Z",
+      "crawledAt": "2026-12-22T11:10:31.597Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7797,7 +8094,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:31.613Z",
+      "validThrough": "2027-03-17T11:10:31.597Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7831,7 +8128,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-w-m-a/efdb1cc2-4de4-46f5-87c8-e7e1a0aed556",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.607Z",
+      "crawledAt": "2026-12-22T11:10:31.595Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7880,7 +8177,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:31.607Z",
+      "validThrough": "2027-03-17T11:10:31.595Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7915,7 +8212,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-dauernachtwache-fruehrehabilitation-w-m-a/8db368f8-e186-4b1f-b25e-dad3b925c16a",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.602Z",
+      "crawledAt": "2026-12-22T11:10:31.592Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7966,7 +8263,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:31.602Z",
+      "validThrough": "2027-03-17T11:10:31.592Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8001,7 +8298,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/patientenbegleiter-in-w-m-a/ac975f4d-91c3-46f5-9b07-e148be0b7a1d",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.592Z",
+      "crawledAt": "2026-12-22T11:10:31.589Z",
       "addressLocality": "Davos Clavadel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -8050,104 +8347,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:31.592Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kliniken-valens-3caaf72d771f",
-      "slug": "dipl-terapista-in-w-m-a-50-kliniken-valens-davos-clavadel",
-      "slugByLocale": {
-        "it": "dipl-terapista-in-w-m-a-50-kliniken-valens-davos-clavadel",
-        "en": "dipl-occupational-therapist-m-f-50-kliniken-valens-davos-clavadel",
-        "de": "dipl-ergotherapeut-in-w-m-a-50-kliniken-valens-davos-clavadel",
-        "fr": "ergotherapeute-dipl-h-f-50-kliniken-valens-davos-clavadel"
-      },
-      "company": "Kliniken Valens",
-      "companyKey": "kliniken-valens",
-      "companyDomain": "kliniken-valens.ch",
-      "title": "Dipl. Ergotherapeut/-in (w/m/a) 70 - 90 %",
-      "titleByLocale": {
-        "it": "Dipl. terapista occupazionale (f/m/a) 70 - 90%",
-        "en": "Dipl. Occupational Therapist (m/f) 50%",
-        "de": "Dipl. Ergotherapeut/-in (w/m/a) 70 - 90 %",
-        "fr": "Ergothérapeute Dipl. (h/f) 50%"
-      },
-      "description": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams in der Klinik Davos Clavadel suchen wir per sofort oder nach Vereinbarung (auch als Saisonstelle möglich) eine/n\n\nAufgaben:\n• Abklärung, Befunderhebung, Durchführung und Evaluation von ergotherapeutischen Behandlungen\n\n• Individuelle und alltagsnahe Behandlung von Patientinnen und Patienten im stationären und ambulanten Bereich im Einzel- und Gruppensetting\n\n• Administrative Aufgaben wie Führen der elektronischen Verlaufs- und Standortdokumentation, Verfassen von Austrittsberichten, Organisation der wohnortsnahen ambulanten Weiterbehandlung\n\n• Interdisziplinäre Zusammenarbeit mit internen und externen Fachpersonen\n\n• Teilnahme und Durchführung von internen Fortbildungen\n\n• Mitgestalten der Weiterentwicklung und Qualitätssicherung des Therapieangebotes\n\nAnforderungen:\n• Du verfügst über eine anerkannte Ausbildung als Ergotherapeut/-in BSc. oder eine gleichwertige Ausbildung\n\n• Du bist eine initiative und belastbare Persönlichkeit und schätzt die interdisziplinäre Zusammenarbeit\n\n• Du arbeitest Klienten- und Betätigungszentriert unter Berücksichtigung evidenzbasierter Praxis\n\n• Selbstständiges und lösungsorientiertes Handeln ist dir wichtig\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
-      "descriptionByLocale": {
-        "it": "Lungimiranza per la riabilitazione e la mia carriera: questo è il modo in cui vivo e lavoro presso il Valens Clinic Group. Qui sono molto importanti lo scambio, il progresso, il lavoro di squadra interdisciplinare e le buone prospettive. Per rafforzare il nostro team presso la Clinica Clavadel di Davos, cerchiamo un ruolo immediato o su appuntamento (possibile anche come posizione stagionale):\n• Chiarimento, accertamento, attuazione e valutazione dei trattamenti di terapia occupazionale\n• Trattamento individuale e quotidiano dei pazienti nelle aree ospedaliere e ambulatoriali in contesti individuali e di gruppo\n• Compiti amministrativi come il mantenimento elettronico della documentazione relativa ai progressi e alla localizzazione, la stesura dei rapporti di dimissione, l'organizzazione di ulteriori trattamenti ambulatoriali vicino a casa\n• Collaborazione interdisciplinare con specialisti interni ed esterni\n• Partecipazione e attuazione della formazione interna\n• Partecipazione nell'ulteriore sviluppo e garanzia della qualità dell'offerta terapeutica Requisiti:\n• Avere una formazione riconosciuta come terapista occupazionale BSc. o formazione equivalente\n• Sei una personalità intraprendente e resiliente e apprezzi la collaborazione interdisciplinare\n• Lavori incentrato sul cliente e sull'attività, tenendo conto della pratica basata sull'evidenza\n• Per te è importante agire in modo indipendente e orientato alla soluzione Noi offriamo:\n• Un lavoro con molte prospettive e di facile accesso - in un ambiente collegiale con strutture chiare, manager competenti e comunicazione riconoscente\n• Vantaggi reali invece di parole vuote - con orario di cambio retribuito, bonus sostitutivo, 28 giorni di ferie e numerosi sconti interni ed esterni e offerte. Convinci te stesso.\n• Formazione continua che vi fa progredire - formazione interna ed esterna, anche tramite la nostra Rehab Academy, il centro di formazione e perfezionamento a livello di gruppo\n• Diversità come forza - Contiamo su dipendenti attenti, sicuri di sé e critici con esperienze, qualifiche e prospettive diverse perché siamo convinti che questo aiuterà tutti noi a progredire Il gruppo Valens Clinic è il più grande fornitore di riabilitazione in Svizzera con 13 sedi e nove aree specialistiche. In qualità di titolari dei label “Friendly Work Space” e “Best Employers in Switzerland”, sosteniamo i nostri 2.300 collaboratori nel loro equilibrio tra lavoro e vita privata e coltiviamo una cultura della cooperazione.",
-        "en": "Farsightedness for rehabilitation and my career – that is the way I live and work at the Valens Clinic Group. Exchange, progress, interdisciplinary teamwork and good prospects are very important here. To strengthen our team at the Davos Clavadel Clinic, we are looking for a role immediately or by appointment (also possible as a seasonal position):\n• Clarification, assessment, implementation and evaluation of occupational therapy treatments\n• Individual and everyday treatment of patients in inpatient and outpatient areas in individual and group settings\n• Administrative tasks such as maintaining electronic progress and location documentation, writing discharge reports, organizing further outpatient treatment close to home\n• Interdisciplinary collaboration with internal and external specialists\n• Participation and implementation of internal training\n• Participation in the further development and quality assurance of the therapy offering Requirements:\n• You have recognized training as an occupational therapist BSc. or equivalent training\n• You are an initiative and resilient personality and value interdisciplinary collaboration\n• You work in a client- and activity-centered manner, taking evidence-based practice into account\n• Independent and solution-oriented action is important to you We offer:\n• A job with lots of prospects and easy access - in a collegial environment with clear structures, competent managers and appreciative communication\n• Real benefits instead of empty words - with paid changing time, stand-in bonus, 28 Days of vacation as well as numerous internal and external discounts and offers. Convince yourself.\n• Further training that moves you forward - internal and external training, including via our Rehab Academy, the group-wide training and further education center\n• Diversity as a strength - We rely on thoughtful, self-confident and critical employees with different experiences, qualifications and perspectives because we are convinced that this will help us all advance The Valens Clinic Group is the largest rehabilitation provider in Switzerland with 13 locations and nine specialist areas. As holders of the “Friendly Work Space” and “Best Employers in Switzerland” labels, we support our 2,300 employees in their work-life balance and cultivate a culture of cooperation.",
-        "de": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams in der Klinik Davos Clavadel suchen wir per sofort oder nach Vereinbarung (auch als Saisonstelle möglich) eine/n\n\nAufgaben:\n• Abklärung, Befunderhebung, Durchführung und Evaluation von ergotherapeutischen Behandlungen\n\n• Individuelle und alltagsnahe Behandlung von Patientinnen und Patienten im stationären und ambulanten Bereich im Einzel- und Gruppensetting\n\n• Administrative Aufgaben wie Führen der elektronischen Verlaufs- und Standortdokumentation, Verfassen von Austrittsberichten, Organisation der wohnortsnahen ambulanten Weiterbehandlung\n\n• Interdisziplinäre Zusammenarbeit mit internen und externen Fachpersonen\n\n• Teilnahme und Durchführung von internen Fortbildungen\n\n• Mitgestalten der Weiterentwicklung und Qualitätssicherung des Therapieangebotes\n\nAnforderungen:\n• Du verfügst über eine anerkannte Ausbildung als Ergotherapeut/-in BSc. oder eine gleichwertige Ausbildung\n\n• Du bist eine initiative und belastbare Persönlichkeit und schätzt die interdisziplinäre Zusammenarbeit\n\n• Du arbeitest Klienten- und Betätigungszentriert unter Berücksichtigung evidenzbasierter Praxis\n\n• Selbstständiges und lösungsorientiertes Handeln ist dir wichtig\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
-        "fr": "L'hypermétropie pour la réadaptation et ma carrière – c'est ainsi que je vis et travaille au Groupe Clinique Valens. L'échange, le progrès, le travail d'équipe interdisciplinaire et les bonnes perspectives sont ici très importants. Pour renforcer notre équipe à la Clinique Davos Clavadel, nous recherchons un rôle immédiatement ou sur rendez-vous (également possible comme poste saisonnier) :\n• Clarification, évaluation, mise en œuvre et évaluation des traitements d'ergothérapie\n• Traitement individuel et quotidien des patients dans les zones hospitalières et ambulatoires en milieu individuel et en groupe\n• Tâches administratives telles que la gestion électronique des progrès et de la documentation de localisation, la rédaction des rapports de sortie, l'organisation d'autres traitements ambulatoires à proximité du domicile\n• Collaboration interdisciplinaire avec des spécialistes internes et externes\n• Participation et mise en œuvre de formations internes\n• Participation au développement et à l'assurance qualité du offre de thérapie Exigences :\n• Vous possédez une formation reconnue d'ergothérapeute BSc. ou formation équivalente\n• Vous êtes un esprit d'initiative et une personnalité résiliente et valorisez la collaboration interdisciplinaire\n• Vous travaillez de manière centrée sur le client et l'activité, en tenant compte des pratiques fondées sur des preuves\n• Une action indépendante et orientée vers les solutions est importante pour vous Nous offrons :\n• Un emploi avec de nombreuses perspectives et un accès facile - dans un environnement collégial avec des structures claires, des managers compétents et une communication appréciée\n• De vrais avantages au lieu de paroles creuses - avec du temps de changement rémunéré, une prime de remplacement, 28 jours de vacances ainsi que de nombreuses réductions internes et externes et offres. Convainquez-vous.\n• Une formation continue qui vous fait progresser - formation interne et externe, notamment via notre Rehab Academy, le centre de formation et de perfectionnement à l'échelle du groupe.\n• La diversité comme force - Nous comptons sur des collaborateurs réfléchis, sûrs d'eux et critiques avec des expériences, des qualifications et des perspectives différentes, car nous sommes convaincus que cela nous aidera tous à progresser. Le groupe de cliniques Valens est le plus grand prestataire de réadaptation en Suisse avec 13 sites et neuf domaines spécialisés. En tant que titulaires des labels «Friendly Work Space» et «Meilleurs employeurs de Suisse», nous accompagnons nos 2300 collaborateurs dans leur équilibre entre vie professionnelle et vie privée et cultivons une culture de coopération."
-      },
-      "location": "Davos Clavadel",
-      "canton": "GR",
-      "url": "https://jobs.valens.ch/offene-stellen/dipl-ergotherapeut-in-w-m-a/0622dddd-0fa5-40df-b0bc-ca61392450ea",
-      "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.580Z",
-      "addressLocality": "Davos Clavadel",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7272",
-      "streetAddress": "Davos Clavadel",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.valens.ch/offene-stellen/dipl-ergotherapeut-in-w-m-a/0622dddd-0fa5-40df-b0bc-ca61392450ea",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione riconosciuta come Ergoterapeuta BSc. o equivalente",
-          "Personalità intraprendente e resistente",
-          "Apprezzamento per la collaborazione interdisciplinare",
-          "Lavoro incentrato sui clienti e sulle attività",
-          "Importanza dell'autonomia e dell'orientamento alla soluzione",
-          "Partecipazione nell'ulteriore sviluppo e garanzia della qualità dell'offerta terapeutica Requisiti:"
-        ],
-        "en": [
-          "Recognized qualification as an Occupational Therapist BSc. or equivalent",
-          "Initiative and resilient personality",
-          "Appreciation for interdisciplinary collaboration",
-          "Client- and activity-centered work",
-          "Importance of independent and solution-oriented action",
-          "Exchange, progress, interdisciplinary teamwork and good prospects are very important here.",
-          "Participation in the further development and quality assurance of the therapy offering Requirements:"
-        ]
-      },
-      "previousSlugs": [
-        "dipl-ergotherapeut-in-w-m-a-50-kliniken-valens-davos-clavadel",
-        "dipl-ergotherapeut-in-w-m-a-70-90-kliniken-valens-davos-clavadel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-ergotherapeut-in-w-m-a-50-kliniken-valens-davos-clavadel",
-          "dipl-ergotherapeut-in-w-m-a-70-90-kliniken-valens-davos-clavadel"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T18:25:39.804Z",
-      "salaryMin": 73400,
-      "salaryMax": 102600,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73400,
-          "maxValue": 102600,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.580Z",
+      "validThrough": "2027-03-17T11:10:31.589Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8182,7 +8382,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/mitarbeiterin-mitarbeiter-hauswirtschaft-m-w-a/cd4c3a6a-43c0-45b9-947e-88b548799924",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.567Z",
+      "crawledAt": "2026-12-22T11:10:31.587Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -8233,7 +8433,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:25:31.567Z",
+      "validThrough": "2027-03-19T11:10:31.587Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8268,7 +8468,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachfrau-fachmann-apotheke-m-w-a/6a9577eb-378c-4842-9dd9-1ac934614f52",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.561Z",
+      "crawledAt": "2026-12-22T11:10:31.584Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -8317,7 +8517,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:25:31.561Z",
+      "validThrough": "2027-02-18T11:10:31.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8352,7 +8552,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-koechin-koch-efz-m-w-a-mit-lehrbeginn-2027/c1b0aa83-1a28-4cef-9470-0913447338c2",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.555Z",
+      "crawledAt": "2026-12-22T11:10:31.581Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -8403,6 +8603,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-kochin-koch-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-davos-clavdel"
+        ],
+        "en": [
+          "lehrstelle-kochin-koch-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-davos-clavdel"
+        ],
+        "fr": [
+          "lehrstelle-kochin-koch-efz-m-w-a-mit-lehrbeginn-2027-kliniken-valens-davos-clavdel"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.752Z",
@@ -8420,7 +8626,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.555Z",
+      "validThrough": "2027-01-21T11:10:31.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8455,7 +8661,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/lehrstelle-kaufmann-kauffrau-efz-gesundheit-m-w-a-mit-lehrbeginn-2028/78d13542-0648-46d3-8c22-75695d3a7ffa",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.549Z",
+      "crawledAt": "2026-12-22T11:10:31.574Z",
       "addressLocality": "Davos Clavdel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -8489,10 +8695,15 @@
           "lehrstelle-kaufmann-kauffrau-efz-gesundheit-m-w-a-mit-lehrbeginn-2028-kliniken-valens"
         ],
         "en": [
-          "apprenticeship-kaufmann-kauffrau-efz-gesundheit-m-f-a-with-apprenticeship-beginning-in-2027-kliniken-valens-davos"
+          "apprenticeship-kaufmann-kauffrau-efz-gesundheit-m-f-a-with-apprenticeship-beginning-in-2027-kliniken-valens-davos",
+          "lehrstelle-kaufmann-kauffrau-efz-gesundheit-m-w-a-mit-lehrbeginn-2028-kliniken-valens"
         ],
         "fr": [
-          "apprentissage-kaufmann-kauffrau-efz-gesundheit-m-f-a-avec-apprentissage-a-partir-de-2027-kliniken-valens-davos-clavdel"
+          "apprentissage-kaufmann-kauffrau-efz-gesundheit-m-f-a-avec-apprentissage-a-partir-de-2027-kliniken-valens-davos-clavdel",
+          "lehrstelle-kaufmann-kauffrau-efz-gesundheit-m-w-a-mit-lehrbeginn-2028-kliniken-valens"
+        ],
+        "de": [
+          "lehrstelle-kaufmann-kauffrau-efz-gesundheit-m-w-a-mit-lehrbeginn-2028-kliniken-valens"
         ]
       },
       "firstSeenAt": "2026-09-24T00:08:43.681Z",
@@ -8510,7 +8721,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.549Z",
+      "validThrough": "2027-01-21T11:10:31.574Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8545,7 +8756,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/schnuppertage-zur-ausbildung-als-fachfrau-mann-gesundheit-efz-m-w-a/30a4e6df-6605-46b4-832c-d677540aa5f1",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.538Z",
+      "crawledAt": "2026-12-22T11:10:31.572Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -8571,6 +8782,12 @@
       "previousSlugsByLocale": {
         "it": [
           "schnuppertage-zur-ausbildung-als-fachfrau-mann-gesundheit-efz-m-w-a-kliniken-valens-gais"
+        ],
+        "en": [
+          "schnuppertage-zur-ausbildung-als-fachfrau-mann-gesundheit-efz-m-w-a-kliniken-valens-gais"
+        ],
+        "fr": [
+          "schnuppertage-zur-ausbildung-als-fachfrau-mann-gesundheit-efz-m-w-a-kliniken-valens-gais"
         ]
       },
       "firstSeenAt": "2026-08-17T10:10:57.395Z",
@@ -8588,7 +8805,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.538Z",
+      "validThrough": "2027-01-21T11:10:31.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8622,7 +8839,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ausbildung-als-dipl-pflegefachmann-frau-hf-m-w-a-laufend-mit-start-ab-maerz-september/167e8ec4-b90a-4efe-8023-873b91c31994",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.535Z",
+      "crawledAt": "2026-12-22T11:10:31.571Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -8674,6 +8891,12 @@
         "it": [
           "formation-en-tant-que-dipl-infirmier-ere-hf-m-f-a-en-cours-avec-debut-en-mars-septembre-kliniken-valens-walenstadtberg",
           "ausbildung-als-dipl-pflegefachmann-frau-hf-m-w-a-laufend-mit-start-ab-marz-september"
+        ],
+        "en": [
+          "ausbildung-als-dipl-pflegefachmann-frau-hf-m-w-a-laufend-mit-start-ab-marz-september"
+        ],
+        "fr": [
+          "ausbildung-als-dipl-pflegefachmann-frau-hf-m-w-a-laufend-mit-start-ab-marz-september"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.785Z",
@@ -8691,7 +8914,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.535Z",
+      "validThrough": "2027-01-21T11:10:31.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8726,7 +8949,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/unterassistenzarzt-unterassistenzaerztin-cand-med-m-w-a/395f49fb-0cb7-4ed0-8cdc-0f1d89e7615f",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.531Z",
+      "crawledAt": "2026-12-22T11:10:31.570Z",
       "addressLocality": "Wald",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8761,6 +8984,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistenzarzt-unterassistenzarztin-cand-med-m-w-a-100-kliniken-valens-wald"
+        ],
+        "en": [
+          "unterassistenzarzt-unterassistenzarztin-cand-med-m-w-a-100-kliniken-valens-wald"
+        ],
+        "fr": [
+          "unterassistenzarzt-unterassistenzarztin-cand-med-m-w-a-100-kliniken-valens-wald"
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.765Z",
@@ -8778,7 +9007,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.531Z",
+      "validThrough": "2027-01-21T11:10:31.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8812,7 +9041,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/arztsekretaer-in-stationssekretaer-in/02f2b60e-b738-4eb5-b3b8-fa0041777869",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.516Z",
+      "crawledAt": "2026-12-22T11:10:31.563Z",
       "addressLocality": "Valens",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -8861,7 +9090,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:25:31.516Z",
+      "validThrough": "2027-03-18T11:10:31.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8896,7 +9125,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/fachspezialist-in-patientendisposition-m-w-a/f91de61e-fdee-4ea1-87b0-bb21a48821e6",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.459Z",
+      "crawledAt": "2026-12-22T11:10:31.544Z",
       "addressLocality": "Gais",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -8942,7 +9171,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:25:31.459Z",
+      "validThrough": "2027-03-18T11:10:31.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8976,7 +9205,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/ernaehrungsberater-in-m-w-a/5d4fdc49-08c2-425d-a58c-923513699d3c",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.445Z",
+      "crawledAt": "2026-12-22T11:10:31.541Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -9004,6 +9233,15 @@
         "it": [
           "ernahrungsberater-in-m-w-a-15-30-kliniken-valens-zurich",
           "ernahrungsberater-in-m-w-a-20-60-kliniken-valens-zurich"
+        ],
+        "en": [
+          "ernahrungsberater-in-m-w-a-20-60-kliniken-valens-zurich"
+        ],
+        "de": [
+          "ernahrungsberater-in-m-w-a-20-60-kliniken-valens-zurich"
+        ],
+        "fr": [
+          "ernahrungsberater-in-m-w-a-20-60-kliniken-valens-zurich"
         ]
       },
       "firstSeenAt": "2026-08-12T22:02:19.578Z",
@@ -9021,90 +9259,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:25:31.445Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kliniken-valens-fdfed916cf29",
-      "slug": "oberarztin-oberarzt-innere-medizin-e-o-physikalische-medizin-e-rehabilitation-von-vorteil-con-fahigkeitsausweis-psychosomatik-w-m-a-50-100-kliniken-valens-davos-clavadel",
-      "slugByLocale": {
-        "it": "oberarztin-oberarzt-innere-medizin-e-o-physikalische-medizin-e-rehabilitation-von-vorteil-con-fahigkeitsausweis-psychosomatik-w-m-a-50-100-kliniken-valens-davos-clavadel",
-        "en": "senior-physician-internal-medicine-and-or-physical-medicine-and-rehabilitation-advantageous-with-certificate-of-ability",
-        "de": "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von",
-        "fr": "medecin-principal-medecine-interne-et-ou-medecine-physique-et-readaptation-avantages-avec-certificat-de-capacite"
-      },
-      "company": "Kliniken Valens",
-      "companyKey": "kliniken-valens",
-      "companyDomain": "kliniken-valens.ch",
-      "title": "Oberärztin/Oberarzt Innere Medizin und/oder Physikalische Medizin und Rehabilitation (w/m/a) 50 %",
-      "titleByLocale": {
-        "it": "Medico senior medicina interna e/o medicina fisica e riabilitazione a vantaggio con certificato di abilità psicosomatica (f/m/a) 50-100%",
-        "en": "Senior Physician Internal Medicine and/or Physical Medicine and Rehabilitation Advantageous with Certificate of Ability Psychosomatic (f/m/a) 50-100 %",
-        "de": "Oberärztin/Oberarzt Innere Medizin und/oder Physikalische Medizin und Rehabilitation (w/m/a) 50 %",
-        "fr": "Médecin principal Médecine interne et/ou médecine physique et réadaptation Avantages avec certificat de capacité Psychosomatique (f/m/a) 50-100 %"
-      },
-      "description": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir ab 01.04.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Ärztliche Leitung der Station, Betreuung der stationären Patientinnen und Patienten\n\n• Mitverantwortung für die Begleitung und Supervision der zugeteilten Assistenzärztinnen und Assistenzärzte\n\n• Durchführung von klinikinternen und externen Fort- und Weiterbildungen\n\n• Repräsentation der Abteilung\n\n• Teilnahme am Hintergrunddienst\n\nAnforderungen:\n• Du bist Fachärztin/Facharzt FMH Allgemeine Innere Medizin (AIM) u/o Physikalische Medizin und Rehabilitation (PMR)\n\n• Du schätzt die Arbeit in interdisziplinären Teams, verfügst über eine schnelle Auffassungsgabe, arbeitest selbständig und verantwortungsbewusst\n\n• Interesse an allgemeinmedizinischen Fragestellungen und psychosomatischen Erkrankungen\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst .\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Rehab Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
-      "descriptionByLocale": {
-        "it": "Lungimiranza per la riabilitazione e la mia carriera – questo è lo stile di vita e la sensazione di lavoro al gruppo clinico Valens. Scambio, progresso, lavoro di squadra interdisciplinare e buone prospettive sono importanti qui. > > Per rafforzare il nostro team, cercheremo uno dal 01.04.2027 o d'accordo\n\nCompiti:\n• Gestione medica della stazione, cura degli ospedali\n\n• Co-responsabilità per l'accompagnamento e la supervisione dei medici assistenti assegnati\n\n• Attuazione della formazione clinica-interna ed esterna\n\n• Rappresentanza del dipartimento\n\n• Partecipazione al servizio di fondo\n\nRequisiti\n• Sei uno specialista in medicina interna generale FMH (AIM) e/o medicina fisica e riabilitazione (PMR), se possibile con un certificato psicosomatico di abilità\n\n• Apprezzi il lavoro in team interdisciplinari, hai una rapida comprensione, lavorare in modo indipendente e responsabile\n\n• Interessi in questioni mediche generali e malattie psicosomatiche\n\nOffriamo:\n• Posto di lavoro prospettivo e facile da raggiungere – in un ambiente collegiale con strutture chiare, responsabili competenti e comunicazione apprezzata\n\n• Vantaggi reali invece di parole vuote – con il tempo di cambio pagato, premio di salto, 28 giorni di vacanze, così come numerosi sconti ed offerte interni ed esterni. Convincetevi.\n\n• Ulteriore istruzione che vi avanza – formazione interna ed esterna, compreso attraverso la nostra Rehab Academy, il centro di formazione a livello di gruppo\n\n• Diversità come forza – Ci affidiamo al pensiero, ai dipendenti sicuri e critici con esperienze, qualifiche e prospettive diverse, perché siamo convinti che questo ci porterà avanti.\n\nCon 13 sedi e nove aree specializzate, il Gruppo Clinico Valens è il più grande fornitore di riabilitazione in Svizzera. Come vettori delle etichette \"Friendly Work Space\" e \"Best Employers Switzerland\", sosteniamo i nostri 2300 dipendenti con il loro equilibrio di lavoro e coltiviamo una cultura di cooperazione.",
-        "en": "Far-sightedness for rehab and my career – that is the lifestyle and working feeling at the clinic group Valens. Exchange, progress, interdisciplinary teamwork and good prospects are important here. <br/><br/ >In order to strengthen our team, we will search for one from 01.04.2027 or by agreement\n\nTasks:\n• Medical management of the station, care of the inpatients\n\n• Co-responsibility for the accompaniment and supervision of the assigned assistant doctors\n\n• Implementation of clinic-internal and external training\n\n• Representation of the department\n\n• Participation in the background service\n\nRequirements\n• You are a specialist in FMH General Internal Medicine (AIM) and/or Physical Medicine and Rehabilitation (PMR), if possible with a psychosomatic certificate of ability\n\n• You appreciate the work in interdisciplinary teams, have a quick understanding, work independently and responsibly\n\n• Interest in general medical issues and psychosomatic diseases\n\nWe offer:\n• Prospective and easy-to-reach workplace – in a collegial environment with clear structures, competent managers and appreciative communication\n\n• Real benefits instead of empty words – with paid changing time, jump-in premium, 28 days of holidays as well as numerous internal and external discounts and offers. Convince yourself.\n\n• Further education that advances you – internal and external training, including through our Rehab Academy, the group-wide training center\n\n• Diversity as strength – We rely on thinking, self-confident and critical employees with different experiences, qualifications and perspectives, because we are convinced that this will bring us all forward.\n\nWith 13 locations and nine specialist areas, the Valens Clinical Group is the largest rehabilitation provider in Switzerland. As carriers of the labels \"Friendly Work Space\" and \"Best Employers Switzerland\", we support our 2300 employees with their work-life balance and cultivate a culture of cooperation.",
-        "de": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir ab 01.04.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Ärztliche Leitung der Station, Betreuung der stationären Patientinnen und Patienten\n\n• Mitverantwortung für die Begleitung und Supervision der zugeteilten Assistenzärztinnen und Assistenzärzte\n\n• Durchführung von klinikinternen und externen Fort- und Weiterbildungen\n\n• Repräsentation der Abteilung\n\n• Teilnahme am Hintergrunddienst\n\nAnforderungen:\n• Du bist Fachärztin/Facharzt FMH Allgemeine Innere Medizin (AIM) u/o Physikalische Medizin und Rehabilitation (PMR)\n\n• Du schätzt die Arbeit in interdisziplinären Teams, verfügst über eine schnelle Auffassungsgabe, arbeitest selbständig und verantwortungsbewusst\n\n• Interesse an allgemeinmedizinischen Fragestellungen und psychosomatischen Erkrankungen\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst .\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Rehab Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
-        "fr": "La clairvoyance pour la réadaptation et ma carrière – c'est le style de vie et le sentiment de travail au sein du groupe clinique Valens. Les échanges, les progrès, le travail d'équipe interdisciplinaire et les bonnes perspectives sont importants. <br/><br/ > Afin de renforcer notre équipe, nous en chercherons une à partir du 01.04.2027 ou par accord\n\nTâches :\n• Gestion médicale du poste, soins des malades hospitalisés\n\n• Coresponsabilité pour l'accompagnement et la supervision des médecins adjoints affectés\n\n• Mise en œuvre de la formation clinique interne et externe\n\n• Représentation du département\n\n• Participation au service de référence\n\nExigences\n• Vous êtes un spécialiste en médecine interne générale de la FMH (AIM) et/ou en médecine physique et réadaptation (PMR), si possible avec un certificat psychosomatique d'aptitude\n\n• Vous appréciez le travail dans les équipes interdisciplinaires, avez une compréhension rapide, travaillez de façon indépendante et responsable\n\n• Intérêt pour les questions médicales générales et les maladies psychosomatiques\n\nNous offrons:\n• Un lieu de travail prometteur et facile d'accès – dans un environnement collégial avec des structures claires, des gestionnaires compétents et une communication appréciée\n\n• Des avantages réels au lieu de mots vides – avec temps de changement payé, prime de saut, 28 jours de vacances ainsi que de nombreuses réductions et offres internes et externes. Convainquez-vous.\n\n• Formation complémentaire qui vous fait progresser – formation interne et externe, y compris par notre Académie de réadaptation, le centre de formation à l'échelle du groupe\n\n• La diversité en tant que force – Nous comptons sur la pensée, la confiance en soi et des employés critiques avec des expériences, des qualifications et des perspectives différentes, parce que nous sommes convaincus que cela nous fera tous avancer.\n\nAvec 13 emplacements et neuf zones spécialisées, le Groupe clinique Valens est le plus important fournisseur de services de réadaptation en Suisse. En tant que porteurs des labels « Friendly Work Space » et « Best Employers Switzerland », nous soutenons nos 2300 collaborateurs dans leur équilibre travail-vie personnelle et cultivons une culture de coopération."
-      },
-      "location": "Davos Clavadel",
-      "canton": "GR",
-      "url": "https://jobs.valens.ch/offene-stellen/oberaerztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-w-m-a/4b3a5d99-7f01-49c6-a86b-90e9550adf8f",
-      "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.408Z",
-      "addressLocality": "Davos Clavadel",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7272",
-      "streetAddress": "Davos Clavadel",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.valens.ch/offene-stellen/oberaerztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-w-m-a/4b3a5d99-7f01-49c6-a86b-90e9550adf8f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
-        ],
-        "en": [
-          "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
-        ],
-        "fr": [
-          "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T21:48:06.779Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:25:31.408Z",
+      "validThrough": "2027-01-21T11:10:31.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9139,7 +9294,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/medizinische-r-codierer-in-m-w-a/f9c946c4-acf6-4d8a-8b3c-b47bb0404ca7",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.399Z",
+      "crawledAt": "2026-12-22T11:10:31.518Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -9159,6 +9314,9 @@
       "applyUrl": "https://jobs.valens.ch/offene-stellen/medizinische-r-codierer-in-m-w-a/f9c946c4-acf6-4d8a-8b3c-b47bb0404ca7",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans"
@@ -9170,9 +9328,6 @@
           "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans"
         ]
       },
-      "previousSlugs": [
-        "medizinische-r-codierer-in-m-w-a-80-kliniken-valens-sargans"
-      ],
       "firstSeenAt": "2026-12-21T10:13:18.700Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -9188,7 +9343,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:25:31.399Z",
+      "validThrough": "2027-03-21T11:10:31.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9222,7 +9377,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/neuropsychologin-neuropsychologe-mit-fachtitel-fsp-ean-m-w-a/ffac59ee-15d9-4f9d-81dd-473005086040",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.373Z",
+      "crawledAt": "2026-12-22T11:10:31.505Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -9271,7 +9426,90 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:31.373Z",
+      "validThrough": "2027-03-17T11:10:31.505Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kliniken-valens-fdfed916cf29",
+      "slug": "oberarztin-oberarzt-innere-medizin-e-o-physikalische-medizin-e-rehabilitation-von-vorteil-con-fahigkeitsausweis-psychosomatik-w-m-a-50-100-kliniken-valens-davos-clavadel",
+      "slugByLocale": {
+        "it": "oberarztin-oberarzt-innere-medizin-e-o-physikalische-medizin-e-rehabilitation-von-vorteil-con-fahigkeitsausweis-psychosomatik-w-m-a-50-100-kliniken-valens-davos-clavadel",
+        "en": "senior-physician-internal-medicine-and-or-physical-medicine-and-rehabilitation-advantageous-with-certificate-of-ability",
+        "de": "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von",
+        "fr": "medecin-principal-medecine-interne-et-ou-medecine-physique-et-readaptation-avantages-avec-certificat-de-capacite"
+      },
+      "company": "Kliniken Valens",
+      "companyKey": "kliniken-valens",
+      "companyDomain": "kliniken-valens.ch",
+      "title": "Oberärztin/Oberarzt Innere Medizin und/oder Physikalische Medizin und Rehabilitation (w/m/a) 50 %",
+      "titleByLocale": {
+        "it": "Medico senior medicina interna e/o medicina fisica e riabilitazione a vantaggio con certificato di abilità psicosomatica (f/m/a) 50-100%",
+        "en": "Senior Physician Internal Medicine and/or Physical Medicine and Rehabilitation Advantageous with Certificate of Ability Psychosomatic (f/m/a) 50-100 %",
+        "de": "Oberärztin/Oberarzt Innere Medizin und/oder Physikalische Medizin und Rehabilitation (w/m/a) 50 %",
+        "fr": "Médecin principal Médecine interne et/ou médecine physique et réadaptation Avantages avec certificat de capacité Psychosomatique (f/m/a) 50-100 %"
+      },
+      "description": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir ab 01.04.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Ärztliche Leitung der Station, Betreuung der stationären Patientinnen und Patienten\n\n• Mitverantwortung für die Begleitung und Supervision der zugeteilten Assistenzärztinnen und Assistenzärzte\n\n• Durchführung von klinikinternen und externen Fort- und Weiterbildungen\n\n• Repräsentation der Abteilung\n\n• Teilnahme am Hintergrunddienst\n\nAnforderungen:\n• Du bist Fachärztin/Facharzt FMH Allgemeine Innere Medizin (AIM) u/o Physikalische Medizin und Rehabilitation (PMR)\n\n• Du schätzt die Arbeit in interdisziplinären Teams, verfügst über eine schnelle Auffassungsgabe, arbeitest selbständig und verantwortungsbewusst\n\n• Interesse an allgemeinmedizinischen Fragestellungen und psychosomatischen Erkrankungen\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst .\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Rehab Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
+      "descriptionByLocale": {
+        "it": "Lungimiranza per la riabilitazione e la mia carriera – questo è lo stile di vita e la sensazione di lavoro al gruppo clinico Valens. Scambio, progresso, lavoro di squadra interdisciplinare e buone prospettive sono importanti qui. > > Per rafforzare il nostro team, cercheremo uno dal 01.04.2027 o d'accordo\n\nCompiti:\n• Gestione medica della stazione, cura degli ospedali\n\n• Co-responsabilità per l'accompagnamento e la supervisione dei medici assistenti assegnati\n\n• Attuazione della formazione clinica-interna ed esterna\n\n• Rappresentanza del dipartimento\n\n• Partecipazione al servizio di fondo\n\nRequisiti\n• Sei uno specialista in medicina interna generale FMH (AIM) e/o medicina fisica e riabilitazione (PMR), se possibile con un certificato psicosomatico di abilità\n\n• Apprezzi il lavoro in team interdisciplinari, hai una rapida comprensione, lavorare in modo indipendente e responsabile\n\n• Interessi in questioni mediche generali e malattie psicosomatiche\n\nOffriamo:\n• Posto di lavoro prospettivo e facile da raggiungere – in un ambiente collegiale con strutture chiare, responsabili competenti e comunicazione apprezzata\n\n• Vantaggi reali invece di parole vuote – con il tempo di cambio pagato, premio di salto, 28 giorni di vacanze, così come numerosi sconti ed offerte interni ed esterni. Convincetevi.\n\n• Ulteriore istruzione che vi avanza – formazione interna ed esterna, compreso attraverso la nostra Rehab Academy, il centro di formazione a livello di gruppo\n\n• Diversità come forza – Ci affidiamo al pensiero, ai dipendenti sicuri e critici con esperienze, qualifiche e prospettive diverse, perché siamo convinti che questo ci porterà avanti.\n\nCon 13 sedi e nove aree specializzate, il Gruppo Clinico Valens è il più grande fornitore di riabilitazione in Svizzera. Come vettori delle etichette \"Friendly Work Space\" e \"Best Employers Switzerland\", sosteniamo i nostri 2300 dipendenti con il loro equilibrio di lavoro e coltiviamo una cultura di cooperazione.",
+        "en": "Far-sightedness for rehab and my career – that is the lifestyle and working feeling at the clinic group Valens. Exchange, progress, interdisciplinary teamwork and good prospects are important here. <br/><br/ >In order to strengthen our team, we will search for one from 01.04.2027 or by agreement\n\nTasks:\n• Medical management of the station, care of the inpatients\n\n• Co-responsibility for the accompaniment and supervision of the assigned assistant doctors\n\n• Implementation of clinic-internal and external training\n\n• Representation of the department\n\n• Participation in the background service\n\nRequirements\n• You are a specialist in FMH General Internal Medicine (AIM) and/or Physical Medicine and Rehabilitation (PMR), if possible with a psychosomatic certificate of ability\n\n• You appreciate the work in interdisciplinary teams, have a quick understanding, work independently and responsibly\n\n• Interest in general medical issues and psychosomatic diseases\n\nWe offer:\n• Prospective and easy-to-reach workplace – in a collegial environment with clear structures, competent managers and appreciative communication\n\n• Real benefits instead of empty words – with paid changing time, jump-in premium, 28 days of holidays as well as numerous internal and external discounts and offers. Convince yourself.\n\n• Further education that advances you – internal and external training, including through our Rehab Academy, the group-wide training center\n\n• Diversity as strength – We rely on thinking, self-confident and critical employees with different experiences, qualifications and perspectives, because we are convinced that this will bring us all forward.\n\nWith 13 locations and nine specialist areas, the Valens Clinical Group is the largest rehabilitation provider in Switzerland. As carriers of the labels \"Friendly Work Space\" and \"Best Employers Switzerland\", we support our 2300 employees with their work-life balance and cultivate a culture of cooperation.",
+        "de": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir ab 01.04.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Ärztliche Leitung der Station, Betreuung der stationären Patientinnen und Patienten\n\n• Mitverantwortung für die Begleitung und Supervision der zugeteilten Assistenzärztinnen und Assistenzärzte\n\n• Durchführung von klinikinternen und externen Fort- und Weiterbildungen\n\n• Repräsentation der Abteilung\n\n• Teilnahme am Hintergrunddienst\n\nAnforderungen:\n• Du bist Fachärztin/Facharzt FMH Allgemeine Innere Medizin (AIM) u/o Physikalische Medizin und Rehabilitation (PMR)\n\n• Du schätzt die Arbeit in interdisziplinären Teams, verfügst über eine schnelle Auffassungsgabe, arbeitest selbständig und verantwortungsbewusst\n\n• Interesse an allgemeinmedizinischen Fragestellungen und psychosomatischen Erkrankungen\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst .\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Rehab Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
+        "fr": "La clairvoyance pour la réadaptation et ma carrière – c'est le style de vie et le sentiment de travail au sein du groupe clinique Valens. Les échanges, les progrès, le travail d'équipe interdisciplinaire et les bonnes perspectives sont importants. <br/><br/ > Afin de renforcer notre équipe, nous en chercherons une à partir du 01.04.2027 ou par accord\n\nTâches :\n• Gestion médicale du poste, soins des malades hospitalisés\n\n• Coresponsabilité pour l'accompagnement et la supervision des médecins adjoints affectés\n\n• Mise en œuvre de la formation clinique interne et externe\n\n• Représentation du département\n\n• Participation au service de référence\n\nExigences\n• Vous êtes un spécialiste en médecine interne générale de la FMH (AIM) et/ou en médecine physique et réadaptation (PMR), si possible avec un certificat psychosomatique d'aptitude\n\n• Vous appréciez le travail dans les équipes interdisciplinaires, avez une compréhension rapide, travaillez de façon indépendante et responsable\n\n• Intérêt pour les questions médicales générales et les maladies psychosomatiques\n\nNous offrons:\n• Un lieu de travail prometteur et facile d'accès – dans un environnement collégial avec des structures claires, des gestionnaires compétents et une communication appréciée\n\n• Des avantages réels au lieu de mots vides – avec temps de changement payé, prime de saut, 28 jours de vacances ainsi que de nombreuses réductions et offres internes et externes. Convainquez-vous.\n\n• Formation complémentaire qui vous fait progresser – formation interne et externe, y compris par notre Académie de réadaptation, le centre de formation à l'échelle du groupe\n\n• La diversité en tant que force – Nous comptons sur la pensée, la confiance en soi et des employés critiques avec des expériences, des qualifications et des perspectives différentes, parce que nous sommes convaincus que cela nous fera tous avancer.\n\nAvec 13 emplacements et neuf zones spécialisées, le Groupe clinique Valens est le plus important fournisseur de services de réadaptation en Suisse. En tant que porteurs des labels « Friendly Work Space » et « Best Employers Switzerland », nous soutenons nos 2300 collaborateurs dans leur équilibre travail-vie personnelle et cultivons une culture de coopération."
+      },
+      "location": "Davos Clavadel",
+      "canton": "GR",
+      "url": "https://jobs.valens.ch/offene-stellen/oberaerztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-w-m-a/4b3a5d99-7f01-49c6-a86b-90e9550adf8f",
+      "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:10:31.495Z",
+      "addressLocality": "Davos Clavadel",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7272",
+      "streetAddress": "Davos Clavadel",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.valens.ch/offene-stellen/oberaerztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-w-m-a/4b3a5d99-7f01-49c6-a86b-90e9550adf8f",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
+        ],
+        "en": [
+          "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
+        ]
+      },
+      "firstSeenAt": "2026-11-24T21:48:06.779Z",
+      "salaryMin": 110500,
+      "salaryMax": 154000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 110500,
+          "maxValue": 154000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-23T11:10:31.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9305,7 +9543,7 @@
       "url": "https://jobs.valens.ch/offene-stellen/oberaerztin-oberarzt-psychosomatik-psychiatrie-w-m-a/38614bd3-43c7-4e78-89a6-c04013a84bc7",
       "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.347Z",
+      "crawledAt": "2026-12-22T11:10:31.491Z",
       "addressLocality": "Davos Clavadel",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -9335,10 +9573,15 @@
           "oberarztin-oberarzt-psychosomatik-psychiatrie-w-m-a-60-kliniken-valens-davos-clavadel"
         ],
         "en": [
-          "oberarztin-oberarzt-psychosomatik-psychiatrie-w-m-a-50-80-kliniken-valens-davos-clavadel"
+          "oberarztin-oberarzt-psychosomatik-psychiatrie-w-m-a-50-80-kliniken-valens-davos-clavadel",
+          "oberarztin-oberarzt-psychosomatik-psychiatrie-w-m-a-60-kliniken-valens-davos-clavadel"
         ],
         "fr": [
-          "oberarztin-oberarzt-psychosomatik-psychiatrie-w-m-a-50-80-kliniken-valens-davos-clavadel"
+          "oberarztin-oberarzt-psychosomatik-psychiatrie-w-m-a-50-80-kliniken-valens-davos-clavadel",
+          "oberarztin-oberarzt-psychosomatik-psychiatrie-w-m-a-60-kliniken-valens-davos-clavadel"
+        ],
+        "de": [
+          "oberarztin-oberarzt-psychosomatik-psychiatrie-w-m-a-60-kliniken-valens-davos-clavadel"
         ]
       },
       "firstSeenAt": "2026-11-24T21:48:06.789Z",
@@ -9356,7 +9599,193 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:25:31.347Z",
+      "validThrough": "2027-02-23T11:10:31.491Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kliniken-valens-632382e95358",
+      "slug": "praktikant-in-sport-e-bewegungstherapie-m-w-a-80-100-kliniken-valens-davos-clavadel",
+      "slugByLocale": {
+        "de": "praktikant-in-sport-und-bewegungstherapie-m-w-a-80-100-kliniken-valens-davos-clavadel",
+        "it": "praktikant-in-sport-e-bewegungstherapie-m-w-a-80-100-kliniken-valens-davos-clavadel",
+        "en": "praktikant-in-sport-und-bewegungstherapie-m-w-a-80-100-kliniken-valens-davos-clavadel",
+        "fr": "praktikant-in-sport-und-bewegungstherapie-m-w-a-80-100-kliniken-valens-davos-clavadel"
+      },
+      "company": "Kliniken Valens",
+      "companyKey": "kliniken-valens",
+      "companyDomain": "kliniken-valens.ch",
+      "title": "Praktikant/in Sport- und Bewegungstherapie (m/w/a) 80 - 100 %",
+      "titleByLocale": {
+        "de": "Praktikant/in Sport- und Bewegungstherapie (m/w/a) 80 - 100 %",
+        "it": "Praktikant/in Sport- e Bewegungstherapie (m/w/a) 80 - 100 %",
+        "en": "Praktikant/in Sport- und Bewegungstherapie (m/w/a) 80 - 100 %",
+        "fr": "Praktikant/in Sport- und Bewegungstherapie (m/w/a) 80 - 100 %"
+      },
+      "description": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir per 01.11.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Selbstständige Leitung von Einzel- und Gruppentherapien\n\n• Durchführung von Leistungstests und Instruktionen zur spezifischen Trainingssteuerung\n\n• Aktive Teilnahme an internen Fortbildungen, Ausbildungszeiten und regelmässigen Reflexionen sowie Teamsitzungen\n\nAnforderungen:\n• Du interessierst dich für ein Praktikum in der Sporttherapie\n\n• Du bist sehr zuverlässig, motiviert und zielstrebig\n\n• Du möchtest in einem leistungsorientierten und engagierten Team mitarbeiten und dich täglich neuen Herausforderungen stellen\n\n• Du bist Student(in) der Sport- und Bewegungswissenschaften oder einem verwandten Fachgebiet (CAS Sporttherapie)\n\n• Du bringst sehr gute Deutschkenntnisse sowie gute Umgangsformen mit und bist belastbar im Umgang mit kranken Menschen\n\n• Zudem verfügst du über einen Fahrausweis Kategorie B (fahren eines Kleinbusses nach Einführung)\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
+      "descriptionByLocale": {
+        "de": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir per 01.11.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Selbstständige Leitung von Einzel- und Gruppentherapien\n\n• Durchführung von Leistungstests und Instruktionen zur spezifischen Trainingssteuerung\n\n• Aktive Teilnahme an internen Fortbildungen, Ausbildungszeiten und regelmässigen Reflexionen sowie Teamsitzungen\n\nAnforderungen:\n• Du interessierst dich für ein Praktikum in der Sporttherapie\n\n• Du bist sehr zuverlässig, motiviert und zielstrebig\n\n• Du möchtest in einem leistungsorientierten und engagierten Team mitarbeiten und dich täglich neuen Herausforderungen stellen\n\n• Du bist Student(in) der Sport- und Bewegungswissenschaften oder einem verwandten Fachgebiet (CAS Sporttherapie)\n\n• Du bringst sehr gute Deutschkenntnisse sowie gute Umgangsformen mit und bist belastbar im Umgang mit kranken Menschen\n\n• Zudem verfügst du über einen Fahrausweis Kategorie B (fahren eines Kleinbusses nach Einführung)\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
+        "it": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir per 01.11.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Selbstständige Leitung von Einzel- und Gruppentherapien\n\n• Durchführung von Leistungstests und Instruktionen zur spezifischen Trainingssteuerung\n\n• Aktive Teilnahme an internen Fortbildungen, Ausbildungszeiten und regelmässigen Reflexionen sowie Teamsitzungen\n\nAnforderungen:\n• Du interessierst dich für ein Praktikum in der Sporttherapie\n\n• Du bist sehr zuverlässig, motiviert und zielstrebig\n\n• Du möchtest in einem leistungsorientierten und engagierten Team mitarbeiten und dich täglich neuen Herausforderungen stellen\n\n• Du bist Student(in) der Sport- und Bewegungswissenschaften oder einem verwandten Fachgebiet (CAS Sporttherapie)\n\n• Du bringst sehr gute Deutschkenntnisse sowie gute Umgangsformen mit und bist belastbar im Umgang mit kranken Menschen\n\n• Zudem verfügst du über einen Fahrausweis Kategorie B (fahren eines Kleinbusses nach Einführung)\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
+        "en": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir per 01.11.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Selbstständige Leitung von Einzel- und Gruppentherapien\n\n• Durchführung von Leistungstests und Instruktionen zur spezifischen Trainingssteuerung\n\n• Aktive Teilnahme an internen Fortbildungen, Ausbildungszeiten und regelmässigen Reflexionen sowie Teamsitzungen\n\nAnforderungen:\n• Du interessierst dich für ein Praktikum in der Sporttherapie\n\n• Du bist sehr zuverlässig, motiviert und zielstrebig\n\n• Du möchtest in einem leistungsorientierten und engagierten Team mitarbeiten und dich täglich neuen Herausforderungen stellen\n\n• Du bist Student(in) der Sport- und Bewegungswissenschaften oder einem verwandten Fachgebiet (CAS Sporttherapie)\n\n• Du bringst sehr gute Deutschkenntnisse sowie gute Umgangsformen mit und bist belastbar im Umgang mit kranken Menschen\n\n• Zudem verfügst du über einen Fahrausweis Kategorie B (fahren eines Kleinbusses nach Einführung)\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
+        "fr": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams suchen wir per 01.11.2027 oder nach Vereinbarung eine/n\n\nAufgaben:\n• Selbstständige Leitung von Einzel- und Gruppentherapien\n\n• Durchführung von Leistungstests und Instruktionen zur spezifischen Trainingssteuerung\n\n• Aktive Teilnahme an internen Fortbildungen, Ausbildungszeiten und regelmässigen Reflexionen sowie Teamsitzungen\n\nAnforderungen:\n• Du interessierst dich für ein Praktikum in der Sporttherapie\n\n• Du bist sehr zuverlässig, motiviert und zielstrebig\n\n• Du möchtest in einem leistungsorientierten und engagierten Team mitarbeiten und dich täglich neuen Herausforderungen stellen\n\n• Du bist Student(in) der Sport- und Bewegungswissenschaften oder einem verwandten Fachgebiet (CAS Sporttherapie)\n\n• Du bringst sehr gute Deutschkenntnisse sowie gute Umgangsformen mit und bist belastbar im Umgang mit kranken Menschen\n\n• Zudem verfügst du über einen Fahrausweis Kategorie B (fahren eines Kleinbusses nach Einführung)\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders."
+      },
+      "needsRetranslation": true,
+      "location": "Davos Clavadel",
+      "canton": "GR",
+      "url": "https://jobs.valens.ch/offene-stellen/praktikant-in-sport-und-bewegungstherapie-m-w-a/ca2cf73e-9783-4d8b-862a-5a939d62126a",
+      "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:10:31.486Z",
+      "addressLocality": "Davos Clavadel",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7272",
+      "streetAddress": "Davos Clavadel",
+      "category": "Formazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.valens.ch/offene-stellen/praktikant-in-sport-und-bewegungstherapie-m-w-a/ca2cf73e-9783-4d8b-862a-5a939d62126a",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-sport-und-bewegungstherapie-m-w-a-80-100-kliniken-valens-davos-clavadel"
+        ]
+      },
+      "previousSlugs": [
+        "praktikant-in-sport-und-bewegungstherapie-m-w-a-80-100-kliniken-valens-davos-clavadel"
+      ],
+      "salaryMin": 41600,
+      "salaryMax": 76000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 41600,
+          "maxValue": 76000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T11:10:31.486Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T11:10:31.486Z"
+    },
+    {
+      "id": "kliniken-valens-3caaf72d771f",
+      "slug": "dipl-terapista-in-w-m-a-50-kliniken-valens-davos-clavadel",
+      "slugByLocale": {
+        "it": "dipl-terapista-in-w-m-a-50-kliniken-valens-davos-clavadel",
+        "en": "dipl-occupational-therapist-m-f-50-kliniken-valens-davos-clavadel",
+        "de": "dipl-ergotherapeut-in-w-m-a-50-kliniken-valens-davos-clavadel",
+        "fr": "ergotherapeute-dipl-h-f-50-kliniken-valens-davos-clavadel"
+      },
+      "company": "Kliniken Valens",
+      "companyKey": "kliniken-valens",
+      "companyDomain": "kliniken-valens.ch",
+      "title": "Dipl. Ergotherapeut/-in (w/m/a) 70 - 90 %",
+      "titleByLocale": {
+        "it": "Dipl. terapista occupazionale (f/m/a) 70 - 90%",
+        "en": "Dipl. Occupational Therapist (m/f) 50%",
+        "de": "Dipl. Ergotherapeut/-in (w/m/a) 70 - 90 %",
+        "fr": "Ergothérapeute Dipl. (h/f) 50%"
+      },
+      "description": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams in der Klinik Davos Clavadel suchen wir per sofort oder nach Vereinbarung (auch als Saisonstelle möglich) eine/n\n\nAufgaben:\n• Abklärung, Befunderhebung, Durchführung und Evaluation von ergotherapeutischen Behandlungen\n\n• Individuelle und alltagsnahe Behandlung von Patientinnen und Patienten im stationären und ambulanten Bereich im Einzel- und Gruppensetting\n\n• Administrative Aufgaben wie Führen der elektronischen Verlaufs- und Standortdokumentation, Verfassen von Austrittsberichten, Organisation der wohnortsnahen ambulanten Weiterbehandlung\n\n• Interdisziplinäre Zusammenarbeit mit internen und externen Fachpersonen\n\n• Teilnahme und Durchführung von internen Fortbildungen\n\n• Mitgestalten der Weiterentwicklung und Qualitätssicherung des Therapieangebotes\n\nAnforderungen:\n• Du verfügst über eine anerkannte Ausbildung als Ergotherapeut/-in BSc. oder eine gleichwertige Ausbildung\n\n• Du bist eine initiative und belastbare Persönlichkeit und schätzt die interdisziplinäre Zusammenarbeit\n\n• Du arbeitest Klienten- und Betätigungszentriert unter Berücksichtigung evidenzbasierter Praxis\n\n• Selbstständiges und lösungsorientiertes Handeln ist dir wichtig\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
+      "descriptionByLocale": {
+        "it": "Lungimiranza per la riabilitazione e la mia carriera: questo è il modo in cui vivo e lavoro presso il Valens Clinic Group. Qui sono molto importanti lo scambio, il progresso, il lavoro di squadra interdisciplinare e le buone prospettive. Per rafforzare il nostro team presso la Clinica Clavadel di Davos, cerchiamo un ruolo immediato o su appuntamento (possibile anche come posizione stagionale):\n• Chiarimento, accertamento, attuazione e valutazione dei trattamenti di terapia occupazionale\n• Trattamento individuale e quotidiano dei pazienti nelle aree ospedaliere e ambulatoriali in contesti individuali e di gruppo\n• Compiti amministrativi come il mantenimento elettronico della documentazione relativa ai progressi e alla localizzazione, la stesura dei rapporti di dimissione, l'organizzazione di ulteriori trattamenti ambulatoriali vicino a casa\n• Collaborazione interdisciplinare con specialisti interni ed esterni\n• Partecipazione e attuazione della formazione interna\n• Partecipazione nell'ulteriore sviluppo e garanzia della qualità dell'offerta terapeutica Requisiti:\n• Avere una formazione riconosciuta come terapista occupazionale BSc. o formazione equivalente\n• Sei una personalità intraprendente e resiliente e apprezzi la collaborazione interdisciplinare\n• Lavori incentrato sul cliente e sull'attività, tenendo conto della pratica basata sull'evidenza\n• Per te è importante agire in modo indipendente e orientato alla soluzione Noi offriamo:\n• Un lavoro con molte prospettive e di facile accesso - in un ambiente collegiale con strutture chiare, manager competenti e comunicazione riconoscente\n• Vantaggi reali invece di parole vuote - con orario di cambio retribuito, bonus sostitutivo, 28 giorni di ferie e numerosi sconti interni ed esterni e offerte. Convinci te stesso.\n• Formazione continua che vi fa progredire - formazione interna ed esterna, anche tramite la nostra Rehab Academy, il centro di formazione e perfezionamento a livello di gruppo\n• Diversità come forza - Contiamo su dipendenti attenti, sicuri di sé e critici con esperienze, qualifiche e prospettive diverse perché siamo convinti che questo aiuterà tutti noi a progredire Il gruppo Valens Clinic è il più grande fornitore di riabilitazione in Svizzera con 13 sedi e nove aree specialistiche. In qualità di titolari dei label “Friendly Work Space” e “Best Employers in Switzerland”, sosteniamo i nostri 2.300 collaboratori nel loro equilibrio tra lavoro e vita privata e coltiviamo una cultura della cooperazione.",
+        "en": "Farsightedness for rehabilitation and my career – that is the way I live and work at the Valens Clinic Group. Exchange, progress, interdisciplinary teamwork and good prospects are very important here. To strengthen our team at the Davos Clavadel Clinic, we are looking for a role immediately or by appointment (also possible as a seasonal position):\n• Clarification, assessment, implementation and evaluation of occupational therapy treatments\n• Individual and everyday treatment of patients in inpatient and outpatient areas in individual and group settings\n• Administrative tasks such as maintaining electronic progress and location documentation, writing discharge reports, organizing further outpatient treatment close to home\n• Interdisciplinary collaboration with internal and external specialists\n• Participation and implementation of internal training\n• Participation in the further development and quality assurance of the therapy offering Requirements:\n• You have recognized training as an occupational therapist BSc. or equivalent training\n• You are an initiative and resilient personality and value interdisciplinary collaboration\n• You work in a client- and activity-centered manner, taking evidence-based practice into account\n• Independent and solution-oriented action is important to you We offer:\n• A job with lots of prospects and easy access - in a collegial environment with clear structures, competent managers and appreciative communication\n• Real benefits instead of empty words - with paid changing time, stand-in bonus, 28 Days of vacation as well as numerous internal and external discounts and offers. Convince yourself.\n• Further training that moves you forward - internal and external training, including via our Rehab Academy, the group-wide training and further education center\n• Diversity as a strength - We rely on thoughtful, self-confident and critical employees with different experiences, qualifications and perspectives because we are convinced that this will help us all advance The Valens Clinic Group is the largest rehabilitation provider in Switzerland with 13 locations and nine specialist areas. As holders of the “Friendly Work Space” and “Best Employers in Switzerland” labels, we support our 2,300 employees in their work-life balance and cultivate a culture of cooperation.",
+        "de": "Weitblick für Reha und meine Karriere – das ist das Lebens- und Arbeitsgefühl bei der Klinikgruppe Valens. Austausch, Fortschritt, interdisziplinäres Teamwork und gute Aussichten werden hier gross geschrieben.<br/><br/>Zur Verstärkung unseres Teams in der Klinik Davos Clavadel suchen wir per sofort oder nach Vereinbarung (auch als Saisonstelle möglich) eine/n\n\nAufgaben:\n• Abklärung, Befunderhebung, Durchführung und Evaluation von ergotherapeutischen Behandlungen\n\n• Individuelle und alltagsnahe Behandlung von Patientinnen und Patienten im stationären und ambulanten Bereich im Einzel- und Gruppensetting\n\n• Administrative Aufgaben wie Führen der elektronischen Verlaufs- und Standortdokumentation, Verfassen von Austrittsberichten, Organisation der wohnortsnahen ambulanten Weiterbehandlung\n\n• Interdisziplinäre Zusammenarbeit mit internen und externen Fachpersonen\n\n• Teilnahme und Durchführung von internen Fortbildungen\n\n• Mitgestalten der Weiterentwicklung und Qualitätssicherung des Therapieangebotes\n\nAnforderungen:\n• Du verfügst über eine anerkannte Ausbildung als Ergotherapeut/-in BSc. oder eine gleichwertige Ausbildung\n\n• Du bist eine initiative und belastbare Persönlichkeit und schätzt die interdisziplinäre Zusammenarbeit\n\n• Du arbeitest Klienten- und Betätigungszentriert unter Berücksichtigung evidenzbasierter Praxis\n\n• Selbstständiges und lösungsorientiertes Handeln ist dir wichtig\n\nWir bieten:\n• Perspektivenreicher und gut zu erreichender Arbeitsplatz – in einem kollegialen Umfeld mit klaren Strukturen, kompetenten Führungskräften und wertschätzender Kommunikation\n\n• Echte Benefits statt leere Worthülsen – mit bezahlter Umkleidezeit, Einspringprämie, 28 Tagen Ferien sowie zahlreichen internen und externen Vergünstigungen und Angeboten. Überzeug dich selbst.\n\n• Weiterbildung, die dich voranbringt – interne und externe Schulungen, unter anderem über unsere Valens Academy, das gruppenweite Fort- und Weiterbildungszentrum\n\n• Vielfalt als Stärke – Wir setzen auf mitdenkende, selbstbewusste und kritische Mitarbeitende mit unterschiedlichen Erfahrungen, Qualifikationen und Perspektiven, weil wir überzeugt sind, dass das uns alle weiterbringt\n\nDie Klinikgruppe Valens ist mit 13 Standorten und neun Fachbereichen der grösste Rehabilitationsanbieter der Schweiz. Als Träger der Labels \"Friendly Work Space\" und \"Beste Arbeitgeber Schweiz\" unterstützen wir unsere 2300 Mitarbeitenden bei ihrer Work-Life-Balance und pflegen eine Kultur des Miteinanders.",
+        "fr": "L'hypermétropie pour la réadaptation et ma carrière – c'est ainsi que je vis et travaille au Groupe Clinique Valens. L'échange, le progrès, le travail d'équipe interdisciplinaire et les bonnes perspectives sont ici très importants. Pour renforcer notre équipe à la Clinique Davos Clavadel, nous recherchons un rôle immédiatement ou sur rendez-vous (également possible comme poste saisonnier) :\n• Clarification, évaluation, mise en œuvre et évaluation des traitements d'ergothérapie\n• Traitement individuel et quotidien des patients dans les zones hospitalières et ambulatoires en milieu individuel et en groupe\n• Tâches administratives telles que la gestion électronique des progrès et de la documentation de localisation, la rédaction des rapports de sortie, l'organisation d'autres traitements ambulatoires à proximité du domicile\n• Collaboration interdisciplinaire avec des spécialistes internes et externes\n• Participation et mise en œuvre de formations internes\n• Participation au développement et à l'assurance qualité du offre de thérapie Exigences :\n• Vous possédez une formation reconnue d'ergothérapeute BSc. ou formation équivalente\n• Vous êtes un esprit d'initiative et une personnalité résiliente et valorisez la collaboration interdisciplinaire\n• Vous travaillez de manière centrée sur le client et l'activité, en tenant compte des pratiques fondées sur des preuves\n• Une action indépendante et orientée vers les solutions est importante pour vous Nous offrons :\n• Un emploi avec de nombreuses perspectives et un accès facile - dans un environnement collégial avec des structures claires, des managers compétents et une communication appréciée\n• De vrais avantages au lieu de paroles creuses - avec du temps de changement rémunéré, une prime de remplacement, 28 jours de vacances ainsi que de nombreuses réductions internes et externes et offres. Convainquez-vous.\n• Une formation continue qui vous fait progresser - formation interne et externe, notamment via notre Rehab Academy, le centre de formation et de perfectionnement à l'échelle du groupe.\n• La diversité comme force - Nous comptons sur des collaborateurs réfléchis, sûrs d'eux et critiques avec des expériences, des qualifications et des perspectives différentes, car nous sommes convaincus que cela nous aidera tous à progresser. Le groupe de cliniques Valens est le plus grand prestataire de réadaptation en Suisse avec 13 sites et neuf domaines spécialisés. En tant que titulaires des labels «Friendly Work Space» et «Meilleurs employeurs de Suisse», nous accompagnons nos 2300 collaborateurs dans leur équilibre entre vie professionnelle et vie privée et cultivons une culture de coopération."
+      },
+      "location": "Davos Clavadel",
+      "canton": "GR",
+      "url": "https://jobs.valens.ch/offene-stellen/dipl-ergotherapeut-in-w-m-a/0622dddd-0fa5-40df-b0bc-ca61392450ea",
+      "source": "Kliniken Valens Dedicated Parser (Prospective medium 1005103)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:10:31.472Z",
+      "addressLocality": "Davos Clavadel",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7272",
+      "streetAddress": "Davos Clavadel",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.valens.ch/offene-stellen/dipl-ergotherapeut-in-w-m-a/0622dddd-0fa5-40df-b0bc-ca61392450ea",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Formazione riconosciuta come Ergoterapeuta BSc. o equivalente",
+          "Personalità intraprendente e resistente",
+          "Apprezzamento per la collaborazione interdisciplinare",
+          "Lavoro incentrato sui clienti e sulle attività",
+          "Importanza dell'autonomia e dell'orientamento alla soluzione",
+          "Partecipazione nell'ulteriore sviluppo e garanzia della qualità dell'offerta terapeutica Requisiti:"
+        ],
+        "en": [
+          "Recognized qualification as an Occupational Therapist BSc. or equivalent",
+          "Initiative and resilient personality",
+          "Appreciation for interdisciplinary collaboration",
+          "Client- and activity-centered work",
+          "Importance of independent and solution-oriented action",
+          "Exchange, progress, interdisciplinary teamwork and good prospects are very important here.",
+          "Participation in the further development and quality assurance of the therapy offering Requirements:"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-ergotherapeut-in-w-m-a-50-kliniken-valens-davos-clavadel",
+        "dipl-ergotherapeut-in-w-m-a-70-90-kliniken-valens-davos-clavadel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-ergotherapeut-in-w-m-a-50-kliniken-valens-davos-clavadel",
+          "dipl-ergotherapeut-in-w-m-a-70-90-kliniken-valens-davos-clavadel"
+        ],
+        "en": [
+          "dipl-ergotherapeut-in-w-m-a-70-90-kliniken-valens-davos-clavadel"
+        ],
+        "de": [
+          "dipl-ergotherapeut-in-w-m-a-70-90-kliniken-valens-davos-clavadel"
+        ],
+        "fr": [
+          "dipl-ergotherapeut-in-w-m-a-70-90-kliniken-valens-davos-clavadel"
+        ]
+      },
+      "firstSeenAt": "2026-05-19T18:25:39.804Z",
+      "salaryMin": 73400,
+      "salaryMax": 102600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73400,
+          "maxValue": 102600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-21T11:10:31.472Z",
       "validThroughSource": "last-observed-window"
     }
   ]

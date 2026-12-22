@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ksb",
-  "assembledAt": "2026-12-21T22:29:10.573Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:12:49.731Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "ksb-6f0501ceca4a",
@@ -35,7 +35,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Operationstechnik-iA_R2689",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:54.316Z",
+      "crawledAt": "2026-12-22T11:12:41.953Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -62,6 +62,12 @@
         "it": [
           "fachmann-frau-operationstechnik-i-a-kantonsspital-baden-ksb-baden",
           "fachmann-frau-operationstechnik-i-a-ksb-ch"
+        ],
+        "en": [
+          "fachmann-frau-operationstechnik-i-a-ksb-ch"
+        ],
+        "fr": [
+          "fachmann-frau-operationstechnik-i-a-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:45.033Z",
@@ -80,7 +86,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:54.316Z",
+      "validThrough": "2027-01-21T11:12:41.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +121,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent-in-Pdiatrie_R2466",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:53.906Z",
+      "crawledAt": "2026-12-22T11:12:41.551Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -150,13 +156,15 @@
           "unterassistent-in-padiatrie-100-ksb-ch"
         ],
         "en": [
-          "subassistent-in-anesthesia-100-kantonsspital-baden-ksb-baden"
+          "subassistent-in-anesthesia-100-kantonsspital-baden-ksb-baden",
+          "unterassistent-in-padiatrie-100-ksb-ch"
         ],
         "de": [
           "unterassistent-in-anasthesie-100-ksb-ch"
         ],
         "fr": [
-          "insistance-dans-l-anesthesie-100-kantonsspital-baden-ksb-baden"
+          "insistance-dans-l-anesthesie-100-kantonsspital-baden-ksb-baden",
+          "unterassistent-in-padiatrie-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:40.107Z",
@@ -175,7 +183,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:53.906Z",
+      "validThrough": "2027-01-21T11:12:41.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +218,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/UnterassistentIn-Gynkologie-und-Geburtshilfe_R2468",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:53.500Z",
+      "crawledAt": "2026-12-22T11:12:41.148Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -237,6 +245,12 @@
         "it": [
           "unterassistent-in-gynakologie-e-geburtshilfe-100-kantonsspital-baden-ksb-baden",
           "unterassistent-in-gynakologie-und-geburtshilfe-100-ksb-ch"
+        ],
+        "en": [
+          "unterassistent-in-gynakologie-und-geburtshilfe-100-ksb-ch"
+        ],
+        "fr": [
+          "unterassistent-in-gynakologie-und-geburtshilfe-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:39.022Z",
@@ -255,7 +269,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:53.500Z",
+      "validThrough": "2027-01-21T11:12:41.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +303,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Spontanbewerbungen-AA-Pdiatrie_R1845",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:53.082Z",
+      "crawledAt": "2026-12-22T11:12:40.746Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -314,6 +328,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarzt-arztin-padiatrie-ksb-ch"
+        ],
+        "en": [
+          "assistenzarzt-arztin-padiatrie-ksb-ch"
+        ],
+        "fr": [
+          "assistenzarzt-arztin-padiatrie-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:37.158Z",
@@ -332,7 +352,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:53.082Z",
+      "validThrough": "2027-01-21T11:12:40.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +386,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in-Chirurgie_R2666",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:52.679Z",
+      "crawledAt": "2026-12-22T11:12:40.343Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -404,14 +424,16 @@
           "unterassistent-in-chirurgie-100-ksb-ch"
         ],
         "en": [
-          "specialist-care-surgery-100-kantonsspital-baden-ksb-baden"
+          "specialist-care-surgery-100-kantonsspital-baden-ksb-baden",
+          "unterassistent-in-chirurgie-100-ksb-ch"
         ],
         "de": [
           "fachexpertin-experte-pflege-urologie-oder-orthopadie-100-ksb-ch"
         ],
         "fr": [
           "chirurgie-de-soins-specialises-100-kantonsspital-baden-ksb-baden",
-          "chirurgie-100-kantonsspital-baden-ksb-baden"
+          "chirurgie-100-kantonsspital-baden-ksb-baden",
+          "unterassistent-in-chirurgie-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:36.170Z",
@@ -430,7 +452,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:52.679Z",
+      "validThrough": "2027-01-21T11:12:40.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +487,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachmann-frau-Endoskopie-60-100-_R10123",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:52.276Z",
+      "crawledAt": "2026-12-22T11:12:39.941Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -492,6 +514,12 @@
         "it": [
           "dipl-pflegefachmann-frau-bronchoskopie-60-100-kantonsspital-baden-ksb-baden",
           "dipl-pflegefachmann-frau-bronchoskopie-60-100-ksb-ch"
+        ],
+        "en": [
+          "dipl-pflegefachmann-frau-bronchoskopie-60-100-ksb-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachmann-frau-bronchoskopie-60-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:33.231Z",
@@ -510,7 +538,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:52.276Z",
+      "validThrough": "2027-01-21T11:12:39.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -545,7 +573,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in_R2246",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:51.873Z",
+      "crawledAt": "2026-12-22T11:12:39.538Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -570,6 +598,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistent-in-innere-medizin-100-ksb-ch"
+        ],
+        "en": [
+          "unterassistent-in-innere-medizin-100-ksb-ch"
+        ],
+        "fr": [
+          "unterassistent-in-innere-medizin-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:31.364Z",
@@ -588,7 +622,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:51.873Z",
+      "validThrough": "2027-01-21T11:12:39.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -623,7 +657,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Physiotherapeut-in-100-_R8164",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:51.467Z",
+      "crawledAt": "2026-12-22T11:12:39.136Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -650,6 +684,12 @@
         "it": [
           "physiotherapeut-in-con-wunschpensum-baden-o-limmatfeld-kantonsspital-baden-ksb-baden",
           "physiotherapeut-in-mit-wunschpensum-baden-oder-limmatfeld-ksb-ch"
+        ],
+        "en": [
+          "physiotherapeut-in-mit-wunschpensum-baden-oder-limmatfeld-ksb-ch"
+        ],
+        "fr": [
+          "physiotherapeut-in-mit-wunschpensum-baden-oder-limmatfeld-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:27.059Z",
@@ -668,7 +708,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:51.467Z",
+      "validThrough": "2027-01-21T11:12:39.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -703,7 +743,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in_R2247",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:51.064Z",
+      "crawledAt": "2026-12-22T11:12:38.734Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -728,6 +768,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistent-in-interdisziplinares-notfallzentrum-100-ksb-ch"
+        ],
+        "en": [
+          "unterassistent-in-interdisziplinares-notfallzentrum-100-ksb-ch"
+        ],
+        "fr": [
+          "unterassistent-in-interdisziplinares-notfallzentrum-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:25.213Z",
@@ -746,7 +792,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:51.064Z",
+      "validThrough": "2027-01-21T11:12:38.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -781,7 +827,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Allgemeine-Innere-Medizin-80-100-_R1890",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:50.660Z",
+      "crawledAt": "2026-12-22T11:12:38.331Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -806,6 +852,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-arzt-allgemeine-innere-medizin-80-100-ksb-ch"
+        ],
+        "en": [
+          "oberarztin-arzt-allgemeine-innere-medizin-80-100-ksb-ch"
+        ],
+        "fr": [
+          "oberarztin-arzt-allgemeine-innere-medizin-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:24.298Z",
@@ -824,7 +876,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:50.660Z",
+      "validThrough": "2027-01-21T11:12:38.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -859,7 +911,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in-Urologie_R5055",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:50.257Z",
+      "crawledAt": "2026-12-22T11:12:37.929Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -884,6 +936,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistent-in-urologie-100-offen-ksb-ch"
+        ],
+        "en": [
+          "unterassistent-in-urologie-100-offen-ksb-ch"
+        ],
+        "fr": [
+          "unterassistent-in-urologie-100-offen-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:21.106Z",
@@ -902,7 +960,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:50.257Z",
+      "validThrough": "2027-01-21T11:12:37.929Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -936,7 +994,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-Endoskopie-80-100-_R11967-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:49.446Z",
+      "crawledAt": "2026-12-22T11:12:37.125Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -963,6 +1021,12 @@
         "it": [
           "dipl-pflegefachfrau-mann-endoskopie-80-100-kantonsspital-baden-ksb-baden",
           "dipl-pflegefachfrau-mann-endoskopie-80-100-ksb-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-endoskopie-80-100-ksb-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-endoskopie-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:14.375Z",
@@ -981,7 +1045,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:49.446Z",
+      "validThrough": "2027-01-21T11:12:37.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1016,7 +1080,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Htelier-ire---Restaurateur-trice-iA_R2701",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:49.039Z",
+      "crawledAt": "2026-12-22T11:12:36.722Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1041,6 +1105,12 @@
       "previousSlugsByLocale": {
         "it": [
           "hotelier-gastronom-in-i-a-ksb-ch"
+        ],
+        "en": [
+          "hotelier-gastronom-in-i-a-ksb-ch"
+        ],
+        "fr": [
+          "hotelier-gastronom-in-i-a-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:53.019Z",
@@ -1059,7 +1129,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:49.039Z",
+      "validThrough": "2027-01-21T11:12:36.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1094,7 +1164,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Betriebsunterhalt-Werkdienst-iA_R12247",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:48.234Z",
+      "crawledAt": "2026-12-22T11:12:35.919Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1143,7 +1213,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:48.234Z",
+      "validThrough": "2027-01-21T11:12:35.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1178,7 +1248,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Hotellerie-Hauswirtschaft-iA--Fachrichtung-Hotellerie_R12254",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:47.830Z",
+      "crawledAt": "2026-12-22T11:12:35.517Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1210,14 +1280,17 @@
         ],
         "en": [
           "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-kantonsspital-baden-ksb-baden",
-          "hospitality-and-housekeeping-specialist-in-training-specialization-in-housekeeping-kantonsspital-baden-ksb-baden"
+          "hospitality-and-housekeeping-specialist-in-training-specialization-in-housekeeping-kantonsspital-baden-ksb-baden",
+          "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch"
         ],
         "de": [
-          "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch-nl99l0"
+          "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch-nl99l0",
+          "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch"
         ],
         "fr": [
           "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-kantonsspital-baden-ksb-baden",
-          "specialiste-en-hotellerie-intendance-en-formation-orientation-intendance-kantonsspital-baden-ksb-baden"
+          "specialiste-en-hotellerie-intendance-en-formation-orientation-intendance-kantonsspital-baden-ksb-baden",
+          "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hauswirtschaft-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-06-29T22:37:05.092Z",
@@ -1236,7 +1309,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:47.830Z",
+      "validThrough": "2027-01-21T11:12:35.517Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1271,7 +1344,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Hotellerie-Hauswirtschaft-iA--Fachrichtung-Hotellerie_R12252",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:47.426Z",
+      "crawledAt": "2026-12-22T11:12:35.115Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1298,6 +1371,12 @@
         "it": [
           "fachmann-frau-hotellerie-hauswirtschaft-i-a-specializzazione-hotellerie-kantonsspital-baden-ksb-baden",
           "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch"
+        ],
+        "en": [
+          "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch"
+        ],
+        "fr": [
+          "fachmann-frau-hotellerie-hauswirtschaft-i-a-fachrichtung-hotellerie-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T03:37:57.649Z",
@@ -1316,7 +1395,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:47.426Z",
+      "validThrough": "2027-01-21T11:12:35.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1351,7 +1430,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Gefss-Chirurgie_R9854",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:47.019Z",
+      "crawledAt": "2026-12-22T11:12:34.712Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1401,14 +1480,16 @@
           "dipl-pflegefachfrau-mann-hf-fh-gefass-und-wirbelsaulenchirurgie-ksb-ch"
         ],
         "en": [
-          "dipl-nurse-mann-hf-fh-surgery-kantonsspital-baden-ksb-baden"
+          "dipl-nurse-mann-hf-fh-surgery-kantonsspital-baden-ksb-baden",
+          "dipl-pflegefachfrau-mann-hf-fh-gefass-und-wirbelsaulenchirurgie-ksb-ch"
         ],
         "de": [
           "dipl-pflegefachfrau-mann-hf-fh-chirurgie-ksb-ch"
         ],
         "fr": [
           "dipl-infirmier-ere-hf-fh-chirurgie-vasculaire-et-vertebrale-kantonsspital-baden-ksb-baden",
-          "infirmier-ere-dipl-hf-fh-chirurgie-kantonsspital-baden-ksb-baden"
+          "infirmier-ere-dipl-hf-fh-chirurgie-kantonsspital-baden-ksb-baden",
+          "dipl-pflegefachfrau-mann-hf-fh-gefass-und-wirbelsaulenchirurgie-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:04.757Z",
@@ -1427,7 +1508,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:47.019Z",
+      "validThrough": "2027-01-21T11:12:34.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1462,7 +1543,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Viszeralchirurgie-80-100-_R12912-29",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:46.606Z",
+      "crawledAt": "2026-12-22T11:12:34.309Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1503,13 +1584,15 @@
           "dipl-pflegefachfrau-mann-hf-fh-viszeralchirurgie-80-100-ksb-ch"
         ],
         "en": [
-          "dipl-nursing-professional-hf-fh-stroke-neurology-100-kantonsspital-baden-ksb-baden"
+          "dipl-nursing-professional-hf-fh-stroke-neurology-100-kantonsspital-baden-ksb-baden",
+          "dipl-pflegefachfrau-mann-hf-fh-viszeralchirurgie-80-100-ksb-ch"
         ],
         "de": [
           "dipl-pflegefachfrau-mann-hf-fh-stroke-neurologie-100-ksb-ch"
         ],
         "fr": [
-          "dipl-infirmiere-infirmiere-hf-fh-accidents-cerebrovasculaires-et-neurologie-100-kantonsspital-baden-ksb-baden"
+          "dipl-infirmiere-infirmiere-hf-fh-accidents-cerebrovasculaires-et-neurologie-100-kantonsspital-baden-ksb-baden",
+          "dipl-pflegefachfrau-mann-hf-fh-viszeralchirurgie-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-07-30T11:14:24.978Z",
@@ -1528,7 +1611,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:46.606Z",
+      "validThrough": "2027-01-21T11:12:34.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1563,7 +1646,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Nachdiplomstudium--NDS-HF--Notfallpflege-Schwerpunkt-Pdiatrie_R12766",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:46.203Z",
+      "crawledAt": "2026-12-22T11:12:33.907Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1590,6 +1673,12 @@
         "it": [
           "studi-post-laurea-nds-hf-la-cura-di-emergenza-si-concentra-sulla-pediatrica-kantonsspital-baden-ksb-baden",
           "nachdiplomstudium-nds-hf-notfallpflege-schwerpunkt-padiatrie-ksb-ch"
+        ],
+        "en": [
+          "nachdiplomstudium-nds-hf-notfallpflege-schwerpunkt-padiatrie-ksb-ch"
+        ],
+        "fr": [
+          "nachdiplomstudium-nds-hf-notfallpflege-schwerpunkt-padiatrie-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-06-30T12:15:20.284Z",
@@ -1608,7 +1697,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:46.203Z",
+      "validThrough": "2027-01-21T11:12:33.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1643,7 +1732,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Expert-in-Notfallpflege-oder-Dipl-Pflegefachfrau-mann-fr-Notfall-Kinder-und-Jugendliche-80-100-_R10768",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:45.800Z",
+      "crawledAt": "2026-12-22T11:12:33.504Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1687,6 +1776,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-expert-in-notfallpflege-oder-dipl-pflegefachfrau-mann-fur-notfall-kinder-und"
+        ],
+        "en": [
+          "dipl-expert-in-notfallpflege-oder-dipl-pflegefachfrau-mann-fur-notfall-kinder-und"
+        ],
+        "fr": [
+          "dipl-expert-in-notfallpflege-oder-dipl-pflegefachfrau-mann-fur-notfall-kinder-und"
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:45.758Z",
@@ -1705,7 +1800,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:45.800Z",
+      "validThrough": "2027-01-21T11:12:33.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1740,7 +1835,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-Operationstechnik-HF_R10159",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:45.397Z",
+      "crawledAt": "2026-12-22T11:12:33.103Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1788,6 +1883,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-mann-operationstechnik-hf-ksb-ch"
+        ],
+        "en": [
+          "fachfrau-mann-operationstechnik-hf-ksb-ch"
+        ],
+        "fr": [
+          "fachfrau-mann-operationstechnik-hf-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:53.991Z",
@@ -1806,7 +1907,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:45.397Z",
+      "validThrough": "2027-01-21T11:12:33.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1841,7 +1942,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Expertin-Notfallpflege-NDS-HF-100--im-Nachdiplomstudiengang_R5977",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:44.994Z",
+      "crawledAt": "2026-12-22T11:12:32.700Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1866,6 +1967,12 @@
       "previousSlugsByLocale": {
         "it": [
           "nachdiplomstudium-notfallpflege-100-ksb-ch"
+        ],
+        "en": [
+          "nachdiplomstudium-notfallpflege-100-ksb-ch"
+        ],
+        "fr": [
+          "nachdiplomstudium-notfallpflege-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:48.921Z",
@@ -1884,7 +1991,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:44.994Z",
+      "validThrough": "2027-01-21T11:12:32.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1918,7 +2025,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Assistenzarzt-rztin-INZ-60-100-_R11393",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:44.587Z",
+      "crawledAt": "2026-12-22T11:12:32.298Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1953,13 +2060,15 @@
           "assistenzarzt-arztin-inz-60-100-ksb-ch"
         ],
         "en": [
-          "assistant-doctor-inz-80-100-from-september-2026-kantonsspital-baden-ksb-baden"
+          "assistant-doctor-inz-80-100-from-september-2026-kantonsspital-baden-ksb-baden",
+          "assistenzarzt-arztin-inz-60-100-ksb-ch"
         ],
         "de": [
           "assistenzarzt-arztin-inz-80-100-ab-september-2026-ksb-ch"
         ],
         "fr": [
-          "docteur-adjoint-inz-80-100-a-partir-de-septembre-2026-kantonsspital-baden-ksb-baden"
+          "docteur-adjoint-inz-80-100-a-partir-de-septembre-2026-kantonsspital-baden-ksb-baden",
+          "assistenzarzt-arztin-inz-60-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-22T12:12:36.303Z",
@@ -1978,7 +2087,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:44.587Z",
+      "validThrough": "2027-01-21T11:12:32.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2013,7 +2122,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Experte-Expertin-Intensivpflege-NDS-HF-100--im-Nachdiplomstudiengang_R5988",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:44.181Z",
+      "crawledAt": "2026-12-22T11:12:31.896Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2038,6 +2147,12 @@
       "previousSlugsByLocale": {
         "it": [
           "nachdiplomstudium-intensivpflege-100-ksb-ch"
+        ],
+        "en": [
+          "nachdiplomstudium-intensivpflege-100-ksb-ch"
+        ],
+        "fr": [
+          "nachdiplomstudium-intensivpflege-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:47.976Z",
@@ -2056,7 +2171,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:44.181Z",
+      "validThrough": "2027-01-21T11:12:31.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2091,7 +2206,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Expert-in-Notfallpflege-NDS-HF-50-100-_R9720",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:43.777Z",
+      "crawledAt": "2026-12-22T11:12:31.494Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2122,7 +2237,8 @@
           "dipl-expert-in-notfallpflege-nds-hf-50-100-ksb-ch"
         ],
         "fr": [
-          "dipl-expert-in-anasthesie-nds-hf-80-100-ksb-ch"
+          "dipl-expert-in-anasthesie-nds-hf-80-100-ksb-ch",
+          "dipl-expert-in-notfallpflege-nds-hf-50-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:43.225Z",
@@ -2141,7 +2257,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:43.777Z",
+      "validThrough": "2027-01-21T11:12:31.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2176,7 +2292,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfau-mann-50-100--IMC-fr-interdisziplinres-Notfallzentrum_R12801-26",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:43.373Z",
+      "crawledAt": "2026-12-22T11:12:31.092Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2225,7 +2341,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:43.373Z",
+      "validThrough": "2027-01-21T11:12:31.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2259,7 +2375,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Medizin_R9874",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:42.971Z",
+      "crawledAt": "2026-12-22T11:12:30.689Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2301,6 +2417,12 @@
         "it": [
           "dipl-pflegefachfrau-mann-hf-fh-medizin-kantonsspital-baden-ksb-baden",
           "dipl-pflegefachfrau-mann-hf-fh-medizin-ksb-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-medizin-ksb-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-fh-medizin-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:48.565Z",
@@ -2319,7 +2441,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:42.971Z",
+      "validThrough": "2027-01-21T11:12:30.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2354,7 +2476,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-Onkologie-und-Palliativ-Care_R9875",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:42.565Z",
+      "crawledAt": "2026-12-22T11:12:30.287Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2403,7 +2525,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:42.565Z",
+      "validThrough": "2027-01-21T11:12:30.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2438,7 +2560,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Akutgeriaterie-100-_R12280",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:42.155Z",
+      "crawledAt": "2026-12-22T11:12:29.884Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2510,7 +2632,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:42.155Z",
+      "validThrough": "2027-01-21T11:12:29.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2544,7 +2666,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Mitarbeiter-in-Service-Hotellerie-40-50-_R11510",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:41.748Z",
+      "crawledAt": "2026-12-22T11:12:29.482Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2586,15 +2708,18 @@
         ],
         "en": [
           "mitarbeiter-in-service-hotellerie-40-ksb-ch",
-          "employee-in-service-hotel-industry-70-kantonsspital-baden-ksb-baden"
+          "employee-in-service-hotel-industry-70-kantonsspital-baden-ksb-baden",
+          "mitarbeiter-in-service-hotellerie-privatstation-30-50-ksb-ch"
         ],
         "de": [
           "mitarbeiter-in-service-hotellerie-70-ksb-ch",
-          "mitarbeiter-in-service-hotellerie-70-kantonsspital-baden-ksb-baden"
+          "mitarbeiter-in-service-hotellerie-70-kantonsspital-baden-ksb-baden",
+          "mitarbeiter-in-service-hotellerie-privatstation-30-50-ksb-ch"
         ],
         "fr": [
           "mitarbeiter-in-service-hotellerie-40-ksb-ch",
-          "employes-dans-l-hotellerie-de-service-70-kantonsspital-baden-ksb-baden"
+          "employes-dans-l-hotellerie-de-service-70-kantonsspital-baden-ksb-baden",
+          "mitarbeiter-in-service-hotellerie-privatstation-30-50-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-08-05T11:29:38.587Z",
@@ -2613,7 +2738,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:41.748Z",
+      "validThrough": "2027-01-21T11:12:29.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2648,7 +2773,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberarzt-rztin-Kardio-Onkologie-80-100---Fellowship-_R12413-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:41.343Z",
+      "crawledAt": "2026-12-22T11:12:29.079Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2673,6 +2798,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarzt-arztin-kardio-onkologie-80-100-fellowship-ksb-ch"
+        ],
+        "en": [
+          "oberarzt-arztin-kardio-onkologie-80-100-fellowship-ksb-ch"
+        ],
+        "fr": [
+          "oberarzt-arztin-kardio-onkologie-80-100-fellowship-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-08-31T17:22:17.316Z",
@@ -2691,7 +2822,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:41.343Z",
+      "validThrough": "2027-01-21T11:12:29.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2726,7 +2857,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachrztin-arzt-fr-Kinder--und-Jugendpsychiatrie-und--psychotherapie-40-60-_R11363-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:40.932Z",
+      "crawledAt": "2026-12-22T11:12:28.678Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2753,6 +2884,12 @@
         "it": [
           "facharztin-arzt-per-kinder-e-jugendpsychiatrie-e-psychotherapie-40-60-kantonsspital-baden-ksb-baden",
           "facharztin-arzt-fur-kinder-und-jugendpsychiatrie-und-psychotherapie-40-60-ksb-ch"
+        ],
+        "en": [
+          "facharztin-arzt-fur-kinder-und-jugendpsychiatrie-und-psychotherapie-40-60-ksb-ch"
+        ],
+        "fr": [
+          "facharztin-arzt-fur-kinder-und-jugendpsychiatrie-und-psychotherapie-40-60-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:28.556Z",
@@ -2771,7 +2908,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:40.932Z",
+      "validThrough": "2027-01-21T11:12:28.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2806,7 +2943,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Senior-Data-Platform-Engineer--Azure---Databricks--80-100-_R13068",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:40.526Z",
+      "crawledAt": "2026-12-22T11:12:28.276Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2831,6 +2968,9 @@
       "previousSlugsByLocale": {
         "it": [
           "senior-data-platform-engineer-azure-databricks-80-100-ksb-ch"
+        ],
+        "fr": [
+          "senior-data-platform-engineer-azure-databricks-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-08T13:47:57.524Z",
@@ -2849,7 +2989,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:40.526Z",
+      "validThrough": "2027-01-21T11:12:28.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2884,7 +3024,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/MPA---FaGe-Urologie-100-_R13298",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:40.119Z",
+      "crawledAt": "2026-12-22T11:12:27.874Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2909,6 +3049,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mpa-fage-urologie-100-ksb-ch"
+        ],
+        "en": [
+          "mpa-fage-urologie-100-ksb-ch"
+        ],
+        "fr": [
+          "mpa-fage-urologie-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-25T15:00:57.903Z",
@@ -2927,7 +3073,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:40.119Z",
+      "validThrough": "2027-01-21T11:12:27.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2962,7 +3108,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-Gesundheit-EFZ-zentraler-Pflegepool-60----80-_R8868",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:39.715Z",
+      "crawledAt": "2026-12-22T11:12:27.472Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3015,6 +3161,12 @@
         "it": [
           "dipl-pflegefachfrau-mann-hf-fh-zentraler-pflegepool-50-100-kantonsspital-baden-ksb-baden",
           "dipl-pflegefachfrau-mann-hf-fh-zentraler-pflegepool-50-100-ksb-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-zentraler-pflegepool-50-100-ksb-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-fh-zentraler-pflegepool-50-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:40.789Z",
@@ -3033,7 +3185,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:39.715Z",
+      "validThrough": "2027-01-21T11:12:27.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3068,7 +3220,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Geriatrie-80-100-_R12954",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:39.311Z",
+      "crawledAt": "2026-12-22T11:12:27.070Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3093,6 +3245,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-arzt-geriatrie-80-100-ksb-ch"
+        ],
+        "en": [
+          "oberarztin-arzt-geriatrie-80-100-ksb-ch"
+        ],
+        "fr": [
+          "oberarztin-arzt-geriatrie-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T21:29:38.485Z",
@@ -3111,7 +3269,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:39.311Z",
+      "validThrough": "2027-01-21T11:12:27.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3145,7 +3303,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau---Fachann-Gesundheit-FaGe-EFZ---Zentraler-Pflegepool--50-100---_R13330",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:38.907Z",
+      "crawledAt": "2026-12-22T11:12:26.668Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3176,7 +3334,14 @@
           "fachfrau-fachmann-gesundheit-fage-efz-zentraler-pflegepool-50-100-ksb-ch"
         ],
         "de": [
-          "fachfrau-fachann-gesundheit-fage-efz-zentraler-pflegepool-50-100-ksb-ch"
+          "fachfrau-fachann-gesundheit-fage-efz-zentraler-pflegepool-50-100-ksb-ch",
+          "fachfrau-fachmann-gesundheit-fage-efz-zentraler-pflegepool-50-100-ksb-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-fage-efz-zentraler-pflegepool-50-100-ksb-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-fage-efz-zentraler-pflegepool-50-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T21:29:39.658Z",
@@ -3195,7 +3360,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:38.907Z",
+      "validThrough": "2027-01-21T11:12:26.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3230,7 +3395,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Teamleiter-in-Leistungsmanagement-100-_R13274",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:38.504Z",
+      "crawledAt": "2026-12-22T11:12:26.266Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3255,6 +3420,12 @@
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-leistungsmanagement-100-ksb-ch"
+        ],
+        "en": [
+          "teamleiter-in-leistungsmanagement-100-ksb-ch"
+        ],
+        "fr": [
+          "teamleiter-in-leistungsmanagement-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-30T21:25:46.097Z",
@@ -3273,7 +3444,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:38.504Z",
+      "validThrough": "2027-01-21T11:12:26.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3308,7 +3479,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-Gesundheit-interdisziplinrer-Notfall--70-100-_R10913",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:38.101Z",
+      "crawledAt": "2026-12-22T11:12:25.864Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3335,6 +3506,12 @@
         "it": [
           "fachfrau-mann-gesundheit-interdisziplinarer-notfall-70-100-kantonsspital-baden-ksb-baden",
           "fachfrau-mann-gesundheit-interdisziplinarer-notfall-70-100-ksb-ch"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-interdisziplinarer-notfall-70-100-ksb-ch"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-interdisziplinarer-notfall-70-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-02T23:23:08.796Z",
@@ -3353,7 +3530,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:38.101Z",
+      "validThrough": "2027-01-21T11:12:25.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3388,7 +3565,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachspezialist-in-Leistungsmanagement-100-_R13355-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:37.697Z",
+      "crawledAt": "2026-12-22T11:12:25.461Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3413,6 +3590,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachspezialist-in-leistungsmanagement-100-ksb-ch"
+        ],
+        "en": [
+          "fachspezialist-in-leistungsmanagement-100-ksb-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-leistungsmanagement-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-10-07T21:51:45.084Z",
@@ -3431,7 +3614,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:37.697Z",
+      "validThrough": "2027-01-21T11:12:25.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3465,7 +3648,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/MPA-Onkologie-Hmatologie-60-80-_R13299",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:37.293Z",
+      "crawledAt": "2026-12-22T11:12:25.058Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3514,7 +3697,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:37.293Z",
+      "validThrough": "2027-01-21T11:12:25.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3549,7 +3732,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-Gesundheit-EFZ-Sptdienstverstrkung-20--30-_R13445",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:36.888Z",
+      "crawledAt": "2026-12-22T11:12:24.656Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3600,7 +3783,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:36.888Z",
+      "validThrough": "2027-01-21T11:12:24.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3635,7 +3818,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Ergotherapeut-in-stationres-Setting-im-Wunschpensum_R12940",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:36.483Z",
+      "crawledAt": "2026-12-22T11:12:24.253Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3684,7 +3867,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:36.483Z",
+      "validThrough": "2027-01-21T11:12:24.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3719,7 +3902,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Privatstation-Chirurgie-100-_R13551-72",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:36.077Z",
+      "crawledAt": "2026-12-22T11:12:23.851Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3770,7 +3953,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:28:36.077Z",
+      "validThrough": "2027-01-31T11:12:23.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3805,7 +3988,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Stationsleiter-in-auf-der-Urologie-100-_R10923",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:35.673Z",
+      "crawledAt": "2026-12-22T11:12:23.448Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3854,7 +4037,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:28:35.673Z",
+      "validThrough": "2027-01-31T11:12:23.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3889,7 +4072,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Biomedizinische-r-Analytiker-in-iA_R13570",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:35.268Z",
+      "crawledAt": "2026-12-22T11:12:23.045Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3918,6 +4101,12 @@
         ],
         "de": [
           "biomedizinische-r-analytiker-in-i-a-kantonsspital-baden-ksb-baden"
+        ],
+        "en": [
+          "biomedizinische-r-analytiker-in-i-a-ksb-ch"
+        ],
+        "fr": [
+          "biomedizinische-r-analytiker-in-i-a-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:44.138Z",
@@ -3936,7 +4125,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:28:35.268Z",
+      "validThrough": "2027-02-02T11:12:23.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3970,7 +4159,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-Privatstation-HF-FH-100-_R11288",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:34.865Z",
+      "crawledAt": "2026-12-22T11:12:22.642Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4026,7 +4215,14 @@
           "dipl-pflegefachfrau-mann-privatstation-medizin-hf-fh-60-100-ksb-ch"
         ],
         "en": [
-          "dipl-pflegefachfrau-mann-privatstation-hf-fh-60-100-ksb-ch"
+          "dipl-pflegefachfrau-mann-privatstation-hf-fh-60-100-ksb-ch",
+          "dipl-pflegefachfrau-mann-privatstation-medizin-hf-fh-60-100-ksb-ch"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-privatstation-medizin-hf-fh-60-100-ksb-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-privatstation-medizin-hf-fh-60-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:44.788Z",
@@ -4045,7 +4241,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:34.865Z",
+      "validThrough": "2027-01-21T11:12:22.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4080,7 +4276,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Dietikon/Physiotherapeut-in-Physiozentrum-Limmatfeld-50-100-_R11641",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:34.457Z",
+      "crawledAt": "2026-12-22T11:12:22.240Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4108,6 +4304,9 @@
         ],
         "en": [
           "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch"
+        ],
+        "fr": [
+          "physiotherapeut-in-physiozentrum-limmatfeld-50-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T23:07:58.302Z",
@@ -4126,7 +4325,7 @@
       },
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:34.457Z",
+      "validThrough": "2027-01-21T11:12:22.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4135,7 +4334,7 @@
       "slugByLocale": {
         "it": "segretario-medico-a-in-urologia-60-kantonsspital-baden-ksb-baden",
         "en": "physician-secretary-urology-60-kantonsspital-baden-ksb-baden",
-        "de": "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden",
+        "de": "arztsekretar-in-urologie-60-ksb-ch",
         "fr": "secretaire-medical-en-urologie-60-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -4161,7 +4360,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Urologie-60-_R13528",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:33.982Z",
+      "crawledAt": "2026-12-22T11:12:21.807Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4182,7 +4381,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "arztsekretar-in-urologie-60-ksb-ch"
+          "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
         ],
         "it": [
           "arztsekretar-in-urologie-60-ksb-ch"
@@ -4195,7 +4394,8 @@
         ]
       },
       "previousSlugs": [
-        "arztsekretar-in-urologie-60-ksb-ch"
+        "arztsekretar-in-urologie-60-ksb-ch",
+        "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
       ],
       "firstSeenAt": "2026-11-06T21:54:19.509Z",
       "salaryMin": 52800,
@@ -4213,7 +4413,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:28:33.982Z",
+      "validThrough": "2027-02-04T11:12:21.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4247,7 +4447,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Studienkoordinator-in-Forschung-80-100-_R10761",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:33.572Z",
+      "crawledAt": "2026-12-22T11:12:21.405Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4272,6 +4472,12 @@
       "previousSlugsByLocale": {
         "it": [
           "grant-koordinator-in-forschung-60-100-ksb-ch"
+        ],
+        "en": [
+          "grant-koordinator-in-forschung-60-100-ksb-ch"
+        ],
+        "fr": [
+          "grant-koordinator-in-forschung-60-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-11-09T21:41:19.189Z",
@@ -4290,7 +4496,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:28:33.572Z",
+      "validThrough": "2027-02-07T11:12:21.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4324,7 +4530,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Rettungssanitter-in-HF_R8600",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:33.165Z",
+      "crawledAt": "2026-12-22T11:12:21.003Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4373,7 +4579,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:28:33.165Z",
+      "validThrough": "2027-02-10T11:12:21.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4408,7 +4614,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Expert-in-Stoma--und-Kontinenzberatung-50-60-_R10807",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:32.759Z",
+      "crawledAt": "2026-12-22T11:12:20.600Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4459,7 +4665,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:28:32.759Z",
+      "validThrough": "2027-02-11T11:12:20.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4493,7 +4699,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Senior-Application-Manager-in-100-_R13318",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:32.355Z",
+      "crawledAt": "2026-12-22T11:12:20.197Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4536,7 +4742,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:28:32.355Z",
+      "validThrough": "2027-02-15T11:12:20.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4570,7 +4776,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Teamleiter-in-Gipszimmer-60---100-_R13681",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:31.951Z",
+      "crawledAt": "2026-12-22T11:12:19.794Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4625,7 +4831,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:28:31.951Z",
+      "validThrough": "2027-02-17T11:12:19.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4634,7 +4840,7 @@
       "slugByLocale": {
         "it": "soccorritore-trice-in-formazione-kantonsspital-baden-ksb-baden",
         "en": "paramedic-in-training-kantonsspital-baden-ksb-baden",
-        "de": "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden",
+        "de": "rettungssanitater-in-i-a-ksb-ch",
         "fr": "ambulancier-ere-en-formation-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -4660,7 +4866,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Rettungssanitter-in-iA_R13685",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:31.546Z",
+      "crawledAt": "2026-12-22T11:12:19.392Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4681,7 +4887,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "rettungssanitater-in-i-a-ksb-ch"
+          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
         ],
         "it": [
           "rettungssanitater-in-i-a-ksb-ch",
@@ -4689,11 +4895,13 @@
           "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
         ],
         "en": [
-          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
+          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden",
+          "rettungssanitater-in-i-a-ksb-ch"
         ],
         "fr": [
           "ambulancier-ambulanciere-en-formation-kantonsspital-baden-ksb-baden",
-          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
+          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden",
+          "rettungssanitater-in-i-a-ksb-ch"
         ]
       },
       "previousSlugs": [
@@ -4718,7 +4926,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:28:31.546Z",
+      "validThrough": "2027-02-17T11:12:19.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4753,7 +4961,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Radiologiefachfrau-mann-100-_R12977",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:31.133Z",
+      "crawledAt": "2026-12-22T11:12:18.987Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4796,7 +5004,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:28:31.133Z",
+      "validThrough": "2027-02-17T11:12:18.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4831,7 +5039,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Radiologiefachmann--frau-60-100-_R1196",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:30.726Z",
+      "crawledAt": "2026-12-22T11:12:18.585Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4882,7 +5090,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:28:30.726Z",
+      "validThrough": "2027-02-18T11:12:18.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4916,7 +5124,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Pathologie-80-100-_R13709",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:30.323Z",
+      "crawledAt": "2026-12-22T11:12:18.182Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4965,7 +5173,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:28:30.323Z",
+      "validThrough": "2027-02-24T11:12:18.182Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5000,7 +5208,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachexpertin-experte-Pflege-Urologie-100-_R10259",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:29.919Z",
+      "crawledAt": "2026-12-22T11:12:17.780Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5025,6 +5233,12 @@
         ],
         "it": [
           "fachexpertin-experte-pflege-chirurgie-100-ksb-ch"
+        ],
+        "en": [
+          "fachexpertin-experte-pflege-chirurgie-100-ksb-ch"
+        ],
+        "fr": [
+          "fachexpertin-experte-pflege-chirurgie-100-ksb-ch"
         ]
       },
       "previousSlugs": [
@@ -5046,7 +5260,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:28:29.919Z",
+      "validThrough": "2027-02-24T11:12:17.780Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5080,7 +5294,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Ergotherapeut-in-Handtherapie-80-100-_R12127",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:29.515Z",
+      "crawledAt": "2026-12-22T11:12:17.377Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5111,10 +5325,12 @@
           "ergotherapeut-in-handtherapie-40-80-ksb-ch"
         ],
         "en": [
-          "ergotherapeut-in-handtherapie-80-100-kantonsspital-baden-ksb-baden"
+          "ergotherapeut-in-handtherapie-80-100-kantonsspital-baden-ksb-baden",
+          "ergotherapeut-in-handtherapie-40-80-ksb-ch"
         ],
         "fr": [
-          "ergotherapeute-en-therapie-de-la-main-80-100-kantonsspital-baden-ksb-baden"
+          "ergotherapeute-en-therapie-de-la-main-80-100-kantonsspital-baden-ksb-baden",
+          "ergotherapeut-in-handtherapie-40-80-ksb-ch"
         ]
       },
       "previousSlugs": [
@@ -5141,7 +5357,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:29.515Z",
+      "validThrough": "2027-01-21T11:12:17.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5176,7 +5392,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Leiter-in-Pflege-Frauen-und-Kinder-80-100-_R13499",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:29.106Z",
+      "crawledAt": "2026-12-22T11:12:16.975Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5227,7 +5443,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:28:29.106Z",
+      "validThrough": "2027-02-25T11:12:16.975Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5261,7 +5477,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in-Ansthesie_R3460",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:28.699Z",
+      "crawledAt": "2026-12-22T11:12:16.573Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5286,6 +5502,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistent-in-anasthesie-100-ksb-ch"
+        ],
+        "en": [
+          "unterassistent-in-anasthesie-100-ksb-ch"
+        ],
+        "fr": [
+          "unterassistent-in-anasthesie-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-11-11T09:47:46.519Z",
@@ -5304,7 +5526,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:28:28.699Z",
+      "validThrough": "2027-02-09T11:12:16.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5339,7 +5561,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/ICT-Business-Analyst-in-80-100---m-w-d-_R12802-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:28.296Z",
+      "crawledAt": "2026-12-22T11:12:16.170Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5367,6 +5589,9 @@
         ],
         "de": [
           "ict-business-analyst-in-80-100-ksb-ch"
+        ],
+        "fr": [
+          "ict-business-analyst-in-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-07-08T22:09:01.973Z",
@@ -5385,7 +5610,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:28:28.296Z",
+      "validThrough": "2027-02-28T11:12:16.170Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5420,7 +5645,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-IMC_R9789",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:27.888Z",
+      "crawledAt": "2026-12-22T11:12:15.768Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5463,7 +5688,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:27.888Z",
+      "validThrough": "2027-01-21T11:12:15.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5497,7 +5722,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Pharmaassistent-in-80-100-_R13718-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:27.484Z",
+      "crawledAt": "2026-12-22T11:12:15.366Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5526,13 +5751,15 @@
           "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden"
         ],
         "en": [
-          "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden"
+          "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden",
+          "pharmaassistent-in-80-100-ksb-ch"
         ],
         "de": [
           "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden"
         ],
         "fr": [
-          "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden"
+          "pharmaassistent-in-80-100-kantonsspital-baden-ksb-baden",
+          "pharmaassistent-in-80-100-ksb-ch"
         ]
       },
       "salaryMin": 88000,
@@ -5550,7 +5777,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:28:27.484Z",
+      "validThrough": "2027-03-01T11:12:15.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5584,7 +5811,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Koch-Kchin-EFZ-100---befristet-3-Monate-_R13753",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:27.081Z",
+      "crawledAt": "2026-12-22T11:12:14.963Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5635,7 +5862,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:28:27.081Z",
+      "validThrough": "2027-03-02T11:12:14.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5670,7 +5897,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-interdisziplinre-Gynkologie_R8522",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:26.678Z",
+      "crawledAt": "2026-12-22T11:12:14.561Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5698,6 +5925,12 @@
         ],
         "de": [
           "dipl-pflegefachfrau-mann-hf-fh-interdisziplinare-gynakologie-80-100-ksb-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-interdisziplinare-gynakologie-80-100-ksb-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-fh-interdisziplinare-gynakologie-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:28.507Z",
@@ -5716,7 +5949,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:28:26.678Z",
+      "validThrough": "2027-03-02T11:12:14.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5750,7 +5983,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Leuggern/Radiologiefachfrau-mann-Leuggern-80-100-_R13743",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:26.274Z",
+      "crawledAt": "2026-12-22T11:12:14.158Z",
       "addressLocality": "Leuggern",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5801,7 +6034,7 @@
       },
       "streetAddress": "Leuggern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:28:26.274Z",
+      "validThrough": "2027-03-04T11:12:14.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5836,7 +6069,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachexpert-in-Palliative-Care---Onkologie-100-_R13804-30",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:25.844Z",
+      "crawledAt": "2026-12-22T11:12:13.755Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5885,7 +6118,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:28:25.844Z",
+      "validThrough": "2027-03-07T11:12:13.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5919,7 +6152,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Pdiatrie--60--100-_R10471-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:25.419Z",
+      "crawledAt": "2026-12-22T11:12:13.352Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5944,6 +6177,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-fh-padiatrie-60-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:20.355Z",
@@ -5962,7 +6201,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:28:25.419Z",
+      "validThrough": "2027-03-07T11:12:13.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5996,7 +6235,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Category-Manager-in-Medizinprodukte--Direct-Spend--80-100-_R13543",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:25.016Z",
+      "crawledAt": "2026-12-22T11:12:12.950Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6045,7 +6284,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:28:25.016Z",
+      "validThrough": "2027-03-10T11:12:12.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6080,7 +6319,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-Ambulatorium-Innere-Medizin-50-70-_R13741-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:24.609Z",
+      "crawledAt": "2026-12-22T11:12:12.547Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6131,7 +6370,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:28:24.609Z",
+      "validThrough": "2027-03-10T11:12:12.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6165,7 +6404,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Assistenzarzt-rztin-Innere-Medizin_R1889",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:24.203Z",
+      "crawledAt": "2026-12-22T11:12:12.145Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6193,10 +6432,12 @@
           "assistenzarzt-arztin-innere-medizin-ksb-ch"
         ],
         "en": [
-          "assistenzarzt-arztin-innere-medizin-kantonsspital-baden-ksb-baden"
+          "assistenzarzt-arztin-innere-medizin-kantonsspital-baden-ksb-baden",
+          "assistenzarzt-arztin-innere-medizin-ksb-ch"
         ],
         "fr": [
-          "assistenzarzt-arztin-innere-medizin-kantonsspital-baden-ksb-baden"
+          "assistenzarzt-arztin-innere-medizin-kantonsspital-baden-ksb-baden",
+          "assistenzarzt-arztin-innere-medizin-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T21:29:41.207Z",
@@ -6215,7 +6456,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:24.203Z",
+      "validThrough": "2027-01-21T11:12:12.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6249,7 +6490,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/MPA-ambulante-Schmerztherapie-80-100-_R13792",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:23.800Z",
+      "crawledAt": "2026-12-22T11:12:11.742Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6298,7 +6539,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:28:23.800Z",
+      "validThrough": "2027-03-10T11:12:11.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6333,7 +6574,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Betriebsunterhalt-Werkdienst-100-_R13600",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:23.390Z",
+      "crawledAt": "2026-12-22T11:12:11.340Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6384,7 +6625,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:28:23.390Z",
+      "validThrough": "2027-03-10T11:12:11.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6418,7 +6659,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/MPA---FaGe-ambulante-Sprechstunde-Chirurgie-60-100-_R13573",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:22.983Z",
+      "crawledAt": "2026-12-22T11:12:10.939Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6467,7 +6708,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:28:22.983Z",
+      "validThrough": "2027-03-10T11:12:10.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6502,7 +6743,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-OP-Lagerung-50--100-_R8845",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:22.575Z",
+      "crawledAt": "2026-12-22T11:12:10.537Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6527,6 +6768,15 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-mann-op-lagerung-80-100-ksb-ch"
+        ],
+        "en": [
+          "fachfrau-mann-op-lagerung-80-100-ksb-ch"
+        ],
+        "de": [
+          "fachfrau-mann-op-lagerung-80-100-ksb-ch"
+        ],
+        "fr": [
+          "fachfrau-mann-op-lagerung-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:46.413Z",
@@ -6545,7 +6795,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:22.575Z",
+      "validThrough": "2027-01-21T11:12:10.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6580,7 +6830,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Pflegepool-Dialyse-im-Stundenlohn_R11657",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:22.170Z",
+      "crawledAt": "2026-12-22T11:12:10.135Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6607,6 +6857,12 @@
         "it": [
           "dipl-pflegefachfrau-mann-hf-fh-pflegepool-dialyse-im-stundenlohn-kantonsspital-baden-ksb-baden",
           "dipl-pflegefachfrau-mann-hf-fh-pflegepool-dialyse-im-stundenlohn-ksb-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-pflegepool-dialyse-im-stundenlohn-ksb-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-fh-pflegepool-dialyse-im-stundenlohn-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:26.178Z",
@@ -6625,7 +6881,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:22.170Z",
+      "validThrough": "2027-01-21T11:12:10.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6660,7 +6916,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-Dialyse-80-100-_R8373",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:21.758Z",
+      "crawledAt": "2026-12-22T11:12:09.731Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6697,13 +6953,15 @@
           "dipl-pflegefachfrau-mann-dialyse-80-100-ksb-ch"
         ],
         "en": [
-          "dipl-care-specialist-imc-70-100-kantonsspital-baden-ksb-baden"
+          "dipl-care-specialist-imc-70-100-kantonsspital-baden-ksb-baden",
+          "dipl-pflegefachfrau-mann-dialyse-80-100-ksb-ch"
         ],
         "de": [
           "dipl-pflegefachfrau-mann-imc-70-100-ksb-ch"
         ],
         "fr": [
-          "dipl-specialiste-des-soins-imc-70-100-kantonsspital-baden-ksb-baden"
+          "dipl-specialiste-des-soins-imc-70-100-kantonsspital-baden-ksb-baden",
+          "dipl-pflegefachfrau-mann-dialyse-80-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-08-10T21:43:38.416Z",
@@ -6722,7 +6980,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:21.758Z",
+      "validThrough": "2027-01-21T11:12:09.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6756,7 +7014,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Urologie-100-_R13723",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:21.348Z",
+      "crawledAt": "2026-12-22T11:12:09.328Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6805,7 +7063,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:28:21.348Z",
+      "validThrough": "2027-03-11T11:12:09.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6840,7 +7098,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Mitarbeiter-in-Service-Hotellerie-80-_R11431",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:20.942Z",
+      "crawledAt": "2026-12-22T11:12:08.925Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6865,6 +7123,12 @@
         ],
         "it": [
           "mitarbeiter-in-guest-relations-80-100-ksb-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-guest-relations-80-100-ksb-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-guest-relations-80-100-ksb-ch"
         ]
       },
       "previousSlugs": [
@@ -6886,7 +7150,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:28:20.942Z",
+      "validThrough": "2027-03-11T11:12:08.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6921,7 +7185,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Ansthesie-60-100---mit-Mglichkeit-zur-Rotation-auf-IMC-oder-IPS-_R13643",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:20.536Z",
+      "crawledAt": "2026-12-22T11:12:08.522Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6972,7 +7236,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:28:20.536Z",
+      "validThrough": "2027-03-15T11:12:08.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7007,7 +7271,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Verantwortliche-r-Business-Continuity-Management-100-_R13089-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:20.129Z",
+      "crawledAt": "2026-12-22T11:12:08.119Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7032,6 +7296,12 @@
       "previousSlugsByLocale": {
         "it": [
           "verantwortliche-r-business-continuity-management-100-ksb-ch"
+        ],
+        "en": [
+          "verantwortliche-r-business-continuity-management-100-ksb-ch"
+        ],
+        "fr": [
+          "verantwortliche-r-business-continuity-management-100-ksb-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T23:08:03.175Z",
@@ -7050,7 +7320,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:28:20.129Z",
+      "validThrough": "2027-01-21T11:12:08.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7085,7 +7355,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Expert-in-Ansthesiepflege-NDS-HF-100--im-Nachdiplomstudiengang_R8510",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:19.721Z",
+      "crawledAt": "2026-12-22T11:12:07.716Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7134,7 +7404,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:28:19.721Z",
+      "validThrough": "2027-03-17T11:12:07.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7169,7 +7439,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Departementsmanager-in-Medizinische-Dienste-80-100-_R13891-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:19.305Z",
+      "crawledAt": "2026-12-22T11:12:07.313Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7218,7 +7488,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:28:19.305Z",
+      "validThrough": "2027-03-17T11:12:07.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7252,7 +7522,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Mitarbeiter-in-Service-Hotellerie-Privatstation-70-80-_R13796",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:18.893Z",
+      "crawledAt": "2026-12-22T11:12:06.911Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7303,7 +7573,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:28:18.893Z",
+      "validThrough": "2027-03-17T11:12:06.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7337,7 +7607,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Neurologie-40-50-_R13704",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:18.488Z",
+      "crawledAt": "2026-12-22T11:12:06.508Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7386,7 +7656,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:28:18.488Z",
+      "validThrough": "2027-03-18T11:12:06.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7395,7 +7665,7 @@
       "slugByLocale": {
         "it": "studente-lavoratore-trice-in-gestione-dipartimentale-20-60-kantonsspital-baden-ksb-baden",
         "en": "working-student-department-management-20-60-kantonsspital-baden-ksb-baden",
-        "de": "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
+        "de": "werkstudent-in-departementsmanagement-20-60-ksb-ch",
         "fr": "etudiant-e-salarie-e-en-gestion-de-departement-20-60-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -7421,7 +7691,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Werkstudent-in-Departementsmanagement-20-60-_R13668",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:18.074Z",
+      "crawledAt": "2026-12-22T11:12:06.105Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7442,17 +7712,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "werkstudent-in-departementsmanagement-20-60-ksb-ch"
+          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
         ],
         "it": [
           "werkstudent-in-departementsmanagement-20-60-ksb-ch",
           "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
         ],
         "en": [
-          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
+          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
+          "werkstudent-in-departementsmanagement-20-60-ksb-ch"
         ],
         "fr": [
-          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
+          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
+          "werkstudent-in-departementsmanagement-20-60-ksb-ch"
         ]
       },
       "previousSlugs": [
@@ -7475,7 +7747,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:28:18.074Z",
+      "validThrough": "2027-03-18T11:12:06.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7504,12 +7776,13 @@
         "en": "You contribute your experience in orthopaedics and traumatology at the Cantonal Hospital in Baden and take care of patients at the office and in the operation. Our clinic is divided into specialized teams (shoulder, spine, pelvis/hip, knee, ankle/foot/technical orthopaedics and children’s orthopaedics) and cares for around 3,000 inpatient and 25,000 outpatient patients every year. The position is available immediately or by agreement.\n\nTheir tasks:\n\n• They independently conduct consultation hours and operate on inpatient and outpatient patients.\n\n• They support our highly specialized team in the consultation and operation of foot surgery and participate in the service operation of traumatology.\n\n• They take responsibility for the further training of assistant doctors at our B1-accredited clinic and accompany them in their professional development.\n\nYour profile:\n\n• They have the specialist title orthopaedics and traumatology or are about to graduate.\n\n• They like to work in a team and want to contribute to the KSB in the long term.\n\n• You are interested in education, further education and training and bring your professional experience to the interprofessional exchange.\n\n• They communicate clearly and appreciatively, bring their own initiative and gladly implement new ideas together with the team.\n\n• They are familiar with the Swiss health care system and have a good knowledge of German in words and writing.\n\nTheir advantages:\n\nThe KSB offers more than an exciting workplace with good working conditions.\nThe full overview of the benefits is available HERE.\n\nQuestions about the application process can be answered by Bianca Brunner on the phone number +41 56 486 12 28.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: We are close to our patients.",
         "fr": "Vous apportez votre expérience en orthopédie et traumatologie à l'hôpital cantonal de Baden et prenez soin des patients au bureau et dans l'opération. Notre clinique est divisée en équipes spécialisées (épaule, colonne vertébrale, bassin/hip, genou, cheville/pied/orthopédie technique et orthopédie des enfants) et s'occupe d'environ 3 000 patients hospitalisés et 25 000 patients externes chaque année. Le poste est disponible immédiatement ou par accord.\n\nLeurs tâches :\n\n• Ils effectuent de façon indépendante des heures de consultation et opèrent sur des patients hospitalisés et externes.\n\n• Ils soutiennent notre équipe hautement spécialisée dans la consultation et le fonctionnement de la chirurgie des pieds et participent à l'opération de service de traumatologie.\n\n• Ils assument la responsabilité de la formation continue des médecins adjoints dans notre clinique agréée B1 et les accompagnent dans leur développement professionnel.\n\nVotre profil:\n\n• Ils ont le titre spécialisé orthopédique et traumatologie ou sont sur le point d'obtenir leur diplôme.\n\n• Ils aiment travailler en équipe et veulent contribuer au KSB à long terme.\n\n• Vous êtes intéressé par l'éducation, la formation continue et la formation et apportez votre expérience professionnelle à l'échange interprofessionnel.\n\n• Ils communiquent clairement et avec reconnaissance, apportent leur propre initiative et mettent volontiers en œuvre de nouvelles idées avec l'équipe.\n\n• Ils connaissent bien le système suisse de santé et ont une bonne connaissance de l'allemand en paroles et en écriture.\n\nLeurs avantages:\n\nLe KSB offre plus qu'un lieu de travail passionnant avec de bonnes conditions de travail.\nLa liste complète des prestations est disponible ICI.\n\nBianca Brunner peut répondre aux questions concernant le processus de candidature au numéro de téléphone +41 56 486 12 28.\n\nSur nous\n\nLe KSB fournit des soins de santé sûrs et proches de la maison à plus de 300 000 résidents de la partie orientale du canton d'Argovie. Tous nos clients bénéficient de la médecine high-tech au plus haut niveau. Cependant, au KSB, la technologie la plus moderne ne remplace jamais le contact direct et la conversation avec nos clients et patients touchés. Nous écoutons leurs souhaits et leurs préoccupations.\n\nPlus de 2000 employés dans sept départements médicaux et infirmiers, ainsi que trois départements administratifs, s'occupent chaque jour du bien-être de nos patients. Des spécialistes de diverses disciplines travaillent en étroite collaboration dans huit centres interdisciplinaires. Le KSB est non seulement représenté dans le Bade (capitole du canton d'Argovie), mais aussi présent dans plusieurs lieux extérieurs. Nous gardons les distances courtes et la communication simple: Nous sommes proches de nos patients."
       },
+      "needsRetranslation": false,
       "location": "Baden",
       "canton": "AG",
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Orthopdie-und-Traumatologie-mit-Schwerpunkt-Fusschirurgie-80-100-_R13456",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:17.662Z",
+      "crawledAt": "2026-12-22T11:12:05.702Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7527,9 +7800,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Orthopdie-und-Traumatologie-mit-Schwerpunkt-Fusschirurgie-80-100-_R13456",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-arzt-orthopadie-und-traumatologie-mit-schwerpunkt-fusschirurgie-80-100-ksb-ch",
@@ -7551,22 +7822,22 @@
         "oberarztin-arzt-orthopala-e-traumatologie-con-schwerpunkt-fusschirurgie-80-100-kantonsspital-baden-ksb-baden",
         "oberarztin-arzt-orthopadie-und-traumatologie-mit-schwerpunkt-fusschirurgie-80-100-ksb-ch"
       ],
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 119000,
+      "salaryMax": 166000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 119000,
+          "maxValue": 166000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:28:17.662Z",
+      "validThrough": "2027-03-21T11:12:05.702Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-21T22:28:17.662Z"
     },
@@ -7601,7 +7872,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Radiologie-100-_R13350",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:17.255Z",
+      "crawledAt": "2026-12-22T11:12:05.299Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7650,7 +7921,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:28:17.255Z",
+      "validThrough": "2027-03-17T11:12:05.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7679,12 +7950,13 @@
         "en": "As part of our transformation, we are further expanding our strategic purchasing and creating a category management role. You develop product groups strategically, manage cross-functional workstreams and work closely with specialist areas, clinics and external partners. You take responsibility for the Indirect Spend material cost program and contribute to the sustainable development of procurement. The position is available immediately or by agreement.\n\nTheir tasks:\n\n• You will lead and develop the existing team and expand the Indirect Spend area according to the approved transformation plan.\n\n• You control the entire non-medical procurement portfolio and are responsible for the development and implementation of the product group strategies. You take into account costs, quality, security of supply, risks and compliance with the relevant requirements.\n\n• You develop the analyses of procurement expenditure, derive savings and bundling possibilities from them and implement them together with the specialist areas. You will also observe the development of costs, supplier markets and new procurement models.\n\n• You establish a strategic supplier management for non-medical goods groups and services. You determine how you choose, evaluate and develop suppliers, and include supplier risks in your decisions.\n\n• You prepare and coordinate procurement activities. Together with other hospital partners, you will check where the purchase can be bundled.\n\n• You lead cross-divisional procurement and transformation projects and represent the Indirect Spend department vis-à-vis the departments, finance and management. You prepare important decisions and negotiations together with the participants.\n\n• You will continue to develop the processes from supplier selection to payment and clarify responsibilities in accordance with procurement requirements. You take into account digital solutions and the requirements of future cooperations.\n\n• You measure the performance of the area using metrics and report on savings, contract volume, supplier performance and the results of joint procurement activities.\n\nYour profile:\n\n• You have completed a degree in business administration or supply chain management or an equivalent training in purchasing.\n\n• You bring several years of experience in strategic purchasing or product group management. You know the indirect procurement of services and materials, ideally from the industrial environment.\n\n• You have already led a team and experience in developing a shopping area or its structures and processes.\n\n• You lead cross-departmental projects, conduct negotiations and represent your recommendations to specialist areas and decision-making bodies.\n\n• You analyze procurement expenses and financial indicators and derive priorities for the portfolio.\n\n• You are familiar with digital procurement processes and have experience with Navision and electronic procurement solutions.\n\n• Knowledge of Lean or Six Sigma as well as certifications such as CIPS, IFPMM, CPCA or CPCM are advantageous.\n\nTheir advantages:\n\nThe KSB offers more than an exciting workplace with good working conditions.\nThe full overview of the benefits is available HERE.\n\nQuestions about the application process can be answered by Bianca Brunner on the phone number +41 56 486 12 28.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: We are close to our patients.",
         "fr": "Dans le cadre de notre transformation, nous élargissons encore nos achats stratégiques et créons un rôle de gestion de catégorie. Vous développez des groupes de produits de façon stratégique, vous gérez des flux de travail interfonctionnels et vous travaillez en étroite collaboration avec des secteurs spécialisés, des cliniques et des partenaires externes. Vous assumez la responsabilité du programme de dépenses matérielles indirectes et contribuez au développement durable des achats. Le poste est disponible immédiatement ou par accord.\n\nLeurs tâches :\n\n• Vous dirigerez et développerez l'équipe existante et élargirez la zone de dépenses indirectes selon le plan de transformation approuvé.\n\n• Vous contrôlez l'ensemble du portefeuille d'approvisionnement non médical et êtes responsable de l'élaboration et de la mise en oeuvre des stratégies du groupe de produits. Vous prenez en compte les coûts, la qualité, la sécurité d'approvisionnement, les risques et le respect des exigences pertinentes.\n\n• Vous développez les analyses des dépenses d'approvisionnement, en tirez des économies et regroupez les possibilités et les mettez en œuvre avec les domaines spécialisés. Vous observerez également le développement des coûts, des marchés fournisseurs et des nouveaux modèles d'approvisionnement.\n\n• Vous créez une gestion stratégique des fournisseurs pour les groupes et les services non médicaux. Vous déterminez comment vous choisissez, évaluez et développez des fournisseurs et incluez les risques des fournisseurs dans vos décisions.\n\n• Vous préparez et coordonnez les activités d'approvisionnement. Avec d'autres partenaires de l'hôpital, vous vérifierez où l'achat peut être groupé.\n\n• Vous dirigez des projets d'approvisionnement et de transformation interdivisions et représentez le département des dépenses indirectes par rapport aux départements, finances et gestion. Vous préparez des décisions importantes et des négociations avec les participants.\n\n• Vous continuerez d'élaborer les processus, de la sélection des fournisseurs au paiement, et de clarifier les responsabilités conformément aux exigences en matière d'approvisionnement. Vous prenez en compte les solutions numériques et les exigences des futures coopérations.\n\n• Vous mesurez le rendement de la zone à l'aide de mesures et faites rapport sur les économies réalisées, le volume des contrats, le rendement des fournisseurs et les résultats des activités d'approvisionnement conjointes.\n\nVotre profil:\n\n• Vous avez obtenu un diplôme en administration des affaires ou en gestion de la chaîne d'approvisionnement ou une formation équivalente en achat.\n\n• Vous apportez plusieurs années d'expérience dans l'achat stratégique ou la gestion de groupe de produits. Vous connaissez l'approvisionnement indirect de services et de matériaux, idéalement de l'environnement industriel.\n\n• Vous avez déjà dirigé une équipe et une expérience dans le développement d'un espace commercial ou de ses structures et processus.\n\n• Vous dirigez des projets interministérielles, dirigez des négociations et représentez vos recommandations auprès de secteurs spécialisés et d'organismes décisionnels.\n\n• Vous analysez les dépenses d'approvisionnement et les indicateurs financiers ainsi que les priorités du portefeuille.\n\n• Vous connaissez les processus d'approvisionnement numérique et avez de l'expérience avec Navision et les solutions d'approvisionnement électroniques.\n\n• La connaissance de Lean ou Six Sigma ainsi que des certifications telles que CIPS, IFPMM, CPCA ou CPCM sont avantageuses.\n\nLeurs avantages:\n\nLe KSB offre plus qu'un lieu de travail passionnant avec de bonnes conditions de travail.\nLa liste complète des prestations est disponible ICI.\n\nBianca Brunner peut répondre aux questions concernant le processus de candidature au numéro de téléphone +41 56 486 12 28.\n\nSur nous\n\nLe KSB fournit des soins de santé sûrs et proches de la maison à plus de 300 000 résidents de la partie orientale du canton d'Argovie. Tous nos clients bénéficient de la médecine high-tech au plus haut niveau. Cependant, au KSB, la technologie la plus moderne ne remplace jamais le contact direct et la conversation avec nos clients et patients touchés. Nous écoutons leurs souhaits et leurs préoccupations.\n\nPlus de 2000 employés dans sept départements médicaux et infirmiers, ainsi que trois départements administratifs, s'occupent chaque jour du bien-être de nos patients. Des spécialistes de diverses disciplines travaillent en étroite collaboration dans huit centres interdisciplinaires. Le KSB est non seulement représenté dans le Bade (capitole du canton d'Argovie), mais aussi présent dans plusieurs lieux extérieurs. Nous gardons les distances courtes et la communication simple: Nous sommes proches de nos patients."
       },
+      "needsRetranslation": false,
       "location": "Baden",
       "canton": "AG",
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Leiter-in-Indirect-Spend-80-100-_R13692",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:28:16.825Z",
+      "crawledAt": "2026-12-22T11:12:04.891Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7702,9 +7974,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Leiter-in-Indirect-Spend-80-100-_R13692",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-indirect-spend-80-100-ksb-ch"
@@ -7716,22 +7986,22 @@
       "previousSlugs": [
         "leiter-in-indirect-spend-80-100-ksb-ch"
       ],
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 119000,
+      "salaryMax": 166000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 119000,
+          "maxValue": 166000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:28:16.825Z",
+      "validThrough": "2027-03-21T11:12:04.891Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-21T22:28:16.825Z"
     },

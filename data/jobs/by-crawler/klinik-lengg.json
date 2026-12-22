@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-lengg",
-  "assembledAt": "2026-12-21T22:25:40.279Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:10:35.070Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "klinik-lengg-e51f8cfa178a",
@@ -35,7 +35,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/studierende-studierender-hf-fh-pflege-akut-somatik-a/70b0b145-c264-46c2-9724-755b6cabc071",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.274Z",
+      "crawledAt": "2026-12-22T11:10:31.038Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -92,6 +92,12 @@
       "previousSlugsByLocale": {
         "it": [
           "studierende-studierender-hf-fh-pflege-akut-somatik-a-klinik-lengg-zurich"
+        ],
+        "en": [
+          "studierende-studierender-hf-fh-pflege-akut-somatik-a-klinik-lengg-zurich"
+        ],
+        "fr": [
+          "studierende-studierender-hf-fh-pflege-akut-somatik-a-klinik-lengg-zurich"
         ]
       },
       "firstSeenAt": "2026-05-19T12:22:17.547Z",
@@ -109,7 +115,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.274Z",
+      "validThrough": "2027-01-21T11:10:31.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -144,7 +150,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/fachpersonen-pflege-im-flexiblen-pflegepool-a/31f1983f-5f09-4c1c-a1a0-a19e99be9210",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.255Z",
+      "crawledAt": "2026-12-22T11:10:31.031Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -170,6 +176,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachpersonen-pflege-im-flexiblen-pflegepool-a-klinik-lengg-zurich"
+        ],
+        "en": [
+          "fachpersonen-pflege-im-flexiblen-pflegepool-a-klinik-lengg-zurich"
+        ],
+        "fr": [
+          "fachpersonen-pflege-im-flexiblen-pflegepool-a-klinik-lengg-zurich"
         ]
       },
       "firstSeenAt": "2026-06-03T14:10:02.864Z",
@@ -187,7 +199,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.255Z",
+      "validThrough": "2027-01-21T11:10:31.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +234,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/dipl-pflegefachperson-hf-fh-neurorehabilitation-a-als-dauernachtwache/2af62822-8a1f-4cba-873a-aa12687aadcc",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.243Z",
+      "crawledAt": "2026-12-22T11:10:31.028Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -260,6 +272,12 @@
           "dipl-pflegefachperson-hf-fh-neurorehabilitation-a-als-dauernachtwache-klinik-lengg-zurich-ae7d1f67",
           "dipl-nurse-hf-fh-neurorehabilitation-a-as-a-permanent-night-watch-klinik-lengg-zurich-2749caff",
           "dipl-infirmiere-hf-fh-neuroreadaptation-a-comme-une-veille-nocturne-permanente-klinik-lengg-zurich-5b93011d"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-neurorehabilitation-a-als-dauernachtwache-klinik-lengg-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-neurorehabilitation-a-als-dauernachtwache-klinik-lengg-zurich"
         ]
       },
       "firstSeenAt": "2026-08-27T00:51:21.044Z",
@@ -277,7 +295,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.243Z",
+      "validThrough": "2027-01-21T11:10:31.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -312,7 +330,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/nachtaerztin-nachtarzt-a/fa4c5277-7ac5-4425-8027-02b517f94694",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.237Z",
+      "crawledAt": "2026-12-22T11:10:31.025Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -361,7 +379,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T22:25:31.237Z",
+      "validThrough": "2027-02-03T11:10:31.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -395,7 +413,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/eeg-assistentin-eeg-assistent-a/d3a7fbea-93ff-4973-9484-b5eea77f6929",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.231Z",
+      "crawledAt": "2026-12-22T11:10:31.023Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -423,6 +441,12 @@
         "it": [
           "eeg-assistentin-eeg-assistent-a-klinik-lengg-zurich",
           "assistente-eeg-assistente-eeg-a-klinik-lengg-zurich"
+        ],
+        "en": [
+          "eeg-assistentin-eeg-assistent-a-klinik-lengg-zurich"
+        ],
+        "fr": [
+          "eeg-assistentin-eeg-assistent-a-klinik-lengg-zurich"
         ]
       },
       "firstSeenAt": "2026-11-05T21:47:32.561Z",
@@ -440,7 +464,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:25:31.231Z",
+      "validThrough": "2027-02-04T11:10:31.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -475,7 +499,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/dipl-pflegefachperson-als-early-bird-oder-night-owl-a/c7023c41-3d84-4c4f-942b-ae030054a3ec",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.221Z",
+      "crawledAt": "2026-12-22T11:10:31.021Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -524,7 +548,8 @@
         ],
         "fr": [
           "diplome-aidant-en-tant-qu-oiseau-precoce-ou-hiboux-de-nuit-a-klinik-lengg-zurich-700c0d",
-          "dipl-pflegefachperson-als-early-bird-oder-night-owl-a-klinik-lengg-zurich-2"
+          "dipl-pflegefachperson-als-early-bird-oder-night-owl-a-klinik-lengg-zurich-2",
+          "dipl-pflegefachperson-als-early-bird-oder-night-owl-a-klinik-lengg-zurich"
         ]
       },
       "firstSeenAt": "2026-07-17T22:36:11.261Z",
@@ -542,7 +567,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.221Z",
+      "validThrough": "2027-01-21T11:10:31.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -576,7 +601,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/assistenzaerztin-assistenzarzt-neurorehabilitation-a/d0c4c59f-98b3-42d6-96ec-2c212b3cf589",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.207Z",
+      "crawledAt": "2026-12-22T11:10:31.018Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -641,7 +666,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.207Z",
+      "validThrough": "2027-01-21T11:10:31.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -676,7 +701,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/eignungspraktikum-zum-studium-dipl-pflegefachfrau-pflegefachmann-hf-fh-a/441f7e8a-f768-4396-b9fe-c886ef55e55c",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.200Z",
+      "crawledAt": "2026-12-22T11:10:31.015Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -733,6 +758,12 @@
       "previousSlugsByLocale": {
         "it": [
           "eignungspraktikum-zum-studium-dipl-pflegefachfrau-pflegefachmann-hf-fh-a-klinik-lengg"
+        ],
+        "en": [
+          "eignungspraktikum-zum-studium-dipl-pflegefachfrau-pflegefachmann-hf-fh-a-klinik-lengg"
+        ],
+        "fr": [
+          "eignungspraktikum-zum-studium-dipl-pflegefachfrau-pflegefachmann-hf-fh-a-klinik-lengg"
         ]
       },
       "firstSeenAt": "2026-05-19T12:22:17.545Z",
@@ -750,7 +781,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.200Z",
+      "validThrough": "2027-01-21T11:10:31.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -785,7 +816,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/stationsleitung-pflege-neurorehabilitation-a/28d7f311-6576-4295-b53c-2d923a555e68",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.193Z",
+      "crawledAt": "2026-12-22T11:10:31.012Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -811,6 +842,9 @@
       "previousSlugsByLocale": {
         "it": [
           "stationsleitung-pflege-neurorehabilitation-a-klinik-lengg-zurich"
+        ],
+        "en": [
+          "stationsleitung-pflege-neurorehabilitation-a-klinik-lengg-zurich"
         ]
       },
       "firstSeenAt": "2026-09-10T23:18:08.587Z",
@@ -828,7 +862,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.193Z",
+      "validThrough": "2027-01-21T11:10:31.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -863,7 +897,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/berufsbildner-in-dipl-pflegefachperson-hf-fh-a/17de031a-33d4-4a21-8b51-0feb2ce683fa",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.184Z",
+      "crawledAt": "2026-12-22T11:10:31.010Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -917,6 +951,12 @@
       "previousSlugsByLocale": {
         "it": [
           "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich"
+        ],
+        "en": [
+          "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich"
+        ],
+        "fr": [
+          "berufsbildner-in-dipl-pflegefachperson-hf-fh-a-klinik-lengg-zurich"
         ]
       },
       "firstSeenAt": "2026-08-18T21:39:16.304Z",
@@ -934,7 +974,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.184Z",
+      "validThrough": "2027-01-21T11:10:31.010Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -969,7 +1009,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-frueh-und-spaetdienst/d5ac1774-e5c1-43e3-a557-fa6b3139405b",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.173Z",
+      "crawledAt": "2026-12-22T11:10:31.008Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1014,6 +1054,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
         ]
       },
       "firstSeenAt": "2026-07-17T22:36:11.277Z",
@@ -1031,7 +1077,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.173Z",
+      "validThrough": "2027-01-21T11:10:31.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1066,7 +1112,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/dipl-pflegefachperson-hf-fh-neurorehabilitation-a-im-frueh-und-spaetdienst/131b42b3-f2ab-47c3-a353-939b8fbe5bfd",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.166Z",
+      "crawledAt": "2026-12-22T11:10:31.006Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1094,6 +1140,12 @@
         "it": [
           "dipl-pflegefachperson-hf-fh-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg",
           "dipl-cura-professionale-hf-fh-neuroriabilitazione-a-in-servizio-precoce-e-tardivo-klinik-lengg-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-neurorehabilitation-a-im-fruh-und-spatdienst-klinik-lengg"
         ]
       },
       "firstSeenAt": "2026-07-17T22:36:11.281Z",
@@ -1111,7 +1163,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:25:31.166Z",
+      "validThrough": "2027-01-21T11:10:31.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1146,7 +1198,7 @@
       "url": "https://jobs.kliniklengg.ch/offene-stellen/praktikantin-praktikant-epileptologie-a/3fb32970-ca81-4671-8914-e0851ac29489",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.157Z",
+      "crawledAt": "2026-12-22T11:10:31.003Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1166,6 +1218,9 @@
       "applyUrl": "https://jobs.kliniklengg.ch/offene-stellen/praktikantin-praktikant-epileptologie-a/3fb32970-ca81-4671-8914-e0851ac29489",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "praktikantin-praktikant-epileptologie-a-klinik-lengg-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikantin-praktikant-epileptologie-a-klinik-lengg-zurich"
@@ -1177,9 +1232,6 @@
           "praktikantin-praktikant-epileptologie-a-klinik-lengg-zurich"
         ]
       },
-      "previousSlugs": [
-        "praktikantin-praktikant-epileptologie-a-klinik-lengg-zurich"
-      ],
       "firstSeenAt": "2026-12-21T10:13:18.327Z",
       "salaryMin": 53500,
       "salaryMax": 98500,
@@ -1195,7 +1247,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:25:31.157Z",
+      "validThrough": "2027-03-21T11:10:31.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1210,11 +1262,11 @@
       "company": "Klinik Lengg",
       "companyKey": "klinik-lengg",
       "companyDomain": "kliniklengg.ch",
-      "title": "Stellvertretende Stationsleitung Pflege Neurorehabilitation",
+      "title": "Stellvertretende Stationsleitung Pflege Neurorehabilitation (a)",
       "titleByLocale": {
         "it": "Vicecapo reparto di assistenza infermieristica per la neuroriabilitazione",
         "en": "Deputy Ward Manager, Neurorehabilitation Nursing",
-        "de": "Stellvertretende Stationsleitung Pflege Neurorehabilitation",
+        "de": "Stellvertretende Stationsleitung Pflege Neurorehabilitation (a)",
         "fr": "Chef de service adjoint des soins de neurorééducation"
       },
       "description": "Aufgaben:\n• Sie arbeiten aktiv in der rehabilitativen Pflege neurologischer Patientinnen und Patienten mit und übernehmen die Tagesverantwortung.\n\n• Sie unterstützen die Stationsleitung in der Führung des Pflegeteams und vertreten sie bei Abwesenheit.\n\n• Sie planen Dienste und Einsätze mit und sichern einen reibungslosen Stationsbetrieb.\n\n• Sie arbeiten neue Mitarbeitende ein und fördern die Pflegequalität mit Fortbildungen und Supervisionen.\n\n• Sie wenden rehabilitative Pflegekonzepte wie Bobath, Kinästhetik und Basale Stimulation an und fördern sie im Team.\n\nAnforderungen:\n• Sie haben einen Abschluss als dipl. Pflegefachfrau / dipl. Pflegefachmann HF oder einen Bachelor of Science in Pflege (FH).\n\n• Sie bringen mehrjährige Berufserfahrung in der Pflege mit, idealerweise in der Rehabilitation oder Neurologie.\n\n• Erste Erfahrung in einer Führungs- oder Leitungsfunktion ist erwünscht.\n\n• Erfahrung in der Praxisausbildung von Lernenden und Studierenden ist von Vorteil.\n\n• Sie arbeiten selbstständig und strukturiert, behalten auch in anspruchsvollen Situationen den Überblick und motivieren andere gerne.\n\nDie Klinik Lengg AG in Zürich ist das Kompetenzzentrum für Epileptologie und neurologische Rehabilitation.\n\nEs ist unser Anspruch, Patientinnen und Patienten mit neurologischen Erkrankungen eine möglichst weitgehende Rehabilitation zu ermöglichen und eine genaue Diagnose und nachhaltige Behandlung von Patientinnen und Patienten mit Epilepsie sicherzustellen. Rund 300 Mitarbeitende engagieren sich menschlich, kompetent, innovativ und zuverlässig dafür, dass unsere Patientinnen und Patienten grösstmögliche Selbständigkeit - und damit ihre Lebensqualität - wiedererlangen. Werden Sie Teil eines unserer interdisziplinären und interprofessionellen Teams.",
@@ -1224,13 +1276,13 @@
         "de": "Aufgaben:\n• Sie arbeiten aktiv in der rehabilitativen Pflege neurologischer Patientinnen und Patienten mit und übernehmen die Tagesverantwortung.\n\n• Sie unterstützen die Stationsleitung in der Führung des Pflegeteams und vertreten sie bei Abwesenheit.\n\n• Sie planen Dienste und Einsätze mit und sichern einen reibungslosen Stationsbetrieb.\n\n• Sie arbeiten neue Mitarbeitende ein und fördern die Pflegequalität mit Fortbildungen und Supervisionen.\n\n• Sie wenden rehabilitative Pflegekonzepte wie Bobath, Kinästhetik und Basale Stimulation an und fördern sie im Team.\n\nAnforderungen:\n• Sie haben einen Abschluss als dipl. Pflegefachfrau / dipl. Pflegefachmann HF oder einen Bachelor of Science in Pflege (FH).\n\n• Sie bringen mehrjährige Berufserfahrung in der Pflege mit, idealerweise in der Rehabilitation oder Neurologie.\n\n• Erste Erfahrung in einer Führungs- oder Leitungsfunktion ist erwünscht.\n\n• Erfahrung in der Praxisausbildung von Lernenden und Studierenden ist von Vorteil.\n\n• Sie arbeiten selbstständig und strukturiert, behalten auch in anspruchsvollen Situationen den Überblick und motivieren andere gerne.\n\nDie Klinik Lengg AG in Zürich ist das Kompetenzzentrum für Epileptologie und neurologische Rehabilitation.\n\nEs ist unser Anspruch, Patientinnen und Patienten mit neurologischen Erkrankungen eine möglichst weitgehende Rehabilitation zu ermöglichen und eine genaue Diagnose und nachhaltige Behandlung von Patientinnen und Patienten mit Epilepsie sicherzustellen. Rund 300 Mitarbeitende engagieren sich menschlich, kompetent, innovativ und zuverlässig dafür, dass unsere Patientinnen und Patienten grösstmögliche Selbständigkeit - und damit ihre Lebensqualität - wiedererlangen. Werden Sie Teil eines unserer interdisziplinären und interprofessionellen Teams.",
         "fr": "Tâches :\n• Ils participent activement aux soins de réadaptation des patients neurologiques et assument la responsabilité quotidienne.\n\n• Ils soutiennent la direction de la station dans la direction de l'équipe de soins et les représentent en leur absence.\n\n• Ils planifient les services et les missions et assurent le bon fonctionnement de la station.\n\n• Ils intègrent de nouveaux employés et favorisent la qualité des soins avec une formation et une supervision complémentaires.\n\n• Ils appliquent des concepts de soins de réadaptation tels que Bobath, Kinesthétique et Basal Stimulation et les favorisent dans l'équipe.\n\nExigences\n• Vous avez un diplôme de dipl. Soins infirmiers professionnels / dipl. Un professionnel des soins infirmiers ou un baccalauréat en sciences infirmières (FH).\n\n• Ils apportent plusieurs années d'expérience professionnelle en soins, idéalement en réadaptation ou en neurologie.\n\n• Une première expérience dans une fonction de leadership ou de gestion est souhaitée.\n\n• L'expérience de la formation pratique des apprenants et des étudiants est un avantage.\n\n• Ils travaillent de façon indépendante et structurée, gardent un aperçu même dans des situations difficiles et motivent les autres.\n\nKlinik Lengg AG à Zurich est le centre d'excellence en épileptologie et en réadaptation neurologique.\n\nNotre objectif est de fournir aux patients atteints de maladies neurologiques la réadaptation la plus large possible et d'assurer un diagnostic précis et un traitement durable des patients atteints d'épilepsie. Environ 300 employés s'engagent à faire preuve d'humanité, de compétence, d'innovation et de fiabilité pour que nos patients retrouvent la plus grande indépendance possible et donc leur qualité de vie. Faites partie d'une de nos équipes interdisciplinaires et interprofessionnelles."
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "location": "Zürich",
       "canton": "ZH",
-      "url": "https://jobs.kliniklengg.ch/offene-stellen/stellvertretende-stationsleitung-pflege-neurorehabilitation/650cca91-2e76-4e9d-96d8-bf58800b4ca1",
+      "url": "https://jobs.kliniklengg.ch/offene-stellen/stellvertretende-stationsleitung-pflege-neurorehabilitation-a/650cca91-2e76-4e9d-96d8-bf58800b4ca1",
       "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:25:31.084Z",
+      "crawledAt": "2026-12-22T11:10:31.000Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1247,21 +1299,28 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.kliniklengg.ch/offene-stellen/stellvertretende-stationsleitung-pflege-neurorehabilitation/650cca91-2e76-4e9d-96d8-bf58800b4ca1",
+      "applyUrl": "https://jobs.kliniklengg.ch/offene-stellen/stellvertretende-stationsleitung-pflege-neurorehabilitation-a/650cca91-2e76-4e9d-96d8-bf58800b4ca1",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich"
+        "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich",
+        "stellvertretende-stationsleitung-pflege-neurorehabilitation-a-klinik-lengg-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich"
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich",
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-a-klinik-lengg-zurich"
         ],
         "en": [
-          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich"
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich",
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-a-klinik-lengg-zurich"
         ],
         "fr": [
-          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich"
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-klinik-lengg-zurich",
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-a-klinik-lengg-zurich"
+        ],
+        "de": [
+          "stellvertretende-stationsleitung-pflege-neurorehabilitation-a-klinik-lengg-zurich"
         ]
       },
       "firstSeenAt": "2026-12-19T01:33:30.672Z",
@@ -1279,8 +1338,80 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:25:31.084Z",
+      "validThrough": "2027-03-19T11:10:31.000Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "klinik-lengg-4f3f7cb1443d",
+      "slug": "studentische-mitarbeit-eeg-assistenz-a-klinik-lengg-zurich",
+      "slugByLocale": {
+        "de": "studentische-mitarbeit-eeg-assistenz-a-klinik-lengg-zurich",
+        "it": "studentische-mitarbeit-eeg-assistenz-a-klinik-lengg-zurich",
+        "en": "studentische-mitarbeit-eeg-assistenz-a-klinik-lengg-zurich",
+        "fr": "studentische-mitarbeit-eeg-assistenz-a-klinik-lengg-zurich"
+      },
+      "company": "Klinik Lengg",
+      "companyKey": "klinik-lengg",
+      "companyDomain": "kliniklengg.ch",
+      "title": "Studentische Mitarbeit EEG-Assistenz (a)",
+      "titleByLocale": {
+        "de": "Studentische Mitarbeit EEG-Assistenz (a)",
+        "it": "Studentische Mitarbeit EEG-Assistenz (a)",
+        "en": "Studentische Mitarbeit EEG-Assistenz (a)",
+        "fr": "Studentische Mitarbeit EEG-Assistenz (a)"
+      },
+      "description": "Aufgaben:\n• Unterstützung bei der Durchführung von Langzeit- und Standard-EEGs\n\n• Mitbetreuung und Beobachtung der Patientinnen und Patienten während der Untersuchungen\n\n• Unterstützung bei der Vorbereitung und Nachbereitung der Untersuchungsplätze\n\n• Pflege und Bereitstellung von Geräten und Elektroden\n\n• Allgemeine administrative und organisatorische Aufgaben\n\nAnforderungen:\n• Laufendes Studium, vorzugsweise in einem medizinischen, pflegerischen, psychologischen oder naturwissenschaftlichen Bereich\n\n• Interesse an medizinisch-technischen Aufgaben und an der Arbeit mit Patientinnen und Patienten\n\n• Zuverlässige, sorgfältige und selbstständige Arbeitsweise\n\n• Empathisches und bestimmtes Auftreten gegenüber Menschen unterschiedlichen Alters und mit unterschiedlichen Unterstützungsbedürfnissen\n\n• Gute Deutschkenntnisse und gute PC-Anwenderkenntnisse\n\n• Bereitschaft zu regelmässigen Einsätzen am Wochenende und Feiertagen\n (Einsatzzeit: an Wochenend-, Feiertagen jeweils 08:00–12:15 Uhr, unter der Woche nach Absprache 08:00-17:00)\n\nWir bieten:\n• Eine sorgfältige Einführung und Einblicke in die neurophysiologische Diagnostik\n\n• Mitarbeit in einem engagierten und interprofessionellen Team\n\n• Eine sinnvolle und abwechslungsreiche Tätigkeit neben dem Studium\n\nDie Klinik Lengg AG in Zürich ist das Kompetenzzentrum für Epileptologie und neurologische Rehabilitation.\n\nEs ist unser Anspruch, Patientinnen und Patienten mit neurologischen Erkrankungen eine möglichst weitgehende Rehabilitation zu ermöglichen und eine genaue Diagnose und nachhaltige Behandlung von Patientinnen und Patienten mit Epilepsie sicherzustellen. Rund 300 Mitarbeitende engagieren sich menschlich, kompetent, innovativ und zuverlässig dafür, dass unsere Patientinnen und Patienten grösstmögliche Selbständigkeit - und damit ihre Lebensqualität - wiedererlangen. Werden Sie Teil eines unserer interdisziplinären und interprofessionellen Teams.",
+      "descriptionByLocale": {
+        "de": "Aufgaben:\n• Unterstützung bei der Durchführung von Langzeit- und Standard-EEGs\n\n• Mitbetreuung und Beobachtung der Patientinnen und Patienten während der Untersuchungen\n\n• Unterstützung bei der Vorbereitung und Nachbereitung der Untersuchungsplätze\n\n• Pflege und Bereitstellung von Geräten und Elektroden\n\n• Allgemeine administrative und organisatorische Aufgaben\n\nAnforderungen:\n• Laufendes Studium, vorzugsweise in einem medizinischen, pflegerischen, psychologischen oder naturwissenschaftlichen Bereich\n\n• Interesse an medizinisch-technischen Aufgaben und an der Arbeit mit Patientinnen und Patienten\n\n• Zuverlässige, sorgfältige und selbstständige Arbeitsweise\n\n• Empathisches und bestimmtes Auftreten gegenüber Menschen unterschiedlichen Alters und mit unterschiedlichen Unterstützungsbedürfnissen\n\n• Gute Deutschkenntnisse und gute PC-Anwenderkenntnisse\n\n• Bereitschaft zu regelmässigen Einsätzen am Wochenende und Feiertagen\n (Einsatzzeit: an Wochenend-, Feiertagen jeweils 08:00–12:15 Uhr, unter der Woche nach Absprache 08:00-17:00)\n\nWir bieten:\n• Eine sorgfältige Einführung und Einblicke in die neurophysiologische Diagnostik\n\n• Mitarbeit in einem engagierten und interprofessionellen Team\n\n• Eine sinnvolle und abwechslungsreiche Tätigkeit neben dem Studium\n\nDie Klinik Lengg AG in Zürich ist das Kompetenzzentrum für Epileptologie und neurologische Rehabilitation.\n\nEs ist unser Anspruch, Patientinnen und Patienten mit neurologischen Erkrankungen eine möglichst weitgehende Rehabilitation zu ermöglichen und eine genaue Diagnose und nachhaltige Behandlung von Patientinnen und Patienten mit Epilepsie sicherzustellen. Rund 300 Mitarbeitende engagieren sich menschlich, kompetent, innovativ und zuverlässig dafür, dass unsere Patientinnen und Patienten grösstmögliche Selbständigkeit - und damit ihre Lebensqualität - wiedererlangen. Werden Sie Teil eines unserer interdisziplinären und interprofessionellen Teams.",
+        "it": "Aufgaben:\n• Unterstützung bei der Durchführung von Langzeit- und Standard-EEGs\n\n• Mitbetreuung und Beobachtung der Patientinnen und Patienten während der Untersuchungen\n\n• Unterstützung bei der Vorbereitung und Nachbereitung der Untersuchungsplätze\n\n• Pflege und Bereitstellung von Geräten und Elektroden\n\n• Allgemeine administrative und organisatorische Aufgaben\n\nAnforderungen:\n• Laufendes Studium, vorzugsweise in einem medizinischen, pflegerischen, psychologischen oder naturwissenschaftlichen Bereich\n\n• Interesse an medizinisch-technischen Aufgaben und an der Arbeit mit Patientinnen und Patienten\n\n• Zuverlässige, sorgfältige und selbstständige Arbeitsweise\n\n• Empathisches und bestimmtes Auftreten gegenüber Menschen unterschiedlichen Alters und mit unterschiedlichen Unterstützungsbedürfnissen\n\n• Gute Deutschkenntnisse und gute PC-Anwenderkenntnisse\n\n• Bereitschaft zu regelmässigen Einsätzen am Wochenende und Feiertagen\n (Einsatzzeit: an Wochenend-, Feiertagen jeweils 08:00–12:15 Uhr, unter der Woche nach Absprache 08:00-17:00)\n\nWir bieten:\n• Eine sorgfältige Einführung und Einblicke in die neurophysiologische Diagnostik\n\n• Mitarbeit in einem engagierten und interprofessionellen Team\n\n• Eine sinnvolle und abwechslungsreiche Tätigkeit neben dem Studium\n\nDie Klinik Lengg AG in Zürich ist das Kompetenzzentrum für Epileptologie und neurologische Rehabilitation.\n\nEs ist unser Anspruch, Patientinnen und Patienten mit neurologischen Erkrankungen eine möglichst weitgehende Rehabilitation zu ermöglichen und eine genaue Diagnose und nachhaltige Behandlung von Patientinnen und Patienten mit Epilepsie sicherzustellen. Rund 300 Mitarbeitende engagieren sich menschlich, kompetent, innovativ und zuverlässig dafür, dass unsere Patientinnen und Patienten grösstmögliche Selbständigkeit - und damit ihre Lebensqualität - wiedererlangen. Werden Sie Teil eines unserer interdisziplinären und interprofessionellen Teams.",
+        "en": "Aufgaben:\n• Unterstützung bei der Durchführung von Langzeit- und Standard-EEGs\n\n• Mitbetreuung und Beobachtung der Patientinnen und Patienten während der Untersuchungen\n\n• Unterstützung bei der Vorbereitung und Nachbereitung der Untersuchungsplätze\n\n• Pflege und Bereitstellung von Geräten und Elektroden\n\n• Allgemeine administrative und organisatorische Aufgaben\n\nAnforderungen:\n• Laufendes Studium, vorzugsweise in einem medizinischen, pflegerischen, psychologischen oder naturwissenschaftlichen Bereich\n\n• Interesse an medizinisch-technischen Aufgaben und an der Arbeit mit Patientinnen und Patienten\n\n• Zuverlässige, sorgfältige und selbstständige Arbeitsweise\n\n• Empathisches und bestimmtes Auftreten gegenüber Menschen unterschiedlichen Alters und mit unterschiedlichen Unterstützungsbedürfnissen\n\n• Gute Deutschkenntnisse und gute PC-Anwenderkenntnisse\n\n• Bereitschaft zu regelmässigen Einsätzen am Wochenende und Feiertagen\n (Einsatzzeit: an Wochenend-, Feiertagen jeweils 08:00–12:15 Uhr, unter der Woche nach Absprache 08:00-17:00)\n\nWir bieten:\n• Eine sorgfältige Einführung und Einblicke in die neurophysiologische Diagnostik\n\n• Mitarbeit in einem engagierten und interprofessionellen Team\n\n• Eine sinnvolle und abwechslungsreiche Tätigkeit neben dem Studium\n\nDie Klinik Lengg AG in Zürich ist das Kompetenzzentrum für Epileptologie und neurologische Rehabilitation.\n\nEs ist unser Anspruch, Patientinnen und Patienten mit neurologischen Erkrankungen eine möglichst weitgehende Rehabilitation zu ermöglichen und eine genaue Diagnose und nachhaltige Behandlung von Patientinnen und Patienten mit Epilepsie sicherzustellen. Rund 300 Mitarbeitende engagieren sich menschlich, kompetent, innovativ und zuverlässig dafür, dass unsere Patientinnen und Patienten grösstmögliche Selbständigkeit - und damit ihre Lebensqualität - wiedererlangen. Werden Sie Teil eines unserer interdisziplinären und interprofessionellen Teams.",
+        "fr": "Aufgaben:\n• Unterstützung bei der Durchführung von Langzeit- und Standard-EEGs\n\n• Mitbetreuung und Beobachtung der Patientinnen und Patienten während der Untersuchungen\n\n• Unterstützung bei der Vorbereitung und Nachbereitung der Untersuchungsplätze\n\n• Pflege und Bereitstellung von Geräten und Elektroden\n\n• Allgemeine administrative und organisatorische Aufgaben\n\nAnforderungen:\n• Laufendes Studium, vorzugsweise in einem medizinischen, pflegerischen, psychologischen oder naturwissenschaftlichen Bereich\n\n• Interesse an medizinisch-technischen Aufgaben und an der Arbeit mit Patientinnen und Patienten\n\n• Zuverlässige, sorgfältige und selbstständige Arbeitsweise\n\n• Empathisches und bestimmtes Auftreten gegenüber Menschen unterschiedlichen Alters und mit unterschiedlichen Unterstützungsbedürfnissen\n\n• Gute Deutschkenntnisse und gute PC-Anwenderkenntnisse\n\n• Bereitschaft zu regelmässigen Einsätzen am Wochenende und Feiertagen\n (Einsatzzeit: an Wochenend-, Feiertagen jeweils 08:00–12:15 Uhr, unter der Woche nach Absprache 08:00-17:00)\n\nWir bieten:\n• Eine sorgfältige Einführung und Einblicke in die neurophysiologische Diagnostik\n\n• Mitarbeit in einem engagierten und interprofessionellen Team\n\n• Eine sinnvolle und abwechslungsreiche Tätigkeit neben dem Studium\n\nDie Klinik Lengg AG in Zürich ist das Kompetenzzentrum für Epileptologie und neurologische Rehabilitation.\n\nEs ist unser Anspruch, Patientinnen und Patienten mit neurologischen Erkrankungen eine möglichst weitgehende Rehabilitation zu ermöglichen und eine genaue Diagnose und nachhaltige Behandlung von Patientinnen und Patienten mit Epilepsie sicherzustellen. Rund 300 Mitarbeitende engagieren sich menschlich, kompetent, innovativ und zuverlässig dafür, dass unsere Patientinnen und Patienten grösstmögliche Selbständigkeit - und damit ihre Lebensqualität - wiedererlangen. Werden Sie Teil eines unserer interdisziplinären und interprofessionellen Teams."
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.kliniklengg.ch/offene-stellen/studentische-mitarbeit-eeg-assistenz-a/85d78801-67ea-44e2-b1be-d54480439e26",
+      "source": "Klinik Lengg Dedicated Parser (Prospective medium 1008440)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T11:10:30.963Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Bleulerstrasse 60",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.kliniklengg.ch/offene-stellen/studentische-mitarbeit-eeg-assistenz-a/85d78801-67ea-44e2-b1be-d54480439e26",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-22T11:10:30.963Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T11:10:30.963Z"
     },
     {
       "id": "klinik-lengg-327771038068",

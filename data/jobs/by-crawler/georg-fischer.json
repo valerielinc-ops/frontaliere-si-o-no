@@ -1,7 +1,7 @@
 {
   "crawlerKey": "georg-fischer",
-  "assembledAt": "2026-12-20T23:02:13.242Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T11:12:13.177Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "georg-fischer-0e543d38cc53",
@@ -35,7 +35,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Sissach-Basel-Country/EinrichterIn-Gussputzerei--m-w-d-_JR11347",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:57.132Z",
+      "crawledAt": "2026-12-22T11:12:09.679Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -68,10 +68,12 @@
           "usine-de-coulee-m-f-d-georg-fischer-sissach"
         ],
         "en": [
-          "casting-mill-m-f-d-georg-fischer-sissach"
+          "casting-mill-m-f-d-georg-fischer-sissach",
+          "einrichterin-gussputzerei-m-w-d-georg-fischer-ch"
         ],
         "fr": [
-          "usine-de-coulee-m-f-d-georg-fischer-sissach"
+          "usine-de-coulee-m-f-d-georg-fischer-sissach",
+          "einrichterin-gussputzerei-m-w-d-georg-fischer-ch"
         ]
       },
       "salaryMin": 72500,
@@ -90,7 +92,7 @@
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:57.132Z",
+      "validThrough": "2027-01-21T11:12:09.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +127,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Seewis-Graubunden/TeamleiterIn-Spritzguss--m-w-d-_JR11463",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:56.737Z",
+      "crawledAt": "2026-12-22T11:12:09.319Z",
       "addressLocality": "Seewis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -175,7 +177,7 @@
       "postalCode": "7000",
       "streetAddress": "Seewis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:01:56.737Z",
+      "validThrough": "2027-02-09T11:12:09.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +212,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/TeamleiterIn-Produktionsplanung--m-w-d-_JR11512",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:56.362Z",
+      "crawledAt": "2026-12-22T11:12:08.960Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -271,7 +273,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T23:01:56.362Z",
+      "validThrough": "2027-02-11T11:12:08.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -305,7 +307,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/Indirect-Sales---Advisory-Manager-Customer-Experience-Center--m-f-d-_JR11557",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:01:55.979Z",
+      "crawledAt": "2026-12-22T11:12:08.601Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -366,7 +368,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T23:01:55.979Z",
+      "validThrough": "2027-02-15T11:12:08.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +403,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Sissach-Basel-Country/SchichtfhrerIn-Giesserei--m-w-d-_JR10584",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:55.609Z",
+      "crawledAt": "2026-12-22T11:12:08.242Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -426,6 +428,12 @@
       "previousSlugsByLocale": {
         "it": [
           "schichtfuhrerin-giesserei-m-w-d-georg-fischer-ch"
+        ],
+        "en": [
+          "schichtfuhrerin-giesserei-m-w-d-georg-fischer-ch"
+        ],
+        "fr": [
+          "schichtfuhrerin-giesserei-m-w-d-georg-fischer-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T23:08:12.482Z",
@@ -445,7 +453,7 @@
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T23:01:55.609Z",
+      "validThrough": "2027-02-25T11:12:08.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -480,7 +488,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Subingen-Solothurn/IT-Systemadministrator-Werk-Subingen--m-w-d--100-_JR11935",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:55.220Z",
+      "crawledAt": "2026-12-22T11:12:07.883Z",
       "addressLocality": "Subingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -530,7 +538,7 @@
       "postalCode": "4553",
       "streetAddress": "Subingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:01:55.220Z",
+      "validThrough": "2027-03-04T11:12:07.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -565,7 +573,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Sissach-Basel-Country/Diplomand--m-w-d--fr-Masterthesis---Digitale-Fertigungssimulation---Werk-Sissach_JR11856",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:54.761Z",
+      "crawledAt": "2026-12-22T11:12:07.520Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -615,7 +623,7 @@
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:01:54.761Z",
+      "validThrough": "2027-03-04T11:12:07.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -650,7 +658,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Sissach-Basel-Country/AutomatikerIn--m-w-d-_JR11484-1",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:54.367Z",
+      "crawledAt": "2026-12-22T11:12:07.163Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -680,14 +688,16 @@
           "automatiker-m-w-d-im-schichtbetrieb-100-georg-fischer-ch"
         ],
         "en": [
-          "automatikerin-m-w-d-georg-fischer-ch"
+          "automatikerin-m-w-d-georg-fischer-ch",
+          "automatiker-m-w-d-im-schichtbetrieb-100-georg-fischer-ch"
         ],
         "de": [
           "automatikerin-m-w-d-georg-fischer-ch",
           "automatikerin-m-w-d-georg-fischer-sissach"
         ],
         "fr": [
-          "automatikerin-m-w-d-georg-fischer-ch"
+          "automatikerin-m-w-d-georg-fischer-ch",
+          "automatiker-m-w-d-im-schichtbetrieb-100-georg-fischer-ch"
         ]
       },
       "firstSeenAt": "2026-10-16T09:32:14.038Z",
@@ -707,7 +717,7 @@
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:01:54.367Z",
+      "validThrough": "2027-01-21T11:12:07.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -742,7 +752,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Renens-Vaud/Conseiller-de-Vente--h-f-d-_JR11986-1",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-20T23:01:53.988Z",
+      "crawledAt": "2026-12-22T11:12:06.805Z",
       "addressLocality": "Renens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -789,7 +799,7 @@
       "postalCode": "1020",
       "streetAddress": "Renens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:01:53.988Z",
+      "validThrough": "2027-03-09T11:12:06.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -824,7 +834,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/Product-Manager-Tooling-Portfolio--m-f-d-_JR11774",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:01:53.591Z",
+      "crawledAt": "2026-12-22T11:12:06.444Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -885,7 +895,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T23:01:53.591Z",
+      "validThrough": "2027-03-11T11:12:06.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -920,7 +930,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/Product-Manager-Plumbing-Systems--m-f-d-_JR11773-1",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:01:53.217Z",
+      "crawledAt": "2026-12-22T11:12:06.086Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -981,7 +991,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T23:01:53.217Z",
+      "validThrough": "2027-03-11T11:12:06.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1015,7 +1025,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schlatt-Thurgau/Sous-Chef--m-w-d-_JR12053",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:52.818Z",
+      "crawledAt": "2026-12-22T11:12:05.727Z",
       "addressLocality": "Schlatt, Thurgau",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1059,7 +1069,7 @@
       "postalCode": "8252",
       "streetAddress": "Schlatt, Thurgau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T23:01:52.818Z",
+      "validThrough": "2027-03-11T11:12:05.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1093,7 +1103,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Subingen-Solothurn/Schichtleiter--m-w-d--100-_JR11850",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:52.368Z",
+      "crawledAt": "2026-12-22T11:12:05.344Z",
       "addressLocality": "Subingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1143,7 +1153,7 @@
       "postalCode": "4553",
       "streetAddress": "Subingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:01:52.368Z",
+      "validThrough": "2027-03-14T11:12:05.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1178,7 +1188,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Seewis-Graubunden/Logistiker-EFZ-mit-Verantwortung-Berufsbildung-100---m-w-d-_JR12127",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:51.952Z",
+      "crawledAt": "2026-12-22T11:12:04.974Z",
       "addressLocality": "Seewis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1228,7 +1238,7 @@
       "postalCode": "7000",
       "streetAddress": "Seewis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:01:51.952Z",
+      "validThrough": "2027-03-15T11:12:04.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1263,7 +1273,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/EHS-Spezialist--m-w-d-_JR12045",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:51.536Z",
+      "crawledAt": "2026-12-22T11:12:04.615Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1324,7 +1334,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T23:01:51.536Z",
+      "validThrough": "2027-03-17T11:12:04.615Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1359,7 +1369,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/Technische-r-BeraterIn-Haustechnik---Heizung--m-w-d-_JR12134",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:51.151Z",
+      "crawledAt": "2026-12-22T11:12:04.256Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1420,7 +1430,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T23:01:51.151Z",
+      "validThrough": "2027-03-17T11:12:04.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1455,7 +1465,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Seewis-Graubunden/Verfahrenstechniker-Spritzguss-mit-Verantwortung-fr-Berufsbildung-100---m-w-d-_JR12103",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:01:50.723Z",
+      "crawledAt": "2026-12-22T11:12:03.896Z",
       "addressLocality": "Seewis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1505,7 +1515,7 @@
       "postalCode": "7000",
       "streetAddress": "Seewis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:01:50.723Z",
+      "validThrough": "2027-03-15T11:12:03.896Z",
       "validThroughSource": "last-observed-window"
     }
   ]
