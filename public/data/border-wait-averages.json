@@ -1,60 +1,74 @@
 {
+  "au-lustenau": {
+    "evening": "0-4 min",
+    "eveningSamples": 2
+  },
   "bardonnex": {
-    "evening": "2 min",
-    "eveningSamples": 1
+    "evening": "1-2 min",
+    "eveningSamples": 2
   },
   "basel-weil-am-rhein-autostrada-a2-a5": {
-    "evening": "2 min",
-    "eveningSamples": 1
+    "evening": "0-2 min",
+    "eveningSamples": 2
+  },
+  "basel-weil-am-rhein-freiburgerstrasse": {
+    "evening": "0-2 min",
+    "eveningSamples": 2
   },
   "basel-weil-am-rhein-hiltalingerstrasse": {
-    "evening": "11 min",
-    "eveningSamples": 1
+    "evening": "9-11 min",
+    "eveningSamples": 2
   },
   "chiasso-centro": {
-    "evening": "5 min",
-    "eveningSamples": 1
+    "evening": "1-5 min",
+    "eveningSamples": 2
   },
   "chiasso-strada": {
     "morning": "0-5 min",
     "morningSamples": 2
   },
   "diepoldsau-hohenems": {
-    "evening": "2 min",
-    "eveningSamples": 1
+    "evening": "0-2 min",
+    "eveningSamples": 2
+  },
+  "ferney-voltaire-grand-saconnex": {
+    "evening": "0-2 min",
+    "eveningSamples": 2
   },
   "gaggiolo": {
     "morning": "1-3 min",
-    "morningSamples": 2
+    "morningSamples": 2,
+    "evening": "0-5 min",
+    "eveningSamples": 2
   },
   "gottmadingen-thayngen-autostrada-a81-a4": {
-    "evening": "3 min",
-    "eveningSamples": 1
+    "evening": "2-3 min",
+    "eveningSamples": 2
   },
   "haag-bendern": {
-    "evening": "2 min",
-    "eveningSamples": 1
+    "evening": "0-2 min",
+    "eveningSamples": 2
   },
   "konstanz-kreuzlingen": {
-    "evening": "8 min",
-    "eveningSamples": 1
+    "evening": "8-10 min",
+    "eveningSamples": 2
   },
   "konstanz-tagerwilen-autostrada-b33n-a7": {
-    "evening": "3 min",
-    "eveningSamples": 1
+    "evening": "3-7 min",
+    "eveningSamples": 2
   },
   "konstanz-tagerwilen-gottlieber-strasse": {
-    "evening": "2 min",
-    "eveningSamples": 1
+    "evening": "0-2 min",
+    "eveningSamples": 2
   },
   "oria-gandria": {
-    "evening": "3 min",
-    "eveningSamples": 1
+    "evening": "0-3 min",
+    "eveningSamples": 2
   },
   "ponte-tresa": {
     "morning": "0-7 min",
     "morningSamples": 2,
     "evening": "3 min",
-    "eveningSamples": 1
+    "eveningSamples": 2
   }
 }
