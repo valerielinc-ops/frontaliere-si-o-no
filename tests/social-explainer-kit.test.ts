@@ -272,7 +272,7 @@ describe('composizione: copione → HTML + piano', () => {
     const aligned = fakeAligned(script);
     const portrait = composeExplainer(script, aligned);
     const landscape = composeExplainer(script, aligned, { format: 'landscape' });
-    const sceneTypes = new Set(['ranking', 'document', 'follow']);
+    const sceneTypes = new Set(['hook', 'ranking', 'document', 'follow']);
     expect(portrait.plan.captions.some((group) => group.prominent)).toBe(true);
     expect(portrait.plan.captions).toHaveLength(landscape.plan.captions.length);
     expect([...portrait.html.matchAll(/class="cw" id="w(\d+)"/gu)].map((match) => Number(match[1])))
@@ -281,6 +281,22 @@ describe('composizione: copione → HTML + piano', () => {
       expect(Boolean(prominent)).toBe(sceneTypes.has(script.scenes[aligned.words[group.words[0].i].scene].type));
       expect(group).toEqual(landscape.plan.captions[index]);
     });
+    expect(portrait.plan.scenes[0].beats.frameZeroTitle).toBe(true);
+    expect(portrait.plan.scenes[0].beats.words.every((t: number) => t === 0)).toBe(true);
+    expect(portrait.plan.captions[0].start).toBeGreaterThan(0);
+  });
+
+  it('usa le clausole del gancio articolo nel collage, dopo il titolo al fotogramma zero', () => {
+    const script = normalizeScript(example('article-vecchio-o-nuovo'));
+    const aligned = fakeAligned(script);
+    const attuale = composeExplainer(script, aligned);
+    const collage = composeExplainer(script, aligned, { theme: 'collage' });
+    expect(attuale.plan.captions[0].prominent).toBeUndefined();
+    expect(collage.plan.captions[0].prominent).toBe(true);
+    expect(collage.plan.captions[0].start).toBe(attuale.plan.captions[0].start);
+    expect(collage.plan.captions[0].start).toBeGreaterThan(0);
+    expect(collage.plan.scenes[0].beats.frameZeroTitle).toBe(true);
+    expect(collage.plan.scenes[0].beats.words.every((t: number) => t === 0)).toBe(true);
   });
 
   it('è deterministica: stesso input, stessi byte', () => {

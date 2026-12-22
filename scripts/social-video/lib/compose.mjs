@@ -132,12 +132,13 @@ const CLAUSE_SCENES = {
   job: new Set(['ranking', 'document', 'follow']),
 };
 
-function captionMarkup(words, groups, scenes, clauseScenes) {
+function captionMarkup(words, groups, scenes, clauseScenes, prominentHook) {
   const plan = [];
   const html = groups.map((idxs, g) => {
     const text = idxs.map((k) => words[k].text).join(' ');
     const scene = scenes[words[idxs[0]].scene];
-    const prominent = clauseScenes?.has(scene.type) === true;
+    const prominent = clauseScenes?.has(scene.type) === true
+      || (prominentHook && scene.type === 'hook' && words[idxs[0]].start > 0);
     const f = fitText(text, { font: FONTS.display700, maxWidth: prominent ? 626 : 612, maxLines: 2, maxSize: prominent ? 72 : 58, minSize: 44 });
     // righe come le ha calcolate la misura: niente a-capo del browser
     let pos = 0;
@@ -315,7 +316,9 @@ export function composeExplainer(script, aligned, opts = {}) {
 
   // ── didascalie ───────────────────────────────────────────────────────────
   const groups = captionGroups(words);
-  const caps = captionMarkup(words, groups, scenes, format === 'portrait' ? CLAUSE_SCENES[script.kind] : undefined);
+  const portrait = format === 'portrait';
+  const prominentHook = portrait && (script.kind === 'job' || (script.kind === 'article' && theme === 'collage'));
+  const caps = captionMarkup(words, groups, scenes, portrait ? CLAUSE_SCENES[script.kind] : undefined, prominentHook);
 
   // ── scenario ─────────────────────────────────────────────────────────────
   const QPERIOD = 4.5;
