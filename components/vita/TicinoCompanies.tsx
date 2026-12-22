@@ -20,8 +20,12 @@ interface Company {
  name: string;
  sector: string;
  employees: number;
- city: string;
- coordinates: [number, number];
+ /** Assente quando nessuna fonte dice la sede: non si sostituisce con un default. */
+ city?: string;
+ /** Cantone del registro crawler; le voci curate in questo file sono ticinesi. */
+ canton?: string;
+ /** Assente insieme a `city`: senza sede non c'è marker sulla mappa. */
+ coordinates?: [number, number];
  website?: string;
  careersUrl?: string;
  description: string;
@@ -242,6 +246,7 @@ type ExternalCompanyRaw = {
  sector?: string;
  employees?: number;
  city?: string;
+ canton?: string;
  website?: string;
  description?: string;
  coordinates?: [number, number];
@@ -288,28 +293,30 @@ const inferSector = (name: string, website = ''): string => {
 };
 
 const cityCoordsMap: Record<string, [number, number]> = companies.reduce((acc, company) => {
- const key = normalizeTextKey(company.city);
- if (!acc[key]) acc[key] = company.coordinates;
+ const key = normalizeTextKey(company.city || '');
+ if (key && company.coordinates && !acc[key]) acc[key] = company.coordinates;
  return acc;
 }, {} as Record<string, [number, number]>);
 
 const toCompany = (raw: ExternalCompanyRaw): Company | null => {
  const name = String(raw?.name || '').trim();
  if (!name) return null;
- const city = String(raw?.city || 'Lugano').trim();
- const cityKey = normalizeTextKey(city);
+ const city = String(raw?.city || '').trim() || undefined;
+ const canton = String(raw?.canton || '').trim() || undefined;
  const sector = String(raw?.sector || inferSector(name, raw?.website || '')).trim();
  const employees = Number.isFinite(raw?.employees) && Number(raw?.employees) > 0 ? Number(raw?.employees) : 50;
  const coordinates =
  Array.isArray(raw?.coordinates) && raw.coordinates.length === 2
  ? raw.coordinates
- : cityCoordsMap[cityKey] || FALLBACK_COORDS;
+ : city
+ ? cityCoordsMap[normalizeTextKey(city)] || FALLBACK_COORDS
+ : undefined;
  const website = raw?.website ? String(raw.website).trim() : undefined;
  const description =
  String(raw?.description || '').trim() ||
  `${name} è un'azienda con presenza in Ticino.`;
 
- return { name, sector, employees, city, coordinates, website, description };
+ return { name, sector, employees, city, canton, coordinates, website, description };
 };
 
 const externalCompaniesRaw: ExternalCompanyRaw[] = [
@@ -327,10 +334,11 @@ const allCompanies: Company[] = (() => {
  // Deduplication keeps the first occurrence, so richer entries win.
  const merged = [...companies, ...externalCompanies, ...crawlerCompanies];
  const seen = new Set<string>();
+ const seenNames = new Set<string>();
  const deduped: Company[] = [];
  for (const company of merged) {
  const nameKey = normalizeTextKey(company.name);
- const cityKey = normalizeTextKey(company.city);
+ const cityKey = normalizeTextKey(company.city || '');
  const hostKey = (() => {
  try {
  return company.website ? new URL(company.website).hostname.replace(/^www\./, '').toLowerCase() : '';
@@ -340,7 +348,10 @@ const allCompanies: Company[] = (() => {
  })();
  const dedupeKey = hostKey ? `host:${hostKey}` : `${nameKey}|${cityKey}`;
  if (seen.has(dedupeKey)) continue;
+ // Senza sito e senza sede resta solo il nome: se c'è già, la voce più ricca vince.
+ if (!hostKey && !cityKey && seenNames.has(nameKey)) continue;
  seen.add(dedupeKey);
+ seenNames.add(nameKey);
  deduped.push(company);
  }
  return deduped;
@@ -654,8 +665,9 @@ const TicinoCompanies: React.FC = () => {
  description: company.description,
  address: {
  '@type': 'PostalAddress',
- addressLocality: company.city,
- addressRegion: 'TI',
+ ...(company.city
+ ? { addressLocality: company.city, addressRegion: company.canton || 'TI' }
+ : {}),
  addressCountry: 'CH',
  },
  numberOfEmployees: {
@@ -700,7 +712,7 @@ const TicinoCompanies: React.FC = () => {
  let result = allCompanies.filter(c => {
  const matchSearch = !searchQuery || 
  c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
- c.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
+ (c.city || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
  c.sector.toLowerCase().includes(searchQuery.toLowerCase());
  const matchSector = selectedSector === 'Tutti' || c.sector === selectedSector;
  const matchEmployees = c.employees >= minEmployees;
@@ -712,7 +724,7 @@ const TicinoCompanies: React.FC = () => {
  let cmp = 0;
  if (sortBy === 'employees') cmp = a.employees - b.employees;
  else if (sortBy === 'name') cmp = a.name.localeCompare(b.name);
- else if (sortBy === 'city') cmp = a.city.localeCompare(b.city);
+ else if (sortBy === 'city') cmp = (a.city || '').localeCompare(b.city || '');
  return sortDesc ? -cmp : cmp;
  });
 
@@ -869,10 +881,12 @@ const TicinoCompanies: React.FC = () => {
  <Users size={12} />
  <span className="font-bold">{company.employees.toLocaleString('it-IT')}</span>
  </div>
+ {company.city && (
  <div className="flex items-center gap-1 text-muted">
  <MapPin size={12} />
  <span>{company.city}</span>
  </div>
+ )}
  {company.website && (
  <a href={company.website} target="_blank" rel="noopener noreferrer"
  className="flex items-center gap-1 text-accent hover:text-accent font-semibold no-underline">
@@ -904,7 +918,7 @@ const TicinoCompanies: React.FC = () => {
  <div className="w-full lg:w-[55%] xl:w-[60%] lg:sticky lg:top-4 lg:self-start">
  <div className="rounded-2xl overflow-hidden border-2 border-edge shadow-lg" tabIndex={0} aria-label="Mappa aziende in Ticino">
  <MapCanvas center={mapCenter} zoom={10} height="min(600px,70vh)">
- {filtered.map((company) => (
+ {filtered.map((company) => company.coordinates && (
  <Marker key={company.name} position={company.coordinates} icon={createCompanyIcon(company.sector, company.employees, hoveredCompany === company.name)}>
  <Popup maxWidth={300}>
  <div className="p-1">
@@ -925,10 +939,12 @@ const TicinoCompanies: React.FC = () => {
  <span className="text-muted">{t('companies.totalEmployees')}</span>
  <span className="font-bold text-strong">{company.employees.toLocaleString('it-IT')}</span>
  </div>
+ {company.city && (
  <div className="flex justify-between">
  <span className="text-muted">{t('companies.sortCity')}</span>
  <span className="font-bold text-strong">{company.city}</span>
  </div>
+ )}
  </div>
  {companyJobsCount(company.name) > 0 && (
  <a

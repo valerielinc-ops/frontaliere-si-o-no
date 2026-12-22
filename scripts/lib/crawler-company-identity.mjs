@@ -166,10 +166,9 @@ function tally(values) {
  * stesso avrebbe scelto.
  *
  * `city`/`canton` sono la coppia piu' frequente fra le localita' degli
- * annunci, che i crawler prospected pubblicano solo source-backed: una sede
- * vera e' meglio del ripiego «Lugano, TI» che il generatore usava per ogni
- * crawler senza voce in COMPANY_HQ (misurato il 2026-10-24: 34 voci su 34 dei
- * crawler prospected, fra cui CSEM a Neuchatel e Opus a Berna).
+ * annunci, che i crawler prospected pubblicano solo source-backed. Vuote quando
+ * nessun annuncio porta una coppia valida: il generatore allora conserva la voce
+ * gia' registrata o lascia i campi assenti, senza un valore di ripiego.
  *
  * @param {ReadonlyArray<{ company?: string, companyDomain?: string, addressLocality?: string, location?: string, canton?: string }>} jobs
  * @returns {{
