@@ -2,13 +2,18 @@ name: Prospector Common Crawl ATS historical census dry
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: Operazione censimento ATS
+        type: choice
+        default: dry
+        options:
+          - dry
+          - publish-observed
       receipt_json:
         description: JSON delle ricevute storiche attestate
-        required: true
         type: string
       receipt_sha256:
         description: SHA-256 dei byte JSON
-        required: true
         type: string
 
 permissions:
@@ -20,7 +25,7 @@ concurrency:
 
 jobs:
   historical-dry:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.mode == 'dry'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -46,3 +51,30 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$RECEIPT_JSON" | timeout 420s python -B scripts/lib/prospector/commoncrawl_parquet_census.py
+  publish-observed:
+    if: github.repository == 'valerielinc-ops/frontaliere-si-o-no' && github.ref == 'refs/heads/main' && inputs.mode == 'publish-observed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/prospect-publish-commoncrawl-ats.mjs
+            /scripts/prospect-refresh-overture.mjs
+            /scripts/lib/is-invoked-directly.mjs
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/prospector/sources/overture.mjs
+            /scripts/lib/prospector/sources/commoncrawl-ats-publication.mjs
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Publish the attested historical aggregate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/prospect-publish-commoncrawl-ats.mjs
