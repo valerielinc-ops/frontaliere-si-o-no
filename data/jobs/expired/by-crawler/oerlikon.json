@@ -113,12 +113,12 @@
         "inbetriebnahme-gn-engineer-oerlikon-ch"
       ],
       "en": [
-        "inbetriebnahme-gn-engineer-oerlikon-ch",
-        "inbetriebnahme-gn-engineer-oerlikon-wohlen"
+        "inbetriebnahme-gn-engineer-oerlikon-wohlen",
+        "inbetriebnahme-gn-engineer-oerlikon-ch"
       ],
       "fr": [
-        "inbetriebnahme-gn-engineer-oerlikon-ch",
-        "inbetriebnahme-gn-engineer-oerlikon-wohlen"
+        "inbetriebnahme-gn-engineer-oerlikon-wohlen",
+        "inbetriebnahme-gn-engineer-oerlikon-ch"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -126,7 +126,7 @@
         "inbetriebnahme-gn-engineer-oerlikon-ch-34206852": "AG"
       },
       "en": {
-        "inbetriebnahme-gn-engineer-oerlikon-ch": "AG"
+        "inbetriebnahme-gn-engineer-oerlikon-ch-34206852": "AG"
       },
       "de": {
         "inbetriebnahme-gn-ingenieur-oerlikon-wohlen": "AG",
@@ -134,7 +134,7 @@
         "inbetriebnahme-gn-engineer-oerlikon-wohlen-ec69d00a": "AG"
       },
       "fr": {
-        "inbetriebnahme-gn-engineer-oerlikon-ch": "AG"
+        "inbetriebnahme-gn-engineer-oerlikon-ch-34206852": "AG"
       }
     },
     "postalCode": "5610",
@@ -1494,9 +1494,9 @@
         "konstrukteur-gn-oerlikon-wohlen",
         "service-technician-gn-oerlikon-wohlen-3249bcf8",
         "tecnico-di-servizio-gn-oerlikon-wohlen",
-        "servicetechniker-gn-oerlikon-ch",
         "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3",
-        "technicien-des-services-gn-oerlikon-wohlen"
+        "technicien-des-services-gn-oerlikon-wohlen",
+        "servicetechniker-gn-oerlikon-ch"
       ],
       "de": [
         "servicetechniker-gn-oerlikon-ch-76470050",
@@ -1509,8 +1509,8 @@
         "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3",
         "technicien-des-services-gn-oerlikon-wohlen-4632585a",
         "tecnico-di-servizio-gn-oerlikon-wohlen",
-        "servicetechniker-gn-oerlikon-ch",
-        "service-technician-gn-oerlikon-wohlen"
+        "service-technician-gn-oerlikon-wohlen",
+        "servicetechniker-gn-oerlikon-ch"
       ]
     },
     "postalCode": "9496",
@@ -1533,7 +1533,8 @@
       "en": {
         "konstrukteur-gn-oerlikon-wohlen": "AG",
         "service-technician-gn-oerlikon-wohlen-3249bcf8": "AG",
-        "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3": "AG"
+        "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3": "AG",
+        "servicetechniker-gn-oerlikon-ch-76470050": "AG"
       },
       "de": {
         "servicetechniker-gn-oerlikon-ch-76470050": "AG",
@@ -1541,7 +1542,8 @@
       },
       "fr": {
         "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3": "AG",
-        "technicien-des-services-gn-oerlikon-wohlen-4632585a": "AG"
+        "technicien-des-services-gn-oerlikon-wohlen-4632585a": "AG",
+        "servicetechniker-gn-oerlikon-ch-76470050": "AG"
       }
     }
   },

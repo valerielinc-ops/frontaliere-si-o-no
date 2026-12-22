@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pks-bewerbung-ch",
-  "assembledAt": "2026-12-21T21:19:01.896Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:22:37.191Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "pks-bewerbung-ch-a08c935471a7",
@@ -34,7 +34,7 @@
       "url": "https://www.pks-personal.ch/stellen/hr-generalistin-80-100-ihr-einstieg-in-die-hr-digitalisierung/basel/hrm/91824262",
       "source": "pks-bewerbung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:56.601Z",
+      "crawledAt": "2026-12-22T10:21:53.919Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -65,13 +65,15 @@
           "hr-generalist-in-80-100-ihr-einstieg-in-die-hr-digitalisierung-als-abacus-consultant-hr"
         ],
         "en": [
-          "hr-generalistin-80-100-ihr-einstieg-in-die-hr-digitalisierung-als-abacus-consultant-pks-bewerbung-binningen"
+          "hr-generalistin-80-100-ihr-einstieg-in-die-hr-digitalisierung-als-abacus-consultant-pks-bewerbung-binningen",
+          "hr-generalist-in-80-100-ihr-einstieg-in-die-hr-digitalisierung-als-abacus-consultant-hr"
         ],
         "de": [
           "hr-generalistin-80-100-ihr-einstieg-in-die-hr-digitalisierung-als-abacus-consultant-4102"
         ],
         "fr": [
-          "hr-generalistin-80-100-ihr-einstieg-in-die-hr-digitalisierung-als-abacus-consultant-pks-bewerbung-binningen"
+          "hr-generalistin-80-100-ihr-einstieg-in-die-hr-digitalisierung-als-abacus-consultant-pks-bewerbung-binningen",
+          "hr-generalist-in-80-100-ihr-einstieg-in-die-hr-digitalisierung-als-abacus-consultant-hr"
         ]
       },
       "firstSeenAt": "2026-11-17T09:38:11.580Z",
@@ -89,7 +91,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:18:56.601Z",
+      "validThrough": "2027-02-15T10:21:53.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +125,7 @@
       "url": "https://www.pks-personal.ch/stellen/hr-business-partner-80-90-m-w-d/basel/hrm/557f54ba",
       "source": "pks-bewerbung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:56.598Z",
+      "crawledAt": "2026-12-22T10:21:53.917Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -153,10 +155,12 @@
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen"
         ],
         "en": [
-          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen"
+          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
+          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
         ],
         "fr": [
-          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen"
+          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
+          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
         ]
       },
       "previousSlugs": [
@@ -179,7 +183,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:18:56.598Z",
+      "validThrough": "2027-02-26T10:21:53.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -213,7 +217,7 @@
       "url": "https://www.pks-personal.ch/stellen/payroll-specialist-schweiz-80-100-de-fr/basel/hrm/b7f28e8c",
       "source": "pks-bewerbung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:18:56.593Z",
+      "crawledAt": "2026-12-22T10:21:53.915Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -241,7 +245,11 @@
           "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102"
         ],
         "en": [
-          "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-pks-bewerbung-binningen"
+          "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-pks-bewerbung-binningen",
+          "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102"
+        ],
+        "fr": [
+          "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102"
         ]
       },
       "previousSlugs": [
@@ -263,7 +271,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:18:56.593Z",
+      "validThrough": "2027-03-19T10:21:53.915Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "dekra-arbeit-ch",
   "label": "DEKRA Arbeit Schweiz AG",
-  "generatedAt": "2026-12-21T21:19:40.706Z",
+  "generatedAt": "2026-12-22T10:22:28.438Z",
   "total": 8,
   "discovered": 9,
   "parsed": 8,
@@ -90,10 +90,10 @@
   "updatedCount": 7,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 24061,
-  "avgDurationMs": 24061,
+  "durationMs": 21701,
+  "avgDurationMs": 21701,
   "durationHistory": [
-    24061
+    21701
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -109,7 +109,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/mitarbeit-gartenunterhalt-job-in-oberriet/1662bd08-6ef0-46ed-9b40-8eeefad2f710?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:19:33.061Z",
+      "crawledAt": "2026-12-22T10:22:23.852Z",
       "addressLocality": "Oberriet",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -132,7 +132,7 @@
       "salaryMax": 87000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:19:33.061Z",
+      "validThrough": "2027-03-19T10:22:23.852Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -154,7 +154,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/heizungsinstallateur-efz-%e2%80%93-sanitaer-heizung-100-prozent--job-in-grabs/13e96cbc-1622-4d70-84b8-7532bd9daad3?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:19:33.059Z",
+      "crawledAt": "2026-12-22T10:22:23.851Z",
       "addressLocality": "Grabs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -177,7 +177,7 @@
       "salaryMax": 102000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:19:33.059Z",
+      "validThrough": "2027-03-08T10:22:23.851Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -199,7 +199,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:19:33.056Z",
+      "crawledAt": "2026-12-22T10:22:23.850Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -222,7 +222,7 @@
       "salaryMax": 102000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:19:33.056Z",
+      "validThrough": "2027-03-06T10:22:23.850Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -244,7 +244,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:19:33.054Z",
+      "crawledAt": "2026-12-22T10:22:23.849Z",
       "addressLocality": "Sevelen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -267,7 +267,7 @@
       "salaryMax": 102000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T21:19:33.054Z",
+      "validThrough": "2027-03-21T10:22:23.849Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -289,7 +289,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-als-servicetechniker-job-in-duebendorf/0548f298-3153-48ad-91a4-4e6dddabb689?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:19:33.052Z",
+      "crawledAt": "2026-12-22T10:22:23.848Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -312,7 +312,7 @@
       "salaryMax": 126000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:19:33.052Z",
+      "validThrough": "2027-03-08T10:22:23.848Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -334,7 +334,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:19:33.049Z",
+      "crawledAt": "2026-12-22T10:22:23.847Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -357,7 +357,7 @@
       "salaryMax": 110500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T21:19:33.049Z",
+      "validThrough": "2027-03-13T10:22:23.847Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -379,7 +379,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/inbetriebnahme-montage-spezialist-maschinenbau-job-in-buchs/02f71f51-a5e8-4e81-bfa4-b370120f15c8?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:19:33.041Z",
+      "crawledAt": "2026-12-22T10:22:23.844Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -402,7 +402,7 @@
       "salaryMax": 102000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:19:33.041Z",
+      "validThrough": "2027-03-12T10:22:23.844Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -427,7 +427,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/dachspengler-job-in-domat-ems/1972d39b-14cb-4aa2-8dcd-643bd8476ceb?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:19:33.063Z",
+      "crawledAt": "2026-12-22T10:22:23.853Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -450,7 +450,7 @@
       "salaryMax": 102000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:19:33.063Z",
+      "validThrough": "2027-03-09T10:22:23.853Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -461,5 +461,5 @@
       }
     }
   ],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

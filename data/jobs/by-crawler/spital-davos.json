@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-davos",
-  "assembledAt": "2026-12-20T22:51:51.319Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T10:12:07.941Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "spital-davos-5a7dd002f54a",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/366/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:37.317Z",
+      "crawledAt": "2026-12-22T10:12:00.904Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -97,6 +97,12 @@
         "it": [
           "unterassistent-in-chirurgie-orthopadie-100-spital-davos-ch",
           "unterassistent-in-chirurgie-orthopala-100-spital-davos-davos"
+        ],
+        "en": [
+          "unterassistent-in-chirurgie-orthopadie-100-spital-davos-ch"
+        ],
+        "fr": [
+          "unterassistent-in-chirurgie-orthopadie-100-spital-davos-ch"
         ]
       },
       "firstSeenAt": "2026-04-13T11:17:52.799Z",
@@ -116,7 +122,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:37.317Z",
+      "validThrough": "2027-01-21T10:12:00.904Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -150,7 +156,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/416/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:36.631Z",
+      "crawledAt": "2026-12-22T10:12:00.201Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -210,6 +216,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistent-in-sportmedizin-100-spital-davos-ch"
+        ],
+        "en": [
+          "unterassistent-in-sportmedizin-100-spital-davos-ch"
+        ],
+        "fr": [
+          "unterassistent-in-sportmedizin-100-spital-davos-ch"
         ]
       },
       "firstSeenAt": "2026-04-13T11:17:51.806Z",
@@ -229,7 +241,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:36.631Z",
+      "validThrough": "2027-01-21T10:12:00.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -263,7 +275,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/369/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:35.922Z",
+      "crawledAt": "2026-12-22T10:11:59.477Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -326,6 +338,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistent-in-innere-medizin-100-spital-davos-ch"
+        ],
+        "en": [
+          "unterassistent-in-innere-medizin-100-spital-davos-ch"
+        ],
+        "fr": [
+          "unterassistent-in-innere-medizin-100-spital-davos-ch"
         ]
       },
       "firstSeenAt": "2026-04-13T11:17:51.005Z",
@@ -345,7 +363,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:35.922Z",
+      "validThrough": "2027-01-21T10:11:59.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +397,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/613/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:35.237Z",
+      "crawledAt": "2026-12-22T10:11:58.770Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -443,7 +461,11 @@
           "sostanza-in-anestesia-100-spital-davos-davos"
         ],
         "en": [
-          "subassistance-in-anaesthesia-100-spital-davos-davos"
+          "subassistance-in-anaesthesia-100-spital-davos-davos",
+          "unterassistent-in-anasthesie-100-spital-davos-ch"
+        ],
+        "fr": [
+          "unterassistent-in-anasthesie-100-spital-davos-ch"
         ]
       },
       "firstSeenAt": "2026-04-13T11:17:45.941Z",
@@ -463,7 +485,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:35.237Z",
+      "validThrough": "2027-01-21T10:11:58.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -497,7 +519,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/704/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:34.543Z",
+      "crawledAt": "2026-12-22T10:11:58.051Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -529,6 +551,9 @@
         ],
         "fr": [
           "rettungssanitater-in-sommersaison-2027-50-100-spital-davos-ch"
+        ],
+        "en": [
+          "rettungssanitater-in-sommersaison-2027-50-100-spital-davos-ch"
         ]
       },
       "firstSeenAt": "2026-04-15T10:40:34.380Z",
@@ -548,7 +573,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:34.543Z",
+      "validThrough": "2027-01-21T10:11:58.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -582,7 +607,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/724/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:33.873Z",
+      "crawledAt": "2026-12-22T10:11:57.343Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -645,7 +670,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:33.873Z",
+      "validThrough": "2027-01-21T10:11:57.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -679,7 +704,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/733/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:33.205Z",
+      "crawledAt": "2026-12-22T10:11:56.633Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -747,7 +772,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:33.205Z",
+      "validThrough": "2027-01-21T10:11:56.633Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -781,7 +806,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/734/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:32.517Z",
+      "crawledAt": "2026-12-22T10:11:55.875Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -835,7 +860,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:32.517Z",
+      "validThrough": "2027-01-21T10:11:55.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -869,7 +894,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/736/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:31.774Z",
+      "crawledAt": "2026-12-22T10:11:55.122Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -898,6 +923,12 @@
       "previousSlugsByLocale": {
         "it": [
           "medizinische-r-praxisassistent-in-60-100-wintersaison-2027-28-spital-davos-ch"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-60-100-wintersaison-2027-28-spital-davos-ch"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-60-100-wintersaison-2027-28-spital-davos-ch"
         ]
       },
       "firstSeenAt": "2026-09-25T15:02:16.204Z",
@@ -917,7 +948,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:31.774Z",
+      "validThrough": "2027-01-21T10:11:55.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -951,7 +982,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/737/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:31.046Z",
+      "crawledAt": "2026-12-22T10:11:54.426Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1015,7 +1046,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:31.046Z",
+      "validThrough": "2027-01-21T10:11:54.426Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1049,7 +1080,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/749/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:30.355Z",
+      "crawledAt": "2026-12-22T10:11:53.741Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1105,7 +1136,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:51:30.355Z",
+      "validThrough": "2027-01-23T10:11:53.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1139,7 +1170,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/735/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:29.658Z",
+      "crawledAt": "2026-12-22T10:11:53.253Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1195,7 +1226,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:51:29.658Z",
+      "validThrough": "2027-02-01T10:11:53.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1229,7 +1260,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/729/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:28.982Z",
+      "crawledAt": "2026-12-22T10:11:52.515Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1260,6 +1291,12 @@
         "it": [
           "mitarbeiter-in-mahlzeitendienst-im-stundenlohn-pensum-ca-20-spital-davos-ch",
           "mitarbeiter-in-mahlzeitendienst-im-stundenlohn-pensum-ca-20-bewerbungsmanagement-spital"
+        ],
+        "en": [
+          "mitarbeiter-in-mahlzeitendienst-im-stundenlohn-pensum-ca-20-spital-davos-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-mahlzeitendienst-im-stundenlohn-pensum-ca-20-spital-davos-ch"
         ]
       },
       "firstSeenAt": "2026-08-07T01:16:49.891Z",
@@ -1279,7 +1316,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:28.982Z",
+      "validThrough": "2027-01-21T10:11:52.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1313,7 +1350,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/751/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:28.291Z",
+      "crawledAt": "2026-12-22T10:11:51.810Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1375,7 +1412,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:51:28.291Z",
+      "validThrough": "2027-02-20T10:11:51.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1409,7 +1446,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/752/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:27.576Z",
+      "crawledAt": "2026-12-22T10:11:51.097Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1463,7 +1500,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:51:27.576Z",
+      "validThrough": "2027-02-09T10:11:51.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1497,7 +1534,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/721/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:26.914Z",
+      "crawledAt": "2026-12-22T10:11:50.330Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1550,7 +1587,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:51:26.914Z",
+      "validThrough": "2027-02-11T10:11:50.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1584,7 +1621,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/756/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:26.225Z",
+      "crawledAt": "2026-12-22T10:11:49.648Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1638,7 +1675,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:51:26.225Z",
+      "validThrough": "2027-02-22T10:11:49.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1672,7 +1709,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/757/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:25.527Z",
+      "crawledAt": "2026-12-22T10:11:48.900Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1726,7 +1763,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:51:25.527Z",
+      "validThrough": "2027-02-22T10:11:48.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1760,7 +1797,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/758/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:24.826Z",
+      "crawledAt": "2026-12-22T10:11:48.213Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1814,7 +1851,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:51:24.826Z",
+      "validThrough": "2027-02-22T10:11:48.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1848,7 +1885,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/759/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:24.127Z",
+      "crawledAt": "2026-12-22T10:11:47.513Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1902,7 +1939,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:51:24.127Z",
+      "validThrough": "2027-02-22T10:11:47.513Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1936,7 +1973,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/760/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:23.459Z",
+      "crawledAt": "2026-12-22T10:11:46.821Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1990,7 +2027,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:51:23.459Z",
+      "validThrough": "2027-02-22T10:11:46.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2024,7 +2061,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/761/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:22.729Z",
+      "crawledAt": "2026-12-22T10:11:46.088Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -2078,7 +2115,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:51:22.729Z",
+      "validThrough": "2027-02-22T10:11:46.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2112,7 +2149,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/763/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:22.028Z",
+      "crawledAt": "2026-12-22T10:11:45.408Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -2166,7 +2203,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:51:22.028Z",
+      "validThrough": "2027-03-09T10:11:45.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2200,7 +2237,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/765/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:21.285Z",
+      "crawledAt": "2026-12-22T10:11:44.718Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -2248,6 +2285,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-patienten-und-bettendisposition-20-40-spital-davos-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-patienten-und-bettendisposition-20-40-spital-davos-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-patienten-und-bettendisposition-20-40-spital-davos-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T13:30:26.132Z",
@@ -2267,7 +2310,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:51:21.285Z",
+      "validThrough": "2027-03-16T10:11:44.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2301,7 +2344,7 @@
       "url": "https://recruitingapp-2966.umantis.com/Vacancies/742/Description/1",
       "source": "Spital Davos Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:51:20.606Z",
+      "crawledAt": "2026-12-22T10:11:43.990Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -2355,7 +2398,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:51:20.606Z",
+      "validThrough": "2027-01-21T10:11:43.990Z",
       "validThroughSource": "last-observed-window"
     }
   ]

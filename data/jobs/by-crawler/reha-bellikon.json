@@ -1,7 +1,7 @@
 {
   "crawlerKey": "reha-bellikon",
-  "assembledAt": "2026-12-20T22:53:01.206Z",
-  "runId": "179780217429963369",
+  "assembledAt": "2026-12-22T10:13:52.137Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "reha-bellikon-2c8e28aaabc9",
@@ -35,7 +35,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Freiwillige-Mitarbeitende-im-Bereich-Interne-Patientenbegleitung-ehrenamtlich/ccae8bed-5e5a-4a28-84ad-c52eaf13a6e6",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:52.671Z",
+      "crawledAt": "2026-12-22T10:13:02.575Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -100,6 +100,12 @@
         ],
         "de": [
           "freiwillige-mitarbeitende-im-bereich-interne-patientenbegleitung-ehrenamtlich-rehaklinik-bellikon-bellikon"
+        ],
+        "en": [
+          "freiwillige-mitarbeitende-im-bereich-interne-patientenbegleitung-ehrenamtlich-reha"
+        ],
+        "fr": [
+          "freiwillige-mitarbeitende-im-bereich-interne-patientenbegleitung-ehrenamtlich-reha"
         ]
       },
       "firstSeenAt": "2026-05-19T14:36:48.640Z",
@@ -118,7 +124,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:52:52.671Z",
+      "validThrough": "2027-01-21T10:13:02.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -153,7 +159,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Freiwillige-Mitarbeitende-im-Bereich-Begleitung-extern-ehrenamtlich/31674ecb-d45a-4c69-b03e-8c28c7cce989",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:52.292Z",
+      "crawledAt": "2026-12-22T10:13:02.192Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -214,6 +220,12 @@
       "previousSlugsByLocale": {
         "it": [
           "freiwillige-mitarbeitende-im-bereich-begleitung-extern-ehrenamtlich-reha-bellikon-bellikon"
+        ],
+        "en": [
+          "freiwillige-mitarbeitende-im-bereich-begleitung-extern-ehrenamtlich-reha-bellikon-bellikon"
+        ],
+        "fr": [
+          "freiwillige-mitarbeitende-im-bereich-begleitung-extern-ehrenamtlich-reha-bellikon-bellikon"
         ]
       },
       "firstSeenAt": "2026-05-19T14:36:48.169Z",
@@ -232,7 +244,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:52:52.292Z",
+      "validThrough": "2027-01-21T10:13:02.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -266,7 +278,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Restaurantfachfrau-Restaurantfachmann-EFZ/97ad3665-0743-4419-be7b-3fece8eaaaa8",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:51.912Z",
+      "crawledAt": "2026-12-22T10:13:01.790Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -298,6 +310,12 @@
         "it": [
           "learning-r-specialista-ristorante-specialista-ristorante-efz-rehaklinik-bellikon-bellikon",
           "lernende-r-restaurantfachfrau-restaurantfachmann-efz-reha-bellikon-bellikon"
+        ],
+        "en": [
+          "lernende-r-restaurantfachfrau-restaurantfachmann-efz-reha-bellikon-bellikon"
+        ],
+        "fr": [
+          "lernende-r-restaurantfachfrau-restaurantfachmann-efz-reha-bellikon-bellikon"
         ]
       },
       "firstSeenAt": "2026-05-26T23:59:02.666Z",
@@ -316,7 +334,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:52:51.912Z",
+      "validThrough": "2027-01-21T10:13:01.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -350,7 +368,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Fachfrau-Fachmann-Reinigungstechnik-EFZ/38e8a7e3-5946-43ff-b0f6-a5d9684068e1",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:51.526Z",
+      "crawledAt": "2026-12-22T10:13:01.402Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -385,11 +403,13 @@
           "lernende-r-fachfrau-fachmann-reinigungstechnik-efz-reha-bellikon-bellikon"
         ],
         "en": [
-          "lernender-r-fachfrau-fachmann-reinigungstechnik-efz-reha-bellikon-bellikon"
+          "lernender-r-fachfrau-fachmann-reinigungstechnik-efz-reha-bellikon-bellikon",
+          "lernende-r-fachfrau-fachmann-reinigungstechnik-efz-reha-bellikon-bellikon"
         ],
         "fr": [
           "lernender-r-fachfrau-fachmann-reinigungstechnik-efz-reha-bellikon-bellikon",
-          "apprentissage-technologie-de-nettoyage-professionnelle-efz-rehaklinik-bellikon-bellikon"
+          "apprentissage-technologie-de-nettoyage-professionnelle-efz-rehaklinik-bellikon-bellikon",
+          "lernende-r-fachfrau-fachmann-reinigungstechnik-efz-reha-bellikon-bellikon"
         ]
       },
       "previousSlugs": [
@@ -415,7 +435,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:52:51.526Z",
+      "validThrough": "2027-01-21T10:13:01.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -449,7 +469,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Koechin-Koch-EFZ/54b47a80-0321-45f1-a574-a31dcf587236",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:51.124Z",
+      "crawledAt": "2026-12-22T10:13:01.017Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -481,6 +501,12 @@
         "it": [
           "imparare-r-cucinare-cucinare-efz-rehaklinik-bellikon-bellikon",
           "lernende-r-kochin-koch-efz-reha-bellikon-bellikon"
+        ],
+        "en": [
+          "lernende-r-kochin-koch-efz-reha-bellikon-bellikon"
+        ],
+        "fr": [
+          "lernende-r-kochin-koch-efz-reha-bellikon-bellikon"
         ]
       },
       "firstSeenAt": "2026-05-26T23:59:03.615Z",
@@ -499,7 +525,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:52:51.124Z",
+      "validThrough": "2027-01-21T10:13:01.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -534,7 +560,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Studierender-HF-fuer-die-2-3-jaehrige-Ausbildung-zur-diplomierten-Pflegefachfrau-mann-HF-wmd/3f7ef44d-4123-4d5b-b91a-14838e6f2e6f",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:50.744Z",
+      "crawledAt": "2026-12-22T10:13:00.639Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -566,6 +592,12 @@
         "it": [
           "studierende-r-hf-per-la-2-3-jahrige-ausbildung-zur-diplomierten-pflegefachfrau-mann-hf-m-w-d-rehaklinik-bellikon",
           "studierende-r-hf-fur-die-2-3-jahrige-ausbildung-zur-diplomierten-pflegefachfrau-mann-hf-w"
+        ],
+        "en": [
+          "studierende-r-hf-fur-die-2-3-jahrige-ausbildung-zur-diplomierten-pflegefachfrau-mann-hf-w"
+        ],
+        "fr": [
+          "studierende-r-hf-fur-die-2-3-jahrige-ausbildung-zur-diplomierten-pflegefachfrau-mann-hf-w"
         ]
       },
       "firstSeenAt": "2026-08-26T10:17:39.599Z",
@@ -584,96 +616,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:52:50.744Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "reha-bellikon-6f1d512d63b0",
-      "slug": "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon",
-      "slugByLocale": {
-        "it": "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon",
-        "en": "cdata-physiotherapist-physiotherapist-musculoskeletal-work-oriented-rehabilitation-rehaklinik-bellikon-bellikon",
-        "de": "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte",
-        "fr": "cdata-physiotherapeute-physiotherapeute-musculo-squelettique-et-readaptation-orientee-vers-le-travail-rehaklinik"
-      },
-      "company": "Rehaklinik Bellikon",
-      "companyKey": "reha-bellikon",
-      "companyDomain": "rehabellikon.ch",
-      "title": "<![CDATA[Physiotherapeutin / Physiotherapeut muskuloskelettale & arbeitsorientierte Rehabilitation]]>",
-      "titleByLocale": {
-        "it": "<![CDATA[physiotherapist / physiotherapist musculoskeletal & workoriented recovery]] >",
-        "en": "<![CDATA[physiotherapist / physiotherapist musculoskeletal & work-oriented rehabilitation]] >",
-        "de": "<![CDATA[Physiotherapeutin / Physiotherapeut muskuloskelettale & arbeitsorientierte Rehabilitation]]>",
-        "fr": "<![CDATA[physiothérapeute/physiothérapeute musculo-squelettique et réadaptation orientée vers le travail]] >"
-      },
-      "description": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nBei uns begleitest du Menschen in akuten und späten Phasen der Rehabilitation mit einem klaren Ziel: Zurück in den Alltag und ins Berufsleben. Als Physiotherapeutin/Physiotherapeut bei uns bereitest du die Patientinnen/Patienten durch einen gezielten Aufbau der funktionellen Belastbarkeit auf den Austritt nach Hause oder den Wiedereinstieg ins Arbeitsleben vor. Wir arbeiten alltagsnah, interdisziplinär und überwiegend aktiv mit Training, Edukation und klaren gemeinsamen Zielen.\n\nAufgaben\n\n• Ein abwechslungsreicher Alltag mit Einzel- und Gruppentherapien\n• Spannende Patientenfälle im akuten sowie Spätrehasetting\n• Moderne und vielfältige Infrastruktur\n• Ein Team, das Wissen teilt, mitdenkt und sich gegenseitig unterstützt\n• Enge Zusammenarbeit mit Ärztinnen/Ärzte, Psychotherapeutinnen/Physiotherapeuten, Pflegefachpersonen und Ergotherpeut:innen\n• Regelmässige Rapporte, Fallbesprechungen und Visiten\n• Wöchentliche interne Weiterbildungen – spezifisch und interdisziplinär, fachlicher Support durch die Fachexpert:innen\n\nProfil\n\n• Abgeschlossene Ausbildung als Physiotherapeutin/Physiotherapeut (bei ausländischem Diplom mit SRK-Anerkennung)\n• Erfahrung im psychosomatischen Bereich ist ein Plus\n• Du arbeitest evidenzbasiert und nutzt standardisierte Assessments\n• Eine positive Grundeinstellung, Humor und Resillienz\n• Deutschkenntnisse in Wort und Schrift mindestens auf Niveau B2\n• Sorgfältige Dokumentation auch für ausführliche Berichte\n• Interesse an der Schnittstelle zwischen Therapie und beruflicher Wiedereingliederung Warum diese Stelle besonders ist: Du arbeitest genau dort, wo Rehabilitation konkret wird: Kurz vor der Rückkehr nach Hause und an der Schwelle ins Berufsleben. Passen wir zueinander? Dann freuen wir uns auf deine Bewerbung!\n\nPensum: 100%\n\nAnstellung: unbefristet\n\nEintritt: 2027-02-01",
-      "descriptionByLocale": {
-        "it": "Affidabilità, significato e competenza Con un team esperto, accompagniamo i pazienti attraverso alti e bassi e li aiutiamo a trovare il loro modo di tornare alla vita o lavorare dopo un incidente o una malattia.\n\nCon noi, accompagni le persone in fasi acute e tardive di riabilitazione con un obiettivo chiaro: tornare alla vita quotidiana e alla vita lavorativa. Come fisioterapista con noi, si preparano i pazienti per lasciare casa o rientrare la vita lavorativa attraverso uno sviluppo mirato di resilienza funzionale. Lavoriamo vicino alla vita di tutti i giorni, interdisciplinare e soprattutto attivamente con la formazione, l'istruzione e obiettivi comuni chiari.\n\nCompiti\n\n• Una varia vita quotidiana con terapie individuali e di gruppo\n• Casi di pazienti eccitanti nella riabilitazione acuta e tardiva\n• Infrastrutture moderne e diverse\n• Una squadra che condivide conoscenza, pensa e si sostiene a vicenda\n• stretta collaborazione con medici, psicoterapeuti, infermieri ed ergotherpeut: dentro\n• Rapporti regolari, riunioni di casi e visite\n• Formazione interna settimanale – supporto specifico e interdisciplinare, professionale degli esperti:\n\nProfilo\n\n• Formazione completa come fisioterapista/fisioterapista (per diploma straniero con riconoscimento SRC)\n• L'esperienza nel campo psicosomatico è un plus\n• Lavori di prove-basate e utilizzi valutazioni standardizzate\n• Un atteggiamento positivo, umorismo e resilienza\n• Conoscenza del tedesco nelle parole e nella scrittura almeno al livello B2\n• Documentazione attenta anche per report dettagliati\n• Interessi nell'interfaccia tra terapia e reintegrazione professionale Perché questo posto è speciale: Lavori esattamente dove la riabilitazione diventa concreta: poco prima di tornare a casa e alla soglia della vita lavorativa. Ci incontriamo? Attendiamo con ansia la vostra applicazione!\n\nPensum: 100%\n\nOccupazione: indefinito\n\nIngresso: 2027-02-01",
-        "en": "Membership, meaningfulness and competence With an experienced team, we accompany patients through ups and downs and help them to find their way back to life or work after an accident or illness.\n\nWith us, you accompany people in acute and late phases of rehabilitation with a clear goal: Back to everyday life and working life. As a physiotherapist with us, you prepare the patients for leaving home or re-entering working life through a targeted development of functional resilience. We work close to everyday life, interdisciplinary and predominantly actively with training, education and clear common goals.\n\nTasks\n\n• A varied everyday life with individual and group therapies\n• Exciting patient cases in acute and late rehabsetting\n• Modern and diverse infrastructure\n• A team that shares knowledge, thinks and supports each other\n• Close cooperation with doctors, psychotherapists, nurses and ergotherpeut: inside\n• Regular reports, case meetings and visits\n• Weekly internal training – specific and interdisciplinary, professional support by the experts:\n\nProfile\n\n• Completed training as a physiotherapist/physiotherapist (for foreign diploma with SRC recognition)\n• Experience in the psychosomatic field is a plus\n• You work evidence-based and use standardized assessments\n• A positive attitude, humor and resilience\n• Knowledge of German in words and writing at least at level B2\n• Careful documentation also for detailed reports\n• Interest in the interface between therapy and professional reintegration Why this place is special: You work exactly where rehabilitation becomes concrete: Shortly before returning home and at the threshold of working life. Do we match each other? We look forward to your application!\n\nPensum: 100%\n\nEmployment: indefinite\n\nEntrance: 2027-02-01",
-        "de": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nBei uns begleitest du Menschen in akuten und späten Phasen der Rehabilitation mit einem klaren Ziel: Zurück in den Alltag und ins Berufsleben. Als Physiotherapeutin/Physiotherapeut bei uns bereitest du die Patientinnen/Patienten durch einen gezielten Aufbau der funktionellen Belastbarkeit auf den Austritt nach Hause oder den Wiedereinstieg ins Arbeitsleben vor. Wir arbeiten alltagsnah, interdisziplinär und überwiegend aktiv mit Training, Edukation und klaren gemeinsamen Zielen.\n\nAufgaben\n\n• Ein abwechslungsreicher Alltag mit Einzel- und Gruppentherapien\n• Spannende Patientenfälle im akuten sowie Spätrehasetting\n• Moderne und vielfältige Infrastruktur\n• Ein Team, das Wissen teilt, mitdenkt und sich gegenseitig unterstützt\n• Enge Zusammenarbeit mit Ärztinnen/Ärzte, Psychotherapeutinnen/Physiotherapeuten, Pflegefachpersonen und Ergotherpeut:innen\n• Regelmässige Rapporte, Fallbesprechungen und Visiten\n• Wöchentliche interne Weiterbildungen – spezifisch und interdisziplinär, fachlicher Support durch die Fachexpert:innen\n\nProfil\n\n• Abgeschlossene Ausbildung als Physiotherapeutin/Physiotherapeut (bei ausländischem Diplom mit SRK-Anerkennung)\n• Erfahrung im psychosomatischen Bereich ist ein Plus\n• Du arbeitest evidenzbasiert und nutzt standardisierte Assessments\n• Eine positive Grundeinstellung, Humor und Resillienz\n• Deutschkenntnisse in Wort und Schrift mindestens auf Niveau B2\n• Sorgfältige Dokumentation auch für ausführliche Berichte\n• Interesse an der Schnittstelle zwischen Therapie und beruflicher Wiedereingliederung Warum diese Stelle besonders ist: Du arbeitest genau dort, wo Rehabilitation konkret wird: Kurz vor der Rückkehr nach Hause und an der Schwelle ins Berufsleben. Passen wir zueinander? Dann freuen wir uns auf deine Bewerbung!\n\nPensum: 100%\n\nAnstellung: unbefristet\n\nEintritt: 2027-02-01",
-        "fr": "Adhésion, sens et compétence Avec une équipe expérimentée, nous accompagnons les patients à travers des hauts et des bas et les aidons à retrouver leur chemin vers la vie ou le travail après un accident ou une maladie.\n\nAvec nous, vous accompagnez les personnes en phase aiguë et tardive de réadaptation avec un objectif clair : Retour à la vie quotidienne et professionnelle. En tant que physiothérapeute avec nous, vous préparez les patients à quitter la maison ou à réintégrer la vie active grâce à un développement ciblé de la résilience fonctionnelle. Nous travaillons à proximité de la vie quotidienne, interdisciplinaire et surtout active avec la formation, l'éducation et des objectifs communs clairs.\n\nTâches\n\n• Une vie quotidienne variée avec des thérapies individuelles et collectives\n• Cas de patients passionnants en réadaptation aiguë et tardive\n• Infrastructures modernes et diverses\n• Une équipe qui partage les connaissances, pense et se soutient mutuellement\n• Coopération étroite avec les médecins, les psychothérapeutes, les infirmières et l'ergotherpeut: à l'intérieur\n• Rapports réguliers, réunions de cas et visites\n• Formation interne hebdomadaire – soutien professionnel spécifique et interdisciplinaire des experts:\n\nProfil\n\n• Formation complète en physiothérapeute/physiothérapeute (pour un diplôme étranger reconnu par le SRC)\n• L'expérience dans le domaine psychosomatique est un plus\n• Vous travaillez sur la base de preuves et utilisez des évaluations normalisées\n• Une attitude positive, humour et résilience\n• Connaissance de l'allemand en mots et en écriture au moins au niveau B2\n• Documentation minutieuse pour les rapports détaillés\n• Intérêt pour l'interface entre la thérapie et la réinsertion professionnelle Pourquoi cet endroit est spécial: Vous travaillez exactement là où la réadaptation devient concrète : Peu avant de rentrer chez vous et au seuil de la vie active. On se correspond ? Nous attendons avec impatience votre candidature!\n\nPensum: 100%\n\nEmploi indéfini\n\nEntrée : 2027-02-01"
-      },
-      "needsRetranslation": false,
-      "location": "Bellikon",
-      "canton": "AG",
-      "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Physiotherapeutin-Physiotherapeut-muskuloskelettale-arbeitsorientierte-Rehabilitation/815d4738-a365-4e15-9c56-3a0ead2f5b45",
-      "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:50.363Z",
-      "addressLocality": "Bellikon",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "5454",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-17",
-      "postedDate": "2026-11-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.rehabellikon.ch/apply/815d4738-a365-4e15-9c56-3a0ead2f5b45/website",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "815d4738-a365-4e15-9c56-3a0ead2f5b45",
-      "pensumMin": 100,
-      "pensumMax": 100,
-      "pensum": "100%",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte"
-        ],
-        "en": [
-          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte"
-        ],
-        "fr": [
-          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T09:39:02.751Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Bellikon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:52:50.363Z",
+      "validThrough": "2027-01-21T10:13:00.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +650,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Praktikantin-Praktikant-Leistungsdiagnostik/e87f8644-a99c-4cf1-92f5-d8cf2ed3b65c",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:49.984Z",
+      "crawledAt": "2026-12-22T10:13:00.247Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -731,25 +674,27 @@
       "pensumMax": 80,
       "pensum": "80%",
       "contractDuration": "temporary",
+      "previousSlugs": [
+        "praktikantin-praktikant-leistungsdiagnostik-reha-bellikon-bellikon",
+        "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon"
-        ],
         "it": [
           "praktikantin-praktikant-leistungsdiagnostik-reha-bellikon-bellikon",
           "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon"
         ],
         "en": [
+          "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon",
+          "praktikantin-praktikant-leistungsdiagnostik-reha-bellikon-bellikon"
+        ],
+        "de": [
           "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon"
         ],
         "fr": [
-          "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon"
+          "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon",
+          "praktikantin-praktikant-leistungsdiagnostik-reha-bellikon-bellikon"
         ]
       },
-      "previousSlugs": [
-        "praktikantin-praktikant-leistungsdiagnostik-reha-bellikon-bellikon",
-        "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon"
-      ],
       "firstSeenAt": "2026-11-27T00:03:27.574Z",
       "salaryMin": 79000,
       "salaryMax": 110500,
@@ -766,7 +711,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T22:52:49.984Z",
+      "validThrough": "2027-01-21T10:13:00.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -801,7 +746,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Fachfrau-Fachmann-Berufliche-Eingliederung/0769970e-99ac-45ad-a7b3-b5f5c41b3886",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:49.606Z",
+      "crawledAt": "2026-12-22T10:12:59.858Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -855,7 +800,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:52:49.606Z",
+      "validThrough": "2027-02-24T10:12:59.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -890,7 +835,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Mitarbeiterin-Mitarbeiter-Reinigung/07f7370d-3719-4778-9012-6caa9ebbc31d",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:49.217Z",
+      "crawledAt": "2026-12-22T10:12:59.474Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -914,26 +859,28 @@
       "pensumMax": 80,
       "pensum": "50 - 80%",
       "contractDuration": "permanent",
-      "previousSlugsByLocale": {
-        "de": [
-          "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
-        ],
-        "it": [
-          "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon",
-          "mitarbeiterin-collaboratore-trice-reinigung-rehaklinik-bellikon"
-        ],
-        "en": [
-          "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
-        ],
-        "fr": [
-          "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
-        ]
-      },
       "previousSlugs": [
         "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon",
         "mitarbeiterin-collaboratore-trice-reinigung-rehaklinik-bellikon",
         "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon",
+          "mitarbeiterin-collaboratore-trice-reinigung-rehaklinik-bellikon"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon",
+          "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon"
+        ],
+        "de": [
+          "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
+        ],
+        "fr": [
+          "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon",
+          "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon"
+        ]
+      },
       "firstSeenAt": "2026-12-02T15:30:36.016Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -950,7 +897,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:52:49.217Z",
+      "validThrough": "2027-03-01T10:12:59.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -984,7 +931,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/HR-Business-Analyst-Co-Projektleiter-in-HR-IT/b43edf89-de9f-430f-a76a-9a25288555b0",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:48.841Z",
+      "crawledAt": "2026-12-22T10:12:59.096Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1036,18 +983,24 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "contractDuration": "permanent",
-      "previousSlugsByLocale": {
-        "de": [
-          "hr-business-analyst-co-projektleiter-in-hr-it-rehaklinik-bellikon-bellikon"
-        ],
-        "it": [
-          "hr-business-analyst-co-projektleiter-in-hr-it-reha-bellikon-bellikon"
-        ]
-      },
       "previousSlugs": [
         "hr-business-analyst-co-projektleiter-in-hr-it-reha-bellikon-bellikon",
         "hr-business-analyst-co-projektleiter-in-hr-it-rehaklinik-bellikon-bellikon"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-business-analyst-co-projektleiter-in-hr-it-reha-bellikon-bellikon"
+        ],
+        "de": [
+          "hr-business-analyst-co-projektleiter-in-hr-it-rehaklinik-bellikon-bellikon"
+        ],
+        "en": [
+          "hr-business-analyst-co-projektleiter-in-hr-it-reha-bellikon-bellikon"
+        ],
+        "fr": [
+          "hr-business-analyst-co-projektleiter-in-hr-it-reha-bellikon-bellikon"
+        ]
+      },
       "firstSeenAt": "2026-12-15T15:42:36.110Z",
       "salaryMin": 119000,
       "salaryMax": 166000,
@@ -1064,7 +1017,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:52:48.841Z",
+      "validThrough": "2027-03-15T10:12:59.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1099,7 +1052,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/ICT-Support-Engineer/37609b2a-7862-4417-b55e-d65acaa1a747",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:52:48.462Z",
+      "crawledAt": "2026-12-22T10:12:58.720Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1148,18 +1101,21 @@
       "pensumMax": 100,
       "pensum": "100%",
       "contractDuration": "permanent",
-      "previousSlugsByLocale": {
-        "de": [
-          "ict-support-engineer-rehaklinik-bellikon-bellikon"
-        ],
-        "it": [
-          "ict-support-engineer-reha-bellikon-bellikon"
-        ]
-      },
       "previousSlugs": [
         "ict-support-engineer-reha-bellikon-bellikon",
         "ict-support-engineer-rehaklinik-bellikon-bellikon"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-support-engineer-reha-bellikon-bellikon"
+        ],
+        "de": [
+          "ict-support-engineer-rehaklinik-bellikon-bellikon"
+        ],
+        "fr": [
+          "ict-support-engineer-reha-bellikon-bellikon"
+        ]
+      },
       "firstSeenAt": "2026-12-15T15:42:35.730Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -1176,14 +1132,304 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:52:48.462Z",
+      "validThrough": "2027-03-15T10:12:58.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "reha-bellikon-62563989f5af",
-      "slug": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
+      "id": "reha-bellikon-d262b134bd38",
+      "slug": "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon-f80b7a1a57",
       "slugByLocale": {
-        "it": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
+        "de": "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte",
+        "it": "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon-f80b7a1a57",
+        "en": "cdata-physiotherapist-physiotherapist-musculoskeletal-work-oriented-rehabilitation-rehaklinik-bellikon-bellikon",
+        "fr": "cdata-physiotherapeute-physiotherapeute-musculo-squelettique-et-readaptation-orientee-vers-le-travail-rehaklinik"
+      },
+      "company": "Rehaklinik Bellikon",
+      "companyKey": "reha-bellikon",
+      "companyDomain": "rehabellikon.ch",
+      "title": "<![CDATA[Physiotherapeutin / Physiotherapeut muskuloskelettale & arbeitsorientierte Rehabilitation]]>",
+      "titleByLocale": {
+        "it": "<![CDATA[physiotherapist / physiotherapist musculoskeletal & workoriented recovery]] >",
+        "en": "<![CDATA[physiotherapist / physiotherapist musculoskeletal & work-oriented rehabilitation]] >",
+        "de": "<![CDATA[Physiotherapeutin / Physiotherapeut muskuloskelettale & arbeitsorientierte Rehabilitation]]>",
+        "fr": "<![CDATA[physiothérapeute/physiothérapeute musculo-squelettique et réadaptation orientée vers le travail]] >"
+      },
+      "description": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nBei uns begleitest du Menschen in akuten und späten Phasen der Rehabilitation mit einem klaren Ziel: Zurück in den Alltag und ins Berufsleben. Als Physiotherapeutin/Physiotherapeut bei uns bereitest du die Patientinnen/Patienten durch einen gezielten Aufbau der funktionellen Belastbarkeit auf den Austritt nach Hause oder den Wiedereinstieg ins Arbeitsleben vor. Wir arbeiten alltagsnah, interdisziplinär und überwiegend aktiv mit Training, Edukation und klaren gemeinsamen Zielen.\n\nAufgaben\n\n• Ein abwechslungsreicher Alltag mit Einzel- und Gruppentherapien\n• Spannende Patientenfälle im akuten sowie Spätrehasetting\n• Moderne und vielfältige Infrastruktur\n• Ein Team, das Wissen teilt, mitdenkt und sich gegenseitig unterstützt\n• Enge Zusammenarbeit mit Ärztinnen/Ärzte, Psychotherapeutinnen/Physiotherapeuten, Pflegefachpersonen und Ergotherpeut:innen\n• Regelmässige Rapporte, Fallbesprechungen und Visiten\n• Wöchentliche interne Weiterbildungen – spezifisch und interdisziplinär, fachlicher Support durch die Fachexpert:innen\n\nProfil\n\n• Abgeschlossene Ausbildung als Physiotherapeutin/Physiotherapeut (bei ausländischem Diplom mit SRK-Anerkennung)\n• Erfahrung im psychosomatischen Bereich ist ein Plus\n• Du arbeitest evidenzbasiert und nutzt standardisierte Assessments\n• Eine positive Grundeinstellung, Humor und Resillienz\n• Deutschkenntnisse in Wort und Schrift mindestens auf Niveau B2\n• Sorgfältige Dokumentation auch für ausführliche Berichte\n• Interesse an der Schnittstelle zwischen Therapie und beruflicher Wiedereingliederung Warum diese Stelle besonders ist: Du arbeitest genau dort, wo Rehabilitation konkret wird: Kurz vor der Rückkehr nach Hause und an der Schwelle ins Berufsleben. Passen wir zueinander? Dann freuen wir uns auf deine Bewerbung!\n\nPensum: 100%\n\nAnstellung: unbefristet\n\nEintritt: 2027-02-01",
+      "descriptionByLocale": {
+        "it": "Affidabilità, significato e competenza Con un team esperto, accompagniamo i pazienti attraverso alti e bassi e li aiutiamo a trovare il loro modo di tornare alla vita o lavorare dopo un incidente o una malattia.\n\nCon noi, accompagni le persone in fasi acute e tardive di riabilitazione con un obiettivo chiaro: tornare alla vita quotidiana e alla vita lavorativa. Come fisioterapista con noi, si preparano i pazienti per lasciare casa o rientrare la vita lavorativa attraverso uno sviluppo mirato di resilienza funzionale. Lavoriamo vicino alla vita di tutti i giorni, interdisciplinare e soprattutto attivamente con la formazione, l'istruzione e obiettivi comuni chiari.\n\nCompiti\n\n• Una varia vita quotidiana con terapie individuali e di gruppo\n• Casi di pazienti eccitanti nella riabilitazione acuta e tardiva\n• Infrastrutture moderne e diverse\n• Una squadra che condivide conoscenza, pensa e si sostiene a vicenda\n• stretta collaborazione con medici, psicoterapeuti, infermieri ed ergotherpeut: dentro\n• Rapporti regolari, riunioni di casi e visite\n• Formazione interna settimanale – supporto specifico e interdisciplinare, professionale degli esperti:\n\nProfilo\n\n• Formazione completa come fisioterapista/fisioterapista (per diploma straniero con riconoscimento SRC)\n• L'esperienza nel campo psicosomatico è un plus\n• Lavori di prove-basate e utilizzi valutazioni standardizzate\n• Un atteggiamento positivo, umorismo e resilienza\n• Conoscenza del tedesco nelle parole e nella scrittura almeno al livello B2\n• Documentazione attenta anche per report dettagliati\n• Interessi nell'interfaccia tra terapia e reintegrazione professionale Perché questo posto è speciale: Lavori esattamente dove la riabilitazione diventa concreta: poco prima di tornare a casa e alla soglia della vita lavorativa. Ci incontriamo? Attendiamo con ansia la vostra applicazione!\n\nPensum: 100%\n\nOccupazione: indefinito\n\nIngresso: 2027-02-01",
+        "en": "Membership, meaningfulness and competence With an experienced team, we accompany patients through ups and downs and help them to find their way back to life or work after an accident or illness.\n\nWith us, you accompany people in acute and late phases of rehabilitation with a clear goal: Back to everyday life and working life. As a physiotherapist with us, you prepare the patients for leaving home or re-entering working life through a targeted development of functional resilience. We work close to everyday life, interdisciplinary and predominantly actively with training, education and clear common goals.\n\nTasks\n\n• A varied everyday life with individual and group therapies\n• Exciting patient cases in acute and late rehabsetting\n• Modern and diverse infrastructure\n• A team that shares knowledge, thinks and supports each other\n• Close cooperation with doctors, psychotherapists, nurses and ergotherpeut: inside\n• Regular reports, case meetings and visits\n• Weekly internal training – specific and interdisciplinary, professional support by the experts:\n\nProfile\n\n• Completed training as a physiotherapist/physiotherapist (for foreign diploma with SRC recognition)\n• Experience in the psychosomatic field is a plus\n• You work evidence-based and use standardized assessments\n• A positive attitude, humor and resilience\n• Knowledge of German in words and writing at least at level B2\n• Careful documentation also for detailed reports\n• Interest in the interface between therapy and professional reintegration Why this place is special: You work exactly where rehabilitation becomes concrete: Shortly before returning home and at the threshold of working life. Do we match each other? We look forward to your application!\n\nPensum: 100%\n\nEmployment: indefinite\n\nEntrance: 2027-02-01",
+        "de": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nBei uns begleitest du Menschen in akuten und späten Phasen der Rehabilitation mit einem klaren Ziel: Zurück in den Alltag und ins Berufsleben. Als Physiotherapeutin/Physiotherapeut bei uns bereitest du die Patientinnen/Patienten durch einen gezielten Aufbau der funktionellen Belastbarkeit auf den Austritt nach Hause oder den Wiedereinstieg ins Arbeitsleben vor. Wir arbeiten alltagsnah, interdisziplinär und überwiegend aktiv mit Training, Edukation und klaren gemeinsamen Zielen.\n\nAufgaben\n\n• Ein abwechslungsreicher Alltag mit Einzel- und Gruppentherapien\n• Spannende Patientenfälle im akuten sowie Spätrehasetting\n• Moderne und vielfältige Infrastruktur\n• Ein Team, das Wissen teilt, mitdenkt und sich gegenseitig unterstützt\n• Enge Zusammenarbeit mit Ärztinnen/Ärzte, Psychotherapeutinnen/Physiotherapeuten, Pflegefachpersonen und Ergotherpeut:innen\n• Regelmässige Rapporte, Fallbesprechungen und Visiten\n• Wöchentliche interne Weiterbildungen – spezifisch und interdisziplinär, fachlicher Support durch die Fachexpert:innen\n\nProfil\n\n• Abgeschlossene Ausbildung als Physiotherapeutin/Physiotherapeut (bei ausländischem Diplom mit SRK-Anerkennung)\n• Erfahrung im psychosomatischen Bereich ist ein Plus\n• Du arbeitest evidenzbasiert und nutzt standardisierte Assessments\n• Eine positive Grundeinstellung, Humor und Resillienz\n• Deutschkenntnisse in Wort und Schrift mindestens auf Niveau B2\n• Sorgfältige Dokumentation auch für ausführliche Berichte\n• Interesse an der Schnittstelle zwischen Therapie und beruflicher Wiedereingliederung Warum diese Stelle besonders ist: Du arbeitest genau dort, wo Rehabilitation konkret wird: Kurz vor der Rückkehr nach Hause und an der Schwelle ins Berufsleben. Passen wir zueinander? Dann freuen wir uns auf deine Bewerbung!\n\nPensum: 100%\n\nAnstellung: unbefristet\n\nEintritt: 2027-02-01",
+        "fr": "Adhésion, sens et compétence Avec une équipe expérimentée, nous accompagnons les patients à travers des hauts et des bas et les aidons à retrouver leur chemin vers la vie ou le travail après un accident ou une maladie.\n\nAvec nous, vous accompagnez les personnes en phase aiguë et tardive de réadaptation avec un objectif clair : Retour à la vie quotidienne et professionnelle. En tant que physiothérapeute avec nous, vous préparez les patients à quitter la maison ou à réintégrer la vie active grâce à un développement ciblé de la résilience fonctionnelle. Nous travaillons à proximité de la vie quotidienne, interdisciplinaire et surtout active avec la formation, l'éducation et des objectifs communs clairs.\n\nTâches\n\n• Une vie quotidienne variée avec des thérapies individuelles et collectives\n• Cas de patients passionnants en réadaptation aiguë et tardive\n• Infrastructures modernes et diverses\n• Une équipe qui partage les connaissances, pense et se soutient mutuellement\n• Coopération étroite avec les médecins, les psychothérapeutes, les infirmières et l'ergotherpeut: à l'intérieur\n• Rapports réguliers, réunions de cas et visites\n• Formation interne hebdomadaire – soutien professionnel spécifique et interdisciplinaire des experts:\n\nProfil\n\n• Formation complète en physiothérapeute/physiothérapeute (pour un diplôme étranger reconnu par le SRC)\n• L'expérience dans le domaine psychosomatique est un plus\n• Vous travaillez sur la base de preuves et utilisez des évaluations normalisées\n• Une attitude positive, humour et résilience\n• Connaissance de l'allemand en mots et en écriture au moins au niveau B2\n• Documentation minutieuse pour les rapports détaillés\n• Intérêt pour l'interface entre la thérapie et la réinsertion professionnelle Pourquoi cet endroit est spécial: Vous travaillez exactement là où la réadaptation devient concrète : Peu avant de rentrer chez vous et au seuil de la vie active. On se correspond ? Nous attendons avec impatience votre candidature!\n\nPensum: 100%\n\nEmploi indéfini\n\nEntrée : 2027-02-01"
+      },
+      "needsRetranslation": true,
+      "location": "Bellikon",
+      "canton": "AG",
+      "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Physiotherapeutin-Physiotherapeut-muskuloskelettale-arbeitsorientierte-Rehabilitation/74f0c601-7eda-452a-a4ea-4be2ac2a0173",
+      "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:12:58.309Z",
+      "addressLocality": "Bellikon",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5454",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://job.rehabellikon.ch/apply/74f0c601-7eda-452a-a4ea-4be2ac2a0173/website",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "externalId": "74f0c601-7eda-452a-a4ea-4be2ac2a0173",
+      "pensumMin": 100,
+      "pensumMax": 100,
+      "pensum": "100%",
+      "contractDuration": "permanent",
+      "previousSlugsByLocale": {
+        "it": [
+          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte",
+          "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon"
+        ],
+        "en": [
+          "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon",
+          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte"
+        ],
+        "fr": [
+          "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon",
+          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte"
+        ],
+        "de": [
+          "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon"
+        ]
+      },
+      "previousSlugs": [
+        "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte",
+        "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Bellikon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:12:58.309Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-17T09:39:02.751Z"
+    },
+    {
+      "id": "reha-bellikon-21fc6190e38d",
+      "slug": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-28be082151",
+      "slugByLocale": {
+        "de": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
+        "it": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-28be082151",
+        "en": "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon",
+        "fr": "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon"
+      },
+      "company": "Rehaklinik Bellikon",
+      "companyKey": "reha-bellikon",
+      "companyDomain": "rehabellikon.ch",
+      "title": "Stv. Stationsleitung Pflege 4. Stock",
+      "titleByLocale": {
+        "it": "Vice responsabile del reparto infermieristico, 4° piano",
+        "en": "Deputy Nursing Ward Manager, 4th Floor",
+        "de": "Stv. Stationsleitung Pflege 4. Stock",
+        "fr": "Adjoint(e) à la responsable de l’unité de soins, 4e étage"
+      },
+      "description": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nAufgaben\n\n• Du arbeitest eng mit der Stationsleitung zusammen und unterstützt bei der fachlichen Führung der Abteilung\n• Du bist mitverantwortlich für die Integration neuen Wissens und die aktuellen Entwicklungsschritte\n• Du unterstützt die Sicherstellung der Pflegeprozesse innerhalb des Teams sowie für die Einhaltung der Qualitätsvorgaben\n• Du vertrittst die Stationsleitung bei Abwesenheit vollumfänglich und bist in der Personalführung und -entwicklung mitverantwortlich\n• Deine Arbeitsplanung erfolgt nach den Planungsgrundsätzen und umfasst Bürotage als auch Schichtarbeit\n\nProfil\n\n• Du hast mindestens 2 Jahre Berufserfahrung\n• Ausbildung als Dipl. Pflegefachperson HF/FH\n• Dich zeichnet Freude an der Weiterentwicklung und Qualitätssicherung in der Pflege aus\n• Du besitzt ein hohes Engagement für die Umsetzung einer patientenorientierten und professionellen Pflege\n• Deine Prioritätensetzung ist ausgezeichnet und bist eine flexible und belastbare Persönlichkeit mit einer hohen Sozialkompetenz\n• Strukturierte Arbeitsweise ist für dich kein Fremdwort\n• Hohe Kommunikationsfähigkeit mit entsprechendem Verhandlungsgeschick und Durchsetzungsvermögen zeichnet dich aus Deine Zukunft\n• Eine interessante, anspruchsvolle und herausfordernde Tätigkeit in einem lebendigen Umfeld\n• Ein Führungsteam, welches von einer wertschätzenden Führungshaltung geprägt ist\n• Die Möglichkeit, Ideen und Entwicklungen langfristig zu etablieren\n\nPensum: 80-100%\n\nAnstellung: unbefristet\n\nEintritt: 2026-12-15",
+      "descriptionByLocale": {
+        "it": "Affidabilità, significato e competenza Con un team esperto, accompagniamo i pazienti attraverso alti e bassi e li aiutiamo a trovare il loro modo di tornare alla vita o lavorare dopo un incidente o una malattia.\n\nCompiti\n\n• Si lavora a stretto contatto con la gestione della stazione e sostenere la gestione professionale del dipartimento\n• Voi siete responsabili dell'integrazione di nuove conoscenze e delle attuali fasi di sviluppo\n• Sostenete garantire i processi di manutenzione all'interno del team e il rispetto dei requisiti di qualità\n• Voi rappresentate la gestione della stazione in assenteia e siete congiuntamente responsabili della gestione e dello sviluppo del personale\n• La pianificazione del lavoro si basa sui principi di pianificazione e include giorni di ufficio e lavoro a turni\n\nProfilo\n\n• Hai almeno 2 anni di esperienza professionale\n• Allenamento come Dipl. Professionista HF/FH\n• Vi distinguono per il piacere di ulteriore sviluppo e garanzia di qualità nella cura\n• Hai un alto impegno per l'attuazione della cura paziente e professionale\n• Le vostre priorità sono eccellenti e sono una personalità flessibile e resiliente con un alto livello di competenze sociali\n• Il metodo di lavoro strutturato non è una parola straniera per voi\n• Le alte capacità di comunicazione con adeguate capacità di negoziazione e l'affermazione ti distinguono dal tuo futuro\n• Un'attività interessante, impegnativa e impegnativa in un ambiente vivace\n• Un team di leadership caratterizzato da un atteggiamento di leadership apprezzata\n• L'opportunità di stabilire idee e sviluppi a lungo termine\n\nPensum: 80-100 %\n\nOccupazione: indefinito\n\nIngresso: 2026-12-15",
+        "en": "Membership, meaningfulness and competence With an experienced team, we accompany patients through ups and downs and help them to find their way back to life or work after an accident or illness.\n\nTasks\n\n• You work closely with the station management and support the professional management of the department\n• You are jointly responsible for the integration of new knowledge and the current development steps\n• You support ensuring the maintenance processes within the team as well as compliance with the quality requirements\n• You represent the station management in absentia and are jointly responsible for personnel management and development\n• Your work planning is based on the planning principles and includes office days as well as shift work\n\nProfile\n\n• You have at least 2 years of professional experience\n• Training as a Dipl. Care professional HF/FH\n• You are distinguished by the pleasure of further development and quality assurance in care\n• You have a high commitment to the implementation of patient-oriented and professional care\n• Your priorities are excellent and are a flexible and resilient personality with a high level of social skills\n• Structured working method is not a foreign word for you\n• High communication skills with appropriate negotiation skills and assertiveness distinguish you from your future\n• An interesting, demanding and challenging activity in a lively environment\n• A leadership team characterized by an appreciative leadership attitude\n• The opportunity to establish ideas and developments in the long term\n\nPensum: 80-100 %\n\nEmployment: indefinite\n\nEntrance: 2026-12-15",
+        "de": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nAufgaben\n\n• Du arbeitest eng mit der Stationsleitung zusammen und unterstützt bei der fachlichen Führung der Abteilung\n• Du bist mitverantwortlich für die Integration neuen Wissens und die aktuellen Entwicklungsschritte\n• Du unterstützt die Sicherstellung der Pflegeprozesse innerhalb des Teams sowie für die Einhaltung der Qualitätsvorgaben\n• Du vertrittst die Stationsleitung bei Abwesenheit vollumfänglich und bist in der Personalführung und -entwicklung mitverantwortlich\n• Deine Arbeitsplanung erfolgt nach den Planungsgrundsätzen und umfasst Bürotage als auch Schichtarbeit\n\nProfil\n\n• Du hast mindestens 2 Jahre Berufserfahrung\n• Ausbildung als Dipl. Pflegefachperson HF/FH\n• Dich zeichnet Freude an der Weiterentwicklung und Qualitätssicherung in der Pflege aus\n• Du besitzt ein hohes Engagement für die Umsetzung einer patientenorientierten und professionellen Pflege\n• Deine Prioritätensetzung ist ausgezeichnet und bist eine flexible und belastbare Persönlichkeit mit einer hohen Sozialkompetenz\n• Strukturierte Arbeitsweise ist für dich kein Fremdwort\n• Hohe Kommunikationsfähigkeit mit entsprechendem Verhandlungsgeschick und Durchsetzungsvermögen zeichnet dich aus Deine Zukunft\n• Eine interessante, anspruchsvolle und herausfordernde Tätigkeit in einem lebendigen Umfeld\n• Ein Führungsteam, welches von einer wertschätzenden Führungshaltung geprägt ist\n• Die Möglichkeit, Ideen und Entwicklungen langfristig zu etablieren\n\nPensum: 80-100%\n\nAnstellung: unbefristet\n\nEintritt: 2026-12-15",
+        "fr": "Adhésion, sens et compétence Avec une équipe expérimentée, nous accompagnons les patients à travers des hauts et des bas et les aidons à retrouver leur chemin vers la vie ou le travail après un accident ou une maladie.\n\nTâches\n\n• Vous travaillez en étroite collaboration avec la direction de la station et soutenez la gestion professionnelle du département\n• Vous êtes conjointement responsable de l'intégration des nouvelles connaissances et des étapes de développement actuelles\n• Vous aidez à assurer les processus de maintenance au sein de l'équipe ainsi que le respect des exigences de qualité\n• Vous représentez la direction de la station par défaut et êtes conjointement responsable de la gestion du personnel et du développement\n• Votre planification du travail est fondée sur les principes de planification et comprend les jours de bureau ainsi que le travail posté.\n\nProfil\n\n• Vous avez au moins 2 ans d'expérience professionnelle\n• Entraînement en tant que Dipl. Soins professionnels HF/FH\n• Vous vous distinguez par le plaisir de développer et d'assurer la qualité des soins\n• Vous avez un engagement élevé à la mise en œuvre de soins axés sur le patient et professionnels\n• Vos priorités sont excellentes et sont une personnalité flexible et résiliente avec un haut niveau de compétences sociales\n• La méthode de travail structurée n'est pas un mot étranger pour vous\n• Des compétences élevées en communication avec des compétences de négociation appropriées et une assurance vous distinguent de votre avenir\n• Une activité intéressante, exigeante et stimulante dans un environnement animé\n• Une équipe de direction caractérisée par une attitude de leadership reconnaissante\n• L'occasion d'établir des idées et des développements à long terme\n\nRécipient: 80-100 %\n\nEmploi indéfini\n\nEntrée : 2026-12-15"
+      },
+      "needsRetranslation": true,
+      "location": "Bellikon",
+      "canton": "AG",
+      "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Stv-Stationsleitung-Pflege-4-Stock/3a5c3053-2305-4796-bf3d-34b39829ac80",
+      "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-22T10:12:57.927Z",
+      "addressLocality": "Bellikon",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5454",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "applyUrl": "https://job.rehabellikon.ch/apply/3a5c3053-2305-4796-bf3d-34b39829ac80/website",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "externalId": "3a5c3053-2305-4796-bf3d-34b39829ac80",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "pensum": "80 - 100%",
+      "contractDuration": "permanent",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
+          "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon"
+        ],
+        "en": [
+          "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
+          "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+        ],
+        "fr": [
+          "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
+          "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+        ],
+        "de": [
+          "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon"
+        ]
+      },
+      "previousSlugs": [
+        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
+        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon"
+      ],
+      "salaryMin": 119000,
+      "salaryMax": 166000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 119000,
+          "maxValue": 166000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Bellikon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:12:57.927Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T23:01:57.059Z"
+    },
+    {
+      "id": "reha-bellikon-6f1d512d63b0",
+      "slug": "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon-9f318854b6",
+      "slugByLocale": {
+        "it": "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon-9f318854b6",
+        "en": "cdata-physiotherapist-physiotherapist-musculoskeletal-work-oriented-rehabilitation-rehaklinik-bellikon-bellikon",
+        "de": "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte",
+        "fr": "cdata-physiotherapeute-physiotherapeute-musculo-squelettique-et-readaptation-orientee-vers-le-travail-rehaklinik"
+      },
+      "company": "Rehaklinik Bellikon",
+      "companyKey": "reha-bellikon",
+      "companyDomain": "rehabellikon.ch",
+      "title": "<![CDATA[Physiotherapeutin / Physiotherapeut muskuloskelettale & arbeitsorientierte Rehabilitation]]>",
+      "titleByLocale": {
+        "it": "<![CDATA[physiotherapist / physiotherapist musculoskeletal & workoriented recovery]] >",
+        "en": "<![CDATA[physiotherapist / physiotherapist musculoskeletal & work-oriented rehabilitation]] >",
+        "de": "<![CDATA[Physiotherapeutin / Physiotherapeut muskuloskelettale & arbeitsorientierte Rehabilitation]]>",
+        "fr": "<![CDATA[physiothérapeute/physiothérapeute musculo-squelettique et réadaptation orientée vers le travail]] >"
+      },
+      "description": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nBei uns begleitest du Menschen in akuten und späten Phasen der Rehabilitation mit einem klaren Ziel: Zurück in den Alltag und ins Berufsleben. Als Physiotherapeutin/Physiotherapeut bei uns bereitest du die Patientinnen/Patienten durch einen gezielten Aufbau der funktionellen Belastbarkeit auf den Austritt nach Hause oder den Wiedereinstieg ins Arbeitsleben vor. Wir arbeiten alltagsnah, interdisziplinär und überwiegend aktiv mit Training, Edukation und klaren gemeinsamen Zielen.\n\nAufgaben\n\n• Ein abwechslungsreicher Alltag mit Einzel- und Gruppentherapien\n• Spannende Patientenfälle im akuten sowie Spätrehasetting\n• Moderne und vielfältige Infrastruktur\n• Ein Team, das Wissen teilt, mitdenkt und sich gegenseitig unterstützt\n• Enge Zusammenarbeit mit Ärztinnen/Ärzte, Psychotherapeutinnen/Physiotherapeuten, Pflegefachpersonen und Ergotherpeut:innen\n• Regelmässige Rapporte, Fallbesprechungen und Visiten\n• Wöchentliche interne Weiterbildungen – spezifisch und interdisziplinär, fachlicher Support durch die Fachexpert:innen\n\nProfil\n\n• Abgeschlossene Ausbildung als Physiotherapeutin/Physiotherapeut (bei ausländischem Diplom mit SRK-Anerkennung)\n• Erfahrung im psychosomatischen Bereich ist ein Plus\n• Du arbeitest evidenzbasiert und nutzt standardisierte Assessments\n• Eine positive Grundeinstellung, Humor und Resillienz\n• Deutschkenntnisse in Wort und Schrift mindestens auf Niveau B2\n• Sorgfältige Dokumentation auch für ausführliche Berichte\n• Interesse an der Schnittstelle zwischen Therapie und beruflicher Wiedereingliederung Warum diese Stelle besonders ist: Du arbeitest genau dort, wo Rehabilitation konkret wird: Kurz vor der Rückkehr nach Hause und an der Schwelle ins Berufsleben. Passen wir zueinander? Dann freuen wir uns auf deine Bewerbung!\n\nPensum: 100%\n\nAnstellung: unbefristet\n\nEintritt: 2027-02-01",
+      "descriptionByLocale": {
+        "it": "Affidabilità, significato e competenza Con un team esperto, accompagniamo i pazienti attraverso alti e bassi e li aiutiamo a trovare il loro modo di tornare alla vita o lavorare dopo un incidente o una malattia.\n\nCon noi, accompagni le persone in fasi acute e tardive di riabilitazione con un obiettivo chiaro: tornare alla vita quotidiana e alla vita lavorativa. Come fisioterapista con noi, si preparano i pazienti per lasciare casa o rientrare la vita lavorativa attraverso uno sviluppo mirato di resilienza funzionale. Lavoriamo vicino alla vita di tutti i giorni, interdisciplinare e soprattutto attivamente con la formazione, l'istruzione e obiettivi comuni chiari.\n\nCompiti\n\n• Una varia vita quotidiana con terapie individuali e di gruppo\n• Casi di pazienti eccitanti nella riabilitazione acuta e tardiva\n• Infrastrutture moderne e diverse\n• Una squadra che condivide conoscenza, pensa e si sostiene a vicenda\n• stretta collaborazione con medici, psicoterapeuti, infermieri ed ergotherpeut: dentro\n• Rapporti regolari, riunioni di casi e visite\n• Formazione interna settimanale – supporto specifico e interdisciplinare, professionale degli esperti:\n\nProfilo\n\n• Formazione completa come fisioterapista/fisioterapista (per diploma straniero con riconoscimento SRC)\n• L'esperienza nel campo psicosomatico è un plus\n• Lavori di prove-basate e utilizzi valutazioni standardizzate\n• Un atteggiamento positivo, umorismo e resilienza\n• Conoscenza del tedesco nelle parole e nella scrittura almeno al livello B2\n• Documentazione attenta anche per report dettagliati\n• Interessi nell'interfaccia tra terapia e reintegrazione professionale Perché questo posto è speciale: Lavori esattamente dove la riabilitazione diventa concreta: poco prima di tornare a casa e alla soglia della vita lavorativa. Ci incontriamo? Attendiamo con ansia la vostra applicazione!\n\nPensum: 100%\n\nOccupazione: indefinito\n\nIngresso: 2027-02-01",
+        "en": "Membership, meaningfulness and competence With an experienced team, we accompany patients through ups and downs and help them to find their way back to life or work after an accident or illness.\n\nWith us, you accompany people in acute and late phases of rehabilitation with a clear goal: Back to everyday life and working life. As a physiotherapist with us, you prepare the patients for leaving home or re-entering working life through a targeted development of functional resilience. We work close to everyday life, interdisciplinary and predominantly actively with training, education and clear common goals.\n\nTasks\n\n• A varied everyday life with individual and group therapies\n• Exciting patient cases in acute and late rehabsetting\n• Modern and diverse infrastructure\n• A team that shares knowledge, thinks and supports each other\n• Close cooperation with doctors, psychotherapists, nurses and ergotherpeut: inside\n• Regular reports, case meetings and visits\n• Weekly internal training – specific and interdisciplinary, professional support by the experts:\n\nProfile\n\n• Completed training as a physiotherapist/physiotherapist (for foreign diploma with SRC recognition)\n• Experience in the psychosomatic field is a plus\n• You work evidence-based and use standardized assessments\n• A positive attitude, humor and resilience\n• Knowledge of German in words and writing at least at level B2\n• Careful documentation also for detailed reports\n• Interest in the interface between therapy and professional reintegration Why this place is special: You work exactly where rehabilitation becomes concrete: Shortly before returning home and at the threshold of working life. Do we match each other? We look forward to your application!\n\nPensum: 100%\n\nEmployment: indefinite\n\nEntrance: 2027-02-01",
+        "de": "Zugehörigkeit, Sinnhaftigkeit und Kompetenz Mit einem eingespielten Team begleiten wir Patientinnen und Patienten durch Höhen und Tiefen und helfen ihnen dabei, nach Unfall oder Krankheit zurück ins Leben oder in den Beruf zu finden.\n\nBei uns begleitest du Menschen in akuten und späten Phasen der Rehabilitation mit einem klaren Ziel: Zurück in den Alltag und ins Berufsleben. Als Physiotherapeutin/Physiotherapeut bei uns bereitest du die Patientinnen/Patienten durch einen gezielten Aufbau der funktionellen Belastbarkeit auf den Austritt nach Hause oder den Wiedereinstieg ins Arbeitsleben vor. Wir arbeiten alltagsnah, interdisziplinär und überwiegend aktiv mit Training, Edukation und klaren gemeinsamen Zielen.\n\nAufgaben\n\n• Ein abwechslungsreicher Alltag mit Einzel- und Gruppentherapien\n• Spannende Patientenfälle im akuten sowie Spätrehasetting\n• Moderne und vielfältige Infrastruktur\n• Ein Team, das Wissen teilt, mitdenkt und sich gegenseitig unterstützt\n• Enge Zusammenarbeit mit Ärztinnen/Ärzte, Psychotherapeutinnen/Physiotherapeuten, Pflegefachpersonen und Ergotherpeut:innen\n• Regelmässige Rapporte, Fallbesprechungen und Visiten\n• Wöchentliche interne Weiterbildungen – spezifisch und interdisziplinär, fachlicher Support durch die Fachexpert:innen\n\nProfil\n\n• Abgeschlossene Ausbildung als Physiotherapeutin/Physiotherapeut (bei ausländischem Diplom mit SRK-Anerkennung)\n• Erfahrung im psychosomatischen Bereich ist ein Plus\n• Du arbeitest evidenzbasiert und nutzt standardisierte Assessments\n• Eine positive Grundeinstellung, Humor und Resillienz\n• Deutschkenntnisse in Wort und Schrift mindestens auf Niveau B2\n• Sorgfältige Dokumentation auch für ausführliche Berichte\n• Interesse an der Schnittstelle zwischen Therapie und beruflicher Wiedereingliederung Warum diese Stelle besonders ist: Du arbeitest genau dort, wo Rehabilitation konkret wird: Kurz vor der Rückkehr nach Hause und an der Schwelle ins Berufsleben. Passen wir zueinander? Dann freuen wir uns auf deine Bewerbung!\n\nPensum: 100%\n\nAnstellung: unbefristet\n\nEintritt: 2027-02-01",
+        "fr": "Adhésion, sens et compétence Avec une équipe expérimentée, nous accompagnons les patients à travers des hauts et des bas et les aidons à retrouver leur chemin vers la vie ou le travail après un accident ou une maladie.\n\nAvec nous, vous accompagnez les personnes en phase aiguë et tardive de réadaptation avec un objectif clair : Retour à la vie quotidienne et professionnelle. En tant que physiothérapeute avec nous, vous préparez les patients à quitter la maison ou à réintégrer la vie active grâce à un développement ciblé de la résilience fonctionnelle. Nous travaillons à proximité de la vie quotidienne, interdisciplinaire et surtout active avec la formation, l'éducation et des objectifs communs clairs.\n\nTâches\n\n• Une vie quotidienne variée avec des thérapies individuelles et collectives\n• Cas de patients passionnants en réadaptation aiguë et tardive\n• Infrastructures modernes et diverses\n• Une équipe qui partage les connaissances, pense et se soutient mutuellement\n• Coopération étroite avec les médecins, les psychothérapeutes, les infirmières et l'ergotherpeut: à l'intérieur\n• Rapports réguliers, réunions de cas et visites\n• Formation interne hebdomadaire – soutien professionnel spécifique et interdisciplinaire des experts:\n\nProfil\n\n• Formation complète en physiothérapeute/physiothérapeute (pour un diplôme étranger reconnu par le SRC)\n• L'expérience dans le domaine psychosomatique est un plus\n• Vous travaillez sur la base de preuves et utilisez des évaluations normalisées\n• Une attitude positive, humour et résilience\n• Connaissance de l'allemand en mots et en écriture au moins au niveau B2\n• Documentation minutieuse pour les rapports détaillés\n• Intérêt pour l'interface entre la thérapie et la réinsertion professionnelle Pourquoi cet endroit est spécial: Vous travaillez exactement là où la réadaptation devient concrète : Peu avant de rentrer chez vous et au seuil de la vie active. On se correspond ? Nous attendons avec impatience votre candidature!\n\nPensum: 100%\n\nEmploi indéfini\n\nEntrée : 2027-02-01"
+      },
+      "needsRetranslation": false,
+      "location": "Bellikon",
+      "canton": "AG",
+      "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Physiotherapeutin-Physiotherapeut-muskuloskelettale-arbeitsorientierte-Rehabilitation/815d4738-a365-4e15-9c56-3a0ead2f5b45",
+      "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-20T22:52:50.363Z",
+      "addressLocality": "Bellikon",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5454",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-17",
+      "postedDate": "2026-11-17",
+      "postingDateSource": "reported",
+      "applyUrl": "https://job.rehabellikon.ch/apply/815d4738-a365-4e15-9c56-3a0ead2f5b45/website",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "externalId": "815d4738-a365-4e15-9c56-3a0ead2f5b45",
+      "pensumMin": 100,
+      "pensumMax": 100,
+      "pensum": "100%",
+      "contractDuration": "permanent",
+      "previousSlugs": [
+        "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte",
+        "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte",
+          "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon"
+        ],
+        "en": [
+          "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon",
+          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte"
+        ],
+        "fr": [
+          "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon",
+          "cdata-physiotherapeutin-physiotherapeut-muskuloskelettale-arbeitsorientierte"
+        ],
+        "de": [
+          "cdata-physiotherapist-physiotherapist-musculoskeletal-workoriented-recovery-rehaklinik-bellikon-bellikon"
+        ]
+      },
+      "firstSeenAt": "2026-11-17T09:39:02.751Z",
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Bellikon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-15T22:52:50.363Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T10:13:02.837Z"
+    },
+    {
+      "id": "reha-bellikon-62563989f5af",
+      "slug": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-4c21cdfd47",
+      "slugByLocale": {
+        "it": "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon-4c21cdfd47",
         "en": "deputy-nursing-ward-manager-4th-floor-rehaklinik-bellikon-bellikon",
         "de": "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
         "fr": "adjoint-e-a-la-responsable-de-l-unite-de-soins-4e-etage-rehaklinik-bellikon-bellikon"
@@ -1236,17 +1482,24 @@
       "pensum": "80 - 100%",
       "contractDuration": "permanent",
       "previousSlugs": [
-        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+        "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
+        "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+          "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon",
+          "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon"
         ],
         "en": [
+          "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
           "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
         ],
         "fr": [
+          "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon",
           "stv-stationsleitung-pflege-4-stock-reha-bellikon-bellikon"
+        ],
+        "de": [
+          "vice-responsabile-del-reparto-infermieristico-4-piano-rehaklinik-bellikon-bellikon"
         ]
       },
       "firstSeenAt": "2026-12-18T23:01:57.059Z",
@@ -1266,7 +1519,9 @@
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T22:52:48.051Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T10:13:02.837Z"
     }
   ]
 }
