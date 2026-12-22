@@ -1,18 +1,21 @@
 {
+  "detailCandidates": 4,
+  "detailGone": 4,
+  "detailRejected": 0,
   "key": "locarno-film-festival",
   "label": "Locarno Film Festival",
-  "generatedAt": "2026-12-21T23:37:27.419Z",
+  "generatedAt": "2026-12-22T12:14:55.833Z",
   "total": 0,
-  "discovered": 0,
+  "discovered": 4,
   "parsed": 0,
-  "lastFetchOutcome": "ok",
+  "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "locarno-film-festival",
     "seedUrls": [
       "https://www.locarnofestival.ch/it/about/organization/work-with-us.html"
     ],
-    "phase": "listing",
-    "pages": 2,
+    "phase": "detail",
+    "pages": 6,
     "httpStatuses": [
       {
         "status": 403,
@@ -22,6 +25,22 @@
         "status": 200,
         "url": "https://www.locarnofestival.ch/it/about/organization/work-with-us.html",
         "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://www.locarnofestival.ch/it/dam/jcr:db841b92-c599-458e-8e0a-3b8a1fed7484/LFF80_Website%20&%20Digital%20Platforms%20Assistant.pdf"
+      },
+      {
+        "status": 403,
+        "url": "https://www.locarnofestival.ch/it/dam/jcr:a694b13e-5002-4eb3-b608-f0d2b0a4d29f/LFF80_Programming%20Office%20Assistant.pdf"
+      },
+      {
+        "status": 403,
+        "url": "https://www.locarnofestival.ch/it/dam/jcr:9d89be5b-87f6-4c9b-a0b7-24aa33ebb3f2/LFF80_F&B%20and%20Events%20Intern.pdf"
+      },
+      {
+        "status": 403,
+        "url": "https://www.locarnofestival.ch/it/dam/jcr:8babdf3f-a3ab-4d2c-ba9f-c23344d5f342/LFF80_Institutional%20Relations%20&%20Protocol%20Coordinator.pdf"
       }
     ],
     "listingTerminalStatus": 200,
@@ -29,30 +48,22 @@
     "proxiedBy": [
       "browser"
     ],
-    "fetchOutcome": "ok",
+    "fetchOutcome": null,
     "fetchDetail": null
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
+  "abortKind": "no-jobs-parsed",
   "written": 0,
-  "detailCandidates": 0,
-  "detailGone": 0,
-  "detailRejected": 0,
-  "resurrectedJobs": 0,
-  "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 8164,
-  "avgDurationMs": 8164,
-  "durationHistory": [
-    8164
-  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "earlyExit": true,
+  "exitCode": 0,
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }
