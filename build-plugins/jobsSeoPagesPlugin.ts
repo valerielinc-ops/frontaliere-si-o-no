@@ -15245,9 +15245,8 @@ ${staticAnalyticsHtml}
   return false;
  }
  if (pageAlreadyClaimed || pathReserved || existingOutput) {
-  if (intentionallyEdgeSkipped && (pageAlreadyClaimed || existingOutput)) {
-   throw new Error(`Expired-job edge rollout cannot remove a path already claimed by another page: ${distPath}`);
-  }
+  // Also for a path served from the edge dataset: the page already here wins,
+  // because the Worker asks the dataset only after the origin answered 404.
   return false;
  }
  if (intentionallyEdgeSkipped) return false;
@@ -16853,16 +16852,6 @@ ${staticAnalyticsHtml}
  );
  const expiredJobEdgeCacheKey = jobsSeoHtmlCacheKey(locale, relPath);
  if (skipStaticForExpiredJobEdge && !expiredCacheKeys.has(expiredJobEdgeCacheKey)) {
-  const targets = getSafeDistPageTargets(distDir, canonicalEdgePathForSkip);
-  const normalizedRelPath = relPath.replace(/^\/+|\/+$/g, '');
-  const flatTarget = targets?.flatPath;
-  if (targets && (
-   pathWasEmitted(targets.indexPath)
-   || Boolean(flatTarget && pathWasEmitted(flatTarget))
-   || activeJobDirs.has(normalizedRelPath)
-  )) {
-   throw new Error(`Expired-job edge rollout cannot remove a path already claimed by another page: ${canonicalEdgePathForSkip}`);
-  }
   // This noindex page is already represented in the edge dataset. It cannot
   // enter the expired sitemap; skip its full body, cache entry and shard write.
   recordEmit('expired-job-edge-static-skip', __tExpiredSoftLanding);

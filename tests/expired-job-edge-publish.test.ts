@@ -56,11 +56,11 @@ describe('expired job edge R2 publisher plan', () => {
     expect(plugin).toContain('requestedSections: expiredJobEdgeRequestedSections');
     expect(plugin).toContain('expiredJobEdgeStaticSkipPaths.add(canonicalPath)');
 
-    const staticSkipCheck = plugin.indexOf('Expired-job edge rollout cannot remove a path already claimed by another page:', staticSkip);
+    // A page that already holds the path wins over the edge copy: it must not stop the build.
+    expect(plugin).not.toContain('Expired-job edge rollout cannot remove a path already claimed by another page:');
     const finalManifestCheck = plugin.indexOf('Expired-job edge path was emitted statically after suppression:');
-    expect(plugin.slice(staticSkip, staticSkipCheck)).toContain('pathWasEmitted(targets.indexPath)');
     expect(plugin.slice(finalManifestCheck - 500, finalManifestCheck)).toContain('pathWasEmitted(targets.indexPath)');
-    // A path owned by another page is never recorded, so it cannot trip the check above.
+    // A path owned by another page is never recorded, so the dataset holds no page the Worker can never serve.
     const freePathCheck = plugin.lastIndexOf("!writeSoftLandingPage(relPath.slice(1), '', false, locale, true)", edgeRecord);
     expect(freePathCheck).toBeGreaterThan(plugin.lastIndexOf('if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {', edgeRecord));
     expect(plugin).toContain('const pathWasEmitted = (filePath: string): boolean => pathWasClaimed(filePath) || fs.existsSync(filePath);');
