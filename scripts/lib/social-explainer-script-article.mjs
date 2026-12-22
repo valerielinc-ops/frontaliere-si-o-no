@@ -514,21 +514,40 @@ export function checkArticleScript(script, source, { hooks, hookChoice, today = 
 }
 
 /** Closing card of an article video when the model did not write its own «Mandalo a». */
-export const DISCOVERY_OUTRO = Object.freeze({ question: 'Mandalo a chi fa il frontaliere', say: 'Mandalo a chi fa il frontaliere. Trovi l’articolo sul sito.' });
+export const DISCOVERY_OUTRO = Object.freeze({ question: 'Mandalo a chi fa il frontaliere', lead: 'Mandalo a chi fa il frontaliere.', closing: 'Trovi l’articolo sul sito.' });
 const SENDS_ON = /\bmandalo a\s/iu;
+const spokenWords = (say) => String(say ?? '').split(/\s+/u).filter(Boolean).length;
+
+/**
+ * The fixed closing line, keeping the model's own statements when that stays closest to the length it wrote: the whole
+ * script has a word floor and ceiling, so the repair must not move the total more than it has to. Questions are dropped.
+ */
+function closingSay(say) {
+  const kept = spokenSentences(say).filter((sentence) => !sentence.includes('?'));
+  const candidates = [[DISCOVERY_OUTRO.lead, ...kept], [DISCOVERY_OUTRO.lead, DISCOVERY_OUTRO.closing], [DISCOVERY_OUTRO.lead]]
+    .map((sentences) => sentences.join(' '));
+  const distance = (candidate) => Math.abs(spokenWords(candidate) - spokenWords(say));
+  return candidates.reduce((best, candidate) => (distance(candidate) < distance(best) ? candidate : best));
+}
 
 /**
  * The discovery rules a program can satisfy on its own: the free models fail them round after round.
  * Quiz fields leave a hook that is not a quiz; a closing card without «Mandalo a» gets the fixed one.
+ * A scene of another type is left as it is, so the structure check still names the real problem.
  */
 export function repairDiscovery(scenes, hookFamily) {
   return scenes.map((scene, i) => {
-    if (i === 0 && hookFamily !== 'quiz') {
+    if (i === 0 && scene.type === 'hook' && hookFamily !== 'quiz') {
       const { options, wrong, ...show } = scene.show ?? {};
       return { ...scene, show };
     }
-    if (i === scenes.length - 1 && !(/^mandalo a\s/iu.test(scene.show?.question ?? '') && SENDS_ON.test(scene.say ?? ''))) {
-      return { ...scene, say: DISCOVERY_OUTRO.say, show: { ...scene.show, question: DISCOVERY_OUTRO.question } };
+    if (i === scenes.length - 1 && scene.type === 'outro'
+        && !(/^mandalo a\s/iu.test(scene.show?.question ?? '') && SENDS_ON.test(scene.say ?? ''))) {
+      return {
+        ...scene,
+        say: SENDS_ON.test(scene.say ?? '') ? scene.say : closingSay(scene.say),
+        show: { ...scene.show, question: DISCOVERY_OUTRO.question },
+      };
     }
     return scene;
   });

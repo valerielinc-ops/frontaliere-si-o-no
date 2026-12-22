@@ -1070,16 +1070,27 @@ describe('discovery rules repaired in code', () => {
   it('drops the quiz fields of a hook that is not a quiz and fixes the closing card', () => {
     const [hook, outro] = repairDiscovery(scenes, 'domanda');
     expect(hook.show).toEqual({ title: 'Quanto costa?' });
-    expect(outro.say).toBe(DISCOVERY_OUTRO.say);
+    expect(outro.say).toBe(DISCOVERY_OUTRO.lead);
     expect(outro.show).toEqual({ question: DISCOVERY_OUTRO.question, cta: 'Link in bio' });
   });
 
-  it('keeps a quiz and a closing card that already sends the video on', () => {
-    const own = [scenes[0], { type: 'outro', say: 'Mandalo a un collega.', show: { question: 'Mandalo a un collega' } }];
-    expect(repairDiscovery(own, 'quiz')).toEqual(own);
+  it('keeps the model\u2019s statements when that keeps the word count, and drops its questions', () => {
+    const long = [scenes[0], { type: 'outro', say: 'Controlla con calma la tua busta paga prima della fine di gennaio. Dimmi che cosa ne pensi tu?', show: {} }];
+    expect(repairDiscovery(long, 'domanda')[1].say).toBe(`${DISCOVERY_OUTRO.lead} Controlla con calma la tua busta paga prima della fine di gennaio.`);
   });
 
-  it('leaves room for a correction round under the free models ceiling', () => {
-    expect(SOURCE_MAX_CHARS).toBeLessThanOrEqual(9500);
+  it('keeps a quiz, a closing card that already sends the video on and a last scene that is not an outro', () => {
+    const own = [scenes[0], { type: 'outro', say: 'Mandalo a un collega.', show: { question: 'Mandalo a un collega' } }];
+    expect(repairDiscovery(own, 'quiz')).toEqual(own);
+    const recap = [scenes[0], { type: 'recap', say: 'Tre regole in breve.', show: {} }];
+    expect(repairDiscovery(recap, 'quiz')).toEqual(recap);
+  });
+
+  it('cuts a long article under the source ceiling', () => {
+    const paragraph = 'La LAMal è l’assicurazione malattia obbligatoria svizzera per chi lavora oltreconfine.\n\n';
+    const source = buildArticleSource({ meta: { title: 'LAMal' }, translations: { body1: paragraph.repeat(200) } })!;
+    expect(source.truncated).toBe(true);
+    expect(source.text.length).toBeLessThanOrEqual(SOURCE_MAX_CHARS);
+    expect(source.text.length).toBeGreaterThan(9000);
   });
 });
