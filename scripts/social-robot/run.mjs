@@ -98,6 +98,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export function parseArgs(argv) {
   const opts = { mode: 'dry-run', platforms: [...SOCIAL_CHANNELS], login: false, jitter: false, help: false };
+  if (argv.length === 1 && argv[0] === '--login-linkedin') return { ...opts, loginLinkedIn: true };
   for (const arg of argv) {
     if (arg === '--publish') opts.mode = 'publish';
     else if (arg === '--dry-run') opts.mode = 'dry-run';
@@ -292,6 +293,19 @@ async function login({ stateDir, platforms }) {
   await new Promise((resolve) => context.on('close', resolve));
 }
 
+async function loginLinkedIn(stateDir) {
+  const context = await openProfile({ stateDir });
+  const closed = new Promise((resolve) => context.once('close', resolve));
+  try {
+    const page = await context.newPage();
+    console.log('Completa l’accesso LinkedIn nella finestra e poi chiudila.');
+    await page.goto('https://www.linkedin.com/').catch(() => {});
+    await closed;
+  } finally {
+    await context.close().catch(() => {});
+  }
+}
+
 async function main() {
   configureSocialRobotRuntime();
   const opts = parseArgs(process.argv.slice(2));
@@ -306,6 +320,10 @@ async function main() {
     return 0;
   }
   try {
+    if (opts.loginLinkedIn) {
+      await loginLinkedIn(stateDir);
+      return 0;
+    }
     if (opts.login) {
       await login({ stateDir, platforms: opts.platforms });
       return 0;
@@ -555,7 +573,7 @@ async function main() {
 function readUsage() {
   return [
     'node scripts/social-robot/run.mjs [--dry-run | --publish] [--platform=instagram|tiktok|all] [--jitter]',
-    'node scripts/social-robot/run.mjs --login [--platform=...]',
+    'node scripts/social-robot/run.mjs --login [--platform=...] | --login-linkedin',
     '',
     '--publish presses the button only when Remote Config SOCIAL_ROBOT_PUBLISHING_MODE=live. See scripts/social-robot/README.md.',
     '--jitter (the launchd job) waits up to 20 minutes first and takes each queue entry to the button once in a dry run.',
