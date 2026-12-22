@@ -215,6 +215,9 @@ const FOLLOWING_REQUIREMENT_NEGATION = new RegExp([
   String.raw`^\s*keine\s+pflicht(?:\s+zur\s+(?:wochenend|samstags|sonntags)arbeit\b|\s*$)`,
   String.raw`^\s*aucune\s+(?:obligation(?:\s+de\s+travailler\b|\s*$)|disponibilite\s+le\s+week[ -]?end\b)`,
 ].join('|'));
+const SATURDAY_REFERENCE = /\b(?:saturdays?|sabat[oi]|samedis?|samstag(?:s|en|s?arbeit)?)\b/;
+const SUNDAY_REFERENCE = /\b(?:sundays?|domenic(?:a|he|ale|ali)|dimanches?|sonntag(?:s|en|s?arbeit)?)\b/;
+const OTHER_SCHEDULE_CONDITION = /\b(?:overtime|straordinar[io]+|uberstunden|heures? supplementaires?|public holidays?|festivi|feiertage?|jours feries)\b/;
 const FOLLOWING_SCHEDULE_QUALIFIER = /^\s*(?:not|never|optional|excluded|non|facoltativ\w*|esclus\w*|nicht|freiwillig(?:e[nsrm]?)?|ausgeschlossen|pas|facultati\w*|exclu\w*)\b/;
 const VENUE_AFTER_WORK = /^\s+(?:at\s+(?:the\s+)?|al\s+|beim\s+|au\s+)festival\b/;
 const REQUIRED_BY_NEGATION = /^\s*,?\s*(?:(?:are|is)\s+)?not\s+optional\b/;
@@ -249,6 +252,19 @@ function isDayList(text: string): boolean {
   return DIRECT_TIME_LINK.test(text.replace(CLOCK_RANGE, ' ').replace(WEEKEND_DAYS, ' ').replace(DAY_LIST_WORDS, ' '));
 }
 
+// A named day limits the exclusion to that day. An unspecified weekend
+// requirement can still be met on the other day.
+function qualifierAppliesToSchedule(qualifier: string, schedule: string): boolean {
+  const excludesSaturday = SATURDAY_REFERENCE.test(qualifier);
+  const excludesSunday = SUNDAY_REFERENCE.test(qualifier);
+  if (excludesSaturday || excludesSunday) {
+    if (excludesSaturday && excludesSunday) return true;
+    return (excludesSaturday && SATURDAY_REFERENCE.test(schedule))
+      || (excludesSunday && SUNDAY_REFERENCE.test(schedule));
+  }
+  return !OTHER_SCHEDULE_CONDITION.test(qualifier);
+}
+
 function matchesWeekendClause(clause: string): boolean {
   const text = clause.replace(EXPERIENCE_EXCEPTION, ' ').replace(RECRUITMENT_DETAILS, ' ')
     .replace(WEEKDAY_OPENING_BEFORE_REQUIRED_SHIFT, '');
@@ -257,13 +273,14 @@ function matchesWeekendClause(clause: string): boolean {
 
   const workSignals = [...text.matchAll(WEEKEND_WORK)];
   const availabilitySignals = [...text.matchAll(WEEKEND_AVAILABILITY)];
-  const proposition = (start: number, end: number) => {
+  const proposition = (start: number, end: number, schedule?: string) => {
     const left = start > 0 ? text.lastIndexOf(',', start - 1) + 1 : 0;
     const right = text.indexOf(',', end);
     if (right < 0) return { before: text.slice(left, end), after: text.slice(end) };
     const next = text.indexOf(',', right + 1);
     const qualifier = text.slice(right + 1, next < 0 ? text.length : next);
-    const qualifiesSchedule = FOLLOWING_SCHEDULE_QUALIFIER.test(qualifier) || FOLLOWING_REQUIREMENT_NEGATION.test(qualifier);
+    const isQualifier = FOLLOWING_SCHEDULE_QUALIFIER.test(qualifier) || FOLLOWING_REQUIREMENT_NEGATION.test(qualifier);
+    const qualifiesSchedule = isQualifier && qualifierAppliesToSchedule(qualifier, schedule ?? text.slice(left, right));
     const stop = qualifiesSchedule ? (next < 0 ? text.length : next) : right;
     return { before: text.slice(left, end), after: text.slice(end, stop) };
   };
@@ -281,7 +298,7 @@ function matchesWeekendClause(clause: string): boolean {
     const contextFor = (signal: RegExpMatchArray, work: boolean) => {
       const start = Math.min(signal.index, day.index);
       const end = Math.max(signal.index + signal[0].length, dayEnd);
-      const { before, after } = proposition(start, end);
+      const { before, after } = proposition(start, end, day[0]);
       return before + (work ? after.replace(VENUE_AFTER_WORK, '').replace(REQUIRED_BY_NEGATION, '') : after);
     };
     if (DEADLINE_PREPOSITION.test(text.slice(0, day.index))) {

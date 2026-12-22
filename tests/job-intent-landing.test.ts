@@ -308,6 +308,14 @@ describe('job intent landings', () => {
 
   it.each([
     'Interview on Monday, Saturday shifts required',
+    'Saturday shifts required, no obligation to work on Sunday.',
+    'Weekend shifts required, no obligation to work overtime.',
+    'Turni sabato obbligatori, nessun obbligo di lavorare nei festivi.',
+    'Travail le samedi, aucune obligation de travailler le dimanche.',
+    'Schichten am Samstag, keine Pflicht zur Sonntagsarbeit.',
+    'Sunday shifts required, no obligation to work on Saturday.',
+    'Saturday shifts required, no weekend availability is required on Sunday.',
+    'Weekend shifts required, no obligation to work on Sunday.',
     'Weekend shifts are required, no driving licence required.',
     'Turni sabato, nessun obbligo di patente.',
     'Schichten am Samstag, keine Pflicht zum Führerschein.',
@@ -326,6 +334,13 @@ describe('job intent landings', () => {
 
   it.each([
     'Weekend shifts are not required',
+    'Sunday shifts required, no obligation to work on Sunday.',
+    'Saturday shifts required, no obligation to work on Saturday.',
+    'Weekend shifts required, no obligation to work on Saturday or Sunday.',
+    'Saturday shifts required, no weekend availability is required on Saturday.',
+    'Turni sabato obbligatori, nessun obbligo di lavorare il sabato.',
+    'Travail le dimanche, aucune obligation de travailler le dimanche.',
+    'Schichten am Sonntag, keine Pflicht zur Sonntagsarbeit.',
     'Weekend shifts, no requirement.',
     'Weekend shifts, no weekend availability is required for this role.',
     'Turni sabato, nessun obbligo.',
