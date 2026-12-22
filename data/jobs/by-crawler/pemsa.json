@@ -643,7 +643,6 @@
           "ferraiolo-pemsa-lugano"
         ],
         "it": [
-          "ferraiolo-pemsa-lugano-e35dae61e5",
           "ferraiolo-pemsa-lugano"
         ]
       }
@@ -730,7 +729,6 @@
           "ferraiolo-pemsa-bellinzona"
         ],
         "it": [
-          "ferraiolo-pemsa-bellinzona-3b9b2376e7",
           "ferraiolo-pemsa-bellinzona"
         ]
       }
@@ -941,9 +939,9 @@
       },
       "slugByLocale": {
         "it": "operatore-di-gru-patente-suva-b-pemsa-lugano-06f7ee4d54",
-        "en": "operatore-di-gru-patente-suva-b-pemsa-lugano",
-        "de": "operatore-di-gru-patente-suva-b-pemsa-lugano",
-        "fr": "operatore-di-gru-patente-suva-b-pemsa-lugano"
+        "en": "operatore-di-gru-patente-suva-b-pemsa-lugano-h9qkoo",
+        "de": "operatore-di-gru-patente-suva-b-pemsa-lugano-h9qkoo",
+        "fr": "operatore-di-gru-patente-suva-b-pemsa-lugano-h9qkoo"
       },
       "id": "pemsa-62f8d233a3b8",
       "previousSlugsByLocale": {
@@ -955,17 +953,20 @@
         "en": [
           "crane-operator-suva-b-driver-s-license-pemsa-lugano",
           "operatore-di-gru-patente-suva-b-pemsa-lugano-06f7ee4d54",
-          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano"
+          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano",
+          "operatore-di-gru-patente-suva-b-pemsa-lugano"
         ],
         "de": [
           "kranfuhrer-suva-b-fuhrerschein-pemsa-lugano",
           "operatore-di-gru-patente-suva-b-pemsa-lugano-06f7ee4d54",
-          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano"
+          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano",
+          "operatore-di-gru-patente-suva-b-pemsa-lugano"
         ],
         "fr": [
           "operateur-de-grue-permis-de-conduire-vusa-b-pemsa-lugano",
           "operatore-di-gru-patente-suva-b-pemsa-lugano-06f7ee4d54",
-          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano"
+          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano",
+          "operatore-di-gru-patente-suva-b-pemsa-lugano"
         ]
       },
       "previousSlugs": [
@@ -1038,9 +1039,9 @@
       },
       "slugByLocale": {
         "it": "operatore-di-gru-patente-suva-b-pemsa-bellinzona-09590cbcee",
-        "en": "operatore-di-gru-patente-suva-b-pemsa-bellinzona",
-        "de": "operatore-di-gru-patente-suva-b-pemsa-bellinzona",
-        "fr": "operatore-di-gru-patente-suva-b-pemsa-bellinzona"
+        "en": "operatore-di-gru-patente-suva-b-pemsa-bellinzona-h9qkpc",
+        "de": "operatore-di-gru-patente-suva-b-pemsa-bellinzona-h9qkpc",
+        "fr": "operatore-di-gru-patente-suva-b-pemsa-bellinzona-h9qkpc"
       },
       "id": "pemsa-cd9a4efd5a0b",
       "previousSlugsByLocale": {
@@ -1050,15 +1051,18 @@
         ],
         "en": [
           "operatore-di-gru-patente-suva-b-pemsa-bellinzona-09590cbcee",
-          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona"
+          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona",
+          "operatore-di-gru-patente-suva-b-pemsa-bellinzona"
         ],
         "de": [
           "operatore-di-gru-patente-suva-b-pemsa-bellinzona-09590cbcee",
-          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona"
+          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona",
+          "operatore-di-gru-patente-suva-b-pemsa-bellinzona"
         ],
         "fr": [
           "operatore-di-gru-patente-suva-b-pemsa-bellinzona-09590cbcee",
-          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona"
+          "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona",
+          "operatore-di-gru-patente-suva-b-pemsa-bellinzona"
         ]
       },
       "previousSlugs": [
@@ -1956,7 +1960,6 @@
         "electricity-pemsa-mendrisio",
         "strom-pemsa-mendrisio",
         "electricite-pemsa-mendrisio",
-        "elettricista-pemsa-mendrisio-ne77nv",
         "elettricista-pemsa-mendrisio-b5740ca0c0",
         "elettricista-pemsa-mendrisio"
       ],
@@ -1967,19 +1970,16 @@
         ],
         "en": [
           "electricity-pemsa-mendrisio",
-          "elettricista-pemsa-mendrisio-ne77nv",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
           "elettricista-pemsa-mendrisio"
         ],
         "de": [
           "strom-pemsa-mendrisio",
-          "elettricista-pemsa-mendrisio-ne77nv",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
           "elettricista-pemsa-mendrisio"
         ],
         "fr": [
           "electricite-pemsa-mendrisio",
-          "elettricista-pemsa-mendrisio-ne77nv",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
           "elettricista-pemsa-mendrisio"
         ]
@@ -3439,7 +3439,6 @@
         ],
         "it": [
           "ponteggista-pemsa-locarno-e8b4964a19",
-          "ponteggista-pemsa-locarno-0846548e7a",
           "ponteggista-pemsa-locarno"
         ]
       },
@@ -7297,7 +7296,7 @@
         "fr": "Direction électrique"
       },
       "descriptionByLocale": {
-        "it": "Impianti elettrici - Responsabile di cantiere elettrico\nCapocantiere elettricista\nA tempo pieno Interinale Posto fisso\nCandidarsi\nCandidarsi per questo lavoro\nCapocantiere elettricista\n* indica i campi obbligatori\nVuoi la libertà del lavoro temporaneo e la sicurezza di un impiego fisso?\nDa 30 anni affianchiamo centinaia di aziende nei settori tecnici dell’edilizia, delle costruzioni e dell’industria in tutta la Svizzera, proponendo loro i migliori talenti.\nNon ti mentiremo però: siamo esigenti. Quindi, se sei una persona motivata ed estremamente entusiasta, unisciti al nostro team per la posizione di Capocantiere elettricista\nIl tuo incarico:\n- Gestione tecnica e amministrativa di grandi cantieri (preparazione, realizzazione, controlli, monitoraggio)\n- Gestione delle risorse umane\n- Pianificazione, partecipazione alle riunioni di pianificazione dei cantieri\n- Redazione di computi metrici, relazioni e approvvigionamento di materiali\nE ora parliamo di te?\n- Diploma CFC di montatore elettricista o installatore elettricista CFC\n- Esperienza come capocantiere: un vantaggio\n- Certificazioni relative alla posizione di capocantiere: un plus\n- Padronanza dei circuiti di corrente forte e debole\n- Sei una persona aperta, motivata e coscienziosa\n- Dotato di spirito di iniziativa e facilità nella gestione dei team\n- Patente di guida indispensabile&nbsp;\nTi interessa?\nNon esitare a inviarci la tua candidatura completa (CV, lettera di motivazione, diploma, certificati di lavoro, documento d’identità). Risponderemo solo alle candidature il cui profilo corrisponda a quanto richiesto&nbsp;&nbsp;\nLuogo di lavoro\nEvolène\nTipo di lavoro\nA tempo pieno - Interinale - Posto fisso",
+        "it": "Impianti elettrici - Responsabile di cantiere elettrico\nCapocantiere elettricista\nA tempo pieno Interinale Posto fisso\nCandidarsi\nCandidarsi per questo lavoro\nCapocantiere elettricista\n* indica i campi obbligatori\nVuoi la libertà del lavoro temporaneo e la sicurezza di un impiego fisso?\nDa 30 anni affianchiamo centinaia di aziende nei settori tecnici dell’edilizia, delle costruzioni e dell’industria in tutta la Svizzera, proponendo loro i migliori talenti.\nNon ti mentiremo però: siamo esigenti. Quindi, se sei una persona motivata ed estremamente entusiasta, unisciti al nostro team per la posizione di Capocantiere elettricista\nIl tuo incarico:\n- Gestione tecnica e amministrativa di grandi cantieri (preparazione, realizzazione, controlli, monitoraggio)\n- Gestione delle risorse umane\n- Pianificazione, partecipazione alle riunioni di pianificazione dei cantieri\n- Redazione di computi metrici, relazioni e approvvigionamento di materiali\nE ora parliamo di te?\n- Diploma CFC di montatore elettricista o installatore elettricista CFC\n- Esperienza come capocantiere: un vantaggio\n- Certificazioni relative alla posizione di capocantiere: un plus\n- Padronanza dei circuiti di corrente forte e debole\n- Sei una persona aperta, motivata e coscienziosa\n- Dotato di spirito di iniziativa e facilità nella gestione dei team\n- Patente di guida indispensabile \nTi interessa?\nNon esitare a inviarci la tua candidatura completa (CV, lettera di motivazione, diploma, certificati di lavoro, documento d’identità). Risponderemo solo alle candidature il cui profilo corrisponda a quanto richiesto  \nLuogo di lavoro\nEvolène\nTipo di lavoro\nA tempo pieno - Interinale - Posto fisso",
         "en": "Electrical installations - Responsible for electrical construction\nElectricity steering\nFull time Internal Fixed place\nCandidate\nApply for this job\nElectricity steering\n* indicates mandatory fields\nDo you want the freedom of temporary work and the safety of a fixed employment?\nFor 30 years, we have been supporting hundreds of companies in the technical sectors of construction, construction and industry throughout Switzerland, offering them the best talents.\nWe will not lie to you, but we are demanding. So, if you are a motivated and extremely enthusiastic person, join our team for the position of Electrician Headman\nYour assignment:\n- Technical and administrative management of large yards (preparation, implementation, controls, monitoring)\n- Management of human resources\n- Planning, participation in yard planning meetings\n- Production of material computations, reports and supplies\nAnd now we're talking about you?\n- CFC Diploma of Electrical Installer or Electrical Installer CFC\n- Experience as headman: an advantage\n- Certifications related to the position of headman: a plus\n- Strong and weak current circuit mastery\n- You are an open, motivated and conscientious person\n- Equipped with spirit of initiative and ease in team management\n- indispensable driving licence\nInterested?\nDo not hesitate to send us your full application (CV, letter of motivation, diploma, work certificates, ID). We will only respond to applications whose profile corresponds to the required\nPlace of work\nEvolène\nType of work\nFull time - Interinale - Fixed place",
         "de": "Elektrische Anlagen - Verantwortlich für den elektrischen Bau\nElektrische Lenkung\nVollzeit interner fester Ort\nKandidat\nBewerben Sie sich für diesen Job\nElektrische Lenkung\n* Angabe von Pflichtfeldern\nWollen Sie die Freiheit der Zeitarbeit und die Sicherheit einer festen Beschäftigung?\nSeit 30 Jahren unterstützen wir hunderte von Unternehmen aus den technischen Bereichen Bau, Bau und Industrie in der ganzen Schweiz und bieten ihnen die besten Talente.\nWir werden euch nicht belügen, aber wir fordern. Also, wenn Sie eine motivierte und extrem enthusiastische Person sind, treten Sie unserem Team für die Position des Elektrikers Headman bei\nIhr Auftrag:\n- Technisches und administratives Management großer Werften (Vorbereitung, Durchführung, Kontrollen, Überwachung)\n- Verwaltung der Humanressourcen\n- Planung, Teilnahme an Sitzungen der Werftplanung\n- Erstellung von Materialberechnungen, Berichten und Lieferungen\nUnd jetzt reden wir über dich?\n- CFC Diplom für Elektroinstallateur oder Elektroinstallateur CFC\n- Erfahrung als Headman: ein Vorteil\n- Zertifizierungen im Zusammenhang mit der Position des Headman: ein Plus\n- Starke und schwache Stromkreisbeherrschung\n- Sie sind eine offene, motivierte und gewissenhafte Person\n- Ausgestattet mit Initiativesgeist und Leichtigkeit im Teammanagement\n- unverzichtbarer Führerschein\nInteressiert?\nZögern Sie nicht, uns Ihre vollständige Bewerbung (CV, Motivationsschreiben, Diplom, Arbeitszertifikate, ID) zuzusenden. Wir werden nur auf Bewerbungen antworten, deren Profil dem geforderten &nbsp entspricht;\nArbeitsort\nEvolène\nArt der Arbeit\nVollzeit - Interinale - Fester Platz",
         "fr": "Installations électriques - Responsable de la construction électrique\nDirection électrique\nÀ temps plein Interne Lieu fixe\nCandidat\nPostulez à ce poste\nDirection électrique\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un emploi fixe?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et extrêmement enthousiaste, rejoignez notre équipe pour le poste de chef électricien\nVotre mission :\n- Gestion technique et administrative des grands chantiers (préparation, mise en œuvre, contrôles, suivi)\n- Gestion des ressources humaines\n- Planification, participation aux réunions de planification du triage\n- Production de calculs, rapports et fournitures\nEt maintenant, on parle de toi ?\n- CFC Diplôme d'installateur électrique ou d'installateur électrique CFC\n- Expérience en tant que chef : un avantage\n- Certifications relatives au poste de chef : a plus\n- Maîtrise du circuit à courant fort et faible\n- Vous êtes une personne ouverte, motivée et consciencieuse\n- Équipé d'esprit d'initiative et de facilité dans la gestion d'équipe\n- permis de conduire indispensable\nIntéressé ?\nN'hésitez pas à nous envoyer votre candidature complète (CV, lettre de motivation, diplôme, certificat de travail, carte d'identité). Nous répondrons uniquement aux demandes dont le profil correspond à la requise;\nLieu de travail\nEvolène\nType de travail\nTemps plein - Interinale - Lieu fixe"
@@ -7596,7 +7595,6 @@
           "idraulico-pemsa-cadempino-52a66978d6"
         ],
         "it": [
-          "idraulico-pemsa-cadempino-52a66978d6",
           "idraulico-pemsa-cadempino"
         ]
       },
@@ -7827,7 +7825,6 @@
           "idraulico-pemsa-mendrisio-d7eb622284"
         ],
         "it": [
-          "idraulico-pemsa-mendrisio-d7eb622284",
           "idraulico-pemsa-mendrisio"
         ]
       },
@@ -7996,7 +7993,6 @@
         ],
         "it": [
           "idraulico-impianti-riscaldamento-pemsa-lugano-3c6034ff44",
-          "idraulico-impianti-riscaldamento-pemsa-lugano-ef60d48a6e",
           "idraulico-impianti-riscaldamento-pemsa-lugano"
         ],
         "en": [
@@ -8649,7 +8645,6 @@
         ],
         "it": [
           "elettricista-pemsa-lugano-382426a3c4",
-          "elettricista-pemsa-lugano-7bfd07d6df",
           "elettricista-pemsa-lugano"
         ]
       },
@@ -9552,19 +9547,16 @@
         ],
         "en": [
           "ironworker-pemsa-locarno",
-          "ferraiolo-pemsa-locarno-ew0266",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
           "ferraiolo-pemsa-locarno"
         ],
         "de": [
           "eisenflechter-pemsa-locarno",
-          "ferraiolo-pemsa-locarno-ew0266",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
           "ferraiolo-pemsa-locarno"
         ],
         "fr": [
           "ferrailleur-pemsa-locarno",
-          "ferraiolo-pemsa-locarno-ew0266",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
           "ferraiolo-pemsa-locarno"
         ]
@@ -9572,7 +9564,6 @@
       "previousSlugs": [
         "ferraiolo-pemsa-locarno-e2dee3664e",
         "ironworker-pemsa-locarno",
-        "ferraiolo-pemsa-locarno-ew0266",
         "eisenflechter-pemsa-locarno",
         "ferrailleur-pemsa-locarno",
         "ferraiolo-pemsa-locarno-572a1c3f7b",
@@ -9794,7 +9785,6 @@
           "echafaudeur-pemsa-locarno"
         ],
         "it": [
-          "ponteggista-pemsa-locarno-e8b4964a19",
           "ponteggista-pemsa-locarno"
         ]
       },
@@ -10036,7 +10026,6 @@
       "previousSlugsByLocale": {
         "it": [
           "idraulico-impianti-riscaldamento-pemsa-agno-90f125b347",
-          "idraulico-impianti-riscaldamento-pemsa-agno-fcffdedbbd",
           "idraulico-impianti-riscaldamento-pemsa-agno"
         ],
         "en": [
@@ -10142,7 +10131,6 @@
         ],
         "it": [
           "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
-          "installatore-idraulico-pemsa-mendrisio-db967f12f4",
           "installatore-idraulico-pemsa-mendrisio"
         ]
       },
@@ -10315,7 +10303,6 @@
           "idraulico-pemsa-lugano-59819297af"
         ],
         "it": [
-          "idraulico-pemsa-lugano-59819297af",
           "idraulico-pemsa-lugano"
         ]
       },
@@ -12341,9 +12328,9 @@
       },
       "slugByLocale": {
         "it": "giardiniere-pemsa-bellinzona-275ddb3d33",
-        "en": "giardiniere-pemsa-bellinzona",
-        "de": "giardiniere-pemsa-bellinzona",
-        "fr": "giardiniere-pemsa-bellinzona"
+        "en": "giardiniere-pemsa-bellinzona-7nsmq5",
+        "de": "giardiniere-pemsa-bellinzona-7nsmq5",
+        "fr": "giardiniere-pemsa-bellinzona-7nsmq5"
       },
       "id": "pemsa-f6234c26566b",
       "salaryMin": 61000,
@@ -12378,13 +12365,16 @@
           "giardiniere-pemsa-bellinzona"
         ],
         "en": [
-          "giardiniere-pemsa-bellinzona-275ddb3d33"
+          "giardiniere-pemsa-bellinzona-275ddb3d33",
+          "giardiniere-pemsa-bellinzona"
         ],
         "de": [
-          "giardiniere-pemsa-bellinzona-275ddb3d33"
+          "giardiniere-pemsa-bellinzona-275ddb3d33",
+          "giardiniere-pemsa-bellinzona"
         ],
         "fr": [
-          "giardiniere-pemsa-bellinzona-275ddb3d33"
+          "giardiniere-pemsa-bellinzona-275ddb3d33",
+          "giardiniere-pemsa-bellinzona"
         ]
       }
     },
@@ -12974,7 +12964,6 @@
         ],
         "it": [
           "ferraiolo-pemsa-lugano-e35dae61e5",
-          "ferraiolo-pemsa-lugano-b21dd1e8d8",
           "ferraiolo-pemsa-lugano"
         ]
       },
@@ -13063,7 +13052,6 @@
         ],
         "it": [
           "ferraiolo-pemsa-bellinzona-3b9b2376e7",
-          "ferraiolo-pemsa-bellinzona-af7a11d6f6",
           "ferraiolo-pemsa-bellinzona"
         ]
       },
@@ -13420,7 +13408,6 @@
       "previousSlugsByLocale": {
         "it": [
           "idraulico-pemsa-cadempino-52a66978d6",
-          "idraulico-pemsa-cadempino-a31c0217aa",
           "idraulico-pemsa-cadempino"
         ],
         "en": [
@@ -15120,7 +15107,6 @@
           "idraulico-impianti-riscaldamento-pemsa-agno-90f125b347"
         ],
         "it": [
-          "idraulico-impianti-riscaldamento-pemsa-agno-90f125b347",
           "idraulico-impianti-riscaldamento-pemsa-agno"
         ]
       },
@@ -15314,7 +15300,6 @@
           "installatore-idraulico-pemsa-mendrisio-b1aaa3e849"
         ],
         "it": [
-          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
           "installatore-idraulico-pemsa-mendrisio"
         ]
       },
@@ -15403,7 +15388,6 @@
           "idraulico-pemsa-lugano-59819297af",
           "idraulico-pemsa-lugano-17a0c1bafc",
           "idraulico-pemsa-lugano-5af44bed15",
-          "idraulico-pemsa-lugano-cc41f8db64",
           "idraulico-pemsa-lugano"
         ],
         "en": [
@@ -16022,7 +16006,6 @@
           "idraulico-pemsa-mendrisio-aaf959cd6c"
         ],
         "it": [
-          "idraulico-pemsa-mendrisio-aaf959cd6c",
           "idraulico-pemsa-mendrisio"
         ]
       },
@@ -16110,7 +16093,6 @@
           "idraulico-impianti-riscaldamento-pemsa-lugano-3c6034ff44"
         ],
         "it": [
-          "idraulico-impianti-riscaldamento-pemsa-lugano-3c6034ff44",
           "idraulico-impianti-riscaldamento-pemsa-lugano"
         ]
       },
@@ -16186,19 +16168,16 @@
       "firstSeenAt": "2026-11-11T09:27:33.146Z",
       "previousSlugsByLocale": {
         "en": [
-          "health-implementations-pemsa-lugano",
           "idraulico-impianti-sanitari-pemsa-lugano-owcq6t",
           "idraulico-impianti-sanitari-pemsa-lugano-e5e926a213",
           "idraulico-impianti-sanitari-pemsa-lugano"
         ],
         "de": [
-          "durchfuhrungen-der-gesundheit-pemsa-lugano",
           "idraulico-impianti-sanitari-pemsa-lugano-owcq6t",
           "idraulico-impianti-sanitari-pemsa-lugano-e5e926a213",
           "idraulico-impianti-sanitari-pemsa-lugano"
         ],
         "fr": [
-          "mises-en-uvre-de-la-sante-pemsa-lugano",
           "idraulico-impianti-sanitari-pemsa-lugano-owcq6t",
           "idraulico-impianti-sanitari-pemsa-lugano-e5e926a213",
           "idraulico-impianti-sanitari-pemsa-lugano"
@@ -16208,9 +16187,6 @@
         ]
       },
       "previousSlugs": [
-        "health-implementations-pemsa-lugano",
-        "durchfuhrungen-der-gesundheit-pemsa-lugano",
-        "mises-en-uvre-de-la-sante-pemsa-lugano",
         "idraulico-impianti-sanitari-pemsa-lugano-owcq6t",
         "idraulico-impianti-sanitari-pemsa-lugano-e5e926a213",
         "idraulico-impianti-sanitari-pemsa-lugano"
@@ -17183,7 +17159,6 @@
           "saldator-tubist-pemsa-lugano",
           "saldatore-tubista-pemsa-lugano-168de8e3ca",
           "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
-          "saldatore-tubista-pemsa-lugano-7ac7b43c08",
           "saldatore-tubista-pemsa-lugano"
         ]
       },
@@ -17991,7 +17966,6 @@
           "idraulico-pemsa-mendrisio-fc8898f028"
         ],
         "it": [
-          "idraulico-pemsa-mendrisio-fc8898f028",
           "idraulico-pemsa-mendrisio"
         ]
       },
@@ -18146,7 +18120,6 @@
           "idraulico-pemsa-lugano-17a0c1bafc"
         ],
         "it": [
-          "idraulico-pemsa-lugano-17a0c1bafc",
           "idraulico-pemsa-lugano"
         ]
       },
@@ -18368,7 +18341,6 @@
           "idraulico-pemsa-lugano-5af44bed15"
         ],
         "it": [
-          "idraulico-pemsa-lugano-5af44bed15",
           "idraulico-pemsa-lugano"
         ]
       },
@@ -18936,7 +18908,6 @@
           "saldator-tubist-pemsa-lugano",
           "saldatore-tubista-pemsa-lugano-168de8e3ca",
           "saldatore-tubista-pemsa-lugano-7ac7b43c08",
-          "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
           "saldatore-tubista-pemsa-lugano"
         ],
         "en": [
@@ -24144,7 +24115,6 @@
       "previousSlugsByLocale": {
         "it": [
           "elettricista-pemsa-lugano-7bfd07d6df",
-          "elettricista-pemsa-lugano-382426a3c4",
           "elettricista-pemsa-lugano"
         ],
         "en": [
@@ -24674,7 +24644,6 @@
       "previousSlugsByLocale": {
         "it": [
           "lattoniere-afc-pemsa-lausanne-ba91f4eaf8",
-          "lattoniere-afc-pemsa-lausanne-a180187894",
           "lattoniere-afc-pemsa-lausanne"
         ],
         "en": [
@@ -24850,7 +24819,6 @@
       "previousSlugsByLocale": {
         "it": [
           "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
-          "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4",
           "piastrellista-qualificato-pemsa-lausanne"
         ],
         "en": [
@@ -24949,7 +24917,6 @@
       "previousSlugsByLocale": {
         "it": [
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
-          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-8d385519c0",
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne"
         ],
         "en": [
@@ -25046,7 +25013,6 @@
         ],
         "it": [
           "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-ddf746b4e3",
-          "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-3c4212b157",
           "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne"
         ],
         "en": [
@@ -25171,7 +25137,6 @@
         ],
         "it": [
           "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478",
-          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-fbb86c9565",
           "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne"
         ]
       },
@@ -26568,7 +26533,6 @@
           "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478"
         ],
         "it": [
-          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478",
           "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne"
         ]
       },
@@ -26654,7 +26618,6 @@
       "previousSlugsByLocale": {
         "it": [
           "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-3c4212b157",
-          "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-ddf746b4e3",
           "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne"
         ],
         "en": [
@@ -26750,7 +26713,6 @@
       "previousSlugsByLocale": {
         "it": [
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-8d385519c0",
-          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne"
         ],
         "en": [
@@ -26842,7 +26804,6 @@
       "previousSlugsByLocale": {
         "it": [
           "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4",
-          "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
           "piastrellista-qualificato-pemsa-lausanne"
         ],
         "en": [
@@ -27069,7 +27030,6 @@
       "previousSlugsByLocale": {
         "it": [
           "lattoniere-afc-pemsa-lausanne-a180187894",
-          "lattoniere-afc-pemsa-lausanne-ba91f4eaf8",
           "lattoniere-afc-pemsa-lausanne"
         ],
         "en": [

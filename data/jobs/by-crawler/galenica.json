@@ -2576,7 +2576,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-09c9505a097d",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-ag-apotheker-apothekerin-w-m-d-baden"
@@ -5308,7 +5307,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-198ac5568794",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-apotheker-apothekerin-w-m-d-zurich"
@@ -6509,7 +6507,7 @@
       "sourceLang": "fr",
       "slug": "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-vallorbe",
       "slugByLocale": {
-        "it": "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-vallorbe",
+        "it": "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-vallorbe",
         "en": "assistant-pharmacist-assistant-pharmacist-m-f-d-galenica-galenica-vallorbe",
         "de": "assistenzapotheker-assistenzapotheker-m-w-d-galenica-galenica-vallorbe",
         "fr": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe"
@@ -6525,12 +6523,14 @@
       "id": "galenica-26c15f72085f",
       "previousSlugs": [
         "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
-        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe"
+        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe",
+        "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-vallorbe"
       ],
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
-          "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe"
+          "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe",
+          "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-vallorbe"
         ],
         "en": [
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe"
@@ -8145,7 +8145,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-9ba2aaeada56",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-grindelwald"
@@ -8832,7 +8831,8 @@
       "postingDateSource": "unknown",
       "id": "galenica-66133b1973e3",
       "previousSlugs": [
-        "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-bern"
+        "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-bern",
+        "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-bern-nvyq4r"
       ],
       "previousSlugsByLocale": {
         "fr": [
@@ -8843,6 +8843,9 @@
         ],
         "en": [
           "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-bern"
+        ],
+        "de": [
+          "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-bern-nvyq4r"
         ]
       },
       "firstSeenAt": "2026-04-13T21:44:00.314Z",
@@ -9058,7 +9061,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-73aff2f1cf5c",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-adliswil"
