@@ -348,6 +348,9 @@ async function main() {
   let previousEntries = new Map();
   let changed = [...currentEntries.keys()].sort();
   let removed = [];
+  // Pages whose own data moved, without the ones planned only because the
+  // renderer changed. Decides whether writing every blob up front pays off.
+  let dataChangedCount = 0;
   const renderStale = {};
   if (!args.snapshotOnly) {
     const previous = await loadManifest(args.previous);
@@ -360,13 +363,19 @@ async function main() {
     for (const entry of currentEntries.values()) {
       if (staleKinds.has(entry.kind)) renderStale[entry.kind] = (renderStale[entry.kind] || 0) + 1;
     }
-    changed = [...currentEntries].filter(([pagePath, currentEntry]) => {
+    const dataChanged = (pagePath, currentEntry) => {
       const previousEntry = previousEntries.get(pagePath);
       return !previousEntry
-        || staleKinds.has(currentEntry.kind)
         || previousEntry.inputHash !== currentEntry.inputHash
         || previousEntry.kind !== currentEntry.kind;
-    }).map(([pagePath]) => pagePath).sort();
+    };
+    changed = [];
+    for (const [pagePath, currentEntry] of currentEntries) {
+      const moved = dataChanged(pagePath, currentEntry);
+      if (moved) dataChangedCount += 1;
+      if (moved || staleKinds.has(currentEntry.kind)) changed.push(pagePath);
+    }
+    changed.sort();
     removed = [...previousEntries.keys()].filter((pagePath) => !currentEntries.has(pagePath)).sort();
   }
 
@@ -377,6 +386,11 @@ async function main() {
     ? (changed.length + removed.length) / (currentEntries.size + removed.length)
     : 0;
   const fullRewrite = fullRewriteThreshold !== null && rewriteRatio >= fullRewriteThreshold;
+  // Writing every blob in the first hash pass only pays when the data says the
+  // bytes moved. A renderer change alone usually leaves them identical
+  // (33,347 different files out of 1,972,669 in publish run 50791949841).
+  const writeAll = fullRewrite
+    && (dataChangedCount + removed.length) / (currentEntries.size + removed.length) >= fullRewriteThreshold;
   const changedFiles = [];
   const manifestCoveredFiles = [];
   const unmanifestedFiles = [];
@@ -423,9 +437,12 @@ async function main() {
   writePathList(path.join(args.out, 'unmanifested-files.txt'), unmanifestedFiles);
   writePathList(path.join(args.out, 'unchanged-files.txt'), unchangedFiles);
   fs.writeFileSync(path.join(args.out, 'full-rewrite.txt'), `${fullRewrite ? '1' : '0'}\n`);
+  fs.writeFileSync(path.join(args.out, 'write-all.txt'), `${writeAll ? '1' : '0'}\n`);
   fs.writeFileSync(path.join(args.out, 'summary.json'), `${JSON.stringify({
     mode: fullRewrite ? 'full-rewrite' : args.snapshotOnly ? 'snapshot' : 'delta',
     fullRewrite,
+    writeAll,
+    dataChanged: dataChangedCount,
     rewriteRatio,
     locale: current.data.locale,
     scope,
@@ -441,7 +458,7 @@ async function main() {
   const renderStaleLog = args.snapshotOnly
     ? ''
     : ` render-stale=${Object.entries(renderStale).map(([kind, count]) => `${kind}:${count}`).join(',') || 'none'}`;
-  console.log(`manifest delta: mode=${args.snapshotOnly ? 'snapshot' : fullRewrite ? 'full-rewrite' : 'delta'} scope=${scope || '/'} current=${currentEntries.size} previous=${previousEntries.size} changed=${changed.length} unchanged=${unchangedCount} unmanifested=${unmanifestedCount} removed=${removed.length}${fullRewrite ? ` rewrite-ratio=${rewriteRatio.toFixed(3)}` : ''}${renderStaleLog}`);
+  console.log(`manifest delta: mode=${args.snapshotOnly ? 'snapshot' : fullRewrite ? 'full-rewrite' : 'delta'} scope=${scope || '/'} current=${currentEntries.size} previous=${previousEntries.size} changed=${changed.length} unchanged=${unchangedCount} unmanifested=${unmanifestedCount} removed=${removed.length}${fullRewrite ? ` rewrite-ratio=${rewriteRatio.toFixed(3)} data-changed=${dataChangedCount} write-all=${writeAll ? 1 : 0}` : ''}${renderStaleLog}`);
 }
 
 if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
