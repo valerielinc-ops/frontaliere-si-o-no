@@ -1,6 +1,6 @@
 import { GRAPH_API, GRAPH_API_VERSION } from '../lib/instagram-graph-constants.mjs';
 import { verifyExactSocialPublishedPost } from '../lib/social-publish-reconciliation.mjs';
-import { apiJson, sleep, urlShape, VideoApiError } from './http.mjs';
+import { apiJson, markRefusal, sleep, urlShape, VideoApiError } from './http.mjs';
 
 const FACEBOOK_ID = /^\d{5,32}$/u;
 
@@ -72,7 +72,7 @@ export function facebookReels({ accountId, token, fetchImpl = fetch, wait = slee
         video_state: mode === 'dry' ? 'DRAFT' : 'PUBLISHED',
         description: caption,
       }),
-    });
+    }).catch((error) => { throw markRefusal(error); });
     if (finished.success !== true) throw new VideoApiError('Completamento Reel Facebook non confermato');
     let last;
     for (let attempt = 0; attempt < 6; attempt++) {

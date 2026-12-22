@@ -60,6 +60,15 @@ export async function publishVideo({
     return { outcome: 'live', evidence: row.evidence, nativePostId: row.nativePostId };
   }
 
+  // Un rifiuto certo non lascia nulla da riconciliare: si libera la prenotazione e, se è il contenuto a non
+  // andare, lo SHA non si riprova. La run resta rossa. Prima la prenotazione: a metà si torna allo stato di prima.
+  async function settleRefusal(error) {
+    if (mode !== 'live' || !error?.refused) return;
+    await reservations.release(state);
+    if (error.refused === 'content' && progress.reject) await progress.reject(state.sha256);
+    else await progress.remove();
+  }
+
   if (state?.proof && mode === 'live') {
     const persisted = ledger.find((row) => row.sha256 === state.sha256);
     if (!persisted) return complete(state.proof);
@@ -86,8 +95,14 @@ export async function publishVideo({
     if (state.mode !== 'live' || !state.mediaId || !adapter.resumeMediaPreparation) {
       throw new Error('Checkpoint pre-pubblicazione video non riprendibile');
     }
-    const proof = await adapter.resumeMediaPreparation({ ...state, checkpoint, download, now });
-    return complete(proof);
+    let resumed;
+    try {
+      resumed = await adapter.resumeMediaPreparation({ ...state, checkpoint, download, now });
+    } catch (error) {
+      await settleRefusal(error);
+      throw error;
+    }
+    return complete(resumed);
   }
 
   const seen = new Set([...(await progress.excluded?.() ?? []), ...ledger.map((row) => row.sha256)]);
@@ -122,7 +137,9 @@ export async function publishVideo({
       mode, bytes, caption, now, checkpoint, video: manifest.video,
     });
   } catch (error) {
-    if (error instanceof VideoApiError && !error.ambiguous && !state.mediaId) {
+    if (mode === 'live' && error?.refused) {
+      await settleRefusal(error);
+    } else if (error instanceof VideoApiError && !error.ambiguous && !state.mediaId) {
       if (mode === 'live') await reservations.release(state);
       await progress.remove();
     }
