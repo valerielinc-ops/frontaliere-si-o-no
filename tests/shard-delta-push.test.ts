@@ -819,7 +819,9 @@ describe('delta push degli shard', () => {
   }, 30_000);
 
   it('il fast overlay con push fallito resta un errore e non appiattisce il remoto', () => {
-    const scenario = createScenario('fast-overlay-no-self-heal');
+    // The scenario name ends up in the output through the remote path: keep it
+    // free of the words the assertions below look for.
+    const scenario = createScenario('fast-overlay-push-rejected');
     const sectionTarget = {
       script: PUSH_SECTION,
       args: (current: Scenario) => ['ticino', 'en', current.dist],
