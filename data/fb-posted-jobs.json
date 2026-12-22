@@ -2,46 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "company-f6h7k3",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-berna/consulente-clienti-privati-tutti-thun-e-o-brig-migros-bank-thun/",
-      "ts": "2026-10-09T19:06:13.207Z",
-      "fbPostId": "951226518080080_122128109853272498",
-      "scheduledFor": "2026-10-10T12:05:00.000Z",
-      "actualPublishedAt": "2026-10-10T12:05:00.000Z"
-    },
-    {
-      "id": "company-hse4q9",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-argovia/capo-della-missione-treuhand-primetrust-ag-suhr/",
-      "ts": "2026-10-09T19:06:25.159Z",
-      "fbPostId": "951226518080080_122128110189272498",
-      "scheduledFor": "2026-10-10T16:05:00.000Z",
-      "actualPublishedAt": "2026-10-10T16:05:00.000Z"
-    },
-    {
-      "id": "company-cmmoz9",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-argovia/trasporto-merci-migros-logistics-suhr/",
-      "ts": "2026-10-09T19:06:25.673Z",
-      "fbPostId": "951226518080080_122128110249272498",
-      "scheduledFor": "2026-10-10T14:05:00.000Z",
-      "actualPublishedAt": "2026-10-10T14:05:01.000Z"
-    },
-    {
-      "id": "company-8zluc3",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-argovia/vendita-di-dipendenti-migros-ticino-schafisheim/",
-      "ts": "2026-10-09T19:06:25.787Z",
-      "fbPostId": "951226518080080_122128110261272498",
-      "scheduledFor": "2026-10-10T17:05:00.000Z",
-      "actualPublishedAt": "2026-10-10T17:05:00.000Z"
-    },
-    {
-      "id": "company-gnf2hr",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-argovia/driver-per-il-carrello-elevatore-migros-logistics-suhr/",
-      "ts": "2026-10-09T19:06:26.744Z",
-      "fbPostId": "951226518080080_122128110303272498",
-      "scheduledFor": "2026-10-10T15:05:00.000Z",
-      "actualPublishedAt": "2026-10-10T15:05:00.000Z"
-    },
-    {
       "id": "company-eaz8vu",
       "url": "https://frontaliereticino.ch/cerca-lavoro-friburgo/operatore-automatico-della-macchina-condizione-elsa-group-estavayer-le-lac/",
       "ts": "2026-10-09T19:06:38.886Z",
@@ -12746,7 +12706,8 @@
       "copyPillarId": "opportunita-concrete",
       "copyAngleIntent": "both",
       "copyHook": "Un annuncio in Ticino: controlla quali competenze richiede il ruolo.",
-      "copyCta": "Apri la scheda completa del ruolo."
+      "copyCta": "Apri la scheda completa del ruolo.",
+      "actualPublishedAt": "2026-12-22T01:05:00.000Z"
     },
     {
       "id": "stadt-zuerich-a0103328ba8f",
@@ -12764,7 +12725,8 @@
       "copyPillarId": "opportunita-concrete",
       "copyAngleIntent": "both",
       "copyHook": "Guarda i requisiti dell’offerta prima di decidere se approfondirla.",
-      "copyCta": "Esplora la posizione disponibile."
+      "copyCta": "Esplora la posizione disponibile.",
+      "actualPublishedAt": "2026-12-21T23:05:00.000Z"
     },
     {
       "id": "stadt-zuerich-2fbd52d108af",
@@ -12782,7 +12744,8 @@
       "copyPillarId": "vita-oltreconfine",
       "copyAngleIntent": "searchable",
       "copyHook": "Una posizione in Ticino si racconta nella descrizione completa dell’offerta.",
-      "copyCta": "Apri la descrizione completa."
+      "copyCta": "Apri la descrizione completa.",
+      "actualPublishedAt": "2026-12-21T22:05:01.000Z"
     },
     {
       "id": "holcim-a8cee554aa1d",
@@ -12800,7 +12763,8 @@
       "copyPillarId": "vita-oltreconfine",
       "copyAngleIntent": "searchable",
       "copyHook": "Una posizione in Ticino si racconta nella descrizione completa dell’offerta.",
-      "copyCta": "Apri la descrizione completa."
+      "copyCta": "Apri la descrizione completa.",
+      "actualPublishedAt": "2026-12-22T00:05:01.000Z"
     },
     {
       "id": "unispital-basel-5ad32d21faad",
@@ -12818,7 +12782,8 @@
       "copyPillarId": "vita-oltreconfine",
       "copyAngleIntent": "searchable",
       "copyHook": "Per un lavoro oltreconfine, leggi il ruolo insieme alla sede indicata.",
-      "copyCta": "Consulta il contesto della posizione."
+      "copyCta": "Consulta il contesto della posizione.",
+      "actualPublishedAt": "2026-12-22T04:05:00.000Z"
     },
     {
       "id": "medbase-cb0d4c7f8259",
@@ -12836,7 +12801,8 @@
       "copyPillarId": "opportunita-concrete",
       "copyAngleIntent": "both",
       "copyHook": "Prima di candidarti, confronta i requisiti dell’annuncio con la tua esperienza.",
-      "copyCta": "Consulta i requisiti dell’annuncio."
+      "copyCta": "Consulta i requisiti dell’annuncio.",
+      "actualPublishedAt": "2026-12-22T02:05:01.000Z"
     },
     {
       "id": "unibe-a22e10860301",
@@ -12854,7 +12820,98 @@
       "copyPillarId": "vita-oltreconfine",
       "copyAngleIntent": "searchable",
       "copyHook": "Rileggi la scheda per capire come viene descritto il ruolo.",
-      "copyCta": "Leggi il profilo del ruolo."
+      "copyCta": "Leggi il profilo del ruolo.",
+      "actualPublishedAt": "2026-12-22T14:05:01.000Z"
+    },
+    {
+      "id": "richemont-b743b808e015",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-vaud/regolatore-meccanico-m-f-vacheron-constantin-le-brassus/",
+      "ts": "2026-12-22T20:05:01.467Z",
+      "fbPostId": "951226518080080_122134721151272498",
+      "scheduledFor": "2026-12-22T22:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-contesto-b",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Un ruolo oltreconfine va letto insieme alle mansioni descritte.",
+      "copyCta": "Consulta il contesto della posizione."
+    },
+    {
+      "id": "implenia-4f89cdbe6006",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-san-gallo/costruzione-del-ponte-costruzione-di-cemento-100-m-f-d-implenia-opfikon/",
+      "ts": "2026-12-22T20:05:01.895Z",
+      "fbPostId": "951226518080080_122134721157272498",
+      "scheduledFor": "2026-12-22T21:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-passo-b",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Mansioni e competenze: parti da ciò che l’offerta descrive.",
+      "copyCta": "Leggi le mansioni dichiarate per il ruolo."
+    },
+    {
+      "id": "richemont-b92efe9b5e8d",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ginevra/swiss-learning-development-tirocinante-richemont-bellevue/",
+      "ts": "2026-12-22T20:05:14.053Z",
+      "fbPostId": "951226518080080_122134721295272498",
+      "scheduledFor": "2026-12-23T02:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-passo-d",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Per confrontare un ruolo, separa requisiti e attività dichiarate.",
+      "copyCta": "Esplora i dettagli dell’offerta disponibile."
+    },
+    {
+      "id": "richemont-d9df08d0d367",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ginevra/data-analyst-group-responsible-strategic-procurement-richemont-plan-les-ouates/",
+      "ts": "2026-12-22T20:05:42.273Z",
+      "fbPostId": "951226518080080_122134721493272498",
+      "scheduledFor": "2026-12-23T10:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-passo-b",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Mansioni e competenze: parti da ciò che l’offerta descrive.",
+      "copyCta": "Leggi le mansioni dichiarate per il ruolo."
+    },
+    {
+      "id": "hamilton-bonaduz-ag-c29efa52b790",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-grigioni/sap-basis-security-ingegnere-rise-btp-e-cloud-losungen-80-100-m-w-d-hamilton-bonaduz-ag-bonaduz/",
+      "ts": "2026-12-22T20:06:11.407Z",
+      "fbPostId": "951226518080080_122134721625272498",
+      "scheduledFor": "2026-12-23T20:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-passo-a",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Prima di candidarti, individua i requisiti dichiarati nell’annuncio.",
+      "copyCta": "Consulta i requisiti indicati nella scheda."
     }
   ]
 }
