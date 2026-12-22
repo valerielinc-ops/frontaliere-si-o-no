@@ -1,5 +1,10 @@
 {
   "schema": 1,
+  "longProfile": {
+    "words": { "min": 200, "max": 235 },
+    "scenes": { "min": 8, "max": 12 },
+    "durationSec": { "technicalMin": 75, "min": 80, "max": 88 }
+  },
   "voice": {
     "provider": "supertonic",
     "voiceId": "M4",

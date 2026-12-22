@@ -245,6 +245,9 @@ export function validateExplainerScript(script) {
   if (script.version !== SCRIPT_VERSION) errors.push(`version: deve essere ${SCRIPT_VERSION}`);
   if (!isStr(script.id) || !/^[a-z0-9][a-z0-9-]{2,63}$/u.test(script.id)) errors.push(`id: minuscole, cifre e trattini (3-${LIMITS.id} caratteri)`);
   if (!KINDS.includes(script.kind)) errors.push(`kind: ${KINDS.join('|')}`);
+  if (script.profile !== undefined && !['standard', 'long'].includes(script.profile)) errors.push('profile: standard|long');
+  if (script.profile === 'long' && script.kind !== 'article') errors.push('profile: long solo per article');
+  const profileLimits = script.profile === 'long' ? CONFIG.longProfile : LIMITS;
   if (!isStr(script.day) || !/^\d{4}-\d{2}-\d{2}$/u.test(script.day) || Number.isNaN(Date.parse(`${script.day}T00:00:00Z`))) errors.push('day: YYYY-MM-DD');
   if (!isStr(script.sourceUrl) || !/^https:\/\/(www\.)?frontaliereticino\.ch(\/|$)/u.test(script.sourceUrl) || CONTROL.test(script.sourceUrl)) errors.push('sourceUrl: URL https://frontaliereticino.ch/...');
   checkStr(errors, 'sourceLabel', script.sourceLabel, { max: LIMITS.sourceLabel });
@@ -260,7 +263,8 @@ export function validateExplainerScript(script) {
     return { ok: false, errors };
   }
   const n = script.scenes.length;
-  if (n < LIMITS.scenes.min || n > LIMITS.scenes.max) errors.push(`scenes: servono da ${LIMITS.scenes.min} a ${LIMITS.scenes.max} scene (${n})`);
+  const { scenes: sceneLimits, words: wordLimits } = profileLimits;
+  if (n < sceneLimits.min || n > sceneLimits.max) errors.push(`scenes: servono da ${sceneLimits.min} a ${sceneLimits.max} scene (${n})`);
 
   let words = 0;
   script.scenes.forEach((scene, i) => {
@@ -309,7 +313,7 @@ export function validateExplainerScript(script) {
       }
     }
   }
-  if (words < LIMITS.words.min || words > LIMITS.words.max) errors.push(`parole totali: ${words} (servono ${LIMITS.words.min}-${LIMITS.words.max})`);
+  if (words < wordLimits.min || words > wordLimits.max) errors.push(`parole totali: ${words} (servono ${wordLimits.min}-${wordLimits.max})`);
   return { ok: errors.length === 0, errors };
 }
 
