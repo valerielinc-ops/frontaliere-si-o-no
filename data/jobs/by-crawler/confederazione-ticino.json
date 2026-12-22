@@ -506,25 +506,30 @@
       },
       "slugByLocale": {
         "de": "netzwerktechniker-in-swiss-armed-forces-vtg-sion-wdapzp",
-        "it": "tecnico-a-di-rete-confederazione-svizzera-sion",
-        "en": "network-technician-confederazione-svizzera-sion",
-        "fr": "technicien-ne-reseau-confederazione-svizzera-sion"
+        "it": "tecnico-a-di-rete-swiss-armed-forces-vtg-sion-92fc26",
+        "en": "network-technician-swiss-armed-forces-vtg-sion-92fc26",
+        "fr": "technicien-ne-reseau-swiss-armed-forces-vtg-sion-92fc26"
       },
       "id": "confederazione-ticino-fc56b0a20234",
       "previousSlugsByLocale": {
         "en": [
           "netzwerktechniker-in-confederazione-svizzera-sion",
           "netzwerktechniker-in-confederazione-sion",
-          "netzwerktechniker-in-swiss-armed-forces-vtg-sion-wdapzp"
+          "netzwerktechniker-in-swiss-armed-forces-vtg-sion-wdapzp",
+          "network-technician-confederazione-svizzera-sion",
+          "tecnico-a-di-rete-confederazione-svizzera-sion"
         ],
         "de": [
           "netzwerktechniker-in-confederazione-svizzera-sion",
-          "netzwerktechniker-in-confederazione-sion"
+          "netzwerktechniker-in-confederazione-sion",
+          "tecnico-a-di-rete-confederazione-svizzera-sion"
         ],
         "fr": [
           "netzwerktechniker-in-confederazione-svizzera-sion",
           "netzwerktechniker-in-confederazione-sion",
-          "netzwerktechniker-in-swiss-armed-forces-vtg-sion-wdapzp"
+          "netzwerktechniker-in-swiss-armed-forces-vtg-sion-wdapzp",
+          "technicien-ne-reseau-confederazione-svizzera-sion",
+          "tecnico-a-di-rete-confederazione-svizzera-sion"
         ],
         "it": [
           "netzwerktechniker-in-confederazione-sion",
@@ -534,7 +539,11 @@
       },
       "previousSlugs": [
         "netzwerktechniker-in-confederazione-svizzera-sion",
-        "netzwerktechniker-in-confederazione-sion"
+        "netzwerktechniker-in-confederazione-sion",
+        "netzwerktechniker-in-swiss-armed-forces-vtg-sion-wdapzp",
+        "tecnico-a-di-rete-confederazione-svizzera-sion",
+        "network-technician-confederazione-svizzera-sion",
+        "technicien-ne-reseau-confederazione-svizzera-sion"
       ],
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -753,9 +762,9 @@
       },
       "slugByLocale": {
         "de": "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-swiss-armed-forces-vtg-sumiswald-a698qj",
-        "it": "assunzione-medico-dottore-presso-il-centro-di-reclutamento-sumiswald-confederazione-svizzera-sumiswald",
-        "en": "doctor-doctor-recruitment-at-the-sumiswald-recruitment-centre-confederazione-svizzera-sumiswald",
-        "fr": "recrutement-de-medecins-au-centre-de-recrutement-de-sumiswald-confederazione-svizzera-sumiswald"
+        "it": "assunzione-medico-dottore-presso-il-centro-di-reclutamento-sumiswald-swiss-armed-forces-vtg-sumiswald",
+        "en": "doctor-doctor-recruitment-at-the-sumiswald-recruitment-centre-swiss-armed-forces-vtg-sumiswald",
+        "fr": "recrutement-de-medecins-au-centre-de-recrutement-de-sumiswald-swiss-armed-forces-vtg-sumiswald"
       },
       "id": "confederazione-ticino-7e52766122c8",
       "salaryMin": 73000,
@@ -780,19 +789,28 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-21T21:19:18.403Z",
       "previousSlugs": [
-        "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-confederazione-sumiswald"
+        "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-confederazione-sumiswald",
+        "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-swiss-armed-forces-vtg-sumiswald-a698qj",
+        "assunzione-medico-dottore-presso-il-centro-di-reclutamento-sumiswald-confederazione-svizzera-sumiswald",
+        "doctor-doctor-recruitment-at-the-sumiswald-recruitment-centre-confederazione-svizzera-sumiswald",
+        "recrutement-de-medecins-au-centre-de-recrutement-de-sumiswald-confederazione-svizzera-sumiswald"
       ],
       "previousSlugsByLocale": {
         "en": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-confederazione-sumiswald",
-          "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-swiss-armed-forces-vtg-sumiswald-a698qj"
+          "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-swiss-armed-forces-vtg-sumiswald-a698qj",
+          "doctor-doctor-recruitment-at-the-sumiswald-recruitment-centre-confederazione-svizzera-sumiswald",
+          "assunzione-medico-dottore-presso-il-centro-di-reclutamento-sumiswald-confederazione-svizzera-sumiswald"
         ],
         "de": [
-          "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-confederazione-sumiswald"
+          "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-confederazione-sumiswald",
+          "assunzione-medico-dottore-presso-il-centro-di-reclutamento-sumiswald-confederazione-svizzera-sumiswald"
         ],
         "fr": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-confederazione-sumiswald",
-          "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-swiss-armed-forces-vtg-sumiswald-a698qj"
+          "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-swiss-armed-forces-vtg-sumiswald-a698qj",
+          "recrutement-de-medecins-au-centre-de-recrutement-de-sumiswald-confederazione-svizzera-sumiswald",
+          "assunzione-medico-dottore-presso-il-centro-di-reclutamento-sumiswald-confederazione-svizzera-sumiswald"
         ],
         "it": [
           "arztin-arzt-rekrutierung-im-rekrutierungszentrum-sumiswald-swiss-armed-forces-vtg-sumiswald-a698qj",
@@ -840,7 +858,7 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-swiss-armed-forces-vtg-bern-8crlrk",
         "it": "sachbearbeiter-in-risorse-umane-admin-2-stellvertretende-r-teamleiter-in-swiss-armed-forces-vtg-bern-8crlrk",
-        "en": "hr-administrator-2-deputy-team-leader-confederazione-svizzera-bern",
+        "en": "hr-administrator-2-deputy-team-leader-swiss-armed-forces-vtg-bern",
         "fr": "sachbearbeiter-in-ressources-humaines-admin-2-stellvertretende-r-teamleiter-in-swiss-armed-forces-vtg-bern-8crlrk"
       },
       "id": "confederazione-ticino-7f926b6e2f3d",
@@ -866,21 +884,29 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-14T09:46:55.836Z",
       "previousSlugs": [
-        "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern"
+        "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern",
+        "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-swiss-armed-forces-vtg-bern-8crlrk",
+        "hr-administrator-2-deputy-team-leader-confederazione-svizzera-bern",
+        "addetto-a-amministrativo-a-hr-2-vice-responsabile-del-team-confederazione-svizzera-bern-0cdd131b70"
       ],
       "previousSlugsByLocale": {
         "en": [
           "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern",
-          "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-swiss-armed-forces-vtg-bern-8crlrk"
+          "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-swiss-armed-forces-vtg-bern-8crlrk",
+          "hr-administrator-2-deputy-team-leader-confederazione-svizzera-bern",
+          "addetto-a-amministrativo-a-hr-2-vice-responsabile-del-team-confederazione-svizzera-bern-0cdd131b70"
         ],
         "de": [
-          "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern"
+          "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern",
+          "addetto-a-amministrativo-a-hr-2-vice-responsabile-del-team-confederazione-svizzera-bern-0cdd131b70"
         ],
         "fr": [
-          "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern"
+          "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern",
+          "addetto-a-amministrativo-a-hr-2-vice-responsabile-del-team-confederazione-svizzera-bern-0cdd131b70"
         ],
         "it": [
-          "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern"
+          "sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in-confederazione-bern",
+          "addetto-a-amministrativo-a-hr-2-vice-responsabile-del-team-confederazione-svizzera-bern-0cdd131b70"
         ]
       }
     },
@@ -950,20 +976,25 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-21T21:19:18.403Z",
       "previousSlugs": [
-        "cyber-engineer-professional-red-teamer-confederazione-bern"
+        "cyber-engineer-professional-red-teamer-confederazione-bern",
+        "cyber-ingegnere-professional-red-teamer-confederazione-svizzera-bern-0ce97e70d5"
       ],
       "previousSlugsByLocale": {
         "en": [
-          "cyber-engineer-professional-red-teamer-confederazione-bern"
+          "cyber-engineer-professional-red-teamer-confederazione-bern",
+          "cyber-ingegnere-professional-red-teamer-confederazione-svizzera-bern-0ce97e70d5"
         ],
         "de": [
-          "cyber-engineer-professional-red-teamer-confederazione-bern"
+          "cyber-engineer-professional-red-teamer-confederazione-bern",
+          "cyber-ingegnere-professional-red-teamer-confederazione-svizzera-bern-0ce97e70d5"
         ],
         "fr": [
-          "cyber-engineer-professional-red-teamer-confederazione-bern"
+          "cyber-engineer-professional-red-teamer-confederazione-bern",
+          "cyber-ingegnere-professional-red-teamer-confederazione-svizzera-bern-0ce97e70d5"
         ],
         "it": [
-          "cyber-engineer-professional-red-teamer-confederazione-bern"
+          "cyber-engineer-professional-red-teamer-confederazione-bern",
+          "cyber-ingegnere-professional-red-teamer-confederazione-svizzera-bern-0ce97e70d5"
         ]
       }
     },
@@ -10674,7 +10705,6 @@
         "fr": "conseiller-ere-en-tic-aupres-des-administrations-partenaires-d-easygov-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-3c6cfd74f759",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "ict-berater-in-partnerbehorden-easygov-confederazione-bern"

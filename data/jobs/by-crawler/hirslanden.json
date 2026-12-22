@@ -13968,7 +13968,6 @@
           "dipl-exp-notfallpflege-dipl-pflegefachfrau-pflegefachmann-uws-mitarbeitenden-pool-a-80-100"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-06-10T12:26:59.742Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -13986,8 +13985,7 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T23:16:25.875Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-0d2558f68e25",
@@ -24437,7 +24435,6 @@
           "female-imaging-fellowship-m-w-d-breast-pelvic-imaging-hirslanden-hirslanden-klinik-aarau"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-08T21:24:01.216Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -24455,8 +24452,7 @@
       "streetAddress": "Hirslanden Klinik Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T23:14:58.559Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hirslanden-daecae147bb6",

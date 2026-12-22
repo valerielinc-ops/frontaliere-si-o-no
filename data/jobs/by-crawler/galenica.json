@@ -972,10 +972,10 @@
         "fr": "galenica-galenica-ag-sachbearbeiter-hotline-w-m-bichsel-homecare-unterseen"
       },
       "titleByLocale": {
-        "it": "Addetto/a al servizio di assistenza telefonica (f/m/d), Bichsel HomeCare",
-        "en": "Hotline Support Specialist (all genders), Bichsel HomeCare",
+        "it": "Addetto/a all’assistenza telefonica (f/m/d), Bichsel HomeCare",
+        "en": "Hotline Support Specialist (m/f/d), Bichsel HomeCare",
         "de": "Sachbearbeiter Hotline (w/m/d), Bichsel HomeCare",
-        "fr": "Gestionnaire de l’assistance téléphonique (F/H/X), Bichsel HomeCare"
+        "fr": "Gestionnaire du service d’assistance téléphonique (h/f/d), Bichsel HomeCare"
       },
       "datePosted": "",
       "postingDateSource": "unknown",
@@ -4709,15 +4709,14 @@
       },
       "titleByLocale": {
         "it": "Specialista Group Accounting & Reporting (w/m/d)",
-        "en": "Specialist Group Accounting & Reporting (m/f/d)",
+        "en": "Group Accounting & Reporting Specialist (all genders)",
         "de": "Specialist Group Accounting & Reporting (w/m/d)",
         "fr": "Spécialiste Group Accounting & Reporting (w/m/d)"
       },
       "datePosted": "",
       "postingDateSource": "unknown",
-      "id": "galenica-61ffa1be6023",
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-21T22:55:31.968Z",
+      "id": "galenica-61ffa1be6023",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "currency": "CHF",
@@ -4737,7 +4736,8 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T09:08:58.767Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-21T22:55:31.968Z"
     },
     {
       "title": "Apotheker als Geschäftsführer / Apothekerin als Geschäftsführerin (w/m/d)",
@@ -6830,8 +6830,8 @@
         "fr": "galenica-galenica-ag-sachbearbeiter-frontoffice-parenteral-w-m-d-bichsel-homecare-unterseen"
       },
       "titleByLocale": {
-        "it": "Impiegato/a amministrativo/a allo sportello del servizio parenterale, Bichsel Homecare",
-        "en": "Parenteral Front Office Administrator (m/f/d), Bichsel Homecare",
+        "it": "Impiegato/a amministrativo/a per l’accoglienza nel settore parenterale (uomo/donna/persona non binaria), Bichsel Homecare",
+        "en": "Parenteral Front Office Administrator (all genders), Bichsel Homecare",
         "de": "Sachbearbeiter Frontoffice Parenteral (w/m/d), Bichsel Homecare",
         "fr": "Employé administratif, accueil – secteur parentéral (H/F/X), Bichsel Homecare"
       },
