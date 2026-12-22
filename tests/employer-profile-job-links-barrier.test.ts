@@ -284,9 +284,26 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
     expect(await signals.employerProfilesFlushed).toEqual([]);
     vi.stubEnv('SKIP_EMPLOYER_PROFILE_PAGES', undefined);
 
-    // A new jobs producer with no admissible EOC jobs must not reuse the
-    // previous generation's canton route, even when both files still exist.
-    for (const [file, html] of baseline) fs.writeFileSync(file, html, 'utf-8');
+    // Use clean national HTML from the same EOC fixture and attest it again
+    // in this generation, leaving the previous TI canonicals on disk.
+    for (const { profile } of routePairs) {
+      for (const file of files(profile)) fs.writeFileSync(file, baseline.get(file)!, 'utf-8');
+    }
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify(jobs));
+    releaseJobsJson(root);
+    (profilesProducer.buildStart as () => void)();
+    await (profilesProducer.closeBundle as () => Promise<void>)();
+    expect((await signals.employerProfilesFlushed)
+      .filter(({ indexable, attestedEocIdentity }) => indexable && attestedEocIdentity)
+      .map(({ path }) => path).sort()).toEqual(routePairs.map(({ profile }) => profile).sort());
+    expect(signals.getEmittedEocTicinoHubs().map(({ path }) => path).sort()).toEqual(
+      routePairs.map(({ hub }) => hub).sort(),
+    );
+    for (const { hub } of routePairs) {
+      expect(hasSelfCanonical(fs.readFileSync(files(hub)[0], 'utf-8'), `https://frontaliereticino.ch${hub}`)).toBe(true);
+    }
+
+    // This TI generation flushes with no newly attested hubs.
     signals.registerJobsSeoPagesProducer();
     signals.resolveJobsSeoPagesFlushed();
     await destinationLinks();

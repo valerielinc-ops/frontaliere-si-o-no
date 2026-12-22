@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31041.title': "EOC profile and job openings",
+  'whatsNew.v31041.eocLinks.title': "Find EOC job openings in Ticino from the profile",
+  'whatsNew.v31041.eocLinks.desc': "When jobs are available in Ticino, the Ente Ospedaliero Cantonale profile links to the listings. From there, you can return to the profile to learn about the hospital network.",
   'whatsNew.v31040.title': 'Weekend jobs in Ticino',
   'whatsNew.v31040.weekend.title': 'Find jobs with weekend shifts',
   'whatsNew.v31040.weekend.desc': 'The page groups listings that mention weekend shifts or weekend availability. It is available when at least five jobs are active in Ticino.',
