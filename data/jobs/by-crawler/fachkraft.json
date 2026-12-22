@@ -96008,7 +96008,7 @@
       "slugByLocale": {
         "it": "elettricista-di-montaggio-per-nuove-costruzioni-e-ristrutturazioni-nella-regione-di-willisau-fachkraft-ch-gmbh-willisau",
         "en": "installation-electrician-for-new-builds-and-renovations-in-the-willisau-region-fachkraft-ch-gmbh-willisau-luzern",
-        "de": "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-fachkraft-ch",
+        "de": "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-fachkraft-ch-gmbh-willisau",
         "fr": "electricien-ne-de-montage-pour-constructions-neuves-et-transformations-dans-la-region-de-willisau-fachkraft-ch-gmbh"
       },
       "company": "fachkraft.ch GmbH",
@@ -96053,12 +96053,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=46208-STALU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-fachkraft-ch",
-        "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-fachkraft-ch-gmbh-willisau",
-        "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-fachkraft-ch-gmbh-willisau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-fachkraft-ch"
+        ],
         "it": [
           "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-fachkraft-ch",
           "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-fachkraft-ch-gmbh-willisau"
@@ -96066,13 +96064,14 @@
         "en": [
           "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-fachkraft-ch"
         ],
-        "de": [
-          "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-fachkraft-ch-gmbh-willisau"
-        ],
         "fr": [
           "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "montage-elektriker-in-fur-neu-und-umbau-in-region-willisau-willisau-luzern-fachkraft-ch",
+        "montage-elektriker-in-per-neu-e-umbau-in-region-willisau-fachkraft-ch-gmbh-willisau"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.964Z",
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -100807,7 +100806,7 @@
       "slugByLocale": {
         "it": "carpentiere-metallico-a-con-saldatura-mag-fachkraft-ch-gmbh-zofingen-aargau",
         "en": "metal-fabricator-with-mag-welding-fachkraft-ch-gmbh-zofingen-aargau",
-        "de": "metallbauer-in-mit-mag-schweissen-zofingen-aargau-fachkraft-ch",
+        "de": "metallbauer-in-mit-mag-schweissen-fachkraft-ch-gmbh-zofingen",
         "fr": "constructeur-trice-metallique-avec-soudage-mag-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -100852,24 +100851,23 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40688-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "metallbauer-in-mit-mag-schweissen-zofingen-aargau-fachkraft-ch",
-        "metallbauer-in-mit-mag-schweissen-fachkraft-ch-gmbh-zofingen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "metallbauer-in-mit-mag-schweissen-zofingen-aargau-fachkraft-ch"
+        ],
         "it": [
           "metallbauer-in-mit-mag-schweissen-zofingen-aargau-fachkraft-ch"
         ],
         "en": [
           "metallbauer-in-mit-mag-schweissen-zofingen-aargau-fachkraft-ch"
         ],
-        "de": [
-          "metallbauer-in-mit-mag-schweissen-fachkraft-ch-gmbh-zofingen"
-        ],
         "fr": [
           "metallbauer-in-mit-mag-schweissen-zofingen-aargau-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "metallbauer-in-mit-mag-schweissen-zofingen-aargau-fachkraft-ch"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.941Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -115321,7 +115319,7 @@
       "slugByLocale": {
         "it": "carpentiere-a-metallico-a-per-telai-in-alluminio-fachkraft-ch-gmbh-winterthur-zurich",
         "en": "metal-fabricator-for-aluminum-frames-fachkraft-ch-gmbh-winterthur-zurich",
-        "de": "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-fachkraft-ch",
+        "de": "metallbauer-in-fur-aluminiumrahmen-fachkraft-ch-gmbh-winterthur",
         "fr": "constructeur-trice-metallique-pour-cadres-en-aluminium-fachkraft-ch-gmbh-winterthur-zurich"
       },
       "company": "fachkraft.ch GmbH",
@@ -115366,12 +115364,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=22266-STAZH",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-fachkraft-ch",
-        "metallbauer-in-per-aluminiumrahmen-fachkraft-ch-gmbh-winterthur",
-        "metallbauer-in-fur-aluminiumrahmen-fachkraft-ch-gmbh-winterthur"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-fachkraft-ch"
+        ],
         "it": [
           "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-fachkraft-ch",
           "metallbauer-in-per-aluminiumrahmen-fachkraft-ch-gmbh-winterthur"
@@ -115379,13 +115375,15 @@
         "en": [
           "metallbauer-in-fur-aluminiumrahmen-fachkraft-ch-gmbh-winterthur"
         ],
-        "de": [
-          "metallbauer-in-fur-aluminiumrahmen-fachkraft-ch-gmbh-winterthur"
-        ],
         "fr": [
           "metallbauer-in-fur-aluminiumrahmen-fachkraft-ch-gmbh-winterthur"
         ]
       },
+      "previousSlugs": [
+        "metallbauer-in-fur-aluminiumrahmen-winterthur-zurich-fachkraft-ch",
+        "metallbauer-in-per-aluminiumrahmen-fachkraft-ch-gmbh-winterthur",
+        "metallbauer-in-fur-aluminiumrahmen-fachkraft-ch-gmbh-winterthur"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.870Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -135515,7 +135513,7 @@
       "slugByLocale": {
         "it": "verniciatore-trice-industriale-per-verniciatura-a-liquido-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
         "en": "industrial-painter-for-wet-painting-fachkraft-ch-gmbh-appenzell",
-        "de": "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-fachkraft-ch",
+        "de": "industrielackierer-in-fur-nasslackieren-fachkraft-ch-gmbh-appenzell",
         "fr": "peintre-industriel-le-en-peinture-liquide-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden"
       },
       "company": "fachkraft.ch GmbH",
@@ -135560,12 +135558,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=17692-STSSG",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-fachkraft-ch",
-        "industrielackierer-in-per-nasslackieren-fachkraft-ch-gmbh-appenzell",
-        "industrielackierer-in-fur-nasslackieren-fachkraft-ch-gmbh-appenzell"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-fachkraft-ch"
+        ],
         "it": [
           "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-fachkraft-ch",
           "industrielackierer-in-per-nasslackieren-fachkraft-ch-gmbh-appenzell"
@@ -135573,13 +135569,15 @@
         "en": [
           "industrielackierer-in-fur-nasslackieren-fachkraft-ch-gmbh-appenzell"
         ],
-        "de": [
-          "industrielackierer-in-fur-nasslackieren-fachkraft-ch-gmbh-appenzell"
-        ],
         "fr": [
           "industrielackierer-in-fur-nasslackieren-fachkraft-ch-gmbh-appenzell"
         ]
       },
+      "previousSlugs": [
+        "industrielackierer-in-fur-nasslackieren-appenzell-appenzell-innerrhoden-fachkraft-ch",
+        "industrielackierer-in-per-nasslackieren-fachkraft-ch-gmbh-appenzell",
+        "industrielackierer-in-fur-nasslackieren-fachkraft-ch-gmbh-appenzell"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.767Z",
       "salaryMin": 65000,
       "salaryMax": 98500,
@@ -143264,7 +143262,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-per-la-manutenzione-dei-giardini-fachkraft-ch-gmbh-egerkingen-solothurn",
         "en": "gardener-for-garden-maintenance-fachkraft-ch-gmbh-egerkingen-solothurn",
-        "de": "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-fachkraft-ch",
+        "de": "gartner-in-fur-gartenunterhalt-fachkraft-ch-gmbh-egerkingen",
         "fr": "jardinier-iere-pour-l-entretien-des-jardins-fachkraft-ch-gmbh-egerkingen-solothurn"
       },
       "company": "fachkraft.ch GmbH",
@@ -143309,12 +143307,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44249-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-fachkraft-ch",
-        "gartner-in-per-gartenunterhalt-fachkraft-ch-gmbh-egerkingen",
-        "gartner-in-fur-gartenunterhalt-fachkraft-ch-gmbh-egerkingen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-fachkraft-ch"
+        ],
         "it": [
           "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-fachkraft-ch",
           "gartner-in-per-gartenunterhalt-fachkraft-ch-gmbh-egerkingen"
@@ -143322,13 +143318,15 @@
         "en": [
           "gartner-in-fur-gartenunterhalt-fachkraft-ch-gmbh-egerkingen"
         ],
-        "de": [
-          "gartner-in-fur-gartenunterhalt-fachkraft-ch-gmbh-egerkingen"
-        ],
         "fr": [
           "gartner-in-fur-gartenunterhalt-fachkraft-ch-gmbh-egerkingen"
         ]
       },
+      "previousSlugs": [
+        "gartner-in-fur-gartenunterhalt-egerkingen-solothurn-fachkraft-ch",
+        "gartner-in-per-gartenunterhalt-fachkraft-ch-gmbh-egerkingen",
+        "gartner-in-fur-gartenunterhalt-fachkraft-ch-gmbh-egerkingen"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.729Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -198119,7 +198117,7 @@
       "slugByLocale": {
         "it": "montatore-trice-automatico-a-per-quadri-elettrici-fachkraft-ch-gmbh-sursee-luzern",
         "en": "automation-assembler-for-switchgear-combinations-fachkraft-ch-gmbh-sursee-luzern",
-        "de": "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-fachkraft-ch",
+        "de": "automatikmonteur-in-fur-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee",
         "fr": "monteur-euse-automaticien-ne-pour-combinaisons-d-appareillage-fachkraft-ch-gmbh-sursee-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -198164,12 +198162,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44245-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-fachkraft-ch",
-        "automatikmonteur-in-per-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee",
-        "automatikmonteur-in-fur-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-fachkraft-ch"
+        ],
         "it": [
           "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-fachkraft-ch",
           "automatikmonteur-in-per-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee"
@@ -198177,13 +198173,15 @@
         "en": [
           "automatikmonteur-in-fur-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee"
         ],
-        "de": [
-          "automatikmonteur-in-fur-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee"
-        ],
         "fr": [
           "automatikmonteur-in-fur-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee"
         ]
       },
+      "previousSlugs": [
+        "automatikmonteur-in-fur-schaltgeratekombinationen-sursee-luzern-fachkraft-ch",
+        "automatikmonteur-in-per-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee",
+        "automatikmonteur-in-fur-schaltgeratekombinationen-fachkraft-ch-gmbh-sursee"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.458Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -206316,7 +206314,7 @@
       "slugByLocale": {
         "it": "tecnico-a-di-automazione-per-la-costruzione-di-quadri-elettrici-e-sistemi-di-controllo-fachkraft-ch-gmbh-sursee-luzern",
         "en": "automation-technician-for-switchgear-and-control-systems-construction-fachkraft-ch-gmbh-sursee-luzern",
-        "de": "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-fachkraft-ch",
+        "de": "automatiker-in-fur-schalt-und-steuerungsbau-fachkraft-ch-gmbh-sursee",
         "fr": "automaticien-ne-en-construction-de-tableaux-electriques-et-de-systemes-de-commande-fachkraft-ch-gmbh-sursee-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -206361,12 +206359,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44244-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-fachkraft-ch",
-        "automatiker-in-per-schalt-e-steuerungsbau-fachkraft-ch-gmbh-sursee",
-        "automatiker-in-fur-schalt-und-steuerungsbau-fachkraft-ch-gmbh-sursee"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-fachkraft-ch"
+        ],
         "it": [
           "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-fachkraft-ch",
           "automatiker-in-per-schalt-e-steuerungsbau-fachkraft-ch-gmbh-sursee"
@@ -206374,13 +206370,14 @@
         "en": [
           "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-fachkraft-ch"
         ],
-        "de": [
-          "automatiker-in-fur-schalt-und-steuerungsbau-fachkraft-ch-gmbh-sursee"
-        ],
         "fr": [
           "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "automatiker-in-fur-schalt-und-steuerungsbau-sursee-luzern-fachkraft-ch",
+        "automatiker-in-per-schalt-e-steuerungsbau-fachkraft-ch-gmbh-sursee"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.420Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -207849,7 +207846,7 @@
       "slugByLocale": {
         "it": "tecnico-a-di-automazione-per-macchine-e-impianti-fachkraft-ch-gmbh-willisau-luzern",
         "en": "automation-technician-for-machine-and-systems-technology-fachkraft-ch-gmbh-willisau-luzern",
-        "de": "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-fachkraft-ch",
+        "de": "automatiker-in-fur-maschinen-und-anlagentechnik-fachkraft-ch-gmbh-willisau",
         "fr": "automaticien-ne-en-technique-des-machines-et-des-installations-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -207894,12 +207891,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44254-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-fachkraft-ch",
-        "automatiker-in-per-maschinen-e-anlagentechnik-fachkraft-ch-gmbh-willisau",
-        "automatiker-in-fur-maschinen-und-anlagentechnik-fachkraft-ch-gmbh-willisau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-fachkraft-ch"
+        ],
         "it": [
           "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-fachkraft-ch",
           "automatiker-in-per-maschinen-e-anlagentechnik-fachkraft-ch-gmbh-willisau"
@@ -207907,13 +207902,14 @@
         "en": [
           "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-fachkraft-ch"
         ],
-        "de": [
-          "automatiker-in-fur-maschinen-und-anlagentechnik-fachkraft-ch-gmbh-willisau"
-        ],
         "fr": [
           "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "automatiker-in-fur-maschinen-und-anlagentechnik-willisau-luzern-fachkraft-ch",
+        "automatiker-in-per-maschinen-e-anlagentechnik-fachkraft-ch-gmbh-willisau"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.412Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -218245,7 +218241,7 @@
       "slugByLocale": {
         "it": "costruttore-trice-di-impianti-e-apparecchiature-per-lavori-di-saldatura-fachkraft-ch-gmbh-zofingen-aargau",
         "en": "plant-and-equipment-fabricator-for-welding-work-fachkraft-ch-gmbh-zofingen-aargau",
-        "de": "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-fachkraft-ch",
+        "de": "anlagen-und-apparatebauer-in-fur-schweissarbeiten-fachkraft-ch-gmbh-zofingen",
         "fr": "constructeur-trice-d-installations-et-d-appareils-pour-travaux-de-soudage-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -218290,12 +218286,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40687-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-fachkraft-ch",
-        "anlagen-e-apparatebauer-in-per-schweissarbeiten-fachkraft-ch-gmbh-zofingen",
-        "anlagen-und-apparatebauer-in-fur-schweissarbeiten-fachkraft-ch-gmbh-zofingen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-fachkraft-ch"
+        ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-fachkraft-ch",
           "anlagen-e-apparatebauer-in-per-schweissarbeiten-fachkraft-ch-gmbh-zofingen"
@@ -218303,13 +218297,15 @@
         "en": [
           "anlagen-und-apparatebauer-in-fur-schweissarbeiten-fachkraft-ch-gmbh-zofingen"
         ],
-        "de": [
-          "anlagen-und-apparatebauer-in-fur-schweissarbeiten-fachkraft-ch-gmbh-zofingen"
-        ],
         "fr": [
           "anlagen-und-apparatebauer-in-fur-schweissarbeiten-fachkraft-ch-gmbh-zofingen"
         ]
       },
+      "previousSlugs": [
+        "anlagen-und-apparatebauer-in-fur-schweissarbeiten-zofingen-aargau-fachkraft-ch",
+        "anlagen-e-apparatebauer-in-per-schweissarbeiten-fachkraft-ch-gmbh-zofingen",
+        "anlagen-und-apparatebauer-in-fur-schweissarbeiten-fachkraft-ch-gmbh-zofingen"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.360Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -222666,7 +222662,7 @@
       "slugByLocale": {
         "it": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-produzione-cnc-e-in-serie-fachkraft-ch-gmbh-pfaffikon",
         "en": "plant-and-apparatus-fabricator-for-cnc-and-series-production-fachkraft-ch-gmbh-pfaffikon-zurich",
-        "de": "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-pfaffikon-zurich-fachkraft-ch",
+        "de": "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-fachkraft-ch-gmbh-pfaffikon",
         "fr": "constructeur-trice-d-installations-et-d-appareils-pour-la-fabrication-cnc-et-en-serie-fachkraft-ch-gmbh-pfaffikon-zurich"
       },
       "company": "fachkraft.ch GmbH",
@@ -222711,12 +222707,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=38791-SPZZG",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-pfaffikon-zurich-fachkraft-ch",
-        "anlagen-e-apparatebauer-in-per-cnc-e-serienfertigung-fachkraft-ch-gmbh-pfaffikon",
-        "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-fachkraft-ch-gmbh-pfaffikon"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-pfaffikon-zurich-fachkraft-ch"
+        ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-pfaffikon-zurich-fachkraft-ch",
           "anlagen-e-apparatebauer-in-per-cnc-e-serienfertigung-fachkraft-ch-gmbh-pfaffikon"
@@ -222724,13 +222718,15 @@
         "en": [
           "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-fachkraft-ch-gmbh-pfaffikon"
         ],
-        "de": [
-          "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-fachkraft-ch-gmbh-pfaffikon"
-        ],
         "fr": [
           "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-fachkraft-ch-gmbh-pfaffikon"
         ]
       },
+      "previousSlugs": [
+        "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-pfaffikon-zurich-fachkraft-ch",
+        "anlagen-e-apparatebauer-in-per-cnc-e-serienfertigung-fachkraft-ch-gmbh-pfaffikon",
+        "anlagen-und-apparatebauer-in-fur-cnc-und-serienfertigung-fachkraft-ch-gmbh-pfaffikon"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.338Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -228261,7 +228257,7 @@
       "slugByLocale": {
         "it": "pittore-trice-per-ristrutturazioni-e-lavori-di-facciata-fachkraft-ch-gmbh-willisau-luzern",
         "en": "painter-for-renovation-and-exterior-work-fachkraft-ch-gmbh-willisau-luzern",
-        "de": "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-fachkraft-ch",
+        "de": "maler-in-fur-renovationen-und-fassadenarbeiten-fachkraft-ch-gmbh-willisau",
         "fr": "peintre-pour-travaux-de-renovation-et-de-facade-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -228306,12 +228302,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40575-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-fachkraft-ch",
-        "maler-in-per-renovationen-e-fassadenarbeiten-fachkraft-ch-gmbh-willisau",
-        "maler-in-fur-renovationen-und-fassadenarbeiten-fachkraft-ch-gmbh-willisau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-fachkraft-ch"
+        ],
         "it": [
           "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-fachkraft-ch",
           "maler-in-per-renovationen-e-fassadenarbeiten-fachkraft-ch-gmbh-willisau"
@@ -228319,13 +228313,15 @@
         "en": [
           "maler-in-fur-renovationen-und-fassadenarbeiten-fachkraft-ch-gmbh-willisau"
         ],
-        "de": [
-          "maler-in-fur-renovationen-und-fassadenarbeiten-fachkraft-ch-gmbh-willisau"
-        ],
         "fr": [
           "maler-in-fur-renovationen-und-fassadenarbeiten-fachkraft-ch-gmbh-willisau"
         ]
       },
+      "previousSlugs": [
+        "maler-in-fur-renovationen-und-fassadenarbeiten-willisau-luzern-fachkraft-ch",
+        "maler-in-per-renovationen-e-fassadenarbeiten-fachkraft-ch-gmbh-willisau",
+        "maler-in-fur-renovationen-und-fassadenarbeiten-fachkraft-ch-gmbh-willisau"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.315Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -233522,7 +233518,7 @@
       "slugByLocale": {
         "it": "pittore-trice-per-tinteggiature-di-facciate-e-interni-fachkraft-ch-gmbh-willisau-luzern",
         "en": "painter-for-exterior-and-interior-painting-fachkraft-ch-gmbh-willisau-luzern",
-        "de": "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-fachkraft-ch",
+        "de": "maler-in-fur-fassaden-und-innenanstriche-fachkraft-ch-gmbh-willisau",
         "fr": "peintre-pour-travaux-de-peinture-de-facades-et-d-interieurs-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -233567,12 +233563,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40572-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-fachkraft-ch",
-        "maler-in-per-fassaden-e-innenanstriche-fachkraft-ch-gmbh-willisau",
-        "maler-in-fur-fassaden-und-innenanstriche-fachkraft-ch-gmbh-willisau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-fachkraft-ch"
+        ],
         "it": [
           "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-fachkraft-ch",
           "maler-in-per-fassaden-e-innenanstriche-fachkraft-ch-gmbh-willisau"
@@ -233580,13 +233574,14 @@
         "en": [
           "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-fachkraft-ch"
         ],
-        "de": [
-          "maler-in-fur-fassaden-und-innenanstriche-fachkraft-ch-gmbh-willisau"
-        ],
         "fr": [
           "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "maler-in-fur-fassaden-und-innenanstriche-willisau-luzern-fachkraft-ch",
+        "maler-in-per-fassaden-e-innenanstriche-fachkraft-ch-gmbh-willisau"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.294Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -241305,7 +241300,7 @@
       "slugByLocale": {
         "it": "falegname-per-montaggio-e-manutenzione-fachkraft-ch-gmbh-sursee-luzern",
         "en": "carpenter-for-assembly-and-maintenance-fachkraft-ch-gmbh-sursee-luzern",
-        "de": "schreiner-in-fur-montage-und-instandhaltung-sursee-luzern-fachkraft-ch",
+        "de": "schreiner-in-fur-montage-und-instandhaltung-fachkraft-ch-gmbh-sursee",
         "fr": "menuisier-iere-pour-le-montage-et-la-maintenance-fachkraft-ch-gmbh-sursee-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -241350,12 +241345,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44257-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-in-fur-montage-und-instandhaltung-sursee-luzern-fachkraft-ch",
-        "schreiner-in-per-montage-e-instandhaltung-fachkraft-ch-gmbh-sursee",
-        "schreiner-in-fur-montage-und-instandhaltung-fachkraft-ch-gmbh-sursee"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "schreiner-in-fur-montage-und-instandhaltung-sursee-luzern-fachkraft-ch"
+        ],
         "it": [
           "schreiner-in-fur-montage-und-instandhaltung-sursee-luzern-fachkraft-ch",
           "schreiner-in-per-montage-e-instandhaltung-fachkraft-ch-gmbh-sursee"
@@ -241363,13 +241356,14 @@
         "en": [
           "schreiner-in-fur-montage-und-instandhaltung-sursee-luzern-fachkraft-ch"
         ],
-        "de": [
-          "schreiner-in-fur-montage-und-instandhaltung-fachkraft-ch-gmbh-sursee"
-        ],
         "fr": [
           "schreiner-in-fur-montage-und-instandhaltung-sursee-luzern-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "schreiner-in-fur-montage-und-instandhaltung-sursee-luzern-fachkraft-ch",
+        "schreiner-in-per-montage-e-instandhaltung-fachkraft-ch-gmbh-sursee"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.277Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -243563,7 +243557,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-produzione-produzione-cnc-con-torni-a-ciclo-corto-fachkraft-ch-gmbh-liestal-basel-landschaft",
         "en": "production-mechanic-cnc-production-for-short-turning-lathes-fachkraft-ch-gmbh-liestal-basel-landschaft",
-        "de": "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft",
+        "de": "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal",
         "fr": "mecanicien-ne-de-production-fabrication-cnc-pour-tours-a-decolleter-courts-fachkraft-ch-gmbh-liestal-basel-landschaft"
       },
       "company": "fachkraft.ch GmbH",
@@ -243608,12 +243602,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44251-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft",
-        "produktionsmechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal",
-        "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft"
+        ],
         "it": [
           "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft",
           "produktionsmechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
@@ -243621,13 +243613,15 @@
         "en": [
           "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
         ],
-        "de": [
-          "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
-        ],
         "fr": [
           "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
         ]
       },
+      "previousSlugs": [
+        "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-liestal-basel-landschaft",
+        "produktionsmechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal",
+        "produktionsmechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.270Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -243913,7 +243907,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-con-torni-a-ciclo-corto-fachkraft-ch-gmbh-liestal-basel-landschaft",
         "en": "polymechanic-cnc-production-with-short-turning-lathes-fachkraft-ch-gmbh-liestal-basel-landschaft",
-        "de": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-fachkraft",
+        "de": "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal",
         "fr": "polymecanicien-ne-fabrication-cnc-avec-des-tours-a-decolleter-courts-fachkraft-ch-gmbh-liestal-basel-landschaft"
       },
       "company": "fachkraft.ch GmbH",
@@ -243958,11 +243952,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44252-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-fachkraft",
-        "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-fachkraft"
+        ],
         "it": [
           "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-fachkraft",
           "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
@@ -243970,13 +243963,14 @@
         "en": [
           "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
         ],
-        "de": [
-          "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
-        ],
         "fr": [
           "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
         ]
       },
+      "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-liestal-basel-landschaft-fachkraft",
+        "polymechaniker-in-cnc-fertigung-mit-kurzdrehmaschinen-fachkraft-ch-gmbh-liestal"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.269Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -244720,7 +244714,7 @@
       "slugByLocale": {
         "it": "costruttore-trice-metallico-a-per-officina-e-costruzioni-in-acciaio-fachkraft-ch-gmbh-zofingen-aargau",
         "en": "metal-fabricator-for-workshop-and-structural-steel-construction-fachkraft-ch-gmbh-zofingen-aargau",
-        "de": "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-fachkraft-ch",
+        "de": "metallbauer-in-fur-werkstatt-und-stahlbau-fachkraft-ch-gmbh-zofingen",
         "fr": "constructeur-trice-metallique-pour-atelier-et-construction-metallique-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -244765,12 +244759,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44253-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-fachkraft-ch",
-        "metallbauer-in-per-werkstatt-e-stahlbau-fachkraft-ch-gmbh-zofingen",
-        "metallbauer-in-fur-werkstatt-und-stahlbau-fachkraft-ch-gmbh-zofingen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-fachkraft-ch"
+        ],
         "it": [
           "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-fachkraft-ch",
           "metallbauer-in-per-werkstatt-e-stahlbau-fachkraft-ch-gmbh-zofingen"
@@ -244778,13 +244770,14 @@
         "en": [
           "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-fachkraft-ch"
         ],
-        "de": [
-          "metallbauer-in-fur-werkstatt-und-stahlbau-fachkraft-ch-gmbh-zofingen"
-        ],
         "fr": [
           "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "metallbauer-in-fur-werkstatt-und-stahlbau-zofingen-aargau-fachkraft-ch",
+        "metallbauer-in-per-werkstatt-e-stahlbau-fachkraft-ch-gmbh-zofingen"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.266Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -246353,7 +246346,7 @@
       "slugByLocale": {
         "it": "pittore-pittrice-per-nuove-costruzioni-e-ristrutturazioni-inizia-subito-nel-nuovo-anno-fachkraft-ch-gmbh-lenzburg-aargau",
         "en": "painter-for-new-builds-and-renovations-start-directly-in-the-new-year-fachkraft-ch-gmbh-lenzburg-aargau",
-        "de": "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-lenzburg-aargau-fachkraft-ch",
+        "de": "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-fachkraft-ch-gmbh-lenzburg",
         "fr": "peintre-pour-constructions-neuves-et-renovations-commencez-directement-la-nouvelle-annee-fachkraft-ch-gmbh-lenzburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -246398,12 +246391,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=38149-SPBBA",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-lenzburg-aargau-fachkraft-ch",
-        "maler-in-per-neu-e-umbauten-direkt-starten-im-neuen-jahr-fachkraft-ch-gmbh-lenzburg",
-        "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-fachkraft-ch-gmbh-lenzburg"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-lenzburg-aargau-fachkraft-ch"
+        ],
         "it": [
           "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-lenzburg-aargau-fachkraft-ch",
           "maler-in-per-neu-e-umbauten-direkt-starten-im-neuen-jahr-fachkraft-ch-gmbh-lenzburg"
@@ -246411,13 +246402,14 @@
         "en": [
           "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-lenzburg-aargau-fachkraft-ch"
         ],
-        "de": [
-          "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-fachkraft-ch-gmbh-lenzburg"
-        ],
         "fr": [
           "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-lenzburg-aargau-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "maler-in-fur-neu-und-umbauten-direkt-starten-im-neuen-jahr-lenzburg-aargau-fachkraft-ch",
+        "maler-in-per-neu-e-umbauten-direkt-starten-im-neuen-jahr-fachkraft-ch-gmbh-lenzburg"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.262Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -251743,7 +251735,7 @@
       "slugByLocale": {
         "it": "tecnico-a-di-automazione-per-la-costruzione-di-sistemi-di-controllo-e-impianti-fachkraft-ch-gmbh-bremgarten-aargau",
         "en": "automation-technician-for-control-systems-and-plant-construction-fachkraft-ch-gmbh-bremgarten-aargau",
-        "de": "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-fachkraft-ch",
+        "de": "automatiker-in-fur-steuer-und-anlagenbau-fachkraft-ch-gmbh-bremgarten",
         "fr": "automaticien-ne-pour-la-construction-de-systemes-de-commande-et-d-installations-fachkraft-ch-gmbh-bremgarten-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -251788,12 +251780,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=38299-SPBBA",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-fachkraft-ch",
-        "automatiker-in-per-steuer-e-anlagenbau-fachkraft-ch-gmbh-bremgarten",
-        "automatiker-in-fur-steuer-und-anlagenbau-fachkraft-ch-gmbh-bremgarten"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-fachkraft-ch"
+        ],
         "it": [
           "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-fachkraft-ch",
           "automatiker-in-per-steuer-e-anlagenbau-fachkraft-ch-gmbh-bremgarten"
@@ -251801,13 +251791,14 @@
         "en": [
           "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-fachkraft-ch"
         ],
-        "de": [
-          "automatiker-in-fur-steuer-und-anlagenbau-fachkraft-ch-gmbh-bremgarten"
-        ],
         "fr": [
           "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-fachkraft-ch",
+        "automatiker-in-per-steuer-e-anlagenbau-fachkraft-ch-gmbh-bremgarten"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.245Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -253194,7 +253185,7 @@
       "slugByLocale": {
         "it": "falegname-operaio-a-ausiliario-a-per-lavori-in-officina-fachkraft-ch-gmbh-zofingen-aargau",
         "en": "carpenter-joiner-assistant-worker-for-workshop-work-fachkraft-ch-gmbh-zofingen-aargau",
-        "de": "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-zofingen-aargau-fachkraft-ch",
+        "de": "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-fachkraft-ch-gmbh-zofingen",
         "fr": "menuisier-ere-ouvrier-ere-auxiliaire-pour-travaux-en-atelier-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -253239,12 +253230,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44155-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-zofingen-aargau-fachkraft-ch",
-        "schreiner-in-hilfsarbeiter-in-per-werkstattarbeiten-fachkraft-ch-gmbh-zofingen",
-        "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-fachkraft-ch-gmbh-zofingen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-zofingen-aargau-fachkraft-ch"
+        ],
         "it": [
           "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-zofingen-aargau-fachkraft-ch",
           "schreiner-in-hilfsarbeiter-in-per-werkstattarbeiten-fachkraft-ch-gmbh-zofingen"
@@ -253252,13 +253241,15 @@
         "en": [
           "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-fachkraft-ch-gmbh-zofingen"
         ],
-        "de": [
-          "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-fachkraft-ch-gmbh-zofingen"
-        ],
         "fr": [
           "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-fachkraft-ch-gmbh-zofingen"
         ]
       },
+      "previousSlugs": [
+        "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-zofingen-aargau-fachkraft-ch",
+        "schreiner-in-hilfsarbeiter-in-per-werkstattarbeiten-fachkraft-ch-gmbh-zofingen",
+        "schreiner-in-hilfsarbeiter-in-fur-werkstattarbeiten-fachkraft-ch-gmbh-zofingen"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.084Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -253640,7 +253631,7 @@
       "slugByLocale": {
         "it": "pittore-trice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-willisau-luzern",
         "en": "painter-helper-for-new-construction-and-remodeling-fachkraft-ch-gmbh-willisau-luzern",
-        "de": "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-fachkraft-ch",
+        "de": "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-fachkraft-ch-gmbh-willisau",
         "fr": "peintre-man-uvre-pour-travaux-de-construction-neuve-et-de-transformation-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -253685,12 +253676,10 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40581-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-fachkraft-ch",
-        "maler-in-hilfsarbeiter-in-per-neu-e-umbau-fachkraft-ch-gmbh-willisau",
-        "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-fachkraft-ch-gmbh-willisau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-fachkraft-ch"
+        ],
         "it": [
           "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-fachkraft-ch",
           "maler-in-hilfsarbeiter-in-per-neu-e-umbau-fachkraft-ch-gmbh-willisau"
@@ -253698,13 +253687,14 @@
         "en": [
           "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-fachkraft-ch"
         ],
-        "de": [
-          "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-fachkraft-ch-gmbh-willisau"
-        ],
         "fr": [
           "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "maler-in-hilfsarbeiter-in-fur-neu-und-umbau-willisau-luzern-fachkraft-ch",
+        "maler-in-hilfsarbeiter-in-per-neu-e-umbau-fachkraft-ch-gmbh-willisau"
+      ],
       "firstSeenAt": "2026-12-19T23:29:26.083Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
