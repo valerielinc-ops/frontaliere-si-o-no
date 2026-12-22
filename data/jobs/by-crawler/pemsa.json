@@ -47,7 +47,6 @@
         "fr": "tecnico-della-qualita-m-f-pemsa-biel-bienne"
       },
       "id": "pemsa-faae22dbc400",
-      "needsRetranslation": true,
       "salaryMin": 76500,
       "salaryMax": 97000,
       "currency": "CHF",
@@ -422,7 +421,6 @@
         "fr": "ferraiolo-pemsa-lugano"
       },
       "id": "pemsa-d6ab3af079b6",
-      "needsRetranslation": true,
       "salaryMin": 55500,
       "salaryMax": 75000,
       "currency": "CHF",
@@ -497,7 +495,6 @@
         "fr": "ferraiolo-pemsa-bellinzona"
       },
       "id": "pemsa-d81b80703124",
-      "needsRetranslation": true,
       "salaryMin": 55500,
       "salaryMax": 75000,
       "currency": "CHF",
@@ -714,12 +711,26 @@
       "previousSlugsByLocale": {
         "it": [
           "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano",
-          "operatore-di-gru-patente-suva-b-pemsa-lugano"
+          "operatore-di-gru-patente-suva-b-pemsa-lugano",
+          "operatore-di-gru-patente-suva-b-pemsa-lugano-bdc4585629"
+        ],
+        "en": [
+          "crane-operator-suva-b-driver-s-license-pemsa-lugano"
+        ],
+        "de": [
+          "kranfuhrer-suva-b-fuhrerschein-pemsa-lugano"
+        ],
+        "fr": [
+          "operateur-de-grue-permis-de-conduire-vusa-b-pemsa-lugano"
         ]
       },
       "previousSlugs": [
         "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano",
-        "operatore-di-gru-patente-suva-b-pemsa-lugano"
+        "operatore-di-gru-patente-suva-b-pemsa-lugano",
+        "operatore-di-gru-patente-suva-b-pemsa-lugano-bdc4585629",
+        "crane-operator-suva-b-driver-s-license-pemsa-lugano",
+        "kranfuhrer-suva-b-fuhrerschein-pemsa-lugano",
+        "operateur-de-grue-permis-de-conduire-vusa-b-pemsa-lugano"
       ],
       "salaryMin": 61000,
       "salaryMax": 77000,
@@ -995,7 +1006,6 @@
         "fr": "tecnico-della-sicurezza-elettronica-m-f-d-pemsa-lausanne"
       },
       "id": "pemsa-461d5dbd6e64",
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 94000,
       "currency": "CHF",
@@ -1583,7 +1593,8 @@
         "electricity-pemsa-mendrisio",
         "strom-pemsa-mendrisio",
         "electricite-pemsa-mendrisio",
-        "elettricista-pemsa-mendrisio"
+        "elettricista-pemsa-mendrisio",
+        "elettricista-pemsa-mendrisio-ne77nv"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1591,13 +1602,16 @@
           "elettricista-pemsa-mendrisio"
         ],
         "en": [
-          "electricity-pemsa-mendrisio"
+          "electricity-pemsa-mendrisio",
+          "elettricista-pemsa-mendrisio-ne77nv"
         ],
         "de": [
-          "strom-pemsa-mendrisio"
+          "strom-pemsa-mendrisio",
+          "elettricista-pemsa-mendrisio-ne77nv"
         ],
         "fr": [
-          "electricite-pemsa-mendrisio"
+          "electricite-pemsa-mendrisio",
+          "elettricista-pemsa-mendrisio-ne77nv"
         ]
       }
     },
@@ -3002,7 +3016,7 @@
         "fr": "Edilizia & Genio civile - Montatore di ponteggi\nPONTEGGISTA\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nPONTEGGISTA\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous sommes témoins de centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour la position d'un échafaudeur\nMission :\n- mission à long terme à Sopraceneri\nProfil :\n- expérience prouvée dans le travail, mieux si sur les chantiers suisses\n- tuiles d'installation sur différentes surfaces\n- la préparation des surfaces de travail, y compris l'absorption d'humidité, l'application des sous-sols et la préparation de colles\n- Coupe et changement de carreaux\n- la lecture et l'interprétation des dessins techniques et des modèles de carrelage;\n- disponibilité immédiate\n- auto-immune\nVotre personne-ressource :\nVotre contact pour cet emplacement est Valentina Jensen. Avec plus de 15 ans d'expérience en recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nLocarno\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "ponteggista-pemsa-locarno-0846548e7a",
+        "it": "ponteggista-pemsa-locarno",
         "en": "scaffolder-pemsa-locarno",
         "de": "gerustbauer-pemsa-locarno",
         "fr": "echafaudeur-pemsa-locarno"
@@ -3051,15 +3065,12 @@
           "ponteggista-pemsa-locarno"
         ],
         "it": [
-          "ponteggista-pemsa-locarno-e8b4964a19",
-          "ponteggista-pemsa-locarno-0846548e7a",
-          "ponteggista-pemsa-locarno"
+          "ponteggista-pemsa-locarno-e8b4964a19"
         ]
       },
       "previousSlugs": [
         "ponteggista-pemsa-locarno-e8b4964a19",
-        "ponteggista-pemsa-locarno",
-        "ponteggista-pemsa-locarno-0846548e7a"
+        "ponteggista-pemsa-locarno"
       ],
       "previousSlugCantonByLocale": {
         "it": {
@@ -6907,7 +6918,7 @@
         "fr": "Direction électrique"
       },
       "descriptionByLocale": {
-        "it": "Impianti elettrici - Responsabile di cantiere elettrico\nCapocantiere elettricista\nA tempo pieno Interinale Posto fisso\nCandidarsi\nCandidarsi per questo lavoro\nCapocantiere elettricista\n* indica i campi obbligatori\nVuoi la libertà del lavoro temporaneo e la sicurezza di un impiego fisso?\nDa 30 anni affianchiamo centinaia di aziende nei settori tecnici dell’edilizia, delle costruzioni e dell’industria in tutta la Svizzera, proponendo loro i migliori talenti.\nNon ti mentiremo però: siamo esigenti. Quindi, se sei una persona motivata ed estremamente entusiasta, unisciti al nostro team per la posizione di Capocantiere elettricista\nIl tuo incarico:\n- Gestione tecnica e amministrativa di grandi cantieri (preparazione, realizzazione, controlli, monitoraggio)\n- Gestione delle risorse umane\n- Pianificazione, partecipazione alle riunioni di pianificazione dei cantieri\n- Redazione di computi metrici, relazioni e approvvigionamento di materiali\nE ora parliamo di te?\n- Diploma CFC di montatore elettricista o installatore elettricista CFC\n- Esperienza come capocantiere: un vantaggio\n- Certificazioni relative alla posizione di capocantiere: un plus\n- Padronanza dei circuiti di corrente forte e debole\n- Sei una persona aperta, motivata e coscienziosa\n- Dotato di spirito di iniziativa e facilità nella gestione dei team\n- Patente di guida indispensabile&nbsp;\nTi interessa?\nNon esitare a inviarci la tua candidatura completa (CV, lettera di motivazione, diploma, certificati di lavoro, documento d’identità). Risponderemo solo alle candidature il cui profilo corrisponda a quanto richiesto&nbsp;&nbsp;\nLuogo di lavoro\nEvolène\nTipo di lavoro\nA tempo pieno - Interinale - Posto fisso",
+        "it": "Impianti elettrici - Responsabile di cantiere elettrico\nCapocantiere elettricista\nA tempo pieno Interinale Posto fisso\nCandidarsi\nCandidarsi per questo lavoro\nCapocantiere elettricista\n* indica i campi obbligatori\nVuoi la libertà del lavoro temporaneo e la sicurezza di un impiego fisso?\nDa 30 anni affianchiamo centinaia di aziende nei settori tecnici dell’edilizia, delle costruzioni e dell’industria in tutta la Svizzera, proponendo loro i migliori talenti.\nNon ti mentiremo però: siamo esigenti. Quindi, se sei una persona motivata ed estremamente entusiasta, unisciti al nostro team per la posizione di Capocantiere elettricista\nIl tuo incarico:\n- Gestione tecnica e amministrativa di grandi cantieri (preparazione, realizzazione, controlli, monitoraggio)\n- Gestione delle risorse umane\n- Pianificazione, partecipazione alle riunioni di pianificazione dei cantieri\n- Redazione di computi metrici, relazioni e approvvigionamento di materiali\nE ora parliamo di te?\n- Diploma CFC di montatore elettricista o installatore elettricista CFC\n- Esperienza come capocantiere: un vantaggio\n- Certificazioni relative alla posizione di capocantiere: un plus\n- Padronanza dei circuiti di corrente forte e debole\n- Sei una persona aperta, motivata e coscienziosa\n- Dotato di spirito di iniziativa e facilità nella gestione dei team\n- Patente di guida indispensabile \nTi interessa?\nNon esitare a inviarci la tua candidatura completa (CV, lettera di motivazione, diploma, certificati di lavoro, documento d’identità). Risponderemo solo alle candidature il cui profilo corrisponda a quanto richiesto  \nLuogo di lavoro\nEvolène\nTipo di lavoro\nA tempo pieno - Interinale - Posto fisso",
         "en": "Electrical installations - Responsible for electrical construction\nElectricity steering\nFull time Internal Fixed place\nCandidate\nApply for this job\nElectricity steering\n* indicates mandatory fields\nDo you want the freedom of temporary work and the safety of a fixed employment?\nFor 30 years, we have been supporting hundreds of companies in the technical sectors of construction, construction and industry throughout Switzerland, offering them the best talents.\nWe will not lie to you, but we are demanding. So, if you are a motivated and extremely enthusiastic person, join our team for the position of Electrician Headman\nYour assignment:\n- Technical and administrative management of large yards (preparation, implementation, controls, monitoring)\n- Management of human resources\n- Planning, participation in yard planning meetings\n- Production of material computations, reports and supplies\nAnd now we're talking about you?\n- CFC Diploma of Electrical Installer or Electrical Installer CFC\n- Experience as headman: an advantage\n- Certifications related to the position of headman: a plus\n- Strong and weak current circuit mastery\n- You are an open, motivated and conscientious person\n- Equipped with spirit of initiative and ease in team management\n- indispensable driving licence\nInterested?\nDo not hesitate to send us your full application (CV, letter of motivation, diploma, work certificates, ID). We will only respond to applications whose profile corresponds to the required\nPlace of work\nEvolène\nType of work\nFull time - Interinale - Fixed place",
         "de": "Elektrische Anlagen - Verantwortlich für den elektrischen Bau\nElektrische Lenkung\nVollzeit interner fester Ort\nKandidat\nBewerben Sie sich für diesen Job\nElektrische Lenkung\n* Angabe von Pflichtfeldern\nWollen Sie die Freiheit der Zeitarbeit und die Sicherheit einer festen Beschäftigung?\nSeit 30 Jahren unterstützen wir hunderte von Unternehmen aus den technischen Bereichen Bau, Bau und Industrie in der ganzen Schweiz und bieten ihnen die besten Talente.\nWir werden euch nicht belügen, aber wir fordern. Also, wenn Sie eine motivierte und extrem enthusiastische Person sind, treten Sie unserem Team für die Position des Elektrikers Headman bei\nIhr Auftrag:\n- Technisches und administratives Management großer Werften (Vorbereitung, Durchführung, Kontrollen, Überwachung)\n- Verwaltung der Humanressourcen\n- Planung, Teilnahme an Sitzungen der Werftplanung\n- Erstellung von Materialberechnungen, Berichten und Lieferungen\nUnd jetzt reden wir über dich?\n- CFC Diplom für Elektroinstallateur oder Elektroinstallateur CFC\n- Erfahrung als Headman: ein Vorteil\n- Zertifizierungen im Zusammenhang mit der Position des Headman: ein Plus\n- Starke und schwache Stromkreisbeherrschung\n- Sie sind eine offene, motivierte und gewissenhafte Person\n- Ausgestattet mit Initiativesgeist und Leichtigkeit im Teammanagement\n- unverzichtbarer Führerschein\nInteressiert?\nZögern Sie nicht, uns Ihre vollständige Bewerbung (CV, Motivationsschreiben, Diplom, Arbeitszertifikate, ID) zuzusenden. Wir werden nur auf Bewerbungen antworten, deren Profil dem geforderten &nbsp entspricht;\nArbeitsort\nEvolène\nArt der Arbeit\nVollzeit - Interinale - Fester Platz",
         "fr": "Installations électriques - Responsable de la construction électrique\nDirection électrique\nÀ temps plein Interne Lieu fixe\nCandidat\nPostulez à ce poste\nDirection électrique\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un emploi fixe?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et extrêmement enthousiaste, rejoignez notre équipe pour le poste de chef électricien\nVotre mission :\n- Gestion technique et administrative des grands chantiers (préparation, mise en œuvre, contrôles, suivi)\n- Gestion des ressources humaines\n- Planification, participation aux réunions de planification du triage\n- Production de calculs, rapports et fournitures\nEt maintenant, on parle de toi ?\n- CFC Diplôme d'installateur électrique ou d'installateur électrique CFC\n- Expérience en tant que chef : un avantage\n- Certifications relatives au poste de chef : a plus\n- Maîtrise du circuit à courant fort et faible\n- Vous êtes une personne ouverte, motivée et consciencieuse\n- Équipé d'esprit d'initiative et de facilité dans la gestion d'équipe\n- permis de conduire indispensable\nIntéressé ?\nN'hésitez pas à nous envoyer votre candidature complète (CV, lettre de motivation, diplôme, certificat de travail, carte d'identité). Nous répondrons uniquement aux demandes dont le profil correspond à la requise;\nLieu de travail\nEvolène\nType de travail\nTemps plein - Interinale - Lieu fixe"
@@ -7271,7 +7282,6 @@
       "firstSeenAt": "2026-09-23T23:48:15.835Z",
       "previousSlugsByLocale": {
         "it": [
-          "idraulico-pemsa-cadempino-52a66978d6",
           "idraulico-pemsa-cadempino"
         ],
         "en": [
@@ -7285,7 +7295,6 @@
         ]
       },
       "previousSlugs": [
-        "idraulico-pemsa-cadempino-52a66978d6",
         "idraulico-pemsa-cadempino"
       ]
     },
@@ -7508,12 +7517,10 @@
           "idraulico-pemsa-mendrisio"
         ],
         "it": [
-          "idraulico-pemsa-mendrisio-d7eb622284",
           "idraulico-pemsa-mendrisio"
         ]
       },
       "previousSlugs": [
-        "idraulico-pemsa-mendrisio-d7eb622284",
         "idraulico-pemsa-mendrisio"
       ]
     },
@@ -7637,7 +7644,7 @@
         "fr": "Technique de construction RVCS - Installation de chauffage\nMISE EN ŒUVRE\nÀ temps plein Indépendant\nCandidat\nPostulez à ce poste\nMISE EN ŒUVRE\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous sommes témoins de centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour la position d'IDRAULICO\nMission :\n- Installation de chauffage\n- Système de chauffage radical\n- Support central d'installation thermique\n- Support d'installation de la pompe à chaleur\n- Installation de tuyaux sous-muros\n- Installation de chauffage\n- Profil :\n- Expérience dans le secteur thermohydraulique d'au moins 4 ans\n- Une grande connaissance des matériaux utilisés en Suisse sera un titre préférentiel\n- Connaissance approfondie des normes de sécurité actuelles\n- Automunicipalité\n- Maîtrise de la langue italienne\n- Résidence jusqu'à 35 km du lieu de rendez-vous\nVotre personne-ressource :\nVotre contact pour ce poste est David. Avec plus de 15 ans d'expérience en recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nLugano\nType de travail\nÀ temps plein - Indépendant"
       },
       "slugByLocale": {
-        "it": "idraulico-impianti-riscaldamento-pemsa-lugano-ef60d48a6e",
+        "it": "idraulico-impianti-riscaldamento-pemsa-lugano",
         "en": "implementations-pemsa-lugano",
         "de": "durchfuhrungen-pemsa-lugano",
         "fr": "mise-en-uvre-pemsa-lugano"
@@ -7674,9 +7681,7 @@
           "chauffage-des-systemes-hydrauliques-pemsa-lugano"
         ],
         "it": [
-          "idraulico-impianti-riscaldamento-pemsa-lugano-3c6034ff44",
-          "idraulico-impianti-riscaldamento-pemsa-lugano-ef60d48a6e",
-          "idraulico-impianti-riscaldamento-pemsa-lugano"
+          "idraulico-impianti-riscaldamento-pemsa-lugano-3c6034ff44"
         ],
         "en": [
           "idraulico-impianti-riscaldamento-pemsa-lugano",
@@ -7688,8 +7693,7 @@
         "idraulico-impianti-riscaldamento-pemsa-lugano",
         "hydraulic-systems-heating-pemsa-lugano",
         "heizung-hydraulischer-systeme-pemsa-lugano",
-        "chauffage-des-systemes-hydrauliques-pemsa-lugano",
-        "idraulico-impianti-riscaldamento-pemsa-lugano-ef60d48a6e"
+        "chauffage-des-systemes-hydrauliques-pemsa-lugano"
       ],
       "previousSlugCantonByLocale": {
         "it": {
@@ -8324,7 +8328,6 @@
         ],
         "it": [
           "elettricista-pemsa-lugano-382426a3c4",
-          "elettricista-pemsa-lugano-7bfd07d6df",
           "elettricista-pemsa-lugano"
         ]
       },
@@ -8333,7 +8336,6 @@
         "strom-pemsa-lugano",
         "electricite-pemsa-lugano",
         "elettricista-pemsa-lugano-382426a3c4",
-        "elettricista-pemsa-lugano-7bfd07d6df",
         "elettricista-pemsa-lugano"
       ],
       "previousSlugCantonByLocale": {
@@ -9451,12 +9453,10 @@
       "firstSeenAt": "2026-12-16T23:35:00.207Z",
       "previousSlugsByLocale": {
         "it": [
-          "ponteggista-pemsa-locarno-e8b4964a19",
           "ponteggista-pemsa-locarno"
         ]
       },
       "previousSlugs": [
-        "ponteggista-pemsa-locarno-e8b4964a19",
         "ponteggista-pemsa-locarno"
       ]
     },
@@ -9652,7 +9652,7 @@
         "fr": "Technique de construction RVCS - Installation de chauffage\nChauffage des systèmes hydrauliques\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nChauffage des systèmes hydrauliques\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous sommes témoins de centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour l'emplacement des systèmes de chauffage hydraulique\nMission :\n- Installation de chauffage\n- Système de chauffage radical\n- Support central d'installation thermique\n- Support d'installation de la pompe à chaleur\n- Installation de tuyaux sous-muros\n- Installation de chauffage\n- Profil :\n- Expérience dans le secteur thermohydraulique d'au moins 4 ans\n- Grande connaissance des matériaux utilisés en Suisse\n- Connaissance approfondie des normes de sécurité actuelles\n- Automunicipalité\n- Maîtrise de la langue italienne\n- Résidence jusqu'à 30 km du lieu de rendez-vous\nVotre personne-ressource :\nVotre contact pour ce poste est David. Avec plus de 15 ans d'expérience en recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nAgnô\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "idraulico-impianti-riscaldamento-pemsa-agno-fcffdedbbd",
+        "it": "idraulico-impianti-riscaldamento-pemsa-agno",
         "en": "hydraulic-systems-heating-pemsa-agno",
         "de": "heizung-hydraulischer-systeme-pemsa-agno",
         "fr": "chauffage-des-systemes-hydrauliques-pemsa-agno"
@@ -9684,14 +9684,11 @@
         "idraulico-impianti-riscaldamento-pemsa-agno",
         "hydraulic-plants-heating-pemsa-agno",
         "hydraulische-anlagen-heizung-pemsa-agno",
-        "installations-hydrauliques-chauffage-pemsa-agno",
-        "idraulico-impianti-riscaldamento-pemsa-agno-fcffdedbbd"
+        "installations-hydrauliques-chauffage-pemsa-agno"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "idraulico-impianti-riscaldamento-pemsa-agno-90f125b347",
-          "idraulico-impianti-riscaldamento-pemsa-agno-fcffdedbbd",
-          "idraulico-impianti-riscaldamento-pemsa-agno"
+          "idraulico-impianti-riscaldamento-pemsa-agno-90f125b347"
         ],
         "en": [
           "idraulico-impianti-riscaldamento-pemsa-agno",
@@ -9751,7 +9748,7 @@
         "fr": "Technique de construction RVCS - Aide au chauffage\nInstallation hydraulique\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nInstallation hydraulique\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous sommes témoins de centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour l'installation hydraulique\nMission :\n- Support d'installation de la pompe à chaleur\n- Installation de tuyaux sous-muros\n- Installation de chauffage\n- Utiliser indépendamment des matériaux tels que Sanipex et Geberit\n- Soutien dans la semelle intérieure\nProfil :\n- Expérience dans le secteur thermohydraulique d'au moins 3 ans\n- Grande connaissance des matériaux utilisés en Suisse\n- Connaissance approfondie des normes de sécurité actuelles\n- Automunicipalité\n- Maîtrise de la langue italienne\n- Résidence jusqu'à 30 km du lieu de rendez-vous\nVotre personne-ressource :\nVotre contact pour ce poste est David. Avec plus de 15 ans d'expérience en recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nMendrisio\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "installatore-idraulico-pemsa-mendrisio-db967f12f4",
+        "it": "installatore-idraulico-pemsa-mendrisio",
         "en": "hydraulic-installer-pemsa-mendrisio",
         "de": "hydraulikinstallateur-pemsa-mendrisio",
         "fr": "installation-hydraulique-pemsa-mendrisio"
@@ -9789,15 +9786,12 @@
           "installatore-idraulico-pemsa-mendrisio"
         ],
         "it": [
-          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
-          "installatore-idraulico-pemsa-mendrisio-db967f12f4",
-          "installatore-idraulico-pemsa-mendrisio"
+          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849"
         ]
       },
       "previousSlugs": [
         "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
-        "installatore-idraulico-pemsa-mendrisio",
-        "installatore-idraulico-pemsa-mendrisio-db967f12f4"
+        "installatore-idraulico-pemsa-mendrisio"
       ],
       "previousSlugCantonByLocale": {
         "it": {
@@ -9960,12 +9954,10 @@
           "idraulico-pemsa-lugano"
         ],
         "it": [
-          "idraulico-pemsa-lugano-59819297af",
           "idraulico-pemsa-lugano"
         ]
       },
       "previousSlugs": [
-        "idraulico-pemsa-lugano-59819297af",
         "idraulico-pemsa-lugano"
       ]
     },
@@ -11723,7 +11715,7 @@
         "fr": "Construction & Civil - opérateur de grue\nOpérateur de grue – permis de conduire VUSA B\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nOpérateur de grue - permis de conduire SUVA B\n* indique les champs obligatoires\nDepuis 35 ans, Pemsa est aux côtés des entreprises suisses avec le recrutement, la gestion et la mise en service de personnel spécialisé dans l'artisanat lié à la construction. Grâce à la connaissance du marché et aux besoins des chantiers, nous contactons des professionnels qualifiés et des entreprises à la recherche des bonnes compétences. Pour renforcer notre équipe et répondre aux besoins de nos partenaires, nous sélectionnons un conducteur de grue en possession du pilote VUSA de catégorie B. Vous contacterez une organisation qui améliore le professionnalisme, la sécurité et la qualité du travail sur le terrain.\nMission :\n- Incarico interinale via agence\n- Mener des grues sur les chantiers de construction et de génie civil, conformément aux procédures et règlements de sécurité en vigueur en Suisse.\n- Préparer les opérations de levage en vérifiant les conditions du sol, la stabilité du véhicule, l'espace disponible, les obstacles et la présence de lignes électriques ou d'autres interférences.\n- Placer et stabiliser la grue, installer correctement les stabilisateurs et configurer le véhicule en fonction de la charge, du bras et des conditions de fonctionnement, et adhérer à la table de chargement.\n- Soulever, déplacer et positionner les matériaux, les éléments préfabriqués et l'équipement, maintenir le contrôle de la charge et communiquer avec le personnel d'élingue et de construction. .\n- Vérifier le véhicule avant utilisation et signaler rapidement les anomalies, dommages.\nProfil :\n- La licence de catégorie B VUSA est le critère obligatoire.\n- Expérience pratique prouvée dans l'utilisation de grues dans la construction ou la construction navale, de préférence en Suisse.\n- Connaissance approfondie des règlements de sécurité nationaux et spécifiques pour les opérations de levage.\n- Automunici\nVotre personne-ressource :\nPour postuler au poste de conducteur de grue avec permis de conduire VUSA B, envoyez votre CV, une lettre de motivation, des certificats de travail et un document d'identité. Indiquez clairement votre VUSA de catégorie B activé et, si disponible, décrivez les expériences pertinentes dans la gestion des grues mobiles et des activités de construction.\nL'équipe de Pemsa examinera la demande en fonction des exigences du poste. Nous suivrons les applications qui correspondent au profil recherché.\nNous répondrons uniquement aux demandes dont le profil correspond à la description requise.\nLieu de travail\nBellinzona\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "operatore-di-gru-patente-suva-b-pemsa-bellinzona-436d8e1cc4",
+        "it": "operatore-di-gru-patente-suva-b-pemsa-bellinzona",
         "en": "operatore-di-gru-patente-suva-b-pemsa-bellinzona",
         "de": "operatore-di-gru-patente-suva-b-pemsa-bellinzona",
         "fr": "operatore-di-gru-patente-suva-b-pemsa-bellinzona"
@@ -11762,7 +11754,7 @@
         ],
         "it": [
           "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona",
-          "operatore-di-gru-patente-suva-b-pemsa-bellinzona"
+          "operatore-di-gru-patente-suva-b-pemsa-bellinzona-09590cbcee"
         ]
       },
       "previousSlugs": [
@@ -11770,7 +11762,7 @@
         "kranfuhrer-suva-b-fuhrerschein-pemsa-bellinzona",
         "operateur-de-grue-permis-de-conduire-vusa-b-pemsa-bellinzona",
         "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona",
-        "operatore-di-gru-patente-suva-b-pemsa-bellinzona"
+        "operatore-di-gru-patente-suva-b-pemsa-bellinzona-09590cbcee"
       ]
     },
     {
@@ -11987,11 +11979,13 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-09-10T23:15:16.093Z",
       "previousSlugs": [
-        "giardiniere-pemsa-bellinzona"
+        "giardiniere-pemsa-bellinzona",
+        "giardiniere-pemsa-bellinzona-0caecd3a68"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "giardiniere-pemsa-bellinzona"
+          "giardiniere-pemsa-bellinzona",
+          "giardiniere-pemsa-bellinzona-0caecd3a68"
         ]
       }
     },
@@ -12533,7 +12527,7 @@
         "fr": "Construction et civil - Ferraiolo\nFerraiolo\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nFerraiolo\n* indique les champs obligatoires\nDepuis 35 ans, Pemsa travaille au recrutement, à la gestion et à la mise en service de personnel spécialisé dans l'artisanat de la construction. Notre connaissance du marché suisse nous permet de connecter des professionnels qualifiés et des entreprises à la recherche de compétences concrètes pour leurs propres chantiers et projets. Pour renforcer notre équipe, nous sélectionnons une ferraiole avec de l'expérience dans la préparation et la pose d'armures pour les travaux de béton armé. Entrer en contact avec Pemsa signifie compter sur un interlocuteur qui connaît les besoins opérationnels des chantiers et la valeur de la précision, de la sécurité et de la collaboration entre les métiers.\nMission :\n- Incarico interinale via agence\n- Préparer et poser l'armure métallique pour les travaux en béton armé, conformément aux plans, indications techniques et directives du chef.\n- Lisez les dessins de menuiserie et d'armure pour identifier les diamètres, les formes, les quantités et les positions des barres et des réseaux électrosoudés.\n- Couper, plier et façonner les barres d'armure avec les outils et l'équipement appropriés, vérifier les mesures avant de poser.\n- Assemblez et liez l'armure, installez des entretoises, pour assurer la stabilité et la disposition correcte avant la coulée.\n- Participer, selon les besoins du chantier, à la manutention et au stockage des fers.\nProfil :\n- Expérience pratique dans le rôle de la ferraiole ou dans les activités d'armure pour les travaux de béton armé; il est important de savoir exécuter les tâches avec autonomie et précision.\n- Capacité de lire et d'interpréter des dessins techniques et des plans d'armure, en reconnaissant les mesures, diamètres, formes et directions de pose.\n- Compétence dans la coupe, la flexion, la mise en forme et l'assemblage de barres, ainsi que la pose de réseaux électro-soudés et d'entretoises.\n- Bonne dextérité, précision dans les mesures et attention à la stabilité des armures,\n- Automunito.\nVotre personne-ressource :\nVous êtes intéressé par cette opportunité de ferraiol? Envoyez votre candidature complète avec curriculum vitae, lettre de motivation, certificat de travail et document d'identité. Ces éléments nous permettront d'évaluer votre expérience en armure et de correspondre entre votre profil et les besoins de la cour.\nL'équipe de Pemsa examinera attentivement la demande et suivra les personnes dont le parcours professionnel correspond aux exigences indiquées pour le poste. Nous vous invitons à présenter des informations à jour sur les activités menées, les types de structures armées mises en place et votre volonté de travailler en Suisse.\nIntéressé ?\nN'hésitez pas à nous envoyer votre candidature complète. Les candidats seront considérés par rapport au profil recherché.\nNous répondrons uniquement aux demandes dont le profil correspond à la description requise.\nLieu de travail\nLugano\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "ferraiolo-pemsa-lugano-b21dd1e8d8",
+        "it": "ferraiolo-pemsa-lugano",
         "en": "ferraiolo-pemsa-lugano",
         "de": "ferraiolo-pemsa-lugano",
         "fr": "ferraiolo-pemsa-lugano"
@@ -12571,14 +12565,14 @@
           "marchand-de-ferraille-pemsa-lugano"
         ],
         "it": [
-          "ferraiolo-pemsa-lugano"
+          "ferraiolo-pemsa-lugano-e35dae61e5"
         ]
       },
       "previousSlugs": [
         "cloak-pemsa-lugano",
         "schrotthandler-pemsa-lugano",
         "marchand-de-ferraille-pemsa-lugano",
-        "ferraiolo-pemsa-lugano"
+        "ferraiolo-pemsa-lugano-e35dae61e5"
       ]
     },
     {
@@ -12619,7 +12613,7 @@
         "fr": "Construction et civil - Ferraiolo\nFerraiolo\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nFerraiolo\n* indique les champs obligatoires\nDepuis 35 ans, Pemsa est aux côtés des entreprises suisses pour la recherche, la gestion et la mise en service de personnel spécialisé dans l'artisanat lié à la construction. Notre expérience en placement nous permet de comprendre les besoins des chantiers et d'améliorer les compétences des personnes qui y travaillent. Pour renforcer notre équipe, nous sélectionnons un ferraiole motivé et compétent, prêt à contribuer à la réalisation de travaux concrets avec précision, fiabilité et attention à la sécurité.\nMission :\n- Incarico interinale via agence\n- Préparer et poser l'armure métallique pour les travaux en béton armé, conformément aux plans, indications techniques et directives du chef.\n- Lisez les dessins de menuiserie et d'armure pour identifier les diamètres, les formes, les quantités et les positions des barres et des réseaux électrosoudés.\n- Couper, plier et façonner les barres d'armure avec les outils et l'équipement appropriés, vérifier les mesures avant de poser.\n- Assemblez et liez l'armure, installez des entretoises, pour assurer la stabilité et la disposition correcte avant la coulée.\n- Participer, selon les besoins du chantier, à la manutention et au stockage des fers.\nProfil :\n- Expérience pratique dans le rôle de la ferraiole ou dans les activités d'armure pour les travaux de béton armé; il est important de savoir exécuter les tâches avec autonomie et précision.\n- Capacité de lire et d'interpréter des dessins techniques et des plans d'armure, en reconnaissant les mesures, diamètres, formes et directions de pose.\n- Compétence dans la coupe, la flexion, la mise en forme et l'assemblage de barres, ainsi que la pose de réseaux électro-soudés et d'entretoises.\n- Bonne dextérité, précision dans les mesures et attention à la stabilité des armures,\n- Automunito.\nVotre personne-ressource :\nPour cette occasion, l'équipe Pemsa accompagne votre demande et évalue la correspondance entre votre expérience et les besoins du chantier. Envoyez votre curriculum vitae, une lettre de motivation, des certificats de travail et un document d'identité. Si votre profil correspond à la position souhaitée, la demande sera examinée par notre équipe. Nous vous invitons à présenter des informations complètes et à jour sur votre expérience dans la pose d'armures, la lecture de plans et le travail effectué sur le site.\nNous répondrons uniquement aux demandes dont le profil correspond à la description requise.\nLieu de travail\nBellinzona\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "ferraiolo-pemsa-bellinzona-af7a11d6f6",
+        "it": "ferraiolo-pemsa-bellinzona",
         "en": "ferraiolo-pemsa-bellinzona",
         "de": "ferraiolo-pemsa-bellinzona",
         "fr": "ferraiolo-pemsa-bellinzona"
@@ -12656,14 +12650,14 @@
           "marchand-de-ferraille-pemsa-bellinzona"
         ],
         "it": [
-          "ferraiolo-pemsa-bellinzona"
+          "ferraiolo-pemsa-bellinzona-3b9b2376e7"
         ]
       },
       "previousSlugs": [
         "cloak-pemsa-bellinzona",
         "schrotthandler-pemsa-bellinzona",
         "marchand-de-ferraille-pemsa-bellinzona",
-        "ferraiolo-pemsa-bellinzona"
+        "ferraiolo-pemsa-bellinzona-3b9b2376e7"
       ]
     },
     {
@@ -12958,7 +12952,7 @@
         "fr": "Technique de construction RVCS - Installation de chauffage\nL'IDRAULATION\nTemps plein Contrat temps fixe\nCandidat\nPostulez à ce poste\nL'IDRAULATION\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous sommes témoins de centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour l'emplacement d'IDRAULICO\nMisisone:\n- Installation de chauffage\n- Système de chauffage radical\n- Support central d'installation thermique\n- Support d'installation de la pompe à chaleur\n- Support d'installation de tuyauterie Submuro\nProfil :\n- Expérience dans le secteur thermohydraulique\n- Grande connaissance des matériaux utilisés en Suisse\n- Connaissance approfondie des normes de sécurité actuelles\n- Automunicipalité\n- Maîtrise de la langue italienne\n- Résidence jusqu'à 35 km du lieu de rendez-vous\nCe que nous offrons\n- Insertion par PEMSA SA\n- Possibilités d'emploi pour les clients en Suisse\n- Contrat et conditions selon le droit suisse applicable\n- Assistance et conseils pendant le trajet d'insertion\nLieu de travail: Suisse\n: Utilisation : Temps plein\nVous êtes électricien et cherchez une nouvelle opportunité professionnelle en Suisse ?\nIl Postulez maintenant et envoyez-nous votre CV!\nLieu de travail\nAutomne\nType de travail\nTemps plein - Contrat à temps fixe"
       },
       "slugByLocale": {
-        "it": "idraulico-pemsa-cadempino-a31c0217aa",
+        "it": "idraulico-pemsa-cadempino",
         "en": "idraulation-pemsa-cadempino",
         "de": "idraulierung-pemsa-cadempino",
         "fr": "l-idraulation-pemsa-cadempino"
@@ -12998,23 +12992,26 @@
       "firstSeenAt": "2026-09-23T23:48:15.835Z",
       "previousSlugs": [
         "idraulico-pemsa-cadempino-52a66978d6",
-        "idraulico-pemsa-cadempino-a31c0217aa",
-        "idraulico-pemsa-cadempino"
+        "idraulico-pemsa-cadempino",
+        "hydraulic-pemsa-cadempino",
+        "hydraulik-pemsa-cadempino",
+        "hydraulique-pemsa-cadempino"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "idraulico-pemsa-cadempino-52a66978d6",
-          "idraulico-pemsa-cadempino-a31c0217aa",
-          "idraulico-pemsa-cadempino"
+          "idraulico-pemsa-cadempino-52a66978d6"
         ],
         "en": [
-          "idraulico-pemsa-cadempino"
+          "idraulico-pemsa-cadempino",
+          "hydraulic-pemsa-cadempino"
         ],
         "de": [
-          "idraulico-pemsa-cadempino"
+          "idraulico-pemsa-cadempino",
+          "hydraulik-pemsa-cadempino"
         ],
         "fr": [
-          "idraulico-pemsa-cadempino"
+          "idraulico-pemsa-cadempino",
+          "hydraulique-pemsa-cadempino"
         ]
       }
     },
@@ -14777,13 +14774,11 @@
           "idraulico-impianti-riscaldamento-pemsa-agno"
         ],
         "it": [
-          "idraulico-impianti-riscaldamento-pemsa-agno-90f125b347",
           "idraulico-impianti-riscaldamento-pemsa-agno"
         ]
       },
       "previousSlugs": [
-        "idraulico-impianti-riscaldamento-pemsa-agno",
-        "idraulico-impianti-riscaldamento-pemsa-agno-90f125b347"
+        "idraulico-impianti-riscaldamento-pemsa-agno"
       ]
     },
     {
@@ -14968,13 +14963,11 @@
           "installatore-idraulico-pemsa-mendrisio"
         ],
         "it": [
-          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
           "installatore-idraulico-pemsa-mendrisio"
         ]
       },
       "previousSlugs": [
-        "installatore-idraulico-pemsa-mendrisio",
-        "installatore-idraulico-pemsa-mendrisio-b1aaa3e849"
+        "installatore-idraulico-pemsa-mendrisio"
       ]
     },
     {
@@ -15015,7 +15008,7 @@
         "fr": "Technique du bâtiment CVCS - Installateur d’installations sanitaires\nPLOMBIER\nÀ plein temps Intérim\nPostuler\nPostuler à cet emploi\nPLOMBIER\n* indiquez les champs obligatoires\nVous voulez la liberté d’un emploi temporaire et la sécurité d’un emploi permanent ?\nDepuis 30 ans, nous accompagnons des centaines d’entreprises dans les secteurs techniques du bâtiment, de la construction et de l’industrie dans toute la Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous sommes exigeants. Alors, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour le poste de PLOMBIER\nMission :\n- Installation d’appareils sanitaires\n- Installation de robinetterie et d’accessoires de salle de bains\n- Installation de cabines de douche\n- Utilisation autonome de matériaux tels que Sanipex et Geberit\n- Support pour les travaux en dalle\nProfil :\n- Expérience avérée dans le secteur thermohydraulique d’au moins 3 ans\n- Excellente connaissance des matériaux utilisés en Suisse\n- Connaissance approfondie des normes de sécurité en vigueur\n- Personne disposant de son propre véhicule\n- Maîtrise de la langue italienne\n- Résidence à 30 km maximum du lieu de mission\nVotre personne de contact :\nVotre contact pour ce poste est Davide. Fort de plus de 15 ans d’expérience dans le domaine du recrutement, il sera en mesure de vous accompagner, de vous conseiller et de répondre à toutes vos questions concernant le poste. Ce travail ne correspond pas exactement à ce que vous recherchez, mais nos valeurs vous plaisent ? N’hésitez pas à nous envoyer votre candidature spontanée !\nLieu de travail\nLugano\nType de travail\nÀ plein temps - Intérimaire"
       },
       "slugByLocale": {
-        "it": "idraulico-pemsa-lugano-cc41f8db64",
+        "it": "idraulico-pemsa-lugano",
         "en": "idraulation-pemsa-lugano",
         "de": "idraulierung-pemsa-lugano",
         "fr": "l-idraulation-pemsa-lugano"
@@ -15049,16 +15042,13 @@
         "hydraulic-pemsa-lugano",
         "hydraulik-pemsa-lugano",
         "hydraulique-pemsa-lugano",
-        "idraulico-pemsa-lugano-cc41f8db64",
         "idraulico-pemsa-lugano"
       ],
       "previousSlugsByLocale": {
         "it": [
           "idraulico-pemsa-lugano-59819297af",
           "idraulico-pemsa-lugano-17a0c1bafc",
-          "idraulico-pemsa-lugano-5af44bed15",
-          "idraulico-pemsa-lugano-cc41f8db64",
-          "idraulico-pemsa-lugano"
+          "idraulico-pemsa-lugano-5af44bed15"
         ],
         "en": [
           "hydraulic-pemsa-lugano",
@@ -15661,7 +15651,6 @@
       "firstSeenAt": "2026-10-21T09:28:46.293Z",
       "previousSlugsByLocale": {
         "it": [
-          "idraulico-pemsa-mendrisio-aaf959cd6c",
           "idraulico-pemsa-mendrisio"
         ],
         "en": [
@@ -15675,7 +15664,6 @@
         ]
       },
       "previousSlugs": [
-        "idraulico-pemsa-mendrisio-aaf959cd6c",
         "idraulico-pemsa-mendrisio"
       ]
     },
@@ -15755,13 +15743,11 @@
           "idraulico-impianti-riscaldamento-pemsa-lugano"
         ],
         "it": [
-          "idraulico-impianti-riscaldamento-pemsa-lugano-3c6034ff44",
           "idraulico-impianti-riscaldamento-pemsa-lugano"
         ]
       },
       "previousSlugs": [
-        "idraulico-impianti-riscaldamento-pemsa-lugano",
-        "idraulico-impianti-riscaldamento-pemsa-lugano-3c6034ff44"
+        "idraulico-impianti-riscaldamento-pemsa-lugano"
       ]
     },
     {
@@ -16702,7 +16688,10 @@
         "idraulation-pemsa-mendrisio",
         "idraulierung-pemsa-mendrisio",
         "l-idraulation-pemsa-mendrisio",
-        "idraulico-pemsa-mendrisio"
+        "idraulico-pemsa-mendrisio",
+        "hydraulic-pemsa-mendrisio",
+        "hydraulik-pemsa-mendrisio",
+        "hydraulique-pemsa-mendrisio"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -16712,13 +16701,16 @@
           "idraulico-pemsa-mendrisio"
         ],
         "en": [
-          "idraulation-pemsa-mendrisio"
+          "idraulation-pemsa-mendrisio",
+          "hydraulic-pemsa-mendrisio"
         ],
         "de": [
-          "idraulierung-pemsa-mendrisio"
+          "idraulierung-pemsa-mendrisio",
+          "hydraulik-pemsa-mendrisio"
         ],
         "fr": [
-          "l-idraulation-pemsa-mendrisio"
+          "l-idraulation-pemsa-mendrisio",
+          "hydraulique-pemsa-mendrisio"
         ]
       }
     },
@@ -16808,7 +16800,6 @@
           "saldator-tubist-pemsa-lugano",
           "saldatore-tubista-pemsa-lugano-168de8e3ca",
           "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
-          "saldatore-tubista-pemsa-lugano-7ac7b43c08",
           "saldatore-tubista-pemsa-lugano"
         ]
       },
@@ -16822,8 +16813,7 @@
         "umstandlicher-saldator-pemsa-lugano",
         "saldator-tubist-pemsa-lugano",
         "saldatore-tubista-pemsa-lugano-168de8e3ca",
-        "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
-        "saldatore-tubista-pemsa-lugano-7ac7b43c08"
+        "saldatore-tubista-pemsa-lugano-eeb9b80d9b"
       ],
       "sourceIdentity": "url:https://www.pemsa.ch/it/job/saldatore-tubista-2705930",
       "previousSlugCantonByLocale": {
@@ -17050,8 +17040,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-14T09:27:04.805Z",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operaio-addetto-alla-demolizione-m-f-2705183",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operaio-addetto-alla-demolizione-m-f-2705183"
     },
     {
       "title": "Operatore di perforazione (M/F)",
@@ -17605,7 +17594,6 @@
       "firstSeenAt": "2026-10-21T09:28:46.293Z",
       "previousSlugsByLocale": {
         "it": [
-          "idraulico-pemsa-mendrisio-fc8898f028",
           "idraulico-pemsa-mendrisio"
         ],
         "en": [
@@ -17619,7 +17607,6 @@
         ]
       },
       "previousSlugs": [
-        "idraulico-pemsa-mendrisio-fc8898f028",
         "idraulico-pemsa-mendrisio"
       ]
     },
@@ -17757,7 +17744,6 @@
       "firstSeenAt": "2026-09-23T23:48:15.835Z",
       "previousSlugsByLocale": {
         "it": [
-          "idraulico-pemsa-lugano-17a0c1bafc",
           "idraulico-pemsa-lugano"
         ],
         "en": [
@@ -17771,7 +17757,6 @@
         ]
       },
       "previousSlugs": [
-        "idraulico-pemsa-lugano-17a0c1bafc",
         "idraulico-pemsa-lugano"
       ]
     },
@@ -17976,12 +17961,10 @@
       "firstSeenAt": "2026-09-23T23:48:15.835Z",
       "previousSlugsByLocale": {
         "it": [
-          "idraulico-pemsa-lugano-5af44bed15",
           "idraulico-pemsa-lugano"
         ]
       },
       "previousSlugs": [
-        "idraulico-pemsa-lugano-5af44bed15",
         "idraulico-pemsa-lugano"
       ]
     },
@@ -18492,7 +18475,7 @@
         "fr": "- Soudeur\nSOUEUR DE TUBES\nTemps plein - Temporaire\nPostuler\nPostuler pour ce poste\nSOUEUR DE TUBES\n* indique les champs obligatoires\n\nVous souhaitez la liberté d'un travail temporaire et la sécurité d'un travail permanent?\n\nDepuis 30 ans, nous accompagnons des centaines d'entreprises dans les secteurs techniques de la construction, de l'édification et de l'industrie à travers toute la Suisse, en leur offrant les meilleurs talents.\n\nNous ne vous mentirons pas, mais nous sommes exigeants. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour le poste de SOUEUR DE TUBES.\n\nMission:\n- Soudure en service pour l'acier inoxydable\n- Soudure à la table avec divers matériaux\n- Soudure à angle et à tête à tête\n- Préparation des composants\n- Contrôles non destructifs (radiographie, liquides pénétrants)\n\nProfil:\n- Certificats de soudage TIG ou MIG/MAG (ISO) valides\n- Expérience avérée dans le secteur d'au moins 4 ans\n- Véhicule personnel\n- Flexibilité et esprit d'initiative\n- Résidence à moins de 45 km du lieu de travail\n- Maîtrise de l'italien\n\nVotre personne de contact:\nVotre contact pour ce poste est Davide. Avec plus de 15 ans d'expérience dans le recrutement, il pourra vous accompagner, vous conseiller et répondre à toutes vos questions sur le poste. Ce travail n'est peut-être pas exactement ce que vous cherchez, mais si nos valeurs vous plaisent, n'hésitez pas à nous envoyer votre candidature spontanée!\n\nLieu de travail\nLugano\nType de travail\nTemps plein - Temporaire\nPostuler pour ce travail\nEmplois connexes\nDésolé, aucun contenu trouvé.\nVotre contact dédié\nLipari Davide\n091 610 20 62\nPemsa Lugano\nVia Al Mulino 22\n6814 Cadempino\n\nConditions exceptionnelles\n- Fourniture d'équipements de protection\n- Mise à disposition d'outils/équipements\n- Encouragement à la formation et propositions connexes\n- Promotion d'initiatives de santé et de bien-être et conseil social\n\nInformations supplémentaires\nAucune offre d'emploi correspondant à vos attentes?\nEnvoyez mon CV"
       },
       "slugByLocale": {
-        "it": "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
+        "it": "saldatore-tubista-pemsa-lugano",
         "en": "pipe-welder-pemsa-lugano",
         "de": "rohrschweisser-pemsa-lugano",
         "fr": "soudeur-specialise-dans-les-tuyaux-pemsa-lugano"
@@ -18530,8 +18513,7 @@
         "saldatore-tubista-pemsa-lugano-168de8e3ca",
         "saldatore-tubista-pemsa-lugano-7ac7b43c08",
         "saldatore-tubista-pemsa-lugano",
-        "soudeur-tuyauteur-pemsa-lugano",
-        "saldatore-tubista-pemsa-lugano-eeb9b80d9b"
+        "soudeur-tuyauteur-pemsa-lugano"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -18543,9 +18525,7 @@
           "umstandlicher-saldator-pemsa-lugano",
           "saldator-tubist-pemsa-lugano",
           "saldatore-tubista-pemsa-lugano-168de8e3ca",
-          "saldatore-tubista-pemsa-lugano-7ac7b43c08",
-          "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
-          "saldatore-tubista-pemsa-lugano"
+          "saldatore-tubista-pemsa-lugano-7ac7b43c08"
         ],
         "en": [
           "saldatore-tubista-pemsa-lugano"
@@ -23710,7 +23690,7 @@
         "fr": "Installations électriques - Ouvrier électricien\nÉlectricien\nÀ temps plein Intérim\nPostuler\nPostuler à cet emploi\nÉlectricien\n* indiquez les champs obligatoires\nVous souhaitez la liberté d’un emploi temporaire et la sécurité d’un emploi permanent ?\nDepuis 30 ans, nous accompagnons des centaines d’entreprises dans les secteurs techniques du bâtiment, de la construction et de l’industrie dans toute la Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous sommes exigeants. Alors, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour le poste d’électricien.\nMission :\n- Installation professionnelle de systèmes d’éclairage, en assurant un travail précis et conforme aux réglementations en vigueur en Suisse.\n- Réalisation et montage d’installations électriques sur des chantiers suisses, en garantissant des normes de qualité élevées et le respect des délais fixés.\n- Collaboration directe avec l’équipe technique afin d’assurer une mise en œuvre efficace et sûre des installations électriques, contribuant ainsi à la réussite du projet.\n- Contrôle rigoureux de la qualité et du bon fonctionnement des installations à la fin des travaux, avec une attention particulière portée aux détails techniques.\nProfil :\n- Expérience minimale de 2 ans sur le territoire suisse dans le domaine de l’installation de systèmes électriques et d’éclairage, attestée sur des chantiers réels en Suisse.\n- Résidence à moins de 35 km du lieu de travail , afin de garantir une disponibilité et une efficacité optimales dans les activités quotidiennes du chantier.\n- Compétences techniques dans l’installation de systèmes d’éclairage et électriques, avec une aptitude pratique avérée et une connaissance des normes de sécurité suisses.\n- Vous devez être capable de lire et d’interpréter les dessins techniques, facilitant ainsi l’alignement précis avec les projets de construction (critère utile, mais vivement recommandé).\n- La possession d’un titre de formation professionnelle CFC dans le domaine de la technique électrique est considérée comme un atout, mais n’est pas indispensable.\nVotre personne de contact :\nVotre contact pour ce poste est Lorenzo. Fort de plus de 15 ans d’expérience dans le domaine du recrutement, il pourra vous accompagner, vous conseiller et répondre à toutes vos questions sur le poste. Ce travail ne correspond pas exactement à ce que vous recherchez, mais nos valeurs vous plaisent ? N’hésitez pas à nous envoyer votre candidature spontanée !\nLieu de travail\nLugano\nType de travail\nÀ temps plein - Intérimaire"
       },
       "slugByLocale": {
-        "it": "elettricista-pemsa-lugano-382426a3c4",
+        "it": "elettricista-pemsa-lugano",
         "en": "electricity-pemsa-lugano",
         "de": "strom-pemsa-lugano",
         "fr": "electricite-pemsa-lugano"
@@ -23739,14 +23719,11 @@
       "firstSeenAt": "2026-08-06T11:37:56.117Z",
       "previousSlugs": [
         "elettricista-pemsa-lugano",
-        "elettricista-pemsa-lugano-7bfd07d6df",
-        "elettricista-pemsa-lugano-382426a3c4"
+        "elettricista-pemsa-lugano-7bfd07d6df"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elettricista-pemsa-lugano-7bfd07d6df",
-          "elettricista-pemsa-lugano-382426a3c4",
-          "elettricista-pemsa-lugano"
+          "elettricista-pemsa-lugano-7bfd07d6df"
         ],
         "en": [
           "elettricista-pemsa-lugano"
@@ -24266,13 +24243,11 @@
         "roofing-installer-afc-pemsa-lausanne",
         "dachdecker-afc-pemsa-lausanne",
         "couvreur-afc-pemsa-lausanne",
-        "lattoniere-afc-pemsa-lausanne-a180187894",
         "lattoniere-afc-pemsa-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lattoniere-afc-pemsa-lausanne-ba91f4eaf8",
-          "lattoniere-afc-pemsa-lausanne-a180187894",
           "lattoniere-afc-pemsa-lausanne"
         ],
         "en": [
@@ -24436,13 +24411,11 @@
       "sourceIdentity": "url:https://www.pemsa.ch/it/job/piastrellista-qualificato-2685179",
       "previousSlugs": [
         "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
-        "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4",
         "piastrellista-qualificato-pemsa-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
-          "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4",
           "piastrellista-qualificato-pemsa-lausanne"
         ]
       },
@@ -24523,13 +24496,11 @@
         "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
         "electrician-installer-afc-repairs-after-sales-support-pemsa-lausanne",
         "elektroinstallateur-afc-reparaturen-after-sales-service-pemsa-lausanne",
-        "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-8d385519c0",
         "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
-          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-8d385519c0",
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne"
         ],
         "en": [
@@ -24616,7 +24587,6 @@
         ],
         "it": [
           "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-ddf746b4e3",
-          "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-3c4212b157",
           "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne"
         ],
         "en": [
@@ -24632,7 +24602,6 @@
         "versatile-electromechanical-technician-agricultural-and-green-care-machines-pemsa-lausanne",
         "vielseitiger-elektromechaniker-landmaschinen-und-grunpflegegerate-pemsa-lausanne",
         "technicien-electromecanicien-polyvalent-machines-agricoles-et-de-jardinage-pemsa-lausanne",
-        "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-3c4212b157",
         "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne"
       ],
       "datePosted": "2026-07-29T10:04:04+02:00",
@@ -24697,7 +24666,7 @@
         "fr": "Application spontanée - Responsable de la construction électrique\nGestionnaire d'équipe – Infrastructure industrielle / Lignes électriques ferroviaires\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nGestionnaire d'équipe – Infrastructure industrielle / Lignes électriques ferroviaires\n* indique les champs obligatoires\nCoordonnées *\nPrénom\nC'est pas vrai.\nTéléphone\nCourriel *\nTéléchargez votre CV *\nTypes de fichiers acceptés: pdf, taille maximale du fichier: 5 MB.\nPour convertir vos fichiers en pdf cliquez ici: https://convertio.co/fr/docx-pdf/\nAutres documents\nJe veux envoyer plus de documents\nAutres documents\nPermis de travail, certifications, lettre de recommandation\nFaites glisser les fichiers ici ou\nSélectionnez les fichiers\nTypes de fichiers acceptés: pdf, Taille du fichier max: 10 MB, Numéro de fichier max: 5.\nEnvoyer un courriel au candidat\nC'est pas vrai.\nOui\nCe champ est caché lors de l'affichage du module\nÉvaluation\nJe parle allemand\nOui\nPas encore.\nNiveau de pratique de l'Allemagne *\nPrairies d'Aucune\nBasique\nIntermédiaire\nAvancé\nExpérimenté\nPorcs\nDSGVO\nJ'accepte les conditions générales et confirme que j'ai lu la Politique de confidentialité. *\nConfirmer ma demande\nVoulez-vous la liberté du travail temporaire et la sécurité du travail permanent?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous cachons pas, cependant, que nous exigeons. Donc, si vous êtes une personne motivée et extrêmement enthousiaste, rejoignez notre équipe pour le poste Team Manager – Infrastructures industrielles / Lignes électriques ferroviaires\nVotre mission:\n• Gestion d'équipe — organisation du travail, suivi des objectifs, soutien aux techniciens.\n• Installation de guides électriques — montage, câblage, mise en service, contrôle de la qualité.\n• Coordination du chantier — interface avec les clients, planification, respect des normes de sécurité.\n• Rapports techniques — suivi des progrès accomplis, documentation, rapports sur les accidents.\nEt maintenant, on parle de toi?\n• Expérience dans l'installation d'installations industrielles ou de systèmes électromécaniques.\n• Compétences en gestion directe du personnel.\n• Capacité de travailler sur place et de coordonner une équipe.\n• Attention à la sécurité, rigueur, autonomie.\nIntéressé?\nVous aimez et maîtrisez votre travail et voulez mettre vos compétences au service de projets qui comptent vraiment?\nAlors cette offre est pour vous.\nDe nous, votre savoir-faire fait la différence et contribue directement au succès des chantiers.\nCe que nous offrons:\n- Divers Incarides\n- Un environnement stimulant\n- Une équipe professionnelle et solidaire\n- Possibilités de formation continue pour faire progresser votre carrière\n- Si ce poste correspond à vos compétences et aspirations, envoyez-nous votre CV aujourd'hui.\n- Et même si ce poste avait déjà été attribué ou ne correspondait pas à votre profil, nous pourrions encore vous offrir d'autres opportunités.\nVotre personne à contacter pour cet emplacement est Nunzio Munafò. Il pourra vous accompagner, vous conseiller et répondre à toutes vos questions sur l'emplacement.\nNous ne répondrons qu'aux demandes dont le profil correspond à la description requise.\nLieu de travail\nLausanne\nType de travail\nTemps plein - Interinale\nPostulez à ce poste\nArticles connexes\nPlongeur\nÀ temps plein, intérimaire\nVoulez-vous la liberté du travail à temps fixe et la sécurité du travail permanent?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et super excitée, rejoignez notre équipe pour poste\nPostulez à ce poste\nConsultant en ventes\nÀ temps plein, place fixe\nTessin\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous avons vu des centaines d'entreprises dans les domaines techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour poste\nPostulez à ce poste\nMélangeur de résine\nÀ temps plein, intérimaire\nVoulez-vous la liberté du travail temporaire et la sécurité du travail permanent?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et extrêmement enthousiaste, rejoignez notre équipe pour poste\nPostulez à ce poste\nVotre contact dédié\nMunafò Nunzio\n079 255 31 85\nPemsa Lausanne\nRoute de Prilly 21\n1023 Dossier\nECJECTIFS\n- Fourniture de dispositifs de protection\n- Matériel/outils disponibles\n- Encourager la formation et les propositions\n- Promotion d'initiatives visant à protéger la santé, le bien-être et les conseils sociaux\nInformations supplémentaires\nUne offre d'emploi correspondant à vos attentes?\nEnvoyer mon CV"
       },
       "slugByLocale": {
-        "it": "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-fbb86c9565",
+        "it": "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne",
         "en": "team-leader-industrial-infrastructure-railway-electrical-lines-pemsa-lausanne",
         "de": "teamleiter-industrieinfrastruktur-eisenbahn-elektroleitungen-pemsa-lausanne",
         "fr": "chef-d-equipe-infrastructures-industrielles-lignes-electriques-ferroviaires-pemsa-lausanne"
@@ -24730,9 +24699,7 @@
           "teamleiter-industrielle-infrastruktur-eisenbahn-stromleitungen-pemsa-lausanne"
         ],
         "it": [
-          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478",
-          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-fbb86c9565",
-          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne"
+          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478"
         ]
       },
       "previousSlugs": [
@@ -24740,9 +24707,7 @@
         "responsable-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne",
         "verantwortlicher-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne",
         "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478",
-        "teamleiter-industrielle-infrastruktur-eisenbahn-stromleitungen-pemsa-lausanne",
-        "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-fbb86c9565",
-        "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne"
+        "teamleiter-industrielle-infrastruktur-eisenbahn-stromleitungen-pemsa-lausanne"
       ],
       "datePosted": "2026-07-29T09:58:41+02:00",
       "postingDateSource": "reported",
@@ -26116,12 +26081,10 @@
       "firstSeenAt": "2026-09-08T23:26:45.635Z",
       "previousSlugsByLocale": {
         "it": [
-          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478",
           "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne"
         ]
       },
       "previousSlugs": [
-        "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478",
         "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne"
       ]
     },
@@ -26163,7 +26126,7 @@
         "fr": "Systèmes électriques - Electromécanique\nTechnique électromécanique polyvalente – machines agricoles et machines de soins verts\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nTechnique électromécanique polyvalente – machines agricoles et machines de soins verts\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité du travail permanent?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur proposant les meilleurs talents.\nNous ne vous cachons pas, cependant, que nous exigeons. Donc, si vous êtes une personne motivée et extrêmement enthousiaste, rejoignez notre équipe pour la position de Technique Electromécanique Multiusage – machines agricoles et machines de soins verts\nVotre mission :\nPour un de nos clients, actif dans la vente, l'entretien et la réparation de machines agricoles et de machines pour l'entretien vert, nous recherchons un électromécanique polyvalent.\nDans le cadre de cette tâche, vous travaillerez principalement dans l'atelier sur différents types de machines, de petits à grands équipements. Vous vous occuperez du diagnostic, de l'entretien et de la réparation des équipements avec autonomie, précision et professionnalisme.\nVos principales responsabilités :\n- Diagnostic des défauts mécaniques, électriques et électromécaniques\n- Effectuer les réparations nécessaires sur différents types de machines\n- Assurer l'entretien ordinaire et préventif du matériel\n- Intervention sur les petits équipements: coupeurs de haies, piqueurs, tondeuses, etc.\n- Travaillant également sur des machines plus grandes: tondeuses professionnelles, machines agricoles légères, véhicules utilitaires électriques, équipements municipaux ou similaires\n- idéalement effectuer certains travaux de soudage selon les besoins\n- Travaillant principalement dans l'atelier, indépendamment et avec précision\nEt maintenant, on parle de toi ?\nVous avez un certificat fédéral de qualification (CFC) comme mécanicien de machines agricoles, mécanicien d'entretien automobile, polymécanique, électromécanique ou formation équivalente.\nUne expérience éprouvée peut également être reconnue dans la réparation de machines agricoles, de machines de soins écologiques, de véhicules collectifs ou d'équipements similaires.\nA l'aise avec la mécanique et équipé de bonnes compétences en électricité, vous pouvez identifier un défaut logiquement, précis et autonome. Polyvalente, fiable et orientée vers les solutions, apprécie le travail varié de l'atelier et veut s'engager dans une entreprise stable.\nVotre profil:\n- Certificat fédéral de capacité (AFC) comme mécanicien de machines agricoles, mécanicien d'entretien automobile, polymécanique, électromécanique ou formation équivalente\n- Expérience éprouvée dans la réparation de machines agricoles, de machines de soins verts, de machines municipales ou d'équipements similaires: un avantage significatif\n- Bonne connaissance de la mécanique\n- Bonnes compétences en électricité\n- Capacité de diagnostiquer une faute logique, précise et autonome\n- Polyvalence, fiabilité et sens des responsabilités\n- Travail précis, structuré et axé sur les solutions\n- Intérêt pour un emploi varié dans l'atelier\n- Un engagement à long terme envers une entreprise stable\n- Résidence idéalement située dans la région de Cossonay / Crisier, ou dans une zone qui permet des changements réalistes à long terme\nVous êtes une personne fiable, polyvalente et consciencieuse, capable d'intervenir sur différents types de machines avec une attention constante au diagnostic correct, travail bien fait et satisfaction du client.\nIntéressé ?\nVous aimez et maîtrisez votre travail et voulez mettre vos compétences au service de projets qui comptent vraiment?\nAlors cette offre est pour vous.\nDe nous, votre expertise fait une différence.\nPosition indéterminée, avec possibilité de commencer par un contrat à durée déterminée.\nCe que nous offrons:\n- Divers Incarides\n- Un environnement stimulant\n- Une équipe professionnelle et solidaire\n- Possibilités de formation continue pour faire progresser votre carrière\n- Si ce poste correspond à vos compétences et aspirations, envoyez-nous votre CV aujourd'hui.\n- Et même si ce poste avait déjà été occupé ou ne correspondait pas à votre profil, nous pourrions encore vous offrir d'autres opportunités.\nVotre personne à contacter pour cet emplacement est Nunzio Munafò. Il pourra vous accompagner, vous conseiller et répondre à toutes vos questions sur l'emplacement.\nNous répondrons uniquement aux demandes dont le profil correspond à la description requise.\nLieu de travail\nLausanne\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-ddf746b4e3",
+        "it": "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne",
         "en": "versatile-electromechanical-technician-agricultural-and-green-care-machines-pemsa-lausanne",
         "de": "vielseitiger-elektromechaniker-landmaschinen-und-grunpflegegerate-pemsa-lausanne",
         "fr": "technicien-electromecanicien-polyvalent-machines-agricoles-et-de-jardinage-pemsa-lausanne"
@@ -26195,15 +26158,11 @@
         "versatile-electromechanical-technician-agricultural-and-green-care-machinery-pemsa-lausanne",
         "techniker-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne",
         "vielseitiger-elektromechaniker-landmaschinen-und-maschinen-fur-die-grunpflege-pemsa-lausanne",
-        "technicien-electromecanique-polyvalent-machines-agricoles-et-equipements-d-entretien-des-espaces-verts-pemsa-lausanne",
-        "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-ddf746b4e3",
-        "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne"
+        "technicien-electromecanique-polyvalent-machines-agricoles-et-equipements-d-entretien-des-espaces-verts-pemsa-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-3c4212b157",
-          "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-ddf746b4e3",
-          "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne"
+          "tecnico-elettromeccanico-polivalente-macchine-agricole-e-macchine-per-la-cura-del-verde-pemsa-lausanne-3c4212b157"
         ],
         "en": [
           "versatile-electromechanical-technician-agricultural-and-green-care-machinery-pemsa-lausanne"
@@ -26255,7 +26214,7 @@
         "fr": "Systèmes électriques - Installation électrique\nInstallation électrique AFC – Réparations / Service après-vente\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nInstallation électrique AFC – Réparations / Service après-vente\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité du travail permanent?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur proposant les meilleurs talents.\nNous ne vous cachons pas, cependant, que nous exigeons. Donc, si vous êtes une personne motivée et extrêmement enthousiaste, rejoignez notre équipe pour le poste d'installateur électrique AFC – Réparations / Service après-vente\nVotre rôle :\nEn tant qu'installateur électrique spécialisé dans les opérations de réparation, vous prendrez soin des centrales à courant fort et faible, pour une clientèle variée.\nAssurer des interventions rapides, fiables et précises dans des commerces, des bureaux, des condominiums, des agences immobilières ou d'autres environnements professionnels.\nVos principales responsabilités :\n- Diagnostic et réparation de centrales électriques à courant fort et à courant faible\n- Intervention rapide en cas de réparations urgentes dans les maisons, commerces, bureaux ou bâtiments professionnels\n- Identifier les défauts, les courts-circuits, les chutes de tension et d'autres défauts électriques\n- Effectuer les réparations nécessaires et remplacer les composants défectueux\n- Fabrication de petites installations électriques au sein des interventions\n- Vérifiez la sécurité, les tests et la mise en service après la chirurgie\n- Assurer l'entretien préventif et correctif des installations\n- Créer des rapports d'intervention précis et assurer le suivi du travail effectué\n- Fournir des conseils aux clients sur l'état de leurs installations et proposer des solutions appropriées\n- Respecter strictement les normes suisses en vigueur, en particulier NIBT, ainsi que les règles de sécurité\n- Représenter l'entreprise avec une attitude professionnelle, orientée vers le client\nEt maintenant, on parle de toi ?\nVous avez un certificat de qualification fédéral (CFC) en tant qu'installateur électrique ou formation équivalente reconnue en Suisse.\nVous avez prouvé votre expérience dans la réparation de défauts électriques, le service après-vente ou l'entretien électrique. Autonome et réactif, vous pouvez rapidement analyser une situation, identifier l'origine d'une défaillance et fournir une solution fiable, propre et sûre.\nOrienté vers le service et à l'aise en contact avec les clients, vous travaillez avec professionnalisme, rigueur et efficacité, tout en assurant un travail conforme aux exigences de la profession.\nVotre profil:\n- Certificat fédéral de capacité (AFC) en tant qu'installateur électrique ou formation équivalente reconnue en Suisse\n- Expérience complète en réparation de défauts électriques, après-vente ou entretien électrique\n- Excellente maîtrise des systèmes à courant fort et à courant faible\n- Excellente analyse et diagnostic des défaillances électriques\n- Bonne lisibilité et interprétation des plans et plans électriques\n- Connaissance des normes suisses en vigueur, en particulier NIBT\n- Autonomie, rigueur et sens des responsabilités\n- Réactivité et capacité à gérer les urgences\n- Facilité de contact avec les clients\n- Présentation professionnelle et attitude axée sur le service\n- Appui aux outils informatiques pour les rapports d'intervention et les applications d'assistance après-vente\n- Permis de conduire valide\n- Véhicule personnel: un avantage apprécié\nVous êtes une personne fiable, autonome et orientée vers le client, capable d'intervenir rapidement et efficacement en cas d'échec, tout en assurant un travail précis, sûr et cohérent.\nIntéressé ?\nVous aimez et maîtrisez votre travail et voulez mettre vos compétences au service de projets qui comptent vraiment?\nAlors cette offre est pour vous.\nDe nous, votre expertise fait une différence et contribue directement au succès des chantiers.\nCe que nous offrons:\n- Divers Incarides\n- Un environnement stimulant\n- Une équipe professionnelle et solidaire\n- Possibilités de formation continue pour faire progresser votre carrière\n- Si ce poste correspond à vos compétences et aspirations, envoyez-nous votre CV aujourd'hui.\n- Et même si ce poste avait déjà été occupé ou ne correspondait pas à votre profil, nous pourrions encore vous offrir d'autres opportunités.\nVotre personne à contacter pour cet emplacement est Nunzio Munafò. Il pourra vous accompagner, vous conseiller et répondre à toutes vos questions sur l'emplacement.\nNous répondrons uniquement aux demandes dont le profil correspond à la description requise.\nLieu de travail\nLausanne\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
+        "it": "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne",
         "en": "electrician-installer-afc-repairs-after-sales-support-pemsa-lausanne",
         "de": "elektroinstallateur-afc-reparaturen-after-sales-service-pemsa-lausanne",
         "fr": "installateur-electricien-afc-reparations-service-apres-vente-pemsa-lausanne"
@@ -26285,15 +26244,11 @@
       "previousSlugs": [
         "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-8d385519c0",
         "electrician-installer-afc-repairs-after-sales-service-pemsa-lausanne",
-        "elektroinstallateur-afc-reparaturen-kundendienst-pemsa-lausanne",
-        "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
-        "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne"
+        "elektroinstallateur-afc-reparaturen-kundendienst-pemsa-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-8d385519c0",
-          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
-          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne"
+          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-8d385519c0"
         ],
         "en": [
           "electrician-installer-afc-repairs-after-sales-service-pemsa-lausanne"
@@ -26341,7 +26296,7 @@
         "fr": "Construction - branches liées - Tile\nTuiles qualifiées\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nTuiles qualifiées\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité du travail permanent?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur proposant les meilleurs talents.\nNous ne vous cachons pas, cependant, que nous exigeons. Donc, si vous êtes une personne motivée et extrêmement enthousiaste, rejoignez notre équipe pour la position de Qualified Tiler\nVotre rôle :\nEn tant que porteur de carrelage, vous travaillerez dans plusieurs nouveaux chantiers de construction et de rénovation.\nLe travail est précis, durable et conforme aux exigences de qualité de la profession, conformément aux projets, aux instructions techniques et aux délais.\nVos principales responsabilités :\n- Travaux sur de nouveaux chantiers et rénovation\n- Lire et interpréter les projets et instructions techniques\n- Effectuer les calculs nécessaires avant de poser\n- Préparer soigneusement les substrats pour assurer une adhérence optimale\n- Tuiles de Pose, majolique, marbre et différentes tuiles céramiques\n- Vérifier les alignements, les niveaux et la perpendiculaire pour assurer un résultat précis et précis\n- Couper, adapter et poser des tuiles, jupes, seuils et autres éléments de finition\n- Exécuter le stuc, les finitions et les contrôles de qualité à la fin du travail\n- Respecter strictement les normes de sécurité\n- Gardez la cour propre, organisée et sûre\nEt maintenant, on parle de toi ?\nVous disposez d'un certificat fédéral de qualification (CFC) en tant que tuilliste ou formation équivalente reconnue en Suisse.\nVous avez mûri une expérience éprouvée de 3-4 ans dans l'industrie de la pose de tuiles. Maîtriser les techniques de pose dans les nouvelles constructions et rénovations et attacher une grande importance à la précision, la qualité des finitions et le respect des délais.\nAutonome, méticuleuse et rigoureuse, vous pouvez travailler efficacement tout en garantissant des attentes propres, durables et clientes.\nVotre profil:\n- Certificat fédéral de capacité (AFC) en tant que carrelage ou formation équivalente reconnue en Suisse\n- Expérience éprouvée de 3-4 ans dans l'industrie du carrelage\n- Bonne maîtrise des carreaux de pose, majolique, marbre et céramique\n- Capacité de lire et d'interpréter les projets\n- Travail précis, propre et précis\n- Autonomie, rigueur et attention aux détails\n- Esprit d'initiative et sens des responsabilités\n- Bon travail d'équipe\n- Respect des délais et des normes de sécurité\n- Permis de conduire valide\n- Véhicule personnel: un avantage apprécié\nVous êtes une personne fiable, consciencieuse et de qualité, capable de fournir un travail propre, précis et cohérent aux besoins de l'artisanat.\nIntéressé ?\nVous aimez et maîtrisez votre travail et voulez mettre vos compétences au service de projets qui comptent vraiment?\nAlors cette offre est pour vous.\nDe nous, votre expertise fait une différence et contribue directement au succès des chantiers.\nCe que nous offrons:\n- Divers Incarides\n- Un environnement stimulant\n- Une équipe professionnelle et solidaire\n- Possibilités de formation continue pour faire progresser votre carrière\n- Si ce poste correspond à vos compétences et aspirations, envoyez-nous votre CV aujourd'hui.\n- Et même si ce poste avait déjà été occupé ou ne correspondait pas à votre profil, nous pourrions encore vous offrir d'autres opportunités.\nVotre personne à contacter pour cet emplacement est Nunzio Munafò. Il pourra vous accompagner, vous conseiller et répondre à toutes vos questions sur l'emplacement.\nNous répondrons uniquement aux demandes dont le profil correspond à la description requise.\nLieu de travail\nLausanne\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
+        "it": "piastrellista-qualificato-pemsa-lausanne",
         "en": "qualified-tile-pemsa-lausanne",
         "de": "qualifiziertes-tile-pemsa-lausanne",
         "fr": "tuiles-qualifiees-pemsa-lausanne"
@@ -26369,15 +26324,11 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-09-03T23:26:09.342Z",
       "previousSlugs": [
-        "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4",
-        "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
-        "piastrellista-qualificato-pemsa-lausanne"
+        "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4",
-          "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
-          "piastrellista-qualificato-pemsa-lausanne"
+          "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4"
         ]
       }
     },
@@ -26553,7 +26504,7 @@
         "fr": "Construction - branches connexes - Lattoniere – Copritetto\nLattoniere AFC\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nLattoniere AFC\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité du travail permanent?\nDepuis 30 ans, nous soutenons des centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur proposant les meilleurs talents.\nNous ne vous cachons pas, cependant, que nous exigeons. Donc, si vous êtes une personne motivée et extrêmement enthousiaste, rejoignez notre équipe pour le poste de Lattoniere AFC\nVotre mission :\nEn tant que lacternateur, vous participerez à plusieurs chantiers de lattonnerie, couverture, rénovation et entretien.\nAssurer une précision, une précision et une conformité aux exigences de la profession, dans le strict respect des normes de sécurité pour les interventions sur les toits et à l'altitude.\nVos principales responsabilités :\n- Analyser et interpréter les projets, puis effectuer les enquêtes et les mesures directement dans le chantier\n- Feuilles de travail et matériaux connexes: découpe, façonnage, flexion, moulage et martelage\n- Conception, préparation et pose d'éléments en tôle tels que gouttières, imperméables, raccords, revêtements et pièces sur mesure\n- Installer des revêtements métalliques ou synthétiques sur les toits et les façades\n- Fabrication d'assemblages selon différentes techniques: soudage, brasage, rivetage, fixation ou clouage\n- Stilate les calculs et contrôle avec précision les quantités nécessaires à l'exécution correcte des travaux\n- Effectuer la réparation, l'adaptation et la rénovation de différents types de bâtiments\n- Participation à la rénovation complète des toits\n- Assurer l'entretien et le service après-vente des fenêtres de toit, en particulier du type Velux\n- Intervention pour la réparation afin d'identifier, d'identifier et de résoudre les fuites ou infiltrations\n- Effectuer régulièrement un entretien préventif sur les toits\n- Respecter strictement les normes de sécurité, en particulier lors des interventions de haut niveau\nEt maintenant, on parle de toi ?\nVous avez un certificat fédéral de qualification (CFC) en tant que lactoniste ou formation équivalente reconnue en Suisse.\nVous avez acquis une expérience éprouvée en Suisse dans les domaines de la latterie, du toit ou de la rénovation. Maîtrisez les techniques de l'artisanat et vous pouvez garantir un travail fiable, précis et durable.\nAutonome, méticuleuse et attentive à la qualité, vous êtes en mesure d'intervenir efficacement sur les nouveaux travaux de construction, de rénovation, d'entretien ou de réparation, dans le respect des délais et des normes de sécurité.\nVotre profil:\n- Certificat fédéral de capacité (AFC) comme lacternateur ou formation équivalente reconnue en Suisse\n- Expérience dans le traitement, le revêtement ou la remise en état des toits en tôle\n- Bonne maîtrise des techniques de soudage, brasage et assemblage\n- Connaissance solide des matériaux, des systèmes de couverture et des éléments de latterie\n- Aptitude à lire et à interpréter des projets et des schémas techniques\n- Travaux stricts, précis et de qualité\n- Bonne forme physique\n- Stabilité avec travail en altitude\n- Fiabilité, organisation et respect des délais\n- Bon esprit d'équipe\nVous êtes une personne attentive, autonome et consciencieuse, capable d'intervenir efficacement dans la construction, la rénovation, l'entretien ou la réparation, avec une attention constante au travail bien fait.\nIntéressé ?\nVous aimez et maîtrisez votre travail et voulez mettre vos compétences au service de projets qui comptent vraiment?\nAlors cette offre est pour vous.\nDe nous, votre savoir-faire fait une différence et contribue directement au succès des chantiers.\nCe que nous offrons:\n- Divers Incarides\n- Un environnement stimulant\n- Une équipe professionnelle et solidaire\n- Possibilités de formation continue pour faire progresser votre carrière\n- Si ce poste correspond à vos compétences et aspirations, envoyez-nous votre CV aujourd'hui.\n- Et même si ce poste avait déjà été attribué ou ne correspondait pas à votre profil, nous pourrions encore vous offrir d'autres opportunités.\nVotre personne à contacter pour cet emplacement est Nunzio Munafò. Il pourra vous accompagner, vous conseiller et répondre à toutes vos questions sur l'emplacement.\nNous répondrons uniquement aux demandes dont le profil correspond à la description requise.\nLieu de travail\nLausanne\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "lattoniere-afc-pemsa-lausanne-ba91f4eaf8",
+        "it": "lattoniere-afc-pemsa-lausanne",
         "en": "roofing-installer-afc-pemsa-lausanne",
         "de": "dachdecker-afc-pemsa-lausanne",
         "fr": "couvreur-afc-pemsa-lausanne"
@@ -26584,15 +26535,11 @@
         "lattoniere-afc-pemsa-lausanne-a180187894",
         "sheet-metal-worker-afc-pemsa-lausanne",
         "spengler-afc-pemsa-lausanne",
-        "ferblantier-afc-pemsa-lausanne",
-        "lattoniere-afc-pemsa-lausanne-ba91f4eaf8",
-        "lattoniere-afc-pemsa-lausanne"
+        "ferblantier-afc-pemsa-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "lattoniere-afc-pemsa-lausanne-a180187894",
-          "lattoniere-afc-pemsa-lausanne-ba91f4eaf8",
-          "lattoniere-afc-pemsa-lausanne"
+          "lattoniere-afc-pemsa-lausanne-a180187894"
         ],
         "en": [
           "sheet-metal-worker-afc-pemsa-lausanne"

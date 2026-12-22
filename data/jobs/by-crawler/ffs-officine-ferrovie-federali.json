@@ -86,7 +86,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/responsabile-del-management-della-qualita/33fdb132-201e-4ea8-9436-4e409f1791b8",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-21T21:05:48.434Z",
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 192000,
       "salarySource": "estimated",
@@ -299,7 +298,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/leiter-in-qualitaetsmanagement/78711214-413e-4416-8d26-297c8b08b842",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-21T21:05:47.119Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-qualitatsmanagement-ffs-officine-ferrovie-federali-bern"
@@ -409,7 +407,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/diagnostiker-in-stoerungssuche-inbetriebsetzer-in/a056f281-593a-494a-9139-5f5a93e7630b",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-21T21:05:46.813Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -513,7 +510,6 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:02:08.739Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -1529,7 +1525,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:10:54.505Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -7704,7 +7699,7 @@
       "id": "sbb-28b4630820c6",
       "slug": "gestionnaire-de-produit-installations-de-lignes-aeriennes-f-m-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "responsabile-di-prodotto-installazioni-di-linee-aeree-m-f-d-ffs-officine-ferrovie-federali-bern",
+        "it": "gestionnaire-de-produit-installations-de-lignes-aeriennes-f-m-d-ffs-officine-ferrovie-federali-bern",
         "en": "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern",
         "de": "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern",
         "fr": "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern"
@@ -7751,12 +7746,14 @@
       "crawledAt": "2026-12-21T21:05:47.095Z",
       "previousSlugs": [
         "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern",
-        "gestionnaire-de-produit-installations-de-lignes-aeriennes-m-w-d-ffs-officine-ferrovie-federali-bern"
+        "gestionnaire-de-produit-installations-de-lignes-aeriennes-m-w-d-ffs-officine-ferrovie-federali-bern",
+        "responsabile-di-prodotto-installazioni-di-linee-aeree-m-f-d-ffs-officine-ferrovie-federali-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-produit-installations-de-lignes-aeriennes-h-f-d-ffs-officine-ferrovie-federali-bern",
-          "gestionnaire-de-produit-installations-de-lignes-aeriennes-m-w-d-ffs-officine-ferrovie-federali-bern"
+          "gestionnaire-de-produit-installations-de-lignes-aeriennes-m-w-d-ffs-officine-ferrovie-federali-bern",
+          "responsabile-di-prodotto-installazioni-di-linee-aeree-m-f-d-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "firstSeenAt": "2026-11-23T21:24:32.205Z",
@@ -11691,7 +11688,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:20:32.416Z",
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 127000,
       "salarySource": "estimated",
@@ -13246,7 +13242,6 @@
         "quereinstieg-kundenberater-in-im-contact-center-ffs-officine-ferrovie-federali-bern"
       ],
       "firstSeenAt": "2026-11-17T08:20:31.184Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",

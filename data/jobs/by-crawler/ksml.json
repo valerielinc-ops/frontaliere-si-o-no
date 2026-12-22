@@ -3941,7 +3941,6 @@
           "eine-mitarbeiterin-einen-mitarbeiter-mit-padagogischer-ausbildung-16-tagesschule-52390"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-19T22:26:01.771Z",
       "salaryMin": 9400,
       "salaryMax": 17400,
@@ -3958,8 +3957,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:14:52.935Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksml-05ff00387632",
