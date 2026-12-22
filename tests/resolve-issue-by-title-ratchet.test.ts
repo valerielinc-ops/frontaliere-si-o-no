@@ -141,6 +141,11 @@ const TITLE_DECIDERS: Record<string, Entry> = {
     calls: 1,
     why: 'pubblicazione live riuscita su una piattaforma → chiude il titolo stabile esatto «Robot social: pubblicazione <piattaforma> non riuscita» che lo stesso robot apre (issue 11755); nessun numero valutato',
   },
+  'scripts/social-token-health.mjs': {
+    // L'unico uso passa dal default iniettabile `closeIssue = resolveGithubIssue`.
+    calls: 0,
+    why: 'una verifica positiva del token chiude con exactTitle il titolo stabile «Social token health: <canale>» che lo stesso monitor apre, nessun numero valutato',
+  },
   'scripts/seo/seo-health-loop.mjs': {
     calls: 1,
     why: 'osservazione verde dopo una rossa → chiude il titolo stabile del loop SEO',
