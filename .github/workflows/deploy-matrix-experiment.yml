@@ -169,7 +169,11 @@ env:
   # Riaperto il 2026-10-24 per la campagna «durata del deploy al minimo» e
   # prorogato il 2026-11-11 per verificare la correzione del replay e mantenere
   # una finestra per la misura heap quando sarà disponibile il confronto fra ref.
-  EXPERIMENT_EXPIRES_ON: '2026-11-18'
+  # Riaperto il 2026-12-22: le gambe build-locale sono arrivate al tetto di
+  # 360 min (run 50907065987). Resta da misurare, sulla gamba `it`, il profilo
+  # CPU di events-seo-pages, static-pages e related-search-clusters e il costo
+  # dei GC forzati nei cicli; un dispatch per misura, poi il banco richiude.
+  EXPERIMENT_EXPIRES_ON: '2027-01-10'
 
 # Gruppo STABILE PER BRANCH, mai `github.run_id`: al più un run vivo per ref
 # (vedi «BUDGET DI CAPACITÀ» in testa al file). Un solo gruppo globale faceva sì
