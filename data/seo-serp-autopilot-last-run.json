@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T02:19:50.293Z",
+  "generatedAt": "2026-12-22T13:58:02.507Z",
   "config": {
     "days": 28,
     "rotateDays": 7,
@@ -27,26 +27,26 @@
     "mode": "exploit",
     "scores": {
       "year_intent": {
-        "samples": 4,
-        "impressions": 316786,
-        "clicks": 20736,
-        "ctr": 6.546
+        "samples": 5,
+        "impressions": 375366,
+        "clicks": 24940,
+        "ctr": 6.644
       },
       "intent_simulation": {
-        "samples": 11,
-        "impressions": 1185584,
-        "clicks": 68174,
-        "ctr": 5.75
+        "samples": 10,
+        "impressions": 1076433,
+        "clicks": 60913,
+        "ctr": 5.659
       }
     }
   },
   "kpi": {
     "consideredPages": 20,
-    "totalImpressions": 52436,
-    "totalClicks": 4325,
-    "weightedCtr": 8.248,
+    "totalImpressions": 58580,
+    "totalClicks": 4204,
+    "weightedCtr": 7.177,
     "opportunities": 0,
-    "exposures": 183
+    "exposures": 171
   },
   "changed": false,
   "published": false
