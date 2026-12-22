@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { createPlacesClient } from '../scripts/lib/google-places/client.mjs';
-import { createPlacesLedger, placesBillingMonth } from '../scripts/lib/google-places/ledger.mjs';
+import { createPlacesLedger, placesBillingMonth, summarizeBatchAttempts } from '../scripts/lib/google-places/ledger.mjs';
 import { matchPlace } from '../scripts/lib/google-places/match.mjs';
 import { normalizePlace } from '../scripts/lib/google-places/normalize.mjs';
 import { classifyPlacesMask } from '../scripts/lib/google-places/skus.mjs';
@@ -90,7 +90,7 @@ describe('Places SKU', () => {
   it.each(['*', 'places.reviews', 'places.photos', 'places.addressComponents.foo', 'places.rating', ''])('rejects %s before fetch or reservation', async invalid => {
     const fetchImpl = vi.fn();
     const reserve = vi.fn();
-    const client = createPlacesClient({ apiKey: 'test', enabled: true, fetchImpl, ledger: { reserve } });
+    const client = createPlacesClient({ apiKey: 'test', enabled: true, fetchImpl, ledger: { ...createPlacesLedger(), reserve } });
     await expect(client.searchText(query, { ...options, mask: invalid })).rejects.toThrow();
     expect(reserve).not.toHaveBeenCalled();
     expect(fetchImpl).not.toHaveBeenCalled();
@@ -137,7 +137,7 @@ describe('atomic Places spend', () => {
     const create = (methods: typeof ledger) => createPlacesClient({ apiKey: 'test', enabled: true, ledger: methods, now, fetchImpl });
     expect(await create(ledger).searchText(query, options)).toEqual({ ok: false, reason: 'ledger_unavailable' });
     const ready = setup();
-    const ambiguous = { reserve: async (input: Parameters<typeof ledger.reserve>[0]) => {
+    const ambiguous = { ...ready.ledger, reserve: async (input: Parameters<typeof ledger.reserve>[0]) => {
       await ready.ledger.reserve(input);
       throw new Error('commit outcome unknown');
     } };
@@ -212,6 +212,8 @@ describe('durable Places batch reservations', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(docs.get(batchPath).attempts).toBe(500);
     expect(docs.get(monthPath).sku[idsOnly].requests).toBe(2);
+    expect([...docs].filter(([path]) => path.includes('/receipts/')).map(([, data]) => [data.state, data.httpStatus]))
+      .toEqual([['http-response', 503], ['http-response', 200]]);
   });
 
   it('claims only the last remaining reservation across runners and keeps it after an abandoned dispatch', async () => {
@@ -228,6 +230,129 @@ describe('durable Places batch reservations', () => {
     expect(docs).toEqual(beforeDuplicate);
     expect(docs.get(`${root}/attempts/receipts/${last.id}`)).toMatchObject({ batchId });
     expect(docs.get(batchPath).attempts).toBe(500);
+  });
+
+  const receiptPath = (id: string) => `${root}/attempts/receipts/${id}`;
+  const binding = () => ({
+    id: randomUUID(), batchId, skuId: idsOnly, use: 'prospector', month: '2026-12', until: fixed + 120_000,
+  });
+
+  it('allows one concurrent intent and only its owner can finalize after rollover', async () => {
+    let clock = fixed;
+    const { ledger, docs } = setup(monthState(), () => clock);
+    docs.set(batchPath, openBatch(0));
+    const attempt = binding();
+    const winner = { ...attempt, claimId: randomUUID() };
+    const other = { ...attempt, claimId: randomUUID() };
+    await ledger.reserve(attempt);
+    const claims = await Promise.all([ledger.claimDispatch(winner), ledger.claimDispatch(other)]);
+    expect(claims).toEqual([{ allowed: true }, { allowed: false, reason: 'dispatch_unavailable' }]);
+    expect(await ledger.claimDispatch(winner)).toEqual({ allowed: false, reason: 'dispatch_unavailable' });
+    expect(await ledger.finalizeAttempt(other, { state: 'not-sent' })).toMatchObject({ allowed: false });
+    clock = Date.parse('2027-01-01T08:00:00Z');
+    for (let replay = 0; replay < 2; replay++) {
+      expect(await ledger.finalizeAttempt(winner, { state: 'http-response', httpStatus: 503 })).toMatchObject({ allowed: true });
+    }
+    expect(await ledger.finalizeAttempt(winner, { state: 'http-response', httpStatus: 200 })).toMatchObject({ allowed: false });
+    expect(docs.get(receiptPath(attempt.id))).toMatchObject({ state: 'http-response', httpStatus: 503 });
+    expect(docs.get(batchPath).attempts).toBe(1);
+  });
+
+  it.each(['intent', 'finalization'])('stops on an uncertain %s without retrying', async phase => {
+    const { ledger, docs } = setup();
+    docs.set(batchPath, openBatch(0));
+    const fetchImpl = vi.fn().mockResolvedValue(new Response(null, { status: 503 }));
+    const sleep = vi.fn();
+    const client = createPlacesClient({
+      apiKey: 'test', enabled: true, now: () => fixed, fetchImpl, sleep,
+      ledger: phase === 'intent'
+        ? { ...ledger, claimDispatch: async input => {
+          await ledger.claimDispatch(input);
+          throw new Error('claim acknowledgement lost');
+        } }
+        : { ...ledger, finalizeAttempt: vi.fn().mockRejectedValue(new Error('finalization unavailable')) },
+    });
+    expect(await client.searchText(query, { ...batchOptions, mask: idMask })).toEqual({ ok: false, reason: 'ledger_unavailable' });
+    expect(fetchImpl).toHaveBeenCalledTimes(phase === 'intent' ? 0 : 1);
+    expect(sleep).not.toHaveBeenCalled();
+    expect(docs.get(batchPath).attempts).toBe(1);
+    expect([...docs].filter(([path]) => path.includes('/receipts/')).map(([, data]) => data.state))
+      .toEqual(['dispatch-intent']);
+  });
+
+  it('records not-sent when a won claim reaches the boundary before fetch', async () => {
+    const midnight = Date.parse('2027-01-01T08:00:00Z');
+    let clock = midnight - 120_000;
+    const now = () => clock;
+    const { ledger, docs } = setup(monthState(), now);
+    docs.set(batchPath, openBatch(0));
+    const fetchImpl = vi.fn();
+    const client = createPlacesClient({
+      apiKey: 'test', enabled: true, now, fetchImpl,
+      ledger: { ...ledger, claimDispatch: async input => {
+        const result = await ledger.claimDispatch(input);
+        clock = midnight;
+        return result;
+      } },
+    });
+    expect(await client.searchText(query, { ...batchOptions, mask: idMask })).toEqual({ ok: false, reason: 'billing_boundary' });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(docs.get(batchPath).attempts).toBe(1);
+    expect([...docs].filter(([path]) => path.includes('/receipts/')).map(([, data]) => data.state))
+      .toEqual(['not-sent']);
+  });
+
+  it('stops concurrent requests before waiting for the HTTP outcome write', async () => {
+    const { ledger, docs } = setup();
+    docs.set(batchPath, openBatch(0));
+    let releaseWrite!: () => void;
+    let startedWrite!: () => void;
+    const pending = new Promise<void>(resolve => { releaseWrite = resolve; });
+    const writing = new Promise<void>(resolve => { startedWrite = resolve; });
+    const fetchImpl = vi.fn().mockResolvedValue(new Response(null, { status: 429 }));
+    const client = createPlacesClient({
+      apiKey: 'test', enabled: true, now: () => fixed, fetchImpl,
+      ledger: { ...ledger, finalizeAttempt: async (input, outcome) => {
+        startedWrite();
+        await pending;
+        return ledger.finalizeAttempt(input, outcome);
+      } },
+    });
+    const run = client.searchText(query, { ...batchOptions, mask: idMask });
+    await writing;
+    try {
+      expect(await client.searchText(query, { ...batchOptions, mask: idMask }))
+        .toEqual({ ok: false, reason: 'stopped', status: 429 });
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    } finally {
+      releaseWrite();
+    }
+    expect(await run).toEqual({ ok: false, reason: 'http', status: 429 });
+  });
+
+  it('reconciles observed HTTP, conservative upper bound and incomplete receipts separately', () => {
+    const attempts = [
+      { ...binding(), state: 'reserved' },
+      { ...binding(), state: 'dispatch-intent' },
+      { ...binding(), state: 'not-sent' },
+      { ...binding(), state: 'http-response', httpStatus: 503 },
+      { ...binding(), state: 'network-unknown', skuId: enterprise },
+      { ...binding(), skuId: enterprise }, // Legacy.
+    ];
+    const closed = { ...openBatch(6), status: 'closed' };
+    expect(summarizeBatchAttempts(batchId, closed, attempts)).toEqual({
+      reconciled: true, definitive: false, bySku: {
+        [idsOnly]: { reserved: 1, notSent: 1, httpResponses: 1, uncertain: 1, upperBound: 3 },
+        [enterprise]: { reserved: 0, notSent: 0, httpResponses: 0, uncertain: 2, upperBound: 2 },
+      },
+    });
+    expect(summarizeBatchAttempts(batchId, { ...closed, attempts: 4 }, attempts.slice(2)))
+      .toMatchObject({ reconciled: true, definitive: true });
+    expect(summarizeBatchAttempts(batchId, openBatch(4), attempts.slice(2)))
+      .toMatchObject({ reconciled: true, definitive: false });
+    for (const invalid of [attempts.slice(1), [...attempts.slice(1), attempts[1]], [{ ...attempts[0], month: '2026-11' }, ...attempts.slice(1)]]) {
+      expect(summarizeBatchAttempts(batchId, closed, invalid)).toEqual({ reconciled: false, definitive: false });
+    }
   });
 
   it('checks the shared free units before changing batch, receipt, or SKU state', async () => {
