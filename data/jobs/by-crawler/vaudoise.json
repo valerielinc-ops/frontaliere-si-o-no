@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vaudoise",
-  "assembledAt": "2026-12-21T22:44:54.338Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:00:01.703Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "vaudoise-cbab6af29815",
@@ -34,7 +34,7 @@
       "url": "https://vaudoise.softgarden.io/job/67561682/Gestionnaire-de-cas-complexes-LAA-bilingue-fran%C3%A7ais-italien-80-100-h-f-x-?jobDbPVId=291319801&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:46.992Z",
+      "crawledAt": "2026-12-22T10:59:56.605Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -86,7 +86,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:46.992Z",
+      "validThrough": "2027-01-21T10:59:56.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://vaudoise.softgarden.io/job/68923121/Chef%C2%B7fe-de-groupe-Testing-80-100-?jobDbPVId=291506756&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:46.822Z",
+      "crawledAt": "2026-12-22T10:59:56.440Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -170,7 +170,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:44:46.822Z",
+      "validThrough": "2027-02-23T10:59:56.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +204,7 @@
       "url": "https://vaudoise.softgarden.io/job/68667023/Data-engineer-confirm%C3%A9-h-f-x-100-?jobDbPVId=291724656&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:46.652Z",
+      "crawledAt": "2026-12-22T10:59:56.276Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -254,7 +254,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:44:46.652Z",
+      "validThrough": "2027-02-09T10:59:56.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -288,7 +288,7 @@
       "url": "https://vaudoise.softgarden.io/job/68327528/Mitarbeiter-in-Schaden-m-w-d-80-?jobDbPVId=291805451&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:46.484Z",
+      "crawledAt": "2026-12-22T10:59:56.112Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -312,6 +312,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-schaden-m-w-d-80-vaudoise-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-schaden-m-w-d-80-vaudoise-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-schaden-m-w-d-80-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-10-26T21:27:11.484Z",
@@ -332,7 +338,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:44:46.484Z",
+      "validThrough": "2027-01-25T10:59:56.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +372,7 @@
       "url": "https://vaudoise.softgarden.io/job/60801417/Sachbearbeiter-in-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=291940861&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:46.308Z",
+      "crawledAt": "2026-12-22T10:59:55.947Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -390,6 +396,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:27.638Z",
@@ -410,7 +422,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:44:46.308Z",
+      "validThrough": "2027-02-26T10:59:55.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -444,7 +456,7 @@
       "url": "https://vaudoise.softgarden.io/job/53100444/Sachbearbeiter-in-Leistungen-Animalia-Hunde-und-Katzenversicherungen-m-w-d-80-100-?jobDbPVId=292123796&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:46.141Z",
+      "crawledAt": "2026-12-22T10:59:55.788Z",
       "addressLocality": "Suisse",
       "addressCountry": "CH",
       "country": "CH",
@@ -495,7 +507,7 @@
       "addressRegion": "VD",
       "streetAddress": "Suisse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:46.141Z",
+      "validThrough": "2027-01-21T10:59:55.788Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -530,7 +542,7 @@
       "url": "https://vaudoise.softgarden.io/job/68932881/Actuaire-Vie-%E2%80%93-Pricing-et-D%C3%A9veloppement-de-Produits-FR-DE-ENG-h-f-x-%E2%80%93100-?jobDbPVId=292199747&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:45.968Z",
+      "crawledAt": "2026-12-22T10:59:55.624Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -580,7 +592,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:44:45.968Z",
+      "validThrough": "2027-02-23T10:59:55.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -614,7 +626,7 @@
       "url": "https://vaudoise.softgarden.io/job/67087090/Apprenti-employ%C3%A9-de-commerce-en-assurances-priv%C3%A9es-h-f-x-pour-notre-Agence-de-la-Broye-%C3%A0-Payerne?jobDbPVId=292404102&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:45.796Z",
+      "crawledAt": "2026-12-22T10:59:55.458Z",
       "addressLocality": "Payerne",
       "addressCountry": "CH",
       "country": "CH",
@@ -664,7 +676,7 @@
       "addressRegion": "VD",
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:45.796Z",
+      "validThrough": "2027-01-21T10:59:55.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +710,7 @@
       "url": "https://vaudoise.softgarden.io/job/67822787/Mitarbeiter-in-Kundensupport-m-w-d-80-?jobDbPVId=292404117&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:45.605Z",
+      "crawledAt": "2026-12-22T10:59:55.273Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -724,10 +736,12 @@
           "mitarbeiter-in-kundensupport-m-w-d-80-vaudoise-ch"
         ],
         "en": [
-          "mitarbeiter-in-kundensupport-m-w-d-80-vaudoise-assurances-zurich"
+          "mitarbeiter-in-kundensupport-m-w-d-80-vaudoise-assurances-zurich",
+          "mitarbeiter-in-kundensupport-m-w-d-80-vaudoise-ch"
         ],
         "fr": [
-          "mitarbeiter-in-kundensupport-m-w-d-80-vaudoise-assurances-zurich"
+          "mitarbeiter-in-kundensupport-m-w-d-80-vaudoise-assurances-zurich",
+          "mitarbeiter-in-kundensupport-m-w-d-80-vaudoise-ch"
         ]
       },
       "previousSlugs": [
@@ -752,7 +766,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:45.605Z",
+      "validThrough": "2027-01-21T10:59:55.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -786,7 +800,7 @@
       "url": "https://vaudoise.softgarden.io/job/67854862/Business-Analyst-Senior-h-f-x-80-100-?jobDbPVId=292638972&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:45.437Z",
+      "crawledAt": "2026-12-22T10:59:55.109Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -830,7 +844,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:45.437Z",
+      "validThrough": "2027-01-21T10:59:55.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -864,7 +878,7 @@
       "url": "https://vaudoise.softgarden.io/job/63140024/Sp%C3%A9cialiste-prestations-cas-complexes-LAA-fran%C3%A7ais-allemand-h-f-x-80-?jobDbPVId=292693897&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:45.269Z",
+      "crawledAt": "2026-12-22T10:59:54.944Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -888,6 +902,12 @@
       "previousSlugsByLocale": {
         "it": [
           "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch"
+        ],
+        "en": [
+          "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch"
+        ],
+        "de": [
+          "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:22.605Z",
@@ -908,7 +928,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:45.269Z",
+      "validThrough": "2027-01-21T10:59:54.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -942,7 +962,7 @@
       "url": "https://vaudoise.softgarden.io/job/68560997/Comptable-h-f-x-80-100-?jobDbPVId=292694022&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:45.099Z",
+      "crawledAt": "2026-12-22T10:59:54.783Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -992,7 +1012,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:44:45.099Z",
+      "validThrough": "2027-02-03T10:59:54.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1026,7 +1046,7 @@
       "url": "https://vaudoise.softgarden.io/job/68834320/Sp%C3%A9cialiste-M%C3%A9tier-Prestations-Accident-Perte-de-gain-maladie-FR-DE-100-?jobDbPVId=292781137&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:44.929Z",
+      "crawledAt": "2026-12-22T10:59:54.621Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1054,10 +1074,15 @@
           "specialiste-metier-prestations-accident-perte-de-gain-maladie-fr-de-100-vaudoise-ch"
         ],
         "en": [
-          "specialiste-metier-prestations-accident-perte-de-gain-maladie-vaudoise-ch"
+          "specialiste-metier-prestations-accident-perte-de-gain-maladie-vaudoise-ch",
+          "specialiste-metier-prestations-accident-perte-de-gain-maladie-fr-de-100-vaudoise-ch"
         ],
         "de": [
-          "specialiste-metier-prestations-accident-perte-de-gain-maladie-vaudoise-ch"
+          "specialiste-metier-prestations-accident-perte-de-gain-maladie-vaudoise-ch",
+          "specialiste-metier-prestations-accident-perte-de-gain-maladie-fr-de-100-vaudoise-ch"
+        ],
+        "fr": [
+          "specialiste-metier-prestations-accident-perte-de-gain-maladie-fr-de-100-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:30:15.338Z",
@@ -1078,7 +1103,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:44:44.929Z",
+      "validThrough": "2027-02-17T10:59:54.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1157,7 +1182,9 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:44:44.755Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-22T10:59:56.715Z"
     },
     {
       "id": "vaudoise-630ceed4cdbc",
@@ -1190,7 +1217,7 @@
       "url": "https://vaudoise.softgarden.io/job/68201501/Spezialist-in-Leistungen-Krankentaggeld-m-w-d-60-100-?jobDbPVId=292800422&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:44.586Z",
+      "crawledAt": "2026-12-22T10:59:54.459Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1218,10 +1245,15 @@
           "spezialist-in-leistungen-krankentaggeld-m-w-d-60-100-vaudoise-ch"
         ],
         "en": [
-          "spezialist-in-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch"
+          "spezialist-in-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch",
+          "spezialist-in-leistungen-krankentaggeld-m-w-d-60-100-vaudoise-ch"
         ],
         "fr": [
-          "spezialist-in-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch"
+          "spezialist-in-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch",
+          "spezialist-in-leistungen-krankentaggeld-m-w-d-60-100-vaudoise-ch"
+        ],
+        "de": [
+          "spezialist-in-leistungen-krankentaggeld-m-w-d-60-100-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-10-20T21:16:07.709Z",
@@ -1242,7 +1274,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:44.586Z",
+      "validThrough": "2027-01-21T10:59:54.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1267,7 +1299,7 @@
       "description": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Rejoignez le domaine Vente et Distribution et développez des solutions stratégiques utilisées au quotidien par nos conseillers, partenaires et clients. Votre travail contribuera directement à l’évolution du parcours de vente et à l’amélioration de l’expérience client. Dans le cadre de notre transformation numérique, nous recherchons un·e développeur·se senior full stack & technical lead pour participer au développement de notre portail interne & Externe mais aussi à nos outils CRM. Vous évoluerez dans un environnement collaboratif, aux côtés d’un Product Owner et de Business Analysts, avec une forte autonomie et un impact concret sur un outil clé pour le développement commercial de la Vaudoise. Les missions qui vous attendent :\n• Concevoir et implémenter des solutions robustes, maintenables et évolutives\n• Prendre des décisions d’architecture et en garantir la cohérence dans le temps\n• Participer activement au développement (backends .NET / frontends Angular)\n• Concevoir et opérer des solutions cloud-native sur Azure\n• Modéliser et Implémenter une couche de sécurité d’accès à la donnée\n• Contribuer à l’amélioration continue des pratiques d’ingénierie : qualité de code, automatisation et d’observabilité\n• Accompagner les équipes dans les bonnes pratiques et le partage de connaissances Votre profil :\n• Solide expérience en développement .NET / C#\n• Bonne maîtrise du frontend avec Angular\n• Excellente maîtrise de l’environnement Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n• Bonne compréhension des architectures modernes (API, event-driven, cloud-native)\n• Maîtrise des principes SOLID et des design patterns\n• Une expérience sur les solutions Dynamics 365 et la Power Platform serait un plus\n• Une première Expérience sur l’implémentation, la validation et la compliance de fonctionnalité IA serait un plus\n• Langues : Français courant, anglais (niveau B2 minimum) Vous faites preuve d’un esprit analytique et d’une grande rigueur technique, appréciez les environnements complexes, collaborez naturellement avec des équipes pluridisciplinaires et aimez transmettre vos connaissances. Nous vous offrons:\n• Un environnement de travail sain au sein d’une entreprise mutualiste certifiée Great Place to Work\n• Des conditions attractives et des avantages sociaux compétitifs\n• Une flexibilité dans l’organisation du travail\n• Un cadre stimulant favorisant le développement des compétences et l’amélioration continue Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes), en mettant également en avant ce qui vous motive dans le développement, vos réalisations marquantes ainsi que vos éventuelles contributions personnelles (GitHub, blog, communauté, etc.).",
       "descriptionByLocale": {
         "it": "Descrizione\nDatore di lavoro solido e orientato al futuro, Vaudoise è una delle principali compagnie di assicurazioni in Svizzera. Fedele alla sua natura cooperativa e ai suoi valori, promuove la creazione di un ambiente di lavoro sano, inclusivo e stimolante, ideale per far crescere il tuo talento. Entra a far parte del settore Vendite e Distribuzione e sviluppa soluzioni strategiche utilizzate quotidianamente dai nostri consulenti, partner e clienti. Il tuo lavoro contribuirà direttamente all'evoluzione del percorso di vendita e al miglioramento dell'esperienza del cliente. Nell'ambito della nostra trasformazione digitale, siamo alla ricerca di uno sviluppatore senior full stack & technical lead che partecipi allo sviluppo del nostro portale interno ed esterno, nonché dei nostri strumenti CRM. Lavorerai in un ambiente collaborativo, al fianco di un Product Owner e di Business Analyst, con un elevato grado di autonomia e un impatto concreto su uno strumento chiave per lo sviluppo commerciale de La Vaudoise.\n\nMissioni\n- Progettare e implementare soluzioni robuste, manutenibili e scalabili\n- Prendere decisioni in materia di architettura e garantirne la coerenza nel tempo\n- Partecipare attivamente allo sviluppo (backend .NET / frontend Angular)\n- Progettare e gestire soluzioni cloud-native su Azure\n- Modellare e implementare un livello di sicurezza per l’accesso ai dati\n- Contribuire al miglioramento continuo delle pratiche di ingegneria: qualità del codice, automazione e osservabilità\n- Supportare i team nelle buone pratiche e nella condivisione delle conoscenze\n\nProfilo ricercato\n- Solida esperienza nello sviluppo .NET / C#\n- Buona padronanza del frontend con Angular\n- Ottima padronanza dell'ambiente Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n- Buona conoscenza delle architetture moderne (API, event-driven, cloud-native)\n- Padronanza dei principi SOLID e dei design pattern\n- Costituirebbe un plus l'esperienza con le soluzioni Dynamics 365 e Power Platform\n- Una prima esperienza nell'implementazione, nella convalida e nella conformità delle funzionalità di IA costituirebbe un vantaggio\n- Lingue: francese corrente, inglese (livello minimo B2)\n- Hai una mentalità analitica e un elevato rigore tecnico, apprezzi gli ambienti complessi, collabori naturalmente con team multidisciplinari e ti piace trasmettere le tue conoscenze.\n\nCosa​​offriamo\n- Un ambiente di lavoro sano all'interno di una società mutua certificata Great Place to Work\n- Condizioni attraenti e vantaggi sociali competitivi\n- Flessibilità nell'organizzazione del lavoro\n- Un ambiente stimolante che favorisce lo sviluppo delle competenze e il miglioramento continuo\n\nContatto\nSaremo lieti di ricevere in formato digitale il tuo dossier di candidatura completo (con curriculum vitae, lettera di presentazione, copia di certificati di lavoro e diplomi), evidenziando anche ciò che ti motiva nello sviluppo, i tuoi risultati significativi nonché i tuoi eventuali contributi personali (GitHub, blog, community, ecc.).",
-        "en": "Description\nA solid and future-oriented employer, La Vaudoise is one of the leading insurers in Switzerland. Faithful to its cooperative nature and values, it encourages the creation of a healthy, inclusive, and inspiring work environment, ideal for developing your talent. Join the Sales and Distribution domain and develop strategic solutions used daily by our advisors, partners, and clients. Your work will directly contribute to the evolution of the sales journey and the improvement of the customer experience. As part of our digital transformation, we are looking for a senior full stack developer & technical lead to participate in the development of our internal & external portal as well as our CRM tools. You will work in a collaborative environment, alongside a Product Owner and Business Analysts, with strong autonomy and a concrete impact on a key tool for the commercial development of La Vaudoise.\n\nMissions\n- Design and implement robust, maintainable, and scalable solutions\n- Make architecture decisions and ensure their consistency over time\n- Actively participate in development (backends .NET / frontends Angular)\n- Design and operate cloud-native solutions on Azure\n- Model and implement a data access security layer\n- Contribute to the continuous improvement of engineering practices: code quality, automation, and observability\n- Support teams with best practices and knowledge sharing\n\nProfile sought\n- Solid experience in .NET / C# development\n- Good command of frontend with Angular\n- Excellent mastery of the Azure environment (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n- Good understanding of modern architectures (API, event-driven, cloud-native)\n- Mastery of SOLID principles and design patterns\n- Experience with Dynamics 365 solutions and the Power Platform would be a plus\n- Initial experience in the implementation, validation, and compliance of AI features would be a plus\n- Languages: Fluent French, English (minimum B2 level)\n\nYou have an analytical mind and great technical rigor, appreciate complex environments, naturally collaborate with multidisciplinary teams, and enjoy sharing your knowledge.\n\nWhat we offer\n- A healthy work environment within a mutual company certified as a Great Place to Work\n- Attractive conditions and competitive social benefits\n- Flexibility in work organization\n- A stimulating framework that promotes skill development and continuous improvement\n\nContact\nWe look forward to receiving your complete application package digitally (with curriculum vitae, cover letter, copies of work certificates and diplomas), also highlighting what motivates you in development, your notable achievements, and any personal contributions (GitHub, blog, community, etc.).",
+        "en": "A strong and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. Trusting in its cooperative nature and values, Vaudoise encourages the creation of a healthy, inclusive and inspiring working environment, ideal for developing your talent. Join the Sales and Distribution sector and develop strategic solutions used daily by our advisors, partners and customers. Your work will contribute directly to the evolution of the sales path and to the improvement of the customer experience.\n\nAs part of our digital transformation, we are looking for a senior developer full-100 & technical-Relt to participate in the development of our internal & external portal and our CRM tools. You will evolve in a collaborative environment, alongside a Product-Tin and Business-Ask, with a strong autonomy and a concrete impact on a key tool for the commercial development of the Vaudoise.\n\nThe missions that await you:\n• Design and implement robust, sustainable and scalable solutions\n• Make architectural decisions and ensure consistency over time\n• Participate actively in development (.NET backends / Angular frontends)\n• Design and operate cloud-native solutions on Azure\n• Model and implement a security layer d, access to data\n• Contribute to continuous improvement of engineering practices: code quality, automation and d,observability\n• Support teams in good practices and knowledge sharing\n\nYour profile:\n• Strong experience in development.NET / C#\n• Good mastery of the frontend with Angular\n• Excellent mastery of the Azure environment (App Services, Bus Service, Key Vault, Circ, CI/CD...)\n• Good understanding of modern architectures (API, event-Swiss-Native)\n• Mastery of SOLID principles and chronical design\n• An experience on the 365 and Power Platform solutions would be a plus\n• A first experience on the implementation, validation and compliance of IA functionality would be a plus\n• Languages: English, French (minimum B2 level)\n\nYou have an analytical mind and a technical rigor, appreciate complex environments, naturally collaborate with multidisciplinary teams and like to pass on your knowledge.\n\nWe offer you:\n• A healthy working environment within a company with a Great Place to Work certificate\n• Anticipated conditions and competitive social benefits\n• Flexibility in the organisation of work\n• A stimulating framework for skills development and continuous improvement We look forward to receiving your complete application package by digital means (with curriculum vitae, cover letter, copies of work certificates and diplomas), also highlighting what motivates you in the development, your achievements\n\nand your personal contributions (GitHub, blog, community, etc.).",
         "de": "Beschreibung\nDie Vaudoise ist ein solider und zukunftsorientierter Arbeitgeber und einer der führenden Versicherer in der Schweiz. Getreu ihrem genossenschaftlichen Charakter und ihren Werten fördert sie die Schaffung eines gesunden, integrativen und inspirierenden Arbeitsumfelds, das ideal ist, um Ihr Talent zu entfalten. Werden Sie Teil des Bereichs Vertrieb und Distribution und entwickeln Sie strategische Lösungen, die von unseren Beratern, Partnern und Kunden täglich genutzt werden. Ihre Arbeit wird direkt zur Weiterentwicklung des Verkaufsprozesses und zur Verbesserung des Kundenerlebnisses beitragen. Im Rahmen unserer digitalen Transformation suchen wir eine·n Senior Full-Stack-Entwickler·in & Technical Lead, der/die an der Entwicklung unseres internen und externen Portals sowie unserer CRM-Tools mitwirkt. Sie werden in einem kollaborativen Umfeld zusammen mit einem Product Owner und Business Analysts arbeiten, mit einem hohen Mass an Eigenverantwortung und konkreter Wirkung auf ein Schlüsselinstrument für die Geschäftsentwicklung der Vaudoise.\n\nAufträge\n- Entwicklung und Implementierung robuster, wartungsfreundlicher und skalierbarer Lösungen\n- Architektur-Entscheidungen treffen und deren Konsistenz im Laufe der Zeit sicherstellen\n- Aktive Beteiligung an der Entwicklung (Backends .NET / Frontends Angular)\n- Cloud-native Lösungen auf Azure entwerfen und betreiben\n- Modellierung und Implementierung einer Sicherheitsstufe für den Datenzugriff\n- Beitrag zur kontinuierlichen Verbesserung der Engineering-Praktiken: Codequalität, Automatisierung und Beobachtbarkeit\n- Begleitung der Teams bei Best Practices und beim Wissensaustausch\n\nAnforderungen???\n- Fundierte Erfahrung in der .NET-/C#-Entwicklung\n- Gute Kenntnisse im Frontend mit Angular\n- Ausgezeichnete Kenntnisse der Azure-Umgebung (App Services, Service Bus, Key Vault, Storage, CI/CD usw.)\n- Gutes Verständnis moderner Architekturen (API, ereignisgesteuert, Cloud-nativ)\n- Beherrschung der SOLID-Prinzipien und Design Patterns\n- Erfahrung mit Dynamics 365-Lösungen und der Power Platform wäre von Vorteil\n- Erste Erfahrungen mit der Implementierung, Validierung und Compliance von KI-Funktionen wären von Vorteil.\n- Sprachen: Fließend Französisch, Englisch (mindestens Niveau B2)\n- Sie verfügen über eine analytische Denkweise und eine hohe technische Präzision, schätzen komplexe Umgebungen, arbeiten auf natürliche Weise mit multidisziplinären Teams zusammen und vermitteln gerne Ihr Wissen.\n\nWas wir bieten\n- Ein gesundes Arbeitsumfeld in einem „Great Place to Work“-zertifizierten Gegenseitigkeitsunternehmen\n- Attraktive Bedingungen und Wettbewerbsvorteile\n- Flexibilität bei der Arbeitsorganisation\n- Ein anregender Rahmen, der die Kompetenzentwicklung und kontinuierliche Verbesserung fördert\n\nKontakt\nWir freuen uns auf Ihre vollständige Bewerbungsmappe in digitaler Form (mit Lebenslauf, Anschreiben, Kopie der Arbeitszeugnisse und Diplome), in der auch hervorgehoben wird, was Sie in der Entwicklung motiviert, welche bedeutenden Erfolge Sie erzielt haben sowie welche möglichen persönlichen Beiträge Sie leisten (GitHub, Blog, Community, etc.).",
         "fr": "## Description\nEmployeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Rejoignez le domaine Vente et Distribution et développez des solutions stratégiques utilisées au quotidien par nos conseillers, partenaires et clients. Votre travail contribuera directement à l’évolution du parcours de vente et à l’amélioration de l’expérience client. Dans le cadre de notre transformation numérique, nous recherchons un·e développeur·se senior full stack & technical lead pour participer au développement de notre portail interne & Externe mais aussi à nos outils CRM. Vous évoluerez dans un environnement collaboratif, aux côtés d’un Product Owner et de Business Analysts, avec une forte autonomie et un impact concret sur un outil clé pour le développement commercial de la Vaudoise.\n\n## Missions\n- Concevoir et implémenter des solutions robustes, maintenables et évolutives\n- Prendre des décisions d’architecture et en garantir la cohérence dans le temps\n- Participer activement au développement (backends .NET / frontends Angular)\n- Concevoir et opérer des solutions cloud-native sur Azure\n- Modéliser et Implémenter une couche de sécurité d’accès à la donnée\n- Contribuer à l’amélioration continue des pratiques d’ingénierie : qualité de code, automatisation et d’observabilité\n- Accompagner les équipes dans les bonnes pratiques et le partage de connaissances\n\n## Profil recherché\n- Solide expérience en développement .NET / C#\n- Bonne maîtrise du frontend avec Angular\n- Excellente maîtrise de l’environnement Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n- Bonne compréhension des architectures modernes (API, event-driven, cloud-native)\n- Maîtrise des principes SOLID et des design patterns\n- Une expérience sur les solutions Dynamics 365 et la Power Platform serait un plus\n- Une première Expérience sur l’implémentation, la validation et la compliance de fonctionnalité IA serait un plus\n- Langues : Français courant, anglais (niveau B2 minimum)\n\nVous faites preuve d’un esprit analytique et d’une grande rigueur technique, appréciez les environnements complexes, collaborez naturellement avec des équipes pluridisciplinaires et aimez transmettre vos connaissances.\n\n## Ce que nous offrons\n- Un environnement de travail sain au sein d’une entreprise mutualiste certifiée Great Place to Work\n- Des conditions attractives et des avantages sociaux compétitifs\n- Une flexibilité dans l’organisation du travail\n- Un cadre stimulant favorisant le développement des compétences et l’amélioration continue\n\n## Contact\nNous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes), en mettant également en avant ce qui vous motive dans le développement, vos réalisations marquantes ainsi que vos éventuelles contributions personnelles (GitHub, blog, communauté, etc.)."
       },
@@ -1276,7 +1308,7 @@
       "url": "https://vaudoise.softgarden.io/job/67898452/Senior-Full-Stack-Engineer-Technical-Lead-.NET-Angular-Azure-h-f-x-80-100-?jobDbPVId=292815007&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:44.416Z",
+      "crawledAt": "2026-12-22T10:59:54.299Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1355,9 +1387,8 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:44.416Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "validThrough": "2027-01-21T10:59:54.299Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-b0f65f6390a0",
@@ -1390,7 +1421,7 @@
       "url": "https://vaudoise.softgarden.io/job/69278142/Apprenti-e-Interactive-Media-Designer-CFC-h-f-x-%C3%A0-Lausanne?jobDbPVId=293047017&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:44.243Z",
+      "crawledAt": "2026-12-22T10:59:54.132Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1445,6 +1476,12 @@
       "previousSlugsByLocale": {
         "it": [
           "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch"
+        ],
+        "en": [
+          "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch"
+        ],
+        "de": [
+          "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T05:37:38.171Z",
@@ -1465,7 +1502,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:44:44.243Z",
+      "validThrough": "2027-03-10T10:59:54.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1499,7 +1536,7 @@
       "url": "https://vaudoise.softgarden.io/job/69283247/Mitarbeiter-in-Support-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=293064347&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:44.071Z",
+      "crawledAt": "2026-12-22T10:59:53.968Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1545,6 +1582,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-support-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-support-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-support-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-12-15T05:37:37.993Z",
@@ -1565,7 +1608,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:44:44.071Z",
+      "validThrough": "2027-03-10T10:59:53.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1599,7 +1642,7 @@
       "url": "https://vaudoise.softgarden.io/job/65923194/Senior-Sachbearbeiter-in-Leistungen-Unfall-m-w-d-80%E2%80%93100-?jobDbPVId=293179662&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:43.901Z",
+      "crawledAt": "2026-12-22T10:59:53.801Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1649,7 +1692,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:43.901Z",
+      "validThrough": "2027-01-21T10:59:53.801Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1683,7 +1726,7 @@
       "url": "https://vaudoise.softgarden.io/job/56620544/Versicherungs-und-Vorsorgeberater-in-m-w-d-100-?jobDbPVId=293179682&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:43.728Z",
+      "crawledAt": "2026-12-22T10:59:53.643Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1729,7 +1772,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:43.728Z",
+      "validThrough": "2027-01-21T10:59:53.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1763,7 +1806,7 @@
       "url": "https://vaudoise.softgarden.io/job/68663223/Apprenti-employ%C3%A9-de-commerce-Service-Administration-h-f-x-?jobDbPVId=293281192&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:43.558Z",
+      "crawledAt": "2026-12-22T10:59:53.476Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1813,7 +1856,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:44:43.558Z",
+      "validThrough": "2027-02-09T10:59:53.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1847,7 +1890,7 @@
       "url": "https://vaudoise.softgarden.io/job/61638467/Conseiller-Conseill%C3%A8re-h-f-x-100-?jobDbPVId=293352637&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:43.381Z",
+      "crawledAt": "2026-12-22T10:59:53.311Z",
       "addressLocality": "Fribourg",
       "addressCountry": "CH",
       "country": "CH",
@@ -1875,10 +1918,12 @@
           "conseiller-conseillere-h-f-x-100-vaudoise-ch-4"
         ],
         "en": [
-          "conseiller-conseillere-h-f-x-100-vaudoise-ch-4"
+          "conseiller-conseillere-h-f-x-100-vaudoise-ch-4",
+          "conseiller-conseillere-h-f-x-100-vaudoise-ch"
         ],
         "de": [
-          "conseiller-conseillere-h-f-x-100-vaudoise-ch-4"
+          "conseiller-conseillere-h-f-x-100-vaudoise-ch-4",
+          "conseiller-conseillere-h-f-x-100-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:19.814Z",
@@ -1899,7 +1944,7 @@
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:43.381Z",
+      "validThrough": "2027-01-21T10:59:53.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1933,7 +1978,7 @@
       "url": "https://vaudoise.softgarden.io/job/68148426/Juriste-pr%C3%A9voyance-et-LBA-h-f-x-80-100-?jobDbPVId=293483757&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:43.209Z",
+      "crawledAt": "2026-12-22T10:59:53.154Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1961,10 +2006,12 @@
           "juriste-prevoyance-et-lba-h-f-x-80-100-vaudoise-ch"
         ],
         "en": [
-          "responsable-lba-legal-counsel-senior-h-f-x-vaudoise-ch"
+          "responsable-lba-legal-counsel-senior-h-f-x-vaudoise-ch",
+          "juriste-prevoyance-et-lba-h-f-x-80-100-vaudoise-ch"
         ],
         "de": [
-          "responsable-lba-legal-counsel-senior-h-f-x-vaudoise-ch"
+          "responsable-lba-legal-counsel-senior-h-f-x-vaudoise-ch",
+          "juriste-prevoyance-et-lba-h-f-x-80-100-vaudoise-ch"
         ]
       },
       "previousSlugs": [
@@ -1990,7 +2037,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:43.209Z",
+      "validThrough": "2027-01-21T10:59:53.154Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2024,7 +2071,7 @@
       "url": "https://vaudoise.softgarden.io/job/64831661/Gruppenleiter-in-autoexpert-in-Deutschschweiz-m-w-d-80-100-?jobDbPVId=293597858&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:43.038Z",
+      "crawledAt": "2026-12-22T10:59:52.995Z",
       "addressLocality": "Suisse",
       "addressCountry": "CH",
       "country": "CH",
@@ -2074,7 +2121,7 @@
       "addressRegion": "VD",
       "streetAddress": "Suisse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:43.038Z",
+      "validThrough": "2027-01-21T10:59:52.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2108,7 +2155,7 @@
       "url": "https://vaudoise.softgarden.io/job/68764920/Stagiaire-universitaire-HES-Projets-strat%C3%A9giques-RH-h-f-x-%E2%80%93100-?jobDbPVId=293721248&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:42.790Z",
+      "crawledAt": "2026-12-22T10:59:52.802Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2158,7 +2205,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:44:42.790Z",
+      "validThrough": "2027-02-15T10:59:52.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2192,7 +2239,7 @@
       "url": "https://vaudoise.softgarden.io/job/46867204/Chef-Cheffe-de-groupe-des-Architectes-Solutions-IT-h-f-x-80-100-?jobDbPVId=293860783&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:42.616Z",
+      "crawledAt": "2026-12-22T10:59:52.636Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2218,6 +2265,15 @@
         "it": [
           "chef-fe-de-groupe-des-architectes-solutions-it-h-f-x-80-100-vaudoise-ch",
           "chef-cheffe-de-groupe-des-architectes-solutions-it-h-f-x-80-100-vaudoise-ch"
+        ],
+        "en": [
+          "chef-cheffe-de-groupe-des-architectes-solutions-it-h-f-x-80-100-vaudoise-ch"
+        ],
+        "de": [
+          "chef-cheffe-de-groupe-des-architectes-solutions-it-h-f-x-80-100-vaudoise-ch"
+        ],
+        "fr": [
+          "chef-cheffe-de-groupe-des-architectes-solutions-it-h-f-x-80-100-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:25.959Z",
@@ -2238,7 +2294,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:42.616Z",
+      "validThrough": "2027-01-21T10:59:52.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2272,7 +2328,7 @@
       "url": "https://vaudoise.softgarden.io/job/67419112/Gruppenleiter-in-Underwriting-Sach-und-Technische-Versicherungen-FR-DE-m-w-d-100-?jobDbPVId=293860818&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:42.442Z",
+      "crawledAt": "2026-12-22T10:59:52.472Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2322,7 +2378,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:42.442Z",
+      "validThrough": "2027-01-21T10:59:52.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2356,7 +2412,7 @@
       "url": "https://vaudoise.softgarden.io/job/68541807/Chef-Cheffe-de-groupe-Assurance-animali%C3%A8re-h-f-x-FR-DE-80-100-?jobDbPVId=293860833&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:42.271Z",
+      "crawledAt": "2026-12-22T10:59:52.307Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2406,7 +2462,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:44:42.271Z",
+      "validThrough": "2027-02-02T10:59:52.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2440,7 +2496,7 @@
       "url": "https://vaudoise.softgarden.io/job/68561077/Ing%C3%A9nieur-Ing%C3%A9nieure-Syst%C3%A8me-h-f-x-80-100-?jobDbPVId=293860838&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:42.094Z",
+      "crawledAt": "2026-12-22T10:59:52.136Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2490,7 +2546,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:44:42.094Z",
+      "validThrough": "2027-02-03T10:59:52.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2524,7 +2580,7 @@
       "url": "https://vaudoise.softgarden.io/job/69484513/Ing%C3%A9nieur-Ing%C3%A9nieure-DevOps-%E2%80%93-Cloud-Enablement?jobDbPVId=293921923&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:41.922Z",
+      "crawledAt": "2026-12-22T10:59:51.963Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2568,7 +2624,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:44:41.922Z",
+      "validThrough": "2027-03-18T10:59:51.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2602,7 +2658,7 @@
       "url": "https://vaudoise.softgarden.io/job/69498958/Gruppenleiter-in-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=294034063&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:41.746Z",
+      "crawledAt": "2026-12-22T10:59:51.792Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2652,7 +2708,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:44:41.746Z",
+      "validThrough": "2027-03-19T10:59:51.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2686,7 +2742,7 @@
       "url": "https://vaudoise.softgarden.io/job/64140823/Sp%C3%A9cialiste-Prestations-Accident-h-f-x-80-100-?jobDbPVId=294105288&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:41.570Z",
+      "crawledAt": "2026-12-22T10:59:51.621Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2710,6 +2766,12 @@
       "previousSlugsByLocale": {
         "it": [
           "specialiste-prestations-accident-h-f-x-80-100-vaudoise-ch"
+        ],
+        "en": [
+          "specialiste-prestations-accident-h-f-x-80-100-vaudoise-ch"
+        ],
+        "de": [
+          "specialiste-prestations-accident-h-f-x-80-100-vaudoise-ch"
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:15.028Z",
@@ -2730,7 +2792,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:41.570Z",
+      "validThrough": "2027-01-21T10:59:51.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2764,7 +2826,7 @@
       "url": "https://vaudoise.softgarden.io/job/67853347/Responsable-Portfolio-Management-Office-h-f-x-80-100-?jobDbPVId=294105323&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:41.396Z",
+      "crawledAt": "2026-12-22T10:59:51.448Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2808,7 +2870,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:44:41.396Z",
+      "validThrough": "2027-02-19T10:59:51.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2842,7 +2904,7 @@
       "url": "https://vaudoise.softgarden.io/job/67528837/Dienststellenleiter-in-Deutschschweiz-Leistungen-Unfall-m-w-d-80-100-?jobDbPVId=294105388&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:44:41.218Z",
+      "crawledAt": "2026-12-22T10:59:51.276Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2892,7 +2954,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:44:41.218Z",
+      "validThrough": "2027-01-21T10:59:51.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2926,7 +2988,7 @@
       "url": "https://vaudoise.softgarden.io/job/69184272/Gestionnaire-sp%C3%A9cialis%C3%A9-en-Vie-individuelle-FR-DE-h-f-x-60-80-?jobDbPVId=294169733&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:41.037Z",
+      "crawledAt": "2026-12-22T10:59:51.105Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2976,41 +3038,41 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:44:41.037Z",
+      "validThrough": "2027-03-04T10:59:51.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-8c4e5010a687",
       "slug": "trainee-3-1-main-division-products-abbonamento-vaudoise-assurances-lausanne",
       "slugByLocale": {
-        "fr": "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch",
         "it": "trainee-3-1-main-division-products-abbonamento-vaudoise-assurances-lausanne",
         "en": "trainee-3-1-main-division-products-subscription-vaudoise-assurances-lausanne",
-        "de": "trainee-3-1-hauptabteilung-produkte-abonnement-vaudoise-assurances-lausanne"
+        "de": "trainee-3-1-hauptabteilung-produkte-abonnement-vaudoise-assurances-lausanne",
+        "fr": "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
       },
       "company": "Vaudoise Assurances",
       "companyKey": "vaudoise",
       "companyDomain": "vaudoise.ch",
       "title": "Stagiaire 3+1 - Division principale Produits & Souscription",
       "titleByLocale": {
-        "fr": "Stagiaire 3+1 - Division principale Produits & Souscription",
         "it": "Trainee 3+1 - Main Division Products & Abbonamento",
         "en": "Trainee 3+1 - Main Division Products & Subscription",
-        "de": "Trainee 3+1 - Hauptabteilung Produkte & Abonnement"
+        "de": "Trainee 3+1 - Hauptabteilung Produkte & Abonnement",
+        "fr": "Stagiaire 3+1 - Division principale Produits & Souscription"
       },
       "description": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Tu vas terminer ta dernière année de Gymnase ? Tu recherches un stage pour terminer ta formation ? Pour son siège à Lausanne, la Vaudoise recherche un(e) stagiaire MPC 3+1 engagé(e) et impliqué(e) pour le 1er août 2027 dans le secteur suivant : Produits & Souscription Tu souhaites intégrer une équipe passionnée et impliquée ? Rejoins-nous pour évoluer au sein d'un environnement professionnel et dynamique. - Diverses tâches liées aux attestations véhicules à moteur et bateaux - Gestion du courrier - Gestion des contrats véhicules à moteurs (analyse, validation, communications) - Commande de matériel pour le service - Diverses tâches liées à l’organisation du service (séances, sorties d’équipe) - Soutien au Service Responsabilité civile pour diverses tâches. Ton profil\n• Aisance avec les outils informatiques\n• Connaissance de Microsoft Office (Microsoft 365)\n• Affinité avec les chiffres\n• Autonome et flexible\n• Bonnes notes scolaires Nous t'offrons :\n• Un environnement de travail sain dans une entreprise mutualiste certifiée \"Great place to work\"\n• Un stage varié\n• Des opportunités d’engagement au terme de votre formation Intéressé(-e) ? Dans l'affirmative, merci de nous faire parvenir ton dossier complet (lettre de motivation, CV, copies des trois derniers bulletins scolaires et attestations de stage). Nous nous réjouissons de recevoir ta candidature !",
       "descriptionByLocale": {
-        "fr": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Tu vas terminer ta dernière année de Gymnase ? Tu recherches un stage pour terminer ta formation ? Pour son siège à Lausanne, la Vaudoise recherche un(e) stagiaire MPC 3+1 engagé(e) et impliqué(e) pour le 1er août 2027 dans le secteur suivant : Produits & Souscription Tu souhaites intégrer une équipe passionnée et impliquée ? Rejoins-nous pour évoluer au sein d'un environnement professionnel et dynamique. - Diverses tâches liées aux attestations véhicules à moteur et bateaux - Gestion du courrier - Gestion des contrats véhicules à moteurs (analyse, validation, communications) - Commande de matériel pour le service - Diverses tâches liées à l’organisation du service (séances, sorties d’équipe) - Soutien au Service Responsabilité civile pour diverses tâches. Ton profil\n• Aisance avec les outils informatiques\n• Connaissance de Microsoft Office (Microsoft 365)\n• Affinité avec les chiffres\n• Autonome et flexible\n• Bonnes notes scolaires Nous t'offrons :\n• Un environnement de travail sain dans une entreprise mutualiste certifiée \"Great place to work\"\n• Un stage varié\n• Des opportunités d’engagement au terme de votre formation Intéressé(-e) ? Dans l'affirmative, merci de nous faire parvenir ton dossier complet (lettre de motivation, CV, copies des trois derniers bulletins scolaires et attestations de stage). Nous nous réjouissons de recevoir ta candidature !",
         "it": "Un datore di lavoro forte e preesistente, Vaudoise è uno dei principali assicuratori in Svizzera. Fedele alla sua natura cooperativa e ai suoi valori, incoraggia la creazione di un ambiente di lavoro sano, inclusivo e stimolante, ideale per sviluppare il tuo talento. Finirai l'ultimo anno di Gymnase? Cerchi uno stage per completare la tua formazione? Per la sua sede a Losanna, il Vaudoise sta cercando un apprendista MPC 3+1 impegnato e coinvolto per il 1o agosto 2027 nel seguente settore: Prodotti & Abbonamento Vuoi unirti a una squadra appassionata e coinvolta? Unisciti a noi per evolversi in un ambiente dinamico e professionale. - Vari compiti relativi ai certificati di autoveicoli e di barca - Gestione della posta - Gestione dei contratti di veicolo a motore (analisi, validazione, comunicazioni) - Ordinazione di attrezzature per il servizio - Vari compiti relativi all'organizzazione del servizio (mittenti, viaggi di squadra) - Supporto al Servizio di Responsabilità Civile per vari compiti. Il tuo profilo\n• Utilizzo degli strumenti IT\n• Conoscenza di Microsoft Office (Microsoft 365)\n• Affinità con i numeri\n• Autonoma e flessibile\n• Buoni voti Vi offriamo:\n• Un ambiente di lavoro sano in una società comune certificata \"Grande posto di lavoro\"\n• Un vario tirocinio\n• Opportunità di impegnarsi dopo la vostra formazione In tal caso, vi preghiamo di inviarci il dossier completo (lettera di motivazione, CV, copie degli ultimi tre bollettini scolastici e certificati di stage). Non vediamo l'ora di ricevere la vostra applicazione!",
         "en": "A strong and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. True to its cooperative nature and values, it encourages the creation of a healthy, inclusive and inspiring work environment, ideal for developing your talent. Are you gonna finish your last year of Gymnase? Looking for an internship to complete your training? For its headquarters in Lausanne, the Vaudoise is looking for an MPC 3+1 trainee engaged and involved for 1 August 2027 in the following sector: Products & Subscription You want to join a passionate and involved team? Join us to evolve in a dynamic and professional environment. - Various tasks related to motor vehicle and boat certificates - Mail management - Management of motor vehicle contracts (analysis, validation, communications) - Ordering equipment for service - Various tasks related to the organization of the service (meetings, team trips) - Support to the Civil Responsibility Service for various tasks. Your profile\n• Use of IT tools\n• Knowledge of Microsoft Office (Microsoft 365)\n• Affinity with numbers\n• Autonomous and flexible\n• Good grades We offer you:\n• A healthy working environment in a mutual company certified \"Great place to work\"\n• A varied internship\n• Opportunities to engage after your training Interested? If so, please send us your complete dossier (motivation letter, CV, copies of the last three school bulletins and certificates of internship). We look forward to receiving your application!",
-        "de": "Als starker und vorausschauender Arbeitgeber ist Vaudoise einer der führenden Versicherer in der Schweiz. Getreu seiner kooperativen Natur und seinen Werten fördert es die Schaffung einer gesunden, integrativen und inspirierenden Arbeitsumgebung, die ideal ist, um Ihre Talente zu entwickeln. Wirst du dein letztes Jahr Gymnase beenden? Suchen Sie ein Praktikum, um Ihre Ausbildung abzuschließen? Für ihren Hauptsitz in Lausanne sucht die Vaudoise einen MPC 3+1 Trainee, der sich zum 1. August 2027 in folgendem Bereich engagiert und engagiert: Products & Subscription Sie möchten sich einem leidenschaftlichen und engagierten Team anschließen? Entwickeln Sie sich mit uns in einem dynamischen und professionellen Umfeld. - Verschiedene Aufgaben im Zusammenhang mit Kfz- und Bootszertifikaten - Postmanagement - Verwaltung von Kfz-Verträgen (Analyse, Validierung, Kommunikation) - Bestellung von Ausrüstung für den Service - Verschiedene Aufgaben im Zusammenhang mit der Organisation des Service (Meetings, Teamfahrten) - Unterstützung des Civil Responsibility Service für verschiedene Aufgaben. Dein Profil\n• Einsatz von IT-Tools\n• Kenntnisse von Microsoft Office (Microsoft 365)\n• Affinität mit Zahlen\n• Autonom und flexibel\n• Gute Noten Wir bieten Ihnen:\n• Ein gesundes Arbeitsumfeld in einem gemeinsamen Unternehmen zertifiziert \"Great Place to Work\"\n• Abwechslungsreiches Praktikum\n• Möglichkeiten, sich nach dem Training zu engagieren Interessiert? Wenn ja, senden Sie uns bitte Ihr vollständiges Dossier (Motivationsschreiben, Lebenslauf, Kopien der letzten drei Schulbulletins und Praktikumsurkunden). Wir freuen uns auf Ihre Bewerbung!"
+        "de": "Als starker und vorausschauender Arbeitgeber ist Vaudoise einer der führenden Versicherer in der Schweiz. Getreu seiner kooperativen Natur und seinen Werten fördert es die Schaffung einer gesunden, integrativen und inspirierenden Arbeitsumgebung, die ideal ist, um Ihre Talente zu entwickeln. Wirst du dein letztes Jahr Gymnase beenden? Suchen Sie ein Praktikum, um Ihre Ausbildung abzuschließen? Für ihren Hauptsitz in Lausanne sucht die Vaudoise einen MPC 3+1 Trainee, der sich zum 1. August 2027 in folgendem Bereich engagiert und engagiert: Products & Subscription Sie möchten sich einem leidenschaftlichen und engagierten Team anschließen? Entwickeln Sie sich mit uns in einem dynamischen und professionellen Umfeld. - Verschiedene Aufgaben im Zusammenhang mit Kfz- und Bootszertifikaten - Postmanagement - Verwaltung von Kfz-Verträgen (Analyse, Validierung, Kommunikation) - Bestellung von Ausrüstung für den Service - Verschiedene Aufgaben im Zusammenhang mit der Organisation des Service (Meetings, Teamfahrten) - Unterstützung des Civil Responsibility Service für verschiedene Aufgaben. Dein Profil\n• Einsatz von IT-Tools\n• Kenntnisse von Microsoft Office (Microsoft 365)\n• Affinität mit Zahlen\n• Autonom und flexibel\n• Gute Noten Wir bieten Ihnen:\n• Ein gesundes Arbeitsumfeld in einem gemeinsamen Unternehmen zertifiziert \"Great Place to Work\"\n• Abwechslungsreiches Praktikum\n• Möglichkeiten, sich nach dem Training zu engagieren Interessiert? Wenn ja, senden Sie uns bitte Ihr vollständiges Dossier (Motivationsschreiben, Lebenslauf, Kopien der letzten drei Schulbulletins und Praktikumsurkunden). Wir freuen uns auf Ihre Bewerbung!",
+        "fr": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Tu vas terminer ta dernière année de Gymnase ? Tu recherches un stage pour terminer ta formation ? Pour son siège à Lausanne, la Vaudoise recherche un(e) stagiaire MPC 3+1 engagé(e) et impliqué(e) pour le 1er août 2027 dans le secteur suivant : Produits & Souscription Tu souhaites intégrer une équipe passionnée et impliquée ? Rejoins-nous pour évoluer au sein d'un environnement professionnel et dynamique. - Diverses tâches liées aux attestations véhicules à moteur et bateaux - Gestion du courrier - Gestion des contrats véhicules à moteurs (analyse, validation, communications) - Commande de matériel pour le service - Diverses tâches liées à l’organisation du service (séances, sorties d’équipe) - Soutien au Service Responsabilité civile pour diverses tâches. Ton profil\n• Aisance avec les outils informatiques\n• Connaissance de Microsoft Office (Microsoft 365)\n• Affinité avec les chiffres\n• Autonome et flexible\n• Bonnes notes scolaires Nous t'offrons :\n• Un environnement de travail sain dans une entreprise mutualiste certifiée \"Great place to work\"\n• Un stage varié\n• Des opportunités d’engagement au terme de votre formation Intéressé(-e) ? Dans l'affirmative, merci de nous faire parvenir ton dossier complet (lettre de motivation, CV, copies des trois derniers bulletins scolaires et attestations de stage). Nous nous réjouissons de recevoir ta candidature !"
       },
       "location": "Lausanne",
       "canton": "VD",
       "url": "https://vaudoise.softgarden.io/job/67980877/Stagiaire-3+1-Division-principale-Produits-Souscription?jobDbPVId=294243788&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T22:44:40.855Z",
+      "crawledAt": "2026-12-22T10:59:50.930Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3026,18 +3088,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://vaudoise.softgarden.io/job/67980877/Stagiaire-3+1-Division-principale-Produits-Souscription?jobDbPVId=294243788&l=it",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "jobCategory": "Amministrazione e segretariato",
-      "previousSlugsByLocale": {
-        "it": [
-          "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
-        ]
-      },
       "previousSlugs": [
         "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
+        ],
+        "en": [
+          "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
+        ],
+        "de": [
+          "stagiaire-3-1-division-principale-produits-souscription-vaudoise-ch"
+        ]
+      },
+      "firstSeenAt": "2026-10-08T21:14:08.649Z",
       "salaryMin": 73000,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -3055,9 +3122,8 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:44:40.855Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-08T21:14:08.649Z"
+      "validThrough": "2027-03-22T10:59:50.930Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-8087182ea6ba",

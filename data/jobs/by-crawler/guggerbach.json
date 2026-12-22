@@ -1,7 +1,7 @@
 {
   "crawlerKey": "guggerbach",
-  "assembledAt": "2026-12-21T22:47:19.586Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T11:03:43.352Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "guggerbach-b74196236ac9",
@@ -34,7 +34,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-fachperson-gesundheit-efz",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:47:15.648Z",
+      "crawledAt": "2026-12-22T11:03:40.610Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -69,14 +69,16 @@
           "fachperson-gesundheit-efz-davos-platz-graubunden-guggerbach-ch"
         ],
         "en": [
-          "lehrstelle-als-fachperson-gesundheit-efz-davos-platz-guggerbach-ch"
+          "lehrstelle-als-fachperson-gesundheit-efz-davos-platz-guggerbach-ch",
+          "fachperson-gesundheit-efz-davos-platz-graubunden-guggerbach-ch"
         ],
         "de": [
           "lehrstelle-als-fachperson-gesundheit-efz-davos-platz-guggerbach-ch",
           "fachperson-gesundheit-efz-bistro-guggerzyt-davos-platz"
         ],
         "fr": [
-          "lehrstelle-als-fachperson-gesundheit-efz-davos-platz-guggerbach-ch"
+          "lehrstelle-als-fachperson-gesundheit-efz-davos-platz-guggerbach-ch",
+          "fachperson-gesundheit-efz-davos-platz-graubunden-guggerbach-ch"
         ]
       },
       "needsRetranslation": true,
@@ -95,7 +97,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:47:15.648Z",
+      "validThrough": "2027-01-21T11:03:40.610Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -130,7 +132,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-assistentin-gesundheit-und-soziales-eba",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:47:15.646Z",
+      "crawledAt": "2026-12-22T11:03:40.609Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -165,14 +167,16 @@
           "assistent-in-gesundheit-und-soziales-eba-davos-platz-graubunden-guggerbach-ch"
         ],
         "en": [
-          "lehrstelle-assistent-in-gesundheit-und-soziales-eba-davos-platz-guggerbach-ch"
+          "lehrstelle-assistent-in-gesundheit-und-soziales-eba-davos-platz-guggerbach-ch",
+          "assistent-in-gesundheit-und-soziales-eba-davos-platz-graubunden-guggerbach-ch"
         ],
         "de": [
           "lehrstelle-assistent-in-gesundheit-und-soziales-eba-davos-platz-guggerbach-ch",
           "assistent-in-gesundheit-und-soziales-eba-bistro-guggerzyt-davos-platz"
         ],
         "fr": [
-          "lehrstelle-assistent-in-gesundheit-und-soziales-eba-davos-platz-guggerbach-ch"
+          "lehrstelle-assistent-in-gesundheit-und-soziales-eba-davos-platz-guggerbach-ch",
+          "assistent-in-gesundheit-und-soziales-eba-davos-platz-graubunden-guggerbach-ch"
         ]
       },
       "needsRetranslation": true,
@@ -191,7 +195,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:47:15.646Z",
+      "validThrough": "2027-01-21T11:03:40.609Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -226,7 +230,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/offene-stelle-pflegehelferin",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:47:15.644Z",
+      "crawledAt": "2026-12-22T11:03:40.608Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -277,7 +281,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:47:15.644Z",
+      "validThrough": "2027-01-21T11:03:40.608Z",
       "validThroughSource": "last-observed-window"
     }
   ]
