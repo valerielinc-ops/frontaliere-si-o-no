@@ -45,6 +45,18 @@ export function videoProgress(db, platform, accountId, mode) {
       const snapshot = await exclusions.get();
       return snapshot.docs.map((document) => document.id);
     },
+    /** Rifiuto certo del contenuto: lo SHA entra fra gli esclusi e il checkpoint si chiude. */
+    async reject(sha256) {
+      if (!supportsRecovery) return ref.delete();
+      if (!SHA.test(sha256 ?? '')) throw new Error('SHA video non valido');
+      await db.runTransaction(async (transaction) => {
+        const marker = exclusions.doc(sha256);
+        const [current, prior] = await Promise.all([transaction.get(ref), transaction.get(marker)]);
+        if (current.data()?.sha256 !== sha256) throw new Error('Il checkpoint di pubblicazione video è già cambiato');
+        if (!prior.exists) transaction.create(marker, { rejected: mode });
+        transaction.delete(ref);
+      });
+    },
     async archived({ sha256, fingerprint }) {
       if (!supportsRecovery || mode !== 'dry' || !SHA.test(sha256 ?? '') || !SHA.test(fingerprint ?? '')) {
         throw new Error('Richiesta di recupero dry non valida');

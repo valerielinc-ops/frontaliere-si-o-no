@@ -1,3 +1,4 @@
+import { isMissingSocialPublishReservationEntryError } from '../lib/social-publish-reservations.mjs';
 import { videoCaption } from './manifest.mjs';
 import { VideoApiError } from './http.mjs';
 import { dryCanArchive, dryFingerprint } from './ledger.mjs';
@@ -60,6 +61,34 @@ export async function publishVideo({
     return { outcome: 'live', evidence: row.evidence, nativePostId: row.nativePostId };
   }
 
+  // Un rifiuto certo non lascia nulla da riconciliare: si libera la prenotazione e, se è il contenuto a non
+  // andare, lo SHA non si riprova. La decisione si salva per prima: un guasto a metà riparte da qui.
+  async function settle() {
+    try {
+      await reservations.release(state);
+    } catch (error) {
+      if (!isMissingSocialPublishReservationEntryError(error)) throw error;
+    }
+    if (state.refused === 'content' && progress.reject) await progress.reject(state.sha256);
+    else await progress.remove();
+  }
+
+  // La run resta rossa con l'errore del rifiuto: un guasto della chiusura si ripara al giro dopo.
+  async function settleRefusal(error) {
+    if (mode !== 'live' || !error?.refused) return;
+    try {
+      await checkpoint({ refused: error.refused });
+      await settle();
+    } catch {
+      console.warn(`${platform}: rifiuto non ancora chiuso, si riprende al prossimo giro`);
+    }
+  }
+
+  if (mode === 'live' && state?.refused) {
+    await settle();
+    state = null;
+  }
+
   if (state?.proof && mode === 'live') {
     const persisted = ledger.find((row) => row.sha256 === state.sha256);
     if (!persisted) return complete(state.proof);
@@ -86,8 +115,14 @@ export async function publishVideo({
     if (state.mode !== 'live' || !state.mediaId || !adapter.resumeMediaPreparation) {
       throw new Error('Checkpoint pre-pubblicazione video non riprendibile');
     }
-    const proof = await adapter.resumeMediaPreparation({ ...state, checkpoint, download, now });
-    return complete(proof);
+    let resumed;
+    try {
+      resumed = await adapter.resumeMediaPreparation({ ...state, checkpoint, download, now });
+    } catch (error) {
+      await settleRefusal(error);
+      throw error;
+    }
+    return complete(resumed);
   }
 
   const seen = new Set([...(await progress.excluded?.() ?? []), ...ledger.map((row) => row.sha256)]);
@@ -122,7 +157,9 @@ export async function publishVideo({
       mode, bytes, caption, now, checkpoint, video: manifest.video,
     });
   } catch (error) {
-    if (error instanceof VideoApiError && !error.ambiguous && !state.mediaId) {
+    if (mode === 'live' && error?.refused) {
+      await settleRefusal(error);
+    } else if (error instanceof VideoApiError && !error.ambiguous && !state.mediaId) {
       if (mode === 'live') await reservations.release(state);
       await progress.remove();
     }

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { facebookReels } from '../scripts/social-video-publish/facebook.mjs';
-import { urlShape, VideoApiError } from '../scripts/social-video-publish/http.mjs';
+import { urlShape, VideoApiError, markRefusal } from '../scripts/social-video-publish/http.mjs';
 import { appendVideoLedger, dryFingerprint, readVideoLedger, videoProgress } from '../scripts/social-video-publish/ledger.mjs';
 import { linkedinLittleText, linkedinMemberVideo, linkedinTokenStatus, linkedinUploadParts } from '../scripts/social-video-publish/linkedin.mjs';
 import { freshManifest, readVerifiedVideo, videoCaption, videoMode } from '../scripts/social-video-publish/manifest.mjs';
@@ -227,6 +227,89 @@ describe('API video social', () => {
     await expect(publishVideo(options)).rejects.toThrow('respinto');
     expect(options.reservations.release).toHaveBeenCalledTimes(1);
     expect(await options.progress.read()).toBeNull();
+  });
+
+  it.each([
+    [400, 'access', 0, 1],
+    [422, 'content', 1, 0],
+    [403, 'access', 0, 1],
+    [429, 'access', 0, 1],
+  ])('sul POST pubblico un %i libera la prenotazione (%s)', async (status, refused, rejected, removed) => {
+    const { options } = publisher('live');
+    const reject = vi.fn(async () => {});
+    options.adapter.create.mockImplementationOnce(async ({ checkpoint }) => {
+      await checkpoint({ mediaId: fbId });
+      throw markRefusal(new VideoApiError('Completa Reel Facebook', new Response(null, { status }), 'status'));
+    });
+    await expect(publishVideo({ ...options, progress: { ...options.progress, reject } })).rejects.toMatchObject({ refused });
+    expect(options.reservations.release).toHaveBeenCalledTimes(1);
+    expect(reject).toHaveBeenCalledTimes(rejected);
+    expect(options.progress.remove).toHaveBeenCalledTimes(removed);
+  });
+
+  it.each([
+    ['la pubblicazione non è partita', { publishing_phase: { status: 'not_started' } }, false, 1],
+    ['la pubblicazione risulta partita', { publishing_phase: { status: 'complete' } }, true, 0],
+  ])('Facebook: dopo un 422 sul finish, se %s', async (_name, status, published, released) => {
+    const fetchImpl = request(
+      Response.json({ video_id: fbId, upload_url: `https://rupload.facebook.com/video-upload/v24.0/${fbId}` }),
+      Response.json({ success: true }),
+      new Response(null, { status: 422 }),
+      Response.json({ id: fbId, published, status }),
+    );
+    const { options } = publisher('live');
+    const adapter = facebookReels({ accountId: fbPage, token: 'synthetic', fetchImpl });
+    await expect(publishVideo({ ...options, adapter })).rejects.toMatchObject({ status: 422 });
+    expect(options.reservations.release).toHaveBeenCalledTimes(released);
+  });
+
+  it('un guasto a metà del rilascio si chiude al giro dopo senza ripubblicare', async () => {
+    const { options } = publisher('live');
+    options.adapter.create.mockImplementationOnce(async ({ checkpoint }) => {
+      await checkpoint({ mediaId: fbId });
+      throw markRefusal(new VideoApiError('Completa Reel Facebook', new Response(null, { status: 422 }), 'status'));
+    });
+    const reject = vi.fn(async () => {});
+    reject.mockRejectedValueOnce(new Error('firestore'));
+    const progress = { ...options.progress, reject: vi.fn(async (value: string) => { await reject(); await options.progress.remove(); return value; }) };
+    options.select.mockImplementation(async () => null);
+    options.select.mockImplementationOnce(async () => manifest);
+    await expect(publishVideo({ ...options, progress })).rejects.toMatchObject({ refused: 'content' });
+    expect(await options.progress.read()).toMatchObject({ refused: 'content' });
+    options.reservations.release.mockRejectedValueOnce(Object.assign(new Error('entry'), { code: 'SOCIAL_PUBLISH_RESERVATION_ENTRY_MISSING' }));
+    await expect(publishVideo({ ...options, progress })).resolves.toEqual({ outcome: 'no-fresh-video' });
+    expect(await options.progress.read()).toBeNull();
+    expect(options.adapter.create).toHaveBeenCalledTimes(1);
+    expect(options.adapter.reconcile).not.toHaveBeenCalled();
+  });
+
+  it('un 503 sul POST pubblico non libera niente', async () => {
+    const { options } = publisher('live');
+    options.adapter.create.mockImplementationOnce(async ({ checkpoint }) => {
+      await checkpoint({ mediaId: fbId });
+      throw markRefusal(new VideoApiError('Completa Reel Facebook', new Response(null, { status: 503 }), 'status'));
+    });
+    await expect(publishVideo(options)).rejects.toMatchObject({ ambiguous: true });
+    expect(options.reservations.release).not.toHaveBeenCalled();
+    expect(options.progress.remove).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['il POST /posts risponde 422', [new Response(null, { status: 204 }), Response.json({ id: liMedia, owner: liMember, status: 'AVAILABLE' }), new Response(null, { status: 422 })]],
+    ['il media è scartato', [new Response(null, { status: 204 }), Response.json({ id: liMedia, owner: liMember, status: 'PROCESSING_FAILED' })]],
+  ])('LinkedIn: se %s lo SHA è escluso', async (_name, tail) => {
+    const fetchImpl = request(
+      Response.json({ value: { video: liMedia, uploadInstructions: [{ firstByte: 0, lastByte: bytes.length - 1, uploadUrl }] } }),
+      new Response(null, { headers: { ETag: 'part' } }),
+      ...tail,
+    );
+    const { options } = publisher('live');
+    const reject = vi.fn(async () => {});
+    const adapter = linkedinMemberVideo({ accountId: liMember, token: 'synthetic', fetchImpl });
+    await expect(publishVideo({ ...options, platform: 'linkedinMember', adapter, progress: { ...options.progress, reject } }))
+      .rejects.toMatchObject({ refused: 'content' });
+    expect(options.reservations.release).toHaveBeenCalledTimes(1);
+    expect(reject).toHaveBeenCalledWith(sha256);
   });
 
   it('scrive il ledger nel formato schemaVersion e rifiuta ID in conflitto', async () => {
@@ -464,6 +547,7 @@ describe('recupero conservativo dei dry K', () => {
         records.set(ref.path, value);
       },
       delete: (ref: Ref) => records.delete(ref.path),
+      set: (ref: Ref, value: unknown) => records.set(ref.path, value),
     };
     return {
       records,
@@ -498,6 +582,23 @@ describe('recupero conservativo dei dry K', () => {
     await expect(dry.begin(state)).rejects.toThrow('Video escluso');
     await expect(live.begin({ ...state, mode: 'live' })).rejects.toThrow('Video escluso');
     expect(await recoverDryVideo({ adapter, progress: dry, ...key })).toEqual({ outcome: 'dry-already-archived' });
+  });
+
+  it('un media LinkedIn scartato si archivia anche dal recupero dry', async () => {
+    const fetchImpl = request(Response.json({ id: liMedia, owner: liMember, status: 'PROCESSING_FAILED' }));
+    const adapter = linkedinMemberVideo({ accountId: liMember, token: 'synthetic', fetchImpl });
+    await expect(adapter.inspectDryRecovery({ mediaId: liMedia })).resolves.toEqual({ archivable: true });
+  });
+
+  it('uno SHA rifiutato in live chiude il checkpoint e non si riprova, né in live né in dry', async () => {
+    const db = firestore();
+    const live = videoProgress(db, 'facebook', fbPage, 'live');
+    await live.begin({ ...state, mode: 'live' });
+    await expect(live.reject('f'.repeat(64))).rejects.toThrow('già cambiato');
+    await live.reject(sha256);
+    expect(await live.read()).toBeNull();
+    expect(await live.excluded()).toEqual([sha256]);
+    await expect(videoProgress(db, 'facebook', fbPage, 'dry').begin(state)).rejects.toThrow('Video escluso');
   });
 
   it('respinge la rilettura di uno stato cambiato durante la riconciliazione', async () => {

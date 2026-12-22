@@ -1,6 +1,6 @@
 import { LINKEDIN_REST_VERSION } from '../lib/linkedin-links.mjs';
 import { verifyExactSocialPublishedPost } from '../lib/social-publish-reconciliation.mjs';
-import { apiJson, apiRequest, sleep, urlShape, VideoApiError } from './http.mjs';
+import { apiJson, apiRequest, markRefusal, sleep, urlShape, VideoApiError } from './http.mjs';
 
 const REST = 'https://api.linkedin.com/rest';
 const MEMBER = /^urn:li:person:[-\w]+$/u;
@@ -73,6 +73,15 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
     return value.status;
   }
 
+  // Un media che LinkedIn ha scartato non diventerà mai disponibile: nessun post è partito.
+  async function availability(mediaId) {
+    const status = await readMediaStatus(mediaId);
+    if (status === 'PROCESSING_FAILED') {
+      throw Object.assign(new VideoApiError('LinkedIn non ha confermato il completamento del media'), { refused: 'content' });
+    }
+    return status === 'AVAILABLE';
+  }
+
   async function reconcile({ mode, mediaId, nativePostId, createdAt }) {
     if (!VIDEO.test(mediaId ?? '')) throw new Error('Manca l’URN media LinkedIn');
     if (mode === 'dry') {
@@ -124,7 +133,7 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
         lifecycleState: 'PUBLISHED',
         isReshareDisabledByAuthor: false,
       }),
-    });
+    }).catch((error) => { throw markRefusal(error); });
     const nativePostId = posted.headers.get('x-restli-id');
     if (!POST.test(nativePostId ?? '')) throw new VideoApiError('ID del post LinkedIn mancante', posted);
     const createdAt = posted.status === 201 ? now.toISOString() : null;
@@ -140,13 +149,13 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
       if (!VIDEO.test(mediaId ?? '')) throw new Error('Manca l’URN media LinkedIn');
       const status = await readMediaStatus(mediaId);
       if (status === 'AVAILABLE') return { proof: { evidence: 'available' } };
-      return { archivable: status === 'WAITING_UPLOAD' };
+      return { archivable: status === 'WAITING_UPLOAD' || status === 'PROCESSING_FAILED' };
     },
     async resumeMediaPreparation({ mediaId, pendingCaption, checkpoint, now }) {
       if (!VIDEO.test(mediaId ?? '') || typeof pendingCaption !== 'string') {
         throw new Error('Checkpoint video LinkedIn incompleto');
       }
-      if ((await readMediaStatus(mediaId)) !== 'AVAILABLE') throw new Error('Video LinkedIn non disponibile');
+      if (!(await availability(mediaId))) throw new Error('Video LinkedIn non disponibile');
       return publishPost({ mediaId, caption: pendingCaption, checkpoint, now });
     },
     async create({ mode, bytes, caption, checkpoint, now }) {
@@ -181,7 +190,7 @@ export function linkedinMemberVideo({ accountId, token, fetchImpl = fetch, wait 
       let available = false;
       for (let attempt = 0; attempt < 6 && !available; attempt++) {
         if (attempt > 0) await wait(5000);
-        available = (await readMediaStatus(upload.video)) === 'AVAILABLE';
+        available = await availability(upload.video);
       }
       if (!available) throw new VideoApiError('LinkedIn non ha confermato il completamento del media');
       if (mode === 'dry') return { evidence: 'available' };

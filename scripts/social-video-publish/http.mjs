@@ -47,6 +47,19 @@ export class VideoApiError extends Error {
   }
 }
 
+// 4xx che dicono «questo contenuto no»: ripetere lo stesso video non serve. Gli altri 4xx sì, 400 compreso:
+// Graph lo usa anche per un token scaduto e per il limite di richieste.
+const CONTENT_REFUSALS = new Set([409, 413, 415, 422]);
+
+/**
+ * Da usare sul solo POST pubblico: se il rifiuto è certo il post non è nato, quindi la prenotazione si può
+ * liberare. Un esito ambiguo resta senza marchio e continua ad aspettare la riconciliazione.
+ */
+export function markRefusal(error) {
+  if (error instanceof VideoApiError && !error.ambiguous) error.refused = CONTENT_REFUSALS.has(error.status) ? 'content' : 'access';
+  return error;
+}
+
 export async function apiRequest(fetchImpl, operation, url, options = {}) {
   let response;
   try {

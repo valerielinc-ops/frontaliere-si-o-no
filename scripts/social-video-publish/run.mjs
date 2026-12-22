@@ -133,6 +133,7 @@ try {
   // nelle proprie eccezioni. Non inoltrare il body o lo stack del provider.
   const phase = error instanceof VideoApiError && error.phase ? ` (${error.phase}/${error.reason})` : '';
   const detail = error instanceof VideoApiError && error.detail ? ` [${error.detail}]` : '';
-  console.error(`${platform}: il giro video è fallito${phase}${Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : ''}${detail}`);
+  const refused = error instanceof VideoApiError && error.refused ? ` [rifiutato: ${error.refused}]` : '';
+  console.error(`${platform}: il giro video è fallito${phase}${Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : ''}${detail}${refused}`);
   process.exitCode = 1;
 }
