@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31040.title': 'Emplois le week-end au Tessin',
+  'whatsNew.v31040.weekend.title': 'Des offres avec des horaires le week-end',
+  'whatsNew.v31040.weekend.desc': 'La page rassemble les annonces qui mentionnent des horaires ou une disponibilité le week-end. Elle est disponible dès que cinq offres au moins sont actives au Tessin.',
   'whatsNew.v31035.title': "Comptes bancaires pour frontaliers",
   'whatsNew.v31035.banks.title': "Comparez les frais bancaires en Suisse et en Italie",
   'whatsNew.v31035.banks.desc': "Le comparateur distingue les forfaits, les suppléments de résidence, les cartes, les retraits, les virements et le change, avec les sources des tarifs vérifiés.",

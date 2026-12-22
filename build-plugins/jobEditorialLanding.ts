@@ -20,6 +20,33 @@ import {
 
 export { getJobPartTimeLandingSlug };
 
+export const EDITORIAL_BELOW_FLOOR_BRIDGE_COPY: Record<JobLandingLocale, {
+ title: string;
+ description: string;
+ ctaLabel: string;
+}> = {
+ it: {
+  title: 'Pagina aggiornata | Frontaliere Ticino',
+  description: 'Non ci sono ancora abbastanza offerte attive per questa pagina. Consulta tutte le offerte nella sezione cantonale.',
+  ctaLabel: 'Vedi tutte le offerte',
+ },
+ en: {
+  title: 'Page updated | Frontaliere Ticino',
+  description: 'There are not enough active listings for this page yet. Browse all jobs in the canton.',
+  ctaLabel: 'View all jobs',
+ },
+ de: {
+  title: 'Seite aktualisiert | Frontaliere Ticino',
+  description: 'Für diese Seite gibt es noch nicht genügend aktive Stellen. Alle Stellenangebote im Kanton ansehen.',
+  ctaLabel: 'Alle Stellen ansehen',
+ },
+ fr: {
+  title: 'Page mise à jour | Frontaliere Ticino',
+  description: 'Il n’y a pas encore assez d’offres actives pour cette page. Consultez toutes les offres du canton.',
+  ctaLabel: 'Voir toutes les offres',
+ },
+};
+
 type CantonSlugEntry = { it: string; en: string; de: string; fr: string; dePrefix?: string };
 type CantonMunicipalitiesFile = {
  cantons: Record<string, { municipalities: string[] }>;
