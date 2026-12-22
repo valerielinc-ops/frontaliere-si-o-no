@@ -175,3 +175,29 @@ describe('rinnovo settimanale Threads', () => {
   });
 
 });
+
+describe('bootstrap Remote Config del workflow', () => {
+  it('distingue gli errori senza esporre credenziali e conserva il caso positivo', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { spawnSync } = await import('node:child_process');
+    const workflow = readFileSync('.github/workflows/social-token-health.yml', 'utf8');
+    const source = workflow.split("<<'NODE'\n")[1].split('          NODE')[0]
+      .replace(/^          /gm, '')
+      .replace(/import \{ getServiceAccountAccessToken \}[^\n]+/, "const getServiceAccountAccessToken = async () => { if (process.env.FAIL_TOKEN) throw new Error('sensitive-marker'); return 'ok'; };")
+      .replace(/import \{ REMOTE_CONFIG_SCOPE \}[^\n]+/, "const REMOTE_CONFIG_SCOPE = 'scope';");
+    const cases = [
+      ['invalid-sensitive-marker', '', 'RC_BOOTSTRAP_INVALID_JSON'],
+      ['{"project_id":"sensitive-marker"}', '', 'RC_BOOTSTRAP_PROJECT_MISMATCH'],
+      ['{"project_id":"frontaliere-ticino"}', '1', 'RC_BOOTSTRAP_TOKEN_EXCHANGE_FAILED'],
+      ['{"project_id":"frontaliere-ticino"}', '', 'ok'],
+    ];
+    for (const [credential, fail, expected] of cases) {
+      const result = spawnSync(process.execPath, ['--input-type=module', '-e', source], {
+        encoding: 'utf8', env: { ...process.env, FIREBASE_SERVICE_ACCOUNT_JSON: credential, REMOTE_CONFIG_PROJECT_ID: 'frontaliere-ticino', FAIL_TOKEN: fail },
+      });
+      expect(result.status).toBe(expected === 'ok' ? 0 : 1);
+      expect(result.stdout + result.stderr).toContain(expected);
+      expect(result.stdout + result.stderr).not.toContain('sensitive-marker');
+    }
+  });
+});
