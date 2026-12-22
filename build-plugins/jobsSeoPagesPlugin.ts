@@ -179,6 +179,7 @@ import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
 import { buildGscKeywordThinBody, GSC_KEYWORD_THIN_HEAD_SCRIPT } from './shared/gscKeywordThinShell';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
+import { hreflangForRobots } from './shared/hreflangForRobots';
 import { JOB_SECTION_PATH_RX } from '../scripts/lib/job-section-path.mjs';
 import { resetEdgeServedPaths } from './shared/edgeServedPaths';
 import { editorialSitemapEmitGate } from './shared/editorialSitemapEmitGate';
@@ -15157,7 +15158,7 @@ ${staticAnalyticsHtml}
  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
  <link rel="canonical" href="${selfUrl}">
-${hreflangLinks}
+${hreflangForRobots(robotsTag, hreflangLinks)}
  ${earlyBootScript}
  ${cssHeadBlock}
  ${jsonLdScripts}
