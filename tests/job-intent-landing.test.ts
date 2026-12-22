@@ -144,6 +144,8 @@ describe('job intent landings', () => {
     'No driving licence required, candidates must be available for weekend shifts.',
     'Opening hours Monday–Friday, weekend shifts required.',
     'Opening hours: Monday–Friday, weekend shifts required.',
+    'Opening hours weekdays, weekend shifts required.',
+    'Opening hours weekdays, weekend availability is required.',
     'Our opening hours are Monday–Friday, weekend availability required.',
     'Our opening hours are Monday–Friday, mandatory weekend shifts.',
     'Opening hours Monday–Friday 09:00–17:00, weekend shifts required.',
@@ -161,6 +163,7 @@ describe('job intent landings', () => {
   });
 
   it.each([
+    'Opening hours for the mandatory weekend shift help desk are 09:00–12:00.',
     'Opening hours and staff shifts are posted on Saturday.',
     'Öffnungszeiten und Schichten werden am Samstag veröffentlicht.',
     'The weekend shift office opening hours are 9 am to 5 pm.',

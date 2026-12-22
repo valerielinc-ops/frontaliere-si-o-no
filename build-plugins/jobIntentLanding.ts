@@ -198,8 +198,7 @@ const FRENCH_DUTY_CONTEXT = /\b(?:(?:horaires? de travail|missions? du poste|vos
 const FRENCH_PRIMARY_DUTY_HEADING = /^\s*(?:vos )?missions? principales?\s*[:–-]/;
 const FRENCH_DUTY_NEGATION = /\baucun(?:e|s|es)?\s+(?:(?:prestation|mission|horaire) de\s+)?service en salle\b/;
 const EXPERIENCE_EXCEPTION = /\b(?:senza (?:alcuna )?esperienza|(?:without (?:any )?|no )experience|ohne (?:jegliche )?(?:berufs)?erfahrung|sans (?:aucune )?experience)\b/g;
-const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|evenement(?:s)?)\b/;
-const OPENING_HOURS_CONTEXT = /\b(?:apert[oi]|apertura|opening|open hours|geoffnet|offnungszeiten|ouvert(?:e|s|es)?|ouverture)\b/;
+const WEEKEND_EXCLUDED_CONTEXT = /\b(?:non|nessun[oa]?|senza|mai|esclus[oaie]|facoltativ[oaie]|liber[oi]|riposo|tempo libero|chius[oi]|apert[oi]|apertura|event[oi]|no|not|never|without|off|free|leisure|excluded|optional|closed|opening|open hours|events?|festival|kein(?:e[nsrm]?)?|nicht|nie|ohne|ausgeschlossen|ausgenommen|freiwillig|frei(?:e[nsrm]?)?|freizeit|geschlossen|geoffnet|offnungszeiten|veranstaltung(?:en)?|pas|jamais|sans|exclu(?:e|s|es)?|facultati(?:f|ve)s?|repos|temps libre|libres?|ferme(?:e|s|es)?|ouvert(?:e|s|es)?|ouverture|evenement(?:s)?)\b/;
 const WEEKEND_SIGNAL_DISTANCE = 55;
 const WEEKEND_CONTEXT_DISTANCE = 80;
 const DAY_LIST_WORDS = /\b(?:lunedi|martedi|mercoledi|giovedi|venerdi|giorn[oi]|festivi|e|ed|o|compres[oi]|inclus[oi]|monday|tuesday|wednesday|thursday|friday|public holidays?|and|or|including|included|montag|dienstag|mittwoch|donnerstag|freitag|feiertage?|und|oder|einschlie(?:ss|ß)lich|lundi|mardi|mercredi|jeudi|vendredi|jours feries|et|ou|compris|inclus)\b/g;
@@ -210,6 +209,9 @@ const SHIFT_REQUIREMENT = /\b(?:obbligatori[oaie]|richiest[oaie]|required|mandat
 const WEEKDAY_SPAN = '(?:giorni feriali|dal lunedi al venerdi|(?:on )?weekdays|(?:from )?monday to friday|werktags|(?:von )?montag bis freitag|jours ouvrables|(?:du )?lundi au vendredi)';
 const EXCLUSIVE_SCHEDULE = '(?:esclusivamente|soltanto|solo|only|exclusively|ausschlie(?:ss|ß)lich|nur|uniquement|seulement)';
 const WEEKDAYS_ONLY = new RegExp(`\\b(?:${EXCLUSIVE_SCHEDULE}\\s+${WEEKDAY_SPAN}|${WEEKDAY_SPAN}\\s+${EXCLUSIVE_SCHEDULE})\\b`);
+const WEEKDAY_OPENING_BEFORE_REQUIRED_SHIFT = new RegExp(
+  `^\\s*(?:our\\s+)?opening\\s+hours\\s*:?(?:\\s+are)?\\s*(?:weekdays|monday\\s*(?:[–—-]|\\s+to\\s+)\\s*friday)(?:\\s+${CLOCK_RANGE.source})?\\s*,\\s*(?=(?:(?:mandatory\\s+(?:week[ -]?ends?|saturdays?|sundays?)\\s+shifts?|(?:week[ -]?ends?|saturdays?|sundays?)\\s+shifts?\\s+(?:are\\s+)?(?:required|mandatory))|(?:week[ -]?ends?|saturdays?|sundays?)\\s+availability\\s+(?:is\\s+)?required)(?=$|[\\s,.;!?]))`,
+);
 // A comma before a fresh affirmative requirement separates two propositions.
 // Ordinary commas remain in the clause, including lists of days and exclusions.
 const WEEKEND_REQUIREMENT_START = new RegExp(`,\\s*(?=(?:${
@@ -225,31 +227,18 @@ function isDayList(text: string): boolean {
   return DIRECT_TIME_LINK.test(text.replace(CLOCK_RANGE, ' ').replace(WEEKEND_DAYS, ' ').replace(DAY_LIST_WORDS, ' '));
 }
 
-// A weekday opening-hours mention cannot veto a comma-separated required weekend schedule.
-function hasRequiredWeekendWorkClause(text: string): boolean {
-  return text.split(',').some((segment) => {
-    const hasWeekendDay = segment.match(WEEKEND_DAYS) !== null;
-    const hasWorkSignal = segment.match(WEEKEND_WORK) !== null || segment.match(WEEKEND_AVAILABILITY) !== null;
-    const hasRequiredSignal = [...segment.matchAll(SHIFT_REQUIREMENT)].some((signal) => {
-      const afterSignal = segment.slice(signal.index + signal[0].length);
-      return /^(?:$|[\s,.;!?])/.test(afterSignal);
-    });
-    return hasWeekendDay && hasWorkSignal && hasRequiredSignal;
-  });
-}
-
 function matchesWeekendClause(clause: string): boolean {
   // An experience waiver does not waive the weekend requirement. Preserve
   // other exclusions and check them once per day, before considering signals.
-  const text = clause.replace(EXPERIENCE_EXCEPTION, ' ').replace(RECRUITMENT_DETAILS, ' ');
+  const text = clause.replace(EXPERIENCE_EXCEPTION, ' ').replace(RECRUITMENT_DETAILS, ' ')
+    .replace(WEEKDAY_OPENING_BEFORE_REQUIRED_SHIFT, '');
   const workSignals = [...text.matchAll(WEEKEND_WORK)];
   const availabilitySignals = [...text.matchAll(WEEKEND_AVAILABILITY)];
   if (WEEKEND_COMPOUND_WORK.test(text) && !WEEKEND_EXCLUDED_CONTEXT.test(text) && !RECRUITMENT_CONTEXT.test(text)) return true;
   return [...text.matchAll(WEEKEND_DAYS)].some((day) => {
     const dayEnd = day.index + day[0].length;
     const context = text.slice(Math.max(0, day.index - WEEKEND_CONTEXT_DISTANCE), dayEnd + WEEKEND_CONTEXT_DISTANCE);
-    const openingHoursOnly = OPENING_HOURS_CONTEXT.test(context) && !hasRequiredWeekendWorkClause(context);
-    if (WEEKEND_EXCLUDED_CONTEXT.test(context) || openingHoursOnly || RECRUITMENT_CONTEXT.test(context)) return false;
+    if (WEEKEND_EXCLUDED_CONTEXT.test(context) || RECRUITMENT_CONTEXT.test(context)) return false;
     const hasOtherAvailability = AVAILABILITY_OTHER_OBJECT.test(context);
     const gapToDay = (signal: RegExpMatchArray) => {
       const signalEnd = signal.index + signal[0].length;
