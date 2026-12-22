@@ -1,7 +1,7 @@
 {
   "crawlerKey": "baloise",
-  "assembledAt": "2026-12-20T23:02:26.811Z",
-  "runId": "50691035904",
+  "assembledAt": "2026-12-22T10:54:38.281Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "baloise-fcba44183089",
@@ -34,7 +34,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/berater-w-m-d-private-banking-olten/baae08f3-884a-4f3f-8d20-b23c933fd676",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:02:20.298Z",
+      "crawledAt": "2026-12-22T10:54:33.100Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -80,7 +80,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:02:20.298Z",
+      "validThrough": "2027-01-21T10:54:33.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/senior-berater-w-m-d-private-banking-solothurn/5b8cd2c4-0f38-4f4b-9ca1-d5138b8d53f1",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:02:20.296Z",
+      "crawledAt": "2026-12-22T10:54:33.097Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -170,6 +170,15 @@
         "it": [
           "berater-w-m-d-private-banking-solothurn-baloise-solothurn",
           "senior-berater-w-m-d-private-banking-solothurn-baloise-solothurn"
+        ],
+        "en": [
+          "senior-berater-w-m-d-private-banking-solothurn-baloise-solothurn"
+        ],
+        "de": [
+          "senior-berater-w-m-d-private-banking-solothurn-baloise-solothurn"
+        ],
+        "fr": [
+          "senior-berater-w-m-d-private-banking-solothurn-baloise-solothurn"
         ]
       },
       "firstSeenAt": "2026-07-09T12:15:38.554Z",
@@ -187,7 +196,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:02:20.296Z",
+      "validThrough": "2027-01-21T10:54:33.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +231,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/privatkundenberater-w-m-d-bank-region-solothurn/8b004cab-df59-4102-83a7-e23e3b3051b3",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:02:20.294Z",
+      "crawledAt": "2026-12-22T10:54:33.093Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -271,7 +280,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T23:02:20.294Z",
+      "validThrough": "2027-01-21T10:54:33.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -305,7 +314,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/berater-w-m-d-unternehmenskunden-bank/b8a2d618-e0fc-4e7f-b6c7-24fb0b2bcd28",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:02:20.292Z",
+      "crawledAt": "2026-12-22T10:54:33.088Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -335,10 +344,15 @@
           "berater-w-m-d-unternehmenskunden-bank-80-baloise-solothurn"
         ],
         "en": [
-          "berater-w-m-d-unternehmenskunden-bank-60-baloise-solothurn"
+          "berater-w-m-d-unternehmenskunden-bank-60-baloise-solothurn",
+          "berater-w-m-d-unternehmenskunden-bank-80-baloise-solothurn"
         ],
         "fr": [
-          "berater-w-m-d-unternehmenskunden-bank-60-baloise-solothurn"
+          "berater-w-m-d-unternehmenskunden-bank-60-baloise-solothurn",
+          "berater-w-m-d-unternehmenskunden-bank-80-baloise-solothurn"
+        ],
+        "de": [
+          "berater-w-m-d-unternehmenskunden-bank-80-baloise-solothurn"
         ]
       },
       "firstSeenAt": "2026-10-28T20:52:39.988Z",
@@ -356,7 +370,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T23:02:20.292Z",
+      "validThrough": "2027-01-27T10:54:33.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -390,7 +404,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/kundenberater-kundenservice-beratung-bank-w-m-d/bc41dd02-7fc0-4f7c-a6a2-be1d122dd5e8",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:02:20.289Z",
+      "crawledAt": "2026-12-22T10:54:33.081Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -450,10 +464,12 @@
           "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
         ],
         "en": [
-          "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn"
+          "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn",
+          "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
         ],
         "fr": [
-          "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn"
+          "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn",
+          "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
         ]
       },
       "previousSlugs": [
@@ -476,7 +492,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:02:20.289Z",
+      "validThrough": "2027-01-21T10:54:33.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -510,7 +526,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/enterprise-it-architekt-w-m-d/effdf1c8-1746-4dc8-892c-3aa9abaaaf68",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:02:20.261Z",
+      "crawledAt": "2026-12-22T10:54:33.038Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -566,6 +582,12 @@
       "previousSlugsByLocale": {
         "it": [
           "enterprise-amp-it-architekt-w-m-d-baloise-solothurn"
+        ],
+        "en": [
+          "enterprise-amp-it-architekt-w-m-d-baloise-solothurn"
+        ],
+        "fr": [
+          "enterprise-amp-it-architekt-w-m-d-baloise-solothurn"
         ]
       },
       "firstSeenAt": "2026-12-15T12:37:03.526Z",
@@ -583,7 +605,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:02:20.261Z",
+      "validThrough": "2027-03-16T10:54:33.038Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "empa",
-  "assembledAt": "2026-12-21T22:15:38.315Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T10:54:29.054Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "empa-916a5cd93e8a",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/673276/2228/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.573Z",
+      "crawledAt": "2026-12-22T10:53:26.044Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -79,7 +79,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:14:37.573Z",
+      "validThrough": "2027-01-21T10:53:26.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://apply.refline.ch/673276/2244/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.572Z",
+      "crawledAt": "2026-12-22T10:53:26.042Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -148,7 +148,11 @@
           "female-scientific-leadership-fellowship-empa-dubendorf"
         ],
         "fr": [
-          "female-scientific-leadership-fellowship-empa-dubendorf"
+          "female-scientific-leadership-fellowship-empa-dubendorf",
+          "women-scientific-leadership-fellowship-empa-dubendorf"
+        ],
+        "de": [
+          "women-scientific-leadership-fellowship-empa-dubendorf"
         ]
       },
       "firstSeenAt": "2026-10-03T09:29:46.867Z",
@@ -166,7 +170,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:14:37.572Z",
+      "validThrough": "2027-01-21T10:53:26.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +204,7 @@
       "url": "https://apply.refline.ch/673276/2248/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:14:37.569Z",
+      "crawledAt": "2026-12-22T10:53:26.040Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -253,7 +257,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:14:37.569Z",
+      "validThrough": "2027-01-21T10:53:26.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +291,7 @@
       "url": "https://apply.refline.ch/673276/2249/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:14:37.567Z",
+      "crawledAt": "2026-12-22T10:53:26.038Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -340,7 +344,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:14:37.567Z",
+      "validThrough": "2027-01-21T10:53:26.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +378,7 @@
       "url": "https://apply.refline.ch/673276/2253/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:14:37.565Z",
+      "crawledAt": "2026-12-22T10:53:26.036Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -425,7 +429,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:14:37.565Z",
+      "validThrough": "2027-02-04T10:53:26.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -459,7 +463,7 @@
       "url": "https://apply.refline.ch/673276/2257/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:14:37.563Z",
+      "crawledAt": "2026-12-22T10:53:26.034Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -497,7 +501,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:14:37.563Z",
+      "validThrough": "2027-02-18T10:53:26.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -531,7 +535,7 @@
       "url": "https://apply.refline.ch/673276/2258/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.560Z",
+      "crawledAt": "2026-12-22T10:53:26.029Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Lerchenfeldstrasse 5",
@@ -582,7 +586,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:14:37.560Z",
+      "validThrough": "2027-02-18T10:53:26.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +620,7 @@
       "url": "https://apply.refline.ch/673276/2254/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.558Z",
+      "crawledAt": "2026-12-22T10:53:26.026Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -667,7 +671,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:14:37.558Z",
+      "validThrough": "2027-02-05T10:53:26.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -701,7 +705,7 @@
       "url": "https://apply.refline.ch/673276/2199/pub/2/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:14:37.556Z",
+      "crawledAt": "2026-12-22T10:53:26.024Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -776,7 +780,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:14:37.556Z",
+      "validThrough": "2027-01-21T10:53:26.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -810,7 +814,7 @@
       "url": "https://apply.refline.ch/673276/2197/pub/3/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:14:37.553Z",
+      "crawledAt": "2026-12-22T10:53:26.020Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Feuerwerkerstrasse 39",
@@ -865,6 +869,9 @@
       "previousSlugsByLocale": {
         "it": [
           "lernende-r-physiklaborant-in-a-empa-thun"
+        ],
+        "en": [
+          "lernende-r-physiklaborant-in-a-empa-thun"
         ]
       },
       "firstSeenAt": "2026-07-07T22:14:30.867Z",
@@ -882,7 +889,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:14:37.553Z",
+      "validThrough": "2027-01-21T10:53:26.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -916,7 +923,7 @@
       "url": "https://apply.refline.ch/673276/2261/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.550Z",
+      "crawledAt": "2026-12-22T10:53:26.017Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Feuerwerkerstrasse 39",
@@ -967,7 +974,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:14:37.550Z",
+      "validThrough": "2027-03-02T10:53:26.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1001,7 +1008,7 @@
       "url": "https://apply.refline.ch/673276/2260/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.548Z",
+      "crawledAt": "2026-12-22T10:53:26.014Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1053,7 +1060,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:14:37.548Z",
+      "validThrough": "2027-02-25T10:53:26.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1087,7 +1094,7 @@
       "url": "https://apply.refline.ch/673276/2259/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.545Z",
+      "crawledAt": "2026-12-22T10:53:26.010Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1138,7 +1145,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:14:37.545Z",
+      "validThrough": "2027-02-23T10:53:26.010Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1172,7 +1179,7 @@
       "url": "https://apply.refline.ch/673276/2262/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:14:37.541Z",
+      "crawledAt": "2026-12-22T10:53:26.006Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1223,7 +1230,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:14:37.541Z",
+      "validThrough": "2027-03-07T10:53:26.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1257,7 +1264,7 @@
       "url": "https://apply.refline.ch/673276/2263/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.538Z",
+      "crawledAt": "2026-12-22T10:53:26.003Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1305,7 +1312,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T22:14:37.538Z",
+      "validThrough": "2027-03-08T10:53:26.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1339,7 +1346,7 @@
       "url": "https://apply.refline.ch/673276/2264/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.535Z",
+      "crawledAt": "2026-12-22T10:53:26.000Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Lerchenfeldstrasse 5",
@@ -1390,7 +1397,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T22:14:37.535Z",
+      "validThrough": "2027-03-09T10:53:26.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1424,7 +1431,7 @@
       "url": "https://apply.refline.ch/673276/2270/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.532Z",
+      "crawledAt": "2026-12-22T10:53:25.998Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1475,7 +1482,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T22:14:37.532Z",
+      "validThrough": "2027-03-14T10:53:25.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1516,7 @@
       "url": "https://apply.refline.ch/673276/2271/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.529Z",
+      "crawledAt": "2026-12-22T10:53:25.994Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Lerchenfeldstrasse 5",
@@ -1560,7 +1567,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:14:37.529Z",
+      "validThrough": "2027-03-15T10:53:25.994Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1594,7 +1601,7 @@
       "url": "https://apply.refline.ch/673276/2220/pub/5/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:14:37.525Z",
+      "crawledAt": "2026-12-22T10:53:25.991Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1645,7 +1652,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:14:37.525Z",
+      "validThrough": "2027-01-21T10:53:25.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1679,7 +1686,7 @@
       "url": "https://apply.refline.ch/673276/2272/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.522Z",
+      "crawledAt": "2026-12-22T10:53:25.987Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Feuerwerkerstrasse 39",
@@ -1730,7 +1737,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:14:37.522Z",
+      "validThrough": "2027-03-15T10:53:25.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1764,7 +1771,7 @@
       "url": "https://apply.refline.ch/673276/2275/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.517Z",
+      "crawledAt": "2026-12-22T10:53:25.976Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Lerchenfeldstrasse 5",
@@ -1815,7 +1822,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:14:37.517Z",
+      "validThrough": "2027-03-19T10:53:25.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1841,7 +1848,7 @@
       "descriptionByLocale": {
         "it": "La scienza dei materiali e la tecnologia sono la nostra passione. Con la nostra ricerca all'avanguardia, i circa 1.100 dipendenti di Empa danno un contributo essenziale al benessere della società per un futuro che vale la pena di vivere. Empa è un'istituzione di ricerca del dominio ETH.\n\nPostDoc nella sintesi dei materiali elettrocalorici\n\nPer un Asia Sud-Est – Concessione congiunta Europa presso il Laboratorio per Polimeri Funzionali , stiamo cercando un ricercatore Postdoctoral motivato.\n\nI tuoi compiti\n\nSi lavorerà su un progetto di ricerca nel campo dei nuovi materiali elastici dielettrici. L'accento sarà sulla sintetizzazione di polimeri, elastomeri e compositi appositamente progettati con una migliore risposta elettrocalorica. Si unirà a un team forte in prima linea di sviluppo dei materiali elastomerici.\n\nIl tuo profilo\n\nSiamo alla ricerca di un candidato altamente motivato con un forte background nel sintetizzare polimeri dielettrici, comprovata esperienza in elettrocalorico, e la capacità di prosperare in un ambiente di ricerca multidisciplinare. I candidati devono possedere un dottorato ottenuto negli ultimi tre anni e dimostrare la competenza in inglese parlato e scritto. Le precedenti esperienze pratiche e un forte record di pubblicazione negli elettrocalorici sono obbligatori; le applicazioni che non soddisfano questo requisito specifico non saranno considerate.\n\nLa nostra offerta\n\nStiamo offrendo un ambiente di ricerca moderno e un'eccellente infrastruttura. Il lavoro sarà svolto presso Empa Dübendorf sotto la supervisione del Prof. Dorina Opris. La durata prevista del progetto è inizialmente di un anno, con la possibilità di ulteriore estensione.\n\nAdottiamo una cultura di inclusione e rispetto. Accogliamo tutti coloro che sono interessati ad attività innovative, sostenibili e significative. Il nostro impegno è documentato nel nostro Piano d'azione per la Diversità e si riferisce a obiettivi specifici, implementati e ulteriormente sviluppati regolarmente.\n\nNon soddisfa ogni singolo requisito? Siamo consapevoli che in particolare le donne e gli individui provenienti da background minoritari spesso esitano ad applicare a meno che non soddisfino ogni esigenza. Tuttavia, apprezziamo anche la motivazione, l'impegno e la volontà di imparare. Se vi vedete in questo ruolo, ci piacerebbe ricevere la vostra applicazione qualificata, anche se non soddisfate il 100% dei requisiti.\n\nNon vediamo l'ora di ricevere la tua applicazione online completa, tra cui una lettera di motivazione, CV, certificati, diplomi con trascrizioni, file pdf del tuo lavoro di dottorato e dettagli di contatto di due persone di riferimento. Si prega di inviare questi esclusivamente tramite il nostro portale di lavoro. Le domande per e-mail e per posta non saranno considerate.",
         "en": "Materials science and technology are our passion. With our cutting-edge research, Empa's around 1,100 employees make essential contributions to the well-being of society for a future worth living. Empa is a research institution of the ETH Domain.\n\nPostDoc in the synthesis of electrocaloric materials\n\nFor a Southeast Asia – Europe Joint grant at the Laboratory for Functional Polymers , we are searching for a motivated Postdoctoral Researcher.\n\nYour tasks\n\nYou will work on a research project in the field of novel dielectric elastic materials. The emphasis will be on synthesizing specially designed polymers, elastomers, and composites with improved electrocaloric response. You will join a strong team at the forefront of elastomeric materials development.\n\nYour profile\n\nWe are seeking a highly motivated candidate with a strong background in synthesizing dielectric polymers, proven expertise in electrocalorics, and the ability to thrive in a multidisciplinary research environment. Applicants must hold a PhD obtained within the past three years and demonstrate proficiency in spoken and written English. Prior hands-on experience and a strong publication record in electrocalorics are mandatory ; applications that do not meet this specific requirement will not be considered.\n\nOur offer\n\nWe are offering a modern research environment and excellent infrastructure. The work will be carried out at Empa Dübendorf under the supervision of Prof. Dorina Opris. The planned project duration is initially one year, with the possibility of further extension.\n\nWe foster a culture of inclusion and respect. We welcome all people who are interested in innovative, sustainable and meaningful activities. Our commitment is documented in our Diversity Action Plan and refers to specific goals, which are implemented and further developed on a regular basis.\n\nYou don't meet every single requirement? We are aware that particularly women and individuals from minority backgrounds often hesitate to apply unless they meet every requirement. However, we also value motivation, commitment and a willingness to learn. If you see yourself in this role, we would love to receive your qualified application, even if you don't meet 100% of the requirements.\n\nWe look forward to receiving your complete online application including a letter of motivation, CV, certificates, diplomas with transcripts, pdf file of your PhD work, and contact details of two reference persons. Please submit these exclusively via our job portal. Applications by e-mail and by post will not be considered.",
-        "de": "Materialwissenschaft und Technologie sind unsere Leidenschaft. Mit unserer Spitzenforschung leisten die rund 1.100 Mitarbeiter der Empa wesentliche Beiträge zum Wohl der Gesellschaft für eine lebenswerte Zukunft. Die Empa ist eine Forschungseinrichtung des ETH-Bereichs.\n\nPostDoc bei der Synthese elektrokalorischer Materialien\n\nFür ein Joint Grant Südostasien – Europa am Laboratory for Functional Polymers suchen wir einen motivierten Postdoktoranden.\n\nIhre Aufgaben\n\nSie arbeiten an einem Forschungsprojekt im Bereich neuartiger dielektrischer elastischer Materialien. Der Schwerpunkt wird auf der Synthese von speziell entwickelten Polymeren, Elastomeren und Kompositen mit verbesserter elektrokalorischer Reaktion liegen. Sie werden sich einem starken Team anschließen, das an der Spitze der Entwicklung von Elastomermaterialien steht.\n\nDein Profil\n\nWir suchen einen hochmotivierten Kandidaten mit einem starken Hintergrund in der Synthese dielektrischer Polymere, ausgewiesener Expertise in der Elektrokalorik und der Fähigkeit, in einem multidisziplinären Forschungsumfeld zu gedeihen. Bewerber müssen einen Doktortitel besitzen, der in den letzten drei Jahren erworben wurde, und Kenntnisse in gesprochenem und schriftlichem Englisch nachweisen. Vorherige praktische Erfahrungen und eine starke Publikationsbilanz in der Elektrokalorik sind obligatorisch; Anwendungen, die diese spezifische Anforderung nicht erfüllen, werden nicht berücksichtigt.\n\nUnser Angebot\n\nWir bieten ein modernes Forschungsumfeld und eine hervorragende Infrastruktur. Die Arbeiten werden an der Empa Dübendorf unter der Leitung von Prof. Dorina Opris. Die geplante Projektdauer beträgt zunächst ein Jahr, mit der Möglichkeit einer weiteren Verlängerung.\n\nWir fördern eine Kultur der Inklusion und des Respekts. Wir begrüßen alle Menschen, die sich für innovative, nachhaltige und sinnvolle Aktivitäten interessieren. Unser Engagement ist in unserem Diversity-Aktionsplan dokumentiert und bezieht sich auf konkrete Ziele, die regelmäßig umgesetzt und weiterentwickelt werden.\n\nSie erfüllen nicht alle \n• Anforderungen? Wir sind uns bewusst, dass insbesondere Frauen und Personen mit Minderheitenhintergrund oft zögern, sich zu bewerben, wenn sie nicht alle \n• Anforderungen erfüllen. Wir legen aber auch Wert auf Motivation, Engagement und Lernbereitschaft. Wenn Sie sich in dieser Rolle sehen, würden wir uns freuen, wenn Sie Ihre qualifizierte Bewerbung erhalten, auch wenn Sie nicht 100% der \n• Anforderungen erfüllen.\n\nWir freuen uns auf Ihre vollständige Online-Bewerbung mit einem Motivationsschreiben, Lebenslauf, Zertifikaten, Diplomen mit Transkripten, PDF-Datei Ihrer Doktorarbeit und Kontaktdaten von zwei Referenzpersonen. Bitte senden Sie diese ausschließlich über unser Jobportal. Bewerbungen per E-Mail und Post werden nicht berücksichtigt.",
+        "de": "Materialwissenschaft und Technologie sind unsere Leidenschaft. Mit unserer Spitzenforschung leisten die rund 1.100 Mitarbeiter der Empa wesentliche Beiträge zum Wohl der Gesellschaft für eine lebenswerte Zukunft. Die Empa ist eine Forschungseinrichtung des ETH-Bereichs.\n\nPostDoc bei der Synthese elektrokalorischer Materialien\n\nFür ein Joint Grant Südostasien – Europa am Laboratory for Functional Polymers suchen wir einen motivierten Postdoktoranden.\n\nIhre Aufgaben\n\nSie arbeiten an einem Forschungsprojekt im Bereich neuartiger dielektrischer elastischer Materialien. Der Schwerpunkt wird auf der Synthese von speziell entwickelten Polymeren, Elastomeren und Kompositen mit verbesserter elektrokalorischer Reaktion liegen. Sie werden sich einem starken Team anschließen, das an der Spitze der Entwicklung von Elastomermaterialien steht.\n\nDein Profil\n\nWir suchen einen hochmotivierten Kandidaten mit einem starken Hintergrund in der Synthese dielektrischer Polymere, ausgewiesener Expertise in der Elektrokalorik und der Fähigkeit, in einem multidisziplinären Forschungsumfeld zu gedeihen. Bewerber müssen einen Doktortitel besitzen, der in den letzten drei Jahren erworben wurde, und Kenntnisse in gesprochenem und schriftlichem Englisch nachweisen. Vorherige praktische Erfahrungen und eine starke Publikationsbilanz in der Elektrokalorik sind obligatorisch; Anwendungen, die diese spezifische Anforderung nicht erfüllen, werden nicht berücksichtigt.\n\nUnser Angebot\n\nWir bieten ein modernes Forschungsumfeld und eine hervorragende Infrastruktur. Die Arbeiten werden an der Empa Dübendorf unter der Leitung von Prof. Dorina Opris. Die geplante Projektdauer beträgt zunächst ein Jahr, mit der Möglichkeit einer weiteren Verlängerung.\n\nWir fördern eine Kultur der Inklusion und des Respekts. Wir begrüßen alle Menschen, die sich für innovative, nachhaltige und sinnvolle Aktivitäten interessieren. Unser Engagement ist in unserem Diversity-Aktionsplan dokumentiert und bezieht sich auf konkrete Ziele, die regelmäßig umgesetzt und weiterentwickelt werden.\n\nSie erfüllen nicht alle\n• Anforderungen? Wir sind uns bewusst, dass insbesondere Frauen und Personen mit Minderheitenhintergrund oft zögern, sich zu bewerben, wenn sie nicht alle\n• Anforderungen erfüllen. Wir legen aber auch Wert auf Motivation, Engagement und Lernbereitschaft. Wenn Sie sich in dieser Rolle sehen, würden wir uns freuen, wenn Sie Ihre qualifizierte Bewerbung erhalten, auch wenn Sie nicht 100% der\n• Anforderungen erfüllen.\n\nWir freuen uns auf Ihre vollständige Online-Bewerbung mit einem Motivationsschreiben, Lebenslauf, Zertifikaten, Diplomen mit Transkripten, PDF-Datei Ihrer Doktorarbeit und Kontaktdaten von zwei Referenzpersonen. Bitte senden Sie diese ausschließlich über unser Jobportal. Bewerbungen per E-Mail und Post werden nicht berücksichtigt.",
         "fr": "La science et la technologie des matériaux sont notre passion. Grâce à nos recherches de pointe, les quelque 1 100 employés d'Empa apportent une contribution essentielle au bien-être de la société pour un avenir digne d'être vécu. Empa est une institution de recherche du domaine ETH.\n\nPostDoc dans la synthèse des matériaux électrocaloriques\n\nPour une bourse conjointe Asie du Sud-Est – Europe au Laboratoire des polymères fonctionnels , nous recherchons un chercheur postdoctoral motivé.\n\nVos tâches\n\nVous travaillerez sur un projet de recherche dans le domaine des nouveaux matériaux élastiques diélectriques. L'accent sera mis sur la synthèse de polymères, élastomères et composites spécialement conçus avec une réponse électrocalorique améliorée. Vous rejoindrez une équipe forte à l'avant-garde du développement de matériaux élastomériques.\n\nVotre profil\n\nNous recherchons un candidat hautement motivé ayant une solide expérience en synthèse des polymères diélectriques, une expertise éprouvée en électrocalorique et la capacité de prospérer dans un environnement de recherche multidisciplinaire. Les candidats doivent détenir un doctorat obtenu au cours des trois dernières années et démontrer leur compétence en anglais parlé et écrit. Une expérience pratique antérieure et une solide publication en électrocalorique sont obligatoires ; les demandes qui ne répondent pas à cette exigence spécifique ne seront pas prises en considération.\n\nNotre offre\n\nNous offrons un environnement de recherche moderne et une excellente infrastructure. Les travaux seront effectués à Empa Dübendorf sous la supervision du Prof. Dorina Opris. La durée prévue du projet est initialement d'un an, avec possibilité de prolongation.\n\nNous favorisons une culture d'inclusion et de respect. Nous accueillons toutes les personnes qui s'intéressent à des activités novatrices, durables et significatives. Notre engagement est documenté dans notre Plan d'action sur la diversité et fait référence à des objectifs précis, qui sont mis en oeuvre et développés régulièrement.\n\nTu ne réponds pas à toutes les exigences ? Nous sommes conscients que, particulièrement, les femmes et les personnes issues de minorités hésitent souvent à présenter une demande à moins qu'elles ne répondent à toutes les exigences. Cependant, nous apprécions aussi la motivation, l'engagement et la volonté d'apprendre. Si vous vous voyez dans ce rôle, nous aimerions recevoir votre candidature qualifiée, même si vous ne répondez pas à 100% des exigences.\n\nNous avons hâte de recevoir votre candidature en ligne complète, y compris une lettre de motivation, CV, certificats, diplômes avec transcriptions, fichier pdf de votre travail de doctorat, et coordonnées de deux personnes de référence. Veuillez les soumettre exclusivement via notre portail d'emploi. Les demandes par courrier électronique et par la poste ne seront pas prises en considération."
       },
       "location": "Dübendorf",
@@ -1849,7 +1856,7 @@
       "url": "https://apply.refline.ch/673276/2276/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:14:37.513Z",
+      "crawledAt": "2026-12-22T10:53:25.971Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1871,6 +1878,9 @@
       "jobReqId": "2276",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf"
@@ -1882,9 +1892,6 @@
           "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf"
         ]
       },
-      "previousSlugs": [
-        "postdoc-in-the-synthesis-of-electrocaloric-materials-empa-dubendorf"
-      ],
       "firstSeenAt": "2026-12-21T10:55:04.107Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1900,7 +1907,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:14:37.513Z",
+      "validThrough": "2027-03-19T10:53:25.971Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zermatt-bergbahnen",
-  "assembledAt": "2026-12-20T23:00:33.912Z",
-  "runId": "50691035904",
+  "assembledAt": "2026-12-22T10:52:52.234Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "zermatt-bergbahnen-8e7bf31f6cd3",
@@ -49,7 +49,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/sales-project-manager_job_5323696",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:26.611Z",
+      "crawledAt": "2026-12-22T10:52:48.017Z",
       "requirementsByLocale": {
         "it": [
           "Formazione completata in Marketing/Vendite, economia aziendale o turismo",
@@ -82,6 +82,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "sales-project-manager-zermatt-zermatt-bergbahnen"
+        ],
+        "fr": [
           "sales-project-manager-zermatt-zermatt-bergbahnen"
         ]
       },
@@ -116,7 +119,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T23:00:26.611Z",
+      "validThrough": "2027-03-16T10:52:48.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -165,12 +168,18 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/kuechenchef-kuechenchefin-im-tagesbetrieb_job_5225639",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:25.944Z",
+      "crawledAt": "2026-12-22T10:52:47.610Z",
       "previousSlugs": [
         "kuchenchef-kuchenchefin-im-tagesbetrieb-zermatt-zermatt-bergbahnen"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "kuchenchef-kuchenchefin-im-tagesbetrieb-zermatt-zermatt-bergbahnen"
+        ],
+        "en": [
+          "kuchenchef-kuchenchefin-im-tagesbetrieb-zermatt-zermatt-bergbahnen"
+        ],
+        "fr": [
           "kuchenchef-kuchenchefin-im-tagesbetrieb-zermatt-zermatt-bergbahnen"
         ]
       },
@@ -205,7 +214,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T23:00:25.944Z",
+      "validThrough": "2027-01-21T10:52:47.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -254,12 +263,18 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-metallbauer-in-efz_job_4602024",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:25.291Z",
+      "crawledAt": "2026-12-22T10:52:47.098Z",
       "previousSlugs": [
         "lehrstelle-metallbauer-in-efz-zermatt-zermatt-bergbahnen"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-metallbauer-in-efz-zermatt-zermatt-bergbahnen"
+        ],
+        "en": [
+          "lehrstelle-metallbauer-in-efz-zermatt-zermatt-bergbahnen"
+        ],
+        "fr": [
           "lehrstelle-metallbauer-in-efz-zermatt-zermatt-bergbahnen"
         ]
       },
@@ -294,7 +309,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:00:25.291Z",
+      "validThrough": "2027-02-20T10:52:47.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -343,7 +358,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-seilbahnmechatroniker-in-efz_job_3704876",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:24.660Z",
+      "crawledAt": "2026-12-22T10:52:46.636Z",
       "previousSlugs": [
         "lehrstelle-seilbahnmechatroniker-in-efz-zermatt-zermatt-bergbahnen",
         "apprendistato-seilbahnmechatroniker-in-cfc-zermatt-bergbahnen-zermatt"
@@ -391,7 +406,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T23:00:24.660Z",
+      "validThrough": "2027-02-17T10:52:46.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,7 +455,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-polymechaniker-in-produktionsmechaniker-in_job_3700464",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:24.004Z",
+      "crawledAt": "2026-12-22T10:52:46.172Z",
       "previousSlugs": [
         "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-bergbahnen-zermatt",
         "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-zermatt-bergbahnen"
@@ -450,10 +465,12 @@
           "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-zermatt-bergbahnen"
         ],
         "en": [
-          "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-bergbahnen-zermatt"
+          "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-bergbahnen-zermatt",
+          "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-zermatt-bergbahnen"
         ],
         "fr": [
-          "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-bergbahnen-zermatt"
+          "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-bergbahnen-zermatt",
+          "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-zermatt-bergbahnen"
         ]
       },
       "firstSeenAt": "2026-11-21T21:31:16.771Z",
@@ -487,7 +504,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:00:24.004Z",
+      "validThrough": "2027-02-20T10:52:46.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -536,7 +553,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/mitarbeitende-r-unterhalt-revision-gletscherlifte_job_3001261",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:23.344Z",
+      "crawledAt": "2026-12-22T10:52:45.660Z",
       "requirementsByLocale": {
         "it": [
           "Costituisce titolo preferenziale l'esperienza nella costruzione di funivie o impianti",
@@ -573,6 +590,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeitende-r-unterhalt-revision-gletscherlifte-zermatt-zermatt-bergbahnen"
+        ],
+        "en": [
+          "mitarbeitende-r-unterhalt-revision-gletscherlifte-zermatt-zermatt-bergbahnen"
+        ],
+        "fr": [
+          "mitarbeitende-r-unterhalt-revision-gletscherlifte-zermatt-zermatt-bergbahnen"
         ]
       },
       "firstSeenAt": "2026-08-31T17:33:46.526Z",
@@ -606,7 +629,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T23:00:23.344Z",
+      "validThrough": "2027-01-21T10:52:45.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -655,12 +678,18 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/elektroinstallateur-in-efz_job_3001247",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:22.600Z",
+      "crawledAt": "2026-12-22T10:52:45.002Z",
       "previousSlugs": [
         "elektroinstallateur-in-efz-zermatt-zermatt-bergbahnen"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-efz-zermatt-zermatt-bergbahnen"
+        ],
+        "en": [
+          "elektroinstallateur-in-efz-zermatt-zermatt-bergbahnen"
+        ],
+        "fr": [
           "elektroinstallateur-in-efz-zermatt-zermatt-bergbahnen"
         ]
       },
@@ -695,7 +724,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T23:00:22.600Z",
+      "validThrough": "2027-01-21T10:52:45.002Z",
       "validThroughSource": "last-observed-window"
     }
   ]
