@@ -38,7 +38,8 @@ const read = (p: string) => readFileSync(resolve(ROOT, p), 'utf8');
  * single-file uploader that publish-edge-files.mjs runs in the same IT job
  * ("Publish edge files"). Add any new deploy-path script that calls rclone/aws.
  */
-const DEPLOY_R2_SCRIPTS = ['scripts/lib/deploy-it-pages-prep.sh', 'scripts/lib/upload-cdn-file.sh'];
+const IMAGE_WRITER_SCRIPTS = ['scripts/lib/deploy-it-pages-prep.sh', 'scripts/lib/upload-cdn-file.sh'];
+const DEPLOY_R2_SCRIPTS = [...IMAGE_WRITER_SCRIPTS, 'scripts/lib/upload-cdn-json-dir.sh'];
 const IMAGE_LEASE_PROCESS_HELPER = 'scripts/lib/r2-image-lease-process.sh';
 const R2_RELATED_SOURCE_FILES = [...DEPLOY_R2_SCRIPTS, IMAGE_LEASE_PROCESS_HELPER];
 
@@ -124,7 +125,7 @@ describe('static: no rclone/aws call on the deploy path without a time limit', (
   });
 
   it('both image writers source the shared bounded-cancellation helper', () => {
-    for (const file of DEPLOY_R2_SCRIPTS) {
+    for (const file of IMAGE_WRITER_SCRIPTS) {
       expect(read(file), file).toContain('r2-image-lease-process.sh');
     }
     expect(read(IMAGE_LEASE_PROCESS_HELPER)).toContain('_r2_image_lease_stop_timeout()');
@@ -1462,9 +1463,9 @@ describe('static: R2 limits from the environment go through _r2_timeout_s', () =
     });
   }
 
-  it('the validator is byte-identical in every deploy R2 script', () => {
-    const copies = DEPLOY_R2_SCRIPTS.map((f) => r2TimeoutFunction(read(f)));
-    for (const [i, copy] of copies.entries()) expect(copy, `${DEPLOY_R2_SCRIPTS[i]}: _r2_timeout_s not found`).toBeTruthy();
+  it('the validator is byte-identical in every script that reads a limit from the environment', () => {
+    const copies = IMAGE_WRITER_SCRIPTS.map((f) => r2TimeoutFunction(read(f)));
+    for (const [i, copy] of copies.entries()) expect(copy, `${IMAGE_WRITER_SCRIPTS[i]}: _r2_timeout_s not found`).toBeTruthy();
     expect(new Set(copies).size).toBe(1);
   });
 });

@@ -1,5 +1,13 @@
 export const EXPIRED_JOB_EDGE_SCHEMA_VERSION = 1;
-export const EXPIRED_JOB_EDGE_SHARD_COUNT = 128;
+/**
+ * The Worker downloads and parses one whole shard per request, within 2 s. The
+ * IT build has about 1.39 million expired pages: at roughly 3 KB each, 128
+ * shards would weigh 34 MB (181 ms just to parse), 2,048 weigh 2 MB (8 ms).
+ * More shards would cost R2 writes: four locales at four builds a day already
+ * make about one million a month.
+ */
+export const EXPIRED_JOB_EDGE_SHARD_COUNT = 2048;
+export const EXPIRED_JOB_EDGE_SHARD_ID_RE = /^[0-9a-f]{3}$/;
 export const EXPIRED_JOB_EDGE_DATASET_PREFIX = '/edge/expired-jobs/v1';
 export const EXPIRED_JOB_EDGE_BASE_URL = 'https://frontaliereticino.ch';
 
@@ -39,7 +47,7 @@ export function expiredJobEdgeShardId(value) {
     hash ^= byte;
     hash = Math.imul(hash, 0x01000193);
   }
-  return ((hash >>> 0) % EXPIRED_JOB_EDGE_SHARD_COUNT).toString(16).padStart(2, '0');
+  return ((hash >>> 0) % EXPIRED_JOB_EDGE_SHARD_COUNT).toString(16).padStart(3, '0');
 }
 
 /**
@@ -60,7 +68,7 @@ export function isExpiredJobEdgeManifestUsable(manifest, locale) {
     || !manifest.activeSections.every((item) => typeof item === 'string' && /^[a-z][a-z0-9-]*$/.test(item))
     || new Set(manifest.activeSections).size !== manifest.activeSections.length) return false;
   if (!Array.isArray(manifest.shardIds)
-    || !manifest.shardIds.every((item) => /^[0-9a-f]{2}$/.test(item))
+    || !manifest.shardIds.every((item) => EXPIRED_JOB_EDGE_SHARD_ID_RE.test(item))
     || new Set(manifest.shardIds).size !== manifest.shardIds.length) return false;
   if (!manifest.coverage || manifest.coverage.complete !== true) return false;
   if (!Number.isSafeInteger(manifest.shardCount) || manifest.shardCount !== EXPIRED_JOB_EDGE_SHARD_COUNT) return false;

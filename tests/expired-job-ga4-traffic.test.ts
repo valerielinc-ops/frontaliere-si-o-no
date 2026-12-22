@@ -57,6 +57,50 @@ describe('fetchExpiredJobGa4Traffic', () => {
     expect(result.dateRange).toEqual({ startDate: '2026-08-12', endDate: '2026-11-09' });
   });
 
+  /** GA4 stub: `(other)` appears whenever the window is longer than `wholeDays`, unless split by hour. */
+  const ga4With = (wholeDays: number, windows: string[], hourlyIsWhole = true) => async (_url: unknown, init?: RequestInit) => {
+    const { dateRanges: [{ startDate, endDate }], dimensions } = JSON.parse(String(init?.body));
+    const hourly = dimensions.some((dimension: { name: string }) => dimension.name === 'hour');
+    const days = (Date.parse(endDate) - Date.parse(startDate)) / 86_400_000 + 1;
+    windows.push(`${startDate}/${days}${hourly ? '/hour' : ''}`);
+    const rows = [{ dimensionValues: [{ value: `/cerca-lavoro-ticino/${startDate}/` }], metricValues: [{ value: '1' }] }];
+    const other = days > wholeDays && !(hourly && hourlyIsWhole);
+    if (other) rows.push({ dimensionValues: [{ value: '(other)' }], metricValues: [{ value: '194299' }] });
+    return new Response(JSON.stringify({
+      rowCount: rows.length, rows, metadata: other ? { dataLossFromOtherRow: true } : {},
+    }), { status: 200 });
+  };
+  const range = {
+    startDate: '2026-08-12', endDate: '2026-11-09', propertyId: '524485296',
+    now: () => new Date(NOW), getTokenImpl: async () => 'test-token',
+  };
+
+  it('replaces a report with an (other) row by smaller windows that cover every day once', async () => {
+    const windows: string[] = [];
+    const result = await fetchExpiredJobGa4Traffic({ ...range, fetchImpl: ga4With(7, windows) });
+    expect(windows[0]).toBe('2026-08-12/90');
+    expect(windows.slice(1).reduce((sum, window) => sum + Number(window.split('/')[1]), 0)).toBe(90);
+    expect(result.coverage).toMatchObject({ complete: true, returnedRows: 13, reportedRows: 13, windowCount: 13 });
+    expect(Object.keys(result.pages)).toHaveLength(13);
+    expect(Object.keys(result.pages)).not.toContain('/(other)/');
+    expect(result.dateRange).toEqual({ startDate: '2026-08-12', endDate: '2026-11-09' });
+    expect(isExpiredJobGa4EvidenceUsable(result, NOW)).toBe(true);
+  });
+
+  it('reads a day by hour when its daily report still has an (other) row', async () => {
+    const windows: string[] = [];
+    const result = await fetchExpiredJobGa4Traffic({ ...range, fetchImpl: ga4With(0, windows) });
+    expect(windows.filter((window) => window.endsWith('/1/hour'))).toHaveLength(90);
+    expect(result.coverage).toMatchObject({ complete: true, returnedRows: 90, reportedRows: 90, windowCount: 90 });
+  });
+
+  it('stays unusable when even hourly reports carry an (other) row', async () => {
+    const result = await fetchExpiredJobGa4Traffic({ ...range, fetchImpl: ga4With(0, [], false) });
+    expect(result.coverage.complete).toBe(false);
+    expect(result.error).toContain('(other) row in a one-day hourly report');
+    expect(isExpiredJobGa4EvidenceUsable(result, NOW)).toBe(false);
+  });
+
   it('keeps incomplete and failed reports explicitly unusable', async () => {
     const incomplete = await fetchExpiredJobGa4Traffic({
       startDate: '2026-08-12', endDate: '2026-11-09', propertyId: '524485296', now: () => new Date(NOW),

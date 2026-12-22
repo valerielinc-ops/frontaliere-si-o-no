@@ -9,7 +9,8 @@ import {
   parseExpiredJobEdgeSections,
 } from './expired-job-edge-dataset.mjs';
 
-const SHARD_BUFFER_LIMIT = 128 * 1024;
+// Per shard: with every shard open, the buffers hold at most 64 MB.
+const SHARD_BUFFER_LIMIT = 32 * 1024;
 const SECTION_RE = /^[a-z][a-z0-9-]*$/;
 const GENERATION_RE = /^[a-zA-Z0-9._-]{1,80}$/;
 const LOCALE_RE = /^(it|en|de|fr)$/;

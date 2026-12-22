@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   EXPIRED_JOB_EDGE_SCHEMA_VERSION,
   EXPIRED_JOB_EDGE_SHARD_COUNT,
+  EXPIRED_JOB_EDGE_SHARD_ID_RE,
   EXPIRED_JOB_EDGE_DATASET_PREFIX,
   expiredJobEdgeShardId,
   isExpiredJobEdgeManifestUsable,
@@ -30,10 +31,13 @@ describe('expired job edge dataset contracts', () => {
   it('normalizes tracked paths to trailing slash and stable bounded shard IDs', () => {
     expect(normalizeExpiredJobEdgePath('https://frontaliereticino.ch/en/find-jobs-zurich/job?ref=mail'))
       .toBe('/en/find-jobs-zurich/job/');
-    expect(expiredJobEdgeShardId('/en/find-jobs-zurich/job')).toMatch(/^[0-9a-f]{2}$/);
+    expect(expiredJobEdgeShardId('/en/find-jobs-zurich/job')).toMatch(EXPIRED_JOB_EDGE_SHARD_ID_RE);
     expect(expiredJobEdgeShardId('/en/find-jobs-zurich/job/'))
       .toBe(expiredJobEdgeShardId('/en/find-jobs-zurich/job/'));
-    expect(EXPIRED_JOB_EDGE_SHARD_COUNT).toBe(128);
+    expect(EXPIRED_JOB_EDGE_SHARD_COUNT).toBe(2048);
+    const ids = new Set(Array.from({ length: 40_000 }, (_, i) => expiredJobEdgeShardId(`/en/find-jobs-zurich/job-${i}/`)));
+    expect(ids.size).toBe(EXPIRED_JOB_EDGE_SHARD_COUNT);
+    expect([...ids].every((id) => EXPIRED_JOB_EDGE_SHARD_ID_RE.test(id))).toBe(true);
   });
 
   it('parses section rollout values as a safe exact-match allowlist', () => {
