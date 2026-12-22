@@ -870,6 +870,9 @@ async function main(argv = process.argv.slice(2)) {
   try {
     const runnerId = runnerIdFor({ dir });
     const { db } = await initializeSwissRunnerRuntime({ repoRoot: REPO_ROOT, runnerId, version: checkoutVersion() });
+    let contactsCursor = null;
+    let contactsInFlight = null;
+    let nextContactsSweep = 0;
     do {
       // The doctor's summary for the heartbeat: the checks run at most every 30 minutes (and open the issue of a
       // long blocker); a doctor that fails leaves the heartbeat as it was.
@@ -887,7 +890,23 @@ async function main(argv = process.argv.slice(2)) {
         checkStorageUpload: (options) => probeSwissRunnerStorageUpload({ stateRoot: swissRunnerDependencyHome(), ...options }),
         runAgent: (args) => runAgentLocally(args),
       });
-      if (!loop) break;
+      if (result.eligible && !result.leased && !contactsInFlight && Date.now() >= nextContactsSweep) {
+        nextContactsSweep = Date.now() + 5 * 60_000;
+        contactsInFlight = (async () => {
+          const { sweepSubmittedContacts } = await import('./lib/contacts-sweep.mjs');
+          const { getRemoteConfigValueWithinMaxStaleAge } = await import('../../functions/src/remoteConfigSecrets.js');
+          contactsCursor = await sweepSubmittedContacts({
+            db, cursor: contactsCursor, readConfig: getRemoteConfigValueWithinMaxStaleAge,
+            startBroker: () => startCodexBroker({ log: { push() {} } }),
+          });
+        })().catch(() => {
+          console.warn('swiss-runner contacts sweep failed');
+        }).finally(() => { contactsInFlight = null; });
+      }
+      if (!loop) {
+        await contactsInFlight;
+        break;
+      }
       if (!result.leased) await new Promise((resolve) => setTimeout(resolve, intervalMs));
     } while (loop);
     return 0;
