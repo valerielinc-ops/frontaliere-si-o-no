@@ -103,7 +103,7 @@ mergeArticleMetaOverlay('it', {
   [`blog.article.${fixture.id}.body3`]: body(3),
   [`blog.article.${fixture.treatmentId}.title`]: 'Il titolo di prova del treatment',
   [`blog.article.${fixture.treatmentId}.excerpt`]: 'Il lead di prova del treatment.',
-  [`blog.article.${fixture.treatmentId}.body1`]: `## In breve\n\nUn riepilogo scritto dalla redazione.\n\n## Il contesto\n\n${body(1)}`,
+  [`blog.article.${fixture.treatmentId}.body1`]: `### In breve\n\nUn riepilogo scritto dalla redazione.\n\n## Il contesto\n\n${body(1)}`,
   [`blog.article.${fixture.treatmentId}.body2`]: body(2),
   [`blog.article.${fixture.treatmentId}.body3`]: body(3),
   [`blog.article.${fixture.id}.faq`]: JSON.stringify([
@@ -275,6 +275,7 @@ it('relocates the editorial summary, keeps inline slots and emits one consented 
     expect(article.querySelectorAll('h1')).toHaveLength(1);
     expect(follows(title, summary)).toBe(true);
     expect(follows(summary, cover)).toBe(true);
+    expect(summary.querySelector('h2')?.textContent).toBe('In breve');
     expect(summary.textContent).toContain('Un riepilogo scritto dalla redazione.');
     expect(article.querySelector('[data-ft-article-body]')?.textContent).not.toContain('Un riepilogo scritto dalla redazione.');
     expect(summary.querySelector('[data-ad]')).toBeNull();

@@ -565,11 +565,12 @@ export function renderFormattedContent(
  const heading = lines[0].replace(/^####\s+/, '').trim();
  const inlineBody = lines.slice(1).join('\n').trim();
  const headingId = takeUniqueHeadingId(heading, usedHeadingIds);
+ const SummaryHeading = relocation?.startBlock === idx ? 'h2' : 'h4';
  renderedBlocks.push(
  <div key={`h4-${idx}`} className="space-y-1.5">
- <h4 id={headingId} className="text-base font-semibold text-strong mt-3 mb-1 scroll-mt-20">
+ <SummaryHeading id={headingId} className="text-base font-semibold text-strong mt-3 mb-1 scroll-mt-20">
  {renderInlineFormatting(heading, navigators)}
- </h4>
+ </SummaryHeading>
  {renderInlineBodyContent(inlineBody, `h4-${idx}`, navigators)}
  </div>
  );
@@ -583,11 +584,12 @@ export function renderFormattedContent(
  const heading = lines[0].replace(/^###\s+/, '').trim();
  const inlineBody = lines.slice(1).join('\n').trim();
  const headingId = takeUniqueHeadingId(heading, usedHeadingIds);
+ const SummaryHeading = relocation?.startBlock === idx ? 'h2' : 'h3';
  renderedBlocks.push(
  <div key={`h3-${idx}`} className="space-y-1.5">
- <h3 id={headingId} className="text-lg font-semibold font-display text-strong mt-4 mb-1 scroll-mt-20">
+ <SummaryHeading id={headingId} className="text-lg font-semibold font-display text-strong mt-4 mb-1 scroll-mt-20">
  {renderInlineFormatting(heading, navigators)}
- </h3>
+ </SummaryHeading>
  {renderInlineBodyContent(inlineBody, `h3-${idx}`, navigators)}
  </div>
  );

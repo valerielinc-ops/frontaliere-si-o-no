@@ -4,6 +4,8 @@ export const ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE = 'data-ft-article-layout-preview'
 const ARTICLE_LAYOUT_APPLIED_ATTRIBUTE = 'data-ft-article-layout-applied';
 const ARTICLE_LAYOUT_DEADLINE_ATTRIBUTE = 'data-ft-article-layout-deadline';
 const ARTICLE_LAYOUT_PREFIX_BUDGET_MS = 60;
+export const ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE = 'data-ft-layout-summary-origin';
+export const ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE = 'data-ft-layout-summary-heading';
 export const ARTICLE_LAYOUT_VERSION = 'article-detail-layout-v1';
 
 export function isArticleLayoutTreatment(root: Pick<HTMLElement, 'getAttribute'> | undefined): boolean {
@@ -94,19 +96,30 @@ export function renderArticleLayoutPreviewBootstrap(mode: 'direct' | 'prefix' | 
 }
 
 export function renderArticleLayoutPrefixCommit(): string {
- return `<script data-ft-layout-prefix-commit>
+ return `<template ${ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE}="${ARTICLE_LAYOUT_VERSION}"></template><script data-ft-layout-prefix-commit>
 (() => {
  const root = document.documentElement;
  const attribute = ${JSON.stringify(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE)};
  if (root.getAttribute(attribute) !== 'pending') return;
  const deadline = ${JSON.stringify(ARTICLE_LAYOUT_DEADLINE_ATTRIBUTE)};
- const source = document.currentScript?.previousElementSibling;
+ const origin = document.currentScript?.previousElementSibling;
+ const source = origin?.previousElementSibling;
  const heading = document.querySelector('[data-ft-layout-static] [data-ft-layout-header] > h1');
- if (!heading || !source?.hasAttribute('data-ft-layout-summary-source')
+ if (!heading || origin?.getAttribute(${JSON.stringify(ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE)}) !== ${JSON.stringify(ARTICLE_LAYOUT_VERSION)}
+     || !source?.hasAttribute('data-ft-layout-summary-source')
+     || source.closest('article') !== heading.closest('article')
      || performance.now() >= Number(root.getAttribute(deadline))) {
   root.setAttribute(attribute, 'control');
   root.removeAttribute(deadline);
   return;
+ }
+ const sourceHeading = source.firstElementChild;
+ if (sourceHeading && /^H[3-6]$/.test(sourceHeading.tagName)) {
+  const summaryHeading = document.createElement('h2');
+  for (const attribute of sourceHeading.attributes) summaryHeading.setAttribute(attribute.name, attribute.value);
+  summaryHeading.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE)}, sourceHeading.tagName);
+  summaryHeading.append(...sourceHeading.childNodes);
+  sourceHeading.replaceWith(summaryHeading);
  }
  heading.after(source);
  source.removeAttribute('data-ft-layout-summary-source');

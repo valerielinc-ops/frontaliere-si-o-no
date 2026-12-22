@@ -30,6 +30,11 @@ import { cdnDataUrl } from '@/services/cdnDataBase';
 import { fetchArticleOverlay, type OverlayArticle, type OverlaySection } from '@/services/articlesOverlay';
 import { mergeArticleMetaOverlay, mergeRecoveredArticleBody } from '@/services/i18n';
 import { isArticleBodyPlaceholder, needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
+import {
+  ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE,
+  ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE,
+  ARTICLE_LAYOUT_VERSION,
+} from '@/packages/articles/engine/shared/articleLayoutExperiment';
 import { countArticleBodyWords } from '@/services/articleBodySegments';
 import type { Locale } from '@/services/i18n';
 import { articlesApiBase as corpusArticlesApiBase } from '@/services/articlesApiBase';
@@ -446,8 +451,7 @@ function tableMarkdown(el: Element): string | null {
 
 type HeadingRecoveryState = { previousLevel: number | null };
 
-function blockMarkdown(el: Element, headingState?: HeadingRecoveryState): string | null {
-  const tag = el.tagName;
+function blockMarkdown(el: Element, headingState: HeadingRecoveryState, tag = el.tagName): string | null {
   if (tag === 'H2' || tag === 'H3' || tag === 'H4' || tag === 'H5' || tag === 'H6') {
     const text = inlineMarkdown(el).trim();
     if (!text) return null;
@@ -502,13 +506,29 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
   const sections = Array.from(article.children).filter(
     (el) => el.tagName === 'SECTION' && !el.getAttribute('class'),
   );
+  const summaryOriginSelector = `template[${ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE}="${ARTICLE_LAYOUT_VERSION}"]`;
+  const layoutArticle = article.hasAttribute('data-ft-layout-static');
+  const movedSummary = layoutArticle
+    ? article.querySelector(':scope > [data-ft-layout-opening] > [data-ft-layout-header] > [data-ft-layout-summary]')
+    : null;
   const parts: string[] = [];
   const headingState: HeadingRecoveryState = { previousLevel: null };
   for (const section of sections) {
     const blocks: string[] = [];
     for (const child of Array.from(section.children)) {
-      const block = blockMarkdown(child, headingState);
-      if (block) blocks.push(block);
+      // The template stays in bodyN after the visible summary moves to the header.
+      const inlineSummary = layoutArticle && child.matches('div[data-ft-layout-summary-source]')
+        && child.nextElementSibling?.matches(summaryOriginSelector);
+      const movedSummaryOrigin = layoutArticle && child.matches(summaryOriginSelector)
+        && !child.previousElementSibling?.matches('div[data-ft-layout-summary-source]');
+      const summary = inlineSummary ? child : movedSummaryOrigin ? movedSummary : null;
+      for (const element of summary ? Array.from(summary.children) : [child]) {
+        const sourceTag = movedSummaryOrigin && element === movedSummary?.firstElementChild
+          ? element.getAttribute(ARTICLE_LAYOUT_SUMMARY_HEADING_ATTRIBUTE) : null;
+        const tag = sourceTag && /^H[3-6]$/.test(sourceTag) ? sourceTag : element.tagName;
+        const block = blockMarkdown(element, headingState, tag);
+        if (block) blocks.push(block);
+      }
     }
     const text = blocks.join('\n\n').trim();
     if (text) parts.push(text);
