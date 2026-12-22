@@ -95,18 +95,19 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
   const remember = async (list) => {
     if (list?.length) await deps.article.rememberSuperseded?.(list, todayIso);
   };
+  const profile = deps.env?.SOCIAL_LONG_CUT_WEEKDAY === 'sun' && isoWeekday(todayIso) === 7 ? 'long' : 'standard';
   const result = await buildArticleScript({
     candidates,
     recent,
     day,
     // the run date: the writer and the reviewer are told it, and a past deadline told as current stops the article
     today: todayIso,
-    profile: deps.env?.SOCIAL_LONG_CUT_WEEKDAY === 'sun' && isoWeekday(todayIso) === 7 ? 'long' : 'standard',
+    profile,
     fetchSource: deps.article.fetchSource,
     topSearchQuery: deps.article.topSearchQuery,
     generate: deps.article.generate,
     verify: deps.article.verify,
-    prompt: deps.article.prompt,
+    prompt: profile === 'long' ? undefined : deps.article.prompt,
     // the day's ceiling of model calls (writer + reviewer); absent = the default of buildArticleScript
     maxModelCalls: deps.article.maxModelCalls,
     log,

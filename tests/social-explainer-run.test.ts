@@ -238,7 +238,7 @@ describe('taglio lungo domenicale', () => {
     const generate = vi.fn(async () => JSON.stringify(script));
     const passage = text.split(/\n+/).find((line) => line.length > 40)!.slice(0, 90);
     Object.assign(world.deps.article, {
-      prompt: undefined,
+      prompt,
       fetchSource: async () => ({ title: 'Bonus bici', text }),
       generate,
       verify: async (messages: { content: string }[]) => JSON.stringify({
@@ -257,6 +257,10 @@ describe('taglio lungo domenicale', () => {
     const world = articleWorld({ extraScenes });
     const result = await run(world, sunday);
     expect(result.results[0], JSON.stringify(result.results[0])).toMatchObject({ status: 'queued' });
+    expect(world.generate).toHaveBeenCalledWith(
+      expect.arrayContaining([expect.objectContaining({ content: expect.stringContaining('deve durare da 80 a 88 secondi') })]),
+      expect.anything(),
+    );
     const manifest = world.manifests.get('article-2026-12-16');
     expect(manifest).toMatchObject({ profile: 'long', script: { profile: 'long' }, video: { durationMs: 84_000 } });
     expect(manifest.script.scenes).toHaveLength(9 + extraScenes);
