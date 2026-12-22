@@ -1079,6 +1079,13 @@ describe('discovery rules repaired in code', () => {
     expect(repairDiscovery(long, 'domanda')[1].say).toBe(`${DISCOVERY_OUTRO.lead} Controlla con calma la tua busta paga prima della fine di gennaio.`);
   });
 
+  it('drops a question left beside «Mandalo a» and never exceeds the words of a scene', () => {
+    const asking = [scenes[0], { type: 'outro', say: 'Mandalo a chi cerca il bonus. Lo sai?', show: { question: 'Mandalo a un collega' } }];
+    expect(repairDiscovery(asking, 'domanda')[1]).toMatchObject({ say: 'Mandalo a chi cerca il bonus.', show: { question: 'Mandalo a un collega' } });
+    const long = [scenes[0], { type: 'outro', say: `${'parola '.repeat(46)}fine.`, show: {} }];
+    expect(repairDiscovery(long, 'domanda')[1].say.split(' ').length).toBeLessThanOrEqual(48);
+  });
+
   it('keeps a quiz, a closing card that already sends the video on and a last scene that is not an outro', () => {
     const own = [scenes[0], { type: 'outro', say: 'Mandalo a un collega.', show: { question: 'Mandalo a un collega' } }];
     expect(repairDiscovery(own, 'quiz')).toEqual(own);
@@ -1092,5 +1099,12 @@ describe('discovery rules repaired in code', () => {
     expect(source.truncated).toBe(true);
     expect(source.text.length).toBeLessThanOrEqual(SOURCE_MAX_CHARS);
     expect(source.text.length).toBeGreaterThan(9000);
+  });
+});
+
+describe('spoken job role', () => {
+  it('never keeps a bracket the workload cut left open', () => {
+    expect(shortJobRole('Impiegata amministrativa (grado d’impiego 50%)')?.role).toBe('impiegata amministrativa');
+    expect(shortJobRole('Impiegato contabile (con esperienza nel settore fiduciario svizzero)')?.role).not.toContain('(');
   });
 });

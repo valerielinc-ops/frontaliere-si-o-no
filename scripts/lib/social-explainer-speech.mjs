@@ -212,7 +212,8 @@ export function shortJobRole(title, { maxWords = 6, requireTrade = true, company
     .replace(/^[\s,;:–—-]+|[\s,;:–—-]+$/gu, '');
   let words = t.split(' ').filter(Boolean);
   if (words.length > maxWords) words = words.slice(0, maxWords);
-  t = dropDanglingWords(words.join(' ')).replace(/[,;:\s-]+$/u, '');
+  // a bracket left open by the workload cut or by the word limit («(grado d’impiego») goes with what follows it
+  t = dropDanglingWords(words.join(' ').replace(/\s*[([][^()[\]]*$/u, '')).replace(/[,;:\s-]+$/u, '');
   if (t.length < 4 || NOT_A_VACANCY.test(t)) return null;
   // «Permanente 2026»: a contract and a year, not a trade — the job is skipped, whoever the employer is
   if (requireTrade && !namesAJob(t)) return null;

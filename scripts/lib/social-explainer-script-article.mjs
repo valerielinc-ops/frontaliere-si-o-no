@@ -516,18 +516,19 @@ export function checkArticleScript(script, source, { hooks, hookChoice, today = 
 /** Closing card of an article video when the model did not write its own «Mandalo a». */
 export const DISCOVERY_OUTRO = Object.freeze({ question: 'Mandalo a chi fa il frontaliere', lead: 'Mandalo a chi fa il frontaliere.', closing: 'Trovi l’articolo sul sito.' });
 const SENDS_ON = /\bmandalo a\s/iu;
-const spokenWords = (say) => String(say ?? '').split(/\s+/u).filter(Boolean).length;
 
 /**
- * The fixed closing line, keeping the model's own statements when that stays closest to the length it wrote: the whole
- * script has a word floor and ceiling, so the repair must not move the total more than it has to. Questions are dropped.
+ * The closing line without its questions. A line that already sends the video on keeps the model's words; otherwise the
+ * fixed sentence goes first, in the form closest to the length the model wrote: the whole script has a word floor and
+ * ceiling, and a scene has its own.
  */
 function closingSay(say) {
   const kept = spokenSentences(say).filter((sentence) => !sentence.includes('?'));
-  const candidates = [[DISCOVERY_OUTRO.lead, ...kept], [DISCOVERY_OUTRO.lead, DISCOVERY_OUTRO.closing], [DISCOVERY_OUTRO.lead]]
+  const candidates = (SENDS_ON.test(kept.join(' ')) ? [kept] : [[DISCOVERY_OUTRO.lead, ...kept], [DISCOVERY_OUTRO.lead, DISCOVERY_OUTRO.closing], [DISCOVERY_OUTRO.lead]])
     .map((sentences) => sentences.join(' '));
-  const distance = (candidate) => Math.abs(spokenWords(candidate) - spokenWords(say));
-  return candidates.reduce((best, candidate) => (distance(candidate) < distance(best) ? candidate : best));
+  const fitting = candidates.filter((candidate) => countWords(candidate) <= KIT_LIMITS.sayWords.max);
+  const distance = (candidate) => Math.abs(countWords(candidate) - countWords(say));
+  return (fitting.length ? fitting : [DISCOVERY_OUTRO.lead]).reduce((best, candidate) => (distance(candidate) < distance(best) ? candidate : best));
 }
 
 /**
@@ -541,13 +542,10 @@ export function repairDiscovery(scenes, hookFamily) {
       const { options, wrong, ...show } = scene.show ?? {};
       return { ...scene, show };
     }
-    if (i === scenes.length - 1 && scene.type === 'outro'
-        && !(/^mandalo a\s/iu.test(scene.show?.question ?? '') && SENDS_ON.test(scene.say ?? ''))) {
-      return {
-        ...scene,
-        say: SENDS_ON.test(scene.say ?? '') ? scene.say : closingSay(scene.say),
-        show: { ...scene.show, question: DISCOVERY_OUTRO.question },
-      };
+    if (i === scenes.length - 1 && scene.type === 'outro') {
+      const invites = /^mandalo a\s/iu.test(scene.show?.question ?? '');
+      if (invites && SENDS_ON.test(scene.say ?? '') && !String(scene.say).includes('?')) return scene;
+      return { ...scene, say: closingSay(scene.say), show: invites ? scene.show : { ...scene.show, question: DISCOVERY_OUTRO.question } };
     }
     return scene;
   });
