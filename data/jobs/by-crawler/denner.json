@@ -16426,7 +16426,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-nidau",
         "en": "deputy-branch-manager-denner-nidau",
-        "de": "stv-filialleiter-in-denner",
+        "de": "stv-filialleiter-in-denner-ci8hvj",
         "fr": "responsable-adjoint-e-de-filiale-denner-nidau"
       },
       "company": "Denner",
@@ -16484,8 +16484,7 @@
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-4",
         "stv-filialleiter-in-denner-nidau",
-        "stv-filialleiter-in-denner-3",
-        "stv-filialleiter-in-denner-ci8hvj"
+        "stv-filialleiter-in-denner-3"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -16499,8 +16498,8 @@
           "stv-filialleiter-in-denner"
         ],
         "de": [
-          "stv-filialleiter-in-denner-ci8hvj",
-          "stv-filialleiter-in-denner-nidau"
+          "stv-filialleiter-in-denner-nidau",
+          "stv-filialleiter-in-denner"
         ],
         "fr": [
           "stv-filialleiter-in-denner-nidau",
@@ -16508,7 +16507,6 @@
         ]
       },
       "firstSeenAt": "2026-06-17T13:34:18.916Z",
-      "needsRetranslation": true,
       "experienceLevel": "senior",
       "salaryMin": 109000,
       "salaryMax": 167000,
@@ -16525,7 +16523,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-21T22:12:49.223Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-f7d185b10ee4",

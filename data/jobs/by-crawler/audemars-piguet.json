@@ -2348,7 +2348,6 @@
           "mom-manufacturing-operations-management-expert-audemars-piguet-le-brassus-vaud-switzerland"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-10-22T21:25:09.443Z",
       "salaryMin": 68000,
       "salaryMax": 92000,
@@ -2366,8 +2365,7 @@
       "streetAddress": "Le Brassus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T11:43:06.345Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "audemars-piguet-a5ae36bc83b0",

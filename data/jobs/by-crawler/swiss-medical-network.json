@@ -376,7 +376,9 @@
       },
       "slugByLocale": {
         "de": "ergotherapeutmain-swiss-medical-network-genolier",
-        "fr": "ergotherapeute-main-swiss-medical-network"
+        "fr": "ergotherapeute-main-swiss-medical-network",
+        "it": "ergotherapeute-main-swiss-medical-network",
+        "en": "ergotherapeute-main-swiss-medical-network"
       },
       "slug": "ergotherapeute-main-swiss-medical-network",
       "category": "healthcare",
@@ -393,14 +395,14 @@
         "location": "Genolier"
       },
       "sourceLang": "fr",
-      "previousSlugs": [
-        "ergotherapeute-main-swiss-medical-network"
-      ],
       "previousSlugsByLocale": {
         "de": [
           "ergotherapeute-main-swiss-medical-network"
         ]
       },
+      "previousSlugs": [
+        "ergotherapeute-main-swiss-medical-network"
+      ],
       "firstSeenAt": "2026-12-21T21:04:17.358Z",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -761,10 +763,9 @@
           "hr-administration-agent-swiss-medical-network"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2504,
-      "retranslationAttempts": 10,
+      "retranslationAttempts": 11,
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:02:05.128Z",
@@ -782,7 +783,8 @@
           "maxValue": 111500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000167609782-assistant-e-technique-bloc-operatoire",
@@ -5238,10 +5240,9 @@
           "team-lead-hr-administration-payroll-de-swiss-medical-network"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2859,
-      "retranslationAttempts": 10,
+      "retranslationAttempts": 11,
       "firstSeenAt": "2026-10-08T09:16:14.363Z",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T22:02:05.332Z",
@@ -5259,7 +5260,8 @@
           "maxValue": 154000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162489230-team-lead-administration-payroll-it",
@@ -5386,10 +5388,6 @@
         "location": "Chiasso"
       },
       "sourceLang": "de",
-      "previousSlugs": [
-        "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso",
-        "team-lead-hr-administration-payroll-it-swiss-medical-network"
-      ],
       "previousSlugsByLocale": {
         "en": [
           "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso"
@@ -5402,10 +5400,13 @@
           "team-lead-hr-administration-payroll-it-swiss-medical-network"
         ]
       },
-      "needsRetranslation": true,
+      "previousSlugs": [
+        "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso",
+        "team-lead-hr-administration-payroll-it-swiss-medical-network"
+      ],
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2871,
-      "retranslationAttempts": 10,
+      "retranslationAttempts": 11,
       "firstSeenAt": "2026-11-11T21:22:44.865Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:02:05.337Z",
@@ -5423,7 +5424,8 @@
           "maxValue": 103000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162484702-apprenti-e-cuisinier-ere-cfc-saint-imier-",

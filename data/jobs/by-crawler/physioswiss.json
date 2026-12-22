@@ -19827,21 +19827,35 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/165378/physiotherapeutin-physiotherapeut-50-100/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "physiotherapeutin-physiotherapeut-50-100-8910-affoltern-am-albis-physioswiss-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeutin-physiotherapeut-50-100-8910-affoltern-am-albis-physioswiss-ch"
+          "physiotherapeutin-physiotherapeut-50-100-8910-affoltern-am-albis-physioswiss-ch",
+          "physiotherapeutin-physiotherapeut-50-100-physio-swiss-affoltern-am-albis",
+          "terapeuta-fisica-50-100-physio-swiss-8910-affoltern-am-albis"
         ],
         "en": [
-          "physiotherapeutin-physiotherapeut-50-100-8910-affoltern-am-albis-physioswiss-ch"
+          "physiotherapeutin-physiotherapeut-50-100-8910-affoltern-am-albis-physioswiss-ch",
+          "physiotherapeutin-physiotherapeut-50-100-physio-swiss-affoltern-am-albis",
+          "terapeuta-fisica-50-100-physio-swiss-8910-affoltern-am-albis",
+          "physical-therapist-50-100-physio-swiss-8910-affoltern-am-albis"
         ],
         "fr": [
-          "physiotherapeutin-physiotherapeut-50-100-8910-affoltern-am-albis-physioswiss-ch"
+          "physiotherapeutin-physiotherapeut-50-100-8910-affoltern-am-albis-physioswiss-ch",
+          "physiotherapeutin-physiotherapeut-50-100-physio-swiss-affoltern-am-albis",
+          "terapeuta-fisica-50-100-physio-swiss-8910-affoltern-am-albis",
+          "physiotherapeute-50-100-physio-swiss-8910-affoltern-am-albis"
+        ],
+        "de": [
+          "terapeuta-fisica-50-100-physio-swiss-8910-affoltern-am-albis"
         ]
       },
-      "firstSeenAt": "2026-10-29T14:41:46.552Z",
+      "previousSlugs": [
+        "physiotherapeutin-physiotherapeut-50-100-8910-affoltern-am-albis-physioswiss-ch",
+        "physiotherapeutin-physiotherapeut-50-100-physio-swiss-affoltern-am-albis",
+        "terapeuta-fisica-50-100-physio-swiss-8910-affoltern-am-albis",
+        "physical-therapist-50-100-physio-swiss-8910-affoltern-am-albis",
+        "physiotherapeute-50-100-physio-swiss-8910-affoltern-am-albis"
+      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -19858,7 +19872,8 @@
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:22:21.189Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-29T14:41:46.552Z"
     },
     {
       "id": "physioswiss-9da4585aff2a",
@@ -19910,21 +19925,35 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/165012/physiotherapeut-in-60-100/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "physiotherapeut-in-60-100-5430-wettingen-physioswiss-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeut-in-60-100-5430-wettingen-physioswiss-ch"
+          "physiotherapeut-in-60-100-5430-wettingen-physioswiss-ch",
+          "physiotherapeut-in-60-100-physio-swiss-wettingen",
+          "fisioterapista-60-100-physio-swiss-5430-wettingen"
         ],
         "en": [
-          "physiotherapeut-in-60-100-5430-wettingen-physioswiss-ch"
+          "physiotherapeut-in-60-100-5430-wettingen-physioswiss-ch",
+          "physiotherapeut-in-60-100-physio-swiss-wettingen",
+          "fisioterapista-60-100-physio-swiss-5430-wettingen",
+          "physiotherapist-60-100-physio-swiss-5430-wettingen"
         ],
         "fr": [
-          "physiotherapeut-in-60-100-5430-wettingen-physioswiss-ch"
+          "physiotherapeut-in-60-100-5430-wettingen-physioswiss-ch",
+          "physiotherapeut-in-60-100-physio-swiss-wettingen",
+          "fisioterapista-60-100-physio-swiss-5430-wettingen",
+          "physiotherapeute-60-100-physio-swiss-5430-wettingen"
+        ],
+        "de": [
+          "fisioterapista-60-100-physio-swiss-5430-wettingen"
         ]
       },
-      "firstSeenAt": "2026-10-29T14:41:46.551Z",
+      "previousSlugs": [
+        "physiotherapeut-in-60-100-5430-wettingen-physioswiss-ch",
+        "physiotherapeut-in-60-100-physio-swiss-wettingen",
+        "fisioterapista-60-100-physio-swiss-5430-wettingen",
+        "physiotherapist-60-100-physio-swiss-5430-wettingen",
+        "physiotherapeute-60-100-physio-swiss-5430-wettingen"
+      ],
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -19941,7 +19970,8 @@
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:22:21.185Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-29T14:41:46.551Z"
     },
     {
       "id": "physioswiss-602d876a8846",
