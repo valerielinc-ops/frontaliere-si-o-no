@@ -200,17 +200,18 @@ jobs:
             echo "🧟 Cancelling ${#zombies[@]} zombie queued run(s) older than ${cutoff}:"
             # GitHub can list a run as `queued` while its jobs are already running
             # (2026-12-22, run 51155108378: four build legs killed at minute 40).
-            # A run younger than a day is a zombie only if no job ever started;
-            # if its jobs cannot be read, spare it. Older entries are stuck anyway,
+            # A run younger than a day is spared while a job is in progress or one
+            # ended in the last 30 minutes (the gap before the next job starts).
+            # If its jobs cannot be read, spare it. Older entries are stuck anyway,
             # so they are cancelled without spending an API call on each.
             recent=$(date -u -d '-24 hours' '+%Y-%m-%dT%H:%M:%SZ')
             for entry in "${zombies[@]}"; do
               read -r z created <<<"$entry"
               if [[ "$created" > "$recent" ]]; then
-                started=$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs/$z/jobs?per_page=100" \
-                  --jq '[.jobs[] | select(.status == "in_progress" or .conclusion == "success" or .conclusion == "failure")] | length' 2>/dev/null) || started=unknown
-                if [ "$started" != "0" ]; then
-                  echo "  - run $z spared (started jobs: $started)"
+                alive=$(gh api --paginate "/repos/${GITHUB_REPOSITORY}/actions/runs/$z/jobs?per_page=100" \
+                  --jq '.jobs[] | select(.status == "in_progress" or (.status == "completed" and .conclusion != "skipped" and .completed_at != null and (.completed_at | fromdate) > (now - 1800))) | .id' 2>/dev/null) || alive=unknown
+                if [ -n "$alive" ]; then
+                  echo "  - run $z spared (jobs running or just finished)"
                   continue
                 fi
               fi
