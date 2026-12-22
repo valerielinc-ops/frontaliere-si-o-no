@@ -6,7 +6,10 @@
  * path reveals it, and a failure after that goes to the employer without a
  * second paid offer.
  */
+import { readFileSync } from 'node:fs';
+import { resolve as resolvePath } from 'node:path';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import ts from 'typescript';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 type ReleaseResult = { outcome: string; reason?: string };
@@ -59,6 +62,8 @@ import RewardedApplicationOffer from '@/components/community/RewardedApplication
 import { setAdsConsent } from '@/services/adsConsent';
 import { takeOfferwallResume } from '@/services/offerwallRecovery';
 import { itReady } from '@/services/i18n';
+import { hasTransientUserActivation, watchNewTabOpened } from '@/services/userActivation';
+import { setUserActivation } from '../../helpers/userActivation';
 
 const tracked = (name: string) => mocks.trackAssistedApplicationEvent.mock.calls
   .filter(([eventName]) => eventName === name)
@@ -426,5 +431,138 @@ describe('RewardedApplicationOffer — paid choice first', () => {
 
     expect(onUnavailable).toHaveBeenCalledExactlyOnceWith('ad_blocked', { paidOfferShown: true });
     expect(screen.queryByTestId('mock-google-rewarded')).not.toBeInTheDocument();
+  });
+});
+
+// The board's own hand-off handlers, compiled from JobBoard.tsx (no test can
+// render the whole board) and wired to the real offer: what navigates, and how
+// many times the exit to the employer is counted.
+const JOB_BOARD_SOURCE = readFileSync(resolvePath(process.cwd(), 'components/community/JobBoard.tsx'), 'utf-8');
+const EMPLOYER_URL = 'https://employer.example/jobs/1';
+
+const slice = (from: string, to: string) => {
+  const start = JOB_BOARD_SOURCE.indexOf(from);
+  const end = JOB_BOARD_SOURCE.indexOf(to, start);
+  if (start < 0 || end < 0) throw new Error(`JobBoard.tsx no longer holds ${from}`);
+  return JOB_BOARD_SOURCE.slice(start, end);
+};
+
+function boardHandoff() {
+  const page = { open: vi.fn(), location: { assign: vi.fn() } };
+  const trackJobApplyHandoff = vi.fn();
+  const setRewardedApplicationJob = vi.fn();
+  const deps = {
+    window: page,
+    buildReferralUrl: () => EMPLOYER_URL,
+    Analytics: { trackJobApplicationStep: vi.fn(), trackJobApplyHandoff },
+    trackAssistedApplicationEvent: mocks.trackAssistedApplicationEvent,
+    assistedApplicationJobContext: () => ({ jobId: 'job-1' }),
+    assistedApplicationVariant: 'rewarded_ad',
+    createPublisherApplyEventId: () => 'emission-1',
+    setAppliedJobId: vi.fn(),
+    setAuthError: vi.fn(),
+    t: (key: string) => key,
+    rewardedApplicationJob: { id: 'job-1', slug: 'job-1' },
+    rewardedApplicationOpenCardOnly: false,
+    rewardedDirectHandoffReasonRef: { current: null },
+    rewardedExitCountedRef: { current: false },
+    setRewardedApplicationJob,
+    watchNewTabOpened,
+    hasTransientUserActivation,
+    offerwallPaidFallbackEnabled: true,
+    shouldOfferPaidFallback: () => true,
+    invalidateAssistedCheckout: vi.fn(),
+    setAssistedOfferSource: vi.fn(),
+    setAssistedApplicationJob: vi.fn(),
+    ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  };
+  const source = [
+    slice('const redirectExternalApplication = async (', 'const handleAssistedExternal = () => {'),
+    slice('const handleRewardedApplicationContinue = ', '// Only a fresh page load can hold the Offerwall'),
+    slice('const handleRewardedApplicationUnavailable = (', '// «Candidatura spontanea»'),
+  ].join('\n');
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
+  const handlers = new Function(...Object.keys(deps), `${outputText}
+    return { onContinue: handleRewardedApplicationContinue, onUnavailable: handleRewardedApplicationUnavailable };`)(
+    ...Object.values(deps),
+  ) as { onContinue: () => Promise<boolean>; onUnavailable: (reason: string) => Promise<boolean | 'needs_click'> | undefined };
+  const exits = () => tracked('external_apply_redirected');
+  return { handlers, page, exits, trackJobApplyHandoff, setRewardedApplicationJob };
+}
+
+describe('RewardedApplicationOffer with the board hand-off — Offerwall not shown after the free click', () => {
+  afterEach(() => setUserActivation(null));
+
+  const freeClickThenTimeout = async (board: ReturnType<typeof boardHandoff>, activationAtTimeout: boolean) => {
+    render(<RewardedApplicationOffer {...props()} {...board.handlers} />);
+    setUserActivation(true);
+    fireEvent.click(screen.getByTestId('assisted-application-offer-external'));
+    // The appear timeout is 6 s: the click's activation (about 5 s) is gone.
+    setUserActivation(activationAtTimeout);
+    await act(async () => {
+      settleRelease({ outcome: 'not_shown', reason: 'appear_timeout' });
+    });
+  };
+
+  const clickOpenCard = () => {
+    setUserActivation(true);
+    fireEvent.click(screen.getByTestId('rewarded-application-handoff-open'));
+  };
+
+  it('asks for a click without leaving the page, and counts the exit on that click only', async () => {
+    const board = boardHandoff();
+    await freeClickThenTimeout(board, false);
+
+    const card = screen.getByTestId('rewarded-application-handoff');
+    expect(card).toHaveTextContent('Apri «Fisioterapista diplomato»');
+    expect(card).toHaveTextContent('L’offerta si apre in una nuova scheda e questa pagina resta aperta.');
+    expect(card).not.toHaveTextContent(/video|sbloccat/i);
+    expect(board.page.open).not.toHaveBeenCalled();
+    expect(board.page.location.assign).not.toHaveBeenCalled();
+    expect(board.exits()).toEqual([]);
+    expect(board.trackJobApplyHandoff).not.toHaveBeenCalled();
+    expect(board.setRewardedApplicationJob).not.toHaveBeenCalled();
+
+    clickOpenCard();
+    await act(async () => {
+      window.dispatchEvent(new Event('blur'));
+    });
+
+    expect(board.page.open).toHaveBeenCalledExactlyOnceWith(EMPLOYER_URL, '_blank', 'noopener,noreferrer');
+    expect(board.page.location.assign).not.toHaveBeenCalled();
+    expect(board.exits()).toEqual([expect.objectContaining({
+      surface: 'rewarded_application_inline_unavailable',
+      handoff: 'direct_external',
+      reason: 'offerwall_not_shown',
+    })]);
+    expect(board.trackJobApplyHandoff).toHaveBeenCalledTimes(1);
+    expect(board.setRewardedApplicationJob).toHaveBeenCalledExactlyOnceWith(null);
+  });
+
+  it('opens the new tab at once while the activation still holds', async () => {
+    const board = boardHandoff();
+    await freeClickThenTimeout(board, true);
+    await act(async () => {
+      window.dispatchEvent(new Event('blur'));
+    });
+
+    expect(board.page.open).toHaveBeenCalledExactlyOnceWith(EMPLOYER_URL, '_blank', 'noopener,noreferrer');
+    expect(board.page.location.assign).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('rewarded-application-handoff')).not.toBeInTheDocument();
+    expect(board.exits()).toHaveLength(1);
+    expect(board.trackJobApplyHandoff).toHaveBeenCalledTimes(1);
+  });
+
+  it('retries a blocked tab from the open card without counting the exit twice', async () => {
+    const board = boardHandoff();
+    await freeClickThenTimeout(board, true);
+    // Nothing takes the foreground: the card comes back after the watch.
+    await screen.findByTestId('rewarded-application-handoff', {}, { timeout: 4000 });
+
+    clickOpenCard();
+
+    expect(board.page.open).toHaveBeenCalledTimes(2);
+    expect(board.exits()).toHaveLength(1);
+    expect(board.trackJobApplyHandoff).toHaveBeenCalledTimes(1);
   });
 });
