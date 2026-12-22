@@ -302,6 +302,12 @@
       "fr": [
         "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000",
         "devops-teamleiter-in-ebanking-services-zkb-zurich"
+      ],
+      "en": [
+        "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000"
+      ],
+      "de": [
+        "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000"
       ]
     },
     "postalCode": "8001",
@@ -368,6 +374,12 @@
       "fr": [
         "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10",
         "devops-teamleiter-in-mobile-apps-zkb-zurich"
+      ],
+      "en": [
+        "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10"
+      ],
+      "de": [
+        "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10"
       ]
     },
     "postalCode": "8001",
@@ -3416,7 +3428,8 @@
         "kundenberater-in-privatkunden-zkb-zurich"
       ],
       "de": [
-        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich"
+        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich",
+        "kundenberater-in-privatkunden-zkb-zurich-855125ff"
       ]
     },
     "postalCode": "8001",
@@ -3994,23 +4007,26 @@
     "slugByLocale": {
       "it": "ai-ingegnere-m-w-d-zurcher-kantonalbank-zurich",
       "en": "ai-engineer-m-f-d-zurcher-kantonalbank-zurich",
-      "de": "ai-engineer-m-w-d-zkb-zurich",
+      "de": "ai-engineer-m-w-d-zkb-zurich-f3f20fbe",
       "fr": "ai-ingenieur-m-w-d-zurcher-kantonalbank-zurich"
     },
     "sector": "Finanza / Banca",
     "expiredAt": "2026-11-14T21:20:02.346Z",
-    "previousSlugs": [
-      "ai-engineer-m-w-d-zkb-zurich"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe",
         "ai-engineer-m-w-d-zkb-zurich"
       ],
       "en": [
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe",
         "ai-engineer-m-w-d-zkb-zurich"
       ],
       "fr": [
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe",
         "ai-engineer-m-w-d-zkb-zurich"
+      ],
+      "de": [
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe"
       ]
     },
     "postalCode": "8001",
@@ -4024,15 +4040,21 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "ai-engineer-m-w-d-zkb-zurich": "ZH"
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe": "ZH"
       },
       "en": {
-        "ai-engineer-m-w-d-zkb-zurich": "ZH"
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe": "ZH"
       },
       "fr": {
-        "ai-engineer-m-w-d-zkb-zurich": "ZH"
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe": "ZH"
+      },
+      "de": {
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "ai-engineer-m-w-d-zkb-zurich"
+    ]
   },
   {
     "slug": "projektmitarbeiter-in-process-design-weiterentwicklung-hrba-zurcher-kantonalbank-zurich",
@@ -5009,7 +5031,8 @@
         "kundenberater-in-direktbank-zkb-zurich"
       ],
       "de": [
-        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich"
+        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich",
+        "kundenberater-in-direktbank-zkb-zurich-01980734"
       ]
     },
     "postalCode": "8001",
@@ -7520,32 +7543,36 @@
     "slugByLocale": {
       "it": "devops-ingegnere-java-kotlin-handel-m-w-d-zurcher-kantonalbank-zurich",
       "en": "devops-engineer-java-kotlin-handel-m-w-d-zurcher-kantonalbank-zurich",
-      "de": "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich",
+      "de": "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933",
       "fr": "devops-ingenieur-java-kotlin-handel-m-w-d-zurcher-kantonalbank-zurich"
     },
     "sector": "Finanza / Banca",
     "expiredAt": "2026-10-23T21:12:11.424Z",
     "previousSlugs": [
       "java-kotlin-software-ingegnere-f-u00fcr-den-handel-m-w-d-zurcher-kantonalbank-zurich",
-      "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich",
       "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich",
-      "java-kotlin-software-ingenieur-f-u00fcr-den-handel-m-w-d-zurcher-kantonalbank-zurich"
+      "java-kotlin-software-ingenieur-f-u00fcr-den-handel-m-w-d-zurcher-kantonalbank-zurich",
+      "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
         "java-kotlin-software-ingegnere-f-u00fcr-den-handel-m-w-d-zurcher-kantonalbank-zurich",
-        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich",
-        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich"
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933",
+        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich",
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich"
       ],
       "en": [
-        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich"
+        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich",
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933"
       ],
       "de": [
-        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich"
+        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich",
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933"
       ],
       "fr": [
         "java-kotlin-software-ingenieur-f-u00fcr-den-handel-m-w-d-zurcher-kantonalbank-zurich",
-        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich"
+        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich",
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933"
       ]
     },
     "postalCode": "8001",
@@ -7559,7 +7586,16 @@
     "previousSlugCantonByLocale": {
       "it": {
         "java-kotlin-software-ingegnere-f-u00fcr-den-handel-m-w-d-zurcher-kantonalbank-zurich": "ZH",
-        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich": "ZH"
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933": "ZH"
+      },
+      "de": {
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933": "ZH"
+      },
+      "en": {
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933": "ZH"
+      },
+      "fr": {
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933": "ZH"
       }
     }
   },
@@ -13112,7 +13148,8 @@
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon"
       ],
       "de": [
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon",
+        "kundenberater-in-privatkunden-affluent-zkb-dietikon-a4aadf25"
       ]
     },
     "postalCode": "8953",
