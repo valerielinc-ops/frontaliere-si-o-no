@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sfs-group",
-  "assembledAt": "2026-12-20T23:00:14.120Z",
-  "runId": "50691035904",
+  "assembledAt": "2026-12-22T10:49:55.063Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "sfs-group-f0d4e07ab393",
@@ -34,7 +34,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/verkaufsberater-in-im-innendienst-bau-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:05.531Z",
+      "crawledAt": "2026-12-22T10:49:49.005Z",
       "addressLocality": "Buchs ZH",
       "addressRegion": "ZH",
       "streetAddress": "Buchs ZH",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:05.531Z",
+      "validThrough": "2027-01-21T10:49:49.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/verkaufsberater-in-im-handwerkercenter-(m-f-d)-2.html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:05.422Z",
+      "crawledAt": "2026-12-22T10:49:48.985Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "streetAddress": "Münchenstein",
@@ -172,7 +172,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:05.422Z",
+      "validThrough": "2027-01-21T10:49:48.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/verkaufsberater-in-im-handwerkercenter-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:05.310Z",
+      "crawledAt": "2026-12-22T10:49:48.960Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
@@ -234,6 +234,12 @@
         ],
         "it": [
           "verkaufsberater-in-im-handwerkercenter-m-f-d-sfs-group-winterthur"
+        ],
+        "en": [
+          "verkaufsberater-in-im-handwerkercenter-m-f-d-sfs-group-winterthur"
+        ],
+        "fr": [
+          "verkaufsberater-in-im-handwerkercenter-m-f-d-sfs-group-winterthur"
         ]
       },
       "previousSlugs": [
@@ -254,7 +260,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:05.310Z",
+      "validThrough": "2027-01-21T10:49:48.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -288,7 +294,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/steuerungstechniker-in-anlagentechniker-in-support-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:05.201Z",
+      "crawledAt": "2026-12-22T10:49:48.936Z",
       "addressLocality": "Hallau",
       "addressRegion": "SH",
       "streetAddress": "Hallau",
@@ -318,6 +324,12 @@
         "it": [
           "steuerungstechniker-in-anlagentechniker-in-support-m-f-d-sfs-group-hallau",
           "steuerungstechniker-in-anlagentechniker-in-support-m-w-d-sfs-group-hallau"
+        ],
+        "en": [
+          "steuerungstechniker-in-anlagentechniker-in-support-m-f-d-sfs-group-hallau"
+        ],
+        "fr": [
+          "steuerungstechniker-in-anlagentechniker-in-support-m-f-d-sfs-group-hallau"
         ]
       },
       "firstSeenAt": "2026-09-26T14:11:50.513Z",
@@ -335,7 +347,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T23:00:05.201Z",
+      "validThrough": "2027-01-21T10:49:48.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +381,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/specialist-learning-development-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:05.088Z",
+      "crawledAt": "2026-12-22T10:49:48.906Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -426,6 +438,9 @@
       "previousSlugsByLocale": {
         "it": [
           "specialist-learning-development-m-f-d-sfs-group-heerbrugg"
+        ],
+        "fr": [
+          "specialist-learning-development-m-f-d-sfs-group-heerbrugg"
         ]
       },
       "firstSeenAt": "2026-12-15T10:56:20.134Z",
@@ -443,7 +458,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:00:05.088Z",
+      "validThrough": "2027-03-16T10:49:48.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -477,7 +492,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/sap-modulbetreuer-pp-qm-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.972Z",
+      "crawledAt": "2026-12-22T10:49:48.876Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -528,7 +543,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:00:04.972Z",
+      "validThrough": "2027-01-21T10:49:48.876Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -562,7 +577,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/sachbearbeiter-debitorenbuchhaltung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.860Z",
+      "crawledAt": "2026-12-22T10:49:48.853Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -613,7 +628,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:00:04.860Z",
+      "validThrough": "2027-02-04T10:49:48.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -647,7 +662,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/projektleiter-in-research-development-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.749Z",
+      "crawledAt": "2026-12-22T10:49:48.829Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -692,7 +707,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:00:04.749Z",
+      "validThrough": "2027-02-26T10:49:48.829Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -726,7 +741,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/project-manager-building-components-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.637Z",
+      "crawledAt": "2026-12-22T10:49:48.784Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -783,6 +798,9 @@
       "previousSlugsByLocale": {
         "it": [
           "project-manager-building-components-m-f-d-sfs-group-heerbrugg"
+        ],
+        "fr": [
+          "project-manager-building-components-m-f-d-sfs-group-heerbrugg"
         ]
       },
       "firstSeenAt": "2026-09-01T14:25:28.644Z",
@@ -800,7 +818,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:00:04.637Z",
+      "validThrough": "2027-01-21T10:49:48.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -834,7 +852,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/product-manager-rainscreen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.525Z",
+      "crawledAt": "2026-12-22T10:49:48.755Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -887,7 +905,8 @@
           "product-manager-rainscreen-m-f-d-80-sfs-group-heerbrugg"
         ],
         "fr": [
-          "responsable-produit-facades-ventilees-m-w-d-80-sfs-group-heerbrugg"
+          "responsable-produit-facades-ventilees-m-w-d-80-sfs-group-heerbrugg",
+          "product-manager-rainscreen-m-f-d-80-sfs-group-heerbrugg"
         ]
       },
       "firstSeenAt": "2026-09-23T23:53:57.705Z",
@@ -905,7 +924,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:00:04.525Z",
+      "validThrough": "2027-01-21T10:49:48.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -939,7 +958,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/mechaniker-in-walzen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.414Z",
+      "crawledAt": "2026-12-22T10:49:48.726Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -967,6 +986,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mechaniker-in-walzen-m-f-d-sfs-group-heerbrugg"
+        ],
+        "en": [
+          "mechaniker-in-walzen-m-f-d-sfs-group-heerbrugg"
+        ],
+        "fr": [
+          "mechaniker-in-walzen-m-f-d-sfs-group-heerbrugg"
         ]
       },
       "firstSeenAt": "2026-10-05T21:36:44.768Z",
@@ -984,7 +1009,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:00:04.414Z",
+      "validThrough": "2027-01-21T10:49:48.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1018,7 +1043,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/mechaniker-in-schleiftechnik-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.302Z",
+      "crawledAt": "2026-12-22T10:49:48.698Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1069,7 +1094,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T23:00:04.302Z",
+      "validThrough": "2027-02-17T10:49:48.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1103,7 +1128,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/koordinator-in-spritzgiessen-prozessoptimierung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.189Z",
+      "crawledAt": "2026-12-22T10:49:48.671Z",
       "addressLocality": "Altstätten",
       "addressRegion": "SG",
       "streetAddress": "Altstätten",
@@ -1142,6 +1167,12 @@
       "previousSlugsByLocale": {
         "it": [
           "koordinator-in-spritzgiessen-prozessoptimierung-m-f-d-sfs-group-altstatten"
+        ],
+        "en": [
+          "koordinator-in-spritzgiessen-prozessoptimierung-m-f-d-sfs-group-altstatten"
+        ],
+        "fr": [
+          "koordinator-in-spritzgiessen-prozessoptimierung-m-f-d-sfs-group-altstatten"
         ]
       },
       "firstSeenAt": "2026-12-15T10:56:19.945Z",
@@ -1159,7 +1190,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:00:04.189Z",
+      "validThrough": "2027-03-16T10:49:48.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1193,7 +1224,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/konstrukteur-in-umformwerkzeuge-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:04.076Z",
+      "crawledAt": "2026-12-22T10:49:48.648Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1244,7 +1275,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:00:04.076Z",
+      "validThrough": "2027-03-03T10:49:48.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1278,7 +1309,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/hr-vocational-training-manager-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:03.962Z",
+      "crawledAt": "2026-12-22T10:49:48.620Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1316,6 +1347,9 @@
       "previousSlugsByLocale": {
         "it": [
           "hr-vocational-training-manager-m-f-d-sfs-group-heerbrugg"
+        ],
+        "fr": [
+          "hr-vocational-training-manager-m-f-d-sfs-group-heerbrugg"
         ]
       },
       "firstSeenAt": "2026-12-15T10:56:19.903Z",
@@ -1333,7 +1367,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:00:03.962Z",
+      "validThrough": "2027-03-16T10:49:48.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1367,7 +1401,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/hr-business-partner-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-20T23:00:03.849Z",
+      "crawledAt": "2026-12-22T10:49:48.598Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1404,7 +1438,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T23:00:03.849Z",
+      "validThrough": "2027-02-02T10:49:48.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1438,7 +1472,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/head-of-approval-and-testing-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:03.737Z",
+      "crawledAt": "2026-12-22T10:49:48.577Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1475,7 +1509,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T23:00:03.737Z",
+      "validThrough": "2027-02-20T10:49:48.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1543,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/gebietsverkaufsleiter-in-befestigungstechnik-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:03.624Z",
+      "crawledAt": "2026-12-22T10:49:48.556Z",
       "addressLocality": "Rotkreuz",
       "addressRegion": "SG",
       "streetAddress": "Rotkreuz",
@@ -1560,7 +1594,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:00:03.624Z",
+      "validThrough": "2027-02-24T10:49:48.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1594,7 +1628,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/filialleiter-in-handwerkstadt-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:03.511Z",
+      "crawledAt": "2026-12-22T10:49:48.532Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bern",
@@ -1639,7 +1673,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:00:03.511Z",
+      "validThrough": "2027-02-22T10:49:48.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1673,7 +1707,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/fachverkäufer-in-handwerkstadt-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:03.339Z",
+      "crawledAt": "2026-12-22T10:49:48.504Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "streetAddress": "Volketswil",
@@ -1715,6 +1749,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachverkaufer-in-handwerkstadt-m-f-d-80-sfs-group-volketswil"
+        ],
+        "en": [
+          "fachverkaufer-in-handwerkstadt-m-f-d-80-sfs-group-volketswil"
+        ],
+        "fr": [
+          "fachverkaufer-in-handwerkstadt-m-f-d-80-sfs-group-volketswil"
         ]
       },
       "firstSeenAt": "2026-12-15T10:56:19.792Z",
@@ -1732,7 +1772,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:00:03.339Z",
+      "validThrough": "2027-03-16T10:49:48.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1766,7 +1806,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/business-management-system-specialist-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:03.227Z",
+      "crawledAt": "2026-12-22T10:49:48.480Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1811,7 +1851,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T23:00:03.227Z",
+      "validThrough": "2027-03-08T10:49:48.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1845,7 +1885,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-schichtmodell-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:03.114Z",
+      "crawledAt": "2026-12-22T10:49:48.457Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1873,6 +1913,12 @@
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-schichtmodell-m-f-d-sfs-group-heerbrugg"
+        ],
+        "en": [
+          "automatiker-in-schichtmodell-m-f-d-sfs-group-heerbrugg"
+        ],
+        "fr": [
+          "automatiker-in-schichtmodell-m-f-d-sfs-group-heerbrugg"
         ]
       },
       "firstSeenAt": "2026-07-04T12:18:31.291Z",
@@ -1890,7 +1936,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:00:03.114Z",
+      "validThrough": "2027-01-21T10:49:48.457Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1924,7 +1970,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-oder-betriebselektriker-in-–-instandhaltung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:02.998Z",
+      "crawledAt": "2026-12-22T10:49:48.434Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1954,6 +2000,12 @@
         "it": [
           "automatiker-in-o-betriebselektriker-in-instandhaltung-m-w-d-sfs-group-heerbrugg",
           "automatiker-in-oder-betriebselektriker-in-instandhaltung-m-f-d-sfs-group-heerbrugg"
+        ],
+        "en": [
+          "automatiker-in-oder-betriebselektriker-in-instandhaltung-m-f-d-sfs-group-heerbrugg"
+        ],
+        "fr": [
+          "automatiker-in-oder-betriebselektriker-in-instandhaltung-m-f-d-sfs-group-heerbrugg"
         ]
       },
       "firstSeenAt": "2026-09-21T16:12:43.194Z",
@@ -1971,7 +2023,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:00:02.998Z",
+      "validThrough": "2027-01-21T10:49:48.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2005,7 +2057,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-instandhaltung-im-schichtmodell-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:02.880Z",
+      "crawledAt": "2026-12-22T10:49:48.399Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2033,6 +2085,12 @@
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-instandhaltung-im-schichtmodell-m-f-d-sfs-group-heerbrugg"
+        ],
+        "en": [
+          "automatiker-in-instandhaltung-im-schichtmodell-m-f-d-sfs-group-heerbrugg"
+        ],
+        "fr": [
+          "automatiker-in-instandhaltung-im-schichtmodell-m-f-d-sfs-group-heerbrugg"
         ]
       },
       "firstSeenAt": "2026-09-29T09:26:21.420Z",
@@ -2050,7 +2108,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T23:00:02.880Z",
+      "validThrough": "2027-01-21T10:49:48.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2084,7 +2142,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-inbetriebsetzungstechniker-in-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:02.754Z",
+      "crawledAt": "2026-12-22T10:49:48.362Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2135,7 +2193,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T23:00:02.754Z",
+      "validThrough": "2027-02-03T10:49:48.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2169,7 +2227,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/anwendungstechniker-in-zerspanen-und-spannen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-20T23:00:02.606Z",
+      "crawledAt": "2026-12-22T10:49:48.278Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2222,7 +2280,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T23:00:02.606Z",
+      "validThrough": "2027-01-27T10:49:48.278Z",
       "validThroughSource": "last-observed-window"
     }
   ]

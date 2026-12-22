@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T01:04:11.294Z",
+  "generatedAt": "2026-12-22T10:53:42.087Z",
   "sources": [
     {
       "id": "astra-datex2",
       "status": "ok",
-      "count": 213,
-      "coverage": 86.9,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "count": 223,
+      "coverage": 87.1,
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ne-mobilite",
@@ -25,43 +25,43 @@
       "id": "fr-mobilite",
       "status": "ok",
       "count": 0,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "fr-police",
       "status": "ok",
       "count": 6,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-police",
       "status": "ok",
       "count": 5,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-mobilite",
       "status": "ok",
       "count": 3,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "vd-police",
       "status": "ok",
       "count": 4,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "vd-mobilis",
       "status": "ok",
       "count": 0,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "basilea-bvb",
       "status": "ok",
       "count": 4,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "appenzello-polizei",
@@ -73,7 +73,7 @@
       "id": "ti-polizia",
       "status": "ok",
       "count": 2,
-      "lastSuccessAt": "2026-12-22T01:04:11.294Z"
+      "lastSuccessAt": "2026-12-22T10:53:42.087Z"
     }
   ],
   "events": [
@@ -92,7 +92,7 @@
       "validTo": "2027-02-19T11:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675295.1",
@@ -109,7 +109,7 @@
       "validTo": "2027-02-26T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.673562.1",
@@ -126,7 +126,7 @@
       "validTo": "2027-01-07T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675689.1",
@@ -143,7 +143,7 @@
       "validTo": "2027-04-23T09:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675690.1",
@@ -160,7 +160,7 @@
       "validTo": "2027-02-26T10:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674697.1",
@@ -177,7 +177,7 @@
       "validTo": "2027-01-15T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674694.1",
@@ -194,7 +194,7 @@
       "validTo": "2027-01-15T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672291.1",
@@ -211,7 +211,7 @@
       "validTo": "2027-01-15T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.671155.1",
@@ -228,7 +228,7 @@
       "validTo": "2026-12-24T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.660489.1",
@@ -245,7 +245,7 @@
       "validTo": "2027-02-05T05:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.608168.1",
@@ -262,7 +262,7 @@
       "validTo": "2027-08-31T21:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.576577.1",
@@ -279,7 +279,7 @@
       "validTo": "2027-07-01T21:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.536060.1",
@@ -296,7 +296,7 @@
       "validTo": "2027-04-30T00:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.665134.1",
@@ -313,7 +313,7 @@
       "validTo": "2027-02-15T04:45:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675012.1",
@@ -330,7 +330,7 @@
       "validTo": "2027-03-05T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.673051.1",
@@ -347,7 +347,7 @@
       "validTo": "2027-02-24T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675667.1",
@@ -364,7 +364,7 @@
       "validTo": "2027-01-31T22:45:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674811.1",
@@ -381,7 +381,7 @@
       "validTo": "2027-01-21T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "basilea-bvb:https://www.bvb.ch/de/2026/12/07/neubau-garage-rank-nimmt-form-an/",
@@ -393,7 +393,7 @@
       "validTo": null,
       "publishedAt": "2026-12-07T12:35:59.000Z",
       "source": "basilea-bvb",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672261.1",
@@ -410,7 +410,7 @@
       "validTo": "2027-04-30T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667242.1",
@@ -427,7 +427,7 @@
       "validTo": "2027-09-17T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.666642.1",
@@ -444,7 +444,7 @@
       "validTo": "2027-03-05T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.599857.1",
@@ -461,7 +461,41 @@
       "validTo": "2027-04-30T20:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676559.1",
+      "canton": "BASILEA",
+      "type": "traffico",
+      "title": "A18 Grellingen -> Diramazione Hagnau tra Svincolo autostradale Muttenz Süd E Raccordo autostradale Diramazione Hagnau Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+      "titleByLocale": {
+        "it": "A18 Grellingen -> Diramazione Hagnau tra Svincolo autostradale Muttenz Süd E Raccordo autostradale Diramazione Hagnau Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+        "de": "A18 Grellingen -> Verzweigung Hagnau zwischen Anschluss Muttenz-Süd und Autobahndreieck Verzweigung Hagnau Sachlage: stockender Verkehr Ursache: Verkehrsüberlastung",
+        "fr": "A18 Grellingen -> Echangeur de Hagnau entre Jonction autoroutière Muttenz-Sud et Echangeur Echangeur de Hagnau Situation: trafic en accordéon Raison: surcharge de trafic"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T09:57:00.000Z",
+      "validTo": null,
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676553.1",
+      "canton": "BASILEA",
+      "type": "traffico",
+      "title": "A2 Luzern -> Basel tra Raccordo autostradale Diramazione Hagnau E Svincolo autostradale Basel-Badischer Bahnhof Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+      "titleByLocale": {
+        "it": "A2 Luzern -> Basel tra Raccordo autostradale Diramazione Hagnau E Svincolo autostradale Basel-Badischer Bahnhof Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+        "de": "A2 Luzern -> Basel zwischen Autobahndreieck Verzweigung Hagnau und Anschluss Basel-Badischer Bahnhof Sachlage: stockender Verkehr Ursache: Verkehrsüberlastung",
+        "fr": "A2 Lucerne -> Bâle entre Echangeur Echangeur de Hagnau et Jonction autoroutière Bâle-Badischer Bahnhof Situation: trafic en accordéon Raison: surcharge de trafic"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T08:22:00.000Z",
+      "validTo": null,
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672114.1",
@@ -478,7 +512,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "basilea-bvb:https://www.bvb.ch/de/2026/12/13/wir-fahren-nach-dem-neuen-fahrplan-2/",
@@ -490,7 +524,7 @@
       "validTo": null,
       "publishedAt": "2026-12-13T04:00:07.000Z",
       "source": "basilea-bvb",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "basilea-bvb:https://www.bvb.ch/de/2026/12/03/neuer-fahrplan-ab-13-dezember-2026/",
@@ -502,7 +536,7 @@
       "validTo": null,
       "publishedAt": "2026-12-03T08:00:41.000Z",
       "source": "basilea-bvb",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "basilea-bvb:https://www.bvb.ch/de/2026/12/03/fahrplanwechsel-per-13-dezember-2026/",
@@ -514,7 +548,7 @@
       "validTo": null,
       "publishedAt": "2026-12-03T07:55:48.000Z",
       "source": "basilea-bvb",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675882.1",
@@ -531,7 +565,7 @@
       "validTo": "2027-01-19T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.673902.1",
@@ -548,7 +582,7 @@
       "validTo": "2027-03-31T10:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.7832298,
         "lng": 7.40824223
@@ -569,7 +603,7 @@
       "validTo": "2027-04-16T05:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.7035408,
         "lng": 7.80955076
@@ -590,7 +624,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.659181.1",
@@ -607,7 +641,7 @@
       "validTo": "2027-03-26T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.663597.1",
@@ -624,7 +658,7 @@
       "validTo": "2027-06-30T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.518543.1",
@@ -641,7 +675,7 @@
       "validTo": "2027-08-27T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.498960.1",
@@ -658,7 +692,7 @@
       "validTo": "2027-08-27T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.900898,
         "lng": 7.23950386
@@ -679,7 +713,7 @@
       "validTo": "2027-08-27T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675904.1",
@@ -696,7 +730,7 @@
       "validTo": "2027-02-24T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675781.1",
@@ -713,7 +747,7 @@
       "validTo": "2027-01-12T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674847.1",
@@ -730,7 +764,7 @@
       "validTo": "2027-01-18T09:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675441.1",
@@ -747,7 +781,7 @@
       "validTo": "2027-02-26T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675435.1",
@@ -764,7 +798,7 @@
       "validTo": "2027-02-26T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675108.1",
@@ -781,7 +815,7 @@
       "validTo": "2027-02-19T11:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672600.1",
@@ -798,7 +832,7 @@
       "validTo": "2027-01-21T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672307.1",
@@ -815,7 +849,7 @@
       "validTo": "2027-01-15T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.673901.1",
@@ -832,7 +866,7 @@
       "validTo": "2027-04-30T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.9562683,
         "lng": 7.57738304
@@ -853,7 +887,7 @@
       "validTo": "2027-08-06T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.949295,
         "lng": 7.44839907
@@ -874,7 +908,7 @@
       "validTo": "2027-05-28T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.662236.1",
@@ -891,7 +925,7 @@
       "validTo": "2027-12-09T23:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.659683.1",
@@ -908,7 +942,7 @@
       "validTo": "2026-12-23T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.654273.1",
@@ -925,7 +959,7 @@
       "validTo": "2028-01-28T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.651589.1",
@@ -942,7 +976,7 @@
       "validTo": "2026-12-23T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.901413,
         "lng": 7.24977303
@@ -963,7 +997,7 @@
       "validTo": "2027-05-31T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.641990.1",
@@ -980,7 +1014,7 @@
       "validTo": "2026-12-31T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.642458.1",
@@ -997,7 +1031,7 @@
       "validTo": "2027-07-30T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.639992.1",
@@ -1014,7 +1048,7 @@
       "validTo": "2027-04-30T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.640833.1",
@@ -1031,7 +1065,7 @@
       "validTo": "2027-07-30T13:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.637642.1",
@@ -1048,7 +1082,7 @@
       "validTo": "2026-12-31T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.622923.1",
@@ -1065,7 +1099,7 @@
       "validTo": "2029-05-01T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.629178.1",
@@ -1082,7 +1116,7 @@
       "validTo": "2029-07-31T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.603913.1",
@@ -1099,7 +1133,7 @@
       "validTo": "2026-12-31T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.595709.1",
@@ -1116,7 +1150,7 @@
       "validTo": "2027-09-24T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.571859.1",
@@ -1133,7 +1167,7 @@
       "validTo": "2027-09-30T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.475683.1",
@@ -1150,7 +1184,7 @@
       "validTo": "2027-07-31T14:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "fr-police:https://www.fr.ch/dsjs/pol/actualites/camion-en-feu-sur-la1-entre-avenches-et-payerne",
@@ -1162,7 +1196,7 @@
       "validTo": null,
       "publishedAt": "2026-12-19T13:13:58.000Z",
       "source": "fr-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.663650.1",
@@ -1179,7 +1213,7 @@
       "validTo": "2026-12-23T16:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.5293694,
         "lng": 6.85381699
@@ -1200,7 +1234,7 @@
       "validTo": "2026-12-23T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.659405.1",
@@ -1217,7 +1251,7 @@
       "validTo": "2027-03-30T22:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.5295715,
         "lng": 6.90309906
@@ -1238,7 +1272,7 @@
       "validTo": "2027-07-31T21:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.509946.1",
@@ -1255,7 +1289,7 @@
       "validTo": "2027-09-30T21:45:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.495106.1",
@@ -1272,7 +1306,7 @@
       "validTo": "2027-08-31T14:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "fr-police:https://www.fr.ch/dsjs/pol/actualites/accident-mortel-a-ried-bei-kerzers",
@@ -1284,7 +1318,7 @@
       "validTo": null,
       "publishedAt": "2026-12-21T17:16:36.000Z",
       "source": "fr-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675293.1",
@@ -1301,7 +1335,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "fr-police:https://www.fr.ch/dsjs/pol/actualites/trois-personnes-blessees-suite-a-un-accident-frontal-a-charmey",
@@ -1313,7 +1347,7 @@
       "validTo": null,
       "publishedAt": "2026-12-13T10:30:36.000Z",
       "source": "fr-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "fr-police:https://www.fr.ch/police-et-securite/criminalite-ordre-public-et-circulation/mesures-de-circulation-lors-de-manifestations",
@@ -1325,7 +1359,7 @@
       "validTo": null,
       "publishedAt": "2026-12-11T10:01:53.000Z",
       "source": "fr-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "fr-police:https://www.fr.ch/dsjs/pol/actualites/30-ans-du-groupe-technique-accident-des-expertes-au-service-des-enquetes-de-la-circulation",
@@ -1337,7 +1371,7 @@
       "validTo": null,
       "publishedAt": "2026-12-09T10:15:48.000Z",
       "source": "fr-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "fr-police:https://www.fr.ch/dsjs/pol/actualites/cortege-de-la-saint-nicolas-a-fribourg-restrictions-de-circulation-et-recommandations",
@@ -1349,7 +1383,7 @@
       "validTo": null,
       "publishedAt": "2026-12-02T08:56:24.000Z",
       "source": "fr-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.669525.1",
@@ -1366,7 +1400,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.6020088,
         "lng": 6.92199898
@@ -1387,7 +1421,7 @@
       "validTo": "2027-03-30T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.7895203,
         "lng": 7.11862516
@@ -1408,7 +1442,7 @@
       "validTo": "2027-06-30T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.9286995,
         "lng": 7.13667822
@@ -1424,7 +1458,7 @@
       "validTo": null,
       "publishedAt": "2026-12-15T10:58:03.000Z",
       "source": "ge-mobilite",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-mobilite:https://www.ge.ch/node/45776",
@@ -1436,7 +1470,7 @@
       "validTo": null,
       "publishedAt": "2026-12-10T08:22:57.000Z",
       "source": "ge-mobilite",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-mobilite:https://www.ge.ch/node/45701",
@@ -1448,7 +1482,24 @@
       "validTo": null,
       "publishedAt": "2026-12-03T08:29:57.000Z",
       "source": "ge-mobilite",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676558.1",
+      "canton": "GE",
+      "type": "traffico",
+      "title": "Revocato: A1 Lausanne -> Genève tra Svincolo autostradale Perly Nord E Dogana Bardonnex Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+      "titleByLocale": {
+        "it": "Revocato: A1 Lausanne -> Genève tra Svincolo autostradale Perly Nord E Dogana Bardonnex Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+        "de": "Aufgehoben: A1 Lausanne -> Genf zwischen Anschluss Perly Nord und Zollstation Bardonnex Sachlage: stockender Verkehr Ursache: Verkehrsüberlastung",
+        "fr": "Révoqué: A1 Lausanne -> Genève entre Jonction autoroutière Perly Nord et Poste de douane Bardonnex Situation: trafic en accordéon Raison: surcharge de trafic"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T09:54:00.000Z",
+      "validTo": null,
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-police:https://www.ge.ch/node/45857",
@@ -1460,7 +1511,7 @@
       "validTo": null,
       "publishedAt": "2026-12-17T11:00:00.000Z",
       "source": "ge-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-police:https://www.ge.ch/node/45801",
@@ -1472,7 +1523,7 @@
       "validTo": null,
       "publishedAt": "2026-12-10T16:03:27.000Z",
       "source": "ge-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-police:https://www.ge.ch/node/45799",
@@ -1484,7 +1535,7 @@
       "validTo": null,
       "publishedAt": "2026-12-10T15:44:03.000Z",
       "source": "ge-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-police:https://www.ge.ch/node/45763",
@@ -1496,7 +1547,7 @@
       "validTo": null,
       "publishedAt": "2026-12-07T08:30:06.000Z",
       "source": "ge-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ge-police:https://www.ge.ch/node/45732",
@@ -1508,24 +1559,7 @@
       "validTo": null,
       "publishedAt": "2026-12-03T08:51:06.000Z",
       "source": "ge-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
-    },
-    {
-      "id": "astra-datex2:situation.675897.1",
-      "canton": "GR",
-      "type": "chiusura",
-      "title": "A13 S. Bernardino <-> Chur tra Svincolo autostradale Zillis E Svincolo autostradale Thusis Süd Situazione: chiusa cantiere, lunghezza [km] 8.0 Aggiunta 1: limite temporaneo larghezza Larghezza carreggiata [m] 3.5 Aggiunta 2: limite temporan",
-      "titleByLocale": {
-        "it": "A13 S. Bernardino <-> Chur tra Svincolo autostradale Zillis E Svincolo autostradale Thusis Süd Situazione: chiusa cantiere, lunghezza [km] 8.0 Aggiunta 1: limite temporaneo larghezza Larghezza carreggiata [m] 3.5 Aggiunta 2: limite temporan",
-        "de": "A13 S. Bernardino <-> Chur zwischen Anschluss Zillis und Anschluss Thusis-Süd Sachlage: Strecke gesperrt Baustelle, Länge [km] 8.0 Zusatz 1: vorübergehende Begrenzung der Breite Fahrbahnbreite [m] 3.5 Zusatz 2: vorübergehende Begrenzung der",
-        "fr": "A13 S. Bernardino <-> Coire entre Jonction autoroutière Zillis et Jonction autoroutière Thusis-Sud Situation: fermé travaux, longueur [km] 8.0 Complément 1: limitation temporaire de largeur largeur de la voie [m] 3.5 Complément 2: limitatio"
-      },
-      "url": null,
-      "validFrom": "2026-12-18T06:54:00.000Z",
-      "validTo": "2026-12-22T04:00:00.000Z",
-      "publishedAt": null,
-      "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.657742.1",
@@ -1542,7 +1576,7 @@
       "validTo": "2028-11-03T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.657739.1",
@@ -1559,7 +1593,7 @@
       "validTo": "2027-10-22T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.654844.1",
@@ -1576,7 +1610,7 @@
       "validTo": "2027-05-31T21:45:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.631245.1",
@@ -1593,7 +1627,7 @@
       "validTo": "2028-08-31T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674810.1",
@@ -1610,7 +1644,24 @@
       "validTo": "2027-02-12T22:45:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676561.1",
+      "canton": "LU",
+      "type": "cantiere",
+      "title": "A2 Luzern -> Basel tra Svincolo autostradale Sempach E Svincolo autostradale Sursee Situazione: problemi di traffico cantiere Limitazione del traffico: corsie strette Aggiunta 1: limite temporaneo larghezza Larghezza carreggiata [m] 3.5",
+      "titleByLocale": {
+        "it": "A2 Luzern -> Basel tra Svincolo autostradale Sempach E Svincolo autostradale Sursee Situazione: problemi di traffico cantiere Limitazione del traffico: corsie strette Aggiunta 1: limite temporaneo larghezza Larghezza carreggiata [m] 3.5",
+        "de": "A2 Luzern -> Basel zwischen Anschluss Sempach und Anschluss Sursee Sachlage: Verkehrsbehinderung Baustelle Verkehrsführung: Fahrbahnverengung Zusatz 1: vorübergehende Begrenzung der Breite Fahrbahnbreite [m] 3.5",
+        "fr": "A2 Lucerne -> Bâle entre Jonction autoroutière Sempach et Jonction autoroutière Sursee Situation: trafic perturbé travaux Gestion du trafic: rétrécissement des voies Complément 1: limitation temporaire de largeur largeur de la voie [m] 3.5"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T10:28:00.000Z",
+      "validTo": "2027-01-29T04:00:00.000Z",
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675090.1",
@@ -1627,7 +1678,7 @@
       "validTo": "2027-01-12T13:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675089.1",
@@ -1644,7 +1695,7 @@
       "validTo": "2027-01-11T13:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675088.1",
@@ -1661,7 +1712,7 @@
       "validTo": "2027-01-11T09:15:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.673561.1",
@@ -1678,7 +1729,7 @@
       "validTo": "2027-12-17T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.671700.1",
@@ -1695,7 +1746,7 @@
       "validTo": "2027-01-09T11:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667115.1",
@@ -1712,7 +1763,7 @@
       "validTo": "2027-12-10T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.666336.1",
@@ -1729,7 +1780,7 @@
       "validTo": "2027-10-01T02:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.666413.1",
@@ -1746,7 +1797,7 @@
       "validTo": "2027-04-16T02:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.652890.1",
@@ -1763,7 +1814,7 @@
       "validTo": "2026-12-24T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.652886.1",
@@ -1780,7 +1831,7 @@
       "validTo": "2026-12-24T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.539792.1",
@@ -1797,7 +1848,7 @@
       "validTo": "2027-06-30T21:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.538142.1",
@@ -1814,7 +1865,7 @@
       "validTo": "2027-12-31T22:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.497377.1",
@@ -1831,7 +1882,7 @@
       "validTo": "2027-12-17T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.659196.1",
@@ -1848,7 +1899,7 @@
       "validTo": "2027-05-31T21:45:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.536379.1",
@@ -1865,7 +1916,7 @@
       "validTo": "2027-04-30T21:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.494518.1",
@@ -1882,7 +1933,7 @@
       "validTo": "2026-12-31T22:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.671299.1",
@@ -1899,7 +1950,7 @@
       "validTo": "2026-12-23T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672257.1",
@@ -1916,7 +1967,7 @@
       "validTo": "2027-01-19T11:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.671665.1",
@@ -1933,7 +1984,7 @@
       "validTo": "2026-12-23T09:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672583.1",
@@ -1950,7 +2001,7 @@
       "validTo": "2027-04-04T06:50:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.9044456,
         "lng": 8.33472157
@@ -1971,7 +2022,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.7751427,
         "lng": 8.26945496
@@ -1992,7 +2043,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.668629.1",
@@ -2009,7 +2060,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667973.1",
@@ -2026,7 +2077,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.8353806,
         "lng": 8.29031086
@@ -2047,7 +2098,7 @@
       "validTo": "2027-04-30T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.597298.1",
@@ -2064,7 +2115,7 @@
       "validTo": "2027-05-01T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.597276.1",
@@ -2081,7 +2132,24 @@
       "validTo": "2027-04-30T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676533.1",
+      "canton": "SG",
+      "type": "cantiere",
+      "title": "A3 Zürich <-> Chur tra Svincolo autostradale Weesen E Svincolo autostradale Murg Situazione: problemi di traffico cantiere Limitazione del traffico: circolazione bidirezionale Aggiunta 1: limite temporaneo larghezza Larghezza carreggiata [m",
+      "titleByLocale": {
+        "it": "A3 Zürich <-> Chur tra Svincolo autostradale Weesen E Svincolo autostradale Murg Situazione: problemi di traffico cantiere Limitazione del traffico: circolazione bidirezionale Aggiunta 1: limite temporaneo larghezza Larghezza carreggiata [m",
+        "de": "A3 Zürich <-> Chur zwischen Anschluss Weesen und Anschluss Murg Sachlage: Verkehrsbehinderung Baustelle Verkehrsführung: Verkehr wird über die Gegenfahrbahn geleitet Zusatz 1: vorübergehende Begrenzung der Breite Fahrbahnbreite [m] 3.0",
+        "fr": "A3 Zurich <-> Coire entre Jonction autoroutière Weesen et Jonction autoroutière Murg Situation: trafic perturbé travaux Gestion du trafic: trafic bidirectionnel Complément 1: limitation temporaire de largeur largeur de la voie [m] 3.0"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T05:00:00.000Z",
+      "validTo": "2027-03-15T05:00:00.000Z",
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.663619.1",
@@ -2098,7 +2166,7 @@
       "validTo": "2027-12-30T23:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672165.1",
@@ -2115,7 +2183,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675110.1",
@@ -2132,7 +2200,7 @@
       "validTo": "2027-02-19T11:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674972.1",
@@ -2149,7 +2217,7 @@
       "validTo": "2027-03-22T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.662239.1",
@@ -2166,7 +2234,7 @@
       "validTo": "2027-12-09T23:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.537229.1",
@@ -2183,7 +2251,7 @@
       "validTo": "2027-07-30T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.518096.1",
@@ -2200,7 +2268,7 @@
       "validTo": "2029-12-31T22:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.518090.1",
@@ -2217,7 +2285,7 @@
       "validTo": "2028-12-31T22:59:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.661503.1",
@@ -2234,7 +2302,7 @@
       "validTo": "2027-02-04T17:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675675.1",
@@ -2251,7 +2319,7 @@
       "validTo": "2027-01-11T03:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674822.1",
@@ -2268,41 +2336,7 @@
       "validTo": "2027-01-15T00:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
-    },
-    {
-      "id": "astra-datex2:situation.676509.1",
-      "canton": "TG",
-      "type": "chiusura",
-      "title": "A23 Eschikofen -> Diramazione Grüneck tra Svincolo autostradale Eschikofen E Raccordo autostradale Diramazione Grüneck Situazione: chiusa Causa: veicolo in avaria",
-      "titleByLocale": {
-        "it": "A23 Eschikofen -> Diramazione Grüneck tra Svincolo autostradale Eschikofen E Raccordo autostradale Diramazione Grüneck Situazione: chiusa Causa: veicolo in avaria",
-        "de": "A23 Eschikofen -> Verzweigung Grüneck zwischen Anschluss Eschikofen und Autobahndreieck Verzweigung Grüneck Sachlage: Strecke gesperrt Ursache: Pannenfahrzeug",
-        "fr": "A23 Eschikofen -> Echangeur de Grüneck entre Jonction autoroutière Eschikofen et Echangeur Echangeur de Grüneck Situation: fermé Raison: véhicule en panne"
-      },
-      "url": null,
-      "validFrom": "2026-12-21T22:07:00.000Z",
-      "validTo": "2026-12-22T02:00:00.000Z",
-      "publishedAt": null,
-      "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
-    },
-    {
-      "id": "astra-datex2:situation.676508.1",
-      "canton": "TG",
-      "type": "chiusura",
-      "title": "A7 Kreuzlingen -> Winterthur tra Svincolo autostradale Müllheim E Svincolo autostradale Frauenfeld Ost, al chilometro 16.8 Situazione: chiusa Causa: veicolo in avaria",
-      "titleByLocale": {
-        "it": "A7 Kreuzlingen -> Winterthur tra Svincolo autostradale Müllheim E Svincolo autostradale Frauenfeld Ost, al chilometro 16.8 Situazione: chiusa Causa: veicolo in avaria",
-        "de": "A7 Kreuzlingen -> Winterthur zwischen Anschluss Müllheim und Anschluss Frauenfeld-Ost, bei Kilometer 16.8 Sachlage: Strecke gesperrt Ursache: Pannenfahrzeug",
-        "fr": "A7 Kreuzlingen -> Winterthur entre Jonction autoroutière Müllheim et Jonction autoroutière Frauenfeld-Est, au kilomètre 16.8 Situation: fermé Raison: véhicule en panne"
-      },
-      "url": null,
-      "validFrom": "2026-12-21T21:36:00.000Z",
-      "validTo": "2026-12-22T02:00:00.000Z",
-      "publishedAt": null,
-      "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675397.1",
@@ -2319,7 +2353,7 @@
       "validTo": "2027-03-26T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675395.1",
@@ -2336,7 +2370,7 @@
       "validTo": "2027-03-22T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667662.1",
@@ -2353,7 +2387,7 @@
       "validTo": "2027-02-12T16:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675394.1",
@@ -2370,24 +2404,7 @@
       "validTo": "2027-04-12T02:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
-    },
-    {
-      "id": "astra-datex2:situation.675196.1",
-      "canton": "TI",
-      "type": "cantiere",
-      "title": "A2 Chiasso -> S. Gottardo tra Svincolo autostradale Lugano Sud E Raccordo autostradale Diramazione Lugano Nord Situazione: problemi di traffico cantiere, lunghezza [km] 0.1 Limitazione del traffico: corsie strette ridotta su una corsia Aggi",
-      "titleByLocale": {
-        "it": "A2 Chiasso -> S. Gottardo tra Svincolo autostradale Lugano Sud E Raccordo autostradale Diramazione Lugano Nord Situazione: problemi di traffico cantiere, lunghezza [km] 0.1 Limitazione del traffico: corsie strette ridotta su una corsia Aggi",
-        "de": "A2 Chiasso -> Gotthard zwischen Anschluss Lugano-Süd und Autobahndreieck Verzweigung Lugano-Nord Sachlage: Verkehrsbehinderung Baustelle, Länge [km] 0.1 Verkehrsführung: Fahrbahnverengung auf einen Fahrstreifen verengt Zusatz 1: vorübergehe",
-        "fr": "A2 Chiasso -> St-Gothard entre Jonction autoroutière Lugano-Sud et Echangeur Echangeur de Lugano-Nord Situation: trafic perturbé travaux, longueur [km] 0.1 Gestion du trafic: rétrécissement des voies sur une voie de circulation Complément 1"
-      },
-      "url": null,
-      "validFrom": "2026-12-15T16:06:00.000Z",
-      "validTo": "2026-12-22T03:30:00.000Z",
-      "publishedAt": null,
-      "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675068.1",
@@ -2404,7 +2421,7 @@
       "validTo": "2027-01-12T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.668408.1",
@@ -2421,7 +2438,7 @@
       "validTo": "2027-06-30T20:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667672.1",
@@ -2438,7 +2455,7 @@
       "validTo": "2027-02-23T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.535065.1",
@@ -2455,7 +2472,7 @@
       "validTo": "2027-03-24T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.509979.1",
@@ -2472,7 +2489,7 @@
       "validTo": "2028-06-28T06:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.342097.1",
@@ -2489,7 +2506,7 @@
       "validTo": "2028-12-29T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.287191.1",
@@ -2506,7 +2523,24 @@
       "validTo": "2028-12-29T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676563.1",
+      "canton": "TI",
+      "type": "traffico",
+      "title": "A24 Stabio -> Mendrisio tra Svincolo autostradale Stabio E Raccordo autostradale Diramazione Mendrisio Situazione: pericolo Causa: oggetto sulla strada",
+      "titleByLocale": {
+        "it": "A24 Stabio -> Mendrisio tra Svincolo autostradale Stabio E Raccordo autostradale Diramazione Mendrisio Situazione: pericolo Causa: oggetto sulla strada",
+        "de": "A24 Stabio -> Mendrisio zwischen Anschluss Stabio und Autobahndreieck Verzweigung Mendrisio Sachlage: Gefahr Ursache: Gegenstände auf der Fahrbahn",
+        "fr": "A24 Stabio -> Mendrisio entre Jonction autoroutière Stabio et Echangeur Echangeur de Mendrisio Situation: danger Raison: objets sur la chaussée"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T10:48:00.000Z",
+      "validTo": null,
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ti-polizia:https://www4.ti.ch/di/pol-new/comunicazioni/comunicati-stampa-1/dettaglio/?user_polizia_pi1[newsId]=261869",
@@ -2518,7 +2552,7 @@
       "validTo": null,
       "publishedAt": "2026-12-16T23:45:01.000Z",
       "source": "ti-polizia",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "ti-polizia:https://www4.ti.ch/di/pol-new/comunicazioni/comunicati-stampa-1/dettaglio/?user_polizia_pi1[newsId]=261868",
@@ -2530,7 +2564,7 @@
       "validTo": null,
       "publishedAt": "2026-12-16T18:07:01.000Z",
       "source": "ti-polizia",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.657714.1",
@@ -2547,7 +2581,7 @@
       "validTo": "2026-12-23T16:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.596108.1",
@@ -2564,7 +2598,7 @@
       "validTo": "2027-07-02T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676444.1",
@@ -2581,7 +2615,7 @@
       "validTo": "2027-01-22T03:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676443.1",
@@ -2598,7 +2632,7 @@
       "validTo": "2027-01-26T03:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675274.1",
@@ -2615,7 +2649,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.653310.1",
@@ -2632,7 +2666,7 @@
       "validTo": "2027-07-09T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.653311.1",
@@ -2649,7 +2683,7 @@
       "validTo": "2027-07-08T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.653306.1",
@@ -2666,7 +2700,7 @@
       "validTo": "2027-07-06T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.653309.1",
@@ -2683,7 +2717,7 @@
       "validTo": "2027-07-07T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.653304.1",
@@ -2700,7 +2734,7 @@
       "validTo": "2027-10-26T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.653299.1",
@@ -2717,24 +2751,24 @@
       "validTo": "2027-10-29T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
-      "id": "astra-datex2:situation.676512.1",
+      "id": "astra-datex2:situation.676557.1",
       "canton": "VD",
       "type": "traffico",
-      "title": "Revocato: A9 Vevey -> Martigny tra Svincolo autostradale Villeneuve E Svincolo autostradale Aigle Situazione: pericolo Causa: oggetto sulla strada",
+      "title": "Revocato: A1 Lausanne -> Genève tra Svincolo autostradale Coppet E Raccordo autostradale Diramazione Le Vengeron Situazione: traffico fortemente rallentato Causa: traffico congestionato",
       "titleByLocale": {
-        "it": "Revocato: A9 Vevey -> Martigny tra Svincolo autostradale Villeneuve E Svincolo autostradale Aigle Situazione: pericolo Causa: oggetto sulla strada",
-        "de": "Aufgehoben: A9 Vevey -> Martigny zwischen Anschluss Villeneuve und Anschluss Aigle Sachlage: Gefahr Ursache: Gegenstände auf der Fahrbahn",
-        "fr": "Révoqué: A9 Vevey -> Martigny entre Jonction autoroutière Villeneuve et Jonction autoroutière Aigle Situation: danger Raison: objets sur la chaussée"
+        "it": "Revocato: A1 Lausanne -> Genève tra Svincolo autostradale Coppet E Raccordo autostradale Diramazione Le Vengeron Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+        "de": "Aufgehoben: A1 Lausanne -> Genf zwischen Anschluss Coppet und Autobahndreieck Verzweigung le Vengeron Sachlage: stockender Verkehr Ursache: Verkehrsüberlastung",
+        "fr": "Révoqué: A1 Lausanne -> Genève entre Jonction autoroutière Coppet et Echangeur Echangeur du Vengeron Situation: trafic en accordéon Raison: surcharge de trafic"
       },
       "url": null,
-      "validFrom": "2026-12-22T00:12:00.000Z",
+      "validFrom": "2026-12-22T09:37:00.000Z",
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "vd-police:https://www.vd.ch/actualites/actualite/news/26942-vehicules-bruyants-et-non-conformes-bilan-des-controles-2026",
@@ -2746,7 +2780,7 @@
       "validTo": null,
       "publishedAt": "2026-12-17T09:53:57.000Z",
       "source": "vd-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "vd-police:https://www.vd.ch/actualites/actualite/news/26871-accident-de-la-circulation-a-chavannes-de-bogis",
@@ -2758,7 +2792,7 @@
       "validTo": null,
       "publishedAt": "2026-12-07T16:14:30.000Z",
       "source": "vd-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "vd-police:https://www.vd.ch/actualites/actualite/news/26868-campagne-de-prevention-routiere-au-volant-pas-touche-a-lalcool",
@@ -2770,7 +2804,7 @@
       "validTo": null,
       "publishedAt": "2026-12-07T13:14:33.000Z",
       "source": "vd-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "vd-police:https://www.vd.ch/actualites/actualite/news/26860-via-sicura-delit-de-chauffard-a-savigny-sur-la-route-de-lutry",
@@ -2782,7 +2816,7 @@
       "validTo": null,
       "publishedAt": "2026-12-04T09:15:41.000Z",
       "source": "vd-police",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676412.1",
@@ -2799,7 +2833,7 @@
       "validTo": "2026-12-22T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675915.1",
@@ -2816,7 +2850,7 @@
       "validTo": "2026-12-24T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.670935.1",
@@ -2833,7 +2867,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.1331444,
         "lng": 7.23619795
@@ -2854,7 +2888,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.2056923,
         "lng": 6.82431889
@@ -2875,7 +2909,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 45.9171829,
         "lng": 7.10583305
@@ -2896,7 +2930,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667683.1",
@@ -2913,7 +2947,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z",
+      "observedAt": "2026-12-22T10:53:42.087Z",
       "geo": {
         "lat": 46.3613548,
         "lng": 8.17692089
@@ -2934,7 +2968,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667634.1",
@@ -2951,7 +2985,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667635.1",
@@ -2968,7 +3002,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667171.1",
@@ -2985,7 +3019,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667128.1",
@@ -3002,7 +3036,7 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.665818.1",
@@ -3019,7 +3053,24 @@
       "validTo": null,
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676541.1",
+      "canton": "ZG",
+      "type": "chiusura",
+      "title": "A14 Diramazione Blegi -> Walterswil tra Svincolo autostradale Baar E Svincolo autostradale Walterswil Situazione: problemi di traffico cantiere, lunghezza [km] 0.3 Limitazione del traffico: corsia d'emergenza chiusa",
+      "titleByLocale": {
+        "it": "A14 Diramazione Blegi -> Walterswil tra Svincolo autostradale Baar E Svincolo autostradale Walterswil Situazione: problemi di traffico cantiere, lunghezza [km] 0.3 Limitazione del traffico: corsia d'emergenza chiusa",
+        "de": "A14 Verzweigung Blegi -> Walterswil zwischen Anschluss Baar und Anschluss Walterswil Sachlage: Verkehrsbehinderung Baustelle, Länge [km] 0.3 Verkehrsführung: Pannenstreifen gesperrt",
+        "fr": "A14 Echangeur de Blegi -> Walterswil entre Jonction autoroutière Baar et Jonction autoroutière Walterswil Situation: trafic perturbé travaux, longueur [km] 0.3 Gestion du trafic: bande d'arrêt d'urgence fermée"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T05:28:00.000Z",
+      "validTo": "2027-01-29T11:00:00.000Z",
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676430.1",
@@ -3036,7 +3087,7 @@
       "validTo": "2027-01-27T14:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674778.1",
@@ -3053,7 +3104,7 @@
       "validTo": "2027-01-20T14:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.674775.1",
@@ -3070,7 +3121,7 @@
       "validTo": "2027-01-20T14:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.672343.1",
@@ -3087,7 +3138,24 @@
       "validTo": "2027-01-13T14:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676539.1",
+      "canton": "ZG",
+      "type": "cantiere",
+      "title": "A14 Diramazione Blegi -> Walterswil tra Svincolo autostradale Zug E Svincolo autostradale Baar Situazione: problemi di traffico cantiere, lunghezza [km] 0.2 Limitazione del traffico: nuova viabilità",
+      "titleByLocale": {
+        "it": "A14 Diramazione Blegi -> Walterswil tra Svincolo autostradale Zug E Svincolo autostradale Baar Situazione: problemi di traffico cantiere, lunghezza [km] 0.2 Limitazione del traffico: nuova viabilità",
+        "de": "A14 Verzweigung Blegi -> Walterswil zwischen Anschluss Zug und Anschluss Baar Sachlage: Verkehrsbehinderung Baustelle, Länge [km] 0.2 Verkehrsführung: veränderte Verkehrsführung",
+        "fr": "A14 Echangeur de Blegi -> Walterswil entre Jonction autoroutière Zoug et Jonction autoroutière Baar Situation: trafic perturbé travaux, longueur [km] 0.2 Gestion du trafic: nouveau plan de circulation"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T07:30:00.000Z",
+      "validTo": "2027-01-28T15:00:00.000Z",
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676434.1",
@@ -3104,7 +3172,7 @@
       "validTo": "2027-01-27T14:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676433.1",
@@ -3121,7 +3189,7 @@
       "validTo": "2027-01-26T09:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676431.1",
@@ -3138,7 +3206,7 @@
       "validTo": "2027-01-26T09:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676414.1",
@@ -3155,7 +3223,7 @@
       "validTo": "2027-01-21T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.676435.1",
@@ -3172,7 +3240,7 @@
       "validTo": "2027-01-28T14:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.675613.1",
@@ -3189,7 +3257,7 @@
       "validTo": "2026-12-22T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.673889.1",
@@ -3206,7 +3274,7 @@
       "validTo": "2027-01-14T15:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.671943.1",
@@ -3223,7 +3291,58 @@
       "validTo": "2027-02-07T18:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676550.1",
+      "canton": "ZH",
+      "type": "chiusura",
+      "title": "Revocato: A3 Zürich -> Chur Svincolo autostradale Horgen Situazione: raccordo autostradale chiuso in entrata",
+      "titleByLocale": {
+        "it": "Revocato: A3 Zürich -> Chur Svincolo autostradale Horgen Situazione: raccordo autostradale chiuso in entrata",
+        "de": "Aufgehoben: A3 Zürich -> Chur Anschluss Horgen Sachlage: Einfahrt gesperrt",
+        "fr": "Révoqué: A3 Zurich -> Coire Jonction autoroutière Horgen Situation: entrée fermée"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T07:19:00.000Z",
+      "validTo": "2026-12-22T11:00:00.000Z",
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676544.1",
+      "canton": "ZH",
+      "type": "chiusura",
+      "title": "A3 Zürich -> Chur tra Svincolo autostradale Wädenswil E Svincolo autostradale Richterswil Situazione: chiusa Causa: incidente",
+      "titleByLocale": {
+        "it": "A3 Zürich -> Chur tra Svincolo autostradale Wädenswil E Svincolo autostradale Richterswil Situazione: chiusa Causa: incidente",
+        "de": "A3 Zürich -> Chur zwischen Anschluss Wädenswil und Anschluss Richterswil Sachlage: Strecke gesperrt Ursache: Unfall",
+        "fr": "A3 Zurich -> Coire entre Jonction autoroutière Wädenswil et Jonction autoroutière Richterswil Situation: fermé Raison: accident"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T06:30:00.000Z",
+      "validTo": "2026-12-22T11:00:00.000Z",
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676531.1",
+      "canton": "ZH",
+      "type": "chiusura",
+      "title": "A4 Winterthur -> Schaffhausen tra Raccordo autostradale Diramazione Winterthur Nord E Svincolo autostradale Henggart Situazione: chiusa cantiere",
+      "titleByLocale": {
+        "it": "A4 Winterthur -> Schaffhausen tra Raccordo autostradale Diramazione Winterthur Nord E Svincolo autostradale Henggart Situazione: chiusa cantiere",
+        "de": "A4 Winterthur -> Schaffhausen zwischen Autobahndreieck Verzweigung Winterthur-Nord und Anschluss Henggart Sachlage: Strecke gesperrt Baustelle",
+        "fr": "A4 Winterthur -> Schaffhouse entre Echangeur Echangeur de Winterthur-Nord et Jonction autoroutière Henggart Situation: fermé travaux"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T04:55:00.000Z",
+      "validTo": "2026-12-22T22:30:00.000Z",
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.665901.1",
@@ -3240,7 +3359,7 @@
       "validTo": "2027-02-11T03:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.665903.1",
@@ -3257,7 +3376,7 @@
       "validTo": "2027-02-11T03:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.671156.1",
@@ -3274,7 +3393,7 @@
       "validTo": "2026-12-30T03:15:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.668019.1",
@@ -3291,7 +3410,7 @@
       "validTo": "2027-09-09T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.668010.1",
@@ -3308,7 +3427,7 @@
       "validTo": "2027-09-10T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.668011.1",
@@ -3325,7 +3444,7 @@
       "validTo": "2027-09-09T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.668012.1",
@@ -3342,7 +3461,7 @@
       "validTo": "2027-03-25T04:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667187.1",
@@ -3359,7 +3478,7 @@
       "validTo": "2027-04-05T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667238.1",
@@ -3376,7 +3495,7 @@
       "validTo": "2027-09-15T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667237.1",
@@ -3393,7 +3512,7 @@
       "validTo": "2027-09-14T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667235.1",
@@ -3410,7 +3529,7 @@
       "validTo": "2027-09-13T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667232.1",
@@ -3427,7 +3546,7 @@
       "validTo": "2027-09-07T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667230.1",
@@ -3444,7 +3563,7 @@
       "validTo": "2027-09-10T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667229.1",
@@ -3461,7 +3580,7 @@
       "validTo": "2027-09-09T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667227.1",
@@ -3478,7 +3597,7 @@
       "validTo": "2027-09-08T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667224.1",
@@ -3495,7 +3614,7 @@
       "validTo": "2027-09-03T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667223.1",
@@ -3512,7 +3631,7 @@
       "validTo": "2027-09-02T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667181.1",
@@ -3529,7 +3648,7 @@
       "validTo": "2027-04-02T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667180.1",
@@ -3546,7 +3665,7 @@
       "validTo": "2027-04-01T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.667179.1",
@@ -3563,7 +3682,7 @@
       "validTo": "2027-03-31T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.665209.1",
@@ -3580,7 +3699,7 @@
       "validTo": "2027-02-11T03:30:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.626106.1",
@@ -3597,7 +3716,7 @@
       "validTo": "2027-06-29T22:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.626178.1",
@@ -3614,7 +3733,7 @@
       "validTo": "2027-06-29T22:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.548420.1",
@@ -3631,7 +3750,7 @@
       "validTo": "2027-05-31T03:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
     },
     {
       "id": "astra-datex2:situation.540298.1",
@@ -3648,7 +3767,58 @@
       "validTo": "2027-06-30T14:00:00.000Z",
       "publishedAt": null,
       "source": "astra-datex2",
-      "observedAt": "2026-12-22T01:04:11.294Z"
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676556.1",
+      "canton": "ZH",
+      "type": "traffico",
+      "title": "340 Hinwil -> Uster tra Incrocio Zürichstrasse - Hinwil E Luogo Wetzikon Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+      "titleByLocale": {
+        "it": "340 Hinwil -> Uster tra Incrocio Zürichstrasse - Hinwil E Luogo Wetzikon Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+        "de": "340 Hinwil -> Uster zwischen Kreuzung Zürichstrasse - Hinwil und Ortschaft Wetzikon Sachlage: stockender Verkehr Ursache: Verkehrsüberlastung",
+        "fr": "340 Hinwil -> Uster entre Carrefour Zürichstrasse - Hinwil et Localité Wetzikon Situation: trafic en accordéon Raison: surcharge de trafic"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T08:56:00.000Z",
+      "validTo": null,
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676555.1",
+      "canton": "ZH",
+      "type": "traffico",
+      "title": "340 Uster -> Hinwil tra Luogo Aathal E Incrocio Zürichstrasse - Hinwil Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+      "titleByLocale": {
+        "it": "340 Uster -> Hinwil tra Luogo Aathal E Incrocio Zürichstrasse - Hinwil Situazione: traffico fortemente rallentato Causa: traffico congestionato",
+        "de": "340 Uster -> Hinwil zwischen Ortschaft Aathal und Kreuzung Zürichstrasse - Hinwil Sachlage: stockender Verkehr Ursache: Verkehrsüberlastung",
+        "fr": "340 Uster -> Hinwil entre Localité Aathal et Carrefour Zürichstrasse - Hinwil Situation: trafic en accordéon Raison: surcharge de trafic"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T08:55:00.000Z",
+      "validTo": null,
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
+    },
+    {
+      "id": "astra-datex2:situation.676549.1",
+      "canton": "ZH",
+      "type": "traffico",
+      "title": "A3 Zürich -> Chur tra Svincolo autostradale Horgen E Svincolo autostradale Wädenswil Situazione: colonna Causa: traffico congestionato Aggiunta 1: ritardi No. [min] 20",
+      "titleByLocale": {
+        "it": "A3 Zürich -> Chur tra Svincolo autostradale Horgen E Svincolo autostradale Wädenswil Situazione: colonna Causa: traffico congestionato Aggiunta 1: ritardi No. [min] 20",
+        "de": "A3 Zürich -> Chur zwischen Anschluss Horgen und Anschluss Wädenswil Sachlage: Stau Ursache: Verkehrsüberlastung Zusatz 1: Zeitverlust Anz. [min] 20",
+        "fr": "A3 Zurich -> Coire entre Jonction autoroutière Horgen et Jonction autoroutière Wädenswil Situation: bouchon Raison: surcharge de trafic Complément 1: retards Nbre. [min] 20"
+      },
+      "url": null,
+      "validFrom": "2026-12-22T07:07:00.000Z",
+      "validTo": null,
+      "publishedAt": null,
+      "source": "astra-datex2",
+      "observedAt": "2026-12-22T10:53:42.087Z"
     }
   ]
 }

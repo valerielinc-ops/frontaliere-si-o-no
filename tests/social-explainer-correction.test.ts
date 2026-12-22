@@ -67,9 +67,19 @@ describe('the prompt is built from the constants the validator reads', () => {
     expect(promptValues().MIN_TYPES).toBeGreaterThanOrEqual(5);
   });
 
-  it('aims for 125-132 spoken words within the accepted range', () => {
-    expect(prompt).toContain('punta a 125-132 parole');
-    expect(prompt).toContain('Il controllo accetta 120-135 parole');
+  it('indica 120–122 parole per stesura e ritocchi senza cambiare il range accettato', () => {
+    const source = { text: 'Fonte di esempio.' };
+    for (const messages of [
+      buildArticleMessages({ prompt, source }),
+      buildArticleMessages({ prompt, source, previous: '{}', errors: ['scena 5: frase troppo lunga'], patchScenes: [5] }),
+    ]) {
+      const system = messages[0].content;
+      expect(system).toContain('punta a 120–122 parole e preferisci 120–121');
+      expect(system).toContain('Il controllo accetta 120-135 parole');
+      expect(system).toContain('meno di 58 secondi a velocità naturale');
+      expect(system).toContain('numeri, unità, condizioni della fonte e parola chiave');
+      expect(system).toContain('Conserva il limite di 14 parole per frase');
+    }
   });
 
   it('guida la distribuzione del long nella prima stesura e nei ritocchi', () => {
@@ -84,6 +94,7 @@ describe('the prompt is built from the constants the validator reads', () => {
     ]) {
       const system = messages[0].content;
       expect(system).toContain('11 scene e punta a 200–202 parole');
+      expect(system).not.toContain('120–122');
       expect(system).toContain('Il controllo accetta 200-235 parole');
       expect(system).toContain('due frasi brevi, con un punto tra loro');
       expect(system).toContain(`al massimo ${ARTICLE_EDITORIAL.sentenceMaxWords} parole per frase`);
@@ -325,11 +336,11 @@ describe('a correction of one or two scenes asks for just those scenes', () => {
       return seen.length === 1 ? JSON.stringify({ ...model, scenes }) : raw;
     }));
     expect(result.attempts[0].words).toBe(157);
-    expect(seen[1]).toContain('toglierne almeno 25, obiettivo 128-132');
+    expect(seen[1]).toContain('toglierne almeno 22, obiettivo indicativo 120–122');
     expect(seen[1]).toContain('Parole per scena: 1: 10, 2: 14, 3: 15, 4: 15, 5: 12, 6: 11, 7: 30, 8: 34, 9: 16');
     expect(seen[1]).toContain('due scene: la 7 e 8');
-    expect(seen[1]).toContain('scena 7: massimo 17 parole');
-    expect(seen[1]).toContain('scena 8: massimo 22 parole');
+    expect(seen[1]).toContain('scena 7: massimo 19 parole');
+    expect(seen[1]).toContain('scena 8: massimo 23 parole');
   });
 
   it('distingue il bersaglio redazionale long dal taglio minimo obbligatorio nel ritocco', async () => {

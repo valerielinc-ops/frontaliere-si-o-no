@@ -4887,6 +4887,30 @@
       "queueId": "border-2026-12-14",
       "via": "playwright-robot",
       "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; ai-label=on"
+    },
+    {
+      "id": "podologo-frontaliere-ticino-guida",
+      "kind": "article",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/podologo-frontaliere-ticino-guida/?utm_source=tiktok&utm_medium=social&utm_campaign=tiktok_daily_article&utm_content=explainer-v1--podologo-frontaliere-ticino-guida",
+      "day": "2026-12-20",
+      "views": 4,
+      "creativeId": "explainer-v1",
+      "creativeBaseId": "explainer",
+      "creativeVariant": "explainer-v1",
+      "creativeLabel": "Video explainer con voce",
+      "kitVersion": "2.0.0+d7354c92",
+      "voiceId": "supertonic-3/M4/molto-espressiva",
+      "voiceDirection": "supertonic-direction-2/molto-espressiva",
+      "hookMotif": "money",
+      "hookType": "titolo",
+      "qaOutcome": "ok · 16/16 superati",
+      "aiDisclosureInVideo": true,
+      "creativeObjective": "attention-retention",
+      "creativeFormat": "video",
+      "ts": "2026-12-22T10:51:19.039Z",
+      "queueId": "article-2026-12-20",
+      "via": "playwright-robot",
+      "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=on"
     }
   ]
 }
