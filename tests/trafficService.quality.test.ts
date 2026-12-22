@@ -21,7 +21,6 @@ import {
  hasLiveTrafficData,
  type TrafficData,
 } from '../services/trafficService';
-import borderWaitCurrent from '../data/border-wait-current.json';
 
 // ─── Helpers ─────────────────────────────────────────────────────
 
@@ -154,13 +153,10 @@ describe('trafficService mock fallback', () => {
   // Pin the clock past that window, otherwise the result depends on when the
   // suite runs.
   it('stale committed-snapshot readings are not reported as live', async () => {
-    const newest = Math.max(
-      ...Object.values(borderWaitCurrent.perCrossing as Record<string, { lastUpdate?: string }>)
-        .map((entry) => Date.parse(entry.lastUpdate ?? borderWaitCurrent.updatedAt)),
-    );
     vi.useFakeTimers({ toFake: ['Date'] });
     try {
-      vi.setSystemTime(newest + 3 * 60 * 60 * 1000);
+      // The snapshot cannot be newer than the real now.
+      vi.setSystemTime(Date.now() + 3 * 60 * 60 * 1000);
       mockFetch.mockResolvedValueOnce(publicTrafficResponse([]));
 
       const data = await trafficService.getTrafficData();
