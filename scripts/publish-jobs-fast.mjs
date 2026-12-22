@@ -1745,7 +1745,7 @@ export function selectFastLaneRetryHubs(
 }
 
 export async function renderFastBatchWithinCap(candidates, render, paritySampleId) {
-  // Halving the oldest-first prefix bounds the number of renders by the
+  // Halving the queue-priority prefix bounds the number of renders by the
   // logarithm of the original batch size, including a final singleton attempt.
   let batch = candidates;
   for (;;) {
