@@ -77,7 +77,7 @@ const SumUpPaymentSheet = lazyRetry(() => import('@/components/community/SumUpPa
 import AssistedApplicationPaymentChoice, { useAssistedApplicationPaymentPrices } from '@/components/community/AssistedApplicationPaymentChoice';
 const AssistedApplicationCardPanel = lazyRetry(() => import('@/components/community/AssistedApplicationCardPanel'));
 const RewardedApplicationOffer = lazyRetry(() => import('@/components/community/RewardedApplicationOffer'));
-import type { RewardedOfferUnavailableInfo } from '@/components/community/RewardedApplicationOffer';
+import type { RewardedDirectHandoffOutcome, RewardedOfferUnavailableInfo } from '@/components/community/RewardedApplicationOffer';
 const AssistedApplicationUpload = lazyRetry(() => import('@/components/community/AssistedApplicationUpload'));
 const AssistedApplicationReview = lazyRetry(() => import('@/components/community/AssistedApplicationReview'));
 const SavedJobsAlertNudge = lazyRetry(() => import('@/components/community/SavedJobsAlertNudge'));
@@ -8518,7 +8518,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const handleRewardedApplicationUnavailable = (
   reason: string,
   info?: RewardedOfferUnavailableInfo,
- ): Promise<boolean> | undefined => {
+ ): Promise<RewardedDirectHandoffOutcome> | undefined => {
   const job = rewardedApplicationJob;
   if (!job) return;
   // The Offerwall and its GPT fallback could not LOAD, or the visitor refused
@@ -8545,6 +8545,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // new tab needs a click's activation; without one (a late asynchronous
   // outcome) the browser would block it, so the current tab is used.
   if (!hasTransientUserActivation()) {
+   // A click resumed after the recovery reload has no activation by
+   // construction: keep the site in this tab and let the offer's "open" card
+   // ask for the click that opens the employer in a new one.
+   if (rewardedApplicationResumed) {
+    rewardedDirectHandoffReasonRef.current = reason;
+    return Promise.resolve('needs_click');
+   }
    setRewardedApplicationJob(null);
    void redirectExternalApplication(job, 'rewarded_application_inline_unavailable', true, true, {
     handoff: 'direct_external',

@@ -426,7 +426,9 @@
          the first-party recovery offers the application service to visitors.
          Readable twin of
          FC_JOBBOARD_OFFERWALL_GATE_JS
-         (build-plugins/constants.ts); tests/offerwall-click-gate-parity.test.ts
+         (build-plugins/constants.ts). The click releases the held call without
+         waiting for the AdBlock verdict: Funding Choices computes it only
+         after this call proceeds. tests/offerwall-click-gate-parity.test.ts
          executes both and pins this path regex to
          JOB_BOARD_SECTION_PATHNAME_RX (scripts/lib/jobBoardSections.mjs). -->
     <script>
@@ -480,9 +482,6 @@
             message.proceed(false);
           }
         }
-        function adBlockResultReady(){
-          return window.__ftAdBlockReady === true || !!window.__ftAdBlock;
-        }
         function adBlockConfirmed(result){
           var signal = result || window.__ftAdBlock;
           return !!signal && signal.blocked === true && signal.adsAllowed !== true;
@@ -501,7 +500,6 @@
           w.state = 'held';
           w.release = function(showOfferwall){
             if (w.state !== 'held') return false;
-            if (showOfferwall !== false && window.__ftFcAdBlockBridge && !adBlockResultReady()) return false;
             var show = showOfferwall !== false && !adBlockConfirmed();
             w.state = show ? 'released' : 'suppressed';
             w.permit = show;

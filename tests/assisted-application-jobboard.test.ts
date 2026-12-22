@@ -115,7 +115,7 @@ describe('assisted application JobBoard handoff', () => {
 
   it('hands off to the employer after the reward, and on a failure without the paid fallback', () => {
     expect(jobBoardSource).toMatch(
-      /const handleRewardedApplicationUnavailable = \(\s*reason: string,\s*info\?: RewardedOfferUnavailableInfo,\s*\): Promise<boolean> \| undefined => \{[\s\S]*?if \(!hasTransientUserActivation\(\)\) \{\s*setRewardedApplicationJob\(null\);\s*void redirectExternalApplication\(job, 'rewarded_application_inline_unavailable', true, true, \{\s*handoff: 'direct_external',\s*reason,\s*\}\);\s*return undefined;/,
+      /const handleRewardedApplicationUnavailable = \(\s*reason: string,\s*info\?: RewardedOfferUnavailableInfo,\s*\): Promise<RewardedDirectHandoffOutcome> \| undefined => \{[\s\S]*?if \(!hasTransientUserActivation\(\)\) \{[\s\S]*?if \(rewardedApplicationResumed\) \{\s*rewardedDirectHandoffReasonRef\.current = reason;\s*return Promise\.resolve\('needs_click'\);\s*\}\s*setRewardedApplicationJob\(null\);\s*void redirectExternalApplication\(job, 'rewarded_application_inline_unavailable', true, true, \{\s*handoff: 'direct_external',\s*reason,\s*\}\);\s*return undefined;/,
     );
     expect(jobBoardSource).toMatch(
       /'external_apply_redirected',\s*\{ \.\.\.assistedApplicationJobContext\(job, assistedApplicationVariant\), surface, \.\.\.extraParams \},/,
@@ -132,7 +132,8 @@ describe('assisted application JobBoard handoff', () => {
     const start = jobBoardSource.indexOf('const handleRewardedApplicationUnavailable = (');
     const end = jobBoardSource.indexOf('const handleAssistedPaid = () => {', start);
     const handler = jobBoardSource.slice(start, end);
-    const direct = handler.slice(handler.indexOf('rewardedDirectHandoffReasonRef.current = reason;'));
+    // The last one: the new-tab branch (the resumed click returns before it).
+    const direct = handler.slice(handler.lastIndexOf('rewardedDirectHandoffReasonRef.current = reason;'));
     expect(start).toBeGreaterThan(-1);
     expect(handler.indexOf('rewardedDirectHandoffReasonRef.current = reason;')).toBeGreaterThan(-1);
     // Watching starts before window.open; the offer unmounts only on a confirmed tab.

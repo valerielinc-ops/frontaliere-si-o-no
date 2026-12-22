@@ -21,6 +21,11 @@
  * signal: after it, the cookie still has `OFFERWALL_ENTITLEMENT_GRACE_MS` to
  * arrive (a renewal that happens to write the same value is not visible).
  *
+ * The release never waits for Google's AdBlock verdict: Funding Choices
+ * computes it only after the held call proceeds. A confirmed blocker that
+ * arrives after the release and before the Offerwall is on screen ends the
+ * wait at once (`not_shown/ad_blocked`), and a staged Offerwall is discarded.
+ *
  * A release cannot be taken back: once the held call proceeds, Google may
  * still render the Offerwall later. So the observer never gives up on an
  * Offerwall that is on screen. A caller that offers another rewarded ad when
@@ -61,7 +66,18 @@ export interface OfferwallGateState {
 declare global {
   interface Window {
     __ftOfferwallGate?: OfferwallGateState;
+    /** This document released an Offerwall on a click (read by services/adPageDiag.ts). */
+    __ftOfferwallReleased?: boolean;
   }
+}
+
+/**
+ * Funding Choices' verdict, stashed by the AdBlock bridge: a blocker is active
+ * and ads are not allowed through. Same rule as the inline gate.
+ */
+function isAdBlockConfirmed(win: Window): boolean {
+  const verdict = (win as Window & { __ftAdBlock?: { blocked?: boolean; adsAllowed?: boolean } }).__ftAdBlock;
+  return !!verdict && verdict.blocked === true && verdict.adsAllowed !== true;
 }
 
 /**
@@ -188,7 +204,7 @@ export type OfferwallReleaseResult =
     root: string;
   }
   | { outcome: 'closed_without_reward'; shownMs: number; closedMs: number; root: string }
-  | { outcome: 'not_shown'; reason: 'not_held' | 'release_refused' | 'appear_timeout' | 'aborted' };
+  | { outcome: 'not_shown'; reason: 'not_held' | 'release_refused' | 'appear_timeout' | 'aborted' | 'ad_blocked' };
 
 /**
  * Answer of `onAppearTimeout`: `keep_watching` keeps following a late
@@ -198,6 +214,8 @@ export type OfferwallReleaseResult =
 export type OfferwallAppearTimeoutDecision = 'keep_watching' | 'resolve';
 
 export interface ReleaseHeldOfferwallOptions {
+  /** The Offerwall was released (or a parked one put back): called once, before any outcome. */
+  onReleased?: () => void;
   onShown?: (info: { shownMs: number; root: string }) => void;
   /** The root closed; the entitlement check is running. */
   onClosed?: (info: { shownMs: number; closedMs: number; root: string }) => void;
@@ -317,6 +335,15 @@ export function releaseHeldOfferwall(options: ReleaseHeldOfferwallOptions = {}):
     return Promise.resolve({ outcome: 'not_shown', reason: 'not_held' });
   }
   if (options.signal?.aborted) return Promise.resolve({ outcome: 'not_shown', reason: 'aborted' });
+  if (isAdBlockConfirmed(win)) {
+    // Complete the held call without the Offerwall: nothing to wait for.
+    try {
+      gate.release(false);
+    } catch {
+      /* the call stays held; there is still nothing to show */
+    }
+    return Promise.resolve({ outcome: 'not_shown', reason: 'ad_blocked' });
+  }
 
   const before = new Set(visibleRoots(doc));
   const presentBefore = new Set(fcRoots(doc));
@@ -333,6 +360,8 @@ export function releaseHeldOfferwall(options: ReleaseHeldOfferwallOptions = {}):
     if (options.staged) revealStagedOfferwall(doc);
     return Promise.resolve({ outcome: 'not_shown', reason: 'release_refused' });
   }
+  win.__ftOfferwallReleased = true;
+  options.onReleased?.();
 
   return watchOfferwall({
     win,
@@ -367,10 +396,12 @@ export function showParkedOfferwall(options: ReleaseHeldOfferwallOptions = {}): 
   const root = parkedOfferwallRoot(doc);
   if (!root) return Promise.resolve({ outcome: 'not_shown', reason: 'not_held' });
   if (options.signal?.aborted) return Promise.resolve({ outcome: 'not_shown', reason: 'aborted' });
+  if (isAdBlockConfirmed(win)) return Promise.resolve({ outcome: 'not_shown', reason: 'ad_blocked' });
   const before = new Set(visibleRoots(doc));
   const presentBefore = new Set(fcRoots(doc).filter((el) => el !== root));
   const entitlementBefore = readCookie(doc, FC_OFFERWALL_ENTITLEMENT_COOKIE);
   unparkOfferwall(root);
+  options.onReleased?.();
   return watchOfferwall({
     win,
     doc,
@@ -430,8 +461,8 @@ function watchOfferwall({
     let appearTimedOut = false;
     let stagedReported = false;
     let done = false;
-    // The choice closed before the reveal: the Offerwall it released keeps
-    // off screen alone, and the stage rule comes down.
+    // The choice closed before the reveal, or a blocker was confirmed: the
+    // released Offerwall keeps off screen alone, and the stage rule comes down.
     const discardStaged = () => {
       const stagedRoots = () => fcRoots(doc).filter((el) => !presentBefore.has(el) && !el.hasAttribute(OFFERWALL_DISCARDED_ATTR));
       const present = stagedRoots();
@@ -441,13 +472,15 @@ function watchOfferwall({
         return;
       }
       // Not rendered yet: keep the stage until Google renders it, then mark
-      // it and put back the body scroll it locks (read after the host's own
-      // cleanup has run, on the first tick).
+      // it and put back the body scroll it locks. Read from the first tick,
+      // and followed while the host lifts its own lock (after a blocker
+      // verdict the choice stays open): a lock taken later is Google's.
       let bodyOverflow: string | null = null;
       let restoreTicks = 0;
       const deadline = releasedAt + Math.max(appearTimeoutMs, OFFERWALL_DISCARD_WATCH_MS);
       const sweep = win.setInterval(() => {
-        if (bodyOverflow === null) bodyOverflow = doc.body?.style.overflow ?? '';
+        const overflow = doc.body?.style.overflow ?? '';
+        if (bodyOverflow === null || (restoreTicks === 0 && overflow !== 'hidden')) bodyOverflow = overflow;
         if (restoreTicks > 0) {
           // Google may take the lock a moment after the root lands.
           if (doc.body) doc.body.style.overflow = bodyOverflow;
@@ -482,6 +515,14 @@ function watchOfferwall({
     };
     const timer = win.setInterval(() => {
       const nowMs = Date.now();
+      // A blocker confirmed before the Offerwall is on screen: no ad can play,
+      // so the visitor does not wait for the appear timeout.
+      if (!shown && isAdBlockConfirmed(win)
+          && (isOfferwallStaged(doc) || !visibleRoots(doc).some((el) => !before.has(el)))) {
+        if (clockAt === null && isOfferwallStaged(doc)) discardStaged();
+        finish({ outcome: 'not_shown', reason: 'ad_blocked' });
+        return;
+      }
       if (clockAt === null) {
         // Staged and still hidden: wait for the visitor's choice, whatever
         // Google does meanwhile.

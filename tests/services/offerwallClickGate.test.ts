@@ -593,4 +593,127 @@ describe('offerwallClickGate', () => {
       await expect(showParkedOfferwall()).resolves.toEqual({ outcome: 'not_shown', reason: 'not_held' });
     });
   });
+
+  describe('confirmed blocker (the verdict arrives after the release)', () => {
+    type Verdict = { blocked?: boolean; adsAllowed?: boolean };
+    const setVerdict = (verdict: Verdict | undefined) => {
+      (window as unknown as { __ftAdBlock?: Verdict }).__ftAdBlock = verdict;
+    };
+    const BLOCKED: Verdict = { blocked: true, adsAllowed: false };
+
+    afterEach(() => {
+      setVerdict(undefined);
+      delete window.__ftOfferwallReleased;
+      document.getElementById(OFFERWALL_STAGE_STYLE_ID)?.remove();
+      document.body.style.overflow = '';
+    });
+
+    it('ends the wait at once, long before the appear timeout', async () => {
+      holdOfferwall();
+      const onReleased = vi.fn();
+      const onSlow = vi.fn();
+      const pending = releaseHeldOfferwall({ onReleased, onSlow });
+      expect(onReleased).toHaveBeenCalledTimes(1);
+      expect(window.__ftOfferwallReleased).toBe(true);
+
+      await vi.advanceTimersByTimeAsync(900);
+      setVerdict(BLOCKED);
+      await vi.advanceTimersByTimeAsync(200);
+
+      await expect(pending).resolves.toEqual({ outcome: 'not_shown', reason: 'ad_blocked' });
+      expect(onSlow).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['no blocker', { blocked: false, adsAllowed: false }],
+      ['a blocker that lets ads through', { blocked: true, adsAllowed: true }],
+    ])('%s: keeps waiting for the Offerwall', async (_name, verdict) => {
+      holdOfferwall(() => {
+        setVerdict(verdict);
+        setTimeout(() => mountRoot('fc-message-root'), 1500);
+      });
+      const onShown = vi.fn();
+      void releaseHeldOfferwall({ onShown });
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(onShown).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not take an Offerwall already on screen away', async () => {
+      holdOfferwall(() => {
+        mountRoot('fc-message-root');
+      });
+      const onShown = vi.fn();
+      const pending = releaseHeldOfferwall({ onShown });
+      setVerdict(BLOCKED);
+      await vi.advanceTimersByTimeAsync(400);
+      expect(onShown).toHaveBeenCalledTimes(1);
+      setEntitlement('granted-blocked-late');
+      await vi.advanceTimersByTimeAsync(200);
+      await expect(pending).resolves.toMatchObject({ outcome: 'completed' });
+    });
+
+    it('discards a staged Offerwall that renders later, and leaves the page scrollable', async () => {
+      // The paid choice holds the scroll lock while the verdict arrives.
+      document.body.style.overflow = 'hidden';
+      holdOfferwall();
+      const pending = releaseHeldOfferwall({ staged: true });
+      setVerdict(BLOCKED);
+      await vi.advanceTimersByTimeAsync(400);
+      await expect(pending).resolves.toEqual({ outcome: 'not_shown', reason: 'ad_blocked' });
+      expect(isOfferwallStaged()).toBe(true);
+
+      // The visitor leaves the choice: its lock goes. Google renders after that
+      // and takes its own.
+      document.body.style.overflow = '';
+      await vi.advanceTimersByTimeAsync(400);
+      const root = mountRoot('fc-message-root');
+      document.body.style.overflow = 'hidden';
+      await vi.advanceTimersByTimeAsync(800);
+
+      expect(root.hasAttribute(OFFERWALL_DISCARDED_ATTR)).toBe(true);
+      expect(root.style.getPropertyValue('display')).toBe('none');
+      expect(isOfferwallStaged()).toBe(false);
+      expect(document.body.style.overflow).toBe('');
+    });
+
+    it('discards a staged Offerwall already in the page', async () => {
+      holdOfferwall(() => {
+        mountRoot('fc-message-root');
+      });
+      const pending = releaseHeldOfferwall({ staged: true });
+      setVerdict(BLOCKED);
+      await vi.advanceTimersByTimeAsync(400);
+      await expect(pending).resolves.toEqual({ outcome: 'not_shown', reason: 'ad_blocked' });
+      expect(parkedOfferwallRoot()).not.toBeNull();
+      expect(isOfferwallStaged()).toBe(false);
+
+      // It stays hidden for a blocker: a later click does not put it back.
+      const onReleased = vi.fn();
+      await expect(showParkedOfferwall({ onReleased }))
+        .resolves.toEqual({ outcome: 'not_shown', reason: 'ad_blocked' });
+      expect(onReleased).not.toHaveBeenCalled();
+      expect(parkedOfferwallRoot()?.style.getPropertyValue('display')).toBe('none');
+    });
+
+    it('completes a call still held for a confirmed blocker without releasing the Offerwall', async () => {
+      const release = vi.fn(() => true);
+      window.__ftOfferwallGate = { state: 'held', release };
+      setVerdict(BLOCKED);
+      const onReleased = vi.fn();
+      await expect(releaseHeldOfferwall({ staged: true, onReleased }))
+        .resolves.toEqual({ outcome: 'not_shown', reason: 'ad_blocked' });
+      expect(release).toHaveBeenCalledExactlyOnceWith(false);
+      expect(onReleased).not.toHaveBeenCalled();
+      expect(window.__ftOfferwallReleased).toBeUndefined();
+      expect(isOfferwallStaged()).toBe(false);
+    });
+
+    it('reports no release when the gate refuses it', async () => {
+      window.__ftOfferwallGate = { state: 'held', release: () => false };
+      const onReleased = vi.fn();
+      await expect(releaseHeldOfferwall({ onReleased }))
+        .resolves.toEqual({ outcome: 'not_shown', reason: 'release_refused' });
+      expect(onReleased).not.toHaveBeenCalled();
+    });
+  });
 });

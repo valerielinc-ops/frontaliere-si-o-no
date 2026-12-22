@@ -48,6 +48,14 @@ import { READER_NOADS_ACTIVE_KEY } from './readerEntitlementKey';
 
 export const AD_PAGE_DIAG_EVENT = 'ad_page_diag';
 export const AD_PAGE_DIAG_DELAY_MS = 25_000;
+/** A rewarded wall on screen that no click of ours released. */
+export const UNRELEASED_WALL_EVENT = 'rewarded_offerwall_shown';
+export const UNRELEASED_WALL_POLL_MS = 1000;
+export const UNRELEASED_WALL_WATCH_MS = 10 * 60 * 1000;
+/** Funding Choices' Offerwall dialog (AdSense's own script looks for this class). */
+export const FC_OFFERWALL_DIALOG_SELECTOR = '.fc-monetization-dialog-container';
+/** AdSense reactive format of the automatic rewarded content gate. */
+export const AUTO_REWARDED_REACTIVE_TYPE = 11;
 /** Funding Choices' body-level consent message root. */
 export const FC_CONSENT_ROOT_SELECTOR = '.fc-consent-root';
 
@@ -75,6 +83,10 @@ export interface AdPageDiagParams {
   cmp_shown: 0 | 1;
   ad_blocked: 0 | 1;
   diag_hidden: 0 | 1;
+  /** AdSense delivered a configuration for its automatic rewarded content gate. */
+  auto_rewarded_config: 0 | 1;
+  /** AdSense showed that gate: a rewarded wall nobody asked for. */
+  auto_rewarded_shown: 0 | 1;
 }
 
 /** What a pending page view exposes on `window.__ftAdDiag` (shared with the inline twin). */
@@ -92,6 +104,13 @@ type DiagWindow = Window & {
   __ftAdBlock?: { blocked?: boolean };
   __ftAdsConsentDecision?: string;
   __ftAdDiag?: AdPageDiagHandle;
+  /** AdSense's own state: read only, never written. */
+  google_reactive_ads_global_state?: {
+    wasReactiveAdConfigReceived?: Record<number, unknown>;
+    wasAutoRewardedContentGateShown?: unknown;
+  };
+  __ftOfferwallReleased?: boolean;
+  __ftRewardedWallWatch?: boolean;
   gtag?: (...args: unknown[]) => void;
   dataLayer?: unknown[];
 };
@@ -224,6 +243,8 @@ export function collectAdPageDiag(
     cmp_shown: cmp,
     ad_blocked: win.__ftAdBlock && win.__ftAdBlock.blocked === true ? 1 : 0,
     diag_hidden: hidden,
+    auto_rewarded_config: win.google_reactive_ads_global_state?.wasReactiveAdConfigReceived?.[AUTO_REWARDED_REACTIVE_TYPE] ? 1 : 0,
+    auto_rewarded_shown: win.google_reactive_ads_global_state?.wasAutoRewardedContentGateShown === true ? 1 : 0,
   };
 }
 
@@ -234,10 +255,10 @@ export function collectAdPageDiag(
  * location is already the next page. Origin + pathname only, never the query
  * (it can carry a one-shot autologin token the app strips later).
  */
-function sendToGa4(win: DiagWindow, path: string, params: AdPageDiagParams): void {
+function sendToGa4(win: DiagWindow, path: string, params: object, eventName: string = AD_PAGE_DIAG_EVENT): void {
   const payload = { ...params, page_location: `${win.location.origin}${path}`, transport_type: 'beacon' };
   if (typeof win.gtag === 'function') {
-    win.gtag('event', AD_PAGE_DIAG_EVENT, payload);
+    win.gtag('event', eventName, payload);
     return;
   }
   // gtag.js not bootstrapped yet: queue the command the way gtag() itself does.
@@ -245,7 +266,35 @@ function sendToGa4(win: DiagWindow, path: string, params: AdPageDiagParams): voi
   (function gtagShim(..._args: unknown[]) {
     // eslint-disable-next-line prefer-rest-params
     queue.push(arguments);
-  })('event', AD_PAGE_DIAG_EVENT, payload);
+  })('event', eventName, payload);
+}
+
+/**
+ * Report, once per document, a rewarded wall that appears without a release of
+ * ours (GA4 showed rewarded impressions with no "Candidati" click): AdSense's
+ * automatic gate, or a Funding Choices Offerwall the click gate did not open.
+ * Reads the page and Google's state, changes neither.
+ */
+function watchUnreleasedRewardedWall(win: DiagWindow): void {
+  if (win.__ftRewardedWallWatch) return;
+  win.__ftRewardedWallWatch = true;
+  let ticks = UNRELEASED_WALL_WATCH_MS / UNRELEASED_WALL_POLL_MS;
+  const timer = setInterval(() => {
+    try {
+      const provider = win.google_reactive_ads_global_state?.wasAutoRewardedContentGateShown === true
+        ? 'adsense_auto_rewarded'
+        : !win.__ftOfferwallReleased && win.document.querySelector(FC_OFFERWALL_DIALOG_SELECTOR)
+          ? 'adsense_offerwall'
+          : null;
+      ticks -= 1;
+      if (provider === null && ticks > 0) return;
+      clearInterval(timer);
+      if (provider === null) return;
+      sendToGa4(win, String(win.location.pathname), { reason: 'unreleased', provider }, UNRELEASED_WALL_EVENT);
+    } catch {
+      clearInterval(timer);
+    }
+  }, UNRELEASED_WALL_POLL_MS);
 }
 
 function now(win: DiagWindow): number {
@@ -271,6 +320,7 @@ export function startAdPageDiag(pathname?: string, options: StartAdPageDiagOptio
   try {
     const win = options.win ?? (window as DiagWindow);
     const doc = win.document;
+    watchUnreleasedRewardedWall(win);
     const path = String(pathname ?? win.location.pathname);
     const current = win.__ftAdDiag;
     if (current && current.path === path) return;

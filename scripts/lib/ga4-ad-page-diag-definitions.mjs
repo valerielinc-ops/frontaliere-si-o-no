@@ -53,4 +53,6 @@ export const AD_PAGE_DIAG_GA4_CUSTOM_METRICS = Object.freeze([
   metric('diag_hidden', 'Ad Diag Sent On Hide', '1 when sent early on hide, pagehide or SPA navigation'),
   metric('adsbygoogle_loaded', 'Ad Diag AdSense Loaded', '1 when adsbygoogle.js had loaded'),
   metric('fc_loaded', 'Ad Diag FC Loaded', '1 when Funding Choices had loaded'),
+  metric('auto_rewarded_config', 'Ad Diag Auto Rewarded Config', '1 when AdSense received its automatic rewarded gate config'),
+  metric('auto_rewarded_shown', 'Ad Diag Auto Rewarded Shown', '1 when AdSense showed its automatic rewarded gate'),
 ]);

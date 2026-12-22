@@ -103,7 +103,10 @@ beforeEach(() => {
   window.localStorage.clear();
   window.sessionStorage.clear();
   mocks.status = 'absent';
-  mocks.releaseHeldOfferwall.mockImplementation(() => new Promise<ReleaseResult>(() => {}));
+  mocks.releaseHeldOfferwall.mockImplementation((options: { onReleased?: () => void }) => {
+    options.onReleased?.();
+    return new Promise<ReleaseResult>(() => {});
+  });
 });
 
 afterEach(() => {

@@ -11,6 +11,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 
 type ReleaseResult = { outcome: string; reason?: string };
 type ReleaseOptions = {
+  onReleased?: () => void;
   staged?: boolean;
   appearTimeoutMs?: number;
   onStaged?: (info: { elapsedMs: number; root: string }) => void;
@@ -89,10 +90,14 @@ beforeEach(() => {
   window.localStorage.setItem('frontaliere_ads_consent', 'granted');
   mocks.status = 'held';
   mocks.parked = null;
-  mocks.releaseHeldOfferwall.mockImplementation(() => new Promise<ReleaseResult>((resolve) => {
+  mocks.releaseHeldOfferwall.mockImplementation((options: ReleaseOptions) => new Promise<ReleaseResult>((resolve) => {
+    options.onReleased?.();
     settleRelease = resolve;
   }));
-  mocks.showParkedOfferwall.mockImplementation(() => new Promise<ReleaseResult>(() => {}));
+  mocks.showParkedOfferwall.mockImplementation((options: ReleaseOptions) => {
+    options.onReleased?.();
+    return new Promise<ReleaseResult>(() => {});
+  });
 });
 
 afterEach(() => {
@@ -379,5 +384,47 @@ describe('RewardedApplicationOffer — paid choice first', () => {
     });
 
     expect(withoutChoice.onUnavailable).toHaveBeenCalledWith('offerwall_not_shown', { paidOfferShown: true });
+  });
+
+  it('counts no release when the gate refuses it', async () => {
+    mocks.releaseHeldOfferwall.mockImplementation(() => Promise.resolve({ outcome: 'not_shown', reason: 'release_refused' }));
+    await act(async () => {
+      render(<RewardedApplicationOffer {...props()} />);
+    });
+
+    expect(tracked('rewarded_offerwall_released')).toEqual([]);
+  });
+
+  it('sends a confirmed blocker to the employer inside the free click, with no GPT request', async () => {
+    const p = props();
+    const onUnavailable = vi.fn();
+    render(<RewardedApplicationOffer {...p} onUnavailable={onUnavailable} />);
+    await act(async () => {
+      settleRelease({ outcome: 'not_shown', reason: 'ad_blocked' });
+    });
+    // The verdict alone hands nothing off: the choice stays up.
+    expect(screen.getByTestId('assisted-application-offer')).toBeInTheDocument();
+    expect(onUnavailable).not.toHaveBeenCalled();
+    expect(tracked('rewarded_offerwall_not_shown')).toEqual([expect.objectContaining({ reason: 'ad_blocked' })]);
+
+    fireEvent.click(screen.getByTestId('assisted-application-offer-external'));
+
+    expect(onUnavailable).toHaveBeenCalledExactlyOnceWith('ad_blocked', { paidOfferShown: true });
+    expect(mocks.revealStagedOfferwall).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('mock-google-rewarded')).not.toBeInTheDocument();
+  });
+
+  it('hands off at once when the blocker verdict arrives after the free click', async () => {
+    const onUnavailable = vi.fn();
+    render(<RewardedApplicationOffer {...props()} onUnavailable={onUnavailable} />);
+    fireEvent.click(screen.getByTestId('assisted-application-offer-external'));
+    expect(onUnavailable).not.toHaveBeenCalled();
+
+    await act(async () => {
+      settleRelease({ outcome: 'not_shown', reason: 'ad_blocked' });
+    });
+
+    expect(onUnavailable).toHaveBeenCalledExactlyOnceWith('ad_blocked', { paidOfferShown: true });
+    expect(screen.queryByTestId('mock-google-rewarded')).not.toBeInTheDocument();
   });
 });

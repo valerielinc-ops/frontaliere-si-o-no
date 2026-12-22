@@ -26,6 +26,9 @@ import {
   startAdPageDiag,
   type AdPageDiagHandle,
   type AdPageDiagParams,
+  UNRELEASED_WALL_EVENT,
+  UNRELEASED_WALL_POLL_MS,
+  UNRELEASED_WALL_WATCH_MS,
 } from '@/services/adPageDiag';
 import {
   AD_PAGE_TEMPLATE_INLINE_FN,
@@ -102,6 +105,9 @@ beforeEach(() => {
   delete w.__tcfapi;
   delete w.__ftOfferwallGate;
   delete w.__ftAdBlock;
+  delete w.google_reactive_ads_global_state;
+  delete w.__ftOfferwallReleased;
+  delete w.__ftRewardedWallWatch;
 });
 
 afterEach(() => {
@@ -214,6 +220,8 @@ describe('collector parity (TS ≡ inline)', () => {
       cmp_shown: 1,
       ad_blocked: 0,
       diag_hidden: 0,
+      auto_rewarded_config: 0,
+      auto_rewarded_shown: 0,
     };
     const ts = runTs().collect(0);
     const inline = runInline().collect(0);
@@ -259,6 +267,9 @@ describe('collector parity (TS ≡ inline)', () => {
     ['idle reads off_board', () => { w.__ftOfferwallGate = { state: 'idle' }; }, false, { gate_status: 'off_board' }],
     ['off_board', () => { w.__ftOfferwallGate = { state: 'off_board' }; }, false, { gate_status: 'off_board' }],
     ['ad blocker', () => { w.__ftAdBlock = { blocked: true }; }, false, { ad_blocked: 1 }],
+    ['AdSense rewarded gate configured, not shown', () => { w.google_reactive_ads_global_state = { wasReactiveAdConfigReceived: { 11: true }, wasAutoRewardedContentGateShown: false }; }, false, { auto_rewarded_config: 1, auto_rewarded_shown: 0 }],
+    ['AdSense rewarded gate shown', () => { w.google_reactive_ads_global_state = { wasReactiveAdConfigReceived: { 11: true }, wasAutoRewardedContentGateShown: true }; }, false, { auto_rewarded_config: 1, auto_rewarded_shown: 1 }],
+    ['other AdSense formats only', () => { w.google_reactive_ads_global_state = { wasReactiveAdConfigReceived: { 1: true, 8: true } }; }, false, { auto_rewarded_config: 0, auto_rewarded_shown: 0 }],
     ['anchor status is sanitised', () => { document.body.innerHTML = '<ins data-anchor-status="Ready To Display!"></ins>'; }, false, { anchor_status: 'readytodisplay' }],
   ];
 
@@ -546,6 +557,66 @@ describe('static AdSense loader carries the emission', () => {
     }
     expect(diagCalls()).toHaveLength(1);
     expect(diagCalls()[0]).toMatchObject({ ad_path: 'bot_gated', consent_state: 'granted', diag_hidden: 1 });
+  });
+});
+
+describe.each([
+  ['TS', () => runTs()],
+  ['inline', () => runInline()],
+] as const)('unreleased rewarded wall watcher (%s)', (_name, start) => {
+  const wallCalls = () => gtag.mock.calls
+    .filter((call) => call[0] === 'event' && call[1] === UNRELEASED_WALL_EVENT)
+    .map((call) => call[2] as Record<string, unknown>);
+  const mountOfferwall = () => {
+    document.body.innerHTML = '<div class="fc-message-root"><div class="fc-monetization-dialog-container"></div></div>';
+  };
+
+  it('reports AdSense automatic rewarded gate once per document, and never writes its state', () => {
+    setPath('/aziende/esempio-sa/');
+    const state = { wasAutoRewardedContentGateShown: false };
+    w.google_reactive_ads_global_state = state;
+    start();
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 3);
+    expect(wallCalls()).toEqual([]);
+
+    state.wasAutoRewardedContentGateShown = true;
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 3);
+    setPath('/cerca-lavoro-ticino/');
+    start();
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 3);
+
+    expect(wallCalls()).toEqual([{
+      reason: 'unreleased',
+      provider: 'adsense_auto_rewarded',
+      page_location: `${window.location.origin}/aziende/esempio-sa/`,
+      transport_type: 'beacon',
+    }]);
+    expect(state).toEqual({ wasAutoRewardedContentGateShown: true });
+  });
+
+  it('reports a Funding Choices Offerwall no click released', () => {
+    start();
+    mountOfferwall();
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS);
+    expect(wallCalls()).toEqual([expect.objectContaining({ reason: 'unreleased', provider: 'adsense_offerwall' })]);
+  });
+
+  it('ignores the Offerwall a click released, and the other Funding Choices messages', () => {
+    start();
+    document.body.innerHTML = '<div class="fc-consent-root"></div><div class="fc-message-root"></div>';
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 2);
+    w.__ftOfferwallReleased = true;
+    mountOfferwall();
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 2);
+    expect(wallCalls()).toEqual([]);
+  });
+
+  it('stops looking after its window', () => {
+    start();
+    vi.advanceTimersByTime(UNRELEASED_WALL_WATCH_MS);
+    mountOfferwall();
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 2);
+    expect(wallCalls()).toEqual([]);
   });
 });
 

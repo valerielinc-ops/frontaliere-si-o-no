@@ -27,7 +27,12 @@ import {
 import {
   AD_PAGE_DIAG_DELAY_MS,
   AD_PAGE_DIAG_EVENT,
+  AUTO_REWARDED_REACTIVE_TYPE,
   FC_CONSENT_ROOT_SELECTOR,
+  FC_OFFERWALL_DIALOG_SELECTOR,
+  UNRELEASED_WALL_EVENT,
+  UNRELEASED_WALL_POLL_MS,
+  UNRELEASED_WALL_WATCH_MS,
 } from '../../services/adPageDiag';
 import { AD_BANNER_STATE_ATTR } from '../../services/adsenseSlots';
 import { AD_PAGE_TEMPLATE_INLINE_FN } from '../../services/adPageTemplate';
@@ -44,6 +49,7 @@ const COLLECT_JS =
   `for(var i=0;i<ins.length;i++){var el=ins[i];if(!man(el))continue;tot++;var st=el.getAttribute('data-ad-status');if(st==='filled')fil++;else if(st==='unfilled')unf++;if(el.hasAttribute('data-ft-static-ad-collapsed')||el.closest('[${AD_BANNER_STATE_ATTR}="collapsed"]'))col++;}` +
   `var an=d.querySelector('ins[data-anchor-status]');` +
   `var pt=(${AD_PAGE_TEMPLATE_INLINE_FN})(h.path,d),av='none',am=d.querySelector('[data-ad-experiment="${ARTICLE_DETAIL_ATF_EXPERIMENT_ID}"][data-ad-variant]');if(am){var ax=am.getAttribute('data-ad-variant');if(ax==='control'||ax==='atf')av=ax;}else if(pt==='article_detail')av='control';if(pt==='article_detail')pt=pt+'_'+av;` +
+  `var rs=w.google_reactive_ads_global_state;` +
   `return{page_template:pt,consent_state:consent,ad_path:path,` +
   `adsbygoogle_loaded:a&&(a.loaded===true||(typeof a.push==='function'&&a.push!==Array.prototype.push))?1:0,` +
   `fc_loaded:g&&(typeof g.getAdBlockerStatus==='function'||typeof g.showRevocationMessage==='function'||g.MessageTypeEnum!=null)?1:0,` +
@@ -52,7 +58,9 @@ const COLLECT_JS =
   `vignette_ready:d.querySelector('ins[data-vignette-loaded="true"]')?1:0,` +
   `auto_placed:d.querySelectorAll('.google-auto-placed').length,first_fill_ms:h.ff,` +
   `cmp_shown:h.cmp||d.querySelector('${FC_CONSENT_ROOT_SELECTOR}')?1:0,` +
-  `ad_blocked:w.__ftAdBlock&&w.__ftAdBlock.blocked===true?1:0,diag_hidden:hidden};}`;
+  `ad_blocked:w.__ftAdBlock&&w.__ftAdBlock.blocked===true?1:0,diag_hidden:hidden,` +
+  `auto_rewarded_config:rs&&rs.wasReactiveAdConfigReceived&&rs.wasReactiveAdConfigReceived[${AUTO_REWARDED_REACTIVE_TYPE}]?1:0,` +
+  `auto_rewarded_shown:rs&&rs.wasAutoRewardedContentGateShown===true?1:0};}`;
 
 /** Manual-slot predicate, shared by collect() and the start-time first-fill check. */
 const MANUAL_SLOT_JS =
@@ -62,8 +70,20 @@ const SEND_JS =
   `function send(p){p.page_location=w.location.origin+h.path;p.transport_type='beacon';if(typeof w.gtag==='function'){w.gtag('event','${AD_PAGE_DIAG_EVENT}',p);return;}` +
   `var q=w.dataLayer=w.dataLayer||[];(function(){q.push(arguments);})('event','${AD_PAGE_DIAG_EVENT}',p);}`;
 
+/** Twin of watchUnreleasedRewardedWall (services/adPageDiag.ts). */
+const WALL_WATCH_JS =
+  `if(!w.__ftRewardedWallWatch){w.__ftRewardedWallWatch=true;var n=${UNRELEASED_WALL_WATCH_MS / UNRELEASED_WALL_POLL_MS};` +
+  `var iv=setInterval(function(){try{var g=w.google_reactive_ads_global_state;` +
+  `var pv=g&&g.wasAutoRewardedContentGateShown===true?'adsense_auto_rewarded':!w.__ftOfferwallReleased&&d.querySelector('${FC_OFFERWALL_DIALOG_SELECTOR}')?'adsense_offerwall':null;` +
+  `n--;if(pv===null&&n>0)return;clearInterval(iv);if(pv===null)return;` +
+  `var x={reason:'unreleased',provider:pv,page_location:w.location.origin+String(w.location.pathname),transport_type:'beacon'};` +
+  `if(typeof w.gtag==='function'){w.gtag('event','${UNRELEASED_WALL_EVENT}',x);return;}` +
+  `var q=w.dataLayer=w.dataLayer||[];(function(){q.push(arguments);})('event','${UNRELEASED_WALL_EVENT}',x);` +
+  `}catch(e){clearInterval(iv);}},${UNRELEASED_WALL_POLL_MS});}`;
+
 export const AD_PAGE_DIAG_FN =
-  `function(isBot){try{var w=window,d=document,cur=w.__ftAdDiag,p=String(w.location.pathname);if(cur&&cur.path===p)return;` +
+  `function(isBot){try{var w=window,d=document,cur=w.__ftAdDiag,p=String(w.location.pathname);` +
+  `${WALL_WATCH_JS}if(cur&&cur.path===p)return;` +
   `if(cur&&!cur.done){try{cur.flush(1);}catch(e){}}` +
   `var now=function(){try{return w.performance.now();}catch(e){return 0;}},t0=cur?now():0,offs=[];` +
   `var h={path:p,done:false,ff:-1,cmp:0};` +

@@ -14,6 +14,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 type ReleaseOptions = {
+  onReleased?: () => void;
   onShown?: (info: { shownMs: number; root: string }) => void;
   onClosed?: (info: { shownMs: number; closedMs: number; root: string }) => void;
   onStalled?: (info: { shownMs: number; root: string }) => void;
@@ -119,6 +120,7 @@ beforeEach(() => {
   mocks.resolveRelease = null;
   mocks.releaseHeldOfferwall.mockImplementation((options: ReleaseOptions) => {
     mocks.releaseOptions = options;
+    options.onReleased?.();
     return new Promise<ReleaseResult>((resolve) => {
       mocks.resolveRelease = resolve;
     });
