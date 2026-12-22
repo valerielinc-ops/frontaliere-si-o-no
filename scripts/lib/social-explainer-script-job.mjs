@@ -125,7 +125,11 @@ function topSalary(items) {
 
 // ── a job pick ─────────────────────────────────────────────────────────────
 
-const plainJobText = (value) => decode(String(value ?? '').replace(/<\/?[a-z][^>]*>/gi, ''), { scope: 'strict' }).replace(/\s+/g, ' ').trim();
+const plainJobText = (value) => decode(String(value ?? ''), { scope: 'strict' })
+  .replace(/<!--[\s\S]*?-->/g, ' ')
+  .replace(/<\/?[a-z][a-z0-9-]*(?:\s[^<>]*?)?\s*\/?>/gi, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
 
 /** A job pick enriched with what the script needs, or null when it is not a real, tellable vacancy. */
 export function describeJob(pickInfo, job) {
