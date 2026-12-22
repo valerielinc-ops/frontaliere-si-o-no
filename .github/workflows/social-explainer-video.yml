@@ -69,6 +69,12 @@ on:
         required: false
         default: false
         type: boolean
+      dry_long_cut_weekday:
+        description: 'Rehearse the Sunday article with an explicit historical Saturday GA4 report'
+        required: false
+        default: 'remote-config'
+        type: choice
+        options: ['remote-config', 'sun']
       loop_clock:
         description: 'Set only by the Cloud Scheduler loop clock (entry id @ slot)'
         required: false
@@ -101,6 +107,7 @@ jobs:
       LOOP_CLOCK: ${{ github.event.inputs.loop_clock || '' }}
       DRY_VOICE_PROVIDER: ${{ github.event.inputs.dry_voice_provider || 'remote-config' }}
       DRY_BORDER_FIXTURE: ${{ github.event.inputs.dry_border_fixture || 'false' }}
+      DRY_LONG_CUT_WEEKDAY: ${{ github.event.inputs.dry_long_cut_weekday || 'remote-config' }}
     steps:
       - name: Validate the synthetic border dispatch
         if: env.DRY_BORDER_FIXTURE != 'false'
@@ -135,6 +142,28 @@ jobs:
       - name: Load secrets from Remote Config
         if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
         run: node scripts/load-rc-env.mjs
+
+      - name: Select the Sunday article for this dry run
+        if: env.DRY_LONG_CUT_WEEKDAY != 'remote-config'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != 'workflow_dispatch' || -n "$LOOP_CLOCK" || "$DISPATCH_DRY_RUN" != 'true' || "$SOCIAL_EXPLAINER_RUN" != 'true' || "$SOCIAL_EXPLAINER_LIVE" != 'false' || "$ONLY" != 'article' || "$DRY_BORDER_FIXTURE" != 'false' || "$DRY_LONG_CUT_WEEKDAY" != 'sun' ]]; then
+            echo '::error::Long-cut override requires a manual dry run with only=article, no loop_clock and no border fixture.'
+            exit 1
+          fi
+          today_iso="$(node --input-type=module <<'NODE'
+          const day = process.env.REPORT_DATE;
+          const report = new Date(`${day}T00:00:00Z`);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(report.getTime()) || report.toISOString().slice(0, 10) !== day || report.getUTCDay() !== 6 || day >= new Date().toISOString().slice(0, 10)) {
+            console.error('::error::Long-cut override requires an explicit past Saturday GA4 report date.');
+            process.exit(1);
+          }
+          report.setUTCDate(report.getUTCDate() + 1);
+          console.log(report.toISOString().slice(0, 10));
+          NODE
+          )"
+          printf 'SOCIAL_LONG_CUT_WEEKDAY=sun\nSOCIAL_STORY_MODE=dry\nTODAY_ISO=%s\n' "$today_iso" >> "$GITHUB_ENV"
 
       - name: Select the voice for this dry run
         if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_VOICE_PROVIDER != 'remote-config'
