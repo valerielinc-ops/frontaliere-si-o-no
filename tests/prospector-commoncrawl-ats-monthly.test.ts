@@ -304,6 +304,10 @@ describe('locator mensile ATS con trasporto simulato', () => {
   function scheduledFixture(config = {}) {
     const { deps, calls, inventoryBytes } = transportFixture(config);
     const objects = new Map<string, { generation: string; bytes: Buffer<ArrayBuffer> }>();
+    const grantedAccess = {
+      bucketPermissions: ['storage.objects.get', 'storage.objects.create', 'storage.objects.delete'],
+      permissionProbe: null, retentionSeconds: null, softDeleteSeconds: null, hasLifecycle: false, retentionProbe: null,
+    };
     let generation = 0;
     const store = {
       read: vi.fn(async (key: string, limit: number, pinned?: string) => {
@@ -319,9 +323,7 @@ describe('locator mensile ATS con trasporto simulato', () => {
         return next;
       }),
       putImmutable: vi.fn((key: string, bytes: Buffer, type: string) => store.write(key, bytes, type, '0')),
-      inspectAccess: vi.fn(async () => ({
-        bucketPermissions: ['storage.objects.get', 'storage.objects.create', 'storage.objects.delete'],
-      })),
+      inspectAccess: vi.fn(async () => grantedAccess),
     };
     const credentials = { client_email: 'fixture@example.test', private_key: 'fixture-key' };
     const accessToken = vi.fn(async (_credentials, scope: string) => scope);
@@ -333,7 +335,7 @@ describe('locator mensile ATS con trasporto simulato', () => {
       expect(token).toBe(readWrite);
       return store;
     });
-    return { options: { ...deps, credentials, accessToken, storage }, calls, store, objects, inventoryBytes };
+    return { options: { ...deps, credentials, accessToken, storage }, calls, store, objects, inventoryBytes, grantedAccess };
   }
 
   function reportFor(collections: Array<{ crawl: string; manifest_sha256: string; inventory_shards: number;
@@ -466,9 +468,11 @@ describe('locator mensile ATS con trasporto simulato', () => {
   });
 
   it('richiede tutti i permessi attestati prima della prima scrittura', async () => {
-    const { options, store } = scheduledFixture();
+    const { options, store, grantedAccess } = scheduledFixture();
     await publishHistoricalAts(store, seededReport());
-    store.inspectAccess.mockResolvedValueOnce({ bucketPermissions: ['storage.objects.get', 'storage.objects.create'] });
+    store.inspectAccess.mockResolvedValueOnce({
+      ...grantedAccess, bucketPermissions: ['storage.objects.get', 'storage.objects.create'],
+    });
     store.write.mockClear();
     await expect(publishScheduledHistoricalAts({ ...options, readSlice: async plan => scheduledObservation(plan) }))
       .rejects.toThrow('Permessi GCS');
