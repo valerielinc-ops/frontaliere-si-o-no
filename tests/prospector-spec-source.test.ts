@@ -4,7 +4,7 @@
  * stesso sito.
  */
 import { describe, expect, it } from 'vitest';
-import { specSourceKey } from '../scripts/lib/prospector/spec-source.mjs';
+import { createSourceClaims, specSourceKey } from '../scripts/lib/prospector/spec-source.mjs';
 import { evaluatePromotion, selectForPromotion } from '../scripts/lib/prospector/promotion-gate.mjs';
 
 const LISTING = 'https://www.example-agenzia.ch/offerte/';
@@ -46,6 +46,19 @@ describe('fonte di uno spec', () => {
       .not.toBe(specSourceKey({ seedUrls: ['https://portale.example.ch/jobs?tenant=b'] }));
     expect(specSourceKey({ seedUrls: ['non un indirizzo'] })).toBe('');
     expect(specSourceKey(null)).toBe('');
+  });
+
+  it('holds a twin only while the first crawler claims the listing', () => {
+    const claims = createSourceClaims();
+    claims.claim({ seedUrls: [LISTING], candidateKey: 'example-agenzia@lugano' }, 'example-agenzia-ch');
+    const spec = { seedUrls: [LISTING] };
+    expect(claims.twinOf(spec, { key: 'example-agenzia@locarno' })).toBe('example-agenzia-ch');
+    // Il proprio spec, risintetizzato, non e' un doppione.
+    expect(claims.twinOf(spec, { key: 'example-agenzia@lugano' })).toBe('');
+    expect(claims.twinOf(spec, { key: 'altro', crawlerKey: 'example-agenzia-ch' })).toBe('');
+    expect(claims.holds('example-agenzia-ch')).toBe(true);
+    // Sparito il primo (spec non piu' rivendicato), il gemello torna in coda.
+    expect(createSourceClaims().holds('example-agenzia-ch')).toBe(false);
   });
 
   it('blocks a candidate whose listing a production crawler already reads', () => {
