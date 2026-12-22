@@ -73,13 +73,13 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
       'getJobPartTimeLandingSlug(locale, editorialCanton)',
     ];
     for (const slugGetter of expectedSlugGetters) {
-      expect(source).toContain(`emitEditorialBelowFloorBridge(locale, editorialCanton, ${slugGetter});`);
+      expect(source).toContain(`reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, ${slugGetter});`);
     }
-    expect(source).toContain('emitEditorialBelowFloorBridge(locale, editorialCanton, getJobIntentLandingSlug(locale, intentKey));');
+    expect(source).toContain('reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, getJobIntentLandingSlug(locale, intentKey));');
     // Care-variant has two distinct below-floor sites (the shared canton
     // floor-check and the cluster-specific zero-jobs check) that both bridge
     // via the same careClusterSlug(...) call -- both must be wired.
-    const careCallSites = source.split('emitEditorialBelowFloorBridge(locale, editorialCanton, careClusterSlug(clusterKey, editorialCanton, locale));').length - 1;
+    const careCallSites = source.split('reserveAndEmitEditorialBelowFloorBridge(locale, editorialCanton, careClusterSlug(clusterKey, editorialCanton, locale));').length - 1;
     expect(careCallSites).toBe(2);
   });
 
@@ -131,7 +131,7 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
     expect(companyBody).toContain("robots: 'noindex,follow'");
     expect(companyBody).toContain('canonicalUrl,');
     expect(companyBody).toContain('jobCardListBody(companyJobs, locale)');
-    expect(companyBody).toContain('mapCantonJobToListItem');
+    expect(companyBody).toContain('mapCantonJobsToListItems(companyJobs, locale)');
     expect(companyBody).toContain('COMPANY_CANTON_NOINDEX_BRIDGE_MARKER');
   });
 
@@ -161,57 +161,33 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
   it('location/type/sector bridges all route through the shared writer with noindex canonical-bridge pages', () => {
     expect(source).toContain('const writeLocationFamilyBridge = (canonicalPath: string, targetPath: string, locale: \'it\' | \'en\' | \'de\' | \'fr\'): void => {');
     const startIdx = source.indexOf('const writeLocationFamilyBridge = ');
-    const body = source.slice(startIdx, startIdx + 700);
+    const endIdx = source.indexOf('const emitLocationBelowFloorBridge = ', startIdx);
+    expect(endIdx).toBeGreaterThan(startIdx);
+    const body = source.slice(startIdx, endIdx);
+    expect(body).toContain('canonicalUrl: `${BASE_URL}${targetPath}`');
+    expect(body).toMatch(/if \(!shouldEmitLocale\(locale\)\) return;\s+const html = buildCanonicalBridgePage\(/);
     expect(body).toContain('noindex: true');
   });
 
-  // #3608 item 3 (adversarial follow-up on #3594): does BUILD_LOCALE shard
-  // filtering leave a silent gap for any of these below-floor bridges? The
-  // real safety net is path-based (_qw → collector.add → shouldEmitPath on
-  // the computed dist path, see tests/below-floor-bridge-locale-shard.test.ts
-  // for an end-to-end proof against the three emitters that ARE invocable
-  // outside a full build), but every one of these 9 in-plugin call sites
-  // also carries its own explicit `shouldEmitLocale` gate. These two tests
-  // lock in that (a) the gate is never dropped and (b) it always gates the
-  // SAME `locale` identifier that is passed to the bridge call — a
-  // regression here (e.g. a copy-paste that gates `locale` but emits for a
-  // different loop variable) would silently render/write a bridge the
-  // shard doesn't own, wasted work today and a latent bug if the path-based
-  // backstop were ever weakened.
-  it('every below-floor bridge call site is immediately gated by shouldEmitLocale on the SAME locale identifier', () => {
-    const callPatterns = [
-      'emitEditorialBelowFloorBridge(locale, editorialCanton,',
-      'emitLocationBelowFloorBridge(locale, location);',
-      'emitLocationTypeBelowFloorBridge(locale, location, typeKey);',
-      'emitLocationSectorBelowFloorBridge(locale, location, sectorKey);',
-      'emitCompanyCantonBelowFloorBridge(locale, canton,',
-      'emitCompanyCityBelowFloorBridge(locale, canton,',
-    ];
-    const expectedCallSiteCounts: Record<string, number> = {
-      'emitEditorialBelowFloorBridge(locale, editorialCanton,': 6,
-      'emitLocationBelowFloorBridge(locale, location);': 1,
-      'emitLocationTypeBelowFloorBridge(locale, location, typeKey);': 1,
-      'emitLocationSectorBelowFloorBridge(locale, location, sectorKey);': 1,
-      // Per-canton company hub / company×city hub floors (#3747). The
-      // sector-hub floor (and its bridge) was removed entirely (owner
-      // decision 2026-07-16, PR #4254 follow-up) — no call sites left.
-      'emitCompanyCantonBelowFloorBridge(locale, canton,': 1,
-      'emitCompanyCityBelowFloorBridge(locale, canton,': 1,
-    };
-    for (const pattern of callPatterns) {
-      let idx = source.indexOf(pattern);
-      let found = 0;
-      while (idx !== -1) {
-        found++;
-        const windowStart = Math.max(0, idx - 300);
-        const before = source.slice(windowStart, idx);
-        expect(
-          before,
-          `call site at offset ${idx} for "${pattern}" must be immediately preceded by "if (!shouldEmitLocale(locale)) continue;"`,
-        ).toContain('if (!shouldEmitLocale(locale)) continue;');
-        idx = source.indexOf(pattern, idx + pattern.length);
-      }
-      expect(found, `expected call-site count for "${pattern}"`).toBe(expectedCallSiteCounts[pattern]);
+  it('gates editorial and location-family bridge writes in their shared writers, with the same locale', () => {
+    const editorialStart = source.indexOf('const reserveAndEmitEditorialBelowFloorBridge = ');
+    const editorialEnd = source.indexOf('for (const editorialCanton of EDITORIAL_CANTONS)', editorialStart);
+    expect(editorialStart).toBeGreaterThan(-1);
+    expect(editorialEnd).toBeGreaterThan(editorialStart);
+    expect(source.slice(editorialStart, editorialEnd)).toContain(
+      'if (shouldEmitLocale(locale)) emitEditorialBelowFloorBridge(locale, canton, slug);',
+    );
+    expect(source.match(/\bemitEditorialBelowFloorBridge\(/g)).toHaveLength(1);
+    expect(source.match(/\breserveAndEmitEditorialBelowFloorBridge\(locale, editorialCanton,/g)).toHaveLength(6);
+
+    // The three location emitters share one shard gate in writeLocationFamilyBridge.
+    expect(source.match(/\bwriteLocationFamilyBridge\([^;]*, targetPath, locale\);/g)).toHaveLength(4);
+  });
+
+  it('gates both company bridge call sites with the same locale before emission', () => {
+    for (const helper of ['emitCompanyCantonBelowFloorBridge', 'emitCompanyCityBelowFloorBridge']) {
+      expect(source.split(`${helper}(locale, canton,`)).toHaveLength(2);
+      expect(source).toContain(`if (!shouldEmitLocale(locale)) continue;\n ${helper}(locale, canton,`);
     }
   });
 
