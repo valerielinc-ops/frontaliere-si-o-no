@@ -184,7 +184,7 @@ jobs:
               | if $valid != length then
                   error("reap: a page body is not a runs collection (workflow_runs array missing — likely a 200 abuse-detection/secondary-rate-limit body)")
                 else . end
-              | [ .[].workflow_runs[] | select(.created_at < "'"${cutoff}"'") | .id ] | .[]
+              | [ .[].workflow_runs[] | select(.created_at < "'"${cutoff}"'") | "\(.id) \(.created_at)" ] | .[]
             '
           ); then
             echo "🧟 reap: queued-runs response failed shape validation (possible HTTP 200 abuse-detection body) — aborting shard."
@@ -198,7 +198,23 @@ jobs:
             echo "🧟 No zombie queued runs."
           else
             echo "🧟 Cancelling ${#zombies[@]} zombie queued run(s) older than ${cutoff}:"
-            for z in "${zombies[@]}"; do
+            # GitHub can list a run as `queued` while its jobs are already running
+            # (2026-12-22, run 51155108378: four build legs killed at minute 40).
+            # A run younger than a day is spared while a job is in progress or one
+            # ended in the last 30 minutes (the gap before the next job starts).
+            # If its jobs cannot be read, spare it. Older entries are stuck anyway,
+            # so they are cancelled without spending an API call on each.
+            recent=$(date -u -d '-24 hours' '+%Y-%m-%dT%H:%M:%SZ')
+            for entry in "${zombies[@]}"; do
+              read -r z created <<<"$entry"
+              if [[ "$created" > "$recent" ]]; then
+                alive=$(gh api --paginate "/repos/${GITHUB_REPOSITORY}/actions/runs/$z/jobs?per_page=100" \
+                  --jq '.jobs[] | select(.status == "in_progress" or (.status == "completed" and .conclusion != "skipped" and .completed_at != null and (.completed_at | fromdate) > (now - 1800))) | .id' 2>/dev/null) || alive=unknown
+                if [ -n "$alive" ]; then
+                  echo "  - run $z spared (jobs running or just finished)"
+                  continue
+                fi
+              fi
               echo "  - run $z"
               gh run cancel "$z" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || true
             done
