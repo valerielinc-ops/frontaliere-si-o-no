@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31040.title': 'Emplois le week-end au Tessin',
+  'whatsNew.v31040.weekend.title': 'Des offres avec des horaires le week-end',
+  'whatsNew.v31040.weekend.desc': 'La page rassemble les annonces qui mentionnent des horaires ou une disponibilité le week-end. Elle est disponible dès que cinq offres au moins sont actives au Tessin.',
   'whatsNew.v31034.title': "Contribution santé des frontaliers",
   'whatsNew.v31034.healthContribution.title': "Suivez la contribution santé italienne",
   'whatsNew.v31034.healthContribution.desc': "Le guide distingue le décret publié, la mise en œuvre régionale et les changements proposés dans le projet de budget 2027.",

@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31040.title': 'Lavoro nel weekend in Ticino',
+  'whatsNew.v31040.weekend.title': 'Offerte con turni nel fine settimana',
+  'whatsNew.v31040.weekend.desc': 'La pagina raccoglie gli annunci che indicano turni o disponibilità nel fine settimana. È disponibile quando ci sono almeno cinque offerte attive in Ticino.',
   'whatsNew.v31034.title': "Tassa salute frontalieri",
   'whatsNew.v31034.healthContribution.title': "Segui il contributo sanitario italiano",
   'whatsNew.v31034.healthContribution.desc': "La guida distingue il decreto pubblicato, l’attuazione regionale e le modifiche proposte per il bilancio 2027.",

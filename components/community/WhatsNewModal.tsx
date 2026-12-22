@@ -39,6 +39,19 @@ interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '3.104.0',
+    date: '2026-12-22',
+    titleKey: 'whatsNew.v31040.title',
+    items: [
+      {
+        type: 'feature',
+        titleKey: 'whatsNew.v31040.weekend.title',
+        descKey: 'whatsNew.v31040.weekend.desc',
+        route: { activeTab: 'job-board', jobBoardCanton: 'TI' },
+      },
+    ],
+  },
+  {
     version: '3.103.4',
     date: '2026-12-22',
     titleKey: 'whatsNew.v31034.title',

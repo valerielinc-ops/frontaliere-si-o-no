@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31040.title': 'Weekend jobs in Ticino',
+  'whatsNew.v31040.weekend.title': 'Find jobs with weekend shifts',
+  'whatsNew.v31040.weekend.desc': 'The page groups listings that mention weekend shifts or weekend availability. It is available when at least five jobs are active in Ticino.',
   'whatsNew.v31034.title': "Cross-border health contribution",
   'whatsNew.v31034.healthContribution.title': "Follow Italy’s health contribution",
   'whatsNew.v31034.healthContribution.desc': "The guide distinguishes the published decree, regional implementation and the proposed 2027 budget changes.",

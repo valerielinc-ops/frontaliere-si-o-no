@@ -4,8 +4,11 @@ import {
   countJobIntentLandingMatches,
   getJobIntentLandingSlug,
   JOB_INTENT_KEYS,
+  matchesJobIntent,
   resolveJobIntentKeyBySlug,
 } from '../build-plugins/jobIntentLanding';
+import { activeJobDetailInventoryExclusionReason } from '../build-plugins/shared/activeJobDetailInventory.mjs';
+import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
 import { resolveEditorialJobLandingDescriptor } from '../build-plugins/jobEditorialLanding';
 import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsoleCompat';
 
@@ -25,7 +28,7 @@ function job(overrides: Record<string, unknown> = {}) {
 
 describe('job intent landings', () => {
   it('keeps a small, localized, trailing-slash intent URL set', () => {
-    expect(JOB_INTENT_KEYS).toEqual(['german-speaking', 'without-experience']);
+    expect(JOB_INTENT_KEYS).toEqual(['german-speaking', 'without-experience', 'weekend']);
     expect(getJobIntentLandingSlug('it', 'german-speaking')).toBe('lavoro-tedesco-ticino');
     expect(getJobIntentLandingSlug('de', 'without-experience')).toBe('jobs-ohne-erfahrung-tessin');
     expect(resolveJobIntentKeyBySlug('emplois-sans-experience-tessin')).toBe('without-experience');
@@ -98,4 +101,206 @@ describe('job intent landings', () => {
       expect.objectContaining({ count: 5 }),
     ]);
   });
+  it.each([
+    ['Disponibilità al lavoro a turni, domeniche e festivi compresi', 'Turni diurni e weekend liberi'],
+    ['Weekend shifts are required', 'Weekday shifts only. Opening hours on Saturdays'],
+    ['Bereitschaft zur Arbeit am Sonntag', 'Keine Arbeit am Wochenende'],
+    ['Disponibilité demandée les samedis et dimanches', 'Travail en semaine. Événements le dimanche'],
+  ])('recognizes explicit weekend requirements and excludes unrelated mentions', (positive, negative) => {
+    expect(matchesJobIntent(job({ description: positive }), 'weekend')).toBe(true);
+    expect(matchesJobIntent(job({ description: negative }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Non è richiesta disponibilità a lavorare il sabato e la domenica.',
+    'Orari di lavoro: da lunedì a venerdì, sabato escluso.',
+    'Lavoro a turni dal lunedì al venerdì, sabato e domenica riservati al tempo libero del dipendente.',
+    'The role never requires working on Saturdays or Sundays.',
+    'Saturday and Sunday shifts are entirely optional.',
+    'Travail du lundi au vendredi, samedi exclu.',
+    'Festival de la ville le dimanche : service de restauration pour les visiteurs.',
+    'Es ist keine Bereitschaft zur Arbeit am Samstag oder Sonntag erforderlich.',
+    'Arbeitszeiten: Montag bis Freitag, Samstag ausgenommen.',
+    'Samstags- und Sonntagsschichten sind freiwillig.',
+    'Non è richiesta disponibilità a lavorare, né il sabato né la domenica.',
+    'Lavoro a turni, sabato e domenica esclusi.',
+  ])('excludes explicitly unrequired, optional or unrelated weekend work: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Disponibilità al lavoro nei fine settimana senza esperienza richiesta.',
+    'Weekend shifts required; no experience needed.',
+    'Arbeit am Samstag auch ohne Berufserfahrung möglich.',
+    'Disponibilité le week-end, sans expérience préalable.',
+  ])('keeps explicit weekend work alongside an experience waiver: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Non serve il patentino per il muletto, è richiesta disponibilità a lavorare il sabato.',
+    'Non è richiesta esperienza nel settore, è richiesta disponibilità a lavorare il sabato.',
+    'No driving licence required, candidates must be available for weekend shifts.',
+    'Die Arbeitsstelle ist nicht befristet, Bereitschaft zur Arbeit am Samstag ist erforderlich.',
+    'Le permis de conduire n’est pas nécessaire, disponibilité pour travailler le dimanche exigée.',
+    'Disponibilità al lavoro il venerdì, sabato, domenica e festivi.',
+  ])('keeps an independent weekend requirement and comma-separated day lists: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Non si lavora nei fine settimana, si richiede disponibilità per il colloquio di sabato.',
+    'Il turno è feriale; disponibilità di parcheggio anche il sabato.',
+    'Lavoro nei giorni feriali e disponibilità di parcheggio il sabato.',
+    'Candidates must be available for a work interview on Saturday.',
+    'Parking availability on Saturday.',
+    'Bereitschaft für ein Vorstellungsgespräch am Sonntag.',
+    'Disponibilité pour un entretien le dimanche.',
+    'Disponibilité de la navette le dimanche.',
+  ])('excludes interview and service availability: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Disponibilità fine settimana.',
+    'Weekend availability required.',
+    'Disponibilité demandée les samedis et dimanches.',
+    'Bereitschaft am Wochenende.',
+    'Colloqui il sabato, si richiede disponibilità a lavorare la domenica.',
+    'Addetto al parcheggio con turno il sabato.',
+  ])('keeps direct candidate availability and work in a separate proposition: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Turni il sabato e la domenica (dettagli al colloquio).',
+    'Addetto al parcheggio con turni serali il sabato.',
+    'Addetto al parcheggio, turni a rotazione il sabato.',
+    'Evening shifts on Saturday (details during the interview).',
+    'Horaires de travail : service en salle le dimanche.',
+    'Le candidat assure ses missions de service en salle le samedi.',
+    'Vous assurez le service en salle le dimanche.',
+    'Aucun diplôme exigé. Missions du poste : service en salle le dimanche.',
+    'Vos missions principales : service en salle le dimanche.',
+    'Missions principales : service en salle le samedi et le dimanche.',
+  ])('keeps a stated weekend duty with shift details or a recruitment note: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Turni facoltativi il sabato (dettagli al colloquio).',
+    'Addetto al parcheggio con turni a rotazione, sabato escluso.',
+    'Festival le dimanche : service en salle pour les visiteurs.',
+    'Notre restaurant propose un service en salle le dimanche.',
+    'Aucun service en salle le dimanche dans les missions du poste.',
+    'Missions du poste : aucune prestation de service en salle le dimanche.',
+    'Pour les clients, le restaurant peut assurer un service en salle le dimanche.',
+    'Le restaurant présente ses missions principales et propose un service en salle le dimanche.',
+    'Le restaurant présente ses missions principales : service en salle le dimanche.',
+    'Nos missions principales : service en salle le dimanche pour les visiteurs.',
+    'Vos missions principales : aucun service en salle le dimanche.',
+  ])('keeps optional or unrelated work out of the weekend feed: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Work is Monday to Friday only, restaurant has a Saturday brunch.',
+    'Arbeit ausschließlich von Montag bis Freitag, Samstag gibt es einen Markt.',
+    'Turni dal lunedì al venerdì, sede vicino al mercato del sabato.',
+  ])('does not attach a separate weekend statement to the work schedule: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Lavoro a turni, sabato e domenica.',
+    'Turni da concordare, sabato, domenica e festivi compresi.',
+    'Working days are Friday, Saturday and Sunday.',
+    'Disponibilità nel lavorare a turni, giorni domenicali e festivi compresi.',
+  ])('keeps a comma followed by a list of scheduled days: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Turni a rotazione, sabato e domenica dalle 10 alle 18.',
+    'Shifts rotate, Saturday and Sunday from 10 am to 6 pm.',
+    'Schichten im Wechsel, Samstag und Sonntag von 10 bis 18 Uhr.',
+    'Travail en rotation, samedi et dimanche de 10 h à 18 h.',
+    'Sabato e domenica, turni di otto ore.',
+    'Saturday and Sunday, shifts of eight hours.',
+    'Samstag und Sonntag, Schichten von acht Stunden.',
+    'Samedi et dimanche, travail obligatoire.',
+  ])('keeps explicit shift hours after a comma or a weekend heading: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it.each([
+    'Lavoro dal lunedì al venerdì, sabato mercato dalle 10 alle 18.',
+    'Sabato e domenica, mercato vicino ai turni degli espositori.',
+    'Saturday and Sunday, brunch is held from 10 am to 6 pm before the weekday shift.',
+    'Samstag und Sonntag, Schichten sind nur werktags erforderlich.',
+    'Samedi et dimanche, disponibilité.',
+  ])('does not join a heading or a clock range to an unrelated occurrence: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Turni esclusivamente dal lunedì al venerdì, sabato 10–18, mercato di quartiere.',
+    'Working hours weekdays only, Saturday 10 am to 6 pm, brunch for guests.',
+    'Travail du lundi au vendredi uniquement, samedi de 10 h à 18 h, marché municipal.',
+    'Arbeit ausschließlich von Montag bis Freitag, Samstag von 10 bis 18 Uhr, Markt auf dem Platz.',
+  ])('does not extend a weekday-only shift to another clock range: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
+  });
+
+  it.each([
+    'Lo sportello amministrativo apre esclusivamente dal lunedì al venerdì, è richiesta disponibilità a lavorare il sabato.',
+    'Schichten werktags, Samstag und Sonntag.',
+  ])('keeps a separate weekend requirement or a list without an exclusivity marker: %s', (description) => {
+    expect(matchesJobIntent(job({ description }), 'weekend')).toBe(true);
+  });
+
+  it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
+    const now = new Date();
+    const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();
+    const weekendJobs = Array.from({ length: 5 }, (_, index) => job({
+      id: `weekend-${index}`,
+      slug: `weekend-${index}`,
+      description: 'Disponibilità al lavoro a turni, domeniche e festivi compresi. Tedesco B2.',
+      crawledAt: dates(-1),
+      postedDate: dates(-1),
+    }));
+    const last = weekendJobs[4];
+    const selectJobs = (scenario: Array<ReturnType<typeof job> & { expiredAt?: string }>) => dedupeListingInventoryById([
+      ...scenario,
+      weekendJobs[0],
+      job({ ...last, id: 'outside-ti', canton: 'GR', location: 'Chur' }),
+      job({ id: 'weekday-only', slug: 'weekday-only', description: 'Orari di lavoro: da lunedì a venerdì, sabato escluso.' }),
+    ].filter((listing) => activeJobDetailInventoryExclusionReason(listing) === null));
+    const options = {
+      locale: 'it' as const,
+      now,
+      localizedSlug: (item: Record<string, unknown>) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    };
+
+    const active = selectJobs(weekendJobs);
+    const weekend = buildJobIntentLandingModel({ ...options, jobs: active, intentKey: 'weekend' });
+    const german = buildJobIntentLandingModel({ ...options, jobs: active, intentKey: 'german-speaking' });
+    expect(countJobIntentLandingMatches(active, 'weekend')).toBe(5);
+    expect(weekend.totalJobs).toBe(5);
+    expect(weekend.feed.jobs.map(({ id }) => id).sort()).toEqual(weekendJobs.map(({ slug }) => slug));
+    expect(weekend.relatedLinks).toEqual([expect.objectContaining({
+      href: 'https://frontaliereticino.ch/cerca-lavoro-ticino/lavoro-tedesco-ticino/', count: 5,
+    })]);
+    expect(german.relatedLinks).toEqual([expect.objectContaining({
+      href: 'https://frontaliereticino.ch/cerca-lavoro-ticino/lavoro-weekend-ticino/', count: 5,
+    })]);
+
+    const belowFloor = selectJobs([...weekendJobs.slice(0, 4), { ...last, expiredAt: dates(-1) }]);
+    expect(countJobIntentLandingMatches(belowFloor, 'weekend')).toBe(4);
+    expect(buildJobIntentLandingModel({ ...options, jobs: belowFloor, intentKey: 'german-speaking' }).relatedLinks).toEqual([]);
+  });
+
 });
