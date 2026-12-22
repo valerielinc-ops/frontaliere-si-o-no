@@ -79,6 +79,7 @@ export class ExplainerScriptError extends Error {
 export const OUTRO_QUESTION_MAX_WORDS = 9;
 const TARGET_MAX = ARTICLE_WORDS.max - 3;
 const DRAFT_WORD_TARGET = `125-${TARGET_MAX}`;
+const LONG_DRAFT_WORD_TARGET = '200–202';
 const CORRECTION_WORD_TARGET = { min: 128, max: TARGET_MAX };
 
 /**
@@ -93,7 +94,7 @@ export function promptValues(profile = 'standard') {
   const values = {
     MIN_WORDS: words.min,
     MAX_WORDS: words.max,
-    DRAFT_WORD_TARGET: long ? '215–225' : DRAFT_WORD_TARGET,
+    DRAFT_WORD_TARGET: long ? LONG_DRAFT_WORD_TARGET : DRAFT_WORD_TARGET,
     VIDEO_DURATION_INTRO: duration ? `di ${duration.min}-${duration.max} secondi` : 'di circa 45-60 secondi',
     VIDEO_DURATION_RULE: duration
       ? `deve durare da ${duration.min} a ${duration.max} secondi`
@@ -230,7 +231,8 @@ function articleCorrection(script, errors, words) {
   if (tooLong) {
     const counts = script.scenes.map((scene, index) => ({ number: index + 1, words: countWords(scene?.say) }));
     let remaining = words - target.max;
-    guidance.push(`Il parlato ha ${words} parole: devi toglierne almeno ${remaining}, obiettivo ${target.min}-${target.max}. Parole per scena: ${counts.map((scene) => `${scene.number}: ${scene.words}`).join(', ')}. Accorcia prima le scene più lunghe, senza togliere dati.`);
+    const aim = long ? `obiettivo indicativo ${LONG_DRAFT_WORD_TARGET}` : `obiettivo ${target.min}-${target.max}`;
+    guidance.push(`Il parlato ha ${words} parole: devi toglierne almeno ${remaining}, ${aim}. Parole per scena: ${counts.map((scene) => `${scene.number}: ${scene.words}`).join(', ')}. Accorcia prima le scene più lunghe, senza togliere dati.`);
 
     if (!scenes && errors.length !== 1) return { patchScenes: null, guidance };
     // Keep the hook and outro intact unless a validator already asked to edit them.
