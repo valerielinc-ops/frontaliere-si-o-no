@@ -77,10 +77,8 @@ export class ExplainerScriptError extends Error {
 
 /** The outro question is at most this many words (checkArticleEditorial) — one constant for the check and the prompt. */
 export const OUTRO_QUESTION_MAX_WORDS = 9;
-const TARGET_MAX = ARTICLE_WORDS.max - 3;
-const DRAFT_WORD_TARGET = `125-${TARGET_MAX}`;
+const DRAFT_WORD_TARGET = `${ARTICLE_WORDS.min}–${ARTICLE_WORDS.min + 2}`;
 const LONG_DRAFT_WORD_TARGET = '200–202';
-const CORRECTION_WORD_TARGET = { min: 128, max: TARGET_MAX };
 
 /**
  * Everything the validator applies that the writer must know from the first call, as {{PLACEHOLDER}} values: each is
@@ -95,7 +93,7 @@ export function promptValues(profile = 'standard') {
     MIN_WORDS: words.min,
     MAX_WORDS: words.max,
     DRAFT_WORD_TARGET: long ? LONG_DRAFT_WORD_TARGET : DRAFT_WORD_TARGET,
-    VIDEO_DURATION_INTRO: duration ? `di ${duration.min}-${duration.max} secondi` : 'di circa 45-60 secondi',
+    VIDEO_DURATION_INTRO: duration ? `di ${duration.min}-${duration.max} secondi` : `di meno di ${VIDEO_LIMITS.storyMaxSeconds} secondi a velocità naturale`,
     VIDEO_DURATION_RULE: duration
       ? `deve durare da ${duration.min} a ${duration.max} secondi`
       : `deve stare sotto i ${VIDEO_LIMITS.storyMaxSeconds} secondi perché esce anche come storia`,
@@ -127,7 +125,10 @@ export function loadArticlePrompt(file = ARTICLE_PROMPT_PATH, profile = 'standar
     if (!(key in values)) throw new Error(`segnaposto sconosciuto nel prompt dell'articolo: ${whole}`);
     return String(values[key]);
   });
-  if (profile !== 'long') return text;
+  if (profile !== 'long') {
+    const guidance = `Per lasciare margine a una lettura naturale sotto i ${VIDEO_LIMITS.storyMaxSeconds} secondi, punta a ${values.DRAFT_WORD_TARGET} parole e preferisci ${values.MIN_WORDS}–${values.MIN_WORDS + 1}. Anche dopo un ritocco riconta l'intero parlato: accorcia formule e ripetizioni, preservando numeri, unità, condizioni della fonte e parola chiave. Conserva il limite di ${values.SENTENCE_MAX_WORDS} parole per frase.`;
+    return `${guidance}\n\n${text}`;
+  }
 
   const guidance = [
     '## Distribuzione del parlato nel profilo lungo',
@@ -222,16 +223,16 @@ export const MAX_PATCH_SCENES = 2;
 function articleCorrection(script, errors, words) {
   const totalError = errors.find((error) => error.startsWith('il parlato deve avere da '));
   const long = script.profile === 'long' ? VIDEO_LIMITS.longProfile : null;
-  const target = long?.words ?? CORRECTION_WORD_TARGET;
-  const tooLong = totalError && words > (long?.words ?? ARTICLE_WORDS).max;
+  const limits = long?.words ?? ARTICLE_WORDS;
+  const tooLong = totalError && words > limits.max;
   const scenes = errorScenes(tooLong ? errors.filter((error) => error !== totalError) : errors);
   const patch = scenes && scenes.size <= MAX_PATCH_SCENES ? scenes : null;
   const guidance = [];
 
   if (tooLong) {
     const counts = script.scenes.map((scene, index) => ({ number: index + 1, words: countWords(scene?.say) }));
-    let remaining = words - target.max;
-    const aim = long ? `obiettivo indicativo ${LONG_DRAFT_WORD_TARGET}` : `obiettivo ${target.min}-${target.max}`;
+    let remaining = words - limits.max;
+    const aim = `obiettivo indicativo ${long ? LONG_DRAFT_WORD_TARGET : DRAFT_WORD_TARGET}`;
     guidance.push(`Il parlato ha ${words} parole: devi toglierne almeno ${remaining}, ${aim}. Parole per scena: ${counts.map((scene) => `${scene.number}: ${scene.words}`).join(', ')}. Accorcia prima le scene più lunghe, senza togliere dati.`);
 
     if (!scenes && errors.length !== 1) return { patchScenes: null, guidance };
