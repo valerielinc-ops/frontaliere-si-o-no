@@ -96,7 +96,7 @@ describe('gate del tentativo upstream', () => {
     [ "$API_FAIL" = "false" ] || return 1
     printf '%s' "$API_PAGES"
   }`;
-  async function evaluate(pages: unknown, apiFail = false) {
+  async function evaluate(pages: unknown, apiFail = false, conclusion = 'success', hour = '09') {
     if (!gate) throw new Error('Gate upstream assente');
     // Actions usa un file reale. Con spawnSync, /dev/stdout può puntare
     // a un socket che Bash su Linux non può riaprire in append.
@@ -104,12 +104,12 @@ describe('gate del tentativo upstream', () => {
     try {
       const output = join(directory, 'github-output');
       await writeFile(output, '');
-      const result = spawnSync('bash', ['-c', `${stub}\n${gate}`], {
+      const result = spawnSync('bash', ['-c', `${stub}\ndate() { printf '%s' "$HOUR"; }\n${gate}`], {
         encoding: 'utf8',
         env: {
           PATH: process.env.PATH, GH_REPO: 'example/site', UPSTREAM_RUN_ID: '123', UPSTREAM_ATTEMPT: '2',
           GITHUB_OUTPUT: output, API_PAGES: JSON.stringify(pages), API_FAIL: String(apiFail),
-          SOCIAL_VIDEO_FACEBOOK_MODE: 'live',
+          SOCIAL_VIDEO_FACEBOOK_MODE: 'live', UPSTREAM_CONCLUSION: conclusion, HOUR: hour,
         },
       });
       return { ...result, output: await readFile(output, 'utf8') };
@@ -118,8 +118,16 @@ describe('gate del tentativo upstream', () => {
     }
   }
 
-  it('considera anche il builder rosso a metà: decide il passo della coda', () => {
+  it.each([
+    ['rosso al primo giro', 'failure', '09', 'success', false],
+    ['rosso all’ultimo recupero', 'failure', '13', 'success', true],
+    ['rosso senza coda', 'failure', '13', 'skipped', false],
+    ['verde al mattino', 'success', '09', 'success', true],
+  ])('builder %s', async (_name, conclusion, hour, step, live) => {
     expect(workflow).toContain("github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'");
+    const result = await evaluate([{ jobs: [{ steps: [queue(step)] }] }], false, conclusion, hour);
+    expect(result.status).toBe(0);
+    expect(result.output).toContain(`live=${live}`);
   });
 
   it.each([
