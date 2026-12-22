@@ -366,6 +366,21 @@ export async function runHyperframesCheck(projectDir, { env } = {}) {
   return mkCheck('hyperframes check', j.ok !== false && errs === 0, `${errs} errori, ${warns} avvisi${top.length ? ` — ${top.join('; ')}` : ''}`, { errors: errs, warnings: warns, report: j });
 }
 
+/** Ritmo su tutto il fotogramma, con la stessa misura HyperFrames della baseline. */
+export function checkScreenRhythm({ duration, holds }) {
+  const name = 'schermo: ritmo dei fotogrammi';
+  if (!(duration > 0) || !Number.isFinite(duration) || !Array.isArray(holds)
+      || holds.some((hold) => !Number.isFinite(hold?.seconds) || hold.seconds < 0 || hold.seconds > duration)) {
+    return mkCheck(name, false, 'durata o intervalli statici mancanti o non validi');
+  }
+  const seconds = holds.reduce((total, hold) => total + hold.seconds, 0);
+  const maxHoldSec = Math.max(0, ...holds.map((hold) => hold.seconds));
+  const holdFraction = seconds / duration;
+  return mkCheck(name, holdFraction < 0.2 && maxHoldSec <= 0.8,
+    `${round(holdFraction * 100, 2)}% fermo, massimo ${maxHoldSec} s (limiti: <20%, ≤0,8 s)`,
+    { holdFraction, maxHoldSec });
+}
+
 export async function runTranscriptionCheck(video, scriptWordsNorm, { transcribe }) {
   const words = await transcribe(video);
   return checkTranscription(scriptWordsNorm, words);

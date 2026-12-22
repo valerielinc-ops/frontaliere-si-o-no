@@ -36,6 +36,7 @@ const r2 = (n) => Math.round(n * 100) / 100;
 function writeProject(dir, html) {
   mkdirSync(path.join(dir, 'assets'), { recursive: true });
   cpSync(path.join(KIT, 'assets', 'fonts'), path.join(dir, 'assets', 'fonts'), { recursive: true });
+  cpSync(path.join(KIT, 'assets', 'maps'), path.join(dir, 'assets', 'maps'), { recursive: true });
   cpSync(path.join(KIT, 'assets', 'vendor'), path.join(dir, 'assets', 'vendor'), { recursive: true });
   writeFileSync(path.join(dir, 'index.html'), html);
   writeFileSync(path.join(dir, 'hyperframes.json'), `${JSON.stringify({
@@ -104,7 +105,8 @@ export async function buildExplainer(script, opts = {}) {
 
   // 3) composizione
   const includeAiDisclosure = requiresExplainerAiDisclosure(voice.provider, env);
-  const comp = composeExplainer(s, { words: aligned.words, duration }, { format, includeAiDisclosure });
+  const comp = composeExplainer(s, { words: aligned.words, duration }, { format, includeAiDisclosure, theme: env.SOCIAL_EXPLAINER_THEME });
+  log(`tema: ${comp.plan.theme}`);
   const proj = path.join(work, 'project');
   writeProject(proj, comp.html);
   const spokenValues = s.scenes.flatMap(({ type, show }, scene) => type === 'number' && show.spokenValue
@@ -173,7 +175,7 @@ export async function buildExplainer(script, opts = {}) {
   log(`tempi: voce ${times.voce} s, allineamento ${times.allineamento} s, check ${times.check} s, render ${times.render} s, audio ${times.audio} s, DOM ${times.dom} s, filmati ${times.controlliVideo} s, trascrizione ${times.trascrizione ?? 0} s${tr?.asr?.secondOpinion ? ' (con secondo parere Whisper)' : ''}, controlli in parallelo ${times.qa} s`);
   log(`margini: ${qaMargins(checks)}`);
   const qa = {
-    ...summarize(checks), id: s.id, provider: voice.provider, voice: voice.voice, timingSource, alignment: aligned.stats,
+    ...summarize(checks), id: s.id, provider: voice.provider, voice: voice.voice, timingSource, alignment: aligned.stats, theme: comp.plan.theme,
     renderSeconds: times.render, timings: times, totalSeconds: r2((Date.now() - t0) / 1000),
     sfx: { events: comp.sfx.length, placed: mux.sfxPlaced }, music: mux.music, audioAttempts: mux.attempts,
     videoBytes: statSync(videoPath).size, videoMaxrateKbps: mux.video?.maxrateKbps,
@@ -207,6 +209,7 @@ export async function buildExplainer(script, opts = {}) {
   const failedBlocking = qa.checks.filter((c) => !c.ok && !c.advisory).map((c) => c.name);
   const trace = {
     kitVersion: kitVersion(),
+    theme: comp.plan.theme,
     voiceId: voice.voice,
     voiceDirection: qa.voiceDirection,
     hookMotif: hookData.motif ?? null,

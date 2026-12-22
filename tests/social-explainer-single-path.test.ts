@@ -132,6 +132,13 @@ describe('traceability of an explainer video', () => {
     expect(sanitizeExplainerTrace(explainerTrace({ script }))).toMatchObject(script);
   });
 
+  it('keeps only an attested rendered theme in the durable trace', () => {
+    expect(sanitizeExplainerTrace(explainerTrace({ video: { qa: { theme: 'collage' } } }))).toHaveProperty('theme', 'collage');
+    expect(sanitizeExplainerTrace(explainerTrace({ video: { theme: 'attuale' } }))).toHaveProperty('theme', 'attuale');
+    expect(sanitizeExplainerTrace(explainerTrace({ video: { theme: 'ab' } }))).not.toHaveProperty('theme');
+    expect(sanitizeExplainerTrace({ theme: 'ab' })).not.toHaveProperty('theme');
+  });
+
   it('summarises the checks: a failed blocking check is «non ok»', () => {
     expect(summarizeChecks({ ok: false, checks: [{ ok: true }, { ok: false }] })).toBe('non ok · 1/2 bloccanti');
     expect(summarizeChecks(undefined)).toBeNull();
@@ -139,11 +146,11 @@ describe('traceability of an explainer video', () => {
   });
 
   it('lands in the ledger rows and in the queue video, and the queue still validates', () => {
-    const trace = explainerTrace({ video: { kitVersion: '1.4.0', voice: { id: 'M1' }, qa }, script });
+    const trace = explainerTrace({ video: { kitVersion: '1.4.0', voice: { id: 'M1' }, theme: 'collage', qa }, script });
     const items = [{ id: 'a-1', url: 'https://frontaliereticino.ch/articoli-frontaliere/a-1/', views: 5 }];
     for (const channel of ['instagram', 'tiktok'] as const) {
       const rows = buildExplainerLedgerEntries({ channel, kind: 'article', day: '2026-12-16', items, trace });
-      expect(rows[0]).toMatchObject({ creativeVariant: 'explainer-v1', kitVersion: '1.4.0', voiceId: 'M1', hookMotif: 'queue', voiceDirection: null });
+      expect(rows[0]).toMatchObject({ creativeVariant: 'explainer-v1', kitVersion: '1.4.0', voiceId: 'M1', hookMotif: 'queue', voiceDirection: null, theme: 'collage' });
       const entry = buildExplainerQueueEntry({
         channel, kind: 'article', day: '2026-12-16', caption: 'c', coverUrl: 'https://cdn.frontaliereticino.ch/images/social/x.jpg',
         video: { url: 'https://cdn.frontaliereticino.ch/images/social/x.mp4', bytes: 10, sha256: 'a'.repeat(64), durationMs: 50000, width: 1080, height: 1920 },

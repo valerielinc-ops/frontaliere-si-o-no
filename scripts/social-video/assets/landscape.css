@@ -9,3 +9,6 @@ html,body,#root,#bg,#caps{width:1920px;height:1080px}
 #aidisc{left:1215px;top:134px}
 .pbar{top:auto;bottom:30px;left:30px;width:672px;height:18px;border-radius:9px;overflow:hidden}
 .pbar i{height:18px}
+#scene-index{left:1050px;top:215px}
+.save-prompt{left:1050px;top:566px}
+.feature-value{left:1050px;top:430px}
