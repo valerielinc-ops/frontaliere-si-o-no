@@ -8,7 +8,7 @@ const SCHEDULING_MARGIN_MS = 60_000;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export function createPlacesClient({
-  apiKey, enabled = false, now = Date.now, ledger = createPlacesLedger({ now }),
+  apiKey = '', enabled = false, now = Date.now, ledger = createPlacesLedger({ now }),
   fetchImpl = globalThis.fetch, sleep = wait, timeoutMs = 10_000, maxRetries = 1,
 } = {}) {
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30_000

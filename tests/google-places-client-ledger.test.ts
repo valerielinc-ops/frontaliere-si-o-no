@@ -15,7 +15,7 @@ const root = 'placesSpendLedger';
 const batchId = 'first-lot';
 const batchPath = `${root}/p13/batches/${batchId}`;
 const idMask = 'places.id,nextPageToken';
-const idsOnly = classifyPlacesMask('text', idMask).id;
+const idsOnly = String(classifyPlacesMask('text', idMask).id);
 
 function storage(initial = {}) {
   const docs = new Map<string, any>(Object.entries(initial));
