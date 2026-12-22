@@ -18,6 +18,10 @@ import { CONFIG } from './config.mjs';
 
 const ASSETS = fileURLToPath(new URL('../assets/', import.meta.url));
 const read = (f) => readFileSync(`${ASSETS}${f}`, 'utf8');
+const articlePresentation = (file, enabled) => {
+  const content = read(file);
+  return enabled ? content : content.split('/* Regia articolo verticale */')[0];
+};
 
 const RHYTHM_TEXT = {
   it: { index: 'In questo video', save: 'Salvalo' },
@@ -128,7 +132,7 @@ export function captionGroups(words) {
 }
 
 const CLAUSE_SCENES = {
-  article: new Set(['date', 'document', 'percent', 'compare', 'steps', 'recap']),
+  article: new Set(['number', 'date', 'document', 'percent', 'compare', 'steps', 'follow', 'recap', 'outro']),
   job: new Set(['ranking', 'document', 'follow']),
 };
 
@@ -317,7 +321,8 @@ export function composeExplainer(script, aligned, opts = {}) {
   // ── didascalie ───────────────────────────────────────────────────────────
   const groups = captionGroups(words);
   const portrait = format === 'portrait';
-  const prominentHook = portrait && (script.kind === 'job' || (script.kind === 'article' && theme === 'collage'));
+  const articlePortrait = portrait && script.kind === 'article';
+  const prominentHook = portrait && (script.kind === 'job' || articlePortrait);
   const caps = captionMarkup(words, groups, scenes, portrait ? CLAUSE_SCENES[script.kind] : undefined, prominentHook);
 
   // ── scenario ─────────────────────────────────────────────────────────────
@@ -376,14 +381,14 @@ ${includeAiDisclosure ? `<div id="aidisc" class="clip" data-start="0" data-durat
 <title>${esc(script.id)}</title>
 <script src="assets/vendor/gsap.min.js"></script>
 <style>
-${read('style.css')}${safe ? read('landscape.css') : ''}${theme === 'collage' ? read('collage.css') : ''}
+${articlePresentation('style.css', articlePortrait)}${safe ? read('landscape.css') : ''}${theme === 'collage' ? read('collage.css') : ''}
 </style>
 </head>
 <body>
 ${body}
 <script type="application/json" id="plan">${planJson}</script>
 <script>
-${read('runtime.js')}
+${articlePresentation('runtime.js', articlePortrait)}
 </script>
 </body>
 </html>
