@@ -138,6 +138,8 @@ describe('p4b ag crawler parser', () => {
       ['two cities', 'Unsere Büros liegen in Zürich und Basel.'],
       ['only a client seat', 'Unsere Kundin mit Hauptsitz in Zürich wächst.'],
       ['a labelled foreign place', 'Standort: Paris'],
+      ['a labelled foreign place and a Swiss city', 'Standort: Paris. Unser Team in Thun unterstützt dich.'],
+      ['a foreign place labelled without a colon and a Swiss city', 'Dein Arbeitsort in Paris. Unser Team sitzt in Thun.'],
       ['an area of several cantons', 'Du arbeitest in der Region Mittelland.'],
     ])('drops a vacancy whose description names %s, never using the employer address', async (_case, text) => {
       const { jobs } = await crawl({

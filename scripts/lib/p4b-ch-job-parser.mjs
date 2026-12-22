@@ -225,19 +225,29 @@ function placesInText(text) {
  * The workplace written in the vacancy text. `named` is true as soon as the
  * text names any place, also one that cannot be published: that alone rules
  * the employer address out. A labelled place ("Standort: Thun") wins over the
- * rest; otherwise the text must name exactly one.
+ * rest, and one that is not a Swiss place ("Standort: Paris") is never replaced
+ * by another city of the text. Without a label the text must name exactly one.
  */
 function descriptionPlace(description) {
   const text = decodeEntities(description).replace(/\u00ad/g, '');
-  const labelled = [...text.matchAll(PLACE_LABEL_IN_TEXT_RE)];
+  const labelled = [...text.matchAll(PLACE_LABEL_IN_TEXT_RE)]
+    .map(([, colon, value]) => ({ colon, value: value.replace(/^(?:(?:ist|in|à)\s+)+/iu, '') }))
+    .map(({ colon, value }) => ({
+      places: placesInText(value),
+      capitalised: /^\p{Lu}/u.test(value),
+      stated: Boolean(colon) || /^\p{Lu}/u.test(value),
+    }));
   const all = placesInText(text);
   const named = all.length > 0
-    || labelled.some(([, colon, value]) => Boolean(colon) && /^\p{Lu}/u.test(value));
+    || labelled.some(({ capitalised }) => capitalised);
+  const unresolvedLabel = labelled.some(({ stated, places }) => stated && places.length === 0);
   const single = (places) => {
     const usable = places.filter(({ seat }) => !seat);
     return usable.length === 1 ? workplaceCandidate(usable[0].label) : null;
   };
-  const fromLabel = placesInText(labelled.map(([, , value]) => value).join('\n'));
+  if (unresolvedLabel) return { named, candidate: null };
+  const fromLabel = [...new Map(labelled.flatMap(({ places }) => places)
+    .map((place) => [normalize(place.label), place])).values()];
   return { named, candidate: single(fromLabel.length > 0 ? fromLabel : all) };
 }
 
