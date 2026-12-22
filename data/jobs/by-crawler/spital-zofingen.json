@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-zofingen",
-  "assembledAt": "2026-12-21T10:44:33.731Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T12:06:39.520Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "spital-zofingen-dd39eafb4edd",
@@ -35,7 +35,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/dipl-expertin-experte-notfallpflege-nds-hf-auf-abruf-im-stundenlohn/4ff7ead5-26cd-499f-86b8-ba93e4fe2ddf",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:30.307Z",
+      "crawledAt": "2026-12-22T12:06:35.567Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -73,13 +73,15 @@
         ],
         "en": [
           "dipl-expert-expert-emergency-care-nds-hf-on-call-in-hourly-wages-spital-zofingen-zofingen",
-          "dipl-expert-in-anesthesia-nursing-nds-hf-spital-zofingen-zofingen"
+          "dipl-expert-in-anesthesia-nursing-nds-hf-spital-zofingen-zofingen",
+          "dipl-expertin-experte-notfallpflege-nds-hf-auf-abruf-im-stundenlohn-spital-zofingen"
         ],
         "de": [
           "dipl-expertin-experte-anasthesiepflege-nds-hf-spital-zofingen-zofingen"
         ],
         "fr": [
-          "expert-e-en-soins-anesthesiques-nds-hf-spital-zofingen-zofingen"
+          "expert-e-en-soins-anesthesiques-nds-hf-spital-zofingen-zofingen",
+          "dipl-expertin-experte-notfallpflege-nds-hf-auf-abruf-im-stundenlohn-spital-zofingen"
         ]
       },
       "firstSeenAt": "2026-06-05T22:50:45.715Z",
@@ -97,7 +99,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:44:30.307Z",
+      "validThrough": "2027-01-21T12:06:35.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +134,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/unterassistentin-unterassistent/022c5975-bba7-4f22-8570-991aff8b62f3",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:29.982Z",
+      "crawledAt": "2026-12-22T12:06:35.136Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -158,6 +160,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistentin-unterassistent-chirurgie-spital-zofingen-zofingen"
+        ],
+        "en": [
+          "unterassistentin-unterassistent-chirurgie-spital-zofingen-zofingen"
+        ],
+        "fr": [
+          "unterassistentin-unterassistent-chirurgie-spital-zofingen-zofingen"
         ]
       },
       "firstSeenAt": "2026-06-05T22:50:38.442Z",
@@ -175,7 +183,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:44:29.982Z",
+      "validThrough": "2027-01-21T12:06:35.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +218,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/unterassistentin-unterassistent/ed33a153-c972-4a12-ba4e-48de6f0dd228",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:29.661Z",
+      "crawledAt": "2026-12-22T12:06:34.781Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -236,6 +244,12 @@
       "previousSlugsByLocale": {
         "it": [
           "unterassistentin-unterassistent-innere-medizin-spital-zofingen-zofingen"
+        ],
+        "en": [
+          "unterassistentin-unterassistent-innere-medizin-spital-zofingen-zofingen"
+        ],
+        "fr": [
+          "unterassistentin-unterassistent-innere-medizin-spital-zofingen-zofingen"
         ]
       },
       "firstSeenAt": "2026-06-05T22:50:44.526Z",
@@ -253,7 +267,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:44:29.661Z",
+      "validThrough": "2027-01-21T12:06:34.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +301,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/assistenzaerztin-assistenzarzt/554d4f8b-7715-4437-9e32-30ca5bbfd66e",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:29.346Z",
+      "crawledAt": "2026-12-22T12:06:34.378Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -313,6 +327,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-innere-medizin-spital-zofingen-zofingen"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-innere-medizin-spital-zofingen-zofingen"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-innere-medizin-spital-zofingen-zofingen"
         ]
       },
       "firstSeenAt": "2026-06-05T22:50:40.146Z",
@@ -330,7 +350,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T10:44:29.346Z",
+      "validThrough": "2027-01-21T12:06:34.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -365,7 +385,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/dipl-fachperson-operationstechnik-hf/0123e931-abcf-46a2-bdf1-c8e9c245079e",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:29.024Z",
+      "crawledAt": "2026-12-22T12:06:33.972Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -414,7 +434,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T10:44:29.024Z",
+      "validThrough": "2027-02-16T12:06:33.972Z",
       "validThroughSource": "last-observed-window"
     }
   ]

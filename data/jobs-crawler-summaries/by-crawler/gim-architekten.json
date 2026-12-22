@@ -1,7 +1,7 @@
 {
   "key": "gim-architekten",
   "label": "GIM Architekten AG",
-  "generatedAt": "2026-12-21T23:05:47.257Z",
+  "generatedAt": "2026-12-22T12:06:47.996Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 10636,
-  "avgDurationMs": 10636,
+  "durationMs": 6502,
+  "avgDurationMs": 6502,
   "durationHistory": [
-    10636
+    6502
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/6b551db9-5ee2-4c1e-a5e5-ac62acdc33c3/",
       "source": "GIM Architekten AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:05:39.795Z",
+      "crawledAt": "2026-12-22T12:06:43.290Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:05:39.795Z",
+      "validThrough": "2027-03-19T12:06:43.290Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/136cadea-93ca-44a5-8d06-c392d33e44a7/",
       "source": "GIM Architekten AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:05:38.363Z",
+      "crawledAt": "2026-12-22T12:06:42.745Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:05:38.363Z",
+      "validThrough": "2027-03-19T12:06:42.745Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -119,5 +119,5 @@
       }
     }
   ],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

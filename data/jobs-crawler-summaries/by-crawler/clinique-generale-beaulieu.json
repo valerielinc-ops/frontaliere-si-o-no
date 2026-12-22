@@ -1,7 +1,7 @@
 {
   "key": "clinique-generale-beaulieu",
   "label": "Clinique Générale-Beaulieu",
-  "generatedAt": "2026-12-21T23:08:56.456Z",
+  "generatedAt": "2026-12-22T12:09:46.990Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -13,32 +13,33 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 91762,
-  "avgDurationMs": 91762,
+  "durationMs": 100283,
+  "avgDurationMs": 100283,
   "durationHistory": [
-    91762
+    100283
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "clinique-generale-beaulieu-ec168cac23c6",
-      "slug": "cuisinier-ere-clinique-generale-beaulieu",
+      "slug": "fornello-clinique-generale-beaulieu-geneve",
       "company": "Clinique Générale-Beaulieu",
       "companyKey": "clinique-generale-beaulieu",
       "companyDomain": "swissmedical.net",
       "hiringOrganizationName": "Swiss Medical Network",
       "title": "Cuisinier(ère)",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Genève",
       "canton": "GE",
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168228829-cuisinier-ere-",
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168228829-cuisinier-ere-",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:08:51.250Z",
+      "crawledAt": "2026-12-22T12:09:43.203Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -54,23 +55,22 @@
       "datePosted": "2026-12-21T13:16:27.655Z",
       "postedDate": "2026-12-21T13:16:27.655Z",
       "postingDateSource": "reported",
+      "firstSeenAt": "2026-12-21T23:08:51.250Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:08:51.250Z",
+      "validThrough": "2027-03-22T12:09:43.203Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:08:51.250Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -88,7 +88,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000166387589-secretaire-medical-e-en-oncologie-ambulatoire",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-21T23:08:51.253Z",
+      "crawledAt": "2026-12-22T12:09:43.205Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -109,7 +109,7 @@
       "salaryMax": 120500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T23:08:51.253Z",
+      "validThrough": "2027-03-10T12:09:43.205Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -120,5 +120,5 @@
       }
     }
   ],
-  "codeCommit": "2a752d988ac228e0c6681c664ede8b5ef1373063"
+  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
 }

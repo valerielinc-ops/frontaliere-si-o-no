@@ -50,16 +50,19 @@
       ],
       "de": [
         "kochin-koch-pdgr-ch-9e2c59e1",
+        "ergotherapeut-in-pdgr-ch-779d78e6",
         "ergoterapista-psychiatrische-dienste-graubunden-chur"
       ],
       "fr": [
         "cook-psychiatrische-dienste-graubunden-chur",
         "kochin-koch-pdgr-ch-9e2c59e1",
+        "ergotherapeut-in-pdgr-ch-779d78e6",
         "ergotherapeut-in-pdgr-ch",
         "ergoterapista-psychiatrische-dienste-graubunden-chur"
       ],
       "en": [
         "kochin-koch-pdgr-ch-9e2c59e1",
+        "ergotherapeut-in-pdgr-ch-779d78e6",
         "ergotherapeut-in-pdgr-ch",
         "ergoterapista-psychiatrische-dienste-graubunden-chur"
       ]
@@ -76,20 +79,20 @@
       },
       "en": {
         "kochin-koch-pdgr-ch-9e2c59e1": "GR",
-        "ergotherapeut-in-pdgr-ch": "GR",
-        "ergoterapista-psychiatrische-dienste-graubunden-chur": "GR"
+        "ergotherapeut-in-pdgr-ch-779d78e6": "GR",
+        "ergoterapista-psychiatrische-dienste-graubunden-chur-e6e2fe05": "GR"
       },
       "de": {
         "ergotherapeut-in-pdgr-ch-779d78e6": "GR",
         "kochin-koch-pdgr-ch-9e2c59e1": "GR",
-        "ergoterapista-psychiatrische-dienste-graubunden-chur": "GR"
+        "ergoterapista-psychiatrische-dienste-graubunden-chur-e6e2fe05": "GR"
       },
       "fr": {
         "ergotherapeute-psychiatrische-dienste-graubunden-chur-b70b1ecf": "GR",
         "cook-psychiatrische-dienste-graubunden-chur": "GR",
         "kochin-koch-pdgr-ch-9e2c59e1": "GR",
-        "ergotherapeut-in-pdgr-ch": "GR",
-        "ergoterapista-psychiatrische-dienste-graubunden-chur": "GR"
+        "ergotherapeut-in-pdgr-ch-779d78e6": "GR",
+        "ergoterapista-psychiatrische-dienste-graubunden-chur-e6e2fe05": "GR"
       }
     },
     "postalCode": "7000",
@@ -1076,7 +1079,12 @@
       "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-ilanz",
       "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-cazis-chur",
       "medico-senior-psychiatrische-dienste-graubunden-cazis",
-      "medico-senior-psychiatrische-dienste-graubunden-chur-3c5f7d"
+      "medico-senior-psychiatrische-dienste-graubunden-chur-3c5f7d",
+      "medico-senior-medico-senior-psychiatrische-dienste-graubunden-chur",
+      "medico-primario-psychiatrische-dienste-graubunden-chur",
+      "senior-physician-senior-physician-psychiatrische-dienste-graubunden-chur",
+      "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-chur",
+      "medecin-principal-medecin-principal-psychiatrische-dienste-graubunden-chur"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1093,7 +1101,23 @@
         "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol",
         "oberarztin-oberarzt-pdgr-ch-fd9dc6d6",
         "oberarztin-oberarzt-pdgr-ch-t5tufv",
-        "oberarztin-oberarzt-pdgr-ch"
+        "oberarztin-oberarzt-pdgr-ch",
+        "senior-doctor-psychiatrische-dienste-graubunden-cazis",
+        "senior-doctor-psychiatrische-dienste-graubunden-chur-3c5f7d",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis",
+        "medecin-principal-psychiatrische-dienste-graubunden-cazis",
+        "medecin-principal-psychiatrische-dienste-graubunden-chur-3c5f7d",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-ilanz",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-ilanz",
+        "oberarztin-oberarzt-pdgr-ch-3",
+        "oberarztin-oberarzt-pdgr-ch-4",
+        "senior-physician-psychiatrische-dienste-graubunden-cazis",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis-72ddce6c",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-samedan-scuol-08409b5d",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis-39962cd6",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-samedan-scuol-0d4d20eb",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol-7964ff36"
       ],
       "it": [
         "medico-senior-medico-senior-psychiatrische-dienste-graubunden-cazis-chur",
@@ -1108,7 +1132,37 @@
         "oberarztin-oberarzt-pdgr-ch-t5tufv",
         "oberarztin-oberarzt-pdgr-ch-3",
         "oberarztin-oberarzt-pdgr-ch-4",
-        "oberarztin-oberarzt-pdgr-ch"
+        "oberarztin-oberarzt-pdgr-ch",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-samedan-scuol",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-samedan-scuol",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-cazis-chur",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis-chur",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-cazis-chur",
+        "psychiatrist-psychiatrische-dienste-graubunden-chur",
+        "senior-physician-psychiatrische-dienste-graubunden-chur",
+        "psychiatre-psychiatrische-dienste-graubunden-chur",
+        "medecin-superieur-psychiatrische-dienste-graubunden-chur",
+        "senior-doctor-psychiatrische-dienste-graubunden-cazis",
+        "senior-doctor-psychiatrische-dienste-graubunden-chur-3c5f7d",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis",
+        "medecin-principal-psychiatrische-dienste-graubunden-cazis",
+        "medecin-principal-psychiatrische-dienste-graubunden-chur-3c5f7d",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-ilanz",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-ilanz",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur-8ec0a602",
+        "senior-physician-psychiatrische-dienste-graubunden-cazis",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis-ed80d3a5",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis-72ddce6c",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-samedan-scuol-08409b5d",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis-39962cd6",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-samedan-scuol-0d4d20eb",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol-7964ff36",
+        "medico-senior-medico-senior-psychiatrische-dienste-graubunden-chur",
+        "medico-primario-psychiatrische-dienste-graubunden-chur",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz"
       ],
       "en": [
         "senior-physician-psychiatrische-dienste-graubunden-chur",
@@ -1127,7 +1181,20 @@
         "oberarztin-oberarzt-pdgr-ch-2",
         "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur",
         "oberarztin-oberarzt-pdgr-ch-fd9dc6d6",
-        "oberarztin-oberarzt-pdgr-ch"
+        "oberarztin-oberarzt-pdgr-ch",
+        "medecin-principal-psychiatrische-dienste-graubunden-cazis",
+        "medecin-principal-psychiatrische-dienste-graubunden-chur-3c5f7d",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-ilanz",
+        "oberarztin-oberarzt-pdgr-ch-3",
+        "oberarztin-oberarzt-pdgr-ch-4",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur-8ec0a602",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis-39962cd6",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-samedan-scuol-0d4d20eb",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol-7964ff36",
+        "oberarztin-oberarzt-pdgr-ch-t5twns",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-chur"
       ],
       "fr": [
         "medecin-superieur-psychiatrische-dienste-graubunden-chur",
@@ -1148,7 +1215,21 @@
         "oberarztin-oberarzt-pdgr-ch-2",
         "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur",
         "oberarztin-oberarzt-pdgr-ch-fd9dc6d6",
-        "oberarztin-oberarzt-pdgr-ch"
+        "oberarztin-oberarzt-pdgr-ch",
+        "senior-doctor-psychiatrische-dienste-graubunden-cazis",
+        "senior-doctor-psychiatrische-dienste-graubunden-chur-3c5f7d",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-ilanz",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz",
+        "oberarztin-oberarzt-pdgr-ch-3",
+        "oberarztin-oberarzt-pdgr-ch-4",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur-8ec0a602",
+        "senior-physician-psychiatrische-dienste-graubunden-cazis",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis-72ddce6c",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-samedan-scuol-08409b5d",
+        "oberarztin-oberarzt-pdgr-ch-t5twns",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-chur",
+        "medecin-principal-medecin-principal-psychiatrische-dienste-graubunden-chur"
       ]
     },
     "postalCode": "7000",
@@ -1219,22 +1300,103 @@
     "canton": "GR",
     "previousSlugCantonByLocale": {
       "it": {
-        "oberarztin-oberarzt-pdgr-ch": "GR"
+        "oberarztin-oberarzt-pdgr-ch": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-samedan-scuol": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-samedan-scuol": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-cazis-chur": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis-chur": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-cazis-chur": "GR",
+        "psychiatrist-psychiatrische-dienste-graubunden-chur": "GR",
+        "senior-physician-psychiatrische-dienste-graubunden-chur": "GR",
+        "psychiatre-psychiatrische-dienste-graubunden-chur": "GR",
+        "medecin-superieur-psychiatrische-dienste-graubunden-chur": "GR",
+        "senior-doctor-psychiatrische-dienste-graubunden-cazis": "GR",
+        "senior-doctor-psychiatrische-dienste-graubunden-chur-3c5f7d": "GR",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis": "GR",
+        "medecin-principal-psychiatrische-dienste-graubunden-cazis": "GR",
+        "medecin-principal-psychiatrische-dienste-graubunden-chur-3c5f7d": "GR",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-ilanz": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-ilanz": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur-8ec0a602": "GR",
+        "senior-physician-psychiatrische-dienste-graubunden-cazis": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis-ed80d3a5": "GR",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis-72ddce6c": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-samedan-scuol-08409b5d": "GR",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis-39962cd6": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-samedan-scuol-0d4d20eb": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol-7964ff36": "GR",
+        "medico-senior-medico-senior-psychiatrische-dienste-graubunden-chur": "GR",
+        "medico-primario-psychiatrische-dienste-graubunden-chur": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz": "GR"
       },
       "en": {
         "oberarztin-oberarzt-pdgr-ch": "GR",
         "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur": "GR",
-        "senior-physician-psychiatrische-dienste-graubunden-chur": "GR"
+        "senior-physician-psychiatrische-dienste-graubunden-chur": "GR",
+        "medecin-principal-psychiatrische-dienste-graubunden-cazis": "GR",
+        "medecin-principal-psychiatrische-dienste-graubunden-chur-3c5f7d": "GR",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-ilanz": "GR",
+        "oberarztin-oberarzt-pdgr-ch-3": "GR",
+        "oberarztin-oberarzt-pdgr-ch-4": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur-8ec0a602": "GR",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis-39962cd6": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-samedan-scuol-0d4d20eb": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol-7964ff36": "GR",
+        "oberarztin-oberarzt-pdgr-ch-t5twns": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-chur": "GR"
       },
       "de": {
-        "oberarztin-oberarzt-pdgr-ch": "GR"
+        "oberarztin-oberarzt-pdgr-ch": "GR",
+        "senior-doctor-psychiatrische-dienste-graubunden-cazis": "GR",
+        "senior-doctor-psychiatrische-dienste-graubunden-chur-3c5f7d": "GR",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis": "GR",
+        "medecin-principal-psychiatrische-dienste-graubunden-cazis": "GR",
+        "medecin-principal-psychiatrische-dienste-graubunden-chur-3c5f7d": "GR",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-ilanz": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-ilanz": "GR",
+        "oberarztin-oberarzt-pdgr-ch-3": "GR",
+        "oberarztin-oberarzt-pdgr-ch-4": "GR",
+        "senior-physician-psychiatrische-dienste-graubunden-cazis": "GR",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis-72ddce6c": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-samedan-scuol-08409b5d": "GR",
+        "medecin-specialiste-en-psychiatrie-psychiatrische-dienste-graubunden-cazis-39962cd6": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-samedan-scuol-0d4d20eb": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-samedan-scuol-7964ff36": "GR"
       },
       "fr": {
         "oberarztin-oberarzt-pdgr-ch": "GR",
         "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur": "GR",
-        "medecin-superieur-psychiatrische-dienste-graubunden-chur": "GR"
+        "medecin-superieur-psychiatrische-dienste-graubunden-chur": "GR",
+        "senior-doctor-psychiatrische-dienste-graubunden-cazis": "GR",
+        "senior-doctor-psychiatrische-dienste-graubunden-chur-3c5f7d": "GR",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-ilanz": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz": "GR",
+        "oberarztin-oberarzt-pdgr-ch-3": "GR",
+        "oberarztin-oberarzt-pdgr-ch-4": "GR",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur-8ec0a602": "GR",
+        "senior-physician-psychiatrische-dienste-graubunden-cazis": "GR",
+        "chief-psychiatrist-psychiatrische-dienste-graubunden-cazis-72ddce6c": "GR",
+        "senior-physician-senior-physician-psychiatrische-dienste-graubunden-samedan-scuol-08409b5d": "GR",
+        "oberarztin-oberarzt-pdgr-ch-t5twns": "GR",
+        "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-chur": "GR",
+        "medecin-principal-medecin-principal-psychiatrische-dienste-graubunden-chur": "GR"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "medico-senior-psychiatrische-dienste-graubunden-chur",
+        "path": "/cerca-lavoro-ticino/medico-senior-psychiatrische-dienste-graubunden-chur",
+        "canton": "TI"
+      }
+    ]
   },
   {
     "slug": "beauftragte-r-per-la-un-brk-peer-collaboratore-trice-in-psychiatrische-dienste-graubunden-rothenbrunnen",

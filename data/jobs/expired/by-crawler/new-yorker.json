@@ -1553,14 +1553,15 @@
     "slugByLocale": {
       "it": "collaboratore-trice-m-w-d-im-vendita-80-new-yorker-spreitenbach",
       "en": "cooperation-m-w-d-in-sale-80-new-yorker-spreitenbach",
-      "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach",
+      "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach-9fa16ae5",
       "fr": "mitarbeiter-m-w-d-im-vente-80-new-yorker-spreitenbach"
     },
     "sector": "Retail / Fashion (abbigliamento)",
     "expiredAt": "2026-11-01T11:43:01.581Z",
     "previousSlugs": [
       "mitarbeiter-m-w-d-im-sales-80-new-yorker-spreitenbach",
-      "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach-9fa16ae5"
+      "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach-9fa16ae5",
+      "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1588,7 +1589,14 @@
         "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach-9fa16ae5": "AG"
       },
       "en": {
-        "mitarbeiter-m-w-d-im-sales-80-new-yorker-spreitenbach": "AG"
+        "mitarbeiter-m-w-d-im-sales-80-new-yorker-spreitenbach": "AG",
+        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach-9fa16ae5": "AG"
+      },
+      "de": {
+        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach-9fa16ae5": "AG"
+      },
+      "fr": {
+        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach-9fa16ae5": "AG"
       }
     }
   },

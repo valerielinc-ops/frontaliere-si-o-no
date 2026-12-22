@@ -1,7 +1,7 @@
 {
   "crawlerKey": "siemens-healthineers",
-  "assembledAt": "2026-12-21T23:05:33.488Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T12:06:39.609Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "siemens-healthineers-093ed63f135c",
@@ -35,7 +35,7 @@
       "url": "https://onehealthineers.wd3.myworkdayjobs.com/en-US/SHSJB/job/DWL-T/Software-Engineer_R-31647-1",
       "source": "Siemens Healthineers Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:05:25.248Z",
+      "crawledAt": "2026-12-22T12:06:35.754Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T23:05:25.248Z",
+      "validThrough": "2027-02-07T12:06:35.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://onehealthineers.wd3.myworkdayjobs.com/en-US/SHSJB/job/DWL-T/Manager--Post-Market-Engineering_R-31864-1",
       "source": "Siemens Healthineers Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:05:24.879Z",
+      "crawledAt": "2026-12-22T12:06:35.396Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:05:24.879Z",
+      "validThrough": "2027-02-28T12:06:35.396Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://onehealthineers.wd3.myworkdayjobs.com/en-US/SHSJB/job/DWL-T/Product-Verification-Engineer_R-31669",
       "source": "Siemens Healthineers Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:05:24.474Z",
+      "crawledAt": "2026-12-22T12:06:35.024Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -227,6 +227,12 @@
       "previousSlugsByLocale": {
         "it": [
           "product-verification-engineer-siemens-healthineers-ch"
+        ],
+        "de": [
+          "product-verification-engineer-siemens-healthineers-ch"
+        ],
+        "fr": [
+          "product-verification-engineer-siemens-healthineers-ch"
         ]
       },
       "firstSeenAt": "2026-11-03T09:44:39.158Z",
@@ -246,7 +252,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:05:24.474Z",
+      "validThrough": "2027-03-01T12:06:35.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +287,7 @@
       "url": "https://onehealthineers.wd3.myworkdayjobs.com/en-US/SHSJB/job/DWL-T/Senior-Software-Engineer_R-31541",
       "source": "Siemens Healthineers Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:05:24.101Z",
+      "crawledAt": "2026-12-22T12:06:34.665Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -331,7 +337,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:05:24.101Z",
+      "validThrough": "2027-02-01T12:06:34.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +372,7 @@
       "url": "https://onehealthineers.wd3.myworkdayjobs.com/en-US/SHSJB/job/DWL-T/System-Validation-Specialist_R-31729-1",
       "source": "Siemens Healthineers Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:05:23.726Z",
+      "crawledAt": "2026-12-22T12:06:34.305Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -416,7 +422,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:05:23.726Z",
+      "validThrough": "2027-03-10T12:06:34.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +456,7 @@
       "url": "https://onehealthineers.wd3.myworkdayjobs.com/en-US/SHSJB/job/DWL-T/Product-Support-Engineer-HW_R-32406-1",
       "source": "Siemens Healthineers Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-21T23:05:23.293Z",
+      "crawledAt": "2026-12-22T12:06:33.911Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -500,7 +506,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:05:23.293Z",
+      "validThrough": "2027-03-14T12:06:33.911Z",
       "validThroughSource": "last-observed-window"
     }
   ]

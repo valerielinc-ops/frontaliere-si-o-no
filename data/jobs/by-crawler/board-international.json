@@ -1,7 +1,7 @@
 {
   "crawlerKey": "board-international",
-  "assembledAt": "2026-12-21T23:07:38.784Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T12:08:31.049Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "title": "Cloud Architect",
@@ -62,7 +62,7 @@
         }
       },
       "postalCode": "6830",
-      "crawledAt": "2026-12-21T23:07:38.592Z",
+      "crawledAt": "2026-12-22T12:08:30.937Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
@@ -70,17 +70,23 @@
       "firstSeenAt": "2026-12-07T21:35:35.677Z",
       "previousSlugsByLocale": {
         "de": [
-          "cloud-architect-board-international-chiasso-ticino-switzerland"
+          "cloud-architect-board-international-chiasso-ticino-switzerland",
+          "cloud-architetto-board-international-chiasso-ticino-switzerland"
         ],
         "fr": [
-          "cloud-architect-board-international-chiasso-ticino-switzerland"
+          "cloud-architect-board-international-chiasso-ticino-switzerland",
+          "cloud-architetto-board-international-chiasso-ticino-switzerland"
+        ],
+        "en": [
+          "cloud-architetto-board-international-chiasso-ticino-switzerland"
         ],
         "it": [
           "cloud-architect-board-international-chiasso-ticino-switzerland"
         ]
       },
       "previousSlugs": [
-        "cloud-architect-board-international-chiasso-ticino-switzerland"
+        "cloud-architect-board-international-chiasso-ticino-switzerland",
+        "cloud-architetto-board-international-chiasso-ticino-switzerland"
       ]
     },
     {
@@ -146,7 +152,7 @@
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-21T23:07:38.592Z",
+      "crawledAt": "2026-12-22T12:08:30.937Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/ip3ojxtnya/senior-genai-engineer"
     },
@@ -213,7 +219,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-02T21:49:51.090Z",
-      "crawledAt": "2026-12-21T23:07:38.592Z",
+      "crawledAt": "2026-12-22T12:08:30.937Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/agso9lcexd/senior-software-engineer"
     }

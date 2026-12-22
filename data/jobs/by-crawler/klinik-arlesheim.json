@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-arlesheim",
-  "assembledAt": "2026-12-21T10:44:43.872Z",
-  "runId": "179784362129964060",
+  "assembledAt": "2026-12-22T12:06:49.117Z",
+  "runId": "179793003629965500",
   "jobs": [
     {
       "id": "klinik-arlesheim-0da3ec875850",
@@ -35,7 +35,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/fb81d846-baa0-4569-bcac-e1d37e8221c8/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:38.115Z",
+      "crawledAt": "2026-12-22T12:06:44.089Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -106,13 +106,16 @@
         "en": [
           "pflegefachperson-hf-40-90-klinik-arlesheim",
           "pflegefachperson-hf-psychiatrie-80-klinik-arlesheim",
-          "nurse-hf-psychiatry-80-klinik-arlesheim-arlesheim"
+          "nurse-hf-psychiatry-80-klinik-arlesheim-arlesheim",
+          "pflegefachperson-hf-psychiatrie-klinik-arlesheim-arlesheim"
         ],
         "de": [
-          "pflegefachperson-hf-40-90-klinik-arlesheim-arlesheim"
+          "pflegefachperson-hf-40-90-klinik-arlesheim-arlesheim",
+          "pflegefachperson-hf-psychiatrie-klinik-arlesheim-arlesheim"
         ],
         "fr": [
-          "professionnel-de-sante-hf-40-90-klinik-arlesheim-arlesheim"
+          "professionnel-de-sante-hf-40-90-klinik-arlesheim-arlesheim",
+          "pflegefachperson-hf-psychiatrie-klinik-arlesheim-arlesheim"
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:15.077Z",
@@ -142,7 +145,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T10:44:38.115Z",
+      "validThrough": "2027-01-21T12:06:44.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -177,7 +180,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/40ed87b2-7458-45c7-86ca-bcbdd434ae7b/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:37.828Z",
+      "crawledAt": "2026-12-22T12:06:43.757Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -225,6 +228,12 @@
       "previousSlugsByLocale": {
         "it": [
           "praktikum-kurzpraktikum-pflege-100-praktikant-in-pflege-100-klinik-arlesheim-arlesheim"
+        ],
+        "en": [
+          "praktikum-kurzpraktikum-pflege-100-praktikant-in-pflege-100-klinik-arlesheim-arlesheim"
+        ],
+        "fr": [
+          "praktikum-kurzpraktikum-pflege-100-praktikant-in-pflege-100-klinik-arlesheim-arlesheim"
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:14.700Z",
@@ -254,7 +263,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T10:44:37.828Z",
+      "validThrough": "2027-01-21T12:06:43.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -288,7 +297,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/bb036ef2-4bff-4c6b-b49d-2f403e9d946d/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:37.535Z",
+      "crawledAt": "2026-12-22T12:06:43.440Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -332,6 +341,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-gesundheit-efz-innere-medizin-klinik-arlesheim-arlesheim"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-innere-medizin-klinik-arlesheim-arlesheim"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-innere-medizin-klinik-arlesheim-arlesheim"
         ]
       },
       "firstSeenAt": "2026-12-15T10:52:44.166Z",
@@ -361,7 +376,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T10:44:37.535Z",
+      "validThrough": "2027-03-11T12:06:43.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -396,7 +411,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/52e615fd-01b0-4394-b020-078596bb3e0a/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:37.240Z",
+      "crawledAt": "2026-12-22T12:06:43.148Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -459,7 +474,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T10:44:37.240Z",
+      "validThrough": "2027-02-01T12:06:43.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -494,7 +509,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/c778bdcf-d377-4e05-8bbf-e7a9db90d3dd/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:44:36.951Z",
+      "crawledAt": "2026-12-22T12:06:42.796Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -538,6 +553,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachperson-hf-innere-medizin-klinik-arlesheim-arlesheim"
+        ],
+        "en": [
+          "pflegefachperson-hf-innere-medizin-klinik-arlesheim-arlesheim"
+        ],
+        "fr": [
+          "pflegefachperson-hf-innere-medizin-klinik-arlesheim-arlesheim"
         ]
       },
       "firstSeenAt": "2026-12-15T10:52:43.584Z",
@@ -567,7 +588,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T10:44:36.951Z",
+      "validThrough": "2027-03-11T12:06:42.796Z",
       "validThroughSource": "last-observed-window"
     }
   ]
