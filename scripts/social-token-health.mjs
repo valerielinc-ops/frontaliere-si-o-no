@@ -1,6 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { GRAPH_API } from './lib/instagram-graph-constants.mjs';
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
+import { checkThreadsTokenBinding, updateThreadsToken } from './lib/social-threads-token-store.mjs';
+import { refreshThreadsAccessToken } from './social-video-publish/threads-oauth.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { apiJson } from './social-video-publish/http.mjs';
 import { linkedinTokenStatus } from './social-video-publish/linkedin.mjs';
@@ -141,7 +143,16 @@ export async function main({ env = process.env, args = process.argv.slice(2) } =
     if (mode === 'live') await reconcileTokenHealth({ health: JSON.parse(await readFile(env.SOCIAL_TOKEN_HEALTH_REPORT, 'utf8')), resolve });
     return;
   }
-  const health = await collectTokenHealth({ env });
+  let threadsRenewal;
+  if (mode === 'live' && env.SOCIAL_TOKEN_HEALTH_THREADS_WEEKLY === 'true') {
+    const credentials = JSON.parse(await readFile(env.GOOGLE_APPLICATION_CREDENTIALS, 'utf8'));
+    threadsRenewal = {
+      refresh: refreshThreadsAccessToken,
+      preflight: ({ previous, appId }) => checkThreadsTokenBinding({ credentials, previous, appId }),
+      store: ({ previous, replacement, appId }) => updateThreadsToken({ credentials, previous, replacement, appId }),
+    };
+  }
+  const health = await collectTokenHealth({ env, threadsRenewal });
   await writeFile(env.SOCIAL_TOKEN_HEALTH_REPORT, JSON.stringify(health), { mode: 0o600, flag: 'wx' });
   console.log(JSON.stringify(health));
   if (mode === 'live') await reconcileTokenHealth({ health, resolve });
