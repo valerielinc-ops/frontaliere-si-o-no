@@ -90,11 +90,18 @@ describe('referral CTA rendered contract', () => {
   expect(providerNames).toContain('Cambiavalute.ch');
  });
 
- it('ranks bank fees without sponsoring Wise into the first row', () => {
+ it('keeps sponsored bank CTAs separate from the neutral ordering and tariffs', async () => {
+  const user = userEvent.setup();
   render(<BankComparison />);
-  const headings = screen.getAllByRole('heading', { level: 3 });
-  expect(headings[0].textContent).not.toBe('Wise');
-  expect(screen.getByRole('heading', { name: 'Wise' }).closest('a')?.rel).toContain('sponsored');
+  const headings = screen.getAllByRole('heading', { level: 2 });
+  expect(headings[0].textContent).toBe('Neon');
+  const link = screen.getByRole('link', { name: /check.*Wise/ });
+  expect(link.getAttribute('rel')).toBe('noopener noreferrer sponsored');
+  expect(link.getAttribute('href')).toMatch(/\/go\/wise\//);
+  expect(screen.getByRole('heading', { name: 'Wise' }).closest('a')).toBeNull();
+  await user.click(link);
+  expect(Analytics.trackBankComparison).toHaveBeenCalledWith('link_click', 'Wise', 'IT');
+  expect(Analytics.trackAffiliateClick).toHaveBeenCalledWith('wise', 'banks', expect.objectContaining({ surface: 'web' }));
  });
 
  it('keeps the Fastweb comparison editorial without activating a referral', async () => {

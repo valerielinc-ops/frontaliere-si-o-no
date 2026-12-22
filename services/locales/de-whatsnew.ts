@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
+  'whatsNew.v31035.title': "Bankkonten für Grenzgänger",
+  'whatsNew.v31035.banks.title': "Bankkosten in der Schweiz und in Italien vergleichen",
+  'whatsNew.v31035.banks.desc': "Der Vergleich zeigt Kontogebühren, Wohnsitzzuschläge, Karten, Bezüge, Überweisungen und Wechselkurskosten getrennt und nennt die Quellen der geprüften Tarife.",
   'whatsNew.v31034.title': "Gesundheitsbeitrag für Grenzgänger",
   'whatsNew.v31034.healthContribution.title': "Italiens Gesundheitsbeitrag im Überblick",
   'whatsNew.v31034.healthContribution.desc': "Der Ratgeber unterscheidet das veröffentlichte Dekret, die Umsetzung in den Regionen und die Vorschläge im Haushaltsentwurf 2027.",
