@@ -206,6 +206,7 @@ import { installNavOverlayGuard } from '@/services/navOverlayGuard';
 import { useSeoPageTracking } from '@/hooks/useSeoPageTracking';
 import { useMetaPixelPageView } from '@/hooks/useMetaPixelPageView';
 import { useAdPageDiag } from '@/hooks/useAdPageDiag';
+import { useAdsConsentReprompt } from '@/hooks/useAdsConsentReprompt';
 import { useJobAlertReturnVisit } from '@/hooks/useJobAlertReturnVisit';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
 import { peekPendingJobAlert } from '@/services/pendingJobAlert';
@@ -521,6 +522,9 @@ const App: React.FC = () => {
  // One GA4 `ad_page_diag` per page view (services/adPageDiag.ts); on static
  // pages the AdSense loader owns the first one and this takes over on navigation.
  useAdPageDiag();
+ // Asks again, with Google's own message, a visitor who refused ad cookies;
+ // off unless Remote Config turns it on (services/adsConsentReprompt.ts).
+ useAdsConsentReprompt(newsletterAutologinInFlight);
  // "This person came back to the site" — the single fact a decayed job alert
  // needs to come back to life (#5705, owner's decision of 2026-08-14). Records
  // only; the sender decides, and refuses on seven grounds. One write per browser
