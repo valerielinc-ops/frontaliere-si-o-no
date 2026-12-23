@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sika",
-  "assembledAt": "2026-12-23T10:00:52.398Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:49:18.812Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "sika-830dc4ea55aa",
@@ -34,7 +34,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-801917fc-80ba-4766-a2ec-8beac8c4bb54.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:40.723Z",
+      "crawledAt": "2026-12-23T22:49:14.706Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -69,21 +69,21 @@
         ]
       },
       "firstSeenAt": "2026-06-10T07:52:50.424Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:40.723Z",
+      "validThrough": "2027-01-22T22:49:14.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-03295a71-729c-4904-8b5e-f2574649a9c0.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:59:39.669Z",
+      "crawledAt": "2026-12-23T22:49:13.508Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -152,21 +152,21 @@
         ]
       },
       "firstSeenAt": "2026-07-01T12:46:37.005Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:39.669Z",
+      "validThrough": "2027-01-22T22:49:13.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-14ec562b-e189-4f29-a2f7-af58ab74c7f4.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:59:38.650Z",
+      "crawledAt": "2026-12-23T22:49:12.323Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -262,7 +262,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:38.650Z",
+      "validThrough": "2027-01-22T22:49:12.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-e62349e4-b260-46b1-b5b1-558137b84dfa.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:37.535Z",
+      "crawledAt": "2026-12-23T22:49:11.141Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -331,21 +331,21 @@
         ]
       },
       "firstSeenAt": "2026-06-17T13:57:10.542Z",
-      "salaryMin": 58500,
-      "salaryMax": 89000,
+      "salaryMin": 6000,
+      "salaryMax": 13200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58500,
-          "maxValue": 89000,
+          "minValue": 6000,
+          "maxValue": 13200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:37.535Z",
+      "validThrough": "2027-01-22T22:49:11.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +379,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-f60aaabf-46d6-48de-bd14-7b67aa95a9ba.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:36.437Z",
+      "crawledAt": "2026-12-23T22:49:10.910Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -414,21 +414,21 @@
         "lehrstelle-als-polymechaniker-in-efz-2027-sika-ch"
       ],
       "firstSeenAt": "2026-06-17T13:57:08.974Z",
-      "salaryMin": 54000,
-      "salaryMax": 82000,
+      "salaryMin": 6800,
+      "salaryMax": 15200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54000,
-          "maxValue": 82000,
+          "minValue": 6800,
+          "maxValue": 15200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:36.437Z",
+      "validThrough": "2027-01-22T22:49:10.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -462,7 +462,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-bdfb0e95-97e0-4a0d-af2c-174bfdd23681.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:35.315Z",
+      "crawledAt": "2026-12-23T22:49:09.872Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -512,7 +512,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:35.315Z",
+      "validThrough": "2027-01-22T22:49:09.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -546,7 +546,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-0923cb82-640a-4fe7-a00e-b8832c0307a9.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:34.322Z",
+      "crawledAt": "2026-12-23T22:49:08.773Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -595,7 +595,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:34.322Z",
+      "validThrough": "2027-01-22T22:49:08.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,7 +629,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d49d212d-425b-4df8-b472-647e7f47b720.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:33.170Z",
+      "crawledAt": "2026-12-23T22:49:07.663Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -677,21 +677,21 @@
         ]
       },
       "firstSeenAt": "2026-07-20T22:36:50.859Z",
-      "salaryMin": 54000,
-      "salaryMax": 82000,
+      "salaryMin": 9000,
+      "salaryMax": 16500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54000,
-          "maxValue": 82000,
+          "minValue": 9000,
+          "maxValue": 16500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:33.170Z",
+      "validThrough": "2027-01-22T22:49:07.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +725,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-16cc041b-642b-405a-8c8b-1eb258ed05ba.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:32.210Z",
+      "crawledAt": "2026-12-23T22:49:04.881Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -764,21 +764,21 @@
         ]
       },
       "firstSeenAt": "2026-07-20T12:57:46.680Z",
-      "salaryMin": 58500,
-      "salaryMax": 89000,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58500,
-          "maxValue": 89000,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:32.210Z",
+      "validThrough": "2027-01-22T22:49:04.881Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +812,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-9b6bfb1d-bd31-45c4-ba52-1678901ee794.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:31.104Z",
+      "crawledAt": "2026-12-23T22:49:02.895Z",
       "addressLocality": "Altstätten",
       "postalCode": "9450",
       "streetAddress": "Altstätten",
@@ -863,7 +863,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:31.104Z",
+      "validThrough": "2027-01-22T22:49:02.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -897,7 +897,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-3e5739e9-cee4-4b47-92c7-67b01f151b2e.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:29.937Z",
+      "crawledAt": "2026-12-23T22:49:01.663Z",
       "addressLocality": "Widen",
       "postalCode": "8967",
       "streetAddress": "Widen",
@@ -952,7 +952,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:29.937Z",
+      "validThrough": "2027-01-22T22:49:01.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -986,7 +986,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d60c6ce1-5511-421d-bb24-b7240688f0c5.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:28.883Z",
+      "crawledAt": "2026-12-23T22:48:59.180Z",
       "addressLocality": "Düdingen",
       "postalCode": "3186",
       "streetAddress": "Düdingen",
@@ -1021,21 +1021,21 @@
         ]
       },
       "firstSeenAt": "2026-06-17T13:56:50.007Z",
-      "salaryMin": 53000,
-      "salaryMax": 80500,
+      "salaryMin": 6800,
+      "salaryMax": 15200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53000,
-          "maxValue": 80500,
+          "minValue": 6800,
+          "maxValue": 15200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:28.883Z",
+      "validThrough": "2027-01-22T22:48:59.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1069,7 +1069,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d008f907-3479-4421-970f-a81ee94402c3.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:27.575Z",
+      "crawledAt": "2026-12-23T22:48:58.132Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -1116,7 +1116,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:27.575Z",
+      "validThrough": "2027-01-22T22:48:58.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1150,7 +1150,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-4e5ad3fa-7a15-462f-9fd2-e1825b9c3ce2.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:59:26.609Z",
+      "crawledAt": "2026-12-23T22:48:55.963Z",
       "addressLocality": "Widen",
       "postalCode": "8967",
       "streetAddress": "Widen",
@@ -1199,7 +1199,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:26.609Z",
+      "validThrough": "2027-01-22T22:48:55.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1233,7 +1233,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-a59da0b4-eae8-4a6a-bbe8-eb7b46d5097a.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:26.368Z",
+      "crawledAt": "2026-12-23T22:48:54.887Z",
       "addressLocality": "Romanshorn",
       "postalCode": "8590",
       "streetAddress": "Romanshorn",
@@ -1275,21 +1275,21 @@
         ]
       },
       "firstSeenAt": "2026-08-07T01:29:23.952Z",
-      "salaryMin": 46500,
-      "salaryMax": 70500,
+      "salaryMin": 7800,
+      "salaryMax": 16000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46500,
-          "maxValue": 70500,
+          "minValue": 7800,
+          "maxValue": 16000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:26.368Z",
+      "validThrough": "2027-01-22T22:48:54.887Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1323,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-40cd3de7-667b-42a1-8711-7f423ba87261.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:25.298Z",
+      "crawledAt": "2026-12-23T22:48:53.681Z",
       "addressLocality": "Arbon / Romanshorn",
       "postalCode": "9320",
       "streetAddress": "Arbon / Romanshorn",
@@ -1361,21 +1361,21 @@
         ]
       },
       "firstSeenAt": "2026-08-05T11:43:39.273Z",
-      "salaryMin": 48000,
-      "salaryMax": 73000,
+      "salaryMin": 9600,
+      "salaryMax": 17400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
+          "minValue": 9600,
+          "maxValue": 17400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:25.298Z",
+      "validThrough": "2027-01-22T22:48:53.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1409,7 +1409,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-f8c274e8-611d-4253-9602-49e5c5a31e35.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:24.167Z",
+      "crawledAt": "2026-12-23T22:48:52.546Z",
       "addressLocality": "Birr",
       "postalCode": "5242",
       "streetAddress": "Birr",
@@ -1444,21 +1444,21 @@
         ]
       },
       "firstSeenAt": "2026-08-11T22:27:27.990Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 9600,
+      "salaryMax": 17400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
+          "minValue": 9600,
+          "maxValue": 17400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:24.167Z",
+      "validThrough": "2027-01-22T22:48:52.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1492,7 +1492,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-614d2631-c71b-4bbc-a607-4b7452ac340d.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:59:23.006Z",
+      "crawledAt": "2026-12-23T22:48:51.277Z",
       "addressLocality": "Échandens",
       "postalCode": "1026",
       "streetAddress": "Échandens",
@@ -1541,7 +1541,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:23.006Z",
+      "validThrough": "2027-01-22T22:48:51.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1575,7 +1575,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-2d249080-6993-4976-b459-182503a3c779.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:22.775Z",
+      "crawledAt": "2026-12-23T22:48:50.216Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -1621,7 +1621,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:22.775Z",
+      "validThrough": "2027-01-22T22:48:50.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1655,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-f896bcfe-7f50-43c5-aaf0-0c00f264b190.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:21.701Z",
+      "crawledAt": "2026-12-23T22:48:49.147Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -1708,7 +1708,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:21.701Z",
+      "validThrough": "2027-01-22T22:48:49.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1742,7 +1742,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-7aa49f5d-932d-440a-a2eb-435943032043.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:20.637Z",
+      "crawledAt": "2026-12-23T22:48:47.893Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -1791,7 +1791,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:20.637Z",
+      "validThrough": "2027-01-22T22:48:47.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1825,7 +1825,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-48ca988c-b964-4894-bbd0-b218553955f1.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:19.490Z",
+      "crawledAt": "2026-12-23T22:48:46.834Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -1880,7 +1880,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:19.490Z",
+      "validThrough": "2027-01-22T22:48:46.834Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +1914,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-7900f36e-3cd1-4050-be26-6d0fe6f179bf.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:18.040Z",
+      "crawledAt": "2026-12-23T22:48:45.705Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptthal",
@@ -1963,7 +1963,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:18.040Z",
+      "validThrough": "2027-01-22T22:48:45.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1997,7 +1997,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-3f20ee8a-18d4-46c5-8d78-c08b80e686a8.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:59:17.000Z",
+      "crawledAt": "2026-12-23T22:48:44.576Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2050,7 +2050,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:17.000Z",
+      "validThrough": "2027-01-22T22:48:44.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2084,7 +2084,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-de3fd00a-e533-415b-b1b9-2c1ee89f175c.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:15.927Z",
+      "crawledAt": "2026-12-23T22:48:43.526Z",
       "addressLocality": "Birr",
       "postalCode": "5242",
       "streetAddress": "Birr",
@@ -2132,7 +2132,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:15.927Z",
+      "validThrough": "2027-01-22T22:48:43.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2166,7 +2166,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-3a1f482e-c688-4a1a-aa81-3e4c4544e342.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:14.332Z",
+      "crawledAt": "2026-12-23T22:48:42.532Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2208,30 +2208,30 @@
         "praktikum-anwendungstechnik-sika-ch"
       ],
       "firstSeenAt": "2026-11-11T09:29:27.696Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:14.332Z",
+      "validThrough": "2027-01-22T22:48:42.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "sika-bb0100e14330",
       "slug": "coordinatore-di-progetto-tecnico-a-applicativo-a-m-f-d-sika-widen-aargau",
       "slugByLocale": {
-        "de": "projekt-koordinator-anwendungstechniker-in-m-w-d-sika-ch",
         "it": "coordinatore-di-progetto-tecnico-a-applicativo-a-m-f-d-sika-widen-aargau",
         "en": "project-coordinator-application-technician-m-f-d-sika-widen-aargau",
+        "de": "projekt-koordinator-anwendungstechniker-in-m-w-d-sika-ch",
         "fr": "coordinateur-de-projet-technicien-ne-d-application-h-f-d-sika-widen-aargau"
       },
       "company": "Sika",
@@ -2239,16 +2239,16 @@
       "companyDomain": "sika.com",
       "title": "Projekt Koordinator / Anwendungstechniker/-in (m/w/d)",
       "titleByLocale": {
-        "de": "Projekt Koordinator / Anwendungstechniker/-in (m/w/d)",
         "it": "Coordinatore di progetto / tecnico applicativo (m/f/d)",
         "en": "Project Coordinator / Application Technician (m/f/d)",
+        "de": "Projekt Koordinator / Anwendungstechniker/-in (m/w/d)",
         "fr": "Coordinateur de projet / technicien d'application (h/f/d)"
       },
       "description": "Über die Rolle\nWir suchen zur Verstärkung für unser Team in Widen per 1. Februar 2027 oder nach Vereinbarung einen Projekt Koordinator(in) / Anwendungstechniker(in) in Vollzeit.\nNachstehend einen Auszug aus den Tätigkeiten und Verantwortungen:\n\n• Selbstständige Planung, Koordination und Durchführung von anwendungstechnischen Prüfungen nach Sika Standards oder kundenspezifischen Vorgaben\n\n• Analyse, Bewertung und Dokumentation der Prüfergebnisse sowie Erstellung von technischen Prüfberichten\n\n• Entwicklung, Optimierung und Implementierung neuer Prüfmethoden und Laborprozesse\n\n• Mitarbeit bei der Evaluation und Beschaffung neuer Laborgeräte sowie Erstellung von Bedienungsanleitungen\n\n• Vorbereitung und Durchführung von internen und externen Schulungen\n\n• Fachlicher Austausch und Zusammenarbeit mit Auftraggebern und Kollegen\n\n• Verantwortung für die fachgerechte Bedienung, Wartung und Instandhaltung der zugewiesenen Laborgeräte\n\n• Unterstützung und fachliche Begleitung von weniger erfahrenen Labormitarbeitenden\n\n• Aktive Mitgestaltung und kontinuierliche Verbesserung der Arbeitsabläufe im Corporate Test Center\n\nIhre Fähigkeiten und Erfahrungen\n• Abgeschlossene technische Berufsausbildung, beispielsweise als Chemielaborant:in, Kunststofftechnolog:in oder in einem vergleichbaren Beruf\n\n• Berufserfahrung in einem technischen oder anwendungstechnischen Labor, idealerweise im Bereich industrieller Kleb- und Dichtstoffe\n\n• Selbstständige, strukturierte und qualitätsbewusste Arbeitsweise mit einem hohen Mass an Eigenverantwortung\n\n• Organisationstalent sowie die Fähigkeit, mehrere Aufgaben und Projekte eigenständig zu koordinieren\n\n• Erfahrung in der praktischen Anwendung und Prüfung von Kleb- und Dichtstoffen sowie Interesse an manuellen und automatisierten Applikationsverfahren\n\n• Gutes technisches und chemisches Verständnis sowie ausgeprägtes handwerkliches Geschick\n\n• Teamorientierte, kommunikative und flexible Persönlichkeit mit Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen\n\n• Gute IT-Anwenderkenntnisse\n\n• Fliessende Deutsch- und gute Englischkenntnisse\n\nWarum Sie zu uns kommen sollten\nEine 40-Stunden-Woche, ein Personalrestaurant, 5 Wochen Ferien, gute Sozialleistungen und Weiterbildungsmöglichkeiten. Die Sika ist eine grossartige Arbeitgeberin; trotz unserer Grösse ist es uns gelungen, ein familiäres Gefühl in unserer Kultur zu bewahren – etwas, das wir Sika Spirit nennen. Dies ergibt sich aus unserem Bekenntnis zu offener Zusammenarbeit, flachen Hierarchien und einem positiven Miteinander.\nNeugierig geworden? Erfahre mehr über Sika auf www.sika.com/Karriere. Deine Bewerbung erreicht uns schnell und sicher online!\n\nWir bieten wettbewerbsfähige Vergütungen, die sich an den lokalen Marktstandards und den spezifischen Aufgabenbereichen jeder Stelle orientieren. Die Vergütung richtet sich nach den für die Position relevanten Fähigkeiten, Verantwortung, der Ausbildung und/oder der Weiterbildung. Wir verpflichten uns zu fairen und gerechten Vergütungssystematiken in Übereinstimmung mit den geltenden Gesetzen, dem Tarifvertag Chemie und Vorschriften.\n\nÜber Sika\nSika ist ein Unternehmen der Spezialitätenchemie, global führend in der Entwicklung und Produktion von Systemen und Produkten zum Kleben, Dichten, Dämpfen, Verstärken und Schützen im Bau und in der Industrie. Sika ist weltweit präsent mit Tochtergesellschaften in 103 Ländern, produziert in über 400 Fabriken, entwickelt innovative Technologien für Kunden rund um den Globus und trägt damit massgeblich zur nachhaltigen Transformation im Bau- und Transportwesen bei. Die mehr als 33’000 Mitarbeitenden erwirtschafteten im Jahr 2025 einen Umsatz von CHF 11.20 Milliarden.",
       "descriptionByLocale": {
-        "de": "Über die Rolle\nWir suchen zur Verstärkung für unser Team in Widen per 1. Februar 2027 oder nach Vereinbarung einen Projekt Koordinator(in) / Anwendungstechniker(in) in Vollzeit.\nNachstehend einen Auszug aus den Tätigkeiten und Verantwortungen:\n\n• Selbstständige Planung, Koordination und Durchführung von anwendungstechnischen Prüfungen nach Sika Standards oder kundenspezifischen Vorgaben\n\n• Analyse, Bewertung und Dokumentation der Prüfergebnisse sowie Erstellung von technischen Prüfberichten\n\n• Entwicklung, Optimierung und Implementierung neuer Prüfmethoden und Laborprozesse\n\n• Mitarbeit bei der Evaluation und Beschaffung neuer Laborgeräte sowie Erstellung von Bedienungsanleitungen\n\n• Vorbereitung und Durchführung von internen und externen Schulungen\n\n• Fachlicher Austausch und Zusammenarbeit mit Auftraggebern und Kollegen\n\n• Verantwortung für die fachgerechte Bedienung, Wartung und Instandhaltung der zugewiesenen Laborgeräte\n\n• Unterstützung und fachliche Begleitung von weniger erfahrenen Labormitarbeitenden\n\n• Aktive Mitgestaltung und kontinuierliche Verbesserung der Arbeitsabläufe im Corporate Test Center\n\nIhre Fähigkeiten und Erfahrungen\n• Abgeschlossene technische Berufsausbildung, beispielsweise als Chemielaborant:in, Kunststofftechnolog:in oder in einem vergleichbaren Beruf\n\n• Berufserfahrung in einem technischen oder anwendungstechnischen Labor, idealerweise im Bereich industrieller Kleb- und Dichtstoffe\n\n• Selbstständige, strukturierte und qualitätsbewusste Arbeitsweise mit einem hohen Mass an Eigenverantwortung\n\n• Organisationstalent sowie die Fähigkeit, mehrere Aufgaben und Projekte eigenständig zu koordinieren\n\n• Erfahrung in der praktischen Anwendung und Prüfung von Kleb- und Dichtstoffen sowie Interesse an manuellen und automatisierten Applikationsverfahren\n\n• Gutes technisches und chemisches Verständnis sowie ausgeprägtes handwerkliches Geschick\n\n• Teamorientierte, kommunikative und flexible Persönlichkeit mit Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen\n\n• Gute IT-Anwenderkenntnisse\n\n• Fliessende Deutsch- und gute Englischkenntnisse\n\nWarum Sie zu uns kommen sollten\nEine 40-Stunden-Woche, ein Personalrestaurant, 5 Wochen Ferien, gute Sozialleistungen und Weiterbildungsmöglichkeiten. Die Sika ist eine grossartige Arbeitgeberin; trotz unserer Grösse ist es uns gelungen, ein familiäres Gefühl in unserer Kultur zu bewahren – etwas, das wir Sika Spirit nennen. Dies ergibt sich aus unserem Bekenntnis zu offener Zusammenarbeit, flachen Hierarchien und einem positiven Miteinander.\nNeugierig geworden? Erfahre mehr über Sika auf www.sika.com/Karriere. Deine Bewerbung erreicht uns schnell und sicher online!\n\nWir bieten wettbewerbsfähige Vergütungen, die sich an den lokalen Marktstandards und den spezifischen Aufgabenbereichen jeder Stelle orientieren. Die Vergütung richtet sich nach den für die Position relevanten Fähigkeiten, Verantwortung, der Ausbildung und/oder der Weiterbildung. Wir verpflichten uns zu fairen und gerechten Vergütungssystematiken in Übereinstimmung mit den geltenden Gesetzen, dem Tarifvertag Chemie und Vorschriften.\n\nÜber Sika\nSika ist ein Unternehmen der Spezialitätenchemie, global führend in der Entwicklung und Produktion von Systemen und Produkten zum Kleben, Dichten, Dämpfen, Verstärken und Schützen im Bau und in der Industrie. Sika ist weltweit präsent mit Tochtergesellschaften in 103 Ländern, produziert in über 400 Fabriken, entwickelt innovative Technologien für Kunden rund um den Globus und trägt damit massgeblich zur nachhaltigen Transformation im Bau- und Transportwesen bei. Die mehr als 33’000 Mitarbeitenden erwirtschafteten im Jahr 2025 einen Umsatz von CHF 11.20 Milliarden.",
         "it": "Informazioni sul ruolo\nStiamo cercando rinforzi per il nostro team di Widen il 1o febbraio 2027 o d'accordo un coordinatore di progetto / tecnico di applicazione a tempo pieno.\nDi seguito è riportato un estratto dalle attività e responsabilità:\n\n• Pianificazione indipendente, coordinamento e realizzazione di test applicativi secondo gli standard Sika o specifiche del cliente\n\n• Analisi, valutazione e documentazione dei risultati dei test e preparazione dei report di prova\n\n• Sviluppo, ottimizzazione e implementazione di nuovi metodi di test e processi di laboratorio\n\n• Cooperazione nella valutazione e nell'approvvigionamento di nuove attrezzature di laboratorio nonché nella preparazione dei manuali d'uso\n\n• Preparazione e attuazione della formazione interna ed esterna\n\n• Scambio professionale e collaborazione con clienti e colleghi\n\n• Responsabilità per il corretto funzionamento, manutenzione e manutenzione delle attrezzature di laboratorio assegnate\n\n• Supporto e supporto professionale per personale di laboratorio meno esperto\n\n• Partecipazione attiva e miglioramento continuo dei processi di lavoro nel Centro di prova aziendale\n\nLe tue competenze ed esperienza\n• Formazione professionale tecnica completa, ad esempio come laboratorio chimico: in, tecnologia di plastica: in o in una professione comparabile\n\n• Esperienza professionale in un laboratorio tecnico o di applicazione, idealmente nel campo degli adesivi industriali e sigillanti\n\n• Metodo di lavoro indipendente, strutturato e di qualità con un elevato grado di responsabilità personale\n\n• Il talento organizzativo e la capacità di coordinare diversi compiti e progetti indipendentemente\n\n• Esperienza nella pratica applicazione e collaudo di adesivi e sigillanti e interesse nei metodi di applicazione manuali e automatizzati\n\n• Buona comprensione tecnica e chimica e forte artigianalità\n\n• Personalità orientata al team, comunicativa e flessibile con piacere nel lavorare con diverse aree specializzate\n\n• Buona conoscenza degli utenti IT\n\n• Flusso tedesco e buone competenze in inglese\n\nPerché dovresti venire da noi\nUna settimana di 40 ore, un ristorante personale, 5 settimane vacanze, buoni benefici sociali e opportunità di formazione. Sika è un grande datore di lavoro. Nonostante le nostre dimensioni, siamo riusciti a mantenere una sensazione familiare nella nostra cultura – qualcosa che chiamiamo Spirito Sika. Ciò deriva dal nostro impegno ad aprire la cooperazione, le gerarchie piatte e la cooperazione positiva.\nSei diventato curioso? Maggiori informazioni su Sika al sito www.sika.com/Career. La vostra applicazione ci raggiunge in modo rapido e sicuro online!\n\nOffriamo una remunerazione competitiva basata sugli standard del mercato locale e sulle responsabilità specifiche di ogni lavoro. La remunerazione si basa sulle competenze, responsabilità, istruzione e/o formazione pertinenti alla posizione. Ci impegniamo a regimi di remunerazione equa ed equa in conformità con le leggi applicabili, l'Accordo di Tariffa Chimica e i regolamenti.\n\nA proposito di Sika\nSika è una società chimica specializzata, leader globale nello sviluppo e produzione di sistemi e prodotti per incollaggio, sigillatura, vaporizzazione, rinforzo e protezione nella costruzione e nell'industria. Sika ha una presenza globale con filiali in 103 paesi, produce in oltre 400 fabbriche, sviluppa tecnologie innovative per i clienti di tutto il mondo e contribuisce in modo significativo alla trasformazione sostenibile nella costruzione e nei trasporti. Gli oltre 33.000 dipendenti hanno generato un fatturato di 11,20 miliardi di franchi nel 2025.",
         "en": "About the role\nWe are looking for reinforcement for our team in Widen on 1 February 2027 or by agreement a project coordinator / application technician full-time.\nThe following is an extract from the activities and responsibilities:\n\n• Independent planning, coordination and implementation of application tests according to Sika standards or customer-specific specifications\n\n• Analysis, evaluation and documentation of test results and preparation of test reports\n\n• Development, optimisation and implementation of new test methods and laboratory processes\n\n• Cooperation in the evaluation and procurement of new laboratory equipment as well as the preparation of user manuals\n\n• Preparation and implementation of internal and external training\n\n• Professional exchange and cooperation with clients and colleagues\n\n• Responsibility for the proper operation, maintenance and maintenance of the assigned laboratory equipment\n\n• Support and professional support for less experienced laboratory staff\n\n• Active participation and continuous improvement of work processes in the Corporate Test Center\n\nYour skills and experience\n• Completed technical vocational training, for example as a chemical laboratory:in, plastics technology:in or in a comparable profession\n\n• Professional experience in a technical or application laboratory, ideally in the field of industrial adhesives and sealants\n\n• Independent, structured and quality-conscious working method with a high degree of personal responsibility\n\n• Organizational talent as well as the ability to coordinate several tasks and projects independently\n\n• Experience in the practical application and testing of adhesives and sealants and interest in manual and automated application methods\n\n• Good technical and chemical understanding and strong craftsmanship\n\n• Team-oriented, communicative and flexible personality with pleasure in working with different specialist areas\n\n• Good IT user knowledge\n\n• Flowing German and good English skills\n\nWhy you should come to us\nA 40-hour week, a staff restaurant, 5 weeks holidays, good social benefits and training opportunities. Sika is a great employer. Despite our size, we have managed to maintain a family feeling in our culture – something we call Sika Spirit. This results from our commitment to open cooperation, flat hierarchies and positive cooperation.\nHave you become curious? Learn more about Sika at www.sika.com/Career. Your application reaches us quickly and safely online!\n\nWe offer competitive remuneration based on local market standards and the specific responsibilities of each job. The remuneration shall be based on the skills, responsibility, education and/or training relevant to the position. We are committed to fair and equitable remuneration schemes in accordance with applicable laws, the Chemicals Tariff Agreement and regulations.\n\nAbout Sika\nSika is a specialty chemical company, global leader in the development and production of systems and products for gluing, sealing, steaming, reinforcing and protecting in construction and industry. Sika has a global presence with subsidiaries in 103 countries, produces in over 400 factories, develops innovative technologies for customers around the world and thus contributes significantly to the sustainable transformation in construction and transport. The more than 33,000 employees generated a turnover of CHF 11.20 billion in 2025.",
+        "de": "Über die Rolle\nWir suchen zur Verstärkung für unser Team in Widen per 1. Februar 2027 oder nach Vereinbarung einen Projekt Koordinator(in) / Anwendungstechniker(in) in Vollzeit.\nNachstehend einen Auszug aus den Tätigkeiten und Verantwortungen:\n\n• Selbstständige Planung, Koordination und Durchführung von anwendungstechnischen Prüfungen nach Sika Standards oder kundenspezifischen Vorgaben\n\n• Analyse, Bewertung und Dokumentation der Prüfergebnisse sowie Erstellung von technischen Prüfberichten\n\n• Entwicklung, Optimierung und Implementierung neuer Prüfmethoden und Laborprozesse\n\n• Mitarbeit bei der Evaluation und Beschaffung neuer Laborgeräte sowie Erstellung von Bedienungsanleitungen\n\n• Vorbereitung und Durchführung von internen und externen Schulungen\n\n• Fachlicher Austausch und Zusammenarbeit mit Auftraggebern und Kollegen\n\n• Verantwortung für die fachgerechte Bedienung, Wartung und Instandhaltung der zugewiesenen Laborgeräte\n\n• Unterstützung und fachliche Begleitung von weniger erfahrenen Labormitarbeitenden\n\n• Aktive Mitgestaltung und kontinuierliche Verbesserung der Arbeitsabläufe im Corporate Test Center\n\nIhre Fähigkeiten und Erfahrungen\n• Abgeschlossene technische Berufsausbildung, beispielsweise als Chemielaborant:in, Kunststofftechnolog:in oder in einem vergleichbaren Beruf\n\n• Berufserfahrung in einem technischen oder anwendungstechnischen Labor, idealerweise im Bereich industrieller Kleb- und Dichtstoffe\n\n• Selbstständige, strukturierte und qualitätsbewusste Arbeitsweise mit einem hohen Mass an Eigenverantwortung\n\n• Organisationstalent sowie die Fähigkeit, mehrere Aufgaben und Projekte eigenständig zu koordinieren\n\n• Erfahrung in der praktischen Anwendung und Prüfung von Kleb- und Dichtstoffen sowie Interesse an manuellen und automatisierten Applikationsverfahren\n\n• Gutes technisches und chemisches Verständnis sowie ausgeprägtes handwerkliches Geschick\n\n• Teamorientierte, kommunikative und flexible Persönlichkeit mit Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen\n\n• Gute IT-Anwenderkenntnisse\n\n• Fliessende Deutsch- und gute Englischkenntnisse\n\nWarum Sie zu uns kommen sollten\nEine 40-Stunden-Woche, ein Personalrestaurant, 5 Wochen Ferien, gute Sozialleistungen und Weiterbildungsmöglichkeiten. Die Sika ist eine grossartige Arbeitgeberin; trotz unserer Grösse ist es uns gelungen, ein familiäres Gefühl in unserer Kultur zu bewahren – etwas, das wir Sika Spirit nennen. Dies ergibt sich aus unserem Bekenntnis zu offener Zusammenarbeit, flachen Hierarchien und einem positiven Miteinander.\nNeugierig geworden? Erfahre mehr über Sika auf www.sika.com/Karriere. Deine Bewerbung erreicht uns schnell und sicher online!\n\nWir bieten wettbewerbsfähige Vergütungen, die sich an den lokalen Marktstandards und den spezifischen Aufgabenbereichen jeder Stelle orientieren. Die Vergütung richtet sich nach den für die Position relevanten Fähigkeiten, Verantwortung, der Ausbildung und/oder der Weiterbildung. Wir verpflichten uns zu fairen und gerechten Vergütungssystematiken in Übereinstimmung mit den geltenden Gesetzen, dem Tarifvertag Chemie und Vorschriften.\n\nÜber Sika\nSika ist ein Unternehmen der Spezialitätenchemie, global führend in der Entwicklung und Produktion von Systemen und Produkten zum Kleben, Dichten, Dämpfen, Verstärken und Schützen im Bau und in der Industrie. Sika ist weltweit präsent mit Tochtergesellschaften in 103 Ländern, produziert in über 400 Fabriken, entwickelt innovative Technologien für Kunden rund um den Globus und trägt damit massgeblich zur nachhaltigen Transformation im Bau- und Transportwesen bei. Die mehr als 33’000 Mitarbeitenden erwirtschafteten im Jahr 2025 einen Umsatz von CHF 11.20 Milliarden.",
         "fr": "Sur le rôle\nNous cherchons à renforcer notre équipe à Widen le 1er février 2027 ou par accord un coordinateur de projet / technicien d'application à temps plein.\nVoici un extrait des activités et des responsabilités :\n\n• Planification, coordination et mise en œuvre indépendantes des tests d'application selon les normes Sika ou les spécifications spécifiques du client\n\n• Analyse, évaluation et documentation des résultats des essais et établissement des rapports d'essais\n\n• Développement, optimisation et mise en œuvre de nouvelles méthodes d'essai et de procédés de laboratoire\n\n• Coopération dans l ' évaluation et l ' achat de nouveaux équipements de laboratoire ainsi que dans l ' élaboration des manuels d ' utilisation\n\n• Préparation et mise en œuvre de la formation interne et externe\n\n• Échanges professionnels et coopération avec les clients et collègues\n\n• Responsabilité du bon fonctionnement, de l'entretien et de l'entretien du matériel de laboratoire assigné\n\n• Soutien et soutien professionnel au personnel de laboratoire moins expérimenté\n\n• Participation active et amélioration continue des processus de travail au Centre de test d'entreprise\n\nVos compétences et votre expérience\n• Formation professionnelle technique terminée, par exemple en tant que laboratoire chimique: en, technologie plastique: dans ou dans une profession comparable\n\n• Expérience professionnelle dans un laboratoire technique ou d'application, idéalement dans le domaine des adhésifs industriels et des scellants\n\n• Méthode de travail indépendante, structurée et soucieuse de la qualité, avec un haut degré de responsabilité personnelle\n\n• Les talents organisationnels et la capacité de coordonner plusieurs tâches et projets indépendamment\n\n• Expérience dans l'application pratique et l'essai des adhésifs et des scellants et intérêt pour les méthodes d'application manuelles et automatisées\n\n• Bonne compréhension technique et chimique et forte artisanat\n\n• Personnalité d'équipe, communicative et flexible avec plaisir dans le travail avec différents domaines spécialisés\n\n• Bonne connaissance de l'utilisateur informatique\n\n• L'allemand et de bonnes compétences en anglais\n\nPourquoi tu devrais venir nous voir ?\nUne semaine de 40 heures, un restaurant du personnel, 5 semaines de vacances, de bonnes prestations sociales et des possibilités de formation. Sika est un excellent employeur. Malgré notre taille, nous avons réussi à maintenir un sentiment familial dans notre culture – ce que nous appelons l'Esprit Sika. Cela résulte de notre engagement en faveur d'une coopération ouverte, de hiérarchies plates et d'une coopération positive.\nTu es devenu curieux ? En savoir plus sur Sika à www.sika.com/Career. Votre application nous rejoint rapidement et en toute sécurité en ligne!\n\nNous offrons une rémunération concurrentielle basée sur les normes du marché local et les responsabilités spécifiques de chaque emploi. La rémunération est fondée sur les compétences, les responsabilités, les études et/ou la formation pertinentes au poste. Nous nous engageons à mettre en place des systèmes de rémunération justes et équitables conformément aux lois applicables, à l'Accord tarifaire sur les produits chimiques et à la réglementation.\n\nÀ propos de Sika\nSika est une société chimique spécialisée, leader mondial dans le développement et la production de systèmes et de produits de collage, d'étanchéité, de vapeur, de renforcement et de protection dans la construction et l'industrie. Sika a une présence mondiale avec des filiales dans 103 pays, produit dans plus de 400 usines, développe des technologies innovantes pour les clients à travers le monde et contribue ainsi de manière significative à la transformation durable dans la construction et le transport. Plus de 33 000 salariés ont généré un chiffre d'affaires de CHF 11,20 milliards en 2025."
       },
       "location": "Widen, Aargau",
@@ -2256,7 +2256,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d5db50f8-cc38-488d-bded-1eccee77963a.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:13.052Z",
+      "crawledAt": "2026-12-23T22:48:40.819Z",
       "addressLocality": "Widen",
       "postalCode": "8967",
       "streetAddress": "Widen",
@@ -2276,7 +2276,9 @@
       "applyUrl": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d5db50f8-cc38-488d-bded-1eccee77963a.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": false,
+      "previousSlugs": [
+        "projekt-koordinator-anwendungstechniker-in-m-w-d-sika-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "projekt-koordinator-anwendungstechniker-in-m-w-d-sika-ch"
@@ -2288,9 +2290,7 @@
           "projekt-koordinator-anwendungstechniker-in-m-w-d-sika-ch"
         ]
       },
-      "previousSlugs": [
-        "projekt-koordinator-anwendungstechniker-in-m-w-d-sika-ch"
-      ],
+      "firstSeenAt": "2026-11-05T09:25:16.023Z",
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -2305,9 +2305,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:59:13.052Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T09:25:16.023Z"
+      "validThrough": "2027-01-22T22:48:40.819Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "sika-d448336b65e2",
@@ -2340,7 +2339,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-fd6e6da3-e5bb-4a01-8d64-c497194c2406.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:11.815Z",
+      "crawledAt": "2026-12-23T22:48:39.598Z",
       "addressLocality": "Baar",
       "postalCode": "6340",
       "streetAddress": "Zugerstrasse 50",
@@ -2403,7 +2402,7 @@
         "checkedAt": "2026-11-09T15:44:03.756Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:59:11.815Z",
+      "validThrough": "2027-01-26T22:48:39.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2437,7 +2436,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-4f30bafc-9f15-4a91-88b7-bdc1ef8e04d0.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:09.564Z",
+      "crawledAt": "2026-12-23T22:48:37.708Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2492,7 +2491,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:59:09.564Z",
+      "validThrough": "2027-02-02T22:48:37.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2526,7 +2525,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-b0873f2a-db77-4801-bdc7-269b8786834b.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:08.146Z",
+      "crawledAt": "2026-12-23T22:48:36.735Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -2572,7 +2571,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:59:08.146Z",
+      "validThrough": "2027-02-21T22:48:36.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2656,7 +2655,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T09:59:06.977Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T22:49:14.914Z"
     },
     {
       "id": "sika-6f0e0fed2fce",
@@ -2689,7 +2690,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-33f38fdd-684f-41c3-a387-0e2a1cc31628.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:05.958Z",
+      "crawledAt": "2026-12-23T22:48:36.481Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2735,7 +2736,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T09:59:05.958Z",
+      "validThrough": "2027-02-28T22:48:36.481Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2769,7 +2770,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-feb8f8d5-6c94-41dd-9e88-3becde25b072.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:04.865Z",
+      "crawledAt": "2026-12-23T22:48:35.350Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2792,14 +2793,14 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T22:57:51.886Z",
       "previousSlugsByLocale": {
+        "de": [
+          "lab-technician-sika-zurich"
+        ],
         "it": [
           "lab-technician-sika-ch"
         ],
         "fr": [
           "lab-technician-sika-ch"
-        ],
-        "de": [
-          "lab-technician-sika-zurich"
         ]
       },
       "previousSlugs": [
@@ -2820,9 +2821,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:59:04.865Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-03T22:48:35.350Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "sika-cd5181591121",
@@ -2855,7 +2855,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d273d474-7df1-46a9-ba3c-8c5739847303.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:59:03.790Z",
+      "crawledAt": "2026-12-23T22:48:34.226Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2904,7 +2904,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:59:03.790Z",
+      "validThrough": "2027-03-03T22:48:34.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2938,7 +2938,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-bc52720d-03f1-4798-bad6-e79d926a72f1.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:59:02.606Z",
+      "crawledAt": "2026-12-23T22:48:32.973Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2985,7 +2985,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:59:02.606Z",
+      "validThrough": "2027-03-08T22:48:32.973Z",
       "validThroughSource": "last-observed-window"
     }
   ]
