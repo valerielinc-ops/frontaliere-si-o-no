@@ -317,8 +317,9 @@ describe('planSubmissions', () => {
     ], day1);
     const plan = planSubmissions(l, { today: day1, max: 10 });
     expect(plan.filter((p) => p.tier === 'new').map((p) => p.url)).toEqual([
-      job('/en/find-jobs-ticino/fresh-ti/'),
+      // Same group, same day: the Italian page goes first.
       job('/cerca-lavoro-ticino/fresh-ti/'),
+      job('/en/find-jobs-ticino/fresh-ti/'),
       job('/cerca-lavoro-zurigo/fresh-zh/'),
       job('/cerca-lavoro-berna/late/'),
     ]);
