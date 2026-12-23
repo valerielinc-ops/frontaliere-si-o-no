@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun } from '../services/cantonList';
 import { buildCantonLandingTitle } from '../services/seo/job-board-titles';
 import { buildCantonHubMeta } from '../services/seo/meta-descriptions';
+import { getCantonI18nParams } from '../services/i18n';
 
 describe('cantonPlacePhrase', () => {
   it.each([
@@ -61,5 +62,13 @@ describe('breadcrumb home of the job pages', () => {
   it('never declares the Italian root as the parent of a localized page', () => {
     const source = fs.readFileSync(path.resolve(process.cwd(), 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf-8');
     expect(source).not.toMatch(/name: 'Frontaliere Ticino', (?:item|href): (?:`\$\{BASE_URL\}\/`|BASE_URL \+ '\/')/);
+  });
+});
+
+describe('the canton phrase the app interpolates after JavaScript', () => {
+  it('uses the same Italian forms as the static pages', () => {
+    expect(getCantonI18nParams('GE').cantonPrep).toBe('a Ginevra');
+    expect(getCantonI18nParams('GR').cantonPrep).toBe('nei Grigioni');
+    expect(getCantonI18nParams('TI').cantonPrep).toBe('in Ticino');
   });
 });
