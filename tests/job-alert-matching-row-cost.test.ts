@@ -37,6 +37,7 @@ import {
   jobMatchFeatures,
   partitionByGeoPreference,
   scoreJobForAlert,
+  textHasKeyword,
 } from '../services/jobAlertMatching.mjs';
 import { locTokenHit } from '../services/locToken.mjs';
 import {
@@ -535,7 +536,7 @@ describe('matching cost per alert (#9314)', () => {
     expect(counts.descriptionScans).toBe(0);
   });
 
-  it('keeps trigram-prefiltered keyword results equal to exact full-text includes', () => {
+  it('keeps trigram-prefiltered keyword results equal to the unfiltered full-text answer', () => {
     const job = {
       id: 'trigram-prefilter',
       title: 'Senior exper',
@@ -554,7 +555,7 @@ describe('matching cost per alert (#9314)', () => {
     }
 
     for (const keyword of queries) {
-      expect(cache.keywordTest('en', keyword)(entry)).toBe(fullText.includes(keyword));
+      expect(cache.keywordTest('en', keyword)(entry)).toBe(textHasKeyword(fullText, keyword));
     }
   });
 

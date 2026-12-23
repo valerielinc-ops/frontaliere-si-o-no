@@ -5,7 +5,7 @@
 //
 // `needle` must appear in `haystack` bounded by string start/end or a non-letter
 // character on both sides, so the location "bern" no longer matches a job in
-// "bernex"/"berna". Multi-word locations ("san gallo") match as a contiguous
+// "bernex". Multi-word locations ("san gallo") match as a contiguous
 // phrase; hyphen/comma-delimited cities still match ("lugano" in
 // "Lugano-Paradiso").
 //
@@ -42,6 +42,33 @@ export function normalizeLocToken(value) {
 const LOCATION_TOKEN_ALIAS_GROUPS = Object.freeze([
   Object.freeze(['coira', 'chur', 'coire', 'cuira']),
   Object.freeze(['ticino', 'tessin', 'ti', 'canton ticino', 'cantone ticino', 'canton tessin', 'kanton tessin']),
+  // Swiss towns whose name changes with the language (it/de/fr/en), so a town
+  // picked in one language finds listings written in another.
+  Object.freeze(['zurigo', 'zurich', 'zuerich']),
+  Object.freeze(['berna', 'bern', 'berne']),
+  Object.freeze(['basilea', 'basel', 'bale']),
+  Object.freeze(['ginevra', 'geneve', 'geneva', 'genf']),
+  Object.freeze(['losanna', 'lausanne']),
+  Object.freeze(['lucerna', 'luzern', 'lucerne']),
+  Object.freeze(['san gallo', 'st gallen', 'sankt gallen', 'saint gall', 'st gall']),
+  Object.freeze(['zugo', 'zug', 'zoug']),
+  Object.freeze(['friburgo', 'fribourg', 'freiburg']),
+  Object.freeze(['neuchatel', 'neuenburg']),
+  Object.freeze(['sciaffusa', 'schaffhausen', 'schaffhouse']),
+  Object.freeze(['soletta', 'solothurn', 'soleure']),
+  Object.freeze(['winterthur', 'winterthour']),
+  Object.freeze(['bienne', 'biel']),
+  Object.freeze(['sion', 'sitten']),
+  Object.freeze(['briga', 'brig', 'brigue']),
+  Object.freeze(['visp', 'viege']),
+  Object.freeze(['sierre', 'siders']),
+  Object.freeze(['martigny', 'martinach']),
+  Object.freeze(['delemont', 'delsberg']),
+  Object.freeze(['porrentruy', 'pruntrut']),
+  Object.freeze(['morat', 'murten']),
+  Object.freeze(['thun', 'thoune']),
+  Object.freeze(['bellinzona', 'bellinzone']),
+  Object.freeze(['st moritz', 'sankt moritz', 'saint moritz']),
 ]);
 const LOCATION_TOKEN_ALIASES = new Map(
   LOCATION_TOKEN_ALIAS_GROUPS.flatMap((group) => group.map((name) => [name, group])),
