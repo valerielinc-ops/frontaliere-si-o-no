@@ -16112,16 +16112,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-assistenti-di-studio-medico-ticino-stipendio-requisiti': {
     title: 'Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti',
-    description: 'Impostazione della fonte: l\'Italia evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730) per i frontalieri.',
+    description: 'Assistenti di studio medico in Ticino: permesso, riconoscimento del titolo, contributi e imposte per chi abita in Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, assistenti, studio, medico, stipendio',
     ogTitle: 'Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti',
-    ogDescription: 'Impostazione della fonte: l\'Italia evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730) per i frontalieri.',
+    ogDescription: 'Assistenti di studio medico in Ticino: permesso, riconoscimento del titolo, contributi e imposte per chi abita in Italia.',
     canonicalPath: '/articoli-svizzera/frontalieri-assistenti-di-studio-medico-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti",
-      "description": "Impostazione della fonte: l'Italia evita la doppia imposizione con il credito d'imposta (rigo G4 del 730) per i frontalieri.",
+      "description": "Assistenti di studio medico in Ticino: permesso, riconoscimento del titolo, contributi e imposte per chi abita in Italia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -16135,7 +16135,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Una scena di un frontaliere assistente di studio medico in Ticino"
       },
       "datePublished": "2026-07-19T11:53:39+00:00",
-      "dateModified": "2026-07-19T11:53:39+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",

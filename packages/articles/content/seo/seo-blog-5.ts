@@ -48370,17 +48370,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-insegnanti-frontalieri-stipendio-requisiti-ticino': {
-    title: 'Frontaliere insegnante scuola Ticino stipendio requisiti',
-    description: 'La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730).',
+    title: 'Insegnanti frontalieri in Ticino: concorsi, diploma, permesso',
+    description: 'Insegnare in Ticino abitando in Italia: concorso del DECS, riconoscimento del diploma, permesso G, contributi e imposte.',
     keywords: 'frontalieri, ticino, svizzera, italia, insegnante, scuola, stipendio, requisiti',
-    ogTitle: 'Frontaliere insegnante scuola Ticino stipendio requisiti',
-    ogDescription: 'La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730).',
+    ogTitle: 'Insegnanti frontalieri in Ticino: concorsi, diploma, permesso',
+    ogDescription: 'Insegnare in Ticino abitando in Italia: concorso del DECS, riconoscimento del diploma, permesso G, contributi e imposte.',
     canonicalPath: '/articoli-frontaliere/insegnanti-frontalieri-stipendio-requisiti-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontaliere insegnante scuola Ticino stipendio requisiti",
-"description": "La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d'imposta (rigo G4 del 730).",
+      "headline": "Insegnanti frontalieri in Ticino: concorsi, diploma, permesso",
+"description": "Insegnare in Ticino abitando in Italia: concorso del DECS, riconoscimento del diploma, permesso G, contributi e imposte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -48394,7 +48394,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Una scena di insegnamento in Ticino con la città sullo sfondo."
       },
       "datePublished": "2026-07-11T18:41:23+00:00",
-      "dateModified": "2026-07-11T18:41:23+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -53303,17 +53303,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-gessatore-ticino-stipendio-requisiti': {
-    title: 'Gessatori in Ticino: stipendio, requisiti e riconoscimento',
-    description: 'Stipendio medio dei gessatori frontalieri in Ticino, requisiti per lavorare come gessatore in Ticino, eventuale riconoscimento del titolo di studio, permesso G.',
+    title: 'Gessatori in Ticino: requisiti, permesso e riconoscimento',
+    description: 'Lavorare come gessatore in Ticino abitando in Italia: contratto, permesso G, titolo di studio, contributi e imposte.',
     keywords: 'frontalieri, ticino, svizzera, italia, gessatori, stipendio, requisiti, riconoscimento',
-    ogTitle: 'Lavorare come gessatore in Ticino da frontaliere: stipendio medio, requisiti, eventuale riconoscimento del titolo di studio, permesso G',
-    ogDescription: 'Stipendio medio dei gessatori frontalieri in Ticino, requisiti per lavorare come gessatore in Ticino, eventuale riconoscimento del titolo di studio, permesso G.',
+    ogTitle: 'Gessatori in Ticino: requisiti, permesso e riconoscimento',
+    ogDescription: 'Lavorare come gessatore in Ticino abitando in Italia: contratto, permesso G, titolo di studio, contributi e imposte.',
     canonicalPath: '/articoli-frontaliere/frontaliere-gessatore-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Gessatori in Ticino: stipendio, requisiti e riconoscimento",
-      "description": "Stipendio medio dei gessatori frontalieri in Ticino, requisiti per lavorare come gessatore in Ticino, eventuale riconoscimento del titolo di studio, permesso G.",
+      "headline": "Gessatori in Ticino: requisiti, permesso e riconoscimento",
+      "description": "Lavorare come gessatore in Ticino abitando in Italia: contratto, permesso G, titolo di studio, contributi e imposte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53327,7 +53327,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Gessatore frontaliero a Lugano"
       },
       "datePublished": "2026-07-20T23:55:46+00:00",
-      "dateModified": "2026-07-20T23:55:46+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -53342,17 +53342,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-stipendio-gessatore-frontaliere-ticino': {
-    title: 'Quanto guadagna un gessatore frontaliere in Ticino: stipendi e tasse',
-    description: 'Scopri la fascia salariale netta dopo tasse e contributi, differenze con l\'Italia e come ottimizzare il reddito. Guida pratica 2024.',
+    title: 'Gessatore in Ticino: stipendio 2024 del gruppo professionale',
+    description: 'Gessatori in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo, mediana CHF 5’728 (UST 2024). Trattenute e imposte.',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, gessatore, stipendi',
-    ogTitle: 'Quanto guadagna un gessatore frontaliere in Ticino? Stipendio netto e tasse',
-    ogDescription: 'Guida verificata: stipendio reale dopo detrazioni, confronto Italia-Svizzera, consigli pratici per massimizzare il netto.',
+    ogTitle: 'Gessatore in Ticino: stipendio 2024 del gruppo professionale',
+    ogDescription: 'Gessatori in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo, mediana CHF 5’728 (UST 2024). Trattenute e imposte.',
     canonicalPath: '/articoli-frontaliere/stipendio-gessatore-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Quanto guadagna un gessatore frontaliere in Ticino: stipendi e tasse",
-"description": "Scopri la fascia salariale netta dopo tasse e contributi, differenze con l'Italia e come ottimizzare il reddito. Guida pratica 2024.",
+      "headline": "Gessatore in Ticino: stipendio 2024 del gruppo professionale",
+"description": "Gessatori in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo, mediana CHF 5’728 (UST 2024). Trattenute e imposte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53366,7 +53366,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Gessatore frontaliere al lavoro in un cantiere ticinese"
       },
       "datePublished": "2026-07-21T00:22:12+00:00",
-      "dateModified": "2026-07-21T00:22:12+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
