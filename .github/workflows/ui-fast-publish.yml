@@ -1,0 +1,173 @@
+name: UI fast publish (step 1, release only)
+
+# Uploads a new SPA release under assets/releases/<id>/ in minutes instead of
+# waiting for deploy.yml -> deploy-publish.yml. Step 1 changes nothing for
+# visitors: the bootstrap assets/index-entry.js keeps naming the release of the
+# last full deploy. It does not write the bootstrap, index.css or any marker,
+# it does not purge, and it stays out of the it-cdn-assets-publish group: a
+# purely additive upload cannot conflict with the deploy that holds it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read # prepared-snapshot artifact of the latest deploy.yml run
+
+concurrency:
+  group: ui-fast-publish
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and upload the UI release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Same bundle inputs as build-locale (it) in deploy.yml.
+      ASSET_CDN: 'https://cdn.frontaliereticino.ch'
+      BUILD_LOCALE: it
+      MALLOC_ARENA_MAX: '2'
+    steps:
+      - name: Mint the release id
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::ui-fast-publish publishes main only, not $GITHUB_REF"
+            exit 1
+          fi
+          echo "UI_RELEASE_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+          echo "DEPLOY_BUILD_ID=$(date +%s%3N)" >> "$GITHUB_ENV"
+
+      # The bundle's static closure plus what its plugins and Tailwind scan.
+      # data/ and public/data/ come from the snapshot; public/images is not
+      # bundled. The full tree took 157-266 s on the last five deploys.
+      - name: Checkout the bundle sources
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            /*.ts
+            /*.tsx
+            /*.js
+            /*.json
+            /*.css
+            /*.html
+            /.npmrc
+            /.github/
+            /build-plugins/
+            /components/
+            /functions/
+            /hooks/
+            /infra/
+            /packages/
+            /public/*.*
+            /public/assets/
+            /public/fonts/
+            /public/icons/
+            /scripts/
+            /services/
+          sparse-checkout-cone-mode: false
+
+      - name: Grow swap (the bundle heap preflight requires it)
+        run: bash scripts/ci/grow-build-swap.sh
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - name: Resolve the latest deploy snapshot
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/publish-ui-release.mjs resolve-snapshot
+
+      - name: Download prepared snapshot
+        uses: actions/download-artifact@v8
+        with:
+          name: prepared-snapshot
+          path: /tmp/snapshot
+          run-id: ${{ steps.snapshot.outputs.run_id }}
+          github-token: ${{ github.token }}
+
+      # The snapshot carries the whole data/ tree of an older commit, sources
+      # included: without the overlay a data/*.ts change merged since then
+      # would be silently built at its old version.
+      - name: Restore prepared snapshot and align its sources to HEAD
+        env:
+          SNAPSHOT_SHA: ${{ steps.snapshot.outputs.sha }}
+        run: |
+          set -euo pipefail
+          GZ="$(command -v pigz || command -v gzip)"
+          tar -I "$GZ" -xf /tmp/snapshot/prepared-snapshot.tgz -C .
+          rm -f -- /tmp/snapshot/prepared-snapshot.tgz
+          test -s data/jobs.json
+          node scripts/ci/publish-ui-release.mjs overlay-sources
+
+      - name: Prepare Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          test -n "$FIREBASE_SERVICE_ACCOUNT_JSON" || { echo "::error::FIREBASE_SERVICE_ACCOUNT_JSON is required"; exit 1; }
+          (umask 077; printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json")
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
+
+      - name: Load secrets from Remote Config
+        run: node scripts/load-rc-env.mjs
+
+      # Kept identical to deploy.yml (tests/ci/publish-ui-release.test.ts).
+      - name: Freeze article-detail ATF ad input before SSG
+        shell: bash
+        run: |
+          article_detail_atf_variant="${ARTICLE_DETAIL_ATF_AD_TEST_VARIANT:-control}"
+          case "$article_detail_atf_variant" in
+            control|atf) ;;
+            *)
+              echo "::warning::Unknown ARTICLE_DETAIL_ATF_AD_TEST_VARIANT; using control."
+              article_detail_atf_variant=control
+              ;;
+          esac
+          echo "ARTICLE_DETAIL_ATF_AD_TEST_VARIANT=$article_detail_atf_variant" >> "$GITHUB_ENV"
+          echo "VITE_ARTICLE_DETAIL_ATF_AD_TEST_VARIANT=$article_detail_atf_variant" >> "$GITHUB_ENV"
+          echo "Article-detail ATF ad SSG input: $article_detail_atf_variant"
+
+      - name: Build IT Rollup bundle
+        env:
+          BUILD_EXTRA_NODE_OPTIONS: ${{ vars.BUILD_EXTRA_NODE_OPTIONS }}
+          BUILD_STAGED_PHASE: bundle
+          BUILD_STAGE_HANDOFF_DIR: ${{ runner.temp }}/build-stage-handoff
+        run: npm run build:ci:stage
+
+      - name: Assemble the versioned release
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/ci/publish-ui-release.mjs queue-release
+          npx --no-install tsx scripts/publish-versioned-cdn-assets.mjs
+
+      # Same static binary as scripts/lib/upload-cdn-file.sh.
+      - name: Install rclone
+        run: |
+          set -euo pipefail
+          command -v rclone >/dev/null 2>&1 && exit 0
+          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 120 \
+            https://downloads.rclone.org/rclone-current-linux-amd64.zip -o "$RUNNER_TEMP/rclone.zip"
+          # unzip exits 1 on warnings with the member extracted (#7503): the binary decides.
+          unzip -q -o -j "$RUNNER_TEMP/rclone.zip" '*/rclone' -d "$RUNNER_TEMP/rclone-bin" || true
+          chmod +x "$RUNNER_TEMP/rclone-bin/rclone"
+          timeout -k 5 30 "$RUNNER_TEMP/rclone-bin/rclone" version
+          echo "$RUNNER_TEMP/rclone-bin" >> "$GITHUB_PATH"
+
+      - name: Upload the release and verify it
+        timeout-minutes: 10
+        run: node scripts/ci/publish-ui-release.mjs publish
