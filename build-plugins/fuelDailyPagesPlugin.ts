@@ -442,6 +442,8 @@ interface FuelPricesDataset {
     stations?: SwissStation[];
   };
   sources?: {
+    /** `priceSnapshotDate`: extraction day of the MIMIT price file (YYYY-MM-DD). */
+    italy?: { priceSnapshotDate?: string | null };
     switzerland?: {
       latestObservedUpdate?: string | null;
     };
@@ -4080,6 +4082,26 @@ export function latestItalianObservationDay(
   return latest === null ? null : new Date(latest).toISOString().slice(0, 10);
 }
 
+/**
+ * Day the Italian prices of a city were in force. The MIMIT file lists the
+ * prices valid at 8:00 of its extraction day, while each station carries the
+ * day it last reported a price, often days earlier: in a town with few
+ * stations that made a price still in force look old. The reporting day is
+ * the fallback when the extraction day is missing or older.
+ */
+export function italianPriceDay(
+  extractionDay: string | null | undefined,
+  stations: readonly ItalianCityStation[],
+  fuel: FuelType,
+): string | null {
+  const reported = latestItalianObservationDay(stations, fuel);
+  if (!reported || !extractionDay || !/^\d{4}-\d{2}-\d{2}$/.test(extractionDay)) return reported;
+  return extractionDay > reported ? extractionDay : reported;
+}
+
+/** A price nobody confirmed for this many days is listed, but it is not the headline. */
+const ITALIAN_HEADLINE_PRICE_MAX_AGE_DAYS = 8;
+
 /** True when the dated observation is older than the freshness window (or missing). */
 export function isFuelObservationStale(observationDay: string | null, today: Date): boolean {
   if (!observationDay) return true;
@@ -4143,11 +4165,13 @@ function renderItalianCityPage(opts: {
   canonicalPath: string;
   alternates: Record<FuelDailyLocale, string>;
   today: Date;
+  /** Extraction day of the MIMIT file (see italianPriceDay). */
+  extractionDay?: string | null;
   distDir?: string;
   /** Project root, threaded through for build-time brand-logo resolution. */
   rootDir?: string;
 }): string {
-  const { entry, locale, fuel, stations, history, crossBorder, canonicalPath, alternates, today, distDir, rootDir, emittedStationPaths } = opts;
+  const { entry, locale, fuel, stations, history, crossBorder, canonicalPath, alternates, today, extractionDay, distDir, rootDir, emittedStationPaths } = opts;
   const copy = IT_CITY_COPY[locale];
   const fuelLabel = FUEL_TYPE_LABEL[locale][fuel];
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
@@ -4156,8 +4180,8 @@ function renderItalianCityPage(opts: {
     .filter((s) => typeof s.priceEur === 'number')
     .sort((a, b) => (a.priceEur ?? Infinity) - (b.priceEur ?? Infinity))
     .slice(0, 10);
-  // Date of the data shown, not of the build: see latestItalianObservationDay.
-  const observationDay = latestItalianObservationDay(sortedStations, fuel);
+  // Date of the data shown, not of the build: see italianPriceDay.
+  const observationDay = italianPriceDay(extractionDay, sortedStations, fuel);
   const dateStamp = observationDay ?? '';
   const staleNote = isFuelObservationStale(observationDay, today) && observationDay
     ? ITALIAN_STALE_NOTE[locale](observationDay)
@@ -4385,7 +4409,10 @@ function renderItalianCityPage(opts: {
   // happen here.
   // With a dated price the title answers "quanto costa la benzina a Livigno"
   // itself; the word "today" goes once the MIMIT date is past the window.
-  const pricedAnswer = minPrice !== null && observationDay
+  const cheapestReported = latestItalianObservationDay(sortedStations.slice(0, 1), fuel);
+  const cheapestIsCurrent = Boolean(cheapestReported && observationDay)
+    && Date.parse(observationDay!) - Date.parse(cheapestReported!) <= ITALIAN_HEADLINE_PRICE_MAX_AGE_DAYS * 86_400_000;
+  const pricedAnswer = minPrice !== null && observationDay && cheapestIsCurrent
     ? italianCityAnswer(locale, h1.split(' — ')[0], minPriceFmt, observationDay, isFuelObservationStale(observationDay, today))
     : null;
   const title = clampSiteSuffix(pricedAnswer?.title ?? fitHeadingToTitleBudget(h1, dateStamp, 60, true), 'Frontaliere Ticino', 66);
@@ -4726,6 +4753,7 @@ export function generateFuelItalianCityPages(opts: {
           canonicalPath,
           alternates,
           today,
+          extractionDay: dataset.sources?.italy?.priceSnapshotDate,
           distDir,
           rootDir,
           emittedStationPaths: opts.emittedStationPaths,

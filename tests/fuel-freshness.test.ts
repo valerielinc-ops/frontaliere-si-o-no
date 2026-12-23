@@ -522,6 +522,37 @@ describe('Italian "oggi" pages print the data day, not the build day', () => {
     expect(html).toContain(`Ultimo dato MIMIT disponibile: ${snapshot}`);
   });
 
+  it('dates a price still in force by the MIMIT extraction, not by the day the station last reported', () => {
+    const livigno = (reported: string, extractionDay: string) => generateFuelItalianCityPages({
+      dataset: {
+        generatedAt: NOW.toISOString(),
+        sources: { italy: { priceSnapshotDate: extractionDay } },
+        municipalities: [{
+          municipality: 'Livigno',
+          province: 'SO',
+          italy: { stations: [{ id: '1', stationName: 'Eni Livigno', brand: 'Eni', address: 'Via Saroch 1, 23041 Livigno', priceEur: 1.108, benzinaUpdatedAt: reported, isSelf: true }] },
+          swiss: { nearbyStations: [] },
+        }],
+      } as never,
+      today: NOW,
+    })['/prezzi-benzina/italia/livigno/oggi/'];
+    const titleOf = (html: string) => html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    const swiss = (iso: string) => iso.split('-').reverse().join('.');
+    const yesterday = day(daysAgo(1));
+
+    const inForce = livigno(day(daysAgo(6)), yesterday);
+    expect(titleOf(inForce)).toBe(`Prezzo benzina a Livigno oggi: da 1,108 EUR/l (${swiss(yesterday)})`);
+    expect(inForce).not.toContain('Ultimo dato MIMIT disponibile');
+
+    // MIMIT stopped answering a week ago: the old cut says so.
+    const oldCut = livigno(day(daysAgo(9)), day(daysAgo(7)));
+    expect(titleOf(oldCut)).toBe(`Prezzo benzina a Livigno: da 1,108 EUR/l (${swiss(day(daysAgo(7)))})`);
+    expect(oldCut).toContain('Ultimo dato MIMIT disponibile');
+
+    // A price nobody confirmed for two months never becomes the headline.
+    expect(titleOf(livigno(day(daysAgo(60)), yesterday))).not.toContain('1,108');
+  });
+
   it('a recent MIMIT cut answers with "today", the lowest price and its date, in four languages', () => {
     const snapshot = day(daysAgo(1));
     const pages = generateFuelItalianCityPages({
