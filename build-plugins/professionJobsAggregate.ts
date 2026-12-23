@@ -35,6 +35,12 @@ import {
   type ProfessionId,
   type ProfessionLocale,
 } from './professionLandingsData';
+import {
+  ALL_PROFESSION_CITY_IDS,
+  CITY_ONLY_ROLES,
+  isCityOnlyProfessionId,
+  type ProfessionCityId,
+} from './professionCityRoles';
 import { resolveJobCanton } from './shared/cantonSection';
 import { realSalaryMedianChf, reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
@@ -140,6 +146,8 @@ export interface ProfessionJobsSnapshot {
   readonly topEmployers: ReadonlyArray<{ name: string; count: number }>;
   /** City snapshots only: matches the canton family does not count in the city's canton. */
   readonly outsideCantonCount?: number;
+  /** City snapshots of city-only professions: matches in the city's canton. */
+  readonly cantonLiveCount?: number;
 }
 
 // ── Matchers ─────────────────────────────────────────────────────────────────
@@ -147,6 +155,8 @@ export interface ProfessionJobsSnapshot {
 interface ProfessionMatcher {
   /** Multilingual title regex — matches any tokenised role variant. */
   readonly title: RegExp;
+  /** Further variants, OR-ed with `title`. Written with the `u` flag. */
+  readonly also?: RegExp;
   /**
    * Optional negative regex — when it matches, the job is rejected even if
    * `title` would have matched. Lets us strip cross-category false positives
@@ -197,6 +207,8 @@ interface ProfessionMatcher {
 const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
   infermiere: {
     title: /\b(infermier|krankenpfleg|krankenschwester|pflegefach|pflegehelfer|registered nurse|infirmier|infirmière|fachperson gesundheit)/i,
+    // Care roles written as «Pflege» after the ward or the function.
+    also: /(?:anästhesie|intensiv|notfall)(?:fach)?pflege|(?:leitung|stationsleitung|teamleitung|expert\S*|fachverantwort\S*)\s+pflege|(?:leiter|leiterin|berufsbildner|teamleiter|teamleiterin|fachspezialist|fachspezialistin|stationsleiter|stationsleiterin)\S*(?:\s*\/\s*\S+)?\s+(?:\S+\s+)?pflege(?!\p{L})|advanced practice nurse/iu,
     // Reject the generic "nurse" assistant titles that aren't RN-grade roles.
     exclude: /\b(assistenzpsycholog|psychotherap|sozialarbeit|tieräpfleg)/i,
   },
@@ -208,6 +220,7 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
   impiegato: {
     // Stem-only alternation — see operaio.
     title: /\b(impiegat|sachbearbeiter|kaufm[äa]nn|kauffrau|kfm-?angestellte|administrative assistant|administrative officer|amministrativ|back-?office clerk|front-?office clerk|customer service representative|sekret[äa]r|segretari)/i,
+    also: /employ[ée]\S*(?:\s*[-\/]\s*e)?\s+de commerce|impiegat\S+ di commercio|(?:klinik|stations|verwaltungs)sekret/iu,
   },
   ingegnere: {
     // The clearest case of the two boundaries pulling opposite ways. The
@@ -219,9 +232,11 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
     // ingegnere/ingegneri/ingegnera while keeping out "ingegneria" (the
     // discipline); `(?!bau)` keeps out "Ingenieurbau" draughtsman roles.
     title: /\b(?:(ingegner[eia]\b|ing[ée]nieur(?!bau)|ingenieur(?!bau))|(engineer|engineering specialist)\b)/i,
+    also: /(?:bau|elektro|maschinen|verfahrens|entwicklungs|projekt|system)ingenieur(?!bau|büro|wesen)/iu,
   },
   educatore: {
     title: new RegExp(/\b(educator|educatore|educatrice|erzieher|éducateur|educateur|sozialp[äa]dagog|fachperson betreuung|operatore socio-?educativ|asilo nido|nido d'?infanzia)/i.source + '|' + EDUCATOR_TITLE_ADDITIONS.source, 'i'),
+    also: /assistant\S{0,3} socio[- ]éducati|apprenti\S* ase(?![a-z])/iu,
   },
   autista: {
     // Stem-only alternation — the trailing `\b` voided `autist` against the
@@ -231,7 +246,7 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
   muratore: {
     title: /\b(murator|maurer|mason|maçon|macon|carpentier|carpentiere|bauarbeiter|construction worker|capomastr|casserator)/i,
   },
-  cuoco: { title: CULINARY_ROLE_TITLE },
+  cuoco: { title: CULINARY_ROLE_TITLE, also: /eventköch|(?<!\p{L})köchin/iu },
   cameriere: {
     // Stem-only alternation — see operaio. The `impiegat/collaborat …
     // ristorazione` alternative catches the official Swiss job-title forms
@@ -239,9 +254,11 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
     // ristorazione") that carry no camerier/kellner/waiter stem at all (#5413).
     // The shared additions cover Swiss service titles and civil-service/IT lookalikes.
     title: new RegExp(/\b(camerier|kellner|waiter|waitress|servicemitarbeiter(?:\/in)?\s+\d{1,3}\s*[–-]\s*\d{1,3}\s*%|servicehilfskraft\s+(?:rastaurant|restaurant)|restaurantangestellt|chef de rang|commis de salle|barista|barkeeper|(?:impiegat|collaborat)\S*\s+(?:di|della)\s+ristorazione)/i.source + '|' + FRENCH_WAIT_STAFF.source + '|' + SERVICE_STAFF_TITLE.source, 'i'),
+    also: /chef\S? de rang|chefs de rang/iu,
   },
   elettricista: {
     title: /\b(elettricist|elektriker|electrician|électricien|electricien|elektromonteur|elektroinstallat)/i,
+    also: /(?:betriebs|netz|industrie|gebäude)elektriker|manutentor\S+ elettric/iu,
   },
   psicologo: {
     title: /\b(psicolog|psycholog|psychothérap|psychotherap)/i,
@@ -260,6 +277,7 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
   },
   'assistente-dentale': {
     title: /\b(dentalassistent|dentalhygien|assistente dentale|igienista dentale|assistante dentaire|dental assistant|dental hygienist|prophylaxeassistent)/i,
+    also: /assistant\S{0,3} dentaire|dentalassist/iu,
   },
   'tecnico-radiologia': {
     // "Tecnico/a di radiologia medica" and "Tecnici / tecniche di radiologia"
@@ -276,6 +294,8 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
     // so socio-assistenziale keeps resolving here — consistent with
     // SECTOR_MATCHERS.oss, which already lists `operatore socio assistenz`.
     title: new RegExp(/(\boss\b|operat(?:ore|rice|ori|rici)(?:\/\w+)?\s+socio|socio-?sanitari|sociosanitari|fachfrau gesundheit|fachmann gesundheit|\bfage\b|assistant en soins|aide-?soignant)/i.source + '|' + HEALTHCARE_ASSISTANT_TITLE_ADDITIONS.source, 'i'),
+    // «Fachfrau/-mann Gesundheit», which the literal pair above misses.
+    also: /fach(?:frau|mann|person)(?:\s*[\/:*_]\s*-?\s*(?:frau|mann))?\s+gesundheit/iu,
   },
   'ottico-optometrista': {
     // No leading `\b` on the DE/FR stems: the role noun is the tail of a
@@ -299,6 +319,7 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
   },
   macellaio: {
     title: /\b(macella|metzger|fleischfach|boucher\b|butcher)/i,
+    also: /chefmetzger/iu,
   },
   saldatore: {
     // No leading `\b`: DE compounds the role noun ("Aluminiumschweisser").
@@ -351,6 +372,7 @@ const CANTON_ONLY_MATCHERS: Record<CantonOnlyProfessionId, ProfessionMatcher> = 
   },
   'addetto-pulizie': {
     title: /(addett[oa]\s+(?:alle\s+)?pulizi|pulizi[ae]|cleaner|cleaning operative|reinigungskraft|raumpfleg|geb[äa]udereinig|agent de nettoyage|agent d'entretien|agent de propret[ée])/i,
+    also: /reinigungsmitarbeit|mitarbeit\S*(?:\s*\/\s*\S+)?\s+reinigung|(?:unterhalts|fahrzeug|gebäude)reinig/iu,
   },
 };
 
@@ -358,6 +380,12 @@ const CANTON_ONLY_MATCHERS: Record<CantonOnlyProfessionId, ProfessionMatcher> = 
 const ALL_PROFESSION_MATCHERS: Record<AnyProfessionId, ProfessionMatcher> = {
   ...PROFESSION_MATCHERS,
   ...CANTON_ONLY_MATCHERS,
+};
+
+/** The city family adds professions no canton or Ticino page exists for. */
+const CITY_MATCHERS: Record<ProfessionCityId, ProfessionMatcher> = {
+  ...ALL_PROFESSION_MATCHERS,
+  ...CITY_ONLY_ROLES,
 };
 
 // ── Cache + load ─────────────────────────────────────────────────────────────
@@ -380,22 +408,12 @@ function loadJobs(rootDir: string): readonly JobRecord[] {
 // coverage. See #4715 (same construct fixed in
 // jobSectorLanding.ts::jobMatchesSector).
 function jobMatchesProfession(job: JobRecord, m: ProfessionMatcher): boolean {
-  const haystacks: string[] = [];
-  if (job.title) haystacks.push(job.title);
-  let titleHit = false;
-  for (const h of haystacks) {
-    if (m.title.test(h)) {
-      titleHit = true;
-      break;
-    }
-  }
-  if (!titleHit) return false;
-  if (m.exclude) {
-    for (const h of haystacks) {
-      if (m.exclude.test(h)) return false;
-    }
-  }
-  return true;
+  return !!job.title && titleMatchesProfession(job.title.normalize('NFC'), m);
+}
+
+/** `title` in NFC: some sources send decomposed accents. */
+function titleMatchesProfession(title: string, m: ProfessionMatcher): boolean {
+  return (m.title.test(title) || !!m.also?.test(title)) && !m.exclude?.test(title);
 }
 
 function toFeatured(job: JobRecord, now: number): FeaturedJob | null {
@@ -652,22 +670,35 @@ export function aggregateProfessionJobsByCanton(
 // ── Per-city aggregation (profession × city landings) ────────────────────────
 
 /** Per municipality, then per profession; a pair with no listing is absent. */
-export type ProfessionCitySnapshots = Record<string, Partial<Record<AnyProfessionId, ProfessionJobsSnapshot>>>;
+export type ProfessionCitySnapshots = Record<string, Partial<Record<ProfessionCityId, ProfessionJobsSnapshot>>>;
 
 interface CityMatches {
   readonly def: ProfessionCityDef;
-  readonly byProfession: Map<AnyProfessionId, JobRecord[]>;
+  readonly byProfession: Map<ProfessionCityId, JobRecord[]>;
 }
 
 /**
  * One pass over `jobs`: the municipality of each listing comes from
  * `shared/municipalityResolver.ts`, so a region or a canton never is a city.
+ * `cantonTally` counts city-only matches per «canton id», town or not: the
+ * canton aggregate does not cover them.
  */
-function groupByMunicipality(jobs: readonly JobRecord[]): Map<string, CityMatches> {
+function groupByMunicipality(
+  jobs: readonly JobRecord[],
+  cantonTally?: Map<string, number>,
+): Map<string, CityMatches> {
   const out = new Map<string, CityMatches>();
   for (const job of jobs) {
-    const ids = ALL_CANTON_PROFESSION_IDS.filter((id) => jobMatchesProfession(job, ALL_PROFESSION_MATCHERS[id]));
+    const title = job.title?.normalize('NFC');
+    if (!title) continue;
+    const ids = ALL_PROFESSION_CITY_IDS.filter((id) => titleMatchesProfession(title, CITY_MATCHERS[id]));
     if (ids.length === 0) continue;
+    const canton = cantonTally ? jobCantonUrlKey(job) : '';
+    if (cantonTally && canton) {
+      for (const id of ids) {
+        if (isCityOnlyProfessionId(id)) cantonTally.set(`${canton} ${id}`, (cantonTally.get(`${canton} ${id}`) ?? 0) + 1);
+      }
+    }
     const def = resolveJobMunicipality(job);
     if (!def) continue;
     let city = out.get(def.key);
@@ -694,13 +725,13 @@ export function countRecentlyExpiredProfessionJobsByCity(
   rootDir: string,
   withinDays: number,
   now: number = Date.now(),
-): Record<string, Partial<Record<AnyProfessionId, number>>> | null {
+): Record<string, Partial<Record<ProfessionCityId, number>>> | null {
   const rows = readExpiredJobs(rootDir);
   if (!rows) return null;
   const cutoff = now - withinDays * DAY_MS;
   const recent = rows.filter((job) => Date.parse(job?.expiredAt ?? '') >= cutoff);
 
-  const out: Record<string, Partial<Record<AnyProfessionId, number>>> = {};
+  const out: Record<string, Partial<Record<ProfessionCityId, number>>> = {};
   for (const [key, city] of groupByMunicipality(recent)) {
     out[key] = Object.fromEntries([...city.byProfession].map(([id, list]) => [id, list.length]));
   }
@@ -709,7 +740,7 @@ export function countRecentlyExpiredProfessionJobsByCity(
 
 /**
  * Per-(city, profession) snapshots for the profession × city landings: every
- * municipality with a listing, every profession of the canton family.
+ * municipality with a listing, every profession of the city family.
  * Not cached: one plugin reads it, and the build is short of memory after it.
  */
 export function aggregateProfessionJobsByCity(
@@ -717,15 +748,17 @@ export function aggregateProfessionJobsByCity(
   now: number = Date.now(),
 ): ProfessionCitySnapshots {
   const out: ProfessionCitySnapshots = {};
-  for (const [key, city] of groupByMunicipality(selectLiveListingInventory(loadJobs(rootDir)))) {
-    const perProfession: Partial<Record<AnyProfessionId, ProfessionJobsSnapshot>> = {};
+  const cantonTally = new Map<string, number>();
+  for (const [key, city] of groupByMunicipality(selectLiveListingInventory(loadJobs(rootDir)), cantonTally)) {
+    const perProfession: Partial<Record<ProfessionCityId, ProfessionJobsSnapshot>> = {};
     for (const [id, matches] of city.byProfession) {
       // `includeAllJobs`: the city landing names its real offers
       // (professionCityInsights.ts, #11678); the renderer caps what it shows.
       const outside = matches.filter((job) => jobCantonUrlKey(job) !== city.def.cantonUrlKey).length;
       perProfession[id] = {
-        ...buildSnapshotForProfession(matches, ALL_PROFESSION_MATCHERS[id], now, true),
+        ...buildSnapshotForProfession(matches, CITY_MATCHERS[id], now, true),
         ...(outside > 0 ? { outsideCantonCount: outside } : {}),
+        ...(isCityOnlyProfessionId(id) ? { cantonLiveCount: cantonTally.get(`${city.def.cantonUrlKey} ${id}`) ?? 0 } : {}),
       };
     }
     out[key] = perProfession;

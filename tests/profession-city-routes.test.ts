@@ -16,7 +16,8 @@ import {
   parseProfessionCityPath,
   recordProfessionCityWrittenPaths,
 } from '@/build-plugins/professionCityData';
-import { PROFESSION_LOCALES, professionRoleKeywordAny } from '@/build-plugins/professionLandingsData';
+import { PROFESSION_LOCALES } from '@/build-plugins/professionLandingsData';
+import { professionCityRoleSlug } from '@/build-plugins/professionCityRoles';
 import { resolveSearchConsoleCompatTarget } from '@/build-plugins/searchConsoleCompat';
 import { parsePath } from '@/services/router';
 import { PROFESSION_CITY_ROLE_SLUGS, matchProfessionCityShape } from '@/scripts/lib/professionCityShape.mjs';
@@ -26,7 +27,7 @@ describe('profession × city address shape', () => {
   it('carries the same role slugs as the profession data', () => {
     for (const locale of PROFESSION_LOCALES) {
       expect(PROFESSION_CITY_ROLE_SLUGS[locale]).toEqual(
-        PROFESSION_CITY_IDS.map((id) => professionRoleKeywordAny(locale, id)),
+        PROFESSION_CITY_IDS.map((id) => professionCityRoleSlug(locale, id)),
       );
     }
   });

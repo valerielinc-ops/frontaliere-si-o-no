@@ -23,7 +23,6 @@ import type { Plugin } from 'vite';
 import {
   PROFESSION_LOCALES,
   buildProfessionLandingPath,
-  type AnyProfessionId,
   type ProfessionId,
   type ProfessionLocale,
 } from './professionLandingsData';
@@ -35,6 +34,7 @@ import {
   getProfessionCityPages,
   type ProfessionCityPageRef,
 } from './professionCityData';
+import { isCityOnlyProfessionId, type ProfessionCityId } from './professionCityRoles';
 import { buildProfessionCantonPath, isProfessionCantonPath } from './professionCantonData';
 import { professionCityHubPath } from './professionCityLandings';
 import { fitPlacePrepositions, professionCityName, professionCityRoleInSentence, professionCityRoleName } from './professionCityNames';
@@ -252,7 +252,8 @@ export function professionCityLinksPlugin(rootDir: string): Plugin {
         }
 
         for (const [key, links] of byCantonProfession) {
-          const [canton, id] = key.split(' ') as [string, AnyProfessionId];
+          const [canton, id] = key.split(' ') as [string, ProfessionCityId];
+          if (isCityOnlyProfessionId(id)) continue; // no canton page
           // Ticino has its own landings, for the 24 first professions only.
           const target = canton !== 'TI'
             ? buildProfessionCantonPath(locale, canton, id)
