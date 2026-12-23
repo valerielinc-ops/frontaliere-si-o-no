@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   AI_MODELS, getPreferredModel, isModelAvailable, resetState, __installScoreStoreForTests,
@@ -13,10 +13,6 @@ import { RC_TO_ENV, SOCIAL_SCOPED_RC_KEYS, SOCIAL_SERVER_RC_KEYS } from '../scri
 describe('Gemini reserve', () => {
   const ROOT = path.resolve(__dirname, '..');
   const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
-  /** Tracked files of the folders that can set an environment variable for a run. */
-  const trackedUnder = (...tops: string[]) => execFileSync('git', ['ls-files', '-z', '--', ...tops], { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
-    .split('\0')
-    .filter((file) => /(\.(ya?ml|m?js|cjs|ts|sh|json|toml)|(^|\/)\.env[^/]*)$/.test(file) && existsSync(path.join(ROOT, file)));
   const codeLines = (file: string) => read(file).split('\n').filter((line) => !/^\s*(#|\/\/|\*|\/\*)/.test(line));
 
   beforeAll(() => { __installScoreStoreForTests(null); });
@@ -67,12 +63,12 @@ describe('Gemini reserve', () => {
     expect(build).toBeGreaterThan(load);
   });
 
-  // Workflows, composite actions shared with the mail senders, scripts and functions: whoever
-  // assigns the switch can get the reserve, whatever value it assigns (an expression too).
+  // Whoever names the switch in code or configuration can turn it on (an expression, a loader
+  // mapping, a Python step): outside comments only the router, which reads it, and the explainer may.
   it('is switched on only by the explainer, which writes from public pages', () => {
-    const assigns = /GEMINI_FALLBACK_ENABLED['"\]]*\s*(?:\?\?=|\|\|=|=(?!=)|:)/;
-    const assigning = trackedUnder('.github', 'scripts', 'functions')
-      .filter((file) => codeLines(file).some((line) => assigns.test(line)));
-    expect(assigning).toEqual(['.github/workflows/social-explainer-video.yml']);
+    const named = execFileSync('git', ['grep', '-l', '-z', 'GEMINI_FALLBACK_ENABLED', '--', '.github', 'scripts', 'functions'], { cwd: ROOT, encoding: 'utf8' })
+      .split('\0')
+      .filter((file) => file && codeLines(file).some((line) => line.includes('GEMINI_FALLBACK_ENABLED')));
+    expect(named.sort()).toEqual(['.github/workflows/social-explainer-video.yml', 'scripts/lib/ai-models.mjs']);
   });
 });
