@@ -223,7 +223,7 @@ describe('rerender-article-corpus.yml push filter covers the real article render
   it('covers every module the site-shell bootstrap hands to the engine', () => {
     const src = fs.readFileSync(path.join(ROOT, BOOTSTRAP), 'utf8');
     const imports = [...src.matchAll(/from '(\.{1,2}\/[^']+)'/g)].map((m) => resolveModule(BOOTSTRAP, m[1]));
-    // constants.ts carries the GTAG/AdSense/Offerwall/Partnerize head snippets
+    // constants.ts carries the GTAG/AdSense/Offerwall/document-guard head snippets
     // the drift run caught out of date; it must stay in this set.
     expect(imports).toContain('build-plugins/constants.ts');
     expect(imports.filter((rel) => !isCovered(rel))).toEqual([]);

@@ -90,8 +90,8 @@ describe('static global script URLs', () => {
       expect(html).toContain('/assets/adsense-loader.js');
       expect(html).toContain('/assets/gtag-init.js');
       expect(html).toContain('/assets/meta-pixel-base-code.js');
-      expect(html).toContain('/assets/partnerize-tag.js');
-      expect(html).not.toMatch(/(?:site-support|adsense-loader|gtag-init|meta-pixel-base-code|partnerize-tag)-[a-f0-9]{12}\.js/);
+      expect(html).not.toContain('partnerize');
+      expect(html).not.toMatch(/(?:site-support|adsense-loader|gtag-init|meta-pixel-base-code)-[a-f0-9]{12}\.js/);
     }
   });
 });

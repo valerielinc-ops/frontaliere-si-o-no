@@ -211,7 +211,8 @@ describe('SEO builder noindex guards', () => {
       // The same-section and cross-canton legacy writers build the path once
       // (shared builder), derive the dist-relative key from it, and consult the
       // active-owner admission with that exact path before writing.
-      expect(source).toContain('const legacyPath = buildCanonicalJobDetailPath(locale, job, job.slug, jobCanton);');
+      expect(source).toMatch(/const legacySlugBridge = activeJobEmittedRouteSlugsForLocale\(job, locale\)\s*\.find\(\(route\) => route\.kind === 'master-slug-bridge'\)/);
+      expect(source).toContain('const legacyPath = buildCanonicalJobDetailPath(locale, job, legacySlugBridge, jobCanton);');
       expect(source).toContain(String.raw`const legacyRel = legacyPath.replace(/^\/+|\/+$/g, '');`);
       expect(source).toContain('sourceOwners?.admitsPhysicalBridge(legacyPath, job) !== false');
       expect(source).toContain("const legacyTIPath = buildCanonicalJobDetailPath(locale, 'TI', job.slug);");
