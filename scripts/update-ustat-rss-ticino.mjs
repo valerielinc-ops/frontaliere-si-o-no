@@ -23,7 +23,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const CUBE_URL = 'https://www3.ti.ch/DFE/DR/USTAT/allegati/cubo/cubi_RSS_02_csv.zip';
 const SOURCE_PAGE = 'https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.fonti&tema=35&id=64&proID=178';
 const FEDERAL_CUBE = 'px-x-0304010000_201';
-const FEDERAL_URL = `https://www.pxweb.bfs.admin.ch/api/v1/de/${FEDERAL_CUBE}/${FEDERAL_CUBE}.px`;
+const FEDERAL_URL = `https://www.pxweb.bfs.admin.ch/api/v1/de/${FEDERAL_CUBE}/${FEDERAL_CUBE}.px`;  // locale-segment-ok: portale esterno UST, «de» è la lingua della sua API
 /** Divisions the estimator needs and Ustat withholds. */
 const FEDERAL_CANDIDATES = ['61', '65'];
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -147,7 +147,7 @@ const data = {
   divisions,
   federal: {
     source: 'Federal Statistical Office (FSO), Swiss wage structure survey, STAT-TAB, major region Ticino, public and private sector',
-    sourceUrl: `https://www.pxweb.bfs.admin.ch/pxweb/de/${FEDERAL_CUBE}/-/${FEDERAL_CUBE}.px/`,
+    sourceUrl: `https://www.pxweb.bfs.admin.ch/pxweb/de/${FEDERAL_CUBE}/-/${FEDERAL_CUBE}.px/`,  // locale-segment-ok: portale esterno UST, «de» è la lingua della sua API
     population: 'public and private sector',
     divisions: await federalDivisions(),
   },
