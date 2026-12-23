@@ -160,6 +160,7 @@ function buildLocalSearchSlug(term: string, locale: string): string {
 }
 
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
+const TOP_SIMILAR_ROW_CLASS = 'flex w-full items-center gap-3 rounded-xl border border-edge bg-surface px-3 py-2 hover:border-accent-border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPending = false, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, onNavigateToLocation, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
  const [locale] = useLocale();
@@ -534,24 +535,26 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  <EmployerHubCta company={job.company} companyKey={job.companyKey} locale={locale as Locale} />
  );
 
- // Logged-out visitors get three live alternatives right under the job
+ // Logged-out visitors get up to three live alternatives right under the job
  // identity, above the gate. The gate and the ad under it follow, so no ad unit
  // sits next to these links. That the offer is closed stays behind sign-in
- // (#2148).
+ // (#2148). The height is reserved while the pool loads and the rows fill it
+ // whatever arrives, so the gate and the ad never jump: with fewer than three
+ // matches the last row is the listing of the ad's canton.
  const topSimilarJobs = relatedJobs.slice(0, 3);
- const topSimilarSection = !alreadySignedIn && (topSimilarJobs.length > 0 || relatedJobsPending) && (
- <section className="mt-3" data-expired-similar-top aria-busy={topSimilarJobs.length === 0}>
- <h2 className="text-sm font-bold font-display text-heading">{RELATED_COPY[locale] ?? RELATED_COPY.it}</h2>
- <ul className="mt-2 space-y-2">
- {topSimilarJobs.length === 0 ? [0, 1, 2].map((row) => (
- <li key={row} className="h-16 rounded-xl border border-edge bg-surface-alt animate-pulse" aria-hidden="true" />
- )) : topSimilarJobs.map((rj) => (
- <li key={rj.slug}>
- <a
- href={relatedJobPath(rj)}
- onClick={(e) => handleRelatedJobClick(e, rj)}
- className="flex min-h-16 items-center gap-3 rounded-xl border border-edge bg-surface px-3 py-2 hover:border-accent-border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
- >
+ const topSimilarSection = !alreadySignedIn && (
+ <section className="mt-3 flex min-h-60 flex-col" data-expired-similar-top aria-busy={relatedJobsPending && topSimilarJobs.length === 0}>
+ {(topSimilarJobs.length > 0 || relatedJobsPending) && (
+ <h2 className="mb-2 text-sm font-bold font-display text-heading">{RELATED_COPY[locale] ?? RELATED_COPY.it}</h2>
+ )}
+ <ul className="flex flex-1 flex-col gap-2">
+ {topSimilarJobs.length === 0 && relatedJobsPending ? [0, 1, 2].map((row) => (
+ <li key={row} className="min-h-16 flex-1 rounded-xl border border-edge bg-surface-alt animate-pulse" aria-hidden="true" />
+ )) : (
+ <>
+ {topSimilarJobs.map((rj) => (
+ <li key={rj.slug} className="flex min-h-16 flex-1">
+ <a href={relatedJobPath(rj)} onClick={(e) => handleRelatedJobClick(e, rj)} className={TOP_SIMILAR_ROW_CLASS}>
  <span className="min-w-0 flex-1">
  <span className="line-clamp-2 text-sm font-bold text-heading leading-tight">{localizedJobDisplayTitle(rj, locale) || rj.slug}</span>
  <span className="block truncate text-xs text-subtle">{[rj.company, formatJobLocation(rj.location, rj.canton)].filter(Boolean).join(' · ')}</span>
@@ -560,6 +563,16 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  </a>
  </li>
  ))}
+ {topSimilarJobs.length < 3 && (
+ <li className="flex min-h-16 flex-1">
+ <a href={allJobs.href} onClick={handleCtaClick} className={TOP_SIMILAR_ROW_CLASS}>
+ <span className="min-w-0 flex-1 text-sm font-bold text-accent">{allJobs.label}</span>
+ <ArrowRight size={16} className="shrink-0 text-accent" aria-hidden="true" />
+ </a>
+ </li>
+ )}
+ </>
+ )}
  </ul>
  </section>
  );

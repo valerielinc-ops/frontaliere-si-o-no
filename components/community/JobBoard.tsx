@@ -2431,7 +2431,8 @@ export function computeExpiredSimilarJobs(expired: ExpiredJob, pool: JobListing[
   companyDomain: job.companyDomain,
   url: job.url,
   location: job.location,
-  canton: job.canton,
+  // Same canton as `href`, so a tap and an opened link land on the same page.
+  canton: resolveJobCanton(job),
   contract: job.contract,
   postingDateSource: job.postingDateSource,
   datePosted: job.datePosted,

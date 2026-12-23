@@ -99,12 +99,12 @@ describe('similar jobs ranking', () => {
   it('derives the trade of an archive record and links the page of each job canton', () => {
     const pool = [
       job('infermiera-acme-zurich-old', { title: 'Infermiera diplomata', company: 'Acme Spital' }),
-      job('infermiere-altrove', { title: 'Infermiere', canton: 'ZH' }),
+      job('infermiere-altrove', { title: 'Infermiere', canton: 'zh' }),
       job('impiegato-senza-legami', { title: 'Impiegato', category: 'admin' }),
     ];
     const result = computeExpiredSimilarJobs(zurichJob, pool, 'it');
-    expect(result.map((j) => [j.slug, j.href]))
-      .toEqual([['infermiere-altrove', '/cerca-lavoro-zurigo/infermiere-altrove/']]);
+    expect(result.map((j) => [j.slug, j.canton, j.href]))
+      .toEqual([['infermiere-altrove', 'ZH', '/cerca-lavoro-zurigo/infermiere-altrove/']]);
   });
 });
 
@@ -184,15 +184,29 @@ describe('expired ad, logged out', () => {
     expect(grid.querySelectorAll('[data-job-related-ad]')).toHaveLength(1);
   });
 
-  it('shows fewer when there are fewer, and reserves the room while the pool loads', () => {
-    const one = render(<JobExpiredView job={zurichJob} relatedJobs={related.slice(0, 1)} />);
-    expect(one.container.querySelectorAll('[data-expired-similar-top] a')).toHaveLength(1);
-    one.unmount();
-    const none = render(<JobExpiredView job={zurichJob} />);
-    expect(none.container.querySelector('[data-expired-similar-top]')).toBeNull();
-    none.unmount();
-    const pending = render(<JobExpiredView job={zurichJob} relatedJobsPending />);
-    expect(pending.container.querySelectorAll('[data-expired-similar-top] li')).toHaveLength(3);
+  it('keeps the same reserved block while the pool loads and whatever arrives', () => {
+    const block = (props: { relatedJobs?: typeof related; relatedJobsPending?: boolean }) => {
+      const { container, unmount } = render(<JobExpiredView job={zurichJob} {...props} />);
+      const top = container.querySelector('[data-expired-similar-top]') as HTMLElement;
+      const seen = {
+        reserved: top.className,
+        rows: top.querySelectorAll('li').length,
+        links: [...top.querySelectorAll('a')].map((a) => a.getAttribute('href')),
+        heading: top.querySelector('h2') !== null,
+      };
+      unmount();
+      return seen;
+    };
+    const pending = block({ relatedJobsPending: true });
+    expect(pending).toMatchObject({ rows: 3, links: [], heading: true });
+    expect(pending.reserved).toContain('min-h-60');
+
+    const listing = '/cerca-lavoro-zurigo/';
+    const [first, second, third] = related.map((r) => r.href);
+    expect(block({ relatedJobs: [] })).toEqual({ ...pending, rows: 1, links: [listing], heading: false });
+    expect(block({ relatedJobs: related.slice(0, 1) })).toEqual({ ...pending, rows: 2, links: [first, listing] });
+    expect(block({ relatedJobs: related.slice(0, 2) })).toEqual({ ...pending, links: [first, second, listing] });
+    expect(block({ relatedJobs: related })).toEqual({ ...pending, links: [first, second, third] });
   });
 
   it('keeps «all jobs» and the similar jobs in the canton of the ad', () => {
