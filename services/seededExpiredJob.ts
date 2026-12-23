@@ -29,10 +29,14 @@ export interface SeededExpiredJobSlugs {
 const SEEDED_EXPIRED_DOCUMENT_PATHNAME: string | null =
   typeof window !== 'undefined' ? window.location.pathname : null;
 
+/** True until the visitor opens another URL inside the app. */
+export function onLandingUrl(): boolean {
+ return typeof window !== 'undefined' && window.location.pathname === SEEDED_EXPIRED_DOCUMENT_PATHNAME;
+}
+
 /** True while the seeded document still owns its matching static body. */
 export function onSeededExpiredDocument(): boolean {
- if (typeof window === 'undefined' || typeof document === 'undefined') return false;
- if (window.location.pathname !== SEEDED_EXPIRED_DOCUMENT_PATHNAME) return false;
+ if (typeof document === 'undefined' || !onLandingUrl()) return false;
  const staticBody = document.querySelector<HTMLElement>('main[data-expired-static-body]');
  return staticBody?.dataset.expiredStaticPath === window.location.pathname;
 }

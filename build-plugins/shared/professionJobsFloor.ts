@@ -44,6 +44,7 @@
  * behaviour change for the 667 pairs it emits (#5323 is explicitly not a code
  * defect). The asymmetry is a parameter, not a fork.
  */
+import { frenchCantonNoun, frenchTheCanton } from '../../services/cantonList';
 import { getCantonDisplayName, type CantonDisplayLocale } from './cantonDisplay';
 import { renderSalaryStatsBridge } from './salaryStatsBridge';
 import {
@@ -113,9 +114,9 @@ export const PROFESSION_BRIDGE_COPY: Record<ProfessionLocale, BridgeCopy> = {
     cta: (c) => `Zu den Daten fur Kanton ${c}`,
   },
   fr: {
-    title: (r, c) => `Emplois ${r} dans le canton ${c}`,
-    body: (r, c) => `Il n'y a pas assez d'offres actives pour ${r} dans le canton ${c} pour une page dediee actuellement. Consultez les donnees salariales et du marche du travail du canton ${c}.`,
-    cta: (c) => `Voir les donnees du canton ${c}`,
+    title: (r, c) => `Emplois ${r} dans ${frenchTheCanton(c)}`,
+    body: (r, c) => `Il n'y a pas assez d'offres actives pour ${r} dans ${frenchTheCanton(c)} pour une page dediee actuellement. Consultez les donnees salariales et du marche du travail du ${frenchCantonNoun(c)}.`,
+    cta: (c) => `Voir les donnees du ${frenchCantonNoun(c)}`,
   },
 };
 
