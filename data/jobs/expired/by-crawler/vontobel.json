@@ -4329,7 +4329,7 @@
     },
     "slugByLocale": {
       "it": "cliente-associato-vontobel-zurich-splugenstrasse-5",
-      "en": "client-associate-vontobel-ch",
+      "en": "client-associate-vontobel-ch-9649d96c",
       "de": "klientenmitarbeiter-vontobel-zurich-splugenstrasse-5",
       "fr": "client-associe-vontobel-zurich-splugenstrasse-5"
     },
@@ -4341,15 +4341,19 @@
     ],
     "previousSlugsByLocale": {
       "it": [
+        "client-associate-vontobel-ch-9649d96c",
         "client-associate-vontobel-ch"
       ],
       "en": [
-        "client-associate-vontobel-zurich-splugenstrasse-5"
+        "client-associate-vontobel-zurich-splugenstrasse-5",
+        "client-associate-vontobel-ch-9649d96c"
       ],
       "fr": [
+        "client-associate-vontobel-ch-9649d96c",
         "client-associate-vontobel-ch"
       ],
       "de": [
+        "client-associate-vontobel-ch-9649d96c",
         "client-associate-vontobel-ch"
       ]
     },
@@ -4362,16 +4366,17 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "client-associate-vontobel-ch": "ZH"
+        "client-associate-vontobel-ch-9649d96c": "ZH"
       },
       "en": {
-        "client-associate-vontobel-zurich-splugenstrasse-5": "ZH"
+        "client-associate-vontobel-zurich-splugenstrasse-5": "ZH",
+        "client-associate-vontobel-ch-9649d96c": "ZH"
       },
       "de": {
-        "client-associate-vontobel-ch": "ZH"
+        "client-associate-vontobel-ch-9649d96c": "ZH"
       },
       "fr": {
-        "client-associate-vontobel-ch": "ZH"
+        "client-associate-vontobel-ch-9649d96c": "ZH"
       }
     }
   },

@@ -1,7 +1,7 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-22T11:15:10.406Z",
+  "generatedAt": "2026-12-22T23:53:17.899Z",
   "total": 1,
   "discovered": 101,
   "parsed": 4,
@@ -231,16 +231,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 118252,
-  "avgDurationMs": 118252,
+  "unchangedCount": 1,
+  "durationMs": 119620,
+  "avgDurationMs": 119620,
   "durationHistory": [
-    118252
+    119620
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "absolut-liv-ch-cf0aca84dde6",
       "slug": "responsabile-dell-assistenza-clienti-80-100-regione-di-olten-absolutliv-ag-olten",
@@ -253,7 +255,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100038-38-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:15:07.546Z",
+      "crawledAt": "2026-12-22T23:53:13.544Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -276,7 +278,7 @@
       "salaryMax": 143000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:15:07.546Z",
+      "validThrough": "2027-01-21T23:53:13.544Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -287,7 +289,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
+  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
 }

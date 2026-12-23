@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ottos",
-  "assembledAt": "2026-12-22T11:11:34.974Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-22T23:47:15.978Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "ottos-a1ea114afeac",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4105965",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:26.004Z",
+      "crawledAt": "2026-12-22T23:46:57.093Z",
       "addressLocality": "Dietlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -59,10 +59,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-dietlikon",
+        "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon"
-        ],
         "it": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-dietlikon",
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon"
@@ -71,15 +72,14 @@
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon",
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-dietlikon"
         ],
+        "de": [
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon"
+        ],
         "fr": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon",
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-dietlikon"
         ]
       },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-dietlikon",
-        "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon"
-      ],
       "firstSeenAt": "2026-11-23T09:31:21.605Z",
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -96,7 +96,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:11:26.004Z",
+      "validThrough": "2027-02-21T23:46:57.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4110550",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:25.509Z",
+      "crawledAt": "2026-12-22T23:46:56.707Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -163,11 +163,11 @@
         "it": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
         ],
-        "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee"
-        ],
         "en": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
+        ],
+        "de": [
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
@@ -200,7 +200,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:11:25.509Z",
+      "validThrough": "2027-01-21T23:46:56.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -235,7 +235,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085715",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:25.062Z",
+      "crawledAt": "2026-12-22T23:46:56.324Z",
       "addressLocality": "Hegnau-Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -289,7 +289,7 @@
       },
       "streetAddress": "Hegnau-Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:25.062Z",
+      "validThrough": "2027-01-21T23:46:56.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -324,7 +324,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4103425",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:11:24.673Z",
+      "crawledAt": "2026-12-22T23:46:55.936Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -380,7 +380,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T11:11:24.673Z",
+      "validThrough": "2027-02-15T23:46:55.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -415,7 +415,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085870",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:24.293Z",
+      "crawledAt": "2026-12-22T23:46:55.532Z",
       "addressLocality": "Arbon",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -481,7 +481,7 @@
       },
       "streetAddress": "Arbon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:24.293Z",
+      "validThrough": "2027-01-21T23:46:55.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -516,7 +516,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085333",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:23.870Z",
+      "crawledAt": "2026-12-22T23:46:54.975Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -596,7 +596,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:11:23.870Z",
+      "validThrough": "2027-01-21T23:46:54.975Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -630,7 +630,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4111199",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:23.489Z",
+      "crawledAt": "2026-12-22T23:46:54.397Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -690,7 +690,7 @@
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:11:23.489Z",
+      "validThrough": "2027-03-03T23:46:54.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +725,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085935",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:23.064Z",
+      "crawledAt": "2026-12-22T23:46:54.016Z",
       "addressLocality": "Mels",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -797,7 +797,7 @@
       },
       "streetAddress": "Mels",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:23.064Z",
+      "validThrough": "2027-01-21T23:46:54.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -832,7 +832,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4086160",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:22.676Z",
+      "crawledAt": "2026-12-22T23:46:53.626Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -863,10 +863,10 @@
         "it": [
           "teamleiter-in-e-commerce-operations-ottos-sursee"
         ],
-        "fr": [
+        "en": [
           "teamleiter-in-e-commerce-operations-ottos-sursee"
         ],
-        "en": [
+        "fr": [
           "teamleiter-in-e-commerce-operations-ottos-sursee"
         ]
       },
@@ -897,7 +897,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:11:22.676Z",
+      "validThrough": "2027-01-21T23:46:53.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -931,7 +931,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4091550",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:22.297Z",
+      "crawledAt": "2026-12-22T23:46:53.221Z",
       "addressLocality": "Thal",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -992,7 +992,7 @@
       },
       "streetAddress": "Thal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:11:22.297Z",
+      "validThrough": "2027-01-24T23:46:53.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1027,7 +1027,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085272",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:21.837Z",
+      "crawledAt": "2026-12-22T23:46:52.802Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1113,7 +1113,7 @@
       },
       "streetAddress": "Interlaken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:21.837Z",
+      "validThrough": "2027-01-21T23:46:52.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1148,7 +1148,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4096801",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:21.397Z",
+      "crawledAt": "2026-12-22T23:46:52.289Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1202,7 +1202,7 @@
       },
       "streetAddress": "Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T11:11:21.397Z",
+      "validThrough": "2027-02-01T23:46:52.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1237,7 +1237,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085414",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:20.895Z",
+      "crawledAt": "2026-12-22T23:46:51.853Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1313,7 +1313,7 @@
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:20.895Z",
+      "validThrough": "2027-01-21T23:46:51.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1348,7 +1348,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085651",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:20.498Z",
+      "crawledAt": "2026-12-22T23:46:51.366Z",
       "addressLocality": "Aathal",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1406,7 +1406,7 @@
       },
       "streetAddress": "Aathal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:20.498Z",
+      "validThrough": "2027-01-21T23:46:51.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1441,7 +1441,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085959",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:20.011Z",
+      "crawledAt": "2026-12-22T23:46:50.810Z",
       "addressLocality": "Altstätten",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1507,7 +1507,7 @@
       },
       "streetAddress": "Altstätten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:20.011Z",
+      "validThrough": "2027-01-21T23:46:50.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1541,7 +1541,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4086082",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:19.611Z",
+      "crawledAt": "2026-12-22T23:46:50.306Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1623,7 +1623,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:11:19.611Z",
+      "validThrough": "2027-01-21T23:46:50.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1658,7 +1658,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085654",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:19.231Z",
+      "crawledAt": "2026-12-22T23:46:49.847Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1724,7 +1724,7 @@
       },
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:19.231Z",
+      "validThrough": "2027-01-21T23:46:49.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1759,7 +1759,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085941",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:18.848Z",
+      "crawledAt": "2026-12-22T23:46:49.459Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1821,7 +1821,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:18.848Z",
+      "validThrough": "2027-01-21T23:46:49.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1856,7 +1856,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4096804",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:18.469Z",
+      "crawledAt": "2026-12-22T23:46:49.075Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1914,7 +1914,7 @@
       },
       "streetAddress": "Uetendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T11:11:18.469Z",
+      "validThrough": "2027-02-01T23:46:49.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1949,7 +1949,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4098397",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:18.041Z",
+      "crawledAt": "2026-12-22T23:46:48.676Z",
       "addressLocality": "Haag",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2005,7 +2005,7 @@
       },
       "streetAddress": "Haag",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T11:11:18.041Z",
+      "validThrough": "2027-02-04T23:46:48.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2040,7 +2040,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085526",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:17.659Z",
+      "crawledAt": "2026-12-22T23:46:48.290Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2106,7 +2106,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:17.659Z",
+      "validThrough": "2027-01-21T23:46:48.290Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2141,7 +2141,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4106418",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:17.276Z",
+      "crawledAt": "2026-12-22T23:46:47.909Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2195,7 +2195,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:11:17.276Z",
+      "validThrough": "2027-02-21T23:46:47.909Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2230,7 +2230,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085931",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:16.871Z",
+      "crawledAt": "2026-12-22T23:46:47.523Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2303,7 +2303,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:11:16.871Z",
+      "validThrough": "2027-01-21T23:46:47.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2338,7 +2338,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4107616",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:16.415Z",
+      "crawledAt": "2026-12-22T23:46:47.142Z",
       "addressLocality": "Langnau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2401,7 +2401,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:16.415Z",
+      "validThrough": "2027-01-21T23:46:47.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2436,7 +2436,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4118969",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:15.975Z",
+      "crawledAt": "2026-12-22T23:46:46.659Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2460,24 +2460,24 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "ai-application-engineer-ottos-sursee",
+        "ai-application-engineer-otto-s-ag-sursee"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "ai-application-engineer-otto-s-ag-sursee"
-        ],
         "it": [
           "ai-application-engineer-ottos-sursee"
         ],
         "en": [
           "ai-application-engineer-ottos-sursee"
         ],
+        "de": [
+          "ai-application-engineer-otto-s-ag-sursee"
+        ],
         "fr": [
           "ai-application-engineer-ottos-sursee"
         ]
       },
-      "previousSlugs": [
-        "ai-application-engineer-ottos-sursee",
-        "ai-application-engineer-otto-s-ag-sursee"
-      ],
       "firstSeenAt": "2026-12-19T01:34:13.721Z",
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -2505,7 +2505,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T11:11:15.975Z",
+      "validThrough": "2027-03-19T23:46:46.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2540,7 +2540,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085642",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:15.573Z",
+      "crawledAt": "2026-12-22T23:46:46.271Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2600,7 +2600,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:15.573Z",
+      "validThrough": "2027-01-21T23:46:46.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2635,7 +2635,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085455",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:15.036Z",
+      "crawledAt": "2026-12-22T23:46:45.883Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2697,7 +2697,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:15.036Z",
+      "validThrough": "2027-01-21T23:46:45.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2732,7 +2732,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4092550",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:14.622Z",
+      "crawledAt": "2026-12-22T23:46:45.487Z",
       "addressLocality": "Buchs (AG)",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2837,7 +2837,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-buchs-ag-fa278ccb",
           "verkaufsmitarbeiter-in-food-non-food-ottos-buchs-ag-22bd5520",
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-buchs-ag-5e6ad8ce",
           "verkaufsmitarbeiter-in-food-non-food-ottos-buchs-ag",
@@ -2856,7 +2855,8 @@
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-buchs-ag-ed31c73f",
           "verkaufsmitarbeiter-in-food-non-food-ottos-buchs-ag-3d109e7c",
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-buchs-ag-37722efe",
-          "verkaufsmitarbeiter-in-food-non-food-ottos-buchs-ag-5acffc80"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-buchs-ag-5acffc80",
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-buchs-ag-fa278ccb"
         ],
         "en": [
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-buchs-ag",
@@ -2889,7 +2889,7 @@
       },
       "streetAddress": "Buchs (AG)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:14.622Z",
+      "validThrough": "2027-01-21T23:46:45.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2924,7 +2924,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085709",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:14.231Z",
+      "crawledAt": "2026-12-22T23:46:45.104Z",
       "addressLocality": "Hegnau-Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2978,7 +2978,7 @@
       },
       "streetAddress": "Hegnau-Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:14.231Z",
+      "validThrough": "2027-01-21T23:46:45.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3013,7 +3013,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4105530",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:13.838Z",
+      "crawledAt": "2026-12-22T23:46:44.717Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3078,7 +3078,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T11:11:13.838Z",
+      "validThrough": "2027-02-18T23:46:44.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3113,7 +3113,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4105795",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:13.399Z",
+      "crawledAt": "2026-12-22T23:46:44.334Z",
       "addressLocality": "Dietlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3167,7 +3167,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:13.399Z",
+      "validThrough": "2027-01-21T23:46:44.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3202,7 +3202,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4112859",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:12.960Z",
+      "crawledAt": "2026-12-22T23:46:43.944Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3226,10 +3226,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "regionalverkaufsleiter-in-ottos-sursee",
+        "regionalverkaufsleiter-in-otto-s-ag-sursee"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "regionalverkaufsleiter-in-otto-s-ag-sursee"
-        ],
         "it": [
           "regionalverkaufsleiter-in-ottos-sursee",
           "regionalverkaufsleiter-in-otto-s-ag-sursee"
@@ -3238,15 +3239,14 @@
           "regionalverkaufsleiter-in-otto-s-ag-sursee",
           "regionalverkaufsleiter-in-ottos-sursee"
         ],
+        "de": [
+          "regionalverkaufsleiter-in-otto-s-ag-sursee"
+        ],
         "fr": [
           "regionalverkaufsleiter-in-otto-s-ag-sursee",
           "regionalverkaufsleiter-in-ottos-sursee"
         ]
       },
-      "previousSlugs": [
-        "regionalverkaufsleiter-in-ottos-sursee",
-        "regionalverkaufsleiter-in-otto-s-ag-sursee"
-      ],
       "firstSeenAt": "2026-12-07T21:42:24.522Z",
       "salaryMin": 96000,
       "salaryMax": 146000,
@@ -3274,7 +3274,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:11:12.960Z",
+      "validThrough": "2027-03-07T23:46:43.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3309,7 +3309,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085729",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:12.548Z",
+      "crawledAt": "2026-12-22T23:46:43.560Z",
       "addressLocality": "Kirchberg",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3367,7 +3367,7 @@
       },
       "streetAddress": "Kirchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:12.548Z",
+      "validThrough": "2027-01-21T23:46:43.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3402,7 +3402,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085863",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:12.112Z",
+      "crawledAt": "2026-12-22T23:46:43.174Z",
       "addressLocality": "Netstal",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3460,7 +3460,7 @@
       },
       "streetAddress": "Netstal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:12.112Z",
+      "validThrough": "2027-01-21T23:46:43.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3495,7 +3495,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085712",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:11.420Z",
+      "crawledAt": "2026-12-22T23:46:42.789Z",
       "addressLocality": "Hegnau-Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3549,7 +3549,7 @@
       },
       "streetAddress": "Hegnau-Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:11.420Z",
+      "validThrough": "2027-01-21T23:46:42.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3584,7 +3584,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4105789",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:10.985Z",
+      "crawledAt": "2026-12-22T23:46:42.407Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -3638,7 +3638,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T11:11:10.985Z",
+      "validThrough": "2027-02-18T23:46:42.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3673,7 +3673,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085327",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:10.606Z",
+      "crawledAt": "2026-12-22T23:46:41.985Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3759,7 +3759,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:11:10.606Z",
+      "validThrough": "2027-01-21T23:46:41.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3793,7 +3793,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4087751",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:11:10.192Z",
+      "crawledAt": "2026-12-22T23:46:41.523Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3850,7 +3850,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:10.192Z",
+      "validThrough": "2027-01-21T23:46:41.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3885,7 +3885,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085787",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:09.800Z",
+      "crawledAt": "2026-12-22T23:46:41.136Z",
       "addressLocality": "Gamsen-Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -3909,10 +3909,11 @@
       "pensumMin": 60,
       "pensumMax": 80,
       "pensum": "60 - 80%",
+      "previousSlugs": [
+        "aushilfe-sportartikelverkaufer-in-ottos-gamsen-brig",
+        "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig"
-        ],
         "it": [
           "aushilfe-sportartikelverkaufer-in-ottos-gamsen-brig",
           "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig"
@@ -3921,15 +3922,14 @@
           "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig",
           "aushilfe-sportartikelverkaufer-in-ottos-gamsen-brig"
         ],
+        "de": [
+          "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig"
+        ],
         "fr": [
           "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig",
           "aushilfe-sportartikelverkaufer-in-ottos-gamsen-brig"
         ]
       },
-      "previousSlugs": [
-        "aushilfe-sportartikelverkaufer-in-ottos-gamsen-brig",
-        "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig"
-      ],
       "firstSeenAt": "2026-09-19T23:06:49.966Z",
       "salaryMin": 72000,
       "salaryMax": 111000,
@@ -3946,7 +3946,7 @@
       },
       "streetAddress": "Gamsen-Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:09.800Z",
+      "validThrough": "2027-01-21T23:46:41.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3981,7 +3981,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085150",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:09.303Z",
+      "crawledAt": "2026-12-22T23:46:40.713Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4049,7 +4049,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:09.303Z",
+      "validThrough": "2027-01-21T23:46:40.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4084,7 +4084,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085452",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:08.902Z",
+      "crawledAt": "2026-12-22T23:46:40.270Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4150,7 +4150,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:08.902Z",
+      "validThrough": "2027-01-21T23:46:40.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4184,7 +4184,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4106065",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:11:08.414Z",
+      "crawledAt": "2026-12-22T23:46:39.884Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4245,7 +4245,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T11:11:08.414Z",
+      "validThrough": "2027-02-09T23:46:39.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4280,7 +4280,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4109752",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:08.025Z",
+      "crawledAt": "2026-12-22T23:46:39.479Z",
       "addressLocality": "Willisau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4334,7 +4334,7 @@
       },
       "streetAddress": "Willisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:11:08.025Z",
+      "validThrough": "2027-03-02T23:46:39.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4369,7 +4369,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4096404",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:07.636Z",
+      "crawledAt": "2026-12-22T23:46:39.094Z",
       "addressLocality": "Littau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4426,7 +4426,7 @@
       },
       "streetAddress": "Littau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T11:11:07.636Z",
+      "validThrough": "2027-03-22T23:46:39.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4461,7 +4461,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4111874",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:07.176Z",
+      "crawledAt": "2026-12-22T23:46:38.660Z",
       "addressLocality": "Amriswil",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -4521,7 +4521,7 @@
       },
       "streetAddress": "Amriswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:07.176Z",
+      "validThrough": "2027-01-21T23:46:38.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4555,7 +4555,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4088921",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:06.751Z",
+      "crawledAt": "2026-12-22T23:46:38.266Z",
       "addressLocality": "Obfelden",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4616,7 +4616,7 @@
       },
       "streetAddress": "Obfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:06.751Z",
+      "validThrough": "2027-01-21T23:46:38.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4651,7 +4651,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085732",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:06.330Z",
+      "crawledAt": "2026-12-22T23:46:37.852Z",
       "addressLocality": "Wädenswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4705,7 +4705,7 @@
       },
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:06.330Z",
+      "validThrough": "2027-01-21T23:46:37.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4740,7 +4740,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085697",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:05.944Z",
+      "crawledAt": "2026-12-22T23:46:37.462Z",
       "addressLocality": "Schattdorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -4804,7 +4804,7 @@
       },
       "streetAddress": "Schattdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:05.944Z",
+      "validThrough": "2027-01-21T23:46:37.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4839,7 +4839,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4098602",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:05.459Z",
+      "crawledAt": "2026-12-22T23:46:37.076Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4927,7 +4927,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T11:11:05.459Z",
+      "validThrough": "2027-02-04T23:46:37.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4962,7 +4962,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4109913",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:05.051Z",
+      "crawledAt": "2026-12-22T23:46:36.690Z",
       "addressLocality": "Wimmis",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4986,24 +4986,24 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
+      "previousSlugs": [
+        "kassierer-in-ottos-wimmis",
+        "kassierer-in-otto-s-ag-wimmis"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "kassierer-in-otto-s-ag-wimmis"
-        ],
         "it": [
           "kassierer-in-ottos-wimmis"
         ],
         "en": [
           "kassierer-in-ottos-wimmis"
         ],
+        "de": [
+          "kassierer-in-otto-s-ag-wimmis"
+        ],
         "fr": [
           "kassierer-in-ottos-wimmis"
         ]
       },
-      "previousSlugs": [
-        "kassierer-in-ottos-wimmis",
-        "kassierer-in-otto-s-ag-wimmis"
-      ],
       "firstSeenAt": "2026-12-02T15:06:52.242Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -5020,7 +5020,7 @@
       },
       "streetAddress": "Wimmis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:11:05.051Z",
+      "validThrough": "2027-03-02T23:46:36.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5055,7 +5055,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085772",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:04.671Z",
+      "crawledAt": "2026-12-22T23:46:36.307Z",
       "addressLocality": "Oberbüren",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -5121,7 +5121,7 @@
       },
       "streetAddress": "Oberbüren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:04.671Z",
+      "validThrough": "2027-01-21T23:46:36.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5156,7 +5156,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085330",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:04.178Z",
+      "crawledAt": "2026-12-22T23:46:35.915Z",
       "addressLocality": "Cham",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -5220,7 +5220,7 @@
       },
       "streetAddress": "Cham",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:04.178Z",
+      "validThrough": "2027-01-21T23:46:35.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5255,7 +5255,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4115793",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:11:03.750Z",
+      "crawledAt": "2026-12-22T23:46:35.532Z",
       "addressLocality": "Echandens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5335,7 +5335,7 @@
       },
       "streetAddress": "Echandens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:03.750Z",
+      "validThrough": "2027-01-21T23:46:35.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5370,7 +5370,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085578",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:03.338Z",
+      "crawledAt": "2026-12-22T23:46:35.112Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -5426,7 +5426,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:03.338Z",
+      "validThrough": "2027-01-21T23:46:35.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5461,7 +5461,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085792",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:02.937Z",
+      "crawledAt": "2026-12-22T23:46:34.732Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5527,7 +5527,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:02.937Z",
+      "validThrough": "2027-01-21T23:46:34.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5562,7 +5562,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085706",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:02.528Z",
+      "crawledAt": "2026-12-22T23:46:34.348Z",
       "addressLocality": "Hegnau-Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5616,7 +5616,7 @@
       },
       "streetAddress": "Hegnau-Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:02.528Z",
+      "validThrough": "2027-01-21T23:46:34.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5651,7 +5651,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085520",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:02.144Z",
+      "crawledAt": "2026-12-22T23:46:33.957Z",
       "addressLocality": "Langnau am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5713,7 +5713,7 @@
       },
       "streetAddress": "Langnau am Albis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:02.144Z",
+      "validThrough": "2027-01-21T23:46:33.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5748,7 +5748,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085925",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:01.550Z",
+      "crawledAt": "2026-12-22T23:46:33.565Z",
       "addressLocality": "Mels",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -5814,7 +5814,7 @@
       },
       "streetAddress": "Mels",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:01.550Z",
+      "validThrough": "2027-01-21T23:46:33.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5849,7 +5849,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085973",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:01.116Z",
+      "crawledAt": "2026-12-22T23:46:33.180Z",
       "addressLocality": "Oftringen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5915,7 +5915,7 @@
       },
       "streetAddress": "Oftringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:01.116Z",
+      "validThrough": "2027-01-21T23:46:33.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5950,7 +5950,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085679",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:00.688Z",
+      "crawledAt": "2026-12-22T23:46:32.793Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -6004,7 +6004,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:11:00.688Z",
+      "validThrough": "2027-01-21T23:46:32.793Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6039,7 +6039,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4109916",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:11:00.309Z",
+      "crawledAt": "2026-12-22T23:46:32.391Z",
       "addressLocality": "Wimmis",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6092,7 +6092,7 @@
       },
       "streetAddress": "Wimmis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T11:11:00.309Z",
+      "validThrough": "2027-03-22T23:46:32.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6127,7 +6127,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4116035",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:59.927Z",
+      "crawledAt": "2026-12-22T23:46:31.998Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -6167,21 +6167,21 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "previousSlugs": [
+        "junior-controller-ottos-sursee",
+        "junior-controller-otto-s-ag-sursee"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "junior-controller-otto-s-ag-sursee"
-        ],
         "it": [
           "junior-controller-ottos-sursee"
+        ],
+        "de": [
+          "junior-controller-otto-s-ag-sursee"
         ],
         "fr": [
           "junior-controller-ottos-sursee"
         ]
       },
-      "previousSlugs": [
-        "junior-controller-ottos-sursee",
-        "junior-controller-otto-s-ag-sursee"
-      ],
       "firstSeenAt": "2026-12-15T12:52:32.209Z",
       "salaryMin": 58500,
       "salaryMax": 89000,
@@ -6209,7 +6209,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T11:10:59.927Z",
+      "validThrough": "2027-03-15T23:46:31.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6244,7 +6244,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4106059",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:59.536Z",
+      "crawledAt": "2026-12-22T23:46:31.614Z",
       "addressLocality": "Cham",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -6268,24 +6268,24 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "kassierer-in-ottos-cham",
+        "kassierer-in-otto-s-ag-cham"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "kassierer-in-otto-s-ag-cham"
-        ],
         "it": [
           "kassierer-in-ottos-cham"
         ],
         "en": [
           "kassierer-in-ottos-cham"
         ],
+        "de": [
+          "kassierer-in-otto-s-ag-cham"
+        ],
         "fr": [
           "kassierer-in-ottos-cham"
         ]
       },
-      "previousSlugs": [
-        "kassierer-in-ottos-cham",
-        "kassierer-in-otto-s-ag-cham"
-      ],
       "firstSeenAt": "2026-11-23T09:30:20.897Z",
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -6302,7 +6302,7 @@
       },
       "streetAddress": "Cham",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:10:59.536Z",
+      "validThrough": "2027-02-21T23:46:31.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6337,7 +6337,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085909",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:59.154Z",
+      "crawledAt": "2026-12-22T23:46:31.234Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -6408,7 +6408,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:59.154Z",
+      "validThrough": "2027-01-21T23:46:31.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6442,7 +6442,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4106329",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:58.735Z",
+      "crawledAt": "2026-12-22T23:46:30.705Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6503,7 +6503,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:10:58.735Z",
+      "validThrough": "2027-02-21T23:46:30.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6538,7 +6538,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085482",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:58.343Z",
+      "crawledAt": "2026-12-22T23:46:30.309Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6604,7 +6604,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:58.343Z",
+      "validThrough": "2027-01-21T23:46:30.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6639,7 +6639,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085947",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:57.938Z",
+      "crawledAt": "2026-12-22T23:46:29.918Z",
       "addressLocality": "Oftringen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6705,7 +6705,7 @@
       },
       "streetAddress": "Oftringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:57.938Z",
+      "validThrough": "2027-01-21T23:46:29.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6740,7 +6740,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4111969",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:57.401Z",
+      "crawledAt": "2026-12-22T23:46:29.532Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6764,10 +6764,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "abteilungsleiter-in-textil-sport-ottos-langenthal",
+        "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal"
-        ],
         "it": [
           "abteilungsleiter-in-textil-sport-ottos-langenthal",
           "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal"
@@ -6776,15 +6777,14 @@
           "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal",
           "abteilungsleiter-in-textil-sport-ottos-langenthal"
         ],
+        "de": [
+          "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal"
+        ],
         "fr": [
           "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal",
           "abteilungsleiter-in-textil-sport-ottos-langenthal"
         ]
       },
-      "previousSlugs": [
-        "abteilungsleiter-in-textil-sport-ottos-langenthal",
-        "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal"
-      ],
       "firstSeenAt": "2026-12-04T09:38:15.368Z",
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -6801,7 +6801,7 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:10:57.401Z",
+      "validThrough": "2027-03-04T23:46:29.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6836,7 +6836,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4114855",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:56.921Z",
+      "crawledAt": "2026-12-22T23:46:29.149Z",
       "addressLocality": "Brugg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6900,7 +6900,7 @@
       },
       "streetAddress": "Brugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:10:56.921Z",
+      "validThrough": "2027-03-15T23:46:29.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6935,7 +6935,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085512",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:56.536Z",
+      "crawledAt": "2026-12-22T23:46:28.769Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7001,7 +7001,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:56.536Z",
+      "validThrough": "2027-01-21T23:46:28.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7036,7 +7036,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4118863",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:56.080Z",
+      "crawledAt": "2026-12-22T23:46:28.384Z",
       "addressLocality": "Oftringen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7096,7 +7096,7 @@
       },
       "streetAddress": "Oftringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:10:56.080Z",
+      "validThrough": "2027-03-18T23:46:28.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7131,7 +7131,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085886",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:55.687Z",
+      "crawledAt": "2026-12-22T23:46:27.998Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -7204,7 +7204,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:55.687Z",
+      "validThrough": "2027-01-21T23:46:27.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7239,7 +7239,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085477",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:55.299Z",
+      "crawledAt": "2026-12-22T23:46:27.556Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -7312,7 +7312,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:55.299Z",
+      "validThrough": "2027-01-21T23:46:27.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7347,7 +7347,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085616",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:54.915Z",
+      "crawledAt": "2026-12-22T23:46:27.173Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7405,7 +7405,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:54.915Z",
+      "validThrough": "2027-01-21T23:46:27.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7440,7 +7440,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085173",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:54.522Z",
+      "crawledAt": "2026-12-22T23:46:26.748Z",
       "addressLocality": "Mels",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7506,7 +7506,7 @@
       },
       "streetAddress": "Mels",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:54.522Z",
+      "validThrough": "2027-01-21T23:46:26.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7541,7 +7541,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4100261",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:54.105Z",
+      "crawledAt": "2026-12-22T23:46:26.315Z",
       "addressLocality": "Thal",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7597,7 +7597,7 @@
       },
       "streetAddress": "Thal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T11:10:54.105Z",
+      "validThrough": "2027-02-08T23:46:26.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7632,7 +7632,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4086097",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:53.581Z",
+      "crawledAt": "2026-12-22T23:46:25.933Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -7663,10 +7663,10 @@
         "it": [
           "teamleiter-in-digitales-marketing-ottos-sursee"
         ],
-        "fr": [
+        "en": [
           "teamleiter-in-digitales-marketing-ottos-sursee"
         ],
-        "en": [
+        "fr": [
           "teamleiter-in-digitales-marketing-ottos-sursee"
         ]
       },
@@ -7697,7 +7697,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:53.581Z",
+      "validThrough": "2027-01-21T23:46:25.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7732,7 +7732,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4101841",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:52.989Z",
+      "crawledAt": "2026-12-22T23:46:25.477Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -7802,7 +7802,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T11:10:52.989Z",
+      "validThrough": "2027-02-10T23:46:25.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7836,7 +7836,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4090112",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:52.611Z",
+      "crawledAt": "2026-12-22T23:46:25.095Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7869,11 +7869,11 @@
           "verkaufsmitarbeiter-in-food-non-food-ottos-kloten",
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-kloten"
         ],
-        "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-kloten"
-        ],
         "en": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-kloten"
+        ],
+        "de": [
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-kloten"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-kloten"
@@ -7895,7 +7895,7 @@
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:52.611Z",
+      "validThrough": "2027-01-21T23:46:25.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7930,7 +7930,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4113791",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:52.220Z",
+      "crawledAt": "2026-12-22T23:46:24.711Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -7994,7 +7994,7 @@
       },
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:10:52.220Z",
+      "validThrough": "2027-03-07T23:46:24.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8029,7 +8029,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4112590",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:51.818Z",
+      "crawledAt": "2026-12-22T23:46:24.331Z",
       "addressLocality": "Chur Ringstrasse",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -8090,7 +8090,7 @@
       },
       "streetAddress": "Chur Ringstrasse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:10:51.818Z",
+      "validThrough": "2027-03-07T23:46:24.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8125,7 +8125,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4105532",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:10:51.417Z",
+      "crawledAt": "2026-12-22T23:46:23.915Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8181,7 +8181,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T11:10:51.417Z",
+      "validThrough": "2027-02-18T23:46:23.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8216,7 +8216,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4092060",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:50.927Z",
+      "crawledAt": "2026-12-22T23:46:23.532Z",
       "addressLocality": "Littau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8277,7 +8277,7 @@
       },
       "streetAddress": "Littau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:10:50.927Z",
+      "validThrough": "2027-01-25T23:46:23.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8312,7 +8312,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4098600",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:50.428Z",
+      "crawledAt": "2026-12-22T23:46:23.089Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8377,7 +8377,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T11:10:50.428Z",
+      "validThrough": "2027-02-04T23:46:23.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8412,7 +8412,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085648",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:50.048Z",
+      "crawledAt": "2026-12-22T23:46:22.704Z",
       "addressLocality": "Aathal",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8470,7 +8470,7 @@
       },
       "streetAddress": "Aathal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:50.048Z",
+      "validThrough": "2027-01-21T23:46:22.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8505,7 +8505,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085446",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:49.512Z",
+      "crawledAt": "2026-12-22T23:46:22.303Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8571,7 +8571,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:49.512Z",
+      "validThrough": "2027-01-21T23:46:22.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8606,7 +8606,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085590",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:48.932Z",
+      "crawledAt": "2026-12-22T23:46:21.919Z",
       "addressLocality": "Langnau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8660,7 +8660,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:48.932Z",
+      "validThrough": "2027-01-21T23:46:21.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8694,7 +8694,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085556",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:48.508Z",
+      "crawledAt": "2026-12-22T23:46:21.495Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8731,11 +8731,11 @@
           "assistent-in-einkauf-food-near-non-food-ottos-sursee",
           "assistent-in-einkauf-food-ottos-sursee"
         ],
-        "fr": [
-          "assistent-in-einkauf-food-near-non-food-ottos-sursee",
+        "de": [
           "assistent-in-einkauf-food-ottos-sursee"
         ],
-        "de": [
+        "fr": [
+          "assistent-in-einkauf-food-near-non-food-ottos-sursee",
           "assistent-in-einkauf-food-ottos-sursee"
         ]
       },
@@ -8766,7 +8766,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:48.508Z",
+      "validThrough": "2027-01-21T23:46:21.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8801,7 +8801,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4110553",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:48.093Z",
+      "crawledAt": "2026-12-22T23:46:21.113Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8872,7 +8872,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:48.093Z",
+      "validThrough": "2027-01-21T23:46:21.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8907,7 +8907,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4092781",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:47.689Z",
+      "crawledAt": "2026-12-22T23:46:20.730Z",
       "addressLocality": "Littau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8971,7 +8971,7 @@
       },
       "streetAddress": "Littau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T11:10:47.689Z",
+      "validThrough": "2027-01-26T23:46:20.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9006,7 +9006,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4097525",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:47.306Z",
+      "crawledAt": "2026-12-22T23:46:20.304Z",
       "addressLocality": "Murten",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -9060,7 +9060,7 @@
       },
       "streetAddress": "Murten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T11:10:47.306Z",
+      "validThrough": "2027-02-03T23:46:20.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9095,7 +9095,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085645",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:46.927Z",
+      "crawledAt": "2026-12-22T23:46:19.907Z",
       "addressLocality": "Aathal",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -9153,7 +9153,7 @@
       },
       "streetAddress": "Aathal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:46.927Z",
+      "validThrough": "2027-01-21T23:46:19.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9188,7 +9188,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4094252",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:46.502Z",
+      "crawledAt": "2026-12-22T23:46:19.464Z",
       "addressLocality": "Bremgarten",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -9246,7 +9246,7 @@
       },
       "streetAddress": "Bremgarten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T11:10:46.502Z",
+      "validThrough": "2027-01-27T23:46:19.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9281,7 +9281,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085596",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:46.049Z",
+      "crawledAt": "2026-12-22T23:46:19.078Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9343,7 +9343,7 @@
       },
       "streetAddress": "Uetendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:46.049Z",
+      "validThrough": "2027-01-21T23:46:19.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9378,7 +9378,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4104998",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:45.647Z",
+      "crawledAt": "2026-12-22T23:46:18.696Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9452,7 +9452,7 @@
       },
       "streetAddress": "Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:45.647Z",
+      "validThrough": "2027-01-21T23:46:18.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9487,7 +9487,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4101847",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:45.257Z",
+      "crawledAt": "2026-12-22T23:46:18.311Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -9556,7 +9556,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T11:10:45.257Z",
+      "validThrough": "2027-02-10T23:46:18.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9591,7 +9591,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085758",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:44.879Z",
+      "crawledAt": "2026-12-22T23:46:17.931Z",
       "addressLocality": "Hegnau-Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -9649,7 +9649,7 @@
       },
       "streetAddress": "Hegnau-Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:44.879Z",
+      "validThrough": "2027-01-21T23:46:17.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9684,7 +9684,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4116349",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:44.441Z",
+      "crawledAt": "2026-12-22T23:46:17.550Z",
       "addressLocality": "Wädenswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -9748,7 +9748,7 @@
       },
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:10:44.441Z",
+      "validThrough": "2027-03-15T23:46:17.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9783,7 +9783,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4118866",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:44.047Z",
+      "crawledAt": "2026-12-22T23:46:17.011Z",
       "addressLocality": "Reinach (AG)",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -9807,10 +9807,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag",
+        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
-        ],
         "it": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag",
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
@@ -9819,15 +9820,14 @@
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag",
           "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag"
         ],
+        "de": [
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
+        ],
         "fr": [
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag",
           "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag"
         ]
       },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-in-food-non-food-ottos-reinach-ag",
-        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-reinach-ag"
-      ],
       "firstSeenAt": "2026-12-18T02:35:48.204Z",
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -9844,7 +9844,7 @@
       },
       "streetAddress": "Reinach (AG)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:10:44.047Z",
+      "validThrough": "2027-03-18T23:46:17.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9878,7 +9878,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085962",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:43.647Z",
+      "crawledAt": "2026-12-22T23:46:16.485Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -9970,7 +9970,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:43.647Z",
+      "validThrough": "2027-01-21T23:46:16.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10005,7 +10005,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4118828",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:43.253Z",
+      "crawledAt": "2026-12-22T23:46:16.080Z",
       "addressLocality": "Schattdorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -10058,7 +10058,7 @@
       },
       "streetAddress": "Schattdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T11:10:43.253Z",
+      "validThrough": "2027-03-22T23:46:16.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10093,7 +10093,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4113393",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:42.869Z",
+      "crawledAt": "2026-12-22T23:46:15.698Z",
       "addressLocality": "Lyss",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10117,10 +10117,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-textil-sport-ottos-lyss",
+        "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
-        ],
         "it": [
           "verkaufsmitarbeiter-in-textil-sport-ottos-lyss",
           "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
@@ -10129,15 +10130,14 @@
           "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss",
           "verkaufsmitarbeiter-in-textil-sport-ottos-lyss"
         ],
+        "de": [
+          "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
+        ],
         "fr": [
           "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss",
           "verkaufsmitarbeiter-in-textil-sport-ottos-lyss"
         ]
       },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-in-textil-sport-ottos-lyss",
-        "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
-      ],
       "firstSeenAt": "2026-12-08T21:27:44.006Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -10154,7 +10154,7 @@
       },
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T11:10:42.869Z",
+      "validThrough": "2027-03-08T23:46:15.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10189,7 +10189,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4090347",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:42.491Z",
+      "crawledAt": "2026-12-22T23:46:15.313Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10256,7 +10256,7 @@
       },
       "streetAddress": "Uetendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:42.491Z",
+      "validThrough": "2027-01-21T23:46:15.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10291,7 +10291,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4091553",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:42.087Z",
+      "crawledAt": "2026-12-22T23:46:14.924Z",
       "addressLocality": "Thal",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -10347,7 +10347,7 @@
       },
       "streetAddress": "Thal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:10:42.087Z",
+      "validThrough": "2027-01-24T23:46:14.924Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10382,7 +10382,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085462",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:41.628Z",
+      "crawledAt": "2026-12-22T23:46:14.540Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10459,7 +10459,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:41.628Z",
+      "validThrough": "2027-01-21T23:46:14.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10494,7 +10494,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085613",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:41.011Z",
+      "crawledAt": "2026-12-22T23:46:14.158Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -10560,7 +10560,7 @@
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:41.011Z",
+      "validThrough": "2027-01-21T23:46:14.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10595,7 +10595,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4103738",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:40.509Z",
+      "crawledAt": "2026-12-22T23:46:13.777Z",
       "addressLocality": "Kirchberg",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10649,7 +10649,7 @@
       },
       "streetAddress": "Kirchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:40.509Z",
+      "validThrough": "2027-01-21T23:46:13.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10684,7 +10684,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4095971",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:39.746Z",
+      "crawledAt": "2026-12-22T23:46:13.391Z",
       "addressLocality": "Cham",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -10750,7 +10750,7 @@
       },
       "streetAddress": "Cham",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T11:10:39.746Z",
+      "validThrough": "2027-02-19T23:46:13.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10785,7 +10785,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4117205",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:39.335Z",
+      "crawledAt": "2026-12-22T23:46:13.013Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10809,24 +10809,24 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "it-security-officer-in-ottos-sursee",
+        "it-security-officer-in-otto-s-ag-sursee"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "it-security-officer-in-otto-s-ag-sursee"
-        ],
         "it": [
           "it-security-officer-in-ottos-sursee"
         ],
         "en": [
           "it-security-officer-in-ottos-sursee"
         ],
+        "de": [
+          "it-security-officer-in-otto-s-ag-sursee"
+        ],
         "fr": [
           "it-security-officer-in-ottos-sursee"
         ]
       },
-      "previousSlugs": [
-        "it-security-officer-in-ottos-sursee",
-        "it-security-officer-in-otto-s-ag-sursee"
-      ],
       "firstSeenAt": "2026-12-16T22:20:03.159Z",
       "salaryMin": 114500,
       "salaryMax": 195000,
@@ -10854,7 +10854,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T11:10:39.335Z",
+      "validThrough": "2027-03-16T23:46:13.013Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10889,7 +10889,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4105266",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:38.952Z",
+      "crawledAt": "2026-12-22T23:46:12.633Z",
       "addressLocality": "Herzogenbuchsee",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10947,7 +10947,7 @@
       },
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T11:10:38.952Z",
+      "validThrough": "2027-02-18T23:46:12.633Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10982,7 +10982,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085778",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:38.426Z",
+      "crawledAt": "2026-12-22T23:46:12.241Z",
       "addressLocality": "Wädenswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -11042,7 +11042,7 @@
       },
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:38.426Z",
+      "validThrough": "2027-01-21T23:46:12.241Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11077,7 +11077,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085145",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:37.945Z",
+      "crawledAt": "2026-12-22T23:46:11.674Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11137,7 +11137,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:37.945Z",
+      "validThrough": "2027-01-21T23:46:11.674Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11172,7 +11172,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4117187",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:37.481Z",
+      "crawledAt": "2026-12-22T23:46:11.263Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -11196,10 +11196,11 @@
       "pensumMin": 60,
       "pensumMax": 100,
       "pensum": "60 - 100%",
+      "previousSlugs": [
+        "polygraf-in-medien-werbemittelproduktion-ottos-sursee",
+        "polygraf-in-medien-werbemittelproduktion-otto-s-ag-sursee"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "polygraf-in-medien-werbemittelproduktion-otto-s-ag-sursee"
-        ],
         "it": [
           "polygraf-in-medien-werbemittelproduktion-ottos-sursee",
           "polygraf-in-medien-werbemittelproduktion-otto-s-ag-sursee"
@@ -11208,15 +11209,14 @@
           "polygraf-in-medien-werbemittelproduktion-otto-s-ag-sursee",
           "polygraf-in-medien-werbemittelproduktion-ottos-sursee"
         ],
+        "de": [
+          "polygraf-in-medien-werbemittelproduktion-otto-s-ag-sursee"
+        ],
         "fr": [
           "polygraf-in-medien-werbemittelproduktion-otto-s-ag-sursee",
           "polygraf-in-medien-werbemittelproduktion-ottos-sursee"
         ]
       },
-      "previousSlugs": [
-        "polygraf-in-medien-werbemittelproduktion-ottos-sursee",
-        "polygraf-in-medien-werbemittelproduktion-otto-s-ag-sursee"
-      ],
       "firstSeenAt": "2026-12-15T22:06:32.206Z",
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -11244,7 +11244,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T11:10:37.481Z",
+      "validThrough": "2027-03-15T23:46:11.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11279,7 +11279,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4112556",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:36.920Z",
+      "crawledAt": "2026-12-22T23:46:10.843Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -11303,24 +11303,24 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "junior-einkaufer-in-eigenbedarf-ottos-sursee",
+        "junior-einkaufer-in-eigenbedarf-otto-s-ag-sursee"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "junior-einkaufer-in-eigenbedarf-otto-s-ag-sursee"
-        ],
         "it": [
           "junior-einkaufer-in-eigenbedarf-ottos-sursee"
         ],
         "en": [
           "junior-einkaufer-in-eigenbedarf-ottos-sursee"
         ],
+        "de": [
+          "junior-einkaufer-in-eigenbedarf-otto-s-ag-sursee"
+        ],
         "fr": [
           "junior-einkaufer-in-eigenbedarf-ottos-sursee"
         ]
       },
-      "previousSlugs": [
-        "junior-einkaufer-in-eigenbedarf-ottos-sursee",
-        "junior-einkaufer-in-eigenbedarf-otto-s-ag-sursee"
-      ],
       "firstSeenAt": "2026-12-07T21:41:34.177Z",
       "salaryMin": 62000,
       "salaryMax": 95500,
@@ -11348,7 +11348,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:10:36.920Z",
+      "validThrough": "2027-03-07T23:46:10.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11383,7 +11383,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085593",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:36.425Z",
+      "crawledAt": "2026-12-22T23:46:10.452Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11437,7 +11437,7 @@
       },
       "streetAddress": "Uetendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:36.425Z",
+      "validThrough": "2027-01-21T23:46:10.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11472,7 +11472,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085564",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:36.044Z",
+      "crawledAt": "2026-12-22T23:46:10.073Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11538,7 +11538,7 @@
       },
       "streetAddress": "Köniz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:36.044Z",
+      "validThrough": "2027-01-21T23:46:10.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11573,7 +11573,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4106215",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:10:35.665Z",
+      "crawledAt": "2026-12-22T23:46:09.671Z",
       "addressLocality": "Murten",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -11629,7 +11629,7 @@
       },
       "streetAddress": "Murten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:10:35.665Z",
+      "validThrough": "2027-02-21T23:46:09.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11663,7 +11663,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4086332",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:35.247Z",
+      "crawledAt": "2026-12-22T23:46:09.111Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -11730,7 +11730,7 @@
       },
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:10:35.247Z",
+      "validThrough": "2027-01-21T23:46:09.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11765,7 +11765,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4107453",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:34.848Z",
+      "crawledAt": "2026-12-22T23:46:08.661Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11819,7 +11819,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T11:10:34.848Z",
+      "validThrough": "2027-02-23T23:46:08.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11854,7 +11854,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4114810",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:34.463Z",
+      "crawledAt": "2026-12-22T23:46:08.128Z",
       "addressLocality": "Brunnen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -11918,7 +11918,7 @@
       },
       "streetAddress": "Brunnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:34.463Z",
+      "validThrough": "2027-01-21T23:46:08.128Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11952,7 +11952,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4086643",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:34.052Z",
+      "crawledAt": "2026-12-22T23:46:07.715Z",
       "addressLocality": "Cham",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -12016,7 +12016,7 @@
       },
       "streetAddress": "Cham",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:34.052Z",
+      "validThrough": "2027-01-21T23:46:07.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12051,7 +12051,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4111966",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:33.672Z",
+      "crawledAt": "2026-12-22T23:46:07.295Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -12075,10 +12075,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-food-non-food-ottos-langenthal",
+        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal"
-        ],
         "it": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-langenthal",
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal"
@@ -12087,15 +12088,14 @@
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal",
           "verkaufsmitarbeiter-in-food-non-food-ottos-langenthal"
         ],
+        "de": [
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal"
+        ],
         "fr": [
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal",
           "verkaufsmitarbeiter-in-food-non-food-ottos-langenthal"
         ]
       },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-in-food-non-food-ottos-langenthal",
-        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal"
-      ],
       "firstSeenAt": "2026-12-04T09:37:34.284Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -12112,7 +12112,7 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:10:33.672Z",
+      "validThrough": "2027-03-04T23:46:07.295Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12147,7 +12147,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4104154",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:33.258Z",
+      "crawledAt": "2026-12-22T23:46:06.826Z",
       "addressLocality": "Oberburg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -12171,10 +12171,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-food-non-food-ottos-oberburg",
+        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg"
-        ],
         "it": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-oberburg",
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg"
@@ -12183,15 +12184,14 @@
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg",
           "verkaufsmitarbeiter-in-food-non-food-ottos-oberburg"
         ],
+        "de": [
+          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg"
+        ],
         "fr": [
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg",
           "verkaufsmitarbeiter-in-food-non-food-ottos-oberburg"
         ]
       },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-in-food-non-food-ottos-oberburg",
-        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg"
-      ],
       "firstSeenAt": "2026-11-18T21:38:56.671Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -12208,7 +12208,7 @@
       },
       "streetAddress": "Oberburg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T11:10:33.258Z",
+      "validThrough": "2027-02-16T23:46:06.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12243,7 +12243,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4103785",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:32.868Z",
+      "crawledAt": "2026-12-22T23:46:06.381Z",
       "addressLocality": "Horw",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -12305,7 +12305,7 @@
       },
       "streetAddress": "Horw",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T11:10:32.868Z",
+      "validThrough": "2027-02-19T23:46:06.381Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12340,7 +12340,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4085449",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:10:32.463Z",
+      "crawledAt": "2026-12-22T23:46:05.941Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12410,7 +12410,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:10:32.463Z",
+      "validThrough": "2027-01-21T23:46:05.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12445,7 +12445,7 @@
       "url": "https://live.solique.ch/ottosag/job/details/4115791",
       "source": "OTTO'S AG Dedicated Parser (Solique careers portal)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:10:32.077Z",
+      "crawledAt": "2026-12-22T23:46:05.545Z",
       "addressLocality": "Echandens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -12489,14 +12489,14 @@
         "it": [
           "vendeur-textile-sport-h-f-ottos-echandens"
         ],
-        "fr": [
-          "vendeur-textile-sport-h-f-otto-s-ag-echandens"
-        ],
         "en": [
           "vendeur-textile-sport-h-f-ottos-echandens"
         ],
         "de": [
           "vendeur-textile-sport-h-f-ottos-echandens"
+        ],
+        "fr": [
+          "vendeur-textile-sport-h-f-otto-s-ag-echandens"
         ]
       },
       "firstSeenAt": "2026-12-15T12:51:57.954Z",
@@ -12515,7 +12515,7 @@
       },
       "streetAddress": "Echandens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:10:32.077Z",
+      "validThrough": "2027-03-15T23:46:05.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
