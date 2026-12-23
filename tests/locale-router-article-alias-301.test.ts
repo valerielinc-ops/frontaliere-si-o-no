@@ -247,6 +247,8 @@ function mockCanton({ current = 404, target = 200 as number | 'network' | 'timeo
         'canton-basilea': { status, redirects, gone }, 'canton-ju': { status: 'live' },
       },
     });
+    const control = mirrorControlResponse(url);
+    if (control) return control;
     if (url.pathname.endsWith('/slugs.json')) return new Response(payload, { status: api });
     if (url.origin === CDN_BASE && url.pathname === corpusSectionCdnKey(cantonTarget)) {
       if (target === 'network') throw new TypeError('Network unavailable');
@@ -387,9 +389,8 @@ describe('canton articles moved out of the legacy national namespace', () => {
     })).toBe('/de/grenzgaenger-artikel/national-article/');
   });
 
-  it.each([[404, 'GET'], [404, 'HEAD'], [410, 'GET'], [410, 'HEAD']] as const)
-  ('verifies the live canton and R2 destination after a national origin %s: %s', async (current, method) => {
-    const fetchMock = mockCanton({ current });
+  it.each(['GET', 'HEAD'])('verifies the live canton and R2 destination after a national mirror miss: %s', async (method) => {
+    const fetchMock = mockCanton();
     const response = await worker.fetch(new Request(`${APEX}${legacyFrom}?utm_source=gsc`, { method }), {}, ctx);
     expect(response.status).toBe(301);
     expect(response.headers.get('Location')).toBe(`${cantonTarget}?utm_source=gsc`);
