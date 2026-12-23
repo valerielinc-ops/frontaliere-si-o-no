@@ -262,7 +262,7 @@ describe('offer rows say only what the listing says', () => {
     writeLedger(root, []);
     await emit(root);
     const html = read(root, buildProfessionCityPath('it', 'lugano', 'infermiere'));
-    const items = offerSection(html).match(/<li[\s\S]*?<\/li>/g) ?? [];
+    const items: readonly string[] = offerSection(html).match(/<li[\s\S]*?<\/li>/g) ?? [];
     return { html, row: (id) => items.find((item) => item.includes(`/cerca-lavoro-ticino/${id}/`)) ?? '' };
   }
 
