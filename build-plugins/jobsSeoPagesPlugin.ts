@@ -291,9 +291,9 @@ import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
 import { createRelatedJobSelector } from './shared/relatedJobSelection';
 import { getEnsuredDirsSize, WriteCollector } from './batchWrite';
 import { buildFlatBridgeFromSibling } from './flatHtmlRedirectPlugin';
-import { buildTitleWithBrand, composeSerpJobTitle, JOB_TITLE_CITY_CONNECTOR, TITLE_MAX_CHARS, clampMetaDescription, finalizeJobBoardTitle, truncateHeadline, peelDanglingClauseTail, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS, truncateClauseAware } from './shared/titleSuffix';
+import { buildTitleWithBrand, composeSerpJobTitle, JOB_TITLE_CITY_CONNECTOR, TITLE_MAX_CHARS, META_DESCRIPTION_MAX_CHARS, clampMetaDescription, finalizeJobBoardTitle, peelDanglingClauseTail, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS, truncateClauseAware } from './shared/titleSuffix';
 import { distinctJobTitle, jobTitleTokens, type JobTitleFacts } from './shared/jobTitleTokens';
-import { JOB_TITLE_LOCALE_LABELS, jobTitleLocaleKeys, jobTitleLocaleQualifiers } from './shared/jobTitleLocaleCollision';
+import { JOB_TITLE_LOCALE_LABELS, jobTitleLocaleKey, jobTitleLocaleQualifiers } from './shared/jobTitleLocaleCollision';
 import { stripLeadingSectionLabel } from './shared/jobDescription/parser';
 import { resolveCompanyLogoUrlForRenderedOutput } from '../services/jobDataNormalization';
 import { companyLogoKeyForJob } from '../scripts/lib/company-logo-key.mjs';
@@ -556,7 +556,7 @@ import {
  getJobAliasRedirectDirs,
 } from './sharedWriteRegistry';
 import { canonicalCleanedKey } from './shared/canonicalCleanedKey';
-import { buildJobMetaDescription } from './shared/jobMetaDescription';
+import { buildJobMetaDescription, jobMetaIntro } from './shared/jobMetaDescription';
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
 import { AGGREGATE_KEY as CANTON_AGGREGATE_KEY, SECTION_LEGACY_TI, resolveCantonFromSection, resolveKnownJobCanton } from './shared/cantonSection';
@@ -1444,16 +1444,8 @@ export function safeIsoDate(raw: unknown): string | null {
 /**
  * Compose the job-page <title>. Thin wrapper over the shared
  * {@link composeSerpJobTitle} (build-plugins/shared/titleSuffix.ts) so the
- * SSG plugin and the SPA runtime share ONE cascade. Token priority:
- * role > city > company > brand — the company is dropped before the role is
- * ever truncated (it still lives in the H1/meta/JSON-LD), the city is never
- * dropped while it fits (local query intent + multi-sede title uniqueness).
- *
- * Replaces the previous composer that reserved the 21-char brand suffix
- * inside the core budget and then dropped the brand anyway for 92 % of the
- * corpus — chopping ~17 chars of keyword content per title and leaving a
- * mid-headline `…` on 91 % of job pages (the pattern measured collapsing
- * CTR 4.8 % → 0.99 % on /calcola-stipendio/, see titleSuffix.ts).
+ * SSG plugin and the SPA runtime share ONE cascade; the order in which role,
+ * employer, city and brand give way is documented there.
  *
  * The optional `disambiguator` is appended as ` · {token}` INSIDE the
  * 66-char cap (audit:title-length) for collision-prone titles.
@@ -1473,10 +1465,9 @@ export function composeJobPageTitle(
  city: string,
  locale: string,
  disambiguator?: string,
- cityOptional?: boolean,
  measureLength?: (s: string) => number,
 ): string {
- return composeSerpJobTitle(jobTitle, company, city, locale, { disambiguator, cityOptional, measureLength });
+ return composeSerpJobTitle(jobTitle, company, city, locale, { disambiguator, measureLength });
 }
 
 /** Case-insensitive, whitespace-normalized comparison key — mirrors the
@@ -2494,7 +2485,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   relatedJobsByLocation?: ReadonlyMap<unknown, unknown>;
   relatedJobSelector?: { readonly cacheSize: number };
   titleCollisionByLocale?: JobsSeoLocaleSized;
-  noCityTitleCollisionByLocale?: JobsSeoLocaleSized;
   claimedTitlesByLocale?: JobsSeoLocaleSized;
   canonicalCleanedCache?: ReadonlyMap<unknown, unknown>;
   previousSlugClaimants?: ReadonlyMap<unknown, unknown>;
@@ -2567,7 +2557,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    relatedJobsByLocation: jobsSeoMemContext.relatedJobsByLocation?.size ?? 0,
    relatedSelectionEntries: jobsSeoMemContext.relatedJobSelector?.cacheSize ?? 0,
    titleCollisionEntries: sumLocaleSizes(jobsSeoMemContext.titleCollisionByLocale),
-   noCityTitleCollisionEntries: sumLocaleSizes(jobsSeoMemContext.noCityTitleCollisionByLocale),
    claimedTitleEntries: sumLocaleSizes(jobsSeoMemContext.claimedTitlesByLocale),
    canonicalTuples: jobsSeoMemContext.canonical.tuples,
    canonicalInputs: jobsSeoMemContext.canonical.inputs,
@@ -3921,9 +3910,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   for (const locale of localeList) {
    // Each locale composes its own translated title (owner decision 2026-11-10).
    const title = localizedJobDisplayTitle(job, locale);
-   for (const key of jobTitleLocaleKeys(stripLiteralMarkdownFromTitle(title), String(job.company || ''), location, locale, (s) => esc(s).length)) {
-    crossLocaleTitleMasks.set(key, (crossLocaleTitleMasks.get(key) || 0) | (localeTitleBits.get(locale) || 0));
-   }
+   const key = jobTitleLocaleKey(stripLiteralMarkdownFromTitle(title), String(job.company || ''), location, locale, (s) => esc(s).length);
+   crossLocaleTitleMasks.set(key, (crossLocaleTitleMasks.get(key) || 0) | (localeTitleBits.get(locale) || 0));
   }
  }
  const titleLocaleQualifiersByJob = new WeakMap<object, Partial<Record<(typeof JOB_SEO_LOCALES)[number], string>>>();
@@ -3933,19 +3921,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   const combined = tokens.map((token) => String(token || '').trim()).filter(Boolean).join(' · ');
   return combined || undefined;
  };
- // ── No-city title-collision map (#1932) ──
- // Parallel map keyed on the CITY-LESS composed title ("role — company", no
- // city tail). Used to decide whether the city is safe to DROP on a
- // non-colliding page: the city may only be omitted when the role+company
- // headline is ALSO unique within the locale, otherwise dropping it would
- // collapse two multi-sede pages (same role+company × different cities) into
- // one <title> and trip the hard audit:title-uniqueness gate. Keyed on the
- // no-disambiguator probe (cityOptional=true) so the count reflects exactly
- // the string that would be emitted once the city is gone.
- const noCityTitleCollisionByLocale: Record<'it' | 'en' | 'de' | 'fr', Map<string, number>> = {
- it: new Map(), en: new Map(), de: new Map(), fr: new Map(),
- };
- jobsSeoMemContext.noCityTitleCollisionByLocale = noCityTitleCollisionByLocale;
  // How many active job pages show the original title because their locale
  // has no usable translation (owner decision 2026-11-10: translated title,
  // original only as fallback). Printed every build so the fallback rate is
@@ -3961,11 +3936,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  else titleTally.missing += 1;
  const lt = titleResolution.title;
  const loc = String(job.location || '').trim();
- const unqualifiedTitle = composeJobPageTitle(lt, String(job.company || ''), loc, locale, undefined, undefined, (s) => esc(s).length);
- // City omission and final normalization can create a collision even when
- // the original city-bearing titles had different locale connectors.
- const mask = jobTitleLocaleKeys(stripLiteralMarkdownFromTitle(lt), String(job.company || ''), loc, locale, (s) => esc(s).length)
-  .reduce((bits, key) => bits | (crossLocaleTitleMasks.get(key) || 0), 0);
+ const unqualifiedTitle = composeJobPageTitle(lt, String(job.company || ''), loc, locale, undefined, (s) => esc(s).length);
+ // Final normalization can create a collision even when the original titles
+ // had different locale connectors.
+ const mask = crossLocaleTitleMasks.get(
+  jobTitleLocaleKey(stripLiteralMarkdownFromTitle(lt), String(job.company || ''), loc, locale, (s) => esc(s).length),
+ ) || 0;
  let localeQualifier = '';
  if ((mask & (mask - 1)) !== 0) {
   const primaryLocale = localeList.find((candidate) => (mask & (localeTitleBits.get(candidate) || 0)) !== 0);
@@ -3977,13 +3953,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   }
  }
  const baseTitle = localeQualifier
-  ? composeJobPageTitle(lt, String(job.company || ''), loc, locale, localeQualifier, undefined, (s) => esc(s).length)
+  ? composeJobPageTitle(lt, String(job.company || ''), loc, locale, localeQualifier, (s) => esc(s).length)
   : unqualifiedTitle;
  const bucket = titleCollisionByLocale[locale];
  bucket.set(baseTitle, (bucket.get(baseTitle) || 0) + 1);
- const noCityTitle = composeJobPageTitle(lt, String(job.company || ''), loc, locale, localeQualifier || undefined, true, (s) => esc(s).length);
- const noCityBucket = noCityTitleCollisionByLocale[locale];
- noCityBucket.set(noCityTitle, (noCityBucket.get(noCityTitle) || 0) + 1);
  }
  }
  for (const [locale, tally] of Object.entries(titleFallbackByLocale)) {
@@ -4021,18 +3994,24 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   /** 'shared': another job composes this title too. 'heading': it repeats the page's H1. */
   mustChange?: 'shared' | 'heading' | false;
   compose: (token: string, replaces: ReadonlySet<'company' | 'city'>) => string;
- }): string => {
+ }): { title: string; distinction: string } => {
   const seen = claimedTitlesByLocale[locale];
   const emittedTitleKey = (candidate: string): string =>
    titleCompareKey(finalizeJobBoardTitle(candidate, TITLE_MAX_CHARS, (s) => esc(s).length));
   const isTaken = (candidate: string): boolean => seen.has(emittedTitleKey(candidate));
   let claimed = title;
+  // What the claimed title adds: the last token composed is the one that was free.
+  let distinction = '';
   if (mustChange || isTaken(title)) {
    const tokens = jobTitleTokens(facts, locale, title);
    if (tokens.length > 0 || mustChange === 'heading' || isTaken(title)) {
     const numberKey = `${locale}|${emittedTitleKey(title)}`;
     claimed = distinctJobTitle({
-     locale, tokens, compose, isTaken,
+     locale, title, tokens, isTaken,
+     compose: (token, replaces) => {
+      distinction = token;
+      return compose(token, replaces);
+     },
      nextNumber: () => {
       const next = (titleNumbers.get(numberKey) ?? 1) + 1;
       titleNumbers.set(numberKey, next);
@@ -4042,7 +4021,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    }
   }
   seen.add(emittedTitleKey(claimed));
-  return claimed;
+  return { title: claimed, distinction };
  };
 
  // Per-(canton, locale, slug) active-job path dedup. cleanup-jobs.mjs
@@ -4756,7 +4735,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const titleLocaleQualifier = titleLocaleQualifierForJob(job, locale);
  const composeLocalizedJobTitle = (
   disambiguator?: string,
-  cityOptional?: boolean,
   replaces?: ReadonlySet<'company' | 'city'>,
  ): string =>
   composeJobPageTitle(
@@ -4765,7 +4743,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    replaces?.has('city') ? '' : jobLocation,
    locale,
    combineTitleDisambiguators(titleLocaleQualifier, disambiguator),
-   cityOptional,
    (s) => esc(s).length,
   );
  // City-aware title: always includes location when available, then truncates
@@ -4784,27 +4761,17 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // 1 call per page always, 2 when no collision (the common case).
  const baseTitleProbe = composeLocalizedJobTitle();
  const collidesInLocale = (titleCollisionByLocale[locale].get(baseTitleProbe) || 0) > 1;
- // City-drop decision (#1932): drop the city ONLY when this page does not
- // collide on the full (with-city) title AND its city-less "role — company"
- // headline is itself unique in the locale — so removing the city cannot
- // collapse two multi-sede pages into a duplicate <title> (audit:title-
- // uniqueness). On the residual mid-`…` pages (role+city > 66 char) this lets
- // the bare role fill the budget verbatim instead of truncating mid-word.
- const noCityProbe = composeLocalizedJobTitle(undefined, true);
- const cityIsDroppable = !collidesInLocale
-  && (noCityTitleCollisionByLocale[locale].get(noCityProbe) || 0) <= 1;
- const unclaimedTitle = cityIsDroppable ? noCityProbe : baseTitleProbe;
  const company = String(job.company || '');
  // <title> must differ from the <h1> (audit:h1-title-duplicates). The composer
  // never returns the "role — company" heading; what is left is a job without an
  // employer and a town whose role alone leaves no room for the brand.
- const repeatsHeading = titleCompareKey(unclaimedTitle) === titleCompareKey(composeJobPageH1(localizedTitle, company));
- const title = claimDistinctTitle({
+ const repeatsHeading = titleCompareKey(baseTitleProbe) === titleCompareKey(composeJobPageH1(localizedTitle, company));
+ const { title, distinction: titleDistinction } = claimDistinctTitle({
   locale,
-  title: unclaimedTitle,
+  title: baseTitleProbe,
   facts: { role: localizedTitle, company, city: jobLocation, job: job as Record<string, unknown> },
   mustChange: repeatsHeading ? 'heading' : collidesInLocale && 'shared',
-  compose: (token, replaces) => composeLocalizedJobTitle(token, cityIsDroppable, replaces),
+  compose: composeLocalizedJobTitle,
  });
  recordPhase('title', __tPh_title);
  // Same seed for the fresh page and for the refresh of a cached one.
@@ -4952,17 +4919,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   return href ? [{ job: relatedJob, href }] : [];
  });
  if (!activeReuse?.hit || jobsSeoReuse?.shouldRender(activeReuse)) {
- // Clean variant for og:title — the city-bearing probe minus any trailing
- // " · {disambiguator}". The disambig is needed in the HTML <title> for SEO
- // uniqueness, but social cards look better without the trailing metadata.
- // og:title deliberately KEEPS the city even when the <title> drops it
- // (#1932): social cards have no SERP width cap, so the richer location-
- // bearing headline is preferred there. Still, an untruncated headline can
- // exceed FB's own card-render width, which FB then hard-cuts mid-word
- // (issue #3382) — apply the same word-boundary truncateHeadline used for
- // meta descriptions, at a generous budget so #1932's city-keeping intent
- // is preserved for the vast majority of titles and only the genuine tail
- // outliers get an ellipsis instead of a mid-word FB cut.
+ // og:title: same composer as the <title>, with the room a social card has and
+ // without the token that only tells twins apart. Past 100 characters Facebook
+ // cuts mid-word (issue #3382); the composer ends on a whole phrase instead.
  const OG_TITLE_MAX_CHARS = 100;
  // The Italian Facebook job card has its own verified title translation.
  // Keep the employer's original title in the page's <title>/H1, but do not
@@ -4972,18 +4931,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const socialTitle = locale === 'it'
   ? stripLiteralMarkdownFromTitle(getItalianJobTitle(job)) || 'Offerta di lavoro'
   : localizedTitle;
- const socialTitleProbe = locale === 'it'
-  ? composeJobPageTitle(
-   socialTitle,
-   String(job.company || ''),
-   jobLocation,
-   locale,
-   undefined,
-   undefined,
-   (s) => esc(s).length,
-  )
-  : baseTitleProbe;
- const ogTitle = truncateHeadline(socialTitleProbe, OG_TITLE_MAX_CHARS);
+ const ogTitle = composeSerpJobTitle(socialTitle, String(job.company || ''), jobLocation, locale, {
+  brand: '',
+  maxChars: OG_TITLE_MAX_CHARS,
+ });
  // stripLeadingSectionLabel: crawlers flatten the source page's
  // "Descrizione/Description/Beschreibung" heading into the first sentence
  // ("Descrizione Presso la sede di Zell, …") — Google then leads the SERP
@@ -5003,6 +4954,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   title: localizedTitle,
   company: String(job.company || ''),
   location: String(job.location || getCantonDisplayLabel(perJob_cantonCode, locale)),
+  distinction: titleDistinction,
   decodedDescription: cleanDesc,
   salaryMin: job.salaryMin,
   salaryMax: job.salaryMax,
@@ -16463,13 +16415,7 @@ ${staticAnalyticsHtml}
  // reads like a job result ("Role — Company a Zell"), not like an archive
  // record. Candidate selection works on the RAW strings; only lengths are
  // measured escaped, because esc() is applied ONCE at the <title> call site.
- // The city is droppable under the same rule as the active pages
- // (noCityTitleCollisionByLocale, #1932).
  const __expiredMeasure = (s: string): number => esc(s).length;
- const __expiredCityDroppable = hasRealTitle
-  && (noCityTitleCollisionByLocale[locale].get(
-   composeSerpJobTitle(jobTitle, jobCompany, jobLocation, locale, { cityOptional: true, measureLength: __expiredMeasure }),
-  ) || 0) <= 1;
  const __expiredCompose = (disambiguator?: string, replaces?: ReadonlySet<'company' | 'city'>): string => composeSerpJobTitle(
   jobTitle,
   replaces?.has('company') ? '' : jobCompany,
@@ -16477,7 +16423,6 @@ ${staticAnalyticsHtml}
   locale,
   {
    disambiguator: combineTitleDisambiguators(expiredTitleLocaleQualifiers[locale], disambiguator),
-   cityOptional: __expiredCityDroppable,
    measureLength: __expiredMeasure,
   },
  );
@@ -16502,7 +16447,7 @@ ${staticAnalyticsHtml}
    },
    mustChange: __expiredRepeatsHeading && 'heading',
    compose: __expiredCompose,
-  })
+  }).title
   : __expiredPlainTitle;
  const pageTitle = esc(finalizeJobBoardTitle(pageTitleRaw));
 
@@ -16520,7 +16465,14 @@ ${staticAnalyticsHtml}
  const __descPlace = __descCity
   ? ` ${__descConnector} ${__descCity}${displayCanton && !__descSplit.conflict && displayCanton !== __descCity ? ` (${displayCanton})` : ''}`
   : '';
- const pageDesc = `${jobTitle}${jobCompany ? ` — ${jobCompany}` : ''}${__descPlace}. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
+ const __descRelated = `. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
+ const pageDesc = `${jobMetaIntro({
+  title: jobTitle,
+  company: jobCompany,
+  place: __descPlace,
+  joiner: ' — ',
+  maxChars: META_DESCRIPTION_MAX_CHARS - __descRelated.length,
+ })}${__descRelated}`;
 
  // Seed expired job data as window global so the SPA can render
  // rich content (title, company, description) without depending on
@@ -17391,7 +17343,7 @@ ${staticAnalyticsHtml}
  // renderer has finished reading these indexes and the cross-locale pass only
  // needs expiredJobsData, tracking and the disk-backed HTML paths.
  // - titleCollisionByLocale: active-page title probe (before after-active-pages)
- // - noCityTitleCollisionByLocale / claimedTitlesByLocale: expired renderer
+ // - claimedTitlesByLocale: expired renderer
  // - expiredFaqCache: getExpiredFaqHtml in the expired locale loop
  // - expiredBySlug / orphanGscData: expired renderer's per-slug lookup.
  //   Verified self-heal paths have their own offset keys in archiveOverflow.
@@ -17400,7 +17352,6 @@ ${staticAnalyticsHtml}
  //   emit and sitemap loops, all included in the checkpoint above.
  for (const locale of localeList) {
   titleCollisionByLocale[locale].clear();
-  noCityTitleCollisionByLocale[locale].clear();
   claimedTitlesByLocale[locale].clear();
  }
  expiredFaqCache.clear();

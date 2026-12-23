@@ -4,9 +4,9 @@
  *
  * Walks `dist/**\/*.html` and flags pages whose `<title>` still contains the
  * " (#abcdef12)" disambiguator — emitted by ogPagesPlugin.articleHashFromSlug
- * and jobsSeoPagesPlugin.buildTitleDisambiguator when the base title collides
- * with another page and we need 8 hex chars to keep the title unique for
- * the canonical-cluster filter.
+ * when the base title collides with another page — or " · rif. abcdef12", which
+ * the job pages carried until their twins were told apart by facts of the job
+ * (build-plugins/shared/jobTitleTokens.ts).
  *
  * Long-term goal: zero hashes in titles. Per-feature ratchet against
  * `data/title-no-disambig-hash-baseline.json`: counts can only go DOWN.
@@ -38,8 +38,13 @@ const resolvePath = (p) => (isAbsolute(p) ? p : join(ROOT, p));
 const NOINDEX_RE = /<meta[^>]+name=["']?robots["']?[^>]+content=["']?[^"'>]*noindex/i;
 const META_REFRESH_RE = /<meta[^>]+http-equiv=["']?refresh["']?(?=[\s/>])/i;
 const TITLE_RE = /<title[^>]*>([\s\S]*?)<\/title>/i;
-// Matches " (#" + 8 hex chars + ")". Emitted by the title-disambig path.
+// " (#abcdef12)" and " · rif. abcdef12", in the four languages. The dot before
+// the label keeps out a reference the employer wrote («(Ref. : 2026-245)»).
 const HASH_RE = /\(#[0-9a-f]{8}\)/;
+const REFERENCE_RE = / · (?:rif|ref|réf)\. [0-9a-z][0-9a-z-]*/i;
+// Event pages still end colliding titles on « · rif. <token>»
+// (eventsSeoPagesPlugin.ts): their baseline is about the first form only.
+const REFERENCE_EXEMPT_FEATURE = 'eventi';
 
 function normalizeText(raw) {
   if (!raw) return '';
@@ -86,7 +91,7 @@ export function createAuditor(opts = {}) {
       const titleMatch = html.match(TITLE_RE);
       const title = normalizeText(titleMatch?.[1] ?? '');
       if (!title) { missingTitle++; return; }
-      const m = title.match(HASH_RE);
+      const m = title.match(HASH_RE) ?? (feature === REFERENCE_EXEMPT_FEATURE ? null : title.match(REFERENCE_RE));
       if (!m) return;
       if (featureFilter && feature !== featureFilter) return;
       const locale = inferLocale(rel);
@@ -318,7 +323,7 @@ async function standalone() {
   }
 
   console.log(`audit-title-no-disambig-hash: scanned ${result.extra.scanned} HTML files in dist/ (skipped ${result.extra.skippedNoindex} noindex/redirect, ${result.extra.missingTitle} missing <title>)`);
-  console.log(`Pattern: " (#abcdef12)" disambiguator inside <title>`);
+  console.log(`Pattern: " (#abcdef12)" or " · rif. abcdef12" inside <title>`);
   console.log(`Offenders: ${result.offendersTotal} (${((result.offendersTotal / Math.max(result.extra.scanned, 1)) * 100).toFixed(1)} % of scanned)`);
 
   if (Object.keys(result.byFeature).length > 0) {

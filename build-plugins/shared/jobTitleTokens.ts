@@ -102,13 +102,16 @@ export function jobTitleTokens(facts: JobTitleFacts, locale: JobTitleLocale, tit
 }
 
 /**
- * First title nobody has taken: with one token, then with two, then numbered
+ * First title nobody has taken: with more of the role in place of the employer
+ * («Polimeccanico/a - CNC a Sursee»), with one token, with two, then numbered
  * («annuncio 2»). `compose` renders the headline with a token, leaving out the
  * part the token takes the place of. `nextNumber` keeps the count per title, so
  * a long run of equal records does not start over from 2 each time.
  */
-export function distinctJobTitle({ locale, tokens, compose, isTaken, nextNumber }: {
+export function distinctJobTitle({ locale, title, tokens, compose, isTaken, nextNumber }: {
   locale: JobTitleLocale;
+  /** The title to replace. */
+  title: string;
   tokens: readonly JobTitleToken[];
   compose: (text: string, replaces: ReadonlySet<'company' | 'city'>) => string;
   isTaken: (title: string) => boolean;
@@ -118,18 +121,20 @@ export function distinctJobTitle({ locale, tokens, compose, isTaken, nextNumber 
     chosen.map(({ text }) => text).join(' · '),
     new Set(chosen.flatMap(({ replaces }) => (replaces ? [replaces] : []))),
   );
+  const fullerRole = compose('', new Set(['company']));
+  if (fullerRole !== title && !isTaken(fullerRole)) return fullerRole;
   for (const token of tokens) {
-    const title = render(token);
-    if (!isTaken(title)) return title;
+    const candidate = render(token);
+    if (!isTaken(candidate)) return candidate;
   }
   for (let first = 0; first < tokens.length; first += 1) {
     for (let second = first + 1; second < tokens.length; second += 1) {
-      const title = render(tokens[first], tokens[second]);
-      if (!isTaken(title)) return title;
+      const candidate = render(tokens[first], tokens[second]);
+      if (!isTaken(candidate)) return candidate;
     }
   }
   for (;;) {
-    const title = render(...tokens.slice(0, 1), { text: `${ORDINAL_NOUN[locale]} ${nextNumber()}` });
-    if (!isTaken(title)) return title;
+    const candidate = render(...tokens.slice(0, 1), { text: `${ORDINAL_NOUN[locale]} ${nextNumber()}` });
+    if (!isTaken(candidate)) return candidate;
   }
 }

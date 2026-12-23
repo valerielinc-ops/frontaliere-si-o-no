@@ -652,18 +652,24 @@ export function shortEmployerName(company: string): string {
   return bare.length >= 2 ? bare : name;
 }
 
+/** A whole-word prefix without what it leaves open: «reti di», «diplomato/», «al». */
+function closedPhrase(text: string): string {
+  return peelDanglingClauseTail(text.replace(/[\s/+&]+$/, '')).replace(/[\s/+&]+$/, '');
+}
+
 /**
- * The role without what the page repeats elsewhere: brackets («(m/w/d)»,
- * «(a tempo parziale)») and the workload («80-100%»).
+ * The role without what the page repeats elsewhere: brackets («(a tempo
+ * parziale)»), the gender marker («m/w/d») and the workload («80-100%»).
  */
 function leanRole(role: string): string {
-  const lean = role
+  const lean = closedPhrase(role
     .replace(/\s*\([^()]*\)/g, '')
     .replace(/\s*\[[^[\]]*\]/g, '')
-    .replace(/[\s,]*(?:\b\d{2,3}\s*%?\s*[-–]\s*)?\b\d{2,3}\s*%/g, '')
+    .replace(/[\s,]+[mwfh]\/[mwfhd](?:\/[dxian*])?(?=$|[\s,])/gi, '')
+    .replace(/[\s,]*(?:\b(?:(?:zwischen|tra|entre|between|von|dal|de)\s+|dall['’])?\d{1,3}(?:[.,]\d{1,2})?\s*%?\s*(?:[-–]|und|bis|e|al|et|à|and|to)\s*)?\b\d{1,3}(?:[.,]\d{1,2})?\s*%/gi, '')
+    .replace(/(?:\s+[-–—|])+(?=\s+[-–—|])/g, '')
     .replace(/\s+/g, ' ')
-    .replace(/[\s,;:–—-]+$/, '')
-    .trim();
+    .trim());
   return lean.length >= MIN_PEELED_TITLE_CHARS ? lean : role;
 }
 
@@ -672,29 +678,60 @@ const ROLE_HEAD_MIN_CHARS = 15;
 function roleHead(role: string): string {
   const at = role.slice(ROLE_HEAD_MIN_CHARS)
     .search(/,\s|\s[–—|-]\s|(?<!\d)\.\s+\p{Lu}|\s(?:presso|bei|beim|chez|auprès|at)\s/u);
-  return at < 0 ? '' : role.slice(0, ROLE_HEAD_MIN_CHARS + at).trim();
+  return at < 0 ? '' : closedPhrase(role.slice(0, ROLE_HEAD_MIN_CHARS + at));
+}
+
+/** A lowercase German word, or an Italian or French adjective that comes first: the noun is still missing. */
+const ADJECTIVE_BEFORE_NOUN = /^(?:\p{Ll}+(?:e|en|er|es|em)|nuov[oaie]|grand[ei]|divers[ie]|vari[ae]?|piccol[oaie]|alt[oaie]|prim[oaie]|propri[oaie]?|ottim[oaie]|nouve(?:au|aux|lle|lles)|petite?s?|différente?s?|hautes?)$/u;
+const PHRASE_OPENER = /^(?:[^\p{L}\p{N}]|(?:dell|nell|all|dall|sull|d|l)['’])/iu;
+/**
+ * The longest beginning of the role that fits and reads as a role on its own:
+ * it stops before a preposition, a conjunction or a separator, never between an
+ * adjective and its noun («Elettricista di montaggio per nuove»). When that
+ * loses most of what a plain whole-word cut keeps («Apprendistato 2027» of
+ * «Apprendistato 2027 come Mediamatico…»), the whole-word cut wins. '' when not
+ * even the first word fits.
+ */
+function roleBeginning(role: string, fits: (beginning: string) => boolean): string {
+  const words = role.split(' ');
+  let wholeWords = '';
+  for (let end = words.length; end > 0; end -= 1) {
+    const last = words[end - 1];
+    // «Neu- und Umbauten»: half a compound is not a word.
+    if (/\p{L}[-–]$/u.test(last) || TRAILING_STOPWORDS.has(last.toLowerCase())) continue;
+    const cut = words.slice(0, end).join(' ');
+    if (!fits(cut)) continue;
+    const beginning = closedPhrase(cut);
+    if (!beginning || !fits(beginning)) continue;
+    if (wholeWords && beginning.length < wholeWords.length * 0.6) break;
+    const next = words[end] ?? '-';
+    if (PHRASE_OPENER.test(next) || TRAILING_STOPWORDS.has(next.toLowerCase()) || /[,;:/]$/.test(last)) return beginning;
+    if (!wholeWords && !ADJECTIVE_BEFORE_NOUN.test(last)) wholeWords = beginning;
+  }
+  return wholeWords;
+}
+
+/** Does `text` say `word` as a word of its own? Case-insensitive. */
+function says(text: string, word: string): boolean {
+  const at = word ? text.toLowerCase().indexOf(word.toLowerCase()) : -1;
+  return at >= 0 && !/[\p{L}\p{N}]/u.test(`${text[at - 1] ?? ' '}${text[at + word.length] ?? ' '}`);
+}
+
+/** The role in the fullest wording that fits: whole, or its longest readable beginning. */
+export function fittingRole(role: string, fits: (role: string) => boolean): string {
+  return fits(role) ? role : roleBeginning(leanRole(role), fits);
 }
 
 /** Options for {@link composeSerpJobTitle}. */
 export interface SerpJobTitleOptions {
   /**
-   * Human-readable uniqueness token (e.g. "80%", "CHF 60-75k", "apr 2027",
-   * "rif. a1b2c3d4"). Rendered as ` · ${token}` and ALWAYS kept inside the
+   * Human-readable uniqueness token (e.g. "80%", "CHF 60-75k", "12 dic 2026").
+   * Rendered as ` · ${token}` and ALWAYS kept inside the
    * cap — the headline shrinks around it, never the other way round.
    */
   disambiguator?: string;
   brand?: string;
   maxChars?: number;
-  /**
-   * When `true`, a role too long for the title keeps the whole budget instead
-   * of leaving room for the city. The city still wins whenever it fits.
-   *
-   * Callers may opt in ONLY when they have proven, at the corpus level, that
-   * the title without its city is unique in the locale (audit:title-uniqueness
-   * is a hard deploy gate). See `noCityTitleCollisionByLocale` in
-   * build-plugins/jobsSeoPagesPlugin.ts (#1932).
-   */
-  cityOptional?: boolean;
   /**
    * Length function used for the FINAL brand-decision (mirrors
    * {@link buildTitleWithBrand}'s `measureLength` param). Default raw
@@ -712,19 +749,18 @@ export interface SerpJobTitleOptions {
 /**
  * Compose the SERP <title> of a job page: role, employer, city.
  *
- * About 60 characters show in the results, so what does not fit gives way in
- * this order: brand, full employer name, employer, brackets and workload of the
- * role, office or unit after the role, city. The FIRST candidate that fits wins:
+ * About 60 characters show in the results: the FIRST candidate that fits wins.
  *
- *   1. "{role} — {company} {conn} {city}"
- *   2. "{role} — {short company} {conn} {city}"
- *   3. "{role} {conn} {city}"
- *      … then 1-3 again with the lean role, then with the head of the role
- *   4. "{role} — {company}", "{role} — {short company}", "{role}"  (no city)
- *   5. role cut at the last whole word + " {conn} {city}"
+ *   1. "{role} — {company} {conn} {city}", then with the short company
+ *   2. the same with the lean role (no brackets, no workload)
+ *   3. "{role} {conn} {city}", then the lean role
+ *   4. "{head of the role} — {company} {conn} {city}"
+ *   5. "{beginning of the role} {conn} {city}", see roleBeginning
+ *   6. the same without the city, when the city leaves no room for the role
  *
  * The city goes last: it carries the local query ("<role> <città>") and keeps a
- * role open in N towns from collapsing into N equal titles.
+ * role open in N towns from collapsing into N equal titles. It is not repeated
+ * when the role or the employer already says it («agenzia generale Zug»).
  *
  * Never an ellipsis: a cut title ends on a whole word. Never the exact heading
  * of the page, which is "{role} — {company}" (audit:h1-title-duplicates): the
@@ -749,7 +785,8 @@ export function composeSerpJobTitle(
 ): string {
   const brand = options.brand ?? TITLE_BRAND_SUFFIX;
   const maxChars = options.maxChars ?? TITLE_MAX_CHARS;
-  const role = String(jobTitle || '').trim().replace(/\s+/g, ' ');
+  // Zero-width break hints would pass for letters in the comparisons below.
+  const role = String(jobTitle || '').replace(/[\u200B\u2060\uFEFF]/g, '').trim().replace(/\s+/g, ' ');
   const cleanCompany = String(company || '').trim();
   const shortCompany = shortEmployerName(cleanCompany);
   const cleanCity = String(city || '').trim();
@@ -765,28 +802,19 @@ export function composeSerpJobTitle(
   const heading = cleanCompany ? `${role} — ${cleanCompany}`.toLowerCase() : '';
   const lean = leanRole(role);
   const cityTail = cleanCity ? ` ${connector} ${cleanCity}` : '';
-  const withCity = (name: string): string[] => (name && cityTail ? [
-    cleanCompany ? `${name} — ${cleanCompany}${cityTail}` : '',
-    cleanCompany ? `${name} — ${shortCompany}${cityTail}` : '',
-    `${name}${cityTail}`,
-  ] : []);
-  const candidates = [
-    ...[...new Set([role, lean, roleHead(lean)])].flatMap(withCity),
-    ...(cleanCompany ? [`${role} — ${cleanCompany}`, `${role} — ${shortCompany}`] : []),
-    role,
-    lean,
-  ].filter(Boolean);
-  const chosen = candidates.find((candidate) => fits(candidate) && finish(candidate).toLowerCase() !== heading);
+  const placed = (name: string): string => (says(name, cleanCity) ? name : `${name}${cityTail}`);
+  const usable = (headline: string): boolean => fits(headline) && finish(headline).toLowerCase() !== heading;
+  const employers = cleanCompany ? [...new Set([cleanCompany, shortCompany])] : [];
+  const withEmployer = (name: string): string[] => (name ? employers.map((employer) => placed(`${name} — ${employer}`)) : []);
+  const chosen = [
+    ...withEmployer(role), ...withEmployer(lean), placed(role), placed(lean), ...withEmployer(roleHead(lean)),
+  ].find(usable);
   if (chosen) return finish(chosen);
-
-  // The role alone is too long. The city keeps its place unless it is droppable
-  // or malformed (crawler body text leaked into the field), that is when it
-  // leaves less than 12 characters to the role.
-  const keepsCity = !options.cityOptional && fits(`${lean.slice(0, 12)}${cityTail}`);
-  const tail = keepsCity ? cityTail : '';
-  for (let budget = Math.min(lean.length, maxChars); budget >= 1; budget -= 1) {
-    const cut = truncateClauseAware(lean, budget, budget, true);
-    if (cut && fits(`${cut}${tail}`)) return finish(`${cut}${tail}`);
+  // A malformed city (crawler body text leaked into the field) leaves nothing to
+  // the role: the second pass drops it.
+  for (const withTail of [placed, (name: string): string => name]) {
+    const beginning = roleBeginning(lean, (name) => usable(withTail(name)));
+    if (beginning) return finish(withTail(beginning));
   }
   return finish(truncateHeadlineToMeasuredBudget(role, maxChars, (value) => measureLength(`${value}${disamb}`)));
 }
@@ -795,12 +823,9 @@ export function composeSerpJobTitle(
  * Build a job-detail <title> headline that PREFERS the offer location over the
  * brand suffix. Thin wrapper over {@link composeSerpJobTitle} (no
  * disambiguator) kept for the SPA call sites (services/seoService.ts,
- * components/community/JobBoard.tsx) — the SSG composer additionally appends
- * a collision disambiguator AND may drop the city on non-colliding pages
- * (`cityOptional`, #1932), so SPA and static titles match for most
- * non-colliding jobs and diverge by the ` · token` suffix on colliding ones
- * or by a dropped city on overflow-prone unique ones. The indexed <title> is
- * the static SSG HTML; the SPA keeps the city (no corpus map at runtime).
+ * components/community/JobBoard.tsx): SPA and static titles match, except for
+ * the ` · token` the static page adds when another job has the same title. The
+ * indexed <title> is the static SSG HTML.
  * Callers must apply their own multi-location guard before passing
  * `city` (the blob "ganz Schweiz" etc. must not become a city token).
  */
