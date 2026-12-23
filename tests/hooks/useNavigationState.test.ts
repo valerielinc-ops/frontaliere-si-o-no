@@ -384,6 +384,16 @@ describe('useNavigationState', () => {
       expect(unlockAchievement).toHaveBeenCalledWith('pension_planner');
     });
 
+    it('opens the job board root from an open posting', () => {
+      const { result } = renderHook(() => useNavigationState());
+      act(() => { result.current.setJobSlug('software-engineer-lugano'); });
+
+      act(() => { result.current.handleTabChange('job-board'); });
+
+      expect(result.current.jobSlug).toBeNull();
+      expect(pushRoute).toHaveBeenLastCalledWith({ activeTab: 'job-board' });
+    });
+
     it('clears seoLanding when navigating away from calculator', () => {
       const { result } = renderHook(() => useNavigationState());
 
