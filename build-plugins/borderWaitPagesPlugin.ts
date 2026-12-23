@@ -103,6 +103,7 @@ import {
   buildTitleWithBrand,
   TITLE_MAX_CHARS,
   truncateToClauseNonEmpty,
+  META_DESCRIPTION_MAX_CHARS,
 } from './shared/titleSuffix';
 import {
   DECISION_MOMENT_NEXT_ACTION_ATTRIBUTE,
@@ -684,6 +685,36 @@ function observationBadge(value: string | null | undefined, locale: BorderWaitLo
   const formatted = formatSourceDate(value, locale, today);
   if (!formatted) return copy.missing;
   return `${copy.snapshot}: ${formatted}${borderReadingState(value, today) === 'stale' ? ` · ${copy.stale}` : ''}`;
+}
+
+/**
+ * What a crossing page gives whoever opens it: the search result and the lede.
+ *
+ * Never the reading of the build. The browser refreshes it on the page, a search
+ * result cannot: Google showed 640 pages as «Dato scaduto», with the date of the
+ * last build. Names only the sections this page has.
+ */
+export function buildBorderWaitLeafDescription(
+  locale: BorderWaitLocale,
+  crossingLabel: string,
+  has: { webcam: boolean; hourly: boolean; nearby: boolean },
+): string {
+  const copy: Record<BorderWaitLocale, { lead: string; webcam: string; hourly: string; nearby: string; and: string }> = {
+    it: { lead: `Quanta coda c’è alla dogana ${crossingLabel}: minuti di attesa con l’ora della misura`, webcam: 'webcam', hourly: 'orari più scorrevoli', nearby: 'valichi vicini a confronto', and: 'e' },
+    en: { lead: `How long is the queue at the ${crossingLabel} border crossing: wait in minutes, time of the reading`, webcam: 'webcam', hourly: 'quietest hours', nearby: 'nearby crossings', and: 'and' },
+    de: { lead: `Wie lang ist der Stau am Grenzübergang ${crossingLabel}: Wartezeit in Minuten mit Messzeit`, webcam: 'Webcam', hourly: 'ruhigste Zeiten', nearby: 'nahe Übergänge', and: 'und' },
+    fr: { lead: `Quelle attente à la douane ${crossingLabel} : minutes et heure de la mesure`, webcam: 'webcam', hourly: 'heures les plus calmes', nearby: 'postes voisins comparés', and: 'et' },
+  };
+  const { lead, and, ...sections } = copy[locale];
+  const named = (['webcam', 'hourly', 'nearby'] as const).filter((key) => has[key]).map((key) => sections[key]);
+  // A long crossing name leaves less room: drop a section, never cut the sentence.
+  for (; named.length > 0; named.pop()) {
+    const text = named.length > 1
+      ? `${lead}, ${named.slice(0, -1).join(', ')} ${and} ${named.at(-1)}.`
+      : `${lead} ${and} ${named[0]}.`;
+    if (text.length <= META_DESCRIPTION_MAX_CHARS) return text;
+  }
+  return `${lead}.`;
 }
 
 function sourceLink(source: WaitSource, label: string): string {
@@ -2113,9 +2144,15 @@ function renderLeafPage(inp: LeafInputs): string {
 
   // Content pieces
   let h1 = copy.leafH1(crossingDisplay, dateStamp);
+  const description = buildBorderWaitLeafDescription(locale, crossingDisplay, {
+    webcam: Boolean(reg?.webcams?.length),
+    hourly: hasWeekly && bestHour !== worstHour,
+    nearby: getBorderComparisonCandidates(crossing).length > 0,
+  });
+  // The dated reading is in the card right below, with its own time.
   const intro = readingState === 'live'
     ? copy.intro(crossingDisplay, statusWord, formatSourceDate(snapshot?.lastUpdate, locale, today)!)
-    : `${crossingDisplay}: ${observationBadge(snapshot?.lastUpdate, locale, today)}.`;
+    : description;
   // «Passa ora» is a present-tense claim: the hydration swaps it to the
   // variant of the live reading's tone (same thresholds as the status tile).
   const adviceTemplates: Record<string, string> = {
@@ -2380,7 +2417,7 @@ function renderLeafPage(inp: LeafInputs): string {
     '@type': 'WebPage',
     name: h1,
     url: canonicalUrl,
-    description: intro,
+    description,
     inLanguage: locale,
     ...(observedAt ? { dateModified: observedAt } : {}),
   });
@@ -2392,7 +2429,7 @@ function renderLeafPage(inp: LeafInputs): string {
         '@type': 'Place',
         '@id': `${canonicalUrl}#place`,
         name: crossingDisplay,
-        description: intro,
+        description,
         url: canonicalUrl,
         address: {
           '@type': 'PostalAddress',
@@ -2483,9 +2520,6 @@ function renderLeafPage(inp: LeafInputs): string {
   const title = buildTitleWithBrand(titleH1);
   // Differentiate H1 from <title> after brand-strip (audit:h1-title-duplicates).
   h1 = differentiateH1FromTitle(h1, title, locale);
-  // No 180-char pre-cut: clampMetaDescription (150) always won, so this only
-  // handed it a string already broken mid-word. Let it do the clause-aware cut.
-  const description = intro;
 
   // Related-links helper context
   const relatedCtx = {

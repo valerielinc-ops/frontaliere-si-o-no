@@ -39,6 +39,7 @@ import {
   generateBorderWaitArchives,
   generateBorderWaitPages,
   buildEmbedWidgetSnapshot,
+  buildBorderWaitLeafDescription,
   buildBorderWaitLeafTitle,
   renderFastestCrossingCard,
   type BorderWaitCurrent,
@@ -231,6 +232,41 @@ describe('borderWaitPagesPlugin — page generation', () => {
 
   const today = new Date('2026-04-21T06:00:00.000Z');
   const pages = generateBorderWaitPages({ current: MINIMAL_CURRENT, history: [], today });
+
+  it('describes a crossing page the same way whatever the reading of the build, in every language', () => {
+    const descriptionOf = (html: string) => /<meta name="?description"? content="([^"]*)"/.exec(html)?.[1] ?? '';
+    // A day later the same readings are out of date.
+    const later = generateBorderWaitPages({ current: MINIMAL_CURRENT, history: [], today: new Date(today.getTime() + 86_400_000) });
+    for (const locale of BORDER_WAIT_LOCALES) {
+      const seen = new Set<string>();
+      for (const crossing of BORDER_WAIT_CROSSINGS) {
+        const route = buildOggiPath(locale, crossing);
+        const description = descriptionOf(pages[route]);
+        expect(description).toBe(descriptionOf(later[route]));
+        expect(description).not.toMatch(/\d{1,2}:\d{2}|20\d{2}|scaduto|outdated|veraltet|périmée|…/i);
+        seen.add(description);
+      }
+      expect(seen.size).toBe(BORDER_WAIT_CROSSINGS.length);
+    }
+    // The lede of an old reading says what the page gives; the card keeps its date.
+    const stale = later[buildOggiPath('it', 'gaggiolo')];
+    expect(/<h1[\s\S]*?<\/header>/.exec(stale)?.[0]).toContain('Quanta coda c’è alla dogana Gaggiolo');
+    expect(stale).toContain('Dato scaduto');
+  });
+
+  it('names in the description only the sections the page has, within the length of a search result', () => {
+    const name = BORDER_CROSSING_DISPLAY['chiasso-brogeda'];
+    expect(buildBorderWaitLeafDescription('it', name, { webcam: true, hourly: true, nearby: true }))
+      .toBe('Quanta coda c’è alla dogana Chiasso Brogeda: minuti di attesa con l’ora della misura, webcam, orari più scorrevoli e valichi vicini a confronto.');
+    expect(buildBorderWaitLeafDescription('it', name, { webcam: false, hourly: false, nearby: true })).not.toMatch(/webcam|orari/);
+    for (const locale of BORDER_WAIT_LOCALES) {
+      for (const crossing of BORDER_WAIT_CROSSINGS) {
+        const text = buildBorderWaitLeafDescription(locale, BORDER_CROSSING_DISPLAY[crossing], { webcam: true, hourly: true, nearby: true });
+        expect(text.length).toBeLessThanOrEqual(150);
+        expect(text).toMatch(/\.$/);
+      }
+    }
+  });
 
   it('describes Swiss checkpoints without foreign locality or unsupported tourism/coverage claims', () => {
     let places = 0;
