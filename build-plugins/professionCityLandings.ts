@@ -348,12 +348,12 @@ const BRIDGE_COPY: Record<ProfessionLocale, BridgeCopy> = {
   },
   de: {
     title: (r, c) => `${r}-Stellen in ${c}`,
-    body: (r, c) => `In ${c} gibt es derzeit nicht genug aktive ${r}-Stellen fur eine eigene Seite. Alle aktiven Stellen in ${c} ansehen.`,
+    body: (r, c) => `In ${c} gibt es derzeit nicht genug aktive ${r}-Stellen für eine eigene Seite. Alle aktiven Stellen in ${c} ansehen.`,
     cta: (c) => `Zu den Stellen in ${c}`,
   },
   fr: {
     title: (r, c) => `Emplois ${r} à ${c}`,
-    body: (r, c) => `Il n'y a pas assez d'offres actives pour ${r} à ${c} pour une page dediee actuellement. Consultez toutes les offres actives à ${c}.`,
+    body: (r, c) => `Il n'y a pas assez d'offres actives pour ${r} à ${c} pour une page dédiée actuellement. Consultez toutes les offres actives à ${c}.`,
     cta: (c) => `Voir les offres à ${c}`,
   },
 };
