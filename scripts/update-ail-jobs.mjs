@@ -529,7 +529,7 @@ export async function fetchAilJobs() {
  * carries the application id: the shared writer keys slugs, history and dates
  * on `url`, so with the careers page there every new vacancy took over the
  * address of the one before it. From June to November 2026 one address,
- * `project-manager-delle-comunicazione-ail-lugano`, showed in turn five
+ * `project-manager-delle-comunicazione-ail-lugano`, showed in turn nine
  * different vacancies, none of them a project manager in communication
  * (issue 22758).
  *
