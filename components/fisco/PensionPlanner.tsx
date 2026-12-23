@@ -6,6 +6,7 @@ import { useTranslation } from '@/services/i18n';
 import DataFreshness from '@/components/shared/DataFreshness';
 import { AVS_FULL_CONTRIBUTION_YEARS, AVS_MAX_MONTHLY_CHF, LPP_MIN_CONVERSION_RATE } from '@/services/pensionParameters';
 import { lazyRetry } from '@/services/lazyRetry';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 const LeadMagnetCTA = lazyRetry(() => import('@/components/shared/LeadMagnetCTA'));
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 
@@ -166,10 +167,10 @@ const PensionPlanner: React.FC<{ userProfile?: UserProfileData | null }> = ({ us
  <div className="space-y-6 pb-12">
  {/* Header */}
  <div className="text-center space-y-3 mb-8">
- <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-success flex items-center justify-center gap-3">
+ <ToolTitle className="text-3xl sm:text-4xl font-extrabold font-display text-success flex items-center justify-center gap-3">
  <PiggyBank size={28} className="text-success" />
  {t('pension.title')}
- </h1>
+ </ToolTitle>
  <p className="text-subtle max-w-2xl mx-auto">
  {t('pension.subtitle')}
  </p>

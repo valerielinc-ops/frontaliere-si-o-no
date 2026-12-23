@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import { useTranslation } from '@/services/i18n';
 import { Building2, ExternalLink, Shield, Scale, Users, Phone, Mail, ChevronRight } from 'lucide-react';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 interface UnionInfo {
  name: string;
@@ -165,9 +166,9 @@ export default function Sindacati() {
  <Scale size={16} />
  Sindacati per Frontalieri
  </div>
- <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-heading">
+ <ToolTitle className="text-2xl sm:text-3xl font-extrabold font-display text-heading">
  Sindacati Svizzera e Italia per Frontalieri
- </h1>
+ </ToolTitle>
  <p className="mt-2 text-subtle max-w-2xl mx-auto">
  Confronta i principali sindacati svizzeri e italiani: servizi, costi, sedi in Ticino e zone di confine. Scopri quale sindacato tutela meglio i tuoi diritti da lavoratore frontaliere.
  </p>

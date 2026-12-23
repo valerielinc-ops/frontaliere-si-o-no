@@ -9,6 +9,7 @@ import {
   waitForInitialPaintOpportunity,
 } from './services/initialPaintBootstrap';
 import type { StaticFallbackKind } from './services/staticFallbackHandoff';
+import { pageTextsReady, urlLocaleReady } from './services/urlLocaleReady';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -105,6 +106,24 @@ const waitForAsyncStylesheet = async () => {
  cssLink.addEventListener('load', () => resolve(), { once: true });
  setTimeout(resolve, 3000);
  });
+};
+
+/**
+ * The served pages ask for no web font for their text, so the browser only
+ * fetched Inter when the entry stylesheet set it, and the text kept on screen
+ * by the static frame wrapped twice: in the fallback, then in Inter (a line
+ * less in the header of an offer, CLS 0.09). Fetched ahead, it wraps once.
+ */
+const BODY_FONT_WAIT_MS = 1000;
+const loadBodyFont = async (): Promise<void> => {
+ try {
+ await Promise.race([
+ document.fonts.load('1rem Inter'),
+ new Promise<void>((resolve) => { setTimeout(resolve, BODY_FONT_WAIT_MS); }),
+ ]);
+ } catch {
+ // No font loading API, or the file is unreachable: the fallback stays.
+ }
 };
 
 /**
@@ -205,7 +224,8 @@ const bootstrapApp = async () => {
  // services/domReconciliationGuard.ts.
  installDomReconciliationGuard();
 
- const root = ReactDOM.createRoot(rootElement);
+ // Where React renders: a new `#root` on the pages whose served copy keeps its place.
+ let appRoot: HTMLElement = rootElement;
  if (maybeHandleCvDownload()) return;
 
  let mounted = false;
@@ -215,12 +235,15 @@ const bootstrapApp = async () => {
 
  let staticPage = hasStaticContent();
  let keepStaticRootVisible = false;
+ let hasStaticFrame = false;
+ let toolTexts: Promise<void> | null = null;
  // Let the browser present the static HTML once before anything below can
  // hide it (adoption into #root + opacity crossfade). Started now so the wait
  // overlaps the App chunk download; awaited right before the first hide.
  // Without it the hide could win the race against the first frame and the
  // page stayed blank until React rendered (issue 11666).
  const staticFirstPaint = staticHandoff.waitForStaticFirstPaint();
+ const bodyFont = loadBodyFont();
 
  const [{ default: RootPage }, { ChunkLoadErrorBoundary }, i18n] = await Promise.all([
  import('./App'),
@@ -247,6 +270,7 @@ const bootstrapApp = async () => {
  hasJobBoardPreRenderedPaintContent()
    ? import('@/components/community/JobBoard').catch(() => null)
    : Promise.resolve(null),
+ urlLocaleReady(window.location.pathname),
  ]);
 
  if (homeCritical && i18n) {
@@ -275,8 +299,11 @@ const bootstrapApp = async () => {
  try {
    const fallback = document.querySelector<HTMLElement>('main.seo-static-content, main.cluster-seo-prose');
    keepStaticRootVisible = staticHandoff.shouldKeepStaticRootVisible(fallback);
-   const { parsePath } = await import('./services/router');
-   const parsedRoute = parsePath(window.location.pathname).route;
+   const [{ parsePath, buildPath }, staticPageFrame] = await Promise.all([
+     import('./services/router'),
+     import('./services/staticPageFrame'),
+   ]);
+   const { route: parsedRoute, locale, notFoundPath } = parsePath(window.location.pathname);
    const keepJobBoardSnapshotOutsideRoot = parsedRoute.activeTab === 'job-board'
      || shouldWaitForJobBoardLcp(window.innerWidth);
    const fallbackKind: StaticFallbackKind = fallback?.querySelector('article.ft-blog-article')
@@ -326,6 +353,27 @@ const bootstrapApp = async () => {
          }
        }
      }
+
+   // Read what the served page shows before React clears #root: App.tsx mounts
+   // the same H1, copy and lists back in its first commit, so nothing has to
+   // fade out and nothing disappears.
+   if (!notFoundPath) {
+     // Section indexes open their default tool, whose own URL replaces theirs.
+     const frame = staticPageFrame.captureStaticPageFrame(
+       rootElement, parsedRoute, window.location.pathname, buildPath(parsedRoute, locale),
+     );
+     if (frame) {
+       hasStaticFrame = true;
+       if (frame.kind === 'tool') toolTexts = pageTextsReady(window.location.pathname);
+       keepStaticRootVisible = true;
+     } else if (parsedRoute.staticOverlay) {
+       const released = staticPageFrame.releaseStaticMainFromRoot(rootElement);
+       if (released) {
+         appRoot = released;
+         staticPage = false;
+       }
+     }
+   }
  } catch {
   /* router/DOM edge case — fall through to existing handling */
  }
@@ -371,22 +419,28 @@ const bootstrapApp = async () => {
  // for the async entry CSS to flip BEFORE React renders so the header/footer
  // shell never paints without its stylesheet. On static pages (job detail)
  // the 80ms fade-out already covers the gap — wait after render instead so
- // the fade-in reveals fully-styled React content.
- if (!homeCritical && !staticPage) {
+ // the fade-in reveals fully-styled React content. A page that keeps its
+ // static frame has no fade: it waits here, with the served content on screen.
+ if (!homeCritical && (!staticPage || hasStaticFrame)) {
  await waitForAsyncStylesheet();
+ }
+ if (hasStaticFrame) {
+ await Promise.all([bodyFont, toolTexts]);
+ (await import('./services/staticPageFrame')).measureStaticAds();
  }
 
  // The calculator index shows its salary examples before the app does: keep
  // that node on the page until the app has drawn the same table.
  staticHandoff.holdStaticNodeOutsideRoot(rootElement, '#fiscal-examples-2026');
 
+ const root = ReactDOM.createRoot(appRoot);
  root.render(React.createElement(
    React.StrictMode,
    null,
    React.createElement(ChunkLoadErrorBoundary, null, React.createElement(RootPage)),
  ));
 
- if (!homeCritical && staticPage) {
+ if (!homeCritical && staticPage && !hasStaticFrame) {
  await waitForAsyncStylesheet();
  }
 

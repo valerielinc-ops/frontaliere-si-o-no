@@ -6,6 +6,7 @@ import { useNavigation } from '@/services/NavigationContext';
 import { useTabContent } from '@/services/TabContentContext';
 import { buildPath, type GuidaSubTab } from '@/services/router';
 import DataFreshness from '@/components/shared/DataFreshness';
+import { TitledSection } from '@/components/shared/StaticPageFrame';
 import '@/components/guide/guideDossier.css';
 
 const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'));
@@ -326,6 +327,7 @@ export default function GuidaTabContent() {
 
  return (
  <div className="guide-dossier-page guide-dossier-runtime mx-auto space-y-8">
+ <TitledSection title={(
  <div data-speakable>
  {coverVisual ? (
  <header className="guide-dossier-hero">
@@ -356,6 +358,7 @@ export default function GuidaTabContent() {
  )}
   {guideIndex && <GuideDossierIndexMap data={guideIndex} />}
  </div>
+ )}>
  <DataFreshness dateKind="reviewed" source={t('freshness.source.ufficiMigrazione')} sourceUrl="https://www.sem.admin.ch/" variant="badge" />
  <Suspense fallback={<div className="min-h-[44px]" />}>
  <SeoContentBlock context="guida" titleOverride={isGuideIndexPage ? GUIDE_INDEX_SEO_HEADINGS[locale] : undefined} />
@@ -384,6 +387,7 @@ export default function GuidaTabContent() {
  <Suspense fallback={null}>
  <AdSenseBanner adSlot={AD_SLOTS.ARTICLE_END_MULTIPLEX.slot} adFormat={AD_SLOTS.ARTICLE_END_MULTIPLEX.format} className="mt-8 mb-4" />
  </Suspense>
+ </TitledSection>
  </div>
  );
 }

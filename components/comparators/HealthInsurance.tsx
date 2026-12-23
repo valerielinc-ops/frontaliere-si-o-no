@@ -12,6 +12,7 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 
 import DataFreshness from '@/components/shared/DataFreshness';
 import { euMonthlyPremium, statutoryEuFranchise, isCurrentEuPremiumSnapshot, domesticMonthlyPremium, domesticAgeClass, isCurrentDomesticPremiumSnapshot, type DomesticHealthPremiumsData, type EuHealthPremiums, type EuHealthInsurer, type HealthResidence, EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, euComparisonYears, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '@/services/healthPremiumResidency';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 type InsuranceModel = 'standard' | 'hmo' | 'hausarzt' | 'telmed' | 'praxis' | 'tel_dig' | 'pharm' | 'flex';
 type AgeGroup = '0-18' | '19-25' | '26+';
@@ -288,7 +289,7 @@ const HealthInsurance: React.FC = () => {
  <div className="bg-gradient-to-br from-danger-strong to-danger-strong-hover rounded-2xl p-5 sm:p-8 text-on-accent">
  <div className="flex items-center gap-3 mb-3">
  <Heart size={28} />
- <h1 className="text-2xl sm:text-3xl font-bold font-display">{t('health.title')}</h1>
+ <ToolTitle className="text-2xl sm:text-3xl font-bold font-display">{t('health.title')}</ToolTitle>
  </div>
  <p className="text-on-accent text-base sm:text-lg">
  {t(isItaly ? 'health.residence.italyIntro' : 'health.residence.swissIntro')}{isItaly ? (premiumSummary ? ` (${premiumSummary.year})` : '') : ` (${data?.year ?? premiumYear})`}

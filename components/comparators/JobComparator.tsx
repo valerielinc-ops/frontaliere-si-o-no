@@ -9,6 +9,7 @@ import { Analytics } from '@/services/analytics';
 import { DEFAULT_INPUTS } from '@/constants';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { useTranslation } from '@/services/i18n';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 interface JobOffer {
  id: string;
@@ -145,7 +146,7 @@ const JobComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ use
  <div className="pb-6 border-b-2 border-warning-border">
  <div className="flex items-center gap-3 mb-3">
  <Briefcase size={28} className="text-warning" />
- <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-heading">{t('jobs.title')}</h1>
+ <ToolTitle className="text-3xl sm:text-4xl font-extrabold font-display text-heading">{t('jobs.title')}</ToolTitle>
  </div>
  <p className="text-lg text-muted">{t('jobs.subtitle')}</p>
  </div>

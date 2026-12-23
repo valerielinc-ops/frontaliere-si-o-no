@@ -12,6 +12,7 @@ import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from '@/services/pe
 import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { BONUS_CHILDREN_MAX, BONUS_CHILDREN_MIN, parseProfileChildren } from './bonusProfilePrefill';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 // Swiss social deduction rates from shared constants
 const AVS_RATE = DEFAULT_TECH_PARAMS.avsRate;
@@ -283,7 +284,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  <FileText size={16} />
  {t('strumenti.payslip')}
  </div>
- <h1 className="text-2xl sm:text-3xl font-bold font-display text-strong">{t('payslip.title')}</h1>
+ <ToolTitle className="text-2xl sm:text-3xl font-bold font-display text-strong">{t('payslip.title')}</ToolTitle>
  <p className="text-subtle mt-2 max-w-2xl mx-auto">{t('payslip.subtitle')}</p>
  </div>
 
