@@ -47,6 +47,7 @@ export const PUBLIC_EMPLOYERS: Readonly<Record<string, PublicEmployer>> = {
   agroscope: single('confederation', null, 'Agroscope'),
 
   'amministrazione-cantonale-ti': single('canton', 'TI', 'Amministrazione Cantonale Ticino'),
+  'canton-du-jura': single('canton', 'JU', 'Canton du Jura'),
   'canton-valais': {
     kind: 'canton',
     canton: 'VS',
@@ -57,6 +58,7 @@ export const PUBLIC_EMPLOYERS: Readonly<Record<string, PublicEmployer>> = {
     canton: 'FR',
     names: names('Canton Friburgo', 'Canton of Fribourg', 'Staat Freiburg', 'État de Fribourg'),
   },
+  'etat-de-geneve': single('canton', 'GE', 'État de Genève'),
   'etat-de-vaud': single('canton', 'VD', 'État de Vaud'),
   'kanton-aargau': single('canton', 'AG', 'Kanton Aargau'),
   'kanton-appenzell-ausserrhoden': single('canton', 'AR', 'Kanton Appenzell Ausserrhoden'),
@@ -75,6 +77,7 @@ export const PUBLIC_EMPLOYERS: Readonly<Record<string, PublicEmployer>> = {
   'kanton-nidwalden': single('canton', 'NW', 'Kanton Nidwalden'),
   'kanton-solothurn': single('canton', 'SO', 'Kanton Solothurn'),
   'kanton-st-gallen': single('canton', 'SG', 'Kanton St. Gallen'),
+  'kanton-uri': single('canton', 'UR', 'Kanton Uri'),
   'kanton-zuerich': single('canton', 'ZH', 'Kanton Zürich'),
   'prospective-kanton-schwyz': single('canton', 'SZ', 'Kanton Schwyz'),
   'prospective-kanton-zug': single('canton', 'ZG', 'Kanton Zug'),
@@ -88,7 +91,9 @@ export const PUBLIC_EMPLOYERS: Readonly<Record<string, PublicEmployer>> = {
   'stadt-chur': single('municipality', 'GR', 'Stadt Chur'),
   'stadt-luzern': single('municipality', 'LU', 'Stadt Luzern'),
   'stadt-schaffhausen': single('municipality', 'SH', 'Stadt Schaffhausen'),
+  'stadt-thun': single('municipality', 'BE', 'Stadt Thun'),
   'stadt-winterthur': single('municipality', 'ZH', 'Stadt Winterthur'),
+  'stadt-zug': single('municipality', 'ZG', 'Stadt Zug'),
   'stadt-zuerich': single('municipality', 'ZH', 'Stadt Zürich'),
 
   'policelavaux-ch': single('police', 'VD', 'Police Lavaux'),

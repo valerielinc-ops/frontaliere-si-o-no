@@ -97,6 +97,22 @@ export function isoSourceDate(raw) {
   return date.getUTCMonth() === Number(month) - 1 ? date.toISOString().slice(0, 10) : '';
 }
 
+const MONTHS = [
+  'januar janvier', 'februar février', 'märz mars', 'april avril', 'mai', 'juni juin',
+  'juli juillet', 'august août', 'september septembre', 'oktober octobre', 'november novembre', 'dezember décembre',
+].map((names) => names.split(' '));
+
+/** `YYYY-MM-DD` from a text that opens with a German or French written date, else the numeric forms. */
+export function writtenSourceDate(raw) {
+  const value = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  const written = /^(\d{1,2})(?:\.|er)? ?(\p{L}+) (\d{4})/u.exec(value);
+  if (written) {
+    const month = MONTHS.findIndex((names) => names.includes(written[2].toLowerCase()));
+    return month < 0 ? '' : isoSourceDate(`${written[1]}.${month + 1}.${written[3]}`);
+  }
+  return isoSourceDate(/^\d{1,2}\.\d{1,2}\.\d{4}/.exec(value)?.[0] ?? value);
+}
+
 /**
  * The workload the source states, from the first text that carries one. Only
  * pass the title and the source's own workload field: a percentage in the body
