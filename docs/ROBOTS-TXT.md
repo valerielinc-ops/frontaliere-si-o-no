@@ -60,4 +60,5 @@ riga `Host:`: è un'estensione di Yandex e l'host canonico lo impone il 301 all'
 - `sitemap-cantons.xml` è un secondo indice, pubblicato dal corpus e servito dal
   Worker: gli indici non si annidano.
 - `sitemap-blog.xml` e `sitemap-blog-ch.xml` coprono gli articoli nelle quattro
-  lingue con gli hreflang. Sono elencate perché l'indice dal vivo non le porta.
+  lingue con gli hreflang. Le porta anche l'indice (verificato dal vivo il
+  2026-12-23): la riga ripetuta non cambia nulla per i motori.
