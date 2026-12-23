@@ -1,7 +1,7 @@
 {
   "crawlerKey": "uroviva",
-  "assembledAt": "2026-12-23T13:03:06.526Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:39:38.312Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "uroviva-bdbaaf4351ae",
@@ -34,7 +34,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/20133170-ae4e-4cb2-b60f-d6c8333665d5/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:57.959Z",
+      "crawledAt": "2026-12-23T22:39:34.417Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -116,7 +116,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:02:57.959Z",
+      "validThrough": "2027-01-22T22:39:34.417Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -151,7 +151,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/da237626-4539-48f9-9d1d-de012a6ac6cb/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:57.580Z",
+      "crawledAt": "2026-12-23T22:39:34.082Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -214,7 +214,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T13:02:57.580Z",
+      "validThrough": "2027-02-18T22:39:34.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -249,7 +249,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/06fdbd93-61d1-4cc9-975b-83199c70acbc/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:57.218Z",
+      "crawledAt": "2026-12-23T22:39:33.738Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -312,7 +312,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:02:57.218Z",
+      "validThrough": "2027-01-22T22:39:33.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -346,7 +346,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/bee37769-ff26-49ab-a4c9-e1ac46b4a2fd/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:56.839Z",
+      "crawledAt": "2026-12-23T22:39:33.397Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -442,7 +442,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:02:56.839Z",
+      "validThrough": "2027-01-22T22:39:33.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -476,7 +476,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/2ec36081-c098-4777-a118-fc9fc5cdd3f3/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:56.465Z",
+      "crawledAt": "2026-12-23T22:39:33.063Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -525,7 +525,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:02:56.465Z",
+      "validThrough": "2027-01-22T22:39:33.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +560,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/7863aa76-ca18-4918-971b-0353b13fe86b/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:56.077Z",
+      "crawledAt": "2026-12-23T22:39:32.706Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -596,16 +596,16 @@
         ]
       },
       "firstSeenAt": "2026-10-02T09:19:03.526Z",
-      "salaryMin": 71000,
-      "salaryMax": 120500,
+      "salaryMin": 8900,
+      "salaryMax": 15100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 120500,
+          "minValue": 8900,
+          "maxValue": 15100,
           "unitText": "YEAR"
         }
       },
@@ -625,7 +625,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:02:56.077Z",
+      "validThrough": "2027-01-22T22:39:32.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -660,7 +660,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/a26771c2-059b-45e6-9f1c-c4e4c9e19e21/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:55.710Z",
+      "crawledAt": "2026-12-23T22:39:32.350Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -728,7 +728,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:02:55.710Z",
+      "validThrough": "2027-01-22T22:39:32.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -762,7 +762,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/8c136fcb-7a73-4464-b4ae-f876fa701216/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:55.335Z",
+      "crawledAt": "2026-12-23T22:39:31.993Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -810,7 +810,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T13:02:55.335Z",
+      "validThrough": "2027-02-25T22:39:31.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -844,7 +844,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/ff161124-54a4-45c7-8bee-5cc9d59ebf14/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:54.949Z",
+      "crawledAt": "2026-12-23T22:39:31.651Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -909,7 +909,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T13:02:54.949Z",
+      "validThrough": "2027-02-11T22:39:31.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -944,7 +944,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/d6152a11-3ea2-475d-9ae4-2c275e3fccb5/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:54.590Z",
+      "crawledAt": "2026-12-23T22:39:31.307Z",
       "addressLocality": "Stadelhofen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1011,7 +1011,7 @@
       },
       "streetAddress": "Stadelhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:02:54.590Z",
+      "validThrough": "2027-01-22T22:39:31.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1045,7 +1045,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/7a7528ec-8534-4efd-8b36-b52b6002e2ff/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:54.202Z",
+      "crawledAt": "2026-12-23T22:39:30.962Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1097,7 +1097,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T13:02:54.202Z",
+      "validThrough": "2027-02-09T22:39:30.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1131,7 +1131,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/e5a9d449-45d8-43fa-98df-b757d470f416/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:53.844Z",
+      "crawledAt": "2026-12-23T22:39:30.622Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1187,7 +1187,7 @@
       },
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:02:53.844Z",
+      "validThrough": "2027-01-22T22:39:30.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1222,7 +1222,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/94489ca8-dd82-4f64-b473-750a177f8ed5/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:53.482Z",
+      "crawledAt": "2026-12-23T22:39:30.271Z",
       "addressLocality": "Stadelhofen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1310,7 +1310,7 @@
       },
       "streetAddress": "Stadelhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:02:53.482Z",
+      "validThrough": "2027-01-22T22:39:30.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1344,7 +1344,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/1249bc1e-c20a-4b76-b1d1-b0e4d1c1c623/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:02:52.776Z",
+      "crawledAt": "2026-12-23T22:39:29.579Z",
       "addressLocality": "Kantonen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1402,7 +1402,7 @@
       },
       "streetAddress": "Kantonen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:02:52.776Z",
+      "validThrough": "2027-01-22T22:39:29.579Z",
       "validThroughSource": "last-observed-window"
     },
     {

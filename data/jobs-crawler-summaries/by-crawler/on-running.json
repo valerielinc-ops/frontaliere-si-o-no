@@ -1,7 +1,7 @@
 {
   "key": "on-running",
   "label": "On Running",
-  "generatedAt": "2026-12-23T13:03:01.017Z",
+  "generatedAt": "2026-12-23T22:39:32.378Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 7363,
-  "avgDurationMs": 7363,
+  "unchangedCount": 1,
+  "durationMs": 2690,
+  "avgDurationMs": 2690,
   "durationHistory": [
-    7363
+    2690
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "on-running-dc83e58b998c",
       "slug": "responsabile-apparel-materials-development-performance-on-running-zurich",
@@ -38,7 +36,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7384378?gh_jid=7384378",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:02:52.688Z",
+      "crawledAt": "2026-12-23T22:39:29.461Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -46,8 +44,8 @@
       "addressCountry": "CH",
       "country": "CH",
       "category": "Ingegneria",
-      "contract": "internship",
-      "employmentType": "INTERN",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
       "sector": "Sportswear / Calzature sportive",
       "currency": "CHF",
@@ -66,7 +64,7 @@
       "salaryMax": 172000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:02:52.688Z",
+      "validThrough": "2027-01-22T22:39:29.461Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -75,7 +73,10 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "on-running-146e8951f38c",
       "slug": "fit-model-flexible-opportunita-part-time-on-running-zurich",
@@ -88,7 +89,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:02:52.676Z",
+      "crawledAt": "2026-12-23T22:39:29.447Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -116,7 +117,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:02:52.676Z",
+      "validThrough": "2027-01-22T22:39:29.447Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -127,5 +128,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }
