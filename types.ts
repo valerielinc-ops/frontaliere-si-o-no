@@ -43,6 +43,8 @@ export interface SimulationInputs {
  ssnHealthTaxPercentage: number;
  // Wealth Tax (CH only)
  netWealthCHF: number;
+ /** Anno della sola tariffa alla fonte ticinese. Se omesso, usa il 2026. */
+ ticinoWithholdingTaxYear?: TicinoWithholdingTaxYear;
 }
 
 export interface TaxBreakdownItem {
