@@ -96,6 +96,7 @@ import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_RE
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
 import { railGutters } from './shared/railGutters';
 import { buildSeoPageHtml as buildSeoPageHtmlBase } from './shared/seoPageShell';
+import { localeHomeUrl } from './shared/breadcrumbHome';
 import { JOB_BOARD_HEAD_TAGS } from './jobBoardGpt';
 import { firstParsableMs } from './shared/firstParsableDate';
 import {
@@ -366,7 +367,7 @@ import {
 import { hasExactCanonicalHref } from './shared/headLinkPatterns';
 import { EMPLOYER_BRANDS, type EmployerBrand } from '../services/employerBrands';
 import { isLocationMatch } from '../services/textUtils';
-import { frenchCantonOfPhrase } from '../services/cantonList';
+import { cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun, frenchCantonOfPhrase } from '../services/cantonList';
 import {
  BRAND_CANONICAL_MAP,
  isBrandAlias,
@@ -3270,29 +3271,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // ── Canton-aware text helpers ────────────────────────────────
  // These produce locale-correct text for any Swiss canton,
  // used wherever SEO copy references the job's region.
- const frenchCantonPrep = (dc: string): string => {
- if (dc === 'Suisse') return 'en Suisse';
- if (['Tessin', 'Jura'].includes(dc)) return `au ${dc}`;
- if (dc === 'Grisons') return `aux ${dc}`;
- if (dc === 'Valais') return `en ${dc}`;
- return frenchCantonOfPhrase(dc);
- };
- const germanCantonPrep = (dc: string): string => {
- if (['Tessin', 'Wallis', 'Jura'].includes(dc)) return `im ${dc}`;
- // 'Schweiz' (the AGGREGATE_KEY / national-hub display label, see
- // getCantonDisplayLabel) needs the feminine article — "in Schweiz" is
- // ungrammatical. Every caller of this shared helper benefits (title/lede
- // generators, breadcrumbs, editorial headers), not just the item-3 canton
- // hub title fixed alongside this. jobEditorialLanding.ts has its own
- // independent copy of this helper but never receives 'Schweiz' (that
- // plugin has no AGGREGATE_KEY branch — verified, not a sibling to fix).
- if (dc === 'Schweiz') return 'in der Schweiz';
- return `in ${dc}`;
- };
+ const frenchCantonPrep = (dc: string): string => cantonPlacePhrase(dc, 'fr');
+ const germanCantonPrep = (dc: string): string => cantonPlacePhrase(dc, 'de');
  const cantonSectionName = (locale: 'it' | 'en' | 'de' | 'fr', cantonDisplay: string): string => {
  const map: Record<string, string> = {
- it: `Cerca lavoro in ${cantonDisplay}`,
- en: `Find jobs in ${cantonDisplay}`,
+ it: `Cerca lavoro ${cantonPlacePhrase(cantonDisplay, locale)}`,
+ en: `Find jobs ${cantonPlacePhrase(cantonDisplay, locale)}`,
  de: `Jobs ${germanCantonPrep(cantonDisplay)}`,
  fr: `Trouver un emploi ${frenchCantonPrep(cantonDisplay)}`,
  };
@@ -3306,8 +3290,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // /cerca-lavoro-appenzello/ — a visible inconsistency for the user.
  const allJobsLinkLabel = (locale: 'it' | 'en' | 'de' | 'fr', cantonDisplay: string): string => {
  const map: Record<string, string> = {
- it: `Tutte le offerte di lavoro in ${cantonDisplay}`,
- en: `All job offers in ${cantonDisplay}`,
+ it: `Tutte le offerte di lavoro ${cantonPlacePhrase(cantonDisplay, locale)}`,
+ en: `All job offers ${cantonPlacePhrase(cantonDisplay, locale)}`,
  de: `Alle Stellenangebote ${germanCantonPrep(cantonDisplay)}`,
  fr: `Toutes les offres d'emploi ${frenchCantonPrep(cantonDisplay)}`,
  };
@@ -3317,7 +3301,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const dePrep = germanCantonPrep(cantonDisplay);
  const frPrep = frenchCantonPrep(cantonDisplay);
  const map: Record<string, string> = {
- it: `Questa scheda aggrega i dettagli principali dell'annuncio e li struttura in modo leggibile per frontalieri che cercano lavoro in ${cantonDisplay}.`,
+ it: `Questa scheda aggrega i dettagli principali dell'annuncio e li struttura in modo leggibile per frontalieri che cercano lavoro ${cantonPlacePhrase(cantonDisplay, locale)}.`,
  en: `This page consolidates the key details of the listing and presents them in a structured format for cross-border candidates targeting ${cantonDisplay}.`,
  de: `Diese Seite bündelt die wichtigsten Informationen der Stelle in einer klaren Struktur für Grenzgängerinnen und Grenzgänger ${dePrep}.`,
  fr: `Cette fiche regroupe les informations essentielles de l'offre et les présente de manière structurée pour les frontaliers visant ${frPrep === frenchCantonPrep(cantonDisplay) ? frPrep : `le ${cantonDisplay}`}.`,
@@ -6272,11 +6256,11 @@ ${staticAnalyticsHtml}
  it: {
  title: ctrTitle('it'),
  description: ctrDesc('it'),
- heading: (companyName: string) => `${companyName} — posizioni aperte in ${itDisplay}`,
+ heading: (companyName: string) => `${companyName} — posizioni aperte ${cantonPlacePhrase(itDisplay, 'it')}`,
  viewAll: 'Vedi tutte le offerte',
- allJobsLink: `Tutte le offerte di lavoro in ${itDisplay}`,
- sectionName: `Cerca lavoro in ${itDisplay}`,
- editorial: `Questa pagina raccoglie le posizioni aperte pubblicate direttamente sul sito aziendale. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico e collegano alla pagina di candidatura ufficiale. Se non trovi posizioni attive, l'azienda potrebbe non avere ruoli aperti in ${itDisplay} al momento — salva la pagina per ricevere aggiornamenti.`,
+ allJobsLink: `Tutte le offerte di lavoro ${cantonPlacePhrase(itDisplay, 'it')}`,
+ sectionName: `Cerca lavoro ${cantonPlacePhrase(itDisplay, 'it')}`,
+ editorial: `Questa pagina raccoglie le posizioni aperte pubblicate direttamente sul sito aziendale. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico e collegano alla pagina di candidatura ufficiale. Se non trovi posizioni attive, l'azienda potrebbe non avere ruoli aperti ${cantonPlacePhrase(itDisplay, 'it')} al momento — salva la pagina per ricevere aggiornamenti.`,
  },
  en: {
  title: ctrTitle('en'),
@@ -9407,7 +9391,7 @@ ${staticAnalyticsHtml}
  ` <link rel="alternate" hreflang="x-default" href="${xDefaultHref}">`,
  ].join('\n');
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -9436,7 +9420,7 @@ ${staticAnalyticsHtml}
  itemListElement: itemListItems,
  });
  const listHtml = jobCardListBody(cappedJobs, locale);
- const backLabel = locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ const backLabel = locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  const intro = (() => {
  if (isCityEmpty) {
  // 0-jobs city: explain the expansion to canton scope so the visible
@@ -9742,17 +9726,17 @@ ${staticAnalyticsHtml}
  const cDisplay = cantonDisplayLocal(canton, locale);
  const pgFrom = startIdx + 1;
  const pgTo = Math.min(startIdx + JOBS_PER_LISTING_PAGE, cSorted.length);
- const pgTitleBase = locale === 'it' ? `Lavoro in ${cDisplay} - Pagina ${pageNum}`
- : locale === 'en' ? `Jobs in ${cDisplay} - Page ${pageNum}`
- : locale === 'de' ? `Stellen ${cDisplay} - Seite ${pageNum}`
+ const pgTitleBase = locale === 'it' ? `Lavoro ${cantonAtPhrase(cDisplay, locale)} - Pagina ${pageNum}`
+ : locale === 'en' ? `Jobs ${cantonAtPhrase(cDisplay, locale)} - Page ${pageNum}`
+ : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)} - Seite ${pageNum}`
  : `Emploi \u00e0 ${cDisplay} - Page ${pageNum}`;
  const pgTitle = buildTitleWithBrand(pgTitleBase);
- const pgDesc = locale === 'it' ? `Pagina ${pageNum}: annunci di lavoro dal ${pgFrom} al ${pgTo} in ${cDisplay}. Offerte aggiornate quotidianamente.`
- : locale === 'en' ? `Page ${pageNum}: job listings ${pgFrom}\u2013${pgTo} in ${cDisplay}. Updated daily from Swiss career portals.`
- : locale === 'de' ? `Seite ${pageNum}: Stellenangebote ${pgFrom}\u2013${pgTo} in ${cDisplay}. T\u00e4glich aktualisiert.`
+ const pgDesc = locale === 'it' ? `Pagina ${pageNum}: annunci di lavoro dal ${pgFrom} al ${pgTo} ${cantonAtPhrase(cDisplay, locale)}. Offerte aggiornate quotidianamente.`
+ : locale === 'en' ? `Page ${pageNum}: job listings ${pgFrom}\u2013${pgTo} ${cantonAtPhrase(cDisplay, locale)}. Updated daily from Swiss career portals.`
+ : locale === 'de' ? `Seite ${pageNum}: Stellenangebote ${pgFrom}\u2013${pgTo} ${cantonAtPhrase(cDisplay, locale)}. T\u00e4glich aktualisiert.`
  : `Page ${pageNum}: offres d'emploi ${pgFrom}\u2013${pgTo} \u00e0 ${cDisplay}. Mises \u00e0 jour quotidiennement.`;
- const pgHeading = locale === 'it' ? `Offerte di lavoro in ${cDisplay} \u2014 Pagina ${pageNum}`
- : locale === 'en' ? `Job openings in ${cDisplay} \u2014 Page ${pageNum}`
+ const pgHeading = locale === 'it' ? `Offerte di lavoro ${cantonAtPhrase(cDisplay, locale)} \u2014 Pagina ${pageNum}`
+ : locale === 'en' ? `Job openings ${cantonAtPhrase(cDisplay, locale)} \u2014 Page ${pageNum}`
  : locale === 'de' ? `Stellenangebote ${cDisplay} \u2014 Seite ${pageNum}`
  : `Offres d'emploi \u00e0 ${cDisplay} \u2014 Page ${pageNum}`;
  const pgAlternates = localeList.map((al) => {
@@ -9780,7 +9764,7 @@ ${staticAnalyticsHtml}
  const pgItemLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'ItemList', name: pgTitle, numberOfItems: pgItemListItems.length, itemListElement: pgItemListItems });
  const pgMainUrl = `${BASE_URL}${withSlash(pgSectionPath)}`;
  const pgHomeUrl = `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}`;
- const pgListName = locale === 'it' ? `Lavoro in ${cDisplay}` : locale === 'en' ? `Jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Emploi \u00e0 ${cDisplay}`;
+ const pgListName = locale === 'it' ? `Lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const pgBreadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -10070,7 +10054,7 @@ ${staticAnalyticsHtml}
   .map((k) => `<a class="s-gcEaMI" href="${buildJobCategoryPath(locale, sectionSlug, k)}">${catLabels[k][locale]}</a>`);
  const catCollLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: catTitle, url: catCanonicalUrl, description: catDescription, inLanguage: locale, isPartOf: { '@type': 'WebSite', name: 'Frontaliere Ticino', url: `${BASE_URL}/` } });
  const catSectionUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const catBreadcrumbLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
  { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { '@type': 'ListItem', position: 2, name: sectionLabel, item: catSectionUrl },
@@ -10078,16 +10062,16 @@ ${staticAnalyticsHtml}
  ] });
  const catTopCompanies = catUniqueCompanies.slice(0, 5).map((c) => esc(c)).join(', ');
  const catIntro = (() => {
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${catJobs.length} offerte di lavoro</strong> nel settore ${catLabel.toLowerCase()} in ${cDisplay}, pubblicate da ${catUniqueCompanies.length} aziende in ${catUniqueLocations.length} località. Tra le aziende che assumono: ${catTopCompanies}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico.</p>`;
- if (locale === 'en') return `<p>There are currently <strong>${catJobs.length} job openings</strong> in the ${catLabel.toLowerCase()} sector in ${cDisplay}, published by ${catUniqueCompanies.length} companies across ${catUniqueLocations.length} locations. Hiring companies include: ${catTopCompanies}. Listings are refreshed daily.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${catJobs.length} Stellenangebote</strong> im Bereich ${catLabel} in ${cDisplay} verfügbar, veröffentlicht von ${catUniqueCompanies.length} Unternehmen an ${catUniqueLocations.length} Standorten. Einstellende Unternehmen: ${catTopCompanies}.</p>`;
- return `<p>${catJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${catLabel.toLowerCase()} à ${cDisplay}, publiées par ${catUniqueCompanies.length} entreprises dans ${catUniqueLocations.length} localités. Entreprises qui recrutent : ${catTopCompanies}.</p>`;
+ if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${catJobs.length} offerte di lavoro</strong> nel settore ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}, pubblicate da ${catUniqueCompanies.length} aziende in ${catUniqueLocations.length} località. Tra le aziende che assumono: ${catTopCompanies}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico.</p>`;
+ if (locale === 'en') return `<p>There are currently <strong>${catJobs.length} job openings</strong> in the ${catLabel.toLowerCase()} sector ${cantonAtPhrase(cDisplay, locale)}, published by ${catUniqueCompanies.length} companies across ${catUniqueLocations.length} locations. Hiring companies include: ${catTopCompanies}. Listings are refreshed daily.</p>`;
+ if (locale === 'de') return `<p>Derzeit sind <strong>${catJobs.length} Stellenangebote</strong> im Bereich ${catLabel} ${cantonAtPhrase(cDisplay, locale)} verfügbar, veröffentlicht von ${catUniqueCompanies.length} Unternehmen an ${catUniqueLocations.length} Standorten. Einstellende Unternehmen: ${catTopCompanies}.</p>`;
+ return `<p>${catJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}, publiées par ${catUniqueCompanies.length} entreprises dans ${catUniqueLocations.length} localités. Entreprises qui recrutent : ${catTopCompanies}.</p>`;
  })();
  const catMarketSection = (() => {
- if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare nel settore ${catLabel.toLowerCase()} in ${cDisplay}</h2><p>Il Canton ${cDisplay} fa parte del mercato svizzero del lavoro. Il settore ${catLabel.toLowerCase()} è una delle aree presenti del mercato cantonale. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere.</p></section>`;
- if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working in ${catLabel.toLowerCase()} in ${cDisplay}</h2><p>The Canton of ${cDisplay} is part of the Swiss labour market. The ${catLabel.toLowerCase()} sector is one of the active areas in the cantonal job market. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
- if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten im Bereich ${catLabel} in ${cDisplay}</h2><p>Der Kanton ${cDisplay} ist Teil des schweizerischen Arbeitsmarkts. Der Bereich ${catLabel} gehört zu den aktiven Sektoren des kantonalen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer auf das Bruttoeinkommen. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
- return `<section class="s-7uP4UM"><h2>Travailler dans le secteur ${catLabel.toLowerCase()} à ${cDisplay}</h2><p>Le Canton de ${cDisplay} fait partie du marché du travail suisse. Le secteur ${catLabel.toLowerCase()} est l'un des domaines actifs du marché cantonal. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source sur le revenu brut. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
+ if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare nel settore ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Il Canton ${cDisplay} fa parte del mercato svizzero del lavoro. Il settore ${catLabel.toLowerCase()} è una delle aree presenti del mercato cantonale. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere.</p></section>`;
+ if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working in ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>The Canton of ${cDisplay} is part of the Swiss labour market. The ${catLabel.toLowerCase()} sector is one of the active areas in the cantonal job market. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
+ if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten im Bereich ${catLabel} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Der Kanton ${cDisplay} ist Teil des schweizerischen Arbeitsmarkts. Der Bereich ${catLabel} gehört zu den aktiven Sektoren des kantonalen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer auf das Bruttoeinkommen. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
+ return `<section class="s-7uP4UM"><h2>Travailler dans le secteur ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Le ${frenchCantonNoun(cDisplay)} fait partie du marché du travail suisse. Le secteur ${catLabel.toLowerCase()} est l'un des domaines actifs du marché cantonal. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source sur le revenu brut. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  })();
  const catOpenAllLabel = locale === 'it' ? 'Apri il job board completo' : locale === 'en' ? 'Open the full job board' : locale === 'de' ? 'Komplettes Job Board öffnen' : 'Ouvrir le job board complet';
  const catNavLabel = locale === 'it' ? 'Altre categorie' : locale === 'en' ? 'Other categories' : locale === 'de' ? 'Weitere Kategorien' : 'Autres catégories';
@@ -10276,26 +10260,26 @@ ${staticAnalyticsHtml}
  // so the old templates collapsed two alternate URLs to the same `<title>`.
  // The preposition/role marker is natural copy and is also the stable
  // discriminator required by the duplicate-title audit.
- : locale === 'de' ? `${sectorDisplay} Jobs in ${cDisplay} (${sJobs.length}) ${year} | Frontaliere Ticino`
- : `Emploi ${sectorDisplay} à ${cDisplay} (${sJobs.length}) ${year} | Frontaliere Ticino`;
+ : locale === 'de' ? `${sectorDisplay} Jobs ${cantonAtPhrase(cDisplay, locale)} (${sJobs.length}) ${year} | Frontaliere Ticino`
+ : `Emploi ${sectorDisplay} ${cantonAtPhrase(cDisplay, locale)} (${sJobs.length}) ${year} | Frontaliere Ticino`;
  const pageDesc = isAggregate
  ? locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} in Svizzera. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
  : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings across Switzerland. Listings updated daily. Find your next cross-border job.`
  : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote in der Schweiz. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
  : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} en Suisse. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`
- : locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} in ${cDisplay}. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
- : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings in ${cDisplay}. Listings updated daily. Find your next cross-border job in Switzerland.`
- : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote in ${cDisplay}. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
- : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} à ${cDisplay}. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`;
+ : locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
+ : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily. Find your next cross-border job in Switzerland.`
+ : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
+ : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`;
  const pageHeading = isAggregate
  ? locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} in Svizzera`
  : locale === 'en' ? `${sectorDisplay} jobs in Switzerland`
  : locale === 'de' ? `${sectorDisplay} Stellen in der Schweiz`
  : `Offres ${sectorDisplay.toLowerCase()} en Suisse`
- : locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} in ${cDisplay}`
- : locale === 'en' ? `${sectorDisplay} jobs in ${cDisplay}`
- : locale === 'de' ? `${sectorDisplay} Stellen ${cDisplay}`
- : `Offres ${sectorDisplay.toLowerCase()} à ${cDisplay}`;
+ : locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `${sectorDisplay} jobs ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `${sectorDisplay} Stellen ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}`;
  const altPairs = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alSlug = SECTOR_HUB_SLUG[al][sector];
@@ -10310,7 +10294,7 @@ ${staticAnalyticsHtml}
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
  const sectionLabel = isAggregate
  ? locale === 'it' ? 'Cerca lavoro in Svizzera' : locale === 'en' ? 'Find jobs in Switzerland' : locale === 'de' ? 'Stellen in der Schweiz' : 'Trouver un emploi en Suisse'
- : locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ : locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -10384,7 +10368,7 @@ ${staticAnalyticsHtml}
  })();
  const openAllLabel = isAggregate
  ? locale === 'it' ? 'Apri tutte le offerte in Svizzera' : locale === 'en' ? 'View all jobs in Switzerland' : locale === 'de' ? 'Alle Stellen in der Schweiz' : 'Voir toutes les offres en Suisse'
- : locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ : locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  const listHtml = jobCardListBody(cappedJobs, locale);
  const similarHtml = similar?.jobs.length
    ? renderSimilarSectorJobs(locale, similar.source, jobCardListBody(
@@ -10730,14 +10714,14 @@ ${staticAnalyticsHtml}
  count: companyJobs.length,
  year: new Date().getFullYear(),
  });
- const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} in ${cDisplay}. Annunci aggiornati quotidianamente.`
- : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} in ${cDisplay}. Listings updated daily.`
- : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} in ${cDisplay}. Täglich aktualisiert.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} à ${cDisplay}. Annonces mises à jour quotidiennement.`;
- const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} in ${cDisplay}`
- : locale === 'en' ? `Job openings at ${companyName} in ${cDisplay}`
- : locale === 'de' ? `Stellenangebote bei ${companyName} in ${cDisplay}`
- : `Offres d'emploi chez ${companyName} à ${cDisplay}`;
+ const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente.`
+ : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily.`
+ : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert.`
+ : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement.`;
+ const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`;
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
  const itemListItems = mapCantonJobsToListItems(companyJobs, locale);
  const itemListLd = inlineScriptJson({
@@ -10747,10 +10731,10 @@ ${staticAnalyticsHtml}
  numberOfItems: itemListItems.length,
  itemListElement: itemListItems,
  });
- const allJobsLabel = locale === 'it' ? `Vedi tutte le offerte in ${cDisplay}`
- : locale === 'en' ? `View all jobs in ${cDisplay}`
- : locale === 'de' ? `Alle Stellen in ${cDisplay} ansehen`
- : `Voir toutes les offres à ${cDisplay}`;
+ const allJobsLabel = locale === 'it' ? `Vedi tutte le offerte ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)} ansehen`
+ : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  const bodyHtml = `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n<ul class="s-0WjlyL">${jobCardListBody(companyJobs, locale)}</ul>\n<p><a href="${sectionRootUrl}">${esc(allJobsLabel)}</a></p>`;
  const html = buildSeoPageHtml({
  locale,
@@ -10834,14 +10818,14 @@ ${staticAnalyticsHtml}
  count: companyJobs.length,
  year,
  });
- const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} in ${cDisplay}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
- : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} in ${cDisplay}. Updated daily. Apply as cross-border worker or resident.`
- : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} in ${cDisplay}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} à ${cDisplay}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`;
- const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} in ${cDisplay}`
- : locale === 'en' ? `Job openings at ${companyName} in ${cDisplay}`
- : locale === 'de' ? `Stellenangebote bei ${companyName} in ${cDisplay}`
- : `Offres d'emploi chez ${companyName} à ${cDisplay}`;
+ const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
+ : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Updated daily. Apply as cross-border worker or resident.`
+ : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
+ : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`;
+ const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`;
  const altPairs = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alPrefix = companyRoutePrefix[al];
@@ -10855,7 +10839,7 @@ ${staticAnalyticsHtml}
  ` <link rel="alternate" hreflang="x-default" href="${xDefaultHref}">`,
  ].join('\n');
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -10923,7 +10907,7 @@ ${staticAnalyticsHtml}
  if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten bei ${esc(companyName)} in ${esc(cDisplay)}</h2><p>${esc(companyName)} gehört zu den einstellenden Unternehmen in ${esc(cDisplay)}. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
  return `<section class="s-7uP4UM"><h2>Travailler chez ${esc(companyName)} à ${esc(cDisplay)}</h2><p>${esc(companyName)} fait partie des entreprises qui recrutent à ${esc(cDisplay)}. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  })();
- const openAllLabel = locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ const openAllLabel = locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  // Company hub v2 data blocks (issue #4306): salary range + cross-canton
  // "also hiring" + FAQ, all real-data-derived — placed after the primary
  // open-positions list (already above the fold) and before the longer
@@ -11171,7 +11155,7 @@ ${staticAnalyticsHtml}
  // Pointer back to the per-canton company hub (Phase 3.3) for navigation
  const companyHubPath = `${localePrefix[locale]}/${sectionSlug}/${prefix}-${cSlug}`.replace(/\/+/g, '/');
  const companyHubUrl = `${BASE_URL}${withSlash(companyHubPath)}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -12982,7 +12966,7 @@ ${staticAnalyticsHtml}
        case 'it':
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Valutare un’offerta in ${name}</h2>`,
+           `<h2 class="s-iZTOT1">Valutare un’offerta ${esc(cantonPlacePhrase(display, 'it'))}</h2>`,
            `<p>Usa gli annunci raccolti come punto di partenza e verifica sulla pagina originale disponibilità, sede, orari, mansioni e requisiti. Le informazioni possono variare da un’offerta all’altra.</p>`,
            `<p>La lingua di questa pagina o della traduzione non indica quali lingue richieda il ruolo. Controlla i requisiti espliciti nell’annuncio originale o chiedi conferma al datore di lavoro.</p>`,
            `</section>`,
@@ -12998,7 +12982,7 @@ ${staticAnalyticsHtml}
        case 'de':
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Eine Stellenausschreibung in ${name} beurteilen</h2>`,
+           `<h2 class="s-iZTOT1">Eine Stellenausschreibung ${esc(cantonPlacePhrase(display, 'de'))} beurteilen</h2>`,
            `<p>Nutzen Sie die gesammelten Ausschreibungen als Ausgangspunkt und prüfen Sie Verfügbarkeit, Arbeitsort, Arbeitszeiten, Aufgaben und Anforderungen auf der Originalseite. Die Angaben können sich je nach Stelle unterscheiden.</p>`,
            `<p>Die Sprache dieser Seite oder ihrer Übersetzung zeigt nicht, welche Sprachen für die Stelle verlangt werden. Prüfen Sie die ausdrücklichen Anforderungen in der ursprünglichen Ausschreibung oder fragen Sie beim Arbeitgeber nach.</p>`,
            `</section>`,
@@ -13007,7 +12991,7 @@ ${staticAnalyticsHtml}
        default:
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Évaluer une annonce dans le canton de ${name}</h2>`,
+           `<h2 class="s-iZTOT1">Évaluer une annonce ${esc(cantonPlacePhrase(display, 'fr'))}</h2>`,
            `<p>Utilisez les annonces recueillies comme point de départ et vérifiez la disponibilité, le lieu, les horaires, les tâches et les exigences sur la page d’origine. Les informations peuvent varier d’une offre à l’autre.</p>`,
            `<p>La langue de cette page ou de sa traduction n’indique pas quelles langues le poste exige. Consultez les exigences explicites dans l’annonce d’origine ou demandez confirmation à l’employeur.</p>`,
            `</section>`,
@@ -13489,18 +13473,19 @@ ${staticAnalyticsHtml}
          }
        }
 
+       const inPlace = cantonAtPhrase(display, entry.locale);
        const exploreTitle = (() => {
          switch (entry.locale) {
-           case 'en': return `Explore more jobs in ${display}`;
-           case 'de': return `Mehr Stellen in ${display}`;
-           case 'fr': return `Plus d'offres en ${display}`;
-           default: return `Esplora più offerte in ${display}`;
+           case 'en': return `Explore more jobs ${inPlace}`;
+           case 'de': return `Mehr Stellen ${inPlace}`;
+           case 'fr': return `Plus d'offres ${inPlace}`;
+           default: return `Esplora più offerte ${inPlace}`;
          }
        })();
-       const colAllCitiesLabel = entry.locale === 'en' ? `All municipalities in ${display}`
-         : entry.locale === 'de' ? `Alle Gemeinden in ${display}`
-         : entry.locale === 'fr' ? `Toutes les communes en ${display}`
-         : `Tutti i comuni in ${display}`;
+       const colAllCitiesLabel = entry.locale === 'en' ? `All municipalities ${inPlace}`
+         : entry.locale === 'de' ? `Alle Gemeinden ${inPlace}`
+         : entry.locale === 'fr' ? `Toutes les communes ${inPlace}`
+         : `Tutti i comuni ${inPlace}`;
        const colByCategoryLabel = entry.locale === 'en' ? 'Top sectors'
          : entry.locale === 'de' ? 'Top-Branchen'
          : entry.locale === 'fr' ? 'Secteurs principaux'
@@ -16896,7 +16881,7 @@ ${staticAnalyticsHtml}
     hasTrafficAdSnippet: __slKeepProse,
     alternates,
     breadcrumbs: [
-     { name: 'Frontaliere Ticino', href: `${BASE_URL}/` },
+     { name: 'Frontaliere Ticino', href: localeHomeUrl(locale, BASE_URL) },
      { name: cantonSectionName(locale, displayCanton), href: `${BASE_URL}${listingPath}` },
      { name: jobTitle, href: selfUrl },
     ],
@@ -17280,7 +17265,7 @@ ${staticAnalyticsHtml}
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
  itemListElement: [
- { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: BASE_URL + '/' },
+ { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: localeHomeUrl(locale, BASE_URL) },
  { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, displayCanton), item: `${BASE_URL}${listingPath}` },
  { '@type': 'ListItem', position: 3, name: jobTitle },
  ],
@@ -18747,7 +18732,7 @@ ${staticAnalyticsHtml}
    '@context': 'https://schema.org',
    '@type': 'BreadcrumbList',
    itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: `${BASE_URL}/` },
+    { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: localeHomeUrl(locale, BASE_URL) },
     { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, getCantonDisplayLabel(canton, locale)), item: `${BASE_URL}${withSlash(listingPath)}` },
     { '@type': 'ListItem', position: 3, name: titleRaw },
    ],

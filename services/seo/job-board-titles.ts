@@ -37,6 +37,7 @@
  * Google counts visible characters, not UTF-16 code units.
  */
 
+import { cantonPlacePhrase } from '../cantonList';
 import { peelDanglingClauseTail } from '../../build-plugins/shared/clauseTail.mjs';
 import { buildTitleWithBrand, stableTitleToken } from '../../build-plugins/shared/titleSuffix';
 
@@ -116,18 +117,12 @@ interface CantonLandingArgs {
   year: number;
 }
 
-function germanCantonTitlePlace(display: string): string {
-  if (['Tessin', 'Wallis', 'Jura'].includes(display)) return `im ${display}`;
-  if (display === 'Schweiz') return 'in der Schweiz';
-  return `in ${display}`;
+export function germanCantonTitlePlace(display: string): string {
+  return cantonPlacePhrase(display, 'de');
 }
 
 export function frenchCantonTitlePlace(display: string): string {
-  if (display === 'Suisse') return 'en Suisse';
-  if (display === 'Tessin' || display === 'Jura') return `au ${display}`;
-  if (display === 'Grisons') return `aux ${display}`;
-  if (display === 'Valais') return `en ${display}`;
-  return `dans le canton de ${display}`;
+  return cantonPlacePhrase(display, 'fr');
 }
 
 /**
