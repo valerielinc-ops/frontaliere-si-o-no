@@ -1,5 +1,5 @@
 /**
- * «Paga dopo»: the words of the e-mails to a candidate whose card is registered and who pays 5,99 € ONCE, when
+ * «Paga dopo»: the words of the e-mails to a candidate whose card is registered and who pays the authorized amount ONCE, when
  * the application is sent (assistedApplicationNotifications.js builds the messages, the automated flow's builder
  * assistedApplicationAutomationEmails.js swaps the refund sentences).
  *

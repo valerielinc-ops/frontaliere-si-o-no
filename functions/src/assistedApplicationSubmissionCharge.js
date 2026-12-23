@@ -481,7 +481,7 @@ async function armPut({ db, orderId, attempt, leaseId, checkoutId, nowMs }) {
 
 /**
  * What a SumUp checkout says about one charge attempt:
- * `captured` (PAID, verified), `declined`, `pending` (not settled yet), `mismatch` (not ours or not 5.99 €).
+ * `captured` (PAID, verified), `declined`, `pending` (not settled yet), `mismatch` (not ours or not the authorized amount).
  */
 export function classifyChargeCheckout(checkout, { reference, checkoutId, amountCents }) {
   const status = String(checkout?.status || '').toUpperCase();
@@ -584,7 +584,7 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
       const dunning = charge.dunning || startDailyDunning(nowMs);
       const lastError = boundedCode(outcome.code);
       if (attempt >= CHARGE_MAX_ATTEMPTS) {
-        // chargePending stays true until the 5.99 € checkout of the order page exists (ensureFallbackPaymentCheckout).
+        // chargePending stays true until the checkout of the order page exists (ensureFallbackPaymentCheckout).
         transaction.set(orderRef, {
           paymentStatus: 'charge_failed',
           chargePending: !charge.fallbackCheckoutAt,

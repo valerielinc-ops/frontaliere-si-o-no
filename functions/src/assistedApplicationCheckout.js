@@ -1269,7 +1269,7 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
       ...(paymentStatus === 'paid'
         ? { paidAt: ts, paymentFailureReason: null }
         : paymentFailureReason ? { paymentFailureReason } : {}),
-      // The 5.99 € checkout of a failed charge was paid: the charge story is over (an `authorized` order keeps
+      // The checkout of a failed «paga dopo» charge was paid: the charge story is over (an `authorized` order keeps
       // `chargePending` so the charge cycle closes it and switches the card off).
       ...(!notPaid && openOnSubmission ? { submissionCharge: {
         ...(currentOrder.paymentStatus === 'charge_failed'

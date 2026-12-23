@@ -84,7 +84,7 @@ function paymentProviderFor(order) {
 }
 
 /**
- * «Paga dopo»: the fee of a `charge_failed` order is paid with a normal 5.99 € checkout from the order page.
+ * «Paga dopo»: the fee of a `charge_failed` order is paid with a normal checkout from the order page, for the authorized amount.
  * It uses the submission charge notification schedule and remains resumable.
  */
 function isFailedChargeOrder(order) {
