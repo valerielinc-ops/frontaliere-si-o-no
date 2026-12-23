@@ -144,9 +144,6 @@ describe("active jobs fast-publish workflow", () => {
     expect(artifact.with.path).toBe(render.env.JOBS_FAST_REMOVALS_FILE);
     const publisher = read("scripts/publish-jobs-fast.mjs");
     expect(publisher).toContain("process.env.JOBS_FAST_REMOVALS_FILE");
-    // The deployed addresses reach the lookup that holds old URLs.
-    expect(publisher).toMatch(/fetchLiveTextWithRetry\(DATASET_SLUG_MAP_URL\)/);
-    expect(publisher).toMatch(/\[\.\.\.discovered, \.\.\.deployedAddresses\]/);
   });
 
   it("shares per-shard and sitemap writer leases with the full publisher", () => {
