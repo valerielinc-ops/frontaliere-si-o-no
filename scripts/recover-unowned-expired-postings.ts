@@ -55,6 +55,7 @@ import {
   ownSlugNamesPosting,
   verifiedExpiredArchiveRoute,
 } from '../build-plugins/shared/expiredArchiveOwner';
+import { SECTION_LEGACY_TI, SECTION_LEGACY_TI_PATH } from '../build-plugins/shared/cantonSection';
 import { archiveOwnedRoutePath, resolveExpiredRouteForEmission } from '../build-plugins/shared/expiredArchiveRoute';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
 import { expiredJobSlugVariants } from '../build-plugins/shared/expiredSlugVariants';
@@ -252,10 +253,10 @@ export function onlyRoutesAdded(before: Row, after: Row, routes: readonly string
 const SEARCH_SLUG = /^(?:search|ricerca|suche|recherche)-/u;
 const HUB_SLUG = /^(?:search|ricerca|suche|recherche|azienda|company|unternehmen|entreprise)-/u;
 const COMPAT: ReadonlyArray<readonly [RegExp, Locale, string]> = [
-  [/^\/cerca-lavoro-ticino\/([^/]+)\/?$/u, 'it', '/cerca-lavoro-ticino/'],
-  [/^\/en\/(?:find-jobs?|job-search)-ticino\/([^/]+)\/?$/u, 'en', '/en/find-jobs-ticino/'],
-  [/^\/de\/(?:jobs-im|jobsuche)-tessin\/([^/]+)\/?$/u, 'de', '/de/jobs-im-tessin/'],
-  [/^\/fr\/(?:trouver|recherche)-emploi-tessin\/([^/]+)\/?$/u, 'fr', '/fr/trouver-emploi-tessin/'],
+  [new RegExp(`^${SECTION_LEGACY_TI_PATH.it}([^/]+)/?$`, 'u'), 'it', SECTION_LEGACY_TI_PATH.it],
+  [/^\/en\/(?:find-jobs?|job-search)-ticino\/([^/]+)\/?$/u, 'en', SECTION_LEGACY_TI_PATH.en],
+  [/^\/de\/(?:jobs-im|jobsuche)-tessin\/([^/]+)\/?$/u, 'de', SECTION_LEGACY_TI_PATH.de],
+  [/^\/fr\/(?:trouver|recherche)-emploi-tessin\/([^/]+)\/?$/u, 'fr', SECTION_LEGACY_TI_PATH.fr],
 ];
 
 /** The addresses the expired sweep walks: the registry, the indexed orphans and the compatibility paths. */
@@ -263,7 +264,7 @@ function readRegistry(root: string): Registry {
   const registry = readAllKnownJobSlugs(root) as Registry;
   for (const entry of JSON.parse(fs.readFileSync(path.join(root, 'data/orphan-indexed-job-slugs.json'), 'utf8'))) {
     if (typeof entry === 'string') {
-      if (!registry[entry] && !SEARCH_SLUG.test(entry)) registry[entry] = { it: `/cerca-lavoro-ticino/${entry}` };
+      if (!registry[entry] && !SEARCH_SLUG.test(entry)) registry[entry] = { it: `${SECTION_LEGACY_TI_PATH.it}${entry}` };
     } else if (entry?.path && entry.locale) {
       const route = String(entry.path).replace(/\/+$/u, '');
       const slug = route.split('/').pop();
@@ -283,9 +284,6 @@ function readRegistry(root: string): Registry {
 
 const normalized = (route: string): string => `/${route.split('/').filter(Boolean).join('/')}/`;
 const LOCALE_PREFIX: Record<Locale, string> = { it: '', en: '/en', de: '/de', fr: '/fr' };
-const LEGACY_SECTION: Record<Locale, string> = {
-  it: 'cerca-lavoro-ticino', en: 'find-jobs-ticino', de: 'jobs-im-tessin', fr: 'trouver-emploi-tessin',
-};
 const leafOf = (route: string): string => route.split('/').filter(Boolean).pop() ?? '';
 const canonical = (locale: string, route: string): string => {
   const german = locale === 'de' ? resolveLegacyGermanSectionPath(normalized(route)) : null;
@@ -376,7 +374,7 @@ function evaluate(
   };
   const tracked = (slug: string): boolean => Object.prototype.hasOwnProperty.call(registry, slug);
   // No active slug is asked about here, so the index needs no native route.
-  const native = buildNativeJobPrefixIndex(registry as never, LOCALE_PREFIX, LEGACY_SECTION, new Set());
+  const native = buildNativeJobPrefixIndex(registry as never, LOCALE_PREFIX, SECTION_LEGACY_TI, new Set());
   const primary = new Map<string, Row>();
   const overflow = new ExpiredSliceOverflow<Row>(os.tmpdir());
   // The rows are the build's own: its types describe the fields it reads.
