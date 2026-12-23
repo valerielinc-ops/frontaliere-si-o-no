@@ -32,6 +32,7 @@ import {
   buildExplainerLedgerEntries,
   buildExplainerQueueEntry,
   explainerTrace,
+  alreadyPosted,
   recentSourceIds,
   slotStatus,
 } from './social-explainer-publish.mjs';
@@ -140,7 +141,7 @@ async function scriptForJob({ deps, day, now, log }) {
     const described = describeJob(pick, deps.job.record(pick.slug));
     if (described) items.push(described);
   }
-  if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate negli ultimi 30 giorni`);
+  if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate`);
   if (items.length < 3) throw new Error(`servono almeno 3 offerte non ancora usate (trovate ${items.length})`);
   const input = { items, day, viewsSource: deps.job.viewsSource, discovery: deps.discovery === true };
   const built = buildJobScript(input);
@@ -225,7 +226,23 @@ async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
   const manifest = live ? deps.manifest?.load?.(kind, slotDay) : null;
   const reusable = manifest ? Object.values(manifest.urls ?? {}).find((u) => u?.video && u?.cover) : null;
   if (live && manifest && reusable) {
-    return { reuse: { base, kind, slotDay, manifest, reusable, missing, deps, now, log } };
+    // The robot refuses a channel whose ledger already holds one of these rows. A new video is built only when NO
+    // channel has the slot: next to a video that is out or queued elsewhere it would be a second, different one.
+    const rows = (manifest.ledgerItems ?? []).map((item) => ({ kind, id: item.id }));
+    const open = missing.filter((channel) => !alreadyPosted(deps.ledger(channel), rows));
+    if (open.length) return { reuse: { base, kind, slotDay, manifest, reusable, missing: open, deps, now, log } };
+    if (missing.length < CHANNELS.length) {
+      const why = `${missing.join(' e ')}: il video dello slot contiene contenuti già pubblicati lì`;
+      log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
+      return stop({ ...base, status: 'skipped', reason: why });
+    }
+  }
+  // The same rule without a saved video: a refused entry still queued on an open channel, beside a covered one.
+  const stuck = missing.some((channel) => (deps.queue(channel)?.pending ?? []).some((entry) => entry.id === `${kind}-${slotDay}`));
+  if (live && stuck && missing.length < CHANNELS.length) {
+    const why = `${missing.join(' e ')}: voce in coda con contenuti già pubblicati lì, slot coperto sull'altro canale`;
+    log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
+    return stop({ ...base, status: 'skipped', reason: why });
   }
 
   // Level 1 of the voice guard: no real voice provider, nothing is built (not even the script: no model call is spent)

@@ -119,14 +119,22 @@ describe('dedup and slot status', () => {
     { id: 'ancient-article', kind: 'article', day: '2026-10-01', ts: '2026-10-02T10:00:00Z' },
     { id: 'reeled', kind: 'reel', sourceKind: 'article', sourceId: 'reel-source', day: '2026-12-08', ts: '2026-12-09T10:00:00Z' },
     { id: 'a-job', kind: 'job', day: '2026-12-10', ts: '2026-12-10T10:00:00Z' },
+    { id: 'ancient-reel', kind: 'reel', sourceKind: 'article', sourceId: 'ancient-reel-source', day: '2026-10-08', ts: '2026-10-09T10:00:00Z' },
   ] };
   const queue = { schemaVersion: 1, pending: [{ id: 'article-2026-12-16', channel: 'tiktok', kind: 'article', day: '2026-12-16', expiresAt: '2026-12-18T00:00:00Z', ledgerEntries: [{ id: 'queued-article', kind: 'article' }] }] };
 
-  it('excludes what either platform posted or queued in the last 30 days, a Reel of the same article included', () => {
+  // 2026-12-23: a job posted in November was picked again; the robot refused the whole video for it.
+  it('excludes everything the publisher would refuse, however old, and the Reels of the last 30 days', () => {
     const used = recentSourceIds({ ledgers: [ledger, { schemaVersion: 1, posted: [] }], queues: [queue], kind: 'article', now });
-    expect([...used].sort()).toEqual(['old-article', 'queued-article', 'reel-source']);
-    expect(used.has('ancient-article')).toBe(false);
+    expect([...used].sort()).toEqual(['ancient-article', 'old-article', 'queued-article', 'reel-source']);
     expect(used.has('a-job')).toBe(false);
+  });
+
+  it('a queued video that carries something already posted does not hold its slot', () => {
+    const rows = [{ id: 'fresh', kind: 'job', day: '2026-12-16' }, { id: 'a-job', kind: 'job', day: '2026-12-16' }];
+    const dead = { schemaVersion: 1, pending: [{ id: 'job-2026-12-16', channel: 'instagram', kind: 'job', day: '2026-12-16', ledgerEntries: rows }] };
+    expect(slotStatus({ ledger, queue: dead, kind: 'job', day: '2026-12-16' })).toBeNull();
+    expect(slotStatus({ ledger: { schemaVersion: 1, posted: [] }, queue: dead, kind: 'job', day: '2026-12-16' })).toBe('queued');
   });
 
   it('a slot being refilled does not exclude its own picks', () => {
@@ -718,6 +726,36 @@ describe('a live run queues one video on both platforms', () => {
     const result = await run(world, { only: 'job' });
     expect(result.results.map((r: { status: string }) => r.status)).toEqual(['failed']);
     expect(buildExplainer).toHaveBeenCalledTimes(1);
+  });
+
+  it('a queued video the publisher will never post is replaced by one without the repeated job', async () => {
+    const world = makeWorld();
+    await run(world, { only: 'job' });
+    const first = loadQueue(world.files.instagram).pending[0] as { ledgerEntries: { id: string; kind: string }[] };
+    const repeated = first.ledgerEntries[1];
+    for (const channel of ['instagram', 'tiktok']) world.ledgers[channel].posted.push({ id: repeated.id, kind: repeated.kind, day: '2026-11-01', ts: '2026-11-01T10:00:00Z' });
+    const builds = world.buildExplainer.mock.calls.length;
+    const result = await run(world, { only: 'job' });
+    expect(result.results.map((r: { status: string }) => r.status)).toEqual(['queued']);
+    expect(world.buildExplainer.mock.calls.length).toBe(builds + 1);
+    const pending = loadQueue(world.files.instagram).pending as { ledgerEntries: { id: string }[] }[];
+    expect(pending).toHaveLength(1);
+    expect(pending[0].ledgerEntries.map((e) => e.id)).not.toContain(repeated.id);
+  });
+
+  it.each(['with', 'without'])('never builds a second, different video when one channel already has the slot (%s the saved one)', async (saved) => {
+    const world = makeWorld();
+    await run(world, { only: 'job' });
+    if (saved === 'without') world.deps.manifest.load = () => null;
+    const first = loadQueue(world.files.instagram).pending[0] as { ledgerEntries: { id: string; kind: string }[] };
+    const repeated = first.ledgerEntries[1];
+    // TikTok keeps its queued video; only Instagram would refuse it
+    world.ledgers.instagram.posted.push({ id: repeated.id, kind: repeated.kind, day: '2026-11-01', ts: '2026-11-01T10:00:00Z' });
+    const builds = world.buildExplainer.mock.calls.length;
+    const result = await run(world, { only: 'job' });
+    expect(result.results.map((r: { status: string }) => r.status)).toEqual(['skipped']);
+    expect(world.buildExplainer.mock.calls.length).toBe(builds);
+    expect(loadQueue(world.files.tiktok).pending).toHaveLength(1);
   });
 
   it('a published slot is not rebuilt either', async () => {
