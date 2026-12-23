@@ -286,7 +286,7 @@ const SALARY_COLUMNS: readonly Column[] = [
   ['sector', 'string', 'Sector as the site groups the ads'],
   ['noga_division', 'string', 'NOGA 2008 division'],
   ['official_label_it', 'string', 'Name of the division in the official source (Italian)'],
-  ['official_median_monthly_chf', 'integer', 'Official median: gross monthly wage, full-time standardised, private sector'],
+  ['official_median_monthly_chf', 'integer', 'Official median: gross monthly wage, full-time standardised, private sector (public and private sector where official_reliability is fso-public-and-private)'],
   ['official_reliability', 'string', 'ok, limited, not-published, or fso-public-and-private (federal figure for Ticino, public and private sector)'],
   ['official_year', 'integer', 'Survey year of the official median'],
   ['site_estimate_median_annual_chf', 'integer', 'Site estimate, gross annual: median of the midpoints of the ranges estimated for the ads of the sector'],

@@ -6,11 +6,19 @@
  *  - level: junior = «senza funzione di quadro», mid = «quadri inferiori» and
  *    «responsabile esecuzione lavori», senior = «quadri superiori e medi»;
  *  - several divisions: average weighted by their employees;
- *  - values published with limited reliability «( )» count like the others;
+ *  - a position figure published with limited reliability «( )» counts only if
+ *    it is within a quarter of what the whole private sector's ratio gives for
+ *    that division (its median × position / total); beyond that the ratio is
+ *    used instead;
+ *  - a sector whose divisions are all published with limited reliability takes
+ *    the private sector's quartile and cross-border ratios;
+ *  - an ad whose category names no sector takes the whole private sector;
  *  - a level never pays less than the one under it;
  *  - a level published nowhere: mid is the sector's own median, junior and
  *    senior keep the distance from it that they have in the whole private sector;
- *  - monthly standardised wage (13th included) × 12, rounded to 500.
+ *  - monthly standardised wage × 12, rounded to 500. The standardised wage
+ *    includes one twelfth of the 13th salary and of irregular bonuses
+ *    (FSO, https://dam-api.bfs.admin.ch/hub/api/dam/assets/24186225/master).
  */
 
 const LEVELS = {
@@ -18,6 +26,12 @@ const LEVELS = {
   mid: ['lowerManagement', 'supervisor'],
   senior: ['upperManagement'],
 };
+
+/** How far a limited figure may stand from the private sector's ratio. */
+const LIMITED_TOLERANCE = 0.25;
+
+/** The row of the table used for ads whose category names no sector. */
+export const UNCLASSIFIED_SECTOR = 'Unclassified';
 
 const mean = (values) => values.reduce((sum, v) => sum + v, 0) / values.length;
 
@@ -31,10 +45,19 @@ const weighted = (entries) => {
 const annual = (monthly) => Math.round((monthly * 12) / 500) * 500;
 const ratio = (value) => Math.round(value * 100) / 100;
 
-function levelMonthly(divisions, keys) {
+/** A division's figure for one position, or the declared stand-in for a limited one. */
+function positionMonthly(division, key, total) {
+  const cell = division.byPosition?.[key];
+  if (!cell?.medianMonthlyChf) return null;
+  if (cell.reliability !== 'limited') return cell.medianMonthlyChf;
+  const fromRatio = (division.medianMonthlyChf * total.byPosition[key].medianMonthlyChf) / total.medianMonthlyChf;
+  return Math.abs(cell.medianMonthlyChf / fromRatio - 1) > LIMITED_TOLERANCE ? fromRatio : cell.medianMonthlyChf;
+}
+
+function levelMonthly(divisions, keys, total) {
   const found = [];
   for (const d of divisions) {
-    const values = keys.map((key) => d.byPosition?.[key]?.medianMonthlyChf).filter(Boolean);
+    const values = keys.map((key) => positionMonthly(d, key, total)).filter(Boolean);
     if (values.length) found.push({ value: mean(values), weight: d.employees });
   }
   return weighted(found);
@@ -53,27 +76,33 @@ export function deriveSectorMedians(data, sectors) {
     .map((code) => (data.divisions[code]?.medianMonthlyChf ? data.divisions[code] : data.federal?.divisions[code]))
     .filter((d) => d?.medianMonthlyChf);
   const total = data.total;
-  const relative = (keys) => levelMonthly([total], keys) / total.medianMonthlyChf;
+  const relative = (keys) => levelMonthly([total], keys, total) / total.medianMonthlyChf;
 
-  return Object.fromEntries(Object.entries(sectors).map(([sector, { divisions, proxy }]) => {
-    let rows = published(divisions);
-    if (!rows.length && proxy) rows = published(proxy);
-    if (!rows.length) throw new Error(`[ustat] no published figure for ${sector} (${divisions.join(', ')})`);
+  const derive = (rows) => {
     const own = weighted(rows.map((d) => ({ value: d.medianMonthlyChf, weight: d.employees })));
-    const level = (name) => levelMonthly(rows, LEVELS[name]) ?? own * (name === 'mid' ? 1 : relative(LEVELS[name]));
+    const quartiles = rows.every((d) => d.reliability === 'limited') ? [total] : rows;
+    const level = (name) => levelMonthly(rows, LEVELS[name], total) ?? own * (name === 'mid' ? 1 : relative(LEVELS[name]));
     const junior = level('junior');
     const mid = Math.max(junior, level('mid'));
     const senior = Math.max(mid, level('senior'));
-    return [sector, {
+    return {
       junior: annual(junior),
       mid: annual(mid),
       senior: annual(senior),
-      p25r: ratio(share(rows, 'p25MonthlyChf') ?? share([total], 'p25MonthlyChf')),
-      p75r: ratio(share(rows, 'p75MonthlyChf') ?? share([total], 'p75MonthlyChf')),
-      fronR: ratio(share(rows, 'frontierMedianMonthlyChf') ?? share([total], 'frontierMedianMonthlyChf')),
+      p25r: ratio(share(quartiles, 'p25MonthlyChf') ?? share([total], 'p25MonthlyChf')),
+      p75r: ratio(share(quartiles, 'p75MonthlyChf') ?? share([total], 'p75MonthlyChf')),
+      fronR: ratio(share(quartiles, 'frontierMedianMonthlyChf') ?? share([total], 'frontierMedianMonthlyChf')),
       emp: Math.round(rows.reduce((sum, d) => sum + (d.employees || 0), 0)),
-    }];
-  }));
+    };
+  };
+
+  const table = Object.entries(sectors).map(([sector, { divisions, proxy }]) => {
+    let rows = published(divisions);
+    if (!rows.length && proxy) rows = published(proxy);
+    if (!rows.length) throw new Error(`[ustat] no published figure for ${sector} (${divisions.join(', ')})`);
+    return [sector, derive(rows)];
+  });
+  return Object.fromEntries([...table, [UNCLASSIFIED_SECTOR, derive([total])]]);
 }
 
 /** The generated literal of salary-estimation.mjs, between its two markers. */

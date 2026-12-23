@@ -29,6 +29,9 @@ export function matchRoleKey(roleTitle) {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
+  if (/\b(assicur\w*|versicher\w*|insurance|assurances?)\b/.test(t)) {
+    return 'insurance';
+  }
   if (/\b(cloud|devops|sre|site reliability engineer|system engineer|sistemista|network|infrastruttura)\b/.test(t)) {
     return 'devops_cloud_engineer';
   }
@@ -61,7 +64,7 @@ export function matchRoleKey(roleTitle) {
  * @param {string} [params.category]
  * @param {'junior'|'mid'|'senior'|'lead'} [params.seniority]
  * @param {number} [params.yearsExperience=0]
- * @param {boolean} [params.applyFrontialieriDiscount=false]
+ * @param {boolean} [params.applyFrontialieriDiscount=true]
  * @returns {object}
  */
 export function lookupSalaryBenchmark({
@@ -70,7 +73,7 @@ export function lookupSalaryBenchmark({
   category,
   seniority,
   yearsExperience = 0,
-  applyFrontialieriDiscount = false,
+  applyFrontialieriDiscount = true,
 }) {
   const normCanton = normalizeSalaryCantonCode(canton);
   const roleKey = category || matchRoleKey(roleTitle);

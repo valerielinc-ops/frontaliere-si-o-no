@@ -29,6 +29,8 @@ const FEDERAL_CANDIDATES = ['61', '65'];
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = path.join(ROOT, 'data', 'ustat-rss-ticino.json');
 const ESTIMATOR = path.join(ROOT, 'scripts', 'lib', 'salary-estimation.mjs');
+// Cloud Functions are deployed on their own, so they carry a generated copy.
+const FUNCTIONS_ESTIMATOR = path.join(ROOT, 'functions', 'src', 'lib', 'salaryEstimation.js');
 const AGENT = 'frontaliere-data-refresh/1.0';
 
 async function cubePath() {
@@ -158,8 +160,11 @@ console.log(`wrote ${OUTPUT}: ${year}, ${Object.keys(divisions).length} division
 const load = (file) => import(pathToFileURL(path.join(ROOT, 'scripts', 'lib', file)).href);
 const { SECTOR_NOGA_DIVISIONS } = await load('salary-estimation.mjs');
 const { deriveSectorMedians, renderSectorTable } = await load('ustat-sector-medians.mjs');
-const source = fs.readFileSync(ESTIMATOR, 'utf8');
 const marker = /\/\/ BEGIN-USTAT-SECTORS[\s\S]*?\/\/ END-USTAT-SECTORS/;
-if (!marker.test(source)) throw new Error(`marker block not found in ${ESTIMATOR}`);
-fs.writeFileSync(ESTIMATOR, source.replace(marker, renderSectorTable(deriveSectorMedians(data, SECTOR_NOGA_DIVISIONS), year)));
-console.log(`wrote the sector table in ${ESTIMATOR}`);
+const block = renderSectorTable(deriveSectorMedians(data, SECTOR_NOGA_DIVISIONS), year);
+for (const [file, declaration] of [[ESTIMATOR, 'const'], [FUNCTIONS_ESTIMATOR, 'export const']]) {
+  const source = fs.readFileSync(file, 'utf8');
+  if (!marker.test(source)) throw new Error(`marker block not found in ${file}`);
+  fs.writeFileSync(file, source.replace(marker, block.replace('const TICINO_SECTOR_MEDIANS', `${declaration} TICINO_SECTOR_MEDIANS`)));
+  console.log(`wrote the sector table in ${file}`);
+}

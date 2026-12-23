@@ -42,7 +42,8 @@ describe('salary sectors and NOGA divisions', () => {
   it('maps every sector to its divisions', () => {
     expect(Object.fromEntries(Object.entries(SECTOR_NOGA_DIVISIONS).map(([sector, s]) => [sector, s.divisions])))
       .toEqual(NOMENCLATURE);
-    expect(Object.keys(TICINO_SECTOR_MEDIANS).sort()).toEqual(Object.keys(NOMENCLATURE).sort());
+    // One more row for the ads whose category names no sector.
+    expect(Object.keys(TICINO_SECTOR_MEDIANS).sort()).toEqual([...Object.keys(NOMENCLATURE), 'Unclassified'].sort());
   });
 
   it('keeps the sector table equal to what the official figures give', () => {
@@ -74,5 +75,33 @@ describe('salary sectors and NOGA divisions', () => {
     expect(today.minValue).not.toBe(min);
     const { job } = ensureStructuredSalary(stored);
     expect(job).toMatchObject({ salaryMin: today.minValue, salaryMax: today.maxValue, salarySource: 'estimated' });
+  });
+
+  it('does not let a limited figure far from the sector ratio set a level', () => {
+    // Advertising (73): upper management 11,859 a month, flagged «( )», 1.33 times the ratio.
+    expect(data.divisions['73'].byPosition.upperManagement).toEqual({ medianMonthlyChf: 11859, reliability: 'limited' });
+    expect(TICINO_SECTOR_MEDIANS.Marketing.senior).toBeLessThan(115_000);
+    // Food service (56): managers below the sector median, flagged «( )».
+    expect(TICINO_SECTOR_MEDIANS.Hospitality.senior).toBeGreaterThan(TICINO_SECTOR_MEDIANS.Hospitality.mid);
+  });
+
+  it.each([
+    ['Communications Manager', 'mid'],
+    ['Responsabile di reparto', 'mid'],
+    ['General Manager', 'senior'],
+    ['Senior Marketing Manager', 'senior'],
+    ['Head of Communications', 'senior'],
+    ['Chef de Rang', 'mid'],
+  ])('reads the level of «%s» as %s', (title, level) => {
+    expect(estimateTicinoSalary({ title, category: 'marketing' }).level).toBe(level);
+  });
+
+  it('keeps a dining-room rank out of management in every language', () => {
+    expect(estimateTicinoSalary({ title: 'Chef de Rang', titleByLocale: { en: 'Head Waiter' }, category: 'ristorazione' }).level).toBe('mid');
+  });
+
+  it('estimates an ad with no recognised category on the private sector, not on transport', () => {
+    expect(estimateTicinoSalary({ title: 'Segretario comunale', category: 'Amministrazione Pubblica' }).sectorName).toBe('Unclassified');
+    expect(estimateTicinoSalary({ title: 'Impiegato', category: 'Amministrazione' }).sectorName).toBe('Logistics');
   });
 });
