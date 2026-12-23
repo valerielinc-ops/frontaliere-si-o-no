@@ -38,11 +38,14 @@
 const SWISS_PHONE_RX =
   /(?:\+41[\s./-]?|0)\d{1,2}[\s./-]?\d{3}[\s./-]?\d{2}[\s./-]?\d{2}\b/g;
 
-// A phone parenthetical: the label as a whole word, followed by an actual number
-// (seven digits or more). «(Telearbeit möglich)», «(telelavoro)» or «(Telefon,
-// Schalter)» start the same way and are job text.
-const PHONE_LABEL = '(?:[Tt](?:el|EL)(?:efon(?:o|nummer|isch|ico|icamente)?|ephone)?|[Tt][ée]l(?:éphone)?)(?!\\p{L})';
-const PHONE_PAREN = `\\(\\s*${PHONE_LABEL}[^)\\d+]{0,20}\\+?\\d(?:[\\s./()-]{0,3}\\d){6,}[^)]{0,40}\\)`;
+// A phone parenthetical: a telephone label with a number behind it, either a full
+// one (seven digits or more) or a short extension right after the label.
+// «(Telearbeit möglich)», «(telelavoro)» or «(Telefon, Schalter)» start the same
+// way and are job text; «mobile» is no label for the same reason («mobile Arbeit»).
+const PHONE_LABEL = '(?:[Tt](?:el|EL|él)(?:[eé](?:f|ph)on\\p{L}*)?|[Nn]atel|[Hh]andy|[Cc]ell(?:ulare)?)(?!\\p{L})';
+const PHONE_NUMBER = '\\+?\\d(?:[\\s./()|·‑–—-]{0,3}\\d){6,}';
+const PHONE_EXTENSION = '[.:\\s]{0,3}(?:[Ii]nt(?:ern[oe]?)?\\.?\\s*)?\\d{3,5}(?!\\d|\\s*%)';
+const PHONE_PAREN = `\\(\\s*${PHONE_LABEL}(?:[^)\\d+]{0,40}${PHONE_NUMBER}|${PHONE_EXTENSION})[^)]{0,40}\\)`;
 
 // A person name: 2–3 capitalized tokens. Each token is a single capital letter
 // followed by a run of LOWERCASE letters (plus apostrophe/hyphen/dot). Using a

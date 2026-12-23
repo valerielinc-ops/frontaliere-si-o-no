@@ -140,6 +140,9 @@ describe('stripContactPII', () => {
     ['German remote work beside a date and a workload', 'Eintritt 1. März 2027 (Telearbeit, 80 %)'],
     ['German «Telefon» as a duty', 'Sie beraten die Kundschaft (Telefon, Schalter, E-Mail).'],
     ['German «Telefon:» without a number', 'Arbeitsort Stans (Telefon: 2 Tage Homeoffice)'],
+    ['German «Telefon» beside a workload', 'Kundendienst (Telefon 100 %)'],
+    ['a phone service and a year', 'Kundendienst (Telefon und Schalter, ab 2027)'],
+    ['German «mobile Arbeit» beside a date', 'Flexible Arbeitsmodelle (mobile Arbeit, ab 01.03.2027)'],
     ['German «mobile Arbeit»', 'Flexible Arbeitsmodelle (mobile Arbeit möglich)'],
     ['Italian «telelavoro»', 'Orario Flessibile (telelavoro possibile)'],
     ['French «télétravail»', 'Horaires Flexibles (télétravail possible, 80 %)'],
@@ -156,6 +159,16 @@ describe('stripContactPII', () => {
     'telefono diretto 058 123 00 00',
     'téléphone 058 123 00 00',
     'Tél. 058 123 00 00',
+    'Telefonnr. 058 123 00 00',
+    'Telefonzentrale 058 123 00 00',
+    'Tel. Ansprechperson Muster 058 123 00 00',
+    'Tel. 058 – 123 00 00',
+    'Tel. 058|123|00|00',
+    'Tel. 4521',
+    'Tel. int. 4521',
+    'Natel 079 123 00 00',
+    'Handy: +41 79 123 00 00',
+    'cell. 079 123 00 00',
   ])('removes the name and number of «(%s)»', (label) => {
     const out = stripContactPII(`Contattare Max Muster (${label}) per info.`);
     expect(out).toBe("Contattare l'agenzia per info.");
