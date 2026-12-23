@@ -83,6 +83,21 @@ describe('border-wait cadence', () => {
       expect(map).toContain(label.replace(/\s*\(.*$/, ''));
     }
   });
+
+  // `compute-border-wait-averages.mjs` keeps every day of its window and filters
+  // by Swiss hour only: the map must not promise a Monday-to-Friday figure.
+  it.each(BORDER_WAIT_LOCALES)('says that the «typical wait» covers every day of the week (%s)', (locale) => {
+    const averages = readFileSync(resolve(__dirname, '../scripts/compute-border-wait-averages.mjs'), 'utf8');
+    expect(averages).not.toMatch(/weekday|getUTCDay|getDay/i);
+    const days = averages.match(/ROLLING_DAYS = (\d+)/)?.[1];
+    const map = renderPage({ locale, dateStamp: WEDNESDAY, today: TODAY, current: { updatedAt: null, perCrossing: {} } }).html;
+    const label = COPY[locale].typicalMorningLabel.replace(/\s*\(.*$/, '');
+    // The card is the only text of the map that quotes the label of the morning wait.
+    const card = map.split(/<[^>]+>/).find((text) => text.includes(label));
+    expect(card).toMatch(/tutti i giorni della settimana|every day of the week|allen Wochentagen|tous les jours de la semaine/);
+    expect(card).toContain(days);
+    expect(card).not.toMatch(/luned|Monday|Montag|lundi/);
+  });
 });
 
 describe('hand-written texts about the border', () => {
