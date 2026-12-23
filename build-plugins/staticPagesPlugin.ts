@@ -93,6 +93,7 @@ import { ARTICLE_HUB_CARD_LIMIT, renderArticleHubCards, renderArticleHubGridBloc
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries.ts';
 import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
+import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
 import { renderPermitComparison } from './comparisons/permitComparison';
 import { renderTransportComparison } from './comparisons/transportComparison';
@@ -4508,14 +4509,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="https://www.bsv.admin.ch" rel="noopener">Ufficio federale delle assicurazioni sociali (UFAS)</a></p>`,
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/scadenze-fiscali')) {
- editorialBlocks.push(
- `<h2 class="s-o3IET6">Scadenze fiscali frontalieri 2026</h2>`,
- `Il calendario fiscale mostra tutte le scadenze che un frontaliere deve rispettare in Svizzera e in Italia: dichiarazione dei redditi (730/Modello Redditi PF), conguaglio imposta alla fonte, versamento IMU e addizionali regionali/comunali.`,
- `<h2 class="s-o3IET6">Franchigia 10.000 EUR per nuovi frontalieri</h2>`,
- `Per i nuovi frontalieri (regime dal 2024), la franchigia di 10.000 EUR si applica al reddito da lavoro dipendente in Svizzera ai fini IRPEF: la dichiarazione italiana tiene conto di questo abbattimento nella base imponibile.`,
- `Rispettare ogni scadenza evita sanzioni e interessi di mora. Lo strumento ti invia promemoria personalizzati e mostra il calendario completo con le date italiane e svizzere sovrapposte.`,
- `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="${estvHomeUrl}" rel="noopener">Amministrazione federale delle contribuzioni (AFC)</a></p>`,
- );
+ editorialBlocks.push(...renderTaxDeadlinesEditorial('it'));
  } else if (canonicalPath.startsWith('/tasse-e-pensione/simula-terzo-pilastro')) {
  editorialBlocks.push(
  `Il simulatore del terzo pilastro 3a calcola il capitale accumulato e la rendita futura in base a versamento annuo, durata, rendimento atteso e imposta di riscatto, mostrando il vantaggio fiscale rispetto a investimenti non agevolati.`,
