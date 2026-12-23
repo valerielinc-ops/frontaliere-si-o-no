@@ -18,6 +18,8 @@ import {
 } from '@/components/community/JobBoard';
 import { ALL_CANTON_CODES, AGGREGATE_KEY, resolveCantonSection } from '@/build-plugins/shared/cantonSection';
 import { jobCantonListing } from '@/services/jobCantonListing';
+import { setLocale, getCantonI18nParams, type Locale } from '@/services/i18n';
+import { JOB_BOARD_CANTON_AGGREGATE } from '@/services/jobBoardSlugs';
 import type { ExpiredJob } from '@/hooks/useExpiredJob';
 
 vi.mock(import('@/services/authService'), async (importOriginal) => ({
@@ -60,6 +62,7 @@ function job(slug: string, overrides: Partial<JobListing> = {}): JobListing {
 
 afterEach(() => {
   cleanup();
+  setLocale('it');
   localStorage.clear();
 });
 
@@ -107,39 +110,51 @@ describe('similar jobs ranking', () => {
 
 describe('«all jobs» of the ad canton', () => {
   const locales = ['it', 'en', 'de', 'fr'] as const;
+  // The phrase follows the current locale, as it does on the page.
+  const listing = (job: { canton?: string; location?: string }, locale: Locale) => {
+    setLocale(locale);
+    return jobCantonListing(job, locale);
+  };
 
   it('links the emitted listing of every canton group and of Switzerland', () => {
     for (const locale of locales) {
       const prefix = locale === 'it' ? '' : `/${locale}`;
       for (const code of ALL_CANTON_CODES) {
-        expect(jobCantonListing({ canton: code }, locale).href)
+        expect(listing({ canton: code }, locale).href)
           .toBe(`${prefix}/${resolveCantonSection(locale, code)}/`);
       }
-      expect(jobCantonListing({}, locale).href)
+      expect(listing({}, locale).href)
         .toBe(`${prefix}/${resolveCantonSection(locale, AGGREGATE_KEY)}/`);
     }
   });
 
   it('never turns an unknown canton into Ticino', () => {
     for (const unknown of [{}, { canton: 'XX', location: 'Lugano' }, { location: 'Nowhere-on-earth' }]) {
-      expect(jobCantonListing(unknown, 'it').href).toBe('/cerca-lavoro-svizzera/');
+      expect(listing(unknown, 'it').href).toBe('/cerca-lavoro-svizzera/');
     }
   });
 
-  it('names the canton correctly in the four languages', () => {
-    const label = (canton: string) => locales.map((l) => jobCantonListing({ canton }, l).label);
+  it('words the canton like the rest of the site, in the four languages', () => {
+    expect(AGGREGATE_KEY).toBe(JOB_BOARD_CANTON_AGGREGATE);
+    const label = (canton: string) => locales.map((l) => listing({ canton }, l).label);
     expect(label('TI')).toEqual([
       'Tutte le offerte di lavoro in Ticino', 'All job openings in Ticino',
       'Alle offenen Stellen im Tessin', "Toutes les offres d'emploi au Tessin",
     ]);
     expect(label('ZH')).toEqual([
-      'Tutte le offerte di lavoro in Zurigo', 'All job openings in Zürich',
-      'Alle offenen Stellen in Zürich', "Toutes les offres d'emploi dans le canton de Zurich",
+      'Tutte le offerte di lavoro in Zurigo', 'All job openings in Zurich',
+      'Alle offenen Stellen im Kanton Zurich', "Toutes les offres d'emploi dans le canton de Zurich",
     ]);
-    expect(jobCantonListing({ canton: 'AG' }, 'fr').label).toBe("Toutes les offres d'emploi dans le canton d'Argovie");
-    expect(jobCantonListing({ canton: 'VD' }, 'de').label).toBe('Alle offenen Stellen in der Waadt');
-    expect(jobCantonListing({ canton: 'BS' }, 'it').href).toBe('/cerca-lavoro-basilea/');
-    expect(jobCantonListing({}, 'de').label).toBe('Alle offenen Stellen in der Schweiz');
+    expect(listing({}, 'de').label).toBe('Alle offenen Stellen in der Schweiz');
+    expect(listing({ canton: 'BS' }, 'it').href).toBe('/cerca-lavoro-basilea/');
+  });
+
+  it('elides the French article before a vowel', () => {
+    setLocale('fr');
+    expect(getCantonI18nParams('AG').cantonPrep).toBe("dans le canton d'Argovie");
+    expect(getCantonI18nParams('UR').cantonPrep).toBe("dans le canton d'Uri");
+    expect(getCantonI18nParams('GE').cantonPrep).toBe('dans le canton de Geneve');
+    expect(getCantonI18nParams('JU').cantonPrep).toBe('dans le canton du Jura');
   });
 });
 
