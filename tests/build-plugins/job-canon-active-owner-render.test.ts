@@ -170,3 +170,82 @@ it('emits an archived translation repair when the registry points the clean slug
     fs.rmSync(root, { recursive: true, force: true });
   }
 }, 300_000);
+
+it.each([
+  // The sweep breaks recency ties by slug: `en-…` comes before its French destination, `fr-…` after its English one.
+  { shard: 'fr', source: 'en-recycling-bern', destination: 'fr-recycling-bern', order: 'source first' },
+  { shard: 'en', source: 'fr-recycling-bern', destination: 'en-recycling-bern', order: 'destination first' },
+] as const)('sends a slug of another language to the localized archive page instead of a stub in the wrong canton ($shard, $order)', async ({ shard, source, destination }) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-cross-locale-alias-render-'));
+  const data = path.join(root, 'data');
+  const dist = path.join(root, 'dist');
+  const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
+  // The registry gave every slug one section per language: right for English, Ticino for the others.
+  const registered = (english: string) => ({
+    en: buildCanonicalJobDetailPath('en', 'BE', english),
+    fr: buildCanonicalJobDetailPath('fr', 'TI', english),
+  });
+  const archivedRow = (id: string, role: string, canton: string) => ({
+    ...preparedJob(id, `de-${role}-bern`, `https://example.invalid/jobs/${id}`, `Rolle ${role}`),
+    slug: `it-${role}-bern`,
+    slugByLocale: { it: `it-${role}-bern`, en: `en-${role}-bern`, de: `de-${role}-bern`, fr: `fr-${role}-bern` },
+    canton,
+    expiredAt: daysAgo(2),
+  });
+  try {
+    fs.mkdirSync(slices, { recursive: true });
+    fs.mkdirSync(dist);
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(dist, 'index.html'),
+      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([
+      preparedJob('fixture-active', 'fixture-active-bern', 'https://example.invalid/jobs/44444', 'Büroleitung'),
+    ]));
+    fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
+    fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify([
+      archivedRow('fixture-recycling', 'recycling', 'BE'),
+      // The recorded canton contradicts the recorded town: nothing proves a destination.
+      archivedRow('fixture-contradictory', 'contradictory', 'SG'),
+    ]));
+    writeAllKnownJobSlugs({
+      'en-recycling-bern': registered('en-recycling-bern'),
+      // Both a destination (French) and a source (English): no slug order puts every source last.
+      'fr-recycling-bern': {
+        fr: buildCanonicalJobDetailPath('fr', 'BE', 'fr-recycling-bern'),
+        en: buildCanonicalJobDetailPath('en', 'TI', 'fr-recycling-bern'),
+      },
+      'en-contradictory-bern': registered('en-contradictory-bern'),
+      'fr-contradictory-bern': { fr: buildCanonicalJobDetailPath('fr', 'SG', 'fr-contradictory-bern') },
+    }, root);
+    vi.resetModules();
+    vi.stubEnv('BUILD_LOCALE', shard);
+    vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', '0');
+    const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
+    const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
+    const { jobsSeoPagesPlugin } = await import('../../build-plugins/jobsSeoPagesPlugin');
+    const { getExpiredOffensiveAliases } = await import('../../build-plugins/shared/buildSignals');
+    const { expiredRouteLedgerKey } = await import('../../build-plugins/shared/expiredArchiveRoute');
+    await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+    (localeJobsSplitPlugin(root).closeBundle as () => void)();
+    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    const aliases = getExpiredOffensiveAliases();
+    const target = buildCanonicalJobDetailPath(shard, 'BE', destination);
+    const page = (route: string) => path.join(dist, route, 'index.html');
+    // Every shard registers both redirects, the one of its own language and the other.
+    expect(aliases?.get(expiredRouteLedgerKey('fr', 'en-recycling-bern')))
+      .toBe(buildCanonicalJobDetailPath('fr', 'BE', 'fr-recycling-bern'));
+    expect(aliases?.get(expiredRouteLedgerKey('en', 'fr-recycling-bern')))
+      .toBe(buildCanonicalJobDetailPath('en', 'BE', 'en-recycling-bern'));
+    expect(fs.readFileSync(page(target), 'utf8')).toContain('Rolle recycling');
+    // The origin must answer 404 on both sections, or the Worker never redirects.
+    expect(fs.existsSync(page(buildCanonicalJobDetailPath(shard, 'TI', source)))).toBe(false);
+    expect(fs.existsSync(page(buildCanonicalJobDetailPath(shard, 'BE', source)))).toBe(false);
+    expect(aliases?.has(expiredRouteLedgerKey('en', 'en-recycling-bern'))).toBe(false);
+    expect(aliases?.has(expiredRouteLedgerKey('fr', 'en-contradictory-bern'))).toBe(false);
+    if (shard === 'fr') expect(fs.existsSync(page(registered('en-contradictory-bern').fr))).toBe(true);
+  } finally {
+    vi.unstubAllEnvs();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}, 300_000);
