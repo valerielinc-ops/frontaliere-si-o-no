@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ag-58881",
+      "sourceKey": "AG",
+      "sourceRecordId": "58881",
+      "canton": "Argovia",
+      "platePrefix": "AG",
+      "plateNumber": "9069",
+      "normalizedPlate": "AG9069",
+      "listingType": "auction",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "currentBidChf": 510,
+      "bidCount": 8,
+      "endsAt": "2026-12-23T20:00:00.000Z",
+      "closedAt": "2026-12-23T20:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion-ag.ch/de/",
+      "officialDetailUrl": "https://www.auktion-ag.ch/de/auction/58881",
+      "sourceFetchedAt": "2026-12-23T19:16:28.542Z",
+      "lastVerifiedAt": "2026-12-23T19:16:28.542Z",
+      "firstSeenAt": "2026-12-10T14:28:51.535Z",
+      "lastSeenAt": "2026-12-23T19:16:28.542Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "824129db98c8"
+    }
+  ]
+}
