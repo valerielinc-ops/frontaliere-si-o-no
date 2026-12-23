@@ -6,6 +6,7 @@ import {
   getRelatedSearchClusterFamilyKey,
   renderClusterPage,
   isClusterBelowFloor,
+  markReachedSitemap,
   selectRelatedClusterLinks,
   stripHreflangForClusterMirror,
 } from '../build-plugins/relatedSearchClustersPlugin';
@@ -14,6 +15,7 @@ import { buildFlatBridgeFromSibling } from '../build-plugins/flatHtmlRedirectPlu
 import { countHreflangLinks } from '../build-plugins/shared/headLinkPatterns';
 import { SPA_ENTRY_JS_FILENAME, SPA_ENTRY_CSS_FILENAME } from '../build-plugins/shared/spaEntryFilenames';
 import { AD_SLOTS } from '../services/adsenseSlots';
+import { _resetForTests, getTrafficEvidenceFilter } from '../build-plugins/shared/trafficEvidenceFilter';
 
 const tmpDirs: string[] = [];
 
@@ -567,6 +569,49 @@ describe('below-floor bridge floor decision (issue #4303 item 4 / run 2963670705
     expect(at(2, true)).toBe(false);
     expect(at(1, true)).toBe(true);
     expect(at(3, false)).toBe(false);
+  });
+
+  describe('the «already in a sitemap» floor reads the URL ledger fail-closed', () => {
+    const twoAds = () => ({
+      ...aboveFloorCtx,
+      cantonGroup: '_AGGREGATE_',
+      matchingJobs: aboveFloorCtx.matchingJobs.slice(0, 2),
+    });
+    const render = (ctx: any) => renderClusterPage({
+      distDir: makeDist(),
+      dateStamp: '2026-07-18',
+      ctx,
+      enriched: undefined,
+      hreflang: [],
+      related: [],
+    });
+    const ledgerWith = (paths: string[]) => {
+      const root = makeDist();
+      mkdirSync(join(root, 'data'), { recursive: true });
+      writeFileSync(
+        join(root, 'data', 'url-first-seen.json'),
+        JSON.stringify(Object.fromEntries(paths.map((path) => [path, '2026-01-01']))),
+      );
+      _resetForTests();
+      return getTrafficEvidenceFilter(root);
+    };
+    afterEach(() => _resetForTests());
+
+    it('aborts on an empty ledger instead of dropping indexed pages', () => {
+      expect(() => markReachedSitemap(twoAds(), ledgerWith([]))).toThrow(/ledger is empty/);
+    });
+
+    it('keeps a two-ad cluster indexable when its URL is in the ledger', () => {
+      const ctx = twoAds();
+      markReachedSitemap(ctx, ledgerWith([new URL(render(twoAds()).loc).pathname]));
+      expect(render(ctx).html).toMatch(/<meta name="?robots"? content="?index, follow/);
+    });
+
+    it('makes a two-ad cluster noindex when the ledger has no entry for it', () => {
+      const ctx = twoAds();
+      markReachedSitemap(ctx, ledgerWith(['/un-altra-pagina/']));
+      expect(render(ctx).html).toMatch(/<meta name="?robots"? content="?noindex,follow"?/);
+    });
   });
 
   it('renderClusterPage emits a self-canonical index,follow page at/above floor', () => {

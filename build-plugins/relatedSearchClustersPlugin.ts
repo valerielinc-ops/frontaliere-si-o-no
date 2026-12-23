@@ -2513,6 +2513,22 @@ const BELOW_FLOOR_JOBS_HEADING: Record<Locale, string> = {
 };
 
 /**
+ * Records whether this cluster's URL already reached a sitemap, which lowers
+ * its floor to MIN_JOBS_TO_STAY_INDEXABLE_CLUSTER. Reads through the
+ * fail-closed `isPublished`: an empty, partial or released ledger would answer
+ * «never published» for every cluster and drop indexed pages, so it aborts
+ * the build instead.
+ */
+export function markReachedSitemap(
+  ctx: ClusterContext,
+  ledger: { isPublished(urlPaths: readonly string[]): boolean },
+): void {
+  ctx.reachedSitemap = ledger.isPublished([
+    buildClusterPath(ctx.candidate.locale, ctx.candidate.slug, ctx.cantonGroup),
+  ]);
+}
+
+/**
  * True when a cluster falls below MIN_JOBS_FOR_INDEXABLE_CLUSTER and has no
  * AI-enriched-intro exemption — i.e. `renderClusterPage` emits a
  * noindex,follow below-floor bridge instead of an indexable self-canonical
@@ -6538,9 +6554,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
       for (const ctx of contexts) {
         // Read before any decision: the floor, the related links and the
         // renderer all go through isClusterBelowFloor on this same object.
-        ctx.reachedSitemap = trafficFilter.firstSeenMs(
-          buildClusterPath(ctx.candidate.locale, ctx.candidate.slug, ctx.cantonGroup),
-        ) !== undefined;
+        markReachedSitemap(ctx, trafficFilter);
         const emission = decideClusterEmission({
           ctx,
           locale: ctx.candidate.locale,
