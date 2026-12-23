@@ -15,6 +15,7 @@ import { db as defaultDb, getStripe, verifyCaller } from './stripePublisherCore.
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
   ASSISTED_APPLICATION_PAYMENT_RECOVERY_COLLECTION,
+  ASSISTED_APPLICATION_CHECKOUT_INITIATIONS,
   assistedApplicationExpectedAmountCents,
 } from './assistedApplicationConstants.js';
 import {
@@ -40,6 +41,9 @@ import {
 export const PAYMENT_RECOVERY_INITIAL_DELAY_MS = 2 * 60 * 60 * 1000;
 export const PAYMENT_RECOVERY_FOLLOWUP_DELAY_MS = 48 * 60 * 60 * 1000;
 export const PAYMENT_RECOVERY_CLAIM_TTL_MS = 10 * 60 * 1000;
+/** Looks at SumUp, per order, for a payment attempt nothing has recorded: at the initial delay, then 24 h later. */
+export const PAYMENT_RECOVERY_ATTEMPT_CHECKS = 2;
+export const PAYMENT_RECOVERY_ATTEMPT_RECHECK_MS = 24 * 60 * 60 * 1000;
 const PAYMENT_RECOVERY_MAX_CONCURRENCY = 4;
 const CHECKOUT_CREATING_TTL_MS = PAYMENT_RECOVERY_CLAIM_TTL_MS;
 const VALID_PAYMENT_FAILURES = new Set([
@@ -82,6 +86,31 @@ function paymentProviderFor(order) {
 function isFailedChargeOrder(order) {
   return (hasUnpaidSubmissionDecline(order) || (order?.unpaidWithdrawal?.status === 'kept'
     && ['authorized', 'charge_failed'].includes(order.paymentStatus))) && (order.paymentStatus === 'charge_failed' || Boolean(order.submissionCharge?.fallbackCheckoutAt));
+}
+
+/**
+ * The offer opens its own SumUp checkout, so a pending order alone does not say the candidate chose to pay.
+ * Unproven: not an explicit choice, and no payment attempt recorded on the order. A failed charge is owed.
+ */
+function isIntentUnrecorded(order) {
+  return order?.checkoutInitiation !== ASSISTED_APPLICATION_CHECKOUT_INITIATIONS.EXPLICIT
+    && !order?.paymentAttemptSeenAt
+    && !isFailedChargeOrder(order);
+}
+
+function needsAttemptCheck(order) {
+  return paymentProviderFor(order) === SUMUP_PAYMENT_PROVIDER
+    && isIntentUnrecorded(order)
+    && !order.sumupTransactionId;
+}
+
+/** Whether this run may ask SumUp about an order that is only remindable once an attempt is found. */
+function attemptCheckDue(order, nowMs) {
+  const checks = Number(order.paymentAttemptChecks) || 0;
+  if (checks >= PAYMENT_RECOVERY_ATTEMPT_CHECKS) return false;
+  if (checks === 0) return orderAgeMs(order, nowMs) >= PAYMENT_RECOVERY_INITIAL_DELAY_MS;
+  const checkedAt = timestampMillis(order.paymentAttemptCheckedAt);
+  return checkedAt === null || nowMs - checkedAt >= PAYMENT_RECOVERY_ATTEMPT_RECHECK_MS;
 }
 
 function isPendingPaymentOrder(order) {
@@ -386,7 +415,10 @@ async function renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp = cre
   }
 }
 
-/** Verify the provider; only an explicitly expired SumUp checkout is renewed. */
+/**
+ * Verify the provider; only an explicitly expired SumUp checkout is renewed. With `remindableOnly` (the sweep),
+ * an unproven SumUp order whose checkout shows no attempt is reconciled if paid and otherwise left untouched.
+ */
 export async function inspectPendingAssistedApplicationPayment({
   db = defaultDb(),
   orderId,
@@ -399,6 +431,7 @@ export async function inspectPendingAssistedApplicationPayment({
   createSumUp = createSumUpAssistedApplicationCheckout,
   applySumUp = applyAssistedApplicationSumUpCheckout,
   applyStripe = handleAssistedApplicationWebhookEvent,
+  remindableOnly = false,
 } = {}) {
   const current = (await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId).get()).data();
   if (unpaidWithdrawalBlocksPayment(current || order)) return { status: 'withdrawal_in_progress' };
@@ -418,6 +451,17 @@ export async function inspectPendingAssistedApplicationPayment({
       if (result?.reason === 'withdrawal_in_progress') return { status: 'withdrawal_in_progress' };
       return result?.paymentStatus === 'paid' ? { status: 'paid' } : { status: 'error', reason: 'sumup_paid_amount_mismatch' };
     }
+    // SumUp lists every attempt in `transactions`, whatever its status; FAILED is itself a processed attempt.
+    // `sumupTransactionId` is an attempt a callback already recorded, possibly on an earlier checkout.
+    const attempted = status === 'FAILED'
+      || (Array.isArray(checkout?.transactions) && checkout.transactions.length > 0)
+      || Boolean(order.sumupTransactionId);
+    // A renewed checkout starts with no transactions: keep the proof on the order before that can happen.
+    if (attempted && isIntentUnrecorded(order)) {
+      await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId)
+        .set({ paymentAttemptSeenAt: new Date(nowMs) }, { merge: true });
+    }
+    if (remindableOnly && !attempted && needsAttemptCheck(order)) return { status: 'no_attempt' };
     if (status === 'PENDING' || status === 'OPEN') return { status: 'open' };
     if (status === 'FAILED') {
       // FAILED is the latest processing attempt, not an expired checkout.
@@ -627,6 +671,7 @@ export async function runAssistedApplicationPaymentRecoverySweep({
     closed: 0,
     skipped: 0,
     errors: 0,
+    noAttempt: 0,
   };
 
   const dueGroups = [];
@@ -638,7 +683,8 @@ export async function runAssistedApplicationPaymentRecoverySweep({
     }
     const stateSnapshot = await paymentRecoveryStateRefFor(db, group.userId).get();
     const state = stateSnapshot.exists ? stateSnapshot.data() || {} : {};
-    const eligibleOrders = recoveryOrdersEligibleForDigest(state, group.orders);
+    const eligibleOrders = recoveryOrdersEligibleForDigest(state, group.orders)
+      .filter((order) => !needsAttemptCheck(order) || attemptCheckDue(order, nowMs));
     const stage = pendingPaymentRecoveryDueStage(state, eligibleOrders, { nowMs });
     if (!stage) {
       summary.skipped += 1;
@@ -654,7 +700,10 @@ export async function runAssistedApplicationPaymentRecoverySweep({
     let unsafe = false;
     let stripe = null;
     for (const order of group.orders) {
+      // An order still to be proven never holds back the user's other orders.
+      const unproven = needsAttemptCheck(order);
       if (!validJobForRecovery(order)) {
+        if (unproven) continue;
         unsafe = true;
         break;
       }
@@ -664,17 +713,37 @@ export async function runAssistedApplicationPaymentRecoverySweep({
       }
       const provider = paymentProviderFor(order);
       if (provider === 'stripe' && !stripe) stripe = await getStripeClient();
-      const result = await inspectPayment({
-        db,
-        orderId: order.orderId,
-        order,
-        nowMs,
-        stripe,
-        getStripeClient,
-      });
+      if (unproven) {
+        // Counted before the call, so a checkout SumUp cannot read is not asked about every hour either.
+        await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(order.orderId).set({
+          paymentAttemptChecks: (Number(order.paymentAttemptChecks) || 0) + 1,
+          paymentAttemptCheckedAt: new Date(nowMs),
+        }, { merge: true });
+      }
+      let result;
+      try {
+        result = await inspectPayment({
+          db,
+          orderId: order.orderId,
+          order,
+          nowMs,
+          stripe,
+          getStripeClient,
+          remindableOnly: true,
+        });
+      } catch (error) {
+        if (!unproven) throw error;
+        console.error('[assistedApplicationPaymentRecovery] attempt check failed', order.orderId, error instanceof Error ? error.message : String(error));
+        summary.errors += 1;
+        continue;
+      }
       summary.inspected += 1;
       if (result.status === 'paid') {
         summary.promoted += 1;
+        continue;
+      }
+      if (result.status === 'no_attempt') {
+        summary.noAttempt += 1;
         continue;
       }
       if (result.status === 'renewed') {
@@ -686,6 +755,7 @@ export async function runAssistedApplicationPaymentRecoverySweep({
         verifiedOrders.push(order);
         continue;
       }
+      if (unproven) continue;
       unsafe = true;
       break;
     }

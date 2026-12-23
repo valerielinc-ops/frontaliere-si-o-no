@@ -17,6 +17,7 @@ import {
   unpaidWithdrawalBlocksPayment,
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   assistedApplicationExpectedAmountCents,
+  ASSISTED_APPLICATION_CHECKOUT_INITIATIONS,
 } from './assistedApplicationConstants.js';
 import { APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
 import { preflightExistingCvEligibility } from './applicationConciergeEligibility.js';
@@ -56,6 +57,7 @@ const VALID_LAYOUT_VARIANTS = new Set(['control', 'variant_7', 'proposal_5', 'pr
 const VALID_PRICE_VARIANTS = new Set(['control', 'discount_reference', 'discount_percent', 'discount_savings']);
 const VALID_LOCALES = new Set(['it', 'en', 'de', 'fr']);
 const VALID_SALARY_SOURCES = new Set(['reported', 'existing', 'estimated']);
+const VALID_CHECKOUT_INITIATIONS = new Set(Object.values(ASSISTED_APPLICATION_CHECKOUT_INITIATIONS));
 const REQUEST_KEY_RE = /^[A-Za-z0-9_-]{16,128}$/;
 
 class AssistedApplicationRequestConflictError extends Error {
@@ -318,6 +320,7 @@ function pendingOrderData(order, orderId, userId, requestKeyHash, checkoutAttemp
     sumupRefundAcceptedAt: null,
     sumupRefundId: null,
     retentionPurgedAt: null,
+    ...(presentation.checkoutInitiation ? { checkoutInitiation: presentation.checkoutInitiation } : {}),
     createdAt: FieldValue.serverTimestamp(),
     updatedAt: FieldValue.serverTimestamp(),
   };
@@ -362,6 +365,8 @@ export async function handleCreateAssistedApplicationCheckout(req) {
 
   let body = req.body || {};
   const userId = String(decoded.uid || '');
+  // Read before the proposal, external-posting and spontaneous branches rebuild `body`. Not checkout identity.
+  const checkoutInitiation = VALID_CHECKOUT_INITIATIONS.has(body.checkoutInitiation) ? body.checkoutInitiation : null;
   const proposalCheckout = Object.hasOwn(body, 'proposalId');
   const requestKey = validRequestKey(proposalCheckout ? body.proposalId : body.requestKey);
   if (!userId || !requestKey) {
@@ -765,6 +770,11 @@ export async function handleCreateAssistedApplicationCheckout(req) {
           if (customerEmail && !existingOrder.customerEmail) {
             presentation.customerEmail = customerEmail;
           }
+          // A later explicit choice promotes the reused order; nothing ever turns it back to `auto`.
+          if (checkoutInitiation === ASSISTED_APPLICATION_CHECKOUT_INITIATIONS.EXPLICIT
+            && existingOrder.checkoutInitiation !== checkoutInitiation) {
+            presentation.checkoutInitiation = checkoutInitiation;
+          }
           if (Object.keys(presentation).length > 0) {
             transaction.set(existingOrderRef, {
               ...presentation,
@@ -810,7 +820,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
             userId,
             requestKeyHash,
             checkoutAttempt,
-            { locale, successUrl, customerEmail },
+            { locale, successUrl, customerEmail, checkoutInitiation },
             configuredPaymentProvider,
           ),
         );
@@ -842,7 +852,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
           userId,
           requestKeyHash,
           checkoutAttempt,
-          { locale, successUrl, customerEmail },
+          { locale, successUrl, customerEmail, checkoutInitiation },
           configuredPaymentProvider,
         ),
       );

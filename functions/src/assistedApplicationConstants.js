@@ -40,6 +40,12 @@ export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = 299;
 /** Price already quoted to checkouts created before the 2026-12-08 increase. */
 export const ASSISTED_APPLICATION_LEGACY_PRICE_EUR_CENTS = 199;
 
+/**
+ * How an order's checkout was started: opened by the offer itself or chosen by the candidate. The browser says
+ * it (`checkoutInitiation`); absent on older orders and on clients that do not send it, never guessed.
+ */
+export const ASSISTED_APPLICATION_CHECKOUT_INITIATIONS = Object.freeze({ AUTO: 'auto', EXPLICIT: 'explicit' });
+
 /** How the fee is collected: at checkout (default, absent on today's orders) or when the application is sent. */
 export const ASSISTED_APPLICATION_PAYMENT_OPTIONS = Object.freeze({ NOW: 'now', ON_SUBMISSION: 'on_submission' });
 
