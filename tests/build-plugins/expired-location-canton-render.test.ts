@@ -109,8 +109,9 @@ it('renders the archived text of rows without canton only when the place names o
     // The registry serves this slug in another section: its page stays there.
     expect(fs.existsSync(file('BL', moved))).toBe(false);
     expect(fs.readFileSync(file('ZH', moved), 'utf8')).not.toContain('AESCHTEXT');
-    expect(fs.existsSync(file('BE', bielMoved))).toBe(false);
-    expect(fs.readFileSync(file('ZH', bielMoved), 'utf8')).not.toContain('BIELMOVEDTEXT');
+    // A recorded canton does move it: the old address redirects (expired-own-slug-served-routes).
+    expect(fs.existsSync(file('ZH', bielMoved))).toBe(false);
+    expect(fs.readFileSync(file('BE', bielMoved), 'utf8')).toContain('BIELMOVEDTEXT');
     // The build fills the canton in memory only.
     expect(fs.readFileSync(slice, 'utf8')).toBe(sliceBody);
   } finally {

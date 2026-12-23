@@ -152,3 +152,61 @@ it('serves the posting in each language whose slug the row carries, and keeps ev
     }
   }
 }, 300_000);
+
+it('moves a posting to its own section only where the old address redirects there, in one step', async () => {
+  const everywhere = (canton: string, slug: string): Routes => Object.fromEntries(
+    LOCALES.map((locale) => [locale, buildCanonicalJobDetailPath(locale, canton, slug)]),
+  ) as Routes;
+  const same = (slug: string): Routes => ({ it: slug, en: slug, de: slug, fr: slug });
+  const moved = 'metzgerin-umzug-fleisch-beispiel-biel';
+  const partly = 'metzgerin-teilweise-fleisch-beispiel-biel';
+  const shared = 'metzgerin-geteilt-fleisch-beispiel-biel';
+  const other = 'macellaia-condivisa-fleisch-beispiel-biel';
+  const ticino = 'metzgerin-fleisch-beispiel-ticino';
+  const registry: Record<string, Partial<Routes>> = {
+    [moved]: everywhere('TI', moved),
+    // Already in its section in German.
+    [partly]: { ...everywhere('TI', partly), de: buildCanonicalJobDetailPath('de', 'BE', partly) },
+    // A second key uses the same German address: its page stays there.
+    [shared]: everywhere('TI', shared),
+    [other]: { it: buildCanonicalJobDetailPath('it', 'TI', other), de: buildCanonicalJobDetailPath('de', 'TI', shared) },
+    // The redirect between cantons does not cover a posting of Ticino.
+    [ticino]: everywhere('ZH', ticino),
+  };
+  const before = structuredClone(registry);
+  const TEXT_OF: Record<string, string> = { [moved]: 'UMZUGTEXT', [partly]: 'TEILWEISETEXT' };
+  const { page, redirect, slash } = await buildSite(registry, [
+    posting(moved, 'UMZUGTEXT', same(moved)),
+    posting(partly, 'TEILWEISETEXT', same(partly)),
+    posting(shared, 'GETEILTTEXT', same(shared)),
+    posting(ticino, 'TICINOTEXT', same(ticino), 'Ticino', 'TI'),
+  ]);
+
+  const movedSlugs: string[] = [];
+  for (const [key, routes] of Object.entries(before)) {
+    for (const locale of LOCALES) {
+      const route = routes[locale];
+      if (!route) continue;
+      if (page(route)) {
+        // No redirect in the map takes readers away from a page that is there.
+        expect([null, slash(route)], route).toContain(redirect(locale, route));
+        continue;
+      }
+      // No page: the map sends the address to a page, and that page redirects nowhere.
+      const target = redirect(locale, route);
+      expect(target, route).toBe(slash(buildCanonicalJobDetailPath(locale, 'BE', key)));
+      expect(page(target!), route).toContain(`${TITLE[locale]} ${TEXT_OF[key]}`);
+      expect(redirect(locale, target!), route).toBe(target);
+      movedSlugs.push(`${locale} ${key}`);
+    }
+  }
+  expect(movedSlugs.sort()).toEqual([
+    ...LOCALES.map((locale) => `${locale} ${moved}`),
+    ...(['it', 'en', 'fr'] as const).map((locale) => `${locale} ${partly}`),
+  ].sort());
+  expect(page(buildCanonicalJobDetailPath('de', 'BE', moved))).toContain('UMZUGTEXT');
+  expect(page(buildCanonicalJobDetailPath('de', 'BE', partly))).toContain('TEILWEISETEXT');
+  for (const [canton, slug] of [['BE', shared], ['TI', ticino]] as const) {
+    expect(page(buildCanonicalJobDetailPath('de', canton, slug)), slug).toBeNull();
+  }
+}, 300_000);
