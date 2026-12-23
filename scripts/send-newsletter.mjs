@@ -127,7 +127,6 @@ import {
   resolveFreezeMode,
   resolveRateThresholdPct,
 } from './lib/newsletter-campaign-content.mjs';
-import { maskAddress } from './lib/suppressionDecay.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -2993,7 +2992,7 @@ async function main() {
     // that failed a suppression check would reopen an explicit stop through
     // --test.
     if (target.refusal) {
-      console.error(`❌ Test target not eligible: ${maskAddress(targetEmail)} — ${target.refusal}. Use --preview for the HTML.`);
+      console.error(`❌ Test target not eligible: ${targetEmail} — ${target.refusal}. Use --preview for the HTML.`);
       process.exit(1);
     }
     subscribers = target.subscriber ? [target.subscriber] : [{
@@ -3004,15 +3003,15 @@ async function main() {
       sectorInterest: null,
       preferences: { jobs: true, taxUpdates: true },
     }];
-    console.log(`\ud83d\udce8 Test mode: ${maskAddress(subscribers[0].email)}${target.subscriber ? ' (Firestore profile)' : ' (fallback profile)'}`);
+    console.log(`\ud83d\udce8 Test mode: ${subscribers[0].email}${target.subscriber ? ' (Firestore profile)' : ' (fallback profile)'}`);
   } else if (mode === 'dry-run') {
     const { subscriber, refusal } = await fetchTargetSubscriber(targetEmail);
     if (!subscriber) {
-      console.error(`❌ Dry-run target not found or not eligible: ${maskAddress(targetEmail)}${refusal ? ` — ${refusal}` : ''}`);
+      console.error(`❌ Dry-run target not found or not eligible: ${targetEmail}${refusal ? ` — ${refusal}` : ''}`);
       process.exit(1);
     }
     subscribers = [subscriber];
-    console.log(`🧪 Dry-run target: ${maskAddress(subscriber.email)}`);
+    console.log(`🧪 Dry-run target: ${subscriber.email}`);
   } else {
     // Audience: the full scan, or (resumes, NEWSLETTER_AUDIENCE_SCAN_MODE) the frozen
     // audience of the campaign plus its delta. Everyone still passes the consent and

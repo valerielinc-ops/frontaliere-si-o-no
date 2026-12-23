@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import '../lib/public-log-redaction.mjs';
 import { realpathSync } from 'node:fs';
 
 /**

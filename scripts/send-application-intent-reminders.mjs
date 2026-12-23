@@ -82,8 +82,7 @@ const MAX_APPLICATION_INTENTS_PER_EMAIL = 5;
 const UNSUB_PATH = '/disiscrivi-promemoria-candidature/';
 
 if (TARGET_EMAIL_RAW) {
-  // This repository and its Actions logs are public: no recipient address in a log line.
-  console.log('🎯 TARGET_EMAIL set — limiting send to one address');
+  console.log(`🎯 TARGET_EMAIL set — limiting send to: ${TARGET_EMAIL_RAW}`);
 }
 
 const cantonSlugFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'canton-url-slugs.json'), 'utf8'));
@@ -385,7 +384,7 @@ async function sendReminder({ db, uid, email, locale, entries, recommendations, 
     ? finishEmailSubject(locale, entries.at(-1).title)
     : strings.subject(entries.length);
   if (DRY_RUN) {
-    console.log(`   📝 [dry-run] would send (${locale}) — subject: ${subject}`);
+    console.log(`   📝 [dry-run] would send to ${email} (${locale}) — subject: ${subject}`);
     return { sent: true, dryRun: true };
   }
 
@@ -708,7 +707,7 @@ export async function main() {
       continue;
     }
 
-    console.log(`   ✉️  (${locale}) — ${selectedEntries.length} intent(s), ${recommendations.length} recommended`);
+    console.log(`   ✉️  ${email} (${locale}) — ${selectedEntries.length} intent(s), ${recommendations.length} recommended`);
     const result = await sendReminder({
       db,
       uid,

@@ -42,7 +42,6 @@ import { slugifyPublisher, truncatePublisherSlug, distinctLocations } from './li
 import { makeOneClickUnsubscribeUrl, makePreferencesUrl } from '../services/newsletterUrls.mjs';
 import { sendEmailCascade, PROVIDERS, isProviderConfigured } from './lib/email-cascade.mjs';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
-import { redactEmails } from './lib/suppressionDecay.mjs';
 
 const SEND = process.argv.includes('--send');
 const PER_AD_CAP = 200;   // max recipients per ad
@@ -171,9 +170,9 @@ async function main() {
           meta: {},
         }]);
         if (failed.length === 0) { adSent++; sentTotal++; }
-        else console.error(`[blast] send failed: ${redactEmails(failed[0].error)}`);
+        else console.error(`[blast] send failed to ${r.email}: ${failed[0].error}`);
       } catch (e) {
-        console.error(`[blast] send failed: ${redactEmails(e?.message || e)}`);
+        console.error(`[blast] send failed to ${r.email}: ${e?.message || e}`);
       }
     }
     // Only mark done when the FULL audience was processed — otherwise the next run

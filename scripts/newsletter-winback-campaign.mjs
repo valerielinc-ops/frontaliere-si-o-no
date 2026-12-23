@@ -43,7 +43,6 @@ import { createSenderMetrics, emitSenderMetrics } from './lib/sender-metrics.mjs
 import { installFirestoreOpCounterOnAdminSdk } from './lib/firestore-op-counter.mjs';
 import { bulkCascadeOptions } from './lib/bulk-send-throttle.mjs';
 import { createBatchedStateWriter } from './lib/batched-state-writes.mjs';
-import { maskAddress } from './lib/suppressionDecay.mjs';
 
 function argValue(flag) {
   const i = process.argv.indexOf(flag);
@@ -286,10 +285,10 @@ async function main() {
 
   if (!APPLY) {
     console.log('\n🔍 DRY-RUN — no writes, no emails. Re-run with --apply (and --send to email).');
-    for (const w of stage1.slice(0, 10)) console.log(`   [stage1] ${maskAddress(w.email)} (${w.locale}, ${w.interest})`);
-    for (const w of stage2.slice(0, 10)) console.log(`   [stage2] ${maskAddress(w.email)} (${w.locale})`);
-    for (const s of sunset.slice(0, 10)) console.log(`   [sunset] ${maskAddress(s.email)}`);
-    for (const r of reactivate.slice(0, 10)) console.log(`   [reactivate] ${maskAddress(r.email)}`);
+    for (const w of stage1.slice(0, 10)) console.log(`   [stage1] ${w.email} (${w.locale}, ${w.interest})`);
+    for (const w of stage2.slice(0, 10)) console.log(`   [stage2] ${w.email} (${w.locale})`);
+    for (const s of sunset.slice(0, 10)) console.log(`   [sunset] ${s.email}`);
+    for (const r of reactivate.slice(0, 10)) console.log(`   [reactivate] ${r.email}`);
     return;
   }
 

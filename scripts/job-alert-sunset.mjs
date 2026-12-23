@@ -33,7 +33,6 @@ import { classifyJobAlertSunset } from './lib/jobAlertSunset.mjs';
 import { recipientsWithAllAlertsDecayed } from './lib/jobAlertCadence.mjs';
 import { commitInChunks } from './lib/firestore-batch.mjs';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
-import { maskAddress } from './lib/suppressionDecay.mjs';
 
 const APPLY = process.argv.includes('--apply');
 
@@ -95,9 +94,9 @@ async function main() {
 
   if (!APPLY) {
     console.log('\n🔍 DRY-RUN — no writes. Re-run with --apply to apply status transitions.');
-    for (const s of sunset.slice(0, 10)) console.log(`   [sunset]     ${maskAddress(s.email)}`);
-    for (const r of reactivate.slice(0, 10)) console.log(`   [reactivate] ${maskAddress(r.email)}`);
-    for (const p of reprobe.slice(0, 10)) console.log(`   [reprobe]    ${maskAddress(p.email)}`);
+    for (const s of sunset.slice(0, 10)) console.log(`   [sunset]     ${s.email}`);
+    for (const r of reactivate.slice(0, 10)) console.log(`   [reactivate] ${r.email}`);
+    for (const p of reprobe.slice(0, 10)) console.log(`   [reprobe]    ${p.email}`);
     return;
   }
 

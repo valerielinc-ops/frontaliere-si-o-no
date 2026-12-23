@@ -49,7 +49,6 @@ import { classifySector } from './lib/employer-sectors.mjs';
 import { buildUnsubUrl } from './lib/outreach-unsubscribe-token.mjs';
 import { buildInsightsUrl } from './lib/employer-insights-token.mjs';
 import { OUTREACH_OPTOUT_EMAIL } from './lib/outreachIdentity.mjs';
-import { maskAddress } from './lib/suppressionDecay.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -514,7 +513,7 @@ async function run() {
   }
   if (!queue.length) { console.error('coda vuota — nessun destinatario valido.'); process.exit(1); }
 
-  console.log(`${isTest ? '🧪 TEST' : '📨 INVIO REALE'}: ${queue.length} email${isTest ? ` → tutte a ${maskAddress(targetEmail)}` : ''} (touch ${touch})\n`);
+  console.log(`${isTest ? '🧪 TEST' : '📨 INVIO REALE'}: ${queue.length} email${isTest ? ` → tutte a ${targetEmail}` : ''} (touch ${touch})\n`);
 
   // onSent: aggiorna il log dopo ogni invio reale. Non scrive in --test (email non vanno alle aziende reali).
   const onSent = isSend ? (item, result) => {

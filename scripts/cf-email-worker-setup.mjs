@@ -30,6 +30,7 @@
  * fail() convention.
  */
 
+import './lib/public-log-redaction.mjs';
 import {
   resolveZoneId as resolveZoneIdShared,
   describeCfError,

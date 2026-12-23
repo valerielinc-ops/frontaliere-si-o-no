@@ -37,6 +37,7 @@
  * #5682 defers, and a CF must not spend its request budget on outbound probes.
  * scripts/check-sent-email-links.mjs audits their bodies on demand.
  */
+import './public-log-redaction.mjs';
 export * from '../../functions/src/emailCascade.js';
 
 import { redactEmailAddresses } from '../../functions/src/lib/redactEmails.js';
