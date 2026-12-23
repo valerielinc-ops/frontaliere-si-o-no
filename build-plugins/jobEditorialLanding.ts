@@ -10,7 +10,7 @@ import municipalitiesFile from '../data/canton-municipalities.json';
 import { resolveJobCanton } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
-import { frenchCantonOfPhrase } from '../services/cantonList';
+import { cantonPlacePhrase, frenchCantonOfPhrase } from '../services/cantonList';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
 import {
@@ -106,6 +106,11 @@ const frenchCantonPrep = (display: string): string => {
  if (['Valais', 'Vaud', 'Argovie'].includes(display)) return `en ${display}`;
  return frenchCantonOfPhrase(display);
 };
+
+// «a Ginevra», «nei Grigioni», «in Ticino»: the Italian forms have one home.
+// The title-cased slug of St. Gallen carries a hyphen the name does not have.
+const italianCantonPrep = (display: string): string =>
+  cantonPlacePhrase(display === 'San-Gallo' ? 'San Gallo' : display, 'it');
 
 // German preposition for canton names — legacy cases (Tessin/Wallis/Jura)
 // preserved; Aargau + Thurgau added based on `dePrefix: jobs-im-` in
@@ -557,16 +562,16 @@ function makeTodayCopy(cantonCode: string): Record<JobLandingLocale, {
  // "24 ore + 3 giorni" tail to absorb long canton names like Grigioni.
  title: `Offerte di lavoro ${cd.it} oggi | 24 ore + 3 giorni`,
  heading: `Offerte di lavoro ${cd.it} oggi`,
- description: `Scopri le offerte di lavoro in ${cd.it} pubblicate oggi o negli ultimi 3 giorni, con blocchi dedicati a ultime 24 ore, part-time e città come ${cities}.`,
- intro: `Questa landing editoriale raccoglie gli annunci più freschi del nostro job board ${cd.it} e li organizza in blocchi utili per chi cerca lavoro in ${cd.it} e vuole capire subito dove si sta muovendo il mercato.`,
+ description: `Scopri le offerte di lavoro ${italianCantonPrep(cd.it)} pubblicate oggi o negli ultimi 3 giorni, con blocchi dedicati a ultime 24 ore, part-time e città come ${cities}.`,
+ intro: `Questa landing editoriale raccoglie gli annunci più freschi del nostro job board ${cd.it} e li organizza in blocchi utili per chi cerca lavoro ${italianCantonPrep(cd.it)} e vuole capire subito dove si sta muovendo il mercato.`,
  updatedLabel: 'Aggiornamento',
  countsLabel: 'annunci attivi monitorati',
  fresh24h: 'Ultime 24 ore',
  fresh3d: 'Ultimi 3 giorni',
- partTime: `Part-time in ${cd.it}`,
+ partTime: `Part-time ${italianCantonPrep(cd.it)}`,
  cityHub: 'Per città',
- openAll: `Vedi tutte le offerte di lavoro in ${cd.it}`,
- internalLinks: ['Ultime 24 ore', 'Ultimi 3 giorni', `Part-time in ${cd.it}`],
+ openAll: `Vedi tutte le offerte di lavoro ${italianCantonPrep(cd.it)}`,
+ internalLinks: ['Ultime 24 ore', 'Ultimi 3 giorni', `Part-time ${italianCantonPrep(cd.it)}`],
  },
  en: {
  title: `${cd.en} jobs today | last 24h + 3 days`,
@@ -818,13 +823,13 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  const cd = CANTON_DISPLAY_LOCALE[cantonCode] || CANTON_DISPLAY_LOCALE['TI'];
  return {
  it: {
- title: `Infermieri in ${cd.it} | Cliniche, case anziani e OSS`,
- heading: `Infermieri e sanità in ${cd.it}`,
- description: (count) => `Scopri ${count} offerte per infermieri, OSS, educatori e ruoli nelle cliniche o case anziani in ${cd.it}, con pagine dedicate ai cluster che convertono meglio.`,
+ title: `Infermieri ${italianCantonPrep(cd.it)} | Cliniche, case anziani e OSS`,
+ heading: `Infermieri e sanità ${italianCantonPrep(cd.it)}`,
+ description: (count) => `Scopri ${count} offerte per infermieri, OSS, educatori e ruoli nelle cliniche o case anziani ${italianCantonPrep(cd.it)}, con pagine dedicate ai cluster che convertono meglio.`,
  intro: `Questo hub raccoglie i lavori sanità e care che intercettano più domanda: infermieri, OSS, educatori, cliniche private e case anziani. Serve per trovare più velocemente le opportunità davvero vicine al tuo profilo.`,
  updatedLabel: 'Aggiornamento',
  countsLabel: 'offerte sanità e care',
- feedLabel: `Offerte per infermieri e sanità in ${cd.it}`,
+ feedLabel: `Offerte per infermieri e sanità ${italianCantonPrep(cd.it)}`,
  latestLabel: 'Nuove offerte sanità negli ultimi 3 giorni',
  variantTitle: 'Percorsi più cercati nel cluster sanità',
  explainerCards: [
@@ -833,11 +838,11 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  { title: 'OSS ed educatori', body: 'Sottocluster ad alta conversione per operatori sociosanitari, socioassistenziali ed educatori attivi in scuole, centri e strutture sociali.' },
  ],
  faq: [
- { question: 'Qui trovo solo infermieri?', answer: `No. L hub include anche OSS, educatori, case anziani e cliniche, cioè i cluster care che generano più interesse e candidature in ${cd.it}.` },
+ { question: 'Qui trovo solo infermieri?', answer: `No. L’hub include anche OSS, educatori, case anziani e cliniche, cioè i cluster care che generano più interesse e candidature ${italianCantonPrep(cd.it)}.` },
  { question: 'Le offerte arrivano da strutture pubbliche e private?', answer: 'Si. Il feed include annunci da ospedali, cliniche, enti pubblici, case anziani e altri datori di lavoro gia indicizzati nel nostro job board.' },
  { question: 'Come conviene usare questa pagina?', answer: 'Parti dal cluster più vicino al tuo profilo, poi apri le pagine dedicate per affinare la ricerca tra cliniche, case anziani, OSS o educatori.' },
  ],
- openAll: `Vedi tutte le offerte in ${cd.it}`,
+ openAll: `Vedi tutte le offerte ${italianCantonPrep(cd.it)}`,
  },
  en: {
  title: `Nurses in ${cd.en} | Clinics, care homes and OSS`,
@@ -937,10 +942,10 @@ export function careClusterSlug(key: JobCareClusterKey, cantonCode: string, loca
 function careClusterLabel(key: JobCareClusterKey, cantonCode: string, locale: JobLandingLocale): string {
  const cd = CANTON_DISPLAY_LOCALE[cantonCode]?.[locale] || CANTON_DISPLAY_LOCALE['TI'][locale];
  const base: Record<JobCareClusterKey, Record<JobLandingLocale, string>> = {
- clinics: { it: `Cliniche in ${cd}`, en: `Clinics in ${cd}`, de: `Kliniken ${germanCantonPrep(cd)}`, fr: `Cliniques ${frenchCantonPrep(cd)}` },
- careHomes: { it: `Case anziani in ${cd}`, en: `Care homes in ${cd}`, de: `Altersheime ${germanCantonPrep(cd)}`, fr: `Maisons de retraite ${frenchCantonPrep(cd)}` },
- oss: { it: `OSS in ${cd}`, en: `Healthcare assistants in ${cd}`, de: `Pflegeassistenz ${germanCantonPrep(cd)}`, fr: `OSS ${frenchCantonPrep(cd)}` },
- educators: { it: `Educatori in ${cd}`, en: `Educators in ${cd}`, de: `Padagogen ${germanCantonPrep(cd)}`, fr: `Educateurs ${frenchCantonPrep(cd)}` },
+ clinics: { it: `Cliniche ${italianCantonPrep(cd)}`, en: `Clinics in ${cd}`, de: `Kliniken ${germanCantonPrep(cd)}`, fr: `Cliniques ${frenchCantonPrep(cd)}` },
+ careHomes: { it: `Case anziani ${italianCantonPrep(cd)}`, en: `Care homes in ${cd}`, de: `Altersheime ${germanCantonPrep(cd)}`, fr: `Maisons de retraite ${frenchCantonPrep(cd)}` },
+ oss: { it: `OSS ${italianCantonPrep(cd)}`, en: `Healthcare assistants in ${cd}`, de: `Pflegeassistenz ${germanCantonPrep(cd)}`, fr: `OSS ${frenchCantonPrep(cd)}` },
+ educators: { it: `Educatori ${italianCantonPrep(cd)}`, en: `Educators in ${cd}`, de: `Padagogen ${germanCantonPrep(cd)}`, fr: `Educateurs ${frenchCantonPrep(cd)}` },
  };
  return base[key][locale];
 }
@@ -2070,7 +2075,7 @@ export function buildJobCareVariantLandingModel(options: {
  const description = locale === 'it'
  ? isEducators
  ? `Concorso educatore ${cd.it}: ${matches.length} offerte di lavoro per educatori dell'infanzia, educatrici e pedagoghi con candidature dirette.`
- : `Scopri ${matches.length} offerte per ${labelLower} con annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link diretti alle candidature ufficiali in ${cd.it}.`
+ : `Scopri ${matches.length} offerte per ${labelLower} con annunci aggiornati, nuovi inserimenti degli ultimi 3 giorni e link diretti alle candidature ufficiali ${italianCantonPrep(cd.it)}.`
  : locale === 'en'
  ? `Browse ${matches.length} ${labelLower} job offers in ${cd.en}, with updated listings, jobs from the last 3 days and direct links to official applications.`
  : locale === 'de'
@@ -2105,7 +2110,7 @@ export function buildJobCareVariantLandingModel(options: {
  latestJobs: latestJobsLinked,
  parentHubHref: ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${(JOB_NURSES_HUB_SLUGS_BY_CANTON[cantonCode] || JOB_NURSES_HUB_SLUGS)[locale]}`.replace(/\/+/g, '/')}`),
  siblingLinks,
- openAllLabel: locale === 'it' ? `Vedi tutte le offerte in ${cd.it}` : locale === 'en' ? `See all jobs in ${cd.en}` : locale === 'de' ? `Alle Jobs ${germanCantonPrep(cd.de)} ansehen` : `Voir toutes les offres ${frenchCantonPrep(cd.fr)}`,
+ openAllLabel: locale === 'it' ? `Vedi tutte le offerte ${italianCantonPrep(cd.it)}` : locale === 'en' ? `See all jobs in ${cd.en}` : locale === 'de' ? `Alle Jobs ${germanCantonPrep(cd.de)} ansehen` : `Voir toutes les offres ${frenchCantonPrep(cd.fr)}`,
  };
 }
 
@@ -2359,15 +2364,15 @@ function makeSectorRegionCopy(cantonCode: string): Record<JobLandingLocale, {
  const cd = CANTON_DISPLAY_LOCALE[cantonCode] || CANTON_DISPLAY_LOCALE['TI'];
  return {
  it: {
- heading: (label) => `Lavoro ${label} in ${cd.it}`,
- title: (label) => `Lavoro ${label} in ${cd.it} | Offerte aggiornate`,
- description: (label, count) => `Scopri ${count} offerte di lavoro nel settore ${label.toLowerCase()} in ${cd.it}. Posizioni attive aggiornate ogni giorno per frontalieri.`,
+ heading: (label) => `Lavoro ${label} ${italianCantonPrep(cd.it)}`,
+ title: (label) => `Lavoro ${label} ${italianCantonPrep(cd.it)} | Offerte aggiornate`,
+ description: (label, count) => `Scopri ${count} offerte di lavoro nel settore ${label.toLowerCase()} ${italianCantonPrep(cd.it)}. Posizioni attive aggiornate ogni giorno per frontalieri.`,
  intro: (label) => `Tutte le offerte nel settore ${label.toLowerCase()} disponibili nel Canton ${cd.it}, ideale per chi cerca lavoro come frontaliere.`,
  countsLabel: 'annunci attivi',
  updatedLabel: 'Aggiornamento',
- feedLabel: (label) => `${label} attivi in ${cd.it}`,
- latestLabel: (label) => `Nuovi annunci ${label.toLowerCase()} in ${cd.it}`,
- openAll: `Vedi tutte le offerte in ${cd.it}`,
+ feedLabel: (label) => `${label} attivi ${italianCantonPrep(cd.it)}`,
+ latestLabel: (label) => `Nuovi annunci ${label.toLowerCase()} ${italianCantonPrep(cd.it)}`,
+ openAll: `Vedi tutte le offerte ${italianCantonPrep(cd.it)}`,
  },
  en: {
  heading: (label) => `${label} Jobs in ${cd.en}`,
@@ -2486,15 +2491,15 @@ function makePartTimeCopy(cantonCode: string): Record<JobLandingLocale, {
  return {
  it: {
  title: `Lavoro part-time ${cd.it} | Posti flessibili frontalieri`,
- heading: `Lavoro part-time in ${cd.it}`,
- description: (count) => `Scopri ${count} offerte part-time in ${cd.it} per frontalieri. Posizioni a tempo parziale aggiornate da aziende svizzere, con filtri per città e settore.`,
+ heading: `Lavoro part-time ${italianCantonPrep(cd.it)}`,
+ description: (count) => `Scopri ${count} offerte part-time ${italianCantonPrep(cd.it)} per frontalieri. Posizioni a tempo parziale aggiornate da aziende svizzere, con filtri per città e settore.`,
  intro: `Questa landing raccoglie tutte le offerte a tempo parziale disponibili nel Canton ${cd.it}, ideale per chi cerca flessibilità lavorativa come frontaliere. Le posizioni spaziano da contratti al 20% fino al 80% e coprono tutti i principali settori.`,
  updatedLabel: 'Aggiornamento',
  countsLabel: 'annunci part-time attivi',
- feedLabel: `Offerte part-time in ${cd.it}`,
+ feedLabel: `Offerte part-time ${italianCantonPrep(cd.it)}`,
  latestLabel: 'Nuove offerte part-time negli ultimi 3 giorni',
  cityHub: 'Part-time per città',
- openAll: `Vedi tutte le offerte di lavoro in ${cd.it}`,
+ openAll: `Vedi tutte le offerte di lavoro ${italianCantonPrep(cd.it)}`,
  faq: [
  {
  question: 'Cosa si intende per lavoro part-time in Svizzera?',

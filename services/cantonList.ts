@@ -239,7 +239,8 @@ export function cantonPlacePhrase(name: string, locale: CantonLocale): string {
     case 'it':
       return ITALIAN_CANTON_PHRASES[name] ?? `${ITALIAN_TOWN_CANTONS.has(name) ? 'a' : 'in'} ${name}`;
     case 'de':
-      if (name === 'Tessin' || name === 'Wallis' || name === 'Jura') return `im ${name}`;
+      if (['Tessin', 'Wallis', 'Jura', 'Aargau', 'Thurgau'].includes(name)) return `im ${name}`;
+      if (name === 'Waadt') return `in der ${name}`;
       return name === 'Schweiz' ? 'in der Schweiz' : `in ${name}`;
     case 'fr':
       if (name === 'Suisse') return 'en Suisse';

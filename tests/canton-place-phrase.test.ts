@@ -72,3 +72,17 @@ describe('the canton phrase the app interpolates after JavaScript', () => {
     expect(getCantonI18nParams('TI').cantonPrep).toBe('in Ticino');
   });
 });
+
+describe('the German forms and the editorial hub template', () => {
+  it('takes «im» for Aargau and Thurgau and «in der» for Waadt', () => {
+    expect(cantonPlacePhrase('Aargau', 'de')).toBe('im Aargau');
+    expect(cantonPlacePhrase('Thurgau', 'de')).toBe('im Thurgau');
+    expect(cantonPlacePhrase('Waadt', 'de')).toBe('in der Waadt');
+  });
+
+  it('never writes a bare Italian «in» before a canton name', () => {
+    const source = fs.readFileSync(path.resolve(process.cwd(), 'build-plugins/jobEditorialLanding.ts'), 'utf-8');
+    expect(source).not.toContain('in ${cd.it}');
+    expect(source).not.toMatch(/it: `[^`]* in \$\{cd\}`/);
+  });
+});
