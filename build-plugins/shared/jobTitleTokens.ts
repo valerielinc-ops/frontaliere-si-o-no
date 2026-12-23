@@ -1,6 +1,6 @@
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
 import { JOB_EMPLOYMENT_LABELS_BY_LOCALE } from '../../scripts/lib/job-employment-type.mjs';
-import { shortEmployerName } from './titleSuffix';
+import { namesEmployer, shortEmployerName } from './titleSuffix';
 
 /**
  * What tells two jobs with the same <title> apart, in words a reader
@@ -91,10 +91,10 @@ export function jobTitleTokens(facts: JobTitleFacts, locale: JobTitleLocale, tit
   const name = (value: string): string => (value.length <= NAME_TOKEN_MAX_CHARS ? value : '');
   const contract = EMPLOYMENT_LABEL[locale][String(job.employmentType ?? '').trim().toUpperCase().replace(/-/g, '_')] ?? '';
   const tokens: JobTitleToken[] = [
-    { text: name(shortEmployerName(facts.company)), replaces: 'company' },
-    { text: name(facts.city.trim()), replaces: 'city' },
+    { text: namesEmployer(title, facts.company) ? '' : name(shortEmployerName(facts.company)), replaces: 'company' },
     { text: workload(String(job.employmentType ?? '')) || workload(facts.role) },
     { text: contract },
+    { text: name(facts.city.trim()), replaces: 'city' },
     { text: postingDay(job, locale) },
     { text: payRange(job) },
   ];
@@ -103,7 +103,8 @@ export function jobTitleTokens(facts: JobTitleFacts, locale: JobTitleLocale, tit
 
 /**
  * First title nobody has taken: with one token, with two, without the employer,
- * then numbered («annuncio 2»). Of the tokens that would do, the one that leaves
+ * and only then numbered («annuncio 2»). Three tokens would leave «Retail» of
+ * «Retail Professional». Of the tokens that would do, the one that leaves
  * most of the role; the order of `tokens` decides between equals. `compose` renders the headline with a token, leaving out the
  * part the token takes the place of. `nextNumber` keeps the count per title, so
  * a long run of equal records does not start over from 2 each time.

@@ -245,34 +245,3 @@ export function repairSerpSnippet(text, terminal = '.') {
   if (!peeled || peeled.length < normalized.length / 2) return normalized;
   return terminal && !/[.!?\u2026]$/u.test(peeled) ? peeled + terminal : peeled;
 }
-
-/**
- * Codes an employer writes in a job title: «- ref. 1159», «(Ref. : 2026-245)»,
- * «[Ref:2554]», «- ID: 16147», «REF 271176 Q», «REF303629G».
- */
-const LABELLED_CODE_RE = /[\s,;–—-]*[([]?\b(?:(?:rif|ref|r\u00e9f|referenz|reference|r\u00e9f\u00e9rence|riferimento)(?:[.-]?\s?n(?:r|o|\u00b0)?)?(?:[.:\s]+|(?=\d{3}))|(?:job[- ]?)?id\s?:\s*)[a-z]{0,4}\d[\w./-]*(?: [A-Z]\b)?(?:\s?\(\d\))?[)\]]?/gi;
-
-/** One bare code: «1140», «724-27», «GC2371», «EP-DT-DC-2026-268-GRAE». Not a year, a date, «80-100» or «F/A-18». */
-const BARE_CODE_RE = /^(?!20[2-4]\d$)(?:\d{4,}|\d{3}-\d{2}|[A-Z]{1,4}-?\d{4,}|[A-Z]{2,}(?:-[A-Z\d]+)*-\d{3,}(?:-[A-Z\d]+)*)$/;
-const BRACKET_RE = /\s*[([]([^()[\]]+)[)\]]/g;
-
-/** «…, specifiche 101138», «… - Requisiti 101139», «… * 1105» at the end. Four digits may be a name: «Hotel Bernina 1865». */
-const TRAILING_NUMBER_RE = /(?:(?:\s*[,–—-]\s+(?:\p{L}+\.?\s+){1,3}|\s+(?:(?:duty\s+)?(?:specifi\p{L}+|pflichtenheft)\s+)?)\d{5,}|\s*\*\s*\d{3,})$/iu;
-
-/**
- * A job title without its reference codes, which say nothing to who searches.
- * Years, dates, workloads, contract lengths and grades stay. Shared by the title
- * composer (titleSuffix.ts) and by scripts/audit-title-no-disambig-hash.mjs.
- *
- * @param {string} title
- * @returns {string}
- */
-export function stripReferenceCodes(title) {
-  return String(title || '')
-    .replace(LABELLED_CODE_RE, '')
-    .replace(BRACKET_RE, (whole, content) => (
-      content.split(/[\s,;/]+/).filter(Boolean).every((item) => BARE_CODE_RE.test(item)) ? '' : whole))
-    .replace(/(20[2-4]\d)_[A-Z]{2,}\b/g, '$1')
-    .replace(TRAILING_NUMBER_RE, '')
-    .trim();
-}

@@ -24,12 +24,12 @@
  *      to preserve) must call {@link truncateHeadline} explicitly.
  */
 
+import { dedupeAdjacentTitleWords, stripReferenceCodes } from '../../scripts/lib/job-title-identity.mjs';
 import { truncateCodeUnits } from './safeTruncate';
 import {
   TRAILING_STOPWORDS,
   CLAUSE_SEPARATOR_TAIL_RE,
   peelDanglingClauseTail as peelDanglingClauseTailImpl,
-  stripReferenceCodes,
   truncateToClauseNonEmpty as truncateToClauseNonEmptyImpl,
 } from './clauseTail.mjs';
 
@@ -653,21 +653,50 @@ export function shortEmployerName(company: string): string {
   return bare.length >= 2 ? bare : name;
 }
 
+const plainWords = (text: string): string[] => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/** Does `text` already name the employer, whatever the case, accents, spaces or legal form: «Physioswiss» for «Physio Swiss»? */
+export function namesEmployer(text: string, company: string): boolean {
+  const words = plainWords(text);
+  return [company, shortEmployerName(company)].some((name) => {
+    const wanted = plainWords(name).join('');
+    return wanted !== '' && words.some((_, start) => {
+      let joined = '';
+      for (let end = start; end < words.length && joined.length < wanted.length; end += 1) joined += words[end];
+      return joined === wanted;
+    });
+  });
+}
+
 /** Words that announce a number, a date or a role: without it they say something else («fino a Zofingen»). */
 const AWAITS_MORE = new Set([
   'as', 'oppure', 'incluso', 'inclusa', 'inklusive', 'including', 'incluant', 'dipl', 'presso', 'vicino', 'près', 'near', 'nahe',
   'tant', 'tempo', 'resp', 'specializing', 'region', 'regione', 'région', 'e/o', 'and/or', 'und/oder', 'et/ou',
-  'fino', 'circa', 'ca', 'max', 'min', 'entro', 'partire', 'decorrere', 'ogni',
+  "un'ottima", "un'interessante", 'fino', 'circa', 'ca', 'max', 'min', 'entro', 'partire', 'decorrere', 'ogni',
   'bis', 'ab', 'etwa', 'rund', 'inkl', 'bzw', 'sowie',
   'until', 'up', 'about', 'approx', 'starting', 'incl',
   'jusqu', 'environ', 'env', 'dès', 'partir', 'compter',
 ]);
 
-/** A word a title cannot end on. «AI» and «Team A» in capitals are names, not «ai» and «a». */
-function leavesOpen(word: string): boolean {
+/** These close a title as they are: «Data & AI», «ETA SA», «Sekundarstufe I», «BIEL REGION», «Neuchâtel region». */
+const CLOSES_A_TITLE = /^(?:AI|SA|AG|I|REGION|region)$/;
+/** Two letters that are always a connector when a title ends on them. */
+const CONNECTOR_IN_CAPITALS = /^(?:OR|OU|OF|ET|IM|ZU)$/;
+
+/**
+ * A word a title cannot end on, in capitals too: «DEI PROCESSI PER». Up to two
+ * capital letters may be a name («Kat. C und E», «Payroll DE», «MO + DI»), so
+ * they count only after a word in capitals or, one letter, after a dash or «60%».
+ */
+function leavesOpen(word: string, previous = ''): boolean {
   const bare = word.replace(/[.,:;]+$/, '');
-  if (/^[A-Z]+$/.test(bare)) return false;
-  return /['’]$/.test(bare) || AWAITS_MORE.has(bare.toLowerCase()) || TRAILING_STOPWORDS.has(bare.toLowerCase());
+  if (CLOSES_A_TITLE.test(bare)) return false;
+  if (/^[A-Z]+$/.test(bare)) {
+    if (bare.length <= 2 && !CONNECTOR_IN_CAPITALS.test(bare) && !/\p{Lu}{3,}/u.test(previous)
+      && !(bare.length === 1 && /^[-–—]$|%$/.test(previous)) && !(previous && leavesOpen(previous))) return false;
+  }
+  const plain = bare.toLowerCase().replace('’', "'");
+  return plain.endsWith("'") || AWAITS_MORE.has(plain) || TRAILING_STOPWORDS.has(plain);
 }
 
 /** A whole-word prefix without what it leaves open: «reti di», «diplomato/», «- fino a», one lone quote. */
@@ -675,8 +704,9 @@ function closedPhrase(text: string): string {
   let out = (text.match(/"/g) ?? []).length % 2 ? text.replace(/"(?=[^"]*$)/, '') : text;
   for (;;) {
     const bare = out.replace(/(?:\s+[/+&*]+|\/+)$/, '').replace(CLAUSE_SEPARATOR_TAIL_RE, '');
-    const last = /(\S+)$/.exec(bare)?.[1] ?? '';
-    const next = last && leavesOpen(last) ? bare.slice(0, -last.length) : bare;
+    const [, previous = '', last = ''] = /(?:(\S+)\s+)?(\S+)$/.exec(bare) ?? [];
+    // «à temps partiel/à»: the word before the slash stays.
+    const next = last && leavesOpen(last, previous) ? bare.slice(0, -last.length) : bare.replace(/\/(?:à|au|aux|zu|to)$/i, '');
     if (next === out) return out;
     out = next;
   }
@@ -684,12 +714,16 @@ function closedPhrase(text: string): string {
 
 /** Swiss qualifications people search by, in the four languages. */
 const CREDENTIALS = new Set([
-  'AFC', 'CFC', 'EFZ', 'EBA', 'CFP', 'AFP', 'HF', 'FH', 'HES', 'SSS', 'OSS', 'SRK', 'CRS', 'FMH', 'DNII', 'DN1', 'BSc', 'MSc',
+  'AFC', 'CFC', 'EFZ', 'EBA', 'CFP', 'AFP', 'HF', 'FH', 'HES', 'SSS', 'OSS', 'SRK', 'CRS', 'FMH', 'DNII', 'DN1', 'BSc', 'MSc', 'HES-SO',
 ]);
 /** «HF / FH»: one qualification or the other for one job, not two jobs. */
-const QUALIFICATION_PAIR = new RegExp(`\\b(${[...CREDENTIALS].join('|')}) ?/ ?(?=(?:${[...CREDENTIALS].join('|')})\\b)`, 'g');
+const QUALIFICATION_PAIR = new RegExp(`\\b(${[...CREDENTIALS].join('|')}) ?/ ?(?=(?:${[...CREDENTIALS, 'ETH', 'EPF'].join('|')})\\b)`, 'g');
 const bareWord = (word: string): string => word.replace(/[.,;:/]+$/, '');
-const isCredential = (word: string): boolean => bareWord(word).split('/').every((part) => CREDENTIALS.has(part));
+/** «EFZ», «HF/FH», and a pair with an abbreviation this list does not know: «FH/ETH», «FH/D». */
+const isCredential = (word: string): boolean => {
+  const parts = bareWord(word).split('/');
+  return parts.some((part) => CREDENTIALS.has(part)) && parts.every((part) => CREDENTIALS.has(part) || /^(?:[A-Z]{1,5}|Uni)$/.test(part));
+};
 const isPartTime = (word: string): boolean => /^\d{1,3}(?:[.,]\d{1,2})?(?:-\d{1,3}(?:[.,]\d{1,2})?)?%$/.test(bareWord(word));
 const LEVEL = /^(?:senior|junior|vice)-?$/i;
 const GRADE = /^(?:stv\.?|[A-C][12]|I{1,3}|IV|V)$/;
@@ -699,9 +733,17 @@ function factsInBrackets(content: string, before: string): string {
   const words = content.split(/[\s,;]+/).filter(Boolean);
   if (words.length === 1 && GRADE.test(words[0])) return ` (${words[0]})`;
   const level = words.find((word) => LEVEL.test(word));
-  const facts = words.filter((word) => isCredential(word) || isPartTime(word)).map(bareWord).filter((fact) => !says(before, fact));
+  // «HF (OT HF/TOA)»: the half this list knows is already there.
+  const said = (fact: string): boolean => says(before, fact)
+    || (fact.includes('/') && fact.split('/').every((part) => !CREDENTIALS.has(part) || says(before, part)));
+  const facts = words.filter((word) => isCredential(word) || isPartTime(word)).map(bareWord).filter((fact) => !said(fact));
   return `${level ? ` (${level})` : ''}${facts.map((fact) => ` ${fact}`).join('')}`;
 }
+
+const BRACKETS = /(\s*)[([]([^()[\]]*)[)\]](?=(.?))/gu;
+/** «in (micro)biologia»: the space before the bracket still divides two words. */
+const bracketFacts = (_whole: string, space: string, content: string, next: string, at: number, all: string): string => (
+  factsInBrackets(content, all.slice(0, at)) + (space && /[\p{L}\d]/u.test(next) ? ' ' : ''));
 
 const WORKLOAD = /[\s,;–—-]*(?:\s(?:ca\.?|circa(?: il)?|about|environ|env\.?|etwa|rund|al|dal|à|au|zu|at|of|de|du|von|zwischen|tra|entre|between|from)\s+|\s(?:all|dall)['’])?\b(\d{1,3}(?:[.,]\d{1,2})?)\s*%?(?:\s*(?:[-–/]|und|bis|e|al|et|à|and|to)\s*(\d{1,3}(?:[.,]\d{1,2})?))?(?:\s*%)+/gi;
 /** A part-time workload in short («60-80%»); nothing for full time and 80-100%, true of most listings. */
@@ -764,13 +806,16 @@ function leanRole(role: string): string {
     .replace(QUALIFICATION_PAIR, '$1/')
     .replace(/(\p{L})\/ (?=\p{L})/gu, '$1 / ')
     .replace(WORKLOAD, shortWorkload)
-    .replace(/\s*[([]([^()[\]]*)[)\]]/g, (_whole, content: string, at: number, all: string) => factsInBrackets(content, all.slice(0, at)))
+    .replace(BRACKETS, bracketFacts)
+    // Again for what held a bracket: «(fonction de (co-)titulaire)».
+    .replace(BRACKETS, bracketFacts)
     .replace(/[\s,]+[mwfh][/|][mwfhd](?:[/|][dxian*])?(?=$|[\s,])/gi, '')
     .replace(/\s+/g, ' ')
     .replace(/(?:\s+[-–—|])+(?=\s+[-–—|])/g, '')
     .replace(/\s+(?=[,;])/g, '')
     .trim());
-  return closedPhrase(lean).replace(/^[\s,;:–—|/-]+/, '') || role;
+  // «EFZ (Heizungsplaner EFZ)» leaves «EFZ EFZ».
+  return dedupeAdjacentTitleWords(closedPhrase(lean).replace(/^[\s,;:–—|/-]+/, '')) || role;
 }
 
 /** An adjective that comes first: the noun is still missing. */
@@ -787,8 +832,8 @@ const NEEDS_OBJECT = /^(?:dans|per|für|zur|zum|pour|for|con|mit|avec|with)$/i;
 function dropsObject(kept: readonly string[], next: string): boolean {
   if (!/['’]/.test(next) && (!leavesOpen(next) || CONJUNCTION.test(next))) return false;
   let at = kept.length - 1;
-  while (at > 0 && !leavesOpen(kept[at])) at -= 1;
-  while (at > 0 && leavesOpen(kept[at - 1])) at -= 1;
+  while (at > 0 && !leavesOpen(kept[at], kept[at - 1])) at -= 1;
+  while (at > 0 && leavesOpen(kept[at - 1], kept[at - 2])) at -= 1;
   // «is looking for a teacher | for …»: the object is there.
   if (/^looking$/i.test(kept[at - 1] ?? '')) return false;
   return NEEDS_OBJECT.test(kept[at] ?? '');
@@ -815,7 +860,7 @@ function roleBeginning(role: string, locale: string, fits: (beginning: string) =
   const words = role.split(' ');
   // English and German say the noun last: after «with» or «und» a cut loses it.
   const nounLast = locale === 'de' || locale === 'en';
-  const inPhrase = (kept: readonly string[]): boolean => kept.some((word, i) => i > 0 && leavesOpen(word) && !kept[i - 1].endsWith('-'));
+  const inPhrase = (kept: readonly string[]): boolean => kept.some((word, i) => i > 0 && leavesOpen(word, kept[i - 1]) && !kept[i - 1].endsWith('-'));
   let wholeWords: [string, string] = ['', ''];
   let anyWords: [string, string] = ['', ''];
   for (let end = words.length; end > 0; end -= 1) {
@@ -823,7 +868,7 @@ function roleBeginning(role: string, locale: string, fits: (beginning: string) =
     const next = words[end] ?? '-';
     const before = words.slice(0, end);
     // «Neu- und Umbauten»: half a compound is not a word.
-    if (/\p{L}[-–]$/u.test(last) || /^[°º]/.test(next) || leavesOpen(last) || dropsObject(before, next)) continue;
+    if (/\p{L}[-–]$/u.test(last) || /^[°º]/.test(next) || leavesOpen(last, words[end - 2]) || dropsObject(before, next)) continue;
     const secondJob = before.map((word) => SECOND_JOB.test(word)).lastIndexOf(true);
     if (secondJob > 0 && end < words.length && !SECOND_JOB.test(next)
       && before.slice(0, secondJob).join(' ').replace(/^dipl\. /i, '').length >= ROLE_MIN_CHARS) continue;
@@ -833,10 +878,10 @@ function roleBeginning(role: string, locale: string, fits: (beginning: string) =
     // A second qualification belongs to a second job: «Sozialpädagoge HF oder Fachperson Betreuung EFZ».
     const qualified = before.some(isCredential);
     const kept = [...new Set(words.slice(end).filter((word) => keep(word) && !(qualified && isCredential(word))).map(bareWord))];
-    const beginning = [start, ...kept].join(' ');
+    const beginning = dedupeAdjacentTitleWords([start, ...kept].join(' '));
     if (!fits(beginning)) continue;
     if (start.length < Math.max(wholeWords[0].length * (2 / 3), Math.min(anyWords[0].length * 0.4, 16))) break;
-    if (PHRASE_OPENER.test(next) || leavesOpen(next) || /[,;:/]$/.test(last) || isCredential(last) || isPartTime(last)) return [start, beginning];
+    if (PHRASE_OPENER.test(next) || leavesOpen(next, last) || /[,;:/]$/.test(last) || isCredential(last) || isPartTime(last)) return [start, beginning];
     if (end > 1 && (ADJECTIVE_BEFORE_NOUN.test(last) || (locale === 'de' && GERMAN_ADJECTIVE.test(last)))) continue;
     if (!anyWords[0]) anyWords = [start, beginning];
     if (!wholeWords[0] && !(nounLast && inPhrase(before))) wholeWords = [start, beginning];
@@ -859,18 +904,55 @@ function cutRole(role: string, locale: string, fits: (role: string) => boolean):
 
 /** Does `text` say `word` as a word of its own? Case-insensitive. */
 function says(text: string, word: string): boolean {
-  const at = word ? text.toLowerCase().indexOf(word.toLowerCase()) : -1;
-  return at >= 0 && !/[\p{L}\p{N}]/u.test(`${text[at - 1] ?? ' '}${text[at + word.length] ?? ' '}`);
+  const whole = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Any occurrence: «hf» is inside «Fachfrau» before it stands on its own.
+  return word !== '' && new RegExp(`(?:^|[^\\p{L}\\p{N}])${whole}(?![\\p{L}\\p{N}])`, 'iu').test(text);
 }
 
-/** «Wir suchen Sie: Eine Klassenhilfe …»: the role starts after the invitation. */
-const LEAD_IN = /^(?:[^:!?]{0,40}\b(?:looking for you|such(?:en|t) (?:dich|sie|euch)|cerc(?:hiamo|a) (?:te|lei|voi)(?:\/voi)?|(?:la|ti|vi) cerc(?:hiamo|a)|(?:vous|te) (?:re)?cherch(?:ons|e))|nous recherchons|(?:dringend )?gesucht)\s*[!:]\s*([\p{L}\d])(?=.{7})/iu;
+/**
+ * An invitation in front of the role: «Wir suchen Sie: Eine Klassenhilfe …»,
+ * «We are looking for a deputy», «Luxushotel sucht Director of Brand», «Cercasi
+ * fisioterapista». With it go the person it speaks to («dich als», «te come»)
+ * and the article. The verb is a whole word: «Chercheur» and «Suchtberater» are roles.
+ */
+const INVITATION = new RegExp([
+  '^(?:.{0,170}?\\b(?:wir suchen|suchen wir|we are looking for|we[\'’]re looking for|we look for|(?:ri)?cerchiamo|(?:ti )?stiamo cercando|nous (?:vous |te )?(?:re)?cherchons|nous sommes à votre recherche)',
+  '|(?:[^:!?–—]{0,60} )?(?:sucht|(?:is|are) looking for|hotel looking for|seeks|(?:sta )?cerca(?:ndo)?|cherche|recherche(?= une? ))',
+  '|(?:.{0,130}?[.!?] |\\p{Lu}[\\p{L}-]+: )?(?:(?:dringend )?gesucht(?: wird| werden)?|cercasi(?: urgentemente)?|si cercan?o?|(?:urgently )?sought|seeking|looking for))(?!\\p{L})',
+  '(?:, [^,]{3,45},)?(?: genau| proprio)?(?: (?:dich|sie|euch|you|te/voi|te|lei|voi)(?!\\p{L}))?(?: ?[!:–-])?(?: rinforzo(?= come ))?(?: (?:ab|per) sofort(?: möglich)?(?= ))?(?: (?:als|as|come|comme|en tant que)(?= ))?',
+  '(?: (?:ein(?:e[nr]?)?(?:\\(n\\))?|un/una|un/a|un\\(e\\)|un·e|une?|una|degli|dei|delle|des|an?)(?= )| (?:un|en tant qu)[\'’])? ?',
+].join(''), 'iu');
+/** What follows an invitation when the title names no role at all: «Wir suchen DICH zur Verstärkung …». */
+const NO_ROLE = /^(?:(?:zur|zum|to|pour|per|di|nach|folgende|(?:the )?following|la seguente|le chiffre|verstärkung|rinforz\w*|reinforcement|le renforcement|renfort|team ?players?)(?![\p{L}-])|[^\p{L}\d]|.{0,6}$)/iu;
+
+/** The title without an invitation in front; '' when it invites and names no role. */
+function invitedRole(title: string): string {
+  const invitation = INVITATION.exec(title)?.[0] ?? '';
+  // «Fachspezialist Sucht» is about addiction.
+  if (!invitation || / Sucht(?!\p{L})/u.test(invitation)) return title;
+  const role = title.slice(invitation.length);
+  return NO_ROLE.test(role) ? '' : role.charAt(0).toUpperCase() + role.slice(1);
+}
+
+/**
+ * The title a page is named after: `title`, or the first of `others` (the
+ * employer's own, the other languages) that names the role when `title` only
+ * invites. When none does, `title` as it is.
+ */
+export function titleNamingRole(title: string, others: readonly unknown[]): string {
+  if (!title || invitedRole(title)) return title;
+  return others.find((other): other is string => typeof other === 'string' && invitedRole(other) !== '') ?? title;
+}
 
 /** The role as the employer wrote it, without codes, an invitation in front, zero-width break hints and loose separators at the ends. */
 export function cleanRole(title: string): string {
-  const role = closedPhrase(stripReferenceCodes(String(title || '').replace(/[\u00AD\u200B\u2060\uFEFF]/g, '').replace(/<[^<>]*>|\\?u(?:00a0|202f)/gi, ' ').replace(/\s+/g, ' ').trim()))
-    .replace(/^[\s,;:–—|/-]+/, '')
-    .replace(LEAD_IN, (_, first: string) => first.toUpperCase());
+  const text = String(title || '').replace(/[\u00AD\u200B\u2060\uFEFF]/g, '').replace(/<!\[CDATA\[|\]\]>|<[^<>]*>|\\?u(?:00a0|202f)/gi, ' ').replace(/\s+/g, ' ').trim();
+  const role = closedPhrase(stripReferenceCodes(invitedRole(text) || text))
+    // A source cut inside a bracket: «open rank (Prof. Ass».
+    .replace(/(.{12})\s+[([][^()[\]]*$/u, '$1')
+    // An invitation at the end: «Per un prestigioso Family Office internazionale cerchiamo:».
+    .replace(/(.{12}?),?\s+(?:we look|(?:ri)?cerchiamo|suchen wir|(?:que )?nous (?:re)?cherchons)$/iu, '$1')
+    .replace(/^[\s,;:–—|/-]+/, '');
   return /\p{L}{2}/u.test(role.replace(/[([][^()[\]]*[)\]]/g, '')) ? role : '';
 }
 
@@ -881,6 +963,8 @@ export function fittingRole(title: string, locale: string, fits: (role: string) 
   const lean = leanRole(role);
   return fits(lean) ? lean : cutRole(lean, locale, fits);
 }
+
+const UNNAMED_JOB: Record<string, string> = { it: 'Offerta di lavoro', en: 'Job', de: 'Stelle', fr: 'Offre d’emploi' };
 
 /** Options for {@link composeSerpJobTitle}. */
 export interface SerpJobTitleOptions {
@@ -947,7 +1031,9 @@ export function composeSerpJobTitle(
 ): string {
   const brand = options.brand ?? TITLE_BRAND_SUFFIX;
   const maxChars = options.maxChars ?? TITLE_MAX_CHARS;
-  const cleanCompany = String(company || '').trim();
+  // «Galenica AG (Galenica)» says one name twice.
+  const cleanCompany = String(company || '').trim().replace(/^(.+?)\s*\(([^()]+)\)$/, (whole, name: string, again: string) => (
+    namesEmployer(name, again) ? name : whole));
   const role = cleanRole(jobTitle);
   const shortCompany = shortEmployerName(cleanCompany);
   const cleanCity = String(city || '').trim();
@@ -966,10 +1052,16 @@ export function composeSerpJobTitle(
   const placed = (name: string): string => (says(name, cleanCity) ? name : `${name}${cityTail}`);
   const usable = (headline: string): boolean => fits(headline) && finish(headline).toLowerCase() !== heading;
   const employers = cleanCompany ? [...new Set([cleanCompany, shortCompany])] : [];
-  const withEmployer = (name: string): string[] => employers.map((employer) => placed(`${name} — ${employer}`));
-  const chosen = (role
-    ? [...withEmployer(role), ...withEmployer(lean), placed(role), placed(lean)]
-    : [placed(cleanCompany || String(jobTitle || '').trim()), cleanCompany]).find(usable);
+  // «Sales Consultant - Decathlon Schaffhausen» has said it: no «— Decathlon» after it.
+  const withEmployer = (name: string): string[] => (
+    namesEmployer(name, cleanCompany) ? [] : employers.map((employer) => placed(`${name} — ${employer}`)));
+  const unnamed = UNNAMED_JOB[locale] || UNNAMED_JOB.it;
+  let candidates = [...withEmployer(role), ...withEmployer(lean), placed(role), placed(lean)];
+  // Neither role nor employer: the title says it is a job, never the town alone.
+  if (!role) candidates = [placed(cleanCompany || unnamed), cleanCompany || unnamed];
+  // «Physiotherapie in Salmsach sucht Verstärkung»: an invitation stays whole or not at all, a cut one says nothing.
+  else if (!invitedRole(String(jobTitle).trim())) candidates = [...withEmployer(role), placed(role), ...withEmployer(unnamed)];
+  const chosen = candidates.find(usable);
   if (chosen) return finish(chosen);
   // A malformed city (crawler body text leaked into the field) leaves nothing to
   // the role: the second pass drops it.

@@ -26,7 +26,7 @@ import { flatString } from './lib/flat-string.mjs';
 import { walkHtmlFiles, ROOT, DEFAULT_DIST } from './lib/audit-runner.mjs';
 import { classifyFeature, inferLocale } from './audit-title-length.mjs';
 import { evaluateMixAdjustedTotalRegression, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
-import { stripReferenceCodes } from '../build-plugins/shared/clauseTail.mjs';
+import { stripReferenceCodes } from './lib/job-title-identity.mjs';
 
 // See audit-text-html-ratio.mjs's identical constant for the rationale.
 const SAMPLE_RATE = (() => {

@@ -304,7 +304,7 @@ import { resolveJobLinkCanton } from './shared/jobLinkCanton';
 import { createRelatedJobSelector } from './shared/relatedJobSelection';
 import { getEnsuredDirsSize, WriteCollector } from './batchWrite';
 import { buildFlatBridgeFromSibling } from './flatHtmlRedirectPlugin';
-import { buildTitleWithBrand, composeSerpJobTitle, JOB_TITLE_CITY_CONNECTOR, TITLE_MAX_CHARS, META_DESCRIPTION_MAX_CHARS, clampMetaDescription, finalizeJobBoardTitle, peelDanglingClauseTail, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS, truncateClauseAware } from './shared/titleSuffix';
+import { buildTitleWithBrand, composeSerpJobTitle, titleNamingRole, JOB_TITLE_CITY_CONNECTOR, TITLE_MAX_CHARS, META_DESCRIPTION_MAX_CHARS, clampMetaDescription, finalizeJobBoardTitle, peelDanglingClauseTail, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS, truncateClauseAware } from './shared/titleSuffix';
 import { distinctJobTitle, jobTitleTokens, type JobTitleFacts } from './shared/jobTitleTokens';
 import { JOB_TITLE_LOCALE_LABELS, jobTitleLocaleKey, jobTitleLocaleQualifiers } from './shared/jobTitleLocaleCollision';
 import { stripLeadingSectionLabel } from './shared/jobDescription/parser';
@@ -3878,13 +3878,15 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const localeTitleBits = new Map<(typeof JOB_SEO_LOCALES)[number], number>(
   localeList.map((locale, index) => [locale, 1 << index] as const),
  );
+ /** The role the <title> is composed from: the page's own title, or another that names the role when it only invites. */
+ const titleRoleOf = (job: any, locale: string): string => titleNamingRole(
+  stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale)), [job.title, ...Object.values(job.titleByLocale ?? {})]);
  const crossLocaleTitleMasks = new Map<string, number>();
  for (const job of validJobs) {
   const location = String(job.location || '').trim();
   for (const locale of localeList) {
    // Each locale composes its own translated title (owner decision 2026-11-10).
-   const title = localizedJobDisplayTitle(job, locale);
-   const key = jobTitleLocaleKey(stripLiteralMarkdownFromTitle(title), String(job.company || ''), location, locale, (s) => esc(s).length);
+   const key = jobTitleLocaleKey(titleRoleOf(job, locale), String(job.company || ''), location, locale, (s) => esc(s).length);
    crossLocaleTitleMasks.set(key, (crossLocaleTitleMasks.get(key) || 0) | (localeTitleBits.get(locale) || 0));
   }
  }
@@ -3908,13 +3910,13 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  if (titleResolution.reason === 'truncated') titleTally.truncated += 1;
  else if (titleResolution.reason === 'translated') titleTally.translated += 1;
  else titleTally.missing += 1;
- const lt = titleResolution.title;
+ const lt = titleRoleOf(job, locale);
  const loc = String(job.location || '').trim();
  const unqualifiedTitle = composeJobPageTitle(lt, String(job.company || ''), loc, locale, undefined, (s) => esc(s).length);
  // Final normalization can create a collision even when the original titles
  // had different locale connectors.
  const mask = crossLocaleTitleMasks.get(
-  jobTitleLocaleKey(stripLiteralMarkdownFromTitle(lt), String(job.company || ''), loc, locale, (s) => esc(s).length),
+  jobTitleLocaleKey(lt, String(job.company || ''), loc, locale, (s) => esc(s).length),
  ) || 0;
  let localeQualifier = '';
  if ((mask & (mask - 1)) !== 0) {
@@ -4689,12 +4691,13 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const jobLocation = perJob_jobLocation;
  const dc = getCantonDisplayLabel(perJob_cantonCode, locale);
  const titleLocaleQualifier = titleLocaleQualifierForJob(job, locale);
+ const titleRole = titleRoleOf(job, locale);
  const composeLocalizedJobTitle = (
   disambiguator?: string,
   replaces?: ReadonlySet<'company' | 'city'>,
  ): string =>
   composeJobPageTitle(
-   localizedTitle,
+   titleRole,
    replaces?.has('company') ? '' : String(job.company || ''),
    replaces?.has('city') ? '' : jobLocation,
    locale,
@@ -16375,8 +16378,9 @@ ${staticAnalyticsHtml}
  // record. Candidate selection works on the RAW strings; only lengths are
  // measured escaped, because esc() is applied ONCE at the <title> call site.
  const __expiredMeasure = (s: string): number => esc(s).length;
+ const __expiredRole = titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]);
  const __expiredCompose = (disambiguator?: string, replaces?: ReadonlySet<'company' | 'city'>): string => composeSerpJobTitle(
-  jobTitle,
+  __expiredRole,
   replaces?.has('company') ? '' : jobCompany,
   replaces?.has('city') ? '' : jobLocation,
   locale,
