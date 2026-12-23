@@ -600,7 +600,7 @@ describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
       expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toContain(titles[locale]);
       for (const canton of allPlateAuctionCantonCodes()) {
         const names = renderPlateAuctionPage({ locale, view: 'canton', canton, rootDir }).html;
-        const description = names.match(/<meta name="description" content="([^"]*)"/)?.[1].replace(/&#39;|&#x27;|&rsquo;/g, '’') || '';
+        const description = names.match(/<meta[^>]*\bname=["']?description["']?[^>]*\bcontent="([^"]*)"/)?.[1].replace(/&#39;|&#x27;|&rsquo;/g, '’') || '';
         expect(description.length, `${locale}/${canton}: ${description}`).toBeGreaterThanOrEqual(120);
         expect(description.length, `${locale}/${canton}: ${description}`).toBeLessThanOrEqual(150);
       }
@@ -629,13 +629,13 @@ describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
   it('links paginated pages back to the canton page and «Home» to the site home', () => {
     const rootDir = fixtureRoot({ auctionCount: 200 });
     const italian = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'GR', page: 3, rootDir });
-    const crumb = italian.html.match(/<nav aria-label="breadcrumb">[\s\S]*?<\/nav>/)?.[0] || '';
-    expect(crumb).toMatch(/<a href="\/"[^>]*>Home<\/a>/);
+    const crumb = italian.html.match(/<nav aria-label=["']?breadcrumb["']?>[\s\S]*?<\/nav>/)?.[0] || '';
+    expect(crumb).toMatch(/<a href=["']?\/["']?(?:\s[^>]*)?>Home<\/a>/);
     expect(crumb).toContain('href="/aste-targhe-svizzera/"');
     expect(crumb).toContain('href="/aste-targhe-svizzera/grigioni-gr/"');
     expect(italian.html).toMatch(/<li><a href="\/aste-targhe-svizzera\/grigioni-gr\/"[^>]*>Asta targhe Grigioni<\/a><\/li>/);
     expect(italian.html).toContain(`"name":"Home","item":"https://frontaliereticino.ch/"`);
     const english = renderPlateAuctionPage({ locale: 'en', view: 'hub', rootDir });
-    expect(english.html).toMatch(/<nav aria-label="breadcrumb"><a href="\/en\/"[^>]*>Home<\/a>/);
+    expect(english.html).toMatch(/<nav aria-label=["']?breadcrumb["']?><a href=["']?\/en\/["']?(?:\s[^>]*)?>Home<\/a>/);
   });
 });
