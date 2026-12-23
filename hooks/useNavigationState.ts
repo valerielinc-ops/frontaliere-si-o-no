@@ -22,6 +22,7 @@ import {
  preloadSwissData, resolveSwissSlug,
  learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs, buildPath,
 } from '@/services/router';
+import { isCalculatorIndexPath } from '@/services/calculatorIndexPath';
 import type {
  ActiveTab, CalcolatoreSubTab, ConfrontiSubTab, FiscoSubTab,
  GuidaSubTab, VitaSubTab, StatsSubTab, BlogArticleId, SeoLandingId,
@@ -908,7 +909,18 @@ export function useNavigationState(): NavigationState {
  e.preventDefault();
 
  // Push the new URL and apply the route via SPA navigation
+ const previousHref = window.location.href;
  pushRoute(route);
+
+ // buildPath() riporta il calcolatore alla radice: l'indice con canonical
+ // proprio, dove vive il pannello dell'imposta alla fonte, va conservato.
+ const trimSlash = (path: string) => path.replace(/\/+$/, '');
+ if (isCalculatorIndexPath(pathname) && trimSlash(window.location.pathname) !== trimSlash(pathname)) {
+ const keptUrl = pathname + window.location.search + window.location.hash;
+ // Partendo da una radice pushRoute non crea una voce di cronologia.
+ if (window.location.href === previousHref) history.pushState({ route }, '', keptUrl);
+ else history.replaceState(history.state, '', keptUrl);
+ }
 
  // If the href included a query string, preserve it
  if (search) {

@@ -223,6 +223,38 @@ describe('useNavigationState', () => {
     expect(result.current.showApiStatus).toBe(false);
   });
 
+  describe('clicks to a calculator index page', () => {
+    it.each([
+      ['/articoli-frontaliere/fixture/', '/calcola-stipendio/', '/'],
+      ['/en/cross-border-articles/fixture/', '/en/calculate-salary/', '/en/'],
+      ['/de/grenzgaenger-artikel/fixture/', '/de/gehalt-berechnen/', '/de/'],
+      ['/fr/articles-frontalier/fixture/', '/fr/calculer-salaire/', '/fr/'],
+      ['/', '/calcola-stipendio/', null],
+    ])('keeps the index URL when clicking from %s to %s', (start, target, rebuiltByPushRoute) => {
+      window.history.replaceState({}, '', start);
+      // The real pushRoute rebuilds the calculator as the locale home, and adds
+      // no entry at all when it starts from a root.
+      if (rebuiltByPushRoute) {
+        vi.mocked(pushRoute).mockImplementationOnce((route) => {
+          window.history.pushState({ route }, '', rebuiltByPushRoute);
+        });
+      }
+      renderHook(() => useNavigationState());
+      const entries = window.history.length;
+      const link = document.createElement('a');
+      link.href = `${target}?utm_source=test`;
+      document.body.appendChild(link);
+      try {
+        act(() => { link.click(); });
+        expect(window.location.pathname).toBe(target);
+        expect(window.location.search).toBe('?utm_source=test');
+        expect(window.history.length).toBe(entries + 1);
+      } finally {
+        link.remove();
+      }
+    });
+  });
+
   describe('query-only navigation', () => {
     it.each([
       ['/automatizza-ricerca-lavoro-svizzera/', '?application_concierge_service_id=service-1', '&application_concierge_application_id=child-1', '&application_concierge_application_id=child-2'],
