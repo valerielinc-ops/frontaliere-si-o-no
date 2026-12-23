@@ -2029,13 +2029,16 @@ export function visibleFaqLimit(italianPath: string): number {
 
 /**
  * Testa del `<main>` di /calcola-stipendio/: introduzione, avvio del calcolo e
- * subito sotto gli esempi lordo -> netto (calcolati dal motore al build). Fuori
- * da `<aside>`/`<details>`; l'app mostra la stessa tabella sotto il calcolatore.
+ * gli esempi lordo -> netto (calcolati dal motore al build), fuori da
+ * `<aside>`/`<details>`. L'app mostra la stessa tabella sotto il calcolatore:
+ * qui il posto del calcolatore e' riservato, cosi' la tabella non compare nella
+ * prima schermata per poi scendere quando l'app prende la pagina.
  */
 export function calculatorMainBlocks(locale: HpSeoLocale): string[] {
  const copy = calculatorEntryCopy[locale];
  return [
   `<p>${esc(copy.intro)}</p><form method="get" action="${calculatorIndexPath(locale)}"><button type="submit" name="tipo" value="NEW" class="rounded-lg bg-accent px-4 py-3 font-semibold text-on-accent">${esc(copy.start)}</button></form><noscript><a href="${SCENARIO_INDEX_PATH[locale]}" class="text-link underline">${esc(copy.examples)}</a></noscript>`,
+  '<div aria-hidden="true" data-calculator-reserve class="min-h-screen"></div>',
   renderFiscalExamplesTable(locale),
  ];
 }
