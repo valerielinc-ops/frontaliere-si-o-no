@@ -66,6 +66,8 @@ export interface OgSection {
  name: SectionId;
  /** Editorial family from the core — what renderer branches look up instead of `name`. */
  kind: SectionKind;
+ /** Canton group (`AG`, `BASILEA`) of a canton section: the job board linked by its articles. */
+ canton?: string;
  /** Pages-shard token (`articolifrontaliere`, …); `null` for canton sections (R2). */
  shardKey: string | null;
  seoFiles: string[];
@@ -92,6 +94,7 @@ export interface OgSection {
 interface CoreEntry {
  section: SectionId;
  kind: SectionKind;
+ canton?: string;
  shardKey: string | null;
  indexSlug: Record<'it' | 'en' | 'de' | 'fr', string>;
  bodyDir: string;
@@ -130,12 +133,13 @@ const KIND_LOCAL_FIELDS: Record<SectionKind, (core: CoreEntry) => Pick<OgSection
 };
 
 /** Project a core entry onto the field names/shape this module's consumers expect. */
-function descriptorFor(core: CoreEntry): OgSection {
+export function descriptorFor(core: CoreEntry): OgSection {
  const local = KIND_LOCAL_FIELDS[core.kind];
  if (!local) throw new Error(`articleSectionDescriptors: tipo di sezione non gestito "${core.kind}" (${core.section})`);
  return {
  name: core.section,
  kind: core.kind,
+ ...(core.canton ? { canton: core.canton } : {}),
  shardKey: core.shardKey,
  ...local(core),
  canonicalPrefix: `/${core.indexSlug.it}/`,

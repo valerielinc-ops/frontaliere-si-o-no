@@ -143,7 +143,7 @@ describe('SPA does not override static HTML metadata for expired job pages', () 
 // silently stripping prose + Auto Ads from genuinely-trafficked expired pages.
 describe('soft-landing prose gate path-set (PR #2397 set-equality)', () => {
   it('prose gate uses its own __slProsePaths set distinct from __slCandidatePaths', () => {
-    expect(pluginSource).toContain('const __slKeepProse = trafficFilter.decideMulti(__slProsePaths');
+    expect(pluginSource).toContain('const __slKeepProse = trafficFilter.hasTrafficEvidence(__slProsePaths');
     // Keep the candidate paths available separately for diagnostics.
     expect(pluginSource).toContain('candidatePaths: __slCandidatePaths,');
     expect(pluginSource).toContain('prosePaths: __slProsePaths,');

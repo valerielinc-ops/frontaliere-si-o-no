@@ -71,6 +71,10 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // «Incolla link» (pay for a posting of another site): off until the owner switches it on; the server reads the same key.
  PASTE_LINK_APPLICATION: 'off',
  ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN: 'off',
+ // Google's consent message shown again after a refusal (services/adsConsentReprompt.ts): off until switched on.
+ ADS_CONSENT_REPROMPT: 'off',
+ ADS_CONSENT_REPROMPT_FIRST_HOURS: '0',
+ ADS_CONSENT_REPROMPT_REPEAT_HOURS: '168',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed
  // gate; this value only describes the allowlisted client activation state.

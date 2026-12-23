@@ -79,6 +79,12 @@ export function normalizeDeployBuildId(raw: string | undefined): string {
   return /^\d+$/.test(value) ? value : '';
 }
 
+/** Full commit id, or '' (local builds): the bootstrap then carries no source line. */
+export function normalizeSourceSha(raw: string | undefined): string {
+  const value = (raw || '').trim();
+  return /^[0-9a-f]{40}$/.test(value) ? value : '';
+}
+
 /**
  * Body chunks have a locale qualifier emitted by blogBodyChunkNaming.ts.
  * Their only public contract is `default: BlogBodyTranslations`, so keeping
@@ -208,17 +214,32 @@ export interface BootstrapPreloads {
   routeChunks: readonly string[];
 }
 
+/**
+ * Who built the bootstrap, and from which commit. Read by
+ * scripts/ci/publish-ui-release.mjs: the full deploy and the fast UI publish use
+ * it to avoid replacing each other's newer interface.
+ */
+export interface BootstrapProvenance {
+  sourceSha?: string;
+  publisher?: string;
+}
+
 export function buildVersionedBootstrap(
   cdnOrigin: string,
   buildId: string,
   preloads: BootstrapPreloads = { modules: [], routeChunks: [] },
+  { sourceSha = '', publisher = '' }: BootstrapProvenance = {},
 ): string {
   const origin = JSON.stringify(cdnOrigin);
   const release = JSON.stringify(buildId);
   const entry = `${cdnOrigin}/assets/${VERSIONED_RELEASES_DIR}/${buildId}/${VERSIONED_RELEASE_ENTRY}`;
+  const provenance = [
+    ...(sourceSha ? [` * FRONTALIERE_SOURCE_SHA: ${sourceSha}\n`] : []),
+    ...(publisher ? [` * FRONTALIERE_PUBLISHER: ${publisher}\n`] : []),
+  ].join('');
   return `/* FRONTALIERE_VERSIONED_CDN_BOOTSTRAP
  * FRONTALIERE_VERSIONED_ENTRY: ${entry}
- * This stable URL is a build-scoped loader; never import application modules from /assets directly.
+${provenance} * This stable URL is a build-scoped loader; never import application modules from /assets directly.
  */
 const FRONTALIERE_CDN_ORIGIN=${origin};
 const FRONTALIERE_RELEASE_ID=${release};
@@ -250,7 +271,7 @@ export interface VersionedCdnAssetPlan {
   stableOutOfBandAssets: string[];
 }
 
-export interface VersionedCdnAssetsManifest {
+export interface VersionedCdnAssetsManifest extends BootstrapProvenance {
   cdnOrigin: string;
   buildId: string;
   routeChunks: string[];
@@ -304,6 +325,7 @@ export function versionedCdnAssetsPlugin(rootDir: string): Plugin {
           cdnOrigin,
           buildId,
           routeChunks: getRegisteredRouteChunks(),
+          sourceSha: normalizeSourceSha(process.env.GITHUB_SHA),
         } satisfies VersionedCdnAssetsManifest), 'utf-8');
         console.log('[versioned-cdn-assets] queued for post-build publication');
       },
@@ -359,7 +381,10 @@ export async function publishVersionedCdnAssets(
   const routeChunks = manifest.routeChunks.filter((chunk) => releaseAssets.has(chunk));
   fs.writeFileSync(
     originalEntry,
-    buildVersionedBootstrap(cdnOrigin, buildId, { modules, routeChunks }),
+    buildVersionedBootstrap(cdnOrigin, buildId, { modules, routeChunks }, {
+      sourceSha: normalizeSourceSha(manifest.sourceSha),
+      publisher: manifest.publisher,
+    }),
     'utf-8',
   );
 

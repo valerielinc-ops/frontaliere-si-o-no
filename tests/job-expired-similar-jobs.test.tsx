@@ -146,7 +146,7 @@ describe('«all jobs» of the ad canton', () => {
       'Alle offenen Stellen im Tessin', "Toutes les offres d'emploi au Tessin",
     ]);
     expect(label('ZH')).toEqual([
-      'Tutte le offerte di lavoro in Zurigo', 'All job openings in Zürich',
+      'Tutte le offerte di lavoro a Zurigo', 'All job openings in Zürich',
       'Alle offenen Stellen im Kanton Zürich', "Toutes les offres d'emploi dans le canton de Zurich",
     ]);
     expect(listing({}, 'de').label).toBe('Alle offenen Stellen in der Schweiz');
@@ -207,7 +207,7 @@ describe('expired ad, logged out', () => {
     const { container } = render(
       <JobExpiredView job={zurichJob} relatedJobs={related} onNavigateToJob={onNavigateToJob} />,
     );
-    const all = screen.getByRole('link', { name: 'Tutte le offerte di lavoro in Zurigo' });
+    const all = screen.getByRole('link', { name: 'Tutte le offerte di lavoro a Zurigo' });
     expect(all).toHaveAttribute('href', '/cerca-lavoro-zurigo/');
     fireEvent.click(all);
     expect(onNavigateToJob).toHaveBeenLastCalledWith('', 'ZH');
@@ -234,7 +234,7 @@ describe('wiring', () => {
   it('keeps «all jobs» of a vanished ad in the canton of its URL', () => {
     const onNavigateToJob = vi.fn();
     render(<JobOrphanView slug="infermiera-acme-zurich" canton="ZH" onNavigateToJob={onNavigateToJob} />);
-    const [all] = screen.getAllByRole('link', { name: 'Tutte le offerte di lavoro in Zurigo' });
+    const [all] = screen.getAllByRole('link', { name: 'Tutte le offerte di lavoro a Zurigo' });
     expect(all).toHaveAttribute('href', '/cerca-lavoro-zurigo/');
     fireEvent.click(all);
     expect(onNavigateToJob).toHaveBeenLastCalledWith('', 'ZH');
@@ -244,7 +244,7 @@ describe('wiring', () => {
 
   it('keeps «all jobs» of the bridge page in the canton of the job', () => {
     render(<JobBridgeView targetSlug="current-job" jobData={{ title: 'Infermiere', canton: 'ZH' }} />);
-    expect(screen.getByRole('link', { name: 'Tutte le offerte di lavoro in Zurigo' }))
+    expect(screen.getByRole('link', { name: 'Tutte le offerte di lavoro a Zurigo' }))
       .toHaveAttribute('href', '/cerca-lavoro-zurigo/');
   });
 });

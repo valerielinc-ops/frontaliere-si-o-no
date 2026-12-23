@@ -790,6 +790,7 @@ describe('IAB detection and independent recovery surface', () => {
   it.each([
     'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
     'https://securepubads.g.doubleclick.net/tag/js/gpt.js',
+    'https://pagead2.googlesyndication.com/tag/js/gpt.js',
   ])('observes a terminal head-script failure after the initial recovery deadline: %s', async (src) => {
     w.localStorage.setItem('frontaliere_ads_consent', 'granted');
     recovery('clear', 'loaded'); w.document.dispatchEvent(new w.Event('DOMContentLoaded'));

@@ -436,15 +436,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quando scade la dichiarazione dei redditi per frontalieri in Italia?": {
  en: {
  q: "When is the tax return deadline for cross-border workers in Italy?",
- a: "Model 730 (if applicable) by 30 September 2026. Modello Redditi PF (ex Unico) by 2 November 2026. First IRPEF instalment (40%) by 30 June 2026. Second instalment (60%) by 30 November 2026. Balance from the previous year's return by 30 June 2026."
+ a: "Form 730 must be filed by 30 September. The Redditi Persone fisiche form is due by law on 31 October: in 2026 and 2027 that is not a working day, so the deadline is 2 November. The IRPEF balance and the first advance are due by 30 June. The Italian Revenue Agency's 2027 instructions and any extensions may still change the dates."
  },
  de: {
  q: "Wann ist die Abgabefrist der Steuererklärung für Grenzgänger in Italien?",
- a: "Modell 730 (falls zutreffend) bis 30. September 2026. Modello Redditi PF (ex Unico) bis 2. November 2026. Erste IRPEF-Rate (40 %) bis 30. Juni 2026. Zweite Rate (60 %) bis 30. November 2026. Saldo aus der Vorjahreserklärung bis 30. Juni 2026."
+ a: "Das Formular 730 ist bis zum 30. September einzureichen. Für das Formular Redditi Persone fisiche gilt von Gesetzes wegen der 31. Oktober: 2026 und 2027 ist das kein Werktag, die Frist endet daher am 2. November. Restzahlung und erste Vorauszahlung der IRPEF sind bis zum 30. Juni fällig. Die Anleitungen 2027 der Agenzia delle Entrate und Fristverlängerungen können die Termine noch verschieben."
  },
  fr: {
  q: "Quelle est la date limite de la déclaration fiscale pour les frontaliers en Italie ?",
- a: "Modèle 730 (le cas échéant) avant le 30 septembre 2026. Modello Redditi PF (ex Unico) avant le 2 novembre 2026. Premier acompte IRPEF (40 %) avant le 30 juin 2026. Deuxième acompte (60 %) avant le 30 novembre 2026. Solde de la déclaration précédente avant le 30 juin 2026."
+ a: "Le formulaire 730 s'envoie jusqu'au 30 septembre. Pour le formulaire Redditi Persone fisiche, la loi fixe le 31 octobre : en 2026 et en 2027, ce n'est pas un jour ouvrable, l'échéance est donc le 2 novembre. Le solde de l'IRPEF et le premier acompte se paient jusqu'au 30 juin. Les instructions 2027 de l'Agenzia delle Entrate et des reports peuvent encore déplacer les dates."
  }
  },
 
@@ -500,15 +500,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quali sono le scadenze per il versamento dell'acconto IRPEF?": {
  en: {
  q: "What are the deadlines for paying IRPEF instalments?",
- a: "The first IRPEF instalment (40%) is due by 30 June 2026. The second instalment (60%) is due by 30 November 2026. For amounts below €257.52, the instalment is paid in a single payment in November."
+ a: "The first IRPEF advance (40%) is due by 30 June and the second (60%) by 30 November, in both 2026 and 2027. If the advance is below €257.52, it is paid in one go in November. An extension may change the dates."
  },
  de: {
  q: "Welche Fristen gelten für die IRPEF-Vorauszahlungen?",
- a: "Die erste IRPEF-Vorauszahlung (40 %) ist bis zum 30. Juni 2026 fällig. Die zweite Rate (60 %) ist bis zum 30. November 2026 fällig. Bei Beträgen unter 257,52 € wird die Vorauszahlung als Einmalzahlung im November geleistet."
+ a: "Die erste IRPEF-Vorauszahlung (40 %) ist bis zum 30. Juni fällig, die zweite (60 %) bis zum 30. November, 2026 wie 2027. Liegt die Vorauszahlung unter 257,52 Euro, wird sie auf einmal im November bezahlt. Eine Fristverlängerung kann die Termine verschieben."
  },
  fr: {
  q: "Quelles sont les échéances de versement des acomptes IRPEF ?",
- a: "Le premier acompte IRPEF (40 %) est dû avant le 30 juin 2026. Le deuxième acompte (60 %) est dû avant le 30 novembre 2026. Pour les montants inférieurs à 257,52 €, l'acompte est versé en un seul paiement en novembre."
+ a: "Le premier acompte IRPEF (40 %) se paie jusqu'au 30 juin, le deuxième (60 %) jusqu'au 30 novembre, en 2026 comme en 2027. Si l'acompte est inférieur à 257,52 euros, il se paie en une seule fois en novembre. Un report peut déplacer les dates."
  }
  },
 
@@ -4165,9 +4165,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Peut-on changer de caisse maladie apres avoir choisi la LAMal ?", a: "Oui. Les changements de caisse prennent effet au 1er janvier ou 1er juillet, moyennant un preavis au 30 novembre (ou au 31 mars pour le 1er juillet). La couverture LAMal de base est identique d'une caisse a l'autre ; seules les primes se comparent." }
  },
  "I familiari del frontaliere sono coperti dalla LAMal?": {
- en: { q: "Are family members of a cross-border worker covered by LAMal?", a: "Yes. A G-permit cross-border worker can extend LAMal to their spouse and minor children without gainful activity, each with their own premium (approx. CHF 200-400 for the spouse, CHF 120-200 per child). Alternatively, family members can stay on the Italian SSN." },
- de: { q: "Sind Familienangehoerige des Grenzgaengers in der KVG versichert?", a: "Ja. Ein Grenzgaenger mit G-Bewilligung kann die KVG auf den nicht erwerbstaetigen Ehepartner und minderjaehrige Kinder ausdehnen, jeweils mit eigener Praemie (ca. CHF 200-400 fuer den Ehepartner, CHF 120-200 pro Kind). Alternativ bleiben die Angehoerigen im italienischen SSN." },
- fr: { q: "Les proches du frontalier sont-ils couverts par la LAMal ?", a: "Oui. Un frontalier avec permis G peut etendre la LAMal a son conjoint sans activite lucrative et aux enfants mineurs, avec une prime propre (environ CHF 200-400 pour le conjoint, CHF 120-200 par enfant). Les proches peuvent aussi rester au SSN italien." }
+ en: { q: "Are family members of a cross-border worker covered by LAMal?", a: "Yes. If the cross-border worker is insured under LAMal, a spouse and minor children living in Italy without gainful activity follow the same choice and are insured with the same fund, each with their own premium. In 2026, for residents of Italy with accident cover, premiums range from CHF 300.00 to CHF 513.30 a month for an adult and from CHF 69.00 to CHF 219.00 for a child. If the worker opts for the Italian SSN, the family stays on the SSN too." },
+ de: { q: "Sind Familienangehoerige des Grenzgaengers in der KVG versichert?", a: "Ja. Ist der Grenzgänger nach KVG versichert, folgen der nicht erwerbstätige Ehepartner und die minderjährigen Kinder mit Wohnsitz in Italien derselben Wahl: Sie sind bei derselben Kasse versichert, jeweils mit eigener Prämie. 2026 kosten die Prämien für Personen mit Wohnsitz in Italien, mit Unfalldeckung, CHF 300.00 bis 513.30 pro Monat für Erwachsene und CHF 69.00 bis 219.00 für Kinder. Entscheidet sich der Grenzgänger für den italienischen SSN, bleibt auch die Familie im SSN." },
+ fr: { q: "Les proches du frontalier sont-ils couverts par la LAMal ?", a: "Oui. Si le frontalier est assuré selon la LAMal, son conjoint sans activité lucrative et ses enfants mineurs domiciliés en Italie suivent le même choix : ils sont assurés auprès de la même caisse, chacun avec sa propre prime. En 2026, pour les personnes domiciliées en Italie, avec couverture accident, les primes vont de CHF 300.00 à 513.30 par mois pour un adulte et de CHF 69.00 à 219.00 pour un enfant. Si le frontalier choisit le SSN italien, sa famille y reste aussi." }
  },
  "La LAMal è detraibile dalle tasse italiane?": {
  en: { q: "Is LAMal tax-deductible in Italy?", a: "LAMal premiums are deductible in Italy up to €1,291 per year (Law 296/2006 ceiling for health insurance). The portion above is a cost but does not reduce IRPEF. Keep the annual premium statement from your health fund as proof." },
@@ -4177,9 +4177,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
 
  // ── Fox Town outlet FAQ ──
  "Quali sono gli orari di Fox Town Mendrisio nel 2027?": {
- en: { q: "What are Fox Town Mendrisio's 2027 opening hours?", a: "Fox Town Outlet Mendrisio is open 11:00-19:00 every day, Sundays included. It closes five days a year: in 2027 on 1 January, Easter Sunday (28 March), 1 August, 25 and 26 December. Check the official foxtown.com website before visiting." },
- de: { q: "Welche Öffnungszeiten hat Fox Town Mendrisio 2027?", a: "Das Fox Town Outlet Mendrisio ist täglich von 11:00 bis 19:00 Uhr geöffnet, auch sonntags. An fünf Tagen im Jahr bleibt es geschlossen: 2027 am 1. Januar, am Ostersonntag (28. März), am 1. August sowie am 25. und 26. Dezember. Prüfen Sie vor Ihrem Besuch foxtown.com." },
- fr: { q: "Quels sont les horaires de Fox Town Mendrisio en 2027 ?", a: "L'outlet Fox Town Mendrisio est ouvert de 11h00 à 19h00 tous les jours, dimanche compris. Il ferme cinq jours par an : en 2027, le 1er janvier, le dimanche de Pâques (28 mars), le 1er août, les 25 et 26 décembre. Consultez foxtown.com avant votre visite." }
+ en: { q: "What are Fox Town Mendrisio's 2027 opening hours?", a: "Fox Town Outlet Mendrisio is open 11:00-19:00 every day, Sundays included; on 24 and 31 December it closes at 17:00. It closes five days a year: in 2027 on 1 January, Easter Sunday (28 March), 1 August, 25 and 26 December. Check the official foxtown.com website before visiting." },
+ de: { q: "Welche Öffnungszeiten hat Fox Town Mendrisio 2027?", a: "Das Fox Town Outlet Mendrisio ist täglich von 11:00 bis 19:00 Uhr geöffnet, auch sonntags; am 24. und 31. Dezember schliesst es um 17:00 Uhr. An fünf Tagen im Jahr bleibt es geschlossen: 2027 am 1. Januar, am Ostersonntag (28. März), am 1. August sowie am 25. und 26. Dezember. Prüfen Sie vor Ihrem Besuch foxtown.com." },
+ fr: { q: "Quels sont les horaires de Fox Town Mendrisio en 2027 ?", a: "L'outlet Fox Town Mendrisio est ouvert de 11h00 à 19h00 tous les jours, dimanche compris ; les 24 et 31 décembre, il ferme à 17h00. Il ferme cinq jours par an : en 2027, le 1er janvier, le dimanche de Pâques (28 mars), le 1er août, les 25 et 26 décembre. Consultez foxtown.com avant votre visite." }
  },
  "Quanti marchi ci sono a Fox Town e che sconti si trovano?": {
  en: { q: "How many brands are at Fox Town and what discounts can you find?", a: "Fox Town hosts about 160 brands (Gucci, Prada, Armani, Nike, Levi's, Tod's and many more). Typical discounts run 30-70% off the full price, rising to 80% during seasonal sales." },

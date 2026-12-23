@@ -8,6 +8,7 @@
  * hiring near you" cross-link block injected on the nursing landings.
  */
 
+import { frenchCantonNoun } from '../services/cantonList';
 import type { HealthFacilityLocale } from './healthFacilitiesData';
 import type { HealthFacilityCategory } from './healthFacilitiesMatch';
 import type { HealthcareRole } from './healthFacilitiesMatch';
@@ -212,7 +213,7 @@ export function buildFacilityCopy(
         relatedTitle: 'Recherches associées',
         prose: [
           { title: `Travailler chez ${f.name}`, paragraphs: [
-            `${f.name} est ${frArticle(cat)} à ${f.city || f.cantonName}${f.siteCount > 1 ? `, avec ${f.siteCount} sites` : ''}. L'établissement recrute régulièrement des infirmiers, des assistants en soins et du personnel clinique${rolesText ? ` — actuellement ${rolesText}` : ''}, et constitue un employeur réaliste pour les frontaliers italiens au canton ${f.cantonName}.`,
+            `${f.name} est ${frArticle(cat)} à ${f.city || f.cantonName}${f.siteCount > 1 ? `, avec ${f.siteCount} sites` : ''}. L'établissement recrute régulièrement des infirmiers, des assistants en soins et du personnel clinique${rolesText ? ` — actuellement ${rolesText}` : ''}, et constitue un employeur réaliste pour les frontaliers italiens au ${frenchCantonNoun(f.cantonName)}.`,
             `Cette page suit les ${f.liveCount} postes actuellement indexés chez ${f.name} et se met à jour au fil des annonces. ${median ? `La médiane des fourchettes déclarées de l’échantillon sanitaire y est d'environ ${median} par an.` : `Ses annonces indiquent rarement une fourchette, trop peu pour une médiane propre. La référence officielle est l’enquête OFS sur la structure des salaires ${year} : ${regionIn}, le salaire brut médian standardisé du secteur de la santé est de ${bench} par an (${benchMonthly} par mois, 13e salaire compris), et la moitié des postes se situe entre ${benchP25} et ${benchP75}. Vérifiez la classe salariale dans chaque annonce originale.`}`,
           ] },
           { title: 'Comment postuler en tant que frontalier', paragraphs: [
@@ -222,7 +223,7 @@ export function buildFacilityCopy(
         faqTitle: 'Questions fréquentes',
         faqs: [
           { question: `Combien de postes sont ouverts chez ${f.name} ?`, answer: `${f.liveCount} postes sont actuellement indexés, dont ${f.fresh30Count} publiés au cours des 30 derniers jours.` },
-          { question: `${f.name} recrute-t-il des frontaliers ?`, answer: `Oui — comme la plupart des employeurs de santé du canton ${f.cantonName}, il recrute des frontaliers avec permis G pour les métiers infirmiers, d'assistance et cliniques, sous réserve de la reconnaissance du diplôme.` },
+          { question: `${f.name} recrute-t-il des frontaliers ?`, answer: `Oui — comme la plupart des employeurs de santé du ${frenchCantonNoun(f.cantonName)}, il recrute des frontaliers avec permis G pour les métiers infirmiers, d'assistance et cliniques, sous réserve de la reconnaissance du diplôme.` },
         ],
         commuterSentence: f.commuterLabel ? `Pratique pour les frontaliers de ${f.commuterLabel}.` : '',
       };
@@ -416,7 +417,7 @@ export function buildBridgeCopy(
     case 'fr':
       return {
         metaTitle: `${name} emplois`,
-        metaDesc: `${name} n'a aucun poste ouvert pour le moment. Parcourez les emplois de santé et de soins au canton ${cantonName} et dans toute la Suisse.`,
+        metaDesc: `${name} n'a aucun poste ouvert pour le moment. Parcourez les emplois de santé et de soins au ${frenchCantonNoun(cantonName)} et dans toute la Suisse.`,
         h1: `Emplois chez ${name}`,
         body: `${name} n'a actuellement aucun poste ouvert indexé sur notre plateforme. De nouvelles positions sont collectées en continu, cette page se remplira donc à nouveau dès que ${name} publiera de nouveaux postes. En attendant, parcourez les emplois de santé et de soins dans toute la Suisse — des milliers de postes de soins auprès d'employeurs suisses sont indexés chaque jour.`,
         ctaLabel: `Parcourir les emplois infirmiers et de santé`,

@@ -43,8 +43,13 @@
 import {
   SALARY_LEVELS,
   buildFullPath,
+  scenarioToInputs,
   type SalaryHubScenario,
 } from './salaryHubScenarios';
+import { calculateSimulation } from '../services/calculationService';
+import type { SimulationResult } from '../types';
+import { withholdingRates } from './salaryHubContent';
+import { italianPercent } from './shared/italianPercent';
 import { BASE_URL } from './constants';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
@@ -83,7 +88,7 @@ interface IndexLabels {
   calcSection: string;
   scenariosBreadcrumb: string;
   tierHeading: (salary: number) => string;
-  tierMethodology: (salary: number, tierCount: number) => string;
+  tierMethodology: (salary: number, tierCount: number, minPct: number, maxPct: number) => string;
   countLabel: (n: number) => string;
   faqTitle: string;
   faqs: ReadonlyArray<{ q: string; a: string }>;
@@ -103,6 +108,9 @@ interface IndexLabels {
 }
 
 const fmtCHF = (n: number): string => Math.round(n).toLocaleString('de-CH');
+const PCT_LOCALE: Record<Locale, string> = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' };
+const fmtPct = (n: number, locale: Locale): string =>
+  `${n.toLocaleString(PCT_LOCALE[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
 
 const LABELS: Record<Locale, IndexLabels> = {
   it: {
@@ -111,27 +119,27 @@ const LABELS: Record<Locale, IndexLabels> = {
       'Indice completo: stipendio netto per oltre 400 scenari frontaliere — da CHF 40\u00a0000 a CHF 150\u00a0000, single o sposato, con figli, vecchi e nuovi frontalieri, entro o oltre 20 km. Simulazione 2026.',
     h1: 'Tutti gli scenari di stipendio netto per frontalieri',
     intro:
-      'Questo indice raccoglie ogni simulazione disponibile nel calcolatore stipendio frontaliere: 18 livelli di reddito lordo (da CHF 40\u00a0000 a CHF 150\u00a0000), combinati con stato civile, numero di figli, tipo di frontaliere (vecchio o nuovo, accordo 2026) e zona di distanza dal confine (entro 20 km, oltre 20 km). Ogni link porta a una pagina con il netto annuo, il netto mensile, la tabella fiscale ticinese applicata, l\u2019aliquota effettiva e il confronto con un residente svizzero. Le pagine vengono ricalcolate ad ogni build con i parametri AVS, LPP, imposta alla fonte e IRPEF aggiornati al 2026.',
+      'Questo indice raccoglie ogni simulazione disponibile nel calcolatore stipendio frontaliere: 18 livelli di reddito lordo (da CHF 40\u00a0000 a CHF 150\u00a0000), combinati con stato civile, numero di figli, tipo di frontaliere (vecchio o nuovo) e zona di distanza dal confine (entro 20 km, oltre 20 km). Ogni link porta a una pagina con il netto annuo, il netto mensile, la tabella fiscale ticinese applicata, l\u2019aliquota effettiva e il confronto con un residente svizzero. Le pagine vengono ricalcolate ad ogni build con i parametri AVS, LPP, imposta alla fonte e IRPEF aggiornati al 2026.',
     home: 'Home',
     calcSection: 'Calcola Stipendio',
     scenariosBreadcrumb: 'Tutti gli scenari',
     tierHeading: (salary) => `Stipendio lordo CHF ${fmtCHF(salary)}`,
-    tierMethodology: (salary, tierCount) =>
-      `Per un reddito lordo di CHF ${fmtCHF(salary)} l\u2019imposta alla fonte ticinese si colloca tra l\u20198 % e il 13 % a seconda della tabella (A single, B coniuge non lavoratore, C entrambi lavoratori, H genitore solo). Le ${tierCount} simulazioni qui sotto coprono ogni combinazione utile di stato civile, figli, tipologia di frontaliere e zona di distanza, mantenendo costanti AVS (5,3 %), LPP (5 % a 35 anni) e premio LAMal medio (CHF 350/mese).`,
+    tierMethodology: (salary, tierCount, minPct, maxPct) =>
+      `Con CHF ${fmtCHF(salary)} lordi, nelle simulazioni di questa fascia l’imposta alla fonte svizzera va ${italianPercent(minPct, 'dal')} ${italianPercent(maxPct, 'al')} del lordo, assegni familiari compresi. Dipende dalla tabella: A per i single, B per gli sposati con coniuge che non lavora, H per i genitori soli; i nuovi frontalieri entro 20 km usano le tabelle corrispondenti R, S e U. Le ${tierCount} simulazioni combinano stato civile, figli, tipo di frontaliere e distanza dal confine, con contributo AVS del 5,3 %, LPP del 5 % a 35 anni e un premio di cassa malati di CHF 350 al mese per il residente in Svizzera.`,
     countLabel: (n) => `${n} scenari`,
     faqTitle: 'Domande frequenti su questo indice',
     faqs: [
       {
         q: 'Come scegliere lo scenario giusto?',
-        a: 'Parti dal tuo reddito lordo annuo CHF effettivo (cerca il tier pi\u00f9 vicino), poi filtra per stato civile, numero di figli, tipo di frontaliere (vecchio = assunto prima del 17 luglio 2023 con residenza entro 20 km; nuovo = tutti gli altri) e zona di distanza. Ogni pagina riporta tabella fiscale, aliquota effettiva e confronto CH-IT.',
+        a: 'Parti dal tuo reddito lordo annuo CHF effettivo (cerca il tier pi\u00f9 vicino), poi filtra per stato civile, numero di figli, tipo di frontaliere (vecchio = ha lavorato come frontaliere in Ticino, Grigioni o Vallese fra il 31 dicembre 2018 e il 17 luglio 2023, abitando in un comune che il Cantone di lavoro riconosceva allora come di confine; nuovo = tutti gli altri) e zona di distanza. Ogni pagina riporta tabella fiscale, aliquota effettiva e confronto CH-IT.',
       },
       {
-        q: 'Perch\u00e9 alcuni livelli di reddito hanno meno scenari?',
-        a: 'I tier che corrispondono a slug giornalistici esistenti (es. CHF 60\u00a0000, 80\u00a0000, 100\u00a0000) sono parzialmente coperti da pagine SEO storiche e non vengono duplicati nell\u2019hub generato — vedi `EXISTING_IT_SLUGS` in `salaryHubScenarios.ts` per la lista completa.',
+        q: 'Perché non ci sono scenari per vecchi frontalieri oltre 20 km?',
+        a: 'Lo statuto di vecchio frontaliere richiede la residenza in un comune della fascia dei 20 km. Chi abita più lontano non rientra nell’accordo sui frontalieri: per questo gli scenari oltre 20 km usano la ritenuta svizzera ordinaria e il saldo IRPEF in Italia.',
       },
       {
         q: 'I numeri sono aggiornati al 2026?',
-        a: 'S\u00ec. Le simulazioni vengono ricalcolate ad ogni build con i parametri AVS/LPP, le tabelle imposta alla fonte Ticino vigenti, gli scaglioni IRPEF e la franchigia di EUR 10 000 prevista dal nuovo accordo per i nuovi frontalieri.',
+        a: 'S\u00ec. Le simulazioni vengono ricalcolate ad ogni build con i parametri AVS/LPP, le tabelle imposta alla fonte Ticino vigenti, gli scaglioni IRPEF e la franchigia italiana di EUR 10\u00a0000 per i nuovi frontalieri.',
       },
       {
         q: 'Posso personalizzare uno scenario?',
@@ -165,27 +173,27 @@ const LABELS: Record<Locale, IndexLabels> = {
       'Full directory of 400+ net-salary scenarios for Swiss-Italian cross-border workers — CHF 40,000 to CHF 150,000, single or married, with children, old or new agreement, within or beyond 20 km. 2026 simulation.',
     h1: 'All net-salary scenarios for cross-border workers',
     intro:
-      'This index lists every simulation available in the cross-border salary calculator: 18 gross-income tiers (CHF 40,000 to CHF 150,000) combined with marital status, number of children, agreement type (old or new, 2026 framework) and border-distance zone (within 20 km, beyond 20 km). Each link opens a page with annual net, monthly net, the Ticino withholding tax table, the effective rate and the side-by-side comparison against a Swiss resident. Pages are recomputed on every build with the 2026 AVS, LPP, withholding-tax and IRPEF parameters.',
+      'This index lists every simulation available in the cross-border salary calculator: 18 gross-income tiers (CHF 40,000 to CHF 150,000) combined with marital status, number of children, worker type (old or new) and border-distance zone (within 20 km, beyond 20 km). Each link opens a page with annual net, monthly net, the Ticino withholding tax table, the effective rate and the side-by-side comparison against a Swiss resident. Pages are recomputed on every build with the 2026 AVS, LPP, withholding-tax and IRPEF parameters.',
     home: 'Home',
     calcSection: 'Calculate Salary',
     scenariosBreadcrumb: 'All scenarios',
     tierHeading: (salary) => `Gross salary CHF ${fmtCHF(salary)}`,
-    tierMethodology: (salary, tierCount) =>
-      `For gross income of CHF ${fmtCHF(salary)} the Ticino withholding tax sits between 8 % and 13 % depending on the table (A single, B non-working spouse, C dual-earner, H lone parent). The ${tierCount} simulations below cover every useful combination of marital status, children, agreement type and distance zone, holding AVS (5.3 %), LPP (5 % at age 35) and the average LAMal premium (CHF 350/month) constant.`,
+    tierMethodology: (salary, tierCount, minPct, maxPct) =>
+      `At CHF ${fmtCHF(salary)} gross, Swiss tax at source in this tier ranges from ${fmtPct(minPct, 'en')} to ${fmtPct(maxPct, 'en')} of gross pay, family allowances included. It depends on the table: A for single people, B for married people whose spouse does not work, H for single parents; new cross-border workers within 20 km use the matching tables R, S and U. The ${tierCount} simulations combine marital status, children, worker type and distance from the border, with a 5.3 % AVS contribution, 5 % LPP at age 35 and a health insurance premium of CHF 350 a month for the Swiss resident.`,
     countLabel: (n) => `${n} scenarios`,
     faqTitle: 'About this index',
     faqs: [
       {
         q: 'How do I pick the right scenario?',
-        a: 'Start from your effective gross annual income (pick the closest tier), then filter by marital status, number of children, agreement type (old = hired before 17 July 2023 with residence within 20 km; new = everyone else) and distance zone. Each page reports the tax table, effective rate and CH vs IT comparison.',
+        a: 'Start from your effective gross annual income (pick the closest tier), then filter by marital status, number of children, worker type (old = worked as a cross-border worker in Ticino, Graub\u00fcnden or Valais between 31 December 2018 and 17 July 2023 while living in a municipality that the canton of work recognised as a border municipality at the time; new = everyone else) and distance zone. Each page reports the tax table, effective rate and CH vs IT comparison.',
       },
       {
-        q: 'Why do some salary tiers have fewer scenarios?',
-        a: 'Tiers matching legacy editorial slugs (CHF 60,000, 80,000, 100,000) are partially covered by historical SEO pages and are not duplicated in the auto-generated hub — see `EXISTING_IT_SLUGS` in `salaryHubScenarios.ts` for the full list.',
+        q: 'Why are there no old cross-border worker scenarios beyond 20 km?',
+        a: 'Old cross-border worker status requires residence in a municipality in the 20 km zone. People living further away are not covered by the cross-border agreement, so the scenarios beyond 20 km use ordinary Swiss withholding tax plus the IRPEF balance in Italy.',
       },
       {
         q: 'Are the numbers up to date for 2026?',
-        a: 'Yes. Simulations are recomputed on every build with the current AVS/LPP rates, Ticino withholding-tax tables, Italian IRPEF brackets and the EUR 10,000 deduction granted to new cross-border workers under the 2026 agreement.',
+        a: 'Yes. Simulations are recomputed on every build with the current AVS/LPP rates, Ticino withholding-tax tables, Italian IRPEF brackets and the EUR 10,000 deduction that Italy grants to new cross-border workers.',
       },
       {
         q: 'Can I customise a scenario?',
@@ -219,27 +227,27 @@ const LABELS: Record<Locale, IndexLabels> = {
       '\u00dcber 400 Nettogehaltsszenarien f\u00fcr italienische Grenzg\u00e4nger \u2014 CHF 40\u2019000 bis CHF 150\u2019000, ledig oder verheiratet, mit Kindern, alter oder neuer Grenzg\u00e4nger, innerhalb oder jenseits 20 km. Simulation 2026.',
     h1: 'Alle Nettogehaltsszenarien f\u00fcr Grenzg\u00e4nger',
     intro:
-      'Dieses Verzeichnis listet jede Simulation des Grenzg\u00e4nger-Lohnrechners: 18 Bruttoeinkommensstufen (CHF 40\u2019000 bis CHF 150\u2019000) kombiniert mit Zivilstand, Kinderzahl, Abkommenstyp (alt oder neu, 2026) und Distanzzone (innerhalb 20 km, jenseits 20 km). Jeder Link \u00f6ffnet eine Seite mit Jahres- und Monatsnetto, Tessiner Quellensteuertabelle, effektivem Steuersatz und CH-IT-Vergleich. Die Seiten werden bei jedem Build mit den AVS/LPP-Beitr\u00e4gen, Quellensteuertabellen und IRPEF-Stufen 2026 neu berechnet.',
+      'Dieses Verzeichnis listet jede Simulation des Grenzg\u00e4nger-Lohnrechners: 18 Bruttoeinkommensstufen (CHF 40\u2019000 bis CHF 150\u2019000) kombiniert mit Zivilstand, Kinderzahl, Grenzg\u00e4ngertyp (alt oder neu) und Distanzzone (innerhalb 20 km, jenseits 20 km). Jeder Link \u00f6ffnet eine Seite mit Jahres- und Monatsnetto, Tessiner Quellensteuertabelle, effektivem Steuersatz und CH-IT-Vergleich. Die Seiten werden bei jedem Build mit den AVS/LPP-Beitr\u00e4gen, Quellensteuertabellen und IRPEF-Stufen 2026 neu berechnet.',
     home: 'Startseite',
     calcSection: 'Gehalt berechnen',
     scenariosBreadcrumb: 'Alle Szenarien',
     tierHeading: (salary) => `Bruttolohn CHF ${fmtCHF(salary)}`,
-    tierMethodology: (salary, tierCount) =>
-      `Bei einem Bruttoeinkommen von CHF ${fmtCHF(salary)} liegt die Tessiner Quellensteuer je nach Tabelle (A ledig, B nicht erwerbst\u00e4tiger Ehepartner, C beide erwerbst\u00e4tig, H alleinerziehend) zwischen 8 % und 13 %. Die ${tierCount} Simulationen unten decken alle relevanten Kombinationen aus Zivilstand, Kindern, Abkommenstyp und Distanzzone ab, w\u00e4hrend AVS (5,3 %), BVG (5 % mit 35) und durchschnittliche KVG-Pr\u00e4mie (CHF 350/Monat) konstant gehalten werden.`,
+    tierMethodology: (salary, tierCount, minPct, maxPct) =>
+      `Bei CHF ${fmtCHF(salary)} brutto beträgt die Schweizer Quellensteuer in dieser Stufe ${fmtPct(minPct, 'de')} bis ${fmtPct(maxPct, 'de')} des Bruttolohns inklusive Familienzulagen. Entscheidend ist der Tarif: A für Ledige, B für Verheiratete mit nicht erwerbstätigem Ehepartner, H für Alleinerziehende; neue Grenzgänger innerhalb von 20 km haben die entsprechenden Tarife R, S und U. Die ${tierCount} Simulationen kombinieren Zivilstand, Kinder, Grenzgängertyp und Entfernung zur Grenze, mit 5,3 % AHV/IV/EO, 5 % BVG mit 35 Jahren und einer Krankenkassenprämie von CHF 350 pro Monat für die in der Schweiz wohnhafte Person.`,
     countLabel: (n) => `${n} Szenarien`,
     faqTitle: 'H\u00e4ufige Fragen zu diesem Index',
     faqs: [
       {
         q: 'Wie w\u00e4hle ich das richtige Szenario aus?',
-        a: 'Starten Sie mit Ihrem effektiven Bruttojahreseinkommen in CHF (n\u00e4chstgelegene Stufe), filtern Sie dann nach Zivilstand, Kinderzahl, Abkommenstyp (alt = vor 17. Juli 2023 angestellt mit Wohnsitz innerhalb 20 km; neu = alle anderen) und Distanzzone. Jede Seite zeigt Steuertabelle, effektiven Satz und CH-IT-Vergleich.',
+        a: 'Starten Sie mit Ihrem effektiven Bruttojahreseinkommen in CHF (n\u00e4chstgelegene Stufe), filtern Sie dann nach Zivilstand, Kinderzahl, Grenzg\u00e4ngertyp (alt = zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzg\u00e4nger im Tessin, in Graub\u00fcnden oder im Wallis t\u00e4tig, Wohnsitz in einer Gemeinde, die der Arbeitskanton damals als Grenzgemeinde anerkannte; neu = alle anderen) und Distanzzone. Jede Seite zeigt Steuertabelle, effektiven Satz und CH-IT-Vergleich.',
       },
       {
-        q: 'Warum haben einige Lohnstufen weniger Szenarien?',
-        a: 'Stufen, die mit redaktionellen Legacy-Slugs (CHF 60\u2019000, 80\u2019000, 100\u2019000) \u00fcbereinstimmen, sind bereits durch historische SEO-Seiten abgedeckt und werden im automatischen Hub nicht dupliziert.',
+        q: 'Warum gibt es keine Szenarien für alte Grenzgänger über 20 km?',
+        a: 'Der Status als alter Grenzgänger setzt den Wohnsitz in einer Gemeinde der 20-km-Zone voraus. Wer weiter entfernt wohnt, fällt nicht unter das Grenzgängerabkommen: Die Szenarien über 20 km rechnen deshalb mit der ordentlichen Schweizer Quellensteuer und dem IRPEF-Restbetrag in Italien.',
       },
       {
         q: 'Sind die Werte 2026 aktuell?',
-        a: 'Ja. Bei jedem Build werden die Simulationen mit den aktuellen AVS-/BVG-Beitr\u00e4gen, Tessiner Quellensteuertabellen, italienischen IRPEF-Stufen und dem EUR 10\u2019000 Freibetrag f\u00fcr neue Grenzg\u00e4nger nach dem Abkommen 2026 neu berechnet.',
+        a: 'Ja. Bei jedem Build werden die Simulationen mit den aktuellen AVS-/BVG-Beitr\u00e4gen, Tessiner Quellensteuertabellen, italienischen IRPEF-Stufen und dem EUR 10\u2019000 Freibetrag f\u00fcr neue Grenzg\u00e4nger in Italien neu berechnet.',
       },
       {
         q: 'Kann ich ein Szenario anpassen?',
@@ -273,27 +281,27 @@ const LABELS: Record<Locale, IndexLabels> = {
       'Plus de 400 sc\u00e9narios de salaire net pour frontaliers italiens \u2014 CHF 40\u00a0000 \u00e0 CHF 150\u00a0000, c\u00e9libataire ou mari\u00e9, avec enfants, ancien ou nouveau frontalier, moins ou plus de 20 km. Simulation 2026.',
     h1: 'Tous les sc\u00e9narios de salaire net pour frontaliers',
     intro:
-      'Cet index recense chaque simulation disponible dans le calculateur frontalier : 18 niveaux de revenu brut (CHF 40\u00a0000 \u00e0 CHF 150\u00a0000) combin\u00e9s avec l\u2019\u00e9tat civil, le nombre d\u2019enfants, le type d\u2019accord (ancien ou nouveau, accord 2026) et la zone de distance (moins de 20 km, plus de 20 km). Chaque lien ouvre une page d\u00e9taill\u00e9e avec le net annuel, le net mensuel, le bar\u00e8me \u00e0 la source tessinois, le taux effectif et la comparaison avec un r\u00e9sident suisse. Les pages sont recalcul\u00e9es \u00e0 chaque build avec les param\u00e8tres AVS, LPP, imp\u00f4t \u00e0 la source et IRPEF 2026.',
+      'Cet index recense chaque simulation disponible dans le calculateur frontalier : 18 niveaux de revenu brut (CHF 40\u00a0000 \u00e0 CHF 150\u00a0000) combin\u00e9s avec l\u2019\u00e9tat civil, le nombre d\u2019enfants, le type de frontalier (ancien ou nouveau) et la zone de distance (moins de 20 km, plus de 20 km). Chaque lien ouvre une page d\u00e9taill\u00e9e avec le net annuel, le net mensuel, le bar\u00e8me \u00e0 la source tessinois, le taux effectif et la comparaison avec un r\u00e9sident suisse. Les pages sont recalcul\u00e9es \u00e0 chaque build avec les param\u00e8tres AVS, LPP, imp\u00f4t \u00e0 la source et IRPEF 2026.',
     home: 'Accueil',
     calcSection: 'Calculer salaire',
     scenariosBreadcrumb: 'Tous les sc\u00e9narios',
     tierHeading: (salary) => `Salaire brut CHF ${fmtCHF(salary)}`,
-    tierMethodology: (salary, tierCount) =>
-      `Pour un revenu brut de CHF ${fmtCHF(salary)} l\u2019imp\u00f4t \u00e0 la source tessinois se situe entre 8 % et 13 % selon le bar\u00e8me (A c\u00e9libataire, B conjoint sans activit\u00e9, C double activit\u00e9, H parent isol\u00e9). Les ${tierCount} simulations ci-dessous couvrent chaque combinaison utile d\u2019\u00e9tat civil, enfants, type d\u2019accord et zone de distance, en gardant constantes AVS (5,3 %), LPP (5 % \u00e0 35 ans) et prime LAMal moyenne (CHF 350/mois).`,
+    tierMethodology: (salary, tierCount, minPct, maxPct) =>
+      `Avec CHF ${fmtCHF(salary)} bruts, l’impôt à la source suisse va, dans ce palier, de ${fmtPct(minPct, 'fr')} à ${fmtPct(maxPct, 'fr')} du salaire brut, allocations familiales comprises. Tout dépend du barème : A pour les célibataires, B pour les personnes mariées dont le conjoint ne travaille pas, H pour les parents seuls ; les nouveaux frontaliers à moins de 20 km relèvent des barèmes correspondants R, S et U. Les ${tierCount} simulations combinent état civil, enfants, type de frontalier et distance de la frontière, avec 5,3 % d’AVS/AI/APG, 5 % de LPP à 35 ans et une prime d’assurance maladie de CHF 350 par mois pour le résident suisse.`,
     countLabel: (n) => `${n} sc\u00e9narios`,
     faqTitle: 'Questions fr\u00e9quentes sur cet index',
     faqs: [
       {
         q: 'Comment choisir le bon sc\u00e9nario ?',
-        a: 'Commencez par votre revenu brut annuel CHF effectif (choisissez le palier le plus proche), puis filtrez par \u00e9tat civil, nombre d\u2019enfants, type d\u2019accord (ancien = embauch\u00e9 avant le 17 juillet 2023 avec r\u00e9sidence dans les 20 km ; nouveau = tous les autres) et zone de distance. Chaque page indique le bar\u00e8me, le taux effectif et la comparaison CH-IT.',
+        a: 'Commencez par votre revenu brut annuel CHF effectif (choisissez le palier le plus proche), puis filtrez par \u00e9tat civil, nombre d\u2019enfants, type de frontalier (ancien = a travaill\u00e9 comme frontalier au Tessin, dans les Grisons ou en Valais entre le 31 d\u00e9cembre 2018 et le 17 juillet 2023, en habitant dans une commune que le canton de travail reconnaissait alors comme frontali\u00e8re ; nouveau = tous les autres) et zone de distance. Chaque page indique le bar\u00e8me, le taux effectif et la comparaison CH-IT.',
       },
       {
-        q: 'Pourquoi certains paliers ont-ils moins de sc\u00e9narios ?',
-        a: 'Les paliers correspondant \u00e0 d\u2019anciennes pages \u00e9ditoriales (CHF 60\u00a0000, 80\u00a0000, 100\u00a0000) sont d\u00e9j\u00e0 couverts par des landings SEO historiques et ne sont pas dupliqu\u00e9s dans le hub g\u00e9n\u00e9r\u00e9.',
+        q: 'Pourquoi n’y a-t-il pas de scénario d’ancien frontalier à plus de 20 km ?',
+        a: 'Le statut d’ancien frontalier exige de résider dans une commune de la zone des 20 km. Les personnes qui habitent plus loin ne relèvent pas de l’accord sur les frontaliers : les scénarios à plus de 20 km appliquent donc l’impôt à la source suisse ordinaire et le solde de l’IRPEF en Italie.',
       },
       {
         q: 'Les chiffres sont-ils \u00e0 jour pour 2026 ?',
-        a: 'Oui. Les simulations sont recalcul\u00e9es \u00e0 chaque build avec les taux AVS/LPP en vigueur, les bar\u00e8mes \u00e0 la source tessinois, les tranches IRPEF italiennes et la franchise de EUR 10\u00a0000 accord\u00e9e aux nouveaux frontaliers par l\u2019accord 2026.',
+        a: 'Oui. Les simulations sont recalcul\u00e9es \u00e0 chaque build avec les taux AVS/LPP en vigueur, les bar\u00e8mes \u00e0 la source tessinois, les tranches IRPEF italiennes et la franchise de EUR 10\u00a0000 accord\u00e9e en Italie aux nouveaux frontaliers.',
       },
       {
         q: 'Puis-je personnaliser un sc\u00e9nario ?',
@@ -404,17 +412,20 @@ function buildTierGroups(
 export function buildTierGroupsForLocale(
   allScenarios: readonly SalaryHubScenario[],
   locale: Locale,
+  results?: ReadonlyMap<SalaryHubScenario, SimulationResult>,
 ): readonly TierGroup[] {
   const l = LABELS[locale];
   const tiers: TierGroup[] = [];
   for (const salary of SALARY_LEVELS) {
     const forSalary = allScenarios.filter((s) => s.salary === salary);
     if (forSalary.length === 0) continue;
+    const rates = forSalary.map((s) =>
+      withholdingRates(s, results?.get(s) ?? calculateSimulation(scenarioToInputs(s))).actualPct);
     tiers.push({
       salary,
       heading: l.tierHeading(salary),
       count: forSalary.length,
-      methodology: l.tierMethodology(salary, forSalary.length),
+      methodology: l.tierMethodology(salary, forSalary.length, Math.min(...rates), Math.max(...rates)),
       groups: buildTierGroups(forSalary, l),
     });
   }
@@ -441,6 +452,8 @@ export interface RelatedArticle {
 export interface ScenarioIndexPageOpts {
   locale: Locale;
   allScenarios: readonly SalaryHubScenario[];
+  /** Risultati gia' calcolati dal plugin: senza, le aliquote della fascia si ricalcolano. */
+  results?: ReadonlyMap<SalaryHubScenario, SimulationResult>;
   /** Optional: 1-based page number when paginated. Defaults to 1. */
   page?: number;
   /** Optional: total pages when paginated. Defaults to 1. */
@@ -471,7 +484,7 @@ export function buildScenarioIndexHtml(opts: ScenarioIndexPageOpts): string {
 
   const hreflangHtml = renderHreflangTags(SCENARIO_INDEX_PATH);
 
-  const tiers = buildTierGroupsForLocale(allScenarios, locale);
+  const tiers = buildTierGroupsForLocale(allScenarios, locale, opts.results);
 
   const tierSectionsHtml = tiers
     .map((tier) => {

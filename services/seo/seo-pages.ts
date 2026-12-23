@@ -1567,7 +1567,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quando scade la dichiarazione dei redditi per frontalieri in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il Modello 730 scade il 30 settembre 2026, il Modello Redditi PF (ex Unico) scade il 2 novembre 2026 per l'invio telematico. Il pagamento del saldo IRPEF e primo acconto scade il 30 giugno 2026."
+ "text": "Il modello 730 si invia entro il 30 settembre. Il modello Redditi Persone fisiche scade per legge il 31 ottobre: nel 2026 e nel 2027 non è un giorno lavorativo, quindi il termine è il 2 novembre. Il saldo IRPEF e il primo acconto si pagano entro il 30 giugno. Le istruzioni 2027 dell'Agenzia delle Entrate e le proroghe possono ancora spostare le date."
  }
  },
  {
@@ -1599,7 +1599,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono le scadenze per il versamento dell'acconto IRPEF?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il primo acconto IRPEF (40%) scade il 30 giugno 2026. Il secondo acconto (60%) scade il 30 novembre 2026. Per importi inferiori a €257,52 l'acconto si versa in un'unica soluzione a novembre."
+ "text": "Il primo acconto IRPEF (40%) si paga entro il 30 giugno, il secondo (60%) entro il 30 novembre: vale per il 2026 e per il 2027. Se l'acconto è inferiore a 257,52 euro si paga in una sola volta a novembre. Una proroga può spostare le date."
  }
  }
  ]
@@ -7039,7 +7039,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono gli orari di Fox Town Mendrisio nel 2027?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Fox Town Mendrisio è aperto tutti i giorni, domeniche comprese, dalle 11:00 alle 19:00. Chiude cinque giorni all'anno: nel 2027 il 1° gennaio, la domenica di Pasqua (28 marzo), il 1° agosto, il 25 e il 26 dicembre. L'orario dei ristoranti e del Casinò interno è esteso fino a tarda notte. Nei periodi di saldi (gennaio e luglio) gli orari possono essere prolungati per eventi speciali — verificare sempre sul sito ufficiale prima della visita."
+ "text": "Fox Town Mendrisio è aperto tutti i giorni, domeniche comprese, dalle 11:00 alle 19:00; il 24 e il 31 dicembre chiude alle 17:00. Chiude cinque giorni all'anno: nel 2027 il 1° gennaio, la domenica di Pasqua (28 marzo), il 1° agosto, il 25 e il 26 dicembre. Verifica sempre sul sito ufficiale prima della visita."
  }
  },
  {

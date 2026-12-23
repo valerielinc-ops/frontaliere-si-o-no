@@ -14,6 +14,7 @@ import { getBankComparisonContent, isBankComparisonSourcePath } from '../service
 import { renderRevenueModelHtml } from '../services/revenueDisclosure';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { renderSchoolCalendarSource, renderSchoolYearLinks } from './schoolCalendarLinks';
+import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
 
 export type SectionEditorialMap = Record<string, Record<string, string[]>>;
 
@@ -1135,21 +1136,9 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  ],
  },
  '/tasse-e-pensione/scadenze-fiscali': {
- en: [
- 'The tax calendar displays all deadlines a cross-border worker must meet in Switzerland and Italy: income tax returns (730/Modello Redditi PF), withholding tax adjustment, IMU payment, and regional/municipal surcharges.',
- 'For new cross-border workers (regime from 2024), the EUR 10,000 franchise applies to Swiss employment income for IRPEF purposes: the Italian tax return accounts for this reduction in the taxable base.',
- 'Meeting every deadline avoids penalties and late interest. The tool sends personalised reminders and displays the complete calendar with Italian and Swiss dates side by side.',
- ],
- de: [
- 'Der Steuerkalender zeigt alle Fristen, die ein Grenzgänger in der Schweiz und Italien einhalten muss: Steuererklärung (730/Modello Redditi PF), Quellensteuerausgleich, IMU-Zahlung und regionale/kommunale Zuschläge.',
- 'Für neue Grenzgänger (Regelung ab 2024) gilt die Franchise von EUR 10.000 für Schweizer Arbeitseinkommen im Rahmen der IRPEF: Die italienische Steuererklärung berücksichtigt diese Reduktion der Bemessungsgrundlage.',
- 'Die Einhaltung jeder Frist vermeidet Bussen und Verzugszinsen. Das Tool sendet personalisierte Erinnerungen und zeigt den vollständigen Kalender mit italienischen und Schweizer Terminen nebeneinander an.',
- ],
- fr: [
- 'Le calendrier fiscal affiche toutes les échéances qu\'un frontalier doit respecter en Suisse et en Italie : déclarations fiscales (730/Modello Redditi PF), ajustement de l\'impôt à la source, paiement de l\'IMU et surtaxes régionales/communales.',
- 'Pour les nouveaux frontaliers (régime à partir de 2024), la franchise de 10 000 EUR s\'applique au revenu de travail suisse à des fins IRPEF : la déclaration italienne tient compte de cette réduction de la base imposable.',
- 'Respecter chaque échéance évite pénalités et intérêts de retard. L\'outil envoie des rappels personnalisés et affiche le calendrier complet avec les dates italiennes et suisses côte à côte.',
- ],
+ en: renderTaxDeadlinesEditorial('en'),
+ de: renderTaxDeadlinesEditorial('de'),
+ fr: renderTaxDeadlinesEditorial('fr'),
  },
  '/tasse-e-pensione/simula-terzo-pilastro': {
  en: [
@@ -2340,7 +2329,7 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '/calcola-stipendio/stima-bonus-frontaliere': {
  it: [
  'Lo stimatore dei bonus frontalieri calcola le prestazioni aggiuntive previste dalla legislazione italiana e svizzera per le famiglie dei lavoratori transfrontalieri. Include gli assegni familiari svizzeri (Familienzulagen), le deduzioni per figli dall\'imposta alla fonte cantonale e l\'Assegno Unico e Universale italiano (AUU) introdotto nel 2022 dall\'INPS.',
- 'Per i frontalieri, il diritto ai bonus dipende dal paese di residenza e dalla tipologia di prestazione. Gli assegni familiari svizzeri vengono erogati dal datore di lavoro svizzero indipendentemente dalla residenza italiana del lavoratore: in Ticino ammontano a CHF 200 per figlio al mese (fino a 16 anni) e CHF 250 per figli in formazione (fino a 25 anni).',
+ 'Per i frontalieri, il diritto ai bonus dipende dal paese di residenza e dalla tipologia di prestazione. Gli assegni familiari svizzeri vengono erogati dal datore di lavoro svizzero indipendentemente dalla residenza italiana del lavoratore: in Ticino ammontano a CHF 215 per figlio al mese (fino a 16 anni) e CHF 268 per figli in formazione (fino a 25 anni). Sono soggetti all\'imposta alla fonte svizzera.',
  'L\'Assegno Unico Universale italiano è subordinato alla presentazione dell\'ISEE ed è erogato dall\'INPS su domanda separata. Per i frontalieri residenti in Italia con figli a carico, l\'AUU può integrare significativamente il reddito familiare: l\'importo base nel 2026 varia da 57 a 199,40 EUR al mese per figlio minorenne, in funzione della fascia ISEE del nucleo.',
  'La tredicesima mensilità è obbligatoria in Svizzera nei settori coperti da contratto collettivo di lavoro (CCL). In Ticino, la maggior parte dei settori — industria, costruzioni, commercio, ospitalità — prevede la tredicesima, che equivale a un dodicesimo del salario annuo lordo. Alcune aziende offrono anche gratifiche discrezionali o bonus legati ai risultati, soggetti alle stesse deduzioni sociali dello stipendio ordinario.',
  'Lo stimatore mostra il valore combinato mensile e annuale di tutti i bonus e le deduzioni applicabili al nucleo familiare. Il calcolo integra le prestazioni svizzere e italiane per determinare il reddito disponibile reale della famiglia frontaliera, aiutando a ottimizzare la posizione fiscale tra i due paesi e a valutare l\'impatto economico della composizione familiare sulla busta paga.',
@@ -2348,21 +2337,21 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  en: [
  'The cross-border worker bonus estimator calculates the additional benefits available under Italian and Swiss law: family allowances (assegni familiari), child deductions from withholding tax, and Italian bonus figli under the Assegno Unico e Universale (AUU) programme introduced in 2022.',
  'For frontalieri, bonus eligibility depends on the country of residence and the type of benefit: Swiss family allowances are paid by the Swiss employer regardless of Italian residence, while Italian AUU is means-tested using ISEE and requires a separate INPS application.',
- 'In Canton Ticino, Swiss family allowances amount to CHF 200 per child per month (up to age 16) and CHF 250 for children in education (up to age 25). These allowances are not subject to withholding tax and are paid on top of net salary, representing a significant supplement for families with multiple children.',
+ 'In Canton Ticino, Swiss family allowances amount to CHF 215 per child per month (up to age 16) and CHF 268 for children in education (up to age 25). These allowances are subject to Swiss withholding tax and are paid on top of salary, representing a significant supplement for families with multiple children.',
  'The 13th month salary (tredicesima) is mandatory in Switzerland for sectors covered by a collective labour agreement (CCL/GAV). In Ticino, most industries — manufacturing, construction, retail, hospitality — include the 13th month. Some employers also offer discretionary bonuses or performance-linked gratifiche, subject to the same social deductions as regular salary.',
  'The estimator shows the combined monthly and annual value of all applicable bonuses and deductions, helping families optimise their fiscal position across both countries. By integrating Swiss allowances, Italian AUU, child-related tax deductions, and the 13th month, the tool provides a comprehensive view of total family income for cross-border households.',
  ],
  de: [
  'Der Grenzgänger-Bonus-Rechner berechnet die zusätzlichen Leistungen nach italienischem und schweizerischem Recht: Familienzulagen, Kinderabzüge bei der Quellensteuer und den italienischen Bonus Figli im Rahmen des Programms Assegno Unico e Universale (AUU), das 2022 eingeführt wurde.',
  'Für Grenzgänger hängt der Bonusanspruch vom Wohnsitzland und der Art der Leistung ab: Schweizer Familienzulagen werden unabhängig vom italienischen Wohnsitz vom Schweizer Arbeitgeber gezahlt, während der italienische AUU einkommensabhängig (ISEE) ist und einen separaten INPS-Antrag erfordert.',
- 'Im Kanton Tessin betragen die Schweizer Familienzulagen CHF 200 pro Kind und Monat (bis 16 Jahre) und CHF 250 für Kinder in Ausbildung (bis 25 Jahre). Diese Zulagen unterliegen nicht der Quellensteuer und werden zusätzlich zum Nettogehalt ausgezahlt — eine erhebliche Ergänzung für Familien mit mehreren Kindern.',
+ 'Im Kanton Tessin betragen die Schweizer Familienzulagen CHF 215 pro Kind und Monat (bis 16 Jahre) und CHF 268 für Kinder in Ausbildung (bis 25 Jahre). Diese Zulagen unterliegen der Schweizer Quellensteuer und werden zusätzlich zum Lohn ausgezahlt — eine erhebliche Ergänzung für Familien mit mehreren Kindern.',
  'Der 13. Monatslohn ist in der Schweiz in Branchen mit Gesamtarbeitsvertrag (GAV) obligatorisch. Im Tessin umfasst dies die meisten Sektoren — Industrie, Bau, Handel, Gastgewerbe. Einige Arbeitgeber bieten zusätzlich Ermessensboni oder leistungsgebundene Gratifikationen an, die denselben Sozialabzügen wie das reguläre Gehalt unterliegen.',
  'Der Rechner zeigt den kombinierten monatlichen und jährlichen Wert aller anwendbaren Boni und Abzüge. Durch die Integration von Schweizer Zulagen, italienischem AUU, kindbezogenen Steuerabzügen und dem 13. Monatslohn bietet das Tool einen umfassenden Überblick über das Gesamtfamilieneinkommen grenzüberschreitender Haushalte.',
  ],
  fr: [
  'L\'estimateur de bonus frontalier calcule les prestations supplémentaires disponibles en droit italien et suisse : allocations familiales, déductions pour enfants de l\'impôt à la source et le bonus figli italien dans le cadre du programme Assegno Unico e Universale (AUU) introduit en 2022.',
  'Pour les frontaliers, l\'éligibilité aux bonus dépend du pays de résidence et du type de prestation : les allocations familiales suisses sont versées par l\'employeur suisse indépendamment de la résidence italienne, tandis que l\'AUU italien est soumis à conditions de ressources (ISEE) et nécessite une demande INPS séparée.',
- 'Au Canton du Tessin, les allocations familiales suisses s\'élèvent à CHF 200 par enfant et par mois (jusqu\'à 16 ans) et CHF 250 pour les enfants en formation (jusqu\'à 25 ans). Ces allocations ne sont pas soumises à l\'impôt à la source et s\'ajoutent au salaire net — un complément significatif pour les familles avec plusieurs enfants.',
+ 'Au Canton du Tessin, les allocations familiales suisses s\'élèvent à CHF 215 par enfant et par mois (jusqu\'à 16 ans) et CHF 268 pour les enfants en formation (jusqu\'à 25 ans). Ces allocations sont soumises à l\'impôt à la source suisse et s\'ajoutent au salaire — un complément significatif pour les familles avec plusieurs enfants.',
  'Le 13e mois est obligatoire en Suisse dans les secteurs couverts par une convention collective de travail (CCT). Au Tessin, la plupart des secteurs — industrie, construction, commerce, hôtellerie — incluent le 13e mois. Certains employeurs proposent également des gratifications discrétionnaires ou des bonus liés aux résultats, soumis aux mêmes déductions sociales que le salaire ordinaire.',
  'L\'estimateur affiche la valeur mensuelle et annuelle combinée de tous les bonus et déductions applicables. En intégrant les allocations suisses, l\'AUU italien, les déductions fiscales pour enfants et le 13e mois, l\'outil fournit une vue complète du revenu familial total pour les ménages frontaliers.',
  ],
@@ -3230,12 +3219,13 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
 
  '/vita-in-ticino/outlet-svizzera-fox-town-mendrisio': {
  it: [
+ '<h2 class="s-FoMhWG">Orari Fox Town 2027 e aperture nei giorni festivi</h2>',
+ '<p>Fox Town è aperto <strong>tutti i giorni dalle 11:00 alle 19:00</strong>, domeniche comprese. Il <strong>24 e il 31 dicembre</strong> chiude prima: 11:00-17:00. È <strong>chiuso</strong> il 1° gennaio, la domenica di Pasqua (28 marzo 2027), il 1° agosto, il 25 e il 26 dicembre.</p>',
+ '<p>Orari controllati il 23 dicembre sulla <a href="https://www.foxtown.com/it/orari-di-apertura" rel="noopener">pagina ufficiale Fox Town</a>: prima di partire in un giorno festivo, ricontrollali lì.</p>',
  '<h2 class="s-FoMhWG">Fox Town Mendrisio: il più grande outlet del lusso in Svizzera</h2>',
  '<p><strong>Fox Town Factory Stores</strong> è il più grande outlet di lusso della Svizzera, inaugurato nel 1995 a Mendrisio (Canton Ticino) e oggi tra le destinazioni shopping più visitate d\'Europa con oltre <strong>3 milioni di visitatori all\'anno</strong>. Situato in Via Angelo Maspoli 18, 6850 Mendrisio, a soli 3 chilometri dal valico doganale di Chiasso-Brogeda, è facilmente raggiungibile da Como (25 km), Varese (30 km), Milano (60 km) e Lugano (20 km). La struttura si estende su tre piani con oltre <strong>160 boutique</strong>, 15 ristoranti e caffetterie, un Casinò interno (uno dei più grandi d\'Europa), area bambini e servizi concierge multilingue.</p>',
  '<h2 class="s-FoMhWG">Marchi di lusso e sconti permanenti</h2>',
  '<p>Fox Town ospita i marchi più prestigiosi della moda internazionale a prezzi scontati del <strong>30-70%</strong> sul listino delle boutique in centro città. I marchi stabilmente presenti includono <strong>Gucci, Prada, Burberry, Armani, Dolce & Gabbana, Bottega Veneta, Moncler, Tod\'s, Versace, Balenciaga, Valentino, Fendi, Salvatore Ferragamo, Saint Laurent, Miu Miu, Alexander McQueen, Givenchy, Celine, Loewe, Kenzo, Etro, Marni</strong> e molti altri. Nei periodi di saldi (gennaio e luglio) e sulle collezioni di due stagioni precedenti gli sconti possono raggiungere il 90%. I marchi accessori (orologi, pelletteria, occhiali) includono Rolex Service, Tag Heuer, Longines, Hugo Boss, Calvin Klein, Ray-Ban, Oakley, Samsonite e Porsche Design.</p>',
- '<h2 class="s-FoMhWG">Orari di apertura 2027</h2>',
- '<p>Fox Town è aperto <strong>tutti i giorni dalle 11:00 alle 19:00</strong>, domeniche comprese — una rarità in Svizzera dove la maggior parte dei negozi è chiusa la domenica. I <a href="https://www.foxtown.com/" rel="noopener">giorni di chiusura indicati da Fox Town</a> sono cinque: nel 2027 il <strong>1° gennaio</strong>, la <strong>domenica di Pasqua (28 marzo)</strong>, il <strong>1° agosto</strong>, il <strong>25 e il 26 dicembre</strong>. Ristoranti e Casinò restano aperti fino a tarda notte. Durante i saldi di gennaio e luglio gli orari possono essere prolungati fino alle 20:00 o 21:00; le informazioni aggiornate sono disponibili sul sito ufficiale foxtown.com e sulla app Fox Town.</p>',
  '<h2 class="s-FoMhWG">Come arrivare: auto, treno, navetta</h2>',
  '<p><strong>In auto</strong> dall\'Italia: autostrada A9 (verso Chiasso) → superare la dogana di Brogeda → uscita Mendrisio dopo 3 km. Parcheggio gratuito con 2.500 posti auto coperti e scoperti, videosorvegliati 24/7. Da Milano Centrale circa 50 minuti; da Como 30 minuti; da Varese 35 minuti; da Lugano 15 minuti. <strong>In treno</strong>: stazione Mendrisio San Martino sulla linea TILO S10 (Como-Lugano-Locarno), a soli 800 metri dall\'outlet, collegata con navetta gratuita ogni 15 minuti dalle 10:30 alle 19:30. Abbonamento TILO mensile circa CHF 250 dal Ticino; in giornata dall\'Italia biglietto 3ª classe da Chiasso circa CHF 6 A/R. <strong>Aeroporti</strong>: Milano Malpensa (70 km, 50 min in auto), Bergamo Orio al Serio (120 km), Lugano Agno (20 km). Servizio taxi e Uber disponibili.</p>',
  '<h2 class="s-FoMhWG">Pagamenti, tax-free e risparmio fiscale</h2>',
@@ -3244,6 +3234,9 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '<p>La <strong>Fox Town Privilege Card</strong> è una tessera fedeltà gratuita richiedibile online o all\'Infopoint: offre sconti aggiuntivi del 5-10% in boutique selezionate, inviti a eventi esclusivi, promozioni via email e accesso alla <em>Privilege Lounge</em> con WiFi gratuito, bevande, giornali e servizio concierge. Servizi aggiuntivi: deposito bagagli, fasciatoi, area allattamento, carrozzine su richiesta, prenotazione taxi/navetta, shopping assistant multilingue (italiano, tedesco, inglese, francese, russo, cinese). Per gruppi organizzati è disponibile il servizio <em>VIP Shopping Tour</em> con sconti negoziati su misura. Il <strong>Casinò</strong> interno (dai 18 anni con documento) offre slot machine, roulette, black jack e poker. Consiglio: visita infrasettimanale al mattino per evitare folla (weekend e saldi sono molto affollati).</p>',
  ],
  en: [
+ '<h2 class="s-FoMhWG">Fox Town opening hours 2027 and public holidays</h2>',
+ '<p>Fox Town is open <strong>every day from 11:00 to 19:00</strong>, Sundays included. On <strong>24 and 31 December</strong> it closes early: 11:00-17:00. It is <strong>closed</strong> on 1 January, Easter Sunday (28 March 2027), 1 August, 25 and 26 December.</p>',
+ '<p>Hours checked on 23 December on the <a href="https://www.foxtown.com/it/orari-di-apertura" rel="noopener">official Fox Town page</a>: check there again before travelling on a public holiday.</p>',
  '<h2 class="s-FoMhWG">Fox Town Mendrisio: Switzerland\'s largest luxury outlet</h2>',
  '<p><strong>Fox Town Factory Stores</strong> is Switzerland\'s largest luxury outlet, opened in 1995 in Mendrisio (Canton Ticino) and today among Europe\'s most visited shopping destinations with over <strong>3 million visitors a year</strong>. Located at Via Angelo Maspoli 18, 6850 Mendrisio, just 3 km from the Italian border crossing of Chiasso-Brogeda, it is easily reachable from Como (25 km), Varese (30 km), Milan (60 km) and Lugano (20 km). The structure extends over three floors with over <strong>160 boutiques</strong>, 15 restaurants and cafés, an in-house casino, a kids area, and multilingual concierge services.</p>',
  '<h2 class="s-FoMhWG">Luxury brands and permanent discounts</h2>',
@@ -3253,6 +3246,9 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '<p>All stores accept CHF, EUR and international credit cards (Visa, Mastercard, Amex). Non-Swiss residents can request a Swiss VAT refund (7.7%) on purchases over CHF 300 at the Tax Refund desk near the main entrance. The free Fox Town Privilege Card unlocks extra 5-10% discounts at selected boutiques, access to the Privilege Lounge with WiFi and drinks, and invitations to exclusive events.</p>',
  ],
  de: [
+ '<h2 class="s-FoMhWG">Fox Town Öffnungszeiten 2027 und Feiertage</h2>',
+ '<p>Fox Town ist <strong>täglich von 11:00 bis 19:00 Uhr</strong> geöffnet, auch sonntags. Am <strong>24. und 31. Dezember</strong> schliesst es früher: 11:00-17:00 Uhr. <strong>Geschlossen</strong> ist es am 1. Januar, am Ostersonntag (28. März 2027), am 1. August sowie am 25. und 26. Dezember.</p>',
+ '<p>Zeiten am 23. Dezember auf der <a href="https://www.foxtown.com/it/orari-di-apertura" rel="noopener">offiziellen Fox-Town-Seite</a> geprüft: Vor einer Fahrt an einem Feiertag dort nochmals nachsehen.</p>',
  '<h2 class="s-FoMhWG">Fox Town Mendrisio: der grösste Luxus-Outlet der Schweiz</h2>',
  '<p><strong>Fox Town Factory Stores</strong> ist der grösste Luxus-Outlet der Schweiz, 1995 in Mendrisio (Kanton Tessin) eröffnet und heute mit über <strong>3 Millionen Besuchern pro Jahr</strong> eine der meistbesuchten Shopping-Destinationen Europas. Gelegen an der Via Angelo Maspoli 18, 6850 Mendrisio, nur 3 km vom Grenzübergang Chiasso-Brogeda entfernt, ist er bequem von Como (25 km), Varese (30 km), Mailand (60 km) und Lugano (20 km) erreichbar. Die Anlage erstreckt sich über drei Stockwerke mit über <strong>160 Boutiquen</strong>, 15 Restaurants, einem Casino und mehrsprachigem Concierge-Service.</p>',
  '<h2 class="s-FoMhWG">Luxusmarken und permanente Rabatte</h2>',
@@ -3262,6 +3258,9 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '<p>Alle Geschäfte akzeptieren CHF, EUR und internationale Kreditkarten. Nicht in der Schweiz ansässige Besucher können bei Einkäufen über CHF 300 die Schweizer MwSt (7,7 %) am Tax-Refund-Schalter zurückfordern. Die kostenlose Fox Town Privilege Card bietet zusätzliche 5-10 % Rabatt in ausgewählten Boutiquen sowie Zugang zur Privilege Lounge.</p>',
  ],
  fr: [
+ '<h2 class="s-FoMhWG">Horaires Fox Town 2027 et jours fériés</h2>',
+ '<p>Fox Town est ouvert <strong>tous les jours de 11h00 à 19h00</strong>, dimanche compris. Les <strong>24 et 31 décembre</strong>, il ferme plus tôt : 11h00-17h00. Il est <strong>fermé</strong> le 1er janvier, le dimanche de Pâques (28 mars 2027), le 1er août, les 25 et 26 décembre.</p>',
+ '<p>Horaires vérifiés le 23 décembre sur la <a href="https://www.foxtown.com/it/orari-di-apertura" rel="noopener">page officielle de Fox Town</a> : revérifiez-les avant de vous déplacer un jour férié.</p>',
  '<h2 class="s-FoMhWG">Fox Town Mendrisio : le plus grand outlet de luxe en Suisse</h2>',
  '<p><strong>Fox Town Factory Stores</strong> est le plus grand outlet de luxe en Suisse, inauguré en 1995 à Mendrisio (canton du Tessin) et aujourd\'hui parmi les destinations shopping les plus visitées d\'Europe avec plus de <strong>3 millions de visiteurs par an</strong>. Situé Via Angelo Maspoli 18, 6850 Mendrisio, à seulement 3 km du poste-frontière de Chiasso-Brogeda, il est facilement accessible depuis Côme (25 km), Varèse (30 km), Milan (60 km) et Lugano (20 km). L\'ensemble se déploie sur trois étages avec plus de <strong>160 boutiques</strong>, 15 restaurants, un casino et un service de conciergerie multilingue.</p>',
  '<h2 class="s-FoMhWG">Marques de luxe et remises permanentes</h2>',

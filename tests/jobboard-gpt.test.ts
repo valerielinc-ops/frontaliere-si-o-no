@@ -126,6 +126,16 @@ describe('job-board GPT bootstrap', () => {
     delete win.googlefc;
   });
 
+  it('leaves the document-wide GPT loader to the ad slots when consent is refused', () => {
+    // The slots then load the limited-ads library; a standard loader registered
+    // here would be the only one of the document and would never load for them.
+    delete (window as any).__ftAdLoaders;
+    localStorage.setItem(ADS_CONSENT_STORAGE_KEY, 'denied');
+    new Function(GPT_LOADER_CONTENT)();
+    expect((window as any).__ftAdLoaders?.gpt).toBeUndefined();
+    expect(document.querySelector(GPT_SELECTOR)).toBeNull();
+  });
+
   it('recovers a real GPT load error with the document-wide bounded loader', () => {
     vi.useFakeTimers();
     localStorage.setItem(ADS_CONSENT_STORAGE_KEY, ADS_CONSENT_GRANTED);

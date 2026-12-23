@@ -360,7 +360,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  tags.push({ label: workLabel, icon: TrainFront, color: 'text-success', bg: 'bg-success-subtle' });
 
  // Tag 5: Income
- tags.push({ label: `RAL: CHF ${formatCurrency(inputs.annualIncomeCHF)}`, icon: Coins, color: 'text-warning', bg: 'bg-warning-subtle' });
+ tags.push({ label: `${t('input.ral')}: CHF ${formatCurrency(inputs.annualIncomeCHF)}`, icon: Coins, color: 'text-warning', bg: 'bg-warning-subtle' });
 
  return tags;
  };
@@ -563,7 +563,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  aria-label={t('results.downloadPDF')}
  >
  <ScrollText size={14} />
- <span className="hidden sm:inline">Scarica PDF</span>
+ <span className="hidden sm:inline">{t('results.downloadPDF')}</span>
  </button>
  <button
  onClick={handleShare}

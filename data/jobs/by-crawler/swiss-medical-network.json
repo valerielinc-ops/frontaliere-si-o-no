@@ -794,7 +794,7 @@
       },
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2504,
-      "retranslationAttempts": 13,
+      "retranslationAttempts": 14,
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T13:44:55.880Z",
@@ -4246,7 +4246,8 @@
         "optometria-swiss-medical-network-lausanne",
         "optometrist-swiss-medical-network-lausanne",
         "optometriker-swiss-medical-network-lausanne",
-        "optometriste-swiss-medical-network-5xhxk1"
+        "optometriste-swiss-medical-network-5xhxk1",
+        "optometriste-swiss-medical-network-lausanne-5ce430c595"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4257,15 +4258,19 @@
         "en": [
           "optometriste-swiss-medical-network-lausanne-7252f4ec42",
           "optometriste-swiss-medical-network",
-          "optometrist-swiss-medical-network-lausanne"
+          "optometrist-swiss-medical-network-lausanne",
+          "optometria-swiss-medical-network-lausanne"
         ],
         "de": [
           "optometriste-swiss-medical-network-lausanne-7252f4ec42",
           "optometriste-swiss-medical-network",
-          "optometriker-swiss-medical-network-lausanne"
+          "optometriker-swiss-medical-network-lausanne",
+          "optometria-swiss-medical-network-lausanne"
         ],
         "fr": [
-          "optometriste-swiss-medical-network-5xhxk1"
+          "optometriste-swiss-medical-network-5xhxk1",
+          "optometria-swiss-medical-network-lausanne",
+          "optometriste-swiss-medical-network-lausanne-5ce430c595"
         ]
       },
       "firstSeenAt": "2026-11-27T09:17:28.957Z",
@@ -5277,7 +5282,7 @@
       },
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2859,
-      "retranslationAttempts": 13,
+      "retranslationAttempts": 14,
       "firstSeenAt": "2026-10-08T09:16:14.363Z",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T13:44:56.016Z",
@@ -5441,7 +5446,7 @@
       ],
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2871,
-      "retranslationAttempts": 13,
+      "retranslationAttempts": 14,
       "firstSeenAt": "2026-11-11T21:22:44.865Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T13:44:56.017Z",
@@ -6906,7 +6911,7 @@
       "slugByLocale": {
         "it": "specialista-in-medicina-interna-50-100-swiss-medical-network-basel",
         "en": "specialist-in-internal-medicine-50-100-swiss-medical-network-basel",
-        "de": "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network",
+        "de": "specialista-in-medicina-interna-50-100-swiss-medical-network-basel",
         "fr": "specialiste-en-medecine-interne-50-100-swiss-medical-network-basel"
       },
       "slug": "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network",
@@ -6926,11 +6931,11 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "de": [
-          "specialista-in-medicina-interna-50-100-swiss-medical-network-basel"
+          "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network"
         ]
       },
       "previousSlugs": [
-        "specialista-in-medicina-interna-50-100-swiss-medical-network-basel"
+        "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network"
       ],
       "firstSeenAt": "2026-07-02T23:06:28.617Z",
       "streetAddressSource": "listing-source",
@@ -7242,7 +7247,9 @@
       },
       "slugByLocale": {
         "fr": "medecin-pediatre-h-f-swiss-medical-network",
-        "it": "medico-pediatrico-m-f-swiss-medical-network-saint-imier-5b55a431d9"
+        "it": "medico-pediatrico-m-f-swiss-medical-network-saint-imier-5b55a431d9",
+        "en": "medico-pediatrico-m-f-swiss-medical-network-saint-imier-5b55a431d9",
+        "de": "medico-pediatrico-m-f-swiss-medical-network-saint-imier-5b55a431d9"
       },
       "slug": "medico-pediatrico-m-f-swiss-medical-network-saint-imier-5b55a431d9",
       "category": "medical",
@@ -7278,17 +7285,35 @@
       },
       "firstSeenAt": "2026-09-26T13:56:03.166Z",
       "previousSlugs": [
-        "medecin-pediatre-h-f-swiss-medical-network"
+        "medecin-pediatre-h-f-swiss-medical-network",
+        "medico-pediatrico-m-f-swiss-medical-network-saint-imier-7e96ad2645",
+        "medico-pediatrico-m-f-swiss-medical-network-saint-imier",
+        "medico-pediatrico-m-f-swiss-medical-network-saint-imier-be4ef3580d",
+        "pediatric-doctor-m-f-swiss-medical-network-saint-imier",
+        "kinderarzt-m-w-swiss-medical-network-saint-imier"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medecin-pediatre-h-f-swiss-medical-network"
+          "medecin-pediatre-h-f-swiss-medical-network",
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier-7e96ad2645",
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier",
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier-be4ef3580d"
         ],
         "en": [
-          "medecin-pediatre-h-f-swiss-medical-network"
+          "medecin-pediatre-h-f-swiss-medical-network",
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier",
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier-be4ef3580d",
+          "pediatric-doctor-m-f-swiss-medical-network-saint-imier"
         ],
         "de": [
-          "medecin-pediatre-h-f-swiss-medical-network"
+          "medecin-pediatre-h-f-swiss-medical-network",
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier",
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier-be4ef3580d",
+          "kinderarzt-m-w-swiss-medical-network-saint-imier"
+        ],
+        "fr": [
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier",
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier-be4ef3580d"
         ]
       }
     },
@@ -7321,7 +7346,9 @@
       },
       "slugByLocale": {
         "de": "sachbearbeitung-administration-swiss-medical-network",
-        "it": "amministrazione-delle-materie-swiss-medical-network-zofingen-11779caee1"
+        "it": "amministrazione-delle-materie-swiss-medical-network-zofingen-11779caee1",
+        "en": "amministrazione-delle-materie-swiss-medical-network-zofingen-11779caee1",
+        "fr": "amministrazione-delle-materie-swiss-medical-network-zofingen-11779caee1"
       },
       "slug": "amministrazione-delle-materie-swiss-medical-network-zofingen-11779caee1",
       "category": "admin",
@@ -7357,17 +7384,33 @@
       },
       "firstSeenAt": "2026-12-16T22:52:44.515Z",
       "previousSlugs": [
-        "sachbearbeitung-administration-swiss-medical-network"
+        "sachbearbeitung-administration-swiss-medical-network",
+        "amministrazione-delle-materie-swiss-medical-network-zofingen",
+        "amministrazione-delle-materie-swiss-medical-network-zofingen-0e651b97ba",
+        "administration-of-matters-swiss-medical-network-zofingen",
+        "administration-des-questions-swiss-medical-network-zofingen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeitung-administration-swiss-medical-network"
+          "sachbearbeitung-administration-swiss-medical-network",
+          "amministrazione-delle-materie-swiss-medical-network-zofingen",
+          "amministrazione-delle-materie-swiss-medical-network-zofingen-0e651b97ba"
         ],
         "en": [
-          "sachbearbeitung-administration-swiss-medical-network"
+          "sachbearbeitung-administration-swiss-medical-network",
+          "amministrazione-delle-materie-swiss-medical-network-zofingen",
+          "amministrazione-delle-materie-swiss-medical-network-zofingen-0e651b97ba",
+          "administration-of-matters-swiss-medical-network-zofingen"
         ],
         "fr": [
-          "sachbearbeitung-administration-swiss-medical-network"
+          "sachbearbeitung-administration-swiss-medical-network",
+          "amministrazione-delle-materie-swiss-medical-network-zofingen",
+          "amministrazione-delle-materie-swiss-medical-network-zofingen-0e651b97ba",
+          "administration-des-questions-swiss-medical-network-zofingen"
+        ],
+        "de": [
+          "amministrazione-delle-materie-swiss-medical-network-zofingen",
+          "amministrazione-delle-materie-swiss-medical-network-zofingen-0e651b97ba"
         ]
       }
     },
@@ -7399,7 +7442,10 @@
         "de": "Ergotherapist Haupt-(M/W)"
       },
       "slugByLocale": {
-        "fr": "ergotherapeute-main-h-f-swiss-medical-network"
+        "fr": "ergotherapeute-main-h-f-swiss-medical-network",
+        "it": "ergotherapeute-main-h-f-swiss-medical-network",
+        "en": "ergotherapeute-main-h-f-swiss-medical-network",
+        "de": "ergotherapeute-main-h-f-swiss-medical-network"
       },
       "slug": "ergotherapeute-main-h-f-swiss-medical-network",
       "category": "healthcare",
@@ -7478,7 +7524,9 @@
       },
       "slugByLocale": {
         "de": "logopadin-ba-logopade-ba-swiss-medical-network",
-        "it": "logopadin-ba-logopade-ba-swiss-medical-network-zofingen-8c53178166"
+        "it": "logopadin-ba-logopade-ba-swiss-medical-network-zofingen-8c53178166",
+        "en": "logopadin-ba-logopade-ba-swiss-medical-network-zofingen-8c53178166",
+        "fr": "logopadin-ba-logopade-ba-swiss-medical-network-zofingen-8c53178166"
       },
       "slug": "logopadin-ba-logopade-ba-swiss-medical-network-zofingen-8c53178166",
       "category": "healthcare",
@@ -7514,17 +7562,33 @@
       },
       "firstSeenAt": "2026-12-15T06:50:22.814Z",
       "previousSlugs": [
-        "logopadin-ba-logopade-ba-swiss-medical-network"
+        "logopadin-ba-logopade-ba-swiss-medical-network",
+        "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen",
+        "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen-5cbed04c5c",
+        "speech-doctor-ba-speech-doctor-ba-swiss-medical-network-zofingen",
+        "orthophoniste-ba-orthophoniste-ba-swiss-medical-network-zofingen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "logopadin-ba-logopade-ba-swiss-medical-network"
+          "logopadin-ba-logopade-ba-swiss-medical-network",
+          "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen",
+          "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen-5cbed04c5c"
         ],
         "en": [
-          "logopadin-ba-logopade-ba-swiss-medical-network"
+          "logopadin-ba-logopade-ba-swiss-medical-network",
+          "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen",
+          "speech-doctor-ba-speech-doctor-ba-swiss-medical-network-zofingen",
+          "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen-5cbed04c5c"
         ],
         "fr": [
-          "logopadin-ba-logopade-ba-swiss-medical-network"
+          "logopadin-ba-logopade-ba-swiss-medical-network",
+          "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen",
+          "orthophoniste-ba-orthophoniste-ba-swiss-medical-network-zofingen",
+          "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen-5cbed04c5c"
+        ],
+        "de": [
+          "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen",
+          "medico-di-discorso-ba-docente-ba-swiss-medical-network-zofingen-5cbed04c5c"
         ]
       }
     },
@@ -7556,7 +7620,10 @@
         "fr": "Physiothérapeute 40-60 %"
       },
       "slugByLocale": {
-        "de": "physiotherapeut-in-40-60-swiss-medical-network"
+        "de": "physiotherapeut-in-40-60-swiss-medical-network",
+        "it": "physiotherapeut-in-40-60-swiss-medical-network",
+        "en": "physiotherapeut-in-40-60-swiss-medical-network",
+        "fr": "physiotherapeut-in-40-60-swiss-medical-network"
       },
       "slug": "physiotherapeut-in-40-60-swiss-medical-network",
       "category": "physiotherapy",
