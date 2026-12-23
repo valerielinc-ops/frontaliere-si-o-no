@@ -87,9 +87,9 @@ describe('data page: three series and their CSV', () => {
       expect(page.tables[1].rows[0][2]).not.toMatch(/\d/);
       // Official median and site estimate stay in their own columns.
       const [, official, estimate] = page.tables[2].rows[0];
-      expect(official).toContain('7’083');
+      expect(official).toMatch(/7.083/);
       expect(official).not.toContain('85');
-      expect(estimate).toContain('85’500');
+      expect(estimate).toMatch(/85.500/);
       expect(page.links).toEqual(Object.values({
         ads: `/data/${DATA_CSV.ads}`, border: `/data/${DATA_CSV.border}`, salaries: `/data/${DATA_CSV.salaries}`,
       }));

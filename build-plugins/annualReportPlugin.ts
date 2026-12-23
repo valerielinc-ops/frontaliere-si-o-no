@@ -617,10 +617,10 @@ function renderReport(opts: {
       <p style="${LEDE_STYLE}">${esc(copy.lede)}</p>
     </header>
     ${statCards}
+    ${renderSeoHeroImage(hero)}
     ${adsSection(data, copy, locale)}
     ${borderSection(data, copy, locale)}
     ${salarySection(data, copy)}
-    ${renderSeoHeroImage(hero)}
     <section class="s-KZc0LQ">
       <h2 style="${H2_STYLE}">${esc(copy.methodH2)}</h2>
       <p style="${BODY_STYLE}">${esc(copy.methodAds)}</p>
@@ -660,6 +660,7 @@ function renderReport(opts: {
     ogImageHeight: SEO_HERO_HEIGHT,
     ogImageType: 'image/webp',
     ogImageAlt: copy.h1,
+    extraHeadHtml: `<link rel="preload" as="image" href="${heroImageUrl}" type="image/webp" fetchpriority="high">`,
     hreflangHtml: buildHreflang(),
     jsonLdScripts: [breadcrumbLd, articleLd, datasetLd],
     bodyHtml,
