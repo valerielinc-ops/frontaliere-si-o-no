@@ -330,6 +330,9 @@ export function releaseStaticMainFromRoot(root: HTMLElement): HTMLElement | null
   reserve.setAttribute('aria-hidden', 'true');
   appRoot.append(reserve);
   root.removeAttribute('id');
+  // Its box began under the header space it reserved itself: without one, only
+  // the copy counts as painted, and the copy stays at the same height (CLS 0.066).
+  root.style.display = 'contents';
   appRoot.id = 'root';
   root.before(appRoot);
   releasedPath = normalizePath(root.ownerDocument.location.pathname);

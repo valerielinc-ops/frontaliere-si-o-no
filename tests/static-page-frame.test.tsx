@@ -435,6 +435,8 @@ describe('static page frame — ownership', () => {
     expect(main.style.cssText).toBe('display: block; max-width: none; padding: 0px;');
     expect(appRoot.contains(main)).toBe(false);
     expect(appRoot.nextElementSibling).toBe(main.parentElement);
+    // The wrapper moves down by the header while its content does not: it must have no box of its own.
+    expect(main.parentElement?.style.display).toBe('contents');
     expect(main.parentElement?.nextElementSibling?.id).toBe('footer-root');
     // The box reserved for the tool under the article: no tool comes on an overlay page.
     expect(main.querySelector('article + div:empty')).toBeNull();
