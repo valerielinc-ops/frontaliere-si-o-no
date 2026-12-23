@@ -9,7 +9,6 @@ import {
   nextJobVariantShardFilename,
   routeActiveJobSitemapRemovals,
   selectJobVariantShardFilename,
-  staleActiveJobDetailLocs,
   stalePublishedActiveJobDetailLocs,
 } from "../scripts/lib/jobs-fast-sitemap.mjs";
 import { SITEMAP_SHARD_CAP } from "../scripts/lib/sitemap-limits.mjs";
@@ -57,35 +56,6 @@ describe("jobs-fast sitemap merge", () => {
     );
     expect(xml).not.toContain(stale);
     expect(xml).toContain(kept);
-  });
-
-  it("removes a live detail absent from the candidate receipt without touching hubs or bridges", () => {
-    const staleDetail = "https://frontaliereticino.ch/en/jobs-in-tessin/stale-detail/";
-    const admittedDetail = "https://frontaliereticino.ch/en/jobs-in-tessin/admitted-detail/";
-    const unrelatedHub = "https://frontaliereticino.ch/en/jobs-in-tessin/lugano/";
-    const previousSlugBridge = "https://frontaliereticino.ch/en/jobs-in-tessin/previous-detail/";
-
-    const removals = staleActiveJobDetailLocs(
-      new Set([staleDetail, admittedDetail]),
-      new Set(),
-      new Set([admittedDetail]),
-    );
-    expect(removals).toEqual([staleDetail]);
-
-    const xml = mergeFastJobVariantShard(
-      rootXml([
-        urlEntry(staleDetail),
-        urlEntry(admittedDetail),
-        urlEntry(unrelatedHub),
-        urlEntry(previousSlugBridge),
-      ]),
-      [],
-      { removeLocs: removals },
-    );
-    expect(xml).not.toContain(staleDetail);
-    expect(xml).toContain(admittedDetail);
-    expect(xml).toContain(unrelatedHub);
-    expect(xml).toContain(previousSlugBridge);
   });
 
   it("removes retired detail URLs from every indexed active shard while keeping hubs", () => {
@@ -199,14 +169,8 @@ describe("jobs-fast sitemap merge", () => {
     ]);
   });
 
-  it("fails closed without every full-build sitemap decision", () => {
-    expect(() => staleActiveJobDetailLocs(null, new Set(), new Set())).toThrow(
-      /active job-detail inventory must be a complete URL set/u,
-    );
-    expect(() => staleActiveJobDetailLocs(new Set(), null, new Set())).toThrow(
-      /current receipt locations must be a complete URL set/u,
-    );
-    expect(() => staleActiveJobDetailLocs(new Set(), new Set(), null)).toThrow(
+  it("fails closed without the full-build sitemap allowlist", () => {
+    expect(() => stalePublishedActiveJobDetailLocs(new Map(), null)).toThrow(
       /full-build sitemap allowlist must be a complete URL set/u,
     );
   });
@@ -224,12 +188,7 @@ describe("jobs-fast sitemap merge", () => {
       ["/sitemap-jobs-expired-001.xml", rootXml([urlEntry(expiredLoc)])],
     ]);
 
-    const removals = staleActiveJobDetailLocs(
-      new Set([rootLoc, legacyLoc, localizedLoc]),
-      new Set(),
-      new Set(),
-    );
-    const plan = routeActiveJobSitemapRemovals(removals, sources);
+    const plan = routeActiveJobSitemapRemovals([rootLoc, legacyLoc, localizedLoc], sources);
     expect([...plan].map(([pathname, locs]) => [pathname, [...locs]])).toEqual([
       ["/sitemap-jobs.xml", [rootLoc]],
       ["/sitemap-jobs-legacy-001.xml", [legacyLoc]],
