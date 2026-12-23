@@ -140,6 +140,7 @@ import {
 } from './shared/expiredArchiveOwner';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
 import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
+import { withInferredCanton } from './shared/archivedRecordCanton';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
@@ -14359,15 +14360,22 @@ ${staticAnalyticsHtml}
  const expiredSlicesDir = np.resolve(rootDir, 'data/jobs/expired/by-crawler');
  const archiveOverflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>();
  expiredSliceOverflow = archiveOverflow;
- const expiredArchiveOwners = new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug);
+ const registryRoute = (locale: JobSeoLocale, slug: string): string | undefined => {
+  const path = tracking[slug]?.[locale];
+  return path ? canonicalGermanRoutePath(locale, normalizedRoutePath(path)) : undefined;
+ };
+ // Most archive rows record a place and no canton: they may fill the slugs that
+ // no explicit row names, once every row has been read (adoptInferred below).
+ const expiredArchiveOwners = new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug, {
+  infer: withInferredCanton,
+  isPublishedRoute: (locale, slug, path) => registryRoute(locale, slug)
+   === (path && canonicalGermanRoutePath(locale, normalizedRoutePath(path))),
+ });
  const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
  const currentAliasLeaves = collectActiveCurrentJobSlugLeaves(validJobs);
  for (const { slug } of implicitPreviousSlugs) previousAliasLeaves.add(slug);
  for (const slug of orphanGscData.keys()) previousAliasLeaves.add(slug);
- const previousAliasOwnership = createPreviousJobAliasOwnership(previousAliasLeaves, (locale, slug) => {
-  const path = tracking[slug]?.[locale];
-  return path ? canonicalGermanRoutePath(locale, normalizedRoutePath(path)) : undefined;
- }, currentAliasLeaves);
+ const previousAliasOwnership = createPreviousJobAliasOwnership(previousAliasLeaves, registryRoute, currentAliasLeaves);
  setPreviousJobAliasAdmission({
   admitPreviousJobAlias: previousAliasOwnership.admitWorker,
   admitDestination: previousAliasOwnership.admitWorkerDestination,
@@ -14421,6 +14429,8 @@ ${staticAnalyticsHtml}
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Augmented expiredBySlug with ${sliceAugmented} in-memory per-crawler aliases and ${expiredSliceOverflow.size} disk-backed aliases for complete requested archive coverage`);
  }
  }
+ const inferredCantonSlugs = expiredArchiveOwners.adoptInferred();
+ console.log(`[jobs-seo-pages] archive slugs filled by an inferred canton: ${inferredCantonSlugs}`);
  previousAliasLeaves.clear();
  currentAliasLeaves.clear();
  // Measure every tracked exact claim before either renderer releases aliases.
