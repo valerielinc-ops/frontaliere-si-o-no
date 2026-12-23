@@ -9,11 +9,12 @@ import {
   servedSlugCandidates,
   selfBridgeRowsOfJob,
   servedSlugSliceWriter,
+  repairMissingRoutes,
   slugProofFailureDiagnostics,
   syncItalianMasterSlug,
 } from '../scripts/regenerate-slugs-by-locale.mjs';
-import { snapshotSlugCorpus } from '../scripts/lib/slug-regeneration-proof.mjs';
-import { cleanPreviousSlugsPerLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { assertSlugRegenerationPostRun, snapshotSlugCorpus } from '../scripts/lib/slug-regeneration-proof.mjs';
+import { cleanPreviousSlugsPerLocale, getPreviousSlugsForLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { getEvents, clear as clearSlugJournal } from '../scripts/lib/slug-history-journal.mjs';
 import { jobDetailPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
@@ -540,5 +541,70 @@ describe('post-run proof failure diagnostics', () => {
 
     expect(lines).toContain('missing_bridge locale=flat slug=rotta-persa tipo=flat');
     expect(lines).toContain('missing_active_route locale=en slug=servito-en tipo=locale');
+  });
+});
+
+// #20768: one job that lost a redirect stopped the slug commit and the cache
+// save of the whole fleet.
+describe('routes lost by the run are put back before the proof', () => {
+  const ownership = { moved: 0, emptyLocaleBucketsPruned: 0 };
+  const run = (beforeJobs: any[], afterJobs: any[]) => {
+    const disk = new Map<string, any>([['slice', { jobs: structuredClone(beforeJobs) }]]);
+    const read = (file: string) => structuredClone(disk.get(file));
+    const before = snapshotSlugCorpus(['slice'], { read });
+    disk.set('slice', { jobs: structuredClone(afterJobs) });
+    const after = snapshotSlugCorpus(['slice'], { read });
+    const result = repairMissingRoutes({
+      before, after, read, write: (file: string, value: any) => disk.set(file, structuredClone(value)),
+    });
+    const settled = snapshotSlugCorpus(['slice'], { read });
+    return { before, after, settled, result, jobs: disk.get('slice').jobs };
+  };
+
+  it('restores flat, bucketed and active routes on the job that held them and passes the same proof', () => {
+    const full = Array.from({ length: 20 }, (_, i) => `storico-en-${i}`);
+    const other = { id: 'esempio-altro', slug: 'altro', slugByLocale: { it: 'altro', en: 'nuovo-altro-en' } };
+    const { before, after, settled, result, jobs } = run([
+      {
+        id: 'esempio-perde', slug: 'master', slugByLocale: { it: 'master', en: 'servito-en' },
+        previousSlugs: ['solo-piatto'], previousSlugsByLocale: { en: ['bucket-perso', ...full.slice(1)] },
+      },
+      { ...other, slugByLocale: { it: 'altro', en: 'altro-en' } },
+    ], [
+      {
+        id: 'esempio-perde', slug: 'master', slugByLocale: { it: 'master', en: 'nuovo-en' },
+        previousSlugsByLocale: { en: full },
+      },
+      { ...other, previousSlugsByLocale: { en: ['altro-en'] } },
+    ]);
+
+    expect(() => assertSlugRegenerationPostRun({ before, after, ownership })).toThrow(/missing_bridge_count=2/);
+    expect(assertSlugRegenerationPostRun({ before, after: settled, ownership })).toMatchObject({ pass: true });
+    expect(result.unresolved).toEqual([]);
+    expect(result.repaired).toHaveLength(3);
+    // The new slug of the run stays, and so does the other job's work.
+    expect(jobs[0].slugByLocale.en).toBe('nuovo-en');
+    expect(jobs[0].previousSlugsByLocale.en).toEqual(expect.arrayContaining(['bucket-perso', 'servito-en', ...full]));
+    for (const locale of ['it', 'en', 'de', 'fr']) {
+      expect(getPreviousSlugsForLocale(jobs[0], locale)).toContain('solo-piatto');
+    }
+    expect(jobs[1]).toEqual({ ...other, previousSlugsByLocale: { en: ['altro-en'] } });
+  });
+
+  it('does not write anything when no route is missing', () => {
+    const job = { id: 'esempio-ok', slug: 'master', previousSlugs: ['storico'] };
+    const { result, jobs } = run([job], [job]);
+    expect(result).toEqual({ repaired: [], unresolved: [] });
+    expect(jobs).toEqual([job]);
+  });
+
+  it('leaves the proof red when the job that held the route is gone', () => {
+    const { before, settled, result } = run(
+      [{ id: 'esempio-sparito', slug: 'master', previousSlugs: ['storico'] }, { id: 'esempio-resta', slug: 'resta' }],
+      [{ id: 'esempio-resta', slug: 'resta' }],
+    );
+    expect(result.repaired).toEqual([]);
+    expect(result.unresolved.length).toBeGreaterThan(0);
+    expect(() => assertSlugRegenerationPostRun({ before, after: settled, ownership })).toThrow(/missing_bridge_count=1/);
   });
 });

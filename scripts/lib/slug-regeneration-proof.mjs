@@ -70,6 +70,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
     for (const job of jobs) {
       if (!job || typeof job !== 'object') continue;
       jobCount++;
+      const holder = { jobId: job.id, filePath };
       const slugByLocale = job.slugByLocale && typeof job.slugByLocale === 'object'
         ? job.slugByLocale
         : {};
@@ -85,7 +86,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
         }
         ensureSet(activeByLocale, locale).add(activeSlug);
         activeRouteCount++;
-        activeRouteRefs.push({ kind: 'locale', locale, slug: activeSlug });
+        activeRouteRefs.push({ kind: 'locale', locale, slug: activeSlug, ...holder });
       }
       if (masterSlug && !normalizedSlug(slugByLocale.it)) {
         activeForJob.add(masterSlug);
@@ -101,7 +102,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
           bridgeCount++;
           jobBridgeCount++;
           ensureSet(bridgeByLocale, locale).add(slug);
-          bridgeRefs.push({ kind: 'locale', locale, slug });
+          bridgeRefs.push({ kind: 'locale', locale, slug, ...holder });
           // A locale-aware bridge is self-referential only when it points to
           // that locale's effective active route. When a locale has no
           // explicit slug, the active route falls back to the master slug;
@@ -126,7 +127,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
           bridgeCount++;
           jobBridgeCount++;
           flatHistory.add(slug);
-          bridgeRefs.push({ kind: 'flat', slug });
+          bridgeRefs.push({ kind: 'flat', slug, ...holder });
           // The flat array is a legacy union of locale-aware history. A slug
           // that is active in another locale but still has locale provenance
           // is a valid cross-locale bridge; only a flat-only active slug is a
@@ -168,6 +169,15 @@ function bridgeIsCovered(reference, after) {
   return after.activeByLocale.get(reference.locale)?.has(reference.slug)
     || after.bridgeByLocale.get(reference.locale)?.has(reference.slug)
     || after.flatHistory.has(reference.slug);
+}
+
+/**
+ * Every route the pre-run corpus held and the post-run one lost, each with the
+ * job (`jobId`, `filePath`) that held it. Same predicate as the proof.
+ */
+export function missingRouteReferences(before, after) {
+  return [...before.activeRouteRefs, ...before.bridgeRefs]
+    .filter((reference) => !bridgeIsCovered(reference, after));
 }
 
 export function compareSlugBridgeCoverage(before, after) {

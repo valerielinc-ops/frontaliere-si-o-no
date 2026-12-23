@@ -314,14 +314,18 @@ export function reachableSlugs(job) {
   return out;
 }
 
+/** Slugs held by a bucket of a supported locale; a stray key serves no route. */
+function bucketedSlugs(job) {
+  return new Set(LOCALES.flatMap((locale) => priorBucket(job, locale)));
+}
+
 /**
  * Flat `previousSlugs` entries with no locale bucket. Each one is served under
  * all four locales (getPreviousSlugsForLocale), so it already covers every
  * localized route for that slug; bucketing it would narrow it to one.
  */
 function flatOnlySlugs(job) {
-  // Only a supported locale attributes a slug; a stray key serves no route.
-  const bucketed = new Set(LOCALES.flatMap((locale) => priorBucket(job, locale)));
+  const bucketed = bucketedSlugs(job);
   const flat = Array.isArray(job?.previousSlugs) ? job.previousSlugs.map(normalize) : [];
   return new Set(flat.filter((slug) => slug && !bucketed.has(slug)));
 }
@@ -372,9 +376,12 @@ function activeSlugRoutes(job) {
  *
  * @param {Set<string>} [protectedActiveRoutes] active routes that must survive this write
  * @param {string|null} [bucketLocale] locale of the history bucket; null for the flat legacy mirror
+ * @param {Set<string>|null} [bucketedSlugs] flat mirror only: slugs a locale bucket of the job also
+ *   holds. Any other flat entry is the only record of its route, so it is never the victim of a full
+ *   mirror: the mirror overflows its soft cap instead (issue #20768).
  * @returns {{ next: string[], outcome: 'present'|'restored'|'cap-trim' }}
  */
-function bankPreservingHistory(slug, bucket, prior, cap, gscEvidence, protectedActiveRoutes = new Set(), bucketLocale = null) {
+function bankPreservingHistory(slug, bucket, prior, cap, gscEvidence, protectedActiveRoutes = new Set(), bucketLocale = null, bucketedSlugs = null) {
   const isGscIndexed = (value) => !gscEvidence.complete
     || gscEvidence.slugs.has(normalize(value).normalize('NFC'));
   const isProtectedActive = (value) => {
@@ -398,7 +405,8 @@ function bankPreservingHistory(slug, bucket, prior, cap, gscEvidence, protectedA
   // already moved into history, so later recaptures cannot evict it.
   if (prior.length >= cap) {
     if (!mustPreserve && !isGscIndexed(slug)) return { next: bucket, outcome: 'cap-trim' };
-    const victimIndex = bucket.findIndex((candidate) => !isGscIndexed(candidate) && !isProtectedActive(candidate));
+    const victimIndex = bucket.findIndex((candidate) => !isGscIndexed(candidate) && !isProtectedActive(candidate)
+      && (bucketedSlugs === null || bucketedSlugs.has(normalize(candidate))));
     if (victimIndex < 0) return { next: [slug, ...bucket], outcome: 'restored' };
     const next = bucket.slice();
     next.splice(victimIndex, 1);
@@ -437,6 +445,7 @@ function recapture(job, slug, locale, beforeJob, gscEvidence, protectedActiveRou
     if (!Array.isArray(job.previousSlugs)) job.previousSlugs = [];
     const { next, outcome } = bankPreservingHistory(
       norm, job.previousSlugs, priorBucket(beforeJob, null), GUARD_LEGACY_CAP, gscEvidence, protectedActiveRoutes, null,
+      bucketedSlugs(job),
     );
     job.previousSlugs = next;
     if (outcome === 'cap-trim') {
@@ -475,6 +484,7 @@ function recapture(job, slug, locale, beforeJob, gscEvidence, protectedActiveRou
   if (!Array.isArray(job.previousSlugs)) job.previousSlugs = [];
   const mirrored = bankPreservingHistory(
     norm, job.previousSlugs, priorBucket(beforeJob, null), GUARD_LEGACY_CAP, gscEvidence, protectedActiveRoutes, null,
+    bucketedSlugs(job),
   );
   job.previousSlugs = mirrored.next;
   return 'restored';
