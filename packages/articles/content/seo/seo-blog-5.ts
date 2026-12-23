@@ -32195,17 +32195,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-incentivi-assunzioni-2026-sgravi-contributivi': {
-    title: 'Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati',
-    description: 'Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.',
+    title: 'Assunzioni 2026: tre incentivi per i datori di lavoro in Italia',
+    description: 'NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.',
     keywords: 'frontalieri, ticino, svizzera, italia, incentivi, assunzioni, sgravi, contributivi',
-    ogTitle: 'Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati',
-    ogDescription: 'Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.',
+    ogTitle: 'Assunzioni 2026: tre incentivi per i datori di lavoro in Italia',
+    ogDescription: 'NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.',
     canonicalPath: '/articoli-frontaliere/incentivi-assunzioni-2026-sgravi-contributivi/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati",
-"description": "Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.",
+      "headline": "Assunzioni 2026: tre incentivi per i datori di lavoro in Italia",
+"description": "NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -32219,7 +32219,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista del Lago di Lugano con un edificio moderno in primo piano"
       },
       "datePublished": "2026-05-08T11:21:58+00:00",
-      "dateModified": "2026-05-08T11:21:58+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -37169,17 +37169,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-riforma-disoccupazione-frontalieri-francia-svizzera': {
-    title: 'Riforma disoccupazione frontalieri, pressioni dalla Francia sulla Svizzera',
-    description: 'La riforma sulla disoccupazione per i frontalieri è al centro delle discussioni tra la Svizzera e la Francia.',
+    title: 'Disoccupazione dei frontalieri: la Francia preme sulla Svizzera',
+    description: 'L\'UE ha cambiato le regole su chi paga la disoccupazione ai frontalieri. Per la Svizzera non valgono automaticamente: il ministro francese del lavoro annuncia pressioni.',
     keywords: 'frontalieri, ticino, svizzera, italia, riforma, disoccupazione, pressioni, dalla',
-    ogTitle: 'Riforma disoccupazione frontalieri, pressioni dalla Francia sulla Svizzera',
-    ogDescription: '"La Francia è pronta a fare pressione sulla Svizzera per applicare il nuovo accordo europeo sulle indennità di disoccupazione dei frontalieri" ha dichiarato il ministro francese del lavoro, Jean-Pierre Farandou.',
+    ogTitle: 'Disoccupazione dei frontalieri: la Francia preme sulla Svizzera',
+    ogDescription: 'L\'UE ha cambiato le regole su chi paga la disoccupazione ai frontalieri. Per la Svizzera non valgono automaticamente: il ministro francese del lavoro annuncia pressioni.',
     canonicalPath: '/articoli-frontaliere/riforma-disoccupazione-frontalieri-francia-svizzera/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Riforma disoccupazione frontalieri, pressioni dalla Francia sulla Svizzera",
-"description": "La riforma sulla disoccupazione per i frontalieri è al centro delle discussioni tra la Svizzera e la Francia.",
+      "headline": "Disoccupazione dei frontalieri: la Francia preme sulla Svizzera",
+"description": "L'UE ha cambiato le regole su chi paga la disoccupazione ai frontalieri. Per la Svizzera non valgono automaticamente: il ministro francese del lavoro annuncia pressioni.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -37193,7 +37193,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "La Svizzera e la Francia si riuniscono per discutere la riforma della disoccupazione dei frontalieri"
       },
       "datePublished": "2026-05-12T22:49:40+00:00",
-      "dateModified": "2026-05-12T22:49:40+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -53109,16 +53109,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-idraulico-ticino-frontiera-guadagno': {
     title: 'Quanto guadagna un idraulico frontaliere in Ticino',
-    description: 'Fascia salariale e contributi per l\'idraulico frontaliere in Ticino: imposta alla fonte e convenzione doppia imposizione 1976.',
+    description: 'Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, idraulico, contributi',
     ogTitle: 'Idraulico frontaliere Ticino stipendio',
-    ogDescription: 'Contributi e tassazione per l\'idraulico frontaliere in Ticino secondo accordo 2024.',
+    ogDescription: 'Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.',
     canonicalPath: '/articoli-frontaliere/idraulico-ticino-frontiera-guadagno',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un idraulico frontaliere in Ticino",
-"description": "Fascia salariale e contributi per l'idraulico frontaliere in Ticino: imposta alla fonte e convenzione doppia imposizione 1976.",
+"description": "Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53132,7 +53132,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Idraulico frontaliere al lavoro in Canton Ticino"
       },
       "datePublished": "2026-07-20T20:08:00+00:00",
-      "dateModified": "2026-07-20T20:08:00+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -56915,17 +56915,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontalieri-ristorni-da-record': {
-    title: 'Frontalieri, ristorni da record: all\'Italia ben 112 milioni',
-    description: 'La cifra dei ristorni versati dal Ticino all\'Italia è aumentata a 112 milioni di franchi, secondo la fonte. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Ristorni dei frontalieri: dal Ticino oltre 112 milioni per il 2024',
+    description: 'Nel 2024 il Ticino ha riversato all\'Italia più di 112 milioni di franchi di imposta alla fonte sui vecchi frontalieri. Con il nuovo accordo la cifra è destinata a calare.',
     keywords: 'frontalieri, ticino, svizzera, italia, ristorni, record, milioni, cifra',
-    ogTitle: 'Frontalieri, ristorni da record: all\'Italia ben 112 milioni',
-    ogDescription: 'La cifra dei ristorni versati dal Ticino all\'Italia è aumentata a 112 milioni di franchi, secondo la fonte.',
+    ogTitle: 'Ristorni dei frontalieri: dal Ticino oltre 112 milioni per il 2024',
+    ogDescription: 'Nel 2024 il Ticino ha riversato all\'Italia più di 112 milioni di franchi di imposta alla fonte sui vecchi frontalieri. Con il nuovo accordo la cifra è destinata a calare.',
     canonicalPath: '/articoli-frontaliere/frontalieri-ristorni-da-record',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri, ristorni da record: all'Italia ben 112 milioni",
-      "description": "La cifra dei ristorni versati dal Ticino all'Italia è aumentata a 112 milioni di franchi, secondo la fonte. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Ristorni dei frontalieri: dal Ticino oltre 112 milioni per il 2024",
+      "description": "Nel 2024 il Ticino ha riversato all'Italia più di 112 milioni di franchi di imposta alla fonte sui vecchi frontalieri. Con il nuovo accordo la cifra è destinata a calare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -56939,7 +56939,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista di Lugano, con i monti Ticini sullo sfondo."
       },
       "datePublished": "2026-07-27T14:35:26+00:00",
-      "dateModified": "2026-07-27T14:35:26+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -63087,16 +63087,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-crevoladossola-lavorare-ticino-frontalieri': {
     title: 'Vivere a Crevoladossola e lavorare in Ticino da frontaliere',
-    description: 'Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, crevoladossola, lavorare, tutti',
     ogTitle: 'Vivere a Crevoladossola e lavorare in Ticino da frontaliere',
-    ogDescription: 'Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola.',
+    ogDescription: 'Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     canonicalPath: '/articoli-frontaliere/vivere-crevoladossola-lavorare-ticino-frontalieri',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Crevoladossola e lavorare in Ticino da frontaliere",
-      "description": "Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63110,7 +63110,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Un frontaliere che lavora a Lugano e risiede a Crevoladossola si affaccia sul lago di Lugano"
       },
       "datePublished": "2026-08-10T17:58:46+00:00",
-      "dateModified": "2026-08-10T17:58:46+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -65972,16 +65972,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale': {
     title: 'Matrimonio frontaliere italiano cittadino svizzero: regime fiscale',
-    description: 'Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.',
     keywords: 'frontalieri, ticino, svizzera, italia, matrimonio, italiano, cittadino, svizzero',
     ogTitle: 'Matrimonio frontaliere italiano cittadino svizzero: regime fiscale',
-    ogDescription: 'Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero.',
+    ogDescription: 'Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.',
     canonicalPath: '/articoli-frontaliere/matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Matrimonio frontaliere italiano cittadino svizzero: regime fiscale",
-      "description": "Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale.webp`,
@@ -65990,7 +65990,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Un frontaliere italiano si sposa con un cittadino svizzero a Lugano."
       },
       "datePublished": "2026-08-12T06:04:30+00:00",
-      "dateModified": "2026-08-12T06:04:30+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -67866,17 +67866,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-como-gera-lario-nuoto-record': {
-    title: 'Nuoto da Como a Gera Lario: record storico per Hector Pardoe',
-    description: 'L\'atleta olimpico Hector Pardoe ha percorso 47,54 km a nuoto da Como a Gera Lario in 10 ore e 41 minuti, stabilendo un record storico sul lago. Dati aggiornati.',
+    title: 'Da Como a Gera Lario a nuoto: Hector Pardoe in 10 ore e 41 minuti',
+    description: 'Il nuotatore olimpico britannico Hector Pardoe ha percorso 47,54 km da un capo all\'altro del lago di Como in 10 ore, 41 minuti e 31 secondi.',
     keywords: 'frontalieri, ticino, svizzera, italia, nuoto, como, gera, lario',
-    ogTitle: 'Nuoto Como-Gera Lario: record storico di Hector Pardoe',
-    ogDescription: 'L\'atleta olimpico britannico Hector Pardoe ha nuotato per 47,54 km da Como a Gera Lario in 10 ore, 41 minuti e 31 secondi.',
+    ogTitle: 'Da Como a Gera Lario a nuoto: Hector Pardoe in 10 ore e 41 minuti',
+    ogDescription: 'Il nuotatore olimpico britannico Hector Pardoe ha percorso 47,54 km da un capo all\'altro del lago di Como in 10 ore, 41 minuti e 31 secondi.',
     canonicalPath: '/articoli-frontaliere/como-gera-lario-nuoto-record',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Nuoto da Como a Gera Lario: record storico per Hector Pardoe",
-      "description": "L'atleta olimpico Hector Pardoe ha percorso 47,54 km a nuoto da Como a Gera Lario in 10 ore e 41 minuti, stabilendo un record storico sul lago. Dati aggiornati.",
+      "headline": "Da Como a Gera Lario a nuoto: Hector Pardoe in 10 ore e 41 minuti",
+      "description": "Il nuotatore olimpico britannico Hector Pardoe ha percorso 47,54 km da un capo all'altro del lago di Como in 10 ore, 41 minuti e 31 secondi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -67890,7 +67890,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Panorama del Lago di Como con acque limpide e montagne"
       },
       "datePublished": "2026-08-14T02:19:33+00:00",
-      "dateModified": "2026-08-14T02:19:33+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -70104,16 +70104,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-lurate-caccivio-lavorare-ticino': {
     title: 'Lurate Caccivio: vivere e lavorare da frontaliere in Ticino',
-    description: 'Vivere a Lurate Caccivio e lavorare in Svizzera: guida a permessi G/B, imposta alla fonte, AVS/LPP, LAMal, costo vita e procedura per frontalieri italiani.',
+    description: 'Le regole per chi abita a Lurate Caccivio e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, lurate, caccivio, vivere, lavorare',
     ogTitle: 'Lurate Caccivio: vivere e lavorare da frontaliere in Ticino',
-    ogDescription: 'Trasferissi a Lurate Caccivio per lavorare in Ticino? Guida completa su permesso G, imposta alla fonte (solo Svizzera), AVS/LPP, LAMal, cambio CHF-EUR, ristorni fiscali. Checklist e scadenze per frontalieri italiani.',
+    ogDescription: 'Le regole per chi abita a Lurate Caccivio e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     canonicalPath: '/articoli-frontaliere/vivere-lurate-caccivio-lavorare-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lurate Caccivio: vivere e lavorare da frontaliere in Ticino",
-      "description": "Vivere a Lurate Caccivio e lavorare in Svizzera: guida a permessi G/B, imposta alla fonte, AVS/LPP, LAMal, costo vita e procedura per frontalieri italiani.",
+      "description": "Le regole per chi abita a Lurate Caccivio e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -70127,7 +70127,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Paesaggio di confine Ticino-Como all'alba: un frontaliere attraversa il valico svizzero-italiano durante la pendolarità quotidiana verso il lavoro."
       },
       "datePublished": "2026-08-19T12:11:42+00:00",
-      "dateModified": "2026-08-19T12:11:42+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -71497,17 +71497,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-novita-frontalieri-legge-217-2025': {
-    title: 'Frontalieri Ticino: novità 2026 su telelavoro e rientro',
-    description: 'Legge 217/2025 introduce tolleranza 45 giorni rientro, telelavoro 25%, chiarimenti su Accordo IT-CH. Novità Protocollo modifica per frontalieri. Dati aggiornati.',
+    title: 'Frontalieri: telelavoro fino al 25% e 45 giorni senza rientro',
+    description: 'La legge 217/2025 ratifica il protocollo sul telelavoro dei frontalieri. Restano i 45 giorni l\'anno di mancato rientro per motivi professionali.',
     keywords: 'frontalieri, ticino, svizzera, italia, novità, telelavoro, rientro, legge',
-    ogTitle: 'Frontalieri 2026: telelavoro 25% e tolleranza 45 giorni',
-    ogDescription: 'La legge 217/2025 ratifica il Protocollo IT-CH con tolleranza di 45 giorni per mancato rientro, telelavoro fino al 25%, e chiarimenti su applicabilità dell\'Accordo per frontalieri Italia-Svizzera. Scopri come cambia il regime fiscale nel 2026.',
+    ogTitle: 'Frontalieri: telelavoro fino al 25% e 45 giorni senza rientro',
+    ogDescription: 'La legge 217/2025 ratifica il protocollo sul telelavoro dei frontalieri. Restano i 45 giorni l\'anno di mancato rientro per motivi professionali.',
     canonicalPath: '/articoli-frontaliere/novita-frontalieri-legge-217-2025',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri Ticino: novità 2026 su telelavoro e rientro",
-      "description": "Legge 217/2025 introduce tolleranza 45 giorni rientro, telelavoro 25%, chiarimenti su Accordo IT-CH. Novità Protocollo modifica per frontalieri. Dati aggiornati.",
+      "headline": "Frontalieri: telelavoro fino al 25% e 45 giorni senza rientro",
+      "description": "La legge 217/2025 ratifica il protocollo sul telelavoro dei frontalieri. Restano i 45 giorni l'anno di mancato rientro per motivi professionali.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71521,7 +71521,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Traffico mattutino al valico di confine Ticino-Italia con automobili in coda e paesaggio alpino"
       },
       "datePublished": "2026-08-20T09:20:03+00:00",
-      "dateModified": "2026-08-20T09:20:03+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -73243,16 +73243,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-colverde-lavorare-ticino-frontaliere': {
     title: 'Vivere a Colverde e lavorare in Ticino da frontaliere: cosa sapere',
-    description: 'Imposte alla fonte, permesso G, ristorni e altri vantaggi per i frontaliere che lavorano in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Le regole per chi abita a Colverde e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, colverde, lavorare, cosa',
     ogTitle: 'Vivere a Colverde e lavorare in Ticino da frontaliere: cosa sapere',
-    ogDescription: 'Imposte alla fonte, permesso G, ristorni e altri vantaggi per i frontaliere che lavorano in Ticino.',
+    ogDescription: 'Le regole per chi abita a Colverde e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     canonicalPath: '/articoli-frontaliere/vivere-colverde-lavorare-ticino-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Colverde e lavorare in Ticino da frontaliere: cosa sapere",
-      "description": "Imposte alla fonte, permesso G, ristorni e altri vantaggi per i frontaliere che lavorano in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Le regole per chi abita a Colverde e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -73266,7 +73266,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Un frontaliere che si trasferisce a Colverde per lavorare in Ticino."
       },
       "datePublished": "2026-08-21T08:33:12+00:00",
-      "dateModified": "2026-08-21T08:33:12+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -79237,17 +79237,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-consiglio-stato-deputazione-ticino-agosto': {
-    title: 'Ticino e Berna: la questione cruciale dei ristorni',
-    description: 'Il 27 agosto 2026, Consiglio di Stato e Deputazione ticinese hanno discusso la sospensione cautativa dei ristorni. Sessione parlamentare dal 14 settembre.',
+    title: 'Ticino e Berna: ristorni e oneri cantonali prima della sessione',
+    description: 'Il 26 agosto 2026 il Consiglio di Stato e la Deputazione ticinese alle Camere hanno preparato la sessione autunnale: tra i temi la sospensione cautelativa dei ristorni.',
     keywords: 'frontalieri, ticino, svizzera, italia, berna, questione, cruciale, ristorni',
-    ogTitle: 'Ticino e Berna: la questione cruciale dei ristorni',
-    ogDescription: 'Consiglio di Stato e Deputazione ticinese discutono la sospensione dei ristorni il 27 agosto. Negoziazione cruciale con Confederazione e Regione Lombardia. Sessione parlamentare dal 14 settembre. Scopri i dettagli e le scadenze.',
+    ogTitle: 'Ticino e Berna: ristorni e oneri cantonali prima della sessione',
+    ogDescription: 'Il 26 agosto 2026 il Consiglio di Stato e la Deputazione ticinese alle Camere hanno preparato la sessione autunnale: tra i temi la sospensione cautelativa dei ristorni.',
     canonicalPath: '/articoli-frontaliere/consiglio-stato-deputazione-ticino-agosto',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Ticino e Berna: la questione cruciale dei ristorni",
-      "description": "Il 27 agosto 2026, Consiglio di Stato e Deputazione ticinese hanno discusso la sospensione cautativa dei ristorni. Sessione parlamentare dal 14 settembre.",
+      "headline": "Ticino e Berna: ristorni e oneri cantonali prima della sessione",
+      "description": "Il 26 agosto 2026 il Consiglio di Stato e la Deputazione ticinese alle Camere hanno preparato la sessione autunnale: tra i temi la sospensione cautelativa dei ristorni.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -79261,7 +79261,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Bellinzona, sede del Consiglio di Stato ticinese, riunione con Deputazione il 27 agosto 2026"
       },
       "datePublished": "2026-08-27T00:25:28+00:00",
-      "dateModified": "2026-08-27T00:25:28+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",

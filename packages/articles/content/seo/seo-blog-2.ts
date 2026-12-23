@@ -4800,17 +4800,17 @@ const BLOG_SEO_METADATA_2: Record<string, SEOMetadata> = {
  },
 
  'blog-caro-carburante-benzina-ticino': {
- title: 'Caro-carburante in Ticino: Quadri | Frontaliere Ticino',
-    description: 'Con un prezzo attuale della benzina intorno a 2.20-2.40 franchi al litro, ciò significa che più di 0.90 franchi sono costituiti da tasse e imposte.',
+ title: 'Caro carburante: Quadri chiede meno imposte, Berna dice no',
+    description: 'A marzo 2026 il consigliere nazionale Lorenzo Quadri ha chiesto di ridurre l\'imposta sugli oli minerali. A maggio il Consiglio federale ha respinto la richiesta.',
  keywords: 'frontalieri, ticino, svizzera, italia, caro-carburante, quadri, chiede, taglio',
- ogTitle: 'Caro-carburante in Ticino: Quadri chiede taglio imposte',
-    ogDescription: 'In Ticino, il carico fiscale complessivo può rappresentare oltre il 40% del prezzo finale alla pompa. Con un prezzo attuale della benzina intorno a 2.20-2.40 franchi al litro, ciò significa che più di 0.90 franchi sono costituiti da tasse e imposte.',
+ ogTitle: 'Caro carburante: Quadri chiede meno imposte, Berna dice no',
+    ogDescription: 'A marzo 2026 il consigliere nazionale Lorenzo Quadri ha chiesto di ridurre l\'imposta sugli oli minerali. A maggio il Consiglio federale ha respinto la richiesta.',
  canonicalPath: '/articoli-frontaliere/caro-carburante-benzina-ticino/',
  structuredData: {
  "@context": "https://schema.org",
  "@type": "NewsArticle",
- "headline": "«Benzina a 3 franchi? Berna rinunci a un po' di imposte»",
-"description": "Con un prezzo attuale della benzina intorno a 2.20-2.40 franchi al litro, ciò significa che più di 0.90 franchi sono costituiti da tasse e imposte.",
+ "headline": "Caro carburante: Quadri chiede meno imposte, Berna dice no",
+"description": "A marzo 2026 il consigliere nazionale Lorenzo Quadri ha chiesto di ridurre l'imposta sugli oli minerali. A maggio il Consiglio federale ha respinto la richiesta.",
  "image": {
  "@type": "ImageObject", "url": `${BASE_URL}/images/blog/caro-carburante-benzina-ticino.webp`,
  "width": 1344,
@@ -4818,7 +4818,7 @@ const BLOG_SEO_METADATA_2: Record<string, SEOMetadata> = {
  "caption": "Stazione di servizio in Ticino con prezzi carburante elevati, auto in rifornimento, montagne sullo sfondo"
  },
  "datePublished": "2026-03-15T20:50:49+00:00",
- "dateModified": "2026-03-15T20:50:49+00:00",
+ "dateModified": "2026-12-23T08:00:00+00:00",
  "inLanguage": "it",
  "author": {"@type": "Person", "name": "Valerie Linc", "jobTitle": "Esperta fiscale frontalieri", "url": "https://frontaliereticino.ch/chi-siamo/", "sameAs": "https://www.linkedin.com/in/valerie-linc/"},
  "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
