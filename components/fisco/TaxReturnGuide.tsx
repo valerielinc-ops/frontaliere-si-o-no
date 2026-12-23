@@ -372,6 +372,7 @@ const TaxReturnGuide: React.FC<TaxReturnGuideProps> = ({ initialCountry, onCount
  <FaqItem q={t('taxReturn.faq.q3')} a={t('taxReturn.faq.a3')} />
  <FaqItem q={t('taxReturn.faq.q4')} a={t('taxReturn.faq.a4')} />
  <FaqItem q={t('taxReturn.faq.q5')} a={t('taxReturn.faq.a5')} />
+ <FaqItem q={t('taxReturn.faq.q6')} a={t('taxReturn.faq.a6')} />
  </div>
  )}
  </>

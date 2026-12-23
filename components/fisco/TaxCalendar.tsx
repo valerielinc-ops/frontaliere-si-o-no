@@ -19,7 +19,7 @@ import {
  parseTaxChecklistPreferences,
  type TaxChecklistProfile,
 } from '@/services/taxCalendarState';
-import { TAX_CALENDAR_YEARS, formatDeadline, type TaxCalendarYear } from '@/services/italianTaxDeadlines';
+import { TAX_CALENDAR_YEARS, formatDeadline, localIsoDate, type TaxCalendarYear } from '@/services/italianTaxDeadlines';
 import { getTaxCalendarDeadlines, splitByPast, type TaxDeadline } from '@/services/taxCalendarDeadlines';
 
 const CATEGORY_ICONS = {
@@ -130,7 +130,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  );
 
  const today = new Date();
- const todayStr = today.toISOString().split('T')[0];
+ const todayStr = localIsoDate(today);
 
  // Split deadlines into fiscal and holidays
  const fiscalCategories = new Set(['irpef', 'svizzera', 'contributi', 'dichiarazione', 'altro']);

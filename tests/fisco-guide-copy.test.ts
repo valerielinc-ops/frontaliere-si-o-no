@@ -143,6 +143,8 @@ describe('confronto tra vecchio e nuovo frontaliere a 60’000 CHF', () => {
     }
     const note = copy['fisco.table.note'].replace(/,/g, '.');
     for (const assumption of ['5.3', '1.1', '0.7', '0.8', '1.08']) expect(note).toContain(assumption);
+    // Deduzione di coordinamento LPP 2025-2026: UFAS, importi limite del secondo pilastro.
+    expect(numbers(copy['fisco.table.note'])).toContain('26460');
   });
 
   it('il motore del calcolatore dà gli stessi netti', () => {
@@ -161,6 +163,18 @@ describe('condizioni che un frontaliere deve leggere nelle quattro lingue', () =
     const answer = html.split(/<[^>]+>/).find(text => text.includes('25/E'));
     expect(answer).toContain(DAILY[locale]);
     expect(html).toContain(MONTHLY_RATE[locale]);
+  });
+
+  it.each(LOCALES)('le sanzioni sono quelle in vigore dal D.Lgs. 87/2024, in %s', locale => {
+    // D.Lgs. 471/1997 art. 1: 120% se la dichiarazione manca, 70% se e' infedele; prima 120-240%.
+    // La risposta compare al clic, quindi nella pagina ferma si controlla la domanda e nei testi la risposta.
+    const shown = render(locale, 'faq', TaxReturnGuide).replaceAll('&#x27;', "'");
+    expect(shown).toContain(TEXTS[locale]['taxReturn.faq.q6']);
+    const answer = TEXTS[locale]['taxReturn.faq.a6'];
+    expect(answer).toContain('471/1997');
+    expect(answer).toMatch(/120\s?%[^.]*250/);
+    expect(answer).toMatch(/70\s?%/);
+    expect(answer).not.toMatch(/240\s?%/);
   });
 
   it.each(LOCALES)('pilastro 3a e riscatti portano sempre la soglia del 90%%, in %s', locale => {

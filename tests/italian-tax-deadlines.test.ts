@@ -3,6 +3,7 @@ import { HOLIDAY_CATALOGUE } from '@/build-plugins/shared/ticinoHolidaysCatalog.
 import {
   ITALIAN_TAX_DEADLINES,
   TAX_CALENDAR_YEARS,
+  localIsoDate,
   currentDeclarationYear,
   formatDeadline,
   isDeadlinePast,
@@ -77,6 +78,11 @@ describe('scadenze fiscali italiane', () => {
     expect(nextYearlyDeadline('03-31', at('2026-04-01'))).toBe('2027-03-31');
     expect(nextYearlyDeadline('12-31', at('2026-04-01'))).toBe('2026-12-31');
     expect(() => nextYearlyDeadline('31 marzo')).toThrow();
+  });
+
+  it('la data di oggi è quella di chi legge, anche poco dopo mezzanotte', () => {
+    expect(localIsoDate(new Date(2027, 0, 1, 0, 30))).toBe('2027-01-01');
+    expect(localIsoDate(new Date(2027, 11, 31, 23, 30))).toBe('2027-12-31');
   });
 
   it('il giorno della scadenza è ancora utile', () => {

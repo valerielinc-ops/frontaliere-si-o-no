@@ -48,7 +48,8 @@ export const TAX_CALENDAR_YEARS: readonly TaxCalendarYear[] = [2026, 2027];
 
 const MONTH_DAY = /^(\d{2})-(\d{2})$/;
 
-function localIsoDate(now: Date): string {
+/** Data del calendario di chi legge, non quella UTC: dopo mezzanotte in Italia sarebbe ancora ieri. */
+export function localIsoDate(now: Date): string {
  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
