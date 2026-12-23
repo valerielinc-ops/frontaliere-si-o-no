@@ -71,7 +71,7 @@ const deNsFaq: Record<string, string> = {
  'faq.questions.pension.q8': 'Wie wird der Bezug der 2. Säule besteuert?',
  'faq.questions.pension.a8': 'In der Schweiz: reduzierte Quellensteuer (ca. 5-8% im Tessin). In Italien: Besteuerung als Kapitaleinkommen zu 5% (Vorzugssatz für ausländische Vorsorge). Muss im Quadro RM des Modello Redditi deklariert werden. Die Steuergutschrift für bezahlte Schweizer Steuern ist abzugsfähig.',
  'faq.questions.daily.q1': 'Wie lange dauert die Grenzüberquerung?',
- 'faq.questions.daily.a1': 'In Stosszeiten (7:00-8:30 und 17:00-18:30): 20-60 Minuten an Hauptübergängen. Ausserhalb: 5-10 Minuten.',
+ 'faq.questions.daily.a1': 'Das hängt vom Übergang und von der Uhrzeit ab: Am längsten wartet man meist, wenn der Pendlerverkehr am Morgen ins Tessin und am späten Nachmittag zurückfliesst. Prüfen Sie vor der Abfahrt die letzte gemessene Wartezeit auf der Seite zum Grenzverkehr.',
  'faq.questions.daily.q2': 'Welcher Grenzübergang ist am schnellsten?',
  'faq.questions.daily.a2': 'Kommt auf das Ziel an. Brogeda/Chiasso für Lugano, Ponte Tresa für westliches Luganese, Stabio für Mendrisio. Echtzeit-Verkehr prüfen.',
  'faq.questions.daily.q3': 'Zug oder Auto?',
