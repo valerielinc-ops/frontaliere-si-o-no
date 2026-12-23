@@ -1118,6 +1118,12 @@ body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-
   overflow: hidden;
 }
 
+/* Once the live page is in, the emptied snapshot column leaves too: on a wide
+   screen its frame would otherwise travel from the top to under the live page. */
+body:has(#main-content.plate-auctions-main [data-dynamic-ready]) > .ft-rail-grid:has(> main.plate-auction-static) {
+  display: none;
+}
+
 /* Dynamic plate-auction surface — mobile interaction pass. The filter panel
    is deliberately part of the document flow on phones: keeping it sticky
    below the site header turns a useful search control into a persistent
