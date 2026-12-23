@@ -553,6 +553,69 @@ export function jobDetailRouteClaimsOverlap(leftClaims = [], rightClaims = []) {
   return false;
 }
 
+/**
+ * True when `key` (already normalized) is a job DETAIL route. The parser
+ * validates the route shape, the company matcher rejects company pages and the
+ * data-backed matcher rejects unknown sections and city hubs.
+ *
+ * @param {string} key
+ * @returns {boolean}
+ */
+function isServedJobDetailPath(key) {
+  const { parseJobBoardDetailPath } = getJobBoardDetailPathCore();
+  return Boolean(parseJobBoardDetailPath(key))
+    && !JOB_BOARD_COMPANY_HUB_PATH_RX.test(key.toLowerCase())
+    && getJobBoardDetailPathMatcher()(key);
+}
+
+/**
+ * Cheap proof that `normalizeServedPath(key) === key`, true for every key the
+ * deploy writes. A false answer only means "normalize it and compare".
+ */
+function isPlainlyNormalized(key) {
+  const last = key.charCodeAt(key.length - 1);
+  return key.charCodeAt(0) === 47 /* / */
+    && last > 32 && last < 127 && last !== 47
+    && !key.endsWith('/index.html');
+}
+
+/**
+ * The first-seen entries, readable only through job detail routes. The route
+ * filter runs on the path being looked up, not on the whole ledger: a crawler
+ * member asks for a few hundred paths, and classifying all 2.8 million entries
+ * first took most of the 18-21 s CPU of its slug validation (2026-12-23).
+ * The complete normalized path is the key, so lookups compare the route
+ * emitted for this job.
+ */
+class ServedDetailLedger {
+  #entries;
+
+  /** @param {Map<string, string>} entries owned by this instance from here on */
+  constructor(entries) {
+    const unnormalized = [];
+    for (const [key, date] of entries) {
+      if (!isPlainlyNormalized(key) && normalizeServedPath(key) !== key) unnormalized.push([key, date]);
+    }
+    for (const [rawKey] of unnormalized) entries.delete(rawKey);
+    for (const [rawKey, date] of unnormalized) {
+      const key = normalizeServedPath(rawKey);
+      const prev = entries.get(key);
+      if (!prev || date < prev) entries.set(key, date);
+    }
+    this.#entries = entries;
+  }
+
+  /** First date `servedPath` was served, undefined when it never was or is not a job detail route. */
+  get(servedPath) {
+    const date = this.#entries.get(servedPath);
+    return date !== undefined && isServedJobDetailPath(servedPath) ? date : undefined;
+  }
+
+  has(servedPath) {
+    return this.get(servedPath) !== undefined;
+  }
+}
+
 let ledgerCache = { path: null, index: undefined };
 
 /**
@@ -577,8 +640,8 @@ function ledgerLocation() {
  * sitemap. The ledger is `data/url-first-seen/<h>.json` (sharded: the single
  * file outgrew GitHub's 100 MB limit), written by every deploy
  * (`refresh-url-first-seen.mjs`) and monotonic; the legacy
- * `data/url-first-seen.json` is merged in while it still exists, earliest date
- * per path. `URL_FIRST_SEEN_PATH_OVERRIDE` points tests at a fixture.
+ * `data/url-first-seen.json` is read only when there is no shard directory.
+ * `URL_FIRST_SEEN_PATH_OVERRIDE` points tests at a fixture.
  *
  * A checkout without the ledger returns null and the callers fall back to the
  * conservative slice reading. A ledger that IS there but cannot be read as an
@@ -587,12 +650,13 @@ function ledgerLocation() {
  * 3,286 locale slots), which is worse than a failed step. That includes ONE
  * unreadable shard, which would flip its sixteenth of them.
  *
- * @returns {Map<string, string> | null}
+ * @returns {{ get(servedPath: string): string | undefined, has(servedPath: string): boolean } | null}
  */
 export function loadServedSlugLedger() {
   const location = ledgerLocation();
   if (ledgerCache.path === location.key && ledgerCache.index !== undefined) return ledgerCache.index;
-  const dirPresent = Boolean(location.dir) && fs.existsSync(location.dir);
+  const dirPresent = Boolean(location.dir)
+    && Boolean(fs.statSync(location.dir, { throwIfNoEntry: false })?.isDirectory());
   const legacyPresent = Boolean(location.legacyFile) && fs.existsSync(location.legacyFile);
   if (!dirPresent && !legacyPresent) {
     ledgerCache = { path: location.key, index: null };
@@ -600,32 +664,21 @@ export function loadServedSlugLedger() {
   }
   let raw;
   try {
-    raw = loadFirstSeen({ dir: location.dir, legacyFile: location.legacyFile, strict: true }).entries;
+    // The legacy file is frozen (no writer since the shards landed) and every
+    // deploy merges it into the shards, earliest date per path, so it cannot
+    // add an entry or an earlier date to a complete directory (strict: a
+    // missing shard still throws). It is parsed only when it is all there is.
+    raw = loadFirstSeen({
+      dir: location.dir,
+      legacyFile: dirPresent ? null : location.legacyFile,
+      strict: true,
+    }).entries;
   } catch (error) {
     throw new Error(`[published-slug-stability] served-URL ledger ${location.key} is present but unreadable: ${error?.message || error}`);
   }
-  // Only job DETAIL routes enter the index. The parser validates the route
-  // shape, the data-backed matcher rejects unknown sections and city hubs, and
-  // the company matcher removes company pages. Keep the complete normalized
-  // path as the key so lookups compare the route emitted for this job.
-  const index = new Map();
   // An empty present ledger is known to contain no served routes, so it needs
   // no route-core (which is absent from script-only sparse checkouts).
-  if (raw.size === 0) {
-    ledgerCache = { path: location.key, index };
-    return index;
-  }
-  const { parseJobBoardDetailPath } = getJobBoardDetailPathCore();
-  for (const [urlPath, date] of raw) {
-    const key = normalizeServedPath(urlPath);
-    if (
-      !parseJobBoardDetailPath(key)
-      || JOB_BOARD_COMPANY_HUB_PATH_RX.test(key.toLowerCase())
-      || !getJobBoardDetailPathMatcher()(key)
-    ) continue;
-    const prev = index.get(key);
-    if (!prev || String(date) < prev) index.set(key, String(date));
-  }
+  const index = raw.size === 0 ? new Map() : new ServedDetailLedger(raw);
   ledgerCache = { path: location.key, index };
   return index;
 }

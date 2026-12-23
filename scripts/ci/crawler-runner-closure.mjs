@@ -75,7 +75,7 @@ export const SHARED_DATA_PATHS = Object.freeze([
   'data/swiss-postal-code-index.json',
   'data/seco-jobroom-recovery-2026-12-04.json',
   // Registro dei path serviti: `published-slug-stability.mjs` lo legge per intero (strict) da
-  // `dedicated-crawler-common.mjs` (slugWasServed) e fonde anche il file legacy se esiste.
+  // `dedicated-crawler-common.mjs` (slugWasServed); il file legacy lo usa solo se mancano gli shard.
   'data/url-first-seen.json',
   'components/vita/TicinoCompanies.tsx',
 ]);
