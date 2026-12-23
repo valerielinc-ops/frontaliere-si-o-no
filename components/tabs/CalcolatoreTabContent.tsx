@@ -152,10 +152,6 @@ export default function CalcolatoreTabContent() {
  <>
  {onCalculatorIndex && calculatorControls}
 
- {/* Static import, no Suspense: the static page already shows this table, so
-     the first commit of the app must carry it. */}
- {onCalculatorIndex && <FiscalExamplesSection />}
-
  {/* Above-the-fold job-board onward-nav CTA (follow-up #2814; same intent as
      the static data pages' renderAboveFoldJobCta shipped in #2798). Rendered at
      FIRST PAINT — NOT behind the showDeferredHomeWidgets idle flip — right after
@@ -179,6 +175,11 @@ export default function CalcolatoreTabContent() {
  </div>
  <div className="ml-auto flex-shrink-0 text-xs font-semibold text-on-accent/70 whitespace-nowrap hidden sm:block">{t('jobBoard.homeCta.button')}</div>
  </a>
+
+ {/* Below the job-board link, which keeps its place under the calculator.
+     Static import, no Suspense: the static page already shows this table, so
+     the first commit of the app must carry it. */}
+ {onCalculatorIndex && <FiscalExamplesSection />}
 
  {onCalculatorIndex && <TicinoWithholdingPanel comparisonInputs={inputs} />}
 
