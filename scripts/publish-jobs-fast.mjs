@@ -20,6 +20,7 @@ import { dedupeListingInventoryById } from "./lib/listing-inventory-identity.mjs
 import {
   discoverFastPublishJobs,
   markFastPublishJobsPublished,
+  offerHoldFingerprint,
   readFastPublishOfferHolds,
   readFastPublishPendingHubs,
   updateFastPublishOfferHolds,
@@ -27,7 +28,8 @@ import {
 } from "./lib/jobs-fast-publish-state.mjs";
 import {
   createOfferDefects,
-  MAX_DEFECT_RENDERS,
+  MAX_DAILY_RETRIES_PER_RUN,
+  MAX_DEFECT_RENDER_MS,
   renderWithoutDefects,
   splitHeldOffers,
 } from "./lib/jobs-fast-offer-defects.mjs";
@@ -1750,8 +1752,10 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
   const selected = [];
   const skippedShards = new Set();
   let skippedOffers = 0;
+  let dailyRetries = 0;
   for (const candidate of fastBatchQueue(candidates, selected)) {
     if (selected.length >= MAX_OFFERS_PER_RUN) break;
+    if (candidate.dailyRetry && dailyRetries >= MAX_DAILY_RETRIES_PER_RUN) continue;
     const candidatePageCount = pageCountForId(candidate.id);
     const sitemapOnlyOwnershipChange =
       candidatePageCount === 0 &&
@@ -1780,6 +1784,10 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
     // that retry set without dropping durable work from this publish.
     if (expectedPageCount > MAX_PAGES_PER_RUN) break;
     selected.push(candidate);
+    if (candidate.dailyRetry) {
+      dailyRetries++;
+      console.log(`[jobs-fast] daily retry of defective offer id=${candidate.id}`);
+    }
   }
   if (history) {
     const shards = [...skippedShards].sort().map((key) => key.replace(":", "-"));
@@ -1807,10 +1815,10 @@ export async function renderFastBatchWithinCap(candidates, render, paritySampleI
   // Halving the queue-priority prefix bounds the number of renders by the
   // logarithm of the original batch size, including a final singleton attempt.
   let batch = candidates;
-  const budget = { renders: MAX_DEFECT_RENDERS };
+  const deadline = Date.now() + MAX_DEFECT_RENDER_MS;
   for (;;) {
     const rendered = await renderWithoutDefects(batch, render, {
-      routesForId, onDefect, budget, protectedId: paritySampleId,
+      routesForId, onDefect, deadline, protectedId: paritySampleId,
     });
     batch = rendered.batch;
     const { receipt } = rendered;
@@ -2371,11 +2379,14 @@ export async function runJobsFastPublish({
   const historyCap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50);
   const readHistory = cacheFastShardHistory();
   const offerHolds = await readFastPublishOfferHolds();
-  const held = splitHeldOffers(publishableDiscovered, offerHolds, Date.now());
-  if (held.waiting.length + held.exhausted.length > 0) {
-    const examples = [...held.exhausted, ...held.waiting].slice(0, 10)
+  const held = splitHeldOffers(
+    publishableDiscovered, offerHolds, Date.now(), ({ job }) => offerHoldFingerprint(job),
+  );
+  const dailyDue = held.ready.filter(({ dailyRetry }) => dailyRetry).length;
+  if (held.waiting.length + dailyDue > 0) {
+    const examples = [...held.waiting].sort((a, b) => b.attempts - a.attempts).slice(0, 10)
       .map(({ id, attempts, reason }) => `${id}[attempts=${attempts};${reason}]`);
-    console.log(`[jobs-fast] held defective offers waiting=${held.waiting.length} exhausted=${held.exhausted.length}: ${examples.join(" ")}`);
+    console.log(`[jobs-fast] held defective offers waiting=${held.waiting.length} daily_retry_due=${dailyDue}: ${examples.join(" ")}`);
   }
   let candidates = await selectBatch(held.ready, detailPagesForId, plannedHubs, {
     cap: historyCap,
@@ -2441,7 +2452,9 @@ export async function runJobsFastPublish({
     save: async (entries) => {
       if (dryRun) return;
       await updateFastPublishOfferHolds({
-        failed: entries.map((entry) => ({ ...entry, hash: selectedById.get(entry.id).hash })),
+        failed: entries.map((entry) => ({
+          ...entry, hash: offerHoldFingerprint(selectedById.get(entry.id).job),
+        })),
         remove: offerHolds.map(({ id }) => id).filter((id) => !discoveredIds.has(id)),
       });
     },
@@ -2528,7 +2541,6 @@ export async function runJobsFastPublish({
       routesForId: (id) => (expectedPagePlan.pagesById.get(id) || []).map((page) => page.path),
       onDefect: (failed) => defects.defer(failed, "render-failed"),
     });
-    await defects.flush();
     candidates = result.batch;
     let receipt = result.receipt;
     const renderedPageCount = result.pageCount;
@@ -2557,8 +2569,7 @@ export async function runJobsFastPublish({
     );
     const { offloadedDist, fallbackFile, deferredIds, deferredReasons } =
       await prepareFastJobAssets(rootDir, receipt, candidates, distDir, tempDir, dryRun);
-    defects.defer(deferredReasons, "asset-unavailable", { code: ASSET_FAILURE_CODE });
-    await defects.flush();
+    await defects.defer(deferredReasons, "asset-unavailable", { code: ASSET_FAILURE_CODE });
     let sitemapLocsForPublish = fullBuildSitemapLocs;
     const retainSitemapPathsAndPruneLinks = (nextReceipt, skippedIds, { prune = true } = {}) => {
       if (skippedIds.size === 0) return;
@@ -2695,8 +2706,7 @@ export async function runJobsFastPublish({
         readRendered: (route) => fs.readFileSync(routeToDistFile(offloadedDist, route), "utf8"),
       });
       if (movedOffers.size > 0) {
-        defects.defer(movedOffers, "route-not-published");
-        await defects.flush();
+        await defects.defer(movedOffers, "route-not-published");
         const moved = selectFastLaneWritableBatch(receipt, new Set(), scopeForRoute, movedOffers.keys());
         retainSitemapPathsAndPruneLinks(moved.receipt, moved.deferredIds);
         receipt = moved.receipt;

@@ -3,6 +3,7 @@ import {
   discoverFastPublishJobs,
   fastPublishJobFingerprint,
   markFastPublishJobsPublished,
+  offerHoldFingerprint,
   readFastPublishOfferHolds,
   readFastPublishPendingHubs,
   updateFastPublishOfferHolds,
@@ -387,6 +388,21 @@ describe("jobs-fast durable state", () => {
       expect(queued.map((row) => row.id)).toEqual(expected);
       expect(queued.filter((row) => row.recentNew).map((row) => row.id)).toEqual(expected.slice(0, 2));
     }
+  });
+
+  it("keeps the hold of a defective offer when a crawl only rewrites its bookkeeping", () => {
+    const base = job("same", 1, { validThrough: "2027-01-20T10:08:45.844Z" });
+    const recrawled = {
+      ...base,
+      validThrough: "2027-01-21T10:53:47.562Z",
+      crawlerMissStreak: 1,
+      needsRetranslation: false,
+      retranslationAttempts: 5,
+    };
+    expect(offerHoldFingerprint(recrawled)).toBe(offerHoldFingerprint(base));
+    expect(offerHoldFingerprint({ ...base, title: "Altro titolo" })).not.toBe(offerHoldFingerprint(base));
+    // The publish fingerprint must not move, or every published offer is queued again.
+    expect(fastPublishJobFingerprint(recrawled)).not.toBe(fastPublishJobFingerprint(base));
   });
 
   it("ignores volatile crawler timestamps without hiding content changes", () => {

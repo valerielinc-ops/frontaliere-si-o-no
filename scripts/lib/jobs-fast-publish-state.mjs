@@ -28,13 +28,26 @@ function stateKey(id) {
   return Buffer.from(id).toString("base64url");
 }
 
-function canonicalJobValue(value) {
-  if (Array.isArray(value)) return value.map(canonicalJobValue);
+// Fields that crawls rewrite without changing the offer (measured on 80 slice
+// pairs: validThrough alone made 1,454 of 1,910 "changed" offers). They must not
+// reset the attempts of a defective offer. They stay in the publish fingerprint:
+// removing them there would queue every published offer again.
+const HOLD_VOLATILE_FIELDS = new Set([
+  ...VOLATILE_FIELDS,
+  "validThrough",
+  "crawlerMissAt",
+  "crawlerMissStreak",
+  "needsRetranslation",
+  "retranslationAttempts",
+]);
+
+function canonicalJobValue(value, volatile = VOLATILE_FIELDS) {
+  if (Array.isArray(value)) return value.map((item) => canonicalJobValue(item, volatile));
   if (!value || typeof value !== "object") return value;
   const out = {};
   for (const key of Object.keys(value).sort()) {
-    if (VOLATILE_FIELDS.has(key)) continue;
-    out[key] = canonicalJobValue(value[key]);
+    if (volatile.has(key)) continue;
+    out[key] = canonicalJobValue(value[key], volatile);
   }
   return out;
 }
@@ -42,6 +55,13 @@ function canonicalJobValue(value) {
 export function fastPublishJobFingerprint(job) {
   return createHash("sha256")
     .update(JSON.stringify(canonicalJobValue(job)))
+    .digest("hex");
+}
+
+/** Identity of the content that failed, for the holds of defective offers. */
+export function offerHoldFingerprint(job) {
+  return createHash("sha256")
+    .update(JSON.stringify(canonicalJobValue(job, HOLD_VOLATILE_FIELDS)))
     .digest("hex");
 }
 

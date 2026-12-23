@@ -10,13 +10,19 @@
  * offer of that employer, and a single employer can fill half a batch.
  */
 export const MAX_DEFECTIVE_EMPLOYERS_PER_RUN = 3;
-/** After this many failed attempts the offer waits for its content to change. */
-export const MAX_OFFER_ATTEMPTS = 6;
+/** Waits after each failure: 1h, 2h, 4h, 8h, 16h, then one retry a day. */
 export const OFFER_RETRY_BASE_MS = 3_600_000;
-/** Extra renders one run may spend to find defective offers (log2(50) + retries). */
-export const MAX_DEFECT_RENDERS = 8;
+export const OFFER_BACKOFF_STEPS = 5;
+export const OFFER_DAILY_RETRY_MS = 86_400_000;
+/** A logo or a route can be fixed any day, so no offer is dropped; this caps the cost. */
+export const MAX_DAILY_RETRIES_PER_RUN = 2;
+/**
+ * Time one run may spend rendering again to find defective offers. Each one costs
+ * at most log2(batch) + 1 renders, about 2 minutes each for a full batch.
+ */
+export const MAX_DEFECT_RENDER_MS = 45 * 60_000;
 
-/** Next durable hold for an offer that just failed: 1h, 2h, 4h, 8h, 16h, then none. */
+/** Durable hold for an offer that just failed. */
 export function nextOfferHold(previous, { id, hash, reason }, now) {
   const attempts = previous?.hash === hash ? previous.attempts + 1 : 1;
   return {
@@ -24,49 +30,56 @@ export function nextOfferHold(previous, { id, hash, reason }, now) {
     hash,
     reason: String(reason).slice(0, 300),
     attempts,
-    nextAttemptAtMs:
-      attempts >= MAX_OFFER_ATTEMPTS ? null : now + OFFER_RETRY_BASE_MS * 2 ** (attempts - 1),
+    nextAttemptAtMs: now +
+      (attempts > OFFER_BACKOFF_STEPS ? OFFER_DAILY_RETRY_MS : OFFER_RETRY_BASE_MS * 2 ** (attempts - 1)),
   };
 }
 
-/** Holds apply only to the exact content that failed: a changed offer is retried at once. */
-export function splitHeldOffers(candidates, holds, now) {
+/**
+ * Holds apply only to the content that failed: a changed offer is retried at once.
+ * `dailyRetry` marks the offers that selectBatch admits at most
+ * MAX_DAILY_RETRIES_PER_RUN at a time.
+ */
+export function splitHeldOffers(candidates, holds, now, hashFor) {
   const byId = new Map(holds.map((hold) => [hold.id, hold]));
   const ready = [];
   const waiting = [];
-  const exhausted = [];
   for (const candidate of candidates) {
     const hold = byId.get(candidate.id);
-    if (!hold || hold.hash !== candidate.hash) ready.push(candidate);
-    else if (hold.nextAttemptAtMs === null) exhausted.push(hold);
+    if (!hold || hold.hash !== hashFor(candidate)) ready.push(candidate);
     else if (hold.nextAttemptAtMs > now) waiting.push(hold);
-    else ready.push(candidate);
+    else ready.push(hold.attempts > OFFER_BACKOFF_STEPS ? { ...candidate, dailyRetry: true } : candidate);
   }
-  return { ready, waiting, exhausted };
+  return { ready, waiting };
 }
 
-/** Collects the defects of one run. `save` runs only while the run is not systemic. */
+/**
+ * Collects the defects of one run. Each one is saved as soon as it is found, also
+ * when the run then fails: otherwise the next run would pick the same batch and
+ * fail the same way.
+ */
 export function createOfferDefects({ employerForId, save }) {
   const reasons = new Map();
-  let unsaved = [];
   return {
-    defer(defects, stage, errorProps = {}) {
+    async defer(defects, stage, errorProps = {}) {
+      const entries = [];
       for (const [id, detail] of defects) {
         if (reasons.has(id)) continue;
         reasons.set(id, detail);
-        unsaved.push({ id, reason: `${stage}: ${detail}` });
+        entries.push({ id, reason: `${stage}: ${detail}` });
         console.warn(`[jobs-fast] deferred defective offer id=${id} reason=${stage} detail=${detail}`);
+      }
+      if (entries.length === 0) return;
+      try {
+        await save(entries);
+      } catch (error) {
+        console.error(`[jobs-fast] defective offers NOT held, the next run retries them: ${error?.message || error}`);
       }
       const employers = new Set([...reasons.keys()].map((id) => employerForId(id)));
       if (employers.size > MAX_DEFECTIVE_EMPLOYERS_PER_RUN)
         throw Object.assign(new Error(
           `[jobs-fast] systemic failure: ${reasons.size} defective offers from ${employers.size} employers (limit ${MAX_DEFECTIVE_EMPLOYERS_PER_RUN}): ${[...reasons.values()].slice(0, 8).join("; ")}`,
         ), errorProps);
-    },
-    async flush() {
-      const entries = unsaved;
-      unsaved = [];
-      if (entries.length > 0) await save(entries);
     },
   };
 }
@@ -91,24 +104,26 @@ function namedCulprits(error, batch, routesForId) {
 /**
  * Render `batch`; when the render fails because of one offer, drop that offer and
  * render the rest. The culprit is the offer the error names or, failing that, the
- * one found by bisection. The original error is rethrown when it is marked
- * `failClosed`, when no healthy offer is left, or when the render budget is spent.
+ * one found by bisection. Any number of culprits can be found one after another:
+ * `onDefect` stops the search when the failure is systemic, `deadline` when it
+ * takes too long. The original error is rethrown when it is marked `failClosed`,
+ * when no healthy offer is left, or after the deadline.
  */
 export async function renderWithoutDefects(batch, render, {
   routesForId = () => [],
   protectedId,
-  budget = { renders: MAX_DEFECT_RENDERS },
-  onDefect = () => {},
+  now = Date.now,
+  deadline = now() + MAX_DEFECT_RENDER_MS,
+  onDefect = async () => {},
 } = {}) {
   let failure = null;
-  const spendRender = () => {
-    if (budget.renders <= 0) throw failure;
-    budget.renders--;
+  const renderAgain = (offers) => {
+    if (now() >= deadline) throw Object.assign(failure, { failClosed: true });
+    return render(offers);
   };
   for (;;) {
-    if (failure) spendRender();
     try {
-      return { batch, receipt: await render(batch) };
+      return { batch, receipt: failure ? await renderAgain(batch) : await render(batch) };
     } catch (error) {
       if (error?.failClosed || batch.length <= 1) throw error;
       failure = error;
@@ -119,9 +134,8 @@ export async function renderWithoutDefects(batch, render, {
       let failing = batch.length;
       while (failing - passing > 1) {
         const size = Math.floor((passing + failing) / 2);
-        spendRender();
         try {
-          await render(batch.slice(0, size));
+          await renderAgain(batch.slice(0, size));
           passing = size;
         } catch (error) {
           if (error?.failClosed) throw error;
@@ -133,7 +147,7 @@ export async function renderWithoutDefects(batch, render, {
     if (culprits.length >= batch.length || culprits.some(({ id }) => id === protectedId))
       throw failure;
     const detail = String(failure?.message || failure).slice(0, 200);
-    onDefect(new Map(culprits.map(({ id }) => [id, detail])));
+    await onDefect(new Map(culprits.map(({ id }) => [id, detail])));
     batch = batch.filter((offer) => !culprits.includes(offer));
   }
 }

@@ -4,10 +4,11 @@ import { dirname, join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createOfferDefects,
-  MAX_DEFECT_RENDERS,
+  MAX_DAILY_RETRIES_PER_RUN,
+  MAX_DEFECT_RENDER_MS,
   MAX_DEFECTIVE_EMPLOYERS_PER_RUN,
-  MAX_OFFER_ATTEMPTS,
   nextOfferHold,
+  renderWithoutDefects,
   splitHeldOffers,
 } from "../scripts/lib/jobs-fast-offer-defects.mjs";
 import {
@@ -15,6 +16,7 @@ import {
   findUnpublishedRouteChanges,
   prepareFastJobAssets,
   renderFastBatchWithinCap,
+  selectBatch,
   selectFastLaneWritableBatch,
 } from "../scripts/publish-jobs-fast.mjs";
 
@@ -127,13 +129,48 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
       const render = renderFailingOn([`offer-number-${at}`], () => new Error("cannot read properties of undefined"));
       const { batch } = await renderFastBatchWithinCap(offers(50), render);
       expect(ids(batch)).toEqual(ids(offers(50)).filter((id) => id !== `offer-number-${at}`));
-      expect(render.mock.calls.length).toBeLessThanOrEqual(1 + MAX_DEFECT_RENDERS);
+      // First render, at most six bisection steps for 50 offers, final render.
+      expect(render.mock.calls.length).toBeLessThanOrEqual(8);
     });
 
-    it("rethrows a failure that is not about one offer", async () => {
+    const unnamed = () => new Error("cannot read properties of undefined");
+    const ledger = () => {
+      const saved: string[] = [];
+      const defects = createOfferDefects({
+        employerForId: (id: string) => id,
+        save: async (entries: { id: string }[]) => { saved.push(...entries.map(({ id }) => id)); },
+      });
+      return { saved, onDefect: (found: Map<string, string>) => defects.defer(found, "render-failed") };
+    };
+
+    it("finds two unnamed culprits in the same run", async () => {
+      const bad = ["offer-number-30", "offer-number-49"];
+      const render = renderFailingOn(bad, unnamed);
+      const { saved, onDefect } = ledger();
+      const { batch } = await renderFastBatchWithinCap(offers(50), render, undefined, { onDefect });
+      expect(ids(batch)).toEqual(ids(offers(50)).filter((id) => !bad.includes(id)));
+      expect(saved).toEqual(bad);
+      // More renders than one culprit can cost: the budget grows with the culprits.
+      expect(render.mock.calls.length).toBeGreaterThan(9);
+    });
+
+    it("holds the culprits already found when the time runs out, so the next batch differs", async () => {
+      const bad = ["offer-number-30", "offer-number-49"];
+      const render = renderFailingOn(bad, unnamed);
+      const { saved, onDefect } = ledger();
+      const now = () => render.mock.calls.length * (MAX_DEFECT_RENDER_MS / 9);
+      await expect(renderWithoutDefects(offers(50), render, { onDefect, now }))
+        .rejects.toThrow("cannot read properties of undefined");
+      expect(saved).toEqual([bad[0]]);
+      expect(render.mock.calls.length).toBeLessThanOrEqual(9);
+    });
+
+    it("stops a failure that is not about single offers", async () => {
       const always = vi.fn(async () => { throw new Error("template is broken"); });
-      await expect(renderFastBatchWithinCap(offers(50), always)).rejects.toThrow("template is broken");
-      expect(always.mock.calls.length).toBeLessThanOrEqual(1 + MAX_DEFECT_RENDERS);
+      const { saved, onDefect } = ledger();
+      await expect(renderFastBatchWithinCap(offers(50), always, undefined, { onDefect }))
+        .rejects.toThrow(/systemic failure: 4 defective offers from 4 employers.*template is broken/u);
+      expect(saved).toHaveLength(MAX_DEFECTIVE_EMPLOYERS_PER_RUN + 1);
 
       const closed = vi.fn(async () => {
         throw Object.assign(new Error("sitemap allowlist mismatch /ticino/offer-number-1/"), { failClosed: true });
@@ -143,52 +180,66 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
     });
   });
 
-  it("stops the run, saving nothing, only above the declared number of employers", async () => {
+  it("stops the run only above the declared number of employers, and still holds the offers", async () => {
     const save = vi.fn();
     const defects = createOfferDefects({ employerForId: (id: string) => id.split(":")[0], save });
     // One logo can be missing on every offer of the same employer.
-    defects.defer(new Map(Array.from({ length: 24 }, (_, i) => [`acme:${i}`, "logo 404"])), "asset-unavailable");
+    await defects.defer(new Map(Array.from({ length: 24 }, (_, i) => [`acme:${i}`, "logo 404"])), "asset-unavailable");
     for (let i = 2; i <= MAX_DEFECTIVE_EMPLOYERS_PER_RUN; i++)
-      defects.defer(new Map([[`employer-${i}:1`, "logo 404"]]), "asset-unavailable");
-    expect(() => defects.defer(new Map([["one-more:1", "moved"]]), "route-not-published", { code: "x" }))
-      .toThrow(`systemic failure: ${24 + MAX_DEFECTIVE_EMPLOYERS_PER_RUN} defective offers from ${MAX_DEFECTIVE_EMPLOYERS_PER_RUN + 1} employers`);
-    expect(save).not.toHaveBeenCalled();
+      await defects.defer(new Map([[`employer-${i}:1`, "logo 404"]]), "asset-unavailable");
+    await expect(defects.defer(new Map([["one-more:1", "moved"]]), "route-not-published", { code: "x" }))
+      .rejects.toMatchObject({
+        code: "x",
+        message: expect.stringContaining(`systemic failure: ${24 + MAX_DEFECTIVE_EMPLOYERS_PER_RUN} defective offers from ${MAX_DEFECTIVE_EMPLOYERS_PER_RUN + 1} employers`),
+      });
+    expect(save).toHaveBeenLastCalledWith([{ id: "one-more:1", reason: "route-not-published: moved" }]);
     expect(console.warn).toHaveBeenCalledWith(
       "[jobs-fast] deferred defective offer id=one-more:1 reason=route-not-published detail=moved",
     );
   });
 
-  it("saves each deferral once, with its reason", async () => {
-    const save = vi.fn();
+  it("saves each deferral once and does not fail the batch when saving fails", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const save = vi.fn().mockRejectedValue(new Error("firestore unavailable"));
     const defects = createOfferDefects({ employerForId: (id: string) => id, save });
-    defects.defer(new Map([["a", "logo 404"]]), "asset-unavailable");
-    await defects.flush();
-    defects.defer(new Map([["a", "moved"]]), "route-not-published");
-    await defects.flush();
+    await defects.defer(new Map([["a", "logo 404"]]), "asset-unavailable");
+    await defects.defer(new Map([["a", "moved"]]), "route-not-published");
     expect(save.mock.calls).toEqual([[[{ id: "a", reason: "asset-unavailable: logo 404" }]]]);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining("firestore unavailable"));
   });
 
-  it("backs off, stops after the last attempt and retries at once when the content changes", () => {
+  it("backs off, then retries once a day for ever, and at once when the content changes", () => {
     const offer = { id: "a", hash: "h1", reason: "logo 404" };
+    const hashFor = ({ hash }: { hash: string }) => hash;
     let now = 0;
     let hold: ReturnType<typeof nextOfferHold> | undefined;
-    const delays: (number | null)[] = [];
-    for (let i = 0; i < MAX_OFFER_ATTEMPTS; i++) {
+    const delays: number[] = [];
+    const daily: boolean[] = [];
+    for (let i = 0; i < 8; i++) {
       hold = nextOfferHold(hold, offer, now);
-      delays.push(hold.nextAttemptAtMs === null ? null : (hold.nextAttemptAtMs - now) / HOUR);
-      const state = splitHeldOffers([offer], [hold], now);
-      expect(state.ready).toEqual([]);
-      if (hold.nextAttemptAtMs === null) {
-        expect(state.exhausted).toEqual([hold]);
-        expect(splitHeldOffers([offer], [hold], now + 1000 * HOUR).ready).toEqual([]);
-      } else {
-        now = hold.nextAttemptAtMs;
-        expect(splitHeldOffers([offer], [hold], now).ready).toEqual([offer]);
-      }
+      delays.push((hold.nextAttemptAtMs - now) / HOUR);
+      expect(splitHeldOffers([offer], [hold], hold.nextAttemptAtMs - 1, hashFor)).toEqual({ ready: [], waiting: [hold] });
+      now = hold.nextAttemptAtMs;
+      const { ready } = splitHeldOffers([offer], [hold], now, hashFor);
+      expect(ready.map(({ id }) => id)).toEqual(["a"]);
+      daily.push(ready[0].dailyRetry === true);
     }
-    expect(delays).toEqual([1, 2, 4, 8, 16, null]);
+    expect(delays).toEqual([1, 2, 4, 8, 16, 24, 24, 24]);
+    expect(daily).toEqual([false, false, false, false, false, true, true, true]);
     const changed = { ...offer, hash: "h2" };
-    expect(splitHeldOffers([changed], [hold], now).ready).toEqual([changed]);
+    expect(splitHeldOffers([changed], [hold!], 0, hashFor).ready).toEqual([changed]);
     expect(nextOfferHold(hold, changed, now).attempts).toBe(1);
+  });
+
+  it("admits a bounded number of daily retries per batch and logs them", async () => {
+    const queue = [
+      ...Array.from({ length: 10 }, (_, i) => ({ id: `stuck-${i}`, job: {}, dailyRetry: true })),
+      ...Array.from({ length: 60 }, (_, i) => ({ id: `fine-${i}`, job: {} })),
+    ];
+    const selected: { id: string }[] = await selectBatch(queue, () => 4, () => []);
+    expect(selected.filter(({ id }) => id.startsWith("stuck-")).map(({ id }) => id))
+      .toEqual(Array.from({ length: MAX_DAILY_RETRIES_PER_RUN }, (_, i) => `stuck-${i}`));
+    expect(selected).toHaveLength(50);
+    expect(console.log).toHaveBeenCalledWith("[jobs-fast] daily retry of defective offer id=stuck-0");
   });
 });
