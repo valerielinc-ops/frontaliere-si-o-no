@@ -563,7 +563,8 @@ describe('static → SPA job-board geometry — #9815', () => {
   });
 
   it('derives the static cap and centering from the hydrated job-board main contract', () => {
-    const mainClass = appSource.match(/activeTab === 'job-board'\s*\?\s*'([^']+)'/)?.[1];
+    // The menu entry also branches on this tab (#23042): take the branch that sizes <main>.
+    const mainClass = appSource.match(/activeTab === 'job-board'\s*\?\s*'([^']*!max-w-[^']*)'/)?.[1];
     const maxWidthPx = mainClass?.match(/!max-w-\[(\d+)px\]/)?.[1];
     expect(maxWidthPx, 'the job-board branch must declare a pixel max-width').toBeTruthy();
     expect(appSource).toMatch(/<main id="main-content"[^>]*mx-auto/);

@@ -7,7 +7,7 @@ describe('original content retained by orphan enrichment', () => {
   it('keeps localized requirements and posting provenance when search-only signals follow', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const start = source.indexOf(' const orphanGscData = new Map<string, OrphanEnriched>();');
-    const end = source.indexOf(' // 2. Load expired job data', start);
+    const end = source.indexOf(' // Active-page ownership maps have finished', start);
     expect(start).toBeGreaterThan(-1);
     expect(end).toBeGreaterThan(start);
     const code = ts.transpileModule(source.slice(start, end) + '\nreturn orphanGscData;', {
@@ -19,8 +19,8 @@ describe('original content retained by orphan enrichment', () => {
       postingDateSource: 'employer', descriptionByLocale: { en: 'Original source description' },
     };
     const entries = [original, { slug: original.slug, queries: ['stronger search signal'], totalImpressions: 100 }];
-    const run = new Function('jobsSeoMemContext', 'readOrphanEnriched', 'rootDir', 'hasRecordedJobIdentity', 'RETIRED_JOB_ROUTE_PATHS', 'console', code);
-    const retained = run({}, () => entries, '.', hasRecordedJobIdentity, [], { log() {} }).get(original.slug);
+    const run = new Function('jobsSeoMemContext', 'readOrphanEnriched', 'rootDir', 'hasRecordedJobIdentity', 'console', code);
+    const retained = run({}, () => entries, '.', hasRecordedJobIdentity, { log() {} }).get(original.slug);
     expect(retained).toMatchObject({
       recordedIdentity: true, requirements: original.requirements,
       requirementsByLocale: original.requirementsByLocale, postingDateSource: original.postingDateSource,
