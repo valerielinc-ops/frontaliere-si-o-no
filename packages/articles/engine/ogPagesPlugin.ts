@@ -1402,7 +1402,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
   `${localizedArticleSectionPath(indexSlug, locale)}/${slug}/`,
   articleRouteMaps,
  );
- const title = art.ogT.replace(/\s*\|\s*Frontaliere Ticino\s*$/i, '');
+ const title = articleTitleFor[locale as keyof typeof articleTitleFor](art);
  return `<li class="s-65FRzB"><a class="s-ty-PxH" href="${esc(href)}">${esc(title)}</a></li>`;
  }).join('') + crossLinks.map(link =>
  `<li class="s-65FRzB" data-related-cross-section="${esc(link.section)}"><a class="s-ty-PxH" href="${esc(link.href)}">${esc(link.title)}</a></li>`,
@@ -2106,16 +2106,7 @@ ${href}
  ].filter(Boolean).join('\n ');
 
  if (hasSpaBundle) {
- const fallbackSections = buildArticleSeoSections(
- articleBodyLocale,
- localizedTitle,
- localizedDesc,
- en.keywords,
- SECTION.name,
- );
- const bodyWordCount = countWords(bodySections.map((s) => s.html).join(' '));
  // bodySections are already-rendered HTML (headings/lists/links) from cleanupArticleBodySections;
- // fallbackSections carry plain prose paragraphs that still need escaping + <p> wrapping.
  // Pair each rendered body with its heading by stable key (bodyN, not post-filter
  // array index) — an empty body2 must not shift body3's html onto body2's heading.
  const bodyDerivedSections = bodySections.map(({ key, html }) => {
@@ -2125,15 +2116,15 @@ ${href}
  html,
  };
  });
- const fallbackDerivedSections = fallbackSections.map((section) => ({
+ // Generic prose only for an article with no body at all: a short article is
+ // published as it is, never padded (#23007). The prose still needs escaping.
+ const sectionSource = bodyDerivedSections.length
+ ? bodyDerivedSections
+ : buildArticleSeoSections(articleBodyLocale, localizedTitle, localizedDesc, en.keywords, SECTION.name)
+ .map((section) => ({
  heading: section.heading,
  html: section.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join(''),
  }));
- const sectionSource = !bodySections.length
- ? fallbackDerivedSections
- : (bodyWordCount < 360
- ? [...bodyDerivedSections, ...fallbackDerivedSections]
- : bodyDerivedSections);
  // Duplicate generic headings (bodyN, n>=3 all map to the third label)
  // collapse to a single visible <h2>; repeats keep content + aria-label (#3521).
  const articleBodyHtml = renderArticleDerivedSectionsHtml(sectionSource);

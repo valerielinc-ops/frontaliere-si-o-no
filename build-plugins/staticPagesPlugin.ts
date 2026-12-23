@@ -5979,30 +5979,21 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  { key: 'body2', text: localizedBody?.body2 },
  { key: 'body3', text: localizedBody?.body3 },
  ], { resolveHref: resolveArticleHref });
- const blogFallbackSections = buildArticleSeoSections(
- localeKey as 'it' | 'en' | 'de' | 'fr',
- seoData.ogT,
- seoData.desc,
- '',
- );
  // blogBodySections are already-rendered HTML (headings/lists/links) from cleanupArticleBodySections;
- // blogFallbackSections carry plain prose paragraphs that still need escaping + <p> wrapping.
- const bodyWordCount = blogBodySections.map((s) => s.html).join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
  // Pair each rendered body with its heading by stable key (not post-filter array
  // index) — an empty body2 must not shift body3's html onto body2's heading.
  const blogBodyDerivedSections = blogBodySections.map(({ key, html }) => ({
  heading: articleBodySectionLabel(localeKey, parseInt(key.replace(/^body/, ''), 10)),
  html,
  }));
- const blogFallbackDerivedSections = blogFallbackSections.map((section) => ({
+ // Same rule as ogPagesPlugin: generic prose only without any body (#23007).
+ const blogSectionData = blogBodyDerivedSections.length
+ ? blogBodyDerivedSections
+ : buildArticleSeoSections(localeKey as 'it' | 'en' | 'de' | 'fr', seoData.ogT, seoData.desc, '')
+ .map((section) => ({
  heading: section.heading,
  html: section.paragraphs.map((paragraph) => `<p class="s-F2hp6o">${esc(paragraph)}</p>`).join(''),
  }));
- const blogSectionData = !blogBodySections.length
- ? blogFallbackDerivedSections
- : (bodyWordCount < 360
- ? [...blogBodyDerivedSections, ...blogFallbackDerivedSections]
- : blogBodyDerivedSections);
  // Duplicate generic headings collapse to one visible <h2>; repeats keep
  // content + aria-label (#3521).
  const blogArticleHtml = renderArticleDerivedSectionsHtml(blogSectionData, { sectionClass: 's-Zua2Uq', headingClass: 's-pIiivc' });
