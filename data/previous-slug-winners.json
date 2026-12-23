@@ -678,7 +678,7 @@
     "winnerJobIdentifier": "emil-frey-653e3ae8dd1d",
     "winnerCanonical": "body-painter-body-painter-emil-frey-safenwil",
     "decidedAt": "2026-10-31T00:00:00.000Z",
-    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-22T00:00:00.000Z",
     "score": 0.4286,
     "candidatesCount": 1,
     "canton": "AG"
@@ -1551,7 +1551,7 @@
     "winnerJobIdentifier": "emil-frey-653e3ae8dd1d",
     "winnerCanonical": "peintre-en-corps-peintre-en-corps-emil-frey-safenwil",
     "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-22T00:00:00.000Z",
     "score": 0.375,
     "candidatesCount": 2,
     "canton": "AG"
@@ -2586,7 +2586,7 @@
     "winnerJobIdentifier": "emil-frey-653e3ae8dd1d",
     "winnerCanonical": "carrozzere-lackiere-emil-frey-safenwil",
     "decidedAt": "2026-10-31T00:00:00.000Z",
-    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-22T00:00:00.000Z",
     "score": 0.4286,
     "candidatesCount": 1,
     "canton": "AG"
@@ -8774,6 +8774,15 @@
     "candidatesCount": 2,
     "canton": "BE"
   },
+  "BE::de::segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen": {
+    "winnerJobIdentifier": "upd-5b73364654e2",
+    "winnerCanonical": "arztsekretarin-arztsekretar-upd-munsingen",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.2,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::de::seller-denner-ag-allschwil-5b4844": {
     "winnerJobIdentifier": "company-1remei",
     "winnerCanonical": "verkaufer-in-denner-ag-rubigen",
@@ -9487,7 +9496,7 @@
   },
   "BE::en::allgemeinmediziner-in-50-bis-100-swiss-medical-network": {
     "winnerJobIdentifier": "company-cxfpyp",
-    "winnerCanonical": "general-practitioners-50-to-100-swiss-medical-network-ittigen",
+    "winnerCanonical": "professionisti-generali-50-100-swiss-medical-network-ittigen-c63060d23d",
     "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.4167,
@@ -9740,7 +9749,7 @@
   "BE::en::fahrzeugmechaniker-in-bls-ag-bonigen": {
     "winnerJobIdentifier": "bls-cddd130f88d4",
     "winnerCanonical": "vehicle-mechanic-in-bls-ag-bonigen",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.5714,
     "candidatesCount": 2,
@@ -9875,7 +9884,7 @@
   "BE::en::kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh": {
     "winnerJobIdentifier": "michel-gruppe-ag-e67bba77f50e",
     "winnerCanonical": "summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1,
     "candidatesCount": 2,
@@ -10426,6 +10435,15 @@
     "winnerCanonical": "scientific-officer-armed-forces-relations-swiss-armed-forces-vtg-bern",
     "decidedAt": "2026-10-14T00:00:00.000Z",
     "lastSeenAt": "2026-11-22T00:00:00.000Z",
+    "score": 0.6,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
+  "BE::en::segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen": {
+    "winnerJobIdentifier": "upd-5b73364654e2",
+    "winnerCanonical": "medical-secretary-medical-secretary-universitare-psychiatrische-dienste-bern-upd-munsingen",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.6,
     "candidatesCount": 2,
     "canton": "BE"
@@ -11305,10 +11323,10 @@
   },
   "BE::fr::allgemeinmediziner-in-50-bis-100-swiss-medical-network": {
     "winnerJobIdentifier": "company-cxfpyp",
-    "winnerCanonical": "omnipraticiens-50-a-100-swiss-medical-network-ittigen",
+    "winnerCanonical": "professionisti-generali-50-100-swiss-medical-network-ittigen-c63060d23d",
     "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
-    "score": 0.4545,
+    "score": 0.4167,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -11558,7 +11576,7 @@
   "BE::fr::fahrzeugmechaniker-in-bls-ag-bonigen": {
     "winnerJobIdentifier": "bls-cddd130f88d4",
     "winnerCanonical": "mecanicien-automobile-bls-ag-bonigen",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.4286,
     "candidatesCount": 2,
@@ -11756,7 +11774,7 @@
   "BE::fr::kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh": {
     "winnerJobIdentifier": "michel-gruppe-ag-e67bba77f50e",
     "winnerCanonical": "ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.0909,
     "candidatesCount": 2,
@@ -12210,6 +12228,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.6,
     "candidatesCount": 1,
+    "canton": "BE"
+  },
+  "BE::fr::segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen": {
+    "winnerJobIdentifier": "upd-5b73364654e2",
+    "winnerCanonical": "secretaire-medical-secretaire-medical-universitare-psychiatrische-dienste-bern-upd-munsingen",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.6,
+    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::fr::selbstbestimmt-pflegen-ohne-klingelstress-spitex-pfleghelferin-ags-20-60-senevita-be-muri": {
@@ -13337,6 +13364,15 @@
     "candidatesCount": 2,
     "canton": "BE"
   },
+  "BE::it::bau-projektleiter-in-80-100-gim-architekten-bern": {
+    "winnerJobIdentifier": "gim-architekten-1000e4391ccd",
+    "winnerCanonical": "bau-projektleiter-in-80-100-gim-architekten-ag-bern",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.8889,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::it::bauleiter-in-elektro-alle-bkw-ch": {
     "winnerJobIdentifier": "bkw-df12cb505aa2",
     "winnerCanonical": "direttore-trice-lavori-elektro-alle-bkw-nidau",
@@ -14447,7 +14483,7 @@
   "BE::it::fahrzeugmechaniker-in-bls-ag-bonigen": {
     "winnerJobIdentifier": "bls-cddd130f88d4",
     "winnerCanonical": "meccanico-del-veicolo-bls-ag-bonigen",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.375,
     "candidatesCount": 2,
@@ -14455,10 +14491,10 @@
   },
   "BE::it::fahrzeugmechaniker-in-bls-ch": {
     "winnerJobIdentifier": "bls-cddd130f88d4",
-    "winnerCanonical": "fahrzeugmechaniker-in-bls-ag-bonigen",
+    "winnerCanonical": "meccanico-del-veicolo-bls-ag-bonigen",
     "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
-    "score": 0.5,
+    "score": 0.1111,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -14482,10 +14518,10 @@
   },
   "BE::it::filialleiter-in-in-ausbildung-denner-2": {
     "winnerJobIdentifier": "denner-7a1cbe9328eb",
-    "winnerCanonical": "filialleiter-in-in-ausbildung-denner-ittigen",
+    "winnerCanonical": "direttore-direttrice-di-filiale-in-formazione-denner-ittigen",
     "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
-    "score": 0.6667,
+    "score": 0.1818,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -16875,12 +16911,12 @@
     "canton": "BE"
   },
   "BE::it::segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen": {
-    "winnerJobIdentifier": "upd-5b73364654e2",
-    "winnerCanonical": "segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen-0811844231",
+    "winnerJobIdentifier": "upd-c567a761a714",
+    "winnerCanonical": "segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen-572470ffda",
     "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.8889,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::it::seifenburstenmasseur-in-bernaqua-bern-brunnen": {
@@ -25352,6 +25388,15 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
+  "LU::en::automatiker-in-fur-langfristige-festanstellung-in-internationalem-betrieb-luzern-luzern": {
+    "winnerJobIdentifier": "fachkraft-dfdaec8641b9",
+    "winnerCanonical": "automation-technician-for-long-term-permanent-employment-in-an-international-company-fachkraft-ch-gmbh-luzern",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.0952,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::en::automatiker-in-mit-sps-kenntnissen-fur-industrielle-instandhaltung-hochdorf-luzern": {
     "winnerJobIdentifier": "stellentreff-2925bc7de8c1",
     "winnerCanonical": "automation-technician-with-plc-knowledge-for-industrial-maintenance-stellentreff-ag-hochdorf-luzern",
@@ -25553,7 +25598,7 @@
   "LU::en::fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-100-senevita-lu-luzern": {
     "winnerJobIdentifier": "senevita-4068e8a43bb6",
     "winnerCanonical": "professional-health-in-monthly-or-hourly-wages-up-to-100-senevita-casa-luzern-senevita-casa-unterwalden",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1304,
     "candidatesCount": 2,
@@ -26594,6 +26639,15 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
+  "LU::fr::automatiker-in-fur-langfristige-festanstellung-in-internationalem-betrieb-luzern-luzern": {
+    "winnerJobIdentifier": "fachkraft-dfdaec8641b9",
+    "winnerCanonical": "technicien-en-automatisation-pour-un-emploi-permanent-de-longue-duree-dans-une-entreprise-internationale-fachkraft-ch",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::fr::automatiker-in-mit-sps-kenntnissen-fur-industrielle-instandhaltung-hochdorf-luzern": {
     "winnerJobIdentifier": "stellentreff-2925bc7de8c1",
     "winnerCanonical": "automaticien-ne-avec-des-connaissances-en-api-pour-la-maintenance-industrielle-stellentreff-ag-hochdorf-luzern",
@@ -26768,7 +26822,7 @@
   "LU::fr::fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-100-senevita-lu-luzern": {
     "winnerJobIdentifier": "senevita-4068e8a43bb6",
     "winnerCanonical": "sante-professionnelle-en-salaire-mensuel-ou-horaire-jusqu-a-100-senevita-casa-luzern-senevita-casa-unterwalden",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1304,
     "candidatesCount": 2,
@@ -30977,6 +31031,15 @@
     "candidatesCount": 4,
     "canton": "LU"
   },
+  "NE::de::carpenter-m-f-h2r-sa-neuchatel": {
+    "winnerJobIdentifier": "h2r-ch-aba672d4ba0a",
+    "winnerCanonical": "zimmermann-m-w-h2r-sa-neuchatel",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.5,
+    "candidatesCount": 2,
+    "canton": "NE"
+  },
   "NE::de::data-center-technician-switzerland-la-chaux-de-fonds-on-site-reboot-monkey-la-chaux-de-fon-2": {
     "winnerJobIdentifier": "reboot-monkey-b1af17f5414a",
     "winnerCanonical": "data-center-techniker-schweiz-la-chaux-de-fonds-vor-ort-reboot-monkey-la-chaux-de-fonds",
@@ -31083,6 +31146,15 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.4706,
     "candidatesCount": 1,
+    "canton": "NE"
+  },
+  "NE::fr::carpenter-m-f-h2r-sa-neuchatel": {
+    "winnerJobIdentifier": "h2r-ch-9c8eef3904dd",
+    "winnerCanonical": "charpentier-h-f-h2r-sa-neuchatel",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.5,
+    "candidatesCount": 2,
     "canton": "NE"
   },
   "NE::fr::data-center-technician-switzerland-la-chaux-de-fonds-on-site-reboot-monkey-la-chaux-de-fon-2": {
@@ -31196,7 +31268,7 @@
   "NE::it::carpenter-m-f-h2r-sa-neuchatel": {
     "winnerJobIdentifier": "h2r-ch-9c8eef3904dd",
     "winnerCanonical": "carpenter-m-f-h2r-sa-neuchatel-7c3016de66",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.8571,
     "candidatesCount": 2,
@@ -35994,7 +36066,7 @@
     "winnerJobIdentifier": "hoch-health-8239ecf0cf81",
     "winnerCanonical": "apprendistato-come-fachperson-hotellerie-hauswirtschaft-cfc-hoch-health-ostschweiz-uznach",
     "decidedAt": "2026-12-19T00:00:00.000Z",
-    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-22T00:00:00.000Z",
     "score": 0.3333,
     "candidatesCount": 1,
     "canton": "SG"
@@ -39386,7 +39458,7 @@
   "SO::en::mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9": {
     "winnerJobIdentifier": "okjob-f8e1ccc9fd52",
     "winnerCanonical": "feed-production-employee-100-ok-job-sa-succursale-di-mendrisio-soleure-f8e1ccc9",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.5625,
     "candidatesCount": 2,
@@ -40061,7 +40133,7 @@
   "SO::fr::mitarbeiter-in-futtermittelproduktion-100-ok-job-sa-succursale-di-mendrisio-4500-soleure-f8e1ccc9": {
     "winnerJobIdentifier": "okjob-f8e1ccc9fd52",
     "winnerCanonical": "employe-de-production-d-aliments-pour-animaux-a-100-ok-job-sa-succursale-di-mendrisio-soleure-f8e1ccc9",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.4286,
     "candidatesCount": 2,
@@ -46379,7 +46451,7 @@
   "TI::de::consulente-previdenziale-vbv-profilo-vita-zona-massagno-convit-massagno": {
     "winnerJobIdentifier": "convit-35f87a6a86d3",
     "winnerCanonical": "prevident-consultant-karrierewechsel-zone-massagno-convit-holding-gmbh-massagno",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1429,
     "candidatesCount": 2,
@@ -46739,7 +46811,7 @@
   "TI::en::consulente-previdenziale-vbv-profilo-vita-zona-massagno-convit-massagno": {
     "winnerJobIdentifier": "convit-35f87a6a86d3",
     "winnerCanonical": "prevident-consultant-career-change-zone-massagno-convit-holding-gmbh-massagno",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1333,
     "candidatesCount": 2,
@@ -47135,7 +47207,7 @@
   "TI::fr::consulente-previdenziale-vbv-profilo-vita-zona-massagno-convit-massagno": {
     "winnerJobIdentifier": "convit-35f87a6a86d3",
     "winnerCanonical": "consultant-precedent-changement-de-carriere-zone-massagno-convit-holding-gmbh-massagno",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.125,
     "candidatesCount": 2,
@@ -47451,7 +47523,7 @@
     "winnerJobIdentifier": "aldi-suisse-99289e3c5b3f",
     "winnerCanonical": "apprendista-nel-commercio-al-dettaglio-m-f-x-aldi-suisse-agno-df35b42c06",
     "decidedAt": "2026-10-15T00:00:00.000Z",
-    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-22T00:00:00.000Z",
     "score": 0.7692,
     "candidatesCount": 1,
     "canton": "TI"
@@ -47820,7 +47892,7 @@
     "winnerJobIdentifier": "convit-19a100172bd3",
     "winnerCanonical": "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
     "decidedAt": "2026-10-30T00:00:00.000Z",
-    "lastSeenAt": "2026-12-22T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.2174,
     "candidatesCount": 4,
     "canton": "TI"
@@ -47847,7 +47919,7 @@
     "winnerJobIdentifier": "convit-782719a2ffcb",
     "winnerCanonical": "consulente-previdenziale-cambio-di-carriera-zona-massagno-convit-holding-gmbh-massagno-51b42deaaf",
     "decidedAt": "2026-10-12T00:00:00.000Z",
-    "lastSeenAt": "2026-12-22T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.7273,
     "candidatesCount": 2,
     "canton": "TI"
@@ -47901,7 +47973,7 @@
     "winnerJobIdentifier": "convit-cdf168c2d43b",
     "winnerCanonical": "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
     "decidedAt": "2026-10-12T00:00:00.000Z",
-    "lastSeenAt": "2026-12-22T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.3529,
     "candidatesCount": 2,
     "canton": "TI"
@@ -47991,7 +48063,7 @@
     "winnerJobIdentifier": "convit-0ba4fc14f88e",
     "winnerCanonical": "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
     "decidedAt": "2026-10-12T00:00:00.000Z",
-    "lastSeenAt": "2026-12-22T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.2083,
     "candidatesCount": 2,
     "canton": "TI"
@@ -50004,12 +50076,12 @@
     "canton": "VD"
   },
   "VD::it::assc-assistant-e-en-soins-et-sante-communautaire-clinique-de-montchoisi": {
-    "winnerJobIdentifier": "clinique-de-montchoisi-2360b7193f9b",
-    "winnerCanonical": "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne",
-    "decidedAt": "2026-12-22T00:00:00.000Z",
+    "winnerJobIdentifier": "clinique-de-montchoisi-b360f26cac5f",
+    "winnerCanonical": "assc-assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne-78b5710ad6",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
-    "score": 0.2941,
-    "candidatesCount": 2,
+    "score": 0.2778,
+    "candidatesCount": 1,
     "canton": "VD"
   },
   "VD::it::assistant-e-social-e-100-cdd-evam-vaud-ch": {
@@ -52130,7 +52202,7 @@
   "ZG::en::sachbearbeiter-in-treuhand-pantr-gmbh-zug-zug-cc26061141df": {
     "winnerJobIdentifier": "pantr-ch-92e10c274458",
     "winnerCanonical": "fiduciary-services-clerk-pantr-gmbh-zug-92e10c274458",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.2727,
     "candidatesCount": 2,
@@ -52164,11 +52236,11 @@
     "canton": "ZG"
   },
   "ZG::en::stv-filialleiter-in-denner": {
-    "winnerJobIdentifier": "denner-88409b012784",
-    "winnerCanonical": "stv-filialleiter-in-denner-baar",
+    "winnerJobIdentifier": "denner-4ed5cf5b32c4",
+    "winnerCanonical": "stv-branch-manager-in-denner-ag-zug",
     "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
-    "score": 0.8,
+    "score": 0.375,
     "candidatesCount": 2,
     "canton": "ZG"
   },
@@ -52301,7 +52373,7 @@
   "ZG::fr::sachbearbeiter-in-treuhand-pantr-gmbh-zug-zug-cc26061141df": {
     "winnerJobIdentifier": "pantr-ch-92e10c274458",
     "winnerCanonical": "collaborateur-trice-en-fiduciaire-pantr-gmbh-zug-92e10c274458",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.25,
     "candidatesCount": 2,
@@ -52326,11 +52398,11 @@
     "canton": "ZG"
   },
   "ZG::fr::stv-filialleiter-in-denner": {
-    "winnerJobIdentifier": "denner-88409b012784",
-    "winnerCanonical": "stv-filialleiter-in-denner-baar",
+    "winnerJobIdentifier": "denner-4ed5cf5b32c4",
+    "winnerCanonical": "directeur-de-succursale-stv-in-denner-ag-zug",
     "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
-    "score": 0.8,
+    "score": 0.3333,
     "candidatesCount": 2,
     "canton": "ZG"
   },
@@ -54836,6 +54908,15 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
+  "ZH::de::vendeur-se-m-w-d-aldi-suisse-bubendorf": {
+    "winnerJobIdentifier": "aldi-suisse-642b1b1da8fb",
+    "winnerCanonical": "mitarbeiter-verkauf-m-w-d-aldi-suisse-xk73dg",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.4545,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::de::vendeur-se-m-w-d-aldi-suisse-kreuzlingen-tagerwilerstrasse": {
     "winnerJobIdentifier": "aldi-suisse-642b1b1da8fb",
     "winnerCanonical": "mitarbeiter-verkauf-m-w-d-aldi-suisse",
@@ -56972,7 +57053,7 @@
   "ZH::en::mandatsleiter-in-treuhand-pantr-gmbh-zurich-zurich-dacb242c0406": {
     "winnerJobIdentifier": "pantr-ch-0a2d75aec633",
     "winnerCanonical": "fiduciary-services-mandate-manager-pantr-gmbh-zurich-0a2d75aec633",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.25,
     "candidatesCount": 2,
@@ -58179,6 +58260,15 @@
     "winnerJobIdentifier": "aldi-suisse-c9754e21ee2a",
     "winnerCanonical": "sales-associate-m-w-d-aldi-suisse-zurich-76da52",
     "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.4167,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::en::vendeur-se-m-w-d-aldi-suisse-bubendorf": {
+    "winnerJobIdentifier": "aldi-suisse-c9754e21ee2a",
+    "winnerCanonical": "sales-associate-m-w-d-aldi-suisse-zurich-76da52",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.4167,
     "candidatesCount": 2,
@@ -60419,7 +60509,7 @@
   "ZH::fr::mandatsleiter-in-treuhand-pantr-gmbh-zurich-zurich-dacb242c0406": {
     "winnerJobIdentifier": "pantr-ch-0a2d75aec633",
     "winnerCanonical": "responsable-de-mandats-fiduciaires-pantr-gmbh-zurich-0a2d75aec633",
-    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.25,
     "candidatesCount": 2,
@@ -61509,6 +61599,15 @@
     "winnerJobIdentifier": "aldi-suisse-c9754e21ee2a",
     "winnerCanonical": "vendeur-se-m-w-d-aldi-suisse-zurich-76da52",
     "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.7,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::fr::vendeur-se-m-w-d-aldi-suisse-bubendorf": {
+    "winnerJobIdentifier": "aldi-suisse-c9754e21ee2a",
+    "winnerCanonical": "vendeur-se-m-w-d-aldi-suisse-zurich-76da52",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.7,
     "candidatesCount": 2,
@@ -70254,12 +70353,12 @@
     "canton": "ZH"
   },
   "ZH::it::vendita-prodotti-freschi-coop-genossenschaft-winterthur": {
-    "winnerJobIdentifier": "company-9evpml",
-    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-winterthur-af5a13921b",
-    "decidedAt": "2026-12-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-19T00:00:00.000Z",
+    "winnerJobIdentifier": "company-b1fvvr",
+    "winnerCanonical": "vendita-prodotti-freschi-coop-genossenschaft-winterthur-f7eb2455f5",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.8571,
-    "candidatesCount": 2,
+    "candidatesCount": 3,
     "canton": "ZH"
   },
   "ZH::it::venditore-di-prodotti-freschi-coop-genossenschaft-zurich": {
@@ -70281,12 +70380,12 @@
     "canton": "ZH"
   },
   "ZH::it::venditore-seller-backwerk-24-6-h-valora-group-zurich": {
-    "winnerJobIdentifier": "valora-96cd9200b81a",
-    "winnerCanonical": "venditore-seller-backwerk-24-6-h-valora-group-zurich-e006692888",
-    "decidedAt": "2026-12-22T00:00:00.000Z",
-    "lastSeenAt": "2026-12-22T00:00:00.000Z",
+    "winnerJobIdentifier": "valora-c689c73821aa",
+    "winnerCanonical": "venditore-seller-backwerk-24-6-h-valora-group-zurich-442cfed064",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.9,
-    "candidatesCount": 2,
+    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::verkaufer-in-abendaushilfe-genossenschaft-migros-zurich": {
