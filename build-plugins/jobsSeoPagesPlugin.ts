@@ -127,6 +127,7 @@ import {
  jobsSeoHtmlCacheKey,
 } from './shared/jobsSeoHtmlCache';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import { HUB_DEMAND_LINKS_SLOT } from './shared/hubDemandLinks';
 import { hasClusterStopwordLead } from './shared/searchSlugStopwords';
 import { isExpiredJobDemandIndexable } from './shared/expiredJobIndexPolicy';
 import {
@@ -13697,6 +13698,8 @@ ${staticAnalyticsHtml}
        subPageNav,
        cantonListSection,
        listingGrid,
+       // The hub's pages people search for, filled by hubDemandLinksPlugin.
+       HUB_DEMAND_LINKS_SLOT,
        // BFS-depth closure — link Phase 8a sub-pages from the canton hub
        // (top cities, top categories, editorial slot pages). Empty string
        // when canton === AGGREGATE_KEY. Sits

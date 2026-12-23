@@ -149,6 +149,7 @@ async function main() {
       queries: gscResult.queries || {},
       orphanQueries: gscResult.orphanQueries || [],
       pages: gscResult.pages || {},
+      pageClicks: gscResult.pageClicks || {},
       ...(gscResult.error ? { error: gscResult.error } : {}),
     },
     ga4: {

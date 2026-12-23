@@ -100,8 +100,8 @@ describe('fetchGscQueries', () => {
     };
     const pageRows = {
       rows: [
-        { keys: ['https://frontaliereticino.ch/cerca-lavoro-ticino/'], impressions: 80 },
-        { keys: ['/cerca-lavoro-ticino/ricerca-infermiere/'], impressions: 3 },
+        { keys: ['https://frontaliereticino.ch/cerca-lavoro-ticino/'], impressions: 80, clicks: 5 },
+        { keys: ['/cerca-lavoro-ticino/ricerca-infermiere/'], impressions: 3, clicks: 0 },
         { keys: ['/cerca-lavoro-ticino/zero-imp/'], impressions: 0 }, // dropped (<1)
       ],
     };
@@ -130,6 +130,8 @@ describe('fetchGscQueries', () => {
     expect(result.pages['/cerca-lavoro-ticino/ricerca-infermiere/']).toBe(3);
     // zero-impression rows are dropped
     expect(result.pages['/cerca-lavoro-ticino/zero-imp/']).toBeUndefined();
+    // clicks in their own map, only for pages that have some
+    expect(result.pageClicks).toEqual({ '/cerca-lavoro-ticino/': 5 });
   });
 
   it('isolates a Pass 3 failure: preserves Pass 1+2 results and surfaces the error', async () => {
