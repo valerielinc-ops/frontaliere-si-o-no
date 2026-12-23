@@ -11,13 +11,14 @@ La VM sta in `europe-west8-c` (c3-highmem-8 spot). Bucket, registro immagini e j
 `europe-west6`. La VM di Zurigo non si cancella: resta spenta finche' due ondate vere a Milano non sono verdi.
 - **Ritorno immediato**: `CRAWLER_VM_ZONE=europe-west6-a infra/crawler-runner/vm/provision.sh` ripunta i due
   Scheduler; il ripiego si spegne da solo, perche' dipende dalla zona (`boot.sh` la passa in `VM_ZONE`).
-- **Siti che rifiutano l'IP italiano**: nessun elenco. Il launcher segnala i membri che insieme sono falliti,
-  hanno un rifiuto di rete nel log e hanno annunci pubblicati (`scripts/lib/crawler-egress-suspects.mjs`);
-  `run-wave.mjs` rilancia dal job `crawler-wave` solo quelli (`--tasks 1`, `WAVE_MODE=commit`, una volta per
-  gruppo e per ondata) e lo scrive nello stato dell'ondata (`groups.NN.egressFallback`).
-  `"egressFallback": false` in `config.json` lo spegne.
+- **Siti che rifiutano l'IP italiano**: nessun elenco. Il launcher segnala un membro in due casi
+  (`scripts/lib/crawler-egress-suspects.mjs`): e' fallito con un rifiuto di rete nel log e ha annunci
+  pubblicati; oppure, qualunque sia l'uscita, non ha letto annunci o ne ha letti meta' o meno di quelli
+  dell'ultimo giro accettato. `run-wave.mjs` rilancia dal job `crawler-wave` solo quei membri (`--tasks 1`,
+  `WAVE_MODE=commit`, `SITE_CODE_COMMIT` dell'ondata, una volta per gruppo e per ondata) e lo scrive nello
+  stato dell'ondata (`groups.NN.egressFallback`). `"egressFallback": false` in `config.json` lo spegne.
 - **Costo noto**: un membro bloccato fa comunque il suo tentativo a Milano (per `stadt-zuerich` fino al
-  watchdog di 1800 s) e un membro rotto anche dalla Svizzera viene rilanciato a ogni ondata in cui fallisce.
+  watchdog di 1800 s) e un membro rotto o calato anche dalla Svizzera viene rilanciato lo stesso.
 - **Prima misura** (ondata shadow del 23-12, 7 gruppi): da `www.stadt-zuerich.ch` nessuna risposta e da
   `locarnofestival.ch` 403 sul robots.txt, entrambi raggiungibili da un datacenter di Zurigo.
 
@@ -33,7 +34,7 @@ Cloud Run Jobs a 2 vCPU / 8Gi: 0,187/h. A parita' di risorse la VM costa circa 5
    DENTRO l'immagine, col socket di docker (Engine API, nessun CLI).
 3. `run-wave.mjs` decide (`decideWave`): nuova ondata (finestre 09:00–09:59 e 21:00–21:59 UTC, gap minimo 11 h),
    ripresa di un'ondata incompleta piu' giovane di 8 h (retry), oppure niente. Poi lancia i gruppi con
-   concorrenza K (`groupConcurrency`, 7 in `config.json`), piu' lunghi per primi (durate dell'ultima ondata in
+   concorrenza K (`groupConcurrency`, 5 in `config.json`), piu' lunghi per primi (durate dell'ultima ondata in
    `vm/stats.json`), ciascuno `--memory` (9g da `config.json`, senza swap), timeout 21000 s, parallelismo dei membri 6
    (`CRAWLER_RUNNER_MAX_PARALLEL_CAP`, come il job Cloud Run; con 8 membri e 7g il gruppo 23 del 15-12 e' andato in OOM) e `JOBS_AI_LOCALIZATION_TIME_BUDGET_MS=300000` come sul job.
 4. Finito l'ultimo gruppo (o a orchestratore uscito per qualunque motivo) `boot.sh` esegue `shutdown -h now`.

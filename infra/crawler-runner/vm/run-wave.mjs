@@ -99,7 +99,7 @@ export function buildConfig(fileConfig = {}, overrides = {}) {
   merged.groups = normalizeGroups(merged.groups);
   if (!IMAGE_RE.test(String(merged.image))) throw new Error('image deve essere un riferimento per digest (…@sha256:<64 hex>)');
   if (!['shadow', 'commit'].includes(merged.mode)) throw new Error(`mode non valido: ${merged.mode}`);
-  if (!Number.isInteger(merged.groupConcurrency) || merged.groupConcurrency < 1 || merged.groupConcurrency > 8) throw new Error('groupConcurrency deve essere un intero 1..8');
+  if (!Number.isInteger(merged.groupConcurrency) || merged.groupConcurrency < 1 || merged.groupConcurrency > 6) throw new Error('groupConcurrency deve essere un intero 1..6');
   if (!ZONE_RE.test(String(merged.zone))) throw new Error(`zone non valida: ${merged.zone}`);
   if (!MEMORY_RE.test(String(merged.memory))) throw new Error(`memory non valida: ${merged.memory}`);
   for (const key of ['groupTimeoutSeconds', 'maxVmSeconds', 'maxAttemptsPerGroup', 'resumeWithinHours', 'minWaveGapHours']) {
@@ -367,9 +367,11 @@ export async function metadataToken(fetchImpl = fetch) {
  * Rilancia dal job Cloud Run svizzero i soli membri indicati di un gruppo (`--tasks 1`). Non aspetta la
  * fine: l'esecuzione ha lease, commit, ledger e segnalazioni proprie, come ogni lancio mirato.
  */
-export async function runSwissFallback({ group, members, config, fetchImpl = fetch, token = () => metadataToken(fetchImpl) }) {
+export async function runSwissFallback({ group, members, config, siteCommit, fetchImpl = fetch, token = () => metadataToken(fetchImpl) }) {
   const { job, region } = config.egressFallback;
-  const env = { ...config.env, WAVE_MODE: 'commit', GROUP_OVERRIDE: group, CRAWLER_RUNNER_ONLY_MEMBERS: members.join(',') };
+  // Lo stesso codice del sito dell'ondata, non l'ultimo main: i due lati scrivono gli stessi dati.
+  if (!COMMIT_RE.test(String(siteCommit))) throw new Error('commit del sito dell’ondata sconosciuto: nessun lancio');
+  const env = { ...config.env, WAVE_MODE: 'commit', GROUP_OVERRIDE: group, CRAWLER_RUNNER_ONLY_MEMBERS: members.join(','), SITE_CODE_COMMIT: siteCommit };
   const response = await fetchImpl(`https://run.googleapis.com/v2/projects/${config.project}/locations/${region}/jobs/${job}:run`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
@@ -750,17 +752,17 @@ async function runBoot({ env, deps, recorder, startedMs }) {
         seconds: result.seconds, endedAt: new Date().toISOString(), code: classification.code, ...measures,
       });
       if (classification.status === 'failed') entry.failure = classification.summary;
+      await gcs.put(`vm/waves/${waveId}/logs/${group}.log`, result.logText, 'text/plain').catch((error) => log('log-non-caricato', { group, error: error.message }));
+      if (!siteCommit) {
+        siteCommit = (await (deps.readWaveDoc ?? readWaveDoc)({ project: config.project, waveId }))?.siteCodeCommit ?? null;
+        if (siteCommit) state.siteCodeCommit = siteCommit;
+      }
       // Un solo lancio per gruppo e per ondata; in shadow e su una lease occupata non parte niente.
       if (egressFallbackActive(effective) && effective.mode === 'commit' && classification.status !== 'deferred'
         && entry.egressSuspects?.length && !entry.egressFallback?.launched) {
-        entry.egressFallback = await (deps.runSwissFallback ?? runSwissFallback)({ group, members: entry.egressSuspects, config: effective })
+        entry.egressFallback = await (deps.runSwissFallback ?? runSwissFallback)({ group, members: entry.egressSuspects, config: effective, siteCommit })
           .catch((error) => ({ launched: false, members: entry.egressSuspects, error: error.message }));
         log('ripiego-svizzero', { group, ...entry.egressFallback });
-      }
-      await gcs.put(`vm/waves/${waveId}/logs/${group}.log`, result.logText, 'text/plain').catch((error) => log('log-non-caricato', { group, error: error.message }));
-      if (!siteCommit) {
-        siteCommit = (await readWaveDoc({ project: config.project, waveId }))?.siteCodeCommit ?? null;
-        if (siteCommit) state.siteCodeCommit = siteCommit;
       }
       if (classification.report) {
         entry.report = await reportFault({ group, waveId, config: effective, docker, hostState, result, classification, siteCommit })

@@ -48,7 +48,7 @@ describe('configurazione della VM crawler', () => {
   it('fissa il regime di produzione nel file di configurazione', () => {
     const fileConfig = JSON.parse(fs.readFileSync(new URL('../infra/crawler-runner/vm/config.json', import.meta.url), 'utf8'));
     expect(fileConfig).toMatchObject({
-      groupConcurrency: 7,
+      groupConcurrency: 5,
       env: { CRAWLER_RUNNER_MAX_PARALLEL_CAP: '4' },
     });
   });

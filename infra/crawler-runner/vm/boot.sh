@@ -74,12 +74,22 @@ n=0
 until docker pull --quiet "$IMAGE" >/dev/null; do n=$((n + 1)); [ "$n" -ge 4 ] && { log "docker pull fallito"; exit 13; }; sleep $((n * 20)); done
 docker image prune -af --filter "until=168h" >/dev/null 2>&1 || true
 
+# La zona accende o spegne il ripiego svizzero: senza, meglio fermarsi che comportarsi da VM di Zurigo.
+STAGE=zone
+VM_ZONE=""
+for n in 1 2 3 4 5; do
+  VM_ZONE="$(meta instance/zone 2>/dev/null | sed 's#.*/##')"
+  [ -n "$VM_ZONE" ] && break
+  sleep $((n * 5))
+done
+[ -n "$VM_ZONE" ] || { log "zona della VM non leggibile dal metadata server"; exit 14; }
+
 STAGE=orchestrator
 log "avvio dell'orchestratore"
 timeout --signal=TERM --kill-after=120 54000 docker run --rm --name crawler-orchestrator --network host --init \
   -v /var/run/docker.sock:/var/run/docker.sock -v "$STATE:/state" -v "$WORK:/work-root" \
   -e HOST_STATE="$STATE" -e STATE_DIR=/state -e HOST_WORK="$WORK" -e WORK_ROOT=/work-root -e CRAWLER_BUCKET="$BUCKET" \
-  -e VM_ZONE="$(meta instance/zone | sed 's#.*/##')" \
+  -e VM_ZONE="$VM_ZONE" \
   --entrypoint node "$IMAGE" /state/vm/run-wave.mjs
 code=$?
 log "orchestratore uscito con $code"

@@ -34,7 +34,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-ledger.mjs';
-import { egressSuspects, egressSuspectsLine } from '../lib/crawler-egress-suspects.mjs';
+import { egressSuspects, egressSuspectsLine, snapshotBaselines } from '../lib/crawler-egress-suspects.mjs';
 import { SOURCE_RELAY_URL } from '../../functions/src/sourceRelayConfig.js';
 import { reportGroupOutcome } from './crawler-wave-report.mjs';
 import { crawlerGateWindows } from './crawler-gate-window.mjs';
@@ -554,6 +554,8 @@ export async function runGroup({
   // Con l'ambiente del runner privo di slot relay, tutti i worker usano quindi
   // il pool condiviso e la finestra conta ogni membro.
   // Se il launcher mantenesse lo slot privato, la finestra dovrebbe escludere quei membri.
+  // VM fuori dalla Svizzera (run-wave.mjs): i conteggi accettati si leggono prima che i membri li riscrivano.
+  const egressBaselines = env.CRAWLER_EGRESS_FALLBACK === '1' ? snapshotBaselines(activeMembers, workDir) : null;
   const launchedWindow = await launchInWindow({
     members: launchOrder,
     windowSize,
@@ -578,9 +580,9 @@ export async function runGroup({
   for (const member of activeMembers) {
     await execute(member.result, { id: `crawler-${member.slug}` });
   }
-  // VM fuori dalla Svizzera (run-wave.mjs): segnala i membri respinti dalla rete, da rilanciare da li'.
-  if (env.CRAWLER_EGRESS_FALLBACK === '1') {
-    const suspects = egressSuspects({ members: activeMembers, memberStateDir, workDir });
+  // Segnala i membri respinti dalla rete o col conteggio crollato, da rilanciare dalla Svizzera.
+  if (egressBaselines) {
+    const suspects = egressSuspects({ members: activeMembers, memberStateDir, workDir, baselines: egressBaselines });
     if (suspects.length) log(egressSuspectsLine(groupId, suspects));
   }
   const aggregateRun = filterAggregateBody(resolved.aggregate.run, effectiveDue ? activeMembers.map((m) => m.slug) : null, allSlugs);

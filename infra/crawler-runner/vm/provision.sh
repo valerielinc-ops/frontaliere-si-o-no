@@ -44,7 +44,7 @@ gcloud iam roles describe $ROLE --project=$P >/dev/null 2>&1 \
   || gcloud iam roles create $ROLE --project=$P --title="Crawler VM starter" \
        --description="Solo compute.instances.start; si lega all'istanza crawler-vm" --permissions=compute.instances.start --stage=GA
 
-# 2. La VM: spot, STOP all'interruzione, 8 vCPU e 64 GB (7 gruppi da 9g con CAP 4), COS,
+# 2. La VM: spot, STOP all'interruzione, 8 vCPU e 64 GB (5 gruppi da 9g con CAP 4), COS,
 #    disco balanced 50 GB, IP esterno effimero. Scelta motivata nel README.
 if [[ -z "$instance" ]]; then
   gcloud compute instances create $VM --project=$P --zone=$Z \
