@@ -32,7 +32,9 @@
       },
       "slugByLocale": {
         "fr": "medecin-cardiologue-h-f-swiss-medical-network",
-        "it": "medico-cardiologo-m-f-swiss-medical-network-saint-imier-2beb6692c5"
+        "it": "medico-cardiologo-m-f-swiss-medical-network-saint-imier-2beb6692c5",
+        "en": "medico-cardiologo-m-f-swiss-medical-network-saint-imier-2beb6692c5",
+        "de": "medico-cardiologo-m-f-swiss-medical-network-saint-imier-2beb6692c5"
       },
       "slug": "medico-cardiologo-m-f-swiss-medical-network-saint-imier-2beb6692c5",
       "category": "medical",
@@ -68,17 +70,33 @@
       },
       "firstSeenAt": "2026-11-19T09:24:37.346Z",
       "previousSlugs": [
-        "medecin-cardiologue-h-f-swiss-medical-network"
+        "medecin-cardiologue-h-f-swiss-medical-network",
+        "medico-cardiologo-m-f-swiss-medical-network-saint-imier",
+        "medico-cardiologo-m-f-swiss-medical-network-saint-imier-38afd85522",
+        "physician-cardiologist-m-f-swiss-medical-network-saint-imier",
+        "arzt-kardiologe-m-w-swiss-medical-network-saint-imier"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medecin-cardiologue-h-f-swiss-medical-network"
+          "medecin-cardiologue-h-f-swiss-medical-network",
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier",
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier-38afd85522"
         ],
         "en": [
-          "medecin-cardiologue-h-f-swiss-medical-network"
+          "medecin-cardiologue-h-f-swiss-medical-network",
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier",
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier-38afd85522",
+          "physician-cardiologist-m-f-swiss-medical-network-saint-imier"
         ],
         "de": [
-          "medecin-cardiologue-h-f-swiss-medical-network"
+          "medecin-cardiologue-h-f-swiss-medical-network",
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier",
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier-38afd85522",
+          "arzt-kardiologe-m-w-swiss-medical-network-saint-imier"
+        ],
+        "fr": [
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier",
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier-38afd85522"
         ]
       }
     },
@@ -765,7 +783,7 @@
       },
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2504,
-      "retranslationAttempts": 11,
+      "retranslationAttempts": 12,
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T22:02:05.128Z",
@@ -5242,7 +5260,7 @@
       },
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2859,
-      "retranslationAttempts": 11,
+      "retranslationAttempts": 12,
       "firstSeenAt": "2026-10-08T09:16:14.363Z",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T22:02:05.332Z",
@@ -5406,7 +5424,7 @@
       ],
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2871,
-      "retranslationAttempts": 11,
+      "retranslationAttempts": 12,
       "firstSeenAt": "2026-11-11T21:22:44.865Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:02:05.337Z",
@@ -6871,7 +6889,7 @@
       "slugByLocale": {
         "it": "specialista-in-medicina-interna-50-100-swiss-medical-network-basel",
         "en": "specialist-in-internal-medicine-50-100-swiss-medical-network-basel",
-        "de": "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network",
+        "de": "specialista-in-medicina-interna-50-100-swiss-medical-network-basel",
         "fr": "specialiste-en-medecine-interne-50-100-swiss-medical-network-basel"
       },
       "slug": "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network",
@@ -6891,11 +6909,11 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "de": [
-          "specialista-in-medicina-interna-50-100-swiss-medical-network-basel"
+          "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network"
         ]
       },
       "previousSlugs": [
-        "specialista-in-medicina-interna-50-100-swiss-medical-network-basel"
+        "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network"
       ],
       "firstSeenAt": "2026-07-02T23:06:28.617Z",
       "streetAddressSource": "listing-source",

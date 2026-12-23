@@ -13328,7 +13328,7 @@
       "id": "roche-3dcb106de109",
       "slug": "intern-computational-applied-ai-roche-ch-2",
       "slugByLocale": {
-        "en": "intern-computational-applied-ai-roche-ch",
+        "en": "intern-computational-applied-ai-roche-ch-6vwe6g",
         "it": "intern-computational-applied-ai-roche-ch-2",
         "de": "intern-computational-applied-ai-roche-ch-2",
         "fr": "intern-computational-applied-ai-roche-ch-2"
@@ -13393,7 +13393,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:28:03.359Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:28:03.359Z"
+      "firstSeenAt": "2026-12-22T21:28:03.359Z",
+      "previousSlugs": [
+        "intern-computational-applied-ai-roche-ch"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "intern-computational-applied-ai-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-480b7d55f782",

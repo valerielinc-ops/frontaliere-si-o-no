@@ -972,10 +972,10 @@
         "fr": "galenica-galenica-ag-sachbearbeiter-hotline-w-m-bichsel-homecare-unterseen"
       },
       "titleByLocale": {
-        "it": "Addetto/a all’assistenza telefonica (f/m/d), Bichsel HomeCare",
-        "en": "Hotline Support Specialist (m/f/d), Bichsel HomeCare",
+        "it": "Persona di contatto Hotline (m/f/d), Bichsel Assistenza domiciliare",
+        "en": "Contact person Hotline (m/f/d), Bichsel Home Care",
         "de": "Sachbearbeiter Hotline (w/m/d), Bichsel HomeCare",
-        "fr": "Gestionnaire du service d’assistance téléphonique (h/f/d), Bichsel HomeCare"
+        "fr": "Personne-ressource Hotline (h/f/d), Bichsel Home Care"
       },
       "datePosted": "",
       "postingDateSource": "unknown",
@@ -6587,7 +6587,7 @@
       "sourceLang": "fr",
       "slug": "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-vallorbe",
       "slugByLocale": {
-        "it": "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-vallorbe",
+        "it": "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-vallorbe",
         "en": "assistant-pharmacist-assistant-pharmacist-m-f-d-galenica-galenica-vallorbe",
         "de": "assistenzapotheker-assistenzapotheker-m-w-d-galenica-galenica-vallorbe",
         "fr": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe"
@@ -6603,12 +6603,14 @@
       "id": "galenica-26c15f72085f",
       "previousSlugs": [
         "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
-        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe"
+        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe",
+        "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-vallorbe"
       ],
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
-          "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe"
+          "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe",
+          "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-vallorbe"
         ],
         "en": [
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe"
@@ -6907,8 +6909,8 @@
         "fr": "galenica-galenica-ag-sachbearbeiter-frontoffice-parenteral-w-m-d-bichsel-homecare-unterseen"
       },
       "titleByLocale": {
-        "it": "Impiegato/a amministrativo/a per l’accoglienza nel settore parenterale (uomo/donna/persona non binaria), Bichsel Homecare",
-        "en": "Parenteral Front Office Administrator (all genders), Bichsel Homecare",
+        "it": "Personale FrontOffice Parenteral (m/f/d), Bichsel Assistenza a domicilio",
+        "en": "Staff FrontOffice Parenteral (m/f/d), Bichsel Home Care",
         "de": "Sachbearbeiter Frontoffice Parenteral (w/m/d), Bichsel Homecare",
         "fr": "Employé administratif, accueil – secteur parentéral (H/F/X), Bichsel Homecare"
       },

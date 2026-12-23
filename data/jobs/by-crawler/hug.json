@@ -6288,7 +6288,6 @@
       "jobReqId": "744000168538113",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve",
@@ -6463,7 +6462,6 @@
       "jobReqId": "744000168553247",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "salaryMin": 69200,
       "salaryMax": 96400,
       "salarySource": "estimated",
@@ -6582,8 +6580,8 @@
       "slugByLocale": {
         "it": "educatore-di-infanzia-80-hug-geneve-66f89faf6b",
         "en": "early-childhood-educator-80-hug-geneve",
-        "de": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve",
-        "fr": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
+        "de": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve-9y5o5c",
+        "fr": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve-9y5o5c"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6636,6 +6634,12 @@
           "educatore-di-infanzia-80-hug-geneve-fb9ddf4a8b"
         ],
         "en": [
+          "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
+        ],
+        "de": [
+          "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
+        ],
+        "fr": [
           "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
         ]
       },
