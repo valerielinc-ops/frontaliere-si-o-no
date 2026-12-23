@@ -1,7 +1,7 @@
 {
   "key": "heitzmann-ch",
   "label": "Heitzmann AG",
-  "generatedAt": "2026-12-22T23:43:07.897Z",
+  "generatedAt": "2026-12-23T14:12:08.703Z",
   "total": 5,
   "discovered": 6,
   "parsed": 6,
@@ -78,10 +78,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 17550,
-  "avgDurationMs": 17550,
+  "durationMs": 18248,
+  "avgDurationMs": 18248,
   "durationHistory": [
-    17550
+    18248
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -99,7 +99,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/lehrstelle-logistikerin-efz",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:43:02.899Z",
+      "crawledAt": "2026-12-23T14:12:03.009Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -122,7 +122,7 @@
       "salaryMax": 89000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:43:02.899Z",
+      "validThrough": "2027-01-22T14:12:03.009Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -144,7 +144,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/servicetechnikerin-fuer-holzheizungen",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:43:02.898Z",
+      "crawledAt": "2026-12-23T14:12:03.007Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:43:02.898Z",
+      "validThrough": "2027-01-22T14:12:03.007Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -189,7 +189,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-sachbearbeiterin-verkauf",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:43:02.894Z",
+      "crawledAt": "2026-12-23T14:12:03.003Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -212,7 +212,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:43:02.894Z",
+      "validThrough": "2027-01-22T14:12:03.003Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -234,7 +234,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-support-kundendienst-second-level",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:43:02.892Z",
+      "crawledAt": "2026-12-23T14:12:03.000Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -257,7 +257,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:43:02.892Z",
+      "validThrough": "2027-01-22T14:12:03.000Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -279,7 +279,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-innendienst-industrieanlagen",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:43:02.890Z",
+      "crawledAt": "2026-12-23T14:12:02.997Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -302,7 +302,7 @@
       "salaryMax": 82000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:43:02.890Z",
+      "validThrough": "2027-01-22T14:12:02.997Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -313,5 +313,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }
