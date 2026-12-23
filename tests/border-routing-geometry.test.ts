@@ -193,11 +193,11 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
   });
   expect(`${JSON.stringify(dataset, null, 2)}\n`).toBe(expected);
   const rows = Object.values(dataset.records);
-  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(13);
+  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(14);
   expect(rows.filter(row => row.status === 'verified' && row.method === 'algorithmic')).toHaveLength(7);
   expect(rows.filter(row => row.status === 'candidate')).toHaveLength(26);
-  expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(114);
-  expect(rows.filter(row => row.manualReview)).toHaveLength(28);
+  expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(113);
+  expect(rows.filter(row => row.manualReview)).toHaveLength(29);
   expect(catalogue.filter(crossing => crossing.canton === 'TI' && dataset.records[crossing.slug].manualReview))
     .toHaveLength(26);
 
@@ -304,6 +304,47 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
   const withoutRoundaboutArc = review[boncourtSlug].fromSwitzerland.map((segment: number[]) =>
     segment[0] === 30149166 ? [30149166, 1] : segment);
   expect(() => buildDirection(snapshot, withoutRoundaboutArc, false)).toThrow('non connessa');
+
+  const blumbergSlug = 'blumberg-bargen-sh-autostrasse-h4';
+  const blumberg = dataset.records[blumbergSlug];
+  expect(blumberg).toMatchObject({ status: 'verified', method: 'manual', manualReview: true });
+  // Carreggiate distinte della Zollstraße fra i nodi 150543810 e 300610672.
+  const enteringCustoms = [1445246448, 15219194, 645974819, 645974818, 1445246447];
+  const leavingCustoms = [472149487, 1445270296, 645974821, 645974820, 1445270295, 472149488];
+  for (const [direction, orientation, customs, otherCustoms] of [
+    ['toSwitzerland', 1, enteringCustoms, leavingCustoms],
+    ['fromSwitzerland', -1, leavingCustoms, enteringCustoms],
+  ] as const) {
+    const row = blumberg[direction];
+    expect(row).toMatchObject({ border: [8.5756829, 47.8018785], distanceMeters: 1000, boundaryWays: [29412903] });
+    const junction = [
+      { id: 1445270298, version: 1, orientation },
+      { id: 147233735, version: 17, orientation },
+    ];
+    if (orientation === -1) junction.reverse();
+    const crossingOffset = row.ways.findIndex(way => way.id === junction[0].id);
+    expect(row.ways.slice(crossingOffset, crossingOffset + 2)).toEqual(junction);
+    const ids = row.ways.map(way => way.id);
+    const customsOffset = ids.indexOf(customs[0]);
+    expect(ids.slice(customsOffset, customsOffset + customs.length)).toEqual(customs);
+    expect(ids.filter(id => otherCustoms.includes(id))).toEqual([]);
+    expect(row.ways.every(way => ['B 27', 'H4'].includes(snapshot.roads[way.id][1].ref))).toBe(true);
+    // Il generatore accetterebbe un giro completo prima del confine: ogni nodo va percorso una volta sola.
+    const chainNodes = review[blumbergSlug][direction].flatMap(([id, sense]: [number, 1 | -1], index: number) => {
+      const nodes: number[] = sense === 1 ? snapshot.roads[id][2] : snapshot.roads[id][2].toReversed();
+      return index ? nodes.slice(1) : nodes;
+    });
+    expect(chainNodes).toContain(300610672);
+    expect(new Set(chainNodes).size).toBe(chainNodes.length);
+  }
+  expect(snapshot.roads[1445270298][1].ref).toBe('B 27');
+  expect(snapshot.roads[147233735][1].ref).toBe('H4');
+  expect(snapshot.roads[1445270298][2].at(-1)).toBe(323700452);
+  expect(snapshot.roads[147233735][2][0]).toBe(323700452);
+  const reversedChain = review[blumbergSlug].fromSwitzerland
+    .map(([id, sense]: [number, number]) => [id, -sense]).reverse();
+  expect(() => buildDirection(snapshot, reversedChain, true)).toThrow('Senso o accesso auto senza prova');
+  expect(dataset.records['blumberg-bargen-sh-alte-bargener-strasse'].status).toBe('unavailable');
 
   expect(rows.filter(row => row.status !== 'verified' && ('toSwitzerland' in row || 'fromSwitzerland' in row)))
     .toHaveLength(0);
