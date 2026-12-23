@@ -236,6 +236,12 @@ describe('boardAlertCantons', () => {
     ['infermiere lugano', 'ZH', null],
     ['lugano', 'ZH', null],
     ['infermiere', '_AGGREGATE_', null],
+    ['developer', 'APPENZELLO', ['AI', 'AR']],
+    ['ticino', 'BASILEA', null],
+    ['infermiere canton ticino', 'BASILEA', null],
+    ['cuoco, grigioni', 'TI', null],
+    ['infermiere lugano ticino', 'TI', ['TI']],
+    ['zurigo', 'ZH', ['ZH']],
   ])('«%s» on %s', (keyword, pageCanton, expected) => {
     expect(boardAlertCantons(keyword, pageCanton)).toEqual(expected);
   });

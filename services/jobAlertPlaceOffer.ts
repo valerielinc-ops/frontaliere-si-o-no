@@ -8,9 +8,11 @@
  * Heavy (municipality list): the SPA loads it on demand.
  */
 import { professionCityName } from '../build-plugins/professionCityNames';
+import { CANTON_DISPLAY_NAMES } from '../packages/articles/engine/shared/cantonDisplayNames.mjs';
 import { CANTON_CODES, expandCantonGroup } from './cantonList';
 import { readKeywordPlaces, splitAlertKeyword } from './jobAlertKeywordParts.mjs';
 import { namesAlertProfession } from './jobAlertProfessionNames.mjs';
+import { normalizeLocToken } from './locToken.mjs';
 
 export { fitPlacePrepositions } from '../build-plugins/professionCityNames';
 
@@ -66,19 +68,29 @@ export function readAlertPlaceOffer(
   };
 }
 
+const asWords = (text: string) => ` ${(text.match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).map((word) => normalizeLocToken(word)).join(' ')} `;
+
+/** Cantons and countries: the sender searches them as words, not as places. */
+const REGION_NAMES = [
+  ...Object.values(CANTON_DISPLAY_NAMES).flatMap((names) => Object.values(names)),
+  'Ticino', 'Tessin', 'Svizzera', 'Schweiz', 'Suisse', 'Switzerland',
+].map(asWords);
+
 /**
  * The canton filter for an alert saved from a board page without the form. A
  * group page («BASILEA») stores its half-cantons, the only codes the sender
- * matches. Nothing when the keyword names a town elsewhere: a contradicting
- * canton would make the sender search the whole phrase, and find nothing.
+ * matches. Nothing when the keyword names a town elsewhere (a contradicting
+ * canton would make the sender search the whole phrase, and find nothing), or
+ * a canton or country without a town: the filter would keep only the page's ads
+ * whose text repeats that name.
  */
 export function boardAlertCantons(keyword: string, pageCanton: string): string[] | null {
   const cantons = expandCantonGroup(pageCanton).filter((code) => CANTON_CODES.includes(code));
   const elsewhere = keyword.split(/[,;]+/).some((part) => {
     const read = splitAlertKeyword(part.trim().toLowerCase());
-    return (read.place?.towns ?? read.towns).some(
-      (town) => !town.cantons.some((code) => cantons.includes(code.toUpperCase())),
-    );
+    const towns = read.place?.towns ?? read.towns;
+    if (towns.length === 0) return REGION_NAMES.some((name) => asWords(read.role).includes(name));
+    return towns.some((town) => !town.cantons.some((code) => cantons.includes(code.toUpperCase())));
   });
   return cantons.length > 0 && !elsewhere ? cantons : null;
 }
