@@ -407,6 +407,7 @@ describe('showing the message', () => {
     ['a sign-in modal is open', () => { document.body.innerHTML = '<div role="dialog" aria-modal="true">x</div>'; }],
     ['a sign-in gate holds the popup queue', () => { requestSlot('gate', POPUP_PRIORITY.AUTH_GATE); }],
     ['the job page shows its sign-in gate', () => { document.body.innerHTML = '<div id="job-auth-gate"><button>Accedi</button></div>'; }],
+    ['the page is one job, its sign-in section not there yet', () => { routeTab = { activeTab: 'job-board', jobSlug: 'infermiere-lugano' }; }],
     ['the reader paid for no ads', () => { window.localStorage.setItem('reader_noads_active', 'true'); }],
     ['the visitor is a robot', () => { Object.defineProperty(navigator, 'webdriver', { configurable: true, value: true }); }],
     ['Funding Choices never loads', () => { (window as unknown as { googlefc: unknown }).googlefc = {}; }],
@@ -418,6 +419,20 @@ describe('showing the message', () => {
     releaseSlot('gate');
     expect(showRevocationMessage).not.toHaveBeenCalled();
     expect(outcomes()).toEqual([]);
+  });
+
+  it('asks on the job list a visitor who landed on one job', async () => {
+    refusedYesterday();
+    const landing = '/cerca-lavoro-ticino/infermiere-lugano/';
+    routeByPath[landing] = { activeTab: 'job-board', jobSlug: 'infermiere-lugano' };
+    window.history.pushState(null, '', landing);
+    await open(`${window.location.origin}${landing}`);
+    await advance(30_000);
+    expect(showRevocationMessage).not.toHaveBeenCalled();
+    window.history.pushState(null, '', '/cerca-lavoro-ticino/');
+    runner!.enterPage();
+    await advance(5000);
+    expect(showRevocationMessage).toHaveBeenCalledTimes(1);
   });
 
   it('does not queue the message for a Funding Choices that loads late', async () => {

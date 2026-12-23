@@ -163,7 +163,10 @@ export function startAdsConsentReprompt(landingHref: string): AdsRepromptRunner 
 
   // Arrived from an email, a payment or with a code: nothing until the next load.
   const landingAdmitted = isAdmitted(landingHref);
-  const pageAllows = (): boolean => landingAdmitted && isAdmitted(window.location.href);
+  // One job's page is left out whole: its sign-in section arrives after the content.
+  const pageAllows = (): boolean => landingAdmitted
+    && isAdmitted(window.location.href)
+    && !parsePath(window.location.pathname).route.jobSlug;
 
   const track = (outcome: AdsRepromptOutcome) => {
     try {
