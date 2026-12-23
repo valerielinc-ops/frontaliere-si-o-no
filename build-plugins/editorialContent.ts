@@ -14,6 +14,7 @@ import { getBankComparisonContent, isBankComparisonSourcePath } from '../service
 import { renderRevenueModelHtml } from '../services/revenueDisclosure';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { renderSchoolCalendarSource, renderSchoolYearLinks } from './schoolCalendarLinks';
+import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
 
 export type SectionEditorialMap = Record<string, Record<string, string[]>>;
 
@@ -1135,21 +1136,9 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  ],
  },
  '/tasse-e-pensione/scadenze-fiscali': {
- en: [
- 'The tax calendar displays all deadlines a cross-border worker must meet in Switzerland and Italy: income tax returns (730/Modello Redditi PF), withholding tax adjustment, IMU payment, and regional/municipal surcharges.',
- 'For new cross-border workers (regime from 2024), the EUR 10,000 franchise applies to Swiss employment income for IRPEF purposes: the Italian tax return accounts for this reduction in the taxable base.',
- 'Meeting every deadline avoids penalties and late interest. The tool sends personalised reminders and displays the complete calendar with Italian and Swiss dates side by side.',
- ],
- de: [
- 'Der Steuerkalender zeigt alle Fristen, die ein Grenzgänger in der Schweiz und Italien einhalten muss: Steuererklärung (730/Modello Redditi PF), Quellensteuerausgleich, IMU-Zahlung und regionale/kommunale Zuschläge.',
- 'Für neue Grenzgänger (Regelung ab 2024) gilt die Franchise von EUR 10.000 für Schweizer Arbeitseinkommen im Rahmen der IRPEF: Die italienische Steuererklärung berücksichtigt diese Reduktion der Bemessungsgrundlage.',
- 'Die Einhaltung jeder Frist vermeidet Bussen und Verzugszinsen. Das Tool sendet personalisierte Erinnerungen und zeigt den vollständigen Kalender mit italienischen und Schweizer Terminen nebeneinander an.',
- ],
- fr: [
- 'Le calendrier fiscal affiche toutes les échéances qu\'un frontalier doit respecter en Suisse et en Italie : déclarations fiscales (730/Modello Redditi PF), ajustement de l\'impôt à la source, paiement de l\'IMU et surtaxes régionales/communales.',
- 'Pour les nouveaux frontaliers (régime à partir de 2024), la franchise de 10 000 EUR s\'applique au revenu de travail suisse à des fins IRPEF : la déclaration italienne tient compte de cette réduction de la base imposable.',
- 'Respecter chaque échéance évite pénalités et intérêts de retard. L\'outil envoie des rappels personnalisés et affiche le calendrier complet avec les dates italiennes et suisses côte à côte.',
- ],
+ en: renderTaxDeadlinesEditorial('en'),
+ de: renderTaxDeadlinesEditorial('de'),
+ fr: renderTaxDeadlinesEditorial('fr'),
  },
  '/tasse-e-pensione/simula-terzo-pilastro': {
  en: [

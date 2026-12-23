@@ -40,6 +40,7 @@
  * Namespace: distinct from publisherAdPagesPlugin (`/lavoro/<slug>/`) — no
  * collision. Gate: SKIP_EMPLOYER_PROFILE_PAGES=1 fast-exits local builds.
  */
+import { cantonPlacePhrase, capitalizeFirst, frenchTheCanton } from '../services/cantonList';
 import { reportedSalarySummary, isReportedAnnualChfSalary } from './shared/realSalaryMedian';
 import { reportedSalaryNote } from './shared/reportedSalaryNote';
 import fs from 'node:fs';
@@ -599,8 +600,8 @@ const PROSE_TEMPLATES: Record<Locale, ProseTemplate> = {
   },
   fr: {
     intro: (name, n, cantonCount) => `${name} compte actuellement ${n} postes ouverts publiés sur Frontaliere Ticino, répartis dans ${cantonCount} canton${cantonCount === 1 ? '' : 's'} suisse${cantonCount === 1 ? '' : 's'}.`,
-    cantonsSingle: (canton, count) => `Tous les postes sont concentrés dans le canton de ${canton} (${count} offres).`,
-    cantonsMulti: (first, firstCount, rest) => `Le canton de ${first} compte le plus grand nombre d’offres (${firstCount}), suivi de ${rest}.`,
+    cantonsSingle: (canton, count) => `Tous les postes sont concentrés ${cantonPlacePhrase(canton, 'fr')} (${count} offres).`,
+    cantonsMulti: (first, firstCount, rest) => `${capitalizeFirst(frenchTheCanton(first))} compte le plus grand nombre d’offres (${firstCount}), suivi de ${rest}.`,
     citiesSingle: (city) => `Le site principal avec des postes ouverts est ${city}.`,
     citiesMulti: (first, firstCount, rest) => `Par ville, les sites avec le plus de postes ouverts sont ${first} (${firstCount} offres), suivi de ${rest}.`,
     salary: (sal) => `La médiane des fourchettes déclarées de l’échantillon est de ${sal} brut par an.`,

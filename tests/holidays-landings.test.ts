@@ -23,6 +23,7 @@ import { MIN_INDEXABLE_WORDS } from '@/build-plugins/constants';
 import { expectIndexableWithLargePreview } from './helpers/robotsAssertions';
 import { SECTION_EDITORIAL } from '../build-plugins/editorialContent';
 import {
+  TICINO_SUNDAY_LIKE_IDS,
   buildHolidaysDataset,
   holidayFocusYear,
   holidayYearsFor,
@@ -148,15 +149,57 @@ describe('holidays — year rollover from the build date', () => {
   it('renders title, H1 and the first table for the searched year', () => {
     const y = new Date().getUTCFullYear();
     const autumn = __renderHolidayPageForTest({ locale: 'it', page: 'ticino', dateStamp: `${y}-10-24` });
-    expect(autumn.html).toContain(`<title>Giorni festivi Ticino ${y + 1} e ${y}`);
-    expect(autumn.html).toContain(`Giorni festivi in Ticino ${y + 1} e ${y}</h1>`);
+    expect(autumn.html).toContain(`<title>Giorni festivi Ticino ${y + 1}: festività, date e ponti`);
+    expect(autumn.html).toContain(`Giorni festivi in Ticino: le festività ${y + 1} e ${y}</h1>`);
     expect(autumn.html.indexOf(`Calendario festivi ${y + 1}`)).toBeLessThan(autumn.html.indexOf(`Calendario festivi ${y}"`));
     const spring = __renderHolidayPageForTest({ locale: 'it', page: 'ticino', dateStamp: `${y}-04-10` });
-    expect(spring.html).toContain(`<title>Giorni festivi Ticino ${y} e ${y + 1}`);
+    expect(spring.html).toContain(`<title>Giorni festivi Ticino ${y}: festività, date e ponti`);
     // Next January the page moves on by itself: no manual refresh involved.
     const nextJanuary = __renderHolidayPageForTest({ locale: 'it', page: 'ticino', dateStamp: `${y + 1}-01-15` });
     expect(nextJanuary.html).toContain(`aria-label="Calendario festivi ${y + 2}"`);
     expect(nextJanuary.html).not.toContain(`aria-label="Calendario festivi ${y}"`);
+  });
+
+  it('answers with the dates first: heading, one line, then the calendar', () => {
+    for (const locale of HOLIDAY_LOCALES) {
+      for (const page of HOLIDAY_PAGE_IDS) {
+        const { html } = __renderHolidayPageForTest({ locale, page, dateStamp: '2026-12-23' });
+        const between = html.slice(html.indexOf('</h1>'), html.indexOf('<table'));
+        expect(between.replace(/<[^>]+>/g, ' ').split(/\s+/).length, `${locale}/${page}`).toBeLessThan(45);
+        expect(between, `${locale}/${page}`).not.toContain('<img');
+      }
+    }
+  });
+
+  it('says what the law says about pay, work and Good Friday (decision D17)', () => {
+    const page = (locale: 'it' | 'en' | 'de' | 'fr') =>
+      __renderHolidayPageForTest({ locale, page: 'ticino', dateStamp: '2026-12-23' }).html;
+    const it = page('it');
+    expect(it).toContain('Nel 2027 il Ticino ha 15 giorni festivi ufficiali: 10 cadono in settimana e 5 nel fine settimana.');
+    expect(it).toContain('Per legge è pagato solo il 1° agosto.');
+    expect(it).toContain('Il Venerdì Santo non è un giorno festivo ufficiale in Ticino');
+    expect(it).toContain('con Svitto');
+    expect(page('en')).toContain('By law only 1 August is paid.');
+    expect(page('de')).toContain('Von Gesetzes wegen bezahlt ist nur der 1. August.');
+    expect(page('fr')).toContain('Seul le 1er août est payé de par la loi.');
+    for (const locale of HOLIDAY_LOCALES) {
+      expect(page(locale), locale).not.toMatch(/numero di giorni festivi, molti|most public holidays of any Swiss canton, many of them|sono giorni non lavorativi retribuiti|paid non-working days|bezahlte arbeitsfreie Tage|jours chômés payés/);
+    }
+  });
+
+  it('counts as a Sunday 1 August plus at most eight days chosen by the canton (LL art. 20a)', () => {
+    expect(TICINO_SUNDAY_LIKE_IDS.size).toBe(9);
+    expect(TICINO_SUNDAY_LIKE_IDS.has('festa-nazionale')).toBe(true);
+    for (const id of TICINO_SUNDAY_LIKE_IDS) {
+      expect(DATASET.holidays.find((h) => h.id === id)?.ticino, id).toBe(true);
+    }
+  });
+
+  it('links the school holidays only for a year with an official calendar', () => {
+    expect(__renderHolidayPageForTest({ locale: 'it', page: 'ticino', dateStamp: '2026-12-23' }).html)
+      .toContain('/vita-in-ticino/vacanze-scolastiche-ticino-2027/');
+    expect(__renderHolidayPageForTest({ locale: 'it', page: 'ticino', dateStamp: '2036-04-10' }).html)
+      .not.toContain('vacanze-scolastiche-ticino-2036');
   });
 
   it('cites the official cantonal source on every locale', () => {

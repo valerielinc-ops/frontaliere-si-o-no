@@ -7,7 +7,7 @@ describe('original content retained by orphan enrichment', () => {
   it('keeps localized requirements and posting provenance when search-only signals follow', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const start = source.indexOf(' const orphanGscData = new Map<string, OrphanEnriched>();');
-    const end = source.indexOf(' // 2. Load expired job data', start);
+    const end = source.indexOf(' // Active-page ownership maps have finished', start);
     expect(start).toBeGreaterThan(-1);
     expect(end).toBeGreaterThan(start);
     const code = ts.transpileModule(source.slice(start, end) + '\nreturn orphanGscData;', {

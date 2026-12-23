@@ -3848,7 +3848,6 @@
         "schichtkoordinator-in-100-emmi-ch"
       ],
       "firstSeenAt": "2026-10-14T21:21:43.757Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -6574,7 +6573,6 @@
         "teamleiter-in-logistik-emmi-emmen"
       ],
       "firstSeenAt": "2026-12-16T22:55:50.089Z",
-      "needsRetranslation": true,
       "salaryMin": 96000,
       "salaryMax": 146000,
       "salarySource": "estimated",
@@ -6678,7 +6676,6 @@
         ]
       },
       "firstSeenAt": "2026-10-03T09:16:47.909Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -6701,9 +6698,9 @@
       "slug": "operatore-trice-di-impianto-per-il-confezionamento-secondario-emmi-suhr-aargau",
       "slugByLocale": {
         "it": "operatore-trice-di-impianto-per-il-confezionamento-secondario-emmi-suhr-aargau",
-        "en": "anlagenfuhrer-in-weiterverpackung-emmi-suhr",
+        "en": "anlagenfuhrer-in-weiterverpackung-emmi-suhr-as2e3o",
         "de": "anlagenfuhrer-in-weiterverpackung-emmi-ch",
-        "fr": "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
+        "fr": "anlagenfuhrer-in-weiterverpackung-emmi-suhr-as2e3o"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -6764,10 +6761,12 @@
           "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
         ],
         "en": [
-          "anlagenfuhrer-in-weiterverpackung-emmi-ch"
+          "anlagenfuhrer-in-weiterverpackung-emmi-ch",
+          "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
         ],
         "fr": [
-          "anlagenfuhrer-in-weiterverpackung-emmi-ch"
+          "anlagenfuhrer-in-weiterverpackung-emmi-ch",
+          "anlagenfuhrer-in-weiterverpackung-emmi-suhr"
         ]
       },
       "previousSlugs": [
@@ -7356,7 +7355,6 @@
           "• Du bist bereit im 3-Schichtbetrieb zu arbeiten und etwa 1-2 Samstage pro Monat im rotierenden System zu übernehmen."
         ]
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "maschinenfuhrer-in-spezialitaten-emmi-ch"
@@ -7453,7 +7451,6 @@
           "• Bereitschaft zur Arbeit im 3 bis 4 Schichtbetrieb sowie gute Deutschkenntnisse."
         ]
       },
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -7536,7 +7533,6 @@
           "• Gute Deutschkenntnisse, ein hohes Hygienebewusstsein sowie eine zuverlässige und verantwortungsbewusste Arbeitsweise runden dein Profil ab."
         ]
       },
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -7617,7 +7613,6 @@
           "• Mit deinen guten Deutschkenntnissen, deiner körperlichen Fitness und deiner positiven Lebenseinstellung passt du perfekt in unser Team bei Emmi!"
         ]
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagenfuhrer-in-weiterverpackung-emmi-ch-2"

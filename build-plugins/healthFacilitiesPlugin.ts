@@ -20,6 +20,7 @@
  * landings to them.
  */
 
+import { frenchCantonNoun } from '../services/cantonList';
 import { reportedSalaryNote } from './shared/reportedSalaryNote';
 import { healthSectorWageBenchmark } from './shared/healthSectorWageBenchmark';
 import * as fs from 'node:fs';
@@ -191,7 +192,7 @@ function boardLabel(locale: HealthFacilityLocale, cantonName: string): string {
   switch (locale) {
     case 'en': return `All jobs in ${cantonName}`;
     case 'de': return `Alle Stellen im Kanton ${cantonName}`;
-    case 'fr': return `Tous les emplois au canton ${cantonName}`;
+    case 'fr': return `Tous les emplois au ${frenchCantonNoun(cantonName)}`;
     case 'it':
     default: return `Tutte le offerte nel Cantone ${cantonName}`;
   }

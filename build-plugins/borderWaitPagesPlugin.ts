@@ -103,6 +103,7 @@ import {
   buildTitleWithBrand,
   TITLE_MAX_CHARS,
   truncateToClauseNonEmpty,
+  META_DESCRIPTION_MAX_CHARS,
 } from './shared/titleSuffix';
 import {
   DECISION_MOMENT_NEXT_ACTION_ATTRIBUTE,
@@ -686,6 +687,37 @@ function observationBadge(value: string | null | undefined, locale: BorderWaitLo
   return `${copy.snapshot}: ${formatted}${borderReadingState(value, today) === 'stale' ? ` · ${copy.stale}` : ''}`;
 }
 
+/**
+ * What a crossing page gives whoever opens it: the search result and the lede.
+ *
+ * Never the reading of the build. The browser refreshes it on the page, a search
+ * result cannot: Google showed 640 pages as «Dato scaduto», with the date of the
+ * last build. Names only the sections this page has, and promises no minutes:
+ * most crossings go without a reading when the monthly quota runs out.
+ */
+export function buildBorderWaitLeafDescription(
+  locale: BorderWaitLocale,
+  crossingLabel: string,
+  has: { webcam: boolean; hourly: boolean; nearby: boolean },
+): string {
+  const copy: Record<BorderWaitLocale, { lead: string; webcam: string; hourly: string; nearby: string; faq: string; and: string }> = {
+    it: { lead: `Tempi di attesa alla dogana ${crossingLabel}: ultima misura con l’ora, se disponibile`, webcam: 'webcam', hourly: 'orari più scorrevoli', nearby: 'valichi vicini a confronto', faq: 'domande frequenti', and: 'e' },
+    en: { lead: `Wait times at the ${crossingLabel} border crossing: latest timed reading, if available`, webcam: 'webcam', hourly: 'quietest hours', nearby: 'nearby crossings compared', faq: 'common questions', and: 'and' },
+    de: { lead: `Wartezeiten am Grenzübergang ${crossingLabel}: letzte Messung mit Uhrzeit, sofern vorhanden`, webcam: 'Webcam', hourly: 'ruhigste Zeiten', nearby: 'nahe Übergänge im Vergleich', faq: 'häufige Fragen', and: 'und' },
+    fr: { lead: `Temps d’attente à la douane ${crossingLabel} : dernière mesure avec l’heure, si disponible`, webcam: 'webcam', hourly: 'heures les plus calmes', nearby: 'postes voisins comparés', faq: 'questions fréquentes', and: 'et' },
+  };
+  const { lead, and, ...sections } = copy[locale];
+  const named = (['webcam', 'hourly', 'nearby', 'faq'] as const).filter((key) => key === 'faq' || has[key]).map((key) => sections[key]);
+  // A long crossing name leaves less room: drop a section, never cut the sentence.
+  for (; named.length > 0; named.pop()) {
+    const text = named.length > 1
+      ? `${lead}, ${named.slice(0, -1).join(', ')} ${and} ${named.at(-1)}.`
+      : `${lead} ${and} ${named[0]}.`;
+    if (text.length <= META_DESCRIPTION_MAX_CHARS) return text;
+  }
+  return `${lead}.`;
+}
+
 function sourceLink(source: WaitSource, label: string): string {
   const url = BORDER_WAIT_SOURCE_URLS[source];
   return `<a data-bw-field="source"${url ? ` href="${esc(url)}"` : ''} class="underline">${esc(label)} (${esc(source)})</a>`;
@@ -709,7 +741,8 @@ interface Copy {
   leafH1: (crossing: string, date: string) => string;
   rootH1: string;
   regionalH1: (region: string) => string;
-  intro: (crossing: string, status: string, date: string) => string;
+  /** What the estimate covers, whatever the reading says. */
+  scopeNote: string;
   advice: {
     eyebrow: string;
     ok: (bestHour: string) => string;
@@ -796,8 +829,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     leafH1: (c, _d) => `Tempi di attesa dogana ${c}: coda live oggi`,
     rootH1: 'Tempi di attesa alle dogane svizzere — live oggi',
     regionalH1: (r) => `Tempi attesa ai valichi ${r}`,
-    intro: (c, s, d) =>
-      `Aggiornamento del ${d}: alla dogana ${c} l'attesa è ${s}. Il tempo di coda al valico di frontiera si aggiorna ogni 15 minuti nelle ore di punta. La stima descrive il traffico stradale, non i controlli doganali né gli orari di apertura.`,
+    scopeNote: 'La stima descrive il traffico stradale, non i controlli doganali né gli orari di apertura.',
     advice: {
       eyebrow: 'Consiglio',
       ok: (bestHour) =>
@@ -907,8 +939,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     leafH1: (c, d) => `${c} border wait times — today ${d}`,
     rootH1: 'Swiss border wait times — live today',
     regionalH1: (r) => `${r} border crossings — live wait times`,
-    intro: (c, s, d) =>
-      `Updated ${d}: the ${c} crossing currently shows a ${s} wait. Data refreshes every 15 minutes during commuter peak hours (06:00–10:00 and 16:00–20:00 CET) from our monitoring pipeline. This estimates road traffic, not customs checks or crossing opening hours.`,
+    scopeNote: 'The estimate covers road traffic, not customs checks or crossing opening hours.',
     advice: {
       eyebrow: 'Recommendation',
       ok: (bestHour) =>
@@ -1018,8 +1049,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     leafH1: (c, d) => `Wartezeiten am Grenzübergang ${c} — heute ${d}`,
     rootH1: 'Wartezeiten an den Schweizer Grenzübergängen — live heute',
     regionalH1: (r) => `Grenzübergänge ${r} — Wartezeiten live`,
-    intro: (c, s, d) =>
-      `Aktualisiert am ${d}: Der Grenzübergang ${c} zeigt derzeit eine ${s} Wartezeit. Daten werden während der Pendler-Stosszeiten (06:00–10:00 und 16:00–20:00 MEZ) alle 15 Minuten aktualisiert. Die Schätzung beschreibt den Strassenverkehr, nicht Zollkontrollen oder Öffnungszeiten des Grenzübergangs.`,
+    scopeNote: 'Die Schätzung beschreibt den Strassenverkehr, nicht Zollkontrollen oder Öffnungszeiten des Grenzübergangs.',
     advice: {
       eyebrow: 'Empfehlung',
       ok: (bestHour) =>
@@ -1129,8 +1159,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     leafH1: (c, d) => `Temps d'attente à la douane ${c} — aujourd'hui ${d}`,
     rootH1: "Temps d'attente aux douanes suisses — en direct aujourd'hui",
     regionalH1: (r) => `Douanes ${r} — temps d'attente en direct`,
-    intro: (c, s, d) =>
-      `Mis à jour le ${d} : le poste de ${c} affiche actuellement une attente ${s}. Données rafraîchies toutes les 15 minutes pendant les heures de pointe pendulaire (06:00–10:00 et 16:00–20:00 CET). Cette estimation décrit le trafic routier, pas les contrôles douaniers ni les horaires d'ouverture du passage.`,
+    scopeNote: "L'estimation décrit le trafic routier, pas les contrôles douaniers ni les horaires d'ouverture du passage.",
     advice: {
       eyebrow: 'Conseil',
       ok: (bestHour) =>
@@ -2054,38 +2083,6 @@ function renderLeafPage(inp: LeafInputs): string {
   const liveSource: WaitSource = snapshot?.source ?? 'static';
   const staticFallback = liveWait === null;
   const status = statusColor(readingState === 'live' ? liveWait : null);
-  const statusWord =
-    locale === 'it'
-      ? liveWait === null
-        ? 'non rilevata'
-        : status.label === 'ok'
-          ? 'breve'
-          : status.label === 'warn'
-            ? 'moderata'
-            : 'lunga'
-      : locale === 'en'
-        ? liveWait === null
-          ? 'unknown'
-          : status.label === 'ok'
-            ? 'short'
-            : status.label === 'warn'
-              ? 'moderate'
-              : 'long'
-        : locale === 'de'
-          ? liveWait === null
-            ? 'unbekannt'
-            : status.label === 'ok'
-              ? 'kurze'
-              : status.label === 'warn'
-                ? 'moderate'
-                : 'lange'
-          : liveWait === null
-            ? 'inconnue'
-            : status.label === 'ok'
-              ? 'brève'
-              : status.label === 'warn'
-                ? 'modérée'
-                : 'longue';
   const waitFmt = liveWait === null ? '—' : `${liveWait} min`;
   const countryCode = REGION_TO_COUNTRY[region];
   // Passed into the FAQ answers so they can name Ticino-only alternates
@@ -2113,9 +2110,11 @@ function renderLeafPage(inp: LeafInputs): string {
 
   // Content pieces
   let h1 = copy.leafH1(crossingDisplay, dateStamp);
-  const intro = readingState === 'live'
-    ? copy.intro(crossingDisplay, statusWord, formatSourceDate(snapshot?.lastUpdate, locale, today)!)
-    : `${crossingDisplay}: ${observationBadge(snapshot?.lastUpdate, locale, today)}.`;
+  const description = buildBorderWaitLeafDescription(locale, crossingDisplay, {
+    webcam: Boolean(reg?.webcams?.length),
+    hourly: hasWeekly && bestHour !== worstHour,
+    nearby: getBorderComparisonCandidates(crossing).length > 0,
+  });
   // «Passa ora» is a present-tense claim: the hydration swaps it to the
   // variant of the live reading's tone (same thresholds as the status tile).
   const adviceTemplates: Record<string, string> = {
@@ -2380,7 +2379,7 @@ function renderLeafPage(inp: LeafInputs): string {
     '@type': 'WebPage',
     name: h1,
     url: canonicalUrl,
-    description: intro,
+    description,
     inLanguage: locale,
     ...(observedAt ? { dateModified: observedAt } : {}),
   });
@@ -2392,7 +2391,7 @@ function renderLeafPage(inp: LeafInputs): string {
         '@type': 'Place',
         '@id': `${canonicalUrl}#place`,
         name: crossingDisplay,
-        description: intro,
+        description,
         url: canonicalUrl,
         address: {
           '@type': 'PostalAddress',
@@ -2483,9 +2482,6 @@ function renderLeafPage(inp: LeafInputs): string {
   const title = buildTitleWithBrand(titleH1);
   // Differentiate H1 from <title> after brand-strip (audit:h1-title-duplicates).
   h1 = differentiateH1FromTitle(h1, title, locale);
-  // No 180-char pre-cut: clampMetaDescription (150) always won, so this only
-  // handed it a string already broken mid-word. Let it do the clause-aware cut.
-  const description = intro;
 
   // Related-links helper context
   const relatedCtx = {
@@ -2515,9 +2511,10 @@ function renderLeafPage(inp: LeafInputs): string {
   </nav>
   <header class="s-Nv0GaD">
     <h1 style="${H1_STYLE}">${esc(h1)}</h1>
-    <p style="${LEDE_STYLE}">${esc(intro)}</p>
+    <p style="${LEDE_STYLE}">${esc(description)}</p>
   </header>
   ${currentCardHtml}
+  <p class="mt-2 mb-4 text-sm text-body">${esc(copy.scopeNote)}</p>
   <p style="${HERO_EYEBROW_STYLE}">${esc(freshnessCopy.generated)} · <time datetime="${today.toISOString()}">${esc(formatSourceDate(today.toISOString(), locale, today))}</time></p>
   ${adviceBannerHtml}
   ${renderAboveFoldJobCta(locale)}
