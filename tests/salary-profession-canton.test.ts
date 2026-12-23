@@ -20,6 +20,7 @@ import { PROFESSION_LOCALES } from '../build-plugins/professionLandingsData';
 import {
   renderSalaryProfessionCantonPage,
   emitSalaryProfessionCantonPages,
+  salaryReferenceSource,
 } from '../build-plugins/salaryProfessionCantonPages';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { renderProfessionCantonPage } from '../build-plugins/professionCantonLandings';
@@ -314,5 +315,18 @@ describe('searchConsoleCompat — salary-intent self-map', () => {
     expect(res).toBeTruthy();
     expect(res!.canonicalPath).toBe(p);
     expect(res!.kind).toBe('legacy');
+  });
+});
+
+describe('salary page: source and method sentence', () => {
+  it('names the source and the month, and admits possible estimates on files without provenance', () => {
+    const legacy = salaryReferenceSource('it', { measuredAt: '2026-07-16T23:05:07.079Z' });
+    expect(legacy).toContain('luglio 2026');
+    expect(legacy).toContain('può essere stimata');
+    const reported = salaryReferenceSource('de', { salarySource: 'reported', salarySamples: 7, measuredAt: '2026-12-01T00:00:00Z' });
+    expect(reported).toContain('7 Tessiner Stelleninseraten');
+    expect(reported).not.toContain('Schätzungen');
+    expect(salaryReferenceSource('en', {})).not.toContain('(');
+    expect(salaryReferenceSource('fr', {})).toContain('Frontaliere Ticino');
   });
 });
