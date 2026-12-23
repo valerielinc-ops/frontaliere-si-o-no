@@ -227,8 +227,10 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   /**
    * Give a slug that no confirmed row holds to the one posting that carries it
    * as its own (ownSlugNamesPosting). Two postings that both carry it, or one
-   * already confirmed for it, leave it as it is. Call it once, after the last
-   * add() and before adoptInferred(): a recorded canton outranks an inferred one.
+   * already confirmed for it, leave it as it is. So does a slug the site serves
+   * in another section than the row's: with an owner the sweep would drop that
+   * page and write it at a new address. Call it once, after the last add() and
+   * before adoptInferred(): a recorded canton outranks an inferred one.
    */
   adoptOwnSlugs(): number {
     let adopted = 0;
@@ -255,7 +257,8 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     if (prior?.named) return false;
     const named = hasRecordedCanton(job) && hasRecordedJobIdentity(job)
       && this.verifiedRouteClaims(job, slug).every((claim) => claim.resolved)
-      && ownSlugNamesPosting(job, slug);
+      && ownSlugNamesPosting(job, slug)
+      && this.keepsPublishedRoutes(job, slug, this.verifiedRouteClaims(job, slug));
     this.ownSlugs.set(slug, { identity, named, ambiguous: false });
     return named;
   }
@@ -431,15 +434,20 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private markUnpublishedInferred(inferred: ExpiredArchiveOwnerIndex<T>, copy: T, contested: (slug: string) => boolean): void {
     for (const slug of expiredJobSlugVariants(copy)) {
       if (!contested(slug) || this.unpublishedInferred.has(slug)) continue;
-      const claims = inferred.verifiedRouteClaims(copy, slug);
-      // Every slug and locale the sweep can emit, not only those the row claims.
-      const published = ROUTE_LOCALES.every((locale) => {
-        if (this.inference?.keepsOtherSlug?.(locale, slug)) return true;
-        const route = resolveExpiredRouteForEmission(copy, locale, slug, claims);
-        return this.inference?.isPublishedRoute(locale, slug, route.kind === 'resolved' ? route.path : undefined);
-      });
-      if (!published) this.unpublishedInferred.add(slug);
+      if (!this.keepsPublishedRoutes(copy, slug, inferred.verifiedRouteClaims(copy, slug))) this.unpublishedInferred.add(slug);
     }
+  }
+
+  /**
+   * Would the sweep write `job` under `slug` only at addresses the site already
+   * serves? Every locale it can emit counts, not only those the row claims.
+   */
+  private keepsPublishedRoutes(job: T, slug: string, claims: readonly RouteClaim[]): boolean {
+    return ROUTE_LOCALES.every((locale) => {
+      if (this.inference?.keepsOtherSlug?.(locale, slug)) return true;
+      const route = resolveExpiredRouteForEmission(job, locale, slug, claims);
+      return this.inference?.isPublishedRoute(locale, slug, route.kind === 'resolved' ? route.path : undefined);
+    });
   }
 
   private identityOf(job: T): string {

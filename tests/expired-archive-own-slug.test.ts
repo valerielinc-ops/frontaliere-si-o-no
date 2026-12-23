@@ -5,7 +5,8 @@ import {
   archiveLocationMatchesSlug, ownSlugNamesPosting, verifiedExpiredArchiveRoute,
   type ExpiredArchiveRecordWithIdentity,
 } from '../build-plugins/shared/expiredArchiveOwner';
-import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, type CantonInference } from '../build-plugins/shared/expiredSliceOverflow';
 
 // A posting is archived with the slug its page was published at. Until
 // 2026-12-23 that page still lost its title and text whenever the place was
@@ -25,11 +26,13 @@ const row = (slug: string, location: string, canton: string, extra: Partial<Row>
 } as Row);
 
 /** slug -> id of the posting that owns it once the whole archive is read. */
-function owners(rows: Row[], memoryLimit: number): Record<string, string | undefined> {
+function owners(
+  rows: Row[], memoryLimit: number, routing: Partial<CantonInference<Row>> = {},
+): Record<string, string | undefined> {
   const primary = new Map<string, Row>();
   const overflow = new ExpiredSliceOverflow<Row>();
   try {
-    const index = new ExpiredArchiveOwnerIndex<Row>(primary, overflow, () => true, { infer: withInferredCanton, isPublishedRoute: () => true });
+    const index = new ExpiredArchiveOwnerIndex<Row>(primary, overflow, () => true, { infer: withInferredCanton, isPublishedRoute: () => true, ...routing });
     index.add(rows, memoryLimit, () => 0);
     index.adoptOwnSlugs();
     index.adoptInferred();
@@ -123,6 +126,19 @@ describe.each([[Infinity], [0]])('adoptOwnSlugs(), memory limit %s', (memoryLimi
 
   it('gives the page back to the posting that carries the slug', () => {
     expect(owners([row(slug, 'Biel', 'BE')], memoryLimit)).toEqual({ [slug]: `id-${slug}` });
+  });
+
+  it('leaves a slug the site serves in another section where it is', () => {
+    const servedIn = (canton: string): Partial<CantonInference<Row>> => ({
+      isPublishedRoute: (locale, leaf, route) => route === buildCanonicalJobDetailPath(locale, canton, leaf),
+    });
+    expect(owners([row(slug, 'Biel', 'BE')], memoryLimit, servedIn('ZH'))).toEqual({});
+    expect(owners([row(slug, 'Biel', 'BE')], memoryLimit, servedIn('BE'))).toEqual({ [slug]: `id-${slug}` });
+    // Registered in German only: the other languages keep their translated address.
+    expect(owners([row(slug, 'Biel', 'BE')], memoryLimit, {
+      isPublishedRoute: (locale, leaf, route) => locale === 'de' && route === buildCanonicalJobDetailPath('de', 'BE', leaf),
+      keepsOtherSlug: (locale) => locale !== 'de',
+    })).toEqual({ [slug]: `id-${slug}` });
   });
 
   it('never takes a slug from a posting with a confirmed place, whatever the order', () => {
