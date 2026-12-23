@@ -607,12 +607,12 @@
     },
     {
       "id": "svar-spitalverbund-ar-0db4a3624a4e",
-      "slug": "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "slug": "infermiere-a-diplomato-a-sss-in-formazione-specializzazione-in-psichiatria-m-f-d-spitalverbund-appenzell-ausserrhoden",
       "slugByLocale": {
         "de": "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar",
-        "it": "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar",
-        "fr": "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
+        "it": "infermiere-a-diplomato-a-sss-in-formazione-specializzazione-in-psichiatria-m-f-d-spitalverbund-appenzell-ausserrhoden",
+        "en": "trainee-higher-education-nurse-specialisation-in-psychiatry-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "infirmiere-infirmier-es-en-formation-specialisation-en-psychiatrie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -660,10 +660,23 @@
       "externalId": "4121781",
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar",
+          "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "en": [
+          "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
           "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
+        ],
+        "fr": [
+          "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+          "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
+        ],
+        "de": [
+          "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
         ]
       },
       "previousSlugs": [
+        "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
       ],
       "salaryMin": 81000,
@@ -687,10 +700,10 @@
     },
     {
       "id": "svar-spitalverbund-ar-7e3d01351bde",
-      "slug": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "mpa-segretario-medico-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "mpa-segretario-medico-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
       },
@@ -755,14 +768,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:26:32.397Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:26:32.397Z"
+      "firstSeenAt": "2026-12-23T14:26:32.397Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-0a7139636c37",
-      "slug": "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "slug": "operatore-operatrice-socio-sanitario-a-per-l-unita-di-terapia-intensiva-spitalverbund-appenzell-ausserrhoden-svar",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau",
-        "it": "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "it": "operatore-operatrice-socio-sanitario-a-per-l-unita-di-terapia-intensiva-spitalverbund-appenzell-ausserrhoden-svar",
         "en": "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau",
         "fr": "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau"
       },
@@ -812,10 +830,21 @@
       "externalId": "4121959",
       "previousSlugsByLocale": {
         "it": [
-          "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau"
+          "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau",
+          "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "de": [
+          "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau"
         ]
       },
       "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau"
       ],
       "salaryMin": 69500,

@@ -25,12 +25,12 @@
         "en": "Sales Manager (m/f) 80-100%",
         "de": "Verkaufsleiter (m/w) 80-100%"
       },
-      "slug": "responsable-de-vente-h-f-80-100-groupe-mutuel",
+      "slug": "responsabile-vendite-m-f-80-100-groupe-mutuel-crissier",
       "slugByLocale": {
         "fr": "responsable-de-vente-h-f-80-100-groupe-mutuel",
-        "en": "responsable-de-vente-h-f-80-100-groupe-mutuel",
-        "it": "responsable-de-vente-h-f-80-100-groupe-mutuel",
-        "de": "responsable-de-vente-h-f-80-100-groupe-mutuel"
+        "en": "sales-manager-m-f-80-100-groupe-mutuel-crissier",
+        "it": "responsabile-vendite-m-f-80-100-groupe-mutuel-crissier",
+        "de": "verkaufsleiter-m-w-80-100-groupe-mutuel-crissier"
       },
       "category": "sales",
       "crawledAt": "2026-12-23T14:30:55.368Z",
@@ -69,7 +69,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:30:55.368Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-08T12:57:07.729Z"
+      "firstSeenAt": "2026-06-08T12:57:07.729Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-vente-h-f-80-100-groupe-mutuel"
+        ],
+        "en": [
+          "responsable-de-vente-h-f-80-100-groupe-mutuel"
+        ],
+        "de": [
+          "responsable-de-vente-h-f-80-100-groupe-mutuel"
+        ]
+      }
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4547?c=groupemutuel&lang=fr-FR",
@@ -93,12 +104,12 @@
         "en": "Network and Safety Engineer Network (m/f) 80–100%",
         "de": "Netzwerk und Sicherheitsingenieur Netzwerk (m/w) 80-100%"
       },
-      "slug": "ingenieur-reseau-et-securite-reseau-h-f-80-100-groupe-mutuel",
+      "slug": "rete-di-ingegnere-di-rete-m-f-80-100-groupe-mutuel-martigny",
       "slugByLocale": {
         "fr": "ingenieur-reseau-et-securite-reseau-h-f-80-100-groupe-mutuel",
-        "en": "ingenieur-reseau-et-securite-reseau-h-f-80-100-groupe-mutuel",
-        "it": "ingenieur-reseau-et-securite-reseau-h-f-80-100-groupe-mutuel",
-        "de": "ingenieur-reseau-et-securite-reseau-h-f-80-100-groupe-mutuel"
+        "en": "network-and-safety-engineer-network-m-f-80-100-groupe-mutuel-martigny",
+        "it": "rete-di-ingegnere-di-rete-m-f-80-100-groupe-mutuel-martigny",
+        "de": "netzwerk-und-sicherheitsingenieur-netzwerk-m-w-80-100-groupe-mutuel-martigny"
       },
       "category": "it",
       "crawledAt": "2026-12-23T14:30:55.368Z",
@@ -137,7 +148,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:30:55.368Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:30:55.368Z"
+      "firstSeenAt": "2026-12-23T14:30:55.368Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-reseau-et-securite-reseau-h-f-80-100-groupe-mutuel"
+        ],
+        "en": [
+          "ingenieur-reseau-et-securite-reseau-h-f-80-100-groupe-mutuel"
+        ],
+        "de": [
+          "ingenieur-reseau-et-securite-reseau-h-f-80-100-groupe-mutuel"
+        ]
+      }
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4539?c=groupemutuel&lang=fr-FR",

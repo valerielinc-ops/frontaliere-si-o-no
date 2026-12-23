@@ -1408,12 +1408,12 @@
     },
     {
       "id": "kispi-sg-3b0227a558ae",
-      "slug": "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen",
+      "slug": "specialista-hr-payroll-80-ostschweizer-kinderspital-st-gallen",
       "slugByLocale": {
         "de": "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen",
-        "it": "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen",
-        "en": "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen",
-        "fr": "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
+        "it": "specialista-hr-payroll-80-ostschweizer-kinderspital-st-gallen",
+        "en": "expert-expert-hr-payroll-80-ostschweizer-kinderspital-st-gallen",
+        "fr": "specialiste-rh-paie-80-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
       "companyKey": "kispi-sg",
@@ -1475,7 +1475,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:47:39.167Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:47:39.167Z"
+      "firstSeenAt": "2026-12-23T14:47:39.167Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
+        ],
+        "en": [
+          "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
+        ],
+        "fr": [
+          "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
+        ]
+      }
     },
     {
       "id": "kispi-sg-72107e873712",

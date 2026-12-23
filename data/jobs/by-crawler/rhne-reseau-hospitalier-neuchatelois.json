@@ -888,12 +888,12 @@
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-e7ce147aadda",
-      "slug": "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel",
+      "slug": "dipendente-fatturazione-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
       "slugByLocale": {
         "fr": "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel",
-        "it": "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel",
-        "en": "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel",
-        "de": "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        "it": "dipendente-fatturazione-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "en": "invoicing-employee-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "de": "fakturierung-mitarbeiter-100-reseau-hospitalier-neuchatelois-rhne-neuchatel"
       },
       "company": "Réseau hospitalier neuchâtelois (RHNE)",
       "companyKey": "rhne-reseau-hospitalier-neuchatelois",
@@ -956,16 +956,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:44:49.795Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:44:49.795Z"
+      "firstSeenAt": "2026-12-23T14:44:49.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "en": [
+          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "de": [
+          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ]
+      }
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-f5b1118e9d50",
-      "slug": "ergotherapeute-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
+      "slug": "80-ergotherapist-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
       "slugByLocale": {
         "fr": "ergotherapeute-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
-        "it": "ergotherapeute-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
+        "it": "80-ergotherapist-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
         "en": "ergotherapeute-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
-        "de": "ergotherapeute-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        "de": "80-ergotherapeut-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds"
       },
       "company": "Réseau hospitalier neuchâtelois (RHNE)",
       "companyKey": "rhne-reseau-hospitalier-neuchatelois",
@@ -1028,7 +1039,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:44:46.843Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:44:46.843Z"
+      "firstSeenAt": "2026-12-23T14:44:46.843Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeute-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        ],
+        "de": [
+          "ergotherapeute-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        ]
+      }
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-6f13d70f0c37",

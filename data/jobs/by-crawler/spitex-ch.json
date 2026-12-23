@@ -3187,8 +3187,8 @@
       "slugByLocale": {
         "de": "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf",
         "it": "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
-        "en": "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf",
-        "fr": "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf"
+        "en": "team-management-care-and-care-gesundheitszentrum-dielsdorf-regensdorf-e3bf93",
+        "fr": "gestion-d-equipe-soins-et-soins-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -3237,6 +3237,12 @@
       "previousSlugsByLocale": {
         "it": [
           "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf"
+        ],
+        "en": [
+          "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf"
+        ],
+        "fr": [
+          "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf"
         ]
       },
       "previousSlugs": [
@@ -3262,12 +3268,12 @@
     },
     {
       "id": "spitex-ch-9e0e92b57954",
-      "slug": "dipl-pflegefachperson-hf-stv-standortleiter-in-pflege-60-80-spitex-ch-bolligen",
+      "slug": "infermiere-a-diplomato-a-sss-vice-responsabile-della-sede-per-l-assistenza-infermieristica-60-80-spitex-bantiger",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-stv-standortleiter-in-pflege-60-80-spitex-ch-bolligen",
-        "it": "dipl-pflegefachperson-hf-stv-standortleiter-in-pflege-60-80-spitex-ch-bolligen",
-        "en": "dipl-pflegefachperson-hf-stv-standortleiter-in-pflege-60-80-spitex-ch-bolligen",
-        "fr": "dipl-pflegefachperson-hf-stv-standortleiter-in-pflege-60-80-spitex-ch-bolligen"
+        "it": "infermiere-a-diplomato-a-sss-vice-responsabile-della-sede-per-l-assistenza-infermieristica-60-80-spitex-bantiger",
+        "en": "qualified-nurse-hf-deputy-site-manager-for-nursing-60-80-spitex-bantiger-bolligen",
+        "fr": "infirmier-infirmiere-diplome-e-es-responsable-responsable-de-site-soins-infirmiers-60-80-spitex-bantiger-bolligen"
       },
       "company": "Spitex Bantiger",
       "companyKey": "spitex-ch",
@@ -3329,7 +3335,18 @@
       "streetAddress": "Bolligen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T14:01:34.153Z"
+      "firstSeenAt": "2026-12-23T14:01:34.153Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-stv-standortleiter-in-pflege-60-80-spitex-ch-bolligen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-stv-standortleiter-in-pflege-60-80-spitex-ch-bolligen"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-stv-standortleiter-in-pflege-60-80-spitex-ch-bolligen"
+        ]
+      }
     },
     {
       "id": "spitex-ch-535e9379ba75",
@@ -3337,8 +3354,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-spitex-ch-urtenen-schonbuhl",
         "it": "collaboratore-trice-hauswirtschaft-spitex-grauholz-urtenen-schonbuhl",
-        "en": "mitarbeiter-in-hauswirtschaft-spitex-ch-urtenen-schonbuhl",
-        "fr": "mitarbeiter-in-hauswirtschaft-spitex-ch-urtenen-schonbuhl"
+        "en": "housekeeping-staff-member-spitex-grauholz-urtenen-schonbuhl",
+        "fr": "employe-e-d-economie-domestique-spitex-grauholz-urtenen-schonbuhl"
       },
       "company": "Spitex Grauholz",
       "companyKey": "spitex-ch",
@@ -3387,6 +3404,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-hauswirtschaft-spitex-ch-urtenen-schonbuhl"
+        ],
+        "en": [
+          "mitarbeiter-in-hauswirtschaft-spitex-ch-urtenen-schonbuhl"
+        ],
+        "fr": [
+          "mitarbeiter-in-hauswirtschaft-spitex-ch-urtenen-schonbuhl"
         ]
       },
       "previousSlugs": [
@@ -3412,10 +3435,10 @@
     },
     {
       "id": "spitex-ch-3ae611839e64",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-60-100-spitex-ch-urtenen-schonbuhl",
+      "slug": "infermiera-hf-fh-psichiatria-60-100-spitex-grauholz-urtenen-schonbuhl",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-psychiatrie-60-100-spitex-ch-urtenen-schonbuhl",
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-60-100-spitex-ch-urtenen-schonbuhl",
+        "it": "infermiera-hf-fh-psichiatria-60-100-spitex-grauholz-urtenen-schonbuhl",
         "en": "dipl-pflegefachperson-hf-fh-psychiatrie-60-100-spitex-ch-urtenen-schonbuhl",
         "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-60-100-spitex-ch-urtenen-schonbuhl"
       },
@@ -3479,7 +3502,12 @@
       "streetAddress": "Urtenen-Schönbühl",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T14:01:33.100Z"
+      "firstSeenAt": "2026-12-23T14:01:33.100Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-60-100-spitex-ch-urtenen-schonbuhl"
+        ]
+      }
     },
     {
       "id": "spitex-ch-a54ce7b6d0b6",

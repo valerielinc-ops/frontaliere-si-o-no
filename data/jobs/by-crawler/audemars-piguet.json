@@ -3264,12 +3264,12 @@
     },
     {
       "id": "audemars-piguet-85c05c24f403",
-      "slug": "digital-it-project-manager-audemars-piguet-le-brassus-vaud-switzerland",
+      "slug": "responsabile-del-progetto-digitale-it-audemars-piguet-le-brassus-vaud-switzerland",
       "slugByLocale": {
         "fr": "digital-it-project-manager-audemars-piguet-le-brassus-vaud-switzerland",
-        "it": "digital-it-project-manager-audemars-piguet-le-brassus-vaud-switzerland",
+        "it": "responsabile-del-progetto-digitale-it-audemars-piguet-le-brassus-vaud-switzerland",
         "en": "digital-it-project-manager-audemars-piguet-le-brassus-vaud-switzerland",
-        "de": "digital-it-project-manager-audemars-piguet-le-brassus-vaud-switzerland"
+        "de": "digital-it-projektmanager-audemars-piguet-le-brassus-vaud-switzerland"
       },
       "company": "Audemars Piguet",
       "companyKey": "audemars-piguet",
@@ -3332,7 +3332,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:48:11.728Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:48:11.728Z"
+      "firstSeenAt": "2026-12-23T14:48:11.728Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-it-project-manager-audemars-piguet-le-brassus-vaud-switzerland"
+        ],
+        "de": [
+          "digital-it-project-manager-audemars-piguet-le-brassus-vaud-switzerland"
+        ]
+      }
     },
     {
       "id": "audemars-piguet-bcedc46dab42",
@@ -3341,7 +3349,7 @@
         "fr": "head-of-quality-pmo-operational-excellence-h-f-audemars-piguet-le-brassus-vaud-switzerland",
         "it": "head-of-quality-pmo-operational-excellence-h-f-audemars-piguet-le-brassus-vaud-switzerland",
         "en": "head-of-quality-pmo-operational-excellence-h-f-audemars-piguet-le-brassus-vaud-switzerland",
-        "de": "head-of-quality-pmo-operational-excellence-h-f-audemars-piguet-le-brassus-vaud-switzerland"
+        "de": "leiter-qualitat-pmo-operational-excellence-h-f-audemars-piguet-le-brassus-vaud-switzerland"
       },
       "company": "Audemars Piguet",
       "companyKey": "audemars-piguet",
@@ -3405,7 +3413,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:48:11.711Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:48:11.711Z"
+      "firstSeenAt": "2026-12-23T14:48:11.711Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "head-of-quality-pmo-operational-excellence-h-f-audemars-piguet-le-brassus-vaud-switzerland"
+        ]
+      }
     }
   ]
 }

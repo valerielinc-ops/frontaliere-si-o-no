@@ -5060,12 +5060,12 @@
     },
     {
       "id": "spital-emmental-536788d9a8e1",
-      "slug": "stv-teamleitung-diabetologie-endokrinologie-a-spital-emmental-burgdorf",
+      "slug": "team-leader-diabetologia-endocrinologia-a-spital-emmental-burgdorf",
       "slugByLocale": {
         "de": "stv-teamleitung-diabetologie-endokrinologie-a-spital-emmental-burgdorf",
-        "it": "stv-teamleitung-diabetologie-endokrinologie-a-spital-emmental-burgdorf",
-        "en": "stv-teamleitung-diabetologie-endokrinologie-a-spital-emmental-burgdorf",
-        "fr": "stv-teamleitung-diabetologie-endokrinologie-a-spital-emmental-burgdorf"
+        "it": "team-leader-diabetologia-endocrinologia-a-spital-emmental-burgdorf",
+        "en": "team-leader-diabetology-endocrinology-a-spital-emmental-burgdorf",
+        "fr": "chef-d-equipe-diabeteologie-endocrinologie-a-spital-emmental-burgdorf"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5147,16 +5147,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T14:26:16.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:26:16.363Z"
+      "firstSeenAt": "2026-12-23T14:26:16.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-teamleitung-diabetologie-endokrinologie-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "stv-teamleitung-diabetologie-endokrinologie-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
+          "stv-teamleitung-diabetologie-endokrinologie-a-spital-emmental-burgdorf"
+        ]
+      }
     },
     {
       "id": "spital-emmental-9b68946c9eb8",
-      "slug": "spezialist-in-personal-e-organisationsentwicklung-a-spital-emmental-burgdorf",
+      "slug": "specialista-nello-sviluppo-del-personale-e-dell-organizzazione-a-spital-emmental-burgdorf-langnau",
       "slugByLocale": {
         "de": "spezialist-in-personal-und-organisationsentwicklung-a-spital-emmental-burgdorf",
-        "it": "spezialist-in-personal-e-organisationsentwicklung-a-spital-emmental-burgdorf",
-        "en": "spezialist-in-personal-und-organisationsentwicklung-a-spital-emmental-burgdorf",
-        "fr": "spezialist-in-personal-und-organisationsentwicklung-a-spital-emmental-burgdorf"
+        "it": "specialista-nello-sviluppo-del-personale-e-dell-organizzazione-a-spital-emmental-burgdorf-langnau",
+        "en": "specialist-in-personnel-and-organisational-development-a-spital-emmental-burgdorf-langnau",
+        "fr": "specialiste-en-developpement-des-ressources-humaines-et-de-l-organisation-a-spital-emmental-burgdorf-langnau"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5209,10 +5220,23 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "spezialist-in-personal-und-organisationsentwicklung-a-spital-emmental-burgdorf",
+          "spezialist-in-personal-e-organisationsentwicklung-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "spezialist-in-personal-e-organisationsentwicklung-a-spital-emmental-burgdorf",
           "spezialist-in-personal-und-organisationsentwicklung-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
+          "spezialist-in-personal-e-organisationsentwicklung-a-spital-emmental-burgdorf",
+          "spezialist-in-personal-und-organisationsentwicklung-a-spital-emmental-burgdorf"
+        ],
+        "de": [
+          "spezialist-in-personal-e-organisationsentwicklung-a-spital-emmental-burgdorf"
         ]
       },
       "previousSlugs": [
+        "spezialist-in-personal-e-organisationsentwicklung-a-spital-emmental-burgdorf",
         "spezialist-in-personal-und-organisationsentwicklung-a-spital-emmental-burgdorf"
       ],
       "salaryMin": 68500,
@@ -5250,12 +5274,12 @@
     },
     {
       "id": "spital-emmental-2d1551beaba9",
-      "slug": "fachperson-gesundheit-a-spital-emmental-langnau",
+      "slug": "professionista-della-salute-a-spital-emmental-langnau",
       "slugByLocale": {
         "de": "fachperson-gesundheit-a-spital-emmental-langnau",
-        "it": "fachperson-gesundheit-a-spital-emmental-langnau",
-        "en": "fachperson-gesundheit-a-spital-emmental-langnau",
-        "fr": "fachperson-gesundheit-a-spital-emmental-langnau"
+        "it": "professionista-della-salute-a-spital-emmental-langnau",
+        "en": "health-professional-a-spital-emmental-langnau",
+        "fr": "professionnels-de-la-sante-a-spital-emmental-langnau"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5323,7 +5347,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:26:15.508Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:26:15.508Z"
+      "firstSeenAt": "2026-12-23T14:26:15.508Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-a-spital-emmental-langnau"
+        ],
+        "en": [
+          "fachperson-gesundheit-a-spital-emmental-langnau"
+        ],
+        "fr": [
+          "fachperson-gesundheit-a-spital-emmental-langnau"
+        ]
+      }
     },
     {
       "id": "spital-emmental-23e5710e86a2",
@@ -5331,8 +5366,8 @@
       "slugByLocale": {
         "de": "co-leiter-in-psychiatrisches-ambulatorium-a-spital-emmental-burgdorf",
         "it": "co-responsabile-psychiatrisches-ambulatorium-a-spital-emmental-burgdorf",
-        "en": "co-leiter-in-psychiatrisches-ambulatorium-a-spital-emmental-burgdorf",
-        "fr": "co-leiter-in-psychiatrisches-ambulatorium-a-spital-emmental-burgdorf"
+        "en": "co-head-of-the-psychiatric-outpatient-clinic-a-spital-emmental-burgdorf",
+        "fr": "co-responsable-du-centre-de-consultation-psychiatrique-ambulatoire-a-spital-emmental-burgdorf"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5385,6 +5420,12 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "co-leiter-in-psychiatrisches-ambulatorium-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "co-leiter-in-psychiatrisches-ambulatorium-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
           "co-leiter-in-psychiatrisches-ambulatorium-a-spital-emmental-burgdorf"
         ]
       },

@@ -79,9 +79,9 @@
       "slug": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
       "slugByLocale": {
         "it": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
-        "en": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
+        "en": "ob-ob-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da-remoto",
         "de": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
-        "fr": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro"
+        "fr": "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da"
       },
       "company": "Locarno Film Festival",
       "companyKey": "locarno-film-festival",
@@ -146,7 +146,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T15:09:10.960Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:09:10.960Z"
+      "firstSeenAt": "2026-12-23T15:09:10.960Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro"
+        ],
+        "fr": [
+          "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro"
+        ]
+      }
     }
   ]
 }

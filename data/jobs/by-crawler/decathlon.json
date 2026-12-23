@@ -3355,12 +3355,12 @@
     },
     {
       "id": "decathlon-875d30fb2925",
-      "slug": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch",
+      "slug": "personalizzazione-technician-m-f-100-bussigny-decathlon-bussigny",
       "slugByLocale": {
         "fr": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch",
-        "it": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch",
-        "en": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch",
-        "de": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch"
+        "it": "personalizzazione-technician-m-f-100-bussigny-decathlon-bussigny",
+        "en": "personalization-technician-m-f-100-bussigny-decathlon-bussigny",
+        "de": "personalisierungstechniker-m-w-100-bussigny-decathlon-bussigny"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3421,7 +3421,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:48:12.863Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:48:12.863Z"
+      "firstSeenAt": "2026-12-23T14:48:12.863Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch"
+        ],
+        "en": [
+          "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch"
+        ],
+        "de": [
+          "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch"
+        ]
+      }
     }
   ]
 }

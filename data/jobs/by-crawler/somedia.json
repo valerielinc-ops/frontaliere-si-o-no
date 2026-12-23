@@ -227,12 +227,12 @@
     },
     {
       "id": "somedia-81192f7313ba",
-      "slug": "projektmanager-in-content-kampagnen-80-somedia-ch",
+      "slug": "project-manager-content-campagne-80-somedia-ag-chur",
       "slugByLocale": {
         "de": "projektmanager-in-content-kampagnen-80-somedia-ch",
-        "it": "projektmanager-in-content-kampagnen-80-somedia-ch",
-        "en": "projektmanager-in-content-kampagnen-80-somedia-ch",
-        "fr": "projektmanager-in-content-kampagnen-80-somedia-ch"
+        "it": "project-manager-content-campagne-80-somedia-ag-chur",
+        "en": "content-campaigns-project-manager-80-somedia-ag-chur",
+        "fr": "chef-cheffe-de-projet-contenu-et-campagnes-80-somedia-ag-chur"
       },
       "company": "Somedia AG",
       "companyKey": "somedia",
@@ -313,16 +313,27 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T14:43:29.188Z"
+      "firstSeenAt": "2026-12-23T14:43:29.188Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektmanager-in-content-kampagnen-80-somedia-ch"
+        ],
+        "en": [
+          "projektmanager-in-content-kampagnen-80-somedia-ch"
+        ],
+        "fr": [
+          "projektmanager-in-content-kampagnen-80-somedia-ch"
+        ]
+      }
     },
     {
       "id": "somedia-37e75e54fcfc",
-      "slug": "redaktor-in-commercial-content-40-somedia-ch",
+      "slug": "redattore-redattrice-di-contenuti-commerciali-40-somedia-ag-chur",
       "slugByLocale": {
         "de": "redaktor-in-commercial-content-40-somedia-ch",
-        "it": "redaktor-in-commercial-content-40-somedia-ch",
+        "it": "redattore-redattrice-di-contenuti-commerciali-40-somedia-ag-chur",
         "en": "redaktor-in-commercial-content-40-somedia-ch",
-        "fr": "redaktor-in-commercial-content-40-somedia-ch"
+        "fr": "redacteur-redactrice-de-contenu-commercial-40-somedia-ag-chur"
       },
       "company": "Somedia AG",
       "companyKey": "somedia",
@@ -405,7 +416,15 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T14:43:28.459Z"
+      "firstSeenAt": "2026-12-23T14:43:28.459Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "redaktor-in-commercial-content-40-somedia-ch"
+        ],
+        "fr": [
+          "redaktor-in-commercial-content-40-somedia-ch"
+        ]
+      }
     },
     {
       "id": "somedia-0154b8d81e57",

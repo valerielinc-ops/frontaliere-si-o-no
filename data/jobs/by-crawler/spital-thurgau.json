@@ -15563,12 +15563,12 @@
     },
     {
       "id": "spital-thurgau-6a5f8548315b",
-      "slug": "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen",
+      "slug": "specialista-hr-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
         "de": "hr-fachfrau-mann-stgag-ch",
-        "it": "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "en": "hr-fachfrau-mann-stgag-ch",
-        "fr": "hr-fachfrau-mann-stgag-ch"
+        "it": "specialista-hr-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "hr-specialist-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "fr": "specialiste-rh-spital-thurgau-stgag-kantonsspital-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -15617,10 +15617,23 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "hr-fachfrau-mann-stgag-ch",
+          "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen"
+        ],
+        "en": [
+          "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen",
           "hr-fachfrau-mann-stgag-ch"
+        ],
+        "fr": [
+          "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen",
+          "hr-fachfrau-mann-stgag-ch"
+        ],
+        "de": [
+          "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen"
         ]
       },
       "previousSlugs": [
+        "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen",
         "hr-fachfrau-mann-stgag-ch"
       ],
       "salaryMin": 57500,

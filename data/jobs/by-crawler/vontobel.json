@@ -2221,7 +2221,7 @@
       "id": "vontobel-5289dcef89da",
       "slug": "cliente-associato-vontobel-zurich-gotthardstrasse-43",
       "slugByLocale": {
-        "en": "client-associate-vontobel-zurich-gotthardstrasse-43",
+        "en": "client-associate-vontobel-ch",
         "it": "cliente-associato-vontobel-zurich-gotthardstrasse-43",
         "de": "kundenmitarbeiter-vontobel-zurich-gotthardstrasse-43",
         "fr": "client-associe-vontobel-zurich-gotthardstrasse-43"
@@ -2292,7 +2292,7 @@
           "client-associate-vontobel-ch"
         ],
         "en": [
-          "client-associate-vontobel-ch"
+          "client-associate-vontobel-zurich-gotthardstrasse-43"
         ],
         "de": [
           "client-associate-vontobel-ch"
@@ -2302,7 +2302,8 @@
         ]
       },
       "previousSlugs": [
-        "client-associate-vontobel-ch"
+        "client-associate-vontobel-ch",
+        "client-associate-vontobel-zurich-gotthardstrasse-43"
       ]
     }
   ]

@@ -96,12 +96,12 @@
     },
     {
       "id": "asanti-ch-992baedbc28e",
-      "slug": "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
+      "slug": "funzionario-amministrativo-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "it": "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
-        "en": "administrative-officer-80-100-asanti-ag-8000-zurich",
-        "fr": "responsable-administratif-80-100-asanti-ag-8000-zurich"
+        "it": "funzionario-amministrativo-80-100-asanti-ag-zurich",
+        "en": "administrative-officer-80-100-asanti-ag-zurich",
+        "fr": "responsable-administratif-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -169,32 +169,37 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "funzionario-amministrativo-80-100-asanti-ag-zurich"
+          "funzionario-amministrativo-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
+          "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
           "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "administrative-officer-80-100-asanti-ag-zurich"
+          "administrative-officer-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
+          "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
           "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "responsable-administratif-80-100-asanti-ag-zurich"
+          "responsable-administratif-80-100-asanti-ag-8000-zurich"
+        ],
+        "de": [
+          "funzionario-amministrativo-80-100-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
+        "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
         "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "funzionario-amministrativo-80-100-asanti-ag-zurich",
-        "administrative-officer-80-100-asanti-ag-zurich",
-        "responsable-administratif-80-100-asanti-ag-zurich"
+        "administrative-officer-80-100-asanti-ag-8000-zurich",
+        "responsable-administratif-80-100-asanti-ag-8000-zurich"
       ]
     },
     {
       "id": "asanti-ch-4d37eab08705",
-      "slug": "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
+      "slug": "assistente-amministrativo-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "it": "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
+        "it": "assistente-amministrativo-80-100-asanti-ag-zurich",
         "en": "administration-assistant-80-100-asanti-ag-zurich",
-        "fr": "assistant-administratif-80-100-asanti-ag-8000-zurich"
+        "fr": "assistant-administratif-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -262,20 +267,25 @@
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "assistente-amministrativo-80-100-asanti-ag-zurich"
+          "assistente-amministrativo-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
+          "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
           "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch"
         ],
         "fr": [
+          "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
           "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "assistant-administratif-80-100-asanti-ag-zurich"
+          "assistant-administratif-80-100-asanti-ag-8000-zurich"
+        ],
+        "de": [
+          "assistente-amministrativo-80-100-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
+        "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
         "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "assistente-amministrativo-80-100-asanti-ag-zurich",
-        "assistant-administratif-80-100-asanti-ag-zurich"
+        "assistant-administratif-80-100-asanti-ag-8000-zurich"
       ]
     },
     {
@@ -906,8 +916,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
         "it": "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach",
-        "en": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
-        "fr": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
+        "en": "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-8180-bulach",
+        "fr": "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-8180-bulach"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -954,6 +964,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -986,7 +1002,7 @@
         "de": "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch",
         "it": "gl-e-team-assistent-in-100-asanti-ag-zurich",
         "en": "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch",
-        "fr": "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch"
+        "fr": "gl-et-assistant-d-equipe-a-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1033,6 +1049,9 @@
       "previousSlugsByLocale": {
         "it": [
           "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -1060,12 +1079,12 @@
     },
     {
       "id": "asanti-ch-fefe22f001b3",
-      "slug": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "contabile-contabile-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+        "it": "contabile-contabile-80-100-asanti-ag-8000-zurich",
         "en": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        "fr": "comptable-comptable-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1127,16 +1146,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T15:02:51.233Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:02:51.233Z"
+      "firstSeenAt": "2026-12-23T15:02:51.233Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-f17fa30fbdb1",
-      "slug": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
+      "slug": "analista-aziendale-esperto-di-it-con-un-focus-sulla-contabilita-controllo-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
-        "it": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
-        "en": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
-        "fr": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich"
+        "it": "analista-aziendale-esperto-di-it-con-un-focus-sulla-contabilita-controllo-80-100-asanti-ag-8000-zurich",
+        "en": "it-savvy-business-analyst-with-a-focus-on-accounting-controlling-80-100-asanti-ag-8000-zurich",
+        "fr": "analyste-metier-a-l-aise-avec-une-specialisation-comptable-controle-a-80-a-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1198,7 +1225,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T15:02:51.231Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:02:51.231Z"
+      "firstSeenAt": "2026-12-23T15:02:51.231Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich"
+        ],
+        "en": [
+          "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich"
+        ],
+        "fr": [
+          "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich"
+        ]
+      }
     }
   ]
 }

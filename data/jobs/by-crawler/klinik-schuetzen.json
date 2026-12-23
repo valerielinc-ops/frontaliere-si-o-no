@@ -704,10 +704,10 @@
     },
     {
       "id": "klinik-schuetzen-5976b9ae60a9",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
+      "slug": "dipl-infermiera-infermiera-specialista-hf-fh-klinik-schutzen-rheinfelden-rheinfelden",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
+        "it": "dipl-infermiera-infermiera-specialista-hf-fh-klinik-schutzen-rheinfelden-rheinfelden",
         "en": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
         "fr": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden"
       },
@@ -771,7 +771,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:40:38.185Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:40:38.185Z"
+      "firstSeenAt": "2026-12-23T14:40:38.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden"
+        ]
+      }
     }
   ]
 }

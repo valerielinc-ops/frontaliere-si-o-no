@@ -7398,9 +7398,9 @@
       "id": "emmi-45b873beb090",
       "slug": "operatore-di-impianto-pet-emmi-suhr-aargau",
       "slugByLocale": {
-        "it": "operatore-di-impianto-pet-emmi-suhr-aargau",
-        "en": "plant-operator-pet-emmi-suhr-aargau",
         "de": "anlagenfuhrer-in-pet-emmi-suhr",
+        "it": "operatore-di-impianto-pet-emmi-suhr-aargau",
+        "en": "plant-operator-pet-emmi-suhr",
         "fr": "operateur-d-usine-pet-emmi-suhr-aargau"
       },
       "company": "Emmi",
@@ -7457,24 +7457,6 @@
           "• Bereitschaft zur Arbeit im 3 bis 4 Schichtbetrieb sowie gute Deutschkenntnisse."
         ]
       },
-      "previousSlugsByLocale": {
-        "it": [
-          "anlagenfuhrer-in-pet-emmi-ch"
-        ],
-        "en": [
-          "anlagenfuhrer-in-pet-emmi-ch"
-        ],
-        "fr": [
-          "anlagenfuhrer-in-pet-emmi-ch"
-        ],
-        "de": [
-          "anlagenfuhrer-in-pet-emmi-ch"
-        ]
-      },
-      "previousSlugs": [
-        "anlagenfuhrer-in-pet-emmi-ch"
-      ],
-      "firstSeenAt": "2026-12-23T13:51:20.278Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -7490,7 +7472,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:07:51.428Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T13:51:20.278Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "anlagenfuhrer-in-pet-emmi-ch"
+        ],
+        "en": [
+          "anlagenfuhrer-in-pet-emmi-ch",
+          "plant-operator-pet-emmi-suhr-aargau"
+        ],
+        "fr": [
+          "anlagenfuhrer-in-pet-emmi-ch"
+        ],
+        "de": [
+          "anlagenfuhrer-in-pet-emmi-ch"
+        ]
+      },
+      "previousSlugs": [
+        "anlagenfuhrer-in-pet-emmi-ch",
+        "plant-operator-pet-emmi-suhr-aargau"
+      ]
     },
     {
       "id": "emmi-891f17128efe",

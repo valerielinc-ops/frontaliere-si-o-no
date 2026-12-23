@@ -5198,7 +5198,7 @@
         "it": "praktikant-in-controlling-hydro-amp-biomass-w-m-d-add865af-7950-49bd-aa17-2fb5f97c432a",
         "en": "praktikant-in-controlling-hydro-amp-biomass-w-m-d-add865af-7950-49bd-aa17-2fb5f97c432a",
         "de": "praktikant-in-controlling-hydro-biomass-w-m-d-axpo-group-baden",
-        "fr": "praktikant-in-controlling-hydro-amp-biomass-w-m-d-add865af-7950-49bd-aa17-2fb5f97c432a"
+        "fr": "stagiaire-en-controle-de-gestion-hydro-biomass-h-f-d-axpo-group-baden"
       },
       "crawledAt": "2026-12-23T14:08:10.458Z",
       "id": "axpo-group-05dd981888b6",
@@ -5220,7 +5220,12 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:08:10.458Z"
+      "firstSeenAt": "2026-12-23T14:08:10.458Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "praktikant-in-controlling-hydro-amp-biomass-w-m-d-add865af-7950-49bd-aa17-2fb5f97c432a"
+        ]
+      }
     }
   ]
 }

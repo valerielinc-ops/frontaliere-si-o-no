@@ -934,12 +934,12 @@
     },
     {
       "id": "institution-lavigny-df26937469f9",
-      "slug": "apprenti-e-employe-e-de-commerce-1ere-annee-institution-lavigny-lavigny",
+      "slug": "occupazione-1-anno-institution-de-lavigny-lavigny",
       "slugByLocale": {
         "fr": "apprenti-e-employe-e-de-commerce-1ere-annee-institution-lavigny-lavigny",
-        "it": "apprenti-e-employe-e-de-commerce-1ere-annee-institution-lavigny-lavigny",
-        "en": "apprenti-e-employe-e-de-commerce-1ere-annee-institution-lavigny-lavigny",
-        "de": "apprenti-e-employe-e-de-commerce-1ere-annee-institution-lavigny-lavigny"
+        "it": "occupazione-1-anno-institution-de-lavigny-lavigny",
+        "en": "apprentices-employed-in-trade-1st-year-institution-de-lavigny-lavigny",
+        "de": "auszubildende-im-handel-1-jahr-institution-de-lavigny-lavigny"
       },
       "company": "Institution de Lavigny",
       "companyKey": "institution-lavigny",
@@ -1002,7 +1002,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T14:55:47.823Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:55:47.823Z"
+      "firstSeenAt": "2026-12-23T14:55:47.823Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-employe-e-de-commerce-1ere-annee-institution-lavigny-lavigny"
+        ],
+        "en": [
+          "apprenti-e-employe-e-de-commerce-1ere-annee-institution-lavigny-lavigny"
+        ],
+        "de": [
+          "apprenti-e-employe-e-de-commerce-1ere-annee-institution-lavigny-lavigny"
+        ]
+      }
     }
   ]
 }

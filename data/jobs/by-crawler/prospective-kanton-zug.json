@@ -162,7 +162,7 @@
     },
     {
       "id": "prospective-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
-      "slug": "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug",
+      "slug": "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen",
       "company": "Kanton Zug",
       "companyKey": "prospective-kanton-zug",
       "companyDomain": "zg.prospective.ch",
@@ -197,32 +197,41 @@
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
       "slugByLocale": {
-        "it": "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug",
-        "en": "team-leader-vehicle-approval-kanton-zug-steinhausen-zug",
+        "it": "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen",
+        "en": "team-leader-vehicle-approval-kanton-zug-steinhausen",
         "de": "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen",
-        "fr": "homologation-du-vehicule-par-le-chef-d-equipe-kanton-zug-steinhausen-zug"
+        "fr": "homologation-du-vehicule-par-le-chef-d-equipe-kanton-zug-steinhausen"
       },
       "category": "admin",
       "experienceLevel": "senior",
       "previousSlugsByLocale": {
         "it": [
           "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
-          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen"
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen",
+          "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug"
         ],
         "en": [
+          "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug",
           "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
-          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen"
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen",
+          "team-leader-vehicle-approval-kanton-zug-steinhausen-zug"
         ],
         "de": [
+          "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug",
           "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464"
         ],
         "fr": [
+          "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug",
           "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
-          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen"
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen",
+          "homologation-du-vehicule-par-le-chef-d-equipe-kanton-zug-steinhausen-zug"
         ]
       },
       "previousSlugs": [
-        "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464"
+        "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug",
+        "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
+        "team-leader-vehicle-approval-kanton-zug-steinhausen-zug",
+        "homologation-du-vehicule-par-le-chef-d-equipe-kanton-zug-steinhausen-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,

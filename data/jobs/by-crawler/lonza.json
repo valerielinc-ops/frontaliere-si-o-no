@@ -20274,7 +20274,7 @@
         "en": "hygiene-responsable-bpm-large-scale-asset-lonza-ch",
         "it": "hygiene-responsable-bpm-large-scale-asset-lonza-ch",
         "de": "hygiene-responsable-bpm-large-scale-asset-lonza-ch",
-        "fr": "hygiene-responsable-bpm-large-scale-asset-lonza-ch"
+        "fr": "hygiene-responsable-bpm-atout-a-grande-echelle-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20348,7 +20348,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-22T14:32:57.584Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:32:57.584Z"
+      "firstSeenAt": "2026-12-23T14:32:57.584Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "hygiene-responsable-bpm-large-scale-asset-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-ed4cd2dd8199",
@@ -20434,12 +20439,12 @@
     },
     {
       "id": "lonza-306fa1a6bad8",
-      "slug": "biotechnologist-drug-product-80-100-m-f-d-lonza-ch",
+      "slug": "biotecnologo-prodotto-80-100-m-f-d-lonza-visp",
       "slugByLocale": {
         "en": "biotechnologist-drug-product-80-100-m-f-d-lonza-ch",
-        "it": "biotechnologist-drug-product-80-100-m-f-d-lonza-ch",
-        "de": "biotechnologist-drug-product-80-100-m-f-d-lonza-ch",
-        "fr": "biotechnologist-drug-product-80-100-m-f-d-lonza-ch"
+        "it": "biotecnologo-prodotto-80-100-m-f-d-lonza-visp",
+        "de": "biotechnologisches-arzneimittel-80-100-m-w-d-lonza-visp",
+        "fr": "produit-pharmaceutique-biotechnologue-80-100-h-f-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20512,16 +20517,27 @@
       "streetAddress": "Lonzastrasse",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-22T14:32:56.959Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "biotechnologist-drug-product-80-100-m-f-d-lonza-ch"
+        ],
+        "de": [
+          "biotechnologist-drug-product-80-100-m-f-d-lonza-ch"
+        ],
+        "fr": [
+          "biotechnologist-drug-product-80-100-m-f-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-302c2589bfa7",
-      "slug": "group-leader-process-experts-drug-product-dp-ibex-lonza-ch",
+      "slug": "esperti-di-processo-leader-di-gruppo-prodotto-droga-dp-ibex-lonza-visp",
       "slugByLocale": {
         "en": "group-leader-process-experts-drug-product-dp-ibex-lonza-ch",
-        "it": "group-leader-process-experts-drug-product-dp-ibex-lonza-ch",
-        "de": "group-leader-process-experts-drug-product-dp-ibex-lonza-ch",
-        "fr": "group-leader-process-experts-drug-product-dp-ibex-lonza-ch"
+        "it": "esperti-di-processo-leader-di-gruppo-prodotto-droga-dp-ibex-lonza-visp",
+        "de": "gruppenleiter-prozessexperten-drug-product-dp-ibex-lonza-visp",
+        "fr": "groupe-d-experts-en-processus-produit-pharmaceutique-dp-ibex-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20595,7 +20611,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-22T14:32:56.651Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:32:56.651Z"
+      "firstSeenAt": "2026-12-23T14:32:56.651Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "group-leader-process-experts-drug-product-dp-ibex-lonza-ch"
+        ],
+        "de": [
+          "group-leader-process-experts-drug-product-dp-ibex-lonza-ch"
+        ],
+        "fr": [
+          "group-leader-process-experts-drug-product-dp-ibex-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-3765d180e73c",
@@ -20682,12 +20709,12 @@
     },
     {
       "id": "lonza-61d2bad13821",
-      "slug": "dr-investigation-specialist-lonza-ch",
+      "slug": "dr-investigation-specialista-lonza-visp",
       "slugByLocale": {
         "en": "dr-investigation-specialist-lonza-ch",
-        "it": "dr-investigation-specialist-lonza-ch",
-        "de": "dr-investigation-specialist-lonza-ch",
-        "fr": "dr-investigation-specialist-lonza-ch"
+        "it": "dr-investigation-specialista-lonza-visp",
+        "de": "dr-investigation-spezialist-lonza-visp",
+        "fr": "dr-investigation-specialiste-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20761,7 +20788,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-22T14:32:56.036Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:32:56.036Z"
+      "firstSeenAt": "2026-12-23T14:32:56.036Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dr-investigation-specialist-lonza-ch"
+        ],
+        "de": [
+          "dr-investigation-specialist-lonza-ch"
+        ],
+        "fr": [
+          "dr-investigation-specialist-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-0092ad471024",
@@ -20769,8 +20807,8 @@
       "slugByLocale": {
         "de": "operator-pharmafacharbeiter-m-w-d-chance-fur-quereinsteiger-im-4-schicht-betrieb-lonza-ch",
         "it": "operatore-pharmafacharbeiter-m-w-d-chance-per-candidato-a-in-riqualificazione-im-4-schicht-betrieb-lonza-visp",
-        "en": "operator-pharmafacharbeiter-m-w-d-chance-fur-quereinsteiger-im-4-schicht-betrieb-lonza-ch",
-        "fr": "operator-pharmafacharbeiter-m-w-d-chance-fur-quereinsteiger-im-4-schicht-betrieb-lonza-ch"
+        "en": "operator-pharmaceutical-worker-m-f-d-opportunity-for-lateral-entrants-in-4-shift-operation-lonza-visp",
+        "fr": "operateur-ouvrier-qualifie-en-pharmacie-h-f-d-opportunite-pour-les-personnes-en-reconversion-professionnelle-dans-un"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20816,6 +20854,12 @@
       "jobReqId": "R82052",
       "previousSlugsByLocale": {
         "it": [
+          "operator-pharmafacharbeiter-m-w-d-chance-fur-quereinsteiger-im-4-schicht-betrieb-lonza-ch"
+        ],
+        "en": [
+          "operator-pharmafacharbeiter-m-w-d-chance-fur-quereinsteiger-im-4-schicht-betrieb-lonza-ch"
+        ],
+        "fr": [
           "operator-pharmafacharbeiter-m-w-d-chance-fur-quereinsteiger-im-4-schicht-betrieb-lonza-ch"
         ]
       },
@@ -20958,12 +21002,12 @@
     },
     {
       "id": "lonza-ac03dd1f1bb5",
-      "slug": "hr-intern-spm-80-100-lonza-ch",
+      "slug": "risorse-umane-tirocinante-spm-80-100-lonza-basel-hr",
       "slugByLocale": {
         "en": "hr-intern-spm-80-100-lonza-ch",
-        "it": "hr-intern-spm-80-100-lonza-ch",
-        "de": "hr-intern-spm-80-100-lonza-ch",
-        "fr": "hr-intern-spm-80-100-lonza-ch"
+        "it": "risorse-umane-tirocinante-spm-80-100-lonza-basel-hr",
+        "de": "personalwesen-praktikant-spm-80-100-lonza-basel-hr",
+        "fr": "ressources-humaines-stagiaire-spm-80-100-lonza-basel-hr"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -21026,7 +21070,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:32:55.116Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:32:55.116Z"
+      "firstSeenAt": "2026-12-23T14:32:55.116Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-intern-spm-80-100-lonza-ch"
+        ],
+        "de": [
+          "hr-intern-spm-80-100-lonza-ch"
+        ],
+        "fr": [
+          "hr-intern-spm-80-100-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-690204479d58",
@@ -21118,7 +21173,7 @@
         "en": "senior-program-manager-site-development-80-100-80-100-m-f-d-lonza-ch",
         "it": "senior-program-manager-site-development-80-100-80-100-m-f-d-lonza-ch",
         "de": "senior-program-manager-site-development-80-100-80-100-m-f-d-lonza-ch",
-        "fr": "senior-program-manager-site-development-80-100-80-100-m-f-d-lonza-ch"
+        "fr": "gestionnaire-principal-de-programmes-developpement-du-site-80-100-80-100-h-f-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -21192,7 +21247,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-22T14:32:54.445Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:32:54.445Z"
+      "firstSeenAt": "2026-12-23T14:32:54.445Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-program-manager-site-development-80-100-80-100-m-f-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-20ebe0f2261e",
