@@ -212,8 +212,7 @@ describe('below-floor cluster bridge carries the full head contract', () => {
   });
 
   it('emits NO hreflang, even when the caller hands it a complete set', () => {
-    // An alternate set must list its own URL as a canonical — but this page's
-    // canonical points at the hub, so the set would be inert markup whose
+    // This page is noindex, so an alternate set would be inert markup whose
     // only effect is turning the gate green. The gate is scoped instead: the
     // page carries REDIRECT_STUB_MARKER, which exempts it from the hreflang
     // assertion (and from that one only).
@@ -229,8 +228,7 @@ describe('below-floor cluster bridge carries the full head contract', () => {
   });
 
   it('the trail stops at the section and never names the bridge URL itself', () => {
-    // A bridge disclaims its own URL (canonical → hub), so a crumb pointing
-    // back at it would contradict the canonical. The wider "never advertises
+    // A bridge is noindex, so it does not advertise itself in the trail. The wider "never advertises
     // its own URL" invariant lives in tests/related-search-clusters-shell.ts.
     const out = renderClusterBelowFloorBridge(
       'it',
@@ -264,7 +262,7 @@ describe('below-floor cluster bridge carries the full head contract', () => {
     expect(countCanonicalLinks(none.html)).toBe(1);
   });
 
-  it('still canonicalises to the hub, not to itself (consolidation intact)', () => {
+  it('gives one indexing signal: noindex with a self-canonical, hub linked but not canonical', () => {
     const out = renderClusterBelowFloorBridge(
       'it',
       URL_PATH,
@@ -272,7 +270,9 @@ describe('below-floor cluster bridge carries the full head contract', () => {
       '4hana basel',
       HREFLANG_ALL,
     );
-    expect(out.html).toContain('<link rel="canonical" href="https://frontaliereticino.ch/cerca-lavoro-svizzera/">');
+    expect(out.html).toContain(`<link rel="canonical" href="${CANONICAL}">`);
+    expect(out.html).not.toContain('<link rel="canonical" href="https://frontaliereticino.ch/cerca-lavoro-svizzera/">');
+    expect(out.html).toContain('href="/cerca-lavoro-svizzera/"');
     expect(out.html).toContain('noindex,follow');
     // `loc` stays the cluster URL: the sitemap decision is taken elsewhere.
     expect(out.loc).toBe(CANONICAL);

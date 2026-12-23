@@ -526,7 +526,7 @@ describe('below-floor bridge floor decision (issue #4303 item 4 / run 2963670705
     expect(isClusterBelowFloor(belowFloorCtx, enriched)).toBe(true);
   });
 
-  it('renderClusterPage emits a noindex hub bridge, not self-canonical, when below floor', () => {
+  it('renderClusterPage emits a noindex self-canonical bridge with the real ads, when below floor', () => {
     const distDir = makeDist();
     const page = renderClusterPage({
       distDir,
@@ -538,10 +538,33 @@ describe('below-floor bridge floor decision (issue #4303 item 4 / run 2963670705
     });
 
     expect(page.html).toMatch(/<meta name="?robots"? content="?noindex,follow"?/);
-    // `page.loc` is always the cluster's own URL (bridge or not) — a bridge's
-    // HTML canonical must point elsewhere (the hub), never back at itself.
-    expect(page.html).not.toContain(`<link rel=canonical href="${page.loc}"`);
-    expect(page.html).not.toContain('ricerca-floor-test');
+    // One signal: noindex. The canonical names the page itself, not the hub.
+    expect(page.html).toMatch(new RegExp(`<link rel="?canonical"? href="${page.loc}"`));
+    expect(page.html).not.toContain('<ul>');
+  });
+
+  it('a bridge lists the matching ads it has, and links them', () => {
+    const page = renderClusterPage({
+      distDir: makeDist(),
+      dateStamp: '2026-07-18',
+      ctx: { ...aboveFloorCtx, matchingJobs: aboveFloorCtx.matchingJobs.slice(0, 2) },
+      enriched: undefined,
+      hreflang: [],
+      related: [],
+    });
+    expect(page.html).toContain('Annunci trovati');
+    expect(page.html).toContain('/cerca-lavoro-ticino/job-a/');
+    expect(page.html).toContain('Job B · Co · Lugano');
+  });
+
+  it('keeps a once-published page at two ads and drops it below that', () => {
+    const jobs = aboveFloorCtx.matchingJobs;
+    const at = (count: number, reachedSitemap: boolean) =>
+      isClusterBelowFloor({ ...belowFloorCtx, matchingJobs: jobs.slice(0, count), reachedSitemap }, undefined);
+    expect(at(2, false)).toBe(true);
+    expect(at(2, true)).toBe(false);
+    expect(at(1, true)).toBe(true);
+    expect(at(3, false)).toBe(false);
   });
 
   it('renderClusterPage emits a self-canonical index,follow page at/above floor', () => {
