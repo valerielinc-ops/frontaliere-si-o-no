@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "lu-car-long-format-66185",
+      "sourceKey": "LU",
+      "sourceRecordId": "car-long-format-66185",
+      "canton": "Lucerna",
+      "platePrefix": "LU",
+      "plateNumber": "66185",
+      "normalizedPlate": "LU66185",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 600,
+      "closedAt": "2026-12-23T06:05:27.812Z",
+      "officialAuctionUrl": "https://strassenverkehrsamt.lu.ch/strassenverkehr/fahrzeug/kontrollschilderboerse_wunschkontrollschild",
+      "officialDetailUrl": "https://strassenverkehrsamt.lu.ch/downloads/strassenverkehrsamt/kontrollschilder/wunschschilder.pdf",
+      "sourceFetchedAt": "2026-12-23T06:05:27.812Z",
+      "lastVerifiedAt": "2026-12-23T06:05:27.812Z",
+      "firstSeenAt": "2026-12-11T09:17:48.280Z",
+      "lastSeenAt": "2026-12-23T06:05:27.812Z",
+      "sourceCategory": "fixed-price-long-format",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "d30a3de1f48d"
+    }
+  ]
+}
