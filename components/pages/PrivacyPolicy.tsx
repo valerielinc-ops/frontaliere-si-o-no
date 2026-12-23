@@ -21,8 +21,8 @@ import {
 // consenso locale. Se Google e' bloccato o genera un errore, la scelta resta
 // invariata. La revoca esplicita puo' invece chiudere subito il gate locale
 // e riaprire Google per aggiornare anche le sue preferenze. Un rifiuto
-// mantiene gli annunci limitati di AdSense (`isAdSenseAllowed`); Ad Manager
-// e header bidding restano sul consenso.
+// mantiene gli annunci limitati di AdSense e Ad Manager (`isAdSenseAllowed`);
+// header bidding resta sul consenso.
 //
 // Le stringhe sono inline nelle quattro lingue e non nei file di locale: il
 // documento legale è localizzato separatamente; il visitatore de/en/fr ha ricevuto
@@ -47,7 +47,7 @@ const ADS_CONTROLS_COPY: Record<string, AdsControlsCopy> = {
     intro: 'Le preferenze di Google ti consentono di scegliere come usare i tuoi dati per gli annunci. Puoi aprirle per modificare il consenso oppure revocarlo subito da qui.',
     statusLabel: 'Stato attuale',
     granted: 'consenso concesso — gli annunci sono attivi',
-    denied: 'consenso rifiutato — solo annunci limitati di AdSense, senza personalizzazione né cookie pubblicitari',
+    denied: 'consenso rifiutato — solo annunci limitati di AdSense e Ad Manager, senza personalizzazione né cookie pubblicitari',
     undecided: 'nessuna decisione registrata — nessuno script pubblicitario viene caricato',
     reading: 'lettura in corso…',
     accept: 'Apri le preferenze di Google',
@@ -58,7 +58,7 @@ const ADS_CONTROLS_COPY: Record<string, AdsControlsCopy> = {
     intro: 'Use Google’s privacy preferences to choose how your data is used for advertising. Open them to change your consent, or withdraw consent immediately here.',
     statusLabel: 'Current status',
     granted: 'consent granted — ads are active',
-    denied: 'consent refused — limited AdSense ads only, without personalisation or advertising cookies',
+    denied: 'consent refused — limited AdSense and Ad Manager ads only, without personalisation or advertising cookies',
     undecided: 'no decision recorded — no advertising script is loaded',
     reading: 'reading…',
     accept: 'Open Google privacy preferences',
@@ -69,7 +69,7 @@ const ADS_CONTROLS_COPY: Record<string, AdsControlsCopy> = {
     intro: 'In Googles Datenschutzeinstellungen können Sie wählen, wie Ihre Daten für Werbung verwendet werden. Öffnen Sie diese, um Ihre Einwilligung zu ändern, oder widerrufen Sie sie sofort hier.',
     statusLabel: 'Aktueller Status',
     granted: 'Einwilligung erteilt — Werbung ist aktiv',
-    denied: 'Einwilligung verweigert — nur eingeschränkte AdSense-Werbung, ohne Personalisierung und Werbe-Cookies',
+    denied: 'Einwilligung verweigert — nur eingeschränkte Werbung von AdSense und Ad Manager, ohne Personalisierung und Werbe-Cookies',
     undecided: 'keine Entscheidung gespeichert — es wird kein Werbeskript geladen',
     reading: 'wird gelesen…',
     accept: 'Google-Datenschutzeinstellungen öffnen',
@@ -80,7 +80,7 @@ const ADS_CONTROLS_COPY: Record<string, AdsControlsCopy> = {
     intro: 'Les préférences de Google vous permettent de choisir comment vos données sont utilisées pour la publicité. Ouvrez-les pour modifier votre consentement, ou retirez-le immédiatement ici.',
     statusLabel: 'Statut actuel',
     granted: 'consentement accordé — les annonces sont actives',
-    denied: 'consentement refusé — uniquement des annonces AdSense limitées, sans personnalisation ni cookies publicitaires',
+    denied: 'consentement refusé — uniquement des annonces limitées AdSense et Ad Manager, sans personnalisation ni cookies publicitaires',
     undecided: 'aucune décision enregistrée — aucun script publicitaire n\'est chargé',
     reading: 'lecture en cours…',
     accept: 'Ouvrir les préférences de Google',

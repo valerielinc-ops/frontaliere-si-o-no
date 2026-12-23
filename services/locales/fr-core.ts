@@ -24,7 +24,7 @@ const frCore: Record<string, string> = {
  'consent.essential': 'Cookies essentiels',
  'consent.alwaysOn': 'Toujours actifs',
  'consent.analytics': 'Cookies analytiques (Google Analytics)',
- 'consent.advertising': 'Cookies publicitaires (Google AdSense)',
+ 'consent.advertising': 'Cookies publicitaires (Google AdSense et Google Ad Manager)',
  'consent.acceptAll': 'Tout accepter',
  'consent.rejectAll': 'Refuser les non-essentiels',
  'consent.customize': 'Personnaliser',
