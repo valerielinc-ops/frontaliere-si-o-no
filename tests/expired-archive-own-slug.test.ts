@@ -72,6 +72,14 @@ describe('ownSlugNamesPosting()', () => {
     expect(ownSlugNamesPosting(row(slug, location, canton, extra), slug)).toBe(false);
   });
 
+  it.each([
+    ['Bellinzona', 'TI', 'lugano'],
+    ['Burgdorf Center', 'BE', 'bern'],
+  ])('refuses a slug that names another town of the same canton (%s)', (location, canton, town) => {
+    const slug = `reinigung-putz-beispiel-${town}`;
+    expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(false);
+  });
+
   it('does not take the country for a place', () => {
     const slug = 'reinigung-putz-beispiel-switzerland-winterthur';
     expect(ownSlugNamesPosting(row(slug, 'Pratteln Center, Switzerland', 'BL'), slug)).toBe(false);

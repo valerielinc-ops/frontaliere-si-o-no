@@ -72,8 +72,8 @@ function withoutEmployerSuffix(leaf: string, job: ExpiredArchiveRecord): string 
  * The slug a row carries as its own is the address its posting was published
  * at. A place written in a way the official register does not know («Biel»,
  * «Geneva», «HFR Tafers», «Ticino») is no reason to lose that posting: only a
- * slug that names a town of another canton is, because one row may have
- * absorbed two postings. Weaker than archiveLocationMatchesSlug(): the owner
+ * slug that names another town is, because one row may have absorbed two
+ * postings. Weaker than archiveLocationMatchesSlug(): the owner
  * index uses it only for a slug that no confirmed row holds.
  */
 export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): boolean {
@@ -85,10 +85,15 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
   // Every place the source lists: «Biel/Bienne», «Luzern / hybrid». One that
   // officially lies in another canton contradicts the record itself.
   let named = false;
+  const towns = new Set<string>();
   for (const part of [location.city, raw, ...raw.split(/[/,()]/), job.addressLocality || '']) {
     const written = part.trim().replace(/^\d{4}\s+/, '');
     const cantons = cantonsOfName(canonicalSwissCityName(written));
     if (cantons.size > 0 && !cantons.has(location.canton)) return false;
+    // «HFR Tafers», «Rapperswil Center»: the town is one of the words.
+    for (const name of [written, ...written.split(/\s+/)]) {
+      if (name.length > 3 && cantonsOfName(canonicalSwissCityName(name)).size > 0) towns.add(normalizeCitySlug(name));
+    }
     const place = normalizeCitySlug(written);
     // «Au» is also a French preposition: three letters prove nothing inside a slug.
     named ||= place.length > 3 && !COUNTRY_NAMES.has(place) && `-${slug}-`.includes(`-${place}-`);
@@ -97,8 +102,9 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
   // The longest official name wins: «st-gallen» before «gallen».
   const segments = withoutEmployerSuffix(withoutCollisionSuffix(slug), job).split('-');
   for (let size = Math.min(4, segments.length); size >= 1; size--) {
-    const cantons = cantonsOfName(canonicalSwissCityName(segments.slice(-size).join(' ')));
-    if (cantons.size > 0) return cantons.has(location.canton);
+    const town = segments.slice(-size).join('-');
+    const cantons = cantonsOfName(canonicalSwissCityName(town.replaceAll('-', ' ')));
+    if (cantons.size > 0) return cantons.has(location.canton) && (towns.size === 0 || towns.has(town));
   }
   return true;
 }
