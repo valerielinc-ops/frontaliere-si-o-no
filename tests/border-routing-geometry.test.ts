@@ -193,11 +193,11 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
   });
   expect(`${JSON.stringify(dataset, null, 2)}\n`).toBe(expected);
   const rows = Object.values(dataset.records);
-  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(14);
-  expect(rows.filter(row => row.status === 'verified' && row.method === 'algorithmic')).toHaveLength(7);
-  expect(rows.filter(row => row.status === 'candidate')).toHaveLength(26);
+  expect(rows.filter(row => row.status === 'verified' && row.method === 'manual')).toHaveLength(35);
+  expect(rows.filter(row => row.status === 'verified' && row.method === 'algorithmic')).toHaveLength(8);
+  expect(rows.filter(row => row.status === 'candidate')).toHaveLength(4);
   expect(rows.filter(row => row.status === 'unavailable')).toHaveLength(113);
-  expect(rows.filter(row => row.manualReview)).toHaveLength(29);
+  expect(rows.filter(row => row.manualReview)).toHaveLength(50);
   expect(catalogue.filter(crossing => crossing.canton === 'TI' && dataset.records[crossing.slug].manualReview))
     .toHaveLength(26);
 
@@ -345,6 +345,70 @@ it('riproduce il dataset V4 dai soli dati OSM archiviati e dalle decisioni', () 
     .map(([id, sense]: [number, number]) => [id, -sense]).reverse();
   expect(() => buildDirection(snapshot, reversedChain, true)).toThrow('Senso o accesso auto senza prova');
   expect(dataset.records['blumberg-bargen-sh-alte-bargener-strasse'].status).toBe('unavailable');
+
+  // [slug, way di confine verso CH, way di confine in uscita, membro, strada estera, strada svizzera].
+  // Per i valichi con la Germania le strade sono quelle dell'elenco citato in `evidence`, scritte come in OSM.
+  // Goumois e Saint-Gingolph si identificano con le dogane OSM che ne portano il nome.
+  type CrossingWay = [id: number, version: number, orientation: number];
+  const identified: [string, CrossingWay, CrossingWay, number, string[], string[]][] = [
+    ['riehen-weil-am-rhein', [219955571, 14, 1], [219955571, 14, -1], 1243841698, ['Hauptstraße'], ['324', 'Weilstrasse']],
+    ['inzlingen-riehen', [155642675, 8, 1], [684145682, 3, 1], 124761788, ['K 6331', 'Riehenstraße'], ['323', 'Inzlingerstrasse']],
+    ['grenzach-wyhlen-riehen', [569686576, 6, 1], [569686576, 6, -1], 122974618, ['B 34', 'Hörnle'], ['317', 'Grenzacherstrasse']],
+    ['hohentengen-am-hochrhein-wasterkingen', [1317669443, 3, 1], [1317669443, 3, -1], 122946465, ['L 161', 'Schaffhauser Straße'], ['Badener Landstrasse']],
+    ['klettgau-wil-zh', [623414697, 10, 1], [623414697, 10, -1], 122946484, ['L 164'], ['Bergstrasse']],
+    ['dettighofen-rafz', [1484037628, 1, 1], [1484037628, 1, -1], 122944979, ['K 6579'], ['Bergstrasse']],
+    ['lottstetten-rafz-schaffhausener-strasse', [11687573, 20, -1], [11687573, 20, 1], 123626449, ['B 27'], ['4', 'Schaffhauserstrasse']],
+    ['jestetten-rheinau', [35292231, 13, -1], [35292231, 13, 1], 123623663, ['K 6582'], ['Zollstrasse']],
+    ['jestetten-neuhausen-am-rheinfall-zollstrasse', [426662891, 4, 1], [426662891, 4, -1], 1551838680, ['B 27'], ['4', 'Zollstrasse']],
+    ['jestetten-wilchingen', [432903056, 10, -1], [432903056, 10, 1], 1551838683, ['L 165', 'Osterfinger Straße'], ['343.1', 'Zollstrasse']],
+    ['klettgau-trasadingen', [319487610, 3, 1], [8100308, 25, 1], 82455806, ['B 34', 'Hauptstraße'], ['13', 'Zollstrasse']],
+    ['blumberg-beggingen', [71439373, 24, 1], [71439373, 24, -1], 124997913, ['Zubergasse'], ['Zollstrasse']],
+    ['dorflingen-gottmadingen-randegg', [27566117, 32, -1], [27566117, 32, 1], 1473483061, ['K 6149', 'Dörflinger Straße'], ['Randeggerstrasse']],
+    ['ramsen-moskau-rielasingen-worblingen', [787116715, 2, 1], [787116715, 2, -1], 92514591, ['L 191', 'Ramsener Straße'], ['332', 'Moskau']],
+    ['ohningen-stein-am-rhein', [656289971, 9, 1], [656289971, 9, -1], 124315481, ['L 192', 'Steiner Straße'], ['330', 'Oehningerstrasse']],
+    ['klettgau-wilchingen', [193797104, 9, 1], [193797104, 9, -1], 124997894, ['K 6571'], ['Löchlistrasse']],
+    ['eggingen-hallau', [60137833, 8, -1], [60137833, 8, 1], 82455812, ['K 6506', 'Hallauer Straße'], ['Wunderklingerstrasse']],
+    ['gailingen-am-hochrhein-ramsen-sh', [41416307, 10, 1], [41416307, 10, -1], 92514614, ['K 6151', 'Ramsener Straße'], ['329', 'Vor der Brugg']],
+    ['gottmadingen-buch-sh', [40168338, 17, 1], [40168338, 17, -1], 1473483060, ['K 6150', 'Zum Grenzstein'], ['Dorfstrasse']],
+    ['gottmadingen-buch-blindenhausen-sh', [7978425, 27, 1], [7978425, 27, -1], 92514606, ['Steiner Weg'], ['Steinerstrasse']],
+    ['goumois', [25335147, 8, 1], [25335147, 8, -1], 124535148, ['D 437a', 'Route du Jura'], ['248', 'Principale']],
+    ['saint-gingolph', [264563388, 7, -1], [264563388, 7, 1], 123064194, ['D 1005', 'Rue Nationale'], ['21', 'Route Cantonale']],
+  ];
+  expect(identified).toHaveLength(22);
+  for (const [slug, entering, leaving, boundaryWay, foreignRoad, swissRoad] of identified) {
+    const row = dataset.records[slug];
+    expect(row, slug).toMatchObject({ status: 'verified' });
+    for (const [direction, [id, version, orientation]] of [
+      ['toSwitzerland', entering], ['fromSwitzerland', leaving],
+    ] as const) {
+      const label = `${slug} ${direction}`;
+      const { ways, boundaryWays, distanceMeters } = row[direction];
+      expect({ boundaryWays, distanceMeters }, label).toEqual({ boundaryWays: [boundaryWay], distanceMeters: 1000 });
+      const offset = ways.findIndex(way => way.id === id);
+      expect(ways[offset], label).toEqual({ id, version, orientation });
+      const sides = [ways.slice(0, offset + 1), ways.slice(offset)];
+      if (direction === 'fromSwitzerland') sides.reverse();
+      for (const [index, road] of [foreignRoad, swissRoad].entries()) {
+        expect(sides[index].some(way => {
+          const { ref, name } = snapshot.roads[way.id][1];
+          return road.every(tag => tag === ref || tag === name);
+        }), `${label} ${road.join(' ')}`).toBe(true);
+      }
+      const chainNodes = review[slug][direction].flatMap(([way, sense]: [number, 1 | -1], index: number) => {
+        const nodes: number[] = sense === 1 ? snapshot.roads[way][2] : snapshot.roads[way][2].toReversed();
+        return index ? nodes.slice(1) : nodes;
+      });
+      expect(new Set(chainNodes).size, label).toBe(chainNodes.length);
+    }
+  }
+  expect(review['jestetten-neuhausen-am-rheinfall-zollstrasse'].identityWays).toEqual([720332272]);
+  // Identità ancora ambigua: etichetta del catalogo in contrasto con la strada o un secondo passaggio vicino.
+  for (const slug of [
+    'martina-nauders', 'hermance', 'busingen-am-hochrhein-schaffhausen-stemmer',
+    'busingen-am-hochrhein-schaffhausen-felsgasse',
+  ]) {
+    expect(dataset.records[slug], slug).toMatchObject({ status: 'candidate', reason: 'identità-del-valico-da-verificare' });
+  }
 
   expect(rows.filter(row => row.status !== 'verified' && ('toSwitzerland' in row || 'fromSwitzerland' in row)))
     .toHaveLength(0);

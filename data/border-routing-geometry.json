@@ -2936,9 +2936,335 @@
       "evidence": "Candidati OSM riesaminabili: 670079217 3 Freiburgerstrasse/3;7;18/primary/yes continuazione ambigua; 772010575 12 B 3/primary/yes continuazione ambigua; 941100768 126 service Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno."
     },
     "riehen-weil-am-rhein": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 219955571 e 219955571; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 219955571 v14 nei due versi, membro di confine 1243841698, a 7 m dall’ancora. Comuni al confine: Weil am Rhein e Riehen. Strade Hauptstraße sul lato estero e 324 Weilstrasse sul lato svizzero, come nella fonte: riga 4 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). La B 317 Wiesentunnel, a 110 m dall’ancora, attraversa il territorio svizzero senza svincoli e non serve Riehen. Heissensteinweg richiede un permesso. Alla rotatoria di Riehen entrambe le catene usano Baselstrasse, senza ripassare sullo stesso nodo.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          7.6311171,
+          47.594285
+        ],
+        "border": [
+          7.6425422,
+          47.5921453
+        ],
+        "destination": [
+          7.6514763,
+          47.5880959
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 36985273,
+            "version": 15,
+            "orientation": -1
+          },
+          {
+            "id": 27317823,
+            "version": 30,
+            "orientation": 1
+          },
+          {
+            "id": 1288874040,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1288874039,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1292444695,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 137573934,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 27317816,
+            "version": 31,
+            "orientation": 1
+          },
+          {
+            "id": 669019795,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 669019794,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 100106114,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 439371391,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 219955571,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 669019790,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 669019792,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 94128093,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 1134455058,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 94128078,
+            "version": 21,
+            "orientation": 1
+          },
+          {
+            "id": 180879798,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 24218436,
+            "version": 31,
+            "orientation": 1
+          },
+          {
+            "id": 24218437,
+            "version": 45,
+            "orientation": 1
+          },
+          {
+            "id": 56927357,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 29568026,
+            "version": 24,
+            "orientation": 1
+          },
+          {
+            "id": 29568028,
+            "version": 26,
+            "orientation": 1
+          },
+          {
+            "id": 864624128,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 1109836986,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1108515042,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 31585977,
+            "version": 20,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          1243841698
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          7.651647,
+          47.5883398
+        ],
+        "border": [
+          7.6425422,
+          47.5921453
+        ],
+        "destination": [
+          7.6311014,
+          47.5942893
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 31585977,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 1108515043,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 137582998,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 1109836987,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1109836988,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 864624128,
+            "version": 12,
+            "orientation": -1
+          },
+          {
+            "id": 29568028,
+            "version": 26,
+            "orientation": -1
+          },
+          {
+            "id": 29568026,
+            "version": 24,
+            "orientation": -1
+          },
+          {
+            "id": 56927357,
+            "version": 15,
+            "orientation": -1
+          },
+          {
+            "id": 24218437,
+            "version": 45,
+            "orientation": -1
+          },
+          {
+            "id": 24218436,
+            "version": 31,
+            "orientation": -1
+          },
+          {
+            "id": 180879798,
+            "version": 20,
+            "orientation": -1
+          },
+          {
+            "id": 94128078,
+            "version": 21,
+            "orientation": -1
+          },
+          {
+            "id": 1134455058,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 94128093,
+            "version": 15,
+            "orientation": -1
+          },
+          {
+            "id": 669019792,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 669019790,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 219955571,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 669019788,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 669019787,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 100106117,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 669019794,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 669019795,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 27317816,
+            "version": 31,
+            "orientation": -1
+          },
+          {
+            "id": 137573934,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 1292444695,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1288874039,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1288874040,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 27317823,
+            "version": 30,
+            "orientation": -1
+          },
+          {
+            "id": 36985273,
+            "version": 15,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          1243841698
+        ]
+      }
     },
     "riehen-lorrach-stetten": {
       "status": "unavailable",
@@ -2946,14 +3272,431 @@
       "evidence": "Candidati OSM riesaminabili: 26808387 3 Basler Straße/secondary/yes Meno di 1 km di strada verificata su un lato; 773647501 4 Basler Straße/secondary/yes Meno di 1 km di strada verificata su un lato; 200610839 447 B 317/primary Attraversamenti frontiera trovati 2, atteso uno/Attraversamenti frontiera trovati 2, atteso uno."
     },
     "inzlingen-riehen": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 155642675 e 684145682; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 155642675 v8 verso CH e 684145682 v3 in uscita, membro di confine 124761788, a 6/1 m dall’ancora. Comuni al confine: Inzlingen e Riehen. Strade K 6331 Riehenstraße sul lato estero e 323 Inzlingerstrasse sul lato svizzero, come nella fonte: riga 6 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Due carreggiate a senso unico dello stesso valico, a circa 5 m.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          7.6844327,
+          47.5880792
+        ],
+        "border": [
+          7.6720209,
+          47.5855937
+        ],
+        "destination": [
+          7.6596078,
+          47.5870002
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1015944785,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1039698812,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1290725369,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 54446104,
+            "version": 30,
+            "orientation": 1
+          },
+          {
+            "id": 909313259,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 155642675,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 1065213624,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 155642669,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 1065213623,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 686345977,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 26066103,
+            "version": 44,
+            "orientation": -1
+          },
+          {
+            "id": 1452948131,
+            "version": 2,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124761788
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          7.6595633,
+          47.5869991
+        ],
+        "border": [
+          7.6720288,
+          47.5855448
+        ],
+        "destination": [
+          7.6844242,
+          47.5880808
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1452948131,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 26066103,
+            "version": 44,
+            "orientation": 1
+          },
+          {
+            "id": 686345977,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 684145681,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1467379890,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 684145682,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 909313259,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 54446104,
+            "version": 30,
+            "orientation": -1
+          },
+          {
+            "id": 1290725369,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 1039698812,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 1015944785,
+            "version": 5,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124761788
+        ]
+      }
     },
     "grenzach-wyhlen-riehen": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 569686576 e 569686576; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 569686576 v6 nei due versi, membro di confine 122974618, a 1 m dall’ancora. Comuni al confine: Grenzach-Wyhlen e Riehen. Strade B 34 Hörnle sul lato estero e 317 Grenzacherstrasse sul lato svizzero, come nella fonte: riga 7 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          7.6442734,
+          47.5562931
+        ],
+        "border": [
+          7.6348154,
+          47.5622892
+        ],
+        "destination": [
+          7.6220019,
+          47.5612342
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 559062564,
+            "version": 18,
+            "orientation": -1
+          },
+          {
+            "id": 1070723961,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 559769740,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 27001089,
+            "version": 28,
+            "orientation": 1
+          },
+          {
+            "id": 1279878367,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 319270874,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1279878368,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 319270875,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 569686577,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 185028516,
+            "version": 16,
+            "orientation": 1
+          },
+          {
+            "id": 569686576,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 279115082,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 1452948447,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1499914818,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 185028518,
+            "version": 24,
+            "orientation": 1
+          },
+          {
+            "id": 1499914819,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 126234018,
+            "version": 28,
+            "orientation": 1
+          },
+          {
+            "id": 832323710,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 832303751,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 837571661,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 832303752,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 27001088,
+            "version": 48,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          122974618
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          7.6220019,
+          47.5612342
+        ],
+        "border": [
+          7.6348154,
+          47.5622892
+        ],
+        "destination": [
+          7.6442734,
+          47.5562931
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 27001088,
+            "version": 48,
+            "orientation": -1
+          },
+          {
+            "id": 832303752,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 837571661,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 832303751,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 832323710,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 126234018,
+            "version": 28,
+            "orientation": -1
+          },
+          {
+            "id": 1499914819,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 185028518,
+            "version": 24,
+            "orientation": -1
+          },
+          {
+            "id": 1499914818,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1452948447,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 279115082,
+            "version": 18,
+            "orientation": -1
+          },
+          {
+            "id": 569686576,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 185028516,
+            "version": 16,
+            "orientation": -1
+          },
+          {
+            "id": 569686577,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 319270875,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 1279878368,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 319270874,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 1279878367,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 27001089,
+            "version": 28,
+            "orientation": -1
+          },
+          {
+            "id": 559769740,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 1070723961,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 559062564,
+            "version": 18,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          122974618
+        ]
+      }
     },
     "rheinfelden-rheinfelden-ag-autostrada-a861-a3": {
       "status": "unavailable",
@@ -2991,14 +3734,256 @@
       "evidence": "Candidati OSM riesaminabili: 25631051 2 Rheinbrücke Kaiserstuhl–Hohentengen/tertiary Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
     },
     "hohentengen-am-hochrhein-wasterkingen": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 1317669443 e 1317669443; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 1317669443 v3 nei due versi, membro di confine 122946465, a 0 m dall’ancora. Comuni al confine: Hohentengen am Hochrhein e Wasterkingen. Strade L 161 Schaffhauser Straße sul lato estero e Badener Landstrasse sul lato svizzero, come nella fonte: riga 15 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nodo doganale 1386118085 «Zoll Wasterkingen» sul confine. Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.4546949,
+          47.5817736
+        ],
+        "border": [
+          8.4655134,
+          47.5866941
+        ],
+        "destination": [
+          8.4783645,
+          47.5881989
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1067281945,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 1067281943,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1481704398,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1255257788,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1255257778,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 38480019,
+            "version": 32,
+            "orientation": -1
+          },
+          {
+            "id": 1317669443,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 11640449,
+            "version": 26,
+            "orientation": 1
+          },
+          {
+            "id": 215439249,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 215437576,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 27840939,
+            "version": 17,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          122946465
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.4783645,
+          47.5881989
+        ],
+        "border": [
+          8.4655134,
+          47.5866941
+        ],
+        "destination": [
+          8.4546949,
+          47.5817736
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 27840939,
+            "version": 17,
+            "orientation": -1
+          },
+          {
+            "id": 215437576,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 215439249,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 11640449,
+            "version": 26,
+            "orientation": -1
+          },
+          {
+            "id": 1317669443,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 38480019,
+            "version": 32,
+            "orientation": 1
+          },
+          {
+            "id": 1255257778,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1255257788,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1481704398,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1067281943,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1067281945,
+            "version": 3,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          122946465
+        ]
+      }
     },
     "klettgau-wil-zh": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 623414697 e 623414697; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 623414697 v10 nei due versi, membro di confine 122946484, a 2 m dall’ancora. Comuni al confine: Klettgau e Wil (ZH). Strade L 164 sul lato estero e Bergstrasse sul lato svizzero, come nella fonte: riga 16 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nodo doganale 104007805 «Zoll Wil-Grenze» sul confine. Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.4689907,
+          47.6168564
+        ],
+        "border": [
+          8.4778727,
+          47.6107115
+        ],
+        "destination": [
+          8.4866203,
+          47.6039944
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 215575059,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 623414697,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 623414696,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 27787515,
+            "version": 28,
+            "orientation": 1
+          },
+          {
+            "id": 755985513,
+            "version": 11,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          122946484
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.4866203,
+          47.6039944
+        ],
+        "border": [
+          8.4778727,
+          47.6107115
+        ],
+        "destination": [
+          8.4689907,
+          47.6168564
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 755985513,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 27787515,
+            "version": 28,
+            "orientation": -1
+          },
+          {
+            "id": 623414696,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 623414697,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 215575059,
+            "version": 14,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          122946484
+        ]
+      }
     },
     "dettighofen-wil-zh": {
       "status": "unavailable",
@@ -3006,9 +3991,100 @@
       "evidence": "Candidati OSM riesaminabili: 38356538 2 Buchenloo/residential continuazione ambigua/continuazione ambigua."
     },
     "dettighofen-rafz": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 1484037628 e 1484037628; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 1484037628 v1 nei due versi, membro di confine 122944979, a 1 m dall’ancora. Comuni al confine: Dettighofen e Rafz. Strade K 6579 sul lato estero e Bergstrasse sul lato svizzero, come nella fonte: riga 18 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.5104535,
+          47.6338893
+        ],
+        "border": [
+          8.5211064,
+          47.6340089
+        ],
+        "destination": [
+          8.5294209,
+          47.6283529
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1484037626,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1484037627,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 11644934,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 1484037628,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 40502920,
+            "version": 10,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          122944979
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.5294209,
+          47.6283529
+        ],
+        "border": [
+          8.5211064,
+          47.6340089
+        ],
+        "destination": [
+          8.5104535,
+          47.6338893
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 40502920,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 1484037628,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 11644934,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 1484037627,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1484037626,
+            "version": 1,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          122944979
+        ]
+      }
     },
     "lottstetten-rafz-landstrasse": {
       "status": "unavailable",
@@ -3016,9 +4092,200 @@
       "evidence": "Candidati OSM riesaminabili: 602162676 2 K 6580/tertiary Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 39985367 66 Hauptstraße/K 6580/tertiary Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 39985367 81 Hauptstraße/K 6580/tertiary Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno."
     },
     "lottstetten-rafz-schaffhausener-strasse": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 11687573 e 11687573; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 11687573 v20 nei due versi, membro di confine 123626449, a 2 m dall’ancora. Comuni al confine: Lottstetten e Rafz. Strade B 27 sul lato estero e 4 Schaffhauserstrasse sul lato svizzero, come nella fonte: riga 20 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). OSM scrive Schaffhauserstrasse, quindi l’identità poggia sulle ref B 27 e 4. Edificio doganale 707600564 «Zoll Rafz Solgen» a 45 m. L’attraversamento 103876074, a 13 m, è la corsia di un parcheggio.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.5777704,
+          47.6214379
+        ],
+        "border": [
+          8.5710154,
+          47.614011
+        ],
+        "destination": [
+          8.5598735,
+          47.6091557
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 178224379,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 178224380,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 319489618,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 12878168,
+            "version": 16,
+            "orientation": -1
+          },
+          {
+            "id": 319489625,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 268298690,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 268298689,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 319489612,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 319489641,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 319489613,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 319489617,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 319489629,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 319489619,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 319489616,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 11687573,
+            "version": 20,
+            "orientation": -1
+          },
+          {
+            "id": 178224386,
+            "version": 14,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123626449
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.5598735,
+          47.6091557
+        ],
+        "border": [
+          8.5710154,
+          47.614011
+        ],
+        "destination": [
+          8.577768,
+          47.6214304
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 178224386,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 11687573,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 319489615,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 319489622,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 319489621,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 319489641,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 319489612,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 268298689,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 268298690,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 319489625,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 12878168,
+            "version": 16,
+            "orientation": 1
+          },
+          {
+            "id": 319489618,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 178224380,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 178224379,
+            "version": 9,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123626449
+        ]
+      }
     },
     "lottstetten-nack": {
       "status": "unavailable",
@@ -3026,9 +4293,210 @@
       "evidence": "Candidati OSM riesaminabili: 732651589 1 Nackemerwäg/unclassified Meno di 1 km di strada verificata su un lato/Meno di 1 km di strada verificata su un lato."
     },
     "jestetten-rheinau": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 35292231 e 35292231; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 35292231 v13 nei due versi, membro di confine 123623663, a 1 m dall’ancora. Comuni al confine: Jestetten e Rheinau. Strade K 6582 sul lato estero e Zollstrasse sul lato svizzero, come nella fonte: riga 23 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Ponte Zollbrücke, nodo doganale 11849561416 «Zoll Rheinau» a 4 m. Sul lato DE la catena segue la K 6582 verso Jestetten.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.592139,
+          47.6439538
+        ],
+        "border": [
+          8.6028529,
+          47.647649
+        ],
+        "destination": [
+          8.6000006,
+          47.6419538
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 217181320,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 479749825,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 112629702,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 35292233,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 35292231,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 1133990113,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 112629681,
+            "version": 12,
+            "orientation": -1
+          },
+          {
+            "id": 684457641,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 451066641,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 125168310,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 35292229,
+            "version": 31,
+            "orientation": -1
+          },
+          {
+            "id": 125168284,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 125168282,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 684457644,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 29698966,
+            "version": 34,
+            "orientation": -1
+          },
+          {
+            "id": 769055935,
+            "version": 7,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123623663
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.6000006,
+          47.6419538
+        ],
+        "border": [
+          8.6028529,
+          47.647649
+        ],
+        "destination": [
+          8.592139,
+          47.6439538
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 769055935,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 29698966,
+            "version": 34,
+            "orientation": 1
+          },
+          {
+            "id": 684457644,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 125168282,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 125168284,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 35292229,
+            "version": 31,
+            "orientation": 1
+          },
+          {
+            "id": 125168310,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 451066641,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 684457641,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 112629681,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 1133990113,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 35292231,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 35292233,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 112629702,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 479749825,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 217181320,
+            "version": 17,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123623663
+        ]
+      }
     },
     "jestetten-laufen-uhwiesen-dorfstrasse": {
       "status": "verified",
@@ -3191,19 +4659,496 @@
       "evidence": "Candidati OSM riesaminabili: 30978175 84 Neuhauser Straße/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 30978175 174 Neuhauser Straße/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 1170011009 388 Dorfstrasse/tertiary toSwitzerland/fromSwitzerland."
     },
     "jestetten-neuhausen-am-rheinfall-zollstrasse": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 426662891 e 426662891; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "algorithmic",
+      "evidence": "Verifica algoritmica. Attraversamento OSM su way 426662891 v4 nei due versi, membro di confine 1551838680, a 0 m dall’ancora. Comuni al confine: Jestetten e Neuhausen am Rheinfall. Strade B 27 sul lato estero e 4 Zollstrasse sul lato svizzero, come nella fonte: riga 27 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Via Zollstrasse attestata dalla way 720332272 v4 in entrambe le catene.",
+      "toSwitzerland": {
+        "origin": [
+          8.5881773,
+          47.66195
+        ],
+        "border": [
+          8.5956981,
+          47.6693214
+        ],
+        "destination": [
+          8.6013468,
+          47.6774188
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 126468481,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 426662886,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1014909108,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1014909064,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 319492495,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 319492493,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 319492494,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 1014909204,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 426662890,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 1014909094,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 426662891,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 720332272,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 768496736,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 768496737,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 768493422,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 768493421,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 426662892,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 426662893,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 4821694,
+            "version": 16,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          1551838680
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.6013468,
+          47.6774188
+        ],
+        "border": [
+          8.5956981,
+          47.6693214
+        ],
+        "destination": [
+          8.5881773,
+          47.66195
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 4821694,
+            "version": 16,
+            "orientation": -1
+          },
+          {
+            "id": 426662893,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 426662892,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 768493421,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 768493422,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 768496737,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 768496736,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 720332272,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 426662891,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 1014909094,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 426662890,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 1014909204,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 319492494,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 319492493,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 319492495,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 1014909064,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1014909108,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 426662886,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 126468481,
+            "version": 10,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          1551838680
+        ]
+      }
     },
     "jestetten-wilchingen": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 432903056 e 432903056; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 432903056 v10 nei due versi, membro di confine 1551838683, a 7 m dall’ancora. Comuni al confine: Dettighofen e Wilchingen. Strade L 165 Osterfinger Straße sul lato estero e 343.1 Zollstrasse sul lato svizzero, come nella fonte: riga 28 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Al confine il comune tedesco è Dettighofen. L’elenco e il catalogo nominano Jestetten, dove si trova l’origine a 1.000 m. Nel ritaglio nessun’altra strada carrabile, piste agricole escluse, unisce Wilchingen a Jestetten o Dettighofen.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.5388684,
+          47.638771
+        ],
+        "border": [
+          8.5315481,
+          47.6457719
+        ],
+        "destination": [
+          8.5194418,
+          47.6474961
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 432903046,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 29698717,
+            "version": 18,
+            "orientation": -1
+          },
+          {
+            "id": 432903056,
+            "version": 10,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          1551838683
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.5194418,
+          47.6474961
+        ],
+        "border": [
+          8.5315481,
+          47.6457719
+        ],
+        "destination": [
+          8.5388684,
+          47.638771
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 432903056,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 29698717,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 432903046,
+            "version": 3,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          1551838683
+        ]
+      }
     },
     "klettgau-trasadingen": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 319487610 e 8100308; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 319487610 v3 verso CH e 8100308 v25 in uscita, membro di confine 82455806, a 5/3 m dall’ancora. Comuni al confine: Klettgau e Trasadingen. Strade B 34 Hauptstraße sul lato estero e 13 Zollstrasse sul lato svizzero, come nella fonte: riga 30 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nodo doganale 3259027104 «Zoll Trasadingen» a 27 m. Due carreggiate a senso unico dello stesso valico, a circa 8 m.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.424331,
+          47.654752
+        ],
+        "border": [
+          8.4320793,
+          47.6620566
+        ],
+        "destination": [
+          8.4394086,
+          47.6695656
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 195401548,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 319487611,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 319487609,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 319487610,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 319487616,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 319487618,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 319487621,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 319487619,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 91986468,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 91986438,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 91986477,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 113299553,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 432915037,
+            "version": 8,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          82455806
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.4394292,
+          47.6695865
+        ],
+        "border": [
+          8.4320147,
+          47.6621154
+        ],
+        "destination": [
+          8.4243446,
+          47.6547628
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 432915037,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 113299553,
+            "version": 20,
+            "orientation": -1
+          },
+          {
+            "id": 91986477,
+            "version": 20,
+            "orientation": -1
+          },
+          {
+            "id": 91986438,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 91986468,
+            "version": 12,
+            "orientation": -1
+          },
+          {
+            "id": 319487619,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 319487617,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 61404617,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 8100308,
+            "version": 25,
+            "orientation": 1
+          },
+          {
+            "id": 319487608,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 319487607,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 319487606,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 319487611,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 195401548,
+            "version": 11,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          82455806
+        ]
+      }
     },
     "stuhlingen-schleitheim": {
       "status": "unavailable",
@@ -3211,9 +5156,80 @@
       "evidence": "Candidati OSM riesaminabili: 115492682 1 14/primary fromSwitzerland/I lati del confine non corrispondono al verso."
     },
     "blumberg-beggingen": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 71439373 e 71439373; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 71439373 v24 nei due versi, membro di confine 124997913, a 2 m dall’ancora. Comuni al confine: Blumberg e Beggingen. Strade Zubergasse sul lato estero e Zollstrasse sul lato svizzero, come nella fonte: riga 34 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). La way di confine si chiama Zollstrasse. OSM non riporta la ref K 5742 citata dall’elenco. Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.5377423,
+          47.7887442
+        ],
+        "border": [
+          8.5413136,
+          47.7815283
+        ],
+        "destination": [
+          8.5368753,
+          47.7731718
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 50224323,
+            "version": 29,
+            "orientation": 1
+          },
+          {
+            "id": 71439373,
+            "version": 24,
+            "orientation": 1
+          },
+          {
+            "id": 277586126,
+            "version": 9,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          124997913
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.5368753,
+          47.7731718
+        ],
+        "border": [
+          8.5413136,
+          47.7815283
+        ],
+        "destination": [
+          8.5377423,
+          47.7887442
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 277586126,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 71439373,
+            "version": 24,
+            "orientation": -1
+          },
+          {
+            "id": 50224323,
+            "version": 29,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124997913
+        ]
+      }
     },
     "blumberg-bargen-sh-autostrasse-h4": {
       "status": "verified",
@@ -3512,19 +5528,572 @@
       "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
     },
     "dorflingen-gottmadingen-randegg": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 27566117 e 27566117; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 27566117 v32 nei due versi, membro di confine 1473483061, a 2 m dall’ancora. Comuni al confine: Gottmadingen e Dörflingen. Strade K 6149 Dörflinger Straße sul lato estero e Randeggerstrasse sul lato svizzero, come nella fonte: riga 46 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Ogni strada porta il nome dell’abitato sul lato opposto. Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.7467454,
+          47.721333
+        ],
+        "border": [
+          8.735809,
+          47.7168767
+        ],
+        "destination": [
+          8.7242183,
+          47.7128502
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 684836977,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 692293343,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 27566117,
+            "version": 32,
+            "orientation": -1
+          },
+          {
+            "id": 27703994,
+            "version": 27,
+            "orientation": -1
+          },
+          {
+            "id": 27545393,
+            "version": 31,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          1473483061
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.7242183,
+          47.7128502
+        ],
+        "border": [
+          8.735809,
+          47.7168767
+        ],
+        "destination": [
+          8.7467454,
+          47.721333
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 27545393,
+            "version": 31,
+            "orientation": 1
+          },
+          {
+            "id": 27703994,
+            "version": 27,
+            "orientation": 1
+          },
+          {
+            "id": 27566117,
+            "version": 32,
+            "orientation": 1
+          },
+          {
+            "id": 692293343,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 684836977,
+            "version": 5,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          1473483061
+        ]
+      }
     },
     "ramsen-moskau-rielasingen-worblingen": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 787116715 e 787116715; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 787116715 v2 nei due versi, membro di confine 92514591, a 2 m dall’ancora. Comuni al confine: Rielasingen-Worblingen e Ramsen. Strade L 191 Ramsener Straße sul lato estero e 332 Moskau sul lato svizzero, come nella fonte: riga 63 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nodo doganale 36153899 «Zoll Ramsen» a 66 m. Le corsie di servizio a 10–29 m appartengono al piazzale dello stesso valico e non sono usate.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.8280151,
+          47.7205201
+        ],
+        "border": [
+          8.8227724,
+          47.712314
+        ],
+        "destination": [
+          8.8206915,
+          47.7036796
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 582355478,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 377290206,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 582355477,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 312369348,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 377290204,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 377290202,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 377290203,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 377290201,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 787116715,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 410617407,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 106687492,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 410617408,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 226586445,
+            "version": 17,
+            "orientation": -1
+          },
+          {
+            "id": 896901688,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 896901689,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 226586444,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 106687487,
+            "version": 16,
+            "orientation": -1
+          },
+          {
+            "id": 7657080,
+            "version": 17,
+            "orientation": -1
+          },
+          {
+            "id": 8006186,
+            "version": 22,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          92514591
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.8206915,
+          47.7036796
+        ],
+        "border": [
+          8.8227724,
+          47.712314
+        ],
+        "destination": [
+          8.8280151,
+          47.7205201
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 8006186,
+            "version": 22,
+            "orientation": -1
+          },
+          {
+            "id": 7657080,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 106687487,
+            "version": 16,
+            "orientation": 1
+          },
+          {
+            "id": 226586444,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 896901689,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 896901688,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 226586445,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 410617408,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 106687492,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 410617407,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 787116715,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 377290201,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 377290203,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 377290202,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 377290204,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 312369348,
+            "version": 12,
+            "orientation": -1
+          },
+          {
+            "id": 582355477,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 377290206,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 582355478,
+            "version": 7,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          92514591
+        ]
+      }
     },
     "ohningen-stein-am-rhein": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 656289971 e 656289971; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 656289971 v9 nei due versi, membro di confine 124315481, a 1 m dall’ancora. Comuni al confine: Öhningen e Stein am Rhein. Strade L 192 Steiner Straße sul lato estero e 330 Oehningerstrasse sul lato svizzero, come nella fonte: riga 64 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nodo doganale 28281532 «Zoll Stein am Rhein» sul confine. La way di servizio 59416744, a 45 m, si collega soltanto al Birkenweg.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.8885836,
+          47.6592757
+        ],
+        "border": [
+          8.8758318,
+          47.6603954
+        ],
+        "destination": [
+          8.8646138,
+          47.6594396
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 253786991,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1066912727,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1066912726,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1066912722,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 692081940,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 253786990,
+            "version": 14,
+            "orientation": 1
+          },
+          {
+            "id": 656289970,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 656289971,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 656289969,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 656289968,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 1006850035,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1006850034,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 106689892,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 1006850033,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 106689889,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 38311506,
+            "version": 16,
+            "orientation": -1
+          },
+          {
+            "id": 1006850032,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1006850031,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 692089747,
+            "version": 6,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124315481
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.8646138,
+          47.6594396
+        ],
+        "border": [
+          8.8758318,
+          47.6603954
+        ],
+        "destination": [
+          8.8885836,
+          47.6592757
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 692089747,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1006850031,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1006850032,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 38311506,
+            "version": 16,
+            "orientation": 1
+          },
+          {
+            "id": 106689889,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 1006850033,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 106689892,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 1006850034,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1006850035,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 656289968,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 656289969,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 656289971,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 656289970,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 253786990,
+            "version": 14,
+            "orientation": -1
+          },
+          {
+            "id": 692081940,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1066912722,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1066912726,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1066912727,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 253786991,
+            "version": 11,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124315481
+        ]
+      }
     },
     "gailingen-am-hochrhein-dorflingen": {
       "status": "unavailable",
@@ -3542,14 +6111,316 @@
       "evidence": "Candidati OSM riesaminabili: 4580396 1 Buchweg/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 30978175 473 Neuhauser Straße/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno; 30978175 562 Neuhauser Straße/unclassified Attraversamenti frontiera trovati 3, atteso uno/Attraversamenti frontiera trovati 3, atteso uno."
     },
     "klettgau-wilchingen": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 193797104 e 193797104; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 193797104 v9 nei due versi, membro di confine 124997894, a 1 m dall’ancora. Comuni al confine: Klettgau e Wilchingen. Strade K 6571 sul lato estero e Löchlistrasse sul lato svizzero, come nella fonte: riga 29 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.4565041,
+          47.6511209
+        ],
+        "border": [
+          8.4659987,
+          47.6572224
+        ],
+        "destination": [
+          8.4687109,
+          47.6657198
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 193797104,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 225457249,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 217591475,
+            "version": 12,
+            "orientation": -1
+          },
+          {
+            "id": 1493655985,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 313703346,
+            "version": 7,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124997894
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.4687109,
+          47.6657198
+        ],
+        "border": [
+          8.4659987,
+          47.6572224
+        ],
+        "destination": [
+          8.4565041,
+          47.6511209
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 313703346,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 1493655985,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 217591475,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 225457249,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 193797104,
+            "version": 9,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124997894
+        ]
+      }
     },
     "eggingen-hallau": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 60137833 e 60137833; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 60137833 v8 nei due versi, membro di confine 82455812, a 6 m dall’ancora. Comuni al confine: Eggingen e Hallau. Strade K 6506 Hallauer Straße sul lato estero e Wunderklingerstrasse sul lato svizzero, come nella fonte: riga 31 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.3962474,
+          47.6936583
+        ],
+        "border": [
+          8.4057593,
+          47.6969374
+        ],
+        "destination": [
+          8.4147603,
+          47.6944977
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 767167012,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 32899868,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 32899867,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 32899873,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 227232765,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 115492673,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 115492679,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 227232766,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 974994935,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 767189568,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 37640372,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 60137833,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 767311355,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 222875556,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 222875565,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 767311354,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 225448692,
+            "version": 11,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          82455812
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.4147603,
+          47.6944977
+        ],
+        "border": [
+          8.4057593,
+          47.6969374
+        ],
+        "destination": [
+          8.3962474,
+          47.6936583
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 225448692,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 767311354,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 222875565,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 222875556,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 767311355,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 60137833,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 37640372,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 767189568,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 974994935,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 227232766,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 115492679,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 115492673,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 227232765,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 32899873,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 32899867,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 32899868,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 767167012,
+            "version": 3,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          82455812
+        ]
+      }
     },
     "stuhlingen-hallau": {
       "status": "unavailable",
@@ -4087,19 +6958,352 @@
       "evidence": "La way OSM 4587779 coincide anche con l’altro slug di Büsingen. Abbinamento sospeso."
     },
     "gailingen-am-hochrhein-ramsen-sh": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 41416307 e 41416307; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 41416307 v10 nei due versi, membro di confine 92514614, a 3 m dall’ancora. Comuni al confine: Gailingen am Hochrhein e Ramsen. Strade K 6151 Ramsener Straße sul lato estero e 329 Vor der Brugg sul lato svizzero, come nella fonte: riga 58 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). Nel ritaglio è l’unico attraversamento carrabile tra i due comuni, piste agricole escluse.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.7852806,
+          47.6992084
+        ],
+        "border": [
+          8.7984993,
+          47.7004079
+        ],
+        "destination": [
+          8.8018128,
+          47.7038197
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 226761719,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 41416307,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 1447191976,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1447191975,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 314078774,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 1000333526,
+            "version": 3,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          92514614
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.8018128,
+          47.7038197
+        ],
+        "border": [
+          8.7984993,
+          47.7004079
+        ],
+        "destination": [
+          8.7852806,
+          47.6992084
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1000333526,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 314078774,
+            "version": 12,
+            "orientation": -1
+          },
+          {
+            "id": 1447191975,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1447191976,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 41416307,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 226761719,
+            "version": 11,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          92514614
+        ]
+      }
     },
     "gottmadingen-buch-sh": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 40168338 e 40168338; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 40168338 v17 nei due versi, membro di confine 1473483060, a 1 m dall’ancora. Comuni al confine: Gottmadingen e Buch (SH). Strade K 6150 Zum Grenzstein sul lato estero e Dorfstrasse sul lato svizzero, come nella fonte: riga 59 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). La strada senza nome 76790410, a 39 m, interseca il confine quattro volte, torna in Germania e non porta a Buch.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.7603601,
+          47.7183471
+        ],
+        "border": [
+          8.7704462,
+          47.7160252
+        ],
+        "destination": [
+          8.7826114,
+          47.7168963
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 175654637,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 104706899,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 87260615,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 684836978,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 40168338,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 322010009,
+            "version": 11,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          1473483060
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.7826114,
+          47.7168963
+        ],
+        "border": [
+          8.7704462,
+          47.7160252
+        ],
+        "destination": [
+          8.7603601,
+          47.7183471
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 322010009,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 40168338,
+            "version": 17,
+            "orientation": -1
+          },
+          {
+            "id": 684836978,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 87260615,
+            "version": 13,
+            "orientation": -1
+          },
+          {
+            "id": 104706899,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 175654637,
+            "version": 10,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          1473483060
+        ]
+      }
     },
     "gottmadingen-buch-blindenhausen-sh": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 7978425 e 7978425; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 7978425 v27 nei due versi, membro di confine 92514606, a 1 m dall’ancora. Comuni al confine: Gottmadingen e Buch (SH). Strade Steiner Weg sul lato estero e Steinerstrasse sul lato svizzero, come nella fonte: riga 60 dell’elenco Wikipedia dei valichi stradali DE–CH (rev. 263505935). La frazione Blindenhusen è a 187 m. L’altro valico tra i due comuni, Dorfstrasse, dista 1.653 m e ha un proprio slug.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.7793221,
+          47.7334246
+        ],
+        "border": [
+          8.7848063,
+          47.727325
+        ],
+        "destination": [
+          8.7866509,
+          47.7191011
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 365320071,
+            "version": 19,
+            "orientation": 1
+          },
+          {
+            "id": 410929965,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 263939108,
+            "version": 18,
+            "orientation": 1
+          },
+          {
+            "id": 688721564,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 312375283,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 7978425,
+            "version": 27,
+            "orientation": 1
+          },
+          {
+            "id": 312375284,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 312086020,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 312375282,
+            "version": 5,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          92514606
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.7866509,
+          47.7191011
+        ],
+        "border": [
+          8.7848063,
+          47.727325
+        ],
+        "destination": [
+          8.7793221,
+          47.7334246
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 312375282,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 312086020,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 312375284,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 7978425,
+            "version": 27,
+            "orientation": -1
+          },
+          {
+            "id": 312375283,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 688721564,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 263939108,
+            "version": 18,
+            "orientation": -1
+          },
+          {
+            "id": 410929965,
+            "version": 12,
+            "orientation": -1
+          },
+          {
+            "id": 365320071,
+            "version": 19,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          92514606
+        ]
+      }
     },
     "gottmadingen-ramsen-hofenacker": {
       "status": "unavailable",
@@ -4765,9 +7969,200 @@
       "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
     },
     "goumois": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 25335147 e 25335147; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 25335147 v8 nei due versi, membro di confine 124535148, a 39 m dall’ancora. Comuni al confine: Goumois e Saignelégier. Strade D 437a Route du Jura sul lato estero e 248 Principale sul lato svizzero. Edificio OSM 85890320 v5 «Douane Goumois» a 19 m e abitato di Goumois a 63 m. È l’unico attraversamento carrabile tra i due comuni nel ritaglio, sul ponte del Doubs.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          6.9447282,
+          47.2566966
+        ],
+        "border": [
+          6.9516185,
+          47.261636
+        ],
+        "destination": [
+          6.9500123,
+          47.2538449
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 25335127,
+            "version": 24,
+            "orientation": 1
+          },
+          {
+            "id": 945497867,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 945497866,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 400580219,
+            "version": 15,
+            "orientation": 1
+          },
+          {
+            "id": 1504267130,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 945497865,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 86836181,
+            "version": 12,
+            "orientation": 1
+          },
+          {
+            "id": 25335136,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 25335147,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 86836183,
+            "version": 10,
+            "orientation": 1
+          },
+          {
+            "id": 1251638213,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 26268021,
+            "version": 29,
+            "orientation": 1
+          },
+          {
+            "id": 1422321050,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 587266265,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 86836180,
+            "version": 11,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          124535148
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          6.9500123,
+          47.2538449
+        ],
+        "border": [
+          6.9516185,
+          47.261636
+        ],
+        "destination": [
+          6.9447282,
+          47.2566966
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 86836180,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 587266265,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 1422321050,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 26268021,
+            "version": 29,
+            "orientation": -1
+          },
+          {
+            "id": 1251638213,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 86836183,
+            "version": 10,
+            "orientation": -1
+          },
+          {
+            "id": 25335147,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 25335136,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 86836181,
+            "version": 12,
+            "orientation": -1
+          },
+          {
+            "id": 945497865,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 1504267130,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 400580219,
+            "version": 15,
+            "orientation": -1
+          },
+          {
+            "id": 945497866,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 945497867,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 25335127,
+            "version": 24,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          124535148
+        ]
+      }
     },
     "le-chatelard-vallorcine": {
       "status": "unavailable",
@@ -4775,9 +8170,265 @@
       "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
     },
     "saint-gingolph": {
-      "status": "candidate",
-      "reason": "identità-del-valico-da-verificare",
-      "evidence": "Catene percorribili in entrambi i versi: way 264563388 e 264563388; manca conferma indipendente del nome del valico."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame manuale. Attraversamento OSM su way 264563388 v7 nei due versi, membro di confine 123064194, a 8 m dall’ancora. Comuni al confine: Saint-Gingolph (FR) e Saint-Gingolph (VS). Strade D 1005 Rue Nationale sul lato estero e 21 Route Cantonale sul lato svizzero. Nodi doganali 1043612620 «Douane de Saint-Gingolph (France)» a 11 m e 2396625174 «Douane de Saint-Gingolph (Suisse)» a 43 m. Rue de la Chapelle, a 97 m dall’ancora, prosegue sul Pont du Moulin, solo pedonale.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          6.7918586,
+          46.3925381
+        ],
+        "border": [
+          6.8043923,
+          46.3933747
+        ],
+        "destination": [
+          6.8158955,
+          46.3898727
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 590068973,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 1342146570,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 590068972,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 1342230941,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1342230944,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1342230945,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 343087432,
+            "version": 17,
+            "orientation": -1
+          },
+          {
+            "id": 1342670636,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 1342670635,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1342670631,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 774996330,
+            "version": 6,
+            "orientation": -1
+          },
+          {
+            "id": 343087431,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 24271381,
+            "version": 37,
+            "orientation": -1
+          },
+          {
+            "id": 264563388,
+            "version": 7,
+            "orientation": -1
+          },
+          {
+            "id": 231256701,
+            "version": 13,
+            "orientation": 1
+          },
+          {
+            "id": 1363196152,
+            "version": 2,
+            "orientation": -1
+          },
+          {
+            "id": 263990775,
+            "version": 8,
+            "orientation": -1
+          },
+          {
+            "id": 263990774,
+            "version": 9,
+            "orientation": -1
+          },
+          {
+            "id": 513704056,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 82739841,
+            "version": 22,
+            "orientation": -1
+          },
+          {
+            "id": 82739844,
+            "version": 17,
+            "orientation": -1
+          }
+        ],
+        "boundaryWays": [
+          123064194
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          6.8159123,
+          46.3898602
+        ],
+        "border": [
+          6.8043923,
+          46.3933747
+        ],
+        "destination": [
+          6.7918586,
+          46.3925381
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 82739844,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 82739841,
+            "version": 22,
+            "orientation": 1
+          },
+          {
+            "id": 513704056,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 263990774,
+            "version": 9,
+            "orientation": 1
+          },
+          {
+            "id": 263990775,
+            "version": 8,
+            "orientation": 1
+          },
+          {
+            "id": 1363196152,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 1363196150,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 231256704,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 264563388,
+            "version": 7,
+            "orientation": 1
+          },
+          {
+            "id": 24271381,
+            "version": 37,
+            "orientation": 1
+          },
+          {
+            "id": 343087431,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 774996330,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1342670631,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1342670635,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1342670636,
+            "version": 2,
+            "orientation": 1
+          },
+          {
+            "id": 343087432,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 1342230945,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1342230944,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1342230941,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 590068972,
+            "version": 6,
+            "orientation": 1
+          },
+          {
+            "id": 1342146570,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 590068973,
+            "version": 8,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          123064194
+        ]
+      }
     },
     "morgins-chatel": {
       "status": "unavailable",
