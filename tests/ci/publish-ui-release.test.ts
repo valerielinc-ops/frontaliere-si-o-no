@@ -9,6 +9,7 @@ import {
   assertAdditiveKeys,
   isAdditiveKey,
   judgeProtectedKeys,
+  LIVE_CACHE_CONTROL,
   parseOverlay,
   pickSnapshot,
   planRelease,
@@ -16,6 +17,7 @@ import {
   uploadArgs,
   verifyRelease,
 } from '../../scripts/ci/publish-ui-release.mjs';
+import { RC_TO_ENV } from '../../scripts/load-rc-env.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const ID = '1790000000000';
@@ -195,7 +197,41 @@ describe('deploy snapshot', () => {
 describe('ui-fast-publish.yml', () => {
   const load = (name: string) => YAML.parse(readFileSync(path.join(ROOT, '.github/workflows', name), 'utf8'));
   const workflow = load('ui-fast-publish.yml');
-  const steps = workflow.jobs.release.steps as Array<{ name: string; run?: string }>;
+  type Step = { name: string; run?: string; if?: string; with?: Record<string, unknown> };
+  const steps = workflow.jobs.release.steps as Step[];
+  const indexOf = (run: string) => steps.findIndex((step) => step.run?.includes(run));
+
+  it('goes live only when asked, after the upload, and rolls back without building', () => {
+    expect(workflow.on.workflow_dispatch.inputs.activate).toMatchObject({ type: 'boolean', default: false });
+    expect(workflow.on.workflow_dispatch.inputs.rollback_release.default).toBe('');
+    expect(steps[indexOf('publish-ui-release.mjs activate')].if).toBe('inputs.activate');
+    expect(indexOf('publish-ui-release.mjs activate')).toBeGreaterThan(indexOf('publish-ui-release.mjs publish'));
+    expect(workflow.jobs.release.if).toBe("inputs.rollback_release == ''");
+    expect(workflow.jobs.rollback.if).toBe("inputs.rollback_release != ''");
+    expect(workflow.jobs.rollback.steps.at(-1).run).toBe('node scripts/ci/publish-ui-release.mjs rollback');
+  });
+
+  it('gives the build every bundled Remote Config value and no credential', () => {
+    const scopes = steps.map((step) => /load-rc-env\.mjs\s+--only-env=(\S+)/.exec(step.run ?? '')?.[1]?.split(','));
+    const [bundle, publish] = scopes.filter((scope) => scope !== undefined);
+    // Vite inlines VITE_ names only: a new one mapped from Remote Config must be added here.
+    const inlined = Object.values(RC_TO_ENV).flat().filter((name) => name.startsWith('VITE_'));
+    expect(bundle).toEqual(expect.arrayContaining(inlined));
+    expect(bundle!.filter((name) => /^(?:R2|CF)_|SECRET|TOKEN|PAT$/.test(name))).toEqual([]);
+    expect(scopes.indexOf(publish)).toBeGreaterThan(indexOf('build:ci:stage'));
+    expect(steps.filter((step) => /load-rc-env\.mjs(?!\s+--only-env=)/.test(step.run ?? ''))).toEqual([]);
+  });
+
+  it('leaves no git credentials in its checkouts', () => {
+    const checkouts = [...steps, ...workflow.jobs.rollback.steps as Step[]].filter((step) => step.name.startsWith('Checkout'));
+    expect(checkouts.map((step) => step.with?.['persist-credentials'])).toEqual([false, false]);
+  });
+
+  it('gives the live pair the cache policy of the full deploy', () => {
+    const prep = readFileSync(path.join(ROOT, 'scripts/lib/deploy-it-pages-prep.sh'), 'utf8');
+    expect(prep).toContain(`_r2_sync 420 "$stage/assets" assets "${LIVE_CACHE_CONTROL}"`);
+    expect(prep).toContain(`_r2_sync 120 "$_bootstrap_asset_stage" assets "${LIVE_CACHE_CONTROL}"`);
+  });
 
   it('is manual only, read-only on GitHub and outside the deploy lock', () => {
     expect(Object.keys(workflow.on)).toEqual(['workflow_dispatch']);

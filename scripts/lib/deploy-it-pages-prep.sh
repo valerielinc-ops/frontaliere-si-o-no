@@ -610,6 +610,18 @@ _publish_cdn_r2() {
     echo "::error::[r2] campaign images not published — withholding executable assets and completion markers"
     return 1
   fi
+  # A fast UI publish (.github/workflows/ui-fast-publish.yml) may have made a
+  # newer interface live while this build was running. Then the guard replaces
+  # the bootstrap and index.css in the stage with the live ones, so the uploads,
+  # the purge ledger and the markers below need no second path. It runs after
+  # the start marker on purpose: that marker is what stops a new swap. With no
+  # fast release live it only reads two small objects. It always exits 0, and a
+  # killed one leaves this deploy's own pair in place.
+  if [ -f "$stage/assets/index-entry.js" ]; then
+    timeout -k 10 "$(_r2_timeout_s R2_TIMEOUT_UI_GUARD_S 900)" \
+      node "$DEPLOY_IT_PREP_ROOT/scripts/ci/publish-ui-release.mjs" guard-deploy "$stage/assets" \
+      || echo "::warning::[r2] fast UI guard did not finish — publishing this deploy's own interface"
+  fi
   # assets/ Cache-Control — read this before changing it.
   #
   # Root bundle aliases retain STABLE, non-content-hashed names
@@ -1178,6 +1190,19 @@ _janitor_cdn_r2() {
   local t_list t_obj
   t_list="$(_r2_timeout_s R2_TIMEOUT_LIST_S 180)"
   t_obj="$(_r2_timeout_s R2_TIMEOUT_OBJECT_S 60)"
+
+  # The stage is the active set only while the live release is this build's. A
+  # fast UI publish or a rollback can keep another release live, with files the
+  # stage does not have: then nothing may be deleted. An unreadable bootstrap
+  # stops a deletion, not a dry-run.
+  local live_release
+  live_release="$(timeout -k 10 "$t_obj" "${AWS[@]}" s3 cp "s3://$R2_BUCKET/assets/index-entry.js" - 2>/dev/null \
+    | sed -n 's/^const FRONTALIERE_RELEASE_ID="\([0-9]*\)";$/\1/p')" || live_release=""
+  if { [ -n "$live_release" ] && [ ! -d "$stage/assets/releases/$live_release" ]; } \
+     || { [ -z "$live_release" ] && [ "$do_apply" -eq 1 ]; }; then
+    echo "[r2-janitor] live release ${live_release:-<unreadable>} is not in $stage/assets — FAIL-CLOSED, skipping GC scan"
+    return 0
+  fi
 
   local active_list; active_list="$(mktemp)"
   # Release assets live below assets/releases/<BUILD_ID>; the active protect

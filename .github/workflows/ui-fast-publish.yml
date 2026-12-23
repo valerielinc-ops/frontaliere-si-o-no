@@ -1,13 +1,34 @@
-name: UI fast publish (step 1, release only)
+name: UI fast publish
 
-# Uploads a new SPA release under assets/releases/<id>/ in minutes instead of
-# waiting for deploy.yml -> deploy-publish.yml. Step 1 changes nothing for
-# visitors: the bootstrap assets/index-entry.js keeps naming the release of the
-# last full deploy. It does not write the bootstrap, index.css or any marker,
-# it does not purge, and it stays out of the it-cdn-assets-publish group: a
-# purely additive upload cannot conflict with the deploy that holds it.
+# Publishes a new SPA release in minutes instead of waiting for deploy.yml ->
+# deploy-publish.yml. By default it only uploads assets/releases/<id>/, which
+# changes nothing for visitors: the bootstrap assets/index-entry.js keeps naming
+# the live release. With `activate` it then replaces the bootstrap and
+# assets/index.css, and the static pages stay those of the last full deploy. Use
+# it for changes to the interface only.
+#
+#   Activate:  gh workflow run ui-fast-publish.yml --repo valerielinc-ops/frontaliere-si-o-no --ref main -f activate=true
+#   Roll back: gh workflow run ui-fast-publish.yml --repo valerielinc-ops/frontaliere-si-o-no --ref main -f rollback_release=<id>
+#
+# <id> is the release to undo, printed in the summary of the run that activated
+# it. A rollback lasts until the next full deploy, which publishes main again:
+# revert the faulty commit too.
+#
+# It stays out of the it-cdn-assets-publish group: a release waiting there would
+# hold the full deploy, or cancel one that is queued. The two sides exclude each
+# other through markers in the bucket instead (scripts/ci/ui-release-swap.mjs).
+# It never writes cdn-build-id.txt, which the deploy's shards wait for.
 on:
   workflow_dispatch:
+    inputs:
+      activate:
+        description: 'Make the uploaded release live for all visitors'
+        type: boolean
+        default: false
+      rollback_release:
+        description: 'Only roll back: id of the live release to undo (nothing is built)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -20,8 +41,9 @@ concurrency:
 jobs:
   release:
     name: Build and upload the UI release
+    if: inputs.rollback_release == ''
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       # Same bundle inputs as build-locale (it) in deploy.yml.
       ASSET_CDN: 'https://cdn.frontaliereticino.ch'
@@ -40,10 +62,14 @@ jobs:
 
       # The bundle's static closure plus what its plugins and Tailwind scan.
       # data/ and public/data/ come from the snapshot; public/images is not
-      # bundled. The full tree took 157-266 s on the last five deploys.
+      # bundled. The full tree took 157-266 s on the last five deploys. Tailwind
+      # scans every text file of the repository, tests/ and docs/ included:
+      # without them release 1798018839779 had 246 rules fewer than the deploy's
+      # stylesheet.
       - name: Checkout the bundle sources
         uses: actions/checkout@v7
         with:
+          persist-credentials: false
           sparse-checkout: |
             /*.ts
             /*.tsx
@@ -55,6 +81,7 @@ jobs:
             /.github/
             /build-plugins/
             /components/
+            /docs/
             /functions/
             /hooks/
             /infra/
@@ -65,6 +92,7 @@ jobs:
             /public/icons/
             /scripts/
             /services/
+            /tests/
           sparse-checkout-cone-mode: false
 
       - name: Grow swap (the bundle heap preflight requires it)
@@ -123,8 +151,12 @@ jobs:
           (umask 077; printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json")
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
 
-      - name: Load secrets from Remote Config
-        run: node scripts/load-rc-env.mjs
+      # Only what Vite inlines in the bundle. The publish credentials are loaded
+      # after the build, so they are not in its environment.
+      - name: Load the bundle's Remote Config values
+        run: >-
+          node scripts/load-rc-env.mjs
+          --only-env=ARTICLE_DETAIL_ATF_AD_TEST_VARIANT,VITE_ARTICLE_DETAIL_ATF_AD_TEST_VARIANT,VITE_FIREBASE_API_KEY,VITE_TELEGRAM_CHANNEL_URL
 
       # Kept identical to deploy.yml (tests/ci/publish-ui-release.test.ts).
       - name: Freeze article-detail ATF ad input before SSG
@@ -150,24 +182,72 @@ jobs:
         run: npm run build:ci:stage
 
       - name: Assemble the versioned release
+        env:
+          BUILD_STAGE_HANDOFF_DIR: ${{ runner.temp }}/build-stage-handoff
         run: |
           set -euo pipefail
           node --import tsx scripts/ci/publish-ui-release.mjs queue-release
           npx --no-install tsx scripts/publish-versioned-cdn-assets.mjs
 
-      # Same static binary as scripts/lib/upload-cdn-file.sh.
       - name: Install rclone
+        run: bash scripts/ci/install-pinned-rclone.sh
+
+      - name: Load the publish credentials
+        run: >-
+          node scripts/load-rc-env.mjs
+          --only-env=R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,R2_S3_ENDPOINT,R2_BUCKET,CF_API_TOKEN
+
+      # The calls inside are bounded one by one: 7 min for the copy, 3 for the
+      # listing of the article bodies, 1 for each of the 11 small reads.
+      - name: Upload the release and verify it
+        timeout-minutes: 25
+        run: node scripts/ci/publish-ui-release.mjs publish
+
+      # The swap itself is bounded to six minutes inside the script; the limit
+      # here must stay above it, so that a slow run ends by restoring.
+      - name: Make the release live
+        if: inputs.activate
+        timeout-minutes: 20
+        run: node scripts/ci/publish-ui-release.mjs activate
+
+  rollback:
+    name: Roll back a live UI release
+    if: inputs.rollback_release != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout the publish scripts
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /build-plugins/
+            /infra/
+            /scripts/
+            /services/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install rclone
+        run: bash scripts/ci/install-pinned-rclone.sh
+
+      - name: Load the publish credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
           set -euo pipefail
-          command -v rclone >/dev/null 2>&1 && exit 0
-          curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 120 \
-            https://downloads.rclone.org/rclone-current-linux-amd64.zip -o "$RUNNER_TEMP/rclone.zip"
-          # unzip exits 1 on warnings with the member extracted (#7503): the binary decides.
-          unzip -q -o -j "$RUNNER_TEMP/rclone.zip" '*/rclone' -d "$RUNNER_TEMP/rclone-bin" || true
-          chmod +x "$RUNNER_TEMP/rclone-bin/rclone"
-          timeout -k 5 30 "$RUNNER_TEMP/rclone-bin/rclone" version
-          echo "$RUNNER_TEMP/rclone-bin" >> "$GITHUB_PATH"
+          test -n "$FIREBASE_SERVICE_ACCOUNT_JSON" || { echo "::error::FIREBASE_SERVICE_ACCOUNT_JSON is required"; exit 1; }
+          (umask 077; printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json")
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json" node scripts/load-rc-env.mjs \
+            --only-env=R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,R2_S3_ENDPOINT,R2_BUCKET,CF_API_TOKEN
 
-      - name: Upload the release and verify it
-        timeout-minutes: 10
-        run: node scripts/ci/publish-ui-release.mjs publish
+      # Waits up to 30 minutes for a full deploy that is publishing.
+      - name: Put the previous interface back
+        timeout-minutes: 45
+        env:
+          ROLLBACK_RELEASE: ${{ inputs.rollback_release }}
+        run: node scripts/ci/publish-ui-release.mjs rollback
