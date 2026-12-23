@@ -264,12 +264,13 @@ describe('every runtime job surface hands the reader to the hub (mossa 1)', () =
     expect(codeLines, `${rel} builds an /aziende/ URL of its own`).toEqual([]);
   });
 
-  it.each(surfaces.slice(0, 2))('%s keeps the company FILTER on a <button>, not an <a href>', (rel) => {
+  it.each(surfaces.slice(0, 1))('%s keeps the company FILTER on a <button>, not an <a href>', (rel) => {
     // The `<a href>` is bought by the existence proof and applies ONLY to the
     // hub. `handleCompanyClick` targets the job-board company filter, which has
     // no such proof: making it an anchor re-opens the burkhalter-group blank
     // page through middle-click / cmd-click / "open in new tab".
     //
+    // JobOrphanView has no such control: it names no employer as the ad's.
     // JobBoard is excluded on purpose: its company control is an `<a>` whose
     // click handler navigates through `openCompanyFilter`, a pre-existing shape
     // this change neither introduced nor touched.

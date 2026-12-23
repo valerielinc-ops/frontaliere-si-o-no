@@ -21,8 +21,9 @@
  *
  * Memory: the index keeps rendered `<li>` strings of the emitted locales, at
  * most LIST_SIZE per pool, and no job row, so the active corpus can be released
- * before the last page. One body per pool and locale is cached: hundreds of
- * thousands of URLs share a few thousand strings.
+ * before the last page. The page of a URL without a recognised employer is cached,
+ * one per list, language and length: no more of them than the lists above. A page
+ * that also lists an employer's own vacancies is written again for each URL.
  */
 import municipalitiesFile from '../../data/canton-municipalities.json';
 import localitiesFile from '../../data/swiss-locality-postal-codes.json';
@@ -30,6 +31,7 @@ import { splitJobLocation } from '../../scripts/lib/job-location-display.mjs';
 import { PROFESSION_TAXONOMY, normalizeText, stemToken } from '../../scripts/lib/profession-taxonomy.mjs';
 import { TEXT_RESCUE_AMBIGUOUS_TOKENS } from '../../scripts/lib/target-swiss-locations.mjs';
 import { CANTON_CODES, frenchCantonOfPhrase, getCantonLabel, resolveCantonGroup } from '../../services/cantonList';
+import { cantonsOfName } from './archivedRecordCanton';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { JOB_ROLE_LABELS } from './jobRoleLabels';
 
@@ -124,48 +126,81 @@ const WORD_LIKE_PLACES = new Set([
   'au', 'egg', 'horn', 'wald', 'berg', 'stein', 'rue', 'arch', 'gy', 'orient', 'les-bois', 'sales', 'plan', 'mex', 'grub', 'bever',
 ]);
 
-export type LandingPlace = { slug: string; name: string; canton: string | null };
+/** `canton` is null for a name that several `cantons` share. */
+export type LandingPlace = { slug: string; name: string; canton: string | null; cantons: readonly string[] };
 
-let placesBySlug: Map<string, LandingPlace> | undefined;
-/** Official places by slug. `canton` is null for a name two cantons share. */
-function officialPlaces(): Map<string, LandingPlace> {
-  if (placesBySlug) return placesBySlug;
-  const places = new Map<string, LandingPlace>();
-  const add = (rawName: string, canton: string): void => {
-    const name = rawName.replace(/\s*\([^)]*\)$/, '');
+type PlaceNames = {
+  /** The place a slug names for certain. */
+  places: Map<string, LandingPlace>;
+  /** Cantons with a place of that name, everyday words, hamlets and short forms included. */
+  cantons: Map<string, Set<string>>;
+};
+let placeNames: PlaceNames | undefined;
+function officialNames(): PlaceNames {
+  if (placeNames) return placeNames;
+  const places: PlaceNames['places'] = new Map();
+  const cantons: PlaceNames['cantons'] = new Map();
+  const bareName = (name: string): string => name.replace(/\s*\([^)]*\)$/, '');
+  const note = (name: string, canton: string): void => {
+    const slug = normalizeCitySlug(name);
+    cantons.set(slug, (cantons.get(slug) ?? new Set<string>()).add(canton));
+  };
+  const add = (name: string, canton: string): void => {
     const slug = normalizeCitySlug(name);
     if (slug.length < 2 || WORD_LIKE_PLACES.has(slug)) return;
     const known = places.get(slug);
-    if (!known) places.set(slug, { slug, name, canton });
-    else if (known.canton !== canton) known.canton = null;
+    if (!known) places.set(slug, { slug, name, canton, cantons: [canton] });
+    else if (!known.cantons.includes(canton)) places.set(slug, { ...known, canton: null, cantons: [...known.cantons, canton] });
   };
   // Half-cantons share one job section: AI/AR and BL/BS are one canton here.
   // A municipality outranks a hamlet of the same name in another canton.
-  for (const [canton, info] of Object.entries(municipalitiesFile.cantons)) {
-    for (const name of info.municipalities) add(name, resolveCantonGroup(canton));
-  }
-  const municipalities = new Set(places.keys());
-  for (const [canton, localities] of Object.entries(localitiesFile.cantons)) {
-    for (const name of Object.keys(localities)) {
-      if (!municipalities.has(normalizeCitySlug(name.replace(/\s*\([^)]*\)$/, '')))) add(name, resolveCantonGroup(canton));
+  const municipalities = Object.entries(municipalitiesFile.cantons)
+    .flatMap(([canton, info]) => info.municipalities.map((name) => [bareName(name), canton] as const));
+  const localities = Object.entries(localitiesFile.cantons)
+    .flatMap(([canton, names]) => Object.keys(names).map((name) => [bareName(name), canton] as const));
+  for (const [name, canton] of municipalities) add(name, resolveCantonGroup(canton));
+  const municipal = new Set(places.keys());
+  for (const [name, canton] of localities) if (!municipal.has(normalizeCitySlug(name))) add(name, resolveCantonGroup(canton));
+  for (const [name, canton] of [...municipalities, ...localities]) {
+    note(name, resolveCantonGroup(canton));
+    // «Langnau» for «Langnau am Albis».
+    for (const gap of name.matchAll(/[\s/-]+/g)) {
+      const start = name.slice(0, gap.index);
+      if (cantonsOfName(start).has(canton)) note(start, resolveCantonGroup(canton));
     }
   }
-  placesBySlug = places;
-  return places;
+  return placeNames = { places, cantons };
 }
 
 function placeOfSlug(citySlug: string): LandingPlace | null {
   const variant = CITY_SLUG_VARIANTS[citySlug];
   if (variant === '') return null;
-  return officialPlaces().get(variant ?? citySlug) ?? null;
+  return officialNames().places.get(variant ?? citySlug) ?? null;
 }
 
-/** «affoltern-am-albis-zurich»: the last word is the canton, the town stands before it. */
-function townBeforeCanton(place: LandingPlace, before: string[]): { place: LandingPlace; rest: string[] } | null {
-  if (!place.canton || CANTON_BY_NAME.get(place.slug) !== place.canton) return null;
-  for (let size = Math.min(5, before.length - 1); size >= 1; size--) {
-    const inner = placeOfSlug(before.slice(-size).join('-'));
-    if (inner?.canton === place.canton && inner.slug !== place.slug) return { place: inner, rest: before.slice(0, -size) };
+/** The longest official place name the words end in, with the words before it. */
+function placeEnding(words: string[]): { place: LandingPlace; before: string[] } | null {
+  for (let size = Math.min(5, words.length); size >= 1; size--) {
+    const place = placeOfSlug(words.slice(-size).join('-'));
+    if (place) return { place, before: words.slice(0, -size) };
+  }
+  return null;
+}
+
+/**
+ * «affoltern-am-albis-zurich», «wil-zurich», «wil-sg-st-gallen»: after a town of the
+ * same canton, the name of the canton's main town is the canton. When the words
+ * before it are only an everyday word or a short form there («wald», «langnau»), the
+ * canton is certain and the town is not. `null`: the name is the town. A place of
+ * another canton changes nothing: «roche-basel» is Basel, not Roche (VD).
+ */
+function townBeforeCanton(canton: string, words: string[]): { place: LandingPlace | null; before: string[] } | null {
+  const before = CANTON_BY_CODE.get(words[words.length - 1]) === canton ? words.slice(0, -1) : words;
+  const ending = placeEnding(before);
+  const place = ending && settled(ending.place, canton);
+  if (place) return { place, before: ending.before };
+  for (let size = Math.min(5, before.length); size >= 1; size--) {
+    if (officialNames().cantons.get(before.slice(-size).join('-'))?.has(canton)) return { place: null, before };
   }
   return null;
 }
@@ -195,15 +230,17 @@ export function placeNamedBy(slug: string): { place: LandingPlace | null; canton
   let written: string | null = null;
   let named: { canton: string; rest: string } | null = null;
   let suffixes = 0;
-  while (words.length > 1) {
-    for (let size = Math.min(5, words.length - 1); size >= 1; size--) {
-      const place = placeOfSlug(words.slice(-size).join('-'));
-      if (place && (!place.canton || !written || place.canton === written)) {
-        const before = words.slice(0, -size);
-        const inner = townBeforeCanton(place, before);
-        if (inner) return { place: inner.place, canton: inner.place.canton, rest: inner.rest.join('-') };
-        return { place: settled(place, written) ?? place, canton: place.canton ?? written, rest: before.join('-') };
-      }
+  while (words.length > 0) {
+    const ending = placeEnding(words);
+    if (ending) {
+      const { place, before } = ending;
+      // The canton written after it is not its own, or the whole slug is one word,
+      // which may be a name («roche-ch-85»).
+      if (written ? !place.cantons.includes(written) : words.length === 1) break;
+      const canton = written ?? place.canton;
+      const inner = canton && CANTON_BY_NAME.get(place.slug) === canton ? townBeforeCanton(canton, before) : null;
+      if (inner) return { place: inner.place, canton, rest: inner.before.join('-') };
+      return { place: settled(place, written) ?? place, canton, rest: before.join('-') };
     }
     const last = words[words.length - 1];
     const [cantonSize, canton] = [3, 2, 1].map((size) => [size, CANTON_BY_NAME.get(words.slice(-size).join('-'))] as const)
@@ -217,7 +254,7 @@ export function placeNamedBy(slug: string): { place: LandingPlace | null; canton
       written = CANTON_BY_CODE.get(last)!;
       words = words.slice(0, -1);
     } else if (COUNTRY_WORDS.has(last)) words = words.slice(0, -1);
-    else if (suffixes++ === 0 && COLLISION_SUFFIX.test(last)) words = words.slice(0, -1);
+    else if (suffixes++ === 0 && words.length > 2 && COLLISION_SUFFIX.test(last)) words = words.slice(0, -1);
     else break;
   }
   return named ? { place: null, ...named } : null;
@@ -414,9 +451,11 @@ export class UnresolvedJobLandings<T extends LandingJobFields> {
     this.pagesByScope[kind] = (this.pagesByScope[kind] ?? 0) + 1;
     const employer = String(request.employer || '').trim().toLowerCase();
     const employerPool = employer ? this.employerPools.get(employer) : undefined;
-    const key = `${locale}|${request.hasDemand ? 'full' : 'lean'}|${poolKey(scope.role, scope.place, scope.canton)}|${employerPool ? employer : ''}`;
+    // Not cached: every employer would add a copy of every list.
+    if (employerPool) return this.render(locale, scope, employerPool, request.hasDemand);
+    const key = `${locale}|${request.hasDemand ? 'full' : 'lean'}|${poolKey(scope.role, scope.place, scope.canton)}`;
     let page = this.pages.get(key);
-    if (!page) this.pages.set(key, page = this.render(locale, scope, employerPool, request.hasDemand));
+    if (!page) this.pages.set(key, page = this.render(locale, scope, undefined, request.hasDemand));
     return page;
   }
 
@@ -457,10 +496,12 @@ function poolOf(pools: Map<string, Pool>, key: string): Pool {
   return pool;
 }
 
-/** A name two cantons share («Wil», «Buchs») names a town only next to its canton. */
+/** The place inside a canton that has it: «Wil» and «Buchs» are a town only next to theirs. */
 function settled(place: LandingPlace | null, canton: string | null): LandingPlace | null {
-  if (!place || place.canton) return place;
-  return canton ? { ...place, slug: `${place.slug}@${canton}`, canton } : null;
+  if (!place) return null;
+  if (!canton) return place.canton ? place : null;
+  if (!place.cantons.includes(canton)) return null;
+  return place.canton ? place : { ...place, slug: `${place.slug}@${canton}`, canton };
 }
 
 function poolKey(role: string | null, place: LandingPlace | null, canton: string | null): string {

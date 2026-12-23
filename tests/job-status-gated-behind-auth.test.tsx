@@ -174,6 +174,25 @@ describe('Offer status gated behind auth (logged-out)', () => {
   } finally { delete seeded.__STATIC_BODY_HTML__; }
  });
 
+ it('does not carry the page the visitor landed on over to a URL opened from there', () => {
+  const seeded = window as unknown as { __STATIC_BODY_HTML__?: string };
+  seeded.__STATIC_BODY_HTML__ = '<h1>Annuncio di partenza</h1><section data-job-description-full><p>Testo di partenza</p></section>';
+  const landingUrl = window.location.pathname;
+  try {
+   const { container, rerender } = render(<JobOrphanView slug="annuncio-di-partenza" canton="TI" hasAccess />);
+   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Annuncio di partenza');
+   window.history.pushState({}, '', '/cerca-lavoro-ticino/commessa-abbigliamento-lugano/');
+   rerender(<JobOrphanView slug="commessa-abbigliamento-lugano" canton="TI" hasAccess />);
+   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lavoro in Ticino: offerte attive');
+   expect(container.textContent).not.toMatch(/partenza|abbigliamento/i);
+   // Before access nothing says the ad is gone; after it, the visitor may know.
+   expect(container.textContent).toMatch(/non è più disponibile/i);
+  } finally {
+   window.history.replaceState({}, '', landingUrl);
+   delete seeded.__STATIC_BODY_HTML__;
+  }
+ });
+
  it('shows the historical body to a crawler without adding a duplicate H1', () => {
   vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Googlebot');
   const seeded = window as unknown as { __STATIC_BODY_HTML__?: string };

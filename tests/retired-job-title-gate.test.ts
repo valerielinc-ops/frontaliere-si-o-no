@@ -6,11 +6,15 @@ import { assertNoRetiredJobTitle, namesRetiredJobTitle, RETIRED_JOB_TITLES } fro
 const page = (title: string, heading = title) =>
   `<!doctype html><html><head><title>${title} | Frontaliere Ticino</title></head><body><h1 class="x">${heading}</h1></body></html>`;
 
+// Article texts are free to quote the words; symlinks point at them.
+const ARTICLE_TEXTS = path.join('packages', 'articles', 'content');
 const sourceFiles = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
   const file = path.join(dir, entry.name);
-  if (entry.isDirectory()) return sourceFiles(file);
-  return /\.(?:ts|tsx|mjs)$/.test(entry.name) ? [file] : [];
+  if (entry.isDirectory()) return file === ARTICLE_TEXTS ? [] : sourceFiles(file);
+  return entry.isFile() && /\.(?:ts|tsx|js|mjs)$/.test(entry.name) ? [file] : [];
 });
+/** Everything that writes or serves a page: the build, the app, the article engine, the Worker. */
+const PAGE_SOURCES = ['build-plugins', 'components', 'services', 'packages/articles', 'infra/cloudflare-worker'];
 
 describe('retired unverified-job titles', () => {
   it.each(RETIRED_JOB_TITLES)('stops the build when a page is called «%s»', (title) => {
@@ -40,10 +44,9 @@ describe('retired unverified-job titles', () => {
     expect(plugin).toMatch(/assertNoRetiredJobTitle\([^\n]+\n\s*const added = writer\.addPage\(/);
   });
 
-  it('keeps the words out of everything that can print a page', () => {
-    const files = [...sourceFiles('build-plugins'), ...sourceFiles('components')]
-      .filter((file) => path.basename(file) !== 'retiredJobTitleGate.ts');
-    expect(files.length).toBeGreaterThan(100);
+  it.each(PAGE_SOURCES)('keeps the words out of %s', (dir) => {
+    const files = sourceFiles(dir).filter((file) => path.basename(file) !== 'retiredJobTitleGate.ts');
+    expect(files.length).toBeGreaterThan(4);
     expect(files.filter((file) => namesRetiredJobTitle(fs.readFileSync(file, 'utf8')))).toEqual([]);
   });
 });

@@ -13,9 +13,9 @@ import { isCrawlerVisitorAgent } from '@/functions/src/lib/returnVisit.js';
  * content/sidebar grid, and full-width related jobs.
  */
 
-import { Suspense, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Briefcase, Building2, CheckCircle2, ChevronDown, Clock, Euro, Eye, Loader2, Mail, MapPin, Search, Shield } from 'lucide-react';
-import { useLocale, t, type Locale } from '@/services/i18n';
+import { useLocale, t, getCantonI18nParams, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
 import CompanyFollowCta from '@/components/community/CompanyFollowCta';
 import { Analytics } from '@/services/analytics';
@@ -40,8 +40,11 @@ import Callout from '@/components/shared/Callout';
 import ArticleRailAdStack from '@/components/shared/ArticleRailAdStack';
 import JobAlertSection from '@/components/community/JobAlertSection';
 import { useRailGridCollapse, RAIL_GRID_CLASS_X, RAIL_ASIDE_CLASS_X } from '@/components/shared/useRailGridCollapse';
-import { SECTION_LEGACY_TI } from '@/build-plugins/shared/cantonSection';
-import { jobCantonListing, jobCompanyTarget, jobLocationTarget, type ActiveEmployerJob } from '@/services/jobCantonListing';
+import { AGGREGATE_KEY, SECTION_LEGACY_TI } from '@/build-plugins/shared/cantonSection';
+import { jobCantonListing, resolveJobListingCanton, type ActiveEmployerJob } from '@/services/jobCantonListing';
+import { buildPath } from '@/services/router';
+import { onLandingUrl } from '@/services/seededExpiredJob';
+import { isSpontaneousJob } from '@/services/spontaneousApplications';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
 import { JOB_COPY_SITE_ORIGIN } from '@/services/jobCopyAttribution';
@@ -50,6 +53,7 @@ import { toSaveableJob, type SaveableJob } from '@/services/jobSaveGate';
 import { formatDaysAgo, formatJobContractLabel, formatJobSalary } from '@/services/jobs/jobCardMetadata';
 import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.mjs';
 import { formatJobLocation } from '../../scripts/lib/job-location-display.mjs';
+import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
 import {
  JobDetailHeaderCard,
  JobDetailMetadataRow,
@@ -57,8 +61,6 @@ import {
  JOB_DETAIL_HEADER_CONTENT_CLASS,
  JOB_DETAIL_HEADER_COPY_CLASS,
  JOB_DETAIL_HEADER_LOGO_FRAME_CLASS,
- JOB_DETAIL_HEADER_LOGO_IMAGE_CLASS,
- JOB_DETAIL_HEADER_SUBTITLE_CLASS,
  JOB_DETAIL_HEADER_TITLE_CLASS,
 } from '@/components/community/JobDetailPresentation';
 
@@ -96,9 +98,8 @@ interface JobOrphanViewProps {
  /** When true the user is already authenticated — hide the sign-in block. */
  hasAccess?: boolean;
  totalActiveJobs?: number;
- onNavigateToCompany?: (companySlug: string, canton: string) => void;
- /** Active jobs, to know which employer pages the ad's canton has. */
- activeJobs?: readonly ActiveEmployerJob[];
+ /** Active jobs, for the list of a URL without a page of its own. */
+ activeJobs?: readonly OpenJob[];
  onNavigateToJob?: (jobSlug: string, canton?: string) => void;
 }
 
@@ -121,7 +122,7 @@ const SIGNUP_COPY: Record<string, string> = {
 };
 
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
-const NO_ACTIVE_JOBS: readonly ActiveEmployerJob[] = [];
+const NO_ACTIVE_JOBS: readonly OpenJob[] = [];
 
 /** Well-known company suffixes found in job slugs. */
 const KNOWN_COMPANIES = [
@@ -160,9 +161,9 @@ function parseSlug(slug: string): SlugParts {
  }
  }
 
- // Try to find known company
+ // Try to find known company, as whole words: «abbigliamento» is not ABB
  for (const comp of KNOWN_COMPANIES) {
- const idx = remaining.indexOf(comp);
+ const idx = `${remaining}-`.indexOf(`-${comp}-`) + 1;
  if (idx > 0) {
  company = comp.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
  remaining = remaining.slice(0, idx - 1);
@@ -182,9 +183,13 @@ function parseSlug(slug: string): SlugParts {
  return { title, company, location };
 }
 
-/** Read the static body HTML seeded by the build plugin (preserved across hydration). */
+/**
+ * Read the static body HTML seeded by the build plugin (preserved across hydration).
+ * It describes the URL the visitor landed on, never one opened from there.
+ */
 function getStaticBodyHtml(): string | null {
  try {
+ if (!onLandingUrl()) return null;
  const html = (window as unknown as Record<string, unknown>).__STATIC_BODY_HTML__;
  if (typeof html === 'string' && html.length > 0) {
  const body = new DOMParser().parseFromString(html, 'text/html').body;
@@ -197,15 +202,18 @@ function getStaticBodyHtml(): string | null {
 }
 
 /**
- * Heading of the open-vacancies page the build writes for a URL whose posting no
- * record proves (`unresolvedJobLanding.ts`); null on every other page. There the
- * slug names no posting, so nothing guessed from it may be shown as one.
+ * The H1 the build wrote for this URL: the proven title of a posting, or the
+ * heading of the open-vacancies page of a URL no record proves
+ * (`unresolvedJobLanding.ts`). Null when the URL was opened inside the app.
  */
-function getLandingHeading(): string | null {
+function getStaticHeading(): { text: string; isLanding: boolean } | null {
  try {
+ if (!onLandingUrl()) return null;
  const html = (window as unknown as Record<string, unknown>).__STATIC_BODY_HTML__;
  if (typeof html !== 'string') return null;
- return new DOMParser().parseFromString(html, 'text/html').querySelector('h1[data-job-landing]')?.textContent?.trim() || null;
+ const heading = new DOMParser().parseFromString(html, 'text/html').querySelector('h1');
+ const text = heading?.textContent?.trim();
+ return heading && text ? { text, isLanding: heading.hasAttribute('data-job-landing') } : null;
  } catch { return null; }
 }
 
@@ -216,6 +224,43 @@ interface ActiveJobLink {
  location: string;
  /** From the `data-job-*` attributes: the bookmark works without the jobs dataset. */
  save?: SaveableJob;
+}
+
+type OpenJob = ActiveEmployerJob & {
+ slug?: string | null;
+ slugByLocale?: Record<string, string>;
+ title?: string;
+ titleByLocale?: Record<string, string>;
+};
+
+/**
+ * A URL opened inside the app has no page of its own: the ad left the data after
+ * the link to it was printed. Its section is all it proves, so the view is the
+ * open vacancies of that canton, like the page the build writes for such a URL.
+ */
+const SECTION_HEADING: Record<Locale, (where: string) => string> = {
+ it: (where) => `Lavoro ${where}: offerte attive`,
+ en: (where) => `Jobs ${where}: open positions`,
+ de: (where) => `Stellen ${where}: offene Angebote`,
+ fr: (where) => `Emploi ${where} : offres ouvertes`,
+};
+
+function openJobsOfSection(jobs: readonly OpenJob[], section: string, locale: Locale): ActiveJobLink[] {
+ const links: ActiveJobLink[] = [];
+ for (const job of jobs) {
+ if (links.length === 6) break;
+ const jobSlug = job.slugByLocale?.[locale] || job.slug;
+ const canton = resolveJobListingCanton(job);
+ const title = localizedJobDisplayTitle(job, locale);
+ if (!jobSlug || !title || isSpontaneousJob(job) || (section !== AGGREGATE_KEY && canton !== section)) continue;
+ links.push({
+ href: buildPath({ activeTab: 'job-board', jobBoardCanton: canton, jobSlug }, locale),
+ title,
+ company: job.company || '',
+ location: job.location || '',
+ });
+ }
+ return links;
 }
 
 function decodeAttr(value: string): string {
@@ -259,7 +304,7 @@ export function extractActiveJobLinks(html: string): ActiveJobLink[] {
  return links;
 }
 
-export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob }: JobOrphanViewProps) {
+export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob }: JobOrphanViewProps) {
  const [locale] = useLocale();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopXl = useMediaQuery('(min-width: 1280px)');
@@ -284,8 +329,8 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
   const gateExperimentId = jobGate.enrolled ? JOBGATE_EXPERIMENT_ID : AUTHGATE_HEADLINE_EXPERIMENT_ID;
   const gateSkin = jobGateSkin(jobGate.arm);
 
- const [staticBodyHtml] = useState(() => getStaticBodyHtml());
- const [landingHeading] = useState(() => getLandingHeading());
+ const staticBodyHtml = useMemo(() => getStaticBodyHtml(), [slug]);
+ const staticHeading = useMemo(() => getStaticHeading(), [slug]);
  const descriptionPreview = useMemo(() => {
   if (!staticBodyHtml) return '';
   const body = new DOMParser().parseFromString(staticBodyHtml, 'text/html').body;
@@ -299,7 +344,10 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  const sectionSlug = SECTION_BY_LOCALE[locale] ?? SECTION_BY_LOCALE.it;
  const listingPath = `${prefix}/${sectionSlug}/`.replace(/\/+/g, '/');
  const allJobs = jobCantonListing({ canton }, locale);
+ const heading = staticHeading?.text ?? SECTION_HEADING[locale](getCantonI18nParams(allJobs.canton).cantonPrep);
 
+ // A reading of the URL, for statistics and for prefilled fields. Never shown as
+ // the title, employer or place of the ad: no record proves them.
  const slugParts = useMemo(() => parseSlug(slug), [slug]);
  const newsletterJobContext = {
  slug,
@@ -310,41 +358,29 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  };
  const handleGateCopy = useJobCopyAttribution({
  enabled: !alreadySignedIn,
- jobTitle: slugParts.title,
- company: slugParts.company ?? undefined,
+ jobTitle: heading,
  url: `${JOB_COPY_SITE_ORIGIN}${listingPath}${slug}/`,
  lead: t('jobBoard.copyAttribution.lead'),
  analyticsValue: `${slugParts.company ?? ''}_${slugParts.title}`,
  });
 
- // Derive companyKey from slug by matching the longest known key contained in it
+ // Derive companyKey from slug by matching the longest known key written in it
  // (CRAWLED_COMPANY_LOGOS is keyed by the same companyKey used in adapters/jobs).
- // Hoisted out of the logo memo below (#5012): the follow CTA needs the SAME
- // derived key, and re-deriving it there would be a second normalisation free
- // to disagree with this one about which employer the slug names.
+ // The hub link and the follow CTA (#5012) share this one: a second
+ // normalisation would be free to disagree about which employer the slug names.
  const derivedCompanyKey = useMemo(() => {
  const keys = Object.keys(CRAWLED_COMPANY_LOGOS).sort((a, b) => b.length - a.length);
- return keys.find((k) => slug.includes(k)) || '';
+ return keys.find((k) => `-${slug}-`.includes(`-${k}-`)) || '';
  }, [slug]);
- const companyLogoUrl = useMemo(
- () => cdnImageUrl(resolveCompanyLogoUrl({ company: slugParts.company || undefined, companyKey: derivedCompanyKey })),
- [derivedCompanyKey, slugParts.company],
- );
+ // Memoized: it scans the active pool, and this view re-renders at every key
+ // typed in the email field.
  const activeJobLinks = useMemo(
- () => staticBodyHtml ? extractActiveJobLinks(staticBodyHtml) : [],
- [staticBodyHtml],
+ () => staticBodyHtml ? extractActiveJobLinks(staticBodyHtml) : openJobsOfSection(activeJobs, allJobs.canton, locale),
+ [staticBodyHtml, activeJobs, allJobs.canton, locale],
  );
-
- // Memoized: it scans the whole active pool, and this view re-renders at every
- // key typed in the email field.
- const companyTarget = useMemo(() => (slugParts.company
- ? jobCompanyTarget({ company: slugParts.company, canton }, activeJobs, locale)
- : null), [slugParts.company, canton, activeJobs, locale]);
 
  // The evergreen `/aziende/<slug>/` hub is resolved inside <EmployerHubCta>
  // (see `employerHubCta` below), which owns both the hook and the markup.
-
- const locationTarget = slugParts.location ? jobLocationTarget({ canton, location: slugParts.location }, locale) : null;
 
  // ── Analytics ──
 
@@ -443,43 +479,6 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  }, [alreadySignedIn]);
 
  // ── Handlers ──
-
- // Orphan views always route the company link through SPA in-app navigation
- // (a <button>, never an <a href>): the slug came from GSC / a legacy URL with
- // no live data, so the company may have rotated out of the current build
- // (zero active jobs → no static hub emitted). A full-nav to the hub URL would
- // 404 → 404.html saves the URL → location.replace('/') → SPA restore →
- // staticOverlay:true → BLANK PAGE (the burkhalter-group incident,
- // build-plugins/staticPagesPlugin.ts:~1341). SPA nav resolves to an
- // empty-but-browsable board (HTTP 200) — strictly safer. A <button> (no href)
- // makes this fail-safe by construction: middle-click / cmd-click / "open in
- // new tab" cannot bypass the handler into a possible-404 full-nav, which an
- // <a href> would allow. See issue #1183 / PR #1156 Non implementato.
- const handleCompanyClick = (e: MouseEvent<HTMLButtonElement>) => {
- if (!companyTarget) return;
- e.preventDefault();
- e.stopPropagation();
- e.nativeEvent.stopImmediatePropagation?.();
- const { slug: companySlug, canton: companyCanton, href } = companyTarget;
- if (companySlug) Analytics.trackSelectContent('job_board_company_filter_open', slugParts.company!);
- if (companySlug && onNavigateToCompany) {
- onNavigateToCompany(companySlug, companyCanton);
- } else if (!companySlug && onNavigateToJob) {
- onNavigateToJob('', companyCanton);
- } else {
- window.history.pushState({ route: { activeTab: 'job-board', jobBoardCanton: companyCanton, ...(companySlug ? { jobSlug: companySlug } : {}) } }, '', href);
- window.dispatchEvent(new PopStateEvent('popstate'));
- window.scrollTo({ top: 0, behavior: 'smooth' });
- }
- };
-
- // A city hub is a static page: the browser opens the href itself. Only the
- // canton listing navigates in-app, like «all jobs».
- const handleLocationClick = (e: { preventDefault(): void }) => {
- if (!locationTarget) return;
- if (!locationTarget.slug) { handleCtaClick(e); return; }
- Analytics.trackSelectContent('job_board_location_filter_open', slugParts.location!);
- };
 
  const handleRelatedJobClick = (e: { preventDefault(): void }, linkHref: string) => {
  if (!onNavigateToJob) return;
@@ -642,49 +641,14 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  const jobHeaderCard = (
  <JobDetailHeaderCard data-no-auto-ads="inside" onCopy={handleGateCopy}>
  <div className={JOB_DETAIL_HEADER_CONTENT_CLASS}>
- <div className={JOB_DETAIL_HEADER_LOGO_FRAME_CLASS} aria-hidden={!companyLogoUrl}>
- {companyLogoUrl ? (
- <img
- src={companyLogoUrl}
- alt={slugParts.company || ''}
- width={56}
- height={56}
- className={JOB_DETAIL_HEADER_LOGO_IMAGE_CLASS}
- decoding="async"
- onError={handleCompanyLogoError}
- />
- ) : (
- <Building2 className="w-9 h-9 text-muted" aria-hidden="true" />
- )}
+ <div className={JOB_DETAIL_HEADER_LOGO_FRAME_CLASS} aria-hidden="true">
+ <Briefcase className="w-9 h-9 text-muted" />
  </div>
  <div className={JOB_DETAIL_HEADER_COPY_CLASS}>
- <h1 className={JOB_DETAIL_HEADER_TITLE_CLASS}>{landingHeading ?? slugParts.title}</h1>
- {!landingHeading && (slugParts.company || slugParts.location) && (
- <p className={JOB_DETAIL_HEADER_SUBTITLE_CLASS}>
- {slugParts.company && (companyTarget ? (
- <button
- type="button"
- onClick={handleCompanyClick}
- className="hover:text-accent hover:underline underline-offset-2 transition-colors"
- >
- {slugParts.company}
- </button>
- ) : slugParts.company)}
- {slugParts.company && slugParts.location ? ' · ' : ''}
- {slugParts.location && (locationTarget ? (
- <a
- href={locationTarget.href}
- onClick={handleLocationClick}
- className="hover:text-accent hover:underline underline-offset-2 transition-colors"
- >
- {slugParts.location}
- </a>
- ) : slugParts.location)}
- </p>
- )}
+ <h1 className={JOB_DETAIL_HEADER_TITLE_CLASS}>{heading}</h1>
  </div>
  </div>
- {alreadySignedIn && !landingHeading && (
+ {alreadySignedIn && !staticHeading?.isLanding && (
  <JobDetailMetadataRow>
   <JobDetailMetaPill tone="warning" icon={<Briefcase className="w-3 h-3" aria-hidden="true" />}>
    {BANNER_COPY[locale] ?? BANNER_COPY.it}
@@ -694,47 +658,12 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  {employerHubCta}
  {/* Same move as JobExpiredView and the active ad: the follow CTA belongs
      next to the employer it follows, above the auth gate rather than below
-     the company banner further down the page. On an orphan slug it is the
+     the alert form further down the page. On an orphan slug it is the
      only subscription still on offer. */}
  {companyFollowCta}
  </JobDetailHeaderCard>
  );
 
-
- const companyBanner = !landingHeading && slugParts.company && companyTarget && (
- <>
- <button
- type="button"
- onClick={handleCompanyClick}
- className="block w-full text-left rounded-xl border border-edge bg-surface-alt/50 p-4 hover:border-accent-border hover:bg-surface-raised/70 transition-colors"
- >
- <div className="flex items-start gap-3">
- <div className="w-10 h-10 rounded-lg bg-surface border border-edge flex items-center justify-center overflow-hidden shrink-0">
- {companyLogoUrl ? (
- <img
- src={companyLogoUrl}
- alt={`Logo ${slugParts.company ?? ''}`.trim()}
- className="w-7 h-7 object-contain"
- width={28}
- height={28}
- loading="lazy"
- onError={handleCompanyLogoError}
- />
- ) : (
- <Building2 className="w-4 h-4 text-muted" />
- )}
- </div>
- <div className="min-w-0">
- <h3 className="text-sm font-bold text-heading">{t('jobBoard.companyHeading')}</h3>
- <p className="text-sm text-subtle mt-1">{slugParts.company}{slugParts.location ? ` · ${slugParts.location}` : ''}</p>
- <p className="text-sm text-muted mt-2">
- {locale === 'it' ? 'Frontaliere Ticino ha scovato questa opportunità nel monitoraggio aziende.' : locale === 'de' ? 'Frontaliere Ticino hat diese Möglichkeit im Unternehmensmonitoring entdeckt.' : locale === 'fr' ? 'Frontaliere Ticino a repéré cette opportunité dans le suivi des entreprises.' : 'Frontaliere Ticino discovered this opportunity through company monitoring.'}
- </p>
- </div>
- </div>
- </button>
- </>
- );
 
  const activeJobsSection = activeJobLinks.length > 0 && (
  <section className="rounded-2xl border border-edge bg-surface p-5">
@@ -856,21 +785,11 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  />
  )}
 
- {companyBanner}
  {staticContentDetails}
  </article>
 
  <aside className="lg:col-span-4 lg:self-start">
  <div className="space-y-4 lg:sticky lg:top-20">
- {slugParts.location && (
- <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl">
-  <div className="text-sm font-bold font-display text-heading">{t('jobBoard.snapshotTitle')}</div>
-  <div className="mt-3 flex items-center justify-between gap-2 text-xs text-subtle">
-   <span>{t('jobBoard.snapshot.location')}</span>
-   <span className="font-semibold font-display text-strong">{slugParts.location}</span>
-  </div>
- </Callout>
- )}
  <Callout status="success" icon={<Search size={15} />} className="rounded-xl">
   {ctaLink}
  </Callout>
@@ -919,10 +838,6 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  {/* Job header card */}
  {jobHeaderCard}
  {descriptionPreview && <p data-job-description-preview className="text-sm leading-relaxed text-body">{descriptionPreview}</p>}
-
-
- {/* Company banner */}
- {companyBanner}
 
  {/* Sign-in / alert block */}
  <div ref={gateImpressionRef} id="job-auth-gate" role="region" aria-label={t('jobBoard.gate.title')} className={gateSkin.container} data-jobgate-arm={jobGate.enrolled ? jobGate.arm : undefined}>

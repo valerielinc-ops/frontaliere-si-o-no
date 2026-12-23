@@ -137,28 +137,41 @@ describe('expired ad view', () => {
 });
 
 describe('vanished ad view', () => {
-  it('follows the canton of its URL', () => {
-    const toCompany = vi.fn();
+  const openJobs = [
+    { ...colleague, slug: 'cuoco-acme-uster', title: 'Cuoco' },
+    { company: 'Altra SA', canton: 'TI', location: 'Lugano', slug: 'cuoco-altra-lugano', title: 'Pizzaiolo' },
+  ];
+
+  // Nothing but the section of the URL is proven: no title, employer or place
+  // read from the slug may be shown as the ad's.
+  it.each([
+    ['it', 'Lavoro in Zurigo: offerte attive', '/cerca-lavoro-zurigo/cuoco-acme-uster/'],
+    ['en', 'Jobs in Zürich: open positions', '/en/find-jobs-zurich/cuoco-acme-uster/'],
+    ['de', 'Stellen im Kanton Zürich: offene Angebote', '/de/jobs-in-zurich/cuoco-acme-uster/'],
+    ['fr', 'Emploi dans le canton de Zurich : offres ouvertes', '/fr/trouver-emploi-zurich/cuoco-acme-uster/'],
+  ] as const)('is the open vacancies of the canton of its URL in %s', (locale, heading, href) => {
+    setLocale(locale);
+    const { container } = render(<JobOrphanView slug="infermiera-migros-winterthur" canton="ZH" activeJobs={openJobs} />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(heading);
+    expect(container.textContent).not.toMatch(/Infermiera|Winterthur|Pizzaiolo/);
+    expect(screen.queryByRole('button', { name: 'Migros' })).toBeNull();
+    const cards = [...container.querySelectorAll('[data-job-orphan-related-grid] a')];
+    expect(cards.map((card) => card.getAttribute('href'))).toEqual([href]);
+    const gate = container.querySelector('#job-auth-gate')!;
+    expect(gate.compareDocumentPosition(cards[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('opens a listed vacancy in-app', () => {
     const toJob = vi.fn();
-    render(
-      <JobOrphanView
-        slug="infermiera-migros-winterthur"
-        canton="ZH"
-        findActiveJob={() => null}
-        onNavigateToCompany={toCompany}
-        onNavigateToJob={toJob}
-      />,
-    );
-    expect(anchor('Winterthur').getAttribute('href')).toBe('/cerca-lavoro-zurigo/winterthur/');
-    fireEvent.click(screen.getAllByRole('button', { name: 'Migros' })[0]);
-    expect(toCompany).not.toHaveBeenCalled();
-    expect(toJob).toHaveBeenCalledWith('', 'ZH');
+    render(<JobOrphanView slug="infermiera-migros-winterthur" canton="ZH" activeJobs={openJobs} onNavigateToJob={toJob} />);
+    fireEvent.click(screen.getByRole('link', { name: /Cuoco/ }));
+    expect(toJob).toHaveBeenCalledWith('cuoco-acme-uster');
   });
 
   // The board owns the canton of the in-app route: it must not drop it.
   it('receives the canton and the active jobs from the board', () => {
     const board = readFileSync('components/community/JobBoard.tsx', 'utf8');
-    expect(board.match(/onNavigateToCompany=\{\(slug, canton\) => \{ onJobRouteChange\?\.\(slug, canton\);/g)).toHaveLength(2);
+    expect(board.match(/onNavigateToCompany=\{\(slug, canton\) => \{ onJobRouteChange\?\.\(slug, canton\);/g)).toHaveLength(1);
     expect(board.match(/activeJobs=\{sortedJobs\}/g)).toHaveLength(2);
   });
 });

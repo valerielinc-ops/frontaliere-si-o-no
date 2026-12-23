@@ -67,11 +67,25 @@ describe('facts a job URL proves on its own', () => {
     ['vendeuse-martigny-cd08td', 'martigny', 'VS'],
     // The canton's name is also a town: the town written before it wins.
     ['verkaeufer-affoltern-am-albis-zurich', 'affoltern-am-albis', 'ZH'],
+    ['affoltern-am-albis-zurich', 'affoltern-am-albis', 'ZH'],
+    ['magazziniere-wil-zurich', 'wil@ZH', 'ZH'],
+    ['maler-wil-sg-st-gallen', 'wil@SG', 'SG'],
+    // A place of another canton does not: Roche is also a village in Vaud.
+    ['analyst-roche-basel', 'basel', 'BASILEA'],
+    ['koch-zurich-zurich', 'zurich', 'ZH'],
   ])('reads the place of %s', (slug, place, canton) => {
     expect(placeNamedBy(slug)?.place).toMatchObject({ slug: place, canton });
   });
 
-  it.each(['verkaeufer-coop', 'mitarbeiter-alle', 'export-manager-port'])('claims no place for %s', (slug) => {
+  it.each([
+    ['maler-meilen-zurich', 'ZH'],
+    ['maler-langnau-zurich', 'ZH'],
+    ['konditor-pfaffikon-sz-schwyz', 'SZ'],
+  ])('keeps only the canton of %s: the town before it is not certain', (slug, canton) => {
+    expect(placeNamedBy(slug)).toMatchObject({ place: null, canton });
+  });
+
+  it.each(['verkaeufer-coop', 'mitarbeiter-alle', 'export-manager-port', 'roche-ch-85', 'holzbau-wil-ag'])('claims no place for %s', (slug) => {
     expect(placeNamedBy(slug)).toBeNull();
   });
 
@@ -110,6 +124,18 @@ describe('page of a job URL without a proven posting', () => {
     expect(index.page('de', 'schreiner-wil', request()).heading).toBe('Stellen als Schreiner in der Schweiz: offene Angebote');
   });
 
+  it('lists the town before the canton, never the main town', () => {
+    const inTown = (town: string) => ['Uno', 'Due', 'Tre'].map((name) => job(`Magazziniere ${town}`, `Ditta ${name}`, town, 'ZH'));
+    const index = landings([...inTown('Zürich'), ...inTown('Affoltern am Albis'), ...inTown('Wil')]);
+    const affoltern = index.page('it', 'affoltern-am-albis-zurich', request());
+    expect(affoltern.heading).toBe('Lavoro a Affoltern am Albis: offerte attive');
+    expect(affoltern.sectionsHtml).not.toContain('Magazziniere Zürich');
+    const wil = index.page('it', 'magazziniere-wil-zurich', request());
+    expect(wil.heading).toBe('Lavoro da magazziniere a Wil: offerte attive');
+    expect(wil.sectionsHtml).not.toContain('Magazziniere Zürich');
+    expect(index.page('it', 'magazziniere-meilen-zurich', request()).heading).toBe('Lavoro da magazziniere nel Canton Zurigo: offerte attive');
+  });
+
   it('names an employer only above its own open vacancies', () => {
     const index = landings();
     const page = index.page('it', 'xyz-lugano', request({ employer: 'osteria uno' }));
@@ -139,6 +165,10 @@ describe('page of a job URL without a proven posting', () => {
     const first = index.page('de', 'xyz', request());
     expect(first.sectionsHtml).toContain('Farbe &amp; Söhne &lt;AG&gt;');
     expect(index.page('de', 'abc', request())).toBe(first);
+    // Employers are too many to keep one copy of the list each.
+    const withEmployer = () => index.page('de', 'xyz', request({ employer: 'Osteria Uno' }));
+    expect(withEmployer()).not.toBe(withEmployer());
+    expect(withEmployer()).toEqual(withEmployer());
   });
 
   it('skips vacancies without a page in that language and never prints an empty list', () => {
