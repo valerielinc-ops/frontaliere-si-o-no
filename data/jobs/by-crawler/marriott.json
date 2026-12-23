@@ -1,7 +1,7 @@
 {
   "crawlerKey": "marriott",
-  "assembledAt": "2026-12-23T13:12:12.543Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:39:13.251Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "marriott-a0a7c4ea6b3b",
@@ -34,7 +34,7 @@
       "url": "https://careers.marriott.com/stagiaire-restaurant/job/P1-7351608-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.760Z",
+      "crawledAt": "2026-12-23T22:39:03.304Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -86,22 +86,22 @@
         ]
       },
       "firstSeenAt": "2026-10-13T21:35:52.520Z",
-      "salaryMin": 52500,
-      "salaryMax": 66000,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 66000,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:09:50.760Z",
+      "validThrough": "2027-01-22T22:39:03.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "url": "https://careers.marriott.com/stagiaire-bar/job/P1-7351573-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.749Z",
+      "crawledAt": "2026-12-23T22:39:03.303Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -179,22 +179,22 @@
         ]
       },
       "firstSeenAt": "2026-10-13T21:35:52.514Z",
-      "salaryMin": 52500,
-      "salaryMax": 66000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 66000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:09:50.749Z",
+      "validThrough": "2027-01-22T22:39:03.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -228,7 +228,7 @@
       "url": "https://careers.marriott.com/security-agent-50-w-verbier/job/P1-7757440-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.741Z",
+      "crawledAt": "2026-12-23T22:39:03.302Z",
       "addressLocality": "Verbier",
       "streetAddress": "Rue de Medran 70",
       "postalCode": "1936",
@@ -286,7 +286,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T13:09:50.741Z",
+      "validThrough": "2027-02-22T22:39:03.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -320,7 +320,7 @@
       "url": "https://careers.marriott.com/sales-manager-senior/job/P1-7807309-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.732Z",
+      "crawledAt": "2026-12-23T22:39:03.300Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -378,7 +378,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T13:09:50.732Z",
+      "validThrough": "2027-03-02T22:39:03.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -412,7 +412,7 @@
       "url": "https://careers.marriott.com/sales-executive/job/P1-7735748-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.724Z",
+      "crawledAt": "2026-12-23T22:39:03.299Z",
       "addressLocality": "Zurich",
       "streetAddress": "Neumuehlequai 42",
       "postalCode": "8001",
@@ -472,15 +472,15 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T13:09:50.724Z",
+      "validThrough": "2027-02-17T22:39:03.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "marriott-1c7b869fe072",
       "slug": "cucina-di-pasticceria-inverno-26-27-marriott-international-verbier",
       "slugByLocale": {
-        "en": "pastry-cook-long-term-w-verbier-marriott-verbier",
         "it": "cucina-di-pasticceria-inverno-26-27-marriott-international-verbier",
+        "en": "pastry-cook-long-term-w-verbier-marriott-verbier",
         "de": "konditoreikoch-langfristig-w-verbier-marriott-international-verbier",
         "fr": "patisserie-hiver-26-27-marriott-international-verbier"
       },
@@ -489,8 +489,8 @@
       "companyDomain": "marriott.com",
       "title": "Pastry Cook (Long Term) - W VERBIER",
       "titleByLocale": {
-        "en": "Pastry Cook (Long Term) - W VERBIER",
         "it": "Pasticceria (lungo termine) - W VERBIER",
+        "en": "Pastry Cook (Long Term) - W VERBIER",
         "de": "Konditor (langfristig) – W VERBIER",
         "fr": "Pâtisserie (long terme) - W VERBIER"
       },
@@ -506,7 +506,7 @@
       "url": "https://careers.marriott.com/pastry-cook-long-term-w-verbier/job/P1-6921407-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.719Z",
+      "crawledAt": "2026-12-23T22:39:03.298Z",
       "addressLocality": "Verbier",
       "streetAddress": "Rue de Medran 70",
       "postalCode": "1936",
@@ -534,6 +534,9 @@
         "accountName": "",
         "publishEndDate": "2026-12-31T09:11:00.000Z"
       },
+      "previousSlugs": [
+        "pastry-cook-long-term-w-verbier-marriott-verbier"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "pastry-cook-long-term-w-verbier-marriott-verbier"
@@ -545,9 +548,7 @@
           "pastry-cook-long-term-w-verbier-marriott-verbier"
         ]
       },
-      "previousSlugs": [
-        "pastry-cook-long-term-w-verbier-marriott-verbier"
-      ],
+      "firstSeenAt": "2026-09-24T14:56:50.057Z",
       "salaryMin": 65500,
       "salaryMax": 82500,
       "salarySource": "estimated",
@@ -563,9 +564,8 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:09:50.719Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-24T14:56:50.057Z"
+      "validThrough": "2027-01-22T22:39:03.298Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "marriott-cb69fcf80ce7",
@@ -598,7 +598,7 @@
       "url": "https://careers.marriott.com/groups-events-executive/job/P1-7757389-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.712Z",
+      "crawledAt": "2026-12-23T22:39:03.297Z",
       "addressLocality": "Zurich",
       "streetAddress": "Neumuehlequai 42",
       "postalCode": "8001",
@@ -656,7 +656,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T13:09:50.712Z",
+      "validThrough": "2027-02-22T22:39:03.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -690,7 +690,7 @@
       "url": "https://careers.marriott.com/f-b-supervisor-cdd-3-mois/job/P1-7767919-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.706Z",
+      "crawledAt": "2026-12-23T22:39:03.296Z",
       "addressLocality": "Geneva",
       "streetAddress": "Quai du Mont-Blanc 11",
       "postalCode": "1201",
@@ -749,7 +749,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T13:09:50.706Z",
+      "validThrough": "2027-02-23T22:39:03.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -783,7 +783,7 @@
       "url": "https://careers.marriott.com/equipier-polyvalent-lieux-publics/job/P1-7922817-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.698Z",
+      "crawledAt": "2026-12-23T22:39:03.294Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -843,7 +843,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T13:09:50.698Z",
+      "validThrough": "2027-03-15T22:39:03.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -877,7 +877,7 @@
       "url": "https://careers.marriott.com/demi-chef-de-partie-banquets/job/P1-7815652-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.691Z",
+      "crawledAt": "2026-12-23T22:39:03.293Z",
       "addressLocality": "Zurich",
       "streetAddress": "Neumuehlequai 42",
       "postalCode": "8001",
@@ -935,7 +935,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T13:09:50.691Z",
+      "validThrough": "2027-03-03T22:39:03.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -969,7 +969,7 @@
       "url": "https://careers.marriott.com/demi-chef-de-partie/job/P1-7922880-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.688Z",
+      "crawledAt": "2026-12-23T22:39:03.292Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1021,7 +1021,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T13:09:50.688Z",
+      "validThrough": "2027-03-15T22:39:03.292Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1055,7 +1055,7 @@
       "url": "https://careers.marriott.com/commis-de-cuisine-grill-w-verbier/job/P1-7895455-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.678Z",
+      "crawledAt": "2026-12-23T22:39:03.291Z",
       "addressLocality": "Verbier",
       "streetAddress": "Rue de Medran 70",
       "postalCode": "1936",
@@ -1113,7 +1113,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T13:09:50.678Z",
+      "validThrough": "2027-03-08T22:39:03.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1147,7 +1147,7 @@
       "url": "https://careers.marriott.com/commis-de-salle/job/P1-7798395-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.674Z",
+      "crawledAt": "2026-12-23T22:39:03.289Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1205,7 +1205,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:09:50.674Z",
+      "validThrough": "2027-01-22T22:39:03.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1239,7 +1239,7 @@
       "url": "https://careers.marriott.com/commis-de-cuisine-cdd-3-mois/job/P1-7959705-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.662Z",
+      "crawledAt": "2026-12-23T22:39:03.288Z",
       "addressLocality": "Geneva",
       "streetAddress": "Quai du Mont-Blanc 11",
       "postalCode": "1201",
@@ -1294,7 +1294,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T13:09:50.662Z",
+      "validThrough": "2027-03-18T22:39:03.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1328,7 +1328,7 @@
       "url": "https://careers.marriott.com/commis-patissier-e/job/P1-7976210-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.657Z",
+      "crawledAt": "2026-12-23T22:39:03.286Z",
       "addressLocality": "Zurich",
       "streetAddress": "Neumuehlequai 42",
       "postalCode": "8001",
@@ -1383,7 +1383,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T13:09:50.657Z",
+      "validThrough": "2027-03-18T22:39:03.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1417,7 +1417,7 @@
       "url": "https://careers.marriott.com/chef-de-rang-w-verbier/job/P1-7902276-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.652Z",
+      "crawledAt": "2026-12-23T22:39:03.285Z",
       "addressLocality": "Verbier",
       "streetAddress": "Rue de Medran 70",
       "postalCode": "1936",
@@ -1471,7 +1471,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T13:09:50.652Z",
+      "validThrough": "2027-03-15T22:39:03.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1505,7 +1505,7 @@
       "url": "https://careers.marriott.com/chef-de-rang/job/P1-7798363-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.641Z",
+      "crawledAt": "2026-12-23T22:39:03.284Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1560,7 +1560,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T13:09:50.641Z",
+      "validThrough": "2027-03-02T22:39:03.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1594,7 +1594,7 @@
       "url": "https://careers.marriott.com/barman-maid/job/P1-7807360-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.628Z",
+      "crawledAt": "2026-12-23T22:39:03.282Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1652,7 +1652,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T13:09:50.628Z",
+      "validThrough": "2027-03-02T22:39:03.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1686,7 +1686,7 @@
       "url": "https://careers.marriott.com/apprenti-spécialiste-en-restauration-cfc/job/P1-7955194-0",
       "source": "Marriott International Dedicated Parser (Paradox API)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:09:50.604Z",
+      "crawledAt": "2026-12-23T22:39:03.276Z",
       "addressLocality": "Geneva",
       "streetAddress": "1 Chemin Du Ruisseau",
       "postalCode": "1216",
@@ -1727,117 +1727,23 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:44:02.498Z",
-      "salaryMin": 52500,
-      "salaryMax": 66000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 66000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T13:09:50.604Z",
+      "validThrough": "2027-03-18T22:39:03.276Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "marriott-516f0da0d8e3",
-      "slug": "intern-supervisor-marriott-international-geneva",
-      "slugByLocale": {
-        "it": "intern-supervisor-marriott-international-geneva",
-        "en": "stagiaire-superviseur-housekeeping-marriott-geneva",
-        "de": "internes-supervisor-housekeeping-marriott-international-geneva",
-        "fr": "intern-supervisor-marriott-international-geneva"
-      },
-      "company": "Marriott International",
-      "companyKey": "marriott",
-      "companyDomain": "marriott.com",
-      "title": "Stagiaire Superviseur Housekeeping",
-      "titleByLocale": {
-        "it": "Tirocinante supervisore delle pulizie",
-        "en": "Stagiaire Superviseur Housekeeping",
-        "de": "Trainee als Housekeeping-Supervisor",
-        "fr": "Stagiaire superviseur de l’entretien ménager"
-      },
-      "description": "Internship Position from March 2027 - 6 months\n At the Geneva Marriott Hotel , we believe that our greatest asset is our associates. They are the ones who bring our hotel to life every day, create memorable experiences for our guests, and contribute to our collective success.\n Joining the Geneva Marriott Hotel is more than simply starting a new job. It means becoming part of a team that believes in the potential of every individual and makes the development of its associates a top priority.\n We are looking for personalities, talents, and individuals who are eager to learn, grow, and take on new challenges. Whether you are just starting your career in hospitality or already have experience, we aim to provide a stimulating environment where everyone can develop, progress, and build a career path that reflects their ambitions.\n With us, diverse career paths and growth opportunities are a reality. Many associates began in operational roles before advancing to leadership positions or continuing their development within the Marriott group, in Switzerland or internationally.\n We also believe that hospitality can have a positive impact on its environment, community, partners, and the people who bring it to life. This vision of regenerative hospitality guides our actions every day and reflects our commitment to creating more value than we consume.\n By joining the Geneva Marriott Hotel, you become part of a passionate team, a multicultural environment, and the world's leading hospitality company, recognized for its commitment to talent development, internal mobility, and continuous learning.\n Your career journey belongs to you. Our ambition is to help you write its next chapters.\n As a Housekeeping Supervisor Intern, your main responsibilities will include:\n\n• Assisting the Housekeeping team in coordinating the department's daily operations.\n\n• Monitoring and updating room status (arrivals, departures, priority rooms, and \"Do Not Disturb\" rooms).\n\n• Preparing and distributing daily worksheets and room assignments for the housekeeping teams.\n\n• Coordinating requests between Housekeeping, Front Office, Maintenance, and Laundry departments.\n\n• Following up on guest requests and contributing to guest satisfaction.\n\n• Ensuring administrative tasks are properly completed and maintaining the required reports.\n\n• Reporting equipment malfunctions, maintenance needs, and safety concerns.\n\n• Ensuring compliance with the hotel's quality, hygiene, and safety standards.\n You'll Be a Great Fit If:\n You are a student at a school recognised under the Swiss Collective Labour Agreement for the Hotel and Restaurant Industry. You enjoy working as part of a team, take initiative, and have a strong service mindset. You are curious, passionate, and eager to grow in an environment where high standards go hand in hand with support and respect.\n You also have:\n\n• Strong organizational skills and the ability to prioritize tasks effectively.\n\n• Excellent interpersonal skills and a genuine passion for customer service.\n\n• A keen eye for detail and a thorough, meticulous approach to your work.\n\n• Confidence in using computer systems and digital tools.\n\n• A good command of both French and English.\n\n• The ability to work collaboratively and adapt to a fast-paced environment.\n What If Your Next Opportunity Started Here?\n The Geneva Marriott Hotel is not just a place to work.\n It is a place to learn, develop, connect, contribute, and build the next chapter of your professional story.\n We look forward to discovering yours.\n\nMarriott Hotels strive to elevate the art of hospitality, innovating at every opportunity while keeping the comfort of the oh-so-familiar all around the globe. As a host with Marriott Hotels, you will help keep the promise of \"Wonderful Hospitality. Always.\" by delivering thoughtful, heartfelt, forward-thinking service that upholds and builds upon this living legacy. With the name that's synonymous with hospitality the world over, we are proud to welcome you to explore a career with Marriott Hotels. In joining Marriott Hotels, you join a portfolio of brands with Marriott International. Be where you can do your best work, begin your purpose, belong to an amazing global team, and become the best version of you.\n JW Marriott is part of Marriott International's luxury portfolio and consists of more than 100 beautiful properties in gateway cities and distinctive resort locations around the world. JW believes our associates come first. Because if you're happy, our guests will be happy. JW Marriott associates are confident, innovative, genuine, intuitive, and carry on the legacy of the brand's namesake and company founder, J.Willard Marriott. Our hotels offer a work experience unlike any other, where you'll be part of a community and enjoy true camaraderie with a diverse group of co-workers. JW creates opportunities for training, development, recognition and most importantly, a place where you can pursue your passions in a luxury environment with a focus on holistic well-being. Treating guests exceptionally starts with the way we take care of our associates. That's The JW Treatment. In joining JW Marriott, you join a portfolio of brands with Marriott International. Be where you can do your best work, begin your purpose, belong to an amazing global team, and become the best version of you.",
-      "descriptionByLocale": {
-        "it": "Posizione di tirocinio da marzo 2027 - 6 mesi\nAl Geneva Marriott Hotel, crediamo che i nostri collaboratori siano la nostra risorsa più preziosa. Sono loro a dare vita al nostro hotel ogni giorno, a creare esperienze memorabili per i nostri ospiti e a contribuire al nostro successo collettivo.\nEntrare a far parte del Geneva Marriott Hotel significa molto più che iniziare semplicemente un nuovo lavoro. Significa entrare in un team che crede nel potenziale di ogni persona e considera lo sviluppo dei propri collaboratori una priorità assoluta.\nCerchiamo persone di carattere e talento, desiderose di imparare, crescere e affrontare nuove sfide. Che tu stia appena iniziando la tua carriera nel settore alberghiero o abbia già esperienza, il nostro obiettivo è offrire un ambiente stimolante in cui tutti possano svilupparsi, progredire e costruire un percorso professionale che rispecchi le proprie ambizioni.\nDa noi, percorsi professionali diversificati e opportunità di crescita sono una realtà. Molti collaboratori hanno iniziato in ruoli operativi prima di passare a posizioni dirigenziali o di proseguire il proprio sviluppo all'interno del gruppo Marriott, in Svizzera o a livello internazionale.\nCrediamo inoltre che l'ospitalità possa avere un impatto positivo sull'ambiente, sulla comunità, sui partner e sulle persone che la rendono possibile. Questa visione di un'ospitalità rigenerativa guida ogni giorno le nostre azioni e riflette il nostro impegno a creare più valore di quanto ne consumiamo.\nEntrando a far parte del Geneva Marriott Hotel, diventerai parte di un team appassionato, di un ambiente multiculturale e della principale azienda alberghiera al mondo, riconosciuta per il suo impegno nello sviluppo dei talenti, nella mobilità interna e nell'apprendimento continuo.\nIl tuo percorso professionale appartiene a te. La nostra ambizione è aiutarti a scriverne i prossimi capitoli.\nIn qualità di tirocinante supervisore del reparto Housekeeping, le tue principali responsabilità includeranno:\n\n• Affiancare il team Housekeeping nel coordinamento delle operazioni quotidiane del reparto.\n\n• Monitorare e aggiornare lo stato delle camere (arrivi, partenze, camere prioritarie e camere con cartello «Non disturbare»).\n\n• Preparare e distribuire i fogli di lavoro giornalieri e l'assegnazione delle camere ai team Housekeeping.\n\n• Coordinare le richieste tra i reparti Housekeeping, Front Office, Manutenzione e Lavanderia.\n\n• Seguire le richieste degli ospiti e contribuire alla loro soddisfazione.\n\n• Assicurarsi che le attività amministrative siano svolte correttamente e tenere aggiornati i rapporti richiesti.\n\n• Segnalare malfunzionamenti delle attrezzature, esigenze di manutenzione e problemi di sicurezza.\n\n• Garantire il rispetto degli standard di qualità, igiene e sicurezza dell'hotel.\nSei la persona giusta se:\nSei uno studente di una scuola riconosciuta ai sensi del Contratto collettivo di lavoro svizzero per il settore alberghiero e della ristorazione. Ti piace lavorare in team, prendi l'iniziativa e hai una spiccata attitudine al servizio. Sei curioso, appassionato e desideroso di crescere in un ambiente in cui standard elevati vanno di pari passo con sostegno e rispetto.\nInoltre, hai:\n\n• Spiccate capacità organizzative e la capacità di stabilire efficacemente le priorità.\n\n• Ottime capacità interpersonali e una sincera passione per il servizio clienti.\n\n• Un occhio attento ai dettagli e un approccio al lavoro scrupoloso e meticoloso.\n\n• Dimestichezza nell'utilizzo di sistemi informatici e strumenti digitali.\n\n• Una buona padronanza del francese e dell'inglese.\n\n• Capacità di lavorare in collaborazione e di adattarsi a un ambiente dinamico.\nE se la tua prossima opportunità iniziasse qui?\nIl Geneva Marriott Hotel non è solo un luogo di lavoro.\nÈ un luogo in cui imparare, crescere, entrare in contatto, contribuire e scrivere il prossimo capitolo della tua storia professionale.\nNon vediamo l'ora di scoprire la tua storia.\n\nMarriott Hotels si impegna a elevare l'arte dell'ospitalità, innovando in ogni occasione e mantenendo al contempo ovunque nel mondo il comfort di ciò che è così familiare. Come host di Marriott Hotels, contribuirai a mantenere la promessa di «Ospitalità meravigliosa. Sempre.» offrendo un servizio attento, sincero e lungimirante, che onora e arricchisce questa tradizione viva. Con un nome sinonimo di ospitalità in tutto il mondo, siamo orgogliosi di darti il benvenuto e invitarti a esplorare una carriera con Marriott Hotels. Entrando in Marriott Hotels, entrerai a far parte di un portafoglio di marchi di Marriott International. Trova il luogo in cui puoi dare il meglio, dare inizio al tuo percorso, sentirti parte di uno straordinario team globale e diventare la migliore versione di te.\nJW Marriott fa parte del portafoglio di lusso di Marriott International e comprende oltre 100 splendide strutture in città strategiche e in località turistiche esclusive in tutto il mondo. JW crede che i nostri collaboratori vengano prima di tutto. Perché se voi siete felici, lo saranno anche i nostri ospiti. I collaboratori di JW Marriott sono sicuri di sé, innovativi, autentici e intuitivi; portano avanti l'eredità del marchio che prende il nome dal suo fondatore, J.Willard Marriott. I nostri hotel offrono un'esperienza lavorativa senza pari, in cui farai parte di una comunità e godrai di un autentico spirito di squadra con colleghi diversi tra loro. JW crea opportunità di formazione, crescita e riconoscimento e, soprattutto, offre un luogo in cui coltivare le proprie passioni in un ambiente di lusso attento al benessere della persona nella sua totalità. Un'accoglienza eccezionale degli ospiti inizia dal modo in cui ci prendiamo cura dei nostri collaboratori. Questo è il trattamento JW. Entrando in JW Marriott, entrerai a far parte di un portafoglio di marchi di Marriott International. Trova il luogo in cui puoi dare il meglio, dare inizio al tuo percorso, sentirti parte di uno straordinario team globale e diventare la migliore versione di te.",
-        "en": "Internship Position from March 2027 - 6 months\nAt the Geneva Marriott Hotel , we believe that our greatest asset is our associates. They are the ones who bring our hotel to life every day, create memorable experiences for our guests, and contribute to our collective success.\nJoining the Geneva Marriott Hotel is more than simply starting a new job. It means becoming part of a team that believes in the potential of every individual and makes the development of its associates a top priority.\nWe are looking for personalities, talents, and individuals who are eager to learn, grow, and take on new challenges. Whether you are just starting your career in hospitality or already have experience, we aim to provide a stimulating environment where everyone can develop, progress, and build a career path that reflects their ambitions.\nWith us, diverse career paths and growth opportunities are a reality. Many associates began in operational roles before advancing to leadership positions or continuing their development within the Marriott group, in Switzerland or internationally.\nWe also believe that hospitality can have a positive impact on its environment, community, partners, and the people who bring it to life. This vision of regenerative hospitality guides our actions every day and reflects our commitment to creating more value than we consume.\nBy joining the Geneva Marriott Hotel, you become part of a passionate team, a multicultural environment, and the world's leading hospitality company, recognized for its commitment to talent development, internal mobility, and continuous learning.\nYour career journey belongs to you. Our ambition is to help you write its next chapters.\nAs a Housekeeping Supervisor Intern, your main responsibilities will include:\n\n• Assisting the Housekeeping team in coordinating the department's daily operations.\n\n• Monitoring and updating room status (arrivals, departures, priority rooms, and \"Do Not Disturb\" rooms).\n\n• Preparing and distributing daily worksheets and room assignments for the housekeeping teams.\n\n• Coordinating requests between Housekeeping, Front Office, Maintenance, and Laundry departments.\n\n• Following up on guest requests and contributing to guest satisfaction.\n\n• Ensuring administrative tasks are properly completed and maintaining the required reports.\n\n• Reporting equipment malfunctions, maintenance needs, and safety concerns.\n\n• Ensuring compliance with the hotel's quality, hygiene, and safety standards.\nYou'll Be a Great Fit If:\nYou are a student at a school recognised under the Swiss Collective Labour Agreement for the Hotel and Restaurant Industry. You enjoy working as part of a team, take initiative, and have a strong service mindset. You are curious, passionate, and eager to grow in an environment where high standards go hand in hand with support and respect.\nYou also have:\n\n• Strong organizational skills and the ability to prioritize tasks effectively.\n\n• Excellent interpersonal skills and a genuine passion for customer service.\n\n• A keen eye for detail and a thorough, meticulous approach to your work.\n\n• Confidence in using computer systems and digital tools.\n\n• A good command of both French and English.\n\n• The ability to work collaboratively and adapt to a fast-paced environment.\nWhat If Your Next Opportunity Started Here?\nThe Geneva Marriott Hotel is not just a place to work.\nIt is a place to learn, develop, connect, contribute, and build the next chapter of your professional story.\nWe look forward to discovering yours.\n\nMarriott Hotels strive to elevate the art of hospitality, innovating at every opportunity while keeping the comfort of the oh-so-familiar all around the globe. As a host with Marriott Hotels, you will help keep the promise of \"Wonderful Hospitality. Always.\" by delivering thoughtful, heartfelt, forward-thinking service that upholds and builds upon this living legacy. With the name that's synonymous with hospitality the world over, we are proud to welcome you to explore a career with Marriott Hotels. In joining Marriott Hotels, you join a portfolio of brands with Marriott International. Be where you can do your best work, begin your purpose, belong to an amazing global team, and become the best version of you.\nJW Marriott is part of Marriott International's luxury portfolio and consists of more than 100 beautiful properties in gateway cities and distinctive resort locations around the world. JW believes our associates come first. Because if you're happy, our guests will be happy. JW Marriott associates are confident, innovative, genuine, intuitive, and carry on the legacy of the brand's namesake and company founder, J.Willard Marriott. Our hotels offer a work experience unlike any other, where you'll be part of a community and enjoy true camaraderie with a diverse group of co-workers. JW creates opportunities for training, development, recognition and most importantly, a place where you can pursue your passions in a luxury environment with a focus on holistic well-being. Treating guests exceptionally starts with the way we take care of our associates. That's The JW Treatment. In joining JW Marriott, you join a portfolio of brands with Marriott International. Be where you can do your best work, begin your purpose, belong to an amazing global team, and become the best version of you.",
-        "de": "Praktikumsstelle ab März 2027 – 6 Monate\nIm Geneva Marriott Hotel sind wir davon überzeugt, dass unsere Mitarbeitenden unser größtes Kapital sind. Sie sind es, die unser Hotel jeden Tag mit Leben füllen, unseren Gästen unvergessliche Erlebnisse bereiten und zu unserem gemeinsamen Erfolg beitragen.\nDer Eintritt in das Geneva Marriott Hotel ist mehr als nur der Beginn einer neuen beruflichen Tätigkeit. Es bedeutet, Teil eines Teams zu werden, das an das Potenzial jedes Einzelnen glaubt und die Entwicklung seiner Mitarbeitenden zur obersten Priorität macht.\nWir suchen Persönlichkeiten, Talente und Menschen, die lernbegierig sind, sich weiterentwickeln und neue Herausforderungen annehmen möchten. Ganz gleich, ob Sie Ihre Karriere im Gastgewerbe gerade erst beginnen oder bereits Erfahrung haben: Wir möchten ein anregendes Umfeld bieten, in dem sich alle weiterentwickeln, vorankommen und einen Karriereweg aufbauen können, der ihren Ambitionen entspricht.\nBei uns sind vielfältige Karrierewege und Entwicklungsmöglichkeiten Realität. Viele Mitarbeitende haben in operativen Positionen begonnen, bevor sie Führungspositionen übernahmen oder ihre Entwicklung innerhalb der Marriott-Gruppe in der Schweiz oder international fortsetzten.\nWir sind außerdem davon überzeugt, dass Gastfreundschaft positive Auswirkungen auf ihre Umwelt, die Gemeinschaft, Partner und die Menschen haben kann, die sie mit Leben erfüllen. Diese Vision einer regenerativen Gastfreundschaft leitet unser tägliches Handeln und spiegelt unser Engagement wider, mehr Wert zu schaffen, als wir verbrauchen.\nMit dem Eintritt in das Geneva Marriott Hotel werden Sie Teil eines engagierten Teams, eines multikulturellen Umfelds und des weltweit führenden Gastgewerbeunternehmens, das für sein Engagement für Talentförderung, interne Mobilität und kontinuierliches Lernen anerkannt ist.\nIhre berufliche Laufbahn gehört Ihnen. Unser Ziel ist es, Ihnen dabei zu helfen, die nächsten Kapitel Ihrer Laufbahn zu schreiben.\nWährend Ihres Praktikums als Housekeeping Supervisor gehören zu Ihren Hauptaufgaben:\n\n• Unterstützung des Housekeeping-Teams bei der Koordination des täglichen Betriebs der Abteilung.\n\n• Überwachung und Aktualisierung des Zimmerstatus (Anreisen, Abreisen, Prioritätszimmer und Zimmer mit „Bitte nicht stören“-Kennzeichnung).\n\n• Vorbereitung und Verteilung der täglichen Arbeitsblätter und Zimmereinteilungen für die Housekeeping-Teams.\n\n• Koordination von Anfragen zwischen den Abteilungen Housekeeping, Empfang, Haustechnik und Wäscherei.\n\n• Nachverfolgung von Gästewünschen und Beitrag zur Gästezufriedenheit.\n\n• Sicherstellung der ordnungsgemäßen Erledigung administrativer Aufgaben und Führung der erforderlichen Berichte.\n\n• Meldung von Geräteausfällen, Wartungsbedarf und Sicherheitsbedenken.\n\n• Sicherstellung der Einhaltung der Qualitäts-, Hygiene- und Sicherheitsstandards des Hotels.\nSie passen hervorragend zu uns, wenn:\nSie studieren an einer Schule, die gemäß dem Schweizer Gesamtarbeitsvertrag für das Gastgewerbe anerkannt ist. Sie arbeiten gerne im Team, ergreifen die Initiative und verfügen über eine ausgeprägte Serviceorientierung. Sie sind neugierig, engagiert und möchten sich in einem Umfeld weiterentwickeln, in dem hohe Standards mit Unterstützung und Respekt einhergehen.\nAußerdem bringen Sie mit:\n\n• Ausgeprägte organisatorische Fähigkeiten und die Fähigkeit, Aufgaben effektiv zu priorisieren.\n\n• Ausgezeichnete zwischenmenschliche Fähigkeiten und eine echte Leidenschaft für den Kundenservice.\n\n• Ein gutes Auge für Details und eine gründliche, sorgfältige Herangehensweise an Ihre Arbeit.\n\n• Sicherheit im Umgang mit Computersystemen und digitalen Tools.\n\n• Gute Kenntnisse in Französisch und Englisch.\n\n• Die Fähigkeit, im Team zu arbeiten und sich an ein schnelllebiges Umfeld anzupassen.\nWas wäre, wenn Ihre nächste Chance hier beginnen würde?\nDas Geneva Marriott Hotel ist nicht nur ein Arbeitsplatz.\nEs ist ein Ort, an dem Sie lernen, sich weiterentwickeln, Kontakte knüpfen, einen Beitrag leisten und das nächste Kapitel Ihrer beruflichen Geschichte gestalten können.\nWir freuen uns darauf, Ihre Geschichte kennenzulernen.\n\nMarriott Hotels setzen alles daran, die Kunst der Gastfreundschaft auf ein neues Niveau zu heben, und entwickeln bei jeder Gelegenheit Neues, während sie weltweit den Komfort des so Vertrauten bewahren. Als Gastgeber bei Marriott Hotels helfen Sie, das Versprechen von „Wunderbare Gastfreundschaft. Immer.“ einzulösen, indem Sie aufmerksamen, herzlichen und zukunftsorientierten Service bieten, der dieses lebendige Vermächtnis bewahrt und weiter ausbaut. Mit einem Namen, der weltweit ein Synonym für Gastfreundschaft ist, sind wir stolz darauf, Sie einzuladen, eine Karriere bei Marriott Hotels zu erkunden. Wenn Sie Marriott Hotels beitreten, werden Sie Teil eines Markenportfolios von Marriott International. Arbeiten Sie dort, wo Sie Ihre beste Arbeit leisten können, beginnen Sie Ihren Weg, gehören Sie zu einem großartigen globalen Team und werden Sie zur besten Version Ihrer selbst.\nJW Marriott gehört zum Luxusportfolio von Marriott International und umfasst mehr als 100 wunderschöne Häuser in wichtigen Metropolen und außergewöhnlichen Resort-Destinationen auf der ganzen Welt. JW ist davon überzeugt, dass unsere Mitarbeitenden an erster Stelle stehen. Denn wenn Sie zufrieden sind, sind es auch unsere Gäste. Die Mitarbeitenden von JW Marriott sind selbstbewusst, innovativ, authentisch und intuitiv und führen das Vermächtnis des Namensgebers der Marke und Unternehmensgründers J.Willard Marriott fort. Unsere Hotels bieten ein Arbeitserlebnis wie kein anderes, bei dem Sie Teil einer Gemeinschaft sind und echte Kameradschaft mit einer vielfältigen Gruppe von Kolleginnen und Kollegen genießen. JW schafft Möglichkeiten für Schulungen, Weiterentwicklung, Anerkennung und – was am wichtigsten ist – einen Ort, an dem Sie in einem luxuriösen Umfeld mit Fokus auf ganzheitliches Wohlbefinden Ihren Leidenschaften nachgehen können. Außergewöhnliche Betreuung der Gäste beginnt damit, wie wir uns um unsere Mitarbeitenden kümmern. Das ist The JW Treatment. Wenn Sie JW Marriott beitreten, werden Sie Teil eines Markenportfolios von Marriott International. Arbeiten Sie dort, wo Sie Ihre beste Arbeit leisten können, beginnen Sie Ihren Weg, gehören Sie zu einem großartigen globalen Team und werden Sie zur besten Version Ihrer selbst.",
-        "fr": "Stage à partir de mars 2027 - 6 mois\nAu Geneva Marriott Hotel , nous sommes convaincus que notre plus grand atout est notre personnel. Ce sont ses membres qui donnent vie à notre hôtel chaque jour, créent des expériences mémorables pour nos clients et contribuent à notre réussite collective.\nRejoindre le Geneva Marriott Hotel, c'est bien plus que commencer un nouvel emploi. C'est intégrer une équipe qui croit au potentiel de chaque personne et fait du développement de ses collaborateurs une priorité absolue.\nNous recherchons des personnalités, des talents et des personnes désireuses d'apprendre, d'évoluer et de relever de nouveaux défis. Que vous débutiez votre carrière dans l'hôtellerie ou que vous ayez déjà de l'expérience, nous souhaitons vous offrir un environnement stimulant où chacun peut se développer, progresser et construire un parcours professionnel à la hauteur de ses ambitions.\nAvec nous, la diversité des parcours professionnels et les possibilités d'évolution sont une réalité. De nombreux collaborateurs ont commencé dans des fonctions opérationnelles avant d'accéder à des postes de direction ou de poursuivre leur développement au sein du groupe Marriott, en Suisse ou à l'international.\nNous pensons également que l'hospitalité peut avoir un impact positif sur son environnement, sa communauté, ses partenaires et les personnes qui lui donnent vie. Cette vision d'une hospitalité régénératrice guide nos actions au quotidien et reflète notre engagement à créer plus de valeur que nous n'en consommons.\nEn rejoignant le Geneva Marriott Hotel, vous intégrez une équipe passionnée, un environnement multiculturel et le leader mondial de l'hôtellerie, reconnu pour son engagement en faveur du développement des talents, de la mobilité interne et de l'apprentissage continu.\nVotre parcours professionnel vous appartient. Notre ambition est de vous aider à en écrire les prochains chapitres.\nEn tant que stagiaire en supervision du service d'étages, vos principales responsabilités seront les suivantes :\n\n• Aider l'équipe du service d'étages à coordonner les opérations quotidiennes du département.\n\n• Suivre et mettre à jour le statut des chambres (arrivées, départs, chambres prioritaires et chambres « Ne pas déranger »).\n\n• Préparer et distribuer les feuilles de travail quotidiennes ainsi que la répartition des chambres pour les équipes du service d'étages.\n\n• Coordonner les demandes entre les services d'étages, de réception, de maintenance et de blanchisserie.\n\n• Assurer le suivi des demandes des clients et contribuer à leur satisfaction.\n\n• Veiller à la bonne exécution des tâches administratives et tenir à jour les rapports requis.\n\n• Signaler les dysfonctionnements des équipements, les besoins de maintenance et les problèmes de sécurité.\n\n• Veiller au respect des normes de qualité, d'hygiène et de sécurité de l'hôtel.\nVous serez la personne idéale si :\nVous suivez des études dans un établissement reconnu au titre de la Convention collective nationale de travail pour les hôtels, restaurants et cafés. Vous aimez travailler en équipe, faites preuve d'initiative et avez un sens aigu du service. Vous faites preuve de curiosité et de passion, et avez envie d'évoluer dans un environnement où l'exigence s'accompagne de soutien et de respect.\nVous avez également :\n\n• De solides compétences organisationnelles et la capacité à hiérarchiser efficacement les tâches.\n\n• D'excellentes compétences relationnelles et une véritable passion pour le service à la clientèle.\n\n• Un œil aiguisé pour les détails et une approche rigoureuse et méticuleuse de votre travail.\n\n• Une bonne maîtrise des systèmes informatiques et des outils numériques.\n\n• Une bonne maîtrise du français et de l'anglais.\n\n• La capacité à travailler en collaboration et à vous adapter à un environnement au rythme soutenu.\nEt si votre prochaine opportunité commençait ici ?\nLe Geneva Marriott Hotel n’est pas seulement un lieu de travail.\nC’est un lieu où apprendre, évoluer, nouer des liens, contribuer et écrire le prochain chapitre de votre parcours professionnel.\nNous avons hâte de découvrir le vôtre.\n\nMarriott Hotels s’efforce de sublimer l’art de l’hospitalité, en innovant dès que l’occasion se présente tout en préservant le confort de ce qui nous est si familier, partout dans le monde. En tant qu’hôte chez Marriott Hotels, vous contribuerez à tenir la promesse d’une « hospitalité merveilleuse. Toujours. » en offrant un service attentionné, sincère et tourné vers l’avenir, qui honore cet héritage vivant et le fait grandir. Portant un nom synonyme d’hospitalité dans le monde entier, nous sommes fiers de vous inviter à découvrir une carrière chez Marriott Hotels. En rejoignant Marriott Hotels, vous intégrez un portefeuille de marques de Marriott International. Trouvez un poste où donner le meilleur de vous-même, donner vie à votre raison d’être, rejoindre une équipe internationale exceptionnelle et devenir la meilleure version de vous-même.\nJW Marriott fait partie du portefeuille de luxe de Marriott International et compte plus de 100 établissements magnifiques dans des villes-portes et des destinations de villégiature uniques à travers le monde. JW est convaincu que ses collaborateurs passent avant tout. Car si vous êtes heureux, nos clients le seront aussi. Les collaborateurs de JW Marriott sont sûrs d’eux, innovants, authentiques et intuitifs, et perpétuent l’héritage de la marque, qui porte le nom de son fondateur, J.Willard Marriott. Nos hôtels offrent une expérience professionnelle sans pareille, où vous ferez partie d’une communauté et profiterez d’une véritable camaraderie au sein d’une équipe diversifiée. JW offre des possibilités de formation, de développement et de reconnaissance et, surtout, un environnement de luxe où vous pourrez vous consacrer à vos passions tout en privilégiant votre bien-être global. Prendre exceptionnellement soin de nos clients commence par la manière dont nous prenons soin de nos collaborateurs. C’est cela, The JW Treatment. En rejoignant JW Marriott, vous intégrez un portefeuille de marques de Marriott International. Trouvez un poste où donner le meilleur de vous-même, donner vie à votre raison d’être, rejoindre une équipe internationale exceptionnelle et devenir la meilleure version de vous-même."
-      },
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://careers.marriott.com/stagiaire-superviseur-housekeeping/job/P1-7351596-0",
-      "source": "Marriott International Dedicated Parser (Paradox API)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:05:55.697Z",
-      "addressLocality": "Geneva",
-      "streetAddress": "1 Chemin Du Ruisseau",
-      "postalCode": "1216",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "hospitality-housekeeping",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Hôtellerie / Hospitality",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.marriott.com/stagiaire-superviseur-housekeeping/job/P1-7351596-0",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "_marriottMeta": {
-        "requisitionID": "26133261",
-        "uniqueID": "PDX_MI_3A1BC741-95B8-4C39-9367-A336B74D3325_22334444",
-        "brandName": "Marriott Hotels & Resorts",
-        "locationName": "Geneva Marriott Hotel",
-        "jobField": "College/University",
-        "accountName": "",
-        "publishEndDate": ""
-      },
-      "previousSlugs": [
-        "stagiaire-superviseur-housekeeping-marriott-geneva"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stagiaire-superviseur-housekeeping-marriott-geneva"
-        ],
-        "de": [
-          "stagiaire-superviseur-housekeeping-marriott-geneva"
-        ],
-        "fr": [
-          "stagiaire-superviseur-housekeeping-marriott-geneva"
-        ]
-      },
-      "firstSeenAt": "2026-10-13T21:35:52.523Z",
-      "salaryMin": 52500,
-      "salaryMax": 66000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 66000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GE",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:05:55.697Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:07:25.973Z"
     }
   ]
 }

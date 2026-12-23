@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-sonnenhalde",
-  "assembledAt": "2026-12-23T13:11:47.235Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:39:36.884Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "klinik-sonnenhalde-f74f498d3bb7",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/311/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:34.385Z",
+      "crawledAt": "2026-12-23T22:39:33.393Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -99,7 +99,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:34.385Z",
+      "validThrough": "2027-01-22T22:39:33.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -133,7 +133,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/318/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:33.755Z",
+      "crawledAt": "2026-12-23T22:39:32.830Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -183,7 +183,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:33.755Z",
+      "validThrough": "2027-01-22T22:39:32.830Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/320/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:33.150Z",
+      "crawledAt": "2026-12-23T22:39:32.244Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -274,7 +274,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:33.150Z",
+      "validThrough": "2027-01-22T22:39:32.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/389/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:32.578Z",
+      "crawledAt": "2026-12-23T22:39:31.664Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -346,22 +346,22 @@
         ]
       },
       "firstSeenAt": "2026-08-18T10:08:07.635Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:32.578Z",
+      "validThrough": "2027-01-22T22:39:31.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -395,7 +395,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/398/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:31.928Z",
+      "crawledAt": "2026-12-23T22:39:31.077Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -430,22 +430,22 @@
         ]
       },
       "firstSeenAt": "2026-08-07T22:02:59.230Z",
-      "salaryMin": 79000,
-      "salaryMax": 110500,
+      "salaryMin": 8900,
+      "salaryMax": 15100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 110500,
+          "minValue": 8900,
+          "maxValue": 15100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:31.928Z",
+      "validThrough": "2027-01-22T22:39:31.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -480,7 +480,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/406/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:31.350Z",
+      "crawledAt": "2026-12-23T22:39:30.519Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -530,7 +530,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:31.350Z",
+      "validThrough": "2027-01-22T22:39:30.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -565,7 +565,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/407/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:30.768Z",
+      "crawledAt": "2026-12-23T22:39:29.897Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -615,7 +615,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:30.768Z",
+      "validThrough": "2027-01-22T22:39:29.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -649,7 +649,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/409/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:30.468Z",
+      "crawledAt": "2026-12-23T22:39:29.336Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -684,22 +684,22 @@
         ]
       },
       "firstSeenAt": "2026-10-08T09:37:03.956Z",
-      "salaryMin": 79000,
-      "salaryMax": 110500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 110500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:30.468Z",
+      "validThrough": "2027-01-22T22:39:29.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -734,7 +734,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/410/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:30.146Z",
+      "crawledAt": "2026-12-23T22:39:28.761Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -784,7 +784,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:30.146Z",
+      "validThrough": "2027-01-22T22:39:28.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -819,7 +819,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/416/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:29.830Z",
+      "crawledAt": "2026-12-23T22:39:28.133Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -871,7 +871,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:29.830Z",
+      "validThrough": "2027-01-22T22:39:28.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -905,7 +905,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/417/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:29.500Z",
+      "crawledAt": "2026-12-23T22:39:27.483Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -955,7 +955,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T13:11:29.500Z",
+      "validThrough": "2027-01-31T22:39:27.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -990,7 +990,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/424/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:29.164Z",
+      "crawledAt": "2026-12-23T22:39:27.203Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1042,7 +1042,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:11:29.164Z",
+      "validThrough": "2027-01-22T22:39:27.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1076,7 +1076,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/427/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:28.560Z",
+      "crawledAt": "2026-12-23T22:39:26.629Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1126,7 +1126,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T13:11:28.560Z",
+      "validThrough": "2027-02-25T22:39:26.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1160,7 +1160,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/428/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:28.248Z",
+      "crawledAt": "2026-12-23T22:39:26.066Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1210,7 +1210,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T13:11:28.248Z",
+      "validThrough": "2027-03-07T22:39:26.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1245,7 +1245,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/429/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:27.649Z",
+      "crawledAt": "2026-12-23T22:39:25.462Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1295,7 +1295,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-06T13:11:27.649Z",
+      "validThrough": "2027-03-05T22:39:25.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1330,7 +1330,7 @@
       "url": "https://recruitingapp-3030.umantis.com/Vacancies/430/Description/1",
       "source": "Klinik Sonnenhalde Dedicated Parser (Umantis listing tenant 3030)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:27.024Z",
+      "crawledAt": "2026-12-23T22:39:24.844Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1380,7 +1380,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T13:11:27.024Z",
+      "validThrough": "2027-03-07T22:39:24.844Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1450,16 +1450,16 @@
         ]
       },
       "firstSeenAt": "2026-11-20T22:23:48.873Z",
-      "salaryMin": 44500,
-      "salaryMax": 82500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44500,
-          "maxValue": 82500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
