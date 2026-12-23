@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "projekt-manager-area-sales-nord-osteuropa-japan-und-korea-w-m-d-endress-hauser-reinach",
         "it": "projekt-manager-area-sales-nord-osteuropa-japan-e-korea-m-w-d-endress-hauser-reinach",
-        "en": "projekt-manager-area-sales-nord-osteuropa-japan-und-korea-w-m-d-endress-hauser-reinach",
-        "fr": "projekt-manager-area-sales-nord-osteuropa-japan-und-korea-w-m-d-endress-hauser-reinach"
+        "en": "project-manager-area-sales-northern-eastern-europe-japan-and-korea-m-f-d-endress-hauser-reinach",
+        "fr": "gestionnaire-de-projet-zone-ventes-europe-du-nord-est-japon-et-coree-h-f-d-endress-hauser-reinach"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -57,6 +57,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projekt-manager-area-sales-nord-osteuropa-japan-und-korea-w-m-d-endress-hauser-reinach"
+        ],
+        "en": [
+          "projekt-manager-area-sales-nord-osteuropa-japan-und-korea-w-m-d-endress-hauser-reinach"
+        ],
+        "fr": [
           "projekt-manager-area-sales-nord-osteuropa-japan-und-korea-w-m-d-endress-hauser-reinach"
         ]
       },
@@ -2633,12 +2639,12 @@
     },
     {
       "id": "endress-hauser-7e1ef5e347db",
-      "slug": "project-manager-area-sales-northern-eastern-europe-japan-and-korea-f-m-d-endress-hauser",
+      "slug": "area-vendite-nord-est-europa-giappone-e-corea-m-f-d-endress-hauser-reinach",
       "slugByLocale": {
         "en": "project-manager-area-sales-northern-eastern-europe-japan-and-korea-f-m-d-endress-hauser",
-        "it": "project-manager-area-sales-northern-eastern-europe-japan-and-korea-f-m-d-endress-hauser",
-        "de": "project-manager-area-sales-northern-eastern-europe-japan-and-korea-f-m-d-endress-hauser",
-        "fr": "project-manager-area-sales-northern-eastern-europe-japan-and-korea-f-m-d-endress-hauser"
+        "it": "area-vendite-nord-est-europa-giappone-e-corea-m-f-d-endress-hauser-reinach",
+        "de": "projektmanager-bereich-vertrieb-nord-osteuropa-japan-und-korea-m-w-d-endress-hauser-reinach",
+        "fr": "gestionnaire-de-projet-zone-ventes-europe-du-nord-est-japon-et-coree-h-f-d-endress-hauser-reinach-3dafb5"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -2700,7 +2706,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:52:28.306Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:52:28.306Z"
+      "firstSeenAt": "2026-12-23T13:52:28.306Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-manager-area-sales-northern-eastern-europe-japan-and-korea-f-m-d-endress-hauser"
+        ],
+        "de": [
+          "project-manager-area-sales-northern-eastern-europe-japan-and-korea-f-m-d-endress-hauser"
+        ],
+        "fr": [
+          "project-manager-area-sales-northern-eastern-europe-japan-and-korea-f-m-d-endress-hauser"
+        ]
+      }
     },
     {
       "id": "endress-hauser-51c9b7349eba",

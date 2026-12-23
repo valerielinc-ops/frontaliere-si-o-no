@@ -1771,9 +1771,9 @@
       "id": "hornbach-154280",
       "slug": "seller-wood-hornbach-galgenen",
       "slugByLocale": {
+        "de": "verkaufer-in-holz-hornbach-galgenen",
         "it": "seller-wood-hornbach-galgenen",
         "en": "seller-wood-hornbach-galgenen",
-        "de": "verkaufer-in-holz-hornbach-galgenen",
         "fr": "seller-wood-hornbach-galgenen"
       },
       "company": "Hornbach",
@@ -1818,7 +1818,6 @@
       "jobReqId": "154280",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": false,
       "experienceLevel": "junior",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -1837,6 +1836,7 @@
       "validThrough": "2027-03-22T14:05:13.313Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-22T23:35:20.862Z",
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-holz-hornbach-galgenen"

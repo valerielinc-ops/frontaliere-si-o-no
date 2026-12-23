@@ -3982,12 +3982,12 @@
     },
     {
       "id": "etat-de-vaud-6318",
-      "slug": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne",
+      "slug": "specialist-file-manager-settore-giudiziario-etat-de-vaud-administration-cantonale-vaudoise-payerne",
       "slugByLocale": {
         "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne",
-        "it": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne",
-        "en": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne",
-        "de": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne"
+        "it": "specialist-file-manager-settore-giudiziario-etat-de-vaud-administration-cantonale-vaudoise-payerne",
+        "en": "specialist-file-manager-judicial-field-etat-de-vaud-administration-cantonale-vaudoise-payerne",
+        "de": "specialist-file-manager-justizbereich-etat-de-vaud-administration-cantonale-vaudoise-payerne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -4035,10 +4035,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne",
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne"
+        ],
+        "en": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne",
           "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne"
+        ],
+        "de": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne",
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne"
+        ],
+        "fr": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne"
         ]
       },
       "previousSlugs": [
+        "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-payerne",
         "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-payerne"
       ],
       "salaryMin": 60500,

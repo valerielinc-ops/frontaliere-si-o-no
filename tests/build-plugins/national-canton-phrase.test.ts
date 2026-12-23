@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { normalizeNationalCantonPhrases } from '../../build-plugins/shared/nationalCantonPhrase';
+import { capitalizeFirst, cantonPlacePhrase } from '../../services/cantonList';
 
 const PLUGIN = readFileSync(resolve(__dirname, '../../build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
 
@@ -11,18 +12,23 @@ function bodySentences(locale: 'it' | 'en' | 'de' | 'fr', label: string): string
   const end = PLUGIN.indexOf('expiredFaqCache.set(key, html);', start);
   const branches = PLUGIN.slice(start, end).split(/\} else(?: if)?/);
   const branch = branches[{ it: 0, en: 1, de: 2, fr: 3 }[locale]];
-  return branch.split('${escDisplayCantonArg}').join(label);
+  const place = cantonPlacePhrase(label, locale);
+  return branch
+    .split(`\${capitalizeFirst(cantonPlacePhrase(escDisplayCantonArg, '${locale}'))}`).join(capitalizeFirst(place))
+    .split(`\${cantonPlacePhrase(escDisplayCantonArg, '${locale}')}`).join(place)
+    .split('${escDisplayCantonArg}').join(label);
 }
 
 describe('expired-job body — national label is not a canton', () => {
   it.each([
-    ['it', 'Svizzera', /Cantone? Svizzera/i],
-    ['en', 'Switzerland', /Canton of Switzerland/i],
-    ['de', 'Schweiz', /Kanton Schweiz|\bim Schweiz/i],
-    ['fr', 'Suisse', /canton (?:du|de) Suisse|\bau Suisse/i],
-  ] as const)('%s: no sentence calls Switzerland a canton', (locale, label, forbidden) => {
+    ['it', 'Svizzera', /Cantone? Svizzera/i, 'in Svizzera'],
+    ['en', 'Switzerland', /Canton of Switzerland/i, 'in Switzerland'],
+    ['de', 'Schweiz', /Kanton Schweiz|\bim Schweiz/i, 'in der Schweiz'],
+    ['fr', 'Suisse', /canton (?:du|de) Suisse|\bau Suisse/i, 'en Suisse'],
+  ] as const)('%s: no sentence calls Switzerland a canton', (locale, label, forbidden, place) => {
     const raw = bodySentences(locale, label);
-    expect(raw).toMatch(forbidden);
+    expect(raw).not.toMatch(/\$\{[^}]*escDisplayCantonArg/);
+    expect(normalizeNationalCantonPhrases(raw, locale, label).toLowerCase()).toContain(place.toLowerCase());
     expect(normalizeNationalCantonPhrases(raw, locale, label)).not.toMatch(forbidden);
   });
 

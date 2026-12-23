@@ -1654,9 +1654,9 @@
     },
     {
       "id": "spital-buelach-ae345b061e65",
-      "slug": "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
+      "slug": "op-lagerungsassistenz-spital-bulach-bulach",
       "slugByLocale": {
-        "it": "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
+        "it": "op-lagerungsassistenz-spital-bulach-bulach",
         "en": "op-lagerungsassistenz-spital-buelach-bulach",
         "de": "op-lagerungsassistenz-spital-buelach-bulach",
         "fr": "op-lagerungsassistenz-spital-buelach-bulach"
@@ -1705,6 +1705,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
         "op-lagerungsassistenz-spital-bulach-bulach",
         "op-lagerungsassistenz-spital-buelach-bulach",
         "operational-storage-assistance-spital-bulach-bulach",
@@ -1713,17 +1714,20 @@
       "previousSlugsByLocale": {
         "it": [
           "op-lagerungsassistenz-spital-buelach-bulach",
-          "op-lagerungsassistenz-spital-bulach-bulach"
+          "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2"
         ],
         "en": [
+          "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
           "op-lagerungsassistenz-spital-bulach-bulach",
           "operational-storage-assistance-spital-bulach-bulach"
         ],
         "fr": [
+          "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
           "op-lagerungsassistenz-spital-bulach-bulach",
           "aide-au-stockage-operationnel-spital-bulach-bulach"
         ],
         "de": [
+          "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
           "op-lagerungsassistenz-spital-bulach-bulach"
         ]
       },
@@ -3742,10 +3746,10 @@
     },
     {
       "id": "spital-buelach-05046414a8ce",
-      "slug": "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach",
+      "slug": "specialista-in-endoscopia-infermiere-a-diplomato-a-o-assistente-medico-a-spital-bulach-bulach",
       "slugByLocale": {
         "de": "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach",
-        "it": "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach",
+        "it": "specialista-in-endoscopia-infermiere-a-diplomato-a-o-assistente-medico-a-spital-bulach-bulach",
         "en": "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach-2",
         "fr": "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach-2"
       },
@@ -3793,13 +3797,22 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach-2"
+          "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach-2",
+          "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach"
         ],
         "de": [
+          "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach",
           "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach-2"
+        ],
+        "en": [
+          "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach"
+        ],
+        "fr": [
+          "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach"
         ]
       },
       "previousSlugs": [
+        "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach",
         "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach-2"
       ],
       "salaryMin": 91500,
@@ -4296,10 +4309,10 @@
     },
     {
       "id": "spital-buelach-85edbfdc4935",
-      "slug": "op-lagerungsassistenz-spital-bulach-bulach-bf8a628ce0",
+      "slug": "assistenza-di-stoccaggio-operativa-spital-bulach-bulach",
       "slugByLocale": {
         "de": "op-lagerungsassistenz-spital-buelach-bulach",
-        "it": "op-lagerungsassistenz-spital-bulach-bulach-bf8a628ce0",
+        "it": "assistenza-di-stoccaggio-operativa-spital-bulach-bulach",
         "en": "op-lagerungsassistenz-spital-buelach-bulach",
         "fr": "op-lagerungsassistenz-spital-buelach-bulach"
       },
@@ -4349,20 +4362,25 @@
       },
       "previousSlugsByLocale": {
         "en": [
+          "op-lagerungsassistenz-spital-bulach-bulach-bf8a628ce0",
           "op-lagerungsassistenz-spital-bulach-bulach"
         ],
         "fr": [
+          "op-lagerungsassistenz-spital-bulach-bulach-bf8a628ce0",
           "op-lagerungsassistenz-spital-bulach-bulach"
         ],
         "it": [
           "op-lagerungsassistenz-spital-buelach-bulach",
-          "op-lagerungsassistenz-spital-bulach-bulach"
+          "op-lagerungsassistenz-spital-bulach-bulach",
+          "op-lagerungsassistenz-spital-bulach-bulach-bf8a628ce0"
         ],
         "de": [
+          "op-lagerungsassistenz-spital-bulach-bulach-bf8a628ce0",
           "op-lagerungsassistenz-spital-bulach-bulach"
         ]
       },
       "previousSlugs": [
+        "op-lagerungsassistenz-spital-bulach-bulach-bf8a628ce0",
         "op-lagerungsassistenz-spital-bulach-bulach",
         "op-lagerungsassistenz-spital-buelach-bulach"
       ],

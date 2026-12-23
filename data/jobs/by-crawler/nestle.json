@@ -1675,12 +1675,12 @@
     },
     {
       "id": "nestle-1468567633",
-      "slug": "procurement-swiss-hub-coordinator-nestle-ch",
+      "slug": "procurement-swiss-hub-coordinatore-nestle-la-tour-de-peilz",
       "slugByLocale": {
         "en": "procurement-swiss-hub-coordinator-nestle-ch",
-        "it": "procurement-swiss-hub-coordinator-nestle-ch",
-        "de": "procurement-swiss-hub-coordinator-nestle-ch",
-        "fr": "procurement-swiss-hub-coordinator-nestle-ch"
+        "it": "procurement-swiss-hub-coordinatore-nestle-la-tour-de-peilz",
+        "de": "procurement-swiss-hub-koordinator-nestle-la-tour-de-peilz",
+        "fr": "procurement-swiss-hub-coordinateur-nestle-la-tour-de-peilz"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -1742,7 +1742,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:05:24.953Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:05:24.953Z"
+      "firstSeenAt": "2026-12-22T21:05:24.953Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "procurement-swiss-hub-coordinator-nestle-ch"
+        ],
+        "de": [
+          "procurement-swiss-hub-coordinator-nestle-ch"
+        ],
+        "fr": [
+          "procurement-swiss-hub-coordinator-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1429961333",
@@ -3013,12 +3024,12 @@
     },
     {
       "id": "nestle-1468608033",
-      "slug": "associate-data-science-and-ai-engineer-nestle-ch",
+      "slug": "associate-data-science-and-ai-ingegnere-nestle-konolfingen",
       "slugByLocale": {
         "en": "associate-data-science-and-ai-engineer-nestle-ch",
-        "it": "associate-data-science-and-ai-engineer-nestle-ch",
-        "de": "associate-data-science-and-ai-engineer-nestle-ch",
-        "fr": "associate-data-science-and-ai-engineer-nestle-ch"
+        "it": "associate-data-science-and-ai-ingegnere-nestle-konolfingen",
+        "de": "associate-data-science-and-ai-ingenieur-nestle-konolfingen",
+        "fr": "associate-data-science-and-ai-ingenieur-nestle-konolfingen"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -3080,7 +3091,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:05:16.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:05:16.434Z"
+      "firstSeenAt": "2026-12-22T21:05:16.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "associate-data-science-and-ai-engineer-nestle-ch"
+        ],
+        "de": [
+          "associate-data-science-and-ai-engineer-nestle-ch"
+        ],
+        "fr": [
+          "associate-data-science-and-ai-engineer-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1451637933",

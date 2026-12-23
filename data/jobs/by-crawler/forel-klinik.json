@@ -279,12 +279,12 @@
     },
     {
       "id": "forel-klinik-4e6ff5563925",
-      "slug": "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich",
+      "slug": "assistente-medico-m-f-d-clinica-diurna-forel-klinik-zurich",
       "slugByLocale": {
         "de": "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich",
-        "it": "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich",
-        "en": "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich",
-        "fr": "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich"
+        "it": "assistente-medico-m-f-d-clinica-diurna-forel-klinik-zurich",
+        "en": "assistant-physician-m-f-d-day-clinic-forel-klinik-zurich",
+        "fr": "medecin-adjoint-clinique-de-jour-h-f-d-forel-klinik-zurich"
       },
       "company": "Forel Klinik",
       "companyKey": "forel-klinik",
@@ -346,7 +346,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:14:31.263Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:14:31.263Z"
+      "firstSeenAt": "2026-12-23T13:14:31.263Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich"
+        ],
+        "en": [
+          "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich"
+        ],
+        "fr": [
+          "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich"
+        ]
+      }
     }
   ]
 }

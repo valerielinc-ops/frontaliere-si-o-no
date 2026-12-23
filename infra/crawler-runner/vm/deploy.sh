@@ -10,4 +10,7 @@ for f in boot.sh config.json run-wave.mjs report-fault.sh report-fault.mjs; do
 done
 # Il filtro delle credenziali vive una cartella sopra (lo usa anche l'immagine) e sulla VM sta accanto a run-wave.mjs.
 gcloud storage cp --quiet "$HERE/../redact-secrets.mjs" "gs://$BUCKET/vm/redact-secrets.mjs"
+# Il job Cloud Run `crawler-wave` (ripiego svizzero e lanci mirati) gira con la stessa immagine della VM.
+IMAGE="$(jq -er .image "$HERE/config.json")"
+gcloud run jobs update crawler-wave --project=frontaliere-ticino --region=europe-west6 --image="$IMAGE" --quiet
 echo "pubblicato in gs://$BUCKET/vm/ ($(grep -o '"mode"[^,]*' "$HERE/config.json"))"

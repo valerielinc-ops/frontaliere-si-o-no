@@ -34,6 +34,50 @@ describe("active jobs fast-publish workflow", () => {
     expect(runner).toContain('policy: "skip"');
   });
 
+  it("prepares the dataset like the full build, or it removes the full build's live pages from the sitemaps", () => {
+    // Steps of the deploy that follow the assembly and neither rewrite nor check
+    // the active dataset. A new deploy step must land here or in the fast lane.
+    const leavesDatasetAlone = [
+      "Save assemble-jobs cache",
+      "SEO position tracking (non-blocking)",
+    ];
+    const deploySteps = parse(read(".github/workflows/deploy.yml")).jobs.prep.steps as any[];
+    const from = deploySteps.findIndex((step) => step.run?.includes("assemble-jobs-dataset.mjs"));
+    const to = deploySteps.findIndex((step) => step.run?.includes("build-employer-profiles.mjs"));
+    expect(from).toBeGreaterThanOrEqual(0);
+    expect(to).toBeGreaterThan(from);
+    const preparation = deploySteps.slice(from + 1, to)
+      .filter((step) => !leavesDatasetAlone.includes(step.name));
+    expect(preparation.map((step) => step.run)).toEqual([
+      "npm run audit:active-jobs-regression",
+      "node scripts/cleanup-jobs.mjs",
+    ]);
+
+    const fastSteps = workflow.jobs.publish.steps as any[];
+    const assembly = fastSteps.findIndex((step) => step.run?.includes("assemble-jobs-dataset.mjs"));
+    const publish = fastSteps.findIndex((step) => step.id === "fast-publish");
+    const prepared = fastSteps.slice(assembly + 1, publish);
+    expect(prepared.map((step) => ({ run: step.run, env: step.env })))
+      .toEqual(preparation.map((step) => ({ run: step.run, env: step.env })));
+    expect(prepared.every((step) => !step["continue-on-error"])).toBe(true);
+  });
+
+  it("opens an issue when a mass sitemap removal is blocked, and closes it on the first run under the cap", () => {
+    expect(read("scripts/publish-jobs-fast.mjs")).toContain("blocked_sitemap_removals=${result.blockedRemovals");
+    expect(workflow.jobs.publish.outputs.blocked_sitemap_removals)
+      .toBe("${{ steps.fast-publish.outputs.blocked_sitemap_removals }}");
+    const alarm = workflow.jobs["sitemap-removal-alarm"];
+    expect(alarm.needs).toBe("publish");
+    expect(alarm.permissions.issues).toBe("write");
+    const [open, close] = alarm.steps.filter((step: { run?: string }) => step.run?.includes("github-issue-creator.mjs"));
+    expect(open.if).toBe("env.BLOCKED != '0'");
+    expect(open.run).not.toContain("--resolve");
+    expect(close.if).toBe("env.BLOCKED == '0'");
+    expect(close.run).toContain("--resolve");
+    // The new jobs are still notified to Google: the alarm does not turn the publisher red.
+    expect(workflow.jobs["indexing-top-up"].needs).toBe("publish");
+  });
+
   it("queues the full deploy when a fast shard refuses a history-cap flatten", () => {
     const render = workflow.jobs.publish.steps.find(
       (step: { id?: string }) => step.id === "fast-publish",

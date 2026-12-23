@@ -744,9 +744,9 @@
       "id": "vitrea-gesundheit-8ae2fe3d6cb1",
       "slug": "apprendistato-come-kauffrau-kaufmann-cfc-branche-gesundheitswesen-vitrea-gesundheit-tschugg",
       "slugByLocale": {
+        "de": "lehrstelle-als-kauffrau-kaufmann-efz-branche-gesundheitswesen-vitrea-gesundheit-tschugg",
         "it": "apprendistato-come-kauffrau-kaufmann-cfc-branche-gesundheitswesen-vitrea-gesundheit-tschugg",
         "en": "apprenticeship-as-a-businesswoman-businessman-efz-health-care-industry-vitrea-gesundheit-tschugg",
-        "de": "lehrstelle-als-kauffrau-kaufmann-efz-branche-gesundheitswesen-vitrea-gesundheit-tschugg",
         "fr": "apprentissage-en-tant-que-femme-d-affaires-homme-d-affaires-efz-secteur-de-la-sante-vitrea-gesundheit-tschugg"
       },
       "company": "Vitrea Gesundheit",
@@ -791,9 +791,6 @@
       "applyUrl": "https://vamed-ag-ch.onlyfy.jobs/de/job/fokfaiyr2bd4qhnj4uebt8f564rqqr4",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "lehrstelle-als-kauffrau-kaufmann-efz-branche-gesundheitswesen-vitrea-gesundheit-tschugg"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-kauffrau-kaufmann-efz-branche-gesundheitswesen-vitrea-gesundheit-tschugg"
@@ -805,7 +802,9 @@
           "lehrstelle-als-kauffrau-kaufmann-efz-branche-gesundheitswesen-vitrea-gesundheit-tschugg"
         ]
       },
-      "firstSeenAt": "2026-12-22T22:42:52.811Z",
+      "previousSlugs": [
+        "lehrstelle-als-kauffrau-kaufmann-efz-branche-gesundheitswesen-vitrea-gesundheit-tschugg"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -822,7 +821,8 @@
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:41:14.585Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:42:52.811Z"
     },
     {
       "id": "vitrea-gesundheit-0496669fb737",

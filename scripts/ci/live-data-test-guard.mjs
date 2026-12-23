@@ -544,7 +544,7 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     roots: ['data/exchange-rate-snapshot.json', 'public/data/'],
     since: '2026-12-23',
     evidence: 'review',
-    reason: 'the two literals are only paths asserted absent from the list of JSON modules the jobs page imports; the import walker opens the imported exchange-rate file just to look for further imports, so no value reaches an assertion (same result with every JSON body replaced), and fuel-prices.json is never opened. The exchange-rate exemption case matches identifiers in source files; every page and table that is built lives under mkdtemp',
+    reason: 'the two literals are only paths asserted absent from the list of JSON modules the jobs page imports; the import walker opens both files, the exchange rate and fuel-prices.json, just to look for further imports, so no value reaches an assertion (same result with every JSON body replaced). A sparse checkout does not have fuel-prices.json, and there the walker skips it. The exchange-rate exemption case matches identifiers in source files; every page and table that is built lives under mkdtemp',
   },
   {
     file: 'tests/git-commit-data-job-slice-ceiling.test.ts',

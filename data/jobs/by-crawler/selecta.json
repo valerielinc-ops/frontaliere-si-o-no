@@ -946,9 +946,9 @@
       "id": "selecta-410e3d0487b5",
       "slug": "gioia-ambasciatore-pubblico-m-f-d-selecta-olten",
       "slugByLocale": {
+        "de": "joy-ambassador-public-m-w-d-selecta-region-olten",
         "it": "gioia-ambasciatore-pubblico-m-f-d-selecta-olten",
         "en": "joy-ambassador-public-m-w-d-selecta-region-olten",
-        "de": "joy-ambassador-public-m-w-d-selecta-region-olten",
         "fr": "joy-ambassador-public-m-w-d-selecta-region-olten"
       },
       "company": "Selecta",
@@ -999,15 +999,6 @@
         "canton": "SO",
         "location": "Olten"
       },
-      "firstSeenAt": "2026-12-22T22:42:27.909Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "joy-ambassador-public-m-w-d-selecta-region-olten"
-        ]
-      },
-      "previousSlugs": [
-        "joy-ambassador-public-m-w-d-selecta-region-olten"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -1023,15 +1014,24 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:42:03.507Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:42:27.909Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "joy-ambassador-public-m-w-d-selecta-region-olten"
+        ]
+      },
+      "previousSlugs": [
+        "joy-ambassador-public-m-w-d-selecta-region-olten"
+      ]
     },
     {
       "id": "selecta-f17bc5b7f51b",
       "slug": "joy-ambassador-caffe-m-f-d-selecta-basel",
       "slugByLocale": {
+        "de": "joy-ambassador-coffee-m-w-d-selecta-region-basel",
         "it": "joy-ambassador-caffe-m-f-d-selecta-basel",
         "en": "joy-ambassador-coffee-m-w-d-selecta-region-basel",
-        "de": "joy-ambassador-coffee-m-w-d-selecta-region-basel",
         "fr": "joy-ambassador-cafe-h-f-d-selecta-basel"
       },
       "company": "Selecta",
@@ -1082,18 +1082,6 @@
         "canton": "BS",
         "location": "Basel"
       },
-      "firstSeenAt": "2026-12-22T22:42:27.802Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "joy-ambassador-coffee-m-w-d-selecta-region-basel"
-        ],
-        "fr": [
-          "joy-ambassador-coffee-m-w-d-selecta-region-basel"
-        ]
-      },
-      "previousSlugs": [
-        "joy-ambassador-coffee-m-w-d-selecta-region-basel"
-      ],
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -1109,7 +1097,19 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:42:02.879Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:42:27.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "joy-ambassador-coffee-m-w-d-selecta-region-basel"
+        ],
+        "fr": [
+          "joy-ambassador-coffee-m-w-d-selecta-region-basel"
+        ]
+      },
+      "previousSlugs": [
+        "joy-ambassador-coffee-m-w-d-selecta-region-basel"
+      ]
     },
     {
       "id": "selecta-bc9e13dc2315",

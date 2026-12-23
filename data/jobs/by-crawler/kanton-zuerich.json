@@ -13541,7 +13541,7 @@
       "slugByLocale": {
         "it": "mutter-e-vaterberater-in-vertretung-kjz-winterthur-kantonale-verwaltung-zurich-winterthur",
         "en": "parental-adviser-cover-kjz-winterthur-kantonale-verwaltung-zurich-winterthur",
-        "de": "mutter-und-vaterberater-in-vertretung-kjz-winterthur-kanton-zuerich-winterthur",
+        "de": "mutter-und-vaterberater-in-vertretung-kjz-winterthur-kantonale-verwaltung-zurich-winterthur",
         "fr": "conseiller-conseillere-aux-parents-remplacement-kjz-winterthour-kantonale-verwaltung-zurich-winterthur"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -13599,6 +13599,9 @@
         ],
         "fr": [
           "mutter-und-vaterberater-in-vertretung-kjz-winterthur-kanton-zuerich-winterthur"
+        ],
+        "de": [
+          "mutter-und-vaterberater-in-vertretung-kjz-winterthur-kanton-zuerich-winterthur"
         ]
       },
       "previousSlugs": [
@@ -13625,12 +13628,12 @@
     },
     {
       "id": "kanton-zuerich-0b452c1a2df9",
-      "slug": "juristische-sekretarin-juristischer-sekretar-kanton-zuerich-hinwil",
+      "slug": "segretario-legale-sottosegretario-legale-kantonale-verwaltung-zurich-hinwil",
       "slugByLocale": {
         "de": "juristische-sekretarin-juristischer-sekretar-kanton-zuerich-hinwil",
-        "it": "juristische-sekretarin-juristischer-sekretar-kanton-zuerich-hinwil",
-        "en": "juristische-sekretarin-juristischer-sekretar-kanton-zuerich-hinwil",
-        "fr": "juristische-sekretarin-juristischer-sekretar-kanton-zuerich-hinwil"
+        "it": "segretario-legale-sottosegretario-legale-kantonale-verwaltung-zurich-hinwil",
+        "en": "legal-secretary-kantonale-verwaltung-zurich-hinwil",
+        "fr": "secretaire-juridique-kantonale-verwaltung-zurich-hinwil"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -13696,7 +13699,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:06:23.397Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:06:23.397Z"
+      "firstSeenAt": "2026-12-23T13:06:23.397Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juristische-sekretarin-juristischer-sekretar-kanton-zuerich-hinwil"
+        ],
+        "en": [
+          "juristische-sekretarin-juristischer-sekretar-kanton-zuerich-hinwil"
+        ],
+        "fr": [
+          "juristische-sekretarin-juristischer-sekretar-kanton-zuerich-hinwil"
+        ]
+      }
     }
   ]
 }

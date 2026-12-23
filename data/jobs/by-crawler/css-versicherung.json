@@ -1585,7 +1585,7 @@
       "slugByLocale": {
         "it": "esperta-esperto-in-prestazioni-fondamenti-delle-prestazioni-e-conoscenze-specialistiche-css-versicherung-luzern",
         "en": "benefits-expert-benefits-expert-benefits-fundamentals-expert-knowledge-css-versicherung-luzern",
-        "de": "leistungsexpertin-leistungsexperte-leistungsgrundlagen-amp-expertenwissen-css-versicherung",
+        "de": "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern",
         "fr": "experte-expert-en-prestations-bases-des-prestations-expertise-css-versicherung-luzern"
       },
       "company": "CSS Versicherung",
@@ -1644,7 +1644,7 @@
           "leistungsexpertin-leistungsexperte-leistungsgrundlagen-amp-expertenwissen-css-versicherung"
         ],
         "de": [
-          "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern"
+          "leistungsexpertin-leistungsexperte-leistungsgrundlagen-amp-expertenwissen-css-versicherung"
         ],
         "fr": [
           "leistungsexpertin-leistungsexperte-leistungsgrundlagen-expertenwissen-css-versicherung-luzern",
@@ -2931,12 +2931,12 @@
     },
     {
       "id": "css-versicherung-7e2122f9d1f3",
-      "slug": "praktikum-wms-in-der-marktbearbeitung-region-mitte-100-august-2027-css-versicherung-luzern",
+      "slug": "internship-wms-in-market-development-region-mitte-100-agosto-2027-css-luzern",
       "slugByLocale": {
         "de": "praktikum-wms-in-der-marktbearbeitung-region-mitte-100-august-2027-css-versicherung-luzern",
-        "it": "praktikum-wms-in-der-marktbearbeitung-region-mitte-100-august-2027-css-versicherung-luzern",
+        "it": "internship-wms-in-market-development-region-mitte-100-agosto-2027-css-luzern",
         "en": "praktikum-wms-in-der-marktbearbeitung-region-mitte-100-august-2027-css-versicherung-luzern",
-        "fr": "praktikum-wms-in-der-marktbearbeitung-region-mitte-100-august-2027-css-versicherung-luzern"
+        "fr": "stage-wms-dans-la-region-de-developpement-des-marches-mitte-100-aout-2027-css-luzern"
       },
       "company": "CSS",
       "companyKey": "css-versicherung",
@@ -2998,7 +2998,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T09:15:39.227Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:15:39.227Z"
+      "firstSeenAt": "2026-12-23T09:15:39.227Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-wms-in-der-marktbearbeitung-region-mitte-100-august-2027-css-versicherung-luzern"
+        ],
+        "fr": [
+          "praktikum-wms-in-der-marktbearbeitung-region-mitte-100-august-2027-css-versicherung-luzern"
+        ]
+      }
     },
     {
       "id": "css-versicherung-2dd3d6a9e6b7",

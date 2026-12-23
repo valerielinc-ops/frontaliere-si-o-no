@@ -1126,10 +1126,10 @@
     },
     {
       "id": "valiant-bank-7c4e72214cb9",
-      "slug": "berater-in-privatkunden-50-70-valiant-solothurn",
+      "slug": "consulente-clientela-privata-50-70-valiant-bank-ag-solothurn",
       "slugByLocale": {
         "de": "berater-in-privatkunden-50-70-valiant-solothurn",
-        "it": "berater-in-privatkunden-50-70-valiant-solothurn",
+        "it": "consulente-clientela-privata-50-70-valiant-bank-ag-solothurn",
         "en": "berater-in-privatkunden-50-70-valiant-solothurn",
         "fr": "berater-in-privatkunden-50-70-valiant-solothurn"
       },
@@ -1194,14 +1194,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T09:03:34.378Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T09:28:58.091Z"
+      "firstSeenAt": "2026-12-15T09:28:58.091Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berater-in-privatkunden-50-70-valiant-solothurn"
+        ]
+      }
     },
     {
       "id": "valiant-bank-dcfb60f6d10f",
-      "slug": "assistent-in-vermogensberatungskunden-40-valiant-bern",
+      "slug": "clienti-assistenti-di-consulenza-patrimoniale-40-valiant-bank-ag-bern",
       "slugByLocale": {
         "de": "assistent-in-vermogensberatungskunden-40-valiant-bern",
-        "it": "assistent-in-vermogensberatungskunden-40-valiant-bern",
+        "it": "clienti-assistenti-di-consulenza-patrimoniale-40-valiant-bank-ag-bern",
         "en": "assistent-in-vermogensberatungskunden-40-valiant-bern",
         "fr": "assistent-in-vermogensberatungskunden-40-valiant-bern"
       },
@@ -1266,7 +1271,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T09:03:32.247Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:04:12.163Z"
+      "firstSeenAt": "2026-12-17T21:04:12.163Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-vermogensberatungskunden-40-valiant-bern"
+        ]
+      }
     },
     {
       "id": "valiant-bank-96ec738a9ac9",

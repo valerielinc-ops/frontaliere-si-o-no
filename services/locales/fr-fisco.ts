@@ -276,7 +276,7 @@ const frFisco: Record<string, string> = {
  'calendar.hf5.description': 'Jour ouvré au Tessin (férié dans d\'autres cantons) — l\'employeur peut l\'accorder',
  'calendar.hf6.title': 'Saint-Sylvestre (31 décembre)',
  'calendar.hf6.description': 'Jour facultatif au Canton du Tessin — dernier jour de l\'année',
- 'calendar.hf.notes': 'Jour facultatif : l\'employeur n\'est pas obligé de l\'accorder, mais de nombreuses entreprises tessinoises le font.',
+ 'calendar.hf.notes': 'Ce n\'est pas un jour férié officiel : l\'employeur n\'est pas tenu de l\'accorder.',
  'taxReturn.title': 'Guide de la déclaration fiscale',
  'taxReturn.subtitle': 'Tout ce qu\'un frontalier doit savoir pour remplir la déclaration en Italie et en Suisse.',
  'taxReturn.countryTab.italia': 'Italie',

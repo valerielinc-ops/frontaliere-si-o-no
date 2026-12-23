@@ -7168,9 +7168,9 @@
       "slug": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
       "slugByLocale": {
         "it": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
-        "en": "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "en": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau",
         "de": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "fr": "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+        "fr": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -7214,7 +7214,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+        "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7222,11 +7223,11 @@
         ],
         "en": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau"
         ],
         "fr": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
         ]
       },
       "firstSeenAt": "2026-12-02T15:23:09.589Z",
@@ -11594,12 +11595,12 @@
     },
     {
       "id": "physioswiss-ce56ace0becc",
-      "slug": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
+      "slug": "offerta-di-lavoro-fisioterapista-mobile-50-100-possibilita-di-scegliere-la-regione-desiderata-all-interno-di-ag-zh-zg-lu",
       "slugByLocale": {
         "de": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
-        "it": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
-        "en": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
-        "fr": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        "it": "offerta-di-lavoro-fisioterapista-mobile-50-100-possibilita-di-scegliere-la-regione-desiderata-all-interno-di-ag-zh-zg-lu",
+        "en": "job-advertisement-mobile-physiotherapist-50-100-choose-your-preferred-region-within-aargau-zurich-zug-lucerne-flexible",
+        "fr": "physiotherapeute-mobile-en-50-100-selectionnez-la-region-souhaitee-en-ag-zh-zg-lu-vous-meme-physio-swiss-zurich"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -11661,7 +11662,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T13:28:04.302Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T14:41:46.567Z"
+      "firstSeenAt": "2026-10-29T14:41:46.567Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        ],
+        "en": [
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        ],
+        "fr": [
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        ]
+      }
     },
     {
       "id": "physioswiss-0a3250c7b3db",
@@ -19170,7 +19182,7 @@
       "slugByLocale": {
         "it": "physiotherapeut-in-40-60-in-zug-ab-mitte-februar-2027-physio-swiss-zug",
         "en": "physiotherapeut-in-40-60-in-zug-ab-mitte-februar-2027-physio-swiss-zug",
-        "de": "physiotherapeut-in-40-60-in-zug-ab-mitte-februar-2027-zug-physioswiss-ch",
+        "de": "physiotherapeut-in-40-60-in-zug-ab-mitte-februar-2027-physio-swiss-zug",
         "fr": "physiotherapeut-in-40-60-in-zug-ab-mitte-februar-2027-physio-swiss-zug"
       },
       "company": "Physio swiss",
@@ -19225,6 +19237,9 @@
         ],
         "fr": [
           "physiotherapeut-in-40-60-in-zug-ab-mitte-februar-2027-zug-physioswiss-ch"
+        ],
+        "de": [
+          "physiotherapeut-in-40-60-in-zug-ab-mitte-februar-2027-zug-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-22T21:22:21.200Z",
@@ -19253,7 +19268,7 @@
       "slugByLocale": {
         "it": "fisioterapista-20-100-a-villmergen-ag-physio-swiss-villmergen",
         "en": "physiotherapist-20-100-in-villmergen-ag-physio-swiss-villmergen",
-        "de": "physiotherapeut-in-20-100-in-villmergen-ag-5612-villmergen-physioswiss-ch",
+        "de": "physiotherapeut-in-20-100-in-villmergen-ag-physio-swiss-villmergen",
         "fr": "kinesitherapeute-20-100-a-villmergen-ag-physio-swiss-villmergen"
       },
       "company": "Physio swiss",
@@ -19315,7 +19330,7 @@
           "physiotherapeut-in-20-100-in-villmergen-ag-physio-swiss-villmergen"
         ],
         "de": [
-          "physiotherapeut-in-20-100-in-villmergen-ag-physio-swiss-villmergen"
+          "physiotherapeut-in-20-100-in-villmergen-ag-5612-villmergen-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-22T21:22:21.198Z",
@@ -19343,7 +19358,7 @@
       "slugByLocale": {
         "it": "physiotherapeut-in-80-100-physio-swiss-dottingen",
         "en": "physiotherapeut-in-80-100-physio-swiss-dottingen",
-        "de": "physiotherapeut-in-80-100-5312-dottingen-physioswiss-ch",
+        "de": "physiotherapeut-in-80-100-physio-swiss-dottingen",
         "fr": "physiotherapeut-in-80-100-physio-swiss-dottingen"
       },
       "company": "Physio swiss",
@@ -19399,6 +19414,9 @@
         ],
         "fr": [
           "physiotherapeut-in-80-100-5312-dottingen-physioswiss-ch"
+        ],
+        "de": [
+          "physiotherapeut-in-80-100-5312-dottingen-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-12-22T21:22:21.196Z",
@@ -19426,7 +19444,7 @@
       "slugByLocale": {
         "it": "physiotherapeut-in-50-100-physio-swiss-thusis",
         "en": "physiotherapeut-in-50-100-physio-swiss-thusis",
-        "de": "physiotherapeut-in-50-100-7430-thusis-physioswiss-ch",
+        "de": "physiotherapeut-in-50-100-physio-swiss-thusis",
         "fr": "physiotherapeut-in-50-100-physio-swiss-thusis"
       },
       "company": "Physio swiss",
@@ -19481,6 +19499,9 @@
           "physiotherapeut-in-50-100-7430-thusis-physioswiss-ch"
         ],
         "fr": [
+          "physiotherapeut-in-50-100-7430-thusis-physioswiss-ch"
+        ],
+        "de": [
           "physiotherapeut-in-50-100-7430-thusis-physioswiss-ch"
         ]
       },
@@ -19784,12 +19805,12 @@
     },
     {
       "id": "physioswiss-34076b980e32",
-      "slug": "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen",
+      "slug": "fisioterapista-80-100-fisioterapia-attiva-e-mtt-a-oberengstringen-vicino-a-zurigo-physio-swiss-8102-oberengstringen",
       "slugByLocale": {
         "de": "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-8102",
-        "it": "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen",
-        "en": "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen",
-        "fr": "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen"
+        "it": "fisioterapista-80-100-fisioterapia-attiva-e-mtt-a-oberengstringen-vicino-a-zurigo-physio-swiss-8102-oberengstringen",
+        "en": "physiotherapist-80-100-active-physiotherapy-mtt-in-oberengstringen-near-zurich-physio-swiss-8102-oberengstringen",
+        "fr": "kinesitherapeute-80-100-physiotherapie-active-et-mtt-a-oberengstringen-pres-de-zurich-physio-swiss-8102-oberengstringen"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -19836,16 +19857,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-8102"
+          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-8102",
+          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen"
         ],
         "en": [
-          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-8102"
+          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-8102",
+          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen"
         ],
         "fr": [
-          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-8102"
+          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-8102",
+          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen"
+        ],
+        "de": [
+          "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen"
         ]
       },
       "previousSlugs": [
+        "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-physio-swiss-oberengstringen",
         "physiotherapeut-in-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zurich-8102"
       ],
       "salaryMin": 73500,

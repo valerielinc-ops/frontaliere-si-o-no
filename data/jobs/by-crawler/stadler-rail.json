@@ -1477,7 +1477,7 @@
       "slug": "reclutamento-stadler-rail-bussnang",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-bussnang",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-bussnang",
         "de": "einstellung-stadler-rail-bussnang",
         "fr": "recrutement-stadler-rail-bussnang"
       },
@@ -1525,7 +1525,7 @@
       "previousSlugs": [
         "recruiting-stadler-rail-ch-3",
         "recruiting-stadler-rail-ch-2",
-        "recruiting-stadler-rail-bussnang"
+        "recruiting-stadler-rail-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1533,8 +1533,8 @@
           "recruiting-stadler-rail-ch-2"
         ],
         "en": [
-          "recruiting-stadler-rail-bussnang",
-          "recruiting-stadler-rail-ch-2"
+          "recruiting-stadler-rail-ch-2",
+          "recruiting-stadler-rail-ch"
         ],
         "de": [
           "recruiting-stadler-rail-ch-3",
@@ -8262,7 +8262,7 @@
       "slugByLocale": {
         "it": "ingegnere-disistema-stadler-rail-bussnang",
         "en": "systemsengineer-stadler-rail-bussnang",
-        "de": "systemingenieur-in-stadler-rail-ch",
+        "de": "systemingenieur-in-stadler-rail-bussnang",
         "fr": "ingenieursysteme-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
@@ -8320,7 +8320,7 @@
           "systemingenieur-in-stadler-rail-ch"
         ],
         "de": [
-          "systemingenieur-in-stadler-rail-bussnang"
+          "systemingenieur-in-stadler-rail-ch"
         ],
         "fr": [
           "systemingenieur-in-stadler-rail-bussnang",
@@ -13254,7 +13254,7 @@
       "slug": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
       "slugByLocale": {
         "it": "reclutamento-stadler-rail-frauenfeld-bfc0ab65ed",
-        "en": "recruiting-stadler-rail-ch",
+        "en": "recruiting-stadler-rail-frauenfeld",
         "de": "einstellung-stadler-rail-frauenfeld",
         "fr": "recrutement-stadler-rail-frauenfeld"
       },
@@ -13304,8 +13304,7 @@
         "reclutamento-stadler-rail-frauenfeld",
         "reclutamento-stadler-rail-frauenfeld-f3e625a7a4",
         "recruiting-stadler-rail-ch-4",
-        "recruiting-stadler-rail-ch-6",
-        "recruiting-stadler-rail-frauenfeld"
+        "recruiting-stadler-rail-ch-6"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -13316,8 +13315,8 @@
           "recruiting-stadler-rail-ch-6"
         ],
         "en": [
-          "recruiting-stadler-rail-frauenfeld",
-          "recruiting-stadler-rail-ch-6"
+          "recruiting-stadler-rail-ch-6",
+          "recruiting-stadler-rail-ch"
         ],
         "de": [
           "recruiting-stadler-rail-ch",
@@ -14185,12 +14184,12 @@
     },
     {
       "id": "stadler-rail-f49edf68b7fe",
-      "slug": "recruiting-stadler-rail-ch-7",
+      "slug": "reclutamento-stadler-rail-wallisellen-44f832",
       "slugByLocale": {
-        "it": "recruiting-stadler-rail-ch-7",
+        "it": "reclutamento-stadler-rail-wallisellen-44f832",
         "en": "recruiting-stadler-rail-ch",
-        "de": "recruiting-stadler-rail-ch-7",
-        "fr": "recruiting-stadler-rail-ch-7"
+        "de": "einstellung-stadler-rail-wallisellen-44f832",
+        "fr": "recrutement-stadler-rail-wallisellen-44f832"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -14250,7 +14249,24 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T13:05:14.520Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "recruiting-stadler-rail-ch-7"
+        ],
+        "de": [
+          "recruiting-stadler-rail-ch-7"
+        ],
+        "fr": [
+          "recruiting-stadler-rail-ch-7"
+        ],
+        "en": [
+          "recruiting-stadler-rail-ch-7"
+        ]
+      },
+      "previousSlugs": [
+        "recruiting-stadler-rail-ch-7"
+      ]
     },
     {
       "id": "stadler-rail-2129ca4c22d3",
