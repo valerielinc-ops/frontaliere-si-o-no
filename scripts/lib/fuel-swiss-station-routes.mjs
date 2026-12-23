@@ -62,6 +62,9 @@ export function assignSwissStationRoutes(stations, recorded = {}) {
   const byIdentity = new Map();
   for (const station of stations) {
     if (!hasSwissStationPage(station)) continue;
+    // Name and address, as in the generator that wrote the list. The build used to
+    // add the brand: the two differ only for rows equal in name and address but not
+    // in brand, and the generator already merges those.
     const identity = buildStationDedupKey(station);
     const zone = zoneForAddress(station.address);
     if (!zone || byIdentity.has(identity)) continue;

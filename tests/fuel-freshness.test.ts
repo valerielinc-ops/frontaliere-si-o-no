@@ -589,7 +589,15 @@ describe('freshness gate (scripts/check-fuel-freshness.mjs)', () => {
       switzerland: { latestObservedUpdate: daysAgo(0.3).toISOString() },
       italy: { priceSnapshotDate: day(NOW), status: 'live' },
     },
+    national: { stations: [{ updatedAt: daysAgo(0.3).toISOString() }] },
   };
+
+  it('fails when the dataset has no Swiss station at all, although read an hour ago', () => {
+    for (const national of [{ stations: [] }, {}, undefined]) {
+      const verdict = evaluateFuelFreshness({ fuel: { ...fresh, national }, now: NOW });
+      expect(verdict.checks.filter((c) => c.stale).map((c) => c.key)).toEqual(['tcsReported']);
+    }
+  });
 
   it('passes when every source is within 48h', () => {
     const verdict = evaluateFuelFreshness({ fuel: fresh, cantons: { generatedAt: daysAgo(0.2).toISOString() }, now: NOW });
@@ -600,10 +608,11 @@ describe('freshness gate (scripts/check-fuel-freshness.mjs)', () => {
     const stale = {
       generatedAt: daysAgo(7).toISOString(),
       sources: { switzerland: { latestObservedUpdate: daysAgo(7).toISOString() }, italy: { priceSnapshotDate: day(daysAgo(8)) } },
+      national: { stations: [{ updatedAt: daysAgo(7).toISOString() }] },
     };
     const verdict = evaluateFuelFreshness({ fuel: stale, cantons: { generatedAt: daysAgo(0.5).toISOString() }, now: NOW });
     expect(verdict.ok).toBe(false);
-    expect(verdict.checks.filter((c) => c.stale).map((c) => c.key).sort()).toEqual(['generatedAt', 'mimit', 'tcs']);
+    expect(verdict.checks.filter((c) => c.stale).map((c) => c.key).sort()).toEqual(['generatedAt', 'mimit', 'tcs', 'tcsReported']);
   });
 
   it('fails on a carried-over MIMIT cut once it ages past the window, even with fresh TCS', () => {

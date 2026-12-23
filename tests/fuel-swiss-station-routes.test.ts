@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { buildStationSlug as buildStationSlugTs } from '../build-plugins/fuelDailyData';
 import { collectSwissStationContexts } from '../build-plugins/fuelDailyPagesPlugin';
 import { buildDataset } from '../scripts/generate-fuel-prices-dataset.mjs';
+import { buildStationSlug } from '../scripts/lib/fuel-station-slug.mjs';
 import { assignSwissStationRoutes, recordSwissStationRoutes } from '../scripts/lib/fuel-swiss-station-routes.mjs';
 
 const station = (id: string, houseNumber: number, over: Record<string, unknown> = {}) => ({
@@ -53,6 +55,27 @@ describe('address of a Ticino station page', () => {
     expect(slugs([outdated('a', 1), station('b', 2), station('c', 3)], published)).toEqual({
       a: 'lugano/eni-via-inventata-3', b: 'lugano/eni-via-inventata', c: 'lugano/eni-via-inventata-2',
     });
+  });
+
+  it('gives a new station with the same name the next free address and moves nobody', () => {
+    const published = recordSwissStationRoutes([station('b', 2), station('c', 3)]);
+    // Listed first and unknown to the record: the case that used to push the others along.
+    expect(slugs([station('new', 1), station('b', 2), station('c', 3)], published)).toEqual({
+      new: 'lugano/eni-via-inventata-3', b: 'lugano/eni-via-inventata', c: 'lugano/eni-via-inventata-2',
+    });
+  });
+
+  it('remembers an address cut at 80 characters right after a word', () => {
+    // «eni-» + 75 characters: the hyphen of the next word falls on position 80.
+    const address = `${'x'.repeat(75)} Inventata, 6900 Lugano`;
+    const long = station('a', 1, { address });
+    const published = recordSwissStationRoutes([long]);
+    expect(Object.keys(published)).toEqual([`lugano/eni-${'x'.repeat(75)}`]);
+    // A new namesake listed first does not take it over.
+    const namesake = station('new', 2, { name: 'Altra stazione', address });
+    expect(slugs([namesake, long], published).a).toBe(`lugano/eni-${'x'.repeat(75)}`);
+    expect(buildStationSlugTs(long)).toBe(buildStationSlug(long));
+    expect(buildStationSlugTs(long).endsWith('-')).toBe(false);
   });
 
   it('does not depend on the order of the list once recorded', () => {

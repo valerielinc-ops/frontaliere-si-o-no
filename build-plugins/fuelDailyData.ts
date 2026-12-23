@@ -232,7 +232,8 @@ export function slugify(raw: string | null | undefined): string {
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-    .slice(0, 80); // URL length sanity cap
+    .slice(0, 80) // URL length sanity cap
+    .replace(/-+$/, ''); // the cut can fall right after a hyphen
 }
 
 /**

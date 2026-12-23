@@ -1934,31 +1934,37 @@ function renderPage(inp: PageInputs): string {
     de: `; im Tessin ${priceFmt} CHF/l${euroHint('rund')}`,
     fr: ` ; au Tessin ${priceFmt} CHF/l${euroHint('environ')}`,
   })[locale];
-  const reportedStamp = observation.reported ? ({
+  // Without a date from TCS the only day we know is the one we read the price on, and the text says so.
+  const priceDay = observation.reported ? ({
     it: `Ultima segnalazione al TCS: ${observationStamp}.`,
     en: `Latest report to TCS: ${observationStamp}.`,
     de: `Letzte Meldung beim TCS: ${observationStamp}.`,
     fr: `Dernier signalement au TCS : ${observationStamp}.`,
-  })[locale] : null;
+  })[locale] : ({
+    it: `Prezzi TCS letti da noi: ${observationStamp}.`,
+    en: `TCS prices, read by us: ${observationStamp}.`,
+    de: `TCS-Preise, von uns abgerufen: ${observationStamp}.`,
+    fr: `Prix TCS lus par nous : ${observationStamp}.`,
+  })[locale];
   // Regional page: the Swiss average answers the question, Ticino follows.
   const intro = swissPriceFmt !== null ? ({
-    it: `Prezzo ${fuelLabel.toLowerCase()} in Svizzera${todayWord}: media ${swissPriceFmt} CHF/l${ticinoPart}. ${reportedStamp ?? `Campione TCS del ${observationStamp}.`}`,
-    en: `${fuelLabel} price in Switzerland${todayWord}: average ${swissPriceFmt} CHF/l${ticinoPart}. ${reportedStamp ?? `TCS sample collected ${observationStamp}.`}`,
-    de: `${fuelLabel}preis in der Schweiz${todayWord}: Mittel ${swissPriceFmt} CHF/l${ticinoPart}. ${reportedStamp ?? `TCS-Stichprobe, abgerufen ${observationStamp}.`}`,
-    fr: `Prix ${frFuelOf(fuelLabel)} en Suisse${todayWord} : moyenne ${swissPriceFmt} CHF/l${ticinoPart}. ${reportedStamp ?? `Échantillon TCS acquis ${observationStamp}.`}`,
+    it: `Prezzo ${fuelLabel.toLowerCase()} in Svizzera${todayWord}: media ${swissPriceFmt} CHF/l${ticinoPart}. ${priceDay}`,
+    en: `${fuelLabel} price in Switzerland${todayWord}: average ${swissPriceFmt} CHF/l${ticinoPart}. ${priceDay}`,
+    de: `${fuelLabel}preis in der Schweiz${todayWord}: Mittel ${swissPriceFmt} CHF/l${ticinoPart}. ${priceDay}`,
+    fr: `Prix ${frFuelOf(fuelLabel)} en Suisse${todayWord} : moyenne ${swissPriceFmt} CHF/l${ticinoPart}. ${priceDay}`,
   })[locale] : ({
     it: eurEquivalentFmt !== null && rateDateStamp
-      ? `${descriptionLead}: media ${priceFmt} CHF/l, circa ${eurEquivalentFmt} EUR/l al cambio BCE ${rateDateStamp}. ${reportedStamp ?? `Fonte TCS, campione acquisito ${observationStamp}.`}`
-      : `${descriptionLead}: media ${priceFmt} CHF/l, range ${range}. ${reportedStamp ?? `Fonte TCS, dati acquisiti ${observationStamp}.`}`,
+      ? `${descriptionLead}: media ${priceFmt} CHF/l, circa ${eurEquivalentFmt} EUR/l al cambio BCE ${rateDateStamp}. ${priceDay}`
+      : `${descriptionLead}: media ${priceFmt} CHF/l, range ${range}. ${priceDay}`,
     en: eurEquivalentFmt !== null && rateDateStamp
-      ? `${descriptionLead}: average ${priceFmt} CHF/l (about ${eurEquivalentFmt} EUR/l at ECB rate ${rateDateStamp}). ${reportedStamp ?? `TCS sample collected ${observationStamp}.`}`
-      : `${descriptionLead}: average ${priceFmt} CHF/l, range ${range}. ${reportedStamp ?? `TCS source, collected ${observationStamp}.`}`,
+      ? `${descriptionLead}: average ${priceFmt} CHF/l (about ${eurEquivalentFmt} EUR/l at ECB rate ${rateDateStamp}). ${priceDay}`
+      : `${descriptionLead}: average ${priceFmt} CHF/l, range ${range}. ${priceDay}`,
     de: eurEquivalentFmt !== null && rateDateStamp
-      ? `${descriptionLead}: Mittel ${priceFmt} CHF/l (rund ${eurEquivalentFmt} EUR/l zum EZB-Kurs ${rateDateStamp}). ${reportedStamp ?? `TCS-Stichprobe abgerufen ${observationStamp}.`}`
-      : `${descriptionLead}: Mittel ${priceFmt} CHF/l, Spanne ${range}. ${reportedStamp ?? `Quelle TCS, abgerufen ${observationStamp}.`}`,
+      ? `${descriptionLead}: Mittel ${priceFmt} CHF/l (rund ${eurEquivalentFmt} EUR/l zum EZB-Kurs ${rateDateStamp}). ${priceDay}`
+      : `${descriptionLead}: Mittel ${priceFmt} CHF/l, Spanne ${range}. ${priceDay}`,
     fr: eurEquivalentFmt !== null && rateDateStamp
-      ? `${descriptionLead} : moyenne ${priceFmt} CHF/l (environ ${eurEquivalentFmt} EUR/l au taux BCE du ${rateDateStamp}). ${reportedStamp ?? `Échantillon TCS acquis ${observationStamp}.`}`
-      : `${descriptionLead} : moyenne ${priceFmt} CHF/l, plage ${range}. ${reportedStamp ?? `Source TCS, relevé acquis ${observationStamp}.`}`,
+      ? `${descriptionLead} : moyenne ${priceFmt} CHF/l (environ ${eurEquivalentFmt} EUR/l au taux BCE du ${rateDateStamp}). ${priceDay}`
+      : `${descriptionLead} : moyenne ${priceFmt} CHF/l, plage ${range}. ${priceDay}`,
   })[locale];
   const introTagline = ({
     it: `Media ${priceFmt} CHF/l · ${range} CHF/l · ${zonePrice.stations.length} stazioni campionate in ${shortArea}.`,

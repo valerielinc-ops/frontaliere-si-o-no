@@ -110,13 +110,10 @@ export function evaluateFuelFreshness({ fuel, cantons, history, now = new Date()
   if (cantons !== undefined) {
     checks.push({ source: 'fuel-prices-cantons.json generatedAt', key: 'cantons', age: ageHours(now, cantons?.generatedAt) });
   }
+  // Without a single dated price every /oggi/ page loses its day, and without stations
+  // it has no price at all: both are as bad as an old one.
+  checks.push({ source: 'TCS (prezzo segnalato più di recente)', key: 'tcsReported', age: ageHours(now, newestReportedPrice(fuel?.national?.stations ?? [])) });
   for (const check of checks) check.stale = check.age === null || check.age > maxAgeHours;
-  // Without a single dated price every /oggi/ page loses its day: as bad as an old one.
-  const swissStations = fuel?.national?.stations ?? [];
-  if (swissStations.length > 0) {
-    const age = ageHours(now, newestReportedPrice(swissStations));
-    checks.push({ source: 'TCS (prezzo segnalato più di recente)', key: 'tcsReported', age, stale: age === null || age > maxAgeHours });
-  }
   const unchanged = unchangedPriceHours(history);
   if (unchanged !== null) {
     checks.push({ source: 'TCS (prezzi identici in tutte le stazioni)', key: 'tcsUnchanged', age: unchanged, stale: unchanged >= maxAgeHours });

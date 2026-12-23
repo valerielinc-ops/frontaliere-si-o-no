@@ -1204,7 +1204,7 @@ describe('regional fuel pages answer "price in Switzerland today"', () => {
   it('never prints an empty price when no Ticino station has one', () => {
     const { title, description } = head(pagesAt(20, false)['/prezzi-benzina/oggi/']);
     expect(title).toMatch(/^Prezzo benzina in Svizzera: 1,600 CHF\/l \(letto il 22\.12\.2026\)/);
-    expect(description).toMatch(/^Prezzo benzina in Svizzera: media 1,600 CHF\/l\. Campione TCS/);
+    expect(description).toMatch(/^Prezzo benzina in Svizzera: media 1,600 CHF\/l\. Prezzi TCS letti da noi: 22.12.2026/);
   });
 
   it('drops "today" once the sample is older than 48 hours', () => {

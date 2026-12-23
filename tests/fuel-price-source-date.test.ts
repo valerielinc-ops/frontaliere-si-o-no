@@ -207,6 +207,12 @@ describe('zone pages', () => {
         it: 'Il giorno di questi prezzi non è noto', en: 'The day of these prices is not known',
         de: 'Der Tag dieser Preise ist nicht bekannt', fr: 'Le jour de ces prix n’est pas connu',
       }[locale]);
+      const description = html.match(/<meta\s+name=["']?description["']?\s+content="([^"]*)"/)![1];
+      expect(description).toContain({
+        it: 'Prezzi TCS letti da noi: ', en: 'TCS prices, read by us: ',
+        de: 'TCS-Preise, von uns abgerufen: ', fr: 'Prix TCS lus par nous : ',
+      }[locale]);
+      expect(description.length).toBeLessThanOrEqual(160);
       expect(titleOf(html)).toMatch(/letto il |read |abgerufen |lu le |CHF\/l( \||$)/);
       expect(html).not.toMatch(/noindex/);
       for (const price of [1.7, 1.71, 1.72]) expect(text(html)).toMatch(new RegExp(price.toFixed(3).replace('.', '[.,]')));
