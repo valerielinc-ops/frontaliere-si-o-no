@@ -15,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { articleBodyPartsFromStaticArticle } from '../services/runtimeArticleResolution';
+import { resolveArticleLayoutExposure } from '../packages/articles/engine/shared/articleLayoutExperiment';
 
 import '../build-plugins/articlesSiteShellBootstrap';
 import { renderArticlePages } from '../packages/articles/engine/ogPagesPlugin';
@@ -159,6 +160,33 @@ function assertSummaryBodyRecovery(html: string, locale: Locale) {
     const commit = article.querySelector('script[data-ft-layout-prefix-commit]')!;
     Object.defineProperty(doc, 'currentScript', { value: commit });
     const execute = new dom.window.Function('document', 'performance', commit.textContent!);
+    const published = article.outerHTML;
+    // Flag off: the commit script leaves the published article as it is.
+    execute(doc, { now: () => 0 });
+    expect(article.outerHTML).toBe(published);
+    expect(resolveArticleLayoutExposure(root)).toBeNull();
+
+    // Assigned control: same article and same deadline as the treatment, only counted.
+    const assign = new dom.window.Function(
+      'document', 'localStorage', 'sessionStorage', 'matchMedia', 'performance', 'setTimeout', bootstrap.textContent!);
+    const openControl = (commitAt: number) => {
+      root.removeAttribute('data-ft-article-layout-preview');
+      assign(doc, { getItem: () => JSON.stringify({ analytics: true }) }, { getItem: () => JSON.stringify({
+        enabled: true, variant: 'control', fetchedAt: Date.now() - 1000, expiresAt: Date.now() + 60_000,
+      }) }, () => ({ matches: true }), { now: () => 0 }, () => 0);
+      expect(root.getAttribute('data-ft-article-layout-preview')).toBe('control');
+      expect(resolveArticleLayoutExposure(root)).toBeNull();
+      execute(doc, { now: () => commitAt });
+      expect(root.getAttribute('data-ft-article-layout-preview')).toBe('control');
+      expect(root.hasAttribute('data-ft-article-layout-deadline')).toBe(false);
+      expect(article.outerHTML).toBe(published);
+    };
+    openControl(60);
+    expect(resolveArticleLayoutExposure(root)).toBeNull();
+    openControl(59);
+    expect(resolveArticleLayoutExposure(root)).toBe('control');
+    root.removeAttribute('data-ft-article-layout-arm');
+
     root.setAttribute('data-ft-article-layout-preview', 'pending');
     root.setAttribute('data-ft-article-layout-deadline', '60');
     execute(doc, { now: () => 60 });
@@ -169,6 +197,7 @@ function assertSummaryBodyRecovery(html: string, locale: Locale) {
     root.setAttribute('data-ft-article-layout-deadline', '60');
     execute(doc, { now: () => 59 });
     expect(root.getAttribute('data-ft-article-layout-preview')).toBe('eligible');
+    expect(resolveArticleLayoutExposure(root)).toBe('treatment');
     expect(article.querySelector('[data-ft-layout-header] > h1 + [data-ft-layout-summary]')).toBe(source);
     expect(Array.from(source.querySelectorAll('h2, h3, h4'), h => h.tagName)).toEqual(['H2', 'H3', 'H4']);
     expect(article.querySelectorAll('[data-ft-layout-summary], [data-ft-layout-summary-source]')).toHaveLength(1);
@@ -176,6 +205,18 @@ function assertSummaryBodyRecovery(html: string, locale: Locale) {
   } finally {
     dom.window.close();
   }
+}
+
+function assertCopyLink(html: string, locale: Locale) {
+  const doc = new JSDOM(html).window.document;
+  const button = doc.querySelector<HTMLButtonElement>('[data-ft-layout-share] button')!;
+  const labels = {
+    it: ['Copia link', 'Copiato!'], en: ['Copy link', 'Copied!'],
+    de: ['Link kopieren', 'Kopiert!'], fr: ['Copier le lien', 'Copié !'],
+  }[locale];
+  expect([button.textContent, button.dataset.copied]).toEqual(labels);
+  expect(button.value).toBe(doc.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href);
+  expect(button.getAttribute('onclick')).not.toMatch(/[<>]/);
 }
 
 it('emits the editorial summary candidate and WhatsApp canonical for each article locale', async () => {
@@ -209,6 +250,7 @@ it('emits the editorial summary candidate and WhatsApp canonical for each articl
           if (exportDir) fs.writeFileSync(path.join(exportDir, `${locale}-${variant}-${article.id}.html`), html);
           expect(html).toContain('data-ft-layout-static');
           expect(html).toContain('https://wa.me/?text=');
+          assertCopyLink(html, locale);
           expect((html.match(/<div data-ft-layout-summary-source>/g) ?? []).length).toBe(article === ALPHA ? 1 : 0);
           expect((html.match(/data-ft-layout-prefix-commit/g) ?? []).length).toBe(article === ALPHA ? 1 : 0);
           expect((html.match(/ data-ft-x1-reflow/g) ?? []).length).toBe(article === ALPHA ? 4 : 0);
