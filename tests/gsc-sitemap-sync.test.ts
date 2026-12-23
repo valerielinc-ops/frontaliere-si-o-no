@@ -70,6 +70,19 @@ describe('published sitemaps', () => {
     expect(failures.map(({ loc }) => loc)).toEqual([`${BASE}/sitemap.xml`, `${BASE}/sitemap-cantons.xml`]);
   });
 
+  it('dates a sitemap declared only in robots.txt with the last publish of the indexes', async () => {
+    const live = site();
+    const fetchImpl = vi.fn(async (url: string) => {
+      const response = await live(url);
+      return url.endsWith('/sitemap.xml') ? new Response(await response.text(), { headers: { 'last-modified': 'Tue, 22 Dec 2026 10:00:00 GMT' } }) : response;
+    });
+    const { published } = await readPublishedSitemaps({ fetchImpl });
+    const info = published.get(`${BASE}/sitemap-standalone.xml`);
+    expect(info).toEqual({ lastmod: null, publishedAt: '2026-12-22T10:00:00.000Z', isIndex: false });
+    expect(changedSince(info, '2026-12-22T09:00:00Z')).toBe(true);
+    expect(changedSince(info, '2026-12-22T11:00:00Z')).toBe(false);
+  });
+
   it('ignores other hosts in robots.txt', () => {
     expect(parseRobotsSitemaps(`Sitemap: https://example.com/sitemap.xml\nsitemap: ${BASE}/sitemap.xml`)).toEqual([`${BASE}/sitemap.xml`]);
   });
@@ -236,15 +249,23 @@ describe('the command', () => {
     expect(issue()).toContain('**unreadable** `/sitemap-cantons.xml`: HTTP 500');
   });
 
-  it('does not submit a declared sitemap that does not answer, or answers with a page', async () => {
+  it('a due sitemap that does not answer, or answers with a page, is not sent and fails the job', async () => {
     const { error, writes } = await run({
       listed: registeredAt(iso(0), LIVE.slice(0, 3)),
       live: { '/sitemap-new-jobs.xml': 500, '/sitemap-articles-canton-ti.xml': '<!doctype html><html><body></body></html>' },
     });
-    expect(error).toBeNull();
+    expect(error?.message).toContain('(unreachable): /sitemap-');
     expect(writes.sort()).toEqual(['PUT /sitemap-cantons.xml', 'PUT /sitemap-standalone.xml']);
     expect(issue()).toContain('**unreachable** `/sitemap-new-jobs.xml`: HTTP 500');
     expect(issue()).toContain('**unreachable** `/sitemap-articles-canton-ti.xml`: not a sitemap');
+  });
+
+  it('the same for one Google already lists: it stays registered and due', async () => {
+    const { error, writes } = await run({ listed: registeredAt(iso(3)), live: { '/sitemap-pages.xml': 500 } });
+    expect(error?.message).toContain('(unreachable): /sitemap-pages.xml');
+    expect(writes).not.toContain('PUT /sitemap-pages.xml');
+    expect(writes).not.toContain('DELETE /sitemap-pages.xml');
+    expect(writes).toContain('PUT /sitemap-new-jobs.xml');
   });
 
   it('takes off the list a sitemap gone for a month; a failed removal opens the issue', async () => {

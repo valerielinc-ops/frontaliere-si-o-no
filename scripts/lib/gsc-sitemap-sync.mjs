@@ -147,8 +147,10 @@ export async function readPublishedSitemaps({ fetchImpl = fetch } = {}) {
       failures.push({ loc, reason: error.message });
     }
   }
+  // Declared in robots.txt only: like the entries without `lastmod`, sent again after every publish.
+  const publishedAt = [...published.values()].map((info) => info.publishedAt).filter(Boolean).sort().at(-1) ?? null;
   for (const loc of plain) {
-    if (!published.has(loc)) published.set(loc, { lastmod: null, publishedAt: null, isIndex: false });
+    if (!published.has(loc)) published.set(loc, { lastmod: null, publishedAt, isIndex: false });
   }
   return { published, failures };
 }

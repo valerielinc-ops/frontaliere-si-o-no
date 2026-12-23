@@ -12,10 +12,11 @@
  * its own sitemap-new-jobs.xml between two publishes; the submission date it
  * leaves in Search Console keeps this script from sending it again.
  *
- * Exit 1 when the run could not do its job: Search Console, robots.txt or an
- * index not read, a request refused or failed. What Google or the site report
- * about a sitemap (errors, never read, gone) is not a failure of the run. Both
- * go into the summary and into one issue, closed by the first run without any.
+ * Exit 1 when the run left something undone: Search Console, robots.txt or an
+ * index not read, a sitemap due but not served by the site, a request refused
+ * or failed. What Google reports about a sitemap (errors, never read) and one
+ * that is gone are not a failure of the run. Both go into the summary and into
+ * one issue, closed by the first run without any.
  */
 import { appendFileSync, readFileSync } from 'node:fs';
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
@@ -36,7 +37,7 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 const WEBMASTERS_SCOPE = 'https://www.googleapis.com/auth/webmasters';
 const ISSUE_TITLE = 'Search Console: sitemap non registrate, illeggibili o scomparse';
 /** Kinds of problem that mean this run left something undone. */
-const RUN_FAILURES = new Set(['unreadable', 'submit-failed', 'stopped', 'delete-failed']);
+const RUN_FAILURES = new Set(['unreadable', 'unreachable', 'submit-failed', 'stopped', 'delete-failed']);
 const PROBE_INTERVAL_MS = 500;
 const name = (loc) => new URL(loc).pathname;
 const pause = () => new Promise((resolve) => setTimeout(resolve, PROBE_INTERVAL_MS));
@@ -60,15 +61,15 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
   const before = await listRegisteredSitemaps(token);
   const problems = failures.map(({ loc, reason }) => ({ loc, kind: 'unreadable', detail: reason }));
 
-  // A new sitemap that does not answer is not registered: Google would only record
-  // an error. One it already lists is sent anyway: it has its own read of it.
+  // A sitemap the site does not serve is not sent: Google would only record an
+  // error. It stays due, and the next run tries again.
   const plan = [];
   for (const item of planSubmissions(published, before)) {
-    const state = item.reason === 'missing' ? await probe(item.loc) : { status: 200 };
+    const state = await probe(item.loc);
     if (state.status === 200) plan.push(item);
     else {
       problems.push({ loc: item.loc, kind: 'unreachable', detail: state.reason });
-      published.delete(item.loc);
+      if (item.reason === 'missing') published.delete(item.loc);
     }
   }
   const count = (reason) => plan.filter((item) => item.reason === reason).length;
