@@ -2549,7 +2549,7 @@ export async function runJobsFastPublish({
     }, paritySample?.id, {
       routesForId: (id) => (expectedPagePlan.pagesById.get(id) || []).map((page) => page.path),
       onDefect: (failed) => defects.defer(failed, "render-failed"),
-      onUnproven: () => defects.undoSaved(),
+      onUnproven: () => defects.undoSaved("no-render-passed"),
     });
     candidates = result.batch;
     let receipt = result.receipt;

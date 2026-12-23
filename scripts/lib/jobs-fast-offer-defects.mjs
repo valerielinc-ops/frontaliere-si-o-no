@@ -69,12 +69,12 @@ export function createOfferDefects({ employerForId, save, undo }) {
       console.error(`[jobs-fast] defective offer holds NOT updated: ${error?.message || error}`);
     }
   };
-  const undoSaved = async () => {
+  const undoSaved = async (why) => {
     const ids = saved;
     saved = [];
     if (ids.length === 0) return;
     await quietly(() => undo(ids));
-    console.warn(`[jobs-fast] systemic failure: undone holds=${ids.length}`);
+    console.warn(`[jobs-fast] undone holds=${ids.length} reason=${why}`);
   };
   return {
     undoSaved,
@@ -89,7 +89,7 @@ export function createOfferDefects({ employerForId, save, undo }) {
       if (entries.length === 0) return;
       const employers = new Set([...reasons.keys()].map((id) => employerForId(id)));
       if (employers.size > MAX_DEFECTIVE_EMPLOYERS_PER_RUN) {
-        await undoSaved();
+        await undoSaved("systemic-failure");
         throw Object.assign(new Error(
           `[jobs-fast] systemic failure: ${reasons.size} defective offers from ${employers.size} employers (limit ${MAX_DEFECTIVE_EMPLOYERS_PER_RUN}): ${[...reasons.values()].slice(0, 8).join("; ")}`,
         ), errorProps);
@@ -124,9 +124,9 @@ function namedCulprits(error, batch, routesForId) {
  * one found by bisection. Any number of culprits can be found one after another:
  * `onDefect` stops the search when the failure is systemic, `deadline` when it
  * takes too long. The original error is rethrown when it is marked `failClosed`,
- * when no healthy offer is left, or after the deadline. If no render ever passed,
- * the culprits are unproven (the template itself may be broken): `onUnproven` runs
- * before the error is rethrown.
+ * when no healthy offer is left, or after the deadline. If no render ever passed
+ * and no error named an offer, the culprits are only guesses of the bisection (the
+ * template itself may be broken): `onUnproven` runs before the error is rethrown.
  */
 export async function renderWithoutDefects(batch, render, {
   routesForId = () => [],
@@ -137,9 +137,9 @@ export async function renderWithoutDefects(batch, render, {
   onUnproven = async () => {},
 } = {}) {
   let failure = null;
-  let anyPassed = false;
+  let proven = false;
   const giveUp = async (error) => {
-    if (!anyPassed) await onUnproven();
+    if (!proven) await onUnproven();
     throw error;
   };
   const renderAgain = (offers) => {
@@ -154,7 +154,8 @@ export async function renderWithoutDefects(batch, render, {
       failure = error;
     }
     let culprits = namedCulprits(failure, batch, routesForId);
-    if (culprits.length === 0) {
+    if (culprits.length > 0) proven = true;
+    else {
       let passing = 0;
       let failing = batch.length;
       while (failing - passing > 1) {
@@ -162,7 +163,7 @@ export async function renderWithoutDefects(batch, render, {
         try {
           await renderAgain(batch.slice(0, size));
           passing = size;
-          anyPassed = true;
+          proven = true;
         } catch (error) {
           if (error?.failClosed) return giveUp(error);
           failing = size;

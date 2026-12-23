@@ -134,11 +134,11 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
     });
 
     const unnamed = () => new Error("cannot read properties of undefined");
-    const ledger = () => {
+    const ledger = (employerForId = (id: string) => id) => {
       const held = new Set<string>();
       const save = vi.fn(async (entries: { id: string }[]) => { for (const { id } of entries) held.add(id); });
       const defects = createOfferDefects({
-        employerForId: (id: string) => id,
+        employerForId,
         save,
         undo: async (ids: string[]) => { for (const id of ids) held.delete(id); },
       });
@@ -146,7 +146,7 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
         held,
         save,
         onDefect: (found: Map<string, string>) => defects.defer(found, "render-failed"),
-        onUnproven: () => defects.undoSaved(),
+        onUnproven: () => defects.undoSaved("no-render-passed"),
       };
     };
 
@@ -182,6 +182,30 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
       await expect(renderWithoutDefects(offers(50), always, { onDefect, onUnproven, now })).rejects.toThrow(message);
       expect(save).toHaveBeenCalled();
       expect([...held]).toEqual([]);
+      expect(console.warn).toHaveBeenLastCalledWith(expect.stringMatching(
+        /^\[jobs-fast\] undone holds=\d+ reason=(?:systemic-failure|no-render-passed)$/u,
+      ));
+    });
+
+    it.each([
+      ["the page contract", (id: string) => Object.assign(new Error("JobPosting is missing"), { offerId: id })],
+      ["its route", (id: string) => new Error(`body drift: https://frontaliereticino.ch/ticino/${id}/`)],
+    ])("keeps the holds of one employer's many offers named by %s, so later runs get through", async (_, error) => {
+      // 25 bad offers out of 50, one render each: more than one run has time for.
+      const bad = new Set(ids(offers(50)).filter((_id, i) => i % 2 === 0));
+      const { held, onDefect, onUnproven } = ledger(() => "acme");
+      const routesForId = (id: string) => [`/ticino/${id}/`];
+      const run = async () => {
+        const render = renderFailingOn([...bad], error);
+        const now = () => render.mock.calls.length * (MAX_DEFECT_RENDER_MS / 20);
+        const batch = offers(50).filter(({ id }) => !held.has(id));
+        return renderWithoutDefects(batch, render, { onDefect, onUnproven, routesForId, now });
+      };
+      await expect(run()).rejects.toThrow();
+      expect(held.size).toBe(20);
+      expect([...held].every((id) => bad.has(id))).toBe(true);
+      const { batch } = await run();
+      expect(ids(batch)).toEqual(ids(offers(50)).filter((id) => !bad.has(id)));
     });
 
     it("does not search for a culprit when the failure is fail-closed", async () => {
