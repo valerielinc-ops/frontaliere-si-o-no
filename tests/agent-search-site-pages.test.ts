@@ -165,6 +165,6 @@ describe('shipping them', () => {
   });
 
   it('is part of the build by default', () => {
-    expect(readFileSync('infra/cloudflare-agent-search/agent-search.js', 'utf8')).toMatch(/fetchSourcesAndBuild\(\{[^)]*sitePages = SITE_PAGES/);
+    expect(readFileSync('infra/cloudflare-agent-search/agent-search.js', 'utf8')).toMatch(/function fetchSourcesAndBuild\([^\n]*sitePages = SITE_PAGES/);
   });
 });
