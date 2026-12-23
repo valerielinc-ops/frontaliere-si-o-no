@@ -192,6 +192,34 @@ function activePrimaryRouteKey(job) {
   return ownership?.paths[0] || `unresolved:${JSON.stringify([locale, slug])}`;
 }
 
+/** The first title in a fixed order: the same evidence `hasArchivedTitle` accepts. */
+function archivedTitle(row) {
+  const byLocale = row?.titleByLocale || {};
+  return [row?.title, ...JOB_LOCALES.map((locale) => byLocale[locale]), ...Object.values(byLocale)].find(nonblank) || '';
+}
+
+const contentKey = (row) => JSON.stringify([row.company, row.location, archivedTitle(row)]
+  .map((value) => String(value ?? '').trim().toLowerCase()));
+
+/** Identities the source declared; an unreadable URL yields a `fallback:` key that names no posting. */
+function postingIdentities(row) {
+  return [...stablePostingIdentities(row)].filter((identity) => !identity.startsWith('fallback:'));
+}
+
+/** URLs that two rows of one revision declare: a careers page, not the address of one posting. */
+function collectSharedUrls(revision, shared) {
+  const seen = new Set();
+  for (const slices of revision) {
+    for (const rows of slices.values()) {
+      for (const row of rows) {
+        for (const identity of postingIdentities(row)) {
+          if (identity.startsWith('url:')) (seen.has(identity) ? shared : seen).add(identity);
+        }
+      }
+    }
+  }
+}
+
 function isHeld(job) {
   return typeof job?.heldFromPublication === 'boolean'
     ? job.heldFromPublication
@@ -294,11 +322,13 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
   // A row whose canton nobody recorded has an unresolved route in both
   // revisions: it was not lost between them, so only its disappearance counts.
   // An unresolved key is a language and a slug, which two postings can share:
-  // it clears a row only when the row at head is the same posting (same source
-  // identity). Older archive rows declare none: for those, and only those, the same
+  // it clears a row only when the row at head is the same posting. Older archive
+  // rows declare no source identity: for those, and only those, the same
   // employer, place and title have to do.
-  const contentKey = (row) => JSON.stringify([row.company, row.location, row.title || row.titleByLocale?.it]
-    .map((value) => String(value ?? '').trim().toLowerCase()));
+  const sharedUrls = new Set();
+  collectSharedUrls([baseActive, baseExpired], sharedUrls);
+  collectSharedUrls([headActive, headExpired], sharedUrls);
+  const identitiesOf = (row) => postingIdentities(row).filter((identity) => !sharedUrls.has(identity));
   // Rows are indexed by posting, never by key: head has more unresolved keys
   // than one Set can hold.
   const headRows = new Map();
@@ -306,7 +336,7 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
     for (const rows of revision.values()) {
       for (const row of rows) {
         if (expired && !hasArchivedTitle(row)) continue;
-        for (const posting of new Set([...stablePostingIdentities(row), contentKey(row)])) {
+        for (const posting of [...identitiesOf(row), contentKey(row)]) {
           const same = headRows.get(posting);
           if (same) same.push({ row, expired });
           else headRows.set(posting, [{ row, expired }]);
@@ -314,21 +344,24 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
       }
     }
   }
+  // Large groups are read once, not once per archived row that asks for them.
+  const keysOfLargeGroups = new Map();
+  const unresolvedKeysOf = (posting) => {
+    const known = keysOfLargeGroups.get(posting);
+    if (known) return known;
+    const same = headRows.get(posting) ?? [];
+    const keys = new Set(same.flatMap(({ row, expired }) => [...routeOwnershipFor(row, expired).unresolved]));
+    if (same.length > 8) keysOfLargeGroups.set(posting, keys);
+    return keys;
+  };
   /** The routes that no row of the same posting still carries at head. */
   const lostRoutesOf = (entry, routes) => {
-    const identities = [...stablePostingIdentities(entry)];
+    const identities = identitiesOf(entry);
     let lost = routes;
     for (const posting of identities.length > 0 ? identities : [contentKey(entry)]) {
-      const same = headRows.get(posting) ?? [];
-      // The unchanged row nearly always answers first.
-      for (const sameSlug of [true, false]) {
-        for (const { row, expired } of same) {
-          if ((row.slug === entry.slug) !== sameSlug) continue;
-          const { unresolved } = routeOwnershipFor(row, expired);
-          lost = lost.filter((routePath) => !unresolved.has(routePath));
-          if (lost.length === 0) return lost;
-        }
-      }
+      const carried = unresolvedKeysOf(posting);
+      lost = lost.filter((routePath) => !carried.has(routePath));
+      if (lost.length === 0) break;
     }
     return lost;
   };
@@ -557,7 +590,11 @@ function parseArgs(argv) {
  * a real observation silently.
  */
 export function readBackfillProgress(filePath) {
-  const content = fs.readFileSync(filePath, 'utf8');
+  const { worksetHash, lastCompletedKey, status } = parseBackfillProgress(fs.readFileSync(filePath, 'utf8'), filePath);
+  return { worksetHash, lastCompletedKey, status };
+}
+
+function parseBackfillProgress(content, filePath) {
   // The writer uses printf with one LF-terminated TSV record. Do not trim:
   // accepting a second blank line would turn a malformed durable marker into
   // a valid defer signal and could suppress the observer indefinitely.
@@ -584,7 +621,8 @@ export function readBackfillProgress(filePath) {
     || (hasCanonicalShape && (!validRequestScopeHash || !validHistorySince))) {
     throw new Error(`invalid backfill progress file: ${filePath}`);
   }
-  return { worksetHash: fields[0], lastCompletedKey: fields[1], status: fields[2] };
+  // Scope and history cutoff are fixed when a backfill starts and kept until it completes.
+  return { worksetHash: fields[0], lastCompletedKey: fields[1], status: fields[2], run: fields.slice(3).join(' ') };
 }
 
 /**
@@ -593,13 +631,29 @@ export function readBackfillProgress(filePath) {
  */
 export const STALLED_BACKFILL_HOURS = 12;
 
+/** Past this many hours from its start a moving backfill no longer postpones the measurement. */
+export const MAX_DEFERRAL_HOURS = 72;
+
+const repoPath = (filePath) => path.relative(fs.realpathSync(ROOT), fs.realpathSync(filePath)).split(path.sep).join('/');
+
+/** Was this same backfill already active on `head` MAX_DEFERRAL_HOURS ago? */
+function deferralExpired(progressPath, head) {
+  const since = Math.floor(Date.now() / 1000 - MAX_DEFERRAL_HOURS * 3600);
+  const commit = git(['rev-list', '-1', '--first-parent', `--before=${since}`, head]).trim();
+  const relative = repoPath(progressPath);
+  if (!commit || !git(['ls-tree', commit, '--', relative]).trim()) return false;
+  const then = parseBackfillProgress(git(['show', `${commit}:${relative}`]), `${commit}:${relative}`);
+  const now = parseBackfillProgress(fs.readFileSync(progressPath, 'utf8'), progressPath);
+  return then.status === 'active' && then.run === now.run;
+}
+
 /**
  * Hours since the cursor last moved on `head`; null when no commit has it yet.
  * The commit date is the evidence: CI materializes the file at checkout time,
  * so its mtime is always fresh.
  */
 function hoursSinceCheckpoint(progressPath, head) {
-  const relative = path.relative(fs.realpathSync(ROOT), fs.realpathSync(progressPath)).split(path.sep).join('/');
+  const relative = repoPath(progressPath);
   if (relative.startsWith('..')) return null;
   const committedAt = Number(git(['log', '-1', '--format=%ct', head, '--', relative]).trim());
   return committedAt > 0 ? (Date.now() / 1000 - committedAt) / 3600 : null;
@@ -627,6 +681,8 @@ export async function main(argv = process.argv.slice(2)) {
     }
     if (active && idleHours > STALLED_BACKFILL_HOURS) {
       stalledBackfill = { lastCompletedKey: progress.lastCompletedKey, idleHours: Math.round(idleHours) };
+    } else if (active && deferralExpired(args.deferIfBackfillActive, args.head)) {
+      console.log(`⏱️ The history backfill started over ${MAX_DEFERRAL_HOURS} hours ago and is still active after ${progress.lastCompletedKey}: measuring anyway.`);
     } else if (active) {
       const report = {
         deferred: true,
@@ -635,7 +691,7 @@ export async function main(argv = process.argv.slice(2)) {
         backfillProgress: progress,
       };
       writeReport(args.json, report);
-      console.log(`⏸️ Retired-job archive coverage deferred: history backfill is active after ${progress.lastCompletedKey}, checkpoint ${idleHours.toFixed(1)} hours old (over ${STALLED_BACKFILL_HOURS} the run measures and fails).`);
+      console.log(`⏸️ Retired-job archive coverage deferred: history backfill is active after ${progress.lastCompletedKey}, checkpoint ${idleHours.toFixed(1)} hours old (over ${STALLED_BACKFILL_HOURS} the run measures and fails; ${MAX_DEFERRAL_HOURS} hours after the start it measures anyway).`);
       console.log(`   ${notMeasuredFinding(report.notMeasured)}`);
       return 0;
     }

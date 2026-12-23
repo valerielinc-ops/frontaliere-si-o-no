@@ -161,6 +161,58 @@ describe('measureRetiredArchiveCoverage()', () => {
     expect(measure([lost, namesake], [], [lost, namesake])).toEqual([]);
   });
 
+  it('does not take a careers page that several postings declare for the identity of one', () => {
+    const slug = 'impiego-muster-sa-lugano';
+    const row = (id: string, extra: Row = {}) => slim(job(slug, {
+      id, url: 'https://www.muster.example/karriere', canton: undefined, company: 'Muster SA', location: 'Lugano', title: 'Impiegato', ...extra,
+    }))!;
+    const measure = (baseActive: Row[], baseExpired: Row[], headActive: Row[], headExpired: Row[] = []) => measureRetiredArchiveCoverage({
+      baseActive: map({ muster: baseActive }),
+      baseExpired: map({ muster: baseExpired }),
+      headActive: map({ muster: headActive }),
+      headExpired: map({ muster: headExpired }),
+    }).archiveLost.length;
+    const [first, second] = [row('e-1'), row('r-2')];
+    expect(measure([second], [first], [second])).toBe(1);
+    // Shared in one of the two revisions is enough.
+    expect(measure([], [first], [second, row('r-3')])).toBe(1);
+    // The same rows in both: nothing left.
+    expect(measure([second], [first], [second], [first])).toBe(0);
+    // One posting per revision under that URL: the board renumbered its ad.
+    expect(measure([], [first], [second])).toBe(0);
+    // A row that declares nothing but the shared page is compared by its content.
+    const bare = row('', { id: undefined });
+    expect(measure([second], [bare], [second])).toBe(0);
+    expect(measure([row('r-2', { title: 'Contabile' })], [bare], [row('r-2', { title: 'Contabile' })])).toBe(1);
+  });
+
+  it('compares the title in whatever language the archive row keeps it', () => {
+    const archived = (id: string | undefined, title: string) => slim(job('x-slug', {
+      id, canton: undefined, company: undefined, location: undefined, title: undefined, titleByLocale: { en: title },
+    }))!;
+    const measure = (head: Row) => measureRetiredArchiveCoverage({
+      baseActive: map({}),
+      baseExpired: map({ a: [archived(undefined, 'Clerk')] }),
+      headActive: map({}),
+      headExpired: map({ a: [head] }),
+    }).archiveLost.length;
+    expect(measure(archived('r-1', 'Other clerk'))).toBe(1);
+    expect(measure(archived('r-1', 'Clerk'))).toBe(0);
+  });
+
+  it('finds the lost rows of a large group of identical postings', () => {
+    const rows = Array.from({ length: 40 }, (_, n) => slim(job(`verkauf-${n}`, {
+      canton: undefined, company: 'Muster SA', location: 'Lugano', title: 'Verkauf',
+    }))!);
+    const result = measureRetiredArchiveCoverage({
+      baseActive: map({}),
+      baseExpired: map({ muster: rows }),
+      headActive: map({}),
+      headExpired: map({ muster: rows.slice(3) }),
+    });
+    expect(result.archiveLost.map(({ slug }) => slug)).toEqual(['verkauf-0', 'verkauf-1', 'verkauf-2']);
+  });
+
   it('reads the recorded route owners of an archived posting through the slim copy', () => {
     const routePath = '/en/find-jobs-ticino/analyst-lugano';
     const active = job('analista-lugano', { slugByLocale: { it: 'analista-lugano', en: 'analyst-lugano' } });
@@ -693,10 +745,48 @@ describe('check-retired-jobs-archived CLI', () => {
     expect(buildFailureIssueDescription(report)).toContain('it stopped after `stopped-crawler`');
     expect(buildFailureIssueDescription(report)).not.toContain('before it produced category counts');
 
+    // Moving again, but started 21 days ago: no more green runs without a measurement.
     checkpoint('next-crawler', 2);
     const moving = run();
     expect(moving.status, moving.stderr).toBe(0);
-    expect(moving.stdout).toContain('deferred: history backfill is active after next-crawler');
+    expect(moving.stdout).toContain('still active after next-crawler: measuring anyway');
+    expect(moving.stdout).toContain('Retired-job archive coverage');
+    expect(moving.stdout).not.toContain('Not measured');
+  });
+
+  it('postpones the measurement at most 72 hours from the start of a moving backfill', () => {
+    const base = commitSlices({ jobs: [job('kept')] }, [], 'deferral limit base');
+    const progressPath = path.join(repo, '.github', 'backfill-expired-from-history-progress.tsv');
+    fs.mkdirSync(path.dirname(progressPath), { recursive: true });
+    const checkpoint = (cursor: string, historySince: string, hoursAgo: number) => {
+      fs.writeFileSync(progressPath, progressLine([WORKSET_HASH, cursor, 'active', REQUEST_SCOPE_HASH, historySince]));
+      const at = `${Math.floor(Date.now() / 1000) - hoursAgo * 3600} +0000`;
+      expect(spawnSync('git', ['add', '-f', '--', progressPath], { cwd: repo }).status).toBe(0);
+      const committed = spawnSync('git', ['commit', '-q', '-m', `checkpoint ${cursor}`, '--', progressPath], {
+        cwd: repo, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_DATE: at, GIT_COMMITTER_DATE: at },
+      });
+      expect(committed.status, committed.stderr).toBe(0);
+    };
+    const run = () => observe(base, 'HEAD', ['--defer-if-backfill-active', progressPath]);
+
+    checkpoint('first-crawler', '2026-09-01T00:00:00Z', 71);
+    checkpoint('second-crawler', '2026-09-01T00:00:00Z', 1);
+    const within = run();
+    expect(within.status, within.stderr).toBe(0);
+    expect(within.stdout).toContain('deferred: history backfill is active after second-crawler');
+    expect(within.stdout).not.toContain('rows retired from the active set');
+
+    checkpoint('first-crawler', '2026-09-02T00:00:00Z', 73);
+    checkpoint('second-crawler', '2026-09-02T00:00:00Z', 1);
+    const beyond = run();
+    expect(beyond.status, beyond.stderr).toBe(0);
+    expect(beyond.stdout).toContain('started over 72 hours ago');
+    expect(beyond.stdout).toContain('rows retired from the active set: 0');
+    expect(beyond.stdout).not.toContain('Not measured');
+
+    // Another backfill was active 72 hours ago: this one has its own time.
+    checkpoint('new-crawler', '2026-09-03T00:00:00Z', 1);
+    expect(run().stdout).toContain('deferred: history backfill is active after new-crawler');
   });
 
   it('fails as not measured when no commit dates the active checkpoint', () => {
