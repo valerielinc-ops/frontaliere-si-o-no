@@ -14031,6 +14031,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  locale={locale}
  authResolved={authResolved}
  keyword={deferredSearchQuery.trim()}
+ cantonCode={boardFilterAlertCantonCode}
  onRequireAuth={onRequireAuth}
  onSubscribed={() => invalidateUserAlertsCache()}
  />
