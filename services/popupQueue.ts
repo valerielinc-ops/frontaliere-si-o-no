@@ -246,6 +246,9 @@ export function subscribe(listener: Listener): () => void {
  *  · PREFERRED_SOURCE — article context makes the ask relevant, but it is less
  *    urgent than a job or company action and should yield to those prompts.
  *
+ * `ADS_CONSENT_REPROMPT` is Google's consent message shown again: promotions
+ * yield to it, sign-in gates do not.
+ *
  * All bottom prompts are below `COOKIE_CONSENT` and `AUTH_GATE` on purpose: a consent
  * banner or a sign-in gate is not an offer that can be postponed.
  *
@@ -262,6 +265,7 @@ export const POPUP_PRIORITY = {
  EASTER_EGG_TOAST: 90,
  COOKIE_CONSENT: 85,
  AUTH_GATE: 80,
+ ADS_CONSENT_REPROMPT: 75,
  GUIDE_BANNER: 60,
  COMPANY_FOLLOW_PROMPT: 60,
  JOB_DETAIL_PROMPT: 55,
