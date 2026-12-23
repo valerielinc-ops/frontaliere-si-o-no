@@ -1,7 +1,7 @@
 {
   "crawlerKey": "svar-spitalverbund-ar",
-  "assembledAt": "2026-12-23T14:27:41.178Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:45:40.040Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "svar-spitalverbund-ar-63f750cb75db",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/svar/job/details/4119656",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:36.653Z",
+      "crawledAt": "2026-12-23T22:45:29.972Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -72,22 +72,22 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:04:50.660Z",
-      "salaryMin": 56000,
-      "salaryMax": 99500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 56000,
-          "maxValue": 99500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:26:36.653Z",
+      "validThrough": "2027-01-22T22:45:29.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://live.solique.ch/svar/job/details/4115992",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:36.253Z",
+      "crawledAt": "2026-12-23T22:45:29.477Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T14:26:36.253Z",
+      "validThrough": "2027-03-19T22:45:29.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +207,7 @@
       "url": "https://live.solique.ch/svar/job/details/4117406",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:35.813Z",
+      "crawledAt": "2026-12-23T22:45:29.098Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -259,7 +259,7 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T14:26:35.813Z",
+      "validThrough": "2027-03-21T22:45:29.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -294,7 +294,7 @@
       "url": "https://live.solique.ch/svar/job/details/4071363",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:35.432Z",
+      "crawledAt": "2026-12-23T22:45:28.669Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -341,7 +341,7 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T14:26:35.432Z",
+      "validThrough": "2027-03-21T22:45:28.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -376,7 +376,7 @@
       "url": "https://live.solique.ch/svar/job/details/4071326",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:34.978Z",
+      "crawledAt": "2026-12-23T22:45:28.166Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -426,7 +426,7 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T14:26:34.978Z",
+      "validThrough": "2027-03-21T22:45:28.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +461,7 @@
       "url": "https://live.solique.ch/svar/job/details/4097295",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:34.234Z",
+      "crawledAt": "2026-12-23T22:45:27.789Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -512,16 +512,16 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T14:26:34.234Z",
+      "validThrough": "2027-03-23T22:45:27.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "svar-spitalverbund-ar-f9b8410ef0b7",
       "slug": "formatore-professionale-nds-pronto-trattamento-e-cura-reparto-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
-        "de": "berufsbildner-in-nds-notfallpflege-und-pflege-bettenstation-svar-spitalverbund-ar-herisau",
         "it": "formatore-professionale-nds-pronto-trattamento-e-cura-reparto-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "berufsbildner-in-nds-notfallpflege-und-pflege-bettenstation-svar-spitalverbund-ar-herisau",
+        "de": "berufsbildner-in-nds-notfallpflege-und-pflege-bettenstation-svar-spitalverbund-ar-herisau",
         "fr": "berufsbildner-in-nds-notfallpflege-und-pflege-bettenstation-svar-spitalverbund-ar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
@@ -541,12 +541,13 @@
         "de": "Deine Aufgaben\n• Kompetente Begleitung von Auszubildenden und Studierenden (FaGe, HF und NDS-Notfallpflege) im dynamischen Alltag zwischen Notfall- und Bettenstation\n• Planung und Durchführung von Lernbegleitungen, Reflexionsgefässen sowie Lern-Transfer-Tagen und Kompetenznachweisen am Praxisort\n• Regelmässige und fachgerechte Dokumentation der Lernverläufe, einschliesslich Mitwirkung bei Qualifikationsverfahren\n• Aktive Mitgestaltung und Förderung eines lernfreundlichen Umfelds auf Abteilungsebene\n• Eigenverantwortliche Planung der Lernbegleitung und der entsprechenden Dienstzeiten (grundsätzlich Montag bis Freitag)\n\nDein Profil\n• Diplom als Experte:in Notfallpflege NDS HF mit mindestens zwei Jahren Berufserfahrung im Fachgebiet\n• SVEB-Zertifikat Praxisausbilder:in (Stufe 1) von Vorteil oder hohe Bereitschaft, dieses zeitnah zu absolvieren\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Hohe Selbstständigkeit in der Arbeitsplanung\n\nZusätzlich profitierst Du von\n\nEintritt: 23. Dezember 2026",
         "fr": "Vos tâches\n• Soutien compétent aux stagiaires et aux étudiants (FaGe, HF et NDS) dans la vie quotidienne dynamique entre la station d'urgence et le lit\n• Planification et mise en œuvre des accompagnements d'apprentissage, des navires de réflexion ainsi que des journées de transfert d'apprentissage et des certificats de compétence sur le site de la pratique\n• Documentation régulière et professionnelle des processus d'apprentissage, y compris la participation aux procédures de qualification\n• Participation active et promotion d'un environnement propice à l'apprentissage au niveau ministériel\n• Planification autoresponsable de l'aide à l'apprentissage et heures de service correspondantes (essentiellement du lundi au vendredi)\n\nVotre profil\n• Diplôme d'expert en soins d'urgence NDS HF avec au moins deux années d'expérience professionnelle dans le domaine\n• Certificat SVEB instructeur pratique: en (niveau 1) d'avantage ou haute volonté de le compléter en temps opportun\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Niveau élevé de travail indépendant dans la planification du travail\n\nEn outre, vous bénéficiez\n\nEntrée : 23. décembre 2026"
       },
+      "needsRetranslation": false,
       "location": "Herisau",
       "canton": "AR",
       "url": "https://live.solique.ch/svar/job/details/4121087",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:33.205Z",
+      "crawledAt": "2026-12-23T22:45:27.371Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -566,6 +567,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "externalId": "4121087",
+      "previousSlugs": [
+        "berufsbildner-in-nds-notfallpflege-e-pflege-bettenstation-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "berufsbildner-in-nds-notfallpflege-und-pflege-bettenstation-svar-spitalverbund-ar-herisau"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "berufsbildner-in-nds-notfallpflege-und-pflege-bettenstation-svar-spitalverbund-ar-herisau",
@@ -581,10 +586,7 @@
           "berufsbildner-in-nds-notfallpflege-e-pflege-bettenstation-spitalverbund-appenzell-ausserrhoden-svar-herisau"
         ]
       },
-      "previousSlugs": [
-        "berufsbildner-in-nds-notfallpflege-e-pflege-bettenstation-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "berufsbildner-in-nds-notfallpflege-und-pflege-bettenstation-svar-spitalverbund-ar-herisau"
-      ],
+      "firstSeenAt": "2026-12-22T21:36:35.492Z",
       "salaryMin": 81000,
       "salaryMax": 113000,
       "salarySource": "estimated",
@@ -600,10 +602,8 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T14:26:33.205Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:36:35.492Z",
-      "needsRetranslation": false
+      "validThrough": "2027-03-22T22:45:27.371Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "svar-spitalverbund-ar-0db4a3624a4e",
@@ -631,12 +631,13 @@
         "en": "Your tasks\n• You take responsibility for your own learning process and reflect on it.\n• You reflect on your own attitudes and engage with ethical questions.\n• You communicate transparently, promptly, and completely.\n• You plan nursing interventions and orient yourself to the care and treatment concepts of the hospital network.\n• You evaluate the impact and impact of your care interventions and document them fully.\n• You carry out prescribed preventive, therapeutic, and diagnostic measures.\n• You shape communication and relationships tailored to the needs of patients.\n• You provide timely and precise information to the intra- and interprofessional team about the health status and development of patients.\n\nThat's why we want you\n• You have at least three years of basic education with a federal certificate of competence (EFZ), a vocational secondary school diploma, or the Matura.\n• For the two-year training, you bring a federal certificate of competence (EFZ) as a health professional.\n• You are characterized by strong communication and relationship skills.\n• Connected thinking and a strong sense of responsibility are among your strengths.\n• In addition, you possess physical and mental stability and maintain professional conduct even in demanding situations.\n\nAdditionally, you benefit from\n\nAdmission: September 15, 2027",
         "fr": "Vos tâches\n• Tu prends la responsabilité de ton propre processus d'apprentissage et tu y réfléchis.\n• Vous réfléchissez à vos propres attitudes et vous engagez sur des questions éthiques.\n• Vous communiquez de manière transparente, rapide et complète.\n• Vous planifiez les interventions infirmières et vous orientez vers les concepts de soins et de traitement du réseau hospitalier.\n• Vous évaluez l'impact et l'impact de vos interventions de soins et les documentez complètement.\n• Vous effectuez des mesures préventives, thérapeutiques et diagnostiques prescrites.\n• Vous façonnez la communication et les relations adaptées aux besoins des patients.\n• Vous fournissez des informations précises et en temps utile à l'équipe intraprofessionnelle et interprofessionnelle sur l'état de santé et l'évolution des patients.\n\nC'est pour ça qu'on te veut\n• Vous avez au moins trois ans d'éducation de base avec un certificat fédéral de compétence (EFZ), un diplôme d'études secondaires professionnelles ou la Matura.\n• Pour la formation de deux ans, vous apportez un certificat fédéral de compétence (EFZ) en tant que professionnel de santé.\n• Vous vous caractérisez par de solides compétences en communication et en relation.\n• La pensée connectée et un fort sens des responsabilités comptent parmi vos points forts.\n• De plus, vous possédez une stabilité physique et mentale et maintenez une conduite professionnelle même dans des situations exigeantes.\n\nDe plus, vous bénéficiez de\n\nAdmission : 15 septembre 2027"
       },
+      "needsRetranslation": false,
       "location": "Herisau",
       "canton": "AR",
       "url": "https://live.solique.ch/svar/job/details/4121781",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:32.786Z",
+      "crawledAt": "2026-12-23T22:45:26.994Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -654,9 +655,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://live.solique.ch/svar/job/details/4121781",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "4121781",
       "previousSlugsByLocale": {
         "it": [
@@ -679,22 +678,22 @@
         "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
       ],
-      "salaryMin": 81000,
-      "salaryMax": 113000,
+      "salaryMin": 72000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
+          "minValue": 72000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T14:26:32.786Z",
+      "validThrough": "2027-01-25T22:45:26.994Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-27T09:21:52.115Z"
     },
@@ -702,9 +701,9 @@
       "id": "svar-spitalverbund-ar-7e3d01351bde",
       "slug": "mpa-segretario-medico-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
-        "de": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
         "it": "mpa-segretario-medico-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
+        "de": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
@@ -729,7 +728,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121817",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:32.397Z",
+      "crawledAt": "2026-12-23T22:45:26.472Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -747,9 +746,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://live.solique.ch/svar/job/details/4121817",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "4121817",
       "salaryMin": 81000,
       "salaryMax": 113000,
@@ -766,14 +763,17 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T14:26:32.397Z",
+      "validThrough": "2027-03-23T22:45:26.472Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:26:32.397Z",
       "previousSlugsByLocale": {
         "it": [
           "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
         ]
-      }
+      },
+      "previousSlugs": [
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
+      ]
     },
     {
       "id": "svar-spitalverbund-ar-0a7139636c37",
@@ -801,12 +801,13 @@
         "en": "Your tasks\n• Focus on taking over organizational, logistical and administrative tasks in the field service of the intensive care unit\n• Ensure smooth operation of the station in close cooperation with qualified nurses\n• Management and provision of care, consumables and medical equipment\n• Implementation of material orders, warehouse management and document management\n• Support in the monitoring, care and care of patients as needed and within the framework of their own competences\n• Co-responsibility for compliance with hygiene and quality standards\n\nYour profile\n• Completed training as a specialist Health EFZ\n• At least two years of professional experience, ideally in the acute field\n• Enjoy organizational, logistical and administrative activities\n• Willingness to work mainly in the field and support in direct patient care\n• Independent, structured and reliable working method\n• Very good knowledge of German in word and writing\n• Safe handling of common PC applications and internal ordering systems\n• Readiness to work early, late and night\n• Communicative, open and team-oriented personality\n\nIn addition, you benefit from\n\nEntrance: 25. November 2026",
         "fr": "Vos tâches\n• Mettre l'accent sur la prise en charge des tâches organisationnelles, logistiques et administratives dans le service sur le terrain de l'unité de soins intensifs\n• Assurer le bon fonctionnement de la station en étroite collaboration avec des infirmières qualifiées\n• Gestion et fourniture de soins, de consommables et de matériel médical\n• Mise en œuvre des commandes de matériel, gestion des entrepôts et gestion des documents\n• Soutien au suivi, aux soins et aux soins des patients selon les besoins et dans le cadre de leurs propres compétences\n• Coresponsabilité pour le respect des normes d'hygiène et de qualité\n\nVotre profil\n• Formation complétée en tant que spécialiste de la santé EFZ\n• Au moins deux ans d'expérience professionnelle, idéalement dans le domaine aigu\n• Profitez des activités organisationnelles, logistiques et administratives\n• Volonté de travailler principalement sur le terrain et soutien dans les soins directs aux patients\n• Méthode de travail indépendante, structurée et fiable\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Gestion sûre des applications PC communes et des systèmes de commande interne\n• Préparation au travail tôt, tard et nuit\n• Personnalité communicative, ouverte et axée sur l'équipe\n\nEn outre, vous bénéficiez\n\nEntrée : 25. novembre 2026"
       },
+      "needsRetranslation": false,
       "location": "Herisau",
       "canton": "AR",
       "url": "https://live.solique.ch/svar/job/details/4121959",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:26:31.957Z",
+      "crawledAt": "2026-12-23T22:45:25.937Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -824,9 +825,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://live.solique.ch/svar/job/details/4121959",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "4121959",
       "previousSlugsByLocale": {
         "it": [
@@ -862,7 +861,7 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T14:26:31.957Z",
+      "validThrough": "2027-03-23T22:45:25.937Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:26:31.957Z"
     },
@@ -1124,86 +1123,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-23T14:26:36.668Z"
-    },
-    {
-      "id": "svar-spitalverbund-ar-663b033963d4",
-      "slug": "esperto-a-diplomato-a-in-cure-d-emergenza-nds-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "slugByLocale": {
-        "it": "esperto-a-diplomato-a-in-cure-d-emergenza-nds-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau",
-        "de": "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau",
-        "fr": "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau"
-      },
-      "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
-      "companyKey": "svar-spitalverbund-ar",
-      "companyDomain": "svar.ch",
-      "title": "Dipl. Experte/Expertin Notfallpflege NDS (m/w/d)",
-      "titleByLocale": {
-        "it": "Esperto/a diplomato/a in cure d'emergenza NDS (m/f/d)",
-        "en": "Qualified Emergency Nursing Specialist NDS (m/f/d)",
-        "de": "Dipl. Experte/Expertin Notfallpflege NDS (m/w/d)",
-        "fr": "Expert diplômé/experte diplômée en soins d’urgence EPD ES (h/f/d)"
-      },
-      "description": "Deine Aufgaben\n• Du bist mitverantwortlich für die Triage der Patienten in Bezug auf das Risikomanagement\n• Du stellst selbständig und in Delegation des ärztlichen Dienstes die Erstbeurteilung, Aufnahme, Diagnostik, Therapie, sowie die Pflege und Betreuung der Notfallpatienten sicher für einfache sowie komplexe Aufnahme- und Betreuungssituationen\n• Aktive Mitarbeit in der Weiterentwicklung unserer interdisziplinären Notfallstation\n• Mitarbeit in Arbeitsgruppen zur Qualitätssicherung und –Förderung\n\nDein Profil\n• Abgeschlossene Ausbildung als Dipl. Experte Notfallpflege NDS, als Dipl. Expertin Notfallpflege NDS oder als Gesundheits- und Krankenpflegerin, als Gesundheits- und Krankenpfleger\n• Alternativ bringen Sie die Fachweiterbildung Intensiv- und Notfallpflege mit\n• Flexible, aufgestellte und motivierte Persönlichkeit\n• Teamfähige und patientenorientierte Grundhaltung\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\nZusätzlich profitierst Du von\n\nEintritt: 16. Dezember 2026",
-      "descriptionByLocale": {
-        "it": "I tuoi compiti\n• Lei è responsabile congiuntamente del triage dei pazienti in termini di gestione del rischio\n• Indipendentemente e in delegazione del servizio medico fornire la valutazione iniziale, l'ammissione, la diagnosi, la terapia, così come la cura e la cura dei pazienti di emergenza sicuro per situazioni di ammissione e cura semplici e complesse\n• Partecipazione attiva all'ulteriore sviluppo della nostra unità di emergenza interdisciplinare\n• Cooperazione nei gruppi di lavoro per l'assicurazione e la promozione della qualità\n\nIl tuo profilo\n• Allenamento completato come Dipl. Assistenza di emergenza esperto NDS, come Dipl. Expert Emergency Care NDS o come una salute e infermiera, come una salute e infermiera\n• In alternativa, si porta la formazione specialistica intensiva e assistenza di emergenza con voi\n• personalità flessibile, posizionata e motivata\n• Atteggiamento di base responsabile e orientato al paziente\n• Molto buona conoscenza del tedesco in parola e scrittura\n\nInoltre, si beneficia di\n\nIngresso: 16. dicembre 2026",
-        "en": "Your tasks\n• You are jointly responsible for patient triage in terms of risk management\n• You independently and in delegation of the medical service provide the initial assessment, admission, diagnosis, therapy, as well as the care and care of the emergency patients safe for simple and complex admission and care situations\n• Active participation in the further development of our interdisciplinary emergency unit\n• Cooperation in working groups on quality assurance and promotion\n\nYour profile\n• Completed training as a Dipl. Expert Emergency Care NDS, as Dipl. Expert Emergency Care NDS or as a health and nurse, as a health and nurse\n• Alternatively, you bring the specialist training intensive and emergency care with you\n• Flexible, positioned and motivated personality\n• Team-capable and patient-oriented basic attitude\n• Very good knowledge of German in word and writing\n\nIn addition, you benefit from\n\nEntrance: 16. December 2026",
-        "de": "Deine Aufgaben\n• Du bist mitverantwortlich für die Triage der Patienten in Bezug auf das Risikomanagement\n• Du stellst selbständig und in Delegation des ärztlichen Dienstes die Erstbeurteilung, Aufnahme, Diagnostik, Therapie, sowie die Pflege und Betreuung der Notfallpatienten sicher für einfache sowie komplexe Aufnahme- und Betreuungssituationen\n• Aktive Mitarbeit in der Weiterentwicklung unserer interdisziplinären Notfallstation\n• Mitarbeit in Arbeitsgruppen zur Qualitätssicherung und –Förderung\n\nDein Profil\n• Abgeschlossene Ausbildung als Dipl. Experte Notfallpflege NDS, als Dipl. Expertin Notfallpflege NDS oder als Gesundheits- und Krankenpflegerin, als Gesundheits- und Krankenpfleger\n• Alternativ bringen Sie die Fachweiterbildung Intensiv- und Notfallpflege mit\n• Flexible, aufgestellte und motivierte Persönlichkeit\n• Teamfähige und patientenorientierte Grundhaltung\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\nZusätzlich profitierst Du von\n\nEintritt: 16. Dezember 2026",
-        "fr": "Vos tâches\n• Vous êtes conjointement responsable du triage des patients en termes de gestion des risques\n• Vous, indépendamment et en délégation du service médical, fournir l'évaluation initiale, l'admission, le diagnostic, la thérapie, ainsi que les soins et les soins des patients d'urgence sûrs pour les situations d'admission et de soins simples et complexes\n• Participation active au développement de notre unité interdisciplinaire d'urgence\n• Coopération au sein des groupes de travail sur l ' assurance et la promotion de la qualité\n\nVotre profil\n• La formation terminée en tant que dipl. Expert en soins d'urgence NDS, en tant que Dipl. Expert en soins d'urgence NDS ou en tant que santé et infirmière, en tant que santé et infirmière\n• Alternativement, vous apportez la formation spécialisée intensive et les soins d'urgence avec vous\n• Personnalité flexible, positionnée et motivée\n• Une attitude de base adaptée aux équipes et axée sur le patient\n• Très bonne connaissance de l'allemand en paroles et en écriture\n\nEn outre, vous bénéficiez\n\nEntrée : 16. décembre 2026"
-      },
-      "needsRetranslation": false,
-      "location": "Herisau",
-      "canton": "AR",
-      "url": "https://live.solique.ch/svar/job/details/4117470",
-      "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:57:51.600Z",
-      "addressLocality": "Herisau",
-      "addressRegion": "AR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9100",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/svar/job/details/4117470",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4117470",
-      "previousSlugs": [
-        "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-experte-expertin-notfallpflege-nds-m-w-d-svar-spitalverbund-ar-herisau"
-        ]
-      },
-      "salaryMin": 81000,
-      "salaryMax": 113000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Herisau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:57:51.600Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T21:36:39.353Z"
     }
   ]
 }

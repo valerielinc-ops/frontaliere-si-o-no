@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vaudoise",
-  "assembledAt": "2026-12-23T14:30:02.757Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:46:14.873Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "vaudoise-9a862ddb45d5",
@@ -34,7 +34,7 @@
       "url": "https://vaudoise.softgarden.io/job/68923121/Chef%C2%B7fe-de-groupe-Testing-80-100-?jobDbPVId=291506756&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:54.442Z",
+      "crawledAt": "2026-12-23T22:46:04.409Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -84,7 +84,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T14:28:54.442Z",
+      "validThrough": "2027-02-22T22:46:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://vaudoise.softgarden.io/job/68667023/Data-engineer-confirm%C3%A9-h-f-x-100-?jobDbPVId=291724656&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:54.284Z",
+      "crawledAt": "2026-12-23T22:46:04.246Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -168,7 +168,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T14:28:54.284Z",
+      "validThrough": "2027-02-08T22:46:04.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://vaudoise.softgarden.io/job/60801417/Sachbearbeiter-in-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=291940861&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:54.122Z",
+      "crawledAt": "2026-12-23T22:46:04.083Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -252,7 +252,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T14:28:54.122Z",
+      "validThrough": "2027-02-25T22:46:04.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://vaudoise.softgarden.io/job/53100444/Sachbearbeiter-in-Leistungen-Animalia-Hunde-und-Katzenversicherungen-m-w-d-80-100-?jobDbPVId=292123796&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:53.958Z",
+      "crawledAt": "2026-12-23T22:46:03.918Z",
       "addressLocality": "Suisse",
       "addressCountry": "CH",
       "country": "CH",
@@ -337,7 +337,7 @@
       "addressRegion": "VD",
       "streetAddress": "Suisse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:53.958Z",
+      "validThrough": "2027-01-22T22:46:03.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -371,7 +371,7 @@
       "url": "https://vaudoise.softgarden.io/job/68932881/Actuaire-Vie-%E2%80%93-Pricing-et-D%C3%A9veloppement-de-Produits-FR-DE-ENG-h-f-x-%E2%80%93100-?jobDbPVId=292199747&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:53.744Z",
+      "crawledAt": "2026-12-23T22:46:03.751Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -421,7 +421,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T14:28:53.744Z",
+      "validThrough": "2027-02-22T22:46:03.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +455,7 @@
       "url": "https://vaudoise.softgarden.io/job/67087090/Apprenti-employ%C3%A9-de-commerce-en-assurances-priv%C3%A9es-h-f-x-pour-notre-Agence-de-la-Broye-%C3%A0-Payerne?jobDbPVId=292404102&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:53.584Z",
+      "crawledAt": "2026-12-23T22:46:03.584Z",
       "addressLocality": "Payerne",
       "addressCountry": "CH",
       "country": "CH",
@@ -488,16 +488,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:10:06.756Z",
-      "salaryMin": 57000,
-      "salaryMax": 87500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57000,
-          "maxValue": 87500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
@@ -505,7 +505,7 @@
       "addressRegion": "VD",
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:53.584Z",
+      "validThrough": "2027-01-22T22:46:03.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -539,7 +539,7 @@
       "url": "https://vaudoise.softgarden.io/job/67822787/Mitarbeiter-in-Kundensupport-m-w-d-80-?jobDbPVId=292404117&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:53.398Z",
+      "crawledAt": "2026-12-23T22:46:03.403Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -595,7 +595,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:53.398Z",
+      "validThrough": "2027-01-22T22:46:03.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,7 +629,7 @@
       "url": "https://vaudoise.softgarden.io/job/67854862/Business-Analyst-Senior-h-f-x-80-100-?jobDbPVId=292638972&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:53.239Z",
+      "crawledAt": "2026-12-23T22:46:03.242Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -673,7 +673,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:53.239Z",
+      "validThrough": "2027-01-22T22:46:03.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +707,7 @@
       "url": "https://vaudoise.softgarden.io/job/63140024/Sp%C3%A9cialiste-prestations-cas-complexes-LAA-fran%C3%A7ais-allemand-h-f-x-80-?jobDbPVId=292693897&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:53.072Z",
+      "crawledAt": "2026-12-23T22:46:03.081Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -757,7 +757,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:53.072Z",
+      "validThrough": "2027-01-22T22:46:03.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -791,7 +791,7 @@
       "url": "https://vaudoise.softgarden.io/job/68560997/Comptable-h-f-x-80-100-?jobDbPVId=292694022&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:52.913Z",
+      "crawledAt": "2026-12-23T22:46:02.920Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -841,7 +841,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T14:28:52.913Z",
+      "validThrough": "2027-02-03T22:46:02.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -875,7 +875,7 @@
       "url": "https://vaudoise.softgarden.io/job/68834320/Sp%C3%A9cialiste-M%C3%A9tier-Prestations-Accident-Perte-de-gain-maladie-FR-DE-100-?jobDbPVId=292781137&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:52.756Z",
+      "crawledAt": "2026-12-23T22:46:02.756Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -932,7 +932,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T14:28:52.756Z",
+      "validThrough": "2027-02-17T22:46:02.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -966,7 +966,7 @@
       "url": "https://vaudoise.softgarden.io/job/68201501/Spezialist-in-Leistungen-Krankentaggeld-m-w-d-60-100-?jobDbPVId=292800422&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:52.598Z",
+      "crawledAt": "2026-12-23T22:46:02.593Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1023,7 +1023,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:52.598Z",
+      "validThrough": "2027-01-22T22:46:02.593Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1057,7 +1057,7 @@
       "url": "https://vaudoise.softgarden.io/job/67898452/Senior-Full-Stack-Engineer-Technical-Lead-.NET-Angular-Azure-h-f-x-80-100-?jobDbPVId=292815007&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:52.440Z",
+      "crawledAt": "2026-12-23T22:46:02.428Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1136,7 +1136,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:52.440Z",
+      "validThrough": "2027-01-22T22:46:02.428Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -1171,7 +1171,7 @@
       "url": "https://vaudoise.softgarden.io/job/69283247/Mitarbeiter-in-Support-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=293064347&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:52.275Z",
+      "crawledAt": "2026-12-23T22:46:02.266Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1243,7 +1243,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T14:28:52.275Z",
+      "validThrough": "2027-03-10T22:46:02.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1277,7 +1277,7 @@
       "url": "https://vaudoise.softgarden.io/job/65923194/Senior-Sachbearbeiter-in-Leistungen-Unfall-m-w-d-80%E2%80%93100-?jobDbPVId=293179662&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:52.113Z",
+      "crawledAt": "2026-12-23T22:46:02.103Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1327,7 +1327,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:52.113Z",
+      "validThrough": "2027-01-22T22:46:02.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1361,7 +1361,7 @@
       "url": "https://vaudoise.softgarden.io/job/56620544/Versicherungs-und-Vorsorgeberater-in-m-w-d-100-?jobDbPVId=293179682&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:51.949Z",
+      "crawledAt": "2026-12-23T22:46:01.940Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1407,7 +1407,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:51.949Z",
+      "validThrough": "2027-01-22T22:46:01.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1441,7 +1441,7 @@
       "url": "https://vaudoise.softgarden.io/job/68663223/Apprenti-employ%C3%A9-de-commerce-Service-Administration-h-f-x-?jobDbPVId=293281192&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:51.785Z",
+      "crawledAt": "2026-12-23T22:46:01.776Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1474,16 +1474,16 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:28:53.065Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
@@ -1491,7 +1491,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T14:28:51.785Z",
+      "validThrough": "2027-02-08T22:46:01.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1525,7 +1525,7 @@
       "url": "https://vaudoise.softgarden.io/job/61638467/Conseiller-Conseill%C3%A8re-h-f-x-100-?jobDbPVId=293352637&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:51.623Z",
+      "crawledAt": "2026-12-23T22:46:01.611Z",
       "addressLocality": "Fribourg",
       "addressCountry": "CH",
       "country": "CH",
@@ -1579,7 +1579,7 @@
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:51.623Z",
+      "validThrough": "2027-01-22T22:46:01.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1613,7 +1613,7 @@
       "url": "https://vaudoise.softgarden.io/job/68148426/Juriste-pr%C3%A9voyance-et-LBA-h-f-x-80-100-?jobDbPVId=293483757&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:51.234Z",
+      "crawledAt": "2026-12-23T22:46:01.451Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1672,7 +1672,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:51.234Z",
+      "validThrough": "2027-01-22T22:46:01.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1706,7 +1706,7 @@
       "url": "https://vaudoise.softgarden.io/job/64831661/Gruppenleiter-in-autoexpert-in-Deutschschweiz-m-w-d-80-100-?jobDbPVId=293597858&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:51.076Z",
+      "crawledAt": "2026-12-23T22:46:01.286Z",
       "addressLocality": "Suisse",
       "addressCountry": "CH",
       "country": "CH",
@@ -1756,7 +1756,7 @@
       "addressRegion": "VD",
       "streetAddress": "Suisse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:51.076Z",
+      "validThrough": "2027-01-22T22:46:01.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1790,7 +1790,7 @@
       "url": "https://vaudoise.softgarden.io/job/68764920/Stagiaire-universitaire-HES-Projets-strat%C3%A9giques-RH-h-f-x-%E2%80%93100-?jobDbPVId=293721248&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:50.855Z",
+      "crawledAt": "2026-12-23T22:46:01.089Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1823,16 +1823,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:30:18.691Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -1840,7 +1840,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T14:28:50.855Z",
+      "validThrough": "2027-02-14T22:46:01.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1874,7 +1874,7 @@
       "url": "https://vaudoise.softgarden.io/job/46867204/Chef-Cheffe-de-groupe-des-Architectes-Solutions-IT-h-f-x-80-100-?jobDbPVId=293860783&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:50.686Z",
+      "crawledAt": "2026-12-23T22:46:00.920Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1929,7 +1929,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:50.686Z",
+      "validThrough": "2027-01-22T22:46:00.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1963,7 +1963,7 @@
       "url": "https://vaudoise.softgarden.io/job/67419112/Gruppenleiter-in-Underwriting-Sach-und-Technische-Versicherungen-FR-DE-m-w-d-100-?jobDbPVId=293860818&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:50.499Z",
+      "crawledAt": "2026-12-23T22:46:00.752Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2013,7 +2013,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:50.499Z",
+      "validThrough": "2027-01-22T22:46:00.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2047,7 +2047,7 @@
       "url": "https://vaudoise.softgarden.io/job/68541807/Chef-Cheffe-de-groupe-Assurance-animali%C3%A8re-h-f-x-FR-DE-80-100-?jobDbPVId=293860833&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:50.339Z",
+      "crawledAt": "2026-12-23T22:46:00.587Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2097,7 +2097,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T14:28:50.339Z",
+      "validThrough": "2027-02-02T22:46:00.587Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2131,7 +2131,7 @@
       "url": "https://vaudoise.softgarden.io/job/68561077/Ing%C3%A9nieur-Ing%C3%A9nieure-Syst%C3%A8me-h-f-x-80-100-?jobDbPVId=293860838&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:50.072Z",
+      "crawledAt": "2026-12-23T22:46:00.421Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2181,7 +2181,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T14:28:50.072Z",
+      "validThrough": "2027-02-03T22:46:00.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2215,7 +2215,7 @@
       "url": "https://vaudoise.softgarden.io/job/69484513/Ing%C3%A9nieur-Ing%C3%A9nieure-DevOps-%E2%80%93-Cloud-Enablement?jobDbPVId=293921923&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:49.910Z",
+      "crawledAt": "2026-12-23T22:46:00.259Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2259,7 +2259,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T14:28:49.910Z",
+      "validThrough": "2027-03-17T22:46:00.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2293,7 +2293,7 @@
       "url": "https://vaudoise.softgarden.io/job/69498958/Gruppenleiter-in-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=294034063&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:49.748Z",
+      "crawledAt": "2026-12-23T22:46:00.092Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2343,7 +2343,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T14:28:49.748Z",
+      "validThrough": "2027-03-18T22:46:00.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2377,7 +2377,7 @@
       "url": "https://vaudoise.softgarden.io/job/64140823/Sp%C3%A9cialiste-Prestations-Accident-h-f-x-80-100-?jobDbPVId=294105288&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:49.581Z",
+      "crawledAt": "2026-12-23T22:45:59.930Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2427,7 +2427,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:49.581Z",
+      "validThrough": "2027-01-22T22:45:59.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2461,7 +2461,7 @@
       "url": "https://vaudoise.softgarden.io/job/67853347/Responsable-Portfolio-Management-Office-h-f-x-80-100-?jobDbPVId=294105323&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:49.417Z",
+      "crawledAt": "2026-12-23T22:45:59.766Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2505,7 +2505,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T14:28:49.417Z",
+      "validThrough": "2027-02-18T22:45:59.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2539,7 +2539,7 @@
       "url": "https://vaudoise.softgarden.io/job/67528837/Dienststellenleiter-in-Deutschschweiz-Leistungen-Unfall-m-w-d-80-100-?jobDbPVId=294105388&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:49.255Z",
+      "crawledAt": "2026-12-23T22:45:59.601Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2589,7 +2589,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:49.255Z",
+      "validThrough": "2027-01-22T22:45:59.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2623,7 +2623,7 @@
       "url": "https://vaudoise.softgarden.io/job/69184272/Gestionnaire-sp%C3%A9cialis%C3%A9-en-Vie-individuelle-FR-DE-h-f-x-60-80-?jobDbPVId=294169733&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:48.831Z",
+      "crawledAt": "2026-12-23T22:45:59.433Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2673,7 +2673,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T14:28:48.831Z",
+      "validThrough": "2027-03-04T22:45:59.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2707,7 +2707,7 @@
       "url": "https://vaudoise.softgarden.io/job/67980877/Stagiaire-3+1-Division-principale-Produits-Souscription?jobDbPVId=294243788&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:48.652Z",
+      "crawledAt": "2026-12-23T22:45:59.267Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2740,16 +2740,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:14:08.649Z",
-      "salaryMin": 73000,
-      "salaryMax": 128000,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 128000,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
@@ -2757,17 +2757,17 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T14:28:48.652Z",
+      "validThrough": "2027-03-21T22:45:59.267Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-aa6ac5b66815",
       "slug": "consigliere-consigliere-brokers-m-f-x-100-vaudoise-assurances-lausanne",
       "slugByLocale": {
-        "fr": "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch",
         "it": "consigliere-consigliere-brokers-m-f-x-100-vaudoise-assurances-lausanne",
         "en": "counsellor-counsellor-brokers-m-f-x-100-vaudoise-assurances-lausanne",
-        "de": "berater-berater-broker-m-w-x-100-vaudoise-assurances-lausanne"
+        "de": "berater-berater-broker-m-w-x-100-vaudoise-assurances-lausanne",
+        "fr": "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
       },
       "company": "Vaudoise Assurances",
       "companyKey": "vaudoise",
@@ -2791,7 +2791,7 @@
       "url": "https://vaudoise.softgarden.io/job/69575058/Conseiller-Conseill%C3%A8re-Courtiers-h-f-x-100-?jobDbPVId=294348278&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:48.480Z",
+      "crawledAt": "2026-12-23T22:45:59.099Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2809,6 +2809,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobCategory": "Vendita, commercio e servizio alla clientela",
+      "previousSlugs": [
+        "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+        ],
+        "en": [
+          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+        ],
+        "de": [
+          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-22T21:39:44.114Z",
       "salaryMin": 104500,
       "salaryMax": 183500,
       "salarySource": "estimated",
@@ -2826,23 +2841,8 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T14:28:48.480Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:39:44.114Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
-        ],
-        "en": [
-          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
-        ],
-        "de": [
-          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
-        ]
-      },
-      "previousSlugs": [
-        "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
-      ]
+      "validThrough": "2027-03-22T22:45:59.099Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-eb27d4796bf5",
@@ -2875,7 +2875,7 @@
       "url": "https://vaudoise.softgarden.io/job/68327528/Mitarbeiter-in-Schaden-m-w-d-80-100-?jobDbPVId=294349338&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:48.315Z",
+      "crawledAt": "2026-12-23T22:45:58.935Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2932,16 +2932,16 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T14:28:48.315Z",
+      "validThrough": "2027-01-24T22:45:58.935Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-e033c01bd715",
       "slug": "kv-apprendistato-cfc-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027-vaudoise-assurances-zurich",
       "slugByLocale": {
-        "de": "kv-lehrstelle-efz-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027",
         "it": "kv-apprendistato-cfc-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027-vaudoise-assurances-zurich",
         "en": "commercial-apprenticeship-leading-to-a-federal-vet-diploma-efz-at-vaudoise-assurances-in-zurich-apprenticeship-starts-in",
+        "de": "kv-lehrstelle-efz-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027",
         "fr": "place-d-apprentissage-cfc-en-employe-e-de-commerce-chez-vaudoise-assurances-a-zurich-debut-de-l-apprentissage-en-aout"
       },
       "company": "Vaudoise Assurances",
@@ -2966,7 +2966,7 @@
       "url": "https://vaudoise.softgarden.io/job/69579813/KV-Lehrstelle-EFZ-bei-der-Vaudoise-Versicherungen-In-Z%C3%BCrich-%E2%80%93-Lehrbeginn-August-2027?jobDbPVId=294367323&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:48.141Z",
+      "crawledAt": "2026-12-23T22:45:58.769Z",
       "addressLocality": "Zürich,",
       "addressCountry": "CH",
       "country": "CH",
@@ -2982,9 +2982,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://vaudoise.softgarden.io/job/69579813/KV-Lehrstelle-EFZ-bei-der-Vaudoise-Versicherungen-In-Z%C3%BCrich-%E2%80%93-Lehrbeginn-August-2027?jobDbPVId=294367323&l=it",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "jobCategory": "Amministrazione e segretariato",
       "previousSlugsByLocale": {
         "it": [
@@ -3000,16 +2998,16 @@
       "previousSlugs": [
         "kv-lehrstelle-efz-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027"
       ],
-      "salaryMin": 79000,
-      "salaryMax": 138500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 138500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
@@ -3017,7 +3015,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich,",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T14:28:48.141Z",
+      "validThrough": "2027-03-23T22:45:58.769Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:28:48.141Z"
     },
@@ -3052,7 +3050,7 @@
       "url": "https://vaudoise.softgarden.io/job/67561682/Gestionnaire-de-cas-complexes-LAA-bilingue-fran%C3%A7ais-italien-80-100-h-f-x-?jobDbPVId=294451303&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:28:47.958Z",
+      "crawledAt": "2026-12-23T22:45:58.598Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3104,7 +3102,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:47.958Z",
+      "validThrough": "2027-01-22T22:45:58.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3202,16 +3200,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:37:38.171Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 8400,
+      "salaryMax": 18000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 8400,
+          "maxValue": 18000,
           "unitText": "YEAR"
         }
       },
