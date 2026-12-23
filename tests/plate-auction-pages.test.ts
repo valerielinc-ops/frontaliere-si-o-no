@@ -10,7 +10,8 @@ import { _resetForTests as resetTrafficEvidence, GSC_DEMAND_MIN_IMPRESSED_PATHS,
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { auditPage } from '../scripts/adsense-prereview-audit.mjs';
 import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
-import { PLATE_HUB_HEADING, plateCantonDescription, plateCantonHeading, plateCantonPagedTitle, plateCantonRows, plateCantonTitle, plateDocumentTitle, platePriceSummary, publishedSourceRows } from '../services/plateAuctions/cantonPage';
+import { PLATE_HUB_HEADING, plateCantonDescription, plateCantonHeading, plateCantonPagedTitle, plateCantonRows, plateCantonTitle, plateDocumentTitle, platePriceSummary } from '../services/plateAuctions/cantonPage';
+import { plateSourceStates, publishedSourceRows } from '../services/plateAuctions/sourceStatus';
 
 const tempDirs: string[] = [];
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -672,20 +673,45 @@ describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
       expect(html).toContain(plateCantonDescription(locale, locale === 'it' ? 'Ginevra' : locale === 'en' ? 'Geneva' : locale === 'de' ? 'Genf' : 'Genève', false).slice(-40));
     }
 
-    // The app feeds its listing and summary from the same function, with the snapshot's source states.
-    const sources = Object.values(snapshot.sources) as Array<{ plateCode: string; status: string }>;
-    const auctions = publishedSourceRows(snapshot.auctions as Array<{ sourceKey: string; normalizedPlate: string; auctionStatus: string }>, sources);
-    expect(auctions.map((row) => row.sourceKey)).not.toContain('GE');
-    expect(plateCantonRows(auctions, publishedSourceRows(snapshot.history, sources), 'GE')).toEqual({ current: [], past: [] });
-    // A source that stopped answering is still a verified one.
-    expect(publishedSourceRows([{ sourceKey: 'TI' }], [{ plateCode: 'TI', status: 'degraded' }])).toHaveLength(1);
     expect(platePriceSummary({ locale: 'it', current: [], past: [], source: { status: 'blocked' } })).toEqual([]);
+  });
+
+  it('keeps the rows the registry calls active when the snapshot says the last reading failed', () => {
+    const rootDir = ticinoRoot();
+    const snapshotFile = join(rootDir, 'public', 'data', 'plate-auctions.json');
+    const snapshot = JSON.parse(readFileSync(snapshotFile, 'utf8'));
+    snapshot.sources.ti.status = 'fetch_failed';
+    writeFileSync(snapshotFile, JSON.stringify(snapshot), 'utf8');
+
+    const { html } = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'TI', rootDir });
+    const summary = html.match(/data-plate-price-summary>([^<]*)</)?.[1] || '';
+    expect(summary).toContain('da CHF');
+    expect(summary).toContain('10 set 2026');
+    expect(html).toContain('TI100');
+    const hub = renderPlateAuctionPage({ locale: 'it', view: 'hub', rootDir }).html;
+    expect(hub).toContain('data-canton-status=degraded');
+  });
+
+  it('states one precedence between registry and snapshot', () => {
+    const state = (registry: string, reading?: string) => plateSourceStates(
+      [{ plateCode: 'TI', status: registry }],
+      reading ? [{ plateCode: 'TI', status: reading }] : [],
+    )[0].status;
+    expect(state('active', 'fetch_failed')).toBe('degraded');
+    expect(state('active', 'degraded')).toBe('degraded');
+    expect(state('active', 'blocked')).toBe('blocked');
+    expect(state('blocked', 'active')).toBe('blocked');
+    expect(state('unverified', 'active')).toBe('unverified');
+    expect(state('active')).toBe('active');
+    expect(publishedSourceRows([{ sourceKey: 'TI' }], [{ plateCode: 'TI', status: 'degraded' }])).toHaveLength(1);
+    expect(publishedSourceRows([{ sourceKey: 'TI' }], [{ plateCode: 'TI', status: 'blocked' }])).toHaveLength(0);
   });
 
   it('gives each page of the longest canton names its own title', () => {
     for (const [locale, canton] of [['fr', 'Appenzell Rhodes-Intérieures'], ['fr', 'Appenzell Rhodes-Extérieures'], ['de', 'Appenzell Ausserrhoden']] as const) {
       const title = plateCantonPagedTitle(locale, canton, 12);
       expect(title).toContain('12');
+      expect(title, title).not.toBe(plateCantonTitle(locale, canton));
       expect(title.length, title).toBeLessThanOrEqual(TITLE_MAX_CHARS);
     }
   });

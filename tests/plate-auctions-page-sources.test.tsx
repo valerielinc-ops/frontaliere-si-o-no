@@ -1,17 +1,24 @@
-/** The hydrated plate page shows nothing of a source the listing does not publish. */
+/** The hydrated plate page reads one source state: the registry and the feed together. */
 
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { PlateAuctionsPage } from '@/components/pages/PlateAuctionsPage';
+import { parsePlateAuctionApiSnapshot } from '@/services/plateAuctions/api';
 import { buildPlateAuctionPath } from '@/services/plateAuctions/paths';
 
 const row = (sourceKey: string, plate: string, price: number) => ({
   id: plate.toLowerCase(), sourceKey, canton: sourceKey, platePrefix: sourceKey, normalizedPlate: plate, currentBidChf: price,
-  bidCount: 3, auctionStatus: 'active', dataConfidence: 'partial', officialAuctionUrl: 'https://example.ch/', sourceFetchedAt: '2026-12-20T10:00:00.000Z',
+  bidCount: 3, auctionStatus: 'active', dataConfidence: 'partial', officialAuctionUrl: 'https://example.ch/',
+  sourceFetchedAt: '2026-12-20T10:00:00.000Z', endsAt: '2099-01-05T10:00:00.000Z',
 });
 const source = (plateCode: string, status: string) => ({ canton: plateCode, plateCode, officialUrl: 'https://example.ch/', status, rowCount: 1 });
+
+// The registry calls Ticino active; the feed says its last reading failed.
+vi.mock('@/data/plate-auction-sources-registry.json', () => ({ default: { sources: {
+  ge: { plateCode: 'GE', status: 'blocked' }, gr: { plateCode: 'GR', status: 'active' }, ti: { plateCode: 'TI', status: 'active' },
+} } }));
 
 vi.mock('@/services/i18n', () => ({ useTranslation: () => ({ t: (key: string) => key, locale: 'it' as const }) }));
 
@@ -23,35 +30,66 @@ vi.mock('@/services/plateAuctions/api', async (importActual) => ({
     schema: 1,
     complete: true,
     generatedAt: '2026-12-20T10:00:00.000Z',
-    sources: { ge: source('GE', 'blocked'), gr: source('GR', 'active') },
-    auctions: [row('GE', 'GE100', 4321), row('GR', 'GR100', 800)],
+    sources: {
+      ge: source('GE', 'blocked'),
+      gr: source('GR', 'active'),
+      ti: { ...source('TI', 'fetch_failed'), lastSuccessAt: '2026-12-16T17:13:58.284Z' },
+    },
+    auctions: [row('GE', 'GE100', 4321), row('GR', 'GR100', 800), row('TI', 'TI100', 950)],
     history: [row('GE', 'GE200', 8765)],
-    counts: { active: 1, upcoming: 0, closed: 0, finalsVerified: 0, cantonsWithData: 1 },
+    counts: { active: 3, upcoming: 0, closed: 0, finalsVerified: 0, cantonsWithData: 3 },
   })),
   fetchPlateAuctionEditorialSnapshot: vi.fn(async () => null),
 }));
 
 vi.mock('@/components/shared/AdSenseBanner', () => ({ default: () => null }));
 
-async function open(canton: string) {
-  window.history.pushState({}, '', buildPlateAuctionPath({ locale: 'it', view: 'canton', canton }));
+async function open(path: Parameters<typeof buildPlateAuctionPath>[0]) {
+  window.history.pushState({}, '', buildPlateAuctionPath(path));
   const view = render(<PlateAuctionsPage />);
   await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toBeTruthy());
   return view;
 }
 
-describe('plate auctions page and unpublished sources', () => {
-  it('lists and summarises the rows of a verified source', async () => {
-    const { container, unmount } = await open('GR');
-    expect(screen.getByTestId('plate-canton-summary').textContent).toMatch(/con un prezzo: 1/);
-    expect(container.textContent).toContain('GR100');
+describe('plate auctions page and source states', () => {
+  it('keeps the rows of a source whose last reading failed, and dates that reading', async () => {
+    const { container, unmount } = await open({ locale: 'it', view: 'canton', canton: 'TI' });
+    const summary = screen.getByTestId('plate-canton-summary').textContent;
+    expect(summary).toMatch(/con un prezzo: 1/);
+    expect(summary).toContain('16 dic 2026');
+    expect(container.textContent).toContain('TI100');
     unmount();
   });
 
-  it('neither lists nor summarises a blocked source that still has rows', async () => {
-    const { container, unmount } = await open('GE');
+  it('neither lists, summarises nor counts a blocked source that still has rows', async () => {
+    const canton = await open({ locale: 'it', view: 'canton', canton: 'GE' });
     expect(screen.queryByTestId('plate-canton-summary')).toBeNull();
-    expect(container.textContent).not.toMatch(/GE100|GE200|4.?321|8.?765/);
+    expect(canton.container.textContent).not.toMatch(/GE100|GE200|4.?321|8.?765/);
+    canton.unmount();
+    const hub = await open({ locale: 'it' });
+    // Active auctions: GR and TI, not GE; two cantons with data.
+    expect(screen.getByLabelText('Riepilogo aste').textContent).toMatch(/^2Aste attive0Finali certificate2 \/ 26/);
+    hub.unmount();
+  });
+
+  it('keeps the page of a blocked plate as dated readings, never as a running auction', async () => {
+    const { container, unmount } = await open({ locale: 'it', view: 'detail', canton: 'GE', plate: 'GE100' });
+    const text = container.textContent || '';
+    expect(text).toContain('GE100');
+    expect(text).toContain('Non verificato');
+    expect(text).not.toContain('Dati live');
+    expect(text).not.toContain('2099');
+    expect(screen.getByText('Andamento delle letture')).toBeTruthy();
+    expect(text).toContain('20 dic 2026');
     unmount();
+  });
+
+  it('reads a status outside the vocabulary as degraded instead of dropping the source', () => {
+    const entry = {
+      canton: 'Ticino', plateCode: 'TI', officialUrl: 'https://example.ch/', accessMethod: 'html-scrape', fetchFrequency: 'PT6H',
+      timezone: 'Europe/Zurich', parserVersion: '1', rateLimit: 'x', termsOfUse: 'x', owner: 'x', status: 'fetch_failed', rowCount: 1,
+    };
+    const parsed = parsePlateAuctionApiSnapshot({ schema: 1, generatedAt: '2026-12-20T10:00:00.000Z', sources: { ti: entry }, auctions: [] });
+    expect(parsed.sources.ti.status).toBe('degraded');
   });
 });

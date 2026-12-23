@@ -143,21 +143,6 @@ export interface PlateSnapshotRow extends PlatePriceRow {
   sourceFetchedAt?: string;
 }
 
-/**
- * Rows of verified sources only: the one rule of the listing, the price summary
- * and the meta description, on the static page and in the app. `degraded` is a
- * verified source whose last reading failed: its rows stay, with that reading
- * dated. `blocked`, `no-public-auction` and `not-discovered` show nothing, even
- * when the snapshot still holds rows of theirs.
- */
-export function publishedSourceRows<Row extends { sourceKey?: string; platePrefix?: string }>(
-  rows: readonly Row[],
-  sources: ReadonlyArray<{ plateCode: string; status?: string }>,
-): Row[] {
-  const published = new Set(sources.filter((source) => source.status === 'active' || source.status === 'degraded').map((source) => source.plateCode.toUpperCase()));
-  return rows.filter((row) => published.has(String(row.sourceKey || row.platePrefix).toUpperCase()));
-}
-
 const isOpen = (row: PlateSnapshotRow, now: number): boolean => ['active', 'upcoming'].includes(row.auctionStatus)
   && (!row.endsAt || !Number.isFinite(Date.parse(row.endsAt)) || Date.parse(row.endsAt) > now);
 
