@@ -216,7 +216,9 @@ describe('segreti: solo le chiavi che il codice legge', () => {
       expect(listed.has(unrelated), unrelated).toBe(false);
     }
     // Quelli del canale, invece, ci sono: senza provider il cascade non invia.
-    for (const needed of ['MAILEROO_API_KEY', 'MAILGUN_API_KEY', 'RESEND_API_KEY', 'NEWSLETTER_SECRET', 'ENABLE_JOB_ALERTS']) {
+    for (const needed of ['MAILEROO_API_KEY', 'MAILGUN_API_KEY', 'RESEND_API_KEY', 'NEWSLETTER_SECRET', 'ENABLE_JOB_ALERTS',
+      // Read by autologinCode.js from an injected env: without them codes never expire.
+      'NEWSLETTER_AC_SCHEME', 'NEWSLETTER_AC_TTL_DAYS', 'NEWSLETTER_AC_LEGACY_SUNSET']) {
       expect(listed.has(needed), needed).toBe(true);
     }
   });

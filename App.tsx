@@ -268,6 +268,7 @@ import {
  promptOneTap,
  cancelOneTap,
  getAuthEmail,
+ getRestoredAuthUser,
  eagerAuth,
  renderGoogleButtonWithReadiness,
  signInWithCustomAuthToken,
@@ -285,6 +286,7 @@ import {
  claimNewsletterAutologinAttempt,
  newsletterAutologinAttemptKey,
 } from '@/services/newsletterAutologinSignal';
+import { decideAutologinSession } from '@/services/newsletterAutologinSession';
 import { claimOneTapPrompt, ONETAP_PENDING_KEY, ONETAP_PROMPTED_KEY } from '@/services/oneTapPromptGate';
 import { loadStoredUserProfile } from '@/services/userProfileStorage';
 import { subscribeReaderEntitlement } from '@/services/readerEntitlement';
@@ -907,6 +909,15 @@ const App: React.FC = () => {
  if (!attemptKey) return;
  claimedAttemptKey = attemptKey;
  const autologinAttempt = claimNewsletterAutologinAttempt(attemptKey, async () => {
+  if (!assistedApplicationOrderId && !applicationConciergeServiceId) {
+   const session = decideAutologinSession({
+    pathname: url.pathname,
+    currentUser: await getRestoredAuthUser(),
+    linkEmail: email,
+    code: autologinCode,
+   });
+   if (session !== 'exchange') return session;
+  }
   let user = null;
   if (autologinCode) {
    // New flow: exchange HMAC code for a fresh custom token via Cloud Function
@@ -931,7 +942,9 @@ const App: React.FC = () => {
  }
 
  const user = await autologinAttempt.promise;
- if (autologinAttempt.owner) {
+ if (autologinAttempt.owner && (user === 'kept_session' || user === 'already_signed_in')) {
+  Analytics.trackUIInteraction('newsletter', 'autologin', autologinCode ? 'hmac_code' : 'legacy_token', user);
+ } else if (autologinAttempt.owner) {
   // The outcome is telemetry-only and must not be dropped when the effect's
   // component is remounted while Firebase finishes the auth exchange. The
   // single-flight claim above prevents duplicate terminal markers.

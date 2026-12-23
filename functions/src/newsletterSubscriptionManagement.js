@@ -819,11 +819,15 @@ export async function handleSubscriptionManagement({ action, email, token, local
   }
   uid = owner.uid;
  } else {
+  // A v1 code is dated and expires, so opening it is a current possession check
+  // of the address. A legacy code never expires and proves nothing about today.
+  const provesAddress = verdict.scheme === 'v1';
   try {
    const userRecord = await getAuth().getUserByEmail(normalizedEmail);
    uid = userRecord.uid;
+   if (provesAddress) await markEmailVerifiedAfterLinkClick(userRecord);
   } catch {
-   const newUser = await getAuth().createUser({ email: normalizedEmail, emailVerified: true });
+   const newUser = await getAuth().createUser({ email: normalizedEmail, emailVerified: provesAddress });
    uid = newUser.uid;
   }
  }

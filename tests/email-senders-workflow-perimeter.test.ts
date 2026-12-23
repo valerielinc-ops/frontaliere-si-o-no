@@ -67,13 +67,16 @@ interface SenderPerimeter {
 
 const UNRELATED = ['GITHUB_PAT', 'LINKEDIN_ACCESS_TOKEN', 'TIKTOK_ACCESS_TOKEN', 'FB_PAGE_ACCESS_TOKEN'];
 
+/** autologinCode.js reads these from an injected env, which the scan below cannot see. */
+const AUTOLOGIN_POLICY = ['NEWSLETTER_AC_SCHEME', 'NEWSLETTER_AC_TTL_DAYS', 'NEWSLETTER_AC_LEGACY_SUNSET'];
+
 const SENDERS: SenderPerimeter[] = [
   {
     name: 'company-alerts',
     workflow: 'send-company-alerts.yml',
     jobId: 'send-company-alerts',
     entryPoints: ['scripts/assemble-jobs-dataset.mjs', 'scripts/send-company-alerts.mjs'],
-    mustList: ['ENABLE_JOB_ALERTS', 'NEWSLETTER_SECRET', 'MAILEROO_API_KEY', 'RESEND_API_KEY'],
+    mustList: [...AUTOLOGIN_POLICY, 'ENABLE_JOB_ALERTS', 'NEWSLETTER_SECRET', 'MAILEROO_API_KEY', 'RESEND_API_KEY'],
     mustNotList: [...UNRELATED, 'GEMINI_API_KEY', 'GROQ_API_KEY'],
   },
   {
@@ -81,7 +84,7 @@ const SENDERS: SenderPerimeter[] = [
     workflow: 'send-saved-jobs-digest.yml',
     jobId: 'send-digest',
     entryPoints: ['scripts/assemble-jobs-dataset.mjs', 'scripts/send-saved-jobs-digest.mjs'],
-    mustList: ['NEWSLETTER_SECRET', 'MAILEROO_API_KEY', 'RESEND_API_KEY'],
+    mustList: [...AUTOLOGIN_POLICY, 'NEWSLETTER_SECRET', 'MAILEROO_API_KEY', 'RESEND_API_KEY'],
     mustNotList: [...UNRELATED, 'GEMINI_API_KEY', 'GROQ_API_KEY', 'RESEND_WEBHOOK_SECRET'],
   },
   {
@@ -90,7 +93,7 @@ const SENDERS: SenderPerimeter[] = [
     jobId: 'drip',
     entryPoints: ['scripts/send-onboarding-drip.mjs'],
     extraKeysNotNeededFrom: ['functions/src/newsletterResendWebhookCore.js'],
-    mustList: ['NEWSLETTER_SECRET', 'NEWSLETTER_FROM', 'MAILEROO_API_KEY', 'PER_USER_SEND_TIME'],
+    mustList: [...AUTOLOGIN_POLICY, 'NEWSLETTER_SECRET', 'NEWSLETTER_FROM', 'MAILEROO_API_KEY', 'PER_USER_SEND_TIME'],
     mustNotList: [...UNRELATED, 'GEMINI_API_KEY', 'GROQ_API_KEY'],
   },
   {
@@ -99,7 +102,7 @@ const SENDERS: SenderPerimeter[] = [
     jobId: 'follow-ups',
     entryPoints: ['scripts/newsletter-confirmation-followups.mjs'],
     extraKeysNotNeededFrom: ['functions/src/newsletterResendWebhookCore.js'],
-    mustList: ['NEWSLETTER_SECRET', 'MAILEROO_API_KEY'],
+    mustList: [...AUTOLOGIN_POLICY, 'NEWSLETTER_SECRET', 'MAILEROO_API_KEY'],
     mustNotList: [...UNRELATED, 'GEMINI_API_KEY', 'GROQ_API_KEY'],
   },
   {
@@ -108,7 +111,7 @@ const SENDERS: SenderPerimeter[] = [
     jobId: 'dormant-winback',
     entryPoints: ['scripts/newsletter-winback-campaign.mjs'],
     extraKeysNotNeededFrom: ['functions/src/newsletterResendWebhookCore.js'],
-    mustList: ['NEWSLETTER_SECRET', 'NEWSLETTER_FROM', 'MAILEROO_API_KEY'],
+    mustList: [...AUTOLOGIN_POLICY, 'NEWSLETTER_SECRET', 'NEWSLETTER_FROM', 'MAILEROO_API_KEY'],
     mustNotList: [...UNRELATED, 'GEMINI_API_KEY', 'GROQ_API_KEY'],
   },
   {
@@ -140,7 +143,7 @@ const SENDERS: SenderPerimeter[] = [
       '.github/actions/setup-omniroute/action.yml',
       '.github/actions/setup-claude-haiku-fallback/action.yml',
     ],
-    mustList: ['NEWSLETTER_SECRET', 'MAILEROO_API_KEY', 'OMNIROUTE_PROVIDERS_JSON', 'ENABLE_OMNIROUTE_FALLBACK',
+    mustList: [...AUTOLOGIN_POLICY, 'NEWSLETTER_SECRET', 'MAILEROO_API_KEY', 'OMNIROUTE_PROVIDERS_JSON', 'ENABLE_OMNIROUTE_FALLBACK',
       'ENABLE_CODEX_ARTICLE_FALLBACK', 'NEWSLETTER_CAMPAIGN_CONTENT_FREEZE', 'NEWSLETTER_RESUME_RECEIPT_SCAN'],
     mustNotList: UNRELATED,
     maxTimeoutMinutes: 360,

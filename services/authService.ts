@@ -168,6 +168,12 @@ function getAuthInstance(): any {
  return _auth;
 }
 
+/** The session Firebase restored in this browser (after authStateReady), or null. */
+export async function getRestoredAuthUser(): Promise<any | null> {
+ await ensureFirebaseAuth();
+ return getAuthInstance()?.currentUser ?? null;
+}
+
 // ─── User Profile Persistence ────────────────────────────────
 
 function authProviderSourceChannel(provider: string): string {

@@ -1446,19 +1446,10 @@ function buildAlertEmail(
 
   // ── Two wrappers, because two kinds of destination (#5725) ────────────────
   //
-  // Both add the campaign parameters. Only one can add the `ne`/`ac` autologin
-  // pair, and which one it is no longer depends on this file: the shared builder
-  // consults its own fail-closed allowlist and ignores anything it does not
-  // recognise. `wrapJobUrl` is the single opt-out, and it carries its reason.
-  //
-  // JOB DETAIL PAGES ARE NOT PUBLIC, which is the correction #5725's own count
-  // needs. components/community/JobBoard.tsx gates the detail view on
-  // `hasAccess = isLoggedIn || emailAccessGranted || isCrawlerVisitor` and
-  // returns the sign-in gate otherwise; the same component holds a skeleton
-  // while `newsletterAutologinInFlight` is true so the gate never flashes for a
-  // reader arriving from one of these very links. Strip the credential here and
-  // every recipient meets a login wall on the job the email exists to show them.
-  // So the ten cards keep it, deliberately and in writing.
+  // Both add the campaign parameters; the shared builder's fail-closed allowlist
+  // decides which links also carry the `ne`/`ac` autologin pair. Job pages and
+  // listings are in it. `wrapJobUrl` additionally declares its cards gated, so a
+  // card whose URL falls outside the job-board sections keeps the pair too.
   const wrapPublicUrl = (rawUrl) => makeAuthenticatedUrl(rawUrl, alert.email, autologinCode, alertUtm);
   const wrapJobUrl = (rawUrl) => makeAuthenticatedUrl(rawUrl, alert.email, autologinCode, {
     ...alertUtm,
@@ -1471,9 +1462,8 @@ function buildAlertEmail(
   // Inside the perimeter by destination (`newsletter-preferences`), so it needs
   // no declaration: it is the one link #5725 leaves untouched.
   const manageUrl = wrapPublicUrl(`${preferencesUrl}&${utmBase}`);
-  // The Switzerland-wide board LANDING, not a listing: a public results page
-  // that renders identically signed out. Out of the perimeter — it keeps utm_*
-  // and loses the credential.
+  // The Switzerland-wide board: in the perimeter, its listings sit behind the
+  // same sign-in gate.
   const allJobsUrl = wrapPublicUrl(`${BASE_URL}${localizedJobBoardPath}/?${utmBase}`);
 
   const jobCards = shownJobs.map((job, i) => {

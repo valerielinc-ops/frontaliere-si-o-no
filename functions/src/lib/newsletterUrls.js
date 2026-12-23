@@ -48,8 +48,13 @@
  *    process.env read; when omitted, behavior is byte-identical to the
  *    original process.env-only implementation.
  */
+import { createRequire } from 'node:module';
+
 import { mintAutologinCode } from './autologinCode.js';
 import { mintNewsletterActionToken, normalizeEmail, TOKEN_SCOPES } from './newsletterActionToken.js';
+
+// Same runtime copy of data/canton-url-slugs.json that jobBoardUrlCanton.js reads.
+const CANTON_URL_SLUGS = createRequire(import.meta.url)('./cantonUrlSlugs.json');
 
 // Canonical prod domain (no www) — matches BASE_URL in send-newsletter.mjs.
 const BASE_URL = 'https://frontaliereticino.ch';
@@ -271,17 +276,10 @@ export function shouldWrapAuthenticatedHref(rawHref) {
  * denylist a NEW page was born carrying the credential and someone had to
  * notice; with the allowlist it is born without one and someone has to decide.
  *
- * `sessionGated` exists because one class of destination genuinely needs the
- * session and cannot be recognised from its path here: a job DETAIL page. It
- * sits behind `hasAccess` in components/community/JobBoard.tsx
- * (`isLoggedIn || emailAccessGranted || isCrawlerVisitor`), and its own render
- * path holds a skeleton while an autologin exchange is in flight precisely so
- * the sign-in gate never flashes for a reader arriving from an alert. Its URL
- * is `<locale>/<canton job-board section>/<slug>`, and the 26x4 section table
- * lives in data/canton-url-slugs.json — unreachable from functions/ (no
- * bundler, no repo-root reads, the same boundary that put PREFERENCES_SLUG
- * below in this file as a runtime copy). The senders that build those links
- * DO know what they are building, so they say so.
+ * `sessionGated` exists for a link whose destination needs the session but
+ * cannot be recognised from its path: the sender knows what it is building, so
+ * it says so. Job listings and job pages no longer need it — they are in the
+ * allowlist since the sign-in gate hides them from a signed-out reader.
  *
  * `ne`/`ac` are deliberately short: Mailgun silently drops click tracking for
  * href values >= 1000 characters.
@@ -348,9 +346,12 @@ export function makeAuthenticatedUrl(
     // address in a query string that the provider's click log, Cloud Run's
     // request log (#5746) and every scanner keep verbatim, in exchange for
     // nothing: no page reads `ne` without a credential beside it
-    // (services/newsletterAutologinSignal.ts needs both).
-    url.searchParams.set('ne', String(email || '').toLowerCase());
-    if (code) url.searchParams.set('ac', code);
+    // (services/newsletterAutologinSignal.ts needs both). So a recipient who
+    // turned autologin off (a null code) gets neither.
+    if (code) {
+      url.searchParams.set('ne', String(email || '').toLowerCase());
+      url.searchParams.set('ac', code);
+    }
   }
   // Job alerts and the weekly newsletter pass their own explicit taxonomy and
   // preserve a non-empty utm_medium already present on the destination. Legacy
@@ -396,7 +397,8 @@ export function makeAuthenticatedUrl(
  * @param {string} email
  * @param {{secret?: string, utmSource?: string|null, utmMedium?: string,
  *   utmCampaign?: string|null, preserveExistingUtmMedium?: boolean,
- *   scheme?: 'legacy'|'v1'}} [opts]
+ *   scheme?: 'legacy'|'v1', autologin?: boolean}} [opts] `autologin: false`
+ *   keeps the attribution and mints nothing (the recipient turned it off).
  * @returns {string}
  */
 export function wrapAuthenticatedHrefs(
@@ -409,10 +411,11 @@ export function wrapAuthenticatedHrefs(
     utmCampaign,
     preserveExistingUtmMedium = false,
     scheme,
+    autologin = true,
   } = {},
 ) {
   if (!html || !email) return html;
-  const autologinCode = generateAutologinCode(email, { secret, scheme });
+  const autologinCode = autologin ? generateAutologinCode(email, { secret, scheme }) : null;
   return html.replace(/href="([^"]+)"/g, (whole, rawHref) => {
     const href = rawHref.replace(/&amp;/g, '&');
     // isOwnRewritableHref, not shouldWrapAuthenticatedHref: this decides whether
@@ -505,8 +508,8 @@ export function makePreferencesUrl(email, locale, { secret, scheme, policy, now,
 // exactly one question: DOES THIS DESTINATION DO SOMETHING DIFFERENT FOR A
 // SIGNED-IN READER? Every entry answers it in its own `why`, and every `why`
 // names the code that proves it. A destination whose answer is "it renders the
-// same either way" — an article, a search page, a canton hub, a job-board
-// landing, the home page — belongs outside, however central it is to the email.
+// same either way" — an article, a calculator, a comparator, the home page —
+// belongs outside, however central it is to the email.
 //
 // The table is data on purpose. #5725 asks for "la lista dei percorsi
 // autenticati come dato esplicito e non come effetto collaterale di una regex",
@@ -537,6 +540,23 @@ export const FOLLOWED_COMPANIES_SLUG = {
   de: 'gefolgte-unternehmen',
   fr: 'entreprises-suivies',
 };
+
+/**
+ * The job-board section segments of each locale: one per canton group plus the
+ * Switzerland-wide aggregate. Parity with the site's own resolver is asserted in
+ * tests/newsletter-autologin-perimeter.test.ts.
+ */
+const JOB_BOARD_SECTIONS = Object.freeze(Object.fromEntries(
+  [['it', 'cerca-lavoro-'], ['en', 'find-jobs-'], ['de', 'jobs-in-'], ['fr', 'trouver-emploi-']]
+    .map(([locale, prefix]) => [locale, new Set([
+      ...Object.values(CANTON_URL_SLUGS.cantons).map(
+        (canton) => `${locale === 'de' ? canton.dePrefix || prefix : prefix}${canton[locale]}`,
+      ),
+      `${prefix}${CANTON_URL_SLUGS.aggregate[locale]}`,
+      // The German Ticino board keeps its historical «jobs-im-» preposition.
+      ...(locale === 'de' ? ['jobs-im-tessin'] : []),
+    ])]),
+));
 
 /** Path segments, lowercased, empties dropped. */
 function pathSegments(pathname) {
@@ -589,6 +609,19 @@ export const AUTOLOGIN_DESTINATIONS = Object.freeze([
       + '#5685 and #5725 both name as legitimately needing the credential, and the one '
       + 'link in a job alert (send-job-alerts.mjs, `manageUrl`) that keeps it.',
     matches: (url) => Object.values(PREFERENCES_SLUG).includes(lastSegment(url.pathname)),
+  }),
+  Object.freeze({
+    id: 'job-board',
+    why:
+      'components/community/JobBoard.tsx shows the sign-in form instead of the listing '
+      + 'and of the «Candidati» button when hasAccess is false, on a job page and on the '
+      + 'listings that lead to it. Every page under a canton job-board section, or the '
+      + 'Switzerland-wide one, is therefore different for a signed-in reader.',
+    matches: (url) => {
+      const segments = pathSegments(url.pathname);
+      const locale = LOCALE_PREFIXES.has(segments[0]) ? segments.shift() : 'it';
+      return JOB_BOARD_SECTIONS[locale].has(segments[0]);
+    },
   }),
   Object.freeze({
     id: 'followed-companies',

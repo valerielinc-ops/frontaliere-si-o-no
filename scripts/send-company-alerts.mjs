@@ -1712,6 +1712,7 @@ export async function resolveSendableRecipients(db, alerts, { newJobs, allJobs, 
     representativeAlertByEmail.set(recipient, alertsByRecipient.get(recipient)[0]);
   }
   const consentByEmail = new Map();
+  const autologinDisabled = new Set();
   for (let i = 0; i < consentCandidates.length; i += CONSENT_LOOKUP_CHUNK_SIZE) {
     const chunk = consentCandidates.slice(i, i + CONSENT_LOOKUP_CHUNK_SIZE);
     try {
@@ -1722,6 +1723,7 @@ export async function resolveSendableRecipients(db, alerts, { newJobs, allJobs, 
       const snaps = await db.getAll(...refs);
       chunk.forEach((e, idx) => {
         const [nlDoc, jaDoc] = snaps.slice(idx * 2, idx * 2 + 2);
+        if (nlDoc?.data()?.autologin_enabled === false) autologinDisabled.add(e);
         consentByEmail.set(e, classifyRecipientConsent(
           nlDoc && { exists: nlDoc.exists, data: nlDoc.data() },
           jaDoc && { exists: jaDoc.exists, data: jaDoc.data() },
@@ -1774,6 +1776,7 @@ export async function resolveSendableRecipients(db, alerts, { newJobs, allJobs, 
     deferredDeliveryWrites,
     suppressionCounts,
     consentCandidates,
+    autologinDisabled,
   };
 }
 
@@ -1910,6 +1913,7 @@ async function main() {
     deferredDeliveryWrites,
     suppressionCounts,
     consentCandidates,
+    autologinDisabled,
   } = resolved;
   if (suppressionCounts.suppress > 0) {
     console.log(`   🚫 Suppressed (known stop state): ${suppressionCounts.suppress} alert(s) skipped`);
@@ -1989,26 +1993,21 @@ async function main() {
     // in German would be worse than picking the language of the employer whose
     // job triggered the send.
     const locale = headline.locale;
-    const autologinCode = generateAutologinCode(recipient);
+    const autologinCode = autologinDisabled.has(recipient) ? null : generateAutologinCode(recipient);
     const companyAlertUtm = {
       utmSource: COMPANY_ALERT_TEMPLATE_ID,
       utmMedium: 'email',
       utmCampaign: `alert_${headline.alert.id}`,
     };
-    // Two decorators, one perimeter (#5725). Both add the campaign parameters;
-    // only `wrapJobUrl` can add the `ne`/`ac` autologin pair, and only because
-    // it says why. The shared builder is fail-closed: anything it does not
-    // recognise as a session-gated destination comes back with utm_* and no
-    // credential, so `wrapUrl` needs no argument to be safe — it is safe by
-    // default, which is the change.
+    // Two decorators, one perimeter (#5725). The shared builder's fail-closed
+    // allowlist decides which links carry `ne`/`ac`: job pages and listings are
+    // in it, the company hub is not. `wrapJobUrl` additionally declares its
+    // cards gated, so a card with a URL outside the job board keeps the pair.
     const wrapUrl = (raw) => makeAuthenticatedUrl(raw, recipient, {
       autologinCode,
       ...companyAlertUtm,
       preserveExistingUtmMedium: true,
     });
-    // A job DETAIL page is not public: components/community/JobBoard.tsx swaps
-    // the listing for the sign-in gate when `hasAccess` is false. The company
-    // HUB above is, and loses the credential.
     const wrapJobUrl = (raw) => makeAuthenticatedUrl(raw, recipient, {
       autologinCode,
       ...companyAlertUtm,
