@@ -55,6 +55,10 @@ const SiteSearch = lazyRetry(() => import('@/components/shared/SiteSearch'));
 const WhatsNewModal = React.lazy(() => import('@/components/community/WhatsNewModal'));
 const WhatsNewBellLazy = React.lazy(() => import('@/components/community/WhatsNewModal').then(m => ({ default: m.WhatsNewBell })));
 
+// Voce «Lavoro» del menu principale (desktop e barra mobile). Il primo livello ha
+// al massimo sei voci: Statistiche, la sezione meno visitata, vive nel footer.
+const JOBS_NAV_LABEL: Record<Locale, string> = { it: 'Lavoro', en: 'Jobs', de: 'Jobs', fr: 'Emploi' };
+
 // ── SafeLazy ────────────────────────────────────────────────────────────────
 // Wraps a NON-CRITICAL lazy widget (popups, ad rails, footer chrome) so a
 // chunk-load failure or render error degrades the widget to `fallback`
@@ -62,10 +66,6 @@ const WhatsNewBellLazy = React.lazy(() => import('@/components/community/WhatsNe
 // top-level ErrorBoundary and blanking the whole page. Suspense lives INSIDE the
 // boundary so both the pending promise and the eventual reject are contained.
 // NEVER use for primary page content — that must surface real errors to the user.
-// Voce «Lavoro» del menu principale (desktop e barra mobile). Il primo livello ha
-// al massimo sei voci: Statistiche, la sezione meno cercata, vive nel footer.
-const JOBS_NAV_LABEL: Record<Locale, string> = { it: 'Lavoro', en: 'Jobs', de: 'Jobs', fr: 'Emploi' };
-
 function SafeLazy({ boundary, fallback = null, children }: { boundary: string; fallback?: React.ReactNode; children: React.ReactNode }) {
   return (
     <SilentErrorBoundary boundary={boundary}>

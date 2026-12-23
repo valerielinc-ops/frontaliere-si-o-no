@@ -1794,8 +1794,8 @@ function buildHomepageDirectoryHubsBlock(locale: HpSeoLocale): string {
 // entries went to depth 5 with it. Run 31342536200, issue #5428.
 export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: string; label: string }>>> = {
  it: Object.freeze([
+ { href: SECTION_LEGACY_TI_PATH.it, label: 'Lavoro' },
  { href: '/', label: 'Simulatore Fiscale' },
- { href: SECTION_LEGACY_TI_PATH.it, label: 'Lavoro in Ticino' },
  { href: '/compara-servizi/', label: 'Confronta Servizi' },
  { href: PHARMACY_HUB_PATH.it, label: 'Farmacie e turni' },
  { href: PHARMACY_DUTY_HUB_PATH.it, label: 'Farmacie di turno' },
@@ -1818,8 +1818,8 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  { href: '/en/privacy/', label: 'Privacy Policy' },
  ]),
  en: Object.freeze([
+ { href: SECTION_LEGACY_TI_PATH.en, label: 'Jobs' },
  { href: '/en/', label: 'Tax Simulator' },
- { href: SECTION_LEGACY_TI_PATH.en, label: 'Jobs in Ticino' },
  { href: '/en/service-comparison/', label: 'Compare Services' },
  { href: PHARMACY_HUB_PATH.en, label: 'Pharmacies and duties' },
  { href: PHARMACY_DUTY_HUB_PATH.en, label: 'On-duty pharmacies' },
@@ -1838,8 +1838,8 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  { href: '/en/privacy/', label: 'Privacy Policy' },
  ]),
  de: Object.freeze([
+ { href: SECTION_LEGACY_TI_PATH.de, label: 'Jobs' },
  { href: '/de/', label: 'Steuersimulator' },
- { href: SECTION_LEGACY_TI_PATH.de, label: 'Jobs im Tessin' },
  { href: '/de/service-vergleich/', label: 'Dienste Vergleichen' },
  { href: PHARMACY_HUB_PATH.de, label: 'Apotheken und Notdienst' },
  { href: PHARMACY_DUTY_HUB_PATH.de, label: 'Notdienst-Apotheken' },
@@ -1858,8 +1858,8 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  { href: '/en/privacy/', label: 'Privacy Policy' },
  ]),
  fr: Object.freeze([
+ { href: SECTION_LEGACY_TI_PATH.fr, label: 'Emploi' },
  { href: '/fr/', label: 'Simulateur Fiscal' },
- { href: SECTION_LEGACY_TI_PATH.fr, label: 'Emploi au Tessin' },
  { href: '/fr/comparaison-services/', label: 'Comparer les Services' },
  { href: PHARMACY_HUB_PATH.fr, label: 'Pharmacies et gardes' },
  { href: PHARMACY_DUTY_HUB_PATH.fr, label: 'Pharmacies de garde' },

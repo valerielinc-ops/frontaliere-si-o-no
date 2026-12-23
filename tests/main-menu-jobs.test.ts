@@ -37,7 +37,9 @@ describe('static main menu', () => {
 
   it.each(['it', 'en', 'de', 'fr'] as const)('the %s static nav links the job hub of its language', (locale) => {
     const href = buildPath({ activeTab: 'job-board' }, locale);
-    expect(NAV_LABELS[locale][1].href).toBe(href);
+    // First entry and same label as the app menu.
+    const label = { it: 'Lavoro', en: 'Jobs', de: 'Jobs', fr: 'Emploi' }[locale];
+    expect(NAV_LABELS[locale][0]).toEqual({ href, label });
     expect(injectLocaleMainNav(SHELL, locale)).toContain(`href="${href}"`);
   });
 
