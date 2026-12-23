@@ -195,6 +195,25 @@ describe('a Google sign-in from a job gate is counted once', () => {
     expect(successes()).toEqual([]);
   });
 
+  it('not after the visitor closed the gate', async () => {
+    const page = await loadPage();
+    page.auth.saveAuthJobContext(gate);
+    page.auth.markAuthJobGateDismissed();
+    // The job stays with the visitor: the profile of a later sign-in reads it.
+    expect(JSON.parse(window.sessionStorage.getItem('auth_job_context')!)).toMatchObject(gate);
+    await gisCredential(page, 'user');
+    expect(successes()).toEqual([]);
+  });
+
+  it('but from a gate opened after a closed one', async () => {
+    const page = await loadPage();
+    page.auth.saveAuthJobContext(gate);
+    page.auth.markAuthJobGateDismissed();
+    page.auth.saveAuthJobContext(gate);
+    await gisCredential(page, 'btn');
+    expect(successes()).toEqual([expect.objectContaining(expected)]);
+  });
+
   it('not away from the job board, and not without a gate', async () => {
     const page = await loadPage();
     page.auth.saveAuthJobContext(gate);

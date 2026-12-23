@@ -1159,6 +1159,8 @@ export interface AuthJobContext {
  surface?: 'inline' | 'modal' | 'expired' | 'orphan' | 'bridge' | 'unknown';
  variant?: string;
  experimentId?: string;
+ /** The visitor closed the gate that saved this: a later sign-in is not its own. */
+ gateDismissed?: boolean;
 }
 
 /** Save job context before an OAuth redirect so the callback can enrich the newsletter subscription. */
@@ -1182,6 +1184,15 @@ function peekAuthJobContext(): AuthJobContext | null {
 }
 
 /**
+ * The visitor closed the gate. The context stays, for the profile of a later
+ * sign-in, but no longer counts that sign-in as the gate's.
+ */
+export function markAuthJobGateDismissed(): void {
+ const context = peekAuthJobContext();
+ if (context) saveAuthJobContext({ ...context, gateDismissed: true });
+}
+
+/**
  * Count a Google sign-in started from a job gate in the job_auth funnel, like
  * the LinkedIn callback in App.tsx. Only the two ways in that nothing awaits
  * come here: the GIS credential (rendered button, One Tap) and the redirect
@@ -1197,7 +1208,7 @@ function trackGoogleJobGateSignIn(
  pathname: string,
 ): void {
  // A context left in the tab by a gate does not make a sign-in elsewhere its own.
- if (!context || !isJobBoardSectionPathname(pathname)) return;
+ if (!context || context.gateDismissed || !isJobBoardSectionPathname(pathname)) return;
  const email = getAuthEmail(user);
  const surface: NonNullable<AuthJobContext['surface']> = context.surface || 'unknown';
  const funnel = {

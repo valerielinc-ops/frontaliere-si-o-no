@@ -140,6 +140,9 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  // The scroll restore retries for 2 s until the visitor acts: jsdom never
+  // scrolls, so without this it would run into the next test.
+  window.dispatchEvent(new Event('keydown'));
   delete gateWindow.__ftOfferwallGate;
   vi.unstubAllGlobals();
   vi.restoreAllMocks();

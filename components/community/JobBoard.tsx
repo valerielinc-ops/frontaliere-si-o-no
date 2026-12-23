@@ -296,7 +296,7 @@ import {
 } from '@/services/adExperiment';
 import type { InfeedAdVariant } from '@/services/adExperiment';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { eagerAuth, getAuthEmail, promptOneTap, renderGoogleButton, signInWithLinkedIn, saveAuthJobContext } from '@/services/authService';
+import { eagerAuth, getAuthEmail, promptOneTap, renderGoogleButton, signInWithLinkedIn, markAuthJobGateDismissed, saveAuthJobContext } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
 import {
  parseJobDescription,
@@ -8096,6 +8096,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    experimentId: gateExperimentId,
    jobSlug: jobContext.jobSlug,
   });
+  markAuthJobGateDismissed();
   authUnlockCandidateRef.current = null;
   setAuthGateOpen(false);
   releaseSlot('job-auth-gate');
