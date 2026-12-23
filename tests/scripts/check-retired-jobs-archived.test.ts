@@ -787,6 +787,23 @@ describe('check-retired-jobs-archived CLI', () => {
     // Another backfill was active 72 hours ago: this one has its own time.
     checkpoint('new-crawler', '2026-09-03T00:00:00Z', 1);
     expect(run().stdout).toContain('deferred: history backfill is active after new-crawler');
+
+    // A posting retired without a titled archive row: silent within the limit,
+    // red beyond it. After three days it is a fault, not a slice still to come.
+    const retiredFrom = commitSlices({ jobs: [job('kept'), job('gone')] }, [], 'retired during a backfill: base');
+    commitSlices({ jobs: [job('kept')] }, [], 'retired during a backfill: head');
+    const observeRetired = () => observe(retiredFrom, 'HEAD', ['--defer-if-backfill-active', progressPath]);
+    checkpoint('first-crawler', '2026-09-04T00:00:00Z', 71);
+    checkpoint('second-crawler', '2026-09-04T00:00:00Z', 1);
+    const silent = observeRetired();
+    expect(silent.status, silent.stderr).toBe(0);
+    expect(silent.stdout).toContain('Not measured');
+    checkpoint('first-crawler', '2026-09-05T00:00:00Z', 73);
+    checkpoint('second-crawler', '2026-09-05T00:00:00Z', 1);
+    const red = observeRetired();
+    expect(red.status).toBe(1);
+    expect(red.stdout).toContain('retired WITHOUT an archive record with title: 1');
+    expect(red.stdout).not.toContain('Not measured');
   });
 
   it('fails as not measured when no commit dates the active checkpoint', () => {
