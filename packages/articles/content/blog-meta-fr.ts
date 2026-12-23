@@ -7867,7 +7867,7 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.progetto-sintab-sentiero-rio-dei-gioghi.excerpt': 'Les travaux de sécurisation du sentier CAI Rio dei Gioghi à Ligurno, Cantello, ont commencé dans le cadre du projet Sintab.',
     'blog.article.progetto-sintab-sentiero-rio-dei-gioghi.imageAlt': 'Sentier Rio dei Gioghi avec structures informatives en bois',
     'blog.article.detrazioni-figli-frontalieri-ticino.title': 'Déductions enfants au Tessin : la résidence compte dès 2027',
-    'blog.article.detrazioni-figli-frontalieri-ticino.excerpt': 'Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent. Loi modifiée le 15.9.2026.',
+    'blog.article.detrazioni-figli-frontalieri-ticino.excerpt': 'Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent. Loi modifiée le 15 septembre 2026.',
     'blog.article.detrazioni-figli-frontalieri-ticino.imageAlt': 'Famille avec enfants devant le Monte Brè, Tessin',
     'blog.article.tilo-collegamenti-sospesi-giugno.title': 'TILO S40 et S50 remplacés par des bus pendant un mois',
     'blog.article.tilo-collegamenti-sospesi-giugno.excerpt': 'Du 7 juin au 5 juillet 2024, les liaisons TILO S40 et S50 seront remplacées par des bus entre Stabio, Varese, Gallarate et l\'aéroport de Malpensa.',
