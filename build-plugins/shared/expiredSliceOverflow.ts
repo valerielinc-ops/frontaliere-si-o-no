@@ -127,6 +127,12 @@ export type CantonInference<T> = {
   infer: (job: T) => T | null;
   /** Does the site already serve the slug, in that locale, at `path` (or nowhere when undefined)? */
   isPublishedRoute: (locale: ExpiredArchiveRouteLocale, slug: string, path: string | undefined) => boolean;
+  /**
+   * Does the registry send this slug, in that locale, to an address ending in
+   * another slug (its translation)? The sweep keeps that address, after checking
+   * that the row owns it, and never builds one from the slug itself.
+   */
+  keepsOtherSlug?: (locale: ExpiredArchiveRouteLocale, slug: string) => boolean;
 };
 const ROUTE_LOCALES: readonly ExpiredArchiveRouteLocale[] = ['it', 'en', 'de', 'fr'];
 // Overflow keys of the inferred rows until adoptInferred() renames or drops them.
@@ -251,6 +257,8 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       this.pathScopedSlugs.add(slug);
       for (const [path, owner] of owners) {
         if (!owner || this.pathScopedOwners.has(path)) continue;
+        // An exact route is emitted as it is: here the registry's address wins.
+        if (this.inference?.keepsOtherSlug?.(owner.locale as ExpiredArchiveRouteLocale, slug)) continue;
         this.identities.set(owner.job, owner.identity);
         this.setPathScopedOwner(path, owner);
       }
@@ -382,6 +390,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       const claims = inferred.verifiedRouteClaims(copy, slug);
       // Every slug and locale the sweep can emit, not only those the row claims.
       const published = ROUTE_LOCALES.every((locale) => {
+        if (this.inference?.keepsOtherSlug?.(locale, slug)) return true;
         const route = resolveExpiredRouteForEmission(copy, locale, slug, claims);
         return this.inference?.isPublishedRoute(locale, slug, route.kind === 'resolved' ? route.path : undefined);
       });

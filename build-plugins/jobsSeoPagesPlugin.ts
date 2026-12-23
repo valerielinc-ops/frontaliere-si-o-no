@@ -14347,6 +14347,12 @@ ${staticAnalyticsHtml}
   infer: withInferredCanton,
   isPublishedRoute: (locale, slug, path) => registryRoute(locale, slug)
    === (path && canonicalGermanRoutePath(locale, normalizedRoutePath(path))),
+  // Most slugs are registered in one language and carry the translated address
+  // in the others: without this they all kept a page without their posting.
+  keepsOtherSlug: (locale, slug) => {
+   const route = registryRoute(locale, slug);
+   return route !== undefined && demandRouteSlug(route) !== slug;
+  },
  });
  const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
  const currentAliasLeaves = collectActiveCurrentJobSlugLeaves(validJobs);
