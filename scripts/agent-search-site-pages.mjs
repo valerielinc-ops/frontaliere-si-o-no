@@ -63,12 +63,15 @@ const DAILY_KINDS = new Set(['border', 'jobs']);
 const YEAR_RX = /\b20\d{2}\b/g;
 const hasFigure = (text) => /\d/.test(text.replace(YEAR_RX, ''));
 
-/** «Lavoro in Zurigo 2026 — 7426 posti oggi» → «Lavoro in Zurigo 2026»; sentences built on a figure go. */
+/**
+ * «Lavoro in Zurigo 2026 — 7426 posti oggi» → «Lavoro in Zurigo 2026»; «22 offerte per Cuoco: …» →
+ * «Offerte per Cuoco: …»; a sentence with a figure anywhere else goes.
+ */
 export function withoutDailyFigures({ title, excerpt }) {
   const sentences = excerpt.split(/(?<=[.!?…])\s+/).map((sentence) => {
     if (!hasFigure(sentence)) return sentence;
-    const rest = sentence.slice(sentence.indexOf(':') + 1).trim();
-    return sentence.includes(':') && !hasFigure(rest) ? rest.charAt(0).toUpperCase() + rest.slice(1) : '';
+    const rest = sentence.replace(/^\d[\d.,'’\s]*\s(?=\p{L})/u, '');
+    return hasFigure(rest) ? '' : rest.charAt(0).toUpperCase() + rest.slice(1);
   });
   // A crossing's description is one timestamped reading, whatever its sentences.
   const reading = /\b\d{1,2}:\d{2}\b/.test(excerpt);

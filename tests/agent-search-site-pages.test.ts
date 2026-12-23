@@ -17,7 +17,7 @@ import {
 import * as worker from '../infra/cloudflare-agent-search/agent-search.js';
 import { SITE_PAGES } from '../infra/cloudflare-agent-search/site-pages.js';
 
-const { SITE_ORIGIN, SITE_PAGE_KINDS, createIndexBuilder, fetchSourcesAndBuild, hydrateIndex, parsePageHead, searchIndex, sectionLabel } = worker;
+const { SITE_ORIGIN, SITE_PAGE_KINDS, createIndexBuilder, hydrateIndex, parsePageHead, searchIndex, sectionLabel } = worker;
 
 const S: string = SITE_ORIGIN;
 type Row = [string, string[], string[], string[]];
@@ -56,9 +56,9 @@ describe('figures of the day', () => {
     expect(withoutDailyFigures({ title, excerpt: '' }).title).toBe(expected);
   });
 
-  it('keeps the sentences without a figure, and no timestamped reading', () => {
+  it('drops the leading count, the sentences built on a figure and any timestamped reading', () => {
     expect(withoutDailyFigures({ title: 'x', excerpt: '4 offerte per Cuoco: datori reali e candidatura diretta. Sfoglia 19 offerte. Aggiornato nel 2026.' }).excerpt)
-      .toBe('Datori reali e candidatura diretta. Aggiornato nel 2026.');
+      .toBe('Offerte per Cuoco: datori reali e candidatura diretta. Aggiornato nel 2026.');
     expect(withoutDailyFigures({ title: 'x', excerpt: 'Gaggiolo: Snapshot osservato: 22 dicembre 2026 alle ore 21:46 CET · Dato scaduto.' }).excerpt).toBe('');
   });
 });
@@ -162,6 +162,6 @@ describe('shipping them', () => {
   });
 
   it('is part of the build by default', () => {
-    expect(fetchSourcesAndBuild.toString()).toContain('sitePages = SITE_PAGES');
+    expect(readFileSync('infra/cloudflare-agent-search/agent-search.js', 'utf8')).toMatch(/fetchSourcesAndBuild\(\{[^)]*sitePages = SITE_PAGES/);
   });
 });
