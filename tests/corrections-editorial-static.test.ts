@@ -21,7 +21,8 @@ describe('static corrections policy locale contract', () => {
     expect(metadata.canonical).toBe(`https://frontaliereticino.ch${DISCLOSURE_ROUTE_CONTRACT[locale].corrections}`);
     expect(metadata.jsonLd).toMatchObject({ inLanguage: locale, url: metadata.canonical });
     expect(metadata.jsonLd.about).toMatchObject({ name: policyName, inLanguage: locale });
-    expect(metadata.jsonLd).toHaveProperty('lastReviewed', '2026-10-31');
+    const latest = correctionsLog.entries.map((entry) => entry.date).sort().pop()!;
+    expect(metadata.jsonLd).toHaveProperty('lastReviewed', latest.slice(0, 10));
     expect(metadata.description).not.toMatch(/SLA|48/);
   });
   it('renders populated log types in each locale and escapes source descriptions', () => {
@@ -46,11 +47,13 @@ describe('static corrections policy locale contract', () => {
   });
 
   it('publishes the actual 31 October corrections with affected URLs and source references', () => {
-    expect(correctionsLog.entries).toHaveLength(7);
+    expect(correctionsLog.entries.filter((entry) => entry.date.startsWith('2026-10-31'))).toHaveLength(7);
     expect(correctionsLog.entries.map((entry) => entry.date)).toContain('2026-10-31T08:16:20Z');
     expect(correctionsLog.entries.map((entry) => entry.date)).toContain('2026-10-31T12:26:24Z');
     for (const entry of correctionsLog.entries) {
       expect(entry.articleId).toMatch(/^https:\/\/frontaliereticino\.ch\/.+\/$/);
+      // The note opening a series points at the log itself and has its own shape.
+      if (entry.articleId === 'https://frontaliereticino.ch/correzioni/') continue;
       expect(entry.description).toContain('Prima:');
       expect(entry.description).toContain('Corretto:');
       expect(entry.description).toContain('Riferiment');
@@ -61,5 +64,13 @@ describe('static corrections policy locale contract', () => {
     expect(html).toContain('Accordo CH-IT art. 3 par. 1');
     expect(html).toContain('L. 83/2023 ha 15 articoli');
     expect(html).not.toContain('Nessuna correzione registrata finora');
+  });
+
+  it('shows the series note in the reader locale, one paragraph per line', () => {
+    const note = correctionsLog.entries.find((entry) => entry.articleId === 'https://frontaliereticino.ch/correzioni/')!;
+    expect(Object.keys(note.descriptionByLocale!)).toEqual(['en', 'de', 'fr']);
+    expect(renderCorrectionsEditorial('it').join('')).toContain('<p>23 dicembre 2026');
+    expect(renderCorrectionsEditorial('de').join('')).toContain('<p>23. Dezember 2026');
+    expect(renderCorrectionsEditorial('en').join('')).not.toContain('<p>23 dicembre 2026');
   });
 });
