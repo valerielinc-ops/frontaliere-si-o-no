@@ -192,7 +192,8 @@ export interface OfficialWages {
   readonly year: number;
   readonly source: string;
   readonly sourceUrl: string;
-  readonly total: OfficialDivision;
+  /** `employees`: people the survey figure stands for. */
+  readonly total: OfficialDivision & { readonly employees?: number };
   readonly divisions: Readonly<Record<string, OfficialDivision>>;
 }
 
@@ -255,58 +256,120 @@ export const DATA_CSV = {
   salaries: 'jobs-salary-aggregate.csv',
 } as const;
 
+/** One file beside each CSV: source, method, licence and columns. */
+export const DATA_CSV_METADATA = {
+  ads: 'ticino-job-ads-weekly-metadata.json',
+  border: 'ticino-border-waits-30d-metadata.json',
+  salaries: 'jobs-salary-aggregate-metadata.json',
+} as const;
+
+type Column = readonly [name: string, datatype: 'date' | 'integer' | 'number' | 'string', description: string];
+
+const ADS_COLUMNS: readonly Column[] = [
+  ['reading_date', 'date', 'Day of the weekly reading'],
+  ['ads_online', 'integer', 'Ads located in Ticino that were online'],
+  ['employers', 'integer', 'Employers behind those ads'],
+  ['new_ads', 'integer', 'Ads not in the previous reading; empty = not comparable'],
+  ['closed_ads', 'integer', 'Ads of the previous reading that are gone; empty = not comparable'],
+  ['sources_changed', 'string', 'yes = the sources changed since the previous reading'],
+];
+
+const BORDER_COLUMNS: readonly Column[] = [
+  ['crossing', 'string', 'Name of the crossing'],
+  ['window', 'string', 'morning = 06-09, evening = 16-19, Swiss time'],
+  ['mean_minutes', 'number', 'Mean waiting minutes, approach and checkpoint queue together'],
+  ['readings', 'integer', 'Certified readings behind the mean'],
+  ['first_day', 'date', 'First day with a reading'],
+  ['last_day', 'date', 'Last day with a reading'],
+  ['provisional', 'string', `yes = fewer than ${BORDER_MIN_READINGS} readings`],
+];
+
+const SALARY_COLUMNS: readonly Column[] = [
+  ['sector', 'string', 'Sector as the site groups the ads'],
+  ['noga_division', 'string', 'NOGA 2008 division'],
+  ['official_label_it', 'string', 'Name of the division in the official source (Italian)'],
+  ['official_median_monthly_chf', 'integer', 'Official median: gross monthly wage, full-time standardised, private sector'],
+  ['official_reliability', 'string', 'ok, limited or not-published'],
+  ['official_year', 'integer', 'Survey year of the official median'],
+  ['site_estimate_median_annual_chf', 'integer', 'Site estimate, gross annual: median of the midpoints of the ranges estimated for the ads of the sector'],
+  ['site_estimate_ads', 'integer', 'Ads behind the site estimate'],
+];
+
+export interface CsvMeta {
+  readonly generatedAt: string;
+  readonly pageUrl: string;
+}
+
 const cell = (value: string | number | null): string => {
   if (value === null) return '';
   const text = String(value);
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
-/** A file with a header and no rows is what this page used to publish. */
-function toCsv(file: string, comments: readonly string[], header: readonly string[], rows: ReadonlyArray<ReadonlyArray<string | number | null>>): string {
+/**
+ * The header is the first line: pandas, R and Excel read the file as it is.
+ * A file with a header and no rows is what this page used to publish.
+ */
+function toCsv(file: string, columns: readonly Column[], rows: ReadonlyArray<ReadonlyArray<string | number | null>>): string {
   if (rows.length === 0) {
     throw new Error(`[citable-data] ${file} has no rows: refusing to publish an empty download`);
   }
   return `${[
-    ...comments.map((line) => `# ${line}`),
-    header.join(','),
+    columns.map(([name]) => name).join(','),
     ...rows.map((row) => row.map(cell).join(',')),
   ].join('\n')}\n`;
 }
 
-const LICENCE = 'Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/';
-
-export function adsCsv(rows: readonly AdReadingRow[], meta: { generatedAt: string; pageUrl: string }): string {
-  return toCsv(DATA_CSV.ads, [
-    'Job ads located in Ticino, weekly readings (Frontaliere Ticino)',
-    `Generated: ${meta.generatedAt} - Source: ${meta.pageUrl}`,
-    LICENCE,
-    'new_ads and closed_ads are against the previous reading; empty = not comparable (first reading or sources changed)',
-  ], ['reading_date', 'ads_online', 'employers', 'new_ads', 'closed_ads', 'sources_changed'],
-  rows.map((r) => [r.date, r.active, r.employers, r.newAds, r.closedAds, r.sourcesChanged ? 'yes' : 'no']));
+export function adsCsv(rows: readonly AdReadingRow[]): string {
+  return toCsv(DATA_CSV.ads, ADS_COLUMNS,
+    rows.map((r) => [r.date, r.active, r.employers, r.newAds, r.closedAds, r.sourcesChanged ? 'yes' : 'no']));
 }
 
-export function borderCsv(rows: readonly BorderWaitRow[], meta: { generatedAt: string; pageUrl: string }): string {
-  return toCsv(DATA_CSV.border, [
-    'Waiting time at the Ticino-Italy crossings (Frontaliere Ticino, certified routing readings)',
-    `Generated: ${meta.generatedAt} - Source: ${meta.pageUrl}`,
-    LICENCE,
-    `Last ${BORDER_WINDOW_DAYS} days; morning 06-09 and evening 16-19, Swiss time; waiting minutes, approach and checkpoint queue together`,
-    `Fewer than ${BORDER_MIN_READINGS} readings: provisional`,
-  ], ['crossing', 'window', 'mean_minutes', 'readings', 'first_day', 'last_day', 'provisional'],
-  rows.map((r) => [r.name, r.window, r.meanMinutes, r.readings, r.from, r.to, r.readings < BORDER_MIN_READINGS ? 'yes' : 'no']));
+export function borderCsv(rows: readonly BorderWaitRow[]): string {
+  return toCsv(DATA_CSV.border, BORDER_COLUMNS,
+    rows.map((r) => [r.name, r.window, r.meanMinutes, r.readings, r.from, r.to, r.readings < BORDER_MIN_READINGS ? 'yes' : 'no']));
 }
 
-export function salariesCsv(
-  rows: readonly SectorSalaryRow[],
-  wages: OfficialWages | null,
-  meta: { generatedAt: string; pageUrl: string },
-): string {
-  return toCsv(DATA_CSV.salaries, [
-    'Wages in Ticino by sector: official median and site estimate (Frontaliere Ticino)',
-    `Generated: ${meta.generatedAt} - Source: ${meta.pageUrl}`,
-    `${LICENCE} (site estimate)`,
-    wages ? `official_* columns: ${wages.source}, survey year ${wages.year}, ${wages.sourceUrl} - quote that source` : 'official_* columns: not available',
-    'official median: gross monthly, full-time standardised, private sector. estimate: gross annual, median of the midpoints of the ranges the site estimates for the ads of the sector',
-  ], ['sector', 'noga_division', 'official_label_it', 'official_median_monthly_chf', 'official_reliability', 'official_year', 'site_estimate_median_annual_chf', 'site_estimate_ads'],
-  rows.flatMap((r) => r.official.map((d) => [r.sector, d.division, d.label, d.medianMonthlyChf, d.reliability, wages?.year ?? null, r.estimateAnnualChf, r.estimateAds])));
+export function salariesCsv(rows: readonly SectorSalaryRow[], wages: OfficialWages | null): string {
+  return toCsv(DATA_CSV.salaries, SALARY_COLUMNS,
+    rows.flatMap((r) => r.official.map((d) => [r.sector, d.division, d.label, d.medianMonthlyChf, d.reliability, wages?.year ?? null, r.estimateAnnualChf, r.estimateAds])));
+}
+
+/** CSV on the Web (https://www.w3.org/TR/tabular-metadata/) description of one file. */
+export function csvMetadata(series: keyof typeof DATA_CSV, meta: CsvMeta, wages: OfficialWages | null): string {
+  const described = {
+    ads: {
+      title: 'Job ads located in Ticino, weekly readings',
+      columns: ADS_COLUMNS,
+      notes: ['One reading a week of the ads located in Ticino that the site lists.'],
+    },
+    border: {
+      title: 'Waiting time at the Ticino-Italy crossings',
+      columns: BORDER_COLUMNS,
+      notes: [`Certified routing readings of the last ${BORDER_WINDOW_DAYS} days.`],
+    },
+    salaries: {
+      title: 'Wages in Ticino by sector: official median and site estimate',
+      columns: SALARY_COLUMNS,
+      notes: [
+        'The CC BY 4.0 licence covers the site estimate.',
+        wages
+          ? `official_* columns: ${wages.source}, survey year ${wages.year}, ${wages.sourceUrl}. Quote that source.`
+          : 'official_* columns: not available.',
+      ],
+    },
+  }[series];
+  return `${JSON.stringify({
+    '@context': 'http://www.w3.org/ns/csvw',
+    url: DATA_CSV[series],
+    'dc:title': described.title,
+    'dc:creator': 'Frontaliere Ticino',
+    'dc:source': meta.pageUrl,
+    'dc:license': 'https://creativecommons.org/licenses/by/4.0/',
+    'dc:modified': meta.generatedAt,
+    notes: described.notes,
+    tableSchema: {
+      columns: described.columns.map(([name, datatype, description]) => ({ name, datatype, 'dc:description': description })),
+    },
+  }, null, 2)}\n`;
 }

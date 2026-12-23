@@ -63,6 +63,8 @@ import {
   adReadingRows,
   adsCsv,
   borderCsv,
+  csvMetadata,
+  DATA_CSV_METADATA,
   borderWaitRows,
   BORDER_MIN_READINGS,
   DATA_CSV,
@@ -149,6 +151,9 @@ interface Copy {
   tileWage: string;
   tileWageUnit: string;
   tileBorder: string;
+  tileAdsSource: (readings: number) => string;
+  tileWageSource: (employees: string | null) => string;
+  tileBorderSource: (readings: string, until: string) => string;
   adsH2: string;
   adsColumns: readonly [string, string, string, string, string];
   notMeasured: string;
@@ -157,6 +162,7 @@ interface Copy {
   borderColumns: readonly [string, string, string];
   borderCell: (minutes: string, readings: number) => string;
   noReading: string;
+  collecting: (readings: number, minimum: number) => string;
   borderPending: (from: string, minimum: number) => string;
   salaryH2: string;
   salaryColumns: (year: number) => readonly [string, string, string];
@@ -171,6 +177,7 @@ interface Copy {
   csvAds: string;
   csvBorder: string;
   csvSalary: string;
+  csvMetadataLabel: string;
   licence: string;
   citationH3: string;
   citationText: string;
@@ -188,9 +195,9 @@ interface Copy {
 
 const COPY: Record<Locale, Copy> = {
   it: {
-    title: buildTitleWithBrand(`Report Frontalieri ${REPORT_YEAR} — Stipendi per settore e regione`),
+    title: buildTitleWithBrand(`Report Frontalieri ${REPORT_YEAR} — Stipendi, annunci e valichi`),
     description: `Dati del Ticino da citare: annunci di lavoro settimana per settimana, attese ai valichi con l’Italia e stipendi per settore. CSV scaricabili.`,
-    h1: `Report Frontalieri ${REPORT_YEAR}: stipendi, settori, regioni`,
+    h1: `Report Frontalieri ${REPORT_YEAR}: stipendi, annunci, valichi`,
     kicker: 'Dati Frontaliere Ticino',
     updatedLabel: 'Aggiornato',
     lede: 'Annunci di lavoro, attese ai valichi e stipendi in Ticino: tre serie con i numeri e i CSV.',
@@ -198,6 +205,9 @@ const COPY: Record<Locale, Copy> = {
     tileWage: 'Mediana ufficiale dei salari in Ticino',
     tileWageUnit: 'al mese',
     tileBorder: 'Valichi con misure, ultimi 30 giorni',
+    tileAdsSource: (readings) => `Fonte: annunci del sito · ${readings} letture settimanali`,
+    tileWageSource: (employees) => `Fonte: UST/RSS, elaborazione Ustat · settore privato${employees ? ` · ${employees} addetti rappresentati` : ''}`,
+    tileBorderSource: (readings, until) => `Fonte: misure del sito · ${readings} rilevazioni certificate fino al ${until}`,
     adsH2: 'Annunci di lavoro in Ticino, settimana per settimana',
     adsColumns: ['Lettura', 'Annunci online', 'Datori', 'Nuovi', 'Chiusi'],
     notMeasured: 'non misurato',
@@ -206,7 +216,8 @@ const COPY: Record<Locale, Copy> = {
     borderColumns: ['Valico', 'Mattina (6–9)', 'Sera (16–19)'],
     borderCell: (minutes, readings) => `${minutes} min (${readings} rilevazioni)`,
     noReading: 'nessuna misura',
-    borderPending: (from, minimum) => `Le rilevazioni certificate partono dal ${from}: la media di un valico compare qui quando ne ha almeno ${minimum}. Il CSV riporta già tutte quelle raccolte, con il loro numero.`,
+    collecting: (readings, minimum) => `in raccolta (${readings} di ${minimum})`,
+    borderPending: (from, minimum) => `Le misure certificate ai valichi si raccolgono dal ${from}. La tabella si riempie quando un valico ha almeno ${minimum} rilevazioni in una fascia: con i passaggi dei giorni feriali bastano di solito tre giorni. Il CSV riporta già quelle raccolte, con il loro numero.`,
     salaryH2: 'Stipendi per settore: dato ufficiale e stima del sito',
     salaryColumns: (year) => ['Settore', `Mediana ufficiale UST/RSS ${year}, CHF al mese`, 'Stima del sito sugli annunci, CHF all’anno'],
     notPublished: 'non pubblicata',
@@ -220,9 +231,10 @@ const COPY: Record<Locale, Copy> = {
     csvAds: 'Scarica gli annunci (CSV)',
     csvBorder: 'Scarica le attese ai valichi (CSV)',
     csvSalary: 'Scarica gli stipendi (CSV)',
+    csvMetadataLabel: 'Metadati: fonte, metodo e licenza (JSON)',
     licence: 'I dati del sito sono riutilizzabili con licenza CC BY 4.0, citando la fonte e questa pagina. Le mediane ufficiali restano della loro fonte.',
     citationH3: 'Formato di citazione suggerito',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Report Frontalieri ${REPORT_YEAR}: stipendi, settori, regioni. https://frontaliereticino.ch/report/frontalieri-${REPORT_YEAR}/`,
+    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Report Frontalieri ${REPORT_YEAR}: stipendi, annunci, valichi. https://frontaliereticino.ch/report/frontalieri-${REPORT_YEAR}/`,
     relatedH2: 'Approfondimenti correlati',
     relatedLinkReport: 'Report mercato del lavoro frontalieri (volume, aziende, città)',
     relatedLinkFiscal: 'Guida alla nuova legge fiscale frontalieri 2026',
@@ -235,9 +247,9 @@ const COPY: Record<Locale, Copy> = {
     sectors: { IT: 'Informatica', Finance: 'Finanza e banche', Insurance: 'Assicurazioni', Pharma: 'Farmaceutica e ricerca', MedicalDevices: 'Dispositivi medici', Engineering: 'Industria e ingegneria', Healthcare: 'Sanità e sociale', Retail: 'Commercio', Hospitality: 'Alberghi e ristorazione', Construction: 'Edilizia', Education: 'Istruzione', Logistics: 'Trasporti e logistica', Legal: 'Legale e contabilità', Marketing: 'Marketing e pubblicità', Consulting: 'Consulenza', Telecom: 'Telecomunicazioni', Energy: 'Energia', FoodIndustry: 'Industria alimentare', Manufacturing: 'Manifattura', RealEstate: 'Immobiliare', PersonalServices: 'Servizi alla persona' },
   },
   en: {
-    title: buildTitleWithBrand(`Frontalieri Salary Report ${REPORT_YEAR} — by sector and region`),
+    title: buildTitleWithBrand(`Frontalieri Salary Report ${REPORT_YEAR} — pay, ads, crossings`),
     description: `Citable Ticino data: job ads week by week, waiting times at the Italian border crossings and wages by sector. CSV downloads.`,
-    h1: `Cross-Border Workers Report ${REPORT_YEAR}: salaries, sectors, regions`,
+    h1: `Cross-Border Workers Report ${REPORT_YEAR}: salaries, job ads, crossings`,
     kicker: 'Frontaliere Ticino data',
     updatedLabel: 'Updated',
     lede: 'Job ads, border waits and wages in Ticino: three series with their figures and CSV files.',
@@ -245,6 +257,9 @@ const COPY: Record<Locale, Copy> = {
     tileWage: 'Official median wage in Ticino',
     tileWageUnit: 'per month',
     tileBorder: 'Crossings measured, last 30 days',
+    tileAdsSource: (readings) => `Source: job ads on this site · ${readings} weekly readings`,
+    tileWageSource: (employees) => `Source: FSO wage structure survey, Ustat · private sector${employees ? ` · ${employees} employees covered` : ''}`,
+    tileBorderSource: (readings, until) => `Source: this site’s measurements · ${readings} certified readings up to ${until}`,
     adsH2: 'Job ads in Ticino, week by week',
     adsColumns: ['Reading', 'Ads online', 'Employers', 'New', 'Closed'],
     notMeasured: 'not measured',
@@ -253,7 +268,8 @@ const COPY: Record<Locale, Copy> = {
     borderColumns: ['Crossing', 'Morning (6–9)', 'Evening (16–19)'],
     borderCell: (minutes, readings) => `${minutes} min (${readings} readings)`,
     noReading: 'no measure',
-    borderPending: (from, minimum) => `Certified readings start on ${from}: the mean of a crossing appears here once it has at least ${minimum}. The CSV already lists every reading collected, with its count.`,
+    collecting: (readings, minimum) => `collecting (${readings} of ${minimum})`,
+    borderPending: (from, minimum) => `Certified crossing measurements are collected since ${from}. The table fills once a crossing has at least ${minimum} readings in one time slot: with the weekday rounds three days are usually enough. The CSV already lists those collected, with their count.`,
     salaryH2: 'Wages by sector: official figure and site estimate',
     salaryColumns: (year) => ['Sector', `Official FSO/RSS median ${year}, CHF per month`, 'Site estimate from job ads, CHF per year'],
     notPublished: 'not published',
@@ -267,9 +283,10 @@ const COPY: Record<Locale, Copy> = {
     csvAds: 'Download the job ads (CSV)',
     csvBorder: 'Download the border waits (CSV)',
     csvSalary: 'Download the wages (CSV)',
+    csvMetadataLabel: 'Metadata: source, method and licence (JSON)',
     licence: 'The site’s own data may be reused under CC BY 4.0, crediting the source and this page. Official medians keep the terms of their source.',
     citationH3: 'Suggested citation format',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Cross-Border Workers Report ${REPORT_YEAR}: salaries, sectors, regions. https://frontaliereticino.ch/en/report/cross-border-workers-${REPORT_YEAR}/`,
+    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Cross-Border Workers Report ${REPORT_YEAR}: salaries, job ads, crossings. https://frontaliereticino.ch/en/report/cross-border-workers-${REPORT_YEAR}/`,
     relatedH2: 'Related reading',
     relatedLinkReport: 'Cross-border job market report (volume, employers, cities)',
     relatedLinkFiscal: 'Guide to the 2026 new cross-border tax agreement',
@@ -282,9 +299,9 @@ const COPY: Record<Locale, Copy> = {
     sectors: { IT: 'IT', Finance: 'Finance and banking', Insurance: 'Insurance', Pharma: 'Pharma and research', MedicalDevices: 'Medical devices', Engineering: 'Industry and engineering', Healthcare: 'Health and social care', Retail: 'Trade', Hospitality: 'Hotels and restaurants', Construction: 'Construction', Education: 'Education', Logistics: 'Transport and logistics', Legal: 'Legal and accounting', Marketing: 'Marketing and advertising', Consulting: 'Consulting', Telecom: 'Telecommunications', Energy: 'Energy', FoodIndustry: 'Food industry', Manufacturing: 'Manufacturing', RealEstate: 'Real estate', PersonalServices: 'Personal services' },
   },
   de: {
-    title: buildTitleWithBrand(`Grenzgänger-Lohnreport ${REPORT_YEAR} — nach Branche und Region`),
+    title: buildTitleWithBrand(`Grenzgänger-Lohnreport ${REPORT_YEAR} — Löhne, Stellen, Grenzen`),
     description: `Zitierbare Tessiner Daten: Stellenanzeigen Woche für Woche, Wartezeiten an den Grenzübergängen nach Italien und Löhne nach Branche. Mit CSV.`,
-    h1: `Grenzgänger-Report ${REPORT_YEAR}: Löhne, Branchen, Regionen`,
+    h1: `Grenzgänger-Report ${REPORT_YEAR}: Löhne, Stellen, Grenzübergänge`,
     kicker: 'Daten von Frontaliere Ticino',
     updatedLabel: 'Aktualisiert',
     lede: 'Stellenanzeigen, Wartezeiten und Löhne im Tessin: drei Reihen mit Zahlen und CSV-Dateien.',
@@ -292,6 +309,9 @@ const COPY: Record<Locale, Copy> = {
     tileWage: 'Amtlicher Medianlohn im Tessin',
     tileWageUnit: 'pro Monat',
     tileBorder: 'Gemessene Grenzübergänge, letzte 30 Tage',
+    tileAdsSource: (readings) => `Quelle: Stellenanzeigen der Website · ${readings} Wochenerhebungen`,
+    tileWageSource: (employees) => `Quelle: BFS-Lohnstrukturerhebung, Ustat · Privatsektor${employees ? ` · ${employees} erfasste Beschäftigte` : ''}`,
+    tileBorderSource: (readings, until) => `Quelle: eigene Messungen · ${readings} geprüfte Messungen bis ${until}`,
     adsH2: 'Stellenanzeigen im Tessin, Woche für Woche',
     adsColumns: ['Stand', 'Anzeigen online', 'Arbeitgeber', 'Neu', 'Geschlossen'],
     notMeasured: 'nicht gemessen',
@@ -300,7 +320,8 @@ const COPY: Record<Locale, Copy> = {
     borderColumns: ['Grenzübergang', 'Morgen (6–9)', 'Abend (16–19)'],
     borderCell: (minutes, readings) => `${minutes} Min. (${readings} Messungen)`,
     noReading: 'keine Messung',
-    borderPending: (from, minimum) => `Geprüfte Messungen beginnen am ${from}: Der Mittelwert eines Übergangs erscheint hier ab ${minimum} Messungen. Die CSV-Datei enthält schon alle erfassten Messungen mit ihrer Anzahl.`,
+    collecting: (readings, minimum) => `wird erfasst (${readings} von ${minimum})`,
+    borderPending: (from, minimum) => `Geprüfte Messungen an den Übergängen werden seit dem ${from} erfasst. Die Tabelle füllt sich, sobald ein Übergang in einem Zeitfenster mindestens ${minimum} Messungen hat: An Werktagen genügen dafür meist drei Tage. Die CSV-Datei enthält die bereits erfassten mit ihrer Anzahl.`,
     salaryH2: 'Löhne nach Branche: amtlicher Wert und Schätzung der Website',
     salaryColumns: (year) => ['Branche', `Amtlicher Median BFS/LSE ${year}, CHF pro Monat`, 'Schätzung der Website aus Anzeigen, CHF pro Jahr'],
     notPublished: 'nicht veröffentlicht',
@@ -314,9 +335,10 @@ const COPY: Record<Locale, Copy> = {
     csvAds: 'Stellenanzeigen herunterladen (CSV)',
     csvBorder: 'Wartezeiten herunterladen (CSV)',
     csvSalary: 'Löhne herunterladen (CSV)',
+    csvMetadataLabel: 'Metadaten: Quelle, Methode und Lizenz (JSON)',
     licence: 'Die eigenen Daten der Website dürfen unter CC BY 4.0 mit Quellenangabe und Link auf diese Seite weiterverwendet werden. Für amtliche Mediane gelten die Bedingungen ihrer Quelle.',
     citationH3: 'Empfohlenes Zitierformat',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Grenzgänger-Report ${REPORT_YEAR}: Löhne, Branchen, Regionen. https://frontaliereticino.ch/de/report/grenzgaenger-${REPORT_YEAR}/`,
+    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Grenzgänger-Report ${REPORT_YEAR}: Löhne, Stellen, Grenzübergänge. https://frontaliereticino.ch/de/report/grenzgaenger-${REPORT_YEAR}/`,
     relatedH2: 'Weiterführende Informationen',
     relatedLinkReport: 'Grenzgänger-Arbeitsmarkt-Report (Volumen, Arbeitgeber, Städte)',
     relatedLinkFiscal: 'Leitfaden zum neuen Grenzgänger-Steuerabkommen 2026',
@@ -329,9 +351,9 @@ const COPY: Record<Locale, Copy> = {
     sectors: { IT: 'Informatik', Finance: 'Finanzen und Banken', Insurance: 'Versicherungen', Pharma: 'Pharma und Forschung', MedicalDevices: 'Medizintechnik', Engineering: 'Industrie und Technik', Healthcare: 'Gesundheit und Soziales', Retail: 'Handel', Hospitality: 'Hotellerie und Gastronomie', Construction: 'Bau', Education: 'Bildung', Logistics: 'Transport und Logistik', Legal: 'Recht und Buchhaltung', Marketing: 'Marketing und Werbung', Consulting: 'Beratung', Telecom: 'Telekommunikation', Energy: 'Energie', FoodIndustry: 'Lebensmittelindustrie', Manufacturing: 'Verarbeitendes Gewerbe', RealEstate: 'Immobilien', PersonalServices: 'Persönliche Dienstleistungen' },
   },
   fr: {
-    title: buildTitleWithBrand(`Rapport Frontaliers ${REPORT_YEAR} — par secteur et région`),
+    title: buildTitleWithBrand(`Rapport Frontaliers ${REPORT_YEAR} — salaires, annonces, douanes`),
     description: `Données du Tessin à citer : annonces d’emploi semaine après semaine, attentes aux douanes avec l’Italie et salaires par secteur. CSV.`,
-    h1: `Rapport Frontaliers ${REPORT_YEAR} : salaires, secteurs, régions`,
+    h1: `Rapport Frontaliers ${REPORT_YEAR} : salaires, annonces, douanes`,
     kicker: 'Données Frontaliere Ticino',
     updatedLabel: 'Mis à jour',
     lede: 'Annonces d’emploi, attentes aux douanes et salaires au Tessin : trois séries avec chiffres et CSV.',
@@ -339,6 +361,9 @@ const COPY: Record<Locale, Copy> = {
     tileWage: 'Salaire médian officiel au Tessin',
     tileWageUnit: 'par mois',
     tileBorder: 'Douanes mesurées, 30 derniers jours',
+    tileAdsSource: (readings) => `Source : annonces du site · ${readings} relevés hebdomadaires`,
+    tileWageSource: (employees) => `Source : OFS, enquête sur la structure des salaires, Ustat · secteur privé${employees ? ` · ${employees} salariés couverts` : ''}`,
+    tileBorderSource: (readings, until) => `Source : mesures du site · ${readings} mesures certifiées jusqu’au ${until}`,
     adsH2: 'Annonces d’emploi au Tessin, semaine après semaine',
     adsColumns: ['Relevé', 'Annonces en ligne', 'Employeurs', 'Nouvelles', 'Fermées'],
     notMeasured: 'non mesuré',
@@ -347,7 +372,8 @@ const COPY: Record<Locale, Copy> = {
     borderColumns: ['Douane', 'Matin (6–9)', 'Soir (16–19)'],
     borderCell: (minutes, readings) => `${minutes} min (${readings} mesures)`,
     noReading: 'aucune mesure',
-    borderPending: (from, minimum) => `Les mesures certifiées commencent le ${from} : la moyenne d’une douane apparaît ici à partir de ${minimum} mesures. Le CSV contient déjà toutes les mesures collectées, avec leur nombre.`,
+    collecting: (readings, minimum) => `en cours de collecte (${readings} sur ${minimum})`,
+    borderPending: (from, minimum) => `Les mesures certifiées aux douanes sont collectées depuis le ${from}. Le tableau se remplit dès qu’une douane a au moins ${minimum} mesures sur un créneau : avec les passages des jours ouvrables, trois jours suffisent en général. Le CSV contient déjà celles collectées, avec leur nombre.`,
     salaryH2: 'Salaires par secteur : chiffre officiel et estimation du site',
     salaryColumns: (year) => ['Secteur', `Médiane officielle OFS/ESS ${year}, CHF par mois`, 'Estimation du site sur les annonces, CHF par an'],
     notPublished: 'non publiée',
@@ -361,9 +387,10 @@ const COPY: Record<Locale, Copy> = {
     csvAds: 'Télécharger les annonces (CSV)',
     csvBorder: 'Télécharger les attentes aux douanes (CSV)',
     csvSalary: 'Télécharger les salaires (CSV)',
+    csvMetadataLabel: 'Métadonnées : source, méthode et licence (JSON)',
     licence: 'Les données propres au site sont réutilisables sous licence CC BY 4.0, en citant la source et cette page. Les médianes officielles restent soumises aux conditions de leur source.',
     citationH3: 'Format de citation suggéré',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Rapport Frontaliers ${REPORT_YEAR} : salaires, secteurs, régions. https://frontaliereticino.ch/fr/report/frontaliers-${REPORT_YEAR}/`,
+    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Rapport Frontaliers ${REPORT_YEAR} : salaires, annonces, douanes. https://frontaliereticino.ch/fr/report/frontaliers-${REPORT_YEAR}/`,
     relatedH2: 'À lire aussi',
     relatedLinkReport: 'Rapport marché de l\'emploi frontaliers (volume, employeurs, villes)',
     relatedLinkFiscal: 'Guide du nouvel accord fiscal frontaliers 2026',
@@ -405,8 +432,14 @@ function renderTable(
   return `<div class="s-Itl8IE"><table class="s-wkGd-4" aria-label="${esc(accessibleName)}"><thead><tr>${h}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
-function csvLink(file: string, label: string): string {
-  return `<a href="/data/${file}" download class="s-cta">${esc(label)}</a>`;
+function csvLink(series: keyof typeof DATA_CSV, label: string, metadataLabel: string): string {
+  return `<a href="/data/${DATA_CSV[series]}" download class="s-cta">${esc(label)}</a>
+      <p class="s-pz9soM"><a href="/data/${DATA_CSV_METADATA[series]}" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">${esc(metadataLabel)}</a></p>`;
+}
+
+/** Only the windows with enough readings carry a mean, on the table and on the tile. */
+function publishableBorderRows(rows: readonly BorderWaitRow[]): BorderWaitRow[] {
+  return rows.filter((r) => r.readings >= BORDER_MIN_READINGS);
 }
 
 function adsSection(data: ReportData, copy: Copy, locale: Locale): string {
@@ -421,16 +454,17 @@ function adsSection(data: ReportData, copy: Copy, locale: Locale): string {
       <h2 style="${H2_STYLE}">${esc(copy.adsH2)}</h2>
       ${renderTable(copy.adsColumns, rows, copy.adsH2)}
       <p style="${BODY_STYLE}">${esc(copy.sourcesChanged)}</p>
-      ${csvLink(DATA_CSV.ads, copy.csvAds)}
+      ${csvLink('ads', copy.csvAds, copy.csvMetadataLabel)}
     </section>`;
 }
 
 function borderSection(data: ReportData, copy: Copy, locale: Locale): string {
-  const enough = data.border.filter((r) => r.readings >= BORDER_MIN_READINGS);
+  const enough = publishableBorderRows(data.border);
   const names = [...new Set(enough.map((r) => r.name))];
   const cellFor = (name: string, window: BorderWaitRow['window']): string => {
-    const row = enough.find((r) => r.name === name && r.window === window);
+    const row = data.border.find((r) => r.name === name && r.window === window);
     if (!row) return esc(copy.noReading);
+    if (row.readings < BORDER_MIN_READINGS) return esc(copy.collecting(row.readings, BORDER_MIN_READINGS));
     const minutes = row.meanMinutes.toLocaleString(`${locale}-CH`, { maximumFractionDigits: 1 });
     return esc(copy.borderCell(minutes, row.readings));
   };
@@ -441,7 +475,7 @@ function borderSection(data: ReportData, copy: Copy, locale: Locale): string {
   return `<section class="s-KZc0LQ">
       <h2 style="${H2_STYLE}">${esc(copy.borderH2)}</h2>
       ${content}
-      ${csvLink(DATA_CSV.border, copy.csvBorder)}
+      ${csvLink('border', copy.csvBorder, copy.csvMetadataLabel)}
     </section>`;
 }
 
@@ -464,7 +498,7 @@ function salarySection(data: ReportData, copy: Copy): string {
       <h2 style="${H2_STYLE}">${esc(copy.salaryH2)}</h2>
       ${renderTable(copy.salaryColumns(year), rows, copy.salaryH2)}
       ${limited ? `<p style="${BODY_STYLE}">${esc(copy.limitedNote)}</p>` : ''}
-      ${csvLink(DATA_CSV.salaries, copy.csvSalary)}
+      ${csvLink('salaries', copy.csvSalary, copy.csvMetadataLabel)}
     </section>`;
 }
 
@@ -524,17 +558,31 @@ function renderReport(opts: {
   const homeUrl = locale === 'it' ? `${BASE_URL}/` : `${BASE_URL}/${locale}/`;
 
   const latest = data.ads[data.ads.length - 1];
-  const measured = new Set(data.border.map((r) => r.slug)).size;
+  const shown = publishableBorderRows(data.border);
+  const measured = new Set(shown.map((r) => r.slug)).size;
   const officialTotal = data.wages?.total.medianMonthlyChf ?? null;
 
   // Headline figures, straight after the H1.
-  const tile = (label: string, value: string): string => `
+  const tile = (label: string, value: string, source: string): string => `
       <div class="s-tbase">
         <div class="s-tlbl">${esc(label)}</div>
         <div class="s-tval">${esc(value)}</div>
+        <p class="s-pz9soM" style="margin-top:8px">${esc(source)}</p>
       </div>`;
+  const employees = data.wages?.total.employees;
+  const adsTile = tile(`${copy.tileAds} (${formatDay(latest.date, locale)})`, formatNumber(latest.active), copy.tileAdsSource(data.ads.length));
+  const wageTile = officialTotal === null ? '' : tile(
+    `${copy.tileWage} (${data.wages?.year}, ${copy.tileWageUnit})`,
+    formatCHF(officialTotal),
+    copy.tileWageSource(employees ? formatNumber(employees) : null),
+  );
+  // No crossing with enough readings yet: no tile, the border section says why.
+  const borderTile = measured === 0 ? '' : tile(copy.tileBorder, formatNumber(measured), copy.tileBorderSource(
+    formatNumber(shown.reduce((sum, r) => sum + r.readings, 0)),
+    formatDay(shown.map((r) => r.to).sort().at(-1) as string, locale),
+  ));
   const statCards = `
-    <section class="s-oLqKsI">${tile(`${copy.tileAds} (${formatDay(latest.date, locale)})`, formatNumber(latest.active))}${officialTotal === null ? '' : tile(`${copy.tileWage} (${data.wages?.year}, ${copy.tileWageUnit})`, formatCHF(officialTotal))}${tile(copy.tileBorder, formatNumber(measured))}
+    <section class="s-oLqKsI">${adsTile}${wageTile}${borderTile}
     </section>`;
 
   const breadcrumbLd = inlineScriptJson({
@@ -769,10 +817,12 @@ export function annualReportPlugin(rootDir: string): Plugin {
       data.salaries = sectorSalaryRows(loadTicinoAds(rootDir), data.wages);
       // Built before any page: a series without rows throws here.
       const csvFiles = [
-        [DATA_CSV.ads, adsCsv(data.ads, meta)],
-        [DATA_CSV.border, borderCsv(data.border, meta)],
-        [DATA_CSV.salaries, salariesCsv(data.salaries, data.wages, meta)],
-      ] as const;
+        [DATA_CSV.ads, adsCsv(data.ads)],
+        [DATA_CSV.border, borderCsv(data.border)],
+        [DATA_CSV.salaries, salariesCsv(data.salaries, data.wages)],
+        ...(['ads', 'border', 'salaries'] as const).map((series) =>
+          [DATA_CSV_METADATA[series], csvMetadata(series, meta, data.wages)] as const),
+      ];
 
       const collector = new WriteCollector({
         distDir,
@@ -832,7 +882,7 @@ export function annualReportPlugin(rootDir: string): Plugin {
       const written = await collector.flush();
 
       console.log(
-        `\x1b[36m[annual-report]\x1b[0m Generated ${LOCALES.length} locale reports + ${csvFiles.length} CSV — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
+        `\x1b[36m[annual-report]\x1b[0m Generated ${LOCALES.length} locale reports + ${csvFiles.length} data files — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
       );
 
       // Always-run: patch sitemap.xml index `<lastmod>` for the

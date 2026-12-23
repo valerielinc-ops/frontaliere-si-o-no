@@ -27,10 +27,10 @@ export function writeSnapshots(root: string): void {
 }
 
 /** One day of certified readings on the first Ticino crossing: 9 in the morning, 2 in the evening. */
-export function writeBorderHistory(root: string): void {
+export function writeBorderHistory(root: string, morningReadings = 9): void {
   const cells = Array.from({ length: 24 }, () => ({ avg: 0, samples: 0 }) as Record<string, unknown>);
   // 05:00 UTC is 06:00 or 07:00 in Switzerland, 15:00 UTC is 16:00 or 17:00.
-  cells[5] = { avg: 12, samples: 9, waitQuality: 'live' };
+  cells[5] = { avg: 12, samples: morningReadings, waitQuality: 'live' };
   cells[15] = { avg: 20, samples: 2, waitQuality: 'live' };
   // Not certified: it must not count.
   cells[6] = { avg: 90, samples: 50 };
@@ -44,7 +44,7 @@ export function writeOfficialWages(root: string): void {
     year: 2024,
     source: 'Rilevazione della struttura dei salari (RSS), UST; Elaborazione Ustat',
     sourceUrl: 'https://www3.ti.ch/DFE/DR/USTAT/',
-    total: { label: 'Totale', medianMonthlyChf: 5393, reliability: 'ok' },
+    total: { label: 'Totale', medianMonthlyChf: 5393, reliability: 'ok', employees: 153987 },
     divisions: {
       62: { label: 'Informatica', medianMonthlyChf: 7083, reliability: 'ok' },
       63: { label: 'Servizi di informazione', medianMonthlyChf: null, reliability: 'not-published' },

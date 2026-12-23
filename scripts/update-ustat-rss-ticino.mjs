@@ -54,7 +54,11 @@ for (const [anno, label, , , , , , valore, info] of totals) {
   if (label === 'Totale') total = row;
   else divisions[label.slice(0, 2)] = row;
 }
-if (!total?.medianMonthlyChf || Object.keys(divisions).length < 50) {
+const employees = csv
+  .map((line) => line.split(';'))
+  .find((c) => Number(c[0]) === year && c.slice(1, 7).join(';') === 'Totale;Totale;Totale;Totale;Totale;AD_salariati');
+if (total && employees) total.employees = Math.round(Number(employees[7]));
+if (!total?.medianMonthlyChf || !total.employees || Object.keys(divisions).length < 50) {
   throw new Error(`unexpected cube layout: ${Object.keys(divisions).length} divisions, total ${total?.medianMonthlyChf}`);
 }
 

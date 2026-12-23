@@ -9,8 +9,8 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { annualReportPlugin } from '../../build-plugins/annualReportPlugin';
-import { adsCsv, borderCsv, DATA_CSV, salariesCsv } from '../../build-plugins/shared/citableData';
-import { estimatedItAds, ticinoCrossings, writeReportData } from '../helpers/annualReportFixture';
+import { adsCsv, borderCsv, DATA_CSV, DATA_CSV_METADATA, salariesCsv } from '../../build-plugins/shared/citableData';
+import { estimatedItAds, ticinoCrossings, writeBorderHistory, writeReportData } from '../helpers/annualReportFixture';
 
 // jsdom is an existing dependency without bundled TypeScript declarations.
 const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
@@ -52,15 +52,20 @@ function pages(root: string) {
     const main = doc.querySelector('main')!;
     const order = [...main.querySelectorAll('h1, .s-oLqKsI, table')].map((el) => el.tagName);
     const links = [...main.querySelectorAll('a[download]')].map((a) => a.getAttribute('href'));
+    const allHrefs = [...main.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    const tiles = [...main.querySelectorAll('.s-tbase')].map((el) => [...el.children].map((child) => child.textContent));
+    const h1 = main.querySelector('h1')!.textContent || '';
+    const title = doc.title;
     const text = main.textContent || '';
     window.close();
-    return { url: url.pathname, html, text, dataset, tables, order, links };
+    return { url: url.pathname, html, text, dataset, tables, order, links, allHrefs, tiles, h1, title };
   });
 }
 
-const rowsOf = (root: string, file: string): string[] =>
-  fs.readFileSync(path.join(root, 'dist/data', file), 'utf8')
-    .split('\n').filter((line) => line && !line.startsWith('#')).slice(1);
+/** The file as a reader of CSV sees it: nothing filtered out. */
+const linesOf = (root: string, file: string): string[] =>
+  fs.readFileSync(path.join(root, 'dist/data', file), 'utf8').replace(/\n$/, '').split('\n');
+const rowsOf = (root: string, file: string): string[] => linesOf(root, file).slice(1);
 
 describe('data page: three series and their CSV', () => {
   it('shows the figures in four languages, numbers right after the H1, and links the three files', async () => {
@@ -81,10 +86,20 @@ describe('data page: three series and their CSV', () => {
       const [latest, first] = page.tables[0].rows;
       expect(latest.slice(1)).toEqual(['41', '5', '3', '2']);
       expect(first.slice(3).join(' ')).not.toMatch(/\d/);
-      // 9 morning readings make a figure; 2 evening readings do not.
+      // 9 morning readings make a figure; 2 evening readings are still being collected.
       expect(page.tables[1].rows).toHaveLength(1);
       expect(page.tables[1].rows[0][1]).toContain('12');
-      expect(page.tables[1].rows[0][2]).not.toMatch(/\d/);
+      expect(page.tables[1].rows[0][2]).toMatch(/2 \D+ 8/);
+      expect(page.tables[1].rows[0][2]).not.toContain('20');
+      // Three tiles, each with its source and how much it stands on; one crossing counted.
+      expect(page.tiles.map((tile) => tile.length)).toEqual([3, 3, 3]);
+      expect(page.tiles[0][2]).toContain('2');
+      expect(page.tiles[1][2]).toMatch(/153.?987/);
+      expect(page.tiles[2][1]).toBe('1');
+      expect(page.tiles[2][2]).toContain('9');
+      // Nothing on the page is broken down by region, so nothing promises it.
+      expect(`${page.h1} ${page.title} ${page.text}`).not.toMatch(/regioni|regions|Regionen|régions/i);
+      for (const file of Object.values(DATA_CSV_METADATA)) expect(page.allHrefs).toContain(`/data/${file}`);
       // Official median and site estimate stay in their own columns.
       const [, official, estimate] = page.tables[2].rows[0];
       expect(official).toMatch(/7.083/);
@@ -96,6 +111,33 @@ describe('data page: three series and their CSV', () => {
       expect(page.dataset.distribution.map((d: { contentUrl: string }) => d.contentUrl)).toEqual(
         Object.values(DATA_CSV).map((file) => `https://frontaliereticino.ch/data/${file}`),
       );
+    }
+  });
+
+  it('counts no crossing while no window has enough readings, and says when that changes', async () => {
+    const root = fixtureRoot();
+    writeBorderHistory(root, 3);
+    await build(root);
+    for (const page of pages(root)) {
+      expect(page.tiles).toHaveLength(2);
+      expect(page.tables).toHaveLength(2);
+      expect(page.text).toContain('8');
+    }
+    expect(pages(root)[0].text).toContain('La tabella si riempie quando un valico ha almeno 8 rilevazioni');
+    expect(rowsOf(root, DATA_CSV.border).every((row) => row.endsWith(',yes'))).toBe(true);
+  });
+
+  it('starts every CSV with its header and keeps source, method and licence beside it', async () => {
+    const root = fixtureRoot();
+    await build(root);
+    for (const series of ['ads', 'border', 'salaries'] as const) {
+      const [header, ...rows] = linesOf(root, DATA_CSV[series]);
+      const metadata = JSON.parse(fs.readFileSync(path.join(root, 'dist/data', DATA_CSV_METADATA[series]), 'utf8'));
+      expect(metadata.url).toBe(DATA_CSV[series]);
+      expect(metadata['dc:license']).toContain('creativecommons.org/licenses/by/4.0');
+      expect(metadata['dc:source']).toContain('/report/frontalieri-2026/');
+      expect(header).toBe(metadata.tableSchema.columns.map((c: { name: string }) => c.name).join(','));
+      for (const row of rows) expect(row.split(',')).toHaveLength(metadata.tableSchema.columns.length);
     }
   });
 
@@ -114,7 +156,6 @@ describe('data page: three series and their CSV', () => {
       'IT,62,Informatica,7083,ok,2024,85500,12',
       'IT,63,Servizi di informazione,,not-published,2024,85500,12',
     ]);
-    expect(fs.readFileSync(path.join(root, 'dist/data', DATA_CSV.salaries), 'utf8')).toContain('CC BY 4.0');
   });
 
   it.each([
@@ -130,10 +171,9 @@ describe('data page: three series and their CSV', () => {
   });
 
   it('never serialises a file made of its header', () => {
-    const meta = { generatedAt: '2026-12-23', pageUrl: 'https://frontaliereticino.ch/report/frontalieri-2026/' };
-    expect(() => adsCsv([], meta)).toThrow('no rows');
-    expect(() => borderCsv([], meta)).toThrow('no rows');
-    expect(() => salariesCsv([], null, meta)).toThrow('no rows');
+    expect(() => adsCsv([])).toThrow('no rows');
+    expect(() => borderCsv([])).toThrow('no rows');
+    expect(() => salariesCsv([], null)).toThrow('no rows');
   });
 
   it('computes no estimate for a sector below ten ads or for declared salaries', async () => {
