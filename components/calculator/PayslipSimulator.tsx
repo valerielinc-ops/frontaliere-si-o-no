@@ -8,8 +8,9 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'));
 import { AD_SLOTS } from '@/services/adsenseSlots';
 import { AC_SALARY_CAP_CHF, DEFAULT_TECH_PARAMS, DEFAULT_INPUTS } from '@/constants';
-import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from '@/services/pensionParameters';
-import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
+import { lppEmployeeContributionCHF, lppEmployeeRateForAge, PENSION_PARAMETERS_YEAR } from '@/services/pensionParameters';
+import { ticinoTariffCode, ticinoTariffRate, ticinoTariffRateForMonthly, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from '@/services/withholdingTariffTi';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { BONUS_CHILDREN_MAX, BONUS_CHILDREN_MIN, parseProfileChildren } from './bonusProfilePrefill';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
@@ -50,9 +51,20 @@ function getLppRate(age: number): number {
 // un solo reddito), che incorporano gia' il tetto dell'80% dell'Accordo. La busta
 // paga qui non mostra gli assegni familiari, ma la riga si cerca sulla base imponibile
 // dell'AFC e del motore: lordo + assegni (ticinoSourceTaxableIncomeCHF).
-export function getWithholdingRate(annualGross: number, maritalStatus: 'single' | 'married', children: number): number {
- const code = ticinoTariffCode({ maritalStatus: maritalStatus === 'married' ? 'MARRIED' : 'SINGLE', children, spouseWorks: false, newFrontierWithin20km: true });
- return ticinoTariffRate(code, ticinoSourceTaxableIncomeCHF(annualGross, children));
+export function getWithholdingRate(annualGross: number, maritalStatus: 'single' | 'married', children: number, year: TicinoWithholdingTaxYear = defaultTicinoCalculatorTaxYear()): number {
+ const code = ticinoTariffCode({ maritalStatus: maritalStatus === 'married' ? 'MARRIED' : 'SINGLE', children, spouseWorks: false, newFrontierWithin20km: true }, year);
+ return ticinoTariffRate(code, ticinoSourceTaxableIncomeCHF(annualGross, children), year);
+}
+
+/** Anno e aliquote che i testi della pagina citano: la stessa tariffa del calcolo. */
+function payslipTextParams(year: TicinoWithholdingTaxYear, locale: string): Record<string, string | number> {
+ const rate = (code: string, monthly: number) => (ticinoTariffRateForMonthly(code, monthly, year) * 100)
+  .toLocaleString(locale === 'en' ? 'en' : 'it', { maximumFractionDigits: 1 });
+ return {
+  year, parametersYear: PENSION_PARAMETERS_YEAR,
+  old3: rate('A0', 3000), old5: rate('A0', 5000), old15: rate('A0', 15000),
+  new3: rate('R0', 3000), new5: rate('R0', 5000), new15: rate('R0', 15000),
+ };
 }
 
 interface PayslipResult {
@@ -67,7 +79,7 @@ interface PayslipResult {
  netMonthly: number;
 }
 
-function calculatePayslip(grossAnnual: number, age: number, maritalStatus: 'single' | 'married', children: number): PayslipResult {
+function calculatePayslip(grossAnnual: number, age: number, maritalStatus: 'single' | 'married', children: number, year: TicinoWithholdingTaxYear): PayslipResult {
  const grossMonthly = grossAnnual / 12;
 
  // Social deductions (monthly)
@@ -81,7 +93,7 @@ function calculatePayslip(grossAnnual: number, age: number, maritalStatus: 'sing
  const lpp = lppEmployeeContributionCHF(grossAnnual, age, LPP_AGE_RATES) / 12;
 
  // Withholding tax
- const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children);
+ const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children, year);
  const taxSource = grossMonthly * taxRate;
 
  const totalDeductions = avs + ad + ainf + ijm + lpp + taxSource;
@@ -164,7 +176,7 @@ interface PayslipProps {
 }
 
 const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
- const { t } = useTranslation();
+ const { t, locale } = useTranslation();
  const [grossAnnual, setGrossAnnual] = useState(DEFAULT_INPUTS.annualIncomeCHF);
  const [age, setAge] = useState(DEFAULT_INPUTS.age);
  const [maritalStatus, setMaritalStatus] = useState<'single' | 'married'>(DEFAULT_INPUTS.maritalStatus === 'SINGLE' ? 'single' : 'married');
@@ -201,9 +213,11 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  if (profileChildren !== null) setChildren(profileChildren);
  }, [userProfile]);
 
- const result = useMemo(() => calculatePayslip(grossAnnual, age, maritalStatus, children), [grossAnnual, age, maritalStatus, children]);
+ const tariffYear = defaultTicinoCalculatorTaxYear();
+ const result = useMemo(() => calculatePayslip(grossAnnual, age, maritalStatus, children, tariffYear), [grossAnnual, age, maritalStatus, children, tariffYear]);
  const lppRate = getLppRate(age);
- const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children);
+ const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children, tariffYear);
+ const textParams = payslipTextParams(tariffYear, locale);
 
  const deductions = [
  { key: 'avs', label: t('payslip.avs'), desc: t('payslip.avsDesc'), rate: AVS_RATE, amount: result.avs },
@@ -272,7 +286,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
 
  doc.setFontSize(8);
  doc.setTextColor(128);
- doc.text(t('payslip.disclaimer'), 14, (doc as any).lastAutoTable.finalY + 10, { maxWidth: 180 });
+ doc.text(t('payslip.disclaimer', textParams), 14, (doc as any).lastAutoTable.finalY + 10, { maxWidth: 180 });
  doc.save('busta-paga-svizzera.pdf');
  };
 
@@ -461,7 +475,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
 
  {/* Disclaimer */}
  <p className="text-xs text-muted mt-4 leading-relaxed">
- ⚠️ {t('payslip.disclaimer')}
+ ⚠️ {t('payslip.disclaimer', textParams)}
  </p>
  <div className="flex items-center gap-1.5 mt-2 text-sm text-success">
  <Shield size={12} className="flex-shrink-0" />
@@ -481,7 +495,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  <h2 id="payslip-howto-title" className="text-xl sm:text-2xl font-bold font-display text-strong mb-2">
  {t('payslip.howto.title')}
  </h2>
- <p className="text-subtle mb-6">{t('payslip.howto.intro')}</p>
+ <p className="text-subtle mb-6">{t('payslip.howto.intro', textParams)}</p>
  <ol className="space-y-4">
  {[1, 2, 3, 4, 5, 6, 7].map((n) => (
  <li key={`howto-step-${n}`} className="flex gap-4">
@@ -496,7 +510,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  {t(`payslip.howto.step${n}.name`)}
  </h3>
  <p className="text-sm text-body leading-relaxed mt-1">
- {t(`payslip.howto.step${n}.text`)}
+ {t(`payslip.howto.step${n}.text`, textParams)}
  </p>
  </div>
  </li>
@@ -520,7 +534,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  className="group bg-surface-alt rounded-xl border border-edge overflow-hidden"
  >
  <summary className="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer font-semibold text-strong text-sm sm:text-base list-none hover:bg-surface-raised/40 transition-colors">
- <span>{t(`payslip.faq.q${n}.q`)}</span>
+ <span>{t(`payslip.faq.q${n}.q`, textParams)}</span>
  <ChevronDown
  size={18}
  className="text-muted flex-shrink-0 transition-transform duration-200 group-open:rotate-180"
@@ -528,7 +542,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  />
  </summary>
  <div className="px-4 pb-4 pt-1 text-sm text-body leading-relaxed border-t border-edge">
- {t(`payslip.faq.q${n}.a`)}
+ {t(`payslip.faq.q${n}.a`, textParams)}
  </div>
  </details>
  ))}

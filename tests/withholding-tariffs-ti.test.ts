@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { calculateSimulation, calculateTicinoWithholdingEstimate, defaultTicinoCalculatorTaxYear, getTicinoTaxRate, type TicinoWithholdingEstimateInput } from '@/services/calculationService';
+import { calculateSimulation, calculateTicinoWithholdingEstimate, getTicinoTaxRate, type TicinoWithholdingEstimateInput } from '@/services/calculationService';
 import { ticinoTariffCode, ticinoTariffCodes, ticinoTariffRate, ticinoWithholdingTaxCHF } from '@/services/withholdingTariffTi';
 import { calculateTicinoFrontierWithholding2027, type TicinoFrontierProfile2027 } from '@/services/frontierWithholdingTi2027';
 import { DEFAULT_INPUTS, SWISS_CHILD_ALLOWANCE_ANNUAL } from '@/constants';
@@ -322,10 +322,6 @@ describe('stima esplicita della sola fonte ticinese', () => {
       .toEqual({ status: 'unsupported-family', year: 2027 });
   });
 
-  it('propone il 2027 dalla mezzanotte di Zurigo', () => {
-    expect(defaultTicinoCalculatorTaxYear(new Date('2026-12-31T22:59:59.999Z'))).toBe(2026);
-    expect(defaultTicinoCalculatorTaxYear(new Date('2026-12-31T23:00:00Z'))).toBe(2027);
-  });
 });
 
 

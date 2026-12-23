@@ -3,6 +3,8 @@ import { AlertTriangle, ArrowRight, Calculator, MapPinned, Scale, Sparkles } fro
 import { useLocale } from '@/services/i18n';
 import { buildPath, type AppRoute } from '@/services/router';
 import { useExchangeRate } from '@/services/exchangeRateService';
+import { PENSION_PARAMETERS_YEAR } from '@/services/pensionParameters';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { calculateSeasonalScenario, PENSION_FUND_DEDUCTION_CAP_EUR, type SeasonalScenarioInput, type SeasonalScenarioResult } from '@/services/calculationService';
 import { MUNICIPALITIES } from '@/data/municipalities';
 import type { Locale } from '@/services/i18n';
@@ -73,7 +75,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
       'Un versamento a fondo pensione è deducibile fino a un massimale annuo, ma resta un\'uscita di cassa reale.',
     ],
     disclaimerTitle: 'Attenzione: stima informativa, non consulenza fiscale',
-    disclaimerBody: 'I risultati sono una simulazione basata su aliquote e soglie 2026 note al momento della pubblicazione (IRPEF, addizionali, NASpI, contributi svizzeri). Non sostituiscono una consulenza personalizzata: verifica sempre con un commercialista o un CAF prima di decidere, soprattutto per la spettanza NASpI residua e la deducibilità del fondo pensione nel tuo caso specifico.',
+    disclaimerBody: 'I risultati sono una simulazione: imposta alla fonte con la tariffa ticinese {year}, contributi svizzeri {parametersYear}, IRPEF, addizionali e NASpI 2026. Non sostituiscono una consulenza personalizzata: verifica sempre con un commercialista o un CAF prima di decidere, soprattutto per la spettanza NASpI residua e la deducibilità del fondo pensione nel tuo caso specifico.',
     formTitle: 'I tuoi dati',
     labelGrossMonthly: 'Stipendio lordo mensile (CHF)',
     labelComune: 'Comune di residenza (Italia)',
@@ -143,7 +145,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
       'A pension fund contribution is deductible up to an annual cap, but it is still a real cash outflow.',
     ],
     disclaimerTitle: 'Warning: informational estimate, not tax advice',
-    disclaimerBody: 'Results are a simulation based on 2026 rates and thresholds known at publication time (IRPEF, surtaxes, NASpI, Swiss contributions). They do not replace personalized advice: always check with a tax professional before deciding, especially for residual NASpI entitlement and pension-fund deductibility in your specific case.',
+    disclaimerBody: 'Results are a simulation: tax at source from the {year} Ticino tariff, {parametersYear} Swiss contributions, and 2026 IRPEF, surtaxes and NASpI. They do not replace personalized advice: always check with a tax professional before deciding, especially for residual NASpI entitlement and pension-fund deductibility in your specific case.',
     formTitle: 'Your data',
     labelGrossMonthly: 'Gross monthly salary (CHF)',
     labelComune: 'Municipality of residence (Italy)',
@@ -213,7 +215,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
       'Eine Einzahlung in eine Pensionskasse ist bis zu einem Jahreshoechstbetrag abzugsfaehig, bleibt aber ein realer Geldabfluss.',
     ],
     disclaimerTitle: 'Achtung: informative Schaetzung, keine Steuerberatung',
-    disclaimerBody: 'Die Ergebnisse sind eine Simulation auf Basis der zum Zeitpunkt der Veroeffentlichung bekannten Saetze und Schwellen 2026 (IRPEF, Zuschlaege, NASpI, Schweizer Abgaben). Sie ersetzen keine individuelle Beratung: pruefe vor einer Entscheidung immer mit einem Steuerberater, insbesondere fuer den verbleibenden NASpI-Anspruch und die Abzugsfaehigkeit der Pensionskasse in deinem konkreten Fall.',
+    disclaimerBody: 'Die Ergebnisse sind eine Simulation: Quellensteuer nach dem Tessiner Tarif {year}, Schweizer Abgaben {parametersYear}, IRPEF, Zuschläge und NASpI 2026. Sie ersetzen keine individuelle Beratung: pruefe vor einer Entscheidung immer mit einem Steuerberater, insbesondere fuer den verbleibenden NASpI-Anspruch und die Abzugsfaehigkeit der Pensionskasse in deinem konkreten Fall.',
     formTitle: 'Deine Daten',
     labelGrossMonthly: 'Bruttomonatslohn (CHF)',
     labelComune: 'Wohngemeinde (Italien)',
@@ -283,7 +285,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
       'Un versement a un fonds de pension est deductible jusqu\'a un plafond annuel, mais reste une sortie de tresorerie reelle.',
     ],
     disclaimerTitle: 'Attention : estimation informative, pas un conseil fiscal',
-    disclaimerBody: 'Les resultats sont une simulation basee sur les taux et seuils 2026 connus au moment de la publication (IRPEF, additionnels, NASpI, cotisations suisses). Ils ne remplacent pas un conseil personnalise : verifiez toujours aupres d\'un expert-comptable avant de decider, surtout pour le droit residuel au NASpI et la deductibilite du fonds de pension dans votre cas.',
+    disclaimerBody: 'Les resultats sont une simulation : impôt à la source selon le barème tessinois {year}, cotisations suisses {parametersYear}, IRPEF, additionnels et NASpI 2026. Ils ne remplacent pas un conseil personnalise : verifiez toujours aupres d\'un expert-comptable avant de decider, surtout pour le droit residuel au NASpI et la deductibilite du fonds de pension dans votre cas.',
     formTitle: 'Vos donnees',
     labelGrossMonthly: 'Salaire brut mensuel (CHF)',
     labelComune: 'Commune de residence (Italie)',
@@ -376,6 +378,7 @@ const SeasonalNaspiSimulator: React.FC = () => {
   );
   const distanceZone: SeasonalScenarioInput['distanceZone'] = (comune.fascia === '1' || comune.fascia === '1A') ? 'WITHIN_20KM' : 'OVER_20KM';
 
+  const tariffYear = defaultTicinoCalculatorTaxYear();
   const baseInput = useMemo((): Omit<SeasonalScenarioInput, 'monthsWorked' | 'monthsOnNaspi' | 'pensionContributionEUR'> => ({
     grossMonthlyCHF,
     contributedMonthsLast4Years,
@@ -387,7 +390,8 @@ const SeasonalNaspiSimulator: React.FC = () => {
     distanceZone,
     addizionaleComunalePercent: comune.irpefAddizionale,
     exchangeRate,
-  }), [grossMonthlyCHF, contributedMonthsLast4Years, monthsAlreadyIndemnifiedInQuadriennio, age, maritalStatus, spouseWorks, children, distanceZone, comune.irpefAddizionale, exchangeRate]);
+    ticinoWithholdingTaxYear: tariffYear,
+  }), [tariffYear, grossMonthlyCHF, contributedMonthsLast4Years, monthsAlreadyIndemnifiedInQuadriennio, age, maritalStatus, spouseWorks, children, distanceZone, comune.irpefAddizionale, exchangeRate]);
 
   const monthsOnNaspi = 12 - monthsWorked;
 
@@ -430,7 +434,7 @@ const SeasonalNaspiSimulator: React.FC = () => {
           <AlertTriangle className="w-4 h-4 text-warning flex-shrink-0 mt-0.5" />
           <div>
             <div className="text-sm font-bold text-heading">{copy.disclaimerTitle}</div>
-            <p className="mt-1 text-sm leading-6 text-subtle">{copy.disclaimerBody}</p>
+            <p className="mt-1 text-sm leading-6 text-subtle">{copy.disclaimerBody.replace('{year}', String(tariffYear)).replace('{parametersYear}', String(PENSION_PARAMETERS_YEAR))}</p>
           </div>
         </div>
       </div>

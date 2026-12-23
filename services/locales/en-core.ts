@@ -2268,7 +2268,7 @@ const enCore: Record<string, string> = {
  'ral.swissDetails': 'Switzerland Details',
  'ral.taxableIncome': 'Taxable income',
  'ral.deductions': 'Social deductions',
- 'ral.disclaimer': 'Indicative calculation based on 2026 rates. Does not replace professional tax advice.',
+ 'ral.disclaimer': 'Indicative calculation: tax at source from the {year} Ticino tariff, {parametersYear} Swiss contributions, 2026 IRPEF. Does not replace professional tax advice.',
  'comparators.parentalLeave': 'Parental Leave',
  'comparators.borderMap': 'Border Map',
  'bordermap.title': 'Interactive Border Municipalities Map',
@@ -3163,7 +3163,7 @@ Rules:
  'jobBoard.salaryRangeFilter.active': 'Filtered by salary range: CHF {min} – {max}',
  'jobBoard.salaryRangeFilter.clear': 'Remove filter',
  'results.methodology.title': 'Calculation methodology:',
- 'results.methodology.description': 'Based on official 2026 rates from the Swiss Federal Tax Administration (FTA) and Italian Revenue Agency (Agenzia delle Entrate). Social contributions: AVS 5.3%, AD 1.1%, AINF 0.7%, IGM 0.8% (source: FSIO). Withholding tax: Canton Ticino A/B/C/H tables, at 80% for new cross-border workers. IRPEF: 2026 brackets with €10,000 exemption for new cross-border workers (CH-IT Agreement 2023).',
+ 'results.methodology.description': 'Tax at source: official {year} Ticino tariff (FTA), already at 80% for new cross-border workers within 20 km. Social contributions {parametersYear}: AVS 5.3%, unemployment 1.1%, accident 0.7%, sickness 0.8% (source: FSIO). IRPEF: 2026 brackets (Italian Revenue Agency), with a €10,000 allowance for new cross-border workers.',
 
  // ─── Shareable Result Card ──────────────────────────────────────────
  'shareCard.createCard': 'Create shareable card',

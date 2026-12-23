@@ -21,7 +21,7 @@ export const OVER20_FAQ: Record<Over20FaqLocale, readonly [Over20FaqEntry, Over2
     },
     {
       q: 'Cosa cambia rispetto a chi vive entro 20 km?',
-      a: 'Nel calcolatore, oltre 20 km la Svizzera trattiene l\'imposta alla fonte ordinaria (tariffe A, B, C, H, il 100%). Entro 20 km, per chi soddisfa la definizione dell\'Accordo, si legge la tariffa R, S, T o U, già all\'80% dell\'ordinaria, e l\'Italia tassa il reddito con credito per le imposte già pagate.',
+      a: 'Nel calcolatore, oltre 20 km la Svizzera trattiene l\'imposta alla fonte ordinaria, il 100%: tariffe A, B, C, H fino al 2026 e W, X, Y, Z dal 2027. Entro 20 km, per chi soddisfa la definizione dell\'Accordo, si legge la tariffa R, S, T o U, già all\'80% dell\'ordinaria, e l\'Italia tassa il reddito con credito per le imposte già pagate.',
     },
   ],
   en: [
@@ -31,7 +31,7 @@ export const OVER20_FAQ: Record<Over20FaqLocale, readonly [Over20FaqEntry, Over2
     },
     {
       q: 'What changes vs living within 20 km?',
-      a: 'In the calculator, over 20 km Switzerland withholds the ordinary source tax (tariffs A, B, C, H, i.e. 100%). Within 20 km, for those who meet the agreement\'s definition, tariff R, S, T or U is read, already at 80% of the ordinary one, and Italy taxes the income with credit for taxes already paid.',
+      a: 'In the calculator, over 20 km Switzerland withholds the ordinary source tax, 100%: tariffs A, B, C, H until 2026 and W, X, Y, Z from 2027. Within 20 km, for those who meet the agreement\'s definition, tariff R, S, T or U is read, already at 80% of the ordinary one, and Italy taxes the income with credit for taxes already paid.',
     },
   ],
   de: [
@@ -41,7 +41,7 @@ export const OVER20_FAQ: Record<Over20FaqLocale, readonly [Over20FaqEntry, Over2
     },
     {
       q: 'Was ändert sich gegenüber bis 20 km?',
-      a: 'Im Rechner behält die Schweiz über 20 km die ordentliche Quellensteuer ein (Tarife A, B, C, H, also 100 %). Bis 20 km wird für Personen, die die Definition des Abkommens erfüllen, der Tarif R, S, T oder U abgelesen, bereits bei 80 % des ordentlichen, und Italien besteuert das Einkommen mit Anrechnung der bereits gezahlten Steuern.',
+      a: 'Im Rechner behält die Schweiz über 20 km die ordentliche Quellensteuer ein, 100 %: Tarife A, B, C, H bis 2026 und W, X, Y, Z ab 2027. Bis 20 km wird für Personen, die die Definition des Abkommens erfüllen, der Tarif R, S, T oder U abgelesen, bereits bei 80 % des ordentlichen, und Italien besteuert das Einkommen mit Anrechnung der bereits gezahlten Steuern.',
     },
   ],
   fr: [
@@ -51,7 +51,7 @@ export const OVER20_FAQ: Record<Over20FaqLocale, readonly [Over20FaqEntry, Over2
     },
     {
       q: 'Qu\'est-ce qui change vs moins de 20 km ?',
-      a: 'Dans le calculateur, au-delà de 20 km la Suisse retient l\'impôt à la source ordinaire (barèmes A, B, C, H, soit 100 %). En deçà, pour qui remplit la définition de l\'accord, on lit le barème R, S, T ou U, déjà à 80 % de l\'ordinaire, et l\'Italie impose avec crédit pour les impôts déjà payés.',
+      a: 'Dans le calculateur, au-delà de 20 km la Suisse retient l\'impôt à la source ordinaire, 100 % : barèmes A, B, C, H jusqu\'en 2026 et W, X, Y, Z dès 2027. En deçà, pour qui remplit la définition de l\'accord, on lit le barème R, S, T ou U, déjà à 80 % de l\'ordinaire, et l\'Italie impose avec crédit pour les impôts déjà payés.',
     },
   ],
 };

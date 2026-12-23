@@ -28,6 +28,7 @@ import {
 } from '@/services/pensionParameters';
 import { ITALIAN_TAX_DEADLINES, currentDeclarationYear, formatDeadline } from '@/services/italianTaxDeadlines';
 import { ticinoTariffRateForMonthly, type TicinoWithholdingTaxYear } from '@/services/withholdingTariffTi';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import type { LeadMagnetVariant } from '@/components/shared/LeadMagnetCTA';
 
 export type ChecklistLocale = 'it' | 'en' | 'de' | 'fr';
@@ -71,7 +72,7 @@ function percent(fraction: number, locale: ChecklistLocale): string {
 
 function checklistData(locale: ChecklistLocale, now: Date): ChecklistData {
  const declarationYear = currentDeclarationYear(now);
- const tariffYear: TicinoWithholdingTaxYear = now.getFullYear() >= 2027 ? 2027 : 2026;
+ const tariffYear = defaultTicinoCalculatorTaxYear(now);
  const dates = ITALIAN_TAX_DEADLINES[declarationYear];
  const date = (iso: string) => formatDeadline(iso, locale);
  return {

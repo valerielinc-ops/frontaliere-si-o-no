@@ -246,7 +246,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Provide age, marital status and children", text: "Select age (drives the LPP rate), marital status and number of dependent children. Marital status and children decide the tax table, and so the rate." },
  { name: "Pick where you live", text: "Say whether your municipality is on the official list of border municipalities. New cross-border workers who live in a listed municipality and return home as a rule every day pay 80% of the ordinary Swiss tax at source. Distance alone does not decide the rate." },
  { name: "Review the Swiss social deductions", text: "Check the breakdown of mandatory contributions: AVS/AI/IPG (5.3%), AD unemployment (1.1%), AINF non-occupational accident insurance, IJM daily sickness allowance, and LPP (2nd pillar, age-bracketed rate 25-65)." },
- { name: "Check the tax at source", text: "See the tax at source calculated on the 2026 Ticino tables (R, S, T or U for new cross-border workers), with the percentage and the monthly amount in CHF." },
+ { name: "Check the tax at source", text: "See the tax at source calculated on the Ticino tables in force (R, S, T or U for new cross-border workers), with the percentage and the monthly amount in CHF." },
  { name: "Compare the Swiss net with the Italian net in euro", text: "Compare the Swiss net with the Italian net taking into account IRPEF and the tax credit: this is the amount actually left to a new cross-border worker in 2026." },
  { name: "Export the payslip to PDF", text: "Download the simulation summary as a PDF including all AVS, AD, AINF, IJM, LPP deductions and withholding tax: useful for comparing it against the real payslip issued by the employer." }
  ]
@@ -259,7 +259,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Alter, Zivilstand und Kinder angeben", text: "Wählen Sie Alter (bestimmt den BVG-Satz), Zivilstand und Anzahl der unterhaltsberechtigten Kinder. Zivilstand und Kinder bestimmen den Tarif und damit den Steuersatz." },
  { name: "Wohnort wählen", text: "Geben Sie an, ob Ihre Gemeinde auf der offiziellen Liste der Grenzgemeinden steht. Neue Grenzgänger, die in einer Gemeinde der Liste wohnen und in der Regel täglich heimkehren, zahlen 80 % der ordentlichen Schweizer Quellensteuer. Die Entfernung allein entscheidet nicht." },
  { name: "Schweizer Sozialabzuege pruefen", text: "Ueberpruefen Sie die Aufschluesselung der obligatorischen Beitraege: AHV/IV/EO (5,3%), ALV Arbeitslosenversicherung (1,1%), UVG Nichtberufsunfallversicherung, Krankentaggeld IJM und BVG (2. Saeule, altersgestaffelter Satz 25-65)." },
- { name: "Quellensteuer prüfen", text: "Sehen Sie die Quellensteuer nach den Tessiner Tarifen 2026 (R, S, T oder U für neue Grenzgänger) mit Prozentsatz und Monatsbetrag in CHF." },
+ { name: "Quellensteuer prüfen", text: "Sehen Sie die Quellensteuer nach den geltenden Tessiner Tarifen (R, S, T oder U für neue Grenzgänger) mit Prozentsatz und Monatsbetrag in CHF." },
  { name: "Schweizer Netto mit italienischem Netto in Euro vergleichen", text: "Vergleichen Sie das Schweizer Netto mit dem italienischen unter Beruecksichtigung von IRPEF und Steuergutschrift: das ist der Betrag, der einem neuen Grenzgaenger 2026 tatsaechlich bleibt." },
  { name: "Lohnabrechnung als PDF exportieren", text: "Laden Sie die Zusammenfassung der Simulation als PDF mit allen Abzuegen AHV, ALV, UVG, IJM, BVG und Quellensteuer herunter: nuetzlich zum Vergleich mit der echten Lohnabrechnung des Arbeitgebers." }
  ]
@@ -272,7 +272,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Indiquez âge, état civil et enfants à charge", text: "Sélectionnez l'âge (détermine le taux LPP), l'état civil et le nombre d'enfants à charge. L'état civil et les enfants déterminent le barème, donc le taux." },
  { name: "Choisissez votre commune de résidence", text: "Indiquez si votre commune figure sur la liste officielle des communes frontalières. Les nouveaux frontaliers qui habitent dans une commune de la liste et rentrent en principe chaque jour paient 80 % de l'impôt à la source suisse ordinaire. La distance ne détermine pas à elle seule le taux." },
  { name: "Verifiez les deductions sociales suisses", text: "Consultez le detail des cotisations obligatoires : AVS/AI/APG (5,3%), AC chomage (1,1%), AANP accident non professionnel, IJM indemnites maladie et LPP (2e pilier, taux par tranche d'age 25-65)." },
- { name: "Vérifiez l'impôt à la source", text: "Consultez l'impôt à la source calculé selon les barèmes tessinois 2026 (R, S, T ou U pour les nouveaux frontaliers), avec le pourcentage et le montant mensuel en CHF." },
+ { name: "Vérifiez l'impôt à la source", text: "Consultez l'impôt à la source calculé selon les barèmes tessinois en vigueur (R, S, T ou U pour les nouveaux frontaliers), avec le pourcentage et le montant mensuel en CHF." },
  { name: "Comparez le net suisse avec le net italien en euros", text: "Comparez le net suisse au net italien en tenant compte de l'IRPEF et du credit d'impot : c'est le montant qui reste effectivement a un nouveau frontalier en 2026." },
  { name: "Exportez la fiche de paie en PDF", text: "Telechargez le recapitulatif de la simulation en PDF avec toutes les deductions AVS, AC, AANP, IJM, LPP et l'impot a la source : utile pour la comparer a la vraie fiche de paie remise par l'employeur." }
  ]

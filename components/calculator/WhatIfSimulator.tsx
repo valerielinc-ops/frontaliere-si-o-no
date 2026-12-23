@@ -178,8 +178,9 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  }), [baseInputs, modifiedInputs]);
 
  const whatIfResult = useMemo(() => {
- return calculateSimulation(whatIfInputs as SimulationInputs);
- }, [whatIfInputs]);
+ // Stessa tariffa del risultato di partenza: la differenza mostrata e' della sola modifica.
+ return calculateSimulation({ ...whatIfInputs, ticinoWithholdingTaxYear: baseResult.ticinoWithholdingTaxYear } as SimulationInputs);
+ }, [whatIfInputs, baseResult.ticinoWithholdingTaxYear]);
 
  const handleFieldChange = (key: keyof SimulationInputs, value: any) => {
  setModifiedInputs(prev => ({ ...prev, [key]: value }));

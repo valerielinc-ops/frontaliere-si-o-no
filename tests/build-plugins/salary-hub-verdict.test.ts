@@ -135,7 +135,7 @@ describe('salary hub: la meta dice la stessa imposta alla fonte del corpo', () =
     [150_000, 'SINGLE', 0, 'OLD', 'A', 17.1],
   ] as const)('%i CHF %s con %i figli, %s: tabella %s al %f%', (salary, maritalStatus, children, frontierType, table, rate) => {
     const scenario: SalaryHubScenario = { salary, maritalStatus, children, frontierType, distanceZone: 'WITHIN_20KM' };
-    const { actualPct, actualTariff } = withholdingRates(scenario, calculateSimulation(scenarioToInputs(scenario)));
+    const { actualPct, actualTariff } = withholdingRates(scenario, calculateSimulation(scenarioToInputs(scenario, 2026)));
     expect(actualTariff).toBe(table);
     expect(Math.round(actualPct * 10) / 10).toBe(rate);
   });
@@ -152,10 +152,13 @@ describe('salary hub: la meta dice la stessa imposta alla fonte del corpo', () =
   });
 
   it('dal 2027 avvisa i nuovi frontalieri con figli, e solo loro', () => {
-    for (const scenario of scenarios.filter((s) => s.salary === 75_000 && s.distanceZone === 'WITHIN_20KM')) {
+    for (const scenario of scenarios.filter((s) => s.salary === 75_000)) {
       const html = generatePageHtml(scenario, calculateSimulation(scenarioToInputs(scenario)), 'it', scenarios, '/tmp');
-      expect(html.includes('Dal 1° gennaio 2027 in Ticino la deduzione cantonale per i figli'), JSON.stringify(scenario))
-        .toBe(scenario.frontierType === 'NEW' && scenario.children > 0);
+      const applies = scenario.frontierType === 'NEW' && scenario.children > 0;
+      const within = scenario.distanceZone === 'WITHIN_20KM';
+      expect(html.includes('i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.'), JSON.stringify(scenario)).toBe(applies && within);
+      expect(html.includes("da 715 a 2'730 franchi l'anno"), JSON.stringify(scenario)).toBe(applies && !within);
+      expect(html.includes('Di solito una parte dell\'aumento si recupera'), JSON.stringify(scenario)).toBe(applies);
     }
   });
 

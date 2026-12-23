@@ -1,3 +1,5 @@
+import type { TicinoWithholdingTaxYear } from './services/ticinoTariffYear';
+
 export interface ExpenseItem {
  id: string;
  label: string;
@@ -91,4 +93,6 @@ export interface SimulationResult {
  savingsEUR: number;
  exchangeRate: number;
  monthsBasis: number;
+ /** Anno della tariffa ticinese usata: è l'anno da scrivere accanto alle cifre. */
+ ticinoWithholdingTaxYear: TicinoWithholdingTaxYear;
 }

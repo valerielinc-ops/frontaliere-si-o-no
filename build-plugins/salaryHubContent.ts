@@ -14,6 +14,7 @@ import { renderRevenueNoteHtml } from '../services/revenueDisclosure';
 import { renderFiscalParamsDate } from './shared/fiscalParamsDate';
 import { SimulationResult } from '../types';
 import { calculateSimulation } from '../services/calculationService';
+import { ticinoTariffCode, type TicinoWithholdingTaxYear } from '../services/withholdingTariffTi';
 import { SalaryHubScenario, buildFullPath, getRelatedScenarios, LOCALE_CALC_PREFIX, scenarioToInputs } from './salaryHubScenarios';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
@@ -49,14 +50,24 @@ const fmtPct = (n: number): string => (n * 100).toFixed(1);
  * template call sites so the munging can't drift again; anything that isn't
  * a clean single table letter falls back to 'A' (the pre-existing default).
  */
+/** Profilo minimo dietro ogni lettera ordinaria, nella forma che il motore chiede. */
+const TARIFF_PROFILE = {
+  A: { maritalStatus: 'SINGLE', children: 0, spouseWorks: false },
+  B: { maritalStatus: 'MARRIED', children: 0, spouseWorks: false },
+  C: { maritalStatus: 'MARRIED', children: 0, spouseWorks: true },
+  H: { maritalStatus: 'SINGLE', children: 1, spouseWorks: false },
+} as const;
+
 /**
  * Lettera della tariffa che il motore legge per lo scenario: i nuovi frontalieri
- * entro 20 km usano R/S/T/U (A->R, B->S, C->T, H->U), tutti gli altri A/B/C/H.
+ * entro 20 km usano R/S/T/U; oltre 20 km A/B/C/H nel 2026 e W/X/Y/Z dal 2027.
  */
-const frontierTariffLetter = (s: SalaryHubScenario, ordinary: string): string =>
-  s.frontierType === 'NEW' && s.distanceZone === 'WITHIN_20KM'
-    ? ({ A: 'R', B: 'S', C: 'T', H: 'U' } as Record<string, string>)[ordinary] ?? ordinary
-    : ordinary;
+const frontierTariffLetter = (s: SalaryHubScenario, ordinary: string, year: TicinoWithholdingTaxYear): string => {
+  const profile = (TARIFF_PROFILE as Record<string, (typeof TARIFF_PROFILE)[keyof typeof TARIFF_PROFILE] | undefined>)[ordinary];
+  if (!profile) return ordinary;
+  const within20 = s.distanceZone === 'WITHIN_20KM';
+  return ticinoTariffCode({ ...profile, newFrontierWithin20km: s.frontierType === 'NEW' && within20, abroadOutsideAgreement: !within20 }, year)[0];
+};
 
 const taxTableCode = (source?: string): string => {
   const code = (source ?? '').replace(/^calc\.table/, '');
@@ -193,7 +204,7 @@ export function withholdingRates(s: SalaryHubScenario, r: SimulationResult): {
     ordinaryPct: (ordinaryCHF / baseCHF) * 100,
     actualPct: (actualCHF / baseCHF) * 100,
     ordinaryTariff,
-    actualTariff: frontierTariffLetter(s, ordinaryTariff),
+    actualTariff: frontierTariffLetter(s, ordinaryTariff, r.ticinoWithholdingTaxYear),
   };
 }
 
@@ -231,19 +242,38 @@ function totalTaxSentence(s: SalaryHubScenario, r: SimulationResult, locale: Loc
 }
 
 /**
- * Dal 2027 le tabelle S/T/U dei nuovi frontalieri perdono la deduzione
- * cantonale per figli. Aliquote dei file AFC tar26ti e tar27ti; motivo nella
- * Direttiva TI di dicembre 2026, n. 2.3.3. La frase vale solo per chi ha figli.
+ * Dal 2027 le tabelle S/T/U e X/Y/Z perdono la deduzione cantonale per figli.
+ * Aliquote dei file AFC tar26ti e tar27ti; motivo nella modifica della legge
+ * tributaria ticinese del 15.9.2026 (BU 39/2026) e nella Direttiva TI 2027,
+ * n. 2.3.3. La nota vale solo per chi ha figli.
  */
-const CHILD_DEDUCTION_2027: Record<Locale, string> = {
-  it: "Dal 1° gennaio 2027 in Ticino la deduzione cantonale per i figli spetta solo a chi risiede fiscalmente in Svizzera. Per i nuovi frontalieri con figli l'imposta alla fonte aumenta: con 65'000 franchi lordi, assegni familiari compresi, un coniuge senza reddito e due figli si passa dallo 0,8% al 3,3%, cioè da 520 a 2'145 franchi l'anno.",
-  en: 'From 1 January 2027, Ticino grants the cantonal child deduction only to people who are tax resident in Switzerland. Tax at source goes up for new cross-border workers with children: with a gross salary of CHF 65,000 including family allowances, a spouse with no income and two children, it rises from 0.8% to 3.3%, or from CHF 520 to CHF 2,145 a year.',
-  de: "Ab dem 1. Januar 2027 gewährt das Tessin den kantonalen Kinderabzug nur noch Personen mit steuerlichem Wohnsitz in der Schweiz. Für neue Grenzgänger mit Kindern steigt die Quellensteuer: Bei 65'000 Franken Bruttolohn einschliesslich Familienzulagen, einem Ehepartner ohne Einkommen und zwei Kindern von 0,8% auf 3,3%, also von 520 auf 2145 Franken pro Jahr.",
-  fr: "Dès le 1er janvier 2027, le Tessin n'accorde la déduction cantonale pour enfants qu'aux personnes ayant leur domicile fiscal en Suisse. L'impôt à la source augmente pour les nouveaux frontaliers avec enfants : avec 65 000 francs bruts, allocations familiales comprises, un conjoint sans revenu et deux enfants, il passe de 0,8 % à 3,3 %, soit de 520 à 2 145 francs par an.",
+const CHILD_DEDUCTION_2027: Record<Locale, { within20: string; over20: string; recovery: string }> = {
+  it: {
+    within20: "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Con 65'000 franchi lordi, assegni familiari compresi, un coniuge senza reddito e due figli si passa dallo 0,8% al 3,3%, cioè da 520 a 2'145 franchi l'anno.",
+    over20: "Dal 1° gennaio 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale e comunale per i figli. La perdono anche chi vive all'estero fuori dall'accordo e chi sceglie in Italia il 25%. Con 65'000 franchi lordi, assegni compresi, un coniuge senza reddito e due figli si passa dall'1,1% al 4,2%, cioè da 715 a 2'730 franchi l'anno.",
+    recovery: 'Di solito una parte dell\'aumento si recupera con il credito nella dichiarazione italiana, ma lo stipendio mensile è più basso già da gennaio.',
+  },
+  en: {
+    within20: 'From 2027, new cross-border workers in Ticino lose the cantonal child deduction; old ones keep it. On CHF 65,000 gross including family allowances, with a spouse with no income and two children, tax at source rises from 0.8% to 3.3%, or from CHF 520 to CHF 2,145 a year.',
+    over20: 'From 1 January 2027, new cross-border workers in Ticino lose the cantonal and municipal child deduction. So do people living abroad outside the agreement and those who choose the 25% option in Italy. On CHF 65,000 gross including allowances, with a spouse with no income and two children, tax at source rises from 1.1% to 4.2%, or from CHF 715 to CHF 2,730 a year.',
+    recovery: 'Part of the increase usually comes back as a credit in the Italian tax return, but monthly take-home pay is lower from January.',
+  },
+  de: {
+    within20: "Ab 2027 verlieren neue Grenzgänger im Tessin den kantonalen Kinderabzug; alte behalten ihn. Bei 65'000 Franken brutto einschliesslich Familienzulagen, einem Ehepartner ohne Einkommen und zwei Kindern steigt der Satz von 0,8 % auf 3,3 %, also von 520 auf 2145 Franken pro Jahr.",
+    over20: "Ab dem 1. Januar 2027 verlieren neue Grenzgänger im Tessin den Kinderabzug von Kanton und Gemeinde. Das gilt auch für im Ausland wohnende Personen ausserhalb des Abkommens und für alle, die in Italien die 25 % wählen. Bei 65'000 Franken brutto einschliesslich Zulagen, einem Ehepartner ohne Einkommen und zwei Kindern steigt der Satz von 1,1 % auf 4,2 %, also von 715 auf 2730 Franken pro Jahr.",
+    recovery: 'Ein Teil der Erhöhung kommt meist über die Anrechnung in der italienischen Steuererklärung zurück, der monatliche Nettolohn ist aber schon ab Januar tiefer.',
+  },
+  fr: {
+    within20: "Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent. Avec 65 000 francs bruts, allocations familiales comprises, un conjoint sans revenu et deux enfants, l'impôt à la source passe de 0,8 % à 3,3 %, soit de 520 à 2 145 francs par an.",
+    over20: "Dès le 1er janvier 2027, au Tessin, les nouveaux frontaliers perdent la déduction cantonale et communale pour enfants. C'est aussi le cas des personnes vivant à l'étranger hors de l'accord et de celles qui choisissent les 25 % en Italie. Avec 65 000 francs bruts, allocations comprises, un conjoint sans revenu et deux enfants, l'impôt à la source passe de 1,1 % à 4,2 %, soit de 715 à 2 730 francs par an.",
+    recovery: 'Une partie de la hausse est en général récupérée par le crédit dans la déclaration italienne, mais le salaire mensuel baisse dès janvier.',
+  },
 };
 
 function childDeductionNote(s: SalaryHubScenario, locale: Locale): string {
-  return s.children > 0 && s.frontierType === 'NEW' && s.distanceZone === 'WITHIN_20KM' ? ` ${CHILD_DEDUCTION_2027[locale]}` : '';
+  if (s.children === 0 || s.frontierType !== 'NEW') return '';
+  const note = CHILD_DEDUCTION_2027[locale];
+  return ` ${s.distanceZone === 'WITHIN_20KM' ? note.within20 : note.over20} ${note.recovery}`;
 }
 
 /** Frase sull'imposta alla fonte: residente e frontaliere hanno tabelle diverse entro 20 km. */
@@ -253,24 +283,25 @@ function withholdingSentence(s: SalaryHubScenario, r: SimulationResult, locale: 
   const actual = fmtPercentForLocale(w.actualPct, locale);
   const same = w.ordinaryTariff === w.actualTariff && ordinary === actual;
   const base = grossBase(s, r, locale);
+  const year = r.ticinoWithholdingTaxYear;
   if (locale === 'en') {
     return same
-      ? `Ticino tax at source follows table ${w.actualTariff} and takes ${actual}% ${base}.`
-      : `Ticino tax at source comes on top: table ${w.actualTariff} for this cross-border worker takes ${actual}% ${base}, while a Swiss resident pays ${ordinary}% under table ${w.ordinaryTariff}.`;
+      ? `Ticino's ${year} tax at source follows table ${w.actualTariff} and takes ${actual}% ${base}.`
+      : `Ticino's ${year} tax at source comes on top: table ${w.actualTariff} for this cross-border worker takes ${actual}% ${base}, while a Swiss resident pays ${ordinary}% under table ${w.ordinaryTariff}.`;
   }
   if (locale === 'de') {
     return same
-      ? `Hinzu kommt die Tessiner Quellensteuer nach Tarif ${w.actualTariff}: ${actual}% ${base}.`
-      : `Hinzu kommt die Tessiner Quellensteuer: Für diesen Grenzgänger gilt Tarif ${w.actualTariff} mit ${actual}% ${base}, für Einwohner der Schweiz Tarif ${w.ordinaryTariff} mit ${ordinary}%.`;
+      ? `Hinzu kommt die Tessiner Quellensteuer ${year} nach Tarif ${w.actualTariff}: ${actual}% ${base}.`
+      : `Hinzu kommt die Tessiner Quellensteuer ${year}: Für diesen Grenzgänger gilt Tarif ${w.actualTariff} mit ${actual}% ${base}, für Einwohner der Schweiz Tarif ${w.ordinaryTariff} mit ${ordinary}%.`;
   }
   if (locale === 'fr') {
     return same
-      ? `S'y ajoute l'impôt à la source tessinois selon le barème ${w.actualTariff} : ${actual} % ${base}.`
-      : `S'y ajoute l'impôt à la source tessinois : ce frontalier relève du barème ${w.actualTariff}, soit ${actual} % ${base}, et un résident suisse du barème ${w.ordinaryTariff}, soit ${ordinary} %.`;
+      ? `S'y ajoute l'impôt à la source tessinois ${year} selon le barème ${w.actualTariff} : ${actual} % ${base}.`
+      : `S'y ajoute l'impôt à la source tessinois ${year} : ce frontalier relève du barème ${w.actualTariff}, soit ${actual} % ${base}, et un résident suisse du barème ${w.ordinaryTariff}, soit ${ordinary} %.`;
   }
   return same
-    ? `A questi si aggiunge l'imposta alla fonte ticinese: con la tabella ${w.actualTariff} è ${italianPercent(w.actualPct, 'il', 2, '%')} ${base}.`
-    : `A questi si aggiunge l'imposta alla fonte ticinese: per questo frontaliere si usa la tabella ${w.actualTariff}, cioè ${italianPercent(w.actualPct, 'il', 2, '%')} ${base}; un residente in Svizzera paga ${italianPercent(w.ordinaryPct, 'il', 2, '%')} con la tabella ${w.ordinaryTariff}.`;
+    ? `A questi si aggiunge l'imposta alla fonte ticinese ${year}: con la tabella ${w.actualTariff} è ${italianPercent(w.actualPct, 'il', 2, '%')} ${base}.`
+    : `A questi si aggiunge l'imposta alla fonte ticinese ${year}: per questo frontaliere si usa la tabella ${w.actualTariff}, cioè ${italianPercent(w.actualPct, 'il', 2, '%')} ${base}; un residente in Svizzera paga ${italianPercent(w.ordinaryPct, 'il', 2, '%')} con la tabella ${w.ordinaryTariff}.`;
 }
 
 function taxTableFaqAnswer(s: SalaryHubScenario, r: SimulationResult, locale: Locale): string {
@@ -281,24 +312,34 @@ function taxTableFaqAnswer(s: SalaryHubScenario, r: SimulationResult, locale: Lo
   const actual = `CHF ${fmtCHF(actualCHF)} (${actualRate}%)`;
   const base = grossBase(s, r, locale);
   const isNewFrontierWithin20 = s.frontierType === 'NEW' && s.distanceZone === 'WITHIN_20KM';
+  // Dal 2027, con figli, la tabella del nuovo frontaliere puo' superare quella ordinaria.
+  const exceedsOrdinary = actualCHF > ordinaryCHF;
 
   if (locale === 'en') {
     return isNewFrontierWithin20
-      ? `Table ${table} is the ordinary Ticino tax at source for a Swiss resident: ${ordinary} ${base}. In this qualifying new cross-border worker scenario within 20 km, Swiss tax at source follows the official cross-border table, which already includes the 80% cap of the agreement and is therefore lower than the ordinary amount: ${actual} ${base}.`
+      ? `Table ${table} is the ordinary Ticino tax at source for a Swiss resident: ${ordinary} ${base}. In this qualifying new cross-border worker scenario within 20 km, Swiss tax at source follows the official cross-border table, which already includes the 80% cap of the agreement${exceedsOrdinary
+        ? `: ${actual} ${base}. It exceeds the ordinary amount because, from 2027, new cross-border workers no longer get the cantonal child deduction.`
+        : ` and is therefore lower than the ordinary amount: ${actual} ${base}.`}`
       : `Table ${table} is the ordinary Ticino tax at source for a Swiss resident: ${ordinary} ${base}. Swiss tax at source in this ${s.frontierType === 'OLD' ? 'old cross-border worker' : 'over-20-km'} scenario is ${actual} ${base}.`;
   }
   if (locale === 'de') {
     return isNewFrontierWithin20
-      ? `Tarif ${table} bezeichnet die ordentliche Tessiner Quellensteuer für Einwohner der Schweiz: ${ordinary} ${base}. In diesem qualifizierten Szenario für neue Grenzgänger innerhalb von 20 km richtet sich die Schweizer Quellensteuer nach dem offiziellen Grenzgängertarif, der die 80 %-Obergrenze des Abkommens bereits enthält und daher unter dem ordentlichen Betrag liegt: ${actual} ${base}.`
+      ? `Tarif ${table} bezeichnet die ordentliche Tessiner Quellensteuer für Einwohner der Schweiz: ${ordinary} ${base}. In diesem qualifizierten Szenario für neue Grenzgänger innerhalb von 20 km richtet sich die Schweizer Quellensteuer nach dem offiziellen Grenzgängertarif, der die 80 %-Obergrenze des Abkommens bereits enthält${exceedsOrdinary
+        ? `: ${actual} ${base}. Sie liegt über dem ordentlichen Betrag, weil neue Grenzgänger ab 2027 keinen kantonalen Kinderabzug mehr haben.`
+        : ` und daher unter dem ordentlichen Betrag liegt: ${actual} ${base}.`}`
       : `Tarif ${table} bezeichnet die ordentliche Tessiner Quellensteuer für Einwohner der Schweiz: ${ordinary} ${base}. Die Schweizer Quellensteuer in diesem Szenario (${s.frontierType === 'OLD' ? 'alter Grenzgänger' : 'über 20 km'}) beträgt ${actual} ${base}.`;
   }
   if (locale === 'fr') {
     return isNewFrontierWithin20
-      ? `Le barème ${table} désigne l'impôt ordinaire à la source tessinois pour un résident suisse : ${ordinary} ${base}. Dans ce scénario admissible de nouveau frontalier à moins de 20 km, le prélèvement suisse suit le barème officiel des frontaliers, qui intègre déjà le plafond de 80 % de l'accord et reste donc inférieur au montant ordinaire : ${actual} ${base}.`
+      ? `Le barème ${table} désigne l'impôt ordinaire à la source tessinois pour un résident suisse : ${ordinary} ${base}. Dans ce scénario admissible de nouveau frontalier à moins de 20 km, le prélèvement suisse suit le barème officiel des frontaliers, qui intègre déjà le plafond de 80 % de l'accord${exceedsOrdinary
+        ? ` : ${actual} ${base}. Il dépasse le montant ordinaire, car dès 2027 les nouveaux frontaliers n'ont plus la déduction cantonale pour enfants.`
+        : ` et reste donc inférieur au montant ordinaire : ${actual} ${base}.`}`
       : `Le barème ${table} désigne l'impôt ordinaire à la source tessinois pour un résident suisse : ${ordinary} ${base}. Le prélèvement suisse dans ce scénario (${s.frontierType === 'OLD' ? 'ancien frontalier' : 'au-delà de 20 km'}) est de ${actual} ${base}.`;
   }
   return isNewFrontierWithin20
-    ? `La tabella ${table} indica l'imposta ordinaria alla fonte ticinese per un residente in Svizzera: ${ordinary} ${base}. In questo scenario qualificato di nuovo frontaliere entro 20 km, il prelievo svizzero segue la tabella ufficiale dei frontalieri, che include già il tetto dell'80% dell'Accordo ed è quindi inferiore all'importo ordinario: ${actual} ${base}.`
+    ? `La tabella ${table} indica l'imposta ordinaria alla fonte ticinese per un residente in Svizzera: ${ordinary} ${base}. In questo scenario qualificato di nuovo frontaliere entro 20 km, il prelievo svizzero segue la tabella ufficiale dei frontalieri, che include già il tetto dell'80% dell'Accordo${exceedsOrdinary
+      ? `: ${actual} ${base}. Supera l'importo ordinario perché dal 2027 i nuovi frontalieri non hanno più la deduzione cantonale per i figli.`
+      : ` ed è quindi inferiore all'importo ordinario: ${actual} ${base}.`}`
     : `La tabella ${table} indica l'imposta ordinaria alla fonte ticinese per un residente in Svizzera: ${ordinary} ${base}. Il prelievo svizzero in questo scenario (${s.frontierType === 'OLD' ? 'vecchio frontaliere' : 'oltre 20 km'}) è ${actual} ${base}.`;
 }
 
@@ -353,12 +394,12 @@ const IT: Labels = {
     // 29 anni, quella per il coniuge a carico dipende dal reddito (fino a 690 EUR).
     const perChild = s.children > 0 ? fmtCHF(r.chResident.familyAllowance / s.children) : '0';
     if (s.maritalStatus === 'MARRIED' && s.children > 0)
-      return `Essendo sposato/a con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, l'imposta alla fonte si legge nella tabella ufficiale ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, che include già l'effetto dei figli. Gli assegni familiari svizzeri ammontano a CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni; per il coniuge a carico la detrazione è fino a EUR 690, in base al reddito.`;
+      return `Essendo sposato/a con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, l'imposta alla fonte si legge nella tabella ufficiale ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C', r.ticinoWithholdingTaxYear)} per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, che tiene già conto del numero di figli. Gli assegni familiari svizzeri ammontano a CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni; per il coniuge a carico la detrazione è fino a EUR 690, in base al reddito.`;
     if (s.children > 0)
-      return `Con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'} a carico, l'imposta alla fonte si legge nella tabella ufficiale ${frontierTariffLetter(s, 'H')} (genitore solo con figli) per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}. Gli assegni familiari svizzeri sono di CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni.`;
+      return `Con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'} a carico, l'imposta alla fonte si legge nella tabella ufficiale ${frontierTariffLetter(s, 'H', r.ticinoWithholdingTaxYear)} (genitore solo con figli) per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}. Gli assegni familiari svizzeri sono di CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni.`;
     if (s.maritalStatus === 'MARRIED')
-      return `Come persona sposata senza figli, si applica la tabella ufficiale ${frontierTariffLetter(s, 'B')} (coniuge non lavoratore), con un'aliquota più bassa della tabella ${frontierTariffLetter(s, 'A')} dei celibi e delle nubili. In Italia, la detrazione per coniuge a carico è fino a EUR 690, in base al reddito.`;
-    return `Come persona single senza figli, si applica la tabella ${frontierTariffLetter(s, 'A')} dell'imposta alla fonte, la più standard. Non sono previsti assegni familiari né detrazioni per carichi di famiglia.`;
+      return `Come persona sposata senza figli, si applica la tabella ufficiale ${frontierTariffLetter(s, 'B', r.ticinoWithholdingTaxYear)} (coniuge non lavoratore), con un'aliquota più bassa della tabella ${frontierTariffLetter(s, 'A', r.ticinoWithholdingTaxYear)} dei celibi e delle nubili. In Italia, la detrazione per coniuge a carico è fino a EUR 690, in base al reddito.`;
+    return `Come persona single senza figli, si applica la tabella ${frontierTariffLetter(s, 'A', r.ticinoWithholdingTaxYear)} dell'imposta alla fonte, la più standard. Non sono previsti assegni familiari né detrazioni per carichi di famiglia.`;
   },
   budgetExplain: (s, r) => {
     const monthCH = r.chResident.netIncomeMonthly;
@@ -398,7 +439,7 @@ const IT: Labels = {
         ? `${fmtCHF(s.salary)} CHF lordi, ${who}: netto circa EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} al mese.`
         : `Con ${fmtCHF(s.salary)} CHF lordi un ${who} netta circa EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} al mese.`,
       `Imposta alla fonte ${fmtTableRate(actualPct, 'it')}%${includesAllowance ? ' con assegni' : ''} (tabella ${actualTariff}).`,
-      'Simulazione 2026.',
+      `Simulazione ${r.ticinoWithholdingTaxYear}.`,
     );
   },
   h1: (s) => {
@@ -480,8 +521,8 @@ const EN: Labels = {
   },
   familyExplain: (s, r) =>
     s.maritalStatus === 'MARRIED'
-      ? `As a married person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, table ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} applies with reduced rates, and the number of children is already part of the table code. Swiss family allowances amount to CHF ${fmtCHF(r.chResident.familyAllowance)}/year: they are subject to Swiss tax at source and are not Italian IRPEF income.`
-      : `As a single person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, table ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')} applies. ${s.children > 0 ? `Swiss family allowances: CHF ${fmtCHF(r.chResident.familyAllowance)}/year, subject to Swiss tax at source and not Italian IRPEF income.` : 'No family allowances apply.'}`,
+      ? `As a married person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, table ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C', r.ticinoWithholdingTaxYear)} applies with reduced rates, and the number of children is already part of the table code. Swiss family allowances amount to CHF ${fmtCHF(r.chResident.familyAllowance)}/year: they are subject to Swiss tax at source and are not Italian IRPEF income.`
+      : `As a single person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, table ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A', r.ticinoWithholdingTaxYear)} applies. ${s.children > 0 ? `Swiss family allowances: CHF ${fmtCHF(r.chResident.familyAllowance)}/year, subject to Swiss tax at source and not Italian IRPEF income.` : 'No family allowances apply.'}`,
   budgetExplain: (s, r) =>
     `Monthly, a Swiss resident nets approximately CHF ${fmtCHF(r.chResident.netIncomeMonthly)}, while an Italian cross-border worker receives about EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)}/month (at CHF/EUR ${r.exchangeRate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'en')}). ${verdictText(r, {
       frontier: () => `The monthly gap is about CHF ${fmtCHF(compareNet(r).gapCHF / 12)} in favour of the cross-border worker.`,
@@ -508,7 +549,7 @@ const EN: Labels = {
         ? `CHF ${fmtCHF(s.salary)} gross, ${who}: net about EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} a month.`
         : `On CHF ${fmtCHF(s.salary)} gross, a ${who} nets about EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} a month.`,
       `Tax at source ${fmtTableRate(actualPct, 'en')}%${includesAllowance ? ' with allowances' : ''} (table ${actualTariff}).`,
-      '2026 simulation.',
+      `${r.ticinoWithholdingTaxYear} simulation.`,
     );
   },
   h1: (s) => {
@@ -558,8 +599,8 @@ const DE: Labels = {
     const kids = s.children > 0 ? ` mit ${s.children} ${s.children === 1 ? 'Kind' : 'Kindern'}` : '';
     const allowance = s.children > 0 ? ` Schweizer Familienzulagen: CHF ${fmtCHF(r.chResident.familyAllowance)}/Jahr; sie unterliegen der Schweizer Quellensteuer und sind kein italienisches IRPEF-Einkommen.` : '';
     return s.maritalStatus === 'MARRIED'
-      ? `Für verheiratete Personen${kids} gilt Tarif ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} mit reduzierten Sätzen; die Kinderzahl steckt bereits im Tarifcode.${allowance}`
-      : `Für ledige Personen${kids} gilt Tarif ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')}.${allowance}`;
+      ? `Für verheiratete Personen${kids} gilt Tarif ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C', r.ticinoWithholdingTaxYear)} mit reduzierten Sätzen; die Kinderzahl steckt bereits im Tarifcode.${allowance}`
+      : `Für ledige Personen${kids} gilt Tarif ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A', r.ticinoWithholdingTaxYear)}.${allowance}`;
   },
   budgetExplain: (s, r) =>
     `Monatlich erzielt ein Einwohner der Schweiz rund CHF ${fmtCHF(r.chResident.netIncomeMonthly)} netto, ein italienischer Grenzgänger rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} (Kurs CHF/EUR ${r.exchangeRate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'de')}). ${verdictText(r, {
@@ -616,7 +657,7 @@ const DE: Labels = {
         ? `${fmtCHF(s.salary)} CHF brutto, ${s.frontierType === 'OLD' ? 'alter' : 'neuer'} Grenzgänger, ${s.maritalStatus === 'MARRIED' ? 'verheiratet' : 'ledig'}, ${DE.childrenLabel(s.children)}: rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} netto pro Monat.`
         : `Von ${fmtCHF(s.salary)} CHF brutto bleiben einem ${s.maritalStatus === 'MARRIED' ? 'verheirateten' : 'ledigen'} ${s.frontierType === 'OLD' ? 'alten' : 'neuen'} Grenzgänger rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} pro Monat.`,
       `Quellensteuer ${fmtTableRate(actualPct, 'de')}%${includesAllowance ? ' mit Zulagen' : ''} (Tarif ${actualTariff}).`,
-      'Simulation 2026.',
+      `Simulation ${r.ticinoWithholdingTaxYear}.`,
     );
   },
   h1: (s) => {
@@ -666,8 +707,8 @@ const FR: Labels = {
     const kids = s.children > 0 ? ` avec ${s.children} ${s.children === 1 ? 'enfant' : 'enfants'}` : '';
     const allowance = s.children > 0 ? ` Allocations familiales suisses : CHF ${fmtCHF(r.chResident.familyAllowance)}/an ; elles sont soumises à l'impôt à la source suisse et ne sont pas un revenu IRPEF italien.` : '';
     return s.maritalStatus === 'MARRIED'
-      ? `Pour une personne mariée${kids}, le barème ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} s'applique avec des taux réduits ; le nombre d'enfants est déjà dans le code du barème.${allowance}`
-      : `Pour une personne célibataire${kids}, le barème ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')} s'applique.${allowance}`;
+      ? `Pour une personne mariée${kids}, le barème ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C', r.ticinoWithholdingTaxYear)} s'applique avec des taux réduits ; le nombre d'enfants est déjà dans le code du barème.${allowance}`
+      : `Pour une personne célibataire${kids}, le barème ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A', r.ticinoWithholdingTaxYear)} s'applique.${allowance}`;
   },
   budgetExplain: (s, r) =>
     `Par mois, un résident suisse perçoit environ CHF ${fmtCHF(r.chResident.netIncomeMonthly)} nets, un frontalier italien environ EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} (taux CHF/EUR ${r.exchangeRate.toFixed(4)} ; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'fr')}). ${verdictText(r, {
@@ -725,7 +766,7 @@ const FR: Labels = {
         ? `${fmtCHF(s.salary)} CHF bruts, ${who} : environ EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} nets par mois.`
         : `Avec ${fmtCHF(s.salary)} CHF bruts, un ${who} touche environ EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} nets par mois.`,
       `Impôt à la source ${fmtTableRate(actualPct, 'fr')} %${includesAllowance ? ' avec allocations' : ''} (barème ${actualTariff}).`,
-      'Simulation 2026.',
+      `Simulation ${r.ticinoWithholdingTaxYear}.`,
     );
   },
   h1: (s) => {
@@ -777,7 +818,7 @@ function resultsTableHtml(result: SimulationResult, l: Labels): string {
           ${row(l.grossIncome, ch.grossIncome, it.grossIncome)}
           ${row(l.familyAllowance, ch.familyAllowance, it.familyAllowance)}
           ${row(l.socialDeductions, -ch.socialContributions, -it.socialContributions)}
-          ${row(l.withholdingTax, -ch.taxes, -getSwissWithholdingAmountCHF(result))}
+          ${row(`${l.withholdingTax} ${result.ticinoWithholdingTaxYear}`, -ch.taxes, -getSwissWithholdingAmountCHF(result))}
           ${it.details.irpefDetails ? row(l.irpefItaly, 0, -(it.details.irpefDetails.finalNetTaxEUR / result.exchangeRate)) : ''}
           ${row(l.healthInsurance, -ch.healthInsurance, 0)}
           <tr class="net-row"><td><strong>${l.netAnnual}</strong></td><td class="num highlight"><strong>CHF ${fmtCHF(ch.netIncomeAnnual)}</strong></td><td class="num highlight"><strong>CHF ${fmtCHF(it.netIncomeAnnual)}</strong></td></tr>
@@ -994,7 +1035,7 @@ function salaryStepHtml(
     ?? related.find((candidate) => candidate.salary < scenario.salary);
   if (!neighbor) return '';
 
-  const neighborResult = results?.get(neighbor) ?? calculateSimulation(scenarioToInputs(neighbor));
+  const neighborResult = results?.get(neighbor) ?? calculateSimulation(scenarioToInputs(neighbor, result.ticinoWithholdingTaxYear));
   const [lower, higher] = scenario.salary < neighbor.salary ? [result, neighborResult] : [neighborResult, result];
   const lowerIT = lower.itResident;
   const higherIT = higher.itResident;
