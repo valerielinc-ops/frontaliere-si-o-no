@@ -148,8 +148,12 @@ const OPENS_WITH_CONTACT_RE = new RegExp(`^(?:${LABEL})*(?:${PHONE}|${PERSONAL_E
 
 // A contact person announced by a label goes with it, with or without a number.
 const PERSON = String.raw`(?:(?:Herrn?|Frau|Dr\.|Prof\.|M\.|Mme|Monsieur|Madame)\s+)*\p{Lu}[\p{L}'’-]+(?:\s+(?:von|van|de|del|da|di|le))?(?:\s+\p{Lu}[\p{L}'’-]+){1,2}`;
-const CONTACT_TITLE = String.raw`(?:Ansprechpartner(?:in)?|Ansprechperson|Kontaktperson|Personne de contact|Persona di contatto)`;
-const NAMED_CONTACT_RE = new RegExp(String.raw`(?<!\p{L})(?:(?:[Ii]hre?|[Dd]eine?|[Uu]nsere?)\s+(?:${CONTACT_TITLE}|Kontakt)\s*:?|(?:${CONTACT_TITLE}|Kontakt|Auskunft|Auskünfte|Contact|(?:bei|für) Fragen)\s*:)\s*${PERSON}(?:\s*,[^.!?:;\d%()]*)?`, 'gu');
+const CONTACT_TITLE = String.raw`(?:Ansprechpartner(?:in(?:nen)?)?|Ansprechperson(?:en)?|Kontaktperson(?:en)?|Personne de contact|Persona di contatto)`;
+const NAMED_CONTACT_RE = new RegExp(String.raw`(?<!\p{L})(?:(?:[Ii]hre?|[Dd]eine?|[Uu]nsere?)\s+(?:${CONTACT_TITLE}|Kontakt)\s*:?|(?:${CONTACT_TITLE}|Kontakt|Auskunft|Auskünfte|Contact|(?:bei|für) Fragen)\s*:)\s*${PERSON}(?:\s*(?:und|&)\s+${PERSON})?(?:\s*,[^.!?:;\d%()]*)?`, 'gu');
+// «Auskünfte erteilt Ihnen Max Muster»: a sentence that only says whom to ask.
+const NAMES_WHOM_TO_ASK_RE = new RegExp(String.raw`(?<!\p{L})(?:Auskunft|Auskünfte|Fragen|Ansprech\p{L}{0,20})(?!\p{L})[^.!?]{0,80}?(?<!\p{L})(?:erteil\p{L}{0,3}|geben|gibt|steh(?:t|en)|beantworte[nt])(?:\s+\p{Ll}+){0,3}\s+(?:Ihnen|dir|euch|gerne)(?:\s+\p{Ll}+){0,3}\s+${PERSON}`, 'u');
+// «Du bist Ansprechperson für …», «Sie beantworten Fragen …»: a duty of the job.
+const DUTY_RE = /^[-–•*\s]*(?:(?:Du|Sie)\s+(?:bist|sind|beantworte\p{L}*|erteil\p{L}*|gibst|geben)|Als|Vous\s+(?:êtes|répondez|renseignez))(?!\p{L})/u;
 
 const CONTACT_CUE_RE = /Fragen|Auskunft|Auskünfte|Kontakt|Ansprech|Anruf|erreich|beantwort|Verfügung|(?:[Mm]elden?|[Ww]enden?) (?:dich|Sie sich)|für (?:Sie|dich) da|renseigne|[Ii]nformation|adresse[rz]|question|contact/u;
 // What a sentence may say about the job besides whom to call. A date alone is
@@ -182,11 +186,13 @@ const tidy = (text) => text
  * the job.
  */
 function withoutContact(text) {
+  const duty = DUTY_RE.test(text);
+  if (!duty && NAMES_WHOM_TO_ASK_RE.test(text) && !JOB_DATA_RE.test(text)) return { left: '', bare: false };
   const stripped = text.replace(RECAPITO_RE, '').replace(NAMED_CONTACT_RE, '');
   if (stripped === text) return { left: text, bare: false };
   const left = tidy(stripped);
   if (!/\p{L}/u.test(left)) return { left: '', bare: true };
-  const onlyContact = (CONTACT_CUE_RE.test(text) && !JOB_DATA_RE.test(left))
+  const onlyContact = (!duty && CONTACT_CUE_RE.test(text) && !JOB_DATA_RE.test(left))
     || (CARRIES_RECAPITO_RE.test(text) && !JOB_DATA_RE.test(left)
       && (NAME_LINE_RE.test(left.replace(/\.$/, '')) || PERSON_WITH_ROLE_RE.test(left)));
   return { left: onlyContact ? '' : left, bare: false };
@@ -200,7 +206,7 @@ function dropIntroduction(kept) {
   const isName = (unit) => unit && unit.text.length <= 80 && NAME_LINE_RE.test(unit.text)
     && !JOB_DATA_RE.test(unit.text);
   const isRequest = (unit) => unit && CONTACT_CUE_RE.test(unit.text) && FULL_NAME_RE.test(unit.text)
-    && !JOB_DATA_RE.test(unit.text);
+    && !DUTY_RE.test(unit.text) && !JOB_DATA_RE.test(unit.text);
   if (isName(kept.at(-2))) {
     const between = kept.at(-1).text;
     kept.splice(-2, /[.!?]$/.test(between) || JOB_DATA_RE.test(between) ? 1 : 2);
@@ -482,7 +488,8 @@ export async function collectPublicVacancies(employer, entries, readVacancy, { e
       // A read that failed says nothing about the vacancy: what is online stays.
       const previous = gone ? null : stored.get(entry.url);
       console.warn(`  ⚠️ ${employer.key}: vacancy skipped (${error?.message || error}), ${previous ? 'stored record kept' : 'not published'}: ${entry.url}`);
-      if (!isDetailFailureWithinGrace(failures.length, entries.length)) {
+      // The first one never stops the run: one dead page would freeze a small employer.
+      if (failures.length > 1 && !isDetailFailureWithinGrace(failures.length, entries.length)) {
         // An outage keeps its own error, which the pipeline treats as transient.
         if (failures.every(isConnectionLevelFetchError)) throw error;
         throw new Error(

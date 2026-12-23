@@ -219,6 +219,39 @@ describe('public employers: what every one of the six shares', () => {
     expect(removeContactPersons(duty)).toBe(duty);
   });
 
+  it('takes out two contact persons, or one named by the sentence, without a number', () => {
+    for (const named of [
+      'Ansprechpersonen: Max Muster und Erika Beispiel stehen Ihnen gerne zur Verfügung.',
+      'Auskünfte erteilt Ihnen Max Muster.',
+      'Ihre Fragen beantwortet Ihnen gerne Erika Beispiel, Leiterin Musterdienste.',
+    ]) {
+      expect(removeContactPersons(`${SAMPLE_BODY}\n${named} Telearbeit ist möglich.`)).not.toMatch(/Muster|Beispiel/);
+      expect(removeContactPersons(`${SAMPLE_BODY}\n${named} Telearbeit ist möglich.`)).toContain('Telearbeit ist möglich.');
+    }
+    // An office that answers is not a person.
+    const office = 'Für Auskünfte steht Ihnen unser Personaldienst gerne zur Verfügung.';
+    expect(removeContactPersons(office)).toBe(office);
+  });
+
+  it('keeps a duty that speaks of questions or contacts beside a number', () => {
+    expect(removeContactPersons('Sie beantworten Fragen zu Verkehrsthemen, Tel. 031 000 00 00.')).toBe('Sie beantworten Fragen zu Verkehrsthemen.');
+    expect(removeContactPersons('Du bist Ansprechperson für Kinder und Eltern, Tel. 031 000 00 00.')).toBe('Du bist Ansprechperson für Kinder und Eltern.');
+    expect(removeContactPersons('Du bist Ansprechperson für Kinder und Eltern in der Stadt Bern.\n031 000 00 00'))
+      .toBe('Du bist Ansprechperson für Kinder und Eltern in der Stadt Bern.');
+  });
+
+  it('does not let one dead page stop an employer with few vacancies', async () => {
+    const entries = ['1', '2', '3', '4'].map((id) => ({ id, url: `https://jobs.example.ch/${id}` }));
+    const run = (dead: string[]) => collectPublicVacancies(employer, entries, async (entry: { id: string; url: string }) => {
+      if (dead.includes(entry.id)) throw Object.assign(new Error('Source page unavailable (404)'), { status: 404 });
+      return buildPublicVacancy(employer, vacancy({ id: entry.id, url: entry.url }));
+    });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect((await run(['2'])).map((job) => job.externalId)).toEqual(['1', '3', '4']);
+    await expect(run(['2', '3'])).rejects.toThrow('2/4 vacancies could not be read');
+    warn.mockRestore();
+  });
+
   it('skips a vacancy it cannot read, keeps the stored record and fails above the failure grace', async () => {
     const entries = Array.from({ length: 20 }, (_, i) => ({ id: String(i), url: `https://jobs.example.ch/${i}` }));
     const stored = [
