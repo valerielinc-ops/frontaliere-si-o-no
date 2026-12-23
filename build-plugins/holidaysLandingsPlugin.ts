@@ -254,7 +254,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
         `Il Canton Ticino osserva ${n} giorni festivi ufficiali nel ${y1}: ecco tutte le date, i ponti e i festivi che non coincidono con l’Italia.`,
       calendarTitle: (y) => `Calendario festivi ${y}`,
       intro:
-        'Il Canton Ticino è il cantone svizzero con il maggior numero di giorni festivi, molti dei quali di tradizione cattolica. Per un frontaliere che vive in Italia e lavora in Ticino questi giorni valgono come giorni non lavorativi in Svizzera, ma alcuni non corrispondono alle festività italiane: nei giorni festivi italiani non riconosciuti in Ticino si lavora regolarmente, mentre nei festivi ticinesi non riconosciuti in Italia si resta a casa. Conoscere in anticipo il calendario aiuta a pianificare ferie, viaggi e spostamenti al valico.',
+        'Il Canton Ticino ha 15 giorni festivi ufficiali ed è, alla pari con Svitto, il cantone svizzero che ne conta di più, molti dei quali di tradizione cattolica. Per un frontaliere che vive in Italia e lavora in Ticino vale il calendario del luogo di lavoro, che non coincide del tutto con quello italiano: nei giorni festivi italiani non riconosciuti in Ticino si lavora regolarmente, mentre nei festivi ticinesi non riconosciuti in Italia di norma non si lavora, secondo la legge sul lavoro e il contratto. Conoscere in anticipo il calendario aiuta a pianificare ferie, viaggi e spostamenti al valico.',
       statFestiviLabel: 'Festivi in Ticino',
       statBridgesLabel: 'Ponti convenienti',
       statNonCoincLabel: 'Non coincidono con l’Italia',
@@ -268,10 +268,10 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
       lede: (tiOnly, itOnly) =>
         `${tiOnly} festivi valgono solo in Ticino e ${itOnly} solo in Italia: ecco il confronto completo per chi vive in Italia e lavora in Svizzera.`,
       intro:
-        'Il vero interesse per il frontaliere non è l’elenco dei festivi, ma il confronto: nei giorni in cui il Ticino chiude e l’Italia lavora il frontaliere resta a casa, mentre nei giorni in cui l’Italia chiude ma il Ticino lavora deve comunque presentarsi al lavoro in Svizzera. La tabella qui sotto segna per ogni festività se è riconosciuta in Ticino, in Italia o in entrambi.',
+        'Il vero interesse per il frontaliere non è l’elenco dei festivi, ma il confronto: nei giorni in cui il Ticino chiude e l’Italia lavora il frontaliere di norma resta a casa, mentre nei giorni in cui l’Italia chiude ma il Ticino lavora deve comunque presentarsi al lavoro in Svizzera. La tabella qui sotto segna per ogni festività se è riconosciuta in Ticino, in Italia o in entrambi.',
       tiOnlyHeading: 'Festivi solo in Ticino (l’Italia lavora)',
       tiOnlyIntro:
-        'In questi giorni il frontaliere NON lavora in Svizzera, mentre in Italia è una normale giornata lavorativa:',
+        'In questi giorni di norma il frontaliere non lavora in Svizzera, mentre in Italia è una normale giornata lavorativa:',
       itOnlyHeading: 'Festivi solo in Italia (in Ticino si lavora)',
       itOnlyIntro:
         'In questi giorni l’Italia è chiusa ma il frontaliere lavora regolarmente in Svizzera:',
@@ -285,7 +285,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
     faqs: [
       {
         q: 'Quali giorni festivi ha il Ticino che non ha l’Italia?',
-        a: 'In Ticino sono festivi ma in Italia no: San Giuseppe (19 marzo), Ascensione, Lunedì di Pentecoste, Corpus Domini, Santi Pietro e Paolo (29 giugno) e la Festa nazionale svizzera (1° agosto). In questi giorni il frontaliere non lavora in Svizzera.',
+        a: 'In Ticino sono festivi ma in Italia no: San Giuseppe (19 marzo), Ascensione, Lunedì di Pentecoste, Corpus Domini, Santi Pietro e Paolo (29 giugno) e la Festa nazionale svizzera (1° agosto). In questi giorni di norma il frontaliere non lavora in Svizzera, secondo la legge sul lavoro e il contratto.',
       },
       {
         q: 'Quali festività italiane non valgono in Ticino?',
@@ -293,7 +293,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
       },
       {
         q: 'Il frontaliere è pagato nei giorni festivi svizzeri?',
-        a: 'Sì. I giorni festivi cantonali riconosciuti sono giorni non lavorativi retribuiti secondo il contratto svizzero, esattamente come per i lavoratori residenti in Ticino.',
+        a: 'Per legge è pagato solo il 1° agosto (Costituzione federale, art. 110 cpv. 3). Per gli altri giorni festivi conta il contratto: individuale, collettivo o normale di lavoro. Le regole sono le stesse per chi risiede in Ticino.',
       },
     ],
     sourceLabel: 'Fonte ufficiale dell’elenco dei giorni festivi: Cantone Ticino,',
@@ -325,7 +325,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
         `Canton Ticino observes ${n} official public holidays in ${y1}: here are all the dates, the bridge days and the holidays that do not coincide with Italy.`,
       calendarTitle: (y) => `Holiday calendar ${y}`,
       intro:
-        'Canton Ticino has the most public holidays of any Swiss canton, many of them of Catholic tradition. For a cross-border worker who lives in Italy and works in Ticino, these days count as non-working days in Switzerland — but some do not match the Italian holidays: on Italian holidays that Ticino does not recognise you work as normal, while on Ticino holidays that Italy does not recognise you stay home. Knowing the calendar in advance helps plan leave, trips and border crossings.',
+        'Canton Ticino has 15 official public holidays and, together with Schwyz, more than any other Swiss canton, many of them of Catholic tradition. A cross-border worker who lives in Italy and works in Ticino follows the calendar of the place of work, which does not fully match the Italian one: on Italian holidays that Ticino does not recognise you work as normal, while on Ticino holidays that Italy does not recognise you normally do not work, depending on the Employment Act and your contract. Knowing the calendar in advance helps plan leave, trips and border crossings.',
       statFestiviLabel: 'Holidays in Ticino',
       statBridgesLabel: 'Useful bridge days',
       statNonCoincLabel: 'Do not match Italy',
@@ -339,10 +339,10 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
       lede: (tiOnly, itOnly) =>
         `${tiOnly} holidays apply only in Ticino and ${itOnly} only in Italy: here is the full comparison for people who live in Italy and work in Switzerland.`,
       intro:
-        'What matters to a cross-border worker is not the list itself but the comparison: on days when Ticino closes and Italy works, the frontaliere stays home; on days when Italy closes but Ticino works, they still have to show up in Switzerland. The table below marks, for each holiday, whether it is recognised in Ticino, in Italy or in both.',
+        'What matters to a cross-border worker is not the list itself but the comparison: on days when Ticino closes and Italy works, the frontaliere normally stays home; on days when Italy closes but Ticino works, they still have to show up in Switzerland. The table below marks, for each holiday, whether it is recognised in Ticino, in Italy or in both.',
       tiOnlyHeading: 'Holidays only in Ticino (Italy works)',
       tiOnlyIntro:
-        'On these days the cross-border worker does NOT work in Switzerland, while in Italy it is a normal working day:',
+        'On these days the cross-border worker normally does not work in Switzerland, while in Italy it is a normal working day:',
       itOnlyHeading: 'Holidays only in Italy (Ticino works)',
       itOnlyIntro: 'On these days Italy is closed but the cross-border worker works as usual in Switzerland:',
       statBothLabel: 'Shared by both countries',
@@ -355,7 +355,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
     faqs: [
       {
         q: 'Which Ticino holidays does Italy not have?',
-        a: 'Public holidays in Ticino but not in Italy: St Joseph’s Day (19 March), Ascension Day, Whit Monday, Corpus Christi, Saints Peter and Paul (29 June) and the Swiss National Day (1 August). On these days the cross-border worker does not work in Switzerland.',
+        a: 'Public holidays in Ticino but not in Italy: St Joseph’s Day (19 March), Ascension Day, Whit Monday, Corpus Christi, Saints Peter and Paul (29 June) and the Swiss National Day (1 August). On these days the cross-border worker normally does not work in Switzerland, depending on the Employment Act and the contract.',
       },
       {
         q: 'Which Italian holidays do not apply in Ticino?',
@@ -363,7 +363,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
       },
       {
         q: 'Is the cross-border worker paid on Swiss public holidays?',
-        a: 'Yes. Recognised cantonal holidays are paid non-working days under the Swiss contract, exactly as for workers resident in Ticino.',
+        a: 'By law only 1 August is paid (Federal Constitution, art. 110 para. 3). For the other holidays it depends on your contract: individual, collective or standard. The rules are the same for workers resident in Ticino.',
       },
     ],
     sourceLabel: 'Official source for the list of public holidays: Canton Ticino,',
@@ -395,7 +395,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
         `Der Kanton Tessin hat ${n} offizielle Feiertage im Jahr ${y1}: hier alle Daten, die Brückentage und die Feiertage, die nicht mit Italien übereinstimmen.`,
       calendarTitle: (y) => `Feiertagskalender ${y}`,
       intro:
-        'Der Kanton Tessin hat die meisten Feiertage aller Schweizer Kantone, viele davon katholischer Tradition. Für einen Grenzgänger, der in Italien wohnt und im Tessin arbeitet, gelten diese Tage als arbeitsfreie Tage in der Schweiz — einige stimmen jedoch nicht mit den italienischen Feiertagen überein: an italienischen Feiertagen, die das Tessin nicht kennt, wird normal gearbeitet, während man an Tessiner Feiertagen, die Italien nicht kennt, zu Hause bleibt. Wer den Kalender im Voraus kennt, plant Urlaub, Reisen und Grenzübertritte leichter.',
+        'Der Kanton Tessin hat 15 offizielle Feiertage und damit, zusammen mit Schwyz, die meisten aller Schweizer Kantone, viele davon katholischer Tradition. Für Grenzgänger, die in Italien wohnen und im Tessin arbeiten, gilt der Kalender des Arbeitsorts, der nicht ganz mit dem italienischen übereinstimmt: An italienischen Feiertagen, die das Tessin nicht kennt, wird normal gearbeitet; an Tessiner Feiertagen, die Italien nicht kennt, wird in der Regel nicht gearbeitet, je nach Arbeitsgesetz und Vertrag. Wer den Kalender früh kennt, plant Ferien, Reisen und Grenzübertritte leichter.',
       statFestiviLabel: 'Feiertage im Tessin',
       statBridgesLabel: 'Nützliche Brückentage',
       statNonCoincLabel: 'Weichen von Italien ab',
@@ -409,10 +409,10 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
       lede: (tiOnly, itOnly) =>
         `${tiOnly} Feiertage gelten nur im Tessin und ${itOnly} nur in Italien: hier der vollständige Vergleich für alle, die in Italien wohnen und in der Schweiz arbeiten.`,
       intro:
-        'Für einen Grenzgänger zählt nicht die Liste, sondern der Vergleich: an Tagen, an denen das Tessin schliesst und Italien arbeitet, bleibt der Grenzgänger zu Hause; an Tagen, an denen Italien schliesst, das Tessin aber arbeitet, muss er trotzdem in der Schweiz erscheinen. Die Tabelle unten zeigt für jeden Feiertag, ob er im Tessin, in Italien oder in beiden anerkannt ist.',
+        'Für einen Grenzgänger zählt nicht die Liste, sondern der Vergleich: an Tagen, an denen das Tessin schliesst und Italien arbeitet, bleibt der Grenzgänger in der Regel zu Hause; an Tagen, an denen Italien schliesst, das Tessin aber arbeitet, muss er trotzdem in der Schweiz erscheinen. Die Tabelle unten zeigt für jeden Feiertag, ob er im Tessin, in Italien oder in beiden anerkannt ist.',
       tiOnlyHeading: 'Feiertage nur im Tessin (Italien arbeitet)',
       tiOnlyIntro:
-        'An diesen Tagen arbeitet der Grenzgänger NICHT in der Schweiz, während es in Italien ein normaler Arbeitstag ist:',
+        'An diesen Tagen arbeitet der Grenzgänger in der Regel nicht in der Schweiz, während es in Italien ein normaler Arbeitstag ist:',
       itOnlyHeading: 'Feiertage nur in Italien (im Tessin wird gearbeitet)',
       itOnlyIntro: 'An diesen Tagen ist Italien geschlossen, der Grenzgänger arbeitet aber normal in der Schweiz:',
       statBothLabel: 'In beiden Ländern',
@@ -425,7 +425,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
     faqs: [
       {
         q: 'Welche Tessiner Feiertage hat Italien nicht?',
-        a: 'Im Tessin, aber nicht in Italien Feiertag: Josefstag (19. März), Auffahrt, Pfingstmontag, Fronleichnam, Peter und Paul (29. Juni) und der Schweizer Bundesfeiertag (1. August). An diesen Tagen arbeitet der Grenzgänger nicht in der Schweiz.',
+        a: 'Im Tessin, aber nicht in Italien Feiertag: Josefstag (19. März), Auffahrt, Pfingstmontag, Fronleichnam, Peter und Paul (29. Juni) und der Schweizer Bundesfeiertag (1. August). An diesen Tagen arbeitet der Grenzgänger in der Regel nicht in der Schweiz, je nach Arbeitsgesetz und Vertrag.',
       },
       {
         q: 'Welche italienischen Feiertage gelten im Tessin nicht?',
@@ -433,7 +433,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
       },
       {
         q: 'Wird der Grenzgänger an Schweizer Feiertagen bezahlt?',
-        a: 'Ja. Anerkannte kantonale Feiertage sind bezahlte arbeitsfreie Tage nach dem Schweizer Vertrag, genau wie für die im Tessin wohnhaften Arbeitnehmer.',
+        a: 'Von Gesetzes wegen bezahlt ist nur der 1. August (Bundesverfassung, Art. 110 Abs. 3). Bei den übrigen Feiertagen gilt der Vertrag: Einzel-, Gesamt- oder Normalarbeitsvertrag. Für im Tessin Wohnhafte gelten dieselben Regeln.',
       },
     ],
     sourceLabel: 'Offizielle Quelle der Feiertagsliste: Kanton Tessin,',
@@ -465,7 +465,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
         `Le Canton du Tessin observe ${n} jours fériés officiels en ${y1} : voici toutes les dates, les ponts et les jours fériés qui ne coïncident pas avec l’Italie.`,
       calendarTitle: (y) => `Calendrier des jours fériés ${y}`,
       intro:
-        'Le Canton du Tessin est le canton suisse qui compte le plus de jours fériés, beaucoup de tradition catholique. Pour un frontalier qui vit en Italie et travaille au Tessin, ces jours comptent comme jours non travaillés en Suisse — mais certains ne correspondent pas aux fêtes italiennes : les jours fériés italiens non reconnus au Tessin sont travaillés normalement, tandis que les jours fériés tessinois non reconnus en Italie sont chômés. Connaître le calendrier à l’avance aide à planifier les congés, les voyages et les passages à la frontière.',
+        'Le canton du Tessin compte 15 jours fériés officiels, soit, à égalité avec Schwytz, le plus grand nombre de tous les cantons suisses, beaucoup de tradition catholique. Un frontalier qui vit en Italie et travaille au Tessin suit le calendrier du lieu de travail, qui ne correspond pas entièrement au calendrier italien : les jours fériés italiens que le Tessin ne reconnaît pas sont travaillés normalement, tandis que les jours fériés tessinois inconnus en Italie ne sont en principe pas travaillés, selon la loi sur le travail et le contrat. Connaître le calendrier à l’avance aide à planifier vacances, voyages et passages à la frontière.',
       statFestiviLabel: 'Jours fériés au Tessin',
       statBridgesLabel: 'Ponts utiles',
       statNonCoincLabel: 'Ne coïncident pas avec l’Italie',
@@ -479,10 +479,10 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
       lede: (tiOnly, itOnly) =>
         `${tiOnly} jours fériés ne valent qu’au Tessin et ${itOnly} qu’en Italie : voici la comparaison complète pour ceux qui vivent en Italie et travaillent en Suisse.`,
       intro:
-        'Ce qui intéresse le frontalier n’est pas la liste mais la comparaison : les jours où le Tessin ferme et où l’Italie travaille, le frontalier reste chez lui ; les jours où l’Italie ferme mais où le Tessin travaille, il doit tout de même se présenter en Suisse. Le tableau ci-dessous indique, pour chaque jour férié, s’il est reconnu au Tessin, en Italie ou dans les deux.',
+        'Ce qui intéresse le frontalier n’est pas la liste mais la comparaison : les jours où le Tessin ferme et où l’Italie travaille, le frontalier reste en principe chez lui ; les jours où l’Italie ferme mais où le Tessin travaille, il doit tout de même se présenter en Suisse. Le tableau ci-dessous indique, pour chaque jour férié, s’il est reconnu au Tessin, en Italie ou dans les deux.',
       tiOnlyHeading: 'Jours fériés uniquement au Tessin (l’Italie travaille)',
       tiOnlyIntro:
-        'Ces jours-là, le frontalier NE travaille PAS en Suisse, alors qu’en Italie c’est un jour ouvré normal :',
+        'Ces jours-là, le frontalier ne travaille en principe pas en Suisse, alors qu’en Italie c’est un jour ouvré normal :',
       itOnlyHeading: 'Jours fériés uniquement en Italie (le Tessin travaille)',
       itOnlyIntro: 'Ces jours-là, l’Italie est fermée mais le frontalier travaille normalement en Suisse :',
       statBothLabel: 'Communs aux deux pays',
@@ -495,7 +495,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
     faqs: [
       {
         q: 'Quels jours fériés le Tessin a-t-il que l’Italie n’a pas ?',
-        a: 'Fériés au Tessin mais pas en Italie : Saint-Joseph (19 mars), Ascension, Lundi de Pentecôte, Fête-Dieu, Saints Pierre et Paul (29 juin) et la Fête nationale suisse (1er août). Ces jours-là le frontalier ne travaille pas en Suisse.',
+        a: 'Fériés au Tessin mais pas en Italie : Saint-Joseph (19 mars), Ascension, Lundi de Pentecôte, Fête-Dieu, Saints Pierre et Paul (29 juin) et la Fête nationale suisse (1er août). Ces jours-là le frontalier ne travaille en principe pas en Suisse, selon la loi sur le travail et le contrat.',
       },
       {
         q: 'Quelles fêtes italiennes ne valent pas au Tessin ?',
@@ -503,7 +503,7 @@ const COPY: Record<HolidayLocale, HolidayCopy> = {
       },
       {
         q: 'Le frontalier est-il payé les jours fériés suisses ?',
-        a: 'Oui. Les jours fériés cantonaux reconnus sont des jours chômés payés selon le contrat suisse, exactement comme pour les travailleurs résidant au Tessin.',
+        a: 'De par la loi, seul le 1er août est payé (Constitution fédérale, art. 110, al. 3). Pour les autres jours fériés, c’est le contrat qui compte : contrat individuel, convention collective ou contrat-type. Les règles sont les mêmes pour les travailleurs résidant au Tessin.',
       },
     ],
     sourceLabel: 'Source officielle de la liste des jours fériés : Canton du Tessin,',

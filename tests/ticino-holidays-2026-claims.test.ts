@@ -6,6 +6,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
+import { __renderHolidayPageForTest } from '@/build-plugins/holidaysLandingsPlugin';
+import { visibleFaqLimit } from '@/build-plugins/staticPagesPlugin';
 import SEO_PAGES from '@/services/seo/seo-pages';
 import { getFaqTranslation } from '@/services/seo/faq-translations';
 
@@ -67,5 +69,25 @@ describe('Ticino 2026 holiday pages', () => {
     expect(italianPage.slice(0, 500)).toContain('/giorni-festivi-ticino/');
     const pages = { en: '/en/public-holidays-ticino/', de: '/de/feiertage-tessin/', fr: '/fr/jours-feries-tessin/' };
     for (const locale of LOCALES) expect(SECTION_EDITORIAL[PAGE][locale][0]).toContain(pages[locale]);
+  });
+});
+
+describe('Ticino 2027 holiday pages (linked from the 2026 page)', () => {
+  const SCHWYZ = { it: 'Svitto', en: 'Schwyz', de: 'Schwyz', fr: 'Schwytz' } as const;
+  const FIRST_AUGUST = { it: 'solo il 1° agosto', en: 'only 1 August', de: 'nur der 1. August', fr: 'seul le 1er août' } as const;
+
+  it('tie the holiday count with Schwyz and say only 1 August is paid by law', () => {
+    for (const locale of ['it', ...LOCALES] as const) {
+      for (const page of ['ticino', 'ch-vs-it'] as const) {
+        const { html } = __renderHolidayPageForTest({ locale, page, dateStamp: '2026-12-23' });
+        expect(html.toLowerCase(), `${locale} ${page}`).toContain(FIRST_AUGUST[locale].toLowerCase());
+        expect(html, `${locale} ${page}`).not.toMatch(/retribuiti secondo il contratto|are paid non-working days|sind bezahlte arbeitsfreie Tage|sont des jours chômés payés/);
+        if (page === 'ticino') expect(html, `${locale} ${page}`).toContain(SCHWYZ[locale]);
+      }
+    }
+  });
+
+  it('show every question of the 2026 page in the visible text', () => {
+    expect(visibleFaqLimit(`${PAGE}/`)).toBeGreaterThanOrEqual(questions('holidays').length);
   });
 });

@@ -2004,11 +2004,14 @@ const CALCULATOR_SEO_BLOCK_HTML: Record<HpSeoLocale, string> = {
 };
 
 /** Pagine il cui FAQPage JSON-LD e' reso per intero nel testo visibile (il resto: le prime 5). */
-const FULL_VISIBLE_FAQ_PATHS: ReadonlySet<string> = new Set(['/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri']);
+const FULL_VISIBLE_FAQ_PATHS: ReadonlySet<string> = new Set([
+  '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri',
+  '/tasse-e-pensione/festivita-ticino',
+]);
 
 /**
  * Quante domande del FAQPage JSON-LD vanno nel testo visibile. Per la simulazione
- * dei nuovi frontalieri tutte: i dati strutturati devono coincidere con cio' che
+ * dei nuovi frontalieri e i festivi del Ticino tutte: i dati strutturati devono coincidere con cio' che
  * il lettore vede, quindi nessuna domanda resta solo nello `<script>`.
  */
 export function visibleFaqLimit(italianPath: string): number {
@@ -4560,12 +4563,12 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Al contrario, San Giuseppe, Ascensione, Lunedì di Pentecoste, Corpus Domini e SS. Pietro e Paolo sono festivi in Ticino ma in Italia sono di regola giorni lavorativi: con figli a scuola in Italia conviene organizzarsi prima. Capodanno, Epifania, Lunedì di Pasqua, 1° maggio, Assunzione, Ognissanti, Immacolata, Natale e Santo Stefano sono festivi in entrambi i Paesi.`,
  `<h2 class="s-FoMhWG">Paga nei giorni festivi e lavoro festivo</h2>`,
  `Per legge è pagato il 1° agosto (Costituzione federale, art. 110 cpv. 3). Per gli altri festivi conta il contratto: individuale, collettivo o normale. Vale anche per chi è pagato a ore.`,
- `La legge sul lavoro (art. 20a) parifica alla domenica il 1° agosto e al massimo altri otto giorni festivi scelti dal Cantone. In quei giorni valgono le regole del lavoro domenicale: serve il consenso del lavoratore e, se il lavoro domenicale è temporaneo, spetta un supplemento salariale del 50% (art. 19). Altre maggiorazioni e recuperi li decide il contratto collettivo: controlla il <a class="s-U9K6Vf" href="https://frontaliereticino.ch/contratti-lavoro-svizzera/">contratto collettivo del tuo settore</a>. La legge sul lavoro non si applica a tutte le categorie di lavoratori.`,
+ `La legge sul lavoro (art. 20a) parifica alla domenica il 1° agosto e al massimo altri otto giorni festivi scelti dal Cantone. In quei giorni valgono le regole del lavoro domenicale: serve il consenso del lavoratore e, se il lavoro domenicale è temporaneo, spetta un supplemento salariale del 50% (art. 19 cpv. 3). Altre maggiorazioni e recuperi li decide il contratto collettivo: controlla il <a class="s-U9K6Vf" href="https://frontaliereticino.ch/contratti-lavoro-svizzera/">contratto collettivo del tuo settore</a>. La legge sul lavoro non si applica a tutte le categorie di lavoratori.`,
  `<h2 class="s-FoMhWG">Ponti del calendario festività Ticino 2026</h2>`,
  `Con un giorno di ferie si ottengono quattro giorni consecutivi per San Giuseppe (giovedì 19 marzo, ferie venerdì 20), Ascensione (giovedì 14 maggio, ferie venerdì 15), Corpus Domini (giovedì 4 giugno, ferie venerdì 5) e Immacolata (martedì 8 dicembre, ferie lunedì 7). Senza ferie ci sono i fine settimana lunghi di Pasqua (4-6 aprile) e di SS. Pietro e Paolo (27-29 giugno). Le ferie vanno concordate con il datore di lavoro.`,
  `<h2 class="s-FoMhWG">Ferie e festività</h2>`,
  `Il minimo legale di ferie è di quattro settimane all'anno, cinque fino ai 20 anni compiuti (art. 329a del Codice delle obbligazioni). Il contratto collettivo o individuale può prevederne di più.`,
- `<p class="s-JBVO9H">Fonti: <a class="s-OsohZU" href="https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/568" rel="noopener">Legge sui giorni festivi ufficiali (RL 843.200)</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/1966/57_57_57/it#art_20_a" rel="noopener">Legge sul lavoro, art. 19 e 20a</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_a" rel="noopener">Codice delle obbligazioni, art. 329a</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/1999/404/it#art_110" rel="noopener">Costituzione federale, art. 110</a></p>`,
+ `<p class="s-JBVO9H">Fonti: <a class="s-OsohZU" href="https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/568" rel="noopener">Legge sui giorni festivi ufficiali (RL 843.200, art. 1)</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/1966/57_57_57/it#art_20_a" rel="noopener">Legge sul lavoro, art. 19 cpv. 3 e art. 20a</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_a" rel="noopener">Codice delle obbligazioni, art. 329a</a> · <a class="s-OsohZU" href="https://www.fedlex.admin.ch/eli/cc/1999/404/it#art_110" rel="noopener">Costituzione federale, art. 110</a></p>`,
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri')) {
  editorialBlocks.push(
