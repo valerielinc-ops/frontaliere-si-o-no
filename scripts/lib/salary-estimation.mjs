@@ -42,6 +42,11 @@
  *   job's canton using the official BFS LSE Grossregion medians
  *   (data/swiss-canton-salary-index.json). Ticino factor = 1.0, so
  *   estimateTicinoSalary() — kept as a TI-pinned wrapper — stays byte-identical.
+ *
+ * ── Apprenticeships and internships (December 2026) ─────────────────────────
+ *   A training role is not a junior employee. Its band comes from the pay per
+ *   year of apprenticeship the trades recommend (training-pay.mjs), never from
+ *   the sector medians below.
  */
 
 import {
@@ -49,7 +54,10 @@ import {
   isBorderCanton,
   getCantonSectorFloor,
   normalizeSalaryCantonCode,
+  CANTON_TO_GROSSREGION,
 } from './swiss-canton-salary.mjs';
+import { allTrainingBands, trainingPayBand } from './training-pay.mjs';
+import { originalJobTitle } from './training-role.mjs';
 
 // ── Ticino sector salary medians (annual gross CHF) ────────────────────────
 // USTAT 2024 official data, p50 by NOGA 2008 sector × position level.
@@ -231,6 +239,9 @@ function roundTo500(value) {
 /**
  * Estimate a salary range for a job, scaled to the job's Swiss canton.
  *
+ * Apprenticeships, internships and trial placements get the training band
+ * (`level: 'training'`). Every other role follows the sector model below.
+ *
  * The Ticino USTAT sector structure (per-sector p25/p75 interquartile spread,
  * seniority levels, frontalieri ratio) is the shape; the canton's official BFS
  * LSE Grossregion median sets the level via
@@ -253,12 +264,21 @@ function roundTo500(value) {
 export function estimateSwissSalary(job, options = {}) {
   const { applyFrontialieriDiscount = true } = options;
   const canton = normalizeSalaryCantonCode(job?.canton);
-  const factor = getCantonSalaryFactor(canton);
-  const border = isBorderCanton(canton);
-
   const cat = normalizeCategoryKey(job?.category || 'other');
   const sectorName = NORMALIZED_CATEGORY_TO_SECTOR[cat] || 'Logistics';
-  const sector = TICINO_SECTOR_MEDIANS[sectorName] || TICINO_SECTOR_MEDIANS.Logistics;
+
+  const training = trainingPayBand(originalJobTitle(job), canton);
+  if (training) {
+    return {
+      minValue: training.min,
+      maxValue: training.max,
+      level: 'training',
+      sectorName,
+      frontialieriAdjusted: false,
+      canton,
+      cantonFactor: 1,
+    };
+  }
 
   const title = String(job?.title || '')
     + ' ' + String(job?.titleByLocale?.it || '')
@@ -267,6 +287,15 @@ export function estimateSwissSalary(job, options = {}) {
   let level = 'mid';
   if (LEVEL_JUNIOR_RE.test(title)) level = 'junior';
   else if (LEVEL_SENIOR_RE.test(title)) level = 'senior';
+
+  return { ...sectorBand(sectorName, level, canton, applyFrontialieriDiscount), level, sectorName, canton };
+}
+
+/** Interquartile band of a sector and seniority level, at the canton's wage level. */
+function sectorBand(sectorName, level, canton, applyFrontialieriDiscount) {
+  const factor = getCantonSalaryFactor(canton);
+  const border = isBorderCanton(canton);
+  const sector = TICINO_SECTOR_MEDIANS[sectorName] || TICINO_SECTOR_MEDIANS.Logistics;
 
   // Scale the Ticino sector median to the canton wage level.
   const rawMedian = sector[level] * factor;
@@ -290,12 +319,56 @@ export function estimateSwissSalary(job, options = {}) {
   return {
     minValue,
     maxValue,
-    level,
-    sectorName,
     frontialieriAdjusted: applyDiscount && fronR < 1.0,
-    canton,
     cantonFactor: factor,
   };
+}
+
+let sectorBands = null;
+
+/** Every [min, max] pair the sector model can produce, for any canton. */
+function allSectorBands() {
+  if (sectorBands) return sectorBands;
+  sectorBands = new Map();
+  for (const canton of Object.keys(CANTON_TO_GROSSREGION)) {
+    for (const sectorName of Object.keys(TICINO_SECTOR_MEDIANS)) {
+      for (const level of ['junior', 'mid', 'senior']) {
+        for (const discounted of [true, false]) {
+          const { minValue, maxValue } = sectorBand(sectorName, level, canton, discounted);
+          sectorBands.set(`${minValue}-${maxValue}`, [minValue, maxValue]);
+        }
+      }
+    }
+  }
+  return sectorBands;
+}
+
+function matchesAnyBand(bands, min, max, scale) {
+  for (const [low, high] of bands) {
+    if (low === min && high === max) return true;
+  }
+  for (const band of bands) {
+    const scaled = scale(band);
+    if (!scaled) return false;
+    if (scaled.min === min && scaled.max === max) return true;
+  }
+  return false;
+}
+
+/** True when the training bands wrote these bounds, whatever the title said that day. */
+export function isTrainingEstimate(min, max, scale = () => null) {
+  return matchesAnyBand(allTrainingBands(), min, max, scale);
+}
+
+/**
+ * True when the sector model wrote these bounds, whatever the canton or
+ * category the job carried that day.
+ *
+ * @param {(band: [number, number]) => { min: number, max: number } | null} [scale]
+ *   Part-time reduction of a full-time band, when the listing states one.
+ */
+export function isSectorEstimate(min, max, scale = () => null) {
+  return matchesAnyBand([...allSectorBands().values()], min, max, scale);
 }
 
 /**

@@ -91,6 +91,7 @@ import {
   resolveActiveJobPostingDeadline,
   resolveJobPostingStreetAddress,
 } from '../../scripts/lib/jobposting-field-enrichment.mjs';
+import { classifyTrainingRole, TRAINING_FALLBACK_BAND } from '../../scripts/lib/training-role.mjs';
 import { truncateCodeUnits } from './safeTruncate';
 import { sanitizeBrowserJobTitle } from './literalMarkdown';
 import {
@@ -112,6 +113,11 @@ export interface JobInput {
 
   readonly title?: string | null;
   readonly titleByLocale?: Partial<Record<string, string>> | null;
+  /**
+   * Title as the employer wrote it, when `title` is a translation. Decides
+   * whether the role is an apprenticeship or an internship; never emitted.
+   */
+  readonly sourceTitle?: string | null;
 
   readonly description?: string | null;
   readonly descriptionByLocale?: Partial<Record<string, string>> | null;
@@ -840,9 +846,19 @@ export interface JobSalaryFact {
   /** Present only when the source states an upper bound above minValue. */
   readonly maxValue?: number;
   readonly isEstimate: boolean;
+  /** Set on apprenticeships and internships, whose estimate rests on other sources. */
+  readonly training?: TrainingKind;
 }
 
+export type TrainingKind = keyof typeof TRAINING_FALLBACK_BAND;
+
 export function resolveSalaryFact(job: JobInput): JobSalaryFact {
+  const training = classifyTrainingRole(job.sourceTitle || job.title) as TrainingKind | null;
+  const fact = resolveSalaryFigures(job, training);
+  return training ? { ...fact, training } : fact;
+}
+
+function resolveSalaryFigures(job: JobInput, training: TrainingKind | null): JobSalaryFact {
   const reported = isSalaryReportedBySource(job);
   if (job.salary && Number.isFinite(job.salary.minValue) && job.salary.minValue > 0) {
     const min = job.salary.minValue;
@@ -862,6 +878,10 @@ export function resolveSalaryFact(job: JobInput): JobSalaryFact {
       ...(Number.isFinite(max) && max > min ? { maxValue: max } : {}),
       isEstimate: !reported,
     };
+  }
+  if (training) {
+    const { min, max } = TRAINING_FALLBACK_BAND[training];
+    return { currency: 'CHF', minValue: min, maxValue: max, isEstimate: true };
   }
   const band = resolveSalaryBand(job.sector || job.category || '', resolveCanton(job));
   return { currency: band.currency, minValue: band.minValue, maxValue: band.maxValue, isEstimate: true };

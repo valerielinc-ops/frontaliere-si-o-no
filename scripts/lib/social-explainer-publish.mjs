@@ -36,6 +36,8 @@ import {
   buildQueueEntry,
   isConfirmedInLedger,
   isPublishedForKindDay,
+  ledgerKey,
+  parseLedger,
   parseQueue,
 } from './social-publish-queue.mjs';
 import { EXPLAINER_VARIANT } from './social-explainer-script.mjs';
@@ -252,14 +254,22 @@ export function buildExplainerQueueEntry({ channel, kind, day, caption, coverUrl
 export function slotStatus({ ledger, queue, kind, day }) {
   const queueId = `${kind}-${day}`;
   if (isConfirmedInLedger(ledger, queueId) || isPublishedForKindDay(ledger, { kind, day })) return 'published';
-  if (parseQueue(queue).pending.some((entry) => entry.id === queueId)) return 'queued';
+  // An entry the publisher will never post must not hold the slot: the next run builds another one in its place.
+  if (parseQueue(queue).pending.some((entry) => entry.id === queueId && !alreadyPosted(ledger, entry.ledgerEntries))) return 'queued';
   return null;
 }
 
 const DEDUP_WINDOW_DAYS = 30;
 
+/** Whether the publisher would refuse these rows: it never posts twice a `<kind>:<id>` the ledger already holds. */
+export function alreadyPosted(ledger, rows) {
+  const posted = new Set(parseLedger(ledger).posted.map(ledgerKey));
+  return (rows ?? []).some((row) => posted.has(ledgerKey(row)));
+}
+
 /**
- * Source ids of `kind` used in the last 30 days on either channel, plus the
+ * Source ids of `kind` already posted on either channel (however long ago: the
+ * publisher never posts them again), Reels of the last 30 days, plus the
  * ones waiting in a queue (published but not yet confirmed): a content used on
  * one platform is used on both, since both get the same video. A Reel of the
  * same source counts too — the explainer replaces the Reel as well.
@@ -276,7 +286,8 @@ export function recentSourceIds({ ledgers, queues, kind, now = Date.now(), excep
       // A partial slot is refilled on the missing platform: its own rows must not exclude its own picks.
       if (exceptDay && entry?.kind === kind && entry?.day === exceptDay) continue;
       const ts = Date.parse(entry?.ts ?? '');
-      if (Number.isFinite(ts) && ts < cutoff) continue;
+      // Only a Reel ages out: it sits in the ledger under another key, so the publisher does not refuse the source.
+      if (entry.kind === 'reel' && Number.isFinite(ts) && ts < cutoff) continue;
       const id = entry.kind === 'reel' ? entry.sourceId : entry.id;
       if (id) used.add(id);
     }

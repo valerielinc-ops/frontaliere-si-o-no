@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { htmlToText } from '../functions/src/lib/mimeMessage.js';
+import { signAutologinHrefs } from '../services/newsletterUrls.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { renderEmailPreview } from '../functions/src/lib/emailPreview.js';
 import { pathToFileURL } from 'node:url';
@@ -1072,11 +1073,17 @@ export async function hasSavedJobsDigestDelivery(db, { uid, email, campaignId })
 }
 
 /** One digest as a cascade item: subject, body and the unsubscribe headers, nothing sent yet. */
-function buildDigestItem({ uid, email, locale, savedEntries, applicationIntentEntries, recommendations, campaignId }) {
+function buildDigestItem({ uid, email, locale, savedEntries, applicationIntentEntries, recommendations, campaignId, autologin = true }) {
   const s = getStrings(locale);
   const manageUrl = profileUrl(locale);
   const unsubUrl = makeUnsubscribeUrl(uid, email, locale);
-  const html = buildEmailHtml({ locale, s, savedEntries, applicationIntentEntries, recommendations, manageUrl, unsubUrl, email });
+  // Job cards, «manage» button and concierge banner: signed and attributed. The
+  // unsubscribe link is outside the perimeter and stays as built.
+  const html = signAutologinHrefs(
+    buildEmailHtml({ locale, s, savedEntries, applicationIntentEntries, recommendations, manageUrl, unsubUrl, email }),
+    email,
+    { autologin, utmSource: 'saved_jobs_digest', utmCampaign: campaignId },
+  );
   const text = buildEmailText({ html });
   const subject = s.subject({ savedCount: savedEntries.length, intentCount: applicationIntentEntries.length });
   return {
@@ -1434,6 +1441,7 @@ async function main() {
       applicationIntentEntries: [],
       recommendations,
       campaignId,
+      autologin: subscriberData?.autologin_enabled !== false,
     });
     if (DRY_RUN) {
       console.log(`   📝 [dry-run] would send to ${email} (${locale}) — subject: ${built.subject}`);

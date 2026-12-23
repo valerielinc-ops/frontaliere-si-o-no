@@ -58,6 +58,32 @@ export const PLATE_HUB_HEADING: Record<PlateCantonLocale, string> = {
   fr: 'Ventes aux enchères de plaques suisses par canton',
 };
 
+const RANKINGS_HEADING: Record<PlateCantonLocale, string> = {
+  it: 'Classifiche delle aste targhe: risultati verificati',
+  en: 'Plate auction rankings: verified results',
+  de: 'Ranglisten der Kontrollschildauktionen: verifizierte Ergebnisse',
+  fr: 'Classements des enchères de plaques : résultats vérifiés',
+};
+
+const DIRECTORY_HEADING: Record<PlateCantonLocale, (canton: string) => string> = {
+  it: (canton) => `Aste targhe svizzere: ${canton} — Altre aste pubblicate`,
+  en: (canton) => `Swiss plate auctions: ${canton} — More published auctions`,
+  de: (canton) => `Schweizer Kontrollschildauktionen: ${canton} — Weitere veröffentlichte Auktionen`,
+  fr: (canton) => `Ventes aux enchères de plaques suisses: ${canton} — Autres enchères publiées`,
+};
+
+const DETAIL_HEADING: Record<PlateCantonLocale, (plate: string, canton: string) => string> = {
+  it: (plate, canton) => `Targa ${plate} — ${canton}: prezzo e scadenza d’asta`,
+  en: (plate, canton) => `${plate} plate — ${canton}: auction price and closing time`,
+  de: (plate, canton) => `Kontrollschild ${plate} — ${canton}: Preis und Auktionsende`,
+  fr: (plate, canton) => `Plaque ${plate} — ${canton} : prix et fin d’enchère`,
+};
+
+/** Visible H1 of the rankings, catalogue and single-plate pages: one string for both renders. */
+export const plateRankingsHeading = (locale: PlateCantonLocale): string => RANKINGS_HEADING[locale];
+export const plateDirectoryHeading = (locale: PlateCantonLocale, canton: string): string => DIRECTORY_HEADING[locale](canton);
+export const plateDetailHeading = (locale: PlateCantonLocale, plate: string, canton: string): string => DETAIL_HEADING[locale](plate, canton);
+
 /** `document.title` of the app: the same brand rule the static `<title>` goes through. */
 export const plateDocumentTitle = (title: string): string => normalizeShellTitle(title);
 

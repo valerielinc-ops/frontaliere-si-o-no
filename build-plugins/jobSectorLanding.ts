@@ -1197,8 +1197,8 @@ export function buildSectorHubSeo(
       {
         question: 'Quante offerte di lavoro informatico ci sono in Ticino?',
         answer: safeCount > 0
-          ? 'La pagina raccoglie ' + safeCount + ' offerte attive nel settore informatico in Ticino. La lista viene aggiornata più volte al giorno.'
-          : 'La lista viene aggiornata più volte al giorno; torna a consultarla per le nuove offerte informatiche in Ticino.',
+          ? 'La pagina raccoglie ' + safeCount + ' offerte attive nel settore informatico in Ticino. La lista viene aggiornata ogni giorno.'
+          : 'La lista viene aggiornata ogni giorno; torna a consultarla per le nuove offerte informatiche in Ticino.',
       },
       {
         question: 'Posso candidarmi come frontaliere?',
@@ -1299,8 +1299,8 @@ export function buildSectorHubSeo(
         {
           question: `Quanti posti di lavoro ci sono per ${noun.toLowerCase()} in Ticino?`,
           answer: safeCount > 0
-            ? `Attualmente ci sono ${safeCount} offerte attive per ${noun.toLowerCase()} in Ticino. La lista è aggiornata più volte al giorno dai nostri crawler.`
-            : `La lista è aggiornata più volte al giorno. Torna fra qualche ora per nuove offerte ${noun.toLowerCase()} in Ticino.`,
+            ? `Attualmente ci sono ${safeCount} offerte attive per ${noun.toLowerCase()} in Ticino. La lista è aggiornata ogni giorno dai nostri crawler.`
+            : `La lista è aggiornata ogni giorno. Torna domani per nuove offerte ${noun.toLowerCase()} in Ticino.`,
         },
         {
           question: 'Posso candidarmi come frontaliere?',
@@ -1335,8 +1335,8 @@ export function buildSectorHubSeo(
         {
           question: `How many ${noun.toLowerCase()} jobs are there in Ticino?`,
           answer: safeCount > 0
-            ? `There are currently ${safeCount} active ${noun.toLowerCase()} jobs in Ticino. The list refreshes multiple times per day.`
-            : `The list refreshes multiple times per day. Check back soon for new ${noun.toLowerCase()} openings in Ticino.`,
+            ? `There are currently ${safeCount} active ${noun.toLowerCase()} jobs in Ticino. The list is updated every day.`
+            : `The list is updated every day. Check back tomorrow for new ${noun.toLowerCase()} openings in Ticino.`,
         },
         {
           question: 'Can I apply as a cross-border worker?',
@@ -1371,8 +1371,8 @@ export function buildSectorHubSeo(
         {
           question: `Wie viele Stellen für ${noun} gibt es im Tessin?`,
           answer: safeCount > 0
-            ? `Aktuell sind ${safeCount} aktive Stellen für ${noun} im Tessin verfügbar. Die Liste wird mehrmals täglich aktualisiert.`
-            : `Die Liste wird mehrmals täglich aktualisiert. Schauen Sie bald wieder für neue Stellen vorbei.`,
+            ? `Aktuell sind ${safeCount} aktive Stellen für ${noun} im Tessin verfügbar. Die Liste wird täglich aktualisiert.`
+            : `Die Liste wird täglich aktualisiert. Schauen Sie morgen wieder für neue Stellen vorbei.`,
         },
         {
           question: 'Kann ich mich als Grenzgänger bewerben?',
@@ -1407,8 +1407,8 @@ export function buildSectorHubSeo(
         {
           question: `Combien d'offres pour ${noun.toLowerCase()} au Tessin ?`,
           answer: safeCount > 0
-            ? `Il y a actuellement ${safeCount} offres actives pour ${noun.toLowerCase()} au Tessin. La liste est mise à jour plusieurs fois par jour.`
-            : `La liste est mise à jour plusieurs fois par jour. Revenez bientôt pour de nouvelles offres.`,
+            ? `Il y a actuellement ${safeCount} offres actives pour ${noun.toLowerCase()} au Tessin. La liste est mise à jour chaque jour.`
+            : `La liste est mise à jour chaque jour. Revenez demain pour de nouvelles offres.`,
         },
         {
           question: 'Puis-je postuler comme frontalier ?',

@@ -2,7 +2,16 @@ import { DISCLOSURE_ROUTE_CONTRACT } from '../packages/articles/engine/shared/ai
 
 export interface CorrectionsLog {
   policy: { contactEmail: string };
-  entries: { date: string; articleId: string; type: string; description: string }[];
+  entries: CorrectionEntry[];
+}
+
+export interface CorrectionEntry {
+  date: string;
+  articleId: string;
+  type: string;
+  /** Italian text, shown on every locale unless `descriptionByLocale` has one. */
+  description: string;
+  descriptionByLocale?: Partial<Record<CorrectionsLocale, string>>;
 }
 
 /** Shared public copy for static and React corrections pages. */

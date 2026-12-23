@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110033",
+      "sourceKey": "TG",
+      "sourceRecordId": "110033",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "571",
+      "normalizedPlate": "TG571",
+      "listingType": "auction",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "currentBidChf": 950,
+      "bidCount": 32,
+      "endsAt": "2026-12-23T18:00:00.000Z",
+      "closedAt": "2026-12-23T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110033",
+      "sourceFetchedAt": "2026-12-22T23:12:35.917Z",
+      "lastVerifiedAt": "2026-12-22T23:12:35.917Z",
+      "firstSeenAt": "2026-12-09T20:54:28.871Z",
+      "lastSeenAt": "2026-12-22T23:12:35.917Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "c49ed8da3222"
+    }
+  ]
+}

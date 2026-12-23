@@ -225,6 +225,26 @@ describe('sendNewsletterWelcomeEmail', () => {
     expect(call.payload.headers['List-Unsubscribe']).toContain('disiscrivi-newsletter');
   });
 
+  it.each([[true], [false]])('signs the calculator button (not the quick link) and keeps text and HTML alike: autologin_enabled %s', async (enabled) => {
+    const { sendNewsletterWelcomeEmail } = await import('../functions/src/newsletterWelcomeEmail.js');
+    const db = createFakeDb({ newsletter_subscribers: { 'user@example.com': recentDoc({ autologin_enabled: enabled }) } });
+
+    await sendNewsletterWelcomeEmail({ email: 'user@example.com', locale: 'it', db, trigger: 'confirm' });
+
+    const payload = (sendEmailCascadeMock.mock.calls[0][0][0] as any).payload;
+    const hrefs = [...String(payload.html).matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+    const calculator = hrefs.filter((href) => new URL(href).pathname === '/calcola-stipendio/');
+    // Two identical primary buttons plus one quick link with the same address.
+    expect(calculator.filter((href) => new URL(href).searchParams.has('ac'))).toHaveLength(enabled ? 2 : 0);
+    expect(calculator.length).toBe(3);
+    for (const href of hrefs.filter((h) => h.startsWith('https://'))) {
+      expect(href.length).toBeLessThanOrEqual(1000);
+      const url = new URL(href);
+      if (url.hostname !== 'frontaliereticino.ch') expect(url.searchParams.has('ac'), url.hostname).toBe(false);
+      expect(String(payload.text), href).toContain(href);
+    }
+  });
+
   it.each([[true, true], [false, false]])('signs the job links when autologin_enabled is %s', async (enabled, signed) => {
     const { sendNewsletterWelcomeEmail } = await import('../functions/src/newsletterWelcomeEmail.js');
     const db = createFakeDb({

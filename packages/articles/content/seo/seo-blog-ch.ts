@@ -697,17 +697,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-permesso-g-vs-b-2026-oltre-20-km': {
-    title: 'Permessi G vs B frontalieri 2026: cosa cambia oltre 20 km',
-    description: 'Risultati di ricerca e dati sulla zona oltre i 20 km. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Permesso G oltre 20 km: cosa cambia davvero',
+    description: 'Oltre i 20 km il permesso G e i contributi restano uguali. Cambiano le imposte, perché fuori dai comuni di frontiera non si applica l\'Accordo.',
     keywords: 'frontalieri, ticino, svizzera, italia, permessi, cosa, cambia, oltre',
-    ogTitle: 'Permessi G vs B frontalieri 2026: cosa cambia oltre 20 km',
-    ogDescription: 'Risultati di ricerca e dati sulla zona oltre i 20 km.',
+    ogTitle: 'Permesso G oltre 20 km: cosa cambia davvero',
+    ogDescription: 'Oltre i 20 km il permesso G e i contributi restano uguali. Cambiano le imposte, perché fuori dai comuni di frontiera non si applica l\'Accordo.',
     canonicalPath: '/articoli-svizzera/permesso-g-vs-b-2026-oltre-20-km/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Permessi G vs B frontalieri 2026: cosa cambia oltre 20 km",
-      "description": "Risultati di ricerca e dati sulla zona oltre i 20 km. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Permesso G oltre 20 km: cosa cambia davvero",
+      "description": "Oltre i 20 km il permesso G e i contributi restano uguali. Cambiano le imposte, perché fuori dai comuni di frontiera non si applica l'Accordo.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -10395,16 +10395,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-pensione-avs-inps-2026-entro-20km': {
     title: 'Pensione 2026: coordinamento AVS/INPS | Frontaliere Ticino',
-    description: 'Scopri come il coordinamento AVS/INPS e la totalizzazione influenzeranno la pensione dei frontalieri entro 20 km dal confine.',
+    description: 'Entro 20 km dal confine la pensione non cambia: AVS, secondo pilastro e INPS, con i periodi considerati insieme. Che cosa controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, pensione, coordinamento, inps, scopri',
     ogTitle: 'Pensione frontaliere 2026: coordinamento AVS/INPS, totalizzazione e pianificazione',
-    ogDescription: 'Scopri come il coordinamento AVS/INPS e la totalizzazione influenzeranno la pensione dei frontalieri entro 20 km dal confine.',
+    ogDescription: 'Entro 20 km dal confine la pensione non cambia: AVS, secondo pilastro e INPS, con i periodi considerati insieme. Che cosa controllare.',
     canonicalPath: '/articoli-svizzera/frontaliere-pensione-avs-inps-2026-entro-20km/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Pensione 2026: coordinamento AVS/INPS",
-      "description": "Scopri come il coordinamento AVS/INPS e la totalizzazione influenzeranno la pensione dei frontalieri entro 20 km dal confine.",
+      "description": "Entro 20 km dal confine la pensione non cambia: AVS, secondo pilastro e INPS, con i periodi considerati insieme. Che cosa controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -10780,16 +10780,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-pensionamento-anticipato-2026-oltre-20km': {
     title: 'Pensionamento anticipato frontalieri: AVS e LPP',
-    description: 'Scopri come il pensionamento anticipato influenzerà l\'AVS e il secondo pilastro per i frontalieri che vivono oltre 20 km dal confine.',
+    description: 'Anticipo AVS dai 63 anni (62 per le donne nate 1961-1969), riduzione del 6,8% per un anno. La distanza dal confine non cambia nulla.',
     keywords: 'frontalieri, ticino, svizzera, italia, pensionamento, anticipato, impatto, secondo',
     ogTitle: 'Pensionamento anticipato frontalieri: AVS e LPP',
-    ogDescription: 'Scopri come il pensionamento anticipato influenzerà l\'AVS e il secondo pilastro per i frontalieri che vivono oltre 20 km dal confine.',
+    ogDescription: 'Anticipo AVS dai 63 anni (62 per le donne nate 1961-1969), riduzione del 6,8% per un anno. La distanza dal confine non cambia nulla.',
     canonicalPath: '/articoli-svizzera/frontaliere-pensionamento-anticipato-2026-oltre-20km/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Pensionamento anticipato frontalieri: AVS e LPP",
-      "description": "Scopri come il pensionamento anticipato influenzerà l'AVS e il secondo pilastro per i frontalieri che vivono oltre 20 km dal confine.",
+      "description": "Anticipo AVS dai 63 anni (62 per le donne nate 1961-1969), riduzione del 6,8% per un anno. La distanza dal confine non cambia nulla.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -10857,17 +10857,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-avs-ai-prospettive-finanziarie': {
-    title: 'AVS e AI: nuove previsioni sui conti previdenziali',
-    description: 'L’UFAS ha pubblicato dati aggiornati che mostrano un peggioramento delle prospettive finanziarie di AVS e AI. Scopri di più.',
+    title: 'AVS e AI: conti in peggioramento, bocciata l\'IVA aggiuntiva',
+    description: 'L\'UFAS prevede deficit in crescita per AVS e AI. Il 29 novembre 2026 il popolo ha respinto l\'aumento dell\'IVA che doveva finanziare la 13ª rendita.',
     keywords: 'frontalieri, ticino, svizzera, italia, peggiorano, prospettive, finanziarie, secondo',
-    ogTitle: 'AVS e AI: nuove previsioni sui conti previdenziali',
-    ogDescription: 'L’UFAS ha pubblicato dati aggiornati che mostrano un peggioramento delle prospettive finanziarie di AVS e AI. Scopri di più.',
+    ogTitle: 'AVS e AI: conti in peggioramento, bocciata l\'IVA aggiuntiva',
+    ogDescription: 'L\'UFAS prevede deficit in crescita per AVS e AI. Il 29 novembre 2026 il popolo ha respinto l\'aumento dell\'IVA che doveva finanziare la 13ª rendita.',
     canonicalPath: '/articoli-svizzera/avs-ai-prospettive-finanziarie/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "AVS e AI: nuove previsioni sui conti previdenziali",
-      "description": "L’UFAS ha pubblicato dati aggiornati che mostrano un peggioramento delle prospettive finanziarie di AVS e AI. Scopri di più.",
+      "headline": "AVS e AI: conti in peggioramento, bocciata l'IVA aggiuntiva",
+      "description": "L'UFAS prevede deficit in crescita per AVS e AI. Il 29 novembre 2026 il popolo ha respinto l'aumento dell'IVA che doveva finanziare la 13ª rendita.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -10881,7 +10881,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Vista aerea del Lago di Lugano con le Alpi Svizzere sullo sfondo"
       },
       "datePublished": "2026-07-02T10:25:21+00:00",
-      "dateModified": "2026-07-02T10:25:21+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -10975,16 +10975,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-pensionamento-anticipato-frontalieri-2026': {
     title: 'Pensionamento anticipato frontalieri 2026: guida completa',
-    description: 'Scopri come funziona il pensionamento anticipato per i frontalieri nel 2026, con focus su AVS, secondo pilastro e pianificazione oltre 20 km. Dati aggiornati.',
+    description: 'Pensione anticipata da frontaliere nel 2026: AVS, secondo pilastro e INPS hanno età e regole diverse. Ecco come preparare il calendario.',
     keywords: 'frontalieri, ticino, svizzera, italia, pensionamento, anticipato, completa, scopri',
     ogTitle: 'Pensionamento anticipato frontalieri 2026: guida completa',
-    ogDescription: 'Scopri come funziona il pensionamento anticipato per i frontalieri nel 2026, con focus su AVS, secondo pilastro e pianificazione oltre 20 km.',
+    ogDescription: 'Pensione anticipata da frontaliere nel 2026: AVS, secondo pilastro e INPS hanno età e regole diverse. Ecco come preparare il calendario.',
     canonicalPath: '/articoli-svizzera/pensionamento-anticipato-frontalieri-2026/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Pensionamento anticipato frontalieri 2026: guida completa",
-      "description": "Scopri come funziona il pensionamento anticipato per i frontalieri nel 2026, con focus su AVS, secondo pilastro e pianificazione oltre 20 km. Dati aggiornati.",
+      "description": "Pensione anticipata da frontaliere nel 2026: AVS, secondo pilastro e INPS hanno età e regole diverse. Ecco come preparare il calendario.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -11716,7 +11716,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-credito-imposta-frontaliere-2026': {
     title: 'Credito imposta frontaliere 2026: guida entro i 20 km',
-    description: 'Scopri come funziona il credito d\'imposta per frontalieri nel 2026: franchigie10.000€, quadro CE e limiti entro i 20 km. Guida pratica.',
+    description: 'Scopri come funziona il credito d\'imposta per frontalieri nel 2026: franchigie10.000€, quadro G (rigo G4) e limiti entro i 20 km. Guida pratica.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, entro, calcolo',
     ogTitle: 'Credito Imposta Frontaliere 2026: Guida Pratica',
     ogDescription: 'Tutto sul credito d\'imposta per frontalieri 2026: calcolo, franchigie e compilazione dichiarazione italiana.',
@@ -11725,7 +11725,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito imposta frontaliere 2026: guida entro i 20 km",
-      "description": "Scopri come funziona il credito d'imposta per frontalieri nel 2026: franchigie10.000€, quadro CE e limiti entro i 20 km. Guida pratica.",
+      "description": "Scopri come funziona il credito d'imposta per frontalieri nel 2026: franchigie10.000€, quadro G (rigo G4) e limiti entro i 20 km. Guida pratica.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -11827,17 +11827,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-caissiere-migros': {
-    title: 'La nuova caissière di Migros a Vaud e il regime transitorio per i frontalieri',
-    description: 'I vecchi frontalieri restano tassati solo in Svizzera (art. 9 dell\'Accordo del 2020).',
+    title: 'Migros Vaud e casse automatiche: cosa sapere',
+    description: 'Migros Vaud automatizza alcune casse. Il cambiamento riguarda l\'organizzazione del lavoro, non le imposte dei frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, nuova, caissière, migros, vaud',
-    ogTitle: 'La nuova caissière di Migros a Vaud e il regime transitorio per i frontalieri',
-    ogDescription: 'I vecchi frontalieri restano tassati solo in Svizzera (art. 9 dell\'Accordo del 2020).',
+    ogTitle: 'Migros Vaud e casse automatiche: cosa sapere',
+    ogDescription: 'Migros Vaud automatizza alcune casse. Il cambiamento riguarda l\'organizzazione del lavoro, non le imposte dei frontalieri.',
     canonicalPath: '/articoli-svizzera/caissiere-migros/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "La nuova caissière di Migros a Vaud e il regime transitorio per i frontalieri",
-      "description": "I vecchi frontalieri restano tassati solo in Svizzera (art. 9 dell'Accordo del 2020).",
+      "headline": "Migros Vaud e casse automatiche: cosa sapere",
+      "description": "Migros Vaud automatizza alcune casse. Il cambiamento riguarda l'organizzazione del lavoro, non le imposte dei frontalieri.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -12407,17 +12407,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-adozione-affido-procedura-italia-svizzera': {
-    title: 'Adozione e affido per una famiglia frontaliera: enti competenti in Italia e Svizzera',
-    description: 'La procedura di adozione o affido per una famiglia frontaliera è regolata dalle leggi italiane e svizzere. L\'Italia evita la doppia imposizione con il credito.',
+    title: 'Adozione per una famiglia frontaliera: a chi rivolgersi e quale congedo spetta',
+    description: 'Chi vive in Italia avvia l\'adozione al Tribunale per i minorenni. In Svizzera chi è assicurato all\'AVS può avere diritto a 14 indennità giornaliere di adozione.',
     keywords: 'frontalieri, ticino, svizzera, italia, adozione, affido, famiglia, frontaliera',
-    ogTitle: 'La procedura di adozione o affido per una famiglia frontaliera: enti competenti tra Italia e Svizzera',
-    ogDescription: 'La procedura di adozione o affido per una famiglia frontaliera è regolata dalle leggi italiane e svizzere.',
+    ogTitle: 'Adozione per una famiglia frontaliera: a chi rivolgersi e quale congedo spetta',
+    ogDescription: 'Chi vive in Italia avvia l\'adozione al Tribunale per i minorenni. In Svizzera chi è assicurato all\'AVS può avere diritto a 14 indennità giornaliere di adozione.',
     canonicalPath: '/articoli-svizzera/frontaliere-adozione-affido-procedura-italia-svizzera/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Adozione e affido per una famiglia frontaliera: enti competenti in Italia e Svizzera",
-      "description": "La procedura di adozione o affido per una famiglia frontaliera è regolata dalle leggi italiane e svizzere. L'Italia evita la doppia imposizione con il credito.",
+      "headline": "Adozione per una famiglia frontaliera: a chi rivolgersi e quale congedo spetta",
+      "description": "Chi vive in Italia avvia l'adozione al Tribunale per i minorenni. In Svizzera chi è assicurato all'AVS può avere diritto a 14 indennità giornaliere di adozione.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/frontaliere-adozione-affido-procedura-italia-svizzera.webp`,
@@ -12426,7 +12426,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Un padre frontaliero che attende con ansia la nascita del proprio figlio in un ospedale svizzero."
       },
       "datePublished": "2026-07-11T09:58:18+00:00",
-      "dateModified": "2026-07-11T09:58:18+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -12744,16 +12744,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-credito-imposta-2026-famiglia-con-figli': {
     title: 'Credito d\'imposta frontalieri 2026: guida pratica',
-    description: 'Impostazione del credito d\'imposta per le famiglie con figli frontalieri in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Credito d\'imposta del nuovo frontaliere e che cosa cambia in Ticino dal 2027 per chi ha figli.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, calcolo, limiti',
     ogTitle: 'Credito d\'imposta frontalieri 2026: guida pratica',
-    ogDescription: 'Impostazione del credito d\'imposta per le famiglie con figli frontalieri in Svizzera.',
+    ogDescription: 'Credito d\'imposta del nuovo frontaliere e che cosa cambia in Ticino dal 2027 per chi ha figli.',
     canonicalPath: '/articoli-svizzera/frontaliere-credito-imposta-2026-famiglia-con-figli/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito d'imposta frontalieri 2026: guida pratica",
-      "description": "Impostazione del credito d'imposta per le famiglie con figli frontalieri in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Credito d'imposta del nuovo frontaliere e che cosa cambia in Ticino dal 2027 per chi ha figli.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -14873,17 +14873,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-accordo-smart-working-frontalieri-svizzera': {
-    title: 'Smart working frontalieri: cosa prevede l\'accordo',
-    description: 'Guida ufficiale sull\'accordo di smart working per i frontalieri in Svizzera: soglie, fiscalità e adempimenti per il telelavoro dal 2024. Dati aggiornati 2026.',
+    title: 'Telelavoro dei frontalieri: le soglie del 25% e del 50%',
+    description: 'Per le imposte il limite del telelavoro dall\'Italia è il 25% del tempo. Per i contributi sociali si resta in Svizzera fino al 49,9%, con il certificato A1.',
     keywords: 'frontalieri, ticino, svizzera, italia, smart, working, cosa, prevede',
-    ogTitle: 'Smart working frontalieri: regole e limiti 2024',
-    ogDescription: 'Guida ufficiale sull\'accordo di smart working per i frontalieri in Svizzera: soglie, fiscalità e adempimenti per il telelavoro dal 2024.',
+    ogTitle: 'Telelavoro dei frontalieri: le soglie del 25% e del 50%',
+    ogDescription: 'Per le imposte il limite del telelavoro dall\'Italia è il 25% del tempo. Per i contributi sociali si resta in Svizzera fino al 49,9%, con il certificato A1.',
     canonicalPath: '/articoli-svizzera/accordo-smart-working-frontalieri-svizzera/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Smart working frontalieri: cosa prevede l'accordo",
-      "description": "Guida ufficiale sull'accordo di smart working per i frontalieri in Svizzera: soglie, fiscalità e adempimenti per il telelavoro dal 2024. Dati aggiornati 2026.",
+      "headline": "Telelavoro dei frontalieri: le soglie del 25% e del 50%",
+      "description": "Per le imposte il limite del telelavoro dall'Italia è il 25% del tempo. Per i contributi sociali si resta in Svizzera fino al 49,9%, con il certificato A1.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -14897,7 +14897,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Veduta del lungolago di Lugano con edifici moderni"
       },
       "datePublished": "2026-07-16T10:40:48+00:00",
-      "dateModified": "2026-07-16T10:40:48+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -15264,16 +15264,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-secondo-pilastro-lpp-frontalieri-prelievo': {
     title: 'Il secondo pilastro LPP: quando si può prelevare e tassazione Italia e Svizzera',
-    description: 'Secondo pilastro LPP per frontalieri: quando si può prelevare e come funziona la tassazione tra Italia e Svizzera.',
+    description: 'Secondo pilastro LPP per frontalieri: quando si può prelevare, che cosa resta vincolato e come è tassato in Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, secondo, pilastro, quando, prelevare',
     ogTitle: 'Il secondo pilastro LPP: quando si può prelevare e tassazione Italia e Svizzera',
-    ogDescription: 'Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera. Ma come funziona il secondo pilastro LPP e come si può.',
+    ogDescription: 'Secondo pilastro LPP per frontalieri: quando si può prelevare, che cosa resta vincolato e come è tassato in Italia.',
     canonicalPath: '/articoli-svizzera/secondo-pilastro-lpp-frontalieri-prelievo/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Il secondo pilastro LPP: quando si può prelevare e tassazione Italia e Svizzera",
-      "description": "Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera. Ma come funziona il secondo pilastro LPP e come si può.",
+      "description": "Secondo pilastro LPP per frontalieri: quando si può prelevare, che cosa resta vincolato e come è tassato in Italia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -15527,16 +15527,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-stipendio-psicologo-frontaliere-ticino': {
     title: 'Quanto guadagna uno psicologo frontaliere in Ticino?',
-    description: 'Stipendio reale di uno psicologo frontaliere in Ticino: fascia salariale, differenze rispetto all\'Italia, fattori che incidono sulla retribuzione.',
+    description: 'Psicologo in Ticino: CHF 6’499–9’836 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 8’083 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, psicologo, stipendio',
     ogTitle: 'Quanto guadagna uno psicologo frontaliere in Ticino?',
-    ogDescription: 'Stipendio reale di uno psicologo frontaliere in Ticino: fascia salariale, differenze rispetto all\'Italia, fattori che incidono sulla retribuzione.',
+    ogDescription: 'Psicologo in Ticino: CHF 6’499–9’836 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 8’083 (UST 2024).',
     canonicalPath: '/articoli-svizzera/stipendio-psicologo-frontaliere-ticino/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna uno psicologo frontaliere in Ticino?",
-      "description": "Stipendio reale di uno psicologo frontaliere in Ticino: fascia salariale, differenze rispetto all'Italia, fattori che incidono sulla retribuzione.",
+      "description": "Psicologo in Ticino: CHF 6’499–9’836 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 8’083 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -15547,7 +15547,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "url": `${BASE_URL}/images/blog/stipendio-psicologo-frontaliere-ticino.webp`,
         "width": 1200,
         "height": 675,
-        "caption": "Immagine di un psicologo frontaliere in Ticino"
+        "caption": "Immagine di uno psicologo in Ticino"
       },
       "datePublished": "2026-07-18T13:12:01+00:00",
       "dateModified": "2026-07-18T13:12:01+00:00",
@@ -15761,16 +15761,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-ticino-salario-tecnico-radiologia': {
     title: 'Quanto guadagna un tecnico di radiologia frontaliere in Ticino?',
-    description: 'La retribuzione di un tecnico di radiologia frontaliere in Ticino: fattori che incidono sulla retribuzione e differenze rispetto all\'Italia. Dati aggiornati.',
+    description: 'Tecnico di radiologia in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, tecnico, radiologia',
     ogTitle: 'Quanto guadagna un tecnico di radiologia frontaliere in Ticino?',
-    ogDescription: 'La retribuzione di un tecnico di radiologia frontaliere in Ticino: fattori che incidono sulla retribuzione e differenze rispetto all\'Italia.',
+    ogDescription: 'Tecnico di radiologia in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).',
     canonicalPath: '/articoli-svizzera/frontaliere-ticino-salario-tecnico-radiologia/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un tecnico di radiologia frontaliere in Ticino?",
-      "description": "La retribuzione di un tecnico di radiologia frontaliere in Ticino: fattori che incidono sulla retribuzione e differenze rispetto all'Italia. Dati aggiornati.",
+      "description": "Tecnico di radiologia in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -15799,17 +15799,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-ergoterapista-ticino-stipendio-requisiti': {
-    title: 'Ergoterapia in Ticino: stipendio e requisiti | Frontaliere Ticino',
-    description: 'Sapere cosa richiede la legge per un frontaliere che vuole lavorare come ergoterapista in Ticino, e quali sono i requisiti necessari per ottenere il permesso G.',
+    title: 'Ergoterapia in Ticino: stipendio e requisiti',
+    description: 'Ergoterapista in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, ergoterapia, stipendio, requisiti, sapere',
-    ogTitle: 'Frontaliere ergoterapista Ticino stipendio requisiti',
-    ogDescription: 'Sapere cosa richiede la legge per un frontaliere che vuole lavorare come ergoterapista in Ticino, e quali sono i requisiti necessari per ottenere il permesso G.',
+    ogTitle: 'Ergoterapia in Ticino: stipendio e requisiti',
+    ogDescription: 'Ergoterapista in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-svizzera/frontaliere-ergoterapista-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Ergoterapia in Ticino: stipendio e requisiti",
-      "description": "Sapere cosa richiede la legge per un frontaliere che vuole lavorare come ergoterapista in Ticino, e quali sono i requisiti necessari per ottenere il permesso G.",
+      "description": "Ergoterapista in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -15995,16 +15995,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-podologo-frontaliere-ticino-stipendio-requisiti': {
     title: 'Lavorare come podologo in Ticino: requisiti e riconoscimento',
-    description: 'Stipendio medio di un podologo frontaliere in Ticino, requisiti per lavorare come podologo in Ticino da frontaliere e riconoscimento del titolo di studio.',
+    description: 'Podologo in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024). Titolo, contratto e permesso G.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, podologo, requisiti, riconoscimento',
-    ogTitle: 'Lavorare come podologo in Ticino da frontaliere: stipendio medio, requisiti e riconoscimento del titolo di studio',
-    ogDescription: 'Stipendio medio di un podologo frontaliere in Ticino, requisiti per lavorare come podologo in Ticino da frontaliere e riconoscimento del titolo di studio.',
+    ogTitle: 'Lavorare come podologo in Ticino: requisiti e riconoscimento',
+    ogDescription: 'Podologo in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024). Titolo, contratto e permesso G.',
     canonicalPath: '/articoli-svizzera/podologo-frontaliere-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lavorare come podologo in Ticino: requisiti e riconoscimento",
-      "description": "Stipendio medio di un podologo frontaliere in Ticino, requisiti per lavorare come podologo in Ticino da frontaliere e riconoscimento del titolo di studio.",
+      "description": "Podologo in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024). Titolo, contratto e permesso G.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -16033,17 +16033,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-podologo-frontaliere-ticino-guida': {
-    title: 'Podologo in Ticino: stipendio, requisiti e permesso G',
-    description: 'Guida completa per podologi frontalieri: analisi dei requisiti professionali, stipendi medi e normativa fiscale aggiornata al 2024.',
+    title: 'Quanto guadagna un podologo in Ticino?',
+    description: 'Podologo in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, podologo, stipendio, requisiti, permesso',
-    ogTitle: 'Podologo in Ticino: stipendio, requisiti e permesso G',
-    ogDescription: 'Guida completa per podologi frontalieri: analisi dei requisiti professionali, stipendi medi e normativa fiscale aggiornata al 2024.',
+    ogTitle: 'Quanto guadagna un podologo in Ticino?',
+    ogDescription: 'Podologo in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).',
     canonicalPath: '/articoli-svizzera/podologo-frontaliere-ticino-guida/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Podologo in Ticino: stipendio, requisiti e permesso G",
-      "description": "Guida completa per podologi frontalieri: analisi dei requisiti professionali, stipendi medi e normativa fiscale aggiornata al 2024.",
+      "headline": "Quanto guadagna un podologo in Ticino?",
+      "description": "Podologo in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -16112,16 +16112,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-assistenti-di-studio-medico-ticino-stipendio-requisiti': {
     title: 'Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti',
-    description: 'Impostazione della fonte: l\'Italia evita la doppia imposizione con il credito d\'imposta (quadro CE del 730) per i frontalieri.',
+    description: 'Impostazione della fonte: l\'Italia evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730) per i frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, assistenti, studio, medico, stipendio',
     ogTitle: 'Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti',
-    ogDescription: 'Impostazione della fonte: l\'Italia evita la doppia imposizione con il credito d\'imposta (quadro CE del 730) per i frontalieri.',
+    ogDescription: 'Impostazione della fonte: l\'Italia evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730) per i frontalieri.',
     canonicalPath: '/articoli-svizzera/frontalieri-assistenti-di-studio-medico-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti",
-      "description": "Impostazione della fonte: l'Italia evita la doppia imposizione con il credito d'imposta (quadro CE del 730) per i frontalieri.",
+      "description": "Impostazione della fonte: l'Italia evita la doppia imposizione con il credito d'imposta (rigo G4 del 730) per i frontalieri.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -16424,16 +16424,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-stipendio-meccanico-frontaliere-ticino': {
     title: 'Quanto guadagna un meccanico frontaliere in Ticino',
-    description: 'Analisi della fascia salariale per meccanici frontalieri in Ticino: trattenute fiscali, contributi AVS/LPP e impatto del nuovo Accordo Frontalieri.',
+    description: 'Meccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, meccanico, analisi',
     ogTitle: 'Quanto guadagna un meccanico frontaliere in Ticino',
-    ogDescription: 'Analisi della fascia salariale per meccanici frontalieri in Ticino: trattenute fiscali, contributi AVS/LPP e impatto del nuovo Accordo Frontalieri.',
+    ogDescription: 'Meccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024).',
     canonicalPath: '/articoli-svizzera/stipendio-meccanico-frontaliere-ticino/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un meccanico frontaliere in Ticino",
-      "description": "Analisi della fascia salariale per meccanici frontalieri in Ticino: trattenute fiscali, contributi AVS/LPP e impatto del nuovo Accordo Frontalieri.",
+      "description": "Meccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -17238,16 +17238,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-lattoniere-ticino-stipendio-requisiti': {
     title: 'Lattoniere in Ticino: stipendio, requisiti e titolo',
-    description: 'Ecco i requisiti e lo stipendio medio per i frontalieri lattonieri in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Lattoniere in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, lattoniere, stipendio, requisiti, titolo',
-    ogTitle: 'Lavorare come lattoniere in Ticino da frontaliere: stipendio medio, requisiti e riconoscimento del titolo di studio',
-    ogDescription: 'Ecco i requisiti e lo stipendio medio per i frontalieri lattonieri in Ticino.',
+    ogTitle: 'Lattoniere in Ticino: stipendio, requisiti e titolo',
+    ogDescription: 'Lattoniere in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-svizzera/frontaliere-lattoniere-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lattoniere in Ticino: stipendio, requisiti e titolo",
-      "description": "Ecco i requisiti e lo stipendio medio per i frontalieri lattonieri in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Lattoniere in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -17277,16 +17277,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-lattoniere-ticino-stipendio': {
     title: 'Quanto guadagna un lattoniere frontaliere in Ticino?',
-    description: 'La retribuzione di un lattoniere frontaliere in Ticino è influenzata da diversi fattori. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Lattoniere in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, lattoniere, retribuzione',
     ogTitle: 'Quanto guadagna un lattoniere frontaliere in Ticino?',
-    ogDescription: 'La retribuzione di un lattoniere frontaliere in Ticino è influenzata da diversi fattori.',
+    ogDescription: 'Lattoniere in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024).',
     canonicalPath: '/articoli-svizzera/frontalieri-lattoniere-ticino-stipendio/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un lattoniere frontaliere in Ticino?",
-      "description": "La retribuzione di un lattoniere frontaliere in Ticino è influenzata da diversi fattori. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Lattoniere in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -17394,16 +17394,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-magazziniere-ticino-stipendio-requisiti': {
     title: 'Lavorare come magazziniere in Ticino: stipendio e requisiti',
-    description: 'Il Nuovo Accordo Frontalieri prevede nuove regole per i magazzinieri frontalieri in Ticino. Ecco cosa devi sapere.',
+    description: 'Magazziniere in Ticino: CHF 3’896–5’869 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’739 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, magazziniere, stipendio, requisiti',
-    ogTitle: 'Lavorare come magazziniere in Ticino da frontaliere: stipendio medio, requisiti, eventuale riconoscimento del titolo di studio, permesso G.',
-    ogDescription: 'Il Nuovo Accordo Frontalieri prevede nuove regole per i magazzinieri frontalieri in Ticino. Ecco cosa devi sapere.',
+    ogTitle: 'Lavorare come magazziniere in Ticino: stipendio e requisiti',
+    ogDescription: 'Magazziniere in Ticino: CHF 3’896–5’869 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’739 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-svizzera/frontaliere-magazziniere-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lavorare come magazziniere in Ticino: stipendio e requisiti",
-      "description": "Il Nuovo Accordo Frontalieri prevede nuove regole per i magazzinieri frontalieri in Ticino. Ecco cosa devi sapere.",
+      "description": "Magazziniere in Ticino: CHF 3’896–5’869 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’739 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -17588,17 +17588,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-pasticciere-ticino-stipendio-requisiti': {
-    title: 'Frontaliere pasticceria: stipendio, requisiti e riconoscimento',
-    description: 'Frontaliere pasticciere in Ticino: stipendio, requisiti, riconoscimento del titolo e permesso G.',
+    title: 'Pasticciere in Ticino: titolo svizzero, contratto e stipendio',
+    description: 'Pasticciere in Ticino: CHF 3’555–4’880 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’049 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, pasticceria, stipendio, requisiti, riconoscimento',
-    ogTitle: 'Frontaliere pasticcere Ticino: stipendio medio, requisiti, riconoscimento titolo di studio e permesso G.',
-    ogDescription: 'Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera.',
+    ogTitle: 'Pasticciere in Ticino: titolo svizzero, contratto e stipendio',
+    ogDescription: 'Pasticciere in Ticino: CHF 3’555–4’880 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’049 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-svizzera/frontaliere-pasticciere-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontaliere pasticceria: stipendio, requisiti e riconoscimento",
-      "description": "Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera.",
+      "headline": "Pasticciere in Ticino: titolo svizzero, contratto e stipendio",
+      "description": "Pasticciere in Ticino: CHF 3’555–4’880 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’049 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -17667,16 +17667,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-estetista-frontaliere-ticino-stipendio-requisiti': {
     title: 'Lavorare come estetista in Ticino: stipendio, requisiti e permesso G',
-    description: 'Ecco cosa devi sapere per lavorare come estetista in Ticino da frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Estetista in Ticino: CHF 3’810–4’995 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’350 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, estetista, stipendio, requisiti',
-    ogTitle: 'Lavorare come estetista in Ticino da frontaliere: stipendio medio, requisiti, eventuale riconoscimento del titolo di studio, permesso G.',
-    ogDescription: 'Ecco cosa devi sapere per lavorare come estetista in Ticino da frontaliere.',
+    ogTitle: 'Lavorare come estetista in Ticino: stipendio, requisiti e permesso G',
+    ogDescription: 'Estetista in Ticino: CHF 3’810–4’995 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’350 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-svizzera/estetista-frontaliere-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lavorare come estetista in Ticino: stipendio, requisiti e permesso G",
-      "description": "Ecco cosa devi sapere per lavorare come estetista in Ticino da frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Estetista in Ticino: CHF 3’810–4’995 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’350 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -17900,17 +17900,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-votazioni-federali-27-settembre-cosa-cambia': {
-    title: 'Votazioni federali 27 settembre: cosa cambia per chi vive e lavora in Svizzera',
-    description: 'Scopri i temi chiave delle prossime votazioni svizzere e come influenzeranno fiscalità, salari, sanità e pensioni.',
+    title: 'Votazioni del 27 settembre 2026: due no, ecco che cosa resta invariato',
+    description: 'Il popolo svizzero ha respinto l\'iniziativa sulla neutralità e quella «Per un\'alimentazione sicura». Per chi vive o lavora in Svizzera le regole non cambiano.',
     keywords: 'frontalieri, ticino, svizzera, italia, votazioni, federali, settembre, cosa',
-    ogTitle: 'Votazioni federali 27 settembre: cosa cambia per residenti e frontalieri',
-    ogDescription: 'Guida pratica alle implicazioni delle votazioni svizzere su fiscalità, lavoro e sanità. Informati e prepara le tue scelte.',
+    ogTitle: 'Votazioni del 27 settembre 2026: due no, ecco che cosa resta invariato',
+    ogDescription: 'Il popolo svizzero ha respinto l\'iniziativa sulla neutralità e quella «Per un\'alimentazione sicura». Per chi vive o lavora in Svizzera le regole non cambiano.',
     canonicalPath: '/articoli-svizzera/votazioni-federali-27-settembre-cosa-cambia/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Votazioni federali 27 settembre: cosa cambia per chi vive e lavora in Svizzera",
-      "description": "Scopri i temi chiave delle prossime votazioni svizzere e come influenzeranno fiscalità, salari, sanità e pensioni.",
+      "headline": "Votazioni del 27 settembre 2026: due no, ecco che cosa resta invariato",
+      "description": "Il popolo svizzero ha respinto l'iniziativa sulla neutralità e quella «Per un'alimentazione sicura». Per chi vive o lavora in Svizzera le regole non cambiano.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -17924,7 +17924,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Urna elettorale svizzera con schede di voto durante le votazioni federali"
       },
       "datePublished": "2026-07-21T07:41:36+00:00",
-      "dateModified": "2026-07-21T07:41:36+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -18212,17 +18212,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-dichiarazione-imposte-svizzera-guida-pratica-2026-canton-lucerna': {
-    title: 'Dichiarazione imposte in Svizzera: scadenze e deduzioni',
-    description: 'Scadenze cantonali, deduzioni ammesse, procedura online per la dichiarazione delle imposte in Svizzera: scopri come funziona e cosa devi fare per il Canton.',
+    title: 'Dichiarazione d\'imposta a Lucerna: chi la compila e come',
+    description: 'Canton Lucerna: chi deve compilare la dichiarazione, dove trovare la scadenza, la proroga e che cosa vale per chi è tassato alla fonte.',
     keywords: 'frontalieri, ticino, svizzera, italia, dichiarazione, imposte, scadenze, deduzioni',
-    ogTitle: 'Guida pratica per la dichiarazione delle imposte in Svizzera: scadenze cantonali, deduzioni ammesse, procedura online. FOCUS sul Canton Lucerna con dati specifici e confronto nazionale.',
-    ogDescription: 'Scadenze cantonali, deduzioni ammesse, procedura online per la dichiarazione delle imposte in Svizzera: scopri come funziona e cosa devi fare per il Canton.',
+    ogTitle: 'Dichiarazione d\'imposta a Lucerna: chi la compila e come',
+    ogDescription: 'Canton Lucerna: chi deve compilare la dichiarazione, dove trovare la scadenza, la proroga e che cosa vale per chi è tassato alla fonte.',
     canonicalPath: '/articoli-svizzera/dichiarazione-imposte-svizzera-guida-pratica-2026-canton-lucerna/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Dichiarazione imposte in Svizzera: scadenze e deduzioni",
-      "description": "Scadenze cantonali, deduzioni ammesse, procedura online per la dichiarazione delle imposte in Svizzera: scopri come funziona e cosa devi fare per il Canton.",
+      "headline": "Dichiarazione d'imposta a Lucerna: chi la compila e come",
+      "description": "Canton Lucerna: chi deve compilare la dichiarazione, dove trovare la scadenza, la proroga e che cosa vale per chi è tassato alla fonte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -18719,17 +18719,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-terzo-pilastro-3a-vantaggi-2026-basilea': {
-    title: 'Terzo pilastro 3a: vantaggi per i frontalieri nel canton Basilea',
-    description: 'Il Nuovo Accordo Frontalieri, firmato il 23 dicembre 2020, prevede importanti vantaggi per i frontalieri nel canton Basilea.',
+    title: 'Pilastro 3a e frontalieri a Basilea',
+    description: 'Pilastro 3a: importi massimi 2026 e 2027 e limiti della deduzione per i frontalieri tassati alla fonte.',
     keywords: 'frontalieri, ticino, svizzera, italia, terzo, pilastro, vantaggi, canton',
-    ogTitle: 'Terzo pilastro 3a: vantaggi per i frontalieri nel canton Basilea',
-    ogDescription: 'La nuova convenzione doppie imposizioni Italia-Svizzera e il Nuovo Accordo Frontalieri prevedono vantaggi per i frontalieri nel canton Basilea.',
+    ogTitle: 'Pilastro 3a e frontalieri a Basilea',
+    ogDescription: 'Pilastro 3a: importi massimi 2026 e 2027 e limiti della deduzione per i frontalieri tassati alla fonte.',
     canonicalPath: '/articoli-svizzera/terzo-pilastro-3a-vantaggi-2026-basilea/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Terzo pilastro 3a: vantaggi per i frontalieri nel canton Basilea",
-      "description": "Il Nuovo Accordo Frontalieri, firmato il 23 dicembre 2020, prevede importanti vantaggi per i frontalieri nel canton Basilea.",
+      "headline": "Pilastro 3a e frontalieri a Basilea",
+      "description": "Pilastro 3a: importi massimi 2026 e 2027 e limiti della deduzione per i frontalieri tassati alla fonte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -19763,16 +19763,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-sistema-sanitario-svizzero-lamal-guida-canton-san-gallo': {
     title: 'Guida al sistema sanitario LAMal: obbligo e scelta',
-    description: 'Il sistema sanitario svizzero LAMal: cosa cambia per i frontalieri nel canton San Gallo e in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'LAMal nel Canton San Gallo per chi abita all\'estero: obbligo, diritto di opzione, premi e franchigia per i residenti in Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, sistema, sanitario, lamal, obbligo',
     ogTitle: 'Guida al sistema sanitario svizzero LAMal: obbligo, scelta della cassa, franchigia e rimborsi.',
-    ogDescription: 'Il sistema sanitario svizzero LAMal: cosa cambia per i frontalieri nel canton San Gallo e in Svizzera.',
+    ogDescription: 'LAMal nel Canton San Gallo per chi abita all\'estero: obbligo, diritto di opzione, premi e franchigia per i residenti in Italia.',
     canonicalPath: '/articoli-svizzera/sistema-sanitario-svizzero-lamal-guida-canton-san-gallo/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Guida al sistema sanitario LAMal: obbligo e scelta",
-      "description": "Il sistema sanitario svizzero LAMal: cosa cambia per i frontalieri nel canton San Gallo e in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "LAMal nel Canton San Gallo per chi abita all'estero: obbligo, diritto di opzione, premi e franchigia per i residenti in Italia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -30359,17 +30359,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-iva-aumento-sicurezza': {
-    title: 'Aumento IVA per sicurezza: proposto aumento di 0,5 punti percentuali',
-    description: 'Il Governo svizzero propone un aumento dell\'IVA di 0,5 punti percentuali per finanziare gli acquisti di armamenti. Scopri come si applicherà e cosa significa.',
+    title: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
+    description: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
     keywords: 'frontalieri, ticino, svizzera, italia, aumento, sicurezza, proposto, punti',
-    ogTitle: 'Aumento IVA per sicurezza: proposto aumento di 0,5 punti percentuali | Frontaliere Ticino',
-    ogDescription: 'Il Governo svizzero propone un aumento dell\'IVA di 0,5 punti percentuali per finanziare gli acquisti di armamenti. Scopri come si applicherà e cosa significa per la Svizzera.',
+    ogTitle: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
+    ogDescription: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
     canonicalPath: '/articoli-svizzera/iva-aumento-sicurezza/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Aumento IVA per sicurezza: proposto aumento di 0,5 punti percentuali",
-      "description": "Il Governo svizzero propone un aumento dell'IVA di 0,5 punti percentuali per finanziare gli acquisti di armamenti. Scopri come si applicherà e cosa significa.",
+      "headline": "IVA per l'armamento: il Nazionale boccia l'aumento",
+      "description": "Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l'aumento: le aliquote non cambiano.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/iva-aumento-sicurezza.webp`,
@@ -30378,7 +30378,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Aumento IVA per sicurezza: come si applicherà e cosa significa per la Svizzera."
       },
       "datePublished": "2026-08-13T01:33:58+00:00",
-      "dateModified": "2026-08-13T01:33:58+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -32711,17 +32711,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-porsche-arretra-elettrico-taycan': {
-    title: 'Porsche arretra sull\'elettrico, interrotta la produzione della Taycan',
-    description: 'La produzione della Taycan sarà interrotta entro il 2030 a causa del calo della domanda. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Porsche arretra sull\'elettrico: la Taycan uscirà di produzione entro il 2030',
+    description: 'La domanda per il modello elettrico di punta di Porsche è calata molto: da quasi 41\'000 unità vendute nel 2023 a 16\'000 nel 2025.',
     keywords: 'frontalieri, ticino, svizzera, italia, porsche, arretra, sull, elettrico',
-    ogTitle: 'Porsche arretra sull\'elettrico, interrotta la produzione della Taycan',
-    ogDescription: 'La produzione della Taycan sarà interrotta entro il 2030 a causa del calo della domanda.',
+    ogTitle: 'Porsche arretra sull\'elettrico: la Taycan uscirà di produzione entro il 2030',
+    ogDescription: 'La domanda per il modello elettrico di punta di Porsche è calata molto: da quasi 41\'000 unità vendute nel 2023 a 16\'000 nel 2025.',
     canonicalPath: '/articoli-svizzera/porsche-arretra-elettrico-taycan/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Porsche arretra sull'elettrico, interrotta la produzione della Taycan",
-      "description": "La produzione della Taycan sarà interrotta entro il 2030 a causa del calo della domanda. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Porsche arretra sull'elettrico: la Taycan uscirà di produzione entro il 2030",
+      "description": "La domanda per il modello elettrico di punta di Porsche è calata molto: da quasi 41'000 unità vendute nel 2023 a 16'000 nel 2025.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -32735,7 +32735,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Porsche Taycan"
       },
       "datePublished": "2026-08-13T21:46:25+00:00",
-      "dateModified": "2026-08-13T21:46:25+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -33589,17 +33589,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-economia-svizzera-crescita-trimestrale': {
-    title: 'Crescita dell\'economia svizzera: +1,5% nel 2° trimestre 2026',
-    description: 'La stima rapida del PIL reale della Svizzera ha rilevato un aumento del 1,5% nel secondo trimestre 2026, grazie al settore industriale e al terziario.',
+    title: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
+    description: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
     keywords: 'frontalieri, ticino, svizzera, italia, crescita, dell, economia, trimestre',
-    ogTitle: 'Crescita dell\'economia svizzera: +1,5% nel 2° trimestre 2026',
-    ogDescription: 'La stima rapida del PIL reale della Svizzera ha rilevato un aumento del 1,5% nel secondo trimestre 2026, grazie al settore industriale e al terziario.',
+    ogTitle: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
+    ogDescription: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
     canonicalPath: '/articoli-svizzera/economia-svizzera-crescita-trimestrale/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Crescita dell'economia svizzera: +1,5% nel 2° trimestre 2026",
-      "description": "La stima rapida del PIL reale della Svizzera ha rilevato un aumento del 1,5% nel secondo trimestre 2026, grazie al settore industriale e al terziario.",
+      "headline": "PIL svizzero: +1,5% nel secondo trimestre 2026",
+      "description": "Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell'1,5% nel secondo trimestre 2026, trainato dall'industria e in particolare dalla chimica e farmaceutica.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -33613,7 +33613,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Lago di Lugano con vista sulle montagne svizzere"
       },
       "datePublished": "2026-08-15T07:05:40+00:00",
-      "dateModified": "2026-08-15T07:05:40+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -35357,17 +35357,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-comprare-casa-ur-prezzi-mutuo': {
-    title: 'Comprare casa in Canton Uri: prezzi e mutuo ipotecario',
-    description: 'Impostazioni fiscali e finanziarie per l\'acquisto di una casa in Canton Uri. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Comprare casa nel Canton Uri: ipoteca e regole per frontalieri',
+    description: 'Quanto capitale proprio serve per un\'ipoteca in Svizzera, entro quando va ammortizzata e quando un frontaliere può comprare una casa senza autorizzazione.',
     keywords: 'frontalieri, ticino, svizzera, italia, comprare, casa, canton, prezzi',
-    ogTitle: 'Comprare casa in Canton Uri: prezzi e mutuo ipotecario',
-    ogDescription: 'Impostazioni fiscali e finanziarie per l\'acquisto di una casa in Canton Uri. Prezzi, fondi propri e durata del mutuo ipotecario.',
+    ogTitle: 'Comprare casa nel Canton Uri: ipoteca e regole per frontalieri',
+    ogDescription: 'Quanto capitale proprio serve per un\'ipoteca in Svizzera, entro quando va ammortizzata e quando un frontaliere può comprare una casa senza autorizzazione.',
     canonicalPath: '/articoli-svizzera/comprare-casa-ur-prezzi-mutuo/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Comprare casa in Canton Uri: prezzi e mutuo ipotecario",
-      "description": "Impostazioni fiscali e finanziarie per l'acquisto di una casa in Canton Uri. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Comprare casa nel Canton Uri: ipoteca e regole per frontalieri",
+      "description": "Quanto capitale proprio serve per un'ipoteca in Svizzera, entro quando va ammortizzata e quando un frontaliere può comprare una casa senza autorizzazione.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/comprare-casa-ur-prezzi-mutuo.webp`,
@@ -35376,7 +35376,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Immagine di una casa in stile svizzero con un giardino ben curato in primavera"
       },
       "datePublished": "2026-08-16T07:38:32+00:00",
-      "dateModified": "2026-08-16T07:38:32+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -43869,17 +43869,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-sistema-sanitario-svizzero-lamal-2026-canton-zurigo': {
-    title: 'Sanità in Svizzera: LAMal, franchigie e rimborsi',
-    description: 'Il sistema sanitario svizzero è basato sull\'assicurazione malattia LAMal obbligatoria per residenti. I premi variano a seconda del cantone e della regione.',
+    title: 'LAMal nel Canton Zurigo: franchigie, aliquota percentuale e scadenze',
+    description: 'Chi si trasferisce nel Canton Zurigo ha tre mesi per assicurarsi. La franchigia ordinaria per gli adulti è di 300 franchi, poi si paga il 10% fino a 700 franchi l\'anno.',
     keywords: 'frontalieri, ticino, svizzera, italia, sanità, lamal, franchigie, rimborsi',
-    ogTitle: 'Guida al sistema sanitario svizzero: obbligo LAMal, scelta della cassa, franchigie e rimborsi.',
-    ogDescription: 'Il sistema sanitario svizzero è basato sull\'assicurazione malattia LAMal obbligatoria per residenti. I premi variano a seconda del cantone e della regione. Il canton Zurigo offre franchigie per adulti da CHF 300 a CHF 2500.',
+    ogTitle: 'LAMal nel Canton Zurigo: franchigie, aliquota percentuale e scadenze',
+    ogDescription: 'Chi si trasferisce nel Canton Zurigo ha tre mesi per assicurarsi. La franchigia ordinaria per gli adulti è di 300 franchi, poi si paga il 10% fino a 700 franchi l\'anno.',
     canonicalPath: '/articoli-svizzera/sistema-sanitario-svizzero-lamal-2026-canton-zurigo/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Sanità in Svizzera: LAMal, franchigie e rimborsi",
-      "description": "Il sistema sanitario svizzero è basato sull'assicurazione malattia LAMal obbligatoria per residenti. I premi variano a seconda del cantone e della regione.",
+      "headline": "LAMal nel Canton Zurigo: franchigie, aliquota percentuale e scadenze",
+      "description": "Chi si trasferisce nel Canton Zurigo ha tre mesi per assicurarsi. La franchigia ordinaria per gli adulti è di 300 franchi, poi si paga il 10% fino a 700 franchi l'anno.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -43893,7 +43893,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Immagine di un medico svizzero"
       },
       "datePublished": "2026-08-20T01:43:20+00:00",
-      "dateModified": "2026-08-20T01:43:20+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -44873,17 +44873,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-uss-pensionati-rendite-2027': {
-    title: 'L\'USS chiede rendite più alte per i pensionati svizzeri',
-    description: 'L\'Unione Sindacale Svizzera (USS) chiede un tasso d\'interesse minimo del 3% per il 2027 e rendite più alte per i pensionati svizzeri. Dati aggiornati 2026.',
+    title: 'Secondo pilastro: l\'USS chiede una «tredicesima» e il 3% per il 2027',
+    description: 'L\'Unione sindacale svizzera chiede rendite più alte dalle casse pensioni e un tasso d\'interesse minimo del 3% per il 2027, contro l\'1,25% in vigore.',
     keywords: 'frontalieri, ticino, svizzera, italia, chiede, rendite, alte, pensionati',
-    ogTitle: 'L\'USS chiede rendite più alte per i pensionati svizzeri',
-    ogDescription: 'L\'Unione Sindacale Svizzera (USS) chiede un tasso d\'interesse minimo del 3% per il 2027 e rendite più alte per i pensionati svizzeri.',
+    ogTitle: 'Secondo pilastro: l\'USS chiede una «tredicesima» e il 3% per il 2027',
+    ogDescription: 'L\'Unione sindacale svizzera chiede rendite più alte dalle casse pensioni e un tasso d\'interesse minimo del 3% per il 2027, contro l\'1,25% in vigore.',
     canonicalPath: '/articoli-svizzera/uss-pensionati-rendite-2027/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "L'USS chiede rendite più alte per i pensionati svizzeri",
-      "description": "L'Unione Sindacale Svizzera (USS) chiede un tasso d'interesse minimo del 3% per il 2027 e rendite più alte per i pensionati svizzeri. Dati aggiornati 2026.",
+      "headline": "Secondo pilastro: l'USS chiede una «tredicesima» e il 3% per il 2027",
+      "description": "L'Unione sindacale svizzera chiede rendite più alte dalle casse pensioni e un tasso d'interesse minimo del 3% per il 2027, contro l'1,25% in vigore.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -44897,7 +44897,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Una donna svizzera con un passaporto in mano guarda fuori dalla finestra con un'espressione seria"
       },
       "datePublished": "2026-08-20T13:02:28+00:00",
-      "dateModified": "2026-08-20T13:02:28+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",

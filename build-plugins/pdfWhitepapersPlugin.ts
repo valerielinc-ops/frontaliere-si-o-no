@@ -58,6 +58,8 @@ interface PdfGuide {
  /** Canonical IT URL slug under /articoli-frontaliere/, resolved from BLOG_SLUGS in routerBlogData.ts */
  articleUrlSlug: string;
  bodyText: string;
+ /** Month shown on the cover: when the text of this guide was last revised. */
+ coverDate: string;
 }
 
 const GUIDES: PdfGuide[] = [
@@ -67,7 +69,8 @@ const GUIDES: PdfGuide[] = [
  subtitle: 'Tutto ciò che devi sapere per lavorare in Svizzera dal confine italiano',
  articleSlug: 'guida-completa-frontaliere',
  articleUrlSlug: 'guida-completa-diventare-frontaliere-svizzera',
- bodyText: 'La guida completa per frontalieri 2026 copre ogni aspetto della vita lavorativa transfrontaliera: dal calcolo dello stipendio netto con il nuovo accordo fiscale Italia-Svizzera, alla scelta tra permesso G e permesso B, passando per la dichiarazione dei redditi, i contributi AVS/LPP, e le deduzioni fiscali disponibili. Include tabelle comparative aggiornate, esempi pratici di busta paga e una checklist completa per chi inizia a lavorare in Ticino.',
+ bodyText: 'La guida per frontalieri copre le regole del 2026: accordo fiscale Italia-Svizzera, scelta tra permesso G e permesso B, ricerca del lavoro e contratto, contributi AVS e LPP, assicurazione sanitaria, dichiarazione dei redditi e scadenze.',
+ coverDate: 'Dicembre 2026',
  },
  {
  filename: 'permesso-g-vantaggi-svantaggi',
@@ -75,7 +78,8 @@ const GUIDES: PdfGuide[] = [
  subtitle: 'Analisi completa del permesso per frontalieri nel 2026',
  articleSlug: 'permesso-g-vantaggi-svantaggi',
  articleUrlSlug: 'permesso-g-vantaggi-svantaggi-frontaliere',
- bodyText: 'Il permesso G (Grenzgängerbewilligung) è il documento che autorizza i frontalieri a lavorare in Svizzera risiedendo in Italia. Questa guida analizza in dettaglio vantaggi e svantaggi: dalla tassazione alla fonte con il nuovo accordo 2026, alle prestazioni sociali (AVS, disoccupazione, maternità), fino ai costi di trasporto e alla qualità di vita. Confronto pratico tra restare in Italia con permesso G e trasferirsi in Svizzera con permesso B.',
+ bodyText: 'Il permesso G autorizza i cittadini UE/AELS che abitano fuori dalla Svizzera a lavorarvi. La guida ne analizza vantaggi e svantaggi: imposte di vecchi e nuovi frontalieri secondo l\'Accordo del 2020, contributi svizzeri, disoccupazione, assicurazione sanitaria, pendolarismo e cambio, con il confronto con il permesso B.',
+ coverDate: 'Dicembre 2026',
  },
  {
  filename: 'lamal-vs-ssn-frontalieri',
@@ -83,7 +87,8 @@ const GUIDES: PdfGuide[] = [
  subtitle: 'Guida alla scelta dell\'assicurazione sanitaria',
  articleSlug: 'lamal-vs-ssn-decisione',
  articleUrlSlug: 'lamal-vs-ssn-guida-scelta-frontaliere',
- bodyText: 'I frontalieri italiani in Svizzera possono scegliere tra l\'assicurazione obbligatoria svizzera LAMal e il Servizio Sanitario Nazionale italiano (SSN). Questa guida confronta costi, coperture, franchigie e tempi di attesa di entrambe le opzioni. Include simulazioni di premio per i principali assicuratori LAMal nei cantoni di frontiera (Ticino, Grigioni, Vallese) e analizza i casi in cui conviene optare per il diritto di scelta SSN entro 3 mesi dall\'inizio dell\'impiego.',
+ bodyText: 'Chi abita in Italia e lavora in Svizzera sceglie tra LAMal e Servizio sanitario italiano entro tre mesi dall\'inizio del lavoro. La guida confronta i premi 2026 per chi risiede in Italia, la franchigia di 300 franchi, la copertura, i familiari e il contributo sanitario, con scenari pratici.',
+ coverDate: 'Dicembre 2026',
  },
  {
  filename: 'trovare-lavoro-ticino-frontaliere',
@@ -92,6 +97,7 @@ const GUIDES: PdfGuide[] = [
  articleSlug: 'trovare-lavoro-ticino',
  articleUrlSlug: 'trovare-lavoro-ticino-guida-frontaliere',
  bodyText: 'Il mercato del lavoro ticinese offre opportunità in settori come farmaceutica, finanza, logistica e IT, con salari mediamente superiori a quelli italiani. Questa guida presenta le strategie più efficaci per trovare lavoro come frontaliere: dai portali specializzati (jobs.ch, jobscout24) alle agenzie interinali, dalla candidatura spontanea alle aziende del Luganese fino al networking professionale. Include consigli su CV svizzero, colloquio di lavoro e aspettative salariali per ruolo.',
+ coverDate: 'Aprile 2026',
  },
 ];
 
@@ -175,55 +181,93 @@ function extractArticleContent(
  return bodies.length > 0 ? bodies.join('\n\n') : null;
 }
 
-/** Parse markdown content into structured blocks for PDF rendering. */
-function parseContent(markdown: string): { sections: Section[]; blocks: ContentBlock[] } {
- const sections: Section[] = [];
- const blocks: ContentBlock[] = [];
- const lines = markdown.split('\n');
-
- for (const line of lines) {
- const trimmed = line.trim();
- if (!trimmed) continue;
-
- if (trimmed.startsWith('## ')) {
- const text = stripMarkdownFormatting(trimmed.slice(3).trim());
- if (text) {
- sections.push({ type: 'h2', text });
- blocks.push({ type: 'h2', text });
- }
- } else if (trimmed.startsWith('### ')) {
- const text = stripMarkdownFormatting(trimmed.slice(4).trim());
- if (text) {
- sections.push({ type: 'h3', text });
- blocks.push({ type: 'h3', text });
- }
- } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
- const text = stripMarkdownFormatting(trimmed.slice(2).trim());
- if (text) blocks.push({ type: 'bullet', text });
- } else if (trimmed.startsWith('| ') || trimmed.startsWith('>') || trimmed.startsWith('#')) {
- // Skip tables, blockquotes (too complex for simple PDF), and H1/H4+
- if (trimmed.startsWith('> ')) {
- const text = stripMarkdownFormatting(trimmed.slice(2).trim());
- if (text) blocks.push({ type: 'paragraph', text: `« ${text} »` });
- }
- } else {
- const text = stripMarkdownFormatting(trimmed);
- if (text && text.length > 2) blocks.push({ type: 'paragraph', text });
- }
- }
-
- return { sections, blocks };
+/**
+ * The built-in PDF fonts only encode WinAnsi: anything else (emoji, arrows,
+ * flags) comes out as garbage, so it is replaced or dropped before rendering.
+ */
+function toPdfText(text: string): string {
+  return text
+    .replace(/→/g, '->')
+    .replace(/≥/g, '>=')
+    .replace(/≤/g, '<=')
+    .replace(/\u202f/g, ' ')
+    .replace(/[^\t\n\r\x20-\x7e\xa0-\xff€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/g, '')
+    .replace(/ {2,}/g, ' ')
+    .trim();
 }
 
-/** Strip markdown formatting (bold, italic, links) to plain text. */
+/** Strip markdown formatting (bold, italic, links) and inline HTML to plain text. */
 function stripMarkdownFormatting(text: string): string {
- return text
- .replace(/\*\*([^*]+)\*\*/g, '$1') // **bold**
- .replace(/\*([^*]+)\*/g, '$1') // *italic*
- .replace(/`([^`]+)`/g, '$1') // `code`
- .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // [text](url)
- .replace(/~~([^~]+)~~/g, '$1') // ~~strikethrough~~
- .trim();
+  return toPdfText(text
+    .replace(/<\/?[a-z][^>]*>/gi, '') // <a href="…">text</a> keeps the text
+    .replace(/\*\*([^*]+)\*\*/g, '$1')   // **bold**
+    .replace(/\*([^*]+)\*/g, '$1')       // *italic*
+    .replace(/`([^`]+)`/g, '$1')         // `code`
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // [text](url)
+    .replace(/~~([^~]+)~~/g, '$1'));     // ~~strikethrough~~
+}
+
+const TABLE_SEPARATOR = /^\|[\s:|-]+\|?$/;
+
+function tableCells(row: string): string[] {
+  return row.replace(/^\||\|$/g, '').split('|').map((cell) => stripMarkdownFormatting(cell.trim()));
+}
+
+/** One table row as a sentence-like bullet, each value named after its column. */
+function tableRowText(header: string[], cells: string[]): string {
+  const [label, ...values] = cells;
+  if (header.length <= 2) return `${label}: ${values.join(' ')}`;
+  return `${label} — ${values.map((value, i) => `${header[i + 1]}: ${value}`).join('; ')}`;
+}
+
+/** Parse markdown content into structured blocks for PDF rendering. */
+export function parsePdfContent(markdown: string): { sections: Section[]; blocks: ContentBlock[] } {
+  const sections: Section[] = [];
+  const blocks: ContentBlock[] = [];
+  const lines = markdown.split('\n');
+  let tableHeader: string[] | null = null;
+
+  for (let index = 0; index < lines.length; index++) {
+    const trimmed = lines[index].trim();
+    if (!trimmed.startsWith('|')) tableHeader = null;
+    if (!trimmed || /^-{3,}$/.test(trimmed)) continue;
+
+    if (trimmed.startsWith('|')) {
+      if (TABLE_SEPARATOR.test(trimmed)) continue;
+      if (TABLE_SEPARATOR.test((lines[index + 1] ?? '').trim())) {
+        tableHeader = tableCells(trimmed);
+        continue;
+      }
+      const cells = tableCells(trimmed);
+      blocks.push({ type: 'bullet', text: tableRowText(tableHeader ?? cells.slice(0, 2), cells) });
+    } else if (trimmed.startsWith('## ')) {
+      const text = stripMarkdownFormatting(trimmed.slice(3).trim());
+      if (text) {
+        sections.push({ type: 'h2', text });
+        blocks.push({ type: 'h2', text });
+      }
+    } else if (trimmed.startsWith('### ')) {
+      const text = stripMarkdownFormatting(trimmed.slice(4).trim());
+      if (text) {
+        sections.push({ type: 'h3', text });
+        blocks.push({ type: 'h3', text });
+      }
+    } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+      const text = stripMarkdownFormatting(trimmed.slice(2).trim());
+      if (text) blocks.push({ type: 'bullet', text });
+    } else if (trimmed.startsWith('>') || trimmed.startsWith('#')) {
+      // Skip H1/H4+; keep blockquotes as quoted paragraphs.
+      if (trimmed.startsWith('> ')) {
+        const text = stripMarkdownFormatting(trimmed.slice(2).trim());
+        if (text) blocks.push({ type: 'paragraph', text: `« ${text} »` });
+      }
+    } else {
+      const text = stripMarkdownFormatting(trimmed);
+      if (text && text.length > 2) blocks.push({ type: 'paragraph', text });
+    }
+  }
+
+  return { sections, blocks };
 }
 
 /**
@@ -245,7 +289,7 @@ async function generatePdf(guide: PdfGuide, markdown: string): Promise<Buffer> {
  });
  const bufferPromise = collectPdfBuffer(doc);
 
- const { sections, blocks } = parseContent(markdown);
+ const { sections, blocks } = parsePdfContent(markdown);
 
  // ── Cover Page ──────────────────────────────────────────
  renderCoverPage(doc, guide);
@@ -268,6 +312,9 @@ async function generatePdf(guide: PdfGuide, markdown: string): Promise<Buffer> {
  const totalPages = doc.bufferedPageRange().count;
  for (let i = 1; i < totalPages; i++) {
  doc.switchToPage(i);
+ // Text below the bottom margin would open a new, blank page: lift it here.
+ const { bottom } = doc.page.margins;
+ doc.page.margins.bottom = 0;
  const footerY = PAGE.height - 36;
  doc.fontSize(8).fillColor(COLORS.muted);
  doc.text(
@@ -280,6 +327,7 @@ async function generatePdf(guide: PdfGuide, markdown: string): Promise<Buffer> {
  PAGE.width / 2, footerY,
  { width: CONTENT_WIDTH / 2, align: 'right' },
  );
+ doc.page.margins.bottom = bottom;
  }
 
  doc.end();
@@ -317,7 +365,7 @@ function renderCoverPage(doc: PDFKit.PDFDocument, guide: PdfGuide): void {
  // Date
  doc.moveDown(1);
  doc.fontSize(12).font('Helvetica');
- doc.text('Aprile 2026', MARGIN.left, doc.y, {
+ doc.text(guide.coverDate, MARGIN.left, doc.y, {
  width: CONTENT_WIDTH,
  align: 'center',
  });
@@ -580,7 +628,7 @@ ${entries}
  * COLORS, page size, footer text, …). Embedded into every cached entry's
  * hash so layout-only changes invalidate the cache cleanly.
  */
-const PDF_RENDER_VERSION = 'v1-2026-04-28';
+const PDF_RENDER_VERSION = 'v2-2026-12-23';
 
 /** Compute a stable hash over the source markdown + render version. */
 function hashSource(markdown: string, guide: PdfGuide): string {
@@ -592,6 +640,8 @@ function hashSource(markdown: string, guide: PdfGuide): string {
  .update(guide.title)
  .update('\n')
  .update(guide.subtitle)
+ .update('\n')
+ .update(guide.coverDate)
  .update('\n')
  .update(markdown)
  .digest('hex');

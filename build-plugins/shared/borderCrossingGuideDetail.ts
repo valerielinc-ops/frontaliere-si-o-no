@@ -133,10 +133,10 @@ const COPY = {
     fr: (h: string) => `Horaires selon notre registre des passages : ${h}.`,
   },
   typicalWait: {
-    it: (m: string, e: string) => `Attesa tipica rilevata: ${m} al mattino, ${e} la sera.`,
-    en: (m: string, e: string) => `Typical recorded wait: ${m} in the morning, ${e} in the evening.`,
-    de: (m: string, e: string) => `Typische erfasste Wartezeit: ${m} am Morgen, ${e} am Abend.`,
-    fr: (m: string, e: string) => `Attente typique relevée : ${m} le matin, ${e} le soir.`,
+    it: (m: string, e: string) => `Attesa tipica rilevata negli ultimi 30 giorni: ${m} al mattino (6–9), ${e} la sera (16–19).`,
+    en: (m: string, e: string) => `Typical wait recorded over the last 30 days: ${m} in the morning (06:00–09:00), ${e} in the evening (16:00–19:00).`,
+    de: (m: string, e: string) => `Übliche Wartezeit der letzten 30 Tage: ${m} am Morgen (6–9 Uhr), ${e} am Abend (16–19 Uhr).`,
+    fr: (m: string, e: string) => `Attente habituelle relevée sur les 30 derniers jours : ${m} le matin (6 h–9 h), ${e} le soir (16 h–19 h).`,
   },
   trafficNote: {
     it: (p: string) => `Traffico abituale secondo il registro: ${p.toLowerCase()}.`,

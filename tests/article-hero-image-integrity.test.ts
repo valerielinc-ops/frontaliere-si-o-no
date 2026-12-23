@@ -118,14 +118,15 @@ function metaContent(html: string, property: string): string | undefined {
   return m?.[1];
 }
 
-/** Every `image` object reachable in the page's JSON-LD documents. */
-function jsonLdImages(html: string): { url?: string; width?: number; height?: number }[] {
-  const found: { url?: string; width?: number; height?: number }[] = [];
+/** Every `image` reachable in the page's JSON-LD documents: an ImageObject, or the bare address of a cover without a credit record. */
+function jsonLdImages(html: string): { url?: string; width?: number; height?: number; bare?: boolean }[] {
+  const found: { url?: string; width?: number; height?: number; bare?: boolean }[] = [];
   const walk = (node: unknown): void => {
     if (Array.isArray(node)) { node.forEach(walk); return; }
     if (!node || typeof node !== 'object') return;
     const obj = node as Record<string, unknown>;
     const img = obj.image;
+    if (typeof img === 'string') found.push({ url: img, bare: true });
     if (img && typeof img === 'object' && !Array.isArray(img)) {
       const i = img as Record<string, unknown>;
       if (i['@type'] === 'ImageObject') {
@@ -265,7 +266,7 @@ describe('a sparse re-render resolves served heroes like the full build (2026-10
         for (const ld of jsonLdImages(html)) {
           if (!ld.url || pathOf(ld.url) !== pathOf(og)) continue; // logo / other ImageObjects
           if (!/^https:\/\//.test(ld.url)) offenders.push(`${rel}: JSON-LD image not absolute (${ld.url})`);
-          if (ld.width !== FIXTURE_WIDTH || ld.height !== FIXTURE_HEIGHT) offenders.push(`${rel}: JSON-LD says ${ld.width}x${ld.height}`);
+          if (!ld.bare && (ld.width !== FIXTURE_WIDTH || ld.height !== FIXTURE_HEIGHT)) offenders.push(`${rel}: JSON-LD says ${ld.width}x${ld.height}`);
         }
       }
       // The case under test must actually occur, or the loop above proves nothing.
@@ -518,7 +519,13 @@ describe('Wikimedia Commons cover credits on the article page (P14)', () => {
         const key = coverKey(src);
         const lang = html.match(/<html lang="([a-z]{2})">/)?.[1] ?? '';
         const lds = heroImageObjects(html, src);
-        if (lds.length === 0) { offenders.push(`${rel}: no hero ImageObject`); continue; }
+        // Without a record only the site card is ours to describe with a licence.
+        const describable = Boolean(key && credited.has(key)) || src === '/og-image.png';
+        if (describable && lds.length === 0) { offenders.push(`${rel}: no hero ImageObject`); continue; }
+        if (!describable) {
+          if (lds.length > 0) offenders.push(`${rel}: ImageObject on a cover of unknown origin`);
+          if (!jsonLdImages(html).some((ld) => ld.bare && ld.url && pathOf(ld.url) === src)) offenders.push(`${rel}: no JSON-LD image`);
+        }
 
         if (key && credited.has(key)) {
           creditedPages++;
@@ -542,21 +549,26 @@ describe('Wikimedia Commons cover credits on the article page (P14)', () => {
               if (!/^https:\/\//.test(String(ld[field]))) offenders.push(`${rel}: ImageObject.${field} is not a URL`);
             }
           }
-          // Visible credit: one footer, inside the article, after the FAQ,
-          // before the related articles (or the nav when there are none).
+          // Visible credit: one footer, inside the article, after the FAQ and
+          // before the transparency note, which the related articles follow (or
+          // a nav when there are none).
           const footers = html.match(/<footer\b/g) ?? [];
           const at = html.indexOf('<footer class="ft-image-credit');
           if (footers.length !== 1 || at < 0) { offenders.push(`${rel}: ${footers.length} footer(s)`); continue; }
           const end = html.indexOf('</footer>', at) + '</footer>'.length;
-          const after = html.slice(end, end + 40);
+          const noteEnd = html.indexOf('</aside>', end) + '</aside>'.length;
+          if (!html.startsWith('<aside class="article-transparency"', end)) {
+            offenders.push(`${rel}: footer not right before the transparency note (${html.slice(end, end + 40)})`);
+          }
+          const after = html.slice(noteEnd, noteEnd + 40);
           if (!(html.indexOf('<article class="ft-blog-article">') < at && end < html.indexOf('</article>'))) {
             offenders.push(`${rel}: footer outside <article>`);
           }
           const hasFaq = html.includes('<details class="s-lfB4Bo">');
           const hasRelated = /<section class="s-zzuqwx"(?=[\s>])/.test(html);
           if (hasFaq && !html.slice(0, at).endsWith('</details>')) offenders.push(`${rel}: footer not right after the FAQ`);
-          if (hasRelated ? !/^<section class="s-zzuqwx"(?=[\s>])/.test(after) : !after.startsWith('<nav>')) {
-            offenders.push(`${rel}: footer not right before the related articles/nav (${after})`);
+          if (hasRelated ? !/^<section class="s-zzuqwx"(?=[\s>])/.test(after) : !/^<nav(?=[\s>])/.test(after)) {
+            offenders.push(`${rel}: transparency note not right before the related articles/nav (${after})`);
           }
           if (hasFaq && hasRelated) orderedIn.add(lang);
           const footer = html.slice(at, end);
@@ -564,7 +576,7 @@ describe('Wikimedia Commons cover credits on the article page (P14)', () => {
           if (!footer.includes(`<bdi>${rec.commons.title.replace(/\.jpg$/, '')}</bdi>`)) offenders.push(`${rel}: footer names another file`);
         } else {
           plainPages++;
-          // No record (or no blog cover at all): today's output.
+          // No record: no visible line, and the site default on the site card alone.
           if (/<footer\b/.test(html)) offenders.push(`${rel}: footer on a cover without a record`);
           for (const ld of lds) {
             const creator = ld.creator as Record<string, unknown> | undefined;

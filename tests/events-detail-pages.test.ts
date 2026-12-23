@@ -488,12 +488,7 @@ describe('eventLd source attribution (#3125)', () => {
     // points to OpenAgenda's terms, never to a fictitious site-owned licence.
     expect(ld.image.license).toBe('https://doc.openagenda.com/fr/article/conditions-generales-dutilisation-xq325m/');
     expect(ld.image.acquireLicensePage).toBe('https://doc.openagenda.com/fr/article/conditions-generales-dutilisation-xq325m/');
-    expect(ld.image.creator).toEqual({
-      '@type': 'Organization',
-      '@id': 'https://frontaliereticino.ch/#organization',
-      name: 'Frontaliere Ticino',
-      url: 'https://frontaliereticino.ch/',
-    });
+    expect(ld.image.creator).toEqual({ '@type': 'Organization', name: 'OpenAgenda' });
     expect(ld.image.copyrightNotice).toBeTruthy();
   });
 

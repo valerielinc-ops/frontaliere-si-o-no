@@ -1,6 +1,7 @@
 import { CANTON_DISPLAY } from './cantonDisplay';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { AGGREGATE_KEY, resolveKnownJobCanton } from './cantonSection';
+import { cantonOfPlaceName } from './swissPlaces';
 
 /** Every canton name in the four languages, as a slug → canton URL group. */
 const CANTON_BY_NAME = new Map<string, string>([
@@ -36,6 +37,9 @@ export function resolveJobLinkCanton(job: { canton?: string; location?: string }
   if (known) return known;
   // An explicit canton nobody can read is a conflicting record: the location
   // does not overrule it.
-  const stated = String(job.canton ?? '').trim() || String(job.location ?? '');
-  return cantonNamedBy(stated) ?? AGGREGATE_KEY;
+  const canton = String(job.canton ?? '').trim();
+  if (canton) return cantonNamedBy(canton) ?? AGGREGATE_KEY;
+  const location = String(job.location ?? '');
+  // «Emmenbrücke», «Jona»: localities that are no municipality of their own.
+  return cantonNamedBy(location) ?? cantonOfPlaceName(location.split(/[,(]/)[0]) ?? AGGREGATE_KEY;
 }

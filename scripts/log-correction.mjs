@@ -49,9 +49,10 @@ if (!description) {
   fail('Description must not be empty.');
 }
 
-if (!/^[a-z0-9][a-z0-9-_/]*$/i.test(articleId)) {
+// The log stores full public URLs; bare slugs are still accepted.
+if (!/^(https:\/\/frontaliereticino\.ch\/)?[a-z0-9][a-z0-9-_/]*$/i.test(articleId)) {
   fail(
-    `articleId "${articleId}" looks suspicious — expected slug-like identifier (letters, digits, hyphens, slashes).`,
+    `articleId "${articleId}" looks suspicious — expected a slug or a https://frontaliereticino.ch/ URL.`,
   );
 }
 

@@ -429,6 +429,10 @@ const bootstrapApp = async () => {
  (await import('./services/staticPageFrame')).measureStaticAds();
  }
 
+ // The calculator index shows its salary examples before the app does: keep
+ // that node on the page until the app has drawn the same table.
+ staticHandoff.holdStaticNodeOutsideRoot(rootElement, '#fiscal-examples-2026');
+
  const root = ReactDOM.createRoot(appRoot);
  root.render(React.createElement(
    React.StrictMode,

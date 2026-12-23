@@ -780,6 +780,22 @@ describe('job script', () => {
     }
   });
 
+  it('invites to the site once, and takes a tighter word cap when the run asks for one', () => {
+    let shrunk = 0;
+    for (const discovery of [false, true]) {
+      for (let d = 1; d <= 30; d += 1) {
+        const day = `2026-11-${String(d).padStart(2, '0')}`;
+        const { script } = buildJobScript({ items, day, viewsSource: 'ga4-yesterday', discovery });
+        const spoken = script.scenes.map((scene) => scene.say).join(' ');
+        expect(spoken.match(/(?:[Tt]rovi[^.]*|complete sono) sul sito/gu)?.length ?? 0, `${day} ${discovery}`).toBeLessThanOrEqual(1);
+        const tight = buildJobScript({ items, day, viewsSource: 'ga4-yesterday', discovery, maxSpokenWords: VIDEO_LIMITS.spokenWords.min });
+        expect(scriptWordCount(tight.script), `${day} ${discovery}`).toBeLessThanOrEqual(scriptWordCount(script));
+        if (scriptWordCount(tight.script) < scriptWordCount(script)) shrunk += 1;
+      }
+    }
+    expect(shrunk).toBeGreaterThan(0);
+  });
+
   it('cuts redundant phrases one at a time, cheapest first, and only as many as needed', () => {
     const scenes = () => [
       { type: 'document', say: 'Azienda cerca un tecnico. È il più visto ieri. Lo trovi sul sito.' },

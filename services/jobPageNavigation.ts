@@ -96,10 +96,10 @@ export function readJobListReturn(win: Window = window): JobListReturn | null {
 }
 
 /**
- * Leave for the job page with a real load, keeping `view` (null when this
- * document never showed a list) for the way back.
+ * Keep `view` (null when this document never showed a list) for the way back
+ * from the job page at `href`.
  */
-export function leaveForJobPage(href: string, view: JobListView | null, win: Window = window): void {
+export function parkJobList(href: string, view: JobListView | null, win: Window = window): void {
   try {
     if (view) {
       const previous = readJobListReturn(win);
@@ -116,6 +116,11 @@ export function leaveForJobPage(href: string, view: JobListView | null, win: Win
   } catch {
     /* Without storage the job still opens; only the list position is lost. */
   }
+}
+
+/** Leave for the job page with a real load. */
+export function leaveForJobPage(href: string, view: JobListView | null, win: Window = window): void {
+  parkJobList(href, view, win);
   win.location.assign(href);
 }
 

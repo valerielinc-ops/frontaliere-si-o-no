@@ -15,6 +15,8 @@ import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
 import CompanyFollowCta from '@/components/community/CompanyFollowCta';
 import { Analytics } from '@/services/analytics';
+import { useNavExperiment } from '@/hooks/useNavExperiment';
+import { followsPublishedPage } from '@/services/navExperiment';
 import { renderGoogleButton, signInWithLinkedIn, saveAuthJobContext } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
 import { AUTHGATE_HEADLINE_EXPERIMENT_ID, useAuthGateHeadlineVariant } from '@/services/authGateExperiment';
@@ -152,6 +154,7 @@ const NO_ACTIVE_JOBS: readonly ActiveEmployerJob[] = [];
 
 export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
  const [locale] = useLocale();
+ const jobLinkRef = useNavExperiment();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopLg = useMediaQuery('(min-width: 1024px)');
  const googleButtonRef = useRef<HTMLDivElement>(null);
@@ -443,11 +446,12 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
 
  const relatedJobPath = (rj: RelatedJob) => rj.href ?? `${prefix}/${sectionSlug}/${rj.slug}/`.replace(/\/+/g, '/');
 
- const handleRelatedJobClick = (e: { preventDefault(): void }, rj: RelatedJob) => {
+ const handleRelatedJobClick = (e: MouseEvent<HTMLAnchorElement>, rj: RelatedJob) => {
  if (!onNavigateToJob) return;
- e.preventDefault();
+ const follows = followsPublishedPage(e.currentTarget);
+ if (!follows) e.preventDefault();
  Analytics.trackSelectContent('job_expired_related_click', rj.slug);
- onNavigateToJob(rj.slug, rj.canton);
+ if (!follows) onNavigateToJob(rj.slug, rj.canton);
  };
 
  const handleCtaClick = (e: { preventDefault(): void }) => {
@@ -659,7 +663,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  }`}
  >
  {rj.id && <JobSaveButton job={toSaveableJob({ ...rj, id: rj.id, title: rj.title || rjTitle, company: rj.company || '' })} surface="card_related" />}
- <a href={rjPath} onClick={(e) => handleRelatedJobClick(e, rj)} className="block pr-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg">
+ <a ref={jobLinkRef} href={rjPath} onClick={(e) => handleRelatedJobClick(e, rj)} className="block pr-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg">
  <div className="flex items-start gap-3">
  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0">
  {rjLogo ? (

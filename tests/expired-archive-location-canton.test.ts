@@ -40,17 +40,18 @@ const inAllLocales = (canton: 'VS' | 'SG', slug: string, id: string): Record<str
 type Emission = {
   infer?: boolean; memoryLimit?: number;
   isPublishedRoute?: (locale: string, slug: string, path?: string) => boolean;
+  keepsOtherSlug?: (locale: string, slug: string) => boolean;
 };
 
 /** Pages the sweep emits from the archive: route -> id of the posting on it. */
 function emittedPages(
-  rows: Row[], { infer = true, memoryLimit = 10, isPublishedRoute = () => true }: Emission = {},
+  rows: Row[], { infer = true, memoryLimit = 10, isPublishedRoute = () => true, keepsOtherSlug }: Emission = {},
 ): Record<string, string | undefined> {
   const primary = new Map<string, Row>();
   const overflow = new ExpiredSliceOverflow<Row>();
   const pages: Record<string, string | undefined> = {};
   try {
-    const index = new ExpiredArchiveOwnerIndex<Row>(primary, overflow, () => true, infer ? { infer: withInferredCanton, isPublishedRoute } : undefined);
+    const index = new ExpiredArchiveOwnerIndex<Row>(primary, overflow, () => true, infer ? { infer: withInferredCanton, isPublishedRoute, keepsOtherSlug } : undefined);
     index.add(rows, memoryLimit, () => 0);
     index.adoptInferred();
     for (const slug of index.keys()) {
@@ -60,7 +61,7 @@ function emittedPages(
       if (!owner) continue;
       expect(index.matches(owner, slug)).toBe(true);
       for (const locale of LOCALES) {
-        if (!verifiedExpiredArchiveRoute(owner, slug, locale)) continue;
+        if (keepsOtherSlug?.(locale, slug) || !verifiedExpiredArchiveRoute(owner, slug, locale)) continue;
         const route = resolveExpiredRouteForEmission(owner, locale, slug);
         if (route.kind === 'resolved') pages[route.path] = owner.id;
       }
@@ -223,6 +224,28 @@ describe('il cantone registrato vale più di quello ricavato', () => {
     expect(emittedPages([wil], { isPublishedRoute: (locale, slug, path) => locale !== 'fr' && servedIn('SG')(locale, slug, path) })).toEqual({});
   });
 
+  // The registry holds one address per language: for an Italian slug the other
+  // three end in the translated slug. That is no reason to leave it unanswered.
+  it('aggancia lo slug di una lingua anche se nelle altre il registro ha l\'indirizzo tradotto', () => {
+    const published = (locale: string, slug: string, path = '') => locale === 'it'
+      && path === `/${buildCanonicalJobDetailPath('it', 'VS', slug)}/`.replace(/\/+/g, '/');
+    const sion = row('Sion', 'sion');
+    expect(emittedPages([sion], { isPublishedRoute: published })).toEqual({});
+    const pages = emittedPages([sion], { isPublishedRoute: published, keepsOtherSlug: (locale) => locale !== 'it' });
+    expect(pages).toEqual({ '/cerca-lavoro-vallese/metzger-coop-sion/': 'job-sion' });
+    // The translated address does not excuse a section the site does not serve.
+    expect(emittedPages([sion], { isPublishedRoute: () => false, keepsOtherSlug: (locale) => locale !== 'it' })).toEqual({});
+  });
+
+  it('non pubblica una rotta esatta dove il registro ha l\'indirizzo tradotto', () => {
+    const shared = { slug: 'metzger-coop', slugByLocale: Object.fromEntries(LOCALES.map((locale) => [locale, 'metzger-coop'])) };
+    const rows = [row('Sion', 'sion', { ...shared, id: 'sion' }), row('Wil SG', 'wil-sg', { ...shared, id: 'wil' })];
+    const all = Object.entries(emittedPages(rows));
+    expect(all.filter(([page]) => page.startsWith('/de/')).map(([, id]) => id).sort()).toEqual(['sion', 'wil']);
+    const pages = Object.entries(emittedPages(rows, { keepsOtherSlug: (locale) => locale === 'de' }));
+    expect(pages).toEqual(all.filter(([page]) => !page.startsWith('/de/')));
+  });
+
   it('lo controlla anche per uno slug principale che nessuna lingua rivendica', () => {
     const slugByLocale = Object.fromEntries(LOCALES.map((locale) => [locale, `${locale}-metzger-coop-sion`]));
     const pages = emittedPages([row('Sion', 'sion', { slugByLocale })], { isPublishedRoute: (_locale, slug) => slug !== 'metzger-coop-sion' });
@@ -278,7 +301,8 @@ describe('alias storici di una riga col cantone ricavato', () => {
   it('il plugin applica l\'inferenza dopo aver letto tutto l\'archivio', () => {
     const source = fs.readFileSync(path.resolve(process.cwd(), 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
     expect(source).toContain('new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug, {\n  infer: withInferredCanton,');
-    expect(source.indexOf('expiredArchiveOwners.adoptInferred()')).toBeGreaterThan(source.lastIndexOf('expiredArchiveOwners.add('));
+    expect(source.indexOf('expiredArchiveOwners.adoptOwnSlugs()')).toBeGreaterThan(source.lastIndexOf('expiredArchiveOwners.add('));
+    expect(source.indexOf('expiredArchiveOwners.adoptInferred()')).toBeGreaterThan(source.indexOf('expiredArchiveOwners.adoptOwnSlugs()'));
     expect(source.indexOf('expiredArchiveOwners.adoptInferred()')).toBeLessThan(source.indexOf('expiredArchiveOwners.exactClaimStats()'));
   });
 });

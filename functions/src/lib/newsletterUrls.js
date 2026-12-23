@@ -52,6 +52,7 @@ import { createRequire } from 'node:module';
 
 import { mintAutologinCode } from './autologinCode.js';
 import { mintNewsletterActionToken, normalizeEmail, TOKEN_SCOPES } from './newsletterActionToken.js';
+import { APPLICATION_CONCIERGE_PATH, LOCALE_PATH_MAP } from './newsletterUrlPaths.js';
 
 // Same runtime copy of data/canton-url-slugs.json that jobBoardUrlCanton.js reads.
 const CANTON_URL_SLUGS = createRequire(import.meta.url)('./cantonUrlSlugs.json');
@@ -437,6 +438,63 @@ export function wrapAuthenticatedHrefs(
   });
 }
 
+/** `attr` rewrites `href="…"` values, `text` bare URLs of a plain-text part. */
+function signPerimeterUrls(body, email, mode, {
+  secret, scheme, autologinCode, autologin = true, utmSource, utmCampaign, utmMedium = 'email',
+} = {}) {
+  if (!body || !email) return body;
+  let code = null;
+  if (autologin) {
+    code = autologinCode === undefined ? generateAutologinCode(email, { secret, scheme }) : autologinCode;
+  }
+  const sign = (href) => {
+    const destination = autologinDestination(href);
+    // `spa-action` is the unsubscribe/resubscribe pair: their own builders decide
+    // what those carry, and this pass must never add a credential to them.
+    if (!destination || destination.id === 'spa-action') return null;
+    const params = new URL(href, BASE_URL).searchParams;
+    if (params.has('ac') || /^(?:un|re)subscribe$/.test(params.get('action') || '')) return null;
+    return makeAuthenticatedUrl(href, email, {
+      autologinCode: code, utmSource, utmCampaign, utmMedium, preserveExistingUtmMedium: true,
+    });
+  };
+  if (mode === 'attr') {
+    return body.replace(/(?<![\w-])href="([^"]+)"/g, (whole, rawHref) => {
+      const signed = sign(rawHref.replace(/&amp;/g, '&'));
+      return signed ? `href="${signed.replace(/&/g, '&amp;')}"` : whole;
+    });
+  }
+  return body.replace(/https:\/\/(?:www\.)?frontaliereticino\.ch\b[^\s<>"')\]]*/g, (match) => {
+    const url = match.replace(/[.,;:!?]+$/, '');
+    const signed = sign(url);
+    return signed ? `${signed}${match.slice(url.length)}` : match;
+  });
+}
+
+/**
+ * Sign ONLY the links whose destination is inside the perimeter and does not
+ * carry a code yet; every other href (articles, unsubscribe links, external
+ * hosts) stays byte-identical. For senders whose templates build
+ * their own links, where {@link wrapAuthenticatedHrefs} would also re-attribute
+ * the whole body. Like it, no `sessionGated`: an out-of-perimeter button is
+ * signed by the caller, one link at a time.
+ *
+ * @param {string} html
+ * @param {string} email
+ * @param {{secret?: string, scheme?: 'legacy'|'v1', autologinCode?: string|null,
+ *   autologin?: boolean, utmSource?: string, utmCampaign?: string, utmMedium?: string}} [opts]
+ *   `autologin: false` adds the attribution and mints nothing.
+ * @returns {string}
+ */
+export function signAutologinHrefs(html, email, opts) {
+  return signPerimeterUrls(html, email, 'attr', opts);
+}
+
+/** The plain-text twin of {@link signAutologinHrefs}. */
+export function signAutologinTextLinks(text, email, opts) {
+  return signPerimeterUrls(text, email, 'text', opts);
+}
+
 // ── Preferences URL — Cloud-Functions-only. Part of the newsletterWelcomeEmail
 // extraction (AGENTS.md Non-Negotiable #6, docs/AGENTS-HISTORY.md#sibling-pattern-fix).
 // The per-locale slug table below is a RUNTIME COPY of services/routeSlugs.data.ts's
@@ -576,6 +634,20 @@ function isSiteRoot(pathname) {
   return segments.length === 0 || (segments.length === 1 && LOCALE_PREFIXES.has(segments[0]));
 }
 
+/**
+ * RUNTIME COPY of services/routeSlugs.data.ts's `profile` column (same reason
+ * as PREFERENCES_SLUG). Guarded by "profile slug table" in
+ * tests/newsletter-autologin-perimeter.test.ts.
+ */
+export const PROFILE_SLUG = {
+  it: 'profilo',
+  en: 'profile',
+  de: 'profil',
+  fr: 'profil',
+};
+
+const CONCIERGE_PATHS = new Set(Object.values(LOCALE_PATH_MAP[APPLICATION_CONCIERGE_PATH]));
+
 /** Last path segment, lowercased — `''` for the root. */
 function lastSegment(pathname) {
   const segments = pathSegments(pathname);
@@ -632,6 +704,26 @@ export const AUTOLOGIN_DESTINATIONS = Object.freeze([
       + 'credential makes the deep link land on the page the email is about instead of '
       + 'on the preference centre.',
     matches: (url) => Object.values(FOLLOWED_COMPANIES_SLUG).includes(lastSegment(url.pathname)),
+  }),
+  Object.freeze({
+    id: 'profile',
+    why:
+      'components/pages/UserProfile.tsx renders the sign-in buttons to a signed-out reader '
+      + 'and the reader\'s own profile, saved jobs and reminder switches to a signed-in one. '
+      + 'The saved-jobs digest and the application reminder point their «manage» button here.',
+    matches: (url) => {
+      const segments = pathSegments(url.pathname);
+      const locale = LOCALE_PREFIXES.has(segments[0]) ? segments.shift() : 'it';
+      return segments.length === 1 && segments[0] === PROFILE_SLUG[locale];
+    },
+  }),
+  Object.freeze({
+    id: 'application-concierge',
+    why:
+      'components/community/ApplicationConciergePortal.tsx asks a signed-out reader to sign '
+      + 'in before checkout, while a signed-in one gets their own service and pays with the '
+      + 'account email. Every subscriber email links the page in its recommendation blocks.',
+    matches: (url) => CONCIERGE_PATHS.has(`/${pathSegments(url.pathname).join('/')}`),
   }),
 ]);
 

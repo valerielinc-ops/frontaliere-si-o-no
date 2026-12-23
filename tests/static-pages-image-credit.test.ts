@@ -87,7 +87,7 @@ describe('the hand-written article ImageObject (P14)', () => {
     const image = blogDetailHeroImageObject(strippedLiteral, hero, record);
     for (const key of RIGHTS_KEYS) expect(image, key).toHaveProperty(key);
     expect(image).toMatchObject(CREDIT_FIELDS);
-    for (const key of ['license', 'acquireLicensePage'] as const) expect(String(image[key])).toMatch(/^https:\/\//);
+    for (const key of ['license', 'acquireLicensePage'] as const) expect(String((image as Record<string, unknown>)[key])).toMatch(/^https:\/\//);
   });
 
   it('public domain and CC0: the same credited ImageObject, and no visible line (owner decision 2026-10-05)', () => {
@@ -113,8 +113,12 @@ describe('the hand-written article ImageObject (P14)', () => {
     expect(renderImageCreditHtml(record, 'it')).toMatch(/^<footer class="ft-image-credit/);
   });
 
-  it('keeps the literal as it is when the cover has no record (today’s output)', () => {
-    expect(blogDetailHeroImageObject(siteClaimLiteral, hero, null)).toEqual({
+  it('gives the address alone when the cover has no record: nobody has shown it is ours', () => {
+    expect(blogDetailHeroImageObject(siteClaimLiteral, hero, null)).toBe(hero.url);
+  });
+
+  it('keeps the literal for the artwork of the guide dossiers', () => {
+    expect(blogDetailHeroImageObject(siteClaimLiteral, hero, null, { siteOwned: true })).toEqual({
       ...siteClaimLiteral,
       url: hero.url,
       contentUrl: hero.url,
