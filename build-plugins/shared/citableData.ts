@@ -290,7 +290,7 @@ export function borderCsv(rows: readonly BorderWaitRow[], meta: { generatedAt: s
     'Waiting time at the Ticino-Italy crossings (Frontaliere Ticino, certified routing readings)',
     `Generated: ${meta.generatedAt} - Source: ${meta.pageUrl}`,
     LICENCE,
-    `Last ${BORDER_WINDOW_DAYS} days; morning 06-09 and evening 16-19, Swiss time; total minutes (approach and queue)`,
+    `Last ${BORDER_WINDOW_DAYS} days; morning 06-09 and evening 16-19, Swiss time; waiting minutes, approach and checkpoint queue together`,
     `Fewer than ${BORDER_MIN_READINGS} readings: provisional`,
   ], ['crossing', 'window', 'mean_minutes', 'readings', 'first_day', 'last_day', 'provisional'],
   rows.map((r) => [r.name, r.window, r.meanMinutes, r.readings, r.from, r.to, r.readings < BORDER_MIN_READINGS ? 'yes' : 'no']));
