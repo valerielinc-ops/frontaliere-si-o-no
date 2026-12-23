@@ -39,6 +39,9 @@ const ISSUE_TITLE = 'Search Console: sitemap non registrate, illeggibili o scomp
 /** Kinds of problem that mean this run left something undone. */
 const RUN_FAILURES = new Set(['unreadable', 'unreachable', 'submit-failed', 'stopped', 'delete-failed']);
 const PROBE_INTERVAL_MS = 500;
+/** The job has 15 minutes: the checks before sending get 6, then the run stops and says so. */
+const PROBE_BUDGET_MS = 6 * 60_000;
+const PROBE_FAILURES_IN_A_ROW = 3;
 const name = (loc) => new URL(loc).pathname;
 const pause = () => new Promise((resolve) => setTimeout(resolve, PROBE_INTERVAL_MS));
 
@@ -64,8 +67,16 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
   // A sitemap the site does not serve is not sent: Google would only record an
   // error. It stays due, and the next run tries again.
   const plan = [];
-  for (const item of planSubmissions(published, before)) {
+  const due = planSubmissions(published, before);
+  const deadline = Date.now() + PROBE_BUDGET_MS;
+  let failedInARow = 0;
+  for (const [index, item] of due.entries()) {
+    if (failedInARow >= PROBE_FAILURES_IN_A_ROW || Date.now() > deadline) {
+      problems.push({ loc: item.loc, kind: 'stopped', detail: `il sito risponde male o troppo piano: ${due.length - index} sitemap rimandate al prossimo giro` });
+      break;
+    }
     const state = await probe(item.loc);
+    failedInARow = state.status === 200 ? 0 : failedInARow + 1;
     if (state.status === 200) plan.push(item);
     else {
       problems.push({ loc: item.loc, kind: 'unreachable', detail: state.reason });

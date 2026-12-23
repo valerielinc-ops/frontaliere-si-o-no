@@ -186,14 +186,17 @@ describe('the command', () => {
   const registeredAt = (submitted: string, files = LIVE) => files.map((file) => ({ path: `${BASE}/${file}`, lastSubmitted: submitted, lastDownloaded: submitted, errors: '0' }));
 
   /** Search Console with a memory, in front of the live site: what it lists is what it accepted. */
-  async function run({ listed, live = {}, answer = () => 204 }: {
-    listed: ReturnType<typeof registeredAt>; live?: Record<string, string | number>; answer?: (method: string, file: string) => number;
+  async function run({ listed, live = {}, answer = () => 204, readMs = 0 }: {
+    listed: ReturnType<typeof registeredAt>; live?: Record<string, string | number>; answer?: (method: string, file: string) => number; readMs?: number;
   }) {
     const rows = new Map(listed.map((row) => [row.path, row]));
     const writes: string[] = [];
     const pages = site({ '/sitemap-pages.xml': URLSET, '/sitemap-new-jobs.xml': URLSET, '/sitemap-articles-canton-ti.xml': URLSET, ...live });
     vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit = {}) => {
-      if (!url.startsWith(API)) return pages(url);
+      if (!url.startsWith(API)) {
+        if (readMs) await new Promise((done) => setTimeout(done, readMs));
+        return pages(url);
+      }
       const method = init.method ?? 'GET';
       const loc = decodeURIComponent(url.slice(API.length + 1));
       const status = answer(method, loc.slice(BASE.length + 1));
@@ -266,6 +269,24 @@ describe('the command', () => {
     expect(writes).not.toContain('PUT /sitemap-pages.xml');
     expect(writes).not.toContain('DELETE /sitemap-pages.xml');
     expect(writes).toContain('PUT /sitemap-new-jobs.xml');
+  });
+
+  it('stops checking after three failures in a row, and says how many are left', async () => {
+    const { error, writes } = await run({
+      listed: registeredAt(iso(0), ['sitemap.xml', 'sitemap-cantons.xml', 'sitemap-news.xml']),
+      live: { '/sitemap-articles-canton-ti.xml': 500, '/sitemap-new-jobs.xml': 500, '/sitemap-pages.xml': 500 },
+    });
+    expect(error?.message).toContain('unreachable, stopped');
+    expect(writes).toEqual([]);
+    expect(issue()).toContain('**stopped** `/sitemap-standalone.xml`: il sito risponde male o troppo piano: 1 sitemap rimandate al prossimo giro');
+  });
+
+  it('stops checking a slow site before the job runs out of time, and sends what it checked', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] });
+    const { error, writes } = await run({ listed: [], readMs: 200_000 });
+    expect(error?.message).toContain('(stopped)');
+    expect(writes).toHaveLength(2);
+    expect(issue()).toContain('5 sitemap rimandate al prossimo giro');
   });
 
   it('takes off the list a sitemap gone for a month; a failed removal opens the issue', async () => {
