@@ -256,7 +256,7 @@ const it: HealthPremiumGuideCopy = {
     const models = modelList(levers, 'it', 'e');
     return {
       title: 'Cosa significa questo dato per te',
-      body: `La mediana di ${median} CHF al mese nel Canton ${canton} è il prezzo ${year} del modello standard, con libera scelta del medico, per un adulto dai 26 anni che abita nel cantone, con franchigia di 300 CHF e senza copertura infortuni. Quanto paghi davvero dipende da quattro cose: la regione di premio del tuo comune${region}, il modello assicurativo, la franchigia annua e la cassa.${spread}${models ? ` Rispetto al modello standard della stessa cassa, lo sconto mediano dipende dal modello: ${models}.` : ''} Se abiti in Italia e lavori nel Canton ${canton}, questi importi non sono i tuoi: chi resta assicurato in Svizzera paga il premio che la cassa fissa per chi abita in Italia, uguale in qualunque cantone lavori. La tabella serve quindi a chi abita qui o sta per trasferirsi; il comparatore permette di impostare la residenza in Italia o in Svizzera e di vedere i premi giusti per il tuo caso.`,
+      body: `La mediana fra le casse di ${median} CHF al mese nel Canton ${canton} è il prezzo ${year} del modello standard, con libera scelta del medico, per un adulto dai 26 anni che abita nel cantone, con franchigia di 300 CHF e senza copertura infortuni. Quanto paghi davvero dipende da quattro cose: la regione di premio del tuo comune${region}, il modello assicurativo, la franchigia annua e la cassa.${spread}${models ? ` Rispetto al modello standard della stessa cassa, lo sconto mediano dipende dal modello: ${models}.` : ''} Se abiti in Italia e lavori nel Canton ${canton}, questi importi non sono i tuoi: chi resta assicurato in Svizzera paga il premio che la cassa fissa per chi abita in Italia, uguale in qualunque cantone lavori. La tabella serve quindi a chi abita qui o sta per trasferirsi; il comparatore permette di impostare la residenza in Italia o in Svizzera e di vedere i premi giusti per il tuo caso.`,
     };
   },
   cantonLevers: ({ canton, median, gap, levers, fmt }) => {
@@ -314,7 +314,7 @@ const it: HealthPremiumGuideCopy = {
   cantonFaq: ({ canton, year, median, gap, levers, fmt }) => [
     {
       q: `Quanto costa la cassa malati nel Canton ${canton} nel ${year}?`,
-      a: `Il premio mediano per un adulto che abita nel Canton ${canton} è di ${median} CHF al mese nel ${year}, con franchigia di 300 CHF e senza infortuni.${gap ? ` Fra la cassa più cara e la più economica ci sono ${gap} CHF al mese.` : ''} Apri la tua fascia d’età per vedere tutte le casse.`,
+      a: `Il premio mediano per un adulto che abita nel Canton ${canton} è di ${median} CHF al mese nel ${year}, con franchigia di 300 CHF e senza infortuni. È la mediana fra le casse, non pesata sul numero di assicurati.${gap ? ` Fra la cassa più cara e la più economica ci sono ${gap} CHF al mese.` : ''} Apri la tua fascia d’età per vedere tutte le casse.`,
     },
     {
       q: 'Le regioni di premio fanno differenza?',
@@ -397,7 +397,7 @@ const en: HealthPremiumGuideCopy = {
     const models = modelList(levers, 'en', 'and');
     return {
       title: 'What this number means for you',
-      body: `The CHF ${median} monthly median in ${canton} is the ${year} price of the standard model, with free choice of doctor, for an adult aged 26 or over who lives in the canton, with the CHF 300 deductible and no accident cover. What you actually pay depends on four things: the premium region of your municipality${region}, the insurance model, the annual deductible and the fund.${gap ? ` For the same profile, the dearest and the cheapest fund are CHF ${gap} a month apart.` : ''}${models ? ` Compared with the same fund’s standard model, the median discount depends on the model: ${models}.` : ''} If you live in Italy and work in ${canton}, these are not your figures: people who stay insured in Switzerland pay the premium their fund sets for residents of Italy, which is the same whichever canton they work in. The table is therefore for people who live here or are about to move; in the comparator you can set Italy or Switzerland as your place of residence and see the premiums that apply to you.`,
+      body: `The CHF ${median} monthly median across funds in ${canton} is the ${year} price of the standard model, with free choice of doctor, for an adult aged 26 or over who lives in the canton, with the CHF 300 deductible and no accident cover. What you actually pay depends on four things: the premium region of your municipality${region}, the insurance model, the annual deductible and the fund.${gap ? ` For the same profile, the dearest and the cheapest fund are CHF ${gap} a month apart.` : ''}${models ? ` Compared with the same fund’s standard model, the median discount depends on the model: ${models}.` : ''} If you live in Italy and work in ${canton}, these are not your figures: people who stay insured in Switzerland pay the premium their fund sets for residents of Italy, which is the same whichever canton they work in. The table is therefore for people who live here or are about to move; in the comparator you can set Italy or Switzerland as your place of residence and see the premiums that apply to you.`,
     };
   },
   cantonLevers: ({ canton, median, gap, levers, fmt }) => {
@@ -426,7 +426,7 @@ const en: HealthPremiumGuideCopy = {
     ],
   }),
   cantonFaq: ({ canton, year, median, gap, levers, fmt }) => [
-    { q: `How much does health insurance cost in ${canton} in ${year}?`, a: `The median premium for an adult living in ${canton} is CHF ${median} a month in ${year}, with the CHF 300 deductible and no accident cover.${gap ? ` The dearest and the cheapest fund are CHF ${gap} a month apart.` : ''} Open your age bracket to see every fund.` },
+    { q: `How much does health insurance cost in ${canton} in ${year}?`, a: `The median premium for an adult living in ${canton} is CHF ${median} a month in ${year}, with the CHF 300 deductible and no accident cover. It is the median across funds, not weighted by number of insured people.${gap ? ` The dearest and the cheapest fund are CHF ${gap} a month apart.` : ''} Open your age bracket to see every fund.` },
     { q: 'Do premium regions make a difference?', a: levers && levers.regions > 1 && levers.regionGap !== null
       ? `Yes. ${canton} has ${levers.regions} premium regions, and the highest and lowest regional medians are CHF ${fmt(levers.regionGap)} a month apart. What counts is the municipality you live in.`
       : levers
@@ -502,7 +502,7 @@ const de: HealthPremiumGuideCopy = {
     const models = modelList(levers, 'de', 'und');
     return {
       title: 'Was diese Zahl für Sie bedeutet',
-      body: `Der Median von ${median} CHF pro Monat im Kanton ${canton} ist der Preis ${year} des Standardmodells mit freier Arztwahl für Erwachsene ab 26 Jahren, die im Kanton wohnen, mit Franchise 300 CHF und ohne Unfalldeckung. Was Sie tatsächlich zahlen, hängt von vier Dingen ab: der Prämienregion Ihrer Gemeinde${region}, dem Versicherungsmodell, der Jahresfranchise und der Krankenkasse.${gap ? ` Beim gleichen Profil liegen zwischen der teuersten und der günstigsten Kasse ${gap} CHF pro Monat.` : ''}${models ? ` Gegenüber dem Standardmodell derselben Kasse beträgt der mittlere Rabatt je nach Modell: ${models}.` : ''} Wenn Sie in Italien wohnen und im Kanton ${canton} arbeiten, gelten diese Beträge nicht für Sie: Wer in der Schweiz versichert bleibt, zahlt die Prämie, die die Kasse für Personen mit Wohnsitz in Italien festlegt, unabhängig vom Arbeitskanton. Die Tabelle richtet sich also an Personen, die hier wohnen oder bald umziehen; im Vergleich können Sie den Wohnsitz Italien oder Schweiz wählen und sehen die Prämien, die für Sie gelten.`,
+      body: `Der Median aller Kassen von ${median} CHF pro Monat im Kanton ${canton} ist der Preis ${year} des Standardmodells mit freier Arztwahl für Erwachsene ab 26 Jahren, die im Kanton wohnen, mit Franchise 300 CHF und ohne Unfalldeckung. Was Sie tatsächlich zahlen, hängt von vier Dingen ab: der Prämienregion Ihrer Gemeinde${region}, dem Versicherungsmodell, der Jahresfranchise und der Krankenkasse.${gap ? ` Beim gleichen Profil liegen zwischen der teuersten und der günstigsten Kasse ${gap} CHF pro Monat.` : ''}${models ? ` Gegenüber dem Standardmodell derselben Kasse beträgt der mittlere Rabatt je nach Modell: ${models}.` : ''} Wenn Sie in Italien wohnen und im Kanton ${canton} arbeiten, gelten diese Beträge nicht für Sie: Wer in der Schweiz versichert bleibt, zahlt die Prämie, die die Kasse für Personen mit Wohnsitz in Italien festlegt, unabhängig vom Arbeitskanton. Die Tabelle richtet sich also an Personen, die hier wohnen oder bald umziehen; im Vergleich können Sie den Wohnsitz Italien oder Schweiz wählen und sehen die Prämien, die für Sie gelten.`,
     };
   },
   cantonLevers: ({ canton, median, gap, levers, fmt }) => {
@@ -513,7 +513,7 @@ const de: HealthPremiumGuideCopy = {
       intro: `Der Median von ${median} CHF pro Monat im Kanton ${canton} gilt für das Standardmodell mit Franchise 300 CHF, also für die teuerste Kombination. Die Grundleistungen sind bei jeder Kasse gleich: Es ändern sich der Preis und der Weg zum Arzt. Die vier Hebel gelten für Personen mit Wohnsitz in der Schweiz; wer in Italien wohnt, kann nur die Kasse wählen.`,
       bullets: [
         { heading: 'Krankenkasse', body: `${gap ? `Beim gleichen Profil beträgt der Unterschied zwischen der teuersten und der günstigsten Kasse bis zu ${gap} CHF pro Monat. ` : ''}Die Kündigung muss bis am 30. November bei der Kasse eintreffen, damit der Wechsel ab 1. Januar gilt. Mit ordentlicher Franchise und Standardmodell ist auch ein Wechsel per 30. Juni möglich, mit Kündigung bis am 31. März.` },
-        { heading: 'Versicherungsmodell', body: `${models ? `Mittlerer Rabatt gegenüber dem Standardmodell derselben Kasse: ${models}. ` : ''}Dafür akzeptieren Sie eine feste erste Anlaufstelle, zum Beispiel die gewählte Hausarztpraxis, eine telefonische Beratung oder das HMO-Zentrum, bevor Sie eine Fachärztin oder einen Facharzt aufsuchen. Ausnahmen wie Notfälle stehen in den Bedingungen der Kasse.` },
+        { heading: 'Versicherungsmodell', body: `${models ? `Medianrabatt gegenüber dem Standardmodell derselben Kasse: ${models}. ` : ''}Dafür akzeptieren Sie eine feste erste Anlaufstelle, zum Beispiel die gewählte Hausarztpraxis, eine telefonische Beratung oder das HMO-Zentrum, bevor Sie eine Fachärztin oder einen Facharzt aufsuchen. Ausnahmen wie Notfälle stehen in den Bedingungen der Kasse.` },
         { heading: 'Jahresfranchise', body: `Erwachsene wählen zwischen 300, 500, 1'000, 1'500, 2'000 und 2'500 CHF. ${levers?.deductibleSaving ? `Der Schritt von 300 auf 2'500 CHF senkt die Prämie um ${fmt(levers.deductibleSaving)} CHF pro Monat (Median der Kassen). ` : ''}${breakEven ? `Das lohnt sich, wenn Ihre Behandlungen weniger als rund ${breakEven} CHF pro Jahr kosten; darüber ist die ordentliche Franchise günstiger.` : 'Das lohnt sich bei wenigen Arztkosten; bei regelmässigen Behandlungen ist die ordentliche Franchise günstiger.'}` },
         { heading: 'Prämienregion', body: `${levers && levers.regions > 1 && levers.regionGap !== null ? `Der Kanton ${canton} hat ${levers.regions} Prämienregionen; zwischen ihren Medianen liegen ${fmt(levers.regionGap)} CHF pro Monat. ` : levers ? `Der Kanton ${canton} hat nur eine Prämienregion, die Gemeinde ändert den Preis also nicht. ` : ''}Es zählt die Wohngemeinde, nicht der Arbeitsort: Die Region jeder Gemeinde finden Sie auf Priminfo, dem Prämienrechner des BAG.` },
       ],
@@ -531,7 +531,7 @@ const de: HealthPremiumGuideCopy = {
     ],
   }),
   cantonFaq: ({ canton, year, median, gap, levers, fmt }) => [
-    { q: `Was kostet die Krankenkasse im Kanton ${canton} ${year}?`, a: `Die Medianprämie für Erwachsene mit Wohnsitz im Kanton ${canton} beträgt ${year} ${median} CHF pro Monat, mit Franchise 300 CHF und ohne Unfall.${gap ? ` Zwischen der teuersten und der günstigsten Kasse liegen ${gap} CHF pro Monat.` : ''} Öffnen Sie Ihre Altersgruppe für alle Kassen.` },
+    { q: `Was kostet die Krankenkasse im Kanton ${canton} ${year}?`, a: `Die Medianprämie für Erwachsene mit Wohnsitz im Kanton ${canton} beträgt ${year} ${median} CHF pro Monat, mit Franchise 300 CHF und ohne Unfall. Es ist der Median der Kassen, nicht nach Zahl der Versicherten gewichtet.${gap ? ` Zwischen der teuersten und der günstigsten Kasse liegen ${gap} CHF pro Monat.` : ''} Öffnen Sie Ihre Altersgruppe für alle Kassen.` },
     { q: 'Spielen Prämienregionen eine Rolle?', a: levers && levers.regions > 1 && levers.regionGap !== null
       ? `Ja. Der Kanton ${canton} hat ${levers.regions} Prämienregionen, zwischen dem höchsten und dem tiefsten Median liegen ${fmt(levers.regionGap)} CHF pro Monat. Es zählt die Wohngemeinde.`
       : levers
@@ -550,7 +550,7 @@ const de: HealthPremiumGuideCopy = {
   rootLevers: ({ year, levers, fmt }) => {
     const breakEven = levers?.deductibleSaving ? deductibleBreakEven(levers.deductibleSaving) : null;
     const reduction = (model: AlternativeModel) => levers?.modelReductionPct[model] !== undefined
-      ? `Mittlerer Rabatt gegenüber dem Standardmodell: ${pct(levers.modelReductionPct[model]!)} % (${year}). ` : '';
+      ? `Medianrabatt gegenüber dem Standardmodell: ${pct(levers.modelReductionPct[model]!)} % (${year}). ` : '';
     return {
       title: 'KVG-Modelle, Franchisen und Sparhebel',
       intro: 'Der Median, den wir pro Kanton veröffentlichen, gilt für das Standardmodell mit der tiefsten Franchise, also für die teuerste Kombination. Wer in der Schweiz wohnt, kann ein alternatives Modell und eine höhere Franchise wählen: Die Grundleistungen bleiben gleich, es ändern sich die Prämie und der Zugang zur Behandlung. Wer in Italien wohnt, kann das nicht: Im Ausland gibt es nur das Standardmodell mit ordentlicher Franchise.',
@@ -591,7 +591,7 @@ const de: HealthPremiumGuideCopy = {
     return [
       { q: `Was kostet die Krankenkasse im Kanton ${canton} für ${age}?`, a: `${year} beträgt die Medianprämie für Personen mit Wohnsitz im Kanton ${median} CHF pro Monat, ${minor ? 'ohne Franchise' : 'mit Franchise 300 CHF'} und ohne Unfalldeckung. Die Kassen liegen zwischen ${min} und ${max} CHF. Es sind Prämien des Standardmodells: Hausarzt-, Telmed- und HMO-Modelle kosten weniger.` },
       { q: 'Welche Krankenkasse ist am günstigsten?', a: `${year} liegt die tiefste Prämie für diese Gruppe bei ${min} CHF pro Monat. Die günstigste Kasse kann jedes Jahr wechseln: Die Tabelle oben ordnet sie nach Preis.` },
-      { q: 'Wie kann ich Prämie sparen?', a: `Wenn Sie in der Schweiz wohnen, können Sie Kasse, Modell und Franchise wechseln.${models ? ` Mittlerer Rabatt für diese Gruppe gegenüber dem Standardmodell derselben Kasse: ${models}.` : ''}${levers?.deductibleSaving ? ` ${minor ? 'Eine Franchise von 600 CHF statt null' : 'Eine Franchise von 2\'500 statt 300 CHF'} bringt ${fmt(levers.deductibleSaving)} CHF pro Monat, dafür zahlen Sie bei Behandlungen mehr selbst.` : ''} Für einen Wechsel ab 1. Januar muss die Kündigung bis am 30. November eintreffen.` },
+      { q: 'Wie kann ich Prämie sparen?', a: `Wenn Sie in der Schweiz wohnen, können Sie Kasse, Modell und Franchise wechseln.${models ? ` Medianrabatt für diese Gruppe gegenüber dem Standardmodell derselben Kasse: ${models}.` : ''}${levers?.deductibleSaving ? ` ${minor ? 'Eine Franchise von 600 CHF statt null' : 'Eine Franchise von 2\'500 statt 300 CHF'} bringt ${fmt(levers.deductibleSaving)} CHF pro Monat, dafür zahlen Sie bei Behandlungen mehr selbst.` : ''} Für einen Wechsel ab 1. Januar muss die Kündigung bis am 30. November eintreffen.` },
       { q: 'Zahlen Grenzgänger diese Prämie?', a: `Nicht, wenn sie in Italien wohnen. Wer nach KVG versichert bleibt, zahlt die Prämie, die die Kasse für Personen mit Wohnsitz in Italien festlegt, nicht jene des Arbeitskantons.${italy ? ` Für diese Altersgruppe liegt sie ${italy.year} zwischen ${italy.min} und ${italy.max} CHF pro Monat, ohne Unfall.` : ''} Alternativ kann innerhalb von drei Monaten nach Arbeitsbeginn beim Arbeitskanton die Befreiung beantragt werden, um im SSN zu bleiben.` },
       { q: 'Ändert sich die Prämie mit dem Alter?', a: 'Ab 26 Jahren ist die Grundprämie für alle Erwachsenen mit derselben Kasse, Region und demselben Modell gleich. Kinder und Jugendliche bis 18 Jahre und junge Erwachsene von 19 bis 25 Jahren zahlen weniger. Bei Zusatzversicherungen kann der Preis dagegen vom Alter abhängen.' },
     ];
@@ -607,7 +607,7 @@ const fr: HealthPremiumGuideCopy = {
     const models = modelList(levers, 'fr', 'et');
     return {
       title: 'Ce que ce chiffre signifie pour vous',
-      body: `La médiane de ${median} CHF par mois dans le ${frenchCanton(canton)} est le prix ${year} du modèle standard, avec libre choix du médecin, pour un adulte dès 26 ans domicilié dans le canton, avec une franchise de 300 CHF et sans couverture accident. Ce que vous payez vraiment dépend de quatre éléments : la région de prime de votre commune${region}, le modèle d’assurance, la franchise annuelle et la caisse.${gap ? ` À profil égal, ${gap} CHF par mois séparent la caisse la plus chère de la moins chère.` : ''}${models ? ` Par rapport au modèle standard de la même caisse, le rabais médian dépend du modèle : ${models}.` : ''} Si vous habitez en Italie et travaillez dans le ${frenchCanton(canton)}, ces montants ne sont pas les vôtres : les personnes qui restent assurées en Suisse paient la prime que la caisse fixe pour les habitants de l’Italie, identique quel que soit le canton de travail. Le tableau s’adresse donc à ceux qui habitent ici ou vont s’y installer ; dans le comparateur, vous pouvez indiquer l’Italie ou la Suisse comme domicile et voir les primes qui vous concernent.`,
+      body: `La médiane des caisses, ${median} CHF par mois dans le ${frenchCanton(canton)}, est le prix ${year} du modèle standard, avec libre choix du médecin, pour un adulte dès 26 ans domicilié dans le canton, avec une franchise de 300 CHF et sans couverture accident. Ce que vous payez vraiment dépend de quatre éléments : la région de prime de votre commune${region}, le modèle d’assurance, la franchise annuelle et la caisse.${gap ? ` À profil égal, ${gap} CHF par mois séparent la caisse la plus chère de la moins chère.` : ''}${models ? ` Par rapport au modèle standard de la même caisse, le rabais médian dépend du modèle : ${models}.` : ''} Si vous habitez en Italie et travaillez dans le ${frenchCanton(canton)}, ces montants ne sont pas les vôtres : les personnes qui restent assurées en Suisse paient la prime que la caisse fixe pour les habitants de l’Italie, identique quel que soit le canton de travail. Le tableau s’adresse donc à ceux qui habitent ici ou vont s’y installer ; dans le comparateur, vous pouvez indiquer l’Italie ou la Suisse comme domicile et voir les primes qui vous concernent.`,
     };
   },
   cantonLevers: ({ canton, median, gap, levers, fmt }) => {
@@ -636,7 +636,7 @@ const fr: HealthPremiumGuideCopy = {
     ],
   }),
   cantonFaq: ({ canton, year, median, gap, levers, fmt }) => [
-    { q: `Combien coûte l’assurance maladie dans le ${frenchCanton(canton)} en ${year} ?`, a: `La prime médiane d’un adulte domicilié dans le ${frenchCanton(canton)} est de ${median} CHF par mois en ${year}, avec une franchise de 300 CHF et sans accident.${gap ? ` ${gap} CHF par mois séparent la caisse la plus chère de la moins chère.` : ''} Ouvrez votre tranche d’âge pour voir toutes les caisses.` },
+    { q: `Combien coûte l’assurance maladie dans le ${frenchCanton(canton)} en ${year} ?`, a: `La prime médiane d’un adulte domicilié dans le ${frenchCanton(canton)} est de ${median} CHF par mois en ${year}, avec une franchise de 300 CHF et sans accident. C’est la médiane des caisses, non pondérée par le nombre d’assurés.${gap ? ` ${gap} CHF par mois séparent la caisse la plus chère de la moins chère.` : ''} Ouvrez votre tranche d’âge pour voir toutes les caisses.` },
     { q: 'Les régions de prime font-elles une différence ?', a: levers && levers.regions > 1 && levers.regionGap !== null
       ? `Oui. Le ${frenchCanton(canton)} compte ${levers.regions} régions de prime et ${fmt(levers.regionGap)} CHF par mois séparent la médiane la plus haute de la plus basse. C’est la commune de domicile qui compte.`
       : levers
@@ -752,7 +752,7 @@ export const HEALTH_PREMIUM_ADVICE_COPY: Record<HealthPremiumLocale, HealthPremi
     },
     yoy: ({ delta, priorYear, stable }) => stable
       ? `Gegenüber ${priorYear} sind die Prämien fast unverändert (${delta}).`
-      : `Gegenüber ${priorYear} beträgt die mittlere Veränderung ${delta}.`,
+      : `Gegenüber ${priorYear} beträgt die Medianveränderung ${delta}.`,
     rankingLine: (canton, position, total) =>
       `${canton}: Platz ${position} von ${total} Kantonen, vom günstigsten zum teuersten. Günstiger: ${position - 1}, teurer: ${total - position}.`,
   },
