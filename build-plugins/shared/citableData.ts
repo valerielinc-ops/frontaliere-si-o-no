@@ -1,0 +1,312 @@
+/**
+ * The three series of the data page (/report/frontalieri-2026/) and their CSV
+ * files. Every number comes from a file the site already collects; a measure
+ * that does not exist stays `null` and is written as an empty cell, never 0.
+ *
+ *  - ads: the weekly Ticino readings of `ticinoMarketHistory`;
+ *  - border waits: the certified readings of the last 30 days
+ *    (`data/border-wait-history`), Swiss clock;
+ *  - salaries: the official Ustat median by economic division
+ *    (`data/ustat-rss-ticino.json`) next to the site estimate on the ads.
+ */
+import fs from 'node:fs';
+import np from 'node:path';
+
+import { borderCrossings } from '../../data/borderCrossings';
+import { slugifyCrossingName } from '../../services/borderCrossingSlug';
+import { zurichHour } from '../../scripts/lib/border-wait-local-hour.mjs';
+import { isAttestedWaitCell } from '../../scripts/lib/border-wait-ranking.mjs';
+import { namedSalarySector } from '../../scripts/lib/salary-estimation.mjs';
+import { isTrainingJob } from '../../scripts/lib/training-role.mjs';
+import { readJsonFile } from '../../scripts/lib/read-large-json.mjs';
+import { selectLiveListingInventory } from '../../scripts/lib/active-job-liveness.mjs';
+import { resolveJobCanton } from './cantonSection';
+import { jobSalaryMidpoint, type SalaryCarrier } from './realSalaryMedian';
+import { buildTicinoMarketHistory, readWeeklySnapshots, type TicinoMarketHistory } from './ticinoMarketHistory';
+
+// ── Job ads ────────────────────────────────────────────────────
+
+export interface AdReadingRow {
+  readonly date: string;
+  readonly active: number;
+  readonly employers: number;
+  /** Against the previous reading; null when the two cannot be compared. */
+  readonly newAds: number | null;
+  readonly closedAds: number | null;
+  readonly sourcesChanged: boolean;
+}
+
+const histories = new Map<string, TicinoMarketHistory>();
+
+/** The weekly snapshots are ~13 MB each: one pass per build, shared by the reports. */
+export function loadTicinoHistory(rootDir: string): TicinoMarketHistory {
+  let history = histories.get(rootDir);
+  if (!history) {
+    history = buildTicinoMarketHistory(readWeeklySnapshots(rootDir));
+    histories.set(rootDir, history);
+  }
+  return history;
+}
+
+export function adReadingRows(history: TicinoMarketHistory): AdReadingRow[] {
+  return history.map((reading, index) => {
+    const previous = history[index - 1];
+    const comparable = previous !== undefined && !reading.breakBefore;
+    const missingFrom = (from: ReadonlyMap<string, unknown>, other: ReadonlyMap<string, unknown>): number =>
+      [...from.keys()].filter((id) => !other.has(id)).length;
+    return {
+      date: reading.takenOn,
+      active: reading.postings.size,
+      employers: reading.employers,
+      newAds: comparable ? missingFrom(reading.postings, previous.postings) : null,
+      closedAds: comparable ? missingFrom(previous.postings, reading.postings) : null,
+      sourcesChanged: reading.breakBefore,
+    };
+  });
+}
+
+/**
+ * New ads of the last week: the latest reading against the one of seven days
+ * before. null when there is no such pair, or it is too old to be «last week».
+ */
+export function newAdsLastWeek(rows: readonly AdReadingRow[], todayIso: string): { count: number; date: string } | null {
+  const [previous, latest] = rows.slice(-2);
+  if (!latest || latest.newAds === null) return null;
+  const days = (from: string, to: string): number => (Date.parse(to) - Date.parse(from)) / 86_400_000;
+  const gap = days(previous.date, latest.date);
+  return gap >= 5 && gap <= 9 && days(latest.date, todayIso) <= 9 ? { count: latest.newAds, date: latest.date } : null;
+}
+
+// ── Border waits ───────────────────────────────────────────────
+
+export const BORDER_WINDOW_DAYS = 30;
+/** Same minimum the crossing pages ask before they publish a typical wait. */
+export const BORDER_MIN_READINGS = 8;
+
+export type BorderWindow = 'morning' | 'evening';
+const BORDER_HOURS: Record<BorderWindow, ReadonlySet<number>> = {
+  morning: new Set([6, 7, 8]),
+  evening: new Set([16, 17, 18]),
+};
+
+export interface BorderWaitRow {
+  readonly slug: string;
+  readonly name: string;
+  readonly window: BorderWindow;
+  readonly meanMinutes: number;
+  readonly readings: number;
+  readonly from: string;
+  readonly to: string;
+}
+
+/** Ticino–Italy crossings, one row per crossing and time window with a reading. */
+export function borderWaitRows(rootDir: string, todayIso: string): BorderWaitRow[] {
+  const dir = np.join(rootDir, 'data', 'border-wait-history');
+  if (!fs.existsSync(dir)) return [];
+  const names = new Map(
+    borderCrossings
+      .filter((crossing) => crossing.canton === 'TI' && crossing.country === 'IT')
+      .map((crossing) => [slugifyCrossingName(crossing.name), crossing.name]),
+  );
+  const oldest = new Date(Date.parse(`${todayIso}T00:00:00Z`) - (BORDER_WINDOW_DAYS - 1) * 86_400_000)
+    .toISOString().slice(0, 10);
+  const sums = new Map<string, { sum: number; readings: number; from: string; to: string }>();
+  for (const file of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()) {
+    const day = file.slice(0, 10);
+    if (day < oldest || day > todayIso) continue;
+    const perCrossing = (JSON.parse(fs.readFileSync(np.join(dir, file), 'utf-8')) as {
+      perCrossing?: Record<string, unknown>;
+    }).perCrossing ?? {};
+    for (const [slug, hours] of Object.entries(perCrossing)) {
+      if (!names.has(slug) || !Array.isArray(hours) || hours.length !== 24) continue;
+      hours.forEach((cell: { avg: number; samples: number }, utcHour: number) => {
+        if (!isAttestedWaitCell(cell)) return;
+        const { hour } = zurichHour(day, utcHour);
+        for (const window of ['morning', 'evening'] as const) {
+          if (!BORDER_HOURS[window].has(hour)) continue;
+          const key = `${slug}|${window}`;
+          const acc = sums.get(key) ?? { sum: 0, readings: 0, from: day, to: day };
+          // A cell is the mean of its readings: it weighs as many as they are.
+          sums.set(key, { sum: acc.sum + cell.avg * cell.samples, readings: acc.readings + cell.samples, from: acc.from, to: day });
+        }
+      });
+    }
+  }
+  return [...sums.entries()]
+    .map(([key, acc]) => {
+      const [slug, window] = key.split('|') as [string, BorderWindow];
+      return {
+        slug,
+        name: names.get(slug) as string,
+        window,
+        meanMinutes: Math.round((acc.sum / acc.readings) * 10) / 10,
+        readings: acc.readings,
+        from: acc.from,
+        to: acc.to,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'it') || (a.window === 'morning' ? -1 : 1));
+}
+
+// ── Salaries ───────────────────────────────────────────────────
+
+/**
+ * Economic divisions (NOGA 2008) behind each sector of the salary estimator.
+ * A sector with several divisions lists the official median of each: medians
+ * cannot be merged.
+ */
+export const SECTOR_DIVISIONS: Readonly<Record<string, readonly string[]>> = {
+  IT: ['62', '63'],
+  Finance: ['64', '66'],
+  Insurance: ['65'],
+  Pharma: ['21', '72'],
+  MedicalDevices: ['32'],
+  Engineering: ['25', '26', '27', '28'],
+  Healthcare: ['86', '87', '88'],
+  Retail: ['45', '46', '47'],
+  Hospitality: ['55', '56'],
+  Construction: ['41', '42', '43'],
+  Education: ['85'],
+  Logistics: ['49', '52'],
+  Legal: ['69'],
+  Marketing: ['73'],
+  Consulting: ['70', '71'],
+  Telecom: ['61'],
+  Energy: ['35'],
+  FoodIndustry: ['10'],
+  Manufacturing: ['24', '32'],
+  RealEstate: ['68'],
+  PersonalServices: ['96'],
+};
+
+/** Fewer ads than this describe single offers, not a sector. */
+export const ESTIMATE_MIN_ADS = 10;
+
+export interface OfficialDivision {
+  readonly label: string;
+  readonly medianMonthlyChf: number | null;
+  readonly reliability: 'ok' | 'limited' | 'not-published';
+}
+
+export interface OfficialWages {
+  readonly year: number;
+  readonly source: string;
+  readonly sourceUrl: string;
+  readonly total: OfficialDivision;
+  readonly divisions: Readonly<Record<string, OfficialDivision>>;
+}
+
+export function loadOfficialWages(rootDir: string): OfficialWages | null {
+  const file = np.join(rootDir, 'data', 'ustat-rss-ticino.json');
+  return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf-8')) as OfficialWages) : null;
+}
+
+type AdJob = SalaryCarrier & { canton?: string; category?: string; salaryPeriod?: string };
+
+/** Live Ticino ads of the assembled dataset; [] when it is not there. */
+export function loadTicinoAds(rootDir: string): AdJob[] {
+  const file = np.join(rootDir, 'data', 'jobs.json');
+  if (!fs.existsSync(file)) return [];
+  const raw = readJsonFile(file) as AdJob[];
+  return (selectLiveListingInventory(raw) as AdJob[]).filter((job) => resolveJobCanton(job) === 'TI');
+}
+
+export interface SectorSalaryRow {
+  readonly sector: string;
+  /** Official median of each division of the sector, gross monthly. */
+  readonly official: ReadonlyArray<OfficialDivision & { readonly division: string }>;
+  /** Site estimate: median of the midpoints of the estimated annual ranges. */
+  readonly estimateAnnualChf: number;
+  readonly estimateAds: number;
+}
+
+export function sectorSalaryRows(jobs: readonly AdJob[], wages: OfficialWages | null): SectorSalaryRow[] {
+  if (!wages) return [];
+  const bySector = new Map<string, number[]>();
+  for (const job of jobs) {
+    if (job.salarySource !== 'estimated' || isTrainingJob(job)) continue;
+    const sector = namedSalarySector(job.category);
+    const mid = jobSalaryMidpoint(job);
+    if (!sector || mid === null || mid < 20_000 || mid > 300_000) continue;
+    bySector.set(sector, [...(bySector.get(sector) ?? []), mid]);
+  }
+  return [...bySector.entries()]
+    .filter(([sector, mids]) => mids.length >= ESTIMATE_MIN_ADS && SECTOR_DIVISIONS[sector])
+    .map(([sector, mids]) => {
+      const sorted = mids.sort((a, b) => a - b);
+      const half = Math.floor(sorted.length / 2);
+      return {
+        sector,
+        official: SECTOR_DIVISIONS[sector]
+          .filter((division) => wages.divisions[division])
+          .map((division) => ({ division, ...wages.divisions[division] })),
+        estimateAnnualChf: sorted.length % 2 ? sorted[half] : Math.round((sorted[half - 1] + sorted[half]) / 2),
+        estimateAds: sorted.length,
+      };
+    })
+    .sort((a, b) => b.estimateAds - a.estimateAds || a.sector.localeCompare(b.sector));
+}
+
+// ── CSV ────────────────────────────────────────────────────────
+
+export const DATA_CSV = {
+  ads: 'ticino-job-ads-weekly.csv',
+  border: 'ticino-border-waits-30d.csv',
+  salaries: 'jobs-salary-aggregate.csv',
+} as const;
+
+const cell = (value: string | number | null): string => {
+  if (value === null) return '';
+  const text = String(value);
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+
+/** A file with a header and no rows is what this page used to publish. */
+function toCsv(file: string, comments: readonly string[], header: readonly string[], rows: ReadonlyArray<ReadonlyArray<string | number | null>>): string {
+  if (rows.length === 0) {
+    throw new Error(`[citable-data] ${file} has no rows: refusing to publish an empty download`);
+  }
+  return `${[
+    ...comments.map((line) => `# ${line}`),
+    header.join(','),
+    ...rows.map((row) => row.map(cell).join(',')),
+  ].join('\n')}\n`;
+}
+
+const LICENCE = 'Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/';
+
+export function adsCsv(rows: readonly AdReadingRow[], meta: { generatedAt: string; pageUrl: string }): string {
+  return toCsv(DATA_CSV.ads, [
+    'Job ads located in Ticino, weekly readings (Frontaliere Ticino)',
+    `Generated: ${meta.generatedAt} - Source: ${meta.pageUrl}`,
+    LICENCE,
+    'new_ads and closed_ads are against the previous reading; empty = not comparable (first reading or sources changed)',
+  ], ['reading_date', 'ads_online', 'employers', 'new_ads', 'closed_ads', 'sources_changed'],
+  rows.map((r) => [r.date, r.active, r.employers, r.newAds, r.closedAds, r.sourcesChanged ? 'yes' : 'no']));
+}
+
+export function borderCsv(rows: readonly BorderWaitRow[], meta: { generatedAt: string; pageUrl: string }): string {
+  return toCsv(DATA_CSV.border, [
+    'Waiting time at the Ticino-Italy crossings (Frontaliere Ticino, certified routing readings)',
+    `Generated: ${meta.generatedAt} - Source: ${meta.pageUrl}`,
+    LICENCE,
+    `Last ${BORDER_WINDOW_DAYS} days; morning 06-09 and evening 16-19, Swiss time; total minutes (approach and queue)`,
+    `Fewer than ${BORDER_MIN_READINGS} readings: provisional`,
+  ], ['crossing', 'window', 'mean_minutes', 'readings', 'first_day', 'last_day', 'provisional'],
+  rows.map((r) => [r.name, r.window, r.meanMinutes, r.readings, r.from, r.to, r.readings < BORDER_MIN_READINGS ? 'yes' : 'no']));
+}
+
+export function salariesCsv(
+  rows: readonly SectorSalaryRow[],
+  wages: OfficialWages | null,
+  meta: { generatedAt: string; pageUrl: string },
+): string {
+  return toCsv(DATA_CSV.salaries, [
+    'Wages in Ticino by sector: official median and site estimate (Frontaliere Ticino)',
+    `Generated: ${meta.generatedAt} - Source: ${meta.pageUrl}`,
+    `${LICENCE} (site estimate)`,
+    wages ? `official_* columns: ${wages.source}, survey year ${wages.year}, ${wages.sourceUrl} - quote that source` : 'official_* columns: not available',
+    'official median: gross monthly, full-time standardised, private sector. estimate: gross annual, median of the midpoints of the ranges the site estimates for the ads of the sector',
+  ], ['sector', 'noga_division', 'official_label_it', 'official_median_monthly_chf', 'official_reliability', 'official_year', 'site_estimate_median_annual_chf', 'site_estimate_ads'],
+  rows.flatMap((r) => r.official.map((d) => [r.sector, d.division, d.label, d.medianMonthlyChf, d.reliability, wages?.year ?? null, r.estimateAnnualChf, r.estimateAds])));
+}

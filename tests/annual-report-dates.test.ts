@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { annualReportPlugin } from '../build-plugins/annualReportPlugin';
+import { writeReportData } from './helpers/annualReportFixture';
 
 const roots: string[] = [];
 afterEach(() => {
@@ -15,11 +16,6 @@ afterEach(() => {
 describe('annual report source dates', () => {
   it('keeps publication metadata and URL sitemap stable when an unchanged panel is rebuilt', async () => {
     const current = Date.now();
-    const jobs = Array.from({ length: 12 }, (_, i) => ({
-      id: `job-${i}`, sector: 'Informatica', canton: 'TI', location: 'Lugano',
-      salaryMin: 70_000 + i * 100, salaryMax: 80_000 + i * 100, currency: 'CHF',
-      salarySource: 'reported', salaryPeriod: 'YEAR', datePosted: new Date(current).toISOString(),
-    }));
     const results: { xml: string; schemas: unknown[] }[] = [];
     vi.stubEnv('SKIP_ANNUAL_REPORT', '0');
     vi.useFakeTimers({ toFake: ['Date'] });
@@ -27,8 +23,10 @@ describe('annual report source dates', () => {
       vi.setSystemTime(current + offset * 86_400_000);
       const root = fs.mkdtempSync(path.join(os.tmpdir(), 'annual-report-dates-'));
       roots.push(root);
-      fs.mkdirSync(path.join(root, 'data'));
-      fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify(jobs));
+      // The data is written at the first clock and stays the same at the second.
+      vi.setSystemTime(current);
+      writeReportData(root);
+      vi.setSystemTime(current + offset * 86_400_000);
       const plugin = annualReportPlugin(root);
       await (plugin.closeBundle as () => Promise<void>)();
       const xml = fs.readFileSync(path.join(root, 'dist/sitemap-annual-report.xml'), 'utf-8');

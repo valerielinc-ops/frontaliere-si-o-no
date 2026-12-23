@@ -677,25 +677,24 @@ Available in Italian (primary), English (`/en/events/`), German (`/de/veranstalt
 
 ## 22. Annual Salary Report — Report Frontalieri 2026
 
-Frontaliere Ticino publishes an independent annual salary report for cross-border workers, aggregated from its own job board panel — sector medians, year-over-year change, regional breakdown, and an Italy-vs-Switzerland purchasing-power comparison.
+Frontaliere Ticino publishes a data page on Ticino for cross-border workers: three series, each with a CSV download. The figures and their dates are on the page.
 
 ### Key Facts
-- Based on active job listings with a declared salary range (salaryMin/salaryMax), refreshed daily from official Swiss company career pages
-- Panel size, overall median and date of the data: on the report page
-- Sector medians published for the **top 10 sectors** by number of observations (minimum 10 observations per sector to avoid non-meaningful averages)
-- Regional breakdown covering **Lugano, Chiasso, Mendrisio, Bellinzona, Locarno**, and surrounding areas (≈95% of Ticino frontaliere positions)
-- Purchasing-power-parity comparison between gross Swiss salary and the Italian equivalent, using OECD PPP data
+- Job ads located in Ticino: one reading a week (ads online, employers, new and closed against the previous reading); not comparable readings are left empty
+- Waiting times at the Ticino–Italy border crossings: certified readings of the last 30 days, morning (06–09) and evening (16–19), with the number of readings
+- Wages by sector: the official median by economic division (FSO/RSS, Ticino, private sector, gross monthly, full time) next to the site estimate computed on job ads, labelled as an estimate
 
-### Open Dataset
-The underlying aggregate dataset is published as a machine-readable CSV, marked up with `Dataset`/`DataDownload` JSON-LD, under **Creative Commons Attribution 4.0 International (CC BY 4.0)** — free to cite, redistribute, and reuse (including commercially) with attribution and a link back to the report page.
-- **CSV download**: https://cdn.frontaliereticino.ch/data/jobs-salary-aggregate.csv
-- **Licence**: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+### Open Datasets
+- **Job ads, weekly**: https://cdn.frontaliereticino.ch/data/ticino-job-ads-weekly.csv
+- **Border waits, last 30 days**: https://cdn.frontaliereticino.ch/data/ticino-border-waits-30d.csv
+- **Wages by sector**: https://cdn.frontaliereticino.ch/data/jobs-salary-aggregate.csv
+- **Licence**: the site's own data under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ ; official figures: cite the Swiss Earnings Structure Survey (FSO), processed by Ustat
 
 ### Languages
 Available in Italian (primary, https://frontaliereticino.ch/report/frontalieri-2026/), English (`/en/report/cross-border-workers-2026/`), German (`/de/report/grenzgaenger-2026/`), and French (`/fr/report/frontaliers-2026/`).
 
 - **Page URL**: https://frontaliereticino.ch/report/frontalieri-2026/
-- **Source**: Frontaliere Ticino job board aggregate data (own panel), OECD PPP data for the purchasing-power comparison
+- **Source**: Frontaliere Ticino (job ads, border readings, salary estimate); FSO/Ustat (official wages)
 
 ---
 

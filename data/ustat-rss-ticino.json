@@ -1,0 +1,401 @@
+{
+  "year": 2024,
+  "area": "Ticino",
+  "population": "private sector",
+  "unit": "gross monthly wage in CHF, standardised to full time, p50",
+  "source": "Ustat (Ufficio di statistica del Canton Ticino), from the Swiss wage structure survey (RSS) of the Federal Statistical Office",
+  "sourceUrl": "https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.fonti&tema=35&id=64&proID=178",
+  "dataUrl": "https://www3.ti.ch/DFE/DR/USTAT/allegati/cubo/cubi_RSS_02_csv.zip",
+  "total": {
+    "label": "Totale",
+    "medianMonthlyChf": 5393,
+    "reliability": "ok"
+  },
+  "divisions": {
+    "10": {
+      "label": "Ind. alimentari",
+      "medianMonthlyChf": 4344,
+      "reliability": "ok"
+    },
+    "11": {
+      "label": "Prod. di bevande",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "12": {
+      "label": "Ind. del tabacco",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "13": {
+      "label": "Ind. tessili",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "14": {
+      "label": "Conf. di articoli di abbigliamento",
+      "medianMonthlyChf": 3649,
+      "reliability": "ok"
+    },
+    "15": {
+      "label": "Conf. di articoli in pelle e simili",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "16": {
+      "label": "Ind. del legno e dei prod. in legno",
+      "medianMonthlyChf": 6086,
+      "reliability": "limited"
+    },
+    "17": {
+      "label": "F. di carta e di prodotti di carta",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "18": {
+      "label": "Stampa e riprod. su supporti registrati",
+      "medianMonthlyChf": 5174,
+      "reliability": "ok"
+    },
+    "19": {
+      "label": "F. di coke",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "20": {
+      "label": "F. di prodotti chimici",
+      "medianMonthlyChf": 5568,
+      "reliability": "limited"
+    },
+    "21": {
+      "label": "F. di prodotti farmaceutici di base",
+      "medianMonthlyChf": 5369,
+      "reliability": "ok"
+    },
+    "22": {
+      "label": "F. di art. in gomma e mat. plastiche",
+      "medianMonthlyChf": 4805,
+      "reliability": "ok"
+    },
+    "23": {
+      "label": "F. di a. prod. d. lav. di min. non met.",
+      "medianMonthlyChf": 5740,
+      "reliability": "ok"
+    },
+    "24": {
+      "label": "Att. metallurgiche",
+      "medianMonthlyChf": 4648,
+      "reliability": "ok"
+    },
+    "25": {
+      "label": "F. di prod. in met., escl. macch.",
+      "medianMonthlyChf": 4668,
+      "reliability": "ok"
+    },
+    "26": {
+      "label": "F. di computer e prod. di el. e ottica",
+      "medianMonthlyChf": 4020,
+      "reliability": "ok"
+    },
+    "27": {
+      "label": "F. di app. elettriche",
+      "medianMonthlyChf": 4389,
+      "reliability": "limited"
+    },
+    "28": {
+      "label": "F. di macch. e apparechiature nca",
+      "medianMonthlyChf": 5740,
+      "reliability": "ok"
+    },
+    "29": {
+      "label": "F. di autoveicoli, rimorchi",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "30": {
+      "label": "F. di altri mezzi di trasp.",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "31": {
+      "label": "F. di mobili",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "32": {
+      "label": "Altre ind. manifatturiere",
+      "medianMonthlyChf": 4087,
+      "reliability": "ok"
+    },
+    "33": {
+      "label": "Ripar. e inst. di macchine e app.",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "35": {
+      "label": "Fornitura di energia el., gas, vapore",
+      "medianMonthlyChf": 7542,
+      "reliability": "ok"
+    },
+    "37": {
+      "label": "Gestione delle reti fognarie",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "38": {
+      "label": "Att. di racc., tratt. e smalt. rifiuti",
+      "medianMonthlyChf": 4632,
+      "reliability": "ok"
+    },
+    "39": {
+      "label": "Att. di risanamento",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "41": {
+      "label": "Costruzione di edifici",
+      "medianMonthlyChf": 6043,
+      "reliability": "ok"
+    },
+    "42": {
+      "label": "Ingegneria civile",
+      "medianMonthlyChf": 6149,
+      "reliability": "ok"
+    },
+    "43": {
+      "label": "Lav. di costruzione specializzati",
+      "medianMonthlyChf": 5653,
+      "reliability": "ok"
+    },
+    "45": {
+      "label": "Ci. e cd. e ripar. di autov. e motoci.",
+      "medianMonthlyChf": 5784,
+      "reliability": "ok"
+    },
+    "46": {
+      "label": "Ci., escl. quello d. autoveicoli",
+      "medianMonthlyChf": 5551,
+      "reliability": "ok"
+    },
+    "47": {
+      "label": "Cd. escl. quello di autov. e di motoci.",
+      "medianMonthlyChf": 4736,
+      "reliability": "ok"
+    },
+    "49": {
+      "label": "Trasp. terrestre e trasp. mediante cond.",
+      "medianMonthlyChf": 5587,
+      "reliability": "ok"
+    },
+    "50": {
+      "label": "Trasp. marittimi e per vie d'acqua",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "51": {
+      "label": "Trasporto aereo",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "52": {
+      "label": "Magaz. e att. di supporto ai trasporti",
+      "medianMonthlyChf": 4557,
+      "reliability": "limited"
+    },
+    "53": {
+      "label": "Serv. postali e att. di corriere",
+      "medianMonthlyChf": 3794,
+      "reliability": "ok"
+    },
+    "55": {
+      "label": "Servizi di alloggio",
+      "medianMonthlyChf": 4414,
+      "reliability": "ok"
+    },
+    "56": {
+      "label": "Att. di serv. di ristorazione",
+      "medianMonthlyChf": 4066,
+      "reliability": "ok"
+    },
+    "58": {
+      "label": "Att. editoriali",
+      "medianMonthlyChf": 5951,
+      "reliability": "ok"
+    },
+    "59": {
+      "label": "Att. di prod. cinematografica",
+      "medianMonthlyChf": 4952,
+      "reliability": "limited"
+    },
+    "60": {
+      "label": "Att. di progr. e trasmissione",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "61": {
+      "label": "Telecomunicazioni",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "62": {
+      "label": "Progr., consulenza informatica",
+      "medianMonthlyChf": 7083,
+      "reliability": "ok"
+    },
+    "63": {
+      "label": "Att. dei serv. di informazione",
+      "medianMonthlyChf": 4864,
+      "reliability": "ok"
+    },
+    "64": {
+      "label": "Prestazione di servizi fin.",
+      "medianMonthlyChf": 8431,
+      "reliability": "ok"
+    },
+    "65": {
+      "label": "Assic., riassicurazioni e fondi pensione",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "66": {
+      "label": "Att. aus. d. serv. fin. e d. att. assic.",
+      "medianMonthlyChf": 8167,
+      "reliability": "ok"
+    },
+    "68": {
+      "label": "Attività immobiliari",
+      "medianMonthlyChf": 5851,
+      "reliability": "ok"
+    },
+    "69": {
+      "label": "Attività legali e contabilità",
+      "medianMonthlyChf": 6308,
+      "reliability": "ok"
+    },
+    "71": {
+      "label": "Att. d. studi di architettura e d'ing.",
+      "medianMonthlyChf": 6320,
+      "reliability": "ok"
+    },
+    "72": {
+      "label": "Ricerca scientifica e sviluppo",
+      "medianMonthlyChf": 6367,
+      "reliability": "ok"
+    },
+    "73": {
+      "label": "Pubblicità e ricerche di mercato",
+      "medianMonthlyChf": 5506,
+      "reliability": "limited"
+    },
+    "74": {
+      "label": "A. att. prof., scientifiche e tecniche",
+      "medianMonthlyChf": 5093,
+      "reliability": "ok"
+    },
+    "75": {
+      "label": "Servizi veterinari",
+      "medianMonthlyChf": 4674,
+      "reliability": "limited"
+    },
+    "77": {
+      "label": "Att. di noleggio e leasing",
+      "medianMonthlyChf": 4912,
+      "reliability": "ok"
+    },
+    "78": {
+      "label": "Att. di ricerca, selez. fornit. di pers.",
+      "medianMonthlyChf": 4894,
+      "reliability": "ok"
+    },
+    "79": {
+      "label": "Att. dei serv. delle agenzie di viaggio",
+      "medianMonthlyChf": 4621,
+      "reliability": "ok"
+    },
+    "80": {
+      "label": "Serv. di investigazione e vigilanza",
+      "medianMonthlyChf": 4561,
+      "reliability": "ok"
+    },
+    "81": {
+      "label": "Att. di serv. per edif. e per paesaggio",
+      "medianMonthlyChf": 4212,
+      "reliability": "ok"
+    },
+    "82": {
+      "label": "Att. amm. e di supporto",
+      "medianMonthlyChf": 4345,
+      "reliability": "ok"
+    },
+    "85": {
+      "label": "Istruzione",
+      "medianMonthlyChf": 5410,
+      "reliability": "limited"
+    },
+    "86": {
+      "label": "Att. dei servizi sanitari",
+      "medianMonthlyChf": 5878,
+      "reliability": "ok"
+    },
+    "87": {
+      "label": "Serv. di assistenza residenziale",
+      "medianMonthlyChf": 5876,
+      "reliability": "ok"
+    },
+    "88": {
+      "label": "Assist. sociale non residenziale",
+      "medianMonthlyChf": 6759,
+      "reliability": "ok"
+    },
+    "90": {
+      "label": "Att. creative, artistiche e di intratt.",
+      "medianMonthlyChf": 8141,
+      "reliability": "limited"
+    },
+    "91": {
+      "label": "Att. di biblioteche, archivi, musei",
+      "medianMonthlyChf": 5872,
+      "reliability": "limited"
+    },
+    "92": {
+      "label": "Att. riguardanti scommesse",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "93": {
+      "label": "Att. sportive, di intrattenimento",
+      "medianMonthlyChf": 4584,
+      "reliability": "ok"
+    },
+    "94": {
+      "label": "Att. di organ. associative",
+      "medianMonthlyChf": 6615,
+      "reliability": "ok"
+    },
+    "95": {
+      "label": "Ripar. di computer, e beni per uso pers.",
+      "medianMonthlyChf": 4980,
+      "reliability": "ok"
+    },
+    "96": {
+      "label": "Altre att. di servizi personali",
+      "medianMonthlyChf": 3881,
+      "reliability": "ok"
+    },
+    "01": {
+      "label": "Prod. vegetali e animali, caccia",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "02": {
+      "label": "Silvicolt. e utilizzo di aree forestali",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    },
+    "08": {
+      "label": "Altre att. estrattive",
+      "medianMonthlyChf": null,
+      "reliability": "not-published"
+    }
+  }
+}
