@@ -5129,10 +5129,10 @@
     },
     {
       "id": "spital-sts-026ffd4709bd",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun",
+      "slug": "dipl-infermieristica-professionale-hf-fh-oncologia-spital-sts-thun",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun",
+        "it": "dipl-infermieristica-professionale-hf-fh-oncologia-spital-sts-thun",
         "en": "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun",
         "fr": "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun"
       },
@@ -5210,7 +5210,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T09:04:05.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:04:05.810Z"
+      "firstSeenAt": "2026-12-23T09:04:05.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun"
+        ]
+      }
     },
     {
       "id": "spital-sts-8ebd0703d101",

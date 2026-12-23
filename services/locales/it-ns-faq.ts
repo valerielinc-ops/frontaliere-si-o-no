@@ -61,7 +61,7 @@ const translations: Record<string, string> = {
  'faq.questions.pension.q3': 'I contributi AVS svizzeri valgono per la pensione italiana?',
  'faq.questions.pension.a3': 'Sì, grazie agli accordi bilaterali CH-UE. I periodi contributivi svizzeri si sommano a quelli italiani per raggiungere i requisiti minimi.',
  'faq.questions.pension.q4': 'Conviene il 3° pilastro per un frontaliere?',
- 'faq.questions.pension.a4': 'Generalmente sì: deduzione diretta dall\'imposta alla fonte (risparmio ~15% × CHF 7.258 ≈ CHF 1.089/anno) e capitale esente all\'uscita.',
+ 'faq.questions.pension.a4': 'Dipende. Versare nel pilastro 3a (al massimo CHF 7.258 all\'anno con il secondo pilastro) non riduce da solo l\'imposta alla fonte. In Ticino puoi chiedere online, entro il 31 marzo dell\'anno dopo, il ricalcolo dell\'imposta, se almeno il 90% dei tuoi redditi è imponibile in Svizzera. Il risparmio non è garantito: l\'aliquota si calcola su tutti i redditi, anche italiani.',
  'faq.questions.pension.q5': 'A che età posso andare in pensione?',
  'faq.questions.pension.a5': 'In Svizzera: 65 anni (uomini e donne dal 2028). In Italia: 67 anni. Pensione anticipata possibile con requisiti contributivi specifici.',
  'faq.questions.pension.q6': 'Come si calcola la pensione AVS per un frontaliere?',

@@ -12843,7 +12843,7 @@
       "slug": "orari-dettagliati-roche-kaiseraugst",
       "slugByLocale": {
         "it": "orari-dettagliati-roche-kaiseraugst",
-        "en": "detailed-scheduler-roche-ch",
+        "en": "detailed-scheduler-roche-kaiseraugst",
         "de": "detaillierter-scheduler-roche-kaiseraugst",
         "fr": "calendrier-detaille-roche-kaiseraugst"
       },
@@ -12897,6 +12897,9 @@
           "detailed-scheduler-roche-ch"
         ],
         "fr": [
+          "detailed-scheduler-roche-ch"
+        ],
+        "en": [
           "detailed-scheduler-roche-ch"
         ]
       },
@@ -13405,12 +13408,12 @@
     },
     {
       "id": "roche-480b7d55f782",
-      "slug": "internship-in-organizational-capability-enablement-psychology-change-management-sociology",
+      "slug": "stage-in-capacita-organizzativa-abilitazione-psychology-change-management-sociologia-comunicazione-a-partire-dal-01-04",
       "slugByLocale": {
         "en": "internship-in-organizational-capability-enablement-psychology-change-management-sociology",
-        "it": "internship-in-organizational-capability-enablement-psychology-change-management-sociology",
-        "de": "internship-in-organizational-capability-enablement-psychology-change-management-sociology",
-        "fr": "internship-in-organizational-capability-enablement-psychology-change-management-sociology"
+        "it": "stage-in-capacita-organizzativa-abilitazione-psychology-change-management-sociologia-comunicazione-a-partire-dal-01-04",
+        "de": "praktikum-in-organisationsfahigkeit-enablement-psychologie-change-management-soziologie-kommunikation-ab-01-04-2027",
+        "fr": "stage-en-capacite-organisationnelle-et-habilitation-psychologie-gestion-du-changement-sociologie-communication-debut-01"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -13472,16 +13475,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:28:02.941Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:28:02.941Z"
+      "firstSeenAt": "2026-12-22T21:28:02.941Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-in-organizational-capability-enablement-psychology-change-management-sociology"
+        ],
+        "de": [
+          "internship-in-organizational-capability-enablement-psychology-change-management-sociology"
+        ],
+        "fr": [
+          "internship-in-organizational-capability-enablement-psychology-change-management-sociology"
+        ]
+      }
     },
     {
       "id": "roche-14ce4e07db65",
-      "slug": "congresses-events-manager-roche-ch",
+      "slug": "congressi-events-manager-roche-rotkreuz",
       "slugByLocale": {
         "en": "congresses-events-manager-roche-ch",
-        "it": "congresses-events-manager-roche-ch",
-        "de": "congresses-events-manager-roche-ch",
-        "fr": "congresses-events-manager-roche-ch"
+        "it": "congressi-events-manager-roche-rotkreuz",
+        "de": "kongresse-events-manager-roche-rotkreuz",
+        "fr": "gestionnaire-de-congres-et-d-evenements-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -13543,16 +13557,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:28:02.536Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:28:02.536Z"
+      "firstSeenAt": "2026-12-22T21:28:02.536Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "congresses-events-manager-roche-ch"
+        ],
+        "de": [
+          "congresses-events-manager-roche-ch"
+        ],
+        "fr": [
+          "congresses-events-manager-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-5c3d1cf68c77",
-      "slug": "global-insights-solution-manager-account-insights-roche-ch",
+      "slug": "responsabile-della-soluzione-global-insights-approfondimenti-sull-account-roche-rotkreuz",
       "slugByLocale": {
         "en": "global-insights-solution-manager-account-insights-roche-ch",
-        "it": "global-insights-solution-manager-account-insights-roche-ch",
+        "it": "responsabile-della-soluzione-global-insights-approfondimenti-sull-account-roche-rotkreuz",
         "de": "global-insights-solution-manager-account-insights-roche-ch",
-        "fr": "global-insights-solution-manager-account-insights-roche-ch"
+        "fr": "global-insights-gestionnaire-de-solutions-account-insights-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -13615,16 +13640,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:28:01.956Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:28:01.956Z"
+      "firstSeenAt": "2026-12-22T21:28:01.956Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-insights-solution-manager-account-insights-roche-ch"
+        ],
+        "fr": [
+          "global-insights-solution-manager-account-insights-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-6d8e851e26c9",
-      "slug": "associate-clinical-economic-value-consultant-roche-ch",
+      "slug": "associate-clinical-economic-value-consulente-roche-rotkreuz",
       "slugByLocale": {
         "en": "associate-clinical-economic-value-consultant-roche-ch",
-        "it": "associate-clinical-economic-value-consultant-roche-ch",
-        "de": "associate-clinical-economic-value-consultant-roche-ch",
-        "fr": "associate-clinical-economic-value-consultant-roche-ch"
+        "it": "associate-clinical-economic-value-consulente-roche-rotkreuz",
+        "de": "associate-clinical-economic-value-berater-roche-rotkreuz",
+        "fr": "conseiller-en-valeur-clinique-et-economique-associe-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -13686,16 +13719,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:28:01.525Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:28:01.525Z"
+      "firstSeenAt": "2026-12-22T21:28:01.525Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "associate-clinical-economic-value-consultant-roche-ch"
+        ],
+        "de": [
+          "associate-clinical-economic-value-consultant-roche-ch"
+        ],
+        "fr": [
+          "associate-clinical-economic-value-consultant-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-a9befe793f4f",
-      "slug": "global-strategic-insights-manager-diagnostics-division-roche-ch",
+      "slug": "global-strategic-insights-manager-divisione-diagnostica-roche-rotkreuz",
       "slugByLocale": {
         "en": "global-strategic-insights-manager-diagnostics-division-roche-ch",
-        "it": "global-strategic-insights-manager-diagnostics-division-roche-ch",
+        "it": "global-strategic-insights-manager-divisione-diagnostica-roche-rotkreuz",
         "de": "global-strategic-insights-manager-diagnostics-division-roche-ch",
-        "fr": "global-strategic-insights-manager-diagnostics-division-roche-ch"
+        "fr": "responsable-des-informations-strategiques-mondiales-division-diagnostics-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -13758,7 +13802,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:28:01.117Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:28:01.117Z"
+      "firstSeenAt": "2026-12-22T21:28:01.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-strategic-insights-manager-diagnostics-division-roche-ch"
+        ],
+        "fr": [
+          "global-strategic-insights-manager-diagnostics-division-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-97c252fc454f",

@@ -1259,7 +1259,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-macchine-a-motore-hinwil-swiss-armed-forces-vtg-hinwil-360c80",
         "en": "small-engine-mechanic-hinwil-swiss-armed-forces-vtg-hinwil",
-        "de": "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-qq5g2e",
+        "de": "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil",
         "fr": "mecanicien-ne-en-appareils-a-moteur-hinwil-swiss-armed-forces-vtg-hinwil"
       },
       "sourceLang": "de",
@@ -1283,7 +1283,7 @@
         "de": [
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-s1fqc3",
           "meccanico-a-di-macchine-a-motore-hinwil-swiss-armed-forces-vtg-hinwil-360c80",
-          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil"
+          "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-qq5g2e"
         ],
         "fr": [
           "motorgeratemechaniker-in-hinwil-swiss-armed-forces-vtg-hinwil-qq5g2e",
@@ -3232,7 +3232,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-aeromobili-swiss-armed-forces-vtg-alpnach",
         "en": "aircraft-mechanic-swiss-armed-forces-vtg-alpnach",
-        "de": "luftfahrzeugmechaniker-in-swiss-armed-forces-vtg-alpnach-5fnu6p",
+        "de": "luftfahrzeugmechaniker-in-swiss-armed-forces-vtg-alpnach",
         "fr": "mecanicien-ne-d-aeronefs-swiss-armed-forces-vtg-alpnach"
       },
       "sourceLang": "de",
@@ -3251,7 +3251,7 @@
         ],
         "de": [
           "meccanico-a-di-aeromobili-swiss-armed-forces-vtg-alpnach",
-          "luftfahrzeugmechaniker-in-swiss-armed-forces-vtg-alpnach"
+          "luftfahrzeugmechaniker-in-swiss-armed-forces-vtg-alpnach-5fnu6p"
         ],
         "fr": [
           "luftfahrzeugmechaniker-in-swiss-armed-forces-vtg-alpnach-5fnu6p",
@@ -22980,7 +22980,7 @@
     },
     {
       "id": "company-2p4gjc",
-      "slug": "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
+      "slug": "ufficiale-delle-operazioni-op-or-cer-swiss-armed-forces-vtg-bern",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Operationsoffizier/-in (Op Of CER)",
       "location": "Bern",
@@ -23020,10 +23020,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
-        "en": "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
+        "it": "ufficiale-delle-operazioni-op-or-cer-swiss-armed-forces-vtg-bern",
+        "en": "operations-officer-op-or-cer-swiss-armed-forces-vtg-bern",
         "de": "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
-        "fr": "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc"
+        "fr": "officier-des-operations-op-or-cer-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "experienceLevel": "senior",
@@ -23033,16 +23033,19 @@
       "streetAddress": "Stauffacherstrasse 65",
       "previousSlugsByLocale": {
         "it": [
-          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern"
+          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern",
+          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc"
         ],
         "en": [
-          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern"
+          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern",
+          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc"
         ],
         "de": [
           "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern"
         ],
         "fr": [
-          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern"
+          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern",
+          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc"
         ]
       },
       "previousSlugs": [
@@ -23068,7 +23071,7 @@
     },
     {
       "id": "company-42ito9",
-      "slug": "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
+      "slug": "tirocinante-universitario-a-in-diritto-swiss-armed-forces-vtg-bern",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Hochschulpraktikant/-in Recht",
       "location": "Bern",
@@ -23108,10 +23111,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
-        "en": "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
+        "it": "tirocinante-universitario-a-in-diritto-swiss-armed-forces-vtg-bern",
+        "en": "university-intern-in-law-swiss-armed-forces-vtg-bern",
         "de": "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
-        "fr": "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9"
+        "fr": "stagiaire-universitaire-en-droit-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "experienceLevel": "intern",
@@ -23121,16 +23124,19 @@
       "streetAddress": "Guisanplatz 1",
       "previousSlugsByLocale": {
         "it": [
-          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern"
+          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern",
+          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9"
         ],
         "en": [
-          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern"
+          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern",
+          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9"
         ],
         "de": [
           "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern"
         ],
         "fr": [
-          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern"
+          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern",
+          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9"
         ]
       },
       "previousSlugs": [
@@ -23156,7 +23162,7 @@
     },
     {
       "id": "company-v1lcmb",
-      "slug": "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
+      "slug": "relazioni-tra-i-lavoratori-e-le-forze-armate-di-scientific-mint-cooperazione-swiss-armed-forces-vtg-bern",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Wissenschaftliche/-r Mintarbeiter/-in Streitkräftebeziehungen (Kooperation)",
       "location": "Bern",
@@ -23196,10 +23202,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
-        "en": "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
+        "it": "relazioni-tra-i-lavoratori-e-le-forze-armate-di-scientific-mint-cooperazione-swiss-armed-forces-vtg-bern",
+        "en": "scientific-mint-worker-armed-forces-relations-cooperation-swiss-armed-forces-vtg-bern",
         "de": "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
-        "fr": "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb"
+        "fr": "relations-avec-les-forces-armees-ouvrieres-de-scientific-mint-cooperation-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "experienceLevel": "mid",
@@ -23209,16 +23215,19 @@
       "streetAddress": "Guisanplatz 1",
       "previousSlugsByLocale": {
         "it": [
-          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern"
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern",
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb"
         ],
         "en": [
-          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern"
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern",
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb"
         ],
         "de": [
           "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern"
         ],
         "fr": [
-          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern"
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern",
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb"
         ]
       },
       "previousSlugs": [
@@ -23285,9 +23294,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "fachspezialist-in-verkehr-e-transporte-swiss-armed-forces-vtg-bern-yzlj4d",
-        "en": "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d",
+        "en": "specialist-in-traffic-and-transport-swiss-armed-forces-vtg-bern",
         "de": "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d",
-        "fr": "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d"
+        "fr": "specialiste-du-trafic-et-des-transports-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "experienceLevel": "mid",
@@ -23300,13 +23309,15 @@
           "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern"
         ],
         "en": [
-          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern"
+          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern",
+          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d"
         ],
         "de": [
           "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern"
         ],
         "fr": [
-          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern"
+          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern",
+          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d"
         ]
       },
       "previousSlugs": [
@@ -23332,7 +23343,7 @@
     },
     {
       "id": "company-n3l0ia",
-      "slug": "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",
+      "slug": "specialista-del-personale-per-la-promozione-della-pace-swiss-armed-forces-vtg-oberdorf-nw",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Spezialist/-in Personal Friedensförderung",
       "location": "Oberdorf (NW)",
@@ -23372,10 +23383,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",
-        "en": "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",
+        "it": "specialista-del-personale-per-la-promozione-della-pace-swiss-armed-forces-vtg-oberdorf-nw",
+        "en": "peacekeeping-personnel-specialist-swiss-armed-forces-vtg-oberdorf-nw",
         "de": "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",
-        "fr": "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia"
+        "fr": "specialiste-en-ressources-humaines-pour-la-consolidation-de-la-paix-swiss-armed-forces-vtg-oberdorf-nw"
       },
       "sourceLang": "de",
       "experienceLevel": "mid",
@@ -23385,16 +23396,19 @@
       "streetAddress": "Kasernenstrasse 4",
       "previousSlugsByLocale": {
         "it": [
-          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw"
+          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw",
+          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia"
         ],
         "en": [
-          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw"
+          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw",
+          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia"
         ],
         "de": [
           "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw"
         ],
         "fr": [
-          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw"
+          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw",
+          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia"
         ]
       },
       "previousSlugs": [

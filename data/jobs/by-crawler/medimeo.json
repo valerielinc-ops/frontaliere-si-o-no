@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "medico-senior-medicina-interna-senior-funzione-cadre-senza-servizi-notturni-in-clinica-privata-medimeo-ag-region-zurich",
         "en": "senior-physician-senior-physician-internal-medicine-cadre-function-without-night-services-in-private-clinic-medimeo-ag",
-        "de": "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region",
+        "de": "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-medimeo-ag-zurich",
         "fr": "medecin-superieur-medecin-superieur-medecine-interne-fonction-de-cadre-sans-services-de-nuit-en-clinique-privee-medimeo"
       },
       "company": "Medimeo AG",
@@ -63,6 +63,9 @@
           "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region"
         ],
         "fr": [
+          "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region"
+        ],
+        "de": [
           "oberarztin-oberarzt-innere-medizin-kaderfunktion-ohne-nachtdienste-in-privatklinik-region"
         ]
       },
@@ -513,7 +516,7 @@
       "slugByLocale": {
         "it": "medico-specialista-in-oftalmologia-60-100-un-team-con-cuore-e-competenza-professionale-medimeo-ag-olten-aargau",
         "en": "specialist-ophthalmology-60-100-team-with-heart-and-expertise-medimeo-ag-olten-aargau",
-        "de": "facharztin-facharzt-ophthalmologie-60-100-team-mit-herz-und-fachkompetenz-olten-aargau",
+        "de": "facharztin-facharzt-ophthalmologie-60-100-team-mit-herz-und-fachkompetenz-medimeo-ag-olten",
         "fr": "specialiste-en-ophtalmologie-60-100-equipe-avec-c-ur-et-expertise-medimeo-ag-olten-aargau"
       },
       "company": "Medimeo AG",
@@ -570,6 +573,9 @@
         ],
         "fr": [
           "facharztin-facharzt-ophthalmologie-60-100-team-mit-herz-und-fachkompetenz-olten-aargau"
+        ],
+        "de": [
+          "facharztin-facharzt-ophthalmologie-60-100-team-mit-herz-und-fachkompetenz-olten-aargau"
         ]
       },
       "firstSeenAt": "2026-12-21T10:12:24.492Z",
@@ -600,7 +606,7 @@
       "slugByLocale": {
         "it": "medico-familiare-team-esperto-nelle-aree-rurali-medimeo-ag-region-bern-berner-oberland-emmental",
         "en": "family-doctor-experienced-team-in-rural-areas-medimeo-ag-region-bern-berner-oberland-emmental",
-        "de": "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland",
+        "de": "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-medimeo-ag-bern",
         "fr": "medecin-de-famille-equipe-experimentee-dans-les-zones-rurales-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
@@ -651,6 +657,9 @@
           "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland"
         ],
         "fr": [
+          "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland"
+        ],
+        "de": [
           "hausarzt-hausarztin-eingespieltes-team-in-landlicher-region-region-bern-berner-oberland"
         ]
       },

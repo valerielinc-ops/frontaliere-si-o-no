@@ -1625,7 +1625,7 @@
         "en": "it-product-owner-finance-services-m-f-x-hilti-ch",
         "it": "it-product-owner-finance-services-m-f-x-hilti-ch",
         "de": "it-product-owner-finance-services-m-f-x-hilti-ch",
-        "fr": "it-product-owner-finance-services-m-f-x-hilti-ch"
+        "fr": "proprietaire-de-produits-informatiques-services-financiers-h-f-x-hilti-buchs-st-gallen"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -1687,14 +1687,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:48:01.215Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:48:01.215Z"
+      "firstSeenAt": "2026-12-23T13:48:01.215Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "it-product-owner-finance-services-m-f-x-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-23461-en",
-      "slug": "it-business-analyst-finance-services-m-f-x-hilti-ch",
+      "slug": "it-business-analista-finanza-services-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "en": "it-business-analyst-finance-services-m-f-x-hilti-ch",
-        "it": "it-business-analyst-finance-services-m-f-x-hilti-ch",
+        "it": "it-business-analista-finanza-services-m-f-x-hilti-buchs-st-gallen",
         "de": "it-business-analyst-finance-services-m-f-x-hilti-ch",
         "fr": "it-business-analyst-finance-services-m-f-x-hilti-ch"
       },
@@ -1758,7 +1763,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:48:01.207Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:48:01.207Z"
+      "firstSeenAt": "2026-12-23T13:48:01.207Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-business-analyst-finance-services-m-f-x-hilti-ch"
+        ]
+      }
     }
   ]
 }

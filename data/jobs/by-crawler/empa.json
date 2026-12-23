@@ -1827,9 +1827,9 @@
     },
     {
       "id": "empa-f1c43dbbd649",
-      "slug": "fachspezialist-in-schwerpunkt-laborsicherheit-e-sicherheitsfachperson-asgs-a-empa-dubendorf",
+      "slug": "specialista-specializzato-in-sicurezza-di-laboratorio-e-specialista-in-sicurezza-asgs-a-empa-dubendorf",
       "slugByLocale": {
-        "it": "fachspezialist-in-schwerpunkt-laborsicherheit-e-sicherheitsfachperson-asgs-a-empa-dubendorf",
+        "it": "specialista-specializzato-in-sicurezza-di-laboratorio-e-specialista-in-sicurezza-asgs-a-empa-dubendorf",
         "en": "specialist-specializing-in-laboratory-safety-and-safety-specialist-asgs-a-empa-dubendorf",
         "de": "fachspezialist-in-schwerpunkt-laborsicherheit-und-sicherheitsfachperson-asgs-a-empa",
         "fr": "specialiste-specialise-en-securite-de-laboratoire-et-en-securite-asgs-a-empa-dubendorf"
@@ -1881,16 +1881,23 @@
       "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-in-schwerpunkt-laborsicherheit-und-sicherheitsfachperson-asgs-a-empa"
+          "fachspezialist-in-schwerpunkt-laborsicherheit-und-sicherheitsfachperson-asgs-a-empa",
+          "fachspezialist-in-schwerpunkt-laborsicherheit-e-sicherheitsfachperson-asgs-a-empa-dubendorf"
         ],
         "en": [
+          "fachspezialist-in-schwerpunkt-laborsicherheit-e-sicherheitsfachperson-asgs-a-empa-dubendorf",
           "fachspezialist-in-schwerpunkt-laborsicherheit-und-sicherheitsfachperson-asgs-a-empa"
         ],
         "fr": [
+          "fachspezialist-in-schwerpunkt-laborsicherheit-e-sicherheitsfachperson-asgs-a-empa-dubendorf",
           "fachspezialist-in-schwerpunkt-laborsicherheit-und-sicherheitsfachperson-asgs-a-empa"
+        ],
+        "de": [
+          "fachspezialist-in-schwerpunkt-laborsicherheit-e-sicherheitsfachperson-asgs-a-empa-dubendorf"
         ]
       },
       "previousSlugs": [
+        "fachspezialist-in-schwerpunkt-laborsicherheit-e-sicherheitsfachperson-asgs-a-empa-dubendorf",
         "fachspezialist-in-schwerpunkt-laborsicherheit-und-sicherheitsfachperson-asgs-a-empa"
       ],
       "salaryMin": 73500,
@@ -2000,12 +2007,12 @@
     },
     {
       "id": "empa-421c1aed881a",
-      "slug": "schnupperlehre-empa-dubendorf-berufserkundung-a-empa-dubendorf",
+      "slug": "empa-dubendorf-formazione-professionale-a-empa-dubendorf",
       "slugByLocale": {
         "de": "schnupperlehre-empa-dubendorf-berufserkundung-a-empa-dubendorf",
-        "it": "schnupperlehre-empa-dubendorf-berufserkundung-a-empa-dubendorf",
-        "en": "schnupperlehre-empa-dubendorf-berufserkundung-a-empa-dubendorf",
-        "fr": "schnupperlehre-empa-dubendorf-berufserkundung-a-empa-dubendorf"
+        "it": "empa-dubendorf-formazione-professionale-a-empa-dubendorf",
+        "en": "empa-dubendorf-vocational-exploration-a-empa-dubendorf",
+        "fr": "empa-dubendorf-exploration-professionnelle-a-empa-dubendorf"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -2069,16 +2076,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T13:12:45.145Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:12:45.145Z"
+      "firstSeenAt": "2026-12-23T13:12:45.145Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schnupperlehre-empa-dubendorf-berufserkundung-a-empa-dubendorf"
+        ],
+        "en": [
+          "schnupperlehre-empa-dubendorf-berufserkundung-a-empa-dubendorf"
+        ],
+        "fr": [
+          "schnupperlehre-empa-dubendorf-berufserkundung-a-empa-dubendorf"
+        ]
+      }
     },
     {
       "id": "empa-a689026c3ccf",
-      "slug": "schnupperlehre-empa-st-gallen-berufserkundung-a-empa-st-gallen",
+      "slug": "empa-st-gallen-vocational-exploration-a-empa-st-gallen",
       "slugByLocale": {
         "de": "schnupperlehre-empa-st-gallen-berufserkundung-a-empa-st-gallen",
-        "it": "schnupperlehre-empa-st-gallen-berufserkundung-a-empa-st-gallen",
+        "it": "empa-st-gallen-vocational-exploration-a-empa-st-gallen",
         "en": "schnupperlehre-empa-st-gallen-berufserkundung-a-empa-st-gallen",
-        "fr": "schnupperlehre-empa-st-gallen-berufserkundung-a-empa-st-gallen"
+        "fr": "empa-st-gallen-exploration-professionnelle-a-empa-st-gallen"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -2142,16 +2160,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T13:12:45.134Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:12:45.134Z"
+      "firstSeenAt": "2026-12-23T13:12:45.134Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schnupperlehre-empa-st-gallen-berufserkundung-a-empa-st-gallen"
+        ],
+        "fr": [
+          "schnupperlehre-empa-st-gallen-berufserkundung-a-empa-st-gallen"
+        ]
+      }
     },
     {
       "id": "empa-c1208971f1f9",
-      "slug": "schnupperlehre-empa-thun-berufserkundung-a-empa-thun",
+      "slug": "sfruttamento-professionale-a-empa-thun",
       "slugByLocale": {
         "de": "schnupperlehre-empa-thun-berufserkundung-a-empa-thun",
-        "it": "schnupperlehre-empa-thun-berufserkundung-a-empa-thun",
-        "en": "schnupperlehre-empa-thun-berufserkundung-a-empa-thun",
-        "fr": "schnupperlehre-empa-thun-berufserkundung-a-empa-thun"
+        "it": "sfruttamento-professionale-a-empa-thun",
+        "en": "empa-thun-vocational-exploration-a-empa-thun",
+        "fr": "empa-thun-exploration-professionnelle-a-empa-thun"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -2215,7 +2241,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T13:12:45.123Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:12:45.123Z"
+      "firstSeenAt": "2026-12-23T13:12:45.123Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schnupperlehre-empa-thun-berufserkundung-a-empa-thun"
+        ],
+        "en": [
+          "schnupperlehre-empa-thun-berufserkundung-a-empa-thun"
+        ],
+        "fr": [
+          "schnupperlehre-empa-thun-berufserkundung-a-empa-thun"
+        ]
+      }
     }
   ]
 }

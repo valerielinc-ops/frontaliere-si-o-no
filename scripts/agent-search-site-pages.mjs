@@ -52,7 +52,8 @@ export const SITE_PAGE_FAMILIES = [
   { kind: 'border', sitemaps: ['border-wait'] },
   { kind: 'premiums', sitemaps: ['health-premiums'] },
   { kind: 'faq', sitemaps: ['faq-hub'] },
-  { kind: 'jobs', sitemaps: ['sector', 'auto-sector-hubs', 'professions', 'profession-cities', 'profession-cantons', 'career-landings', 'recency', 'job-market'] },
+  { kind: 'jobs', sitemaps: ['sector', 'auto-sector-hubs', 'professions', 'profession-cities', 'profession-cantons', 'career-landings', 'recency'] },
+  { kind: 'jobMarket', sitemaps: ['job-market'] },
 ];
 /**
  * Canton job sitemaps are named in the index. The file without a language opens with the canton hub in
@@ -66,7 +67,7 @@ const localeOf = (url) => /^https:\/\/[^/]+\/(en|de|fr)\//.exec(url)?.[1] ?? 'it
 const locs = (xml) => [...xml.matchAll(/<url>\s*<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1].replaceAll('&amp;', '&'));
 
 /** Kinds whose <head> carries figures of the day; the Worker keeps the text until its next deploy. */
-const DAILY_KINDS = new Set(['border', 'jobs']);
+const DAILY_KINDS = new Set(['border', 'jobs', 'jobHub', 'jobMarket']);
 const NUMBER = "\\d[\\d.,'’\\s]*";
 const COUNTED = 'posti|offert[ae]|annunci|annuncio|lavori|posizioni|aziende|datori|openings?|positions?|jobs?|vacanc(?:y|ies)|ads|offers?|employers|companies|Stellen|Stellenangebote|Jobs|Arbeitgeber|Firmen|postes?|offres?|emplois?|annonces?|employeurs|entreprises';
 /** «7426 posti», «26 offene Stellen», «7 Apotheker-Stellen»: one word may stand between the number and the noun. */
@@ -185,13 +186,15 @@ export async function collectSitePages({ fetchImpl = fetch, log = console.log } 
   const cantonSitemaps = [...index.matchAll(/<loc>\s*[^<\s]*\/([^/<\s]+\.xml)\s*<\/loc>/g)].map((m) => m[1]).filter((f) => CANTON_JOBS_SITEMAP_RX.test(f));
   if (!cantonSitemaps.length) throw new Error('sitemap.xml names no canton job sitemap');
   const cantonsWithHub = new Set();
-  add('jobs', [TICINO_HUB.url]);
+  // The hub keeps its kind even when a listing sitemap names it too.
+  const addHubs = (urls) => { for (const url of urls) wanted.set(url, 'jobHub'); };
+  addHubs([TICINO_HUB.url]);
   for (const file of cantonSitemaps) {
     // `/<section>/` or `/<locale>/<section>/`: the hub, never a job ad.
     const hubs = locs(await readText(fetchImpl, `${SITE_ORIGIN}/${file}`)).slice(0, 4)
       .filter((url) => ours(url) && /^\/(?:(?:en|de|fr)\/)?[^/]+\/$/.test(new URL(url).pathname));
     if (hubs.length) cantonsWithHub.add(CANTON_JOBS_SITEMAP_RX.exec(file)[1]);
-    add('jobs', hubs);
+    addHubs(hubs);
   }
   const hubless = [...new Set(cantonSitemaps.map((file) => CANTON_JOBS_SITEMAP_RX.exec(file)[1]))].filter((canton) => canton !== TICINO_HUB.sitemap && !cantonsWithHub.has(canton));
   if (hubless.length) throw new Error(`no job hub in ${hubless.join(', ')}`);

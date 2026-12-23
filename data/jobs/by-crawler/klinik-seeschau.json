@@ -537,12 +537,12 @@
     },
     {
       "id": "klinik-seeschau-3a70eef3e554",
-      "slug": "dipl-pflegefachperson-hf-aufwachraum-imcu-tagesklinik-klinik-seeschau-kreuzlingen",
+      "slug": "dipl-infermiera-hf-sala-di-recupero-imcu-clinica-diurna-klinik-seeschau-kreuzlingen",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-aufwachraum-imcu-tagesklinik-klinik-seeschau-kreuzlingen",
-        "it": "dipl-pflegefachperson-hf-aufwachraum-imcu-tagesklinik-klinik-seeschau-kreuzlingen",
-        "en": "dipl-pflegefachperson-hf-aufwachraum-imcu-tagesklinik-klinik-seeschau-kreuzlingen",
-        "fr": "dipl-pflegefachperson-hf-aufwachraum-imcu-tagesklinik-klinik-seeschau-kreuzlingen"
+        "it": "dipl-infermiera-hf-sala-di-recupero-imcu-clinica-diurna-klinik-seeschau-kreuzlingen",
+        "en": "dipl-nurse-hf-recovery-room-imcu-day-clinic-klinik-seeschau-kreuzlingen",
+        "fr": "salle-de-recuperation-des-infirmieres-diplomees-hf-clinique-de-jour-klinik-seeschau-kreuzlingen"
       },
       "company": "Klinik Seeschau",
       "companyKey": "klinik-seeschau",
@@ -615,7 +615,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T09:27:14.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:27:14.110Z"
+      "firstSeenAt": "2026-12-23T09:27:14.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-aufwachraum-imcu-tagesklinik-klinik-seeschau-kreuzlingen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-aufwachraum-imcu-tagesklinik-klinik-seeschau-kreuzlingen"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-aufwachraum-imcu-tagesklinik-klinik-seeschau-kreuzlingen"
+        ]
+      }
     }
   ]
 }

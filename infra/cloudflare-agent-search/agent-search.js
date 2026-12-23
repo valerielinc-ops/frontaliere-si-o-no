@@ -84,6 +84,9 @@ export const SITE_PAGE_KINDS = Object.freeze({
   premiums: Object.freeze({ label: 'health insurance premiums', boost: 1.2 }),
   faq: Object.freeze({ label: 'answer', boost: 1 }),
   jobs: Object.freeze({ label: 'job listings', boost: 1.35 }),
+  // "lavoro ticino" asks for the listings of the canton, not for one trade or for last April's report.
+  jobHub: Object.freeze({ label: 'job listings of the canton', boost: 1.6 }),
+  jobMarket: Object.freeze({ label: 'job market report', boost: 1.1 }),
 });
 /** Page fetches run alone (no other download open), so they may use all six connections of an invocation. */
 export const PAGE_FETCH_CONCURRENCY = 6;

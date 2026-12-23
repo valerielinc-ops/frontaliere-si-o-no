@@ -361,7 +361,8 @@ export function customerEmailFor(order) {
 
 /**
  * Autologin for a mail to the candidate of this order. Pay-later orders carry an
- * address typed in a form: only the verified account address gets a code.
+ * address typed in a form: only the address of the account that owns the order
+ * gets a code. Whoever switched autologin off is refused by the exchange endpoint.
  */
 export async function resolveOrderAutologin(order, to) {
   if (isPayLater(order) && (await orderAccountEmail(order)) !== to) return null;

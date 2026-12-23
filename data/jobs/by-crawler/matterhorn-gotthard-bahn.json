@@ -937,9 +937,9 @@
       "id": "matterhorn-gotthard-bahn-54d3ff5fcf0c",
       "slug": "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
       "slugByLocale": {
+        "de": "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
         "it": "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
         "en": "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
-        "de": "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
         "fr": "chef-de-la-securite-de-l-information-ciso-h-f-d-80-100-matterhorn-gotthard-bahn-brig"
       },
       "company": "Matterhorn Gotthard Bahn",
@@ -1003,15 +1003,6 @@
         "hiringOrganization": "Matterhorn Gotthard Bahn"
       },
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-22T23:09:45.396Z",
-      "previousSlugsByLocale": {
-        "fr": [
-          "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
-        ]
-      },
-      "previousSlugs": [
-        "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
-      ],
       "salaryMin": 83500,
       "salaryMax": 126500,
       "salarySource": "estimated",
@@ -1027,7 +1018,16 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-12-22T23:09:45.396Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
+        ]
+      },
+      "previousSlugs": [
+        "chief-information-security-officer-ciso-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
+      ]
     },
     {
       "id": "matterhorn-gotthard-bahn-c5dbd3bf18b9",

@@ -554,6 +554,13 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     reason: 'le slice data/jobs/ sono scritte e lette solo in repository git temporanei (mkdtemp) creati dal test; dal checkout legge gli script sotto prova',
   },
   {
+    file: 'tests/check-fiscal-facts-advisory.test.ts',
+    roots: ['services/locales/'],
+    since: '2026-12-23',
+    evidence: 'review',
+    reason: 'the services/locales/ paths are strings handed to scanSource and siteTextPaths, which only label or filter them; the one file the script opens is written by the test under mkdtemp, and the FAQ hub it imports is hand-written source',
+  },
+  {
     file: 'tests/fiscal-facts-forbidden-phrases.test.ts',
     roots: ['services/locales/'],
     since: '2026-10-31',

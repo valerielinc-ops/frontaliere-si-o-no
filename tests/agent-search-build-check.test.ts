@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checkAgentSearchBuild, itemsBySection } from '../scripts/agent-search-build-check.mjs';
 
-const PAGES = ['tool', 'border', 'premiums', 'faq', 'jobs'];
+const PAGES = ['tool', 'border', 'premiums', 'faq', 'jobs', 'jobHub', 'jobMarket'];
 const index = (partial = false, pages = PAGES) => ({
   indexedArticles: 4 + pages.length,
   docs: Array.from({ length: 4 + pages.length }, (_, i) => [i, 0]),
@@ -15,7 +15,7 @@ const index = (partial = false, pages = PAGES) => ({
   ...(partial ? { partial: true } : {}),
 });
 
-const COUNTS = { blog: 1, 'canton-*': 2, glossary: 1, tool: 1, border: 1, premiums: 1, faq: 1, jobs: 1 };
+const COUNTS = { blog: 1, 'canton-*': 2, glossary: 1, tool: 1, border: 1, premiums: 1, faq: 1, jobs: 1, jobHub: 1, jobMarket: 1 };
 
 describe('agent-search-build-check', () => {
   it('counts the items per section, the canton sections as one', () => {
@@ -27,7 +27,7 @@ describe('agent-search-build-check', () => {
     const lines: string[] = [];
     const counts = await checkAgentSearchBuild({ build: async () => index(), log: (line: string) => lines.push(line) });
     expect(counts).toEqual(COUNTS);
-    expect(lines[0]).toMatch(/9 items, 9 documents in/);
+    expect(lines[0]).toMatch(/11 items, 11 documents in/);
   });
 
   it('fails a build that throws, like the 403 of deploy 50816351127', async () => {
@@ -47,7 +47,7 @@ describe('agent-search-build-check', () => {
 
   it('fails a build without the calculators and job hubs, not filled before the deploy', async () => {
     const build = async () => index(false, ['tool']);
-    await expect(checkAgentSearchBuild({ build, log: () => {} })).rejects.toThrow(/no page of kind border, premiums, faq, jobs/);
+    await expect(checkAgentSearchBuild({ build, log: () => {} })).rejects.toThrow(/no page of kind border, premiums, faq, jobs, jobHub, jobMarket/);
   });
 
   it('runs in the deploy workflow before wrangler deploy', () => {

@@ -1651,12 +1651,12 @@
     },
     {
       "id": "seiro-dd422525e95f",
-      "slug": "specialista-specialista-eta-psichiatria-bern-seiro-seiro-gmbh-burgdorf",
+      "slug": "specialista-specialista-eta-psichiatria-bern-seiro-seiro-gmbh-burgdorf-bern",
       "slugByLocale": {
         "de": "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch",
-        "it": "specialista-specialista-eta-psichiatria-bern-seiro-seiro-gmbh-burgdorf",
-        "en": "specialist-specialist-age-psychiatry-bern-seiro-seiro-gmbh-burgdorf",
-        "fr": "specialiste-specialiste-psychiatrie-de-l-age-berne-seiro-gmbh-burgdorf"
+        "it": "specialista-specialista-eta-psichiatria-bern-seiro-seiro-gmbh-burgdorf-bern",
+        "en": "specialist-specialist-age-psychiatry-bern-seiro-seiro-gmbh-burgdorf-bern",
+        "fr": "specialiste-specialiste-psychiatrie-de-l-age-berne-seiro-gmbh-burgdorf-bern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1723,17 +1723,23 @@
       "crawlerMissAt": "2026-12-23T14:50:51.311Z",
       "previousSlugsByLocale": {
         "it": [
-          "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch"
+          "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch",
+          "specialista-specialista-eta-psichiatria-bern-seiro-seiro-gmbh-burgdorf"
         ],
         "en": [
-          "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch"
+          "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch",
+          "specialist-specialist-age-psychiatry-bern-seiro-seiro-gmbh-burgdorf"
         ],
         "fr": [
-          "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch"
+          "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch",
+          "specialiste-specialiste-psychiatrie-de-l-age-berne-seiro-gmbh-burgdorf"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch"
+        "facharztin-facharzt-alterspsychiatrie-bern-seiro-burgdorf-bern-seiro-ch",
+        "specialista-specialista-eta-psichiatria-bern-seiro-seiro-gmbh-burgdorf",
+        "specialist-specialist-age-psychiatry-bern-seiro-seiro-gmbh-burgdorf",
+        "specialiste-specialiste-psychiatrie-de-l-age-berne-seiro-gmbh-burgdorf"
       ]
     },
     {
@@ -1909,10 +1915,10 @@
     },
     {
       "id": "seiro-b5324468aed0",
-      "slug": "dermatologo-dermatologo-ed-estetica-lucerna-seiro-seiro-gmbh-kriens",
+      "slug": "dermatologo-dermatologo-ed-estetica-lucerna-seiro-seiro-gmbh-kriens-luzern",
       "slugByLocale": {
         "de": "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch",
-        "it": "dermatologo-dermatologo-ed-estetica-lucerna-seiro-seiro-gmbh-kriens",
+        "it": "dermatologo-dermatologo-ed-estetica-lucerna-seiro-seiro-gmbh-kriens-luzern",
         "en": "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch",
         "fr": "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch"
       },
@@ -1962,7 +1968,8 @@
       "previousSlugsByLocale": {
         "it": [
           "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch",
-          "hautarztin-hautarzt-dermatologie-e-asthetik-luzern-seiro-gmbh-kriens"
+          "hautarztin-hautarzt-dermatologie-e-asthetik-luzern-seiro-gmbh-kriens",
+          "dermatologo-dermatologo-ed-estetica-lucerna-seiro-seiro-gmbh-kriens"
         ],
         "en": [
           "hautarztin-hautarzt-dermatologie-e-asthetik-luzern-seiro-gmbh-kriens"
@@ -1976,7 +1983,8 @@
       },
       "previousSlugs": [
         "hautarztin-hautarzt-dermatologie-und-asthetik-luzern-seiro-kriens-luzern-seiro-ch",
-        "hautarztin-hautarzt-dermatologie-e-asthetik-luzern-seiro-gmbh-kriens"
+        "hautarztin-hautarzt-dermatologie-e-asthetik-luzern-seiro-gmbh-kriens",
+        "dermatologo-dermatologo-ed-estetica-lucerna-seiro-seiro-gmbh-kriens"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,

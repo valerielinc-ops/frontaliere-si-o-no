@@ -134,7 +134,7 @@ describe('collecting the pages', () => {
     expect(rows.find((r) => r[2][0] === 'sector')).toEqual(
       ['jobs', [`${S}/sector/`, `${S}/en/sector/`, '', ''], ['sector', 'sector EN', '', ''], ['Descrizione di sector.', 'Descrizione di sector EN.', '', '']],
     );
-    expect(rows.some((r) => r[1][2] === `${S}/de/jobs-in-zurich/`)).toBe(true);
+    expect(rows.find((r) => r[1][2] === `${S}/de/jobs-in-zurich/`)?.[0]).toBe('jobHub');
     expect(asked).not.toContain('/de/jobs-in-zurich/koch-zurich/');
     expect(asked).not.toContain('/privacy/');
     expect(asked).not.toContain('/sitemap-jobs-expired-001.xml');
@@ -208,6 +208,17 @@ describe('searching them', () => {
     expect(first).toMatchObject({ section: 'border', url: `${S}/traffico-dogane/chiasso/oggi/` });
     expect(second.section).toBe('blog');
     expect(sectionLabel('border')).toBe('live border wait times');
+  });
+
+  it('the canton hub comes before one trade and before a monthly report, which still answers its own question', () => {
+    const rows = [
+      row('jobMarket', '/mercato-lavoro-ticino/aprile-2026/', 'Mercato lavoro Ticino Aprile 2026 — statistiche'),
+      row('jobs', '/cerca-lavoro-ticino/informatica/', 'Lavoro informatico Ticino 2026'),
+      row('jobHub', '/cerca-lavoro-ticino/', 'Offerte di lavoro Ticino 2026'),
+    ];
+    expect(searchIndex(index(rows), 'lavoro ticino').map((r) => r.section)).toEqual(['jobHub', 'jobs', 'jobMarket']);
+    expect(searchIndex(index(rows), 'lavoro informatico ticino')[0].section).toBe('jobs');
+    expect(searchIndex(index(rows), 'mercato del lavoro ticino')[0].section).toBe('jobMarket');
   });
 
   it('the article wins when the page only shares a word', () => {

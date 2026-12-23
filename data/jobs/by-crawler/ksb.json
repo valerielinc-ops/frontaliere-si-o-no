@@ -4334,7 +4334,7 @@
       "slugByLocale": {
         "it": "segretario-medico-a-in-urologia-60-kantonsspital-baden-ksb-baden",
         "en": "physician-secretary-urology-60-kantonsspital-baden-ksb-baden",
-        "de": "arztsekretar-in-urologie-60-ksb-ch",
+        "de": "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden",
         "fr": "secretaire-medical-en-urologie-60-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -4380,8 +4380,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "arztsekretar-in-urologie-60-ksb-ch",
-        "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
+        "arztsekretar-in-urologie-60-ksb-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4391,7 +4390,7 @@
           "arztsekretar-in-urologie-60-ksb-ch"
         ],
         "de": [
-          "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
+          "arztsekretar-in-urologie-60-ksb-ch"
         ],
         "fr": [
           "arztsekretar-in-urologie-60-ksb-ch"
@@ -4840,7 +4839,7 @@
       "slugByLocale": {
         "it": "soccorritore-trice-in-formazione-kantonsspital-baden-ksb-baden",
         "en": "paramedic-in-training-kantonsspital-baden-ksb-baden",
-        "de": "rettungssanitater-in-i-a-ksb-ch",
+        "de": "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden",
         "fr": "ambulancier-ere-en-formation-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -4902,7 +4901,7 @@
           "rettungssanitater-in-i-a-ksb-ch"
         ],
         "de": [
-          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
+          "rettungssanitater-in-i-a-ksb-ch"
         ],
         "fr": [
           "ambulancier-ambulanciere-en-formation-kantonsspital-baden-ksb-baden",
@@ -7493,7 +7492,7 @@
       "slugByLocale": {
         "it": "studente-lavoratore-trice-in-gestione-dipartimentale-20-60-kantonsspital-baden-ksb-baden",
         "en": "working-student-department-management-20-60-kantonsspital-baden-ksb-baden",
-        "de": "werkstudent-in-departementsmanagement-20-60-ksb-ch",
+        "de": "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
         "fr": "etudiant-e-salarie-e-en-gestion-de-departement-20-60-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
@@ -7552,7 +7551,7 @@
           "werkstudent-in-departementsmanagement-20-60-ksb-ch"
         ],
         "de": [
-          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
+          "werkstudent-in-departementsmanagement-20-60-ksb-ch"
         ],
         "fr": [
           "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
@@ -8003,9 +8002,9 @@
     },
     {
       "id": "ksb-645f66d3718e",
-      "slug": "leiter-in-indirect-spend-80-100-kantonsspital-baden-ksb-baden",
+      "slug": "responsabile-indirect-spend-80-100-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
-        "it": "leiter-in-indirect-spend-80-100-kantonsspital-baden-ksb-baden",
+        "it": "responsabile-indirect-spend-80-100-kantonsspital-baden-ksb-baden",
         "en": "leiter-in-indirect-spend-80-100-ksb-ch",
         "de": "leiter-in-indirect-spend-80-100-ksb-ch",
         "fr": "responsable-des-depenses-indirectes-80-100-kantonsspital-baden-ksb-baden"
@@ -8053,14 +8052,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "leiter-in-indirect-spend-80-100-kantonsspital-baden-ksb-baden",
         "leiter-in-indirect-spend-80-100-ksb-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-indirect-spend-80-100-ksb-ch"
+          "leiter-in-indirect-spend-80-100-ksb-ch",
+          "leiter-in-indirect-spend-80-100-kantonsspital-baden-ksb-baden"
         ],
         "fr": [
+          "leiter-in-indirect-spend-80-100-kantonsspital-baden-ksb-baden",
           "leiter-in-indirect-spend-80-100-ksb-ch"
+        ],
+        "en": [
+          "leiter-in-indirect-spend-80-100-kantonsspital-baden-ksb-baden"
+        ],
+        "de": [
+          "leiter-in-indirect-spend-80-100-kantonsspital-baden-ksb-baden"
         ]
       },
       "firstSeenAt": "2026-12-21T22:28:16.825Z",

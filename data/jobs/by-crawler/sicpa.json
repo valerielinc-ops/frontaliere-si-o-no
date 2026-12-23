@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "sicpa-84c19ba29b7c",
-      "slug": "electronics-engineer-sicpa-prilly",
+      "slug": "electronics-ingegnere-sicpa-sa-prilly",
       "slugByLocale": {
         "en": "electronics-engineer-sicpa-prilly",
-        "it": "electronics-engineer-sicpa-prilly",
-        "de": "electronics-engineer-sicpa-prilly",
+        "it": "electronics-ingegnere-sicpa-sa-prilly",
+        "de": "electronics-ingenieur-sicpa-sa-prilly",
         "fr": "electronics-engineer-sicpa-prilly"
       },
       "company": "SICPA SA",
@@ -86,7 +86,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T13:07:35.906Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:07:35.906Z"
+      "firstSeenAt": "2026-12-23T13:07:35.906Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electronics-engineer-sicpa-prilly"
+        ],
+        "de": [
+          "electronics-engineer-sicpa-prilly"
+        ]
+      }
     },
     {
       "id": "sicpa-3fdbfe3608f5",

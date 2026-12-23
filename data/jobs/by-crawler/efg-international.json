@@ -2748,7 +2748,7 @@
     },
     {
       "id": "efg-6654",
-      "slug": "client-services-officer-rm-assistant-middle-east-team-efg-zurich",
+      "slug": "responsabile-dei-servizi-ai-clienti-assistente-rm-team-medio-oriente-efg-international-ag-zurich",
       "company": "EFG International AG",
       "title": "Client Services Officer - RM Assistant - Middle East Team",
       "location": "Zurich",
@@ -2800,10 +2800,10 @@
       },
       "crawledAt": "2026-12-23T13:45:08.842Z",
       "slugByLocale": {
-        "it": "client-services-officer-rm-assistant-middle-east-team-efg-zurich",
+        "it": "responsabile-dei-servizi-ai-clienti-assistente-rm-team-medio-oriente-efg-international-ag-zurich",
         "en": "client-services-officer-rm-assistant-middle-east-team-efg-zurich",
         "de": "client-services-officer-rm-assistant-middle-east-team-efg-zurich",
-        "fr": "client-services-officer-rm-assistant-middle-east-team-efg-zurich"
+        "fr": "agent-des-services-a-la-clientele-adjoint-rm-equipe-du-moyen-orient-efg-international-ag-zurich"
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
@@ -2838,7 +2838,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T13:45:08.842Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:45:08.842Z"
+      "firstSeenAt": "2026-12-23T13:45:08.842Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "client-services-officer-rm-assistant-middle-east-team-efg-zurich"
+        ],
+        "fr": [
+          "client-services-officer-rm-assistant-middle-east-team-efg-zurich"
+        ]
+      }
     },
     {
       "id": "efg-6221",

@@ -590,6 +590,7 @@ describe('signing hand-built bodies', () => {
   it('signs perimeter links and leaves unsubscribe, article and external links byte-identical', () => {
     const untouched = [
       `${BASE}/?action=unsubscribe&email=reader%40example.com`,
+      `${BASE}/cerca-lavoro-ticino/?action=resubscribe`,
       `${BASE}/disiscrivi-alert/?email=reader%40example.com&token=t`,
       `${BASE}/articoli-frontaliere/un-articolo/`,
       'https://example.com/profilo/',
@@ -607,6 +608,8 @@ describe('signing hand-built bodies', () => {
   });
 
   it('mints nothing when the reader turned autologin off', () => {
+    const attribute = `<a data-href="${BASE}/profilo/">x</a>`;
+    expect(signAutologinHrefs(attribute, EMAIL, opts)).toBe(attribute);
     const out = signAutologinHrefs(`<a href="${BASE}/profilo/">x</a>`, EMAIL, { ...opts, autologin: false });
     expect(out).not.toMatch(/[?&;](ac|ne)=/);
   });

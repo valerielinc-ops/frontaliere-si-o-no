@@ -99,10 +99,10 @@
     },
     {
       "id": "amina-bank-6dc97b03283f",
-      "slug": "relationship-manager-b2b2c-amina-bank-zug",
+      "slug": "responsabile-relazioni-b2b2c-amina-bank-zug",
       "slugByLocale": {
         "en": "relationship-manager-b2b2c-amina-bank-zug",
-        "it": "relationship-manager-b2b2c-amina-bank-zug",
+        "it": "responsabile-relazioni-b2b2c-amina-bank-zug",
         "de": "relationship-manager-b2b2c-amina-bank-zug",
         "fr": "relationship-manager-b2b2c-amina-bank-zug"
       },
@@ -177,7 +177,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-22T13:16:36.359Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-03T21:21:14.959Z"
+      "firstSeenAt": "2026-07-03T21:21:14.959Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "relationship-manager-b2b2c-amina-bank-zug"
+        ]
+      }
     },
     {
       "id": "amina-bank-cb420a3c2317",

@@ -760,12 +760,12 @@
     },
     {
       "id": "planzer-204ac1ad642b",
-      "slug": "hr-assistent-schwerpunkt-absenzadministration-m-w-d-planzer-villmergen",
+      "slug": "assistente-hr-focus-sull-amministrazione-delle-assenze-m-f-d-planzer-villmergen",
       "slugByLocale": {
         "de": "hr-assistent-schwerpunkt-absenzadministration-m-w-d-planzer-villmergen",
-        "it": "hr-assistent-schwerpunkt-absenzadministration-m-w-d-planzer-villmergen",
-        "en": "hr-assistent-schwerpunkt-absenzadministration-m-w-d-planzer-villmergen",
-        "fr": "hr-assistent-schwerpunkt-absenzadministration-m-w-d-planzer-villmergen"
+        "it": "assistente-hr-focus-sull-amministrazione-delle-assenze-m-f-d-planzer-villmergen",
+        "en": "hr-assistant-focus-on-absenzadministration-m-f-d-planzer-villmergen",
+        "fr": "assistant-rh-focus-sur-l-administration-des-absences-h-f-d-planzer-villmergen"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -828,7 +828,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T09:58:50.629Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:58:50.629Z"
+      "firstSeenAt": "2026-12-23T09:58:50.629Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-assistent-schwerpunkt-absenzadministration-m-w-d-planzer-villmergen"
+        ],
+        "en": [
+          "hr-assistent-schwerpunkt-absenzadministration-m-w-d-planzer-villmergen"
+        ],
+        "fr": [
+          "hr-assistent-schwerpunkt-absenzadministration-m-w-d-planzer-villmergen"
+        ]
+      }
     },
     {
       "id": "planzer-1571516d6128",

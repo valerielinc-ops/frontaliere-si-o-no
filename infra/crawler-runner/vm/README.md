@@ -6,6 +6,26 @@ Alternativa a basso costo al Cloud Run Job `crawler-wave`: **stessa immagine, st
 `CLOUD_RUN_JOB`, `CLOUD_RUN_TASK_COUNT`) e `WAVE_MODE`. Niente nell'immagine o nell'entry cambia.
 Il job `crawler-wave` e lo Scheduler `crawler-wave-daily` restano come riserva.
 
+## Milano, con ripiego svizzero (dal 2026-12-23)
+La VM sta in `europe-west8-c` (c3-highmem-8 spot). Bucket, registro immagini e job `crawler-wave` restano in
+`europe-west6`. La VM di Zurigo non si cancella: resta spenta finche' due ondate vere a Milano non sono verdi.
+- **Ritorno immediato**: `CRAWLER_VM_ZONE=europe-west6-a infra/crawler-runner/vm/provision.sh` ripunta i due
+  Scheduler; il ripiego si spegne da solo, perche' dipende dalla zona (`boot.sh` la passa in `VM_ZONE`).
+- **Siti che rifiutano l'IP italiano**: nessun elenco. Il launcher segnala un membro in due casi
+  (`scripts/lib/crawler-egress-suspects.mjs`): e' fallito con un rifiuto di rete nel log e ha annunci
+  pubblicati; oppure, qualunque sia l'uscita, non ha letto annunci o ne ha letti meta' o meno di quelli
+  dell'ultimo giro accettato. `run-wave.mjs` rilancia dal job `crawler-wave` solo quei membri (`--tasks 1`,
+  `WAVE_MODE=commit`, `SITE_CODE_COMMIT` dell'ondata, una volta per gruppo e per ondata) e lo scrive nello
+  stato dell'ondata (`groups.NN.egressFallback`).
+  **Sosta**: se il lancio svizzero termina pulito (uscita 0, nessun esito di guasto, riepilogo riscritto) e
+  non legge piu' di Milano, scrive `vm/egress/<slug>.json` e per 7 giorni il solo calo non rilancia quel
+  membro. Un lancio svizzero guasto (anche solo una riga di 429, 5xx o rete nel log, con qualunque conteggio) non scrive; il rifiuto di rete
+  ignora la sosta. `"egressFallback": false` in `config.json` lo spegne.
+- **Costo noto**: un membro bloccato fa comunque il suo tentativo a Milano (per `stadt-zuerich` fino al
+  watchdog di 1800 s) e un membro rotto o calato anche dalla Svizzera viene rilanciato lo stesso.
+- **Prima misura** (ondata shadow del 23-12, 7 gruppi): da `www.stadt-zuerich.ch` nessuna risposta e da
+  `locarnofestival.ch` 403 sul robots.txt, entrambi raggiungibili da un datacenter di Zurigo.
+
 ## Perche' (misurato dal catalogo SKU, europe-west6, CHF)
 Spot E2: core 0,011114/h, RAM 0,001487/GiB·h, e2-standard-4 = 0,0683/h; disco balanced 0,108/GB·mese.
 Cloud Run Jobs a 2 vCPU / 8Gi: 0,187/h. A parita' di risorse la VM costa circa 5,5 volte meno.
@@ -96,7 +116,7 @@ circa 0,43 CHF al giorno, 18,3 CHF al mese con il disco; con le fasce erano 14,6
   Per capirlo l'orchestratore salva ora ogni 10 minuti la coda dei log del container in `vm/waves/<WAVE_ID>/logs/NN.live.log`.
 
 ## Risorse GCP (create da `provision.sh`)
-- VM `crawler-vm`, europe-west6-a, e2-highmem-8 (8 vCPU, 64 GB), SPOT, `instance-termination-action=STOP`, Container-Optimized OS
+- VM `crawler-vm`, europe-west8-c, c3-highmem-8 (8 vCPU, 64 GB), SPOT (a Zurigo, spenta: europe-west6-a, e2-highmem-8), `instance-termination-action=STOP`, Container-Optimized OS
   stabile, disco balanced 50 GB, IP esterno effimero (nessun Cloud NAT), SA `crawler-runner@` (stessi ruoli del
   job), `block-project-ssh-keys=true`. Il disco persistente tiene immagini docker e `/var/lib/docker/crawler-work`.
 - SA `crawler-vm-starter@` col ruolo custom `projects/frontaliere-ticino/roles/crawlerVmStarter`
@@ -113,10 +133,10 @@ due ondate al giorno sulla sola VM spot, alle 09:00 e alle 21:00 UTC, con retry 
 Gli orari dei job sono in `schedule.json`. Per i job esistenti si aggiornano i cron dopo aver pubblicato la configurazione della VM.
 `config.json` (digest, `mode` `shadow|commit`, `groupConcurrency`, `memory`, limiti) si pubblica con `deploy.sh` e la VM
 lo rilegge a ogni boot. Cambiare digest o modo = PR su questo file + `deploy.sh`.
-Prima del deploy su una VM di tipo diverso, `provision.sh` la migra a `e2-highmem-8` solo da `TERMINATED` ed esce con errore negli altri stati.
+Prima del deploy su una VM di tipo diverso, `provision.sh` la migra al tipo della sua zona solo da `TERMINATED` ed esce con errore negli altri stati.
 
 ### Runbook: la prima ondata completa in `commit`, a mano
-Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-west6-a`, bucket `frontaliere-ticino-crawler`.
+Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; bucket `frontaliere-ticino-crawler`. La zona negli esempi e' `europe-west8-c`.
 0. **Prima di partire**: (a) `crawler-wave-daily`, `crawler-vm-start`, `crawler-vm-retry` in `PAUSED`; (b) nessuna esecuzione
    Cloud Run di `crawler-wave`/`-large` in corso; (c) lease dei gruppi: una VM che trova la lease di un gruppo tenuta da un altro
    proprietario esce 3 senza crawlare (vedi sotto) e il gruppo resta `deferred`. Si leggono con
@@ -128,14 +148,14 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
    i file del checkout: verificare `git rev-parse HEAD` = `origin/main` e poi `gcloud storage cat gs://.../vm/config.json` (`mode`
    commit, digest `62fe8772`).
 2. **Avviare un'ondata completa**: scrivere `/tmp/wo.json` con `{"forceNew":true,"registerCurrent":true}` ed eseguire
-   `gcloud compute instances add-metadata crawler-vm --zone europe-west6-a --metadata-from-file wave-overrides=/tmp/wo.json`
-   poi `gcloud compute instances start crawler-vm --zone europe-west6-a`.
+   `gcloud compute instances add-metadata crawler-vm --zone europe-west8-c --metadata-from-file wave-overrides=/tmp/wo.json`
+   poi `gcloud compute instances start crawler-vm --zone europe-west8-c`.
    - Senza `groups` partono tutti i gruppi configurati (25 per default). `mode` e `image` vengono da `config.json`.
      `siteCodeCommit` omesso = lo SHA di `origin/main` fissato dal primo task. `forceNew` ignora finestra e gap di 11 h.
      `registerCurrent` scrive `vm/current.json` solo se l'ondata copre tutti i gruppi configurati e usa la stessa modalita'
      di `config.json` (vedi punto 5).
    - **Togliere subito l'override**: appena nei log compare l'evento `piano` (Cloud Logging o `vm/waves/<WAVE_ID>.json`), eseguire
-     `gcloud compute instances remove-metadata crawler-vm --zone europe-west6-a --keys wave-overrides`. L'attributo e' letto solo
+     `gcloud compute instances remove-metadata crawler-vm --zone europe-west8-c --keys wave-overrides`. L'attributo e' letto solo
      all'avvio; se resta, OGNI avvio successivo (anche gli avvii delle 09:00 e delle 21:00 o il retry) aprirebbe un'altra ondata `forceNew`.
    - Spot interrotto: la VM resta `TERMINATED`; riprendere con `{"resumeWaveId":"<WAVE_ID>"}` come override (o, avendo usato
      `registerCurrent`, basta il retry/uno `start` entro 8 h: `decideWave` la vede incompleta e la riprende).
@@ -185,7 +205,7 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
 L'attributo di istanza `wave-overrides` (JSON) sovrascrive la configurazione e apre un'ondata manuale. Un esempio di
 ondata parziale che lascia intatto `vm/current.json`: `{"forceNew":true,"mode":"shadow","groups":["25","24","07"],"siteCodeCommit":"<sha>"}`.
 `{"resumeWaveId":"crawler-wave-xxxxx"}` riprende un'ondata. `no-shutdown=1` lascia la VM accesa. Poi
-`gcloud compute instances start crawler-vm --zone europe-west6-a`. Log: Cloud Logging (`cos_journal`, `docker`)
+`gcloud compute instances start crawler-vm --zone europe-west8-c`. Log: Cloud Logging (`cos_journal`, `docker`)
 e `gs://.../vm/waves/<WAVE_ID>/logs/NN.log`; le uscite shadow dell'entry in `gs://.../shadow/<WAVE_ID>/NN/`.
 
 ## Cache di CloakBrowser e ordine dei membri

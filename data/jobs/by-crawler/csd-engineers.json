@@ -3563,9 +3563,9 @@
     },
     {
       "id": "csd-engineers-f6867969b50d",
-      "slug": "projektingenieur-in-energie-e-verfahrenstechnik-80-100-csd-engineers-zurich",
+      "slug": "ingegnere-di-progetto-in-ingegneria-energetica-e-dei-processi-80-100-csd-engineers-zurich",
       "slugByLocale": {
-        "it": "projektingenieur-in-energie-e-verfahrenstechnik-80-100-csd-engineers-zurich",
+        "it": "ingegnere-di-progetto-in-ingegneria-energetica-e-dei-processi-80-100-csd-engineers-zurich",
         "en": "project-engineer-in-energy-and-process-engineering-80-100-csd-engineers-zurich",
         "de": "projektingenieur-in-energie-und-verfahrenstechnik-80-100-csd-engineers-ch",
         "fr": "ingenieur-e-de-projet-en-genie-energetique-et-des-procedes-80-100-csd-engineers-zurich"
@@ -3612,17 +3612,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "projektingenieur-in-energie-e-verfahrenstechnik-80-100-csd-engineers-zurich",
         "projektingenieur-in-energie-und-verfahrenstechnik-80-100-csd-engineers-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "projektingenieur-in-energie-und-verfahrenstechnik-80-100-csd-engineers-ch"
+          "projektingenieur-in-energie-und-verfahrenstechnik-80-100-csd-engineers-ch",
+          "projektingenieur-in-energie-e-verfahrenstechnik-80-100-csd-engineers-zurich"
         ],
         "en": [
+          "projektingenieur-in-energie-e-verfahrenstechnik-80-100-csd-engineers-zurich",
           "projektingenieur-in-energie-und-verfahrenstechnik-80-100-csd-engineers-ch"
         ],
         "fr": [
+          "projektingenieur-in-energie-e-verfahrenstechnik-80-100-csd-engineers-zurich",
           "projektingenieur-in-energie-und-verfahrenstechnik-80-100-csd-engineers-ch"
+        ],
+        "de": [
+          "projektingenieur-in-energie-e-verfahrenstechnik-80-100-csd-engineers-zurich"
         ]
       },
       "firstSeenAt": "2026-12-22T09:02:27.202Z",
@@ -3729,12 +3736,12 @@
     },
     {
       "id": "csd-engineers-92c68be1cc20",
-      "slug": "praktikant-geologie-e-umwelt-80-100-csd-engineers-chur",
+      "slug": "tirocinante-in-geologia-e-ambiente-80-100-csd-engineers-chur",
       "slugByLocale": {
         "de": "praktikant-geologie-und-umwelt-80-100-csd-engineers-ch",
-        "it": "praktikant-geologie-e-umwelt-80-100-csd-engineers-chur",
-        "en": "praktikant-geologie-und-umwelt-80-100-csd-engineers-ch",
-        "fr": "praktikant-geologie-und-umwelt-80-100-csd-engineers-ch"
+        "it": "tirocinante-in-geologia-e-ambiente-80-100-csd-engineers-chur",
+        "en": "intern-geology-and-environment-80-100-csd-engineers-chur",
+        "fr": "geologie-et-environnement-interne-80-100-csd-engineers-chur"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -3781,10 +3788,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "praktikant-geologie-und-umwelt-80-100-csd-engineers-ch",
+          "praktikant-geologie-e-umwelt-80-100-csd-engineers-chur"
+        ],
+        "en": [
+          "praktikant-geologie-e-umwelt-80-100-csd-engineers-chur",
           "praktikant-geologie-und-umwelt-80-100-csd-engineers-ch"
+        ],
+        "fr": [
+          "praktikant-geologie-e-umwelt-80-100-csd-engineers-chur",
+          "praktikant-geologie-und-umwelt-80-100-csd-engineers-ch"
+        ],
+        "de": [
+          "praktikant-geologie-e-umwelt-80-100-csd-engineers-chur"
         ]
       },
       "previousSlugs": [
+        "praktikant-geologie-e-umwelt-80-100-csd-engineers-chur",
         "praktikant-geologie-und-umwelt-80-100-csd-engineers-ch"
       ],
       "salaryMin": 48000,
@@ -3808,12 +3828,12 @@
     },
     {
       "id": "csd-engineers-984381ca499c",
-      "slug": "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch",
+      "slug": "personale-del-progetto-geologia-60-100-m-f-d-csd-engineers-kriens",
       "slugByLocale": {
         "de": "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch",
-        "it": "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch",
-        "en": "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch",
-        "fr": "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch"
+        "it": "personale-del-progetto-geologia-60-100-m-f-d-csd-engineers-kriens",
+        "en": "project-staff-geology-60-100-m-f-d-csd-engineers-kriens",
+        "fr": "personnel-du-projet-geologie-60-100-h-f-d-csd-engineers-kriens"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -3875,16 +3895,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:03:18.877Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:03:18.877Z"
+      "firstSeenAt": "2026-12-23T13:03:18.877Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch"
+        ],
+        "en": [
+          "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch"
+        ],
+        "fr": [
+          "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch"
+        ]
+      }
     },
     {
       "id": "csd-engineers-f395d8e5bb9f",
-      "slug": "projektleiter-gebaudetechnik-hlkse-80-100-m-w-d-csd-engineers-schaffhausen",
+      "slug": "project-manager-building-technology-hlkse-80-100-m-f-d-csd-engineers-schaffhausen",
       "slugByLocale": {
         "de": "projektleiter-gebaudetechnik-hlkse-80-100-w-m-d-csd-engineers-ch",
-        "it": "projektleiter-gebaudetechnik-hlkse-80-100-m-w-d-csd-engineers-schaffhausen",
+        "it": "project-manager-building-technology-hlkse-80-100-m-f-d-csd-engineers-schaffhausen",
         "en": "projektleiter-gebaudetechnik-hlkse-80-100-w-m-d-csd-engineers-ch",
-        "fr": "projektleiter-gebaudetechnik-hlkse-80-100-w-m-d-csd-engineers-ch"
+        "fr": "gestionnaire-de-projet-technologie-de-construction-hlkse-80-100-h-f-d-csd-engineers-schaffhausen"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -3931,10 +3962,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-gebaudetechnik-hlkse-80-100-w-m-d-csd-engineers-ch",
+          "projektleiter-gebaudetechnik-hlkse-80-100-m-w-d-csd-engineers-schaffhausen"
+        ],
+        "fr": [
+          "projektleiter-gebaudetechnik-hlkse-80-100-m-w-d-csd-engineers-schaffhausen",
           "projektleiter-gebaudetechnik-hlkse-80-100-w-m-d-csd-engineers-ch"
+        ],
+        "en": [
+          "projektleiter-gebaudetechnik-hlkse-80-100-m-w-d-csd-engineers-schaffhausen"
+        ],
+        "de": [
+          "projektleiter-gebaudetechnik-hlkse-80-100-m-w-d-csd-engineers-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "projektleiter-gebaudetechnik-hlkse-80-100-m-w-d-csd-engineers-schaffhausen",
         "projektleiter-gebaudetechnik-hlkse-80-100-w-m-d-csd-engineers-ch"
       ],
       "salaryMin": 67000,
@@ -3958,12 +4001,12 @@
     },
     {
       "id": "csd-engineers-acddf5ab2765",
-      "slug": "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch",
+      "slug": "pianificatore-di-ingegneria-dell-edificio-sanitary-sewering-50-100-m-f-d-csd-engineers-schaffhausen",
       "slugByLocale": {
         "de": "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch",
-        "it": "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch",
-        "en": "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch",
-        "fr": "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch"
+        "it": "pianificatore-di-ingegneria-dell-edificio-sanitary-sewering-50-100-m-f-d-csd-engineers-schaffhausen",
+        "en": "building-engineering-planner-sanitary-sewerage-50-100-m-f-d-csd-engineers-schaffhausen",
+        "fr": "planificateur-d-ingenierie-du-batiment-sanitaire-egout-50-100-h-f-d-csd-engineers-schaffhausen"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -4025,16 +4068,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:03:17.245Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:03:17.245Z"
+      "firstSeenAt": "2026-12-23T13:03:17.245Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch"
+        ],
+        "en": [
+          "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch"
+        ],
+        "fr": [
+          "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch"
+        ]
+      }
     },
     {
       "id": "csd-engineers-c70caac894b5",
-      "slug": "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch",
+      "slug": "edilizia-planner-riscaldamento-freddo-50-100-csd-engineers-schaffhausen",
       "slugByLocale": {
         "de": "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch",
-        "it": "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch",
-        "en": "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch",
-        "fr": "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch"
+        "it": "edilizia-planner-riscaldamento-freddo-50-100-csd-engineers-schaffhausen",
+        "en": "building-engineering-planner-heating-cold-50-100-csd-engineers-schaffhausen",
+        "fr": "chauffage-froid-du-planificateur-d-ingenierie-des-batiments-50-100-csd-engineers-schaffhausen"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -4096,16 +4150,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:03:16.517Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:03:16.517Z"
+      "firstSeenAt": "2026-12-23T13:03:16.517Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch"
+        ],
+        "en": [
+          "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch"
+        ],
+        "fr": [
+          "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch"
+        ]
+      }
     },
     {
       "id": "csd-engineers-2302adae4e0f",
-      "slug": "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch",
+      "slug": "pianificatore-di-costruzione-ventilation-cold-50-100-m-f-d-csd-engineers-schaffhausen",
       "slugByLocale": {
         "de": "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch",
-        "it": "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch",
-        "en": "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch",
-        "fr": "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch"
+        "it": "pianificatore-di-costruzione-ventilation-cold-50-100-m-f-d-csd-engineers-schaffhausen",
+        "en": "building-engineering-planner-ventilation-cold-50-100-m-f-d-csd-engineers-schaffhausen",
+        "fr": "planificateur-d-ingenierie-du-batiment-ventilation-cold-50-100-h-f-d-csd-engineers-schaffhausen"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -4167,16 +4232,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:03:15.765Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:03:15.765Z"
+      "firstSeenAt": "2026-12-23T13:03:15.765Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch"
+        ],
+        "en": [
+          "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch"
+        ],
+        "fr": [
+          "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch"
+        ]
+      }
     },
     {
       "id": "csd-engineers-10a33e2f51d8",
-      "slug": "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch",
+      "slug": "tirocinante-di-reclutamento-80-100-per-una-durata-da-4-a-6-mesi-m-f-d-csd-engineers-bern",
       "slugByLocale": {
         "fr": "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch",
-        "it": "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch",
-        "en": "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch",
-        "de": "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch"
+        "it": "tirocinante-di-reclutamento-80-100-per-una-durata-da-4-a-6-mesi-m-f-d-csd-engineers-bern",
+        "en": "trainee-in-recruitment-80-100-for-4-6-months-m-f-d-csd-engineers-bern",
+        "de": "trainee-in-der-rekrutierung-80-100-fur-4-6-monate-m-w-d-csd-engineers-bern"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -4238,7 +4314,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:03:15.095Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:03:15.095Z"
+      "firstSeenAt": "2026-12-23T13:03:15.095Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch"
+        ],
+        "en": [
+          "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch"
+        ],
+        "de": [
+          "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch"
+        ]
+      }
     }
   ]
 }
