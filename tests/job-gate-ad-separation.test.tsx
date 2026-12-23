@@ -69,6 +69,9 @@ import JobOrphanView from '@/components/community/JobOrphanView';
 import { NavigationContext } from '@/services/NavigationContext';
 import { AD_SLOTS } from '@/services/adsenseSlots';
 import type { ExpiredJob } from '@/hooks/useExpiredJob';
+import { muteLateActWarnings } from './helpers/muteLateActWarnings';
+
+muteLateActWarnings();
 
 const GATE_UNIT = AD_SLOTS.JOBDETAIL_AUTH_GATE.slot;
 const END_UNIT = AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot;
