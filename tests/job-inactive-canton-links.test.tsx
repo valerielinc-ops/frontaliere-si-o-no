@@ -1,0 +1,164 @@
+/**
+ * Employer and place links of an inactive ad follow the ad's canton, and only
+ * point at pages the build publishes; otherwise at the canton listing.
+ */
+import { readFileSync } from 'node:fs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
+import JobExpiredView from '@/components/community/JobExpiredView';
+import JobOrphanView from '@/components/community/JobOrphanView';
+import { jobCompanyTarget, jobLocationTarget } from '@/services/jobCantonListing';
+import { parsePath } from '@/services/router';
+import { ALL_CANTON_CODES } from '@/build-plugins/shared/cantonSection';
+import { getCantonCities, resolveCantonCityHub } from '@/build-plugins/shared/cantonCities';
+import { setLocale } from '@/services/i18n';
+import type { ExpiredJob } from '@/hooks/useExpiredJob';
+
+vi.mock(import('@/services/authService'), async (importOriginal) => ({
+  ...(await importOriginal()),
+  renderGoogleButton: vi.fn().mockResolvedValue(undefined),
+  isLinkedInSignInAvailable: vi.fn().mockResolvedValue(false),
+  signInWithLinkedIn: vi.fn().mockResolvedValue(undefined),
+  saveAuthJobContext: vi.fn(),
+}));
+
+const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+const zurichJob: ExpiredJob = {
+  slug: 'infermiera-acme-winterthur',
+  title: 'Infermiera diplomata',
+  company: 'Acme Spital',
+  canton: 'ZH',
+  location: 'Winterthur',
+  addressLocality: 'Winterthur',
+};
+const colleague = { company: 'Acme Spital', canton: 'ZH', location: 'Uster' };
+
+afterEach(() => {
+  cleanup();
+  setLocale('it');
+  localStorage.clear();
+});
+
+const anchor = (name: string) => screen.getAllByRole('link', { name })[0];
+/** Click and report whether the view took the navigation over from the browser. */
+const taken = (element: HTMLElement, init: MouseEventInit = {}) => {
+  const event = createEvent.click(element, { button: 0, ...init });
+  fireEvent(element, event);
+  return event.defaultPrevented;
+};
+
+describe('place link', () => {
+  it('opens the city hub of the ad canton', () => {
+    expect(LOCALES.map((l) => jobLocationTarget({ canton: 'ZH', location: 'Winterthur' }, l).href)).toEqual([
+      '/cerca-lavoro-zurigo/winterthur/', '/en/find-jobs-zurich/winterthur/',
+      '/de/jobs-in-zurich/winterthur/', '/fr/trouver-emploi-zurich/winterthur/',
+    ]);
+    expect(jobLocationTarget({ canton: 'TI', location: 'Lugano' }, 'it').href).toBe('/cerca-lavoro-ticino/lugano/');
+    expect(jobLocationTarget({ canton: 'BS', location: 'Pratteln BL' }, 'it').canton).toBe('BASILEA');
+  });
+
+  it('falls back to the canton listing when no page is certain', () => {
+    const href = (canton: string | undefined, location: string) =>
+      jobLocationTarget({ canton, location }, 'it').href;
+    expect(href('ZH', 'Zona industriale')).toBe('/cerca-lavoro-zurigo/');
+    expect(href('ZH', 'Lugano')).toBe('/cerca-lavoro-zurigo/');
+    // A Ticino municipality without a routed hub.
+    expect(href('TI', 'Paradiso')).toBe('/cerca-lavoro-ticino/');
+    expect(href(undefined, 'Nowhere-on-earth')).toBe('/cerca-lavoro-svizzera/');
+  });
+
+  // A hub the router reads as an ad slug would be replaced by «ad not found».
+  it('only links city URLs the router treats as city pages', () => {
+    for (const canton of ALL_CANTON_CODES) {
+      for (const city of getCantonCities(canton)) {
+        const target = jobLocationTarget({ canton, location: city }, 'it');
+        if (!target.slug) continue;
+        expect(resolveCantonCityHub(canton, city)?.slug).toBe(target.slug);
+        const { route } = parsePath(target.href);
+        expect(route.jobBoardCity, target.href).toBe(target.slug);
+        if (canton !== 'TI') expect(route.staticOverlay, target.href).toBe(true);
+      }
+    }
+  });
+});
+
+describe('employer link', () => {
+  it('keeps the Ticino employer page', () => {
+    expect(jobCompanyTarget({ company: 'Acme SA', canton: 'TI' }, [], 'de').href)
+      .toBe('/de/jobs-im-tessin/unternehmen-acme-sa/');
+  });
+
+  it('opens the employer page of another canton only when an active job proves it', () => {
+    expect(jobCompanyTarget(zurichJob, [colleague], 'it')).toEqual({
+      slug: 'azienda-acme-spital', canton: 'ZH', href: '/cerca-lavoro-zurigo/azienda-acme-spital/',
+    });
+    for (const pool of [[], [{ ...colleague, canton: 'BE' }], [{ ...colleague, company: 'Altra SA' }]]) {
+      expect(jobCompanyTarget(zurichJob, pool, 'it'))
+        .toEqual({ slug: '', canton: 'ZH', href: '/cerca-lavoro-zurigo/' });
+    }
+  });
+});
+
+describe('expired ad view', () => {
+  it('leaves the city hub to the browser, plain or modified click', () => {
+    const toJob = vi.fn();
+    render(<JobExpiredView job={zurichJob} onNavigateToJob={toJob} />);
+    const link = anchor('Winterthur');
+    expect(link.getAttribute('href')).toBe('/cerca-lavoro-zurigo/winterthur/');
+    expect(taken(link)).toBe(false);
+    expect(taken(link, { metaKey: true })).toBe(false);
+    expect(toJob).not.toHaveBeenCalled();
+  });
+
+  it('opens in-app the same canton listing as the fallback href', () => {
+    const toJob = vi.fn();
+    render(<JobExpiredView job={{ ...zurichJob, addressLocality: 'Zona industriale' }} onNavigateToJob={toJob} />);
+    const link = anchor('Zona industriale');
+    expect(link.getAttribute('href')).toBe('/cerca-lavoro-zurigo/');
+    expect(taken(link)).toBe(true);
+    expect(toJob).toHaveBeenCalledWith('', 'ZH');
+  });
+
+  it('passes the canton with the employer page, and lists the canton without one', () => {
+    const toCompany = vi.fn();
+    const toJob = vi.fn();
+    const view = render(
+      <JobExpiredView job={zurichJob} activeJobs={[colleague]} onNavigateToCompany={toCompany} onNavigateToJob={toJob} />,
+    );
+    fireEvent.click(screen.getAllByRole('button', { name: 'Acme Spital' })[0]);
+    expect(toCompany).toHaveBeenCalledWith('azienda-acme-spital', 'ZH');
+    expect(toJob).not.toHaveBeenCalled();
+    view.rerender(<JobExpiredView job={zurichJob} onNavigateToCompany={toCompany} onNavigateToJob={toJob} />);
+    toCompany.mockClear();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Acme Spital' })[0]);
+    expect(toCompany).not.toHaveBeenCalled();
+    expect(toJob).toHaveBeenCalledWith('', 'ZH');
+  });
+});
+
+describe('vanished ad view', () => {
+  it('follows the canton of its URL', () => {
+    const toCompany = vi.fn();
+    const toJob = vi.fn();
+    render(
+      <JobOrphanView
+        slug="infermiera-migros-winterthur"
+        canton="ZH"
+        findActiveJob={() => null}
+        onNavigateToCompany={toCompany}
+        onNavigateToJob={toJob}
+      />,
+    );
+    expect(anchor('Winterthur').getAttribute('href')).toBe('/cerca-lavoro-zurigo/winterthur/');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Migros' })[0]);
+    expect(toCompany).not.toHaveBeenCalled();
+    expect(toJob).toHaveBeenCalledWith('', 'ZH');
+  });
+
+  // The board owns the canton of the in-app route: it must not drop it.
+  it('receives the canton and the active jobs from the board', () => {
+    const board = readFileSync('components/community/JobBoard.tsx', 'utf8');
+    expect(board.match(/onNavigateToCompany=\{\(slug, canton\) => \{ onJobRouteChange\?\.\(slug, canton\);/g)).toHaveLength(2);
+    expect(board.match(/activeJobs=\{sortedJobs\}/g)).toHaveLength(2);
+  });
+});

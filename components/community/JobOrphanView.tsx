@@ -39,10 +39,9 @@ import AdSenseBanner from '@/components/shared/AdSenseBanner';
 import Callout from '@/components/shared/Callout';
 import ArticleRailAdStack from '@/components/shared/ArticleRailAdStack';
 import JobAlertSection from '@/components/community/JobAlertSection';
-import { buildPath } from '@/services/router';
 import { useRailGridCollapse, RAIL_GRID_CLASS_X, RAIL_ASIDE_CLASS_X } from '@/components/shared/useRailGridCollapse';
 import { SECTION_LEGACY_TI } from '@/build-plugins/shared/cantonSection';
-import { jobCantonListing } from '@/services/jobCantonListing';
+import { jobCantonListing, jobCompanyTarget, jobLocationTarget, type ActiveEmployerJob } from '@/services/jobCantonListing';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
 import { JOB_COPY_SITE_ORIGIN } from '@/services/jobCopyAttribution';
@@ -97,8 +96,9 @@ interface JobOrphanViewProps {
  /** When true the user is already authenticated — hide the sign-in block. */
  hasAccess?: boolean;
  totalActiveJobs?: number;
- onNavigateToCompany?: (companySlug: string) => void;
- onNavigateToLocation?: (locationSlug: string) => void;
+ onNavigateToCompany?: (companySlug: string, canton: string) => void;
+ /** Active jobs, to know which employer pages the ad's canton has. */
+ activeJobs?: readonly ActiveEmployerJob[];
  onNavigateToJob?: (jobSlug: string, canton?: string) => void;
 }
 
@@ -106,14 +106,6 @@ interface JobOrphanViewProps {
 const SECTION_BY_LOCALE: Record<string, string> = SECTION_LEGACY_TI;
 const PREFIX_BY_LOCALE: Record<string, string> = { it: '', en: '/en', de: '/de', fr: '/fr' };
 
-const COMPANY_ROUTE_PREFIX: Record<string, string> = { it: 'azienda', en: 'company', de: 'unternehmen', fr: 'entreprise' };
-const LOCATION_ROUTE_PREFIX: Record<string, string> = { it: 'localita', en: 'location', de: 'standort', fr: 'localite' };
-function slugifyCompanyName(name: string): string {
- return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-function slugifyLocationName(name: string): string {
- return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
 
 const BANNER_COPY: Record<string, string> = {
  it: 'Questo annuncio non è più disponibile o non è stato trovato.',
@@ -253,7 +245,7 @@ export function extractActiveJobLinks(html: string): ActiveJobLink[] {
  return links;
 }
 
-export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, onNavigateToLocation, onNavigateToJob }: JobOrphanViewProps) {
+export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = [], onNavigateToJob }: JobOrphanViewProps) {
  const [locale] = useLocale();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopXl = useMediaQuery('(min-width: 1280px)');
@@ -328,22 +320,14 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  [staticBodyHtml],
  );
 
- const companySlug = slugParts.company
- ? `${COMPANY_ROUTE_PREFIX[locale] || 'azienda'}-${slugifyCompanyName(slugParts.company)}`
- : null;
- const companyHref = companySlug
- ? `${prefix}/${sectionSlug}/${companySlug}/`.replace(/\/+/g, '/')
+ const companyTarget = slugParts.company
+ ? jobCompanyTarget({ company: slugParts.company, canton }, activeJobs, locale)
  : null;
 
  // The evergreen `/aziende/<slug>/` hub is resolved inside <EmployerHubCta>
  // (see `employerHubCta` below), which owns both the hook and the markup.
 
- const locationSlug = slugParts.location
- ? `${LOCATION_ROUTE_PREFIX[locale] || 'localita'}-${slugifyLocationName(slugParts.location)}`
- : null;
- const locationHref = locationSlug
- ? `${prefix}/${sectionSlug}/${locationSlug}/`.replace(/\/+/g, '/')
- : null;
+ const locationTarget = slugParts.location ? jobLocationTarget({ canton, location: slugParts.location }, locale) : null;
 
  // ── Analytics ──
 
@@ -455,26 +439,29 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  // new tab" cannot bypass the handler into a possible-404 full-nav, which an
  // <a href> would allow. See issue #1183 / PR #1156 Non implementato.
  const handleCompanyClick = (e: MouseEvent<HTMLButtonElement>) => {
- if (!companySlug) return;
+ if (!companyTarget) return;
  e.preventDefault();
  e.stopPropagation();
  e.nativeEvent.stopImmediatePropagation?.();
- Analytics.trackSelectContent('job_board_company_filter_open', slugParts.company!);
- if (onNavigateToCompany) {
- onNavigateToCompany(companySlug);
+ const { slug: companySlug, canton: companyCanton, href } = companyTarget;
+ if (companySlug) Analytics.trackSelectContent('job_board_company_filter_open', slugParts.company!);
+ if (companySlug && onNavigateToCompany) {
+ onNavigateToCompany(companySlug, companyCanton);
+ } else if (!companySlug && onNavigateToJob) {
+ onNavigateToJob('', companyCanton);
  } else {
- const fallbackHref = buildPath({ activeTab: 'job-board' as any, jobSlug: companySlug }, locale);
- window.history.pushState({ route: { activeTab: 'job-board', jobSlug: companySlug } }, '', fallbackHref.split('?')[0]);
+ window.history.pushState({ route: { activeTab: 'job-board', jobBoardCanton: companyCanton, ...(companySlug ? { jobSlug: companySlug } : {}) } }, '', href);
  window.dispatchEvent(new PopStateEvent('popstate'));
  window.scrollTo({ top: 0, behavior: 'smooth' });
  }
  };
 
+ // A city hub is a static page: the browser opens the href itself. Only the
+ // canton listing navigates in-app, like «all jobs».
  const handleLocationClick = (e: { preventDefault(): void }) => {
- if (!onNavigateToLocation || !locationSlug) return;
- e.preventDefault();
+ if (!locationTarget) return;
+ if (!locationTarget.slug) { handleCtaClick(e); return; }
  Analytics.trackSelectContent('job_board_location_filter_open', slugParts.location!);
- onNavigateToLocation(locationSlug);
  };
 
  const handleRelatedJobClick = (e: { preventDefault(): void }, linkHref: string) => {
@@ -657,7 +644,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  <h1 className={JOB_DETAIL_HEADER_TITLE_CLASS}>{slugParts.title}</h1>
  {(slugParts.company || slugParts.location) && (
  <p className={JOB_DETAIL_HEADER_SUBTITLE_CLASS}>
- {slugParts.company && (companyHref ? (
+ {slugParts.company && (companyTarget ? (
  <button
  type="button"
  onClick={handleCompanyClick}
@@ -667,9 +654,9 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  </button>
  ) : slugParts.company)}
  {slugParts.company && slugParts.location ? ' · ' : ''}
- {slugParts.location && (locationHref ? (
+ {slugParts.location && (locationTarget ? (
  <a
- href={locationHref}
+ href={locationTarget.href}
  onClick={handleLocationClick}
  className="hover:text-accent hover:underline underline-offset-2 transition-colors"
  >
@@ -697,7 +684,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  );
 
 
- const companyBanner = slugParts.company && companyHref && (
+ const companyBanner = slugParts.company && companyTarget && (
  <>
  <button
  type="button"
