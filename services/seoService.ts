@@ -143,6 +143,7 @@ export { TYPES_ACCEPT_IN_LANGUAGE } from './seo/inlanguage-whitelist';
 import { TYPES_ACCEPT_IN_LANGUAGE } from './seo/inlanguage-whitelist';
 import { EDITORIAL_TEAM_ID, ORGANIZATION_LD } from './seo/organizationLd';
 import { withoutShardArticleNodes } from './seo/blogArticleRuntimeLd';
+import { BORDER_MUNICIPALITY_COUNT } from './borderMunicipalityCount';
 
 /**
  * E-E-A-T Author & Publisher Schema for YMYL content.
@@ -1335,7 +1336,7 @@ const SEO_SECTION_DESCRIPTION_KEY_MAP: Record<string, string> = {
 
 function translateIfExists(key: string | undefined, cantonCode?: string): string | null {
  if (!key) return null;
- const value = t(key, getCantonI18nParams(cantonCode));
+ const value = t(key, { ...getCantonI18nParams(cantonCode), borderMunicipalityCount: BORDER_MUNICIPALITY_COUNT });
  return value && value !== key ? value : null;
 }
 

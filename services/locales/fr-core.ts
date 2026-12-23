@@ -3457,7 +3457,7 @@ Règles :
  'seo.companies.description': 'Entreprises qui recrutent au Tessin en 2026 : liste par secteur (banques, pharma, industrie, ICT) avec sièges à Lugano, Mendrisio, Chiasso et salaires moyens.',
  'seo.schools.description': 'Guide des écoles du canton du Tessin pour frontaliers : crèche, maternelle, primaire, collège et lycée, avec coûts, horaires et proximité des frontières.',
  'seo.places.description': 'Que visiter au canton du Tessin : montagnes, lacs, villes, culture, activités familiales et shopping, avec des conseils pour les frontaliers du coin.',
- 'seo.municipalities.description': 'Liste des 146 communes italiennes à moins de 20 km de la frontière suisse : carte interactive avec distances, surtaxe IRPEF et accès aux passages tessinois.',
+ 'seo.municipalities.description': 'Les {borderMunicipalityCount} communes italiennes de la liste officielle, en tout ou en partie à moins de 20 km de la frontière suisse : carte, distances et surtaxe IRPEF.',
  'seo.calendar.description': 'Échéances fiscales des frontaliers en 2026 : impôt à la source, IRPEF, modèle 730 et Redditi, AVS. Compte à rebours, documents requis et pénalités de retard.',
  'seo.morning.description': 'Tableau de bord matinal pour frontaliers : météo en temps réel entre Lugano et Côme, trafic aux passages frontières et taux de change CHF-EUR toujours à jour.',
  'seo.ristorni.description': 'Comment fonctionnent les ristorni des frontaliers : compensation de 40 % prévue par l\'Accord, jusqu\'à l\'année fiscale 2033, avec estimation sur votre salaire.',

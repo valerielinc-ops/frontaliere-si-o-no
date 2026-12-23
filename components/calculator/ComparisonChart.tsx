@@ -164,8 +164,8 @@ const ComparisonChartBase: React.FC<Props> = ({ result, inputs, isDarkMode, isFo
  // 3. New Frontier > 20km
  const simNewMore20 = calculateSimulation({ ...inputs, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'OVER_20KM' });
 
- // 4. Old Frontier (Reference)
- const simOld = calculateSimulation({ ...inputs, annualIncomeCHF: income, frontierWorkerType: 'OLD' });
+ // 4. Old Frontier < 20km (Reference): oltre 20 km coincide con la serie 3
+ const simOld = calculateSimulation({ ...inputs, annualIncomeCHF: income, frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' });
 
  // Calculate Taxes (Total Deductions: Social + Tax + Health for CH; Social + Tax for IT)
  // Note:"Tasse" in this context usually means the burden.

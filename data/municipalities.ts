@@ -331,7 +331,7 @@ export const MUNICIPALITIES: Municipality[] = [
  { name: 'Duno', province: 'VA', lat: 45.9142, lng: 8.7379, irpefAddizionale: 0.55, distanceKm: 11, avgRentMonthly: 520, population: 155, fascia: '1' },
  { name: 'Fagnano Olona', province: 'VA', lat: 45.6689, lng: 8.8728, irpefAddizionale: 0.55, distanceKm: 22, avgRentMonthly: 520, population: 12396, fascia: '1A' },
  { name: 'Ferrera di Varese', province: 'VA', lat: 45.9345, lng: 8.7858, irpefAddizionale: 0.55, distanceKm: 7, avgRentMonthly: 520, population: 690, fascia: '1' },
- { name: 'Gallarate', province: 'VA', lat: 45.6594, lng: 8.7912, irpefAddizionale: 0.75, distanceKm: 25, avgRentMonthly: 580, population: 54000, fascia: '2' },
+ { name: 'Gallarate', province: 'VA', lat: 45.6594, lng: 8.7912, irpefAddizionale: 0.75, distanceKm: 25, avgRentMonthly: 580, population: 54000, fascia: '1' },
  { name: 'Galliate Lombardo', province: 'VA', lat: 45.7846, lng: 8.7709, irpefAddizionale: 0.55, distanceKm: 21, avgRentMonthly: 520, population: 1043, fascia: '1A' },
  { name: 'Gavirate', province: 'VA', lat: 45.8426, lng: 8.7242, irpefAddizionale: 0.6, distanceKm: 15, avgRentMonthly: 530, population: 9300, fascia: '1A' },
  { name: 'Gazzada Schianno', province: 'VA', lat: 45.781, lng: 8.8324, irpefAddizionale: 0.55, distanceKm: 16, avgRentMonthly: 520, population: 4609, fascia: '1' },

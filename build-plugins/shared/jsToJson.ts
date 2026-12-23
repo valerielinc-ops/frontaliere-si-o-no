@@ -20,6 +20,7 @@
  */
 import { FISCAL_PARAMS_UPDATED_AT } from '../../services/contentDates';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from '../../services/seo/exchangeRateMeta';
+import { SEO_TEXT_CONSTANTS } from '../../services/seo/seoTextConstants';
 
 export const jsToJson = (
   js: string,
@@ -38,6 +39,12 @@ export const jsToJson = (
   s = s.replace(/\bEXCHANGE_RATE_EUR\b/g, `"${EXCHANGE_RATE_EUR}"`);
   s = s.replace(/\bEXCHANGE_RATE_DATE\b/g, `"${EXCHANGE_RATE_DATE}"`);
   s = s.replace(/\bFISCAL_PARAMS_UPDATED_AT\b/g, JSON.stringify(FISCAL_PARAMS_UPDATED_AT));
+  // Costanti condivise coi testi (conteggio comuni, importi NASpI): prima dentro i
+  // template literal, poi come identificatori nudi.
+  for (const [name, value] of Object.entries(SEO_TEXT_CONSTANTS)) {
+    s = s.split(`\${${name}}`).join(String(value));
+    s = s.replace(new RegExp(`\\b${name}\\b`, 'g'), JSON.stringify(value));
+  }
   // Replace ${BASE_URL} template literals AND bare BASE_URL variable references
   s = s.replace(/\$\{BASE_URL\}/g, baseUrl);
   s = s.replace(/\bBASE_URL\b/g, `"${baseUrl}"`);
