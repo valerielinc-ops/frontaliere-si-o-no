@@ -6594,6 +6594,8 @@ ${staticAnalyticsHtml}
  companyDisplay: companyName,
  count: companyJobs.length,
  year: new Date().getFullYear(),
+ // This hub lists Ticino jobs only (`companyMap` is filtered on 'TI').
+ region: cantonPlacePhrase(getCantonDisplayLabel('TI', locale), locale),
  });
  let description = copy.description(companyName, companyJobs.length);
 

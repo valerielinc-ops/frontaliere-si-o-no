@@ -21,6 +21,8 @@
  *                            correct. Scoped callers pass the real canton
  *                            or city through `location`, which the builder
  *                            preserves before applying its length cap.
+ *                            The Ticino-only hub passes `region` («in
+ *                            Ticino», «au Tessin») from the canton data.
  *   - Recency (last N days): "Offerte Lavoro Ticino Ultimi {N} Giorni — {M} Nuove 2026"
  *
  * Each function takes a numeric live-job count read from `data/jobs.json`
@@ -470,6 +472,11 @@ interface EmployerHubArgs {
    * same SERP title after `trimToMax`.
    */
   location?: string;
+  /**
+   * «in <canton>» phrase of a hub that lists one canton only, from
+   * `cantonPlacePhrase`. Without it the unscoped title says Switzerland.
+   */
+  region?: string;
 }
 
 /**
@@ -499,6 +506,7 @@ export function buildEmployerHubTitle({
   count,
   year,
   location,
+  region,
 }: EmployerHubArgs): string {
   const n = safeCount(count);
   const co = companyDisplay;
@@ -579,27 +587,29 @@ export function buildEmployerHubTitle({
     return scopedTitle;
   }
 
+  const where = region
+    || (locale === 'it' ? 'in Svizzera' : locale === 'en' ? 'in Switzerland' : locale === 'de' ? 'in der Schweiz' : 'en Suisse');
   let base: string;
   switch (locale) {
     case 'it':
       base = n > 0
-        ? `Lavorare da ${co} in Svizzera ${year} — ${n} posizioni aperte`
-        : `Lavorare da ${co} in Svizzera ${year} — Candidature Aperte`;
+        ? `Lavorare da ${co} ${where} ${year} — ${n} posizioni aperte`
+        : `Lavorare da ${co} ${where} ${year} — Candidature Aperte`;
       break;
     case 'en':
       base = n > 0
-        ? `Work at ${co} in Switzerland ${year} — ${n} open roles`
-        : `Work at ${co} in Switzerland ${year} — Open Roles Updated`;
+        ? `Work at ${co} ${where} ${year} — ${n} open roles`
+        : `Work at ${co} ${where} ${year} — Open Roles Updated`;
       break;
     case 'de':
       base = n > 0
-        ? `Arbeiten bei ${co} in der Schweiz ${year} — ${n} offene Stellen`
-        : `Arbeiten bei ${co} in der Schweiz ${year} — Offene Stellen`;
+        ? `Arbeiten bei ${co} ${where} ${year} — ${n} offene Stellen`
+        : `Arbeiten bei ${co} ${where} ${year} — Offene Stellen`;
       break;
     case 'fr':
       base = n > 0
-        ? `Travailler chez ${co} en Suisse ${year} — ${n} postes ouverts`
-        : `Travailler chez ${co} en Suisse ${year} — Postes Ouverts`;
+        ? `Travailler chez ${co} ${where} ${year} — ${n} postes ouverts`
+        : `Travailler chez ${co} ${where} ${year} — Postes Ouverts`;
       break;
   }
   base = trimToMax(base);

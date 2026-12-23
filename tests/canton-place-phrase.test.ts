@@ -7,7 +7,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun } from '../services/cantonList';
-import { buildCantonLandingTitle } from '../services/seo/job-board-titles';
+import { buildCantonLandingTitle, buildEmployerHubTitle } from '../services/seo/job-board-titles';
 import { buildCantonHubMeta } from '../services/seo/meta-descriptions';
 import { getCantonI18nParams } from '../services/i18n';
 
@@ -84,5 +84,23 @@ describe('the German forms and the editorial hub template', () => {
     const source = fs.readFileSync(path.resolve(process.cwd(), 'build-plugins/jobEditorialLanding.ts'), 'utf-8');
     expect(source).not.toContain('in ${cd.it}');
     expect(source).not.toMatch(/it: `[^`]* in \$\{cd\}`/);
+  });
+});
+
+describe('the title of the Ticino employer hub', () => {
+  const regions = { it: 'in Ticino', en: 'in Ticino', de: 'im Tessin', fr: 'au Tessin' } as const;
+
+  it.each(Object.entries(regions))('names the canton, not Switzerland (%s)', (locale, region) => {
+    const args = { locale: locale as keyof typeof regions, companyDisplay: 'EOC', count: 12, year: 2027 };
+    const title = buildEmployerHubTitle({ ...args, region });
+    expect(title).toContain(`EOC ${region} 2027`);
+    expect(title).not.toMatch(/Svizzera|Switzerland|Schweiz|Suisse/);
+    // Without a region the unscoped title is unchanged.
+    expect(buildEmployerHubTitle(args)).toMatch(/Svizzera|Switzerland|Schweiz|Suisse/);
+  });
+
+  it('is what the build passes for that hub', () => {
+    const source = fs.readFileSync(path.resolve(process.cwd(), 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf-8');
+    expect(source).toContain("region: cantonPlacePhrase(getCantonDisplayLabel('TI', locale), locale)");
   });
 });
