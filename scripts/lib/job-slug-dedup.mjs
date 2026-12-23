@@ -3,6 +3,10 @@ import { buildStableJobIdentity } from './job-identity.mjs';
 import { stableStringify } from './stable-stringify.mjs';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 
+// The tail `disambiguateActiveSlug` appends: 10 hex digits of a sha256. Requiring
+// a digit and a letter keeps a plain 10-digit number (a vendor id) or a word out.
+export const MINTED_SUFFIX_TAIL = /-(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{10}$/;
+
 function confirmedDuplicateIdentity(left, right) {
   const leftIdentity = buildStableJobIdentity(left);
   const rightIdentity = buildStableJobIdentity(right);
