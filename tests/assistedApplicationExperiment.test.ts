@@ -213,6 +213,16 @@ describe('assisted application funnel events', () => {
     expect(mocks.trackExperimentEvent).toHaveBeenCalledTimes(2);
   });
 
+  it('counts the control price arm like the others: exposure and the two options on screen', () => {
+    const context = { variant: 'assisted_application' as const, price_variant: 'control' as const, jobId: 'job-42', companyId: 'company-acme' };
+    trackAssistedApplicationEvent('assisted_application_offer_viewed', context);
+    trackAssistedApplicationEvent('assisted_application_payment_options_shown', context);
+
+    const names = mocks.trackExperimentEvent.mock.calls.map(([name]) => name);
+    expect(names).toContain('aa_price_exposure_control');
+    expect(names).toContain('aa_price_optshown_control');
+  });
+
   it('records who started a checkout and mirrors into the experiments only the ones a tap asked for', () => {
     const context = { variant: 'assisted_application' as const, copy_variant: 'time_saved' as const, jobId: 'job-42', companyId: 'company-acme' };
     trackAssistedApplicationEvent('checkout_started', { ...context, details: 'auto' });

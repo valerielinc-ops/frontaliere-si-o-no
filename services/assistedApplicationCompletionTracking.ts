@@ -9,14 +9,16 @@ import { ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS } from './assistedAp
 
 const STORAGE_PREFIX = 'frontaliere_assisted_completion_v1:';
 const completedInThisPage = new Set<string>();
+/** Every public price an order can carry: an order opened before a price change keeps its own. */
+const PUBLIC_PRICES_EUR_CENTS: readonly unknown[] = [199, 299, 399, 599, ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS];
 
 /**
  * GA4 ecommerce `purchase`. `value` is the public price of the way the order was paid, not a revenue
  * figure; the order id is a random document id and names nobody.
  */
 function trackPurchaseOnce(orderId: string, context: AssistedApplicationEventContext): void {
-  const cents = context.price_eur_cents === ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS
-    ? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS
+  const cents = PUBLIC_PRICES_EUR_CENTS.includes(context.price_eur_cents)
+    ? context.price_eur_cents as number
     : ASSISTED_APPLICATION_PRICE_EUR_CENTS;
   const value = cents / 100;
   Analytics.trackExperimentEvent('purchase', {

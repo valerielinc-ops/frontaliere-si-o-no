@@ -1,5 +1,5 @@
 /**
- * «Incolla link»: a posting that is not in our catalogue, pasted by the candidate (2,99 € a link).
+ * «Incolla link»: a posting that is not in our catalogue, pasted by the candidate (the one-off price a link).
  *
  * The page is untrusted text from any site. What this module takes from it is only title, employer, place and
  * closing date, always as data (cleaned, bounded, checked against the page text when a model read it), and it

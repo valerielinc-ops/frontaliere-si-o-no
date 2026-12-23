@@ -1,10 +1,12 @@
 /**
  * GA4 event-name contract for the assisted-application price presentation test.
- * The amount of «pay now» is €2.99 in every arm; only the truthful price framing varies, and only on that
- * option. v2 (17-12-2026): the offer can also show «pay only once the application is sent» (€5.99), and the
- * events carry `payment_option` (`now` | `on_submission`). The id changed so that v1 and v2 never mix in a report.
+ * The amount of «pay now» is the same in every arm; only the truthful price framing varies, and only on that
+ * option. v2 (17-12-2026): the offer can also show «pay only once the application is sent», and the
+ * events carry `payment_option` (`now` | `on_submission`). v3 (23-12-2026): «pay now» went from €2.99 to €3.99 and «pay once sent» from
+ * €5.99 to €7.99; the crossed-out reference is that second price, so it shows only where both are offered.
+ * The id changes with the offer, so that two offers never mix in a report.
  */
-export const ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID = 'assisted-application-price-v2';
+export const ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID = 'assisted-application-price-v3';
 
 export const ASSISTED_APPLICATION_PRICE_VARIANTS = Object.freeze([
   'control',

@@ -116,7 +116,7 @@ export async function applyAssistedApplicationSumUpCheckout(
     return { handled: false, reason: 'checkout_reference_mismatch' };
   }
   // «Paga dopo»: the 0 € card registration and the charge on the saved card are checkouts of the order that
-  // are not its 2.99 € payment. A registration authorizes the order (never `paid`, so it can never reach the
+  // are not its immediate payment. A registration authorizes the order (never `paid`, so it can never reach the
   // amount-mismatch branch below); a charge is settled only by the charge cycle, which reads its own checkout.
   if (reference.kind === SUMUP_REFERENCE_KINDS.SETUP) {
     return applyCardSetupCheckout(checkout, { db: dbFn, ts });

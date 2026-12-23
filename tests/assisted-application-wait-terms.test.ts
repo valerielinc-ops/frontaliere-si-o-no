@@ -324,6 +324,32 @@ describe('the ad\'s own word that it is closed', () => {
   });
 });
 
+describe('Terms 6.5.1: the price of paying once the application is sent', () => {
+  it.each(['it', 'en', 'de', 'fr'])('%s: reads 7,99 € once sent, against 3,99 € paid at once', (locale) => {
+    const section = getTermsLegalDocument(locale as any).sections.find((item) => item.id === 'candidatura-assistita');
+    const clause = (section?.blocks || []).map((block: any) => String(block.html || '')).find((html) => html.includes('6.5.1')) || '';
+    const amounts = locale === 'en' ? ['€7.99', '€3.99'] : ['7,99 €', '3,99 €'];
+    for (const amount of amounts) expect(clause).toContain(amount);
+    expect(clause).not.toMatch(/5[.,]99|2[.,]99/);
+  });
+
+  // A card saved at an earlier price is charged that price: neither clause may contradict it.
+  it.each([
+    ['it', '6.5.1', 'Se il prezzo cambia, per un ordine già aperto o una carta già registrata vale l’importo indicato nella pagina dell’ordine.'],
+    ['en', '6.5.1', 'If the price changes, an order you have already opened or a card you have already saved keeps the amount shown on the order page.'],
+    ['de', '6.5.1', 'Ändert sich der Preis, gilt für eine bereits eröffnete Bestellung oder eine bereits hinterlegte Karte der Betrag, der auf der Bestellseite steht.'],
+    ['fr', '6.5.1', 'Si le prix change, une commande déjà ouverte ou une carte déjà enregistrée garde le montant indiqué sur la page de commande.'],
+    ['it', '6.5.2', 'Se il prezzo cambia, per un ordine già aperto vale l’importo indicato nella pagina dell’ordine.'],
+    ['en', '6.5.2', 'If the price changes, an order you have already opened keeps the amount shown on the order page.'],
+    ['de', '6.5.2', 'Ändert sich der Preis, gilt für eine bereits eröffnete Bestellung der Betrag, der auf der Bestellseite steht.'],
+    ['fr', '6.5.2', 'Si le prix change, une commande déjà ouverte garde le montant indiqué sur la page de commande.'],
+  ])('%s %s: keeps the amount of an order already opened', (locale, number, sentence) => {
+    const section = getTermsLegalDocument(locale as any).sections.find((item) => item.id === 'candidatura-assistita');
+    const clause = (section?.blocks || []).map((block: any) => String(block.html || '')).find((html) => html.includes(`<strong>${number}`)) || '';
+    expect(clause).toContain(sentence);
+  });
+});
+
 describe('Terms 6.5: an ad that closes while the application waits for the candidate', () => {
   const refundBlock = (locale: string) => {
     const section = getTermsLegalDocument(locale as any).sections.find((item) => item.id === 'candidatura-assistita');

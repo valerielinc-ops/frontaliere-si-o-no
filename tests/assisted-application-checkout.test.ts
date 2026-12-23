@@ -686,6 +686,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
         ok: true,
         url: 'https://checkout.stripe.com/cs_assisted_1',
         orderId: 'order-1',
+        amountCents: 299,
       },
     });
     expect(stripeCheckoutSessionsCreate).toHaveBeenCalledWith(expect.objectContaining({
@@ -746,10 +747,12 @@ describe('handleCreateAssistedApplicationCheckout', () => {
         paymentProvider: 'sumup',
         checkoutId: 'sumup_checkout_1',
         orderId: 'order-1',
+        amountCents: 299,
       },
     });
     expect(sumUpCheckoutCreate).toHaveBeenCalledWith({
       orderId: 'order-1',
+      amountCents: 299,
       redirectUrl: 'https://frontaliereticino.ch/lavoro/job-42?assisted_application_order_id=order-1',
     });
     expect(store.assisted_applications['order-1']).toEqual(expect.objectContaining({
@@ -813,6 +816,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
         paymentProvider: 'sumup',
         checkoutId: 'sumup_checkout_1',
         orderId: 'order-2',
+        amountCents: 299,
       },
     });
     expect(stripeCheckoutSessionsRetrieve).toHaveBeenCalledWith('cs_assisted_1');
@@ -930,6 +934,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
         ok: true,
         url: 'https://checkout.stripe.com/cs_assisted_2',
         orderId: 'order-2',
+        amountCents: 299,
       },
     });
     expect(stripeCheckoutSessionsCreate).toHaveBeenCalledTimes(2);
@@ -982,6 +987,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
       ok: true,
       url: 'https://checkout.stripe.com/cs_assisted_2',
       orderId: 'order-2',
+      amountCents: 299,
     });
     expect(stripeCheckoutSessionsCreate).toHaveBeenCalledTimes(2);
     expect(stripeCheckoutSessionsCreate.mock.calls[1][1].idempotencyKey)
@@ -1462,5 +1468,117 @@ describe('signed project-wide Stripe webhook wiring', () => {
     expect(store.assisted_applications['order-1']).toEqual(expect.objectContaining({
       paymentStatus: 'paid',
     }));
+  });
+});
+
+// «Nobody pays more than they read»: the Functions go live before the site, and an open tab or a cached bundle
+// keeps showing 2,99 € for days without saying so to the server.
+describe('the price a page showed (quotedPriceEurCents)', () => {
+  const quoted = (price?: unknown) => {
+    const base = request();
+    return request({ body: { ...base.body, ...(price === undefined ? {} : { quotedPriceEurCents: price }) } });
+  };
+  const orders = () => Object.values(store.assisted_applications || {});
+  const sumUpOrderAmounts = () => sumUpCheckoutCreate.mock.calls.map(([options]: any) => options.amountCents);
+  const stripeAmounts = () => stripeCheckoutSessionsCreate.mock.calls.map(([options]: any) => options.line_items[0].price_data.unit_amount);
+  async function open(provider: 'stripe' | 'sumup' = 'sumup') {
+    assistedApplicationPaymentProvider.mockResolvedValue(provider);
+    return (await loadCheckout()).handleCreateAssistedApplicationCheckout;
+  }
+  // The provider answers with the amount the stored order was opened at.
+  const providerStates = (amount: number, status = 'PENDING') => retrieveSumUpCheckoutMock.mockImplementation(async (id: string) => {
+    const entry = Object.entries(store.assisted_applications || {}).find(([, row]) => row.sumupCheckoutId === id);
+    return { id, checkout_reference: entry?.[0], amount: amount / 100, currency: 'EUR', status };
+  });
+
+  it.each([
+    ['no field, a page built before the change', undefined, 299],
+    ['the new price', 399, 399],
+    ['the old price', 299, 299],
+  ] as const)('%s opens the order and both providers at that amount', async (_label, price, expected) => {
+    for (const provider of ['sumup', 'stripe'] as const) {
+      store = {};
+      const create = await open(provider);
+      const response = await create(quoted(price));
+      expect(response).toMatchObject({ status: 200, body: { ok: true, amountCents: expected } });
+      expect(store.assisted_applications[response.body.orderId!].expectedAmountCents).toBe(expected);
+    }
+    expect(sumUpOrderAmounts()).toEqual([expected]);
+    expect(stripeAmounts()).toEqual([expected]);
+  });
+
+  it.each([199, 500, 'abc', '399', 399.5, -399, 0, null])('refuses %j and opens nothing', async (price) => {
+    const create = await open();
+    expect(await create(quoted(price))).toEqual({ status: 400, body: { ok: false, error: 'invalid_quoted_price' } });
+    expect(orders()).toHaveLength(0);
+    expect(sumUpCheckoutCreate).not.toHaveBeenCalled();
+  });
+
+  it.each(['sumup', 'stripe'] as const)('keeps a 2,99 € %s order at 2,99 € when the new page reopens it', async (provider) => {
+    const create = await open(provider);
+    const first = await create(quoted());
+    const again = await create(quoted(399));
+    expect(again).toMatchObject({ status: 200, body: { orderId: first.body.orderId, amountCents: 299 } });
+    expect(orders()).toHaveLength(1);
+    expect(store.assisted_applications[first.body.orderId!].expectedAmountCents).toBe(299);
+    expect(sumUpCheckoutCreate.mock.calls.length + stripeCheckoutSessionsCreate.mock.calls.length).toBe(1);
+  });
+
+  it.each([undefined, 299])('gives a page showing 2,99 € (%s) no form for a 3,99 € order, and leaves the order alone', async (price) => {
+    const create = await open();
+    const first = await create(quoted(399));
+    providerStates(399);
+    const before = structuredClone(store);
+    expect(await create(quoted(price))).toEqual({ status: 409, body: { ok: false, error: 'assisted_application_price_changed' } });
+    expect(store).toEqual(before);
+    expect(sumUpCheckoutCreate).toHaveBeenCalledOnce();
+    // The page that does show 3,99 € still gets the same order.
+    expect(await create(quoted(399))).toMatchObject({ status: 200, body: { orderId: first.body.orderId, amountCents: 399 } });
+  });
+
+  it('a retry that finds the order without a checkout yet opens it at the order amount', async () => {
+    const create = await open();
+    sumUpCheckoutCreate.mockRejectedValueOnce(new Error('sumup_down'));
+    await expect(create(quoted())).rejects.toThrow('sumup_down');
+    expect(await create(quoted(399))).toMatchObject({ status: 200, body: { orderId: 'order-1', amountCents: 299 } });
+    expect(sumUpOrderAmounts()).toEqual([299, 299]);
+  });
+
+  it('a replacement of an expired checkout is a new order, at the price this page shows', async () => {
+    const create = await open();
+    await create(quoted(399));
+    providerStates(399, 'EXPIRED');
+    sumUpCheckoutCreate.mockResolvedValueOnce({ id: 'sumup_checkout_2' });
+    expect(await create(quoted())).toMatchObject({ status: 200, body: { orderId: 'order-2', amountCents: 299 } });
+    expect(store.assisted_applications['order-1'].expectedAmountCents).toBe(399);
+    expect(store.assisted_applications['order-2'].expectedAmountCents).toBe(299);
+  });
+
+  it('an order that predates expectedAmountCents stays at 1,99 €', async () => {
+    const create = await open();
+    const first = await create(quoted());
+    delete store.assisted_applications[first.body.orderId!].expectedAmountCents;
+    providerStates(199);
+    expect(await create(quoted(399))).toMatchObject({ status: 200, body: { orderId: first.body.orderId, amountCents: 199 } });
+  });
+
+  it.each([
+    ['a 2,99 € order paid 2,99 €', undefined, 299, 'paid'],
+    ['a 3,99 € order paid 3,99 €', 399, 399, 'paid'],
+    ['a 3,99 € order paid 2,99 €', 399, 299, 'failed'],
+    ['a 2,99 € order paid 3,99 €', 299, 399, 'failed'],
+  ] as const)('confirms against the order, not today’s price: %s', async (_label, price, paid, status) => {
+    const create = await open('stripe');
+    const first = await create(quoted(price));
+    const orderId = first.body.orderId!;
+    const { handleAssistedApplicationWebhookEvent } = await loadCheckout();
+    await handleAssistedApplicationWebhookEvent({ type: 'checkout.session.completed', data: { object: {
+      id: 'cs_assisted_1', amount_total: paid, currency: 'eur', payment_status: 'paid',
+      metadata: { product: 'assisted_application', paymentProvider: 'stripe', orderId },
+    } } }, { db: () => firestore() as any, ts: '__server_timestamp__' as any });
+    expect(store.assisted_applications[orderId].paymentStatus).toBe(status);
+    if (status === 'failed') {
+      expect(store.assisted_applications[orderId].paymentFailureReason).toBe('amount_or_currency_missing_or_mismatch');
+    }
   });
 });

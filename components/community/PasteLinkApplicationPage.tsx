@@ -6,6 +6,7 @@ import { lazyRetry } from '@/services/lazyRetry';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 import { PASTE_LINK_EXPLAINER_VIDEOS } from '@/services/pasteLinkExplainerVideo';
+import { formatAssistedApplicationPrice } from '@/services/assistedApplicationPrice';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import {
   createAssistedApplicationCheckout,
@@ -43,6 +44,8 @@ interface PendingPayment {
   jobId: string;
   checkoutId: string;
   orderId: string;
+  /** What the order asks, as the server answered. */
+  amountCents: number;
 }
 
 const eventContext = (jobId: string, extra: Record<string, unknown> = {}) => ({
@@ -51,7 +54,7 @@ const eventContext = (jobId: string, extra: Record<string, unknown> = {}) => ({
 
 /**
  * «Incolla link»: the candidate pastes the address of a posting that is not in the catalogue, sees what we read
- * from it (role, employer, place, status), pays 2,99 € at once and goes on as with any order. Title, employer and
+ * from it (role, employer, place, status), pays the one-off price at once and goes on as with any order. Title, employer and
  * address of the order come from the server's own reading, never from this page.
  */
 export default function PasteLinkApplicationPage({
@@ -162,13 +165,14 @@ export default function PasteLinkApplicationPage({
         cancelUrl: currentPath,
       }, authUser);
       if (run !== checkoutRunRef.current) return;
-      trackAssistedApplicationEvent('checkout_started', eventContext(found.jobId, { price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS, details: 'tap' }));
+      const amountCents = result.amountCents ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS;
+      trackAssistedApplicationEvent('checkout_started', eventContext(found.jobId, { price_eur_cents: amountCents, details: 'tap' }));
       if ('resumePaidOrder' in result && result.resumePaidOrder === true) {
         window.location.assign(result.url);
         return;
       }
       if (result.paymentProvider === 'sumup') {
-        setPayment({ jobId: found.jobId, checkoutId: result.checkoutId, orderId: result.orderId });
+        setPayment({ jobId: found.jobId, checkoutId: result.checkoutId, orderId: result.orderId, amountCents });
         return;
       }
       setRedirectUrl(result.url);
@@ -279,7 +283,7 @@ export default function PasteLinkApplicationPage({
     if (type === 'success') {
       setPaying(true);
       trackAssistedApplicationEvent('assisted_application_order_confirmed', eventContext(payment.jobId, {
-        payment_provider: 'sumup', payment_option: 'now', price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+        payment_provider: 'sumup', payment_option: 'now', price_eur_cents: payment.amountCents,
       }));
       const returnUrl = new URL(window.location.pathname, window.location.origin);
       returnUrl.searchParams.set('assisted_application_order_id', payment.orderId);
@@ -314,12 +318,13 @@ export default function PasteLinkApplicationPage({
     );
   }
 
-  const priceLabel = new Intl.NumberFormat(({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale] || locale, {
-    style: 'currency', currency: 'EUR',
-  }).format(ASSISTED_APPLICATION_PRICE_EUR_CENTS / 100);
+  // An open order keeps its own amount.
+  const priceLabel = formatAssistedApplicationPrice(locale, payment?.amountCents ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS);
   const showPayment = Boolean(posting);
 
-  const video = PASTE_LINK_EXPLAINER_VIDEOS[locale];
+  // The video says a price aloud: it is shown only while that is the price.
+  const recordedVideo = PASTE_LINK_EXPLAINER_VIDEOS[locale];
+  const video = recordedVideo?.priceEurCents === ASSISTED_APPLICATION_PRICE_EUR_CENTS ? recordedVideo : undefined;
 
   return (
     <div className={`mx-auto w-full px-4 ${posting ? 'paste-link-payment-clearance max-w-xl pt-3' : 'max-w-[1120px] pt-6 sm:pt-10'}`} data-bottom-overlay={showPayment ? 'paste-link-payment' : undefined} data-testid="paste-link-page">
@@ -327,7 +332,7 @@ export default function PasteLinkApplicationPage({
         <div className={posting ? 'min-w-0' : 'min-w-0 max-w-2xl'}>
           <header>
             <h1 className={`text-balance font-display font-bold text-heading ${posting ? 'text-xl' : 'text-3xl leading-tight sm:text-4xl'}`}>{t('jobBoard.pasteLink.title')}</h1>
-            {!posting && <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-subtle">{t('jobBoard.pasteLink.lede')}</p>}
+            {!posting && <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-subtle">{t('jobBoard.pasteLink.lede', { price: priceLabel })}</p>}
           </header>
 
           {!posting && (
@@ -440,7 +445,7 @@ export default function PasteLinkApplicationPage({
                     <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full border border-edge bg-accent-subtle text-sm font-semibold tabular-nums text-accent">{index + 1}</span>
                     {index < 2 && <span aria-hidden="true" className="hidden h-px flex-1 bg-edge lg:block" />}
                   </div>
-                  <p className="pt-1 text-base leading-relaxed text-body lg:mt-3 lg:pt-0">{t(`jobBoard.pasteLink.step.${step}`)}</p>
+                  <p className="pt-1 text-base leading-relaxed text-body lg:mt-3 lg:pt-0">{t(`jobBoard.pasteLink.step.${step}`, { price: priceLabel })}</p>
                 </li>
               ))}
             </ol>
@@ -468,7 +473,7 @@ export default function PasteLinkApplicationPage({
             <h2 id="paste-link-cost-title" className="font-display text-xl font-bold text-heading">{t('jobBoard.pasteLink.costTitle')}</h2>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
               <strong className="whitespace-nowrap font-display text-3xl font-bold tabular-nums text-heading">{priceLabel}</strong>
-              <p className="max-w-[70ch] text-sm leading-relaxed text-subtle">{t('jobBoard.pasteLink.termsSummary')} <AssistedApplicationLegalLinks /></p>
+              <p className="max-w-[70ch] text-sm leading-relaxed text-subtle">{t('jobBoard.pasteLink.termsSummary', { price: priceLabel })} <AssistedApplicationLegalLinks /></p>
             </div>
           </section>
         </div>
@@ -533,6 +538,7 @@ export default function PasteLinkApplicationPage({
                     error={payError}
                     busy={paying}
                     prepareFailed={Boolean(payError) && !payment}
+                    amountCents={payment?.amountCents}
                   />
                 </Suspense>
               </AssistedApplicationActionSlotContext.Provider>
@@ -540,7 +546,7 @@ export default function PasteLinkApplicationPage({
           </div>
 
           <p className="border-t border-edge pt-2 text-xs leading-snug text-muted">
-            {t('jobBoard.pasteLink.termsSummary')} <AssistedApplicationLegalLinks />
+            {t('jobBoard.pasteLink.termsSummary', { price: priceLabel })} <AssistedApplicationLegalLinks />
           </p>
         </section>
       )}

@@ -33,13 +33,17 @@ export interface AssistedApplicationCardPanelProps {
   busy?: boolean;
   /** The form of this option could not be prepared. */
   prepareFailed?: boolean;
+  /** What the immediate-payment checkout on screen asks; today's price until the server says. */
+  amountCents?: number;
+  /** What the card registration on screen authorizes; today's price until the server says. */
+  laterAmountCents?: number;
 }
 
 // Height of the compact SumUp form (~297 px plus the frame): the page does not jump when it appears.
 const OPTION_HEIGHT_CLASS = 'min-h-[340px]';
 
 /**
- * One card form at a time, with our own pay button: «Paga 2,99 €» for the immediate payment,
+ * One card form at a time, with our own pay button: «Paga 3,99 €» for the immediate payment,
  * «Ordina con obbligo di pagare» for the registration of a card charged only after the application is sent.
  * The button is drawn in the offer's fixed bottom bar (always on screen) when there is one, else under the form.
  */
@@ -57,6 +61,8 @@ export default function AssistedApplicationCardPanel({
   error = null,
   busy = false,
   prepareFailed = false,
+  amountCents = ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  laterAmountCents = ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
 }: AssistedApplicationCardPanelProps) {
   const { t } = useTranslation();
   const submitNowRef = useRef<(() => void) | null>(null);
@@ -79,8 +85,8 @@ export default function AssistedApplicationCardPanel({
     style: 'currency',
     currency: 'EUR',
   }).format(cents / 100);
-  const payAmount = formatAmount(ASSISTED_APPLICATION_PRICE_EUR_CENTS);
-  const laterAmount = formatAmount(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS);
+  const payAmount = formatAmount(amountCents);
+  const laterAmount = formatAmount(laterAmountCents);
 
   // A form of another option or checkout starts clean (the standby form keeps what it has loaded).
   useEffect(() => {
@@ -224,6 +230,7 @@ export default function AssistedApplicationCardPanel({
           compact
           submitRef={formRegistering ? submitRegisterRef : submitNowRef}
           heading={formHeading}
+          amountCents={formRegistering ? undefined : amountCents}
           onResponse={handleResponse}
           onError={slotErrorHandler(formOption)}
           onReady={() => markLoaded(formOption, id)}

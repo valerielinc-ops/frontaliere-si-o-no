@@ -1,4 +1,5 @@
 import { RESUME_ASSISTED_APPLICATION_PAYMENT_URL } from './functionsBase';
+import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/functions/src/assistedApplicationConstants.js';
 import { withAssistedPaymentResponseShape } from './assistedApplicationResponseShape';
 
 export interface AssistedApplicationPaymentRecoveryStripeResult {
@@ -7,6 +8,8 @@ export interface AssistedApplicationPaymentRecoveryStripeResult {
   paymentProvider?: 'stripe';
   orderId: string;
   url?: string;
+  /** What this order asks (`open` only). */
+  amountCents?: number;
 }
 
 export interface AssistedApplicationPaymentRecoverySumUpResult {
@@ -16,6 +19,8 @@ export interface AssistedApplicationPaymentRecoverySumUpResult {
   orderId: string;
   checkoutId?: string;
   url?: string;
+  /** What this order asks (`open` only). */
+  amountCents?: number;
 }
 
 export type AssistedApplicationPaymentRecoveryResult =
@@ -71,7 +76,7 @@ export async function resumeAssistedApplicationPayment(
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ orderId: normalizedOrderId }),
+      body: JSON.stringify({ orderId: normalizedOrderId, quotedPriceEurCents: ASSISTED_APPLICATION_PRICE_EUR_CENTS }),
     });
   } catch {
     throw recoveryError('network_error');

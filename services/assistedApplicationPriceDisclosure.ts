@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/functions/src/assistedApplicationConstants.js';
+import {
+  ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+} from '@/functions/src/assistedApplicationConstants.js';
 
 interface AssistedApplicationPriceDisclosure {
   evidenceId: string;
@@ -11,21 +14,20 @@ type VerifiedPriceEvidence =
   | { kind: 'public_source'; referencePriceEurCents: number; sourceUrl: string }
   | { kind: 'owner_attestation'; referencePriceEurCents: number; attestedAt: string };
 
-// Owner attestation (2026-12-16): the owner confirmed holding source evidence
-// for the €5.99 reference price and the 3× claim, and instructed us to proceed.
-// The sources remain private; this is an owner attestation, not independent verification.
+// Owner decision (2026-12-23): the reference is the price asked for «pay once it is sent» on the same screen,
+// so it is that constant and no other figure. A screen that does not offer that way to pay shows no discount.
 const approvedPriceEvidence: ReadonlyMap<string, VerifiedPriceEvidence> = new Map<string, VerifiedPriceEvidence>([
-  ['owner-attestation-2026-12-16', {
+  ['owner-decision-2026-12-23', {
     kind: 'owner_attestation',
-    referencePriceEurCents: 599,
-    attestedAt: '2026-12-16',
+    referencePriceEurCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+    attestedAt: '2026-12-23',
   }],
 ]);
 
 const approvedOffer: { readonly priceDisclosure: AssistedApplicationPriceDisclosure | null } = {
   priceDisclosure: {
-    evidenceId: 'owner-attestation-2026-12-16',
-    referencePriceEurCents: 599,
+    evidenceId: 'owner-decision-2026-12-23',
+    referencePriceEurCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   },
 };
 

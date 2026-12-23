@@ -20,9 +20,10 @@ export interface CardSetupLookaheadCall {
   isStale: (requestVersion: number) => boolean;
   /** The second option is the chosen one right now. */
   chosen: () => boolean;
-  onForm: (orderId: string, checkoutId: string) => void;
+  /** `amountCents`: what the card will be charged, when the server says it. */
+  onForm: (orderId: string, checkoutId: string, amountCents?: number) => void;
   /** The card of the order is registered: confirm the order (called once per order). */
-  onRegistered: (orderId: string) => void;
+  onRegistered: (orderId: string, amountCents?: number) => void;
   /** Only when the option was chosen. */
   onFailure: (error: unknown) => void;
   /** The choice starts (or restarts) a preparation: clear an earlier failure. */
@@ -38,11 +39,15 @@ export function createCardSetupLookahead(): CardSetupLookahead {
   let inFlight: string | null = null;
   let registered: string | null = null;
   let confirmed: string | null = null;
+  let registeredAmount: [] | [number] = [];
+  const amountArg = (result: AssistedApplicationCardSetupResult): [] | [number] => (
+    result.amountCents === undefined ? [] : [result.amountCents]
+  );
 
   const confirm = (call: CardSetupLookaheadCall) => {
     if (confirmed === call.orderId) return;
     confirmed = call.orderId;
-    call.onRegistered(call.orderId);
+    call.onRegistered(call.orderId, ...registeredAmount);
   };
 
   return {
@@ -60,12 +65,13 @@ export function createCardSetupLookahead(): CardSetupLookahead {
         if (call.isStale(call.requestVersion)) return;
         if (result.status === 'authorized') {
           registered = orderId;
+          registeredAmount = amountArg(result);
           if (call.chosen()) confirm(call);
           return;
         }
         // Neither a registered card nor a form to show: an error, not a confirmation.
         if (!result.checkoutId) throw new Error('card_setup_no_form');
-        call.onForm(orderId, result.checkoutId);
+        call.onForm(orderId, result.checkoutId, ...amountArg(result));
       } catch (error) {
         if (call.isStale(call.requestVersion)) return;
         if (!call.chosen()) return;
@@ -78,6 +84,7 @@ export function createCardSetupLookahead(): CardSetupLookahead {
       inFlight = null;
       registered = null;
       confirmed = null;
+      registeredAmount = [];
     },
   };
 }

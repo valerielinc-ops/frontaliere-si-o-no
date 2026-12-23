@@ -1,5 +1,5 @@
 /**
- * Bounded retry for the two calls that open a payment form (the 2.99 € checkout and the 0 € card
+ * Bounded retry for the two calls that open a payment form (the immediate-payment checkout and the 0 € card
  * registration). Both are idempotent on the server — the checkout by its persisted request key, the card
  * registration by the order — so repeating the same call can never create a second order or a second charge.
  *

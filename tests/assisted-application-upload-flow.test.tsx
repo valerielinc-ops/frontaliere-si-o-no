@@ -395,7 +395,8 @@ describe('assisted application consent and CV upload flow', () => {
   });
 
   it('treats a registered card as "nothing to pay today", and does not count it as revenue', async () => {
-    orderData = paidOrder({ paymentStatus: 'authorized', paymentOption: 'on_submission' });
+    // Registered before the price change: the order says what will be charged.
+    orderData = paidOrder({ paymentStatus: 'authorized', paymentOption: 'on_submission', paymentAuthorization: { amountCents: 599 } });
     render(<AssistedApplicationUpload orderId="order-card-registered" />);
 
     await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
@@ -411,6 +412,7 @@ describe('assisted application consent and CV upload flow', () => {
       paymentOption: 'on_submission',
       submissionStatus: 'submitted',
       paymentProvider: 'sumup',
+      paymentAuthorization: { amountCents: 599 },
     });
     mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({
       ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-fee', orderId: ORDER_ID,
@@ -426,7 +428,7 @@ describe('assisted application consent and CV upload flow', () => {
     expect(screen.getByTestId('sumup-amount-cents')).toHaveTextContent('599');
     expect(mocks.fetch).toHaveBeenCalledWith(
       expect.stringContaining('/resumeAssistedApplicationPayment'),
-      expect.objectContaining({ method: 'POST', body: JSON.stringify({ orderId: ORDER_ID }) }),
+      expect.objectContaining({ method: 'POST', body: JSON.stringify({ orderId: ORDER_ID, quotedPriceEurCents: 399 }) }),
     );
   });
 
@@ -498,7 +500,7 @@ describe('assisted application consent and CV upload flow', () => {
     await user.click(resumeButton);
     await waitFor(() => expect(mocks.fetch).toHaveBeenCalledWith(
       expect.stringContaining('/resumeAssistedApplicationPayment'),
-      expect.objectContaining({ method: 'POST', body: JSON.stringify({ orderId: ORDER_ID }) }),
+      expect.objectContaining({ method: 'POST', body: JSON.stringify({ orderId: ORDER_ID, quotedPriceEurCents: 399 }) }),
     ));
     expect(screen.getByText(itCore['jobBoard.assisted.pending'])).toBeTruthy();
   });

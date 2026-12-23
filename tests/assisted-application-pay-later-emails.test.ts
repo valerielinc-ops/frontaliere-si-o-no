@@ -302,6 +302,15 @@ describe('the confirmation of an order whose card is registered', () => {
     expect(normal.text).toMatch(/2,99/);
   });
 
+  it.each([
+    ['a pending 2,99 € order', { expectedAmountCents: 299 }, /2,99/],
+    ['a pending 3,99 € order', { expectedAmountCents: 399 }, /3,99/],
+    ['an order older than expectedAmountCents', {}, /1,99/],
+  ])('names the amount of %s, not today’s price', (_label, amounts, shown) => {
+    const email = buildCustomerEmail('intro', { ...payLaterOrder(), paymentOption: undefined, paymentStatus: 'pending', amountTotal: undefined, ...amounts }, 'order-1', { nowMs: NOW });
+    expect(email.text).toMatch(shown);
+  });
+
   it('names «the amount you authorised» when the authorization is unusable, never a number', () => {
     const email = buildCustomerEmail('intro', payLaterOrder({ paymentAuthorization: { amountCents: 'x' } }), 'order-1', { nowMs: NOW });
     expect(email.text).toContain('l’importo che hai autorizzato');
