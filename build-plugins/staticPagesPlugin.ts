@@ -1795,7 +1795,7 @@ function buildHomepageDirectoryHubsBlock(locale: HpSeoLocale): string {
 export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: string; label: string }>>> = {
  it: Object.freeze([
  { href: '/', label: 'Simulatore Fiscale' },
- { href: '/cerca-lavoro-ticino/', label: 'Lavoro in Ticino' },
+ { href: SECTION_LEGACY_TI_PATH.it, label: 'Lavoro in Ticino' },
  { href: '/compara-servizi/', label: 'Confronta Servizi' },
  { href: PHARMACY_HUB_PATH.it, label: 'Farmacie e turni' },
  { href: PHARMACY_DUTY_HUB_PATH.it, label: 'Farmacie di turno' },
@@ -1819,7 +1819,7 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  ]),
  en: Object.freeze([
  { href: '/en/', label: 'Tax Simulator' },
- { href: '/en/find-jobs-ticino/', label: 'Jobs in Ticino' },
+ { href: SECTION_LEGACY_TI_PATH.en, label: 'Jobs in Ticino' },
  { href: '/en/service-comparison/', label: 'Compare Services' },
  { href: PHARMACY_HUB_PATH.en, label: 'Pharmacies and duties' },
  { href: PHARMACY_DUTY_HUB_PATH.en, label: 'On-duty pharmacies' },
@@ -1839,7 +1839,7 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  ]),
  de: Object.freeze([
  { href: '/de/', label: 'Steuersimulator' },
- { href: '/de/jobs-im-tessin/', label: 'Jobs im Tessin' },
+ { href: SECTION_LEGACY_TI_PATH.de, label: 'Jobs im Tessin' },
  { href: '/de/service-vergleich/', label: 'Dienste Vergleichen' },
  { href: PHARMACY_HUB_PATH.de, label: 'Apotheken und Notdienst' },
  { href: PHARMACY_DUTY_HUB_PATH.de, label: 'Notdienst-Apotheken' },
@@ -1859,7 +1859,7 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  ]),
  fr: Object.freeze([
  { href: '/fr/', label: 'Simulateur Fiscal' },
- { href: '/fr/trouver-emploi-tessin/', label: 'Emploi au Tessin' },
+ { href: SECTION_LEGACY_TI_PATH.fr, label: 'Emploi au Tessin' },
  { href: '/fr/comparaison-services/', label: 'Comparer les Services' },
  { href: PHARMACY_HUB_PATH.fr, label: 'Pharmacies et gardes' },
  { href: PHARMACY_DUTY_HUB_PATH.fr, label: 'Pharmacies de garde' },
