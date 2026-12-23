@@ -2661,3 +2661,45 @@ describe('mergeLocaleTextMap — sourceLocale-aware merge (issue #3453)', () => 
     expect(merged.en).toBe(existing.en);
   });
 });
+
+describe('normalizeContract — whole words only', () => {
+  it.each([
+    ['', 'Contabile', 'Lavoriamo in un\u2019azienda internazionale.'],
+    ['', 'Vendite area internazionale', ''],
+    ['', 'Tornitore', 'Comunicazione interna e uso di Internet.'],
+    ['', 'Analyst, early-stage ventures', ''],
+    ['', 'Stage Manager', ''],
+    ['', 'Contabile', 'Ha già svolto un tirocinio in contabilità.'],
+    ['', 'Magazziniere', 'Posto a tempo pieno.'],
+    ['Tempo pieno', 'Magazziniere', ''],
+    ['', 'Tecnico della temperatura', 'Risposte tempestive e contemporaneamente precise.'],
+    ['', 'Responsabile reparto', 'Segui le persone e gli apprendisti/e Lernende del team.'],
+    ['', 'Infermiere reparto di medicina interna', ''],
+    ['', 'Physiotherapeut/in', 'Du unterstützt die Studierenden während ihres Praktikums.'],
+  ])('keeps %j / %j full-time', (raw, title, description) => {
+    expect(normalizeContract(raw, title, description)).toBe('full-time');
+  });
+
+  it.each([
+    ['', 'Stage in contabilità', '', 'internship'],
+    ['', 'Praktikum Marketing', '', 'internship'],
+    ['', 'Hochschulpraktikum HR', '', 'internship'],
+    ['', 'Lehrstelle Logistik EFZ', '', 'internship'],
+    ['', 'Apprendista panettiere AFC', '', 'internship'],
+    ['', 'Marketing', 'Offriamo uno stage di sei mesi.', 'internship'],
+    ['', 'Young Talent', 'Join our internship program.', 'internship'],
+    ['', 'Young Talent', 'Rejoignez notre programme de stage.', 'internship'],
+    ['', 'Bankeinstieg nach der Matura', 'Unser XY-Praktikum ist das Richtige für dich.', 'internship'],
+    ['Stagiaire', 'Comptabilité', '', 'internship'],
+    ['Tempo pieno', 'Tirocinio commessa', '', 'internship'],
+    ['INTERN', 'Assistant', '', 'internship'],
+    ['', 'Contabile', 'Contratto a tempo determinato.', 'temporary'],
+    ['', 'Contabile', 'Vertragsart: Temporär', 'temporary'],
+    ['FIXED_TERM', 'Assistant', '', 'temporary'],
+    ['Temporär', 'Monteur', '', 'temporary'],
+    ['Tempo parziale', 'Addetto vendite', '', 'part-time'],
+    ['', 'Consultant freelance', '', 'contract'],
+  ])('reads %j / %j / %j as %s', (raw, title, description, expected) => {
+    expect(normalizeContract(raw, title, description)).toBe(expected);
+  });
+});
