@@ -62,6 +62,22 @@ describe("active jobs fast-publish workflow", () => {
     expect(prepared.every((step) => !step["continue-on-error"])).toBe(true);
   });
 
+  it("opens an issue when a mass sitemap removal is blocked, and closes it on the first run under the cap", () => {
+    expect(read("scripts/publish-jobs-fast.mjs")).toContain("blocked_sitemap_removals=${result.blockedRemovals");
+    expect(workflow.jobs.publish.outputs.blocked_sitemap_removals)
+      .toBe("${{ steps.fast-publish.outputs.blocked_sitemap_removals }}");
+    const alarm = workflow.jobs["sitemap-removal-alarm"];
+    expect(alarm.needs).toBe("publish");
+    expect(alarm.permissions.issues).toBe("write");
+    const [open, close] = alarm.steps.filter((step: { run?: string }) => step.run?.includes("github-issue-creator.mjs"));
+    expect(open.if).toBe("env.BLOCKED != '0'");
+    expect(open.run).not.toContain("--resolve");
+    expect(close.if).toBe("env.BLOCKED == '0'");
+    expect(close.run).toContain("--resolve");
+    // The new jobs are still notified to Google: the alarm does not turn the publisher red.
+    expect(workflow.jobs["indexing-top-up"].needs).toBe("publish");
+  });
+
   it("queues the full deploy when a fast shard refuses a history-cap flatten", () => {
     const render = workflow.jobs.publish.steps.find(
       (step: { id?: string }) => step.id === "fast-publish",

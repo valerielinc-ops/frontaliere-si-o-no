@@ -1073,6 +1073,12 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
   );
 }
 
+// Runs without a fault removed 14 to 524 URLs; runs that computed other
+// addresses than the full deploy removed 4169 to 5449 (22-23 December 2026).
+// Above the cap nothing is removed: the next full deploy rewrites the sitemaps,
+// so a real mass closure waits for it at no risk.
+export const MAX_SITEMAP_REMOVALS_PER_RUN = 1000;
+
 export function assertFastJobSitemapTargets(paths) {
   for (const pathname of paths) {
     if (resolveEdgePushedFileEntry(pathname)?.producer !== "jobs-fast") {
@@ -1242,7 +1248,16 @@ export async function prepareSitemapUpdates(
     (count, locs) => count + locs.size,
     0,
   );
-  if (stalePublishedCount > 0) {
+  const removalsBlocked = stalePublishedCount > MAX_SITEMAP_REMOVALS_PER_RUN;
+  if (removalsBlocked) {
+    const sample = [...stalePublishedRemovals.values()].flatMap((locs) => [...locs]).slice(0, 5);
+    console.log(
+      `::error title=Job sitemap removals blocked::[jobs-fast] ${stalePublishedCount} removals are over the cap of ${MAX_SITEMAP_REMOVALS_PER_RUN}: none was made. Compare the lane addresses with the full deploy. Examples: ${sample.join(" ")}`,
+    );
+    stalePublishedRemovals.clear();
+    itRemovals.length = 0;
+    for (const changes of variants.values()) changes.removals = [];
+  } else if (stalePublishedCount > 0) {
     console.log(
       `[jobs-fast] live-sitemap stale detail cleanup=${stalePublishedCount}`,
     );
@@ -1342,7 +1357,11 @@ export async function prepareSitemapUpdates(
     updates.set(`/${filename}`, xml);
   }
   assertFastJobSitemapTargets(updates.keys());
-  return { ...writeSitemapPayloads(updates, sitemapDir), removalsByPath };
+  return {
+    ...writeSitemapPayloads(updates, sitemapDir),
+    removalsByPath,
+    blockedRemovals: removalsBlocked ? stalePublishedCount : 0,
+  };
 }
 
 function writeSitemapPayloads(updates, sitemapDir) {
@@ -2722,7 +2741,7 @@ export async function runJobsFastPublish({
     };
 
     if (dryRun) {
-      await prepareSitemaps(liveJobsSitemapBeforeRender);
+      const { blockedRemovals } = await prepareSitemaps(liveJobsSitemapBeforeRender);
       scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
       await prepareHubUpdates();
       stampScopePages();
@@ -2732,6 +2751,7 @@ export async function runJobsFastPublish({
       );
       return {
         outcome: "dry-run-clean",
+        blockedRemovals,
         offers: candidates.length,
         pages: outputPageCount,
       };
@@ -2913,6 +2933,7 @@ export async function runJobsFastPublish({
       );
       return {
         outcome: "published",
+        blockedRemovals: sitemapPayload.blockedRemovals,
         liveVerifiedOffers: stateRecords.filter(({ paths }) => paths.length > 0).length,
         offers: stateRecords.length,
         pages: outputPageCount,
@@ -2946,7 +2967,7 @@ if (
       if (process.env.GITHUB_OUTPUT)
         fs.appendFileSync(
           process.env.GITHUB_OUTPUT,
-          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\n`,
+          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\nblocked_sitemap_removals=${result.blockedRemovals ?? ''}\n`,
         );
       process.stdout.write(`[jobs-fast] result=${JSON.stringify(result)}\n`);
     })

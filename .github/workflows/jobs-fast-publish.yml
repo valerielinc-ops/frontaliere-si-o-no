@@ -33,6 +33,7 @@ jobs:
     environment: shard-secrets-overflow
     outputs:
       outcome: ${{ steps.fast-publish.outputs.outcome }}
+      blocked_sitemap_removals: ${{ steps.fast-publish.outputs.blocked_sitemap_removals }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -282,6 +283,56 @@ jobs:
       - name: Remove Firebase credentials
         if: always()
         run: rm -f "$RUNNER_TEMP/firebase-sa.json"
+
+  # The publisher adds the new jobs even when it refuses a mass removal, so the
+  # refusal needs its own signal: one issue, closed by the first run under the cap.
+  sitemap-removal-alarm:
+    needs: publish
+    if: needs.publish.outputs.outcome == 'published' && needs.publish.outputs.blocked_sitemap_removals != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      BLOCKED: ${{ needs.publish.outputs.blocked_sitemap_removals }}
+      ISSUE_TITLE: "[jobs-fast] rimozioni dalle sitemap annunci sospese"
+      RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout issue reporter
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: /scripts/lib/
+          sparse-checkout-cone-mode: false
+
+      - name: Report the blocked removals
+        if: env.BLOCKED != '0'
+        run: |
+          set -euo pipefail
+          node scripts/lib/github-issue-creator.mjs \
+            --title "$ISSUE_TITLE" \
+            --exact-title \
+            --description "La corsia veloce voleva togliere $BLOCKED URL dalle sitemap degli annunci, oltre il tetto di MAX_SITEMAP_REMOVALS_PER_RUN in scripts/publish-jobs-fast.mjs. Non ne ha tolto nessuno; gli annunci nuovi sono stati pubblicati.
+
+          Controlla se la corsia calcola gli stessi indirizzi del deploy completo: il log del run riporta cinque esempi. Se le chiusure sono vere, il prossimo deploy completo riscrive le sitemap.
+
+          Run: $RUN_URL" \
+            --priority 2 \
+            --label Bug \
+            --workflow "${{ github.workflow }}"
+
+      - name: Close the alarm after a run under the cap
+        if: env.BLOCKED == '0'
+        continue-on-error: true
+        run: |
+          node scripts/lib/github-issue-creator.mjs --resolve \
+            --title "$ISSUE_TITLE" \
+            --exact-title \
+            --workflow "${{ github.workflow }}" \
+            --run-url "$RUN_URL"
 
   indexing-top-up:
     needs: publish

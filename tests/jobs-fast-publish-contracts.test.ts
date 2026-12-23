@@ -19,6 +19,7 @@ import {
   normalizeJobHtmlForParity,
   prepareFastJobAssets,
   prepareOffloadedPages,
+  MAX_SITEMAP_REMOVALS_PER_RUN,
   prepareSitemapUpdates,
   publishPreparedFastBatch,
   previousJobSitemapEntriesToRemove,
@@ -462,6 +463,40 @@ describe("jobs fast-publish sitemap ownership", () => {
       expect(lookup(deOld)).toEqual([deNew]);
       expect(lookup(retired)).toEqual([]);
     });
+  });
+  it("removes nothing when the removals are over the cap, and still adds the new job", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const added = `${apex}/cerca-lavoro-zurigo/annuncio-nuovo/`;
+    const plan = async (retiredCount: number) => {
+      const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+      const retired = Array.from({ length: retiredCount }, (_, i) => `/cerca-lavoro-zurigo/annuncio-ritirato-${i}/`);
+      const root = `<?xml version="1.0"?><urlset>${retired.map((route) => `<url><loc>${apex}${route}</loc></url>`).join("")}</urlset>`;
+      try {
+        const result = await prepareSitemapUpdates(
+          { pages: [], sitemapEntries: [{ loc: added, urlEntry: ` <url><loc>${added}</loc></url>` }] },
+          // One retired page is also a path this lane published before.
+          temp, retired.slice(0, 1), new Map(), {}, new Set([added]), new Set([added]), root,
+          async () => '<?xml version="1.0"?><sitemapindex></sitemapindex>',
+        );
+        const xml = result.updates.get("/sitemap-jobs.xml");
+        expect(xml).toContain(added);
+        return { left: xml.split("annuncio-ritirato-").length - 1, blocked: result.blockedRemovals, recorded: result.removalsByPath.size };
+      } finally {
+        rmSync(temp, { recursive: true, force: true });
+      }
+    };
+    try {
+      expect(await plan(MAX_SITEMAP_REMOVALS_PER_RUN)).toEqual({ left: 0, blocked: 0, recorded: 1 });
+      expect(log.mock.calls.flat().join("\n")).not.toContain("::error");
+      const over = MAX_SITEMAP_REMOVALS_PER_RUN + 1;
+      expect(await plan(over)).toEqual({ left: over, blocked: over, recorded: 0 });
+      expect(log.mock.calls.flat().join("\n")).toContain("::error title=Job sitemap removals blocked::");
+      // Measured on 22-23 December 2026: sound runs up to 524, faulty ones from 4169.
+      expect(MAX_SITEMAP_REMOVALS_PER_RUN).toBeGreaterThan(524);
+      expect(MAX_SITEMAP_REMOVALS_PER_RUN).toBeLessThan(4169);
+    } finally {
+      log.mockRestore();
+    }
   });
   it("does not copy a Pages continuation loc into the edge root", async () => {
     const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
