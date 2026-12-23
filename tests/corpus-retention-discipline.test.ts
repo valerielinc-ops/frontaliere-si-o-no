@@ -185,6 +185,34 @@ describe('corpus retention discipline (#5330)', () => {
     ).toEqual([]);
   });
 
+  // After the peak a pinned corpus is not an OOM, but it sits under everything
+  // the build still has to emit (+875 MB from health-facilities to the end, run
+  // 51275876283). A loader releases it, or hands it to the plugin that does.
+  const HANDS_OVER: Record<string, { from: string; to: string; toFile: string }> = {
+    'legacyRedirectsPlugin.ts': {
+      from: 'legacy-redirects', to: 'job-orphan-bridge', toFile: 'jobOrphanBridgePlugin.ts',
+    },
+  };
+
+  it('leaves no loader pinning the corpus after the peak', () => {
+    const releases = (file: string): boolean => (
+      CALLS_RELEASE.test(stripComments(all.find((entry) => entry.file === file)?.source ?? '')));
+    expect(loaders.map(({ file }) => file).filter((file) => !releases(file)).sort())
+      .toEqual(Object.keys(HANDS_OVER));
+
+    const loaderIndices = loaders.flatMap(({ file, source }) => owningPlugins(file, source, all))
+      .map((name) => order.indexOf(name));
+    for (const [file, { from, to, toFile }] of Object.entries(HANDS_OVER)) {
+      const start = order.indexOf(from);
+      const end = order.indexOf(to);
+      expect(start, `${from} is not registered`).toBeGreaterThan(-1);
+      expect(end, `${to} must run after ${from}`).toBeGreaterThan(start);
+      expect(releases(toFile), `${toFile} must release what ${file} leaves cached`).toBe(true);
+      // The receiver is the last reader: one after it would pin the corpus again.
+      expect(loaderIndices.filter((index) => index > end)).toEqual([]);
+    }
+  });
+
   it('keeps the peak plugin itself off the shared cache', () => {
     // jobs-seo-pages parses data/jobs.json with its own readFileSync on
     // purpose: routing it through loadJobsJson would hand the 545 MB graph to

@@ -196,15 +196,89 @@ export interface SharedPathDeclaration {
 }
 
 /**
- * Module-scope state. Cleared per-build by {@link reset}.
- * `pathHistory` stores a single claim directly for the common no-collision
- * case, and promotes it to an array only when another distinct version is
- * recorded. End-of-build analysis walks the multi-version histories to find
- * collisions.
+ * First version of every claimed path, in columns.
+ *
+ * The build keeps one per output page until it ends (1.59 M in the IT leg). As
+ * an object holding a 40-character hash each took about 120 B more than a row
+ * here, on the heap that the expired sweep already fills. The whole SHA-1
+ * stays: it goes into the deploy manifest and decides collisions, so a shorter
+ * one would change the first and could hide the second.
  */
-type StoredClaimHistory = ClaimVersion | ClaimVersion[];
+const CLAIM_BLOCK_ROWS = 1 << 14;
+const HASH_BYTES = 20;
 
-const pathHistory = new Map<string, StoredClaimHistory>();
+class FirstClaimStore {
+  private blocks: Array<{ hashes: Buffer; sizes: Float64Array; timestamps: Float64Array; plugins: Uint32Array }> = [];
+  private pluginNames: string[] = [];
+  private pluginIds = new Map<string, number>();
+  private rows = 0;
+
+  /** Store one version and return its row. */
+  add(plugin: string, contentHash: string, size: number, timestamp: number): number {
+    const row = this.rows;
+    const at = row % CLAIM_BLOCK_ROWS;
+    if (at === 0) {
+      this.blocks.push({
+        hashes: Buffer.alloc(CLAIM_BLOCK_ROWS * HASH_BYTES),
+        sizes: new Float64Array(CLAIM_BLOCK_ROWS),
+        timestamps: new Float64Array(CLAIM_BLOCK_ROWS),
+        plugins: new Uint32Array(CLAIM_BLOCK_ROWS),
+      });
+    }
+    const block = this.blocks[this.blocks.length - 1];
+    let pluginId = this.pluginIds.get(plugin);
+    if (pluginId === undefined) {
+      pluginId = this.pluginNames.length;
+      this.pluginNames.push(plugin);
+      this.pluginIds.set(plugin, pluginId);
+    }
+    block.hashes.write(contentHash, at * HASH_BYTES, HASH_BYTES, 'hex');
+    block.sizes[at] = size;
+    block.timestamps[at] = timestamp;
+    block.plugins[at] = pluginId;
+    this.rows += 1;
+    return row;
+  }
+
+  contentHash(row: number): string {
+    const start = (row % CLAIM_BLOCK_ROWS) * HASH_BYTES;
+    return this.blockOf(row).hashes.toString('hex', start, start + HASH_BYTES);
+  }
+
+  version(row: number): ClaimVersion {
+    const block = this.blockOf(row);
+    const at = row % CLAIM_BLOCK_ROWS;
+    const plugin = this.pluginNames[block.plugins[at]];
+    return {
+      plugin,
+      callSite: lazyCallSite(plugin),
+      contentHash: this.contentHash(row),
+      size: block.sizes[at],
+      timestamp: block.timestamps[at],
+    };
+  }
+
+  clear(): void {
+    this.blocks = [];
+    this.pluginNames = [];
+    this.pluginIds.clear();
+    this.rows = 0;
+  }
+
+  private blockOf(row: number) {
+    return this.blocks[Math.floor(row / CLAIM_BLOCK_ROWS)];
+  }
+}
+
+/**
+ * Module-scope state. Cleared per-build by {@link reset}.
+ * `pathHistory` maps a claimed path to its row in `firstClaims`; the few paths
+ * claimed again with other content keep those later versions in `laterClaims`.
+ * End-of-build analysis walks the multi-version histories to find collisions.
+ */
+const pathHistory = new Map<string, number>();
+const firstClaims = new FirstClaimStore();
+const laterClaims = new Map<string, ClaimVersion[]>();
 // A job alias redirect is deliberately an origin 404 so the locale-router
 // Worker can issue the permanent redirect. Reserve its page output without
 // claiming HTML content: collector and direct compatibility writers must not
@@ -258,13 +332,13 @@ function claimedDirectoryIndex(dirPath: string): string | undefined {
     : undefined;
 }
 
-function asVersionList(history: StoredClaimHistory): readonly ClaimVersion[] {
-  return Array.isArray(history) ? history : [history];
+function versionsOf(filePath: string, firstRow: number): readonly ClaimVersion[] {
+  return [firstClaims.version(firstRow), ...(laterClaims.get(filePath) ?? [])];
 }
 
 function* pathHistoryEntries(): Generator<[string, readonly ClaimVersion[]]> {
-  for (const [filePath, history] of pathHistory) {
-    yield [filePath, asVersionList(history)] as [string, readonly ClaimVersion[]];
+  for (const [filePath, firstRow] of pathHistory) {
+    yield [filePath, versionsOf(filePath, firstRow)] as [string, readonly ClaimVersion[]];
   }
 }
 
@@ -273,8 +347,8 @@ const pathHistoryView: ReadonlyMap<string, readonly ClaimVersion[]> = {
     return pathHistory.size;
   },
   get(filePath) {
-    const history = pathHistory.get(filePath);
-    return history === undefined ? undefined : asVersionList(history);
+    const firstRow = pathHistory.get(filePath);
+    return firstRow === undefined ? undefined : versionsOf(filePath, firstRow);
   },
   has(filePath) {
     return pathHistory.has(filePath);
@@ -284,7 +358,7 @@ const pathHistoryView: ReadonlyMap<string, readonly ClaimVersion[]> = {
     return pathHistory.keys();
   },
   *values() {
-    for (const history of pathHistory.values()) yield asVersionList(history);
+    for (const [, versions] of pathHistoryEntries()) yield versions;
   },
   forEach(callbackfn, thisArg) {
     for (const [filePath, history] of pathHistoryEntries()) {
@@ -588,43 +662,38 @@ export function claim(claimPath: string, plugin: string, content: string): Claim
   rememberOutputPathShape(claimPath);
 
   const contentHash = hashContent(content);
-  const history = pathHistory.get(claimPath);
+  const firstRow = pathHistory.get(claimPath);
   // Avoid retaining a stack frame for every ordinary claim. The concrete
   // caller is still captured on the collision branch below, where the
   // diagnostic needs it.
-  const newVersion = (): ClaimVersion => ({
-    plugin,
-    callSite: lazyCallSite(plugin),
-    contentHash,
-    size: Buffer.byteLength(content, 'utf-8'),
-    timestamp: Date.now() - buildStartMs,
-  });
+  const size = (): number => Buffer.byteLength(content, 'utf-8');
+  const timestamp = (): number => Date.now() - buildStartMs;
+  const recordLaterVersion = (): void => {
+    const version = { plugin, callSite: lazyCallSite(plugin), contentHash, size: size(), timestamp: timestamp() };
+    const later = laterClaims.get(claimPath);
+    if (later) later.push(version);
+    else laterClaims.set(claimPath, [version]);
+  };
 
-  if (!history) {
-    pathHistory.set(claimPath, newVersion());
+  if (firstRow === undefined) {
+    pathHistory.set(claimPath, firstClaims.add(plugin, contentHash, size(), timestamp()));
     maybeDumpContent(contentHash, content);
     return 'allow-write';
   }
-
-  const versions = Array.isArray(history) ? history : [history];
 
   // Idempotent: this exact content has already been written for this path
   // (by ANY plugin, at ANY prior time). Common, harmless, and silent.
   // We accept "saw this content before" rather than "matches the latest"
   // because plugin loops sometimes oscillate between equivalent renders.
-  for (let i = 0; i < versions.length; i += 1) {
-    if (versions[i].contentHash === contentHash) {
-      return 'skip-write';
-    }
-  }
+  if (firstClaims.contentHash(firstRow) === contentHash) return 'skip-write';
+  if (laterClaims.get(claimPath)?.some((version) => version.contentHash === contentHash)) return 'skip-write';
 
   // Declared shared path: the named winner appends a new version (and overwrites
   // on disk via last-writer-wins); everyone else stays out (skip-write).
   const decl = findSharedPathDeclaration(claimPath);
   if (decl) {
     if (decl.winner === plugin) {
-      if (Array.isArray(history)) history.push(newVersion());
-      else pathHistory.set(claimPath, [history, newVersion()]);
+      recordLaterVersion();
       maybeDumpContent(contentHash, content);
       return 'allow-write';
     }
@@ -635,7 +704,7 @@ export function claim(claimPath: string, plugin: string, content: string): Claim
   // declaration. Record the new version so end-of-build analysis can compare
   // it against prior versions; whether the build aborts depends on mode.
   if (currentMode() === 'throw') {
-    const previous = versions[versions.length - 1];
+    const previous = laterClaims.get(claimPath)?.at(-1) ?? firstClaims.version(firstRow);
     const record: CollisionRecord = {
       path: claimPath,
       first: { plugin: previous.plugin, callSite: previous.callSite, contentHash: previous.contentHash },
@@ -647,8 +716,7 @@ export function claim(claimPath: string, plugin: string, content: string): Claim
   // report mode: append the new version, dump its content for analysis,
   // and let the parallel flush race normally (last-writer-wins on disk).
   // We surface every collision at end-of-build, not just the first.
-  if (Array.isArray(history)) history.push(newVersion());
-  else pathHistory.set(claimPath, [history, newVersion()]);
+  recordLaterVersion();
   maybeDumpContent(contentHash, content);
   return 'allow-write';
 }
@@ -713,6 +781,8 @@ export function declareSharedPath(decl: SharedPathDeclaration): void {
  */
 export function reset(): void {
   pathHistory.clear();
+  firstClaims.clear();
+  laterClaims.clear();
   jobAliasRedirectDirs.clear();
   jobAliasRedirectOutputPaths.clear();
   retainedJobBridgeOutputPaths.clear();
@@ -776,15 +846,17 @@ export function getClaimedPaths(): IterableIterator<string> {
 
 /** Latest version for one path without allocating a compatibility history array. */
 export function getLatestClaimVersion(filePath: string): ClaimVersion | undefined {
-  const history = pathHistory.get(filePath);
-  if (!history) return undefined;
-  return Array.isArray(history) ? history[history.length - 1] : history;
+  const firstRow = pathHistory.get(filePath);
+  if (firstRow === undefined) return undefined;
+  return laterClaims.get(filePath)?.at(-1) ?? firstClaims.version(firstRow);
 }
 
 /** Iterate only the paths with multiple recorded versions. */
 export function* getCollidingPathHistories(): Generator<[string, readonly ClaimVersion[]]> {
-  for (const [filePath, history] of pathHistory) {
-    if (Array.isArray(history)) yield [filePath, history];
+  if (laterClaims.size === 0) return;
+  // In claim order, which is the order of the collision report.
+  for (const [filePath, firstRow] of pathHistory) {
+    if (laterClaims.has(filePath)) yield [filePath, versionsOf(filePath, firstRow)];
   }
 }
 
