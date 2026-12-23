@@ -61,7 +61,7 @@ const ORDINAL_NOUN: Record<JobTitleLocale, string> = { it: 'annuncio', en: 'list
 
 /** «80%», «60-100%», or '' for a full-time or unstated workload. */
 function workload(text: string): string {
-  const match = /(?<!\d)(\d{2,3})(?:\s*%?\s*[_–—-]\s*(\d{2,3}))?\s*%/.exec(text);
+  const match = /(?:^|\D)(\d{2,3})(?:\s*%?\s*[_–—-]\s*(\d{2,3}))?\s*%/.exec(text);
   if (!match) return '';
   const low = Number(match[1]);
   const high = match[2] ? Number(match[2]) : low;

@@ -676,9 +676,11 @@ function leanRole(role: string): string {
 const ROLE_HEAD_MIN_CHARS = 15;
 /** The role up to where its office, unit or second sentence starts, or ''. */
 function roleHead(role: string): string {
-  const at = role.slice(ROLE_HEAD_MIN_CHARS)
-    .search(/,\s|\s[–—|-]\s|(?<!\d)\.\s+\p{Lu}|\s(?:presso|bei|beim|chez|auprès|at)\s/u);
-  return at < 0 ? '' : closedPhrase(role.slice(0, ROLE_HEAD_MIN_CHARS + at));
+  // No lookbehind (older Safari cannot parse it): the character before a full
+  // stop is matched and kept, so «am 1. Mai» stays whole.
+  const found = /,\s|\s[–—|-]\s|(^|\D)\.\s+\p{Lu}|\s(?:presso|bei|beim|chez|auprès|at)\s/u
+    .exec(role.slice(ROLE_HEAD_MIN_CHARS));
+  return found ? closedPhrase(role.slice(0, ROLE_HEAD_MIN_CHARS + found.index + (found[1]?.length ?? 0))) : '';
 }
 
 /** A lowercase German word, or an Italian or French adjective that comes first: the noun is still missing. */
