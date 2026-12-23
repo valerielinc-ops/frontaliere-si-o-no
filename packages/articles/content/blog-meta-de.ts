@@ -10591,7 +10591,7 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.mercato-lavoro-ticino-frontalieri.excerpt': 'Sie suchen eine Anstellung im Tessin als Grenzgänger? Entdecken Sie die Steuervorteile, die Verfahren für die G-Bewilligung und wie Sie sich auf dem Tessiner Arbeitsmarkt orientieren können.',
     'blog.article.mercato-lavoro-ticino-frontalieri.imageAlt': 'Fachkraft in Luganos Geschäftsviertel, wirtschaftliches Zentrum des Tessins',
     'blog.article.frontaliere-tasse-single-2026.title': 'Grenzgängerbesteuerung 2026: Praxisleitfaden für Singles',
-    'blog.article.frontaliere-tasse-single-2026.excerpt': 'Neues Abkommen 2024, Quellensteuer, Selbstbehalte € 10.000, AHV/BVG, KVG: Alles, was Sie über die Besteuerung eines alleinstehenden Grenzgängers wissen müssen.',
+    'blog.article.frontaliere-tasse-single-2026.excerpt': 'Ledig 2026: Alte Grenzgänger zahlen nur in der Schweiz, neue 80 % Quellensteuer und deklarieren in Italien mit 10’000 Euro Freibetrag.',
     'blog.article.frontaliere-tasse-single-2026.imageAlt': 'Blick auf den Luganer See mit Schweizer-italienischen Grenzbergen, Symbol der Tessiner Grenzregion.',
     'blog.article.busta-paga-frontalieri-netto-nuovo-accordo.title': 'Lohnabrechnung Grenzgänger 2026: Realnetto und Neue Vereinbarung',
     'blog.article.busta-paga-frontalieri-netto-nuovo-accordo.excerpt': 'Wie das Netto aus der Schweizer Lohnabrechnung gebildet wird. Quellensteuer, AHV, BVG, Befreiung 10\'000 von der Neuen Grenzgängervereinbarung und Verfahren 730 in Italien.',

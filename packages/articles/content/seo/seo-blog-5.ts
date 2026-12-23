@@ -76338,16 +76338,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-tasse-single-2026': {
     title: 'Tassazione frontalieri 2026: guida pratica per single',
-    description: 'Nuovo accordo 2024, imposta alla fonte Svizzera, franchigie €10.000, AVS/LPP, LAMal: guida fiscale completa per frontalieri single Italia-Svizzera.',
+    description: 'Single nel 2026: il vecchio frontaliere paga solo in Svizzera, il nuovo paga l’80% alla fonte e dichiara in Italia con 10.000 euro di franchigia.',
     keywords: 'frontalieri, ticino, svizzera, italia, tassazione, pratica, single, nuovo',
     ogTitle: 'Tassazione frontalieri 2026: guida per single',
-    ogDescription: 'Scopri come funziona la tassazione per frontalieri single nel 2026: imposta alla fonte, franchigie, credito d\'imposta, contributi AVS/LPP e diritti LAMal. Guida pratica con checklist operativa e FAQ.',
+    ogDescription: 'Single nel 2026: il vecchio frontaliere paga solo in Svizzera, il nuovo paga l’80% alla fonte e dichiara in Italia con 10.000 euro di franchigia.',
     canonicalPath: '/articoli-frontaliere/frontaliere-tasse-single-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Tassazione frontalieri 2026: guida pratica per single",
-      "description": "Nuovo accordo 2024, imposta alla fonte Svizzera, franchigie €10.000, AVS/LPP, LAMal: guida fiscale completa per frontalieri single Italia-Svizzera.",
+      "description": "Single nel 2026: il vecchio frontaliere paga solo in Svizzera, il nuovo paga l’80% alla fonte e dichiara in Italia con 10.000 euro di franchigia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -76361,7 +76361,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Veduta del Lago Lugano con le montagne della frontiera svizzero-italiana, simbolo della regione transfrontaliera ticinese."
       },
       "datePublished": "2026-08-23T16:14:41+00:00",
-      "dateModified": "2026-08-23T16:14:41+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",

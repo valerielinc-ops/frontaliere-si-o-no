@@ -10594,7 +10594,7 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.mercato-lavoro-ticino-frontalieri.excerpt': 'Vous cherchez un emploi au Tessin en tant que frontalier ? Découvrez les avantages fiscaux, les procédures de permis G et comment vous orienter sur le marché du travail tessinois.',
     'blog.article.mercato-lavoro-ticino-frontalieri.imageAlt': 'Professionnel dans le quartier d\'affaires de Lugano, centre économique du Tessin',
     'blog.article.frontaliere-tasse-single-2026.title': 'Taxation des frontaliers 2026 : guide pratique pour célibataires',
-    'blog.article.frontaliere-tasse-single-2026.excerpt': 'Nouvel accord 2024, impôt à la source, franchises € 10.000, AVS/LPP, LAMal : tout ce qu\'il faut savoir sur la taxation d\'un frontalier célibataire.',
+    'blog.article.frontaliere-tasse-single-2026.excerpt': 'Célibataire en 2026 : l’ancien frontalier paie seulement en Suisse, le nouveau 80 % à la source puis déclare en Italie avec 10 000 euros d’abattement.',
     'blog.article.frontaliere-tasse-single-2026.imageAlt': 'Vue du lac de Lugano avec les montagnes frontalières suisse-italiennes, symbole de la région transfrontalière du Tessin.',
     'blog.article.busta-paga-frontalieri-netto-nuovo-accordo.title': 'Bulletin de paie frontaliers 2026 : net réel et nouvel accord',
     'blog.article.busta-paga-frontalieri-netto-nuovo-accordo.excerpt': 'Comment se forme le net de la paie suisse. Impôt à la source, AVS, LPP, exonération 10\'000 du Nouvel Accord Frontalier et procédure 730 en Italie.',

@@ -10593,7 +10593,7 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.mercato-lavoro-ticino-frontalieri.excerpt': 'Cercate impiego in Ticino da frontaliere? Scoprite i vantaggi fiscali, le procedure per il permesso G e come orientarvi nel mercato del lavoro ticinese.',
     'blog.article.mercato-lavoro-ticino-frontalieri.imageAlt': 'Professionista in Lugano, distretto economico ticinese, con uffici e lago sullo sfondo',
     'blog.article.frontaliere-tasse-single-2026.title': 'Tassazione frontalieri 2026: guida pratica per single',
-    'blog.article.frontaliere-tasse-single-2026.excerpt': 'Nuovo accordo 2024, imposta alla fonte, franchigie €10.000, AVS/LPP, LAMal: tutto ciò che serve sapere sulla tassazione di un frontaliere single.',
+    'blog.article.frontaliere-tasse-single-2026.excerpt': 'Single nel 2026: il vecchio frontaliere paga solo in Svizzera, il nuovo paga l’80% alla fonte e dichiara in Italia con 10.000 euro di franchigia.',
     'blog.article.frontaliere-tasse-single-2026.imageAlt': 'Veduta del Lago Lugano con le montagne della frontiera svizzero-italiana, simbolo della regione transfrontaliera ticinese.',
     'blog.article.busta-paga-frontalieri-netto-nuovo-accordo.title': 'Busta paga frontalieri 2026: netto reale e Nuovo Accordo',
     'blog.article.busta-paga-frontalieri-netto-nuovo-accordo.excerpt': 'Come si forma il netto dalla busta paga svizzera. Imposta alla fonte, AVS, LPP, esenzione 10\'000 dal Nuovo Accordo Frontalieri e procedura 730 in Italia.',
