@@ -46,7 +46,8 @@ export function linkedinUploadParts(instructions, byteLength) {
       throw new VideoApiError('Endpoint di upload LinkedIn inatteso');
     }
     if (url.origin !== 'https://www.linkedin.com' || url.username || url.password || url.hash
-        || !/^\/dms-uploads\/[^/]+\/uploadedVideo$/u.test(url.pathname)) {
+        // Seen on 2026-12-23: /dms-uploads/mp/v2/<id>/uploadedVideo/<id>. The host is what keeps the upload at LinkedIn.
+        || !/^\/dms-uploads(?:\/[^/]+)+\/uploadedVideo(?:\/[^/]+)*$/u.test(url.pathname)) {
       throw Object.assign(new VideoApiError('Endpoint di upload LinkedIn inatteso'), { detail: urlShape(uploadUrl) });
     }
     // LinkedIn può indicare la fine del blocco da 4 MiB anche quando
