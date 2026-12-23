@@ -166,8 +166,12 @@ interface Copy {
   /** `<title>` candidates, longest first; `role` capitalised, `sentenceRole` not. */
   titles: (role: string, sentenceRole: string, city: string, count: number) => string[];
   metaDesc: (count: number, role: string, city: string) => string;
-  /** Openings of the same profession in the canton, outside this city. */
-  restOfCanton: (role: string, city: string, others: number) => string;
+  /**
+   * Listings of the profession in the whole canton, reposts counted. Never a
+   * difference with the city figure: neighbourhoods fall outside it.
+   * `twoBasel` when the count merges BS and BL.
+   */
+  cantonTotal: (role: string, count: number, twoBasel: boolean) => string;
   /** How to read the offer list; `role` is the in-sentence form. */
   listNote: (role: string, city: string) => string;
   /** Added under a list of fewer than SHORT_LIST_BELOW offers. */
@@ -191,11 +195,11 @@ const COPY: Record<ProfessionLocale, Copy> = {
       return [`${r} a ${c}: ${count} di lavoro`, `${r} a ${c}: ${count}`, `${r} a ${c}`];
     },
     metaDesc: (n, r, c) => `${n === 1 ? '1 offerta' : `${n} offerte`} per ${r} a ${c}: datori reali, fonti salariali e candidatura diretta. Aggiornato ogni giorno.`,
-    restOfCanton: (r, c, n) => {
-      if (n === 0) return `Nel resto del cantone oggi non risultano altre offerte attive per ${r}.`;
+    cantonTotal: (r, n, twoBasel) => {
+      const where = twoBasel ? 'Nei due cantoni di Basilea' : 'Nell’intero cantone';
       return n === 1
-        ? `Nel cantone c’è anche un’altra offerta attiva per ${r} fuori da ${c}.`
-        : `Nel cantone ci sono anche altre ${n} offerte attive per ${r} fuori da ${c}.`;
+        ? `${where} c’è un solo annuncio attivo per ${r}.`
+        : `${where} gli annunci attivi per ${r} sono ${n}, comprese le ripubblicazioni.`;
     },
     listNote: (r, c) => `L’elenco raccoglie gli annunci attivi per ${r} a ${c}: data di pubblicazione, contratto e stipendio compaiono solo quando l’annuncio li dichiara, e lo stesso ruolo ripubblicato dallo stesso datore nella stessa località è mostrato una volta sola. Ogni riga apre la scheda con il testo dell’annuncio e il modo per candidarsi.`,
     fewOffers: 'Con poche offerte conviene attivare l’avviso, per sapere quando ne escono di nuove.',
@@ -216,9 +220,12 @@ const COPY: Record<ProfessionLocale, Copy> = {
       return [`${r} ${jobs} in ${c}: ${n === 1 ? '1 opening' : `${n} openings`}`, `${r} ${jobs} in ${c} (${n})`, `${r} ${jobs} in ${c}`];
     },
     metaDesc: (n, r, c) => `${n} ${r} ${n === 1 ? 'opening' : 'openings'} in ${c}: real employers, salary sources and direct apply. Updated daily.`,
-    restOfCanton: (r, c, n) => (n === 0
-      ? `No other active ${r} openings are listed elsewhere in the canton today.`
-      : `The rest of the canton has ${n} more active ${r} ${n === 1 ? 'opening' : 'openings'} outside ${c}.`),
+    cantonTotal: (r, n, twoBasel) => {
+      const where = twoBasel ? 'Across the two Basel cantons' : 'Across the whole canton';
+      return n === 1
+        ? `${where} there is only one active ${r} listing.`
+        : `${where} there are ${n} active ${r} listings, reposts included.`;
+    },
     listNote: (r, c) => `This list gathers the active ${r} listings in ${c}: publication date, contract type and salary appear only when the listing states them, and a role reposted by the same employer in the same place is shown once. Each row opens the full listing with its description and a way to apply.`,
     fewOffers: 'With only a few openings, turn on the new-job alert to hear when others are published.',
   },
@@ -238,10 +245,11 @@ const COPY: Record<ProfessionLocale, Copy> = {
       return [`${r} ${jobs} in ${c}: ${n === 1 ? '1 offene Stelle' : `${n} offene Stellen`}`, `${r} ${jobs} in ${c} (${n})`, `${r} ${jobs} in ${c}`];
     },
     metaDesc: (n, r, c) => `${n} ${r}-${n === 1 ? 'Stelle' : 'Stellen'} in ${c}: echte Arbeitgeber, Lohnquellen und Direktbewerbung. Täglich aktualisiert.`,
-    restOfCanton: (r, c, n) => {
-      if (n === 0) return `Im übrigen Kanton sind heute keine weiteren aktiven Stellen als ${r} ausgeschrieben.`;
-      const more = n === 1 ? 'eine weitere aktive Stelle' : `${n} weitere aktive Stellen`;
-      return `Im übrigen Kanton gibt es ausserhalb von ${c} ${more} als ${r}.`;
+    cantonTotal: (r, n, twoBasel) => {
+      const where = twoBasel ? 'In den beiden Basler Kantonen' : 'Im ganzen Kanton';
+      return n === 1
+        ? `${where} gibt es nur ein aktives Inserat als ${r}.`
+        : `${where} gibt es ${n} aktive Inserate als ${r}, erneute Ausschreibungen mitgezählt.`;
     },
     listNote: (r, c) => `Die Liste sammelt die aktiven Stellen als ${r} in ${c}: Veröffentlichungsdatum, Vertragsart und Lohn erscheinen nur, wenn das Inserat sie nennt, und eine Stelle, die derselbe Arbeitgeber am selben Ort erneut ausschreibt, wird nur einmal gezeigt. Jede Zeile öffnet das Inserat mit Beschreibung und Bewerbungsmöglichkeit.`,
     fewOffers: 'Bei wenigen Stellen lohnt sich die Benachrichtigung, damit Sie neue Inserate nicht verpassen.',
@@ -259,9 +267,12 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbTicino: 'Tessin',
     titles: (_r, s, c, n) => [`Emploi ${s} à ${c} : ${n === 1 ? '1 offre' : `${n} offres`}`, `Emploi ${s} à ${c} (${n})`, `Emploi ${s} à ${c}`],
     metaDesc: (n, r, c) => `${n} ${n === 1 ? 'offre' : 'offres'} ${r} à ${c} : employeurs réels, sources salariales et candidature directe. Mis à jour chaque jour.`,
-    restOfCanton: (r, c, n) => (n === 0
-      ? `Aucune autre offre active pour ${r} n’est publiée ailleurs dans le canton aujourd’hui.`
-      : `Ailleurs dans le canton, hors de ${c}, on compte aussi ${n} ${n === 1 ? 'autre offre active' : 'autres offres actives'} pour ${r}.`),
+    cantonTotal: (r, n, twoBasel) => {
+      const where = twoBasel ? 'Dans les deux cantons de Bâle' : 'Dans l’ensemble du canton';
+      return n === 1
+        ? `${where}, on compte une seule annonce active pour ${r}.`
+        : `${where}, on compte ${n} annonces actives pour ${r}, republications comprises.`;
+    },
     listNote: (r, c) => `La liste réunit les offres actives pour ${r} à ${c} : date de publication, contrat et salaire n’apparaissent que si l’annonce les indique, et un poste republié par le même employeur au même endroit n’est affiché qu’une fois. Chaque ligne ouvre l’annonce avec sa description et le moyen de postuler.`,
     fewOffers: 'Quand les offres sont rares, activez l’alerte pour savoir quand de nouvelles paraissent.',
   },
@@ -477,7 +488,7 @@ export function renderProfessionCityPage(opts: {
   const professionCityInlineAd = adSlotHtml('ARTICLE_INLINE_MOBILE');
 
   const note = [
-    cantonCount === undefined ? '' : c.restOfCanton(sentenceRole, cityDisplay, Math.max(0, cantonCount - total)),
+    cantonCount ? c.cantonTotal(sentenceRole, cantonCount, def.cantonUrlKey === 'BASILEA') : '',
     c.listNote(sentenceRole, cityDisplay),
     total < SHORT_LIST_BELOW ? c.fewOffers : '',
   ].filter(Boolean).join(' ');
