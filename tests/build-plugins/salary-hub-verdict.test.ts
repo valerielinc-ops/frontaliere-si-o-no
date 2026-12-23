@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { compareNet, generatePageHtml, withholdingRates } from '@/build-plugins/salaryHubContent';
 import { EVERGREEN_ARTICLES, progressionFigures } from '@/build-plugins/salaryHubArticles';
 import { buildTierGroupsForLocale } from '@/build-plugins/salaryHubIndex';
@@ -6,6 +6,9 @@ import { italianPercent } from '@/build-plugins/shared/italianPercent';
 import { calculateSimulation } from '@/services/calculationService';
 import { generateAllScenarios, scenarioToInputs, type SalaryHubScenario } from '@/build-plugins/salaryHubScenarios';
 import type { SimulationResult } from '@/types';
+
+// Cifre attese scritte per la tariffa 2026: la build dei test resta su quell'anno.
+vi.mock('@/build-plugins/shared/buildTariffYear', () => ({ BUILD_TARIFF_YEAR: 2026 }));
 
 const result = (chNet: number, itNet: number): SimulationResult =>
   ({

@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { HOWTO_TRANSLATIONS } from '@/services/seo/howto-translations';
 import { withholdingRateExamplesIt } from '../build-plugins/staticPagesPlugin';
 import { ticinoTariffRateForMonthly } from '@/services/withholdingTariffTi';
 import { findFiscalFactIssues } from '../scripts/ci/lib/fiscalFactRules.mjs';
+
+// Cifre attese scritte per la tariffa 2026: la build dei test resta su quell'anno.
+vi.mock('@/build-plugins/shared/buildTariffYear', () => ({ BUILD_TARIFF_YEAR: 2026 }));
 
 const read = (rel: string) => readFileSync(rel, 'utf8');
 

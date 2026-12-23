@@ -39,6 +39,7 @@ vi.mock('@/services/firestoreService', () => ({
 import { useSimulationState, SEO_LANDING_PRESETS } from '@/hooks/useSimulationState';
 import { Analytics, unlockAchievement } from '@/services/analyticsProxy';
 import { DEFAULT_INPUTS } from '@/constants';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import * as urlStateService from '@/services/urlStateService';
 
 describe('useSimulationState', () => {
@@ -118,7 +119,7 @@ describe('useSimulationState', () => {
         await result.current.handleCalculate();
       });
 
-      expect(mockCalculateSimulation).toHaveBeenCalledWith(result.current.inputs);
+      expect(mockCalculateSimulation).toHaveBeenCalledWith({ ...result.current.inputs, ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear() });
       expect(result.current.result).toBeTruthy();
       expect((result.current.result as any)?.netIncomeCH).toBe(50000);
       expect(unlockAchievement).toHaveBeenCalledWith('first_simulation');

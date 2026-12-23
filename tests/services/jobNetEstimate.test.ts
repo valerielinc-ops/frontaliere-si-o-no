@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { estimateJobNetSalary } from '@/services/jobNetEstimate';
 import { calculateSimulation } from '@/services/calculationService';
 import { DEFAULT_INPUTS } from '@/constants';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 
 // jobNetEstimate is the single source of truth for the job board's "netto
 // stimato" widget (issue #4307). It must reuse calculateSimulation exactly —
@@ -27,7 +28,7 @@ describe('estimateJobNetSalary', () => {
     expect(estimate!.frontaliere.max).toBeNull();
     expect(estimate!.resident.max).toBeNull();
 
-    const direct = calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: salary });
+    const direct = calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: salary, ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear() });
     expect(estimate!.frontaliere.min).toBe(Math.round(direct.itResident.netIncomeMonthly));
     expect(estimate!.resident.min).toBe(Math.round(direct.chResident.netIncomeMonthly));
   });
@@ -45,8 +46,8 @@ describe('estimateJobNetSalary', () => {
     expect(estimate!.frontaliere.max!).toBeGreaterThan(estimate!.frontaliere.min);
     expect(estimate!.resident.max!).toBeGreaterThan(estimate!.resident.min);
 
-    const directMin = calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: min });
-    const directMax = calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: max });
+    const directMin = calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: min, ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear() });
+    const directMax = calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: max, ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear() });
     expect(estimate!.frontaliere.min).toBe(Math.round(directMin.itResident.netIncomeMonthly));
     expect(estimate!.frontaliere.max).toBe(Math.round(directMax.itResident.netIncomeMonthly));
     expect(estimate!.resident.min).toBe(Math.round(directMin.chResident.netIncomeMonthly));
