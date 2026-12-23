@@ -3,14 +3,17 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  rewriteActiveBridgeHtml,
   rewriteActiveJobHtml,
   type ActiveJobReuseFragments,
 } from '../../build-plugins/jobsSeoPagesPlugin';
 import { renderExpiredRelatedJobsHtml } from '../../build-plugins/shared/expiredRelatedJobsHtml';
 import { minifyHtml } from '../../build-plugins/shared/htmlMinify';
 import {
+  collectJobsSeoRenderDataFiles,
+  collectSourceModuleFiles,
+  computeJobsSeoRenderDataDigest,
   createJobsSeoHtmlReuse,
+  JOBS_SEO_FINGERPRINT_INERT_MODULES,
   jobsSeoProbeShapeHints,
   jobsSeoProbeStratum,
   jobsSeoReuseProbePath,
@@ -20,10 +23,17 @@ import {
   buildActiveJobPageInput,
   buildActiveJobPageReuseInput,
   buildExpiredSoftLandingPageInput,
+  computeInputHash,
   IncrementalManifest,
   releaseIncrementalManifestState,
 } from '../../build-plugins/shared/incrementalManifest.mjs';
-import { buildCompanyOrganization, hasKnownEmployerProfile } from '../../build-plugins/shared/jobPostingSchema';
+import {
+  buildCompanyOrganization,
+  hasKnownEmployerProfile,
+  resolveJobPostingValidThrough,
+  resolveOpenActiveJobPostingValidThrough,
+  resolveReuseEmissionClock,
+} from '../../build-plugins/shared/jobPostingSchema';
 import { buildSlimSeed } from '../../build-plugins/shared/slimJobIndex';
 
 /**
@@ -238,6 +248,7 @@ describe('expired page inputs: one build that reuses, one that renders', () => {
     ['the fallback description moved', { renderedDescription: 'Neue Beschreibung' }],
     ['a ledger title switched a section off', { ledgerTitled: true }],
     ['the employer profile appeared', { employerProfileKnown: true }],
+    ['a postal-code or canton table changed', { renderDataDigest: 'tables-2' }],
   ])('renders the page again when %s', async (_name, overrides) => {
     expect(await secondBuild(
       'expired-soft-landing',
@@ -289,8 +300,10 @@ describe('active page inputs: one build that reuses, one that renders', () => {
   })}</script>`;
   const activePage = (options: {
     title?: string; feed?: string; day?: string; job?: Record<string, unknown>; employerProfileKnown?: boolean;
+    logo?: string; relatedLogo?: string; renderDataDigest?: string;
   } = {}): Page => {
     const { title = 'Infermiere - Test AG', feed = 'feed 1', day = '2027-01-20', job = baseJob, employerProfileKnown = false } = options;
+    const { logo = '/images/logos/test.svg', relatedLogo = '/images/logos/altra.svg', renderDataDigest = 'tables-1' } = options;
     const input = buildActiveJobPageInput({
       job,
       locale: 'it',
@@ -301,6 +314,9 @@ describe('active page inputs: one build that reuses, one that renders', () => {
       relatedArticlesHtml: feed,
       title,
       employerProfileKnown,
+      logoUrls: [logo, relatedLogo],
+      renderDataDigest,
+      validThrough: `${day}T00:00:00.000Z`,
       renderDateBucket: day,
     } as Parameters<typeof buildActiveJobPageInput>[0]);
     const fragments: ActiveJobReuseFragments = {
@@ -316,7 +332,7 @@ describe('active page inputs: one build that reuses, one that renders', () => {
     return {
       path: '/cerca-lavoro-ticino/infermiere/',
       html: `<html><head><title>${title}</title>${marker('job-posting', posting(day))}`
-        + `<script>window.__JOB_SEED__=${seedJson(job)};</script></head><body>${employerProfileKnown ? 'profile' : ''}`
+        + `<script>window.__JOB_SEED__=${seedJson(job)};</script></head><body>${employerProfileKnown ? 'profile' : ''}<img src="${logo}"><img src="${relatedLogo}">${renderDataDigest}`
         + `${marker('hero-badges', `badges ${day}`)}${marker('mobile-action', `action ${day}`)}${marker('recent-articles', feed)}</body></html>`,
       input,
       reuseInput: buildActiveJobPageReuseInput(input),
@@ -335,6 +351,10 @@ describe('active page inputs: one build that reuses, one that renders', () => {
   it.each([
     ['another job of the locale changed its composed title', { title: 'Infermiere · rif. 1a2b' }],
     ['the employer profile appeared', { employerProfileKnown: true }],
+    // The manifest changes without touching any job record.
+    ['its own logo changed in the manifest', { logo: '/images/logos/test-2026.svg' }],
+    ['the logo of a related card changed in the manifest', { relatedLogo: '/images/logos/altra-2026.svg' }],
+    ['a postal-code or canton table changed', { renderDataDigest: 'tables-2' }],
   ])('renders the page again when %s', async (_name, options) => {
     expect(await secondBuild('active-job', 'active', activePage(), activePage(options))).toBe('render');
   });
@@ -355,7 +375,20 @@ describe('alias pages copied from the canonical page on disk', () => {
   it('cannot refresh markers in place: the page on disk no longer has them', () => {
     // Why these lookups take no `rewriteHtml`: it would reject every page.
     expect(canonical('feed 1')).not.toContain('jobs-seo-reuse:recent-articles');
-    expect(() => rewriteActiveBridgeHtml(canonical('feed 1'), canonical('feed 2'))).toThrow('missing active-page source marker');
+  });
+
+  it('moves the publish key of a legacy-slug alias when only its articles changed', () => {
+    // The shard delta republishes on this hash: with the active reuse hash the
+    // alias kept its old key and the published copy kept the old articles.
+    const publishHash = (source: string) => computeInputHash({
+      bridgeType: 'locale-slug', source: 'active-job', jobId: 'job-1', legacySlug: 'vecchio-slug',
+      sourceInputHash: jobsSeoSourceHtmlDigest(source),
+    }, 'legacy-slug-bridge');
+    const page = (feed: string, buildId: string) => (
+      `<html><head><meta name="ft-build-id" content="${buildId}"></head><body><p>${feed}</p></body></html>`
+    );
+    expect(publishHash(page('feed 1', '2'))).toBe(publishHash(page('feed 1', '1')));
+    expect(publishHash(page('feed 2', '1'))).not.toBe(publishHash(page('feed 1', '1')));
   });
 
   it('reuses an alias across build ids and renders it when the article feed moved', async () => {
@@ -376,6 +409,80 @@ describe('alias pages copied from the canonical page on disk', () => {
     const calls = source.match(/jobsSeoReuse\?\.lookup\(/g) || [];
     expect(calls.length).toBeGreaterThanOrEqual(7);
     expect(source).not.toMatch(/'(?:active|expired-soft-landing|previous-slug-legacy|cross-locale-reconciliation)',\s*\{\s*(?:reuseInput|rewriteHtml)/);
+  });
+});
+
+describe('data tables printed through imported code', () => {
+  const rootDir = path.resolve(__dirname, '../..');
+
+  it('reaches both page inputs, together with the logos the page prints', () => {
+    const plugin = fs.readFileSync(path.join(rootDir, 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
+    expect(plugin.match(/renderDataDigest: jobsSeoRenderDataDigest,/g)).toHaveLength(2);
+    expect(plugin).toContain('logoUrls: [perJob_logoUrl, ...activeRelatedJobs.map((relatedJob: any) => companyLogo(relatedJob))]');
+    // Same clock for the published key, the refreshed fragment and the fresh page.
+    expect(plugin).toContain('validThrough: resolveJobPostingValidThrough(job as JobInput, perJob_emissionClock)');
+    expect(plugin).toContain('resolveOpenActiveJobPostingValidThrough(job as JobInput, perJob_emissionClock)');
+    expect(plugin).toContain('now: perJob_emissionClock,');
+  });
+
+  it('digests every JSON module of the render graph except the declared ones', () => {
+    const files = collectJobsSeoRenderDataFiles(rootDir);
+    expect(files).toContain('data/swiss-postal-codes.json');
+    expect(files).toContain('data/canton-url-slugs.json');
+    expect(files).not.toContain('data/company-logos-manifest.json');
+    expect(files).not.toContain('data/exchange-rate-snapshot.json');
+    expect(files).not.toContain('public/data/fuel-prices.json');
+  });
+
+  it('keeps the exchange-rate exemption true: only constants.ts reads the rate', () => {
+    const readers = collectSourceModuleFiles(rootDir, ['build-plugins/jobsSeoPagesPlugin.ts'], JOBS_SEO_FINGERPRINT_INERT_MODULES)
+      .filter((file) => !file.endsWith('.json'))
+      .filter((file) => /\b(?:DEFAULT_EXCHANGE_RATE|DEFAULT_INPUTS)\b/.test(fs.readFileSync(path.join(rootDir, file), 'utf8')));
+    expect(readers).toEqual(['constants.ts']);
+  });
+
+  it('moves with a table and ignores an exempt file, until someone else imports it', () => {
+    const root = newRoot();
+    const write = (file: string, text: string) => {
+      fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+      fs.writeFileSync(path.join(root, file), text);
+    };
+    write('build-plugins/jobsSeoPagesPlugin.ts', "import codes from '../data/codes.json';\nimport '../services/jobDataNormalization';\n");
+    write('services/jobDataNormalization.ts', "import logos from '../data/company-logos-manifest.json';\n");
+    write('data/codes.json', '{"a":1}');
+    write('data/company-logos-manifest.json', '{}');
+    const before = computeJobsSeoRenderDataDigest(root);
+    write('data/company-logos-manifest.json', '{"x":"/images/x.svg"}');
+    expect(computeJobsSeoRenderDataDigest(root)).toBe(before);
+    write('data/codes.json', '{"a":2}');
+    expect(computeJobsSeoRenderDataDigest(root)).not.toBe(before);
+    write('build-plugins/jobsSeoPagesPlugin.ts', "import logos from '../data/company-logos-manifest.json';\n");
+    expect(collectJobsSeoRenderDataFiles(root)).toEqual(['data/company-logos-manifest.json']);
+  });
+});
+
+describe('deadline clock of a build that reuses HTML', () => {
+  const day = new Date('2026-12-22T00:00:00.000Z');
+  const now = new Date('2026-12-22T08:00:00.000Z');
+  const job = (validThrough: string) => ({
+    id: 'job-1', slug: 'job-1', title: 'Infermiere', validThrough, validThroughSource: 'source',
+    datePosted: '2026-12-01T00:00:00.000Z', crawledAt: '2026-12-21T04:00:00.000Z',
+  }) as never;
+
+  it('never prints a deadline that passed between midnight and the build', () => {
+    const closed = job('2026-12-22T05:00:00.000Z');
+    // The start-of-day clock alone still calls it open.
+    expect(resolveJobPostingValidThrough(closed, day)).toBe('2026-12-22T05:00:00.000Z');
+    const clock = resolveReuseEmissionClock(closed, day, now);
+    expect(clock).toBe(now);
+    expect(resolveOpenActiveJobPostingValidThrough(closed, clock)).toBe(resolveOpenActiveJobPostingValidThrough(closed, now));
+    expect(Date.parse(resolveOpenActiveJobPostingValidThrough(closed, clock)!)).toBeGreaterThan(now.getTime());
+  });
+
+  it('keeps the day clock, hence identical pages, for every other posting', () => {
+    expect(resolveReuseEmissionClock(job('2026-12-22T18:00:00.000Z'), day, now)).toBe(day);
+    expect(resolveReuseEmissionClock(job('2027-01-10T00:00:00.000Z'), day, now)).toBe(day);
+    expect(resolveReuseEmissionClock(job('2026-12-22T05:00:00.000Z'))).toBeUndefined();
   });
 });
 

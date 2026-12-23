@@ -369,6 +369,43 @@ function hashStaticShellAssetManifest(rootDir) {
   return sha256(JSON.stringify(records));
 }
 
+/**
+ * JSON modules of the render graph that `computeJobsSeoRenderDataDigest` may
+ * leave out, with the only modules allowed to import them (fail-closed: any
+ * other importer puts the file back in the digest). All three move several
+ * times a week, so digesting them whole would forbid reuse altogether.
+ */
+export const JOBS_SEO_RENDER_DATA_EXEMPTIONS = Object.freeze({
+  // Declared page by page: `logosDigest` of the active input. Expired pages
+  // print only the logo stored in their own record.
+  'data/company-logos-manifest.json': Object.freeze(['services/jobDataNormalization.ts']),
+  // Defaults of the salary simulator. No other module of the render graph
+  // reads them, so no job page prints the exchange rate.
+  'data/exchange-rate-snapshot.json': Object.freeze(['constants.ts']),
+  // Company hubs only, which are not reusable pages.
+  'public/data/fuel-prices.json': Object.freeze(['build-plugins/shared/companyHubFrontalierContext.ts']),
+});
+
+/** JSON data modules that job pages may print without a per-page input. */
+export function collectJobsSeoRenderDataFiles(rootDir) {
+  const toRelative = (file) => path.relative(rootDir, file).replaceAll(path.sep, '/');
+  const { files, importers } = walkSourceGraph(rootDir, [JOBS_SEO_RENDER_ENTRY]);
+  return [...files].filter((file) => file.endsWith('.json')).filter((file) => {
+    const relativeFile = toRelative(file);
+    const allowed = JOBS_SEO_RENDER_DATA_EXEMPTIONS[relativeFile] || JOBS_SEO_FINGERPRINT_INERT_MODULES[relativeFile];
+    return !allowed || [...(importers.get(file) || [])].some((importer) => !allowed.includes(toRelative(importer)));
+  }).map(toRelative).sort();
+}
+
+/**
+ * Digest of the data tables (cantons, municipalities, postal codes, …) behind
+ * the rendered pages, for their input hash. They change about once a month.
+ */
+export function computeJobsSeoRenderDataDigest(rootDir) {
+  return sha256(JSON.stringify(collectJobsSeoRenderDataFiles(rootDir)
+    .map((relativeFile) => [relativeFile, sha256File(path.resolve(rootDir, relativeFile))]))).slice(0, 16);
+}
+
 export function computeJobsSeoEmitterFingerprints(rootDir) {
   const codeHash = hashSourceModuleFiles(
     rootDir,

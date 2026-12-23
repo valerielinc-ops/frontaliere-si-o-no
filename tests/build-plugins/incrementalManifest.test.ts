@@ -189,9 +189,9 @@ describe('incremental manifest input contract', () => {
     expect(source.slice(crossInputStart, crossEnd)).toContain('sourceInputHash: baseHtmlDigest()');
     expect(source).toContain('canonicalSourceDigest ??= jobsSeoSourceHtmlDigest(cachedHtml)');
     expect(source).toContain('baseSourceDigest ??= jobsSeoSourceHtmlDigest(cachedHtml)');
-    expect(source).toContain('sourceInputHash: activeJobReuseHash');
-    // Refreshing markers in place cannot work there: `minifyHtml` strips them.
-    expect(source).not.toContain('rewriteActiveBridgeHtmlWithChange(bridgeHtml, cachedHtml)');
+    expect(source.match(/sourceInputHash: activeSourceDigest\(\)/g)).toHaveLength(2);
+    expect(source).toContain('activeHtmlDigest ??= jobsSeoSourceHtmlDigest(html)');
+    expect(source).not.toContain('activeJobReuseHash');
   });
 
   it('keeps active reuse stable for crawledAt while the publish hash changes', () => {

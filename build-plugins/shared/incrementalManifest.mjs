@@ -50,8 +50,8 @@ export const SOURCE_VERSION = 'input@1';
 // `qualityScore` and `needsRetranslation`; changes to either must invalidate
 // cached HTML.
 // job-digest@11: inputs now name everything these pages print. Active pages
-// carry their composed `title` (it depends on the other jobs of the locale) and
-// the employer-profile link; expired pages carry the rendered related links
+// carry their composed `title` (it depends on the other jobs of the locale), the
+// employer-profile link and the resolved logos; expired pages carry the rendered related links
 // instead of the candidate records, plus the ledger text printed outside the
 // payload; bridges copied from a page on disk key on that page's bytes.
 export const JOB_DIGEST_ALGORITHM_VERSION = 'job-digest@11';
@@ -66,6 +66,7 @@ export const INCREMENTAL_MANIFEST_ENABLED = process.env.INCREMENTAL_MANIFEST ===
 export const ACTIVE_PAGE_VOLATILE_INPUT_KEYS = Object.freeze([
   'relatedArticlesDigest',
   'renderDateBucket',
+  'validThrough',
 ]);
 const ACTIVE_PAGE_VOLATILE_INPUT_KEY_SET = new Set(ACTIVE_PAGE_VOLATILE_INPUT_KEYS);
 
@@ -595,6 +596,9 @@ export function buildActiveJobPageInput({
   titleLocaleQualifier = '',
   title = '',
   employerProfileKnown = false,
+  logoUrls = [],
+  renderDataDigest = '',
+  validThrough = '',
   renderDateBucket,
 }) {
   const minimalInput = buildMinimalJobInput(
@@ -628,6 +632,12 @@ export function buildActiveJobPageInput({
     title: String(title ?? ''),
     // JobPosting and FAQ data link the employer profile only when it exists.
     employerProfileKnown: Boolean(employerProfileKnown),
+    // Logos resolve through data/company-logos-manifest.json, not through the
+    // job records: this page's own logo first, then the related cards' in order.
+    logosDigest: sha256(JSON.stringify(logoUrls.map((url) => String(url ?? '')))).slice(0, 16),
+    renderDataDigest: String(renderDataDigest ?? ''),
+    // Publish key only: a cache hit refreshes the printed deadline in place.
+    validThrough: String(validThrough ?? ''),
     renderDateBucket,
   };
 }
@@ -727,6 +737,7 @@ export function buildExpiredSoftLandingPageInput({
   locale,
   slug,
   relatedJobsHtml = '',
+  renderDataDigest = '',
   inputCache = null,
   path,
   title,
@@ -757,6 +768,7 @@ export function buildExpiredSoftLandingPageInput({
   return {
     ...buildMinimalJobInput(job, locale, slug, [], inputCache),
     relatedJobsDigest: expiredRelatedJobsDigest(relatedJobsHtml),
+    renderDataDigest: String(renderDataDigest ?? ''),
     path,
     title,
     trackingPaths,

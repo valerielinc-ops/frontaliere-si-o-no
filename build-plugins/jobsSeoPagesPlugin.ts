@@ -223,6 +223,7 @@ import { loadExactVacancyClaims, stampExactVacancyDestination } from './shared/j
 import { filterFastLaneHubInventory } from './shared/fastLaneHubInventory';
 import {
   computeJobsSeoEmitterFingerprints,
+  computeJobsSeoRenderDataDigest,
   createJobsSeoHtmlReuse,
   jobsSeoProbeShapeHints,
   jobsSeoSourceHtmlDigest,
@@ -486,7 +487,9 @@ import {
   buildJobPostingFacts,
   buildJobPostingSchema,
   hasKnownEmployerProfile,
+  resolveJobPostingValidThrough,
   resolveOpenActiveJobPostingValidThrough,
+  resolveReuseEmissionClock,
   sanitizeLocalityForRegion,
   type JobInput,
 } from './shared/jobPostingSchema';
@@ -1202,6 +1205,8 @@ export function buildReservedHubSlugs(): Set<string> {
 const ACTIVE_BRIDGE_TARGET_SCRIPT_RE = /<script\b[^>]*>\s*window\.__BRIDGE_TARGET_SLUG__\s*=\s*[\s\S]*?;\s*<\/script\s*>/gi;
 const ACTIVE_BRIDGE_CANONICAL_LINK_RE = /<link\b(?=[^>]*\srel\s*=\s*(?:"canonical"|'canonical'|canonical)(?=[\s>]))[^>]*>/gi;
 
+const ACTIVE_BRIDGE_NOINDEX_MARKER_RE = /<!--JOB_BOARD_NOINDEX_TARGET-->/g;
+
 /**
  * Widen a head-element pattern so its removal also consumes the indentation and
  * the line break around it. Removing only the tag leaves a whitespace-only line
@@ -1220,7 +1225,10 @@ export function ensureRetainedActiveBridgeMetadata(
 ): string {
  const withoutOldMetadata = String(html)
   .replace(withWholeLine(ACTIVE_BRIDGE_CANONICAL_LINK_RE), '')
-  .replace(withWholeLine(ACTIVE_BRIDGE_TARGET_SCRIPT_RE), '');
+  .replace(withWholeLine(ACTIVE_BRIDGE_TARGET_SCRIPT_RE), '')
+  // Added back last: left in place, it would sit before the metadata on a
+  // reused bridge and after it on a fresh one.
+  .replace(withWholeLine(ACTIVE_BRIDGE_NOINDEX_MARKER_RE), '');
  const headClose = /<\/head\s*>/i;
  if (!headClose.test(withoutOldMetadata)) {
   throw new Error('retained active bridge HTML is missing </head>');
@@ -2095,51 +2103,7 @@ export function rewriteActiveJobHtml(html: string, fragments: ActiveJobReuseFrag
  return rewriteActiveJobHtmlWithChange(html, fragments).html;
 }
 
-/**
- * Refresh the volatile fragments of a cached active-page bridge from the
- * canonical page emitted in this build. Bridge inputs use the canonical's
- * stable reuse hash, so this rewrite is the proof that `crawledAt`, the
- * article feed and the other explicitly volatile fragments cannot remain
- * stale on a bridge cache hit.
- */
-export function rewriteActiveBridgeHtmlWithChange(
- bridgeHtml: string,
- canonicalHtml: string,
-): ActiveJobHtmlRewrite {
- let rewritten = bridgeHtml;
- let changed = false;
- for (const name of Object.values(ACTIVE_JOB_REUSE_MARKERS)) {
-  const startMarker = `<!-- jobs-seo-reuse:${name}:start -->`;
-  const endMarker = `<!-- jobs-seo-reuse:${name}:end -->`;
-  const start = canonicalHtml.indexOf(startMarker);
-  const contentStart = start < 0 ? -1 : start + startMarker.length;
-  const end = contentStart < 0 ? -1 : canonicalHtml.indexOf(endMarker, contentStart);
-  if (contentStart < 0 || end < 0) throw new Error(`missing active-page source marker: ${name}`);
-  const replacement = canonicalHtml.slice(contentStart, end);
-  const result = replaceActiveJobReuseFragmentWithChange(rewritten, name, replacement);
-  rewritten = result.html;
-  changed ||= result.changed;
- }
- const seed = replaceActiveJobSeedWithChange(rewritten, activeJobSeedJson(canonicalHtml));
- return { html: seed.html, changed: changed || seed.changed };
-}
-
-export function rewriteActiveBridgeHtml(bridgeHtml: string, canonicalHtml: string): string {
- return rewriteActiveBridgeHtmlWithChange(bridgeHtml, canonicalHtml).html;
-}
-
 const ACTIVE_JOB_SEED_SCRIPT_RE = /(<script\b[^>]*>\s*window\.__JOB_SEED__\s*=\s*)([\s\S]*?)(;\s*<\/script\s*>)/i;
-
-function activeJobSeedJson(html: string): string {
- const match = String(html).match(ACTIVE_JOB_SEED_SCRIPT_RE);
- if (!match) throw new Error('missing window.__JOB_SEED__ script');
- try {
-  JSON.parse(match[2]);
- } catch {
-  throw new Error('malformed window.__JOB_SEED__ JSON');
- }
- return match[2];
-}
 
 function replaceActiveJobSeedWithChange(html: string, seedJson: string): ActiveJobHtmlRewrite {
  const source = String(html);
@@ -2323,6 +2287,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const incrementalManifestInputCache = incrementalManifests
   ? getIncrementalManifestInputCache(rootDir)
   : null;
+ // Data tables the pages print through imported code. They are part of the
+ // emitter fingerprint, but a changed fingerprint only starts an output probe,
+ // and a sample can miss the few pages one table row touches.
+ const jobsSeoRenderDataDigest = incrementalManifests ? computeJobsSeoRenderDataDigest(rootDir) : '';
  if (incrementalManifests && jobsSeoEmitterFingerprints) {
   for (const manifest of incrementalManifests.values()) {
    manifest.setJobsSeoEmitterFingerprint(jobsSeoEmitterFingerprints);
@@ -2431,6 +2399,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   ? new Date(`${cacheDateStamp}T00:00:00.000Z`)
   : undefined;
  const jobsSeoReuseBuildDay = jobsSeoReuseBuildNow ? cacheDateStamp : undefined;
+ const jobsSeoReuseWallClock = jobsSeoReuseBuildNow ? new Date() : undefined;
 
  // ─── Parameterized defaults ──────────────────────────────────────────
  // DEFAULT_CANTON / DEFAULT_CANTON_DISPLAY are module-level (see above
@@ -4803,6 +4772,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  );
  const perJob_matchedCity = CITY_HUB_KEYS.find((c) => jobMatchesCity(job as never, c));
  const perJob_logoUrl = companyLogo(job);
+ const perJob_emissionClock = resolveReuseEmissionClock(job as JobInput, jobsSeoReuseBuildNow, jobsSeoReuseWallClock);
  const perJob_relatedSeed = (() => {
  const s = String(job.slug || '');
  let h = 2166136261 >>> 0;
@@ -5022,13 +4992,17 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   __jobSeed.slug = perLocaleSlug[locale];
   return __jobSeed;
  };
+ const activeRelatedJobs = perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null);
  const activeJobManifestInput = incrementalManifests
   ? {
    ...buildActiveJobPageInput({
    job,
    locale,
    slug: perLocaleSlug[locale],
-   relatedJobs: perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null),
+   relatedJobs: activeRelatedJobs,
+   logoUrls: [perJob_logoUrl, ...activeRelatedJobs.map((relatedJob: any) => companyLogo(relatedJob))],
+   renderDataDigest: jobsSeoRenderDataDigest,
+   validThrough: resolveJobPostingValidThrough(job as JobInput, perJob_emissionClock),
    inputCache: incrementalManifestInputCache,
    canonicalJob: job,
    canton: jobCanton,
@@ -5075,13 +5049,13 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    );
   const resolvedJobPostingDate = resolveRolloutSchemaPostingDate(
    job,
-   jobsSeoReuseBuildNow,
+   perJob_emissionClock,
   );
    return {
    jobPostingDatePosted: resolvedJobPostingDate.value,
    jobPostingDateProvenance: resolvedJobPostingDate.provenance,
    jobPostingCrawledAt: job?.crawledAt ? String(job.crawledAt) : null,
- jobPostingValidThrough: resolveOpenActiveJobPostingValidThrough(job as JobInput, jobsSeoReuseBuildNow),
+ jobPostingValidThrough: resolveOpenActiveJobPostingValidThrough(job as JobInput, perJob_emissionClock),
    ...(refreshJobPostingDescription
     ? { jobPostingDescription: buildCurrentActiveJobPostingDescription() }
     : {}),
@@ -5127,6 +5101,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    // Digests reach the stratum as presence only: name the branches they hide.
    hreflang: Boolean(hreflangHtml),
    articles: Boolean(recentArticlesHtml),
+   // Resolved values: the renderer omits the <img> without a curated logo and
+   // stashes an external one, and the generic share image is one shared file.
+   logo: perJob_logoUrl === COMPANY_LOGO_JSONLD_FALLBACK ? 'none' : isLocalLogo(perJob_logoUrl) ? 'local' : 'external',
+   socialImage: italianJobImageUrl ? 'job' : 'generic',
   },
   {
    reuseInput: activeJobReuseInput,
@@ -5468,7 +5446,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  url: canonicalUrl,
  baseUrl: BASE_URL,
  knownSlugs: knownEmployerProfileSlugs,
- now: jobsSeoReuseBuildNow,
+ now: perJob_emissionClock,
  });
  // Deterministic per-job FAQ (salary, contract type, work-permit/border-zone,
  // how-to-apply) — high-volume active jobs (~19k) rule out AI generation, so
@@ -5957,10 +5935,15 @@ ${staticAnalyticsHtml}
  if (incrementalManifests) {
   registerIncrementalPage(locale, canonicalPath, 'active-job', activeJobManifestInput, activeJobReuseInput);
  }
- const activeJobReuseHash = incrementalManifests?.get(locale)?.getReuseHash(
-  canonicalPath,
-  'active-job',
- ) ?? null;
+ // The aliases below copy this exact HTML: key them on its bytes. The active
+ // reuse hash leaves out the article feed, the build day and the crawler
+ // heartbeat, so an alias keyed on it was neither re-rendered nor republished
+ // by the shard delta when only those moved.
+ let activeHtmlDigest: string | null = null;
+ const activeSourceDigest = (): string => {
+  activeHtmlDigest ??= jobsSeoSourceHtmlDigest(html);
+  return activeHtmlDigest;
+ };
  const activeCacheKey = jobsSeoHtmlCacheKey(locale, canonicalPath);
  jobHtmlCache.set(activeCacheKey, html);
  activeHtmlPaths.set(activeCacheKey, canonicalPath);
@@ -6012,7 +5995,7 @@ ${staticAnalyticsHtml}
   ? {
    bridgeType: 'locale-slug',
    source: 'active-job',
-   sourceInputHash: activeJobReuseHash,
+   sourceInputHash: activeSourceDigest(),
    jobId: stableJobId(job),
    sourcePath: canonicalPath,
    targetPath: legacyRel,
@@ -6026,9 +6009,6 @@ ${staticAnalyticsHtml}
   legacyReuseInput,
   'previous-slug-legacy',
   jobsSeoProbeShapeHints(job),
-  {
-   rewriteHtml: (bridgeHtml: string) => rewriteActiveBridgeHtmlWithChange(bridgeHtml, html),
-  },
  );
  let legacyIndexHtml: string;
  if (legacyReuse?.hit && !jobsSeoReuse?.shouldRender(legacyReuse)) {
@@ -6084,7 +6064,7 @@ ${staticAnalyticsHtml}
   ? {
    bridgeType: 'legacy-ti',
    source: 'active-job',
-   sourceInputHash: activeJobReuseHash,
+   sourceInputHash: activeSourceDigest(),
    jobId: stableJobId(job),
    sourcePath: canonicalPath,
    targetPath: legacyTIRel,
@@ -6098,9 +6078,6 @@ ${staticAnalyticsHtml}
   legacyTIReuseInput,
   'previous-slug-legacy',
   jobsSeoProbeShapeHints(job),
-  {
-   rewriteHtml: (bridgeHtml: string) => rewriteActiveBridgeHtmlWithChange(bridgeHtml, html),
-  },
  );
  let legacyTIIndexHtml: string;
  if (legacyTIReuse?.hit && !jobsSeoReuse?.shouldRender(legacyTIReuse)) {
@@ -16958,6 +16935,7 @@ ${staticAnalyticsHtml}
    locale,
    slug,
    relatedJobsHtml: expiredRelatedJobs.html,
+   renderDataDigest: jobsSeoRenderDataDigest,
    inputCache: incrementalManifestInputCache,
    path: relPath,
    title: pageTitleRaw,
