@@ -93,6 +93,9 @@ import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/
 import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
+import { renderPermitComparison } from './comparisons/permitComparison';
+import { renderTransportComparison } from './comparisons/transportComparison';
+import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
@@ -4248,6 +4251,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  const italianPath = sourcePathForContent; // e.g. '/tasse-e-pensione/credito-imposta'
  const isHealthComparison = italianPath.replace(/\/+$/, '') === HEALTH_HREF.it.slice(0, -1);
+ // Confronti con verdetto e tabella: aprono il testo della pagina nelle quattro lingue.
+ if (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr') {
+ editorialBlocks.push(...(renderUnemploymentComparison(italianPath, locale)
+ ?? renderPermitComparison(italianPath, locale)
+ ?? renderTransportComparison(italianPath, locale, rootDir)
+ ?? []));
+ }
  // Check SECTION_EDITORIAL for ALL locales (including Italian).
  // If the entry has an 'it' key, use it instead of the inline chain below.
  const sectionKey = findSectionEditorialKey(italianPath, locale);
@@ -5049,21 +5059,22 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www4.ti.ch/dss/dasf/ricerca" rel="noopener">Divisione dell'azione sociale e delle famiglie Ticino</a> · <a class="s-OsohZU" href="https://www.inps.it" rel="noopener">INPS — Bonus Asilo Nido</a> · <a class="s-OsohZU" href="https://www.agenziaentrate.gov.it/portale/" rel="noopener">Agenzia delle Entrate — detrazioni asilo nido</a></p>`,
  );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/trasporti-frontalieri')) {
- // H.5: guida treni/auto/car-sharing dettagliata
+ // Le cifre stanno nel confronto treno/auto in testa alla pagina: qui solo indicazioni.
  editorialBlocks.push(
- `<h2 class="s-o3IET6">Trasporti frontalieri Ticino 2026 — le 4 opzioni principali</h2>`,
- `Ogni giorno circa <strong>79.000 frontalieri</strong> attraversano il confine Italia-Ticino. La scelta tra auto, treno, car-sharing e carpooling incide su tre variabili critiche: <strong>costo</strong> (da EUR 1.500 a EUR 6.000 all'anno), <strong>tempo</strong> (da 30 a 90 minuti per tratta) e <strong>flessibilità</strong> (orari fissi vs. partenza quando vuoi). Questa guida confronta le quattro opzioni con numeri reali 2026, inclusi abbonamenti, consumi e casi d'uso tipici del frontaliere.`,
- `<h2 class="s-o3IET6">1. Treno — TILO, FFS e Trenord</h2>`,
- `La rete <strong>TILO</strong> (FFS + Trenord) è la spina dorsale del trasporto pubblico transfrontaliero. Le linee principali sono: <strong>S10 Como-Mendrisio-Lugano-Bellinzona-Airolo</strong> (frequenza ogni 30', 12-18 minuti Chiasso-Lugano), <strong>S40 Varese-Mendrisio-Como</strong>, <strong>S50 Bellinzona-Malpensa</strong> (collegamento aeroporto). L'abbonamento annuale <strong>Arcobaleno</strong> (comunità tariffale Ticino + Moesa) costa CHF 1.450-2.350 a seconda delle zone; l'abbonamento FFS generale costa CHF 3.995/anno. Per chi arriva in treno dall'Italia: abbonamento Trenord Como-Chiasso EUR 70/mese, poi proseguimento in Ticino con TILO. Tempo tipico Como-Lugano: 35-45 minuti porta a porta.`,
- `<h2 class="s-o3IET6">2. Auto propria — benzina, pedaggi e parcheggio</h2>`,
- `L'<strong>auto privata</strong> resta il mezzo più usato dai frontalieri (circa 60%), soprattutto per chi vive fuori dai collegamenti ferroviari diretti. Costi medi 2026 per un pendolare 40 km andata/ritorno × 220 giorni lavorativi: <strong>carburante</strong> EUR 1.600/anno (consumo 6 l/100km × EUR 1,55/l benzina in Italia), <strong>vignetta autostradale svizzera</strong> CHF 40/anno obbligatoria, <strong>pedaggi italiani</strong> variabili (Como-Chiasso: gratuito; Varese-Ponte Tresa: gratuito), <strong>parcheggio in zona lavoro</strong> CHF 100-200/mese (CHF 1.200-2.400/anno), <strong>manutenzione e pneumatici</strong> EUR 800/anno, <strong>assicurazione + bollo</strong> EUR 800-1.200/anno. Totale realistico: <strong>EUR 4.500-6.000/anno</strong>.`,
- `<h2 class="s-o3IET6">3. Car-sharing e mobilità condivisa</h2>`,
- `<strong>Mobility</strong> è la principale cooperativa di car-sharing svizzera (quota annuale CHF 130, tariffa oraria CHF 2,80 + CHF 0,75/km): utile per chi lavora in smart-working parziale e usa l'auto solo 1-2 giorni a settimana. Per tratte ripetute casa-lavoro il car-sharing è antieconomico. In alternativa: <strong>BlaBlaCar</strong> e gruppi Facebook come "Frontalieri Ticino Carpool" organizzano carpooling a quote di EUR 3-5 a tratta per passeggero, con risparmi del 60-70% rispetto all'auto individuale. Molte aziende ticinesi incentivano il carpooling con parcheggi dedicati (Helsinn, IBSA, USI). Per i brevi spostamenti in città il <strong>bike-sharing PubliBike</strong> (CHF 99/anno per bici elettrica) integra bene l'arrivo in treno.`,
- `<h2 class="s-o3IET6">4. Autobus transfrontalieri e pullman aziendali</h2>`,
- `Sulle tratte non coperte da treno operano <strong>autolinee AMSA</strong> (Como-Chiasso-Mendrisio), <strong>Linea C30 Varese-Lugano</strong> e servizi FlixBus per tratte lunghe (Milano-Lugano EUR 12-18 a tratta). Alcune grandi aziende offrono <strong>pullman aziendali gratuiti</strong> dalla stazione o da parcheggi italiani: verifica con l'HR prima di scegliere l'abitazione. L'abbonamento bus urbano Lugano (TPL) costa CHF 65/mese — utile se vivi a Lugano con permesso B.`,
- `<h2 class="s-o3IET6">Confronto costi annuali e consigli per scegliere</h2>`,
- `Riassunto costi annuali per tratta 40 km AR × 220 giorni: <strong>auto propria</strong> EUR 4.500-6.000; <strong>treno TILO + Trenord</strong> EUR 1.800-2.500; <strong>carpooling 3 persone</strong> EUR 1.500-2.200 (quota condivisa); <strong>car-sharing Mobility</strong> (solo 1 giorno/settimana) EUR 800-1.200. Il treno è <strong>sempre la scelta più economica</strong> se la casa e il lavoro sono entrambi vicini a una stazione — ma richiede più tempo (45-60 min vs 30-40 min in auto) e vincola agli orari. L'auto vince su flessibilità e door-to-door ma costa fino al triplo. Usa il <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore costo auto pendolare</a> per quantificare la tua tratta specifica, e il <a href="/compara-servizi/confronta-offerte-lavoro/">comparatore offerte lavoro</a> per includere il costo trasporto nella valutazione di un'offerta.`,
- `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www.tilo.ch" rel="noopener">TILO (FFS)</a> · <a class="s-OsohZU" href="https://arcobaleno.ch/home" rel="noopener">Comunità tariffale Arcobaleno</a> · <a class="s-OsohZU" href="https://mobility.ch/it" rel="noopener">Mobility Genossenschaft</a></p>`,
+ `<h2 class="s-o3IET6">Quando conviene il treno</h2>`,
+ `Il treno funziona quando casa e lavoro sono vicini a una stazione e vai in sede quasi tutti i giorni. Queste sono le linee <strong>TILO</strong> che passano il confine.`,
+ `<ul class="s-F2hp6o"><li><strong>RE80</strong>: Locarno, Lugano, Chiasso, Como S. Giovanni e Milano Centrale; oltre Chiasso passa ogni ora</li><li><strong>S10</strong>: Biasca, Bellinzona, Lugano, Chiasso e Como</li><li><strong>S40</strong>: Como, Mendrisio e Varese, ogni ora da lunedì a sabato</li><li><strong>S50</strong>: Biasca, Bellinzona, Lugano, Varese e Malpensa, ogni ora</li></ul>`,
+ `In direzione sud la S10 e la S50 viaggiano unite fino a Mendrisio e lì si separano: controlla di essere nella parte del treno che va alla tua stazione.`,
+ `Con pochi giorni in sede confronta l’abbonamento mensile con i singoli biglietti: chi lavora spesso da casa può spendere meno senza abbonamento. Controlla corse e coincidenze sull’orario prima di firmare un contratto con turni presto o tardi.`,
+ `<h2 class="s-o3IET6">Quando conviene l’auto</h2>`,
+ `L’auto serve soprattutto con turni notturni, sedi lontane dalla ferrovia o più tappe nella giornata. Prima di scegliere chiedi al datore se c’è un posto riservato e a quale tariffa: il parcheggio può cambiare il risultato del confronto. Per il tempo di viaggio guarda i <a class="s-OsohZU" href="/traffico-dogane/">tempi di attesa in dogana</a> nella fascia in cui parti.`,
+ `<h2 class="s-o3IET6">Carpooling, car sharing e bici</h2>`,
+ `Viaggiare in due con la stessa auto dimezza la spesa di benzina a testa. Mettete per iscritto giorni, orari e quota, e verificate che l’assicurazione copra i passeggeri. Il car sharing ha senso per spostamenti occasionali, non per lo stesso tragitto ogni giorno. La bici risolve l’ultimo tratto tra stazione e ufficio.`,
+ `<h2 class="s-o3IET6">Autobus e navette aziendali</h2>`,
+ `Dove manca il treno controlla le linee di autobus del tuo comune e chiedi al datore se organizza una navetta dalla stazione o da un parcheggio vicino al confine. Verifica che l’abbonamento valga su entrambi i lati del confine.`,
+ `<h2 class="s-o3IET6">Come fare il conto sulla tua tratta</h2>`,
+ `<ol class="s-F2hp6o"><li>Conta i giorni in cui vai davvero in sede ogni mese.</li><li>Cerca il prezzo dell’abbonamento per la tua relazione sul calcolatore Arcobaleno.</li><li>Moltiplica i chilometri del mese per il consumo della tua auto e per il prezzo del carburante.</li><li>Aggiungi parcheggio, vignetta e una quota per usura e assicurazione.</li></ol>`,
+ `Per la parte auto usa il <a class="s-OsohZU" href="/guida-frontaliere/costo-auto-pendolare/">calcolatore del costo dell’auto per pendolari</a>. Se stai valutando un’offerta, inserisci il trasporto nel <a class="s-OsohZU" href="/compara-servizi/confronta-offerte-lavoro/">comparatore di offerte di lavoro</a>.`,
  );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/asili-nido')) {
  editorialBlocks.push(
@@ -5840,9 +5851,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // client-side. AI crawlers (ChatGPT, Perplexity, Gemini) only see
  // static HTML, so we inject simplified comparison tables here.
  let comparisonTableHtml = '';
- if (canonicalPath.startsWith('/guida-frontaliere/confronta-permesso-g-vs-b')) {
- comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Aspetto</th><th class="s-bgy2Ol">Permesso G (frontaliere)</th><th class="s-bgy2Ol">Permesso B (residente)</th></tr></thead><tbody><tr><td class="s-aVO1nD">Residenza</td><td class="s-bgy2Ol">Italia o altro Stato estero</td><td class="s-bgy2Ol">Svizzera</td></tr><tr><td class="s-aVO1nD">Fiscalità del salario svizzero</td><td class="s-bgy2Ol">Dipende dalla categoria fiscale e dall’accordo Italia-Svizzera</td><td class="s-bgy2Ol">Dipende dalla residenza fiscale e dalla situazione personale</td></tr><tr><td class="s-aVO1nD">Costo della vita</td><td class="s-bgy2Ol">Dipende dal comune e dal nucleo familiare</td><td class="s-bgy2Ol">Dipende dal comune e dal nucleo familiare</td></tr><tr><td class="s-aVO1nD">Spostamenti</td><td class="s-bgy2Ol">Tratta transfrontaliera e frequenza da calcolare</td><td class="s-bgy2Ol">Tragitto locale da calcolare</td></tr><tr><td class="s-aVO1nD">Assicurazione sanitaria</td><td class="s-bgy2Ol">Diritto di opzione per chi possiede i requisiti</td><td class="s-bgy2Ol">Regole svizzere per i residenti</td></tr></tbody></table><p class="s-tTvoK-">Per il trattamento fiscale consulta le <a class="s-OsohZU" href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">FAQ dell’AFC</a>; per il diritto di opzione sanitario verifica le <a class="s-OsohZU" href="https://www4.ti.ch/dss/ias/prestazioni-e-contributi/scheda/p/s/dettaglio/assicurazione-malattia-obbligatoria-lamal" rel="noopener">informazioni del Canton Ticino</a>.</p>';
- } else if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
+ if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Settore</th><th class="s-bgy2Ol">Stipendio Mediano Ticino (CHF)</th><th class="s-bgy2Ol">Stipendio Mediano Italia (EUR)</th></tr></thead><tbody><tr><td class="s-aVO1nD">IT / Software</td><td class="s-bgy2Ol">95.000</td><td class="s-bgy2Ol">35.000</td></tr><tr><td class="s-aVO1nD">Finanza / Banking</td><td class="s-bgy2Ol">110.000</td><td class="s-bgy2Ol">38.000</td></tr><tr><td class="s-aVO1nD">Pharma / Chimica</td><td class="s-bgy2Ol">105.000</td><td class="s-bgy2Ol">34.000</td></tr><tr><td class="s-aVO1nD">Ingegneria</td><td class="s-bgy2Ol">90.000</td><td class="s-bgy2Ol">32.000</td></tr><tr><td class="s-aVO1nD">Commercio / Retail</td><td class="s-bgy2Ol">55.000</td><td class="s-bgy2Ol">24.000</td></tr></tbody></table>';
  } else if (isHealthComparison) {
  comparisonTableHtml = renderItalianComparisonTable(healthComparisonSummary, locale, healthComparisonYear);
