@@ -1090,7 +1090,7 @@ const PublisherPublishPage: React.FC<PublisherPublishPageProps> = ({ entry = 'st
  ...(ad.apply.privacyPolicyUrl.trim() ? { privacyPolicyUrl: ad.apply.privacyPolicyUrl.trim() } : {}),
  },
  // Marks the ad as edited — the dashboard shows a "changes pending publication"
- // hint on live ads until the next slice sync (~1–2h) picks the edit up.
+ // hint on live ads until the next slice sync and deploy pick the edit up.
  contentEditedAt: serverTimestamp(),
  updatedAt: serverTimestamp(),
  },
