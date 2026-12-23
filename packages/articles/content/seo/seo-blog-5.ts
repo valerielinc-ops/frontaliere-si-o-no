@@ -32195,17 +32195,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-incentivi-assunzioni-2026-sgravi-contributivi': {
-    title: 'Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati',
-    description: 'Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.',
+    title: 'Assunzioni 2026: tre incentivi per i datori di lavoro in Italia',
+    description: 'NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.',
     keywords: 'frontalieri, ticino, svizzera, italia, incentivi, assunzioni, sgravi, contributivi',
-    ogTitle: 'Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati',
-    ogDescription: 'Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.',
+    ogTitle: 'Assunzioni 2026: tre incentivi per i datori di lavoro in Italia',
+    ogDescription: 'NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.',
     canonicalPath: '/articoli-frontaliere/incentivi-assunzioni-2026-sgravi-contributivi/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati",
-"description": "Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.",
+      "headline": "Assunzioni 2026: tre incentivi per i datori di lavoro in Italia",
+"description": "NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -32219,7 +32219,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista del Lago di Lugano con un edificio moderno in primo piano"
       },
       "datePublished": "2026-05-08T11:21:58+00:00",
-      "dateModified": "2026-05-08T11:21:58+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -36560,17 +36560,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-pensione-avs-inps-2026': {
-    title: 'Frontaliere pensione AVS/INPS 2026: oltre 20 km',
-    description: 'Guida pratica per frontalieri Ticino: coordinamento pensioni AVS/INPS, finestre temporali e pianificazione per distanze oltre 20 km.',
+    title: 'Pensione frontaliere: come si coordinano AVS e INPS',
+    description: 'AVS per gli anni in Svizzera, INPS per quelli in Italia: come si sommano i periodi, l\'età di riferimento 2026 e dove presentare la domanda.',
     keywords: 'frontalieri, ticino, svizzera, italia, pensione, inps, oltre, pratica',
-    ogTitle: 'Frontaliere pensione AVS/INPS 2026: oltre 20 km',
-    ogDescription: 'Guida pratica per frontalieri Ticino: coordinamento pensioni AVS/INPS, finestre temporali e pianificazione per distanze oltre 20 km.',
+    ogTitle: 'Pensione frontaliere: come si coordinano AVS e INPS',
+    ogDescription: 'AVS per gli anni in Svizzera, INPS per quelli in Italia: come si sommano i periodi, l\'età di riferimento 2026 e dove presentare la domanda.',
     canonicalPath: '/articoli-frontaliere/frontaliere-pensione-avs-inps-2026/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontaliere pensione AVS/INPS 2026: oltre 20 km",
-"description": "Guida pratica per frontalieri Ticino: coordinamento pensioni AVS/INPS, finestre temporali e pianificazione per distanze oltre 20 km.",
+      "headline": "Pensione frontaliere: come si coordinano AVS e INPS",
+"description": "AVS per gli anni in Svizzera, INPS per quelli in Italia: come si sommano i periodi, l'età di riferimento 2026 e dove presentare la domanda.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -37169,17 +37169,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-riforma-disoccupazione-frontalieri-francia-svizzera': {
-    title: 'Riforma disoccupazione frontalieri, pressioni dalla Francia sulla Svizzera',
-    description: 'La riforma sulla disoccupazione per i frontalieri è al centro delle discussioni tra la Svizzera e la Francia.',
+    title: 'Disoccupazione dei frontalieri: la Francia preme sulla Svizzera',
+    description: 'L\'UE ha cambiato le regole su chi paga la disoccupazione ai frontalieri. Per la Svizzera non valgono automaticamente: il ministro francese del lavoro annuncia pressioni.',
     keywords: 'frontalieri, ticino, svizzera, italia, riforma, disoccupazione, pressioni, dalla',
-    ogTitle: 'Riforma disoccupazione frontalieri, pressioni dalla Francia sulla Svizzera',
-    ogDescription: '"La Francia è pronta a fare pressione sulla Svizzera per applicare il nuovo accordo europeo sulle indennità di disoccupazione dei frontalieri" ha dichiarato il ministro francese del lavoro, Jean-Pierre Farandou.',
+    ogTitle: 'Disoccupazione dei frontalieri: la Francia preme sulla Svizzera',
+    ogDescription: 'L\'UE ha cambiato le regole su chi paga la disoccupazione ai frontalieri. Per la Svizzera non valgono automaticamente: il ministro francese del lavoro annuncia pressioni.',
     canonicalPath: '/articoli-frontaliere/riforma-disoccupazione-frontalieri-francia-svizzera/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Riforma disoccupazione frontalieri, pressioni dalla Francia sulla Svizzera",
-"description": "La riforma sulla disoccupazione per i frontalieri è al centro delle discussioni tra la Svizzera e la Francia.",
+      "headline": "Disoccupazione dei frontalieri: la Francia preme sulla Svizzera",
+"description": "L'UE ha cambiato le regole su chi paga la disoccupazione ai frontalieri. Per la Svizzera non valgono automaticamente: il ministro francese del lavoro annuncia pressioni.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -37193,7 +37193,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "La Svizzera e la Francia si riuniscono per discutere la riforma della disoccupazione dei frontalieri"
       },
       "datePublished": "2026-05-12T22:49:40+00:00",
-      "dateModified": "2026-05-12T22:49:40+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -37974,16 +37974,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-disoccupazione-frontalieri-ue-svizzera-2026': {
     title: 'Disoccupazione frontalieri: l\'UE equipara residenti e lavoratori svizzeri',
-    description: 'Nuove regole UE per i sussidi di disoccupazione: il Paese di lavoro paga, non quello di residenza. Cosa cambia per i frontalieri Ticino-Italia. Dati aggiornati.',
+    description: 'Nuove regole UE dal 2 novembre 2028: la disoccupazione la paga il Paese di lavoro. La Svizzera finora non le ha riprese.',
     keywords: 'frontalieri, ticino, svizzera, italia, disoccupazione, equipara, residenti, lavoratori',
     ogTitle: 'Disoccupazione frontalieri: l\'UE equipara residenti e lavoratori svizzeri',
-    ogDescription: 'Nuove regole UE per i sussidi di disoccupazione: il Paese di lavoro paga, non quello di residenza. Cosa cambia per i frontalieri Ticino-Italia.',
+    ogDescription: 'Nuove regole UE dal 2 novembre 2028: la disoccupazione la paga il Paese di lavoro. La Svizzera finora non le ha riprese.',
     canonicalPath: '/articoli-frontaliere/disoccupazione-frontalieri-ue-svizzera-2026/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Disoccupazione frontalieri: l'UE equipara residenti e lavoratori svizzeri",
-      "description": "Nuove regole UE per i sussidi di disoccupazione: il Paese di lavoro paga, non quello di residenza. Cosa cambia per i frontalieri Ticino-Italia. Dati aggiornati.",
+      "description": "Nuove regole UE dal 2 novembre 2028: la disoccupazione la paga il Paese di lavoro. La Svizzera finora non le ha riprese.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -38236,17 +38236,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-permesso-g-vs-b-frontalieri-2026-errori-comuni': {
-    title: 'Permessi G e B per i frontalieri: errori comuni e come cambiarne status',
-    description: 'Questo cambio di status comporta errori comuni, come la mancata presentazione dei documenti o la scadenza dei termini.',
+    title: 'Permesso G e B: gli equivoci più comuni',
+    description: 'Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: le risposte agli equivoci più comuni tra permesso G e permesso B in Ticino.',
     keywords: 'frontalieri, ticino, svizzera, italia, permessi, errori, comuni, cambiarne',
-    ogTitle: 'Permessi G e B per i frontalieri: errori comuni e come cambiarne status',
-    ogDescription: 'I frontalieri devono cambiare status da permesso G a permesso B entro il 2026.',
+    ogTitle: 'Permesso G e B: gli equivoci più comuni',
+    ogDescription: 'Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: le risposte agli equivoci più comuni tra permesso G e permesso B in Ticino.',
     canonicalPath: '/articoli-frontaliere/permesso-g-vs-b-frontalieri-2026-errori-comuni/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Permessi G e B per i frontalieri: errori comuni e come cambiarne status",
-"description": "Questo cambio di status comporta errori comuni, come la mancata presentazione dei documenti o la scadenza dei termini.",
+      "headline": "Permesso G e B: gli equivoci più comuni",
+"description": "Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: le risposte agli equivoci più comuni tra permesso G e permesso B in Ticino.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -38276,16 +38276,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-permesso-g-vs-b-frontalieri-2026-oltre-20-km': {
     title: 'Confronto tra Permesso G e B nel 2026: quando conviene davvero cambiare status?',
-    description: 'Il Nuovo Accordo Frontalieri potrebbe avere un impatto maggiore sui frontalieri che risiedono oltre 20 km dal confine italo-svizzero.',
+    description: 'Nessuno è obbligato a passare dal permesso G al B. I 20 km dal confine non contano per il permesso, ma per il fisco.',
     keywords: 'frontalieri, ticino, svizzera, italia, confronto, permesso, quando, conviene',
     ogTitle: 'Confronto tra Permesso G e B nel 2026: quando conviene davvero cambiare status?',
-    ogDescription: 'Il Nuovo Accordo Frontalieri potrebbe avere un impatto maggiore sui frontalieri che risiedono oltre 20 km dal confine italo-svizzero.',
+    ogDescription: 'Nessuno è obbligato a passare dal permesso G al B. I 20 km dal confine non contano per il permesso, ma per il fisco.',
     canonicalPath: '/articoli-frontaliere/permesso-g-vs-b-frontalieri-2026-oltre-20-km/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Confronto tra Permesso G e B nel 2026: quando conviene davvero cambiare status?",
-"description": "Il Nuovo Accordo Frontalieri potrebbe avere un impatto maggiore sui frontalieri che risiedono oltre 20 km dal confine italo-svizzero.",
+"description": "Nessuno è obbligato a passare dal permesso G al B. I 20 km dal confine non contano per il permesso, ma per il fisco.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -40542,16 +40542,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-educatore-infanzia-ticino-stipendio-requisiti': {
     title: "Educatore dell’infanzia in Ticino: stipendio e requisiti",
-    description: "Concorso LIS 2026: retribuzione lorda per classi 12–14, titolo SSS o equivalente e requisiti da controllare prima di candidarsi come educatore in Ticino.",
+    description: 'Educatore dell’infanzia a Lugano: CHF 73’140–97’199 lordi l’anno nel concorso LIS 2026 (classi 12–14). Titolo SSS o equivalente e requisiti da controllare.',
     keywords: "educatore, infanzia, ticino, stipendio, requisiti, LIS, SSS",
     ogTitle: "Educatore dell’infanzia in Ticino: stipendio e requisiti",
-    ogDescription: "Concorso LIS 2026: retribuzione lorda per classi 12–14, titolo SSS o equivalente e requisiti da controllare prima di candidarsi come educatore in Ticino.",
+    ogDescription: 'Educatore dell’infanzia a Lugano: CHF 73’140–97’199 lordi l’anno nel concorso LIS 2026 (classi 12–14). Titolo SSS o equivalente e requisiti da controllare.',
     canonicalPath: '/articoli-frontaliere/educatore-infanzia-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Educatore dell’infanzia in Ticino: stipendio e requisiti",
-      "description": "Concorso LIS 2026: retribuzione lorda per classi 12–14, titolo SSS o equivalente e requisiti da controllare prima di candidarsi come educatore in Ticino.",
+      "description": "Educatore dell’infanzia a Lugano: CHF 73’140–97’199 lordi l’anno nel concorso LIS 2026 (classi 12–14). Titolo SSS o equivalente e requisiti da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -40771,16 +40771,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-educatore-infanzia-ticino-stipendi-2026': {
     title: "Educatore dell’infanzia in Ticino: stipendi LIS 2026",
-    description: "Le classi salariali lorde del concorso LIS 2026, il calcolo su 13 mensilità, la scadenza e i documenti richiesti per candidarsi come educatore dell’infanzia.",
+    description: 'Classi salariali 12–14 del concorso LIS 2026 per educatori dell’infanzia: CHF 73’140–97’199 lordi l’anno su 13 mensilità, scadenza e documenti.',
     keywords: "educatore, infanzia, ticino, stipendi, 2026, LIS, concorso",
     ogTitle: "Educatore dell’infanzia in Ticino: stipendi LIS 2026",
-    ogDescription: "Le classi salariali lorde del concorso LIS 2026, il calcolo su 13 mensilità, la scadenza e i documenti richiesti per candidarsi come educatore dell’infanzia.",
+    ogDescription: 'Classi salariali 12–14 del concorso LIS 2026 per educatori dell’infanzia: CHF 73’140–97’199 lordi l’anno su 13 mensilità, scadenza e documenti.',
     canonicalPath: '/articoli-frontaliere/educatore-infanzia-ticino-stipendi-2026/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Educatore dell’infanzia in Ticino: stipendi LIS 2026",
-      "description": "Le classi salariali lorde del concorso LIS 2026, il calcolo su 13 mensilità, la scadenza e i documenti richiesti per candidarsi come educatore dell’infanzia.",
+      "description": "Classi salariali 12–14 del concorso LIS 2026 per educatori dell’infanzia: CHF 73’140–97’199 lordi l’anno su 13 mensilità, scadenza e documenti.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -43495,16 +43495,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-educatore-infanzia-ticino-stipendio': {
     title: "Stipendio e candidatura per educatori dell’infanzia in Ticino",
-    description: "Dati lordi LIS 2026, requisiti formativi e checklist pratica per la candidatura; permesso G e statuto fiscale richiedono verifiche separate.",
+    description: 'Candidarsi come educatore dell’infanzia a Lugano: CHF 73’140–97’199 lordi l’anno (LIS 2026), requisiti, documenti e verifiche su permesso G e fisco.',
     keywords: "educatore, infanzia, ticino, stipendio, candidatura, permesso G, tasse",
     ogTitle: "Stipendio e candidatura per educatori dell’infanzia in Ticino",
-    ogDescription: "Dati lordi LIS 2026, requisiti formativi e checklist pratica per la candidatura; permesso G e statuto fiscale richiedono verifiche separate.",
+    ogDescription: 'Candidarsi come educatore dell’infanzia a Lugano: CHF 73’140–97’199 lordi l’anno (LIS 2026), requisiti, documenti e verifiche su permesso G e fisco.',
     canonicalPath: '/articoli-frontaliere/educatore-infanzia-ticino-stipendio',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Stipendio e candidatura per educatori dell’infanzia in Ticino",
-      "description": "Dati lordi LIS 2026, requisiti formativi e checklist pratica per la candidatura; permesso G e statuto fiscale richiedono verifiche separate.",
+      "description": "Candidarsi come educatore dell’infanzia a Lugano: CHF 73’140–97’199 lordi l’anno (LIS 2026), requisiti, documenti e verifiche su permesso G e fisco.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -45380,17 +45380,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-naspi-svizzera-frontalieri': {
-    title: 'Disoccupazione Svizzera: Naspi e ristorni per i frontalieri',
-    description: 'Guida completa al Naspi svizzero per i frontalieri: durata, importo, tasse e come ottenere i ristorni fiscali in Italia.',
+    title: 'Disoccupazione dei frontalieri: la NASpI dall\'Italia',
+    description: 'Chi abita in Italia e perde il lavoro in Svizzera chiede la NASpI all\'INPS: requisiti, importi 2026, durata e domanda.',
     keywords: 'frontalieri, ticino, svizzera, italia, disoccupazione, naspi, ristorni, funziona',
-    ogTitle: 'Disoccupazione Svizzera: Naspi e ristorni per i frontalieri',
-    ogDescription: 'Come funziona il Naspi svizzero per i frontalieri, durata massima 520 giorni e come ottenere i ristorni fiscali in Italia.',
+    ogTitle: 'Disoccupazione dei frontalieri: la NASpI dall\'Italia',
+    ogDescription: 'Chi abita in Italia e perde il lavoro in Svizzera chiede la NASpI all\'INPS: requisiti, importi 2026, durata e domanda.',
     canonicalPath: '/articoli-frontaliere/naspi-svizzera-frontalieri',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Disoccupazione Svizzera: Naspi e ristorni per i frontalieri",
-"description": "Guida completa al Naspi svizzero per i frontalieri: durata, importo, tasse e come ottenere i ristorni fiscali in Italia.",
+      "headline": "Disoccupazione dei frontalieri: la NASpI dall'Italia",
+"description": "Chi abita in Italia e perde il lavoro in Svizzera chiede la NASpI all'INPS: requisiti, importi 2026, durata e domanda.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -48371,16 +48371,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-insegnanti-frontalieri-stipendio-requisiti-ticino': {
     title: 'Frontaliere insegnante scuola Ticino stipendio requisiti',
-    description: 'La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d\'imposta (quadro CE del 730).',
+    description: 'La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730).',
     keywords: 'frontalieri, ticino, svizzera, italia, insegnante, scuola, stipendio, requisiti',
     ogTitle: 'Frontaliere insegnante scuola Ticino stipendio requisiti',
-    ogDescription: 'La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d\'imposta (quadro CE del 730).',
+    ogDescription: 'La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730).',
     canonicalPath: '/articoli-frontaliere/insegnanti-frontalieri-stipendio-requisiti-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Frontaliere insegnante scuola Ticino stipendio requisiti",
-"description": "La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d'imposta (quadro CE del 730).",
+"description": "La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d'imposta (rigo G4 del 730).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -48449,16 +48449,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-pensionarsi-in-svizzera-per-chi-si-trasferisce-non-frontaliere': {
     title: 'Pensionarsi in Svizzera per chi si trasferisce non frontaliere',
-    description: 'Il nuovo accordo frontaliere del 2024 introduce nuove regole per i frontalieri che desiderano pensionarsi in Svizzera.',
+    description: 'Trasferirsi in Svizzera da pensionato: permesso senza attività lucrativa, mezzi finanziari e assicurazione richiesti.',
     keywords: 'frontalieri, ticino, svizzera, italia, pensionarsi, trasferisce, nuovo, accordo',
     ogTitle: 'Pensionarsi in Svizzera per chi si trasferisce non frontaliere',
-    ogDescription: 'Il nuovo accordo frontaliere del 2024 introduce nuove regole per i frontalieri che desiderano pensionarsi in Svizzera.',
+    ogDescription: 'Trasferirsi in Svizzera da pensionato: permesso senza attività lucrativa, mezzi finanziari e assicurazione richiesti.',
     canonicalPath: '/articoli-frontaliere/pensionarsi-in-svizzera-per-chi-si-trasferisce-non-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Pensionarsi in Svizzera per chi si trasferisce non frontaliere",
-"description": "Il nuovo accordo frontaliere del 2024 introduce nuove regole per i frontalieri che desiderano pensionarsi in Svizzera.",
+"description": "Trasferirsi in Svizzera da pensionato: permesso senza attività lucrativa, mezzi finanziari e assicurazione richiesti.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -48488,16 +48488,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-busta-paga-svizzera-2026': {
     title: 'Analisi completa della busta paga svizzera 2026 per i frontalieri',
-    description: 'La nuova legge sulle trattenute e contributi per i frontalieri in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Come leggere la busta paga svizzera 2026: contributi, secondo pilastro e imposta alla fonte.',
     keywords: 'frontalieri, ticino, svizzera, italia, analisi, completa, busta, paga',
     ogTitle: 'Analisi completa della busta paga svizzera 2026 per i frontalieri',
-    ogDescription: 'La nuova legge sulle trattenute e contributi per i frontalieri in Svizzera.',
+    ogDescription: 'Come leggere la busta paga svizzera 2026: contributi, secondo pilastro e imposta alla fonte.',
     canonicalPath: '/articoli-frontaliere/frontalieri-busta-paga-svizzera-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Analisi completa della busta paga svizzera 2026 per i frontalieri",
-      "description": "La nuova legge sulle trattenute e contributi per i frontalieri in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Come leggere la busta paga svizzera 2026: contributi, secondo pilastro e imposta alla fonte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -48565,17 +48565,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontalieri-parrucchieri-estetisti-ticino-permesso-stipendio': {
-    title: 'Lavora come parrucchiere o estetista in Ticino da frontaliere: permesso, stipendio e opportunità',
-    description: 'Frontalieri parrucchieri e estetisti in Ticino: permesso G, stipendio e opportunità nel settore. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Parrucchieri ed estetisti in Ticino: stipendio, regole e permesso G',
+    description: 'Parrucchieri ed estetisti in Ticino: CHF 3’810–4’995 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’350 (UST 2024). Requisiti.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavora, parrucchiere, estetista, permesso',
-    ogTitle: 'Frontalieri parrucchieri e estetisti in Ticino: permesso G, stipendio e opportunità nel settore',
-    ogDescription: 'Frontalieri parrucchieri e estetisti in Ticino: permesso G, stipendio e opportunità nel settore.',
+    ogTitle: 'Parrucchieri ed estetisti in Ticino: stipendio, regole e permesso G',
+    ogDescription: 'Parrucchieri ed estetisti in Ticino: CHF 3’810–4’995 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’350 (UST 2024). Requisiti.',
     canonicalPath: '/articoli-frontaliere/frontalieri-parrucchieri-estetisti-ticino-permesso-stipendio',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Lavora come parrucchiere o estetista in Ticino da frontaliere: permesso, stipendio e opportunità",
-      "description": "Frontalieri parrucchieri e estetisti in Ticino: permesso G, stipendio e opportunità nel settore. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Parrucchieri ed estetisti in Ticino: stipendio, regole e permesso G",
+      "description": "Parrucchieri ed estetisti in Ticino: CHF 3’810–4’995 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’350 (UST 2024). Requisiti.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -48605,16 +48605,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-credito-imposta-frontalieri-2026-guida': {
     title: 'Credito d\'imposta frontalieri 2026: calcolo e dichiarazione',
-    description: 'Guida al credito d\'imposta per frontalieri 2026: franchigia, aliquote Irpef e gestione del quadro CE nella dichiarazione dei redditi in Italia. Dati aggiornati.',
+    description: 'Guida al credito d\'imposta per frontalieri 2026: franchigia, aliquote Irpef e gestione del quadro G (rigo G4) nella dichiarazione dei redditi in Italia. Dati aggiornati.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, calcolo, dichiarazione',
     ogTitle: 'Credito d\'imposta frontalieri 2026: calcolo e dichiarazione',
-    ogDescription: 'Guida al credito d\'imposta per frontalieri 2026: franchigia, aliquote Irpef e gestione del quadro CE nella dichiarazione dei redditi in Italia.',
+    ogDescription: 'Guida al credito d\'imposta per frontalieri 2026: franchigia, aliquote Irpef e gestione del quadro G (rigo G4) nella dichiarazione dei redditi in Italia.',
     canonicalPath: '/articoli-frontaliere/credito-imposta-frontalieri-2026-guida',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito d'imposta frontalieri 2026: calcolo e dichiarazione",
-      "description": "Guida al credito d'imposta per frontalieri 2026: franchigia, aliquote Irpef e gestione del quadro CE nella dichiarazione dei redditi in Italia. Dati aggiornati.",
+      "description": "Guida al credito d'imposta per frontalieri 2026: franchigia, aliquote Irpef e gestione del quadro G (rigo G4) nella dichiarazione dei redditi in Italia. Dati aggiornati.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -48955,17 +48955,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontalieri-da-remoto-al-50-senza-impatto-su-contributi-e-pensioni': {
-    title: 'Frontalieri da remoto al 50% senza impatto su contributi e pensioni',
-    description: 'Il Nuovo Accordo Frontalieri prevede l\'esenzione dall\'imposta alla fonte per i frontalieri che lavorano da remoto al 50%.',
+    title: 'Telelavoro al 50% per i frontalieri: che cosa succede a contributi e imposte',
+    description: 'Il 50% di telelavoro non è neutro: per le imposte dei frontalieri il limite è il 25%, per i contributi l\'A1 arriva al 49,9%.',
     keywords: 'frontalieri, ticino, svizzera, italia, remoto, senza, impatto, contributi',
-    ogTitle: 'Frontalieri da remoto al 50% senza impatto su contributi e pensioni',
-    ogDescription: 'Il Nuovo Accordo Frontalieri prevede l\'esenzione dall\'imposta alla fonte per i frontalieri che lavorano da remoto al 50%.',
+    ogTitle: 'Telelavoro al 50% per i frontalieri: che cosa succede a contributi e imposte',
+    ogDescription: 'Il 50% di telelavoro non è neutro: per le imposte dei frontalieri il limite è il 25%, per i contributi l\'A1 arriva al 49,9%.',
     canonicalPath: '/articoli-frontaliere/frontalieri-da-remoto-al-50-senza-impatto-su-contributi-e-pensioni',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri da remoto al 50% senza impatto su contributi e pensioni",
-      "description": "Il Nuovo Accordo Frontalieri prevede l'esenzione dall'imposta alla fonte per i frontalieri che lavorano da remoto al 50%.",
+      "headline": "Telelavoro al 50% per i frontalieri: che cosa succede a contributi e imposte",
+      "description": "Il 50% di telelavoro non è neutro: per le imposte dei frontalieri il limite è il 25%, per i contributi l'A1 arriva al 49,9%.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -49112,16 +49112,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-over-55-ricollocamento-cambio-lavoro': {
     title: 'Cambia lavoro da frontaliere dopo i 55 anni: tutele e impatto sul secondo pilastro e pensione',
-    description: 'I frontalieri over 55 possono cambiare lavoro senza perdere i benefici del secondo pilastro, grazie al Nuovo Accordo Frontalieri.',
+    description: 'Cambiare lavoro da frontaliere dopo i 55 anni: secondo pilastro, regime fiscale, permesso G e disoccupazione.',
     keywords: 'frontalieri, ticino, svizzera, italia, cambia, lavoro, dopo, anni',
     ogTitle: 'Cambiare lavoro da frontaliere dopo i 55 anni: ricollocamento, tutele, impatto su secondo pilastro e pensione',
-    ogDescription: 'I frontalieri over 55 possono cambiare lavoro senza perdere i benefici del secondo pilastro, grazie al Nuovo Accordo Frontalieri.',
+    ogDescription: 'Cambiare lavoro da frontaliere dopo i 55 anni: secondo pilastro, regime fiscale, permesso G e disoccupazione.',
     canonicalPath: '/articoli-frontaliere/frontaliere-over-55-ricollocamento-cambio-lavoro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Cambia lavoro da frontaliere dopo i 55 anni: tutele e impatto sul secondo pilastro e pensione",
-"description": "I frontalieri over 55 possono cambiare lavoro senza perdere i benefici del secondo pilastro, grazie al Nuovo Accordo Frontalieri.",
+"description": "Cambiare lavoro da frontaliere dopo i 55 anni: secondo pilastro, regime fiscale, permesso G e disoccupazione.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -49267,17 +49267,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-franchigia-doganale-acquisti-svizzera-frontaliere-dogana': {
-    title: 'Limiti doganali in Svizzera: aggiornamento dei valori, dichiarazione e conseguenze per il fronte',
-    description: 'Con l\'entrata in vigore del Nuovo Accordo Frontalieri, sono cambiate le regole per gli acquisti in Svizzera.',
+    title: 'Frontalieri in dogana: il limite è di 50 euro',
+    description: 'Frontaliere o residente entro 15 km dal confine: in dogana la franchigia è di 50 euro, con quantità ridotte di alcol e tabacco.',
     keywords: 'frontalieri, ticino, svizzera, italia, limiti, doganali, aggiornamento, valori',
-    ogTitle: 'Limiti di franchigia doganale per gli acquisti in Svizzera: valori aggiornati, dichiarazione, conseguenze del superamento per il frontaliere',
-    ogDescription: 'Con l\'entrata in vigore del Nuovo Accordo Frontalieri, sono cambiate le regole per gli acquisti in Svizzera.',
+    ogTitle: 'Frontalieri in dogana: il limite è di 50 euro',
+    ogDescription: 'Frontaliere o residente entro 15 km dal confine: in dogana la franchigia è di 50 euro, con quantità ridotte di alcol e tabacco.',
     canonicalPath: '/articoli-frontaliere/franchigia-doganale-acquisti-svizzera-frontaliere-dogana',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Limiti doganali in Svizzera: aggiornamento dei valori, dichiarazione e conseguenze per il fronte",
-"description": "Con l'entrata in vigore del Nuovo Accordo Frontalieri, sono cambiate le regole per gli acquisti in Svizzera.",
+      "headline": "Frontalieri in dogana: il limite è di 50 euro",
+"description": "Frontaliere o residente entro 15 km dal confine: in dogana la franchigia è di 50 euro, con quantità ridotte di alcol e tabacco.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -51670,17 +51670,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-ostetrica-frontaliere-ticino-quanto-guadagna': {
-    title: 'Quanto guadagna un ostetrica frontaliere in Ticino? I fatti sulla retribuzione',
-    description: 'I dati sulla retribuzione degli ostetriche frontaliere in Ticino: come si calcola il reddito e quali sono le differenze rispetto all\'Italia. Dati aggiornati.',
+    title: 'Quanto guadagna un’ostetrica frontaliera in Ticino?',
+    description: 'Ostetrica in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, ostetrica, fatti',
-    ogTitle: 'Quanto guadagna un ostetrica frontaliere in Ticino? I fatti sulla retribuzione',
-    ogDescription: 'I dati sulla retribuzione degli ostetriche frontaliere in Ticino: come si calcola il reddito e quali sono le differenze rispetto all\'Italia.',
+    ogTitle: 'Quanto guadagna un’ostetrica frontaliera in Ticino?',
+    ogDescription: 'Ostetrica in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/ostetrica-frontaliere-ticino-quanto-guadagna',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Quanto guadagna un ostetrica frontaliere in Ticino? I fatti sulla retribuzione",
-      "description": "I dati sulla retribuzione degli ostetriche frontaliere in Ticino: come si calcola il reddito e quali sono le differenze rispetto all'Italia. Dati aggiornati.",
+      "headline": "Quanto guadagna un’ostetrica frontaliera in Ticino?",
+      "description": "Ostetrica in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -51905,16 +51905,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-ergoterapista-stipendio-ticino': {
     title: 'Quanto guadagna un ergoterapista frontaliere in Ticino?',
-    description: 'Stipendio di un ergoterapista frontaliere in Ticino: come si calcola e cosa influenza la retribuzione?. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Ergoterapista in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, ergoterapista, stipendio',
     ogTitle: 'Quanto guadagna un ergoterapista frontaliere in Ticino?',
-    ogDescription: 'Stipendio di un ergoterapista frontaliere in Ticino: come si calcola e cosa influenza la retribuzione?',
+    ogDescription: 'Ergoterapista in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/frontalieri-ergoterapista-stipendio-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un ergoterapista frontaliere in Ticino?",
-      "description": "Stipendio di un ergoterapista frontaliere in Ticino: come si calcola e cosa influenza la retribuzione?. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Ergoterapista in Ticino: CHF 6’307–8’663 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’564 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -52217,16 +52217,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-medico-frontaliere-stipendio-ticino': {
     title: 'Quanto guadagna un medico frontaliere in Ticino?',
-    description: 'Fatti chiave: un medico frontaliere in Ticino può beneficiare di un reddito più alto rispetto all\'Italia, grazie al Nuovo Accordo Frontalieri. Dati aggiornati.',
+    description: 'Quanto guadagna un medico in Ticino? La statistica UST non separa i medici: contano funzione, grado e datore. Che cosa chiedere prima di firmare.',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, medico, fatti',
     ogTitle: 'Quanto guadagna un medico frontaliere in Ticino?',
-    ogDescription: 'Fatti chiave: un medico frontaliere in Ticino può beneficiare di un reddito più alto rispetto all\'Italia, grazie al Nuovo Accordo Frontalieri.',
+    ogDescription: 'Quanto guadagna un medico in Ticino? La statistica UST non separa i medici: contano funzione, grado e datore. Che cosa chiedere prima di firmare.',
     canonicalPath: '/articoli-frontaliere/medico-frontaliere-stipendio-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un medico frontaliere in Ticino?",
-      "description": "Fatti chiave: un medico frontaliere in Ticino può beneficiare di un reddito più alto rispetto all'Italia, grazie al Nuovo Accordo Frontalieri. Dati aggiornati.",
+      "description": "Quanto guadagna un medico in Ticino? La statistica UST non separa i medici: contano funzione, grado e datore. Che cosa chiedere prima di firmare.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/medico-frontaliere-stipendio-ticino.webp`,
@@ -52446,16 +52446,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-polimeccanico-ticino-stipendio-requisiti': {
     title: 'Polimeccanico in Ticino: stipendio, requisiti e riconoscimento',
-    description: 'Il Permesso G consente ai frontalieri di lavorare in Svizzera. I polimeccanici frontalieri in Ticino possono lavorare in aziende di costruzione. Dati aggiornati.',
+    description: 'Polimeccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, polimeccanico, stipendio, requisiti, riconoscimento',
-    ogTitle: 'Lavorare come polimeccanico in Ticino da frontaliere: stipendio medio, requisiti, riconoscimento titolo di studio, Permesso G',
-    ogDescription: 'Il Permesso G consente ai frontalieri di lavorare in Svizzera. I polimeccanici frontalieri in Ticino possono lavorare in aziende di costruzione.',
+    ogTitle: 'Polimeccanico in Ticino: stipendio, requisiti e riconoscimento',
+    ogDescription: 'Polimeccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-frontaliere/frontaliere-polimeccanico-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Polimeccanico in Ticino: stipendio, requisiti e riconoscimento",
-      "description": "Il Permesso G consente ai frontalieri di lavorare in Svizzera. I polimeccanici frontalieri in Ticino possono lavorare in aziende di costruzione. Dati aggiornati.",
+      "description": "Polimeccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -52524,16 +52524,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-meccanico-ticino-stipendio-requisiti': {
     title: 'Lavorare come meccanico in Ticino: stipendio e requisiti',
-    description: 'I requisiti per lavorare come meccanico in Svizzera sono stabiliti dalla legge federale. Il permesso G è necessario per lavorare in Svizzera senza dover pagare.',
+    description: 'Meccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, meccanico, stipendio, requisiti',
-    ogTitle: 'Lavorare come meccanico in Ticino da frontaliere: stipendio medio, requisiti, permesso G',
-    ogDescription: 'I requisiti per lavorare come meccanico in Svizzera sono stabiliti dalla legge federale. Il permesso G è necessario per lavorare in Svizzera senza dover pagare.',
+    ogTitle: 'Lavorare come meccanico in Ticino: stipendio e requisiti',
+    ogDescription: 'Meccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-frontaliere/frontaliere-meccanico-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lavorare come meccanico in Ticino: stipendio e requisiti",
-      "description": "I requisiti per lavorare come meccanico in Svizzera sono stabiliti dalla legge federale. Il permesso G è necessario per lavorare in Svizzera senza dover pagare.",
+      "description": "Meccanico in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -52640,17 +52640,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-saldatore-ticino-stipendio-requisiti': {
-    title: 'Frontaliere saldatore: stipendio, requisiti e titolo di studio',
-    description: 'Informazioni sulla normativa per i saldatori frontalieri in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Lavorare come saldatore in Ticino: stipendio e requisiti',
+    description: 'Saldatore in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, saldatore, stipendio, requisiti, titolo',
-    ogTitle: 'Frontaliere saldatore in Ticino: stipendio medio, requisiti e riconoscimento titolo di studio',
-    ogDescription: 'Informazioni sulla normativa per i saldatori frontalieri in Ticino.',
+    ogTitle: 'Lavorare come saldatore in Ticino: stipendio e requisiti',
+    ogDescription: 'Saldatore in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-frontaliere/frontaliere-saldatore-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontaliere saldatore: stipendio, requisiti e titolo di studio",
-      "description": "Informazioni sulla normativa per i saldatori frontalieri in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Lavorare come saldatore in Ticino: stipendio e requisiti",
+      "description": "Saldatore in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -52719,16 +52719,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-quanto-guadagna-un-operatore-cnc-frontaliere-in-ticino': {
     title: 'Quanto guadagna un operatore CNC frontaliere in Ticino?',
-    description: 'Gli stipendi degli operatori CNC frontaliere in Ticino sono influenzati da vari fattori, come la fascia salariale, le differenze rispetto all\'Italia e i fattori.',
+    description: 'Operatore CNC in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, operatore, stipendi',
     ogTitle: 'Quanto guadagna un operatore CNC frontaliere in Ticino?',
-    ogDescription: 'Gli stipendi degli operatori CNC frontaliere in Ticino sono influenzati da vari fattori, come la fascia salariale, le differenze rispetto all\'Italia e i fattori.',
+    ogDescription: 'Operatore CNC in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/quanto-guadagna-un-operatore-cnc-frontaliere-in-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un operatore CNC frontaliere in Ticino?",
-      "description": "Gli stipendi degli operatori CNC frontaliere in Ticino sono influenzati da vari fattori, come la fascia salariale, le differenze rispetto all'Italia e i fattori.",
+      "description": "Operatore CNC in Ticino: CHF 4’174–5’673 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’835 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -52758,16 +52758,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-ticino-stipendio-tecnico-automazione': {
     title: 'Quanto guadagna un tecnico automazione frontaliere in Ticino?',
-    description: 'La nuova legge sul lavoro frontaliere introduce una fascia salariale per i tecnici automazione. La differenza rispetto all\'Italia è di circa il 20%.',
+    description: 'Tecnico dell’automazione in Ticino: CHF 5’074–7’467 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’282 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, tecnico, automazione',
     ogTitle: 'Quanto guadagna un tecnico automazione frontaliere in Ticino?',
-    ogDescription: 'La nuova legge sul lavoro frontaliere introduce una fascia salariale per i tecnici automazione. La differenza rispetto all\'Italia è di circa il 20%.',
+    ogDescription: 'Tecnico dell’automazione in Ticino: CHF 5’074–7’467 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’282 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/frontalieri-ticino-stipendio-tecnico-automazione',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un tecnico automazione frontaliere in Ticino?",
-      "description": "La nuova legge sul lavoro frontaliere introduce una fascia salariale per i tecnici automazione. La differenza rispetto all'Italia è di circa il 20%.",
+      "description": "Tecnico dell’automazione in Ticino: CHF 5’074–7’467 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’282 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -52836,16 +52836,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-stipendio-contabile-frontaliere-ticino': {
     title: 'Quanto guadagna un contabile frontaliere in Ticino?',
-    description: 'Il nuovo Accordo Frontalieri ha introdotto nuove regole fiscali per i frontalieri ticinesi. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Contabile in Ticino: CHF 5’199–8’660 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’582 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, contabile, nuovo',
     ogTitle: 'Quanto guadagna un contabile frontaliere in Ticino?',
-    ogDescription: 'Il nuovo Accordo Frontalieri ha introdotto nuove regole fiscali per i frontalieri ticinesi.',
+    ogDescription: 'Contabile in Ticino: CHF 5’199–8’660 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’582 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/stipendio-contabile-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un contabile frontaliere in Ticino?",
-      "description": "Il nuovo Accordo Frontalieri ha introdotto nuove regole fiscali per i frontalieri ticinesi. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Contabile in Ticino: CHF 5’199–8’660 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’582 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -52914,16 +52914,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-stipendio-fiduciario-frontaliere-ticino': {
     title: 'Quanto guadagna un fiduciario frontaliere in Ticino?',
-    description: 'La retribuzione di un fiduciario frontaliere in Ticino dipende da vari fattori, tra cui la sua esperienza e la tipologia di lavoro.',
+    description: 'Fiduciario in Ticino: CHF 5’594–10’278 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’535 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, fiduciario, impresa',
     ogTitle: 'Quanto guadagna un fiduciario frontaliere in Ticino?',
-    ogDescription: 'La retribuzione di un fiduciario frontaliere in Ticino dipende da vari fattori, tra cui la sua esperienza e la tipologia di lavoro.',
+    ogDescription: 'Fiduciario in Ticino: CHF 5’594–10’278 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’535 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/stipendio-fiduciario-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un fiduciario frontaliere in Ticino?",
-"description": "La retribuzione di un fiduciario frontaliere in Ticino dipende da vari fattori, tra cui la sua esperienza e la tipologia di lavoro.",
+"description": "Fiduciario in Ticino: CHF 5’594–10’278 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 7’535 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53070,16 +53070,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-idraulico-ticino-stipendio-requisiti': {
     title: 'Lavorare come idraulico in Ticino: stipendio, requisiti e permesso G',
-    description: 'Imposte, doppia imposizione, permesso G, riconoscimento del titolo di studio e stipendio medio per un idraulico frontaliere in Ticino.',
+    description: 'Idraulico in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, idraulico, stipendio, requisiti',
-    ogTitle: 'Lavorare come idraulico in Ticino da frontaliere: stipendio medio, requisiti, riconoscimento del titolo di studio e permesso G',
-    ogDescription: 'Imposte, doppia imposizione, permesso G, riconoscimento del titolo di studio e stipendio medio per un idraulico frontaliere in Ticino.',
+    ogTitle: 'Lavorare come idraulico in Ticino: stipendio, requisiti e permesso G',
+    ogDescription: 'Idraulico in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-frontaliere/frontaliere-idraulico-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lavorare come idraulico in Ticino: stipendio, requisiti e permesso G",
-"description": "Imposte, doppia imposizione, permesso G, riconoscimento del titolo di studio e stipendio medio per un idraulico frontaliere in Ticino.",
+"description": "Idraulico in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53109,16 +53109,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-idraulico-ticino-frontiera-guadagno': {
     title: 'Quanto guadagna un idraulico frontaliere in Ticino',
-    description: 'Fascia salariale e contributi per l\'idraulico frontaliere in Ticino: imposta alla fonte e convenzione doppia imposizione 1976.',
+    description: 'Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, idraulico, contributi',
     ogTitle: 'Idraulico frontaliere Ticino stipendio',
-    ogDescription: 'Contributi e tassazione per l\'idraulico frontaliere in Ticino secondo accordo 2024.',
+    ogDescription: 'Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.',
     canonicalPath: '/articoli-frontaliere/idraulico-ticino-frontiera-guadagno',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un idraulico frontaliere in Ticino",
-"description": "Fascia salariale e contributi per l'idraulico frontaliere in Ticino: imposta alla fonte e convenzione doppia imposizione 1976.",
+"description": "Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53132,7 +53132,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Idraulico frontaliere al lavoro in Canton Ticino"
       },
       "datePublished": "2026-07-20T20:08:00+00:00",
-      "dateModified": "2026-07-20T20:08:00+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -53187,16 +53187,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-pittore-ticino-stipendio-requisiti': {
     title: 'Lavorare come pittore in Ticino: stipendio, requisiti e permesso G',
-    description: 'In questo articolo, esploreremo i requisiti per lavorare come pittore in Ticino, il permesso G e i diritti del lavoratore.',
+    description: 'Pittore edile in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, pittore, stipendio, requisiti',
-    ogTitle: 'Lavorare come pittore in Ticino da frontaliere: stipendio medio, requisiti, eventuale riconoscimento del titolo di studio, permesso G.',
-    ogDescription: 'In questo articolo, esploreremo i requisiti per lavorare come pittore in Ticino, il permesso G e i diritti del lavoratore.',
+    ogTitle: 'Lavorare come pittore in Ticino: stipendio, requisiti e permesso G',
+    ogDescription: 'Pittore edile in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-frontaliere/frontaliere-pittore-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lavorare come pittore in Ticino: stipendio, requisiti e permesso G",
-"description": "In questo articolo, esploreremo i requisiti per lavorare come pittore in Ticino, il permesso G e i diritti del lavoratore.",
+"description": "Pittore edile in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53382,16 +53382,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-stipendio-magazziniere-frontaliere-ticino': {
     title: 'Quanto guadagna un magazziniere frontaliere in Ticino?',
-    description: 'Gli stipendi dei magazziniere frontaliere in Ticino sono influenzati dalla legislazione svizzera e italiana. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Magazziniere in Ticino: CHF 3’896–5’869 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’739 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, magazziniere, stipendi',
     ogTitle: 'Quanto guadagna un magazziniere frontaliere in Ticino?',
-    ogDescription: 'Gli stipendi dei magazziniere frontaliere in Ticino sono influenzati dalla legislazione svizzera e italiana.',
+    ogDescription: 'Magazziniere in Ticino: CHF 3’896–5’869 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’739 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/stipendio-magazziniere-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un magazziniere frontaliere in Ticino?",
-      "description": "Gli stipendi dei magazziniere frontaliere in Ticino sono influenzati dalla legislazione svizzera e italiana. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Magazziniere in Ticino: CHF 3’896–5’869 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’739 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53402,7 +53402,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "url": `${BASE_URL}/images/blog/stipendio-magazziniere-frontaliere-ticino.webp`,
         "width": 1200,
         "height": 675,
-        "caption": "Un magazziniere frontaliere in Ticino lavora in un magazzificio con vista sul lago di Lugano."
+        "caption": "Un magazziniere lavora in un magazzino con vista sul lago di Lugano."
       },
       "datePublished": "2026-07-21T00:49:05+00:00",
       "dateModified": "2026-07-21T00:49:05+00:00",
@@ -53421,16 +53421,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-corriere-ticino-stipendio-requisiti': {
     title: 'Corriere in Ticino: stipendio, requisiti e permesso G',
-    description: 'I frontalieri che lavorano come corrieri in Ticino devono presentare i seguenti documenti: permesso G, assicurazione malattia e certificato di assunzione.',
+    description: 'Corriere con furgone in Ticino: CHF 4’214–6’176 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’133 (UST 2024). Requisiti.',
     keywords: 'frontalieri, ticino, svizzera, italia, corriere, stipendio, requisiti, permesso',
-    ogTitle: 'Lavorare come corriere in Ticino da frontaliere: stipendio medio, requisiti, eventuale riconoscimento del titolo di studio, permesso G.',
-    ogDescription: 'I frontalieri che lavorano come corrieri in Ticino devono presentare i seguenti documenti: permesso G, assicurazione malattia e certificato di assunzione.',
+    ogTitle: 'Corriere in Ticino: stipendio, requisiti e permesso G',
+    ogDescription: 'Corriere con furgone in Ticino: CHF 4’214–6’176 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’133 (UST 2024). Requisiti.',
     canonicalPath: '/articoli-frontaliere/frontaliere-corriere-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Corriere in Ticino: stipendio, requisiti e permesso G",
-      "description": "I frontalieri che lavorano come corrieri in Ticino devono presentare i seguenti documenti: permesso G, assicurazione malattia e certificato di assunzione.",
+      "description": "Corriere con furgone in Ticino: CHF 4’214–6’176 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’133 (UST 2024). Requisiti.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53459,17 +53459,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-venditore-ticino-stipendio-requisiti': {
-    title: 'Lavorare come venditore in Ticino da frontaliere: stipendio, requisiti e tasse',
-    description: 'Guida completa per lavorare come venditore in Ticino da frontaliere: stipendio netto, requisiti legali, Permesso G, imposta alla fonte e assicurazioni. Dati.',
+    title: 'Lavorare come venditore in Ticino: stipendio, requisiti e contratto',
+    description: 'Venditore in Ticino: CHF 4’128–5’594 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’587 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, venditore, stipendio, requisiti',
-    ogTitle: 'Lavorare come venditore frontaliere in Ticino: stipendio e requisiti',
-    ogDescription: 'Tutto su stipendio, Permesso G, tasse e assicurazioni per frontalieri nel commercio ticinese. Dati verificati e procedure 2024.',
+    ogTitle: 'Lavorare come venditore in Ticino: stipendio, requisiti e contratto',
+    ogDescription: 'Venditore in Ticino: CHF 4’128–5’594 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’587 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-frontaliere/frontaliere-venditore-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Lavorare come venditore in Ticino da frontaliere: stipendio, requisiti e tasse",
-      "description": "Guida completa per lavorare come venditore in Ticino da frontaliere: stipendio netto, requisiti legali, Permesso G, imposta alla fonte e assicurazioni. Dati.",
+      "headline": "Lavorare come venditore in Ticino: stipendio, requisiti e contratto",
+      "description": "Venditore in Ticino: CHF 4’128–5’594 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’587 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53498,17 +53498,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-responsabile-di-negozio-ticino-stipendio-requisiti': {
-    title: 'Lavorare come responsabile di negozio in Ticino da frontaliere: requisiti e permesso G',
-    description: 'Sapere come funziona il lavoro di responsabile di negozio in Ticino per i frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Responsabile di negozio in Ticino: stipendio, requisiti e permesso G',
+    description: 'Responsabile di negozio in Ticino: CHF 4’128–5’594 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’587 (UST 2024). Requisiti.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, responsabile, negozio, requisiti',
-    ogTitle: 'Lavorare come responsabile di negozio in Ticino da frontaliere: stipendio medio, requisiti, eventuale riconoscimento del titolo di studio, permesso G.',
-    ogDescription: 'Sapere come funziona il lavoro di responsabile di negozio in Ticino per i frontalieri.',
+    ogTitle: 'Responsabile di negozio in Ticino: stipendio, requisiti e permesso G',
+    ogDescription: 'Responsabile di negozio in Ticino: CHF 4’128–5’594 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’587 (UST 2024). Requisiti.',
     canonicalPath: '/articoli-frontaliere/frontaliere-responsabile-di-negozio-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Lavorare come responsabile di negozio in Ticino da frontaliere: requisiti e permesso G",
-      "description": "Sapere come funziona il lavoro di responsabile di negozio in Ticino per i frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Responsabile di negozio in Ticino: stipendio, requisiti e permesso G",
+      "description": "Responsabile di negozio in Ticino: CHF 4’128–5’594 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’587 (UST 2024). Requisiti.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -54352,16 +54352,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-operaio-ticino-stipendio-requisiti': {
     title: 'Lavorare come operaio in Ticino: stipendio, requisiti e permesso G',
-    description: 'La nuova legge sul permesso G per i frontalieri operaio in Ticino: quali sono i requisiti, lo stipendio medio e il riconoscimento del titolo di studio?',
+    description: 'Operaio in Ticino: CHF 3’783–5’261 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’366 (UST 2024). Titolo, contratto e permesso G.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, operaio, stipendio, requisiti',
-    ogTitle: 'Frontaliere operaio Ticino stipendio requisiti',
-    ogDescription: 'La nuova legge sul permesso G per i frontalieri operaio in Ticino: quali sono i requisiti, lo stipendio medio e il riconoscimento del titolo di studio?',
+    ogTitle: 'Lavorare come operaio in Ticino: stipendio, requisiti e permesso G',
+    ogDescription: 'Operaio in Ticino: CHF 3’783–5’261 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’366 (UST 2024). Titolo, contratto e permesso G.',
     canonicalPath: '/articoli-frontaliere/frontaliere-operaio-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lavorare come operaio in Ticino: stipendio, requisiti e permesso G",
-      "description": "La nuova legge sul permesso G per i frontalieri operaio in Ticino: quali sono i requisiti, lo stipendio medio e il riconoscimento del titolo di studio?",
+      "description": "Operaio in Ticino: CHF 3’783–5’261 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 4’366 (UST 2024). Titolo, contratto e permesso G.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -54898,16 +54898,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-stipendio-muratore-frontaliere-ticino': {
     title: 'Quanto guadagna un muratore frontaliere in Ticino?',
-    description: 'La retribuzione di un muratore frontaliere in Ticino è influenzata dalle norme fiscali e dai trattati internazionali.',
+    description: 'Muratore in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, muratore, retribuzione',
     ogTitle: 'Quanto guadagna un muratore frontaliere in Ticino?',
-    ogDescription: 'La retribuzione di un muratore frontaliere in Ticino è influenzata dalle norme fiscali e dai trattati internazionali.',
+    ogDescription: 'Muratore in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/stipendio-muratore-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un muratore frontaliere in Ticino?",
-"description": "La retribuzione di un muratore frontaliere in Ticino è influenzata dalle norme fiscali e dai trattati internazionali.",
+"description": "Muratore in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’728 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -54975,17 +54975,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-ingegnere-frontaliero-ticino-stipendio-requisiti': {
-    title: 'Lavorare come ingegnere in Ticino: requisiti e riconoscimento titolo',
-    description: 'I requisiti per lavorare come ingegnere in Ticino da frontaliere, lo stipendio medio, il riconoscimento del titolo di studio e il permesso G. Dati aggiornati.',
+    title: 'Lavorare come ingegnere in Ticino: stipendio, requisiti e titolo',
+    description: 'Ingegnere in Ticino: CHF 5’265–9’080 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’765 (UST 2024). Requisiti e permesso.',
     keywords: 'frontalieri, ticino, svizzera, italia, lavorare, ingegnere, requisiti, riconoscimento',
-    ogTitle: 'Lavorare come ingegnere in Ticino da frontaliere: stipendio medio, requisiti, riconoscimento titolo di studio, permesso G.',
-    ogDescription: 'I requisiti per lavorare come ingegnere in Ticino da frontaliere, lo stipendio medio, il riconoscimento del titolo di studio e il permesso G.',
+    ogTitle: 'Lavorare come ingegnere in Ticino: stipendio, requisiti e titolo',
+    ogDescription: 'Ingegnere in Ticino: CHF 5’265–9’080 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’765 (UST 2024). Requisiti e permesso.',
     canonicalPath: '/articoli-frontaliere/ingegnere-frontaliero-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Lavorare come ingegnere in Ticino: requisiti e riconoscimento titolo",
-      "description": "I requisiti per lavorare come ingegnere in Ticino da frontaliere, lo stipendio medio, il riconoscimento del titolo di studio e il permesso G. Dati aggiornati.",
+      "headline": "Lavorare come ingegnere in Ticino: stipendio, requisiti e titolo",
+      "description": "Ingegnere in Ticino: CHF 5’265–9’080 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’765 (UST 2024). Requisiti e permesso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -55321,17 +55321,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-tasse-frontalieri-nessuna-stangata': {
-    title: 'Tasse frontalieri, nessuna stangata per i redditi bassi',
-    description: 'Nessuna stangata per i frontalieri con redditi bassi grazie al Nuovo Accordo Frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Tasse dei frontalieri con redditi bassi: come si calcolano',
+    description: 'Che cosa paga un frontaliere con un reddito basso: regime, franchigia, credito d\'imposta e contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, tasse, nessuna, stangata, redditi',
-    ogTitle: 'Tasse frontalieri, nessuna stangata per i redditi bassi',
-    ogDescription: 'Nessuna stangata per i frontalieri con redditi bassi grazie al Nuovo Accordo Frontalieri.',
+    ogTitle: 'Tasse dei frontalieri con redditi bassi: come si calcolano',
+    ogDescription: 'Che cosa paga un frontaliere con un reddito basso: regime, franchigia, credito d\'imposta e contributi.',
     canonicalPath: '/articoli-frontaliere/tasse-frontalieri-nessuna-stangata',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Tasse frontalieri, nessuna stangata per i redditi bassi",
-      "description": "Nessuna stangata per i frontalieri con redditi bassi grazie al Nuovo Accordo Frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Tasse dei frontalieri con redditi bassi: come si calcolano",
+      "description": "Che cosa paga un frontaliere con un reddito basso: regime, franchigia, credito d'imposta e contributi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -55980,16 +55980,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-ticino-architetto-stipendio': {
     title: 'Quanto guadagna un architetto frontaliere in Ticino',
-    description: 'Gli stipendi degli architetti frontaliere in Ticino sono influenzati dalle imposte sulla fonte e dal regime transitorio.',
+    description: 'Architetto in Ticino: CHF 5’265–9’080 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’765 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, architetto, stipendi',
     ogTitle: 'Quanto guadagna un architetto frontaliere in Ticino',
-    ogDescription: 'Gli stipendi degli architetti frontaliere in Ticino sono influenzati dalle imposte sulla fonte e dal regime transitorio.',
+    ogDescription: 'Architetto in Ticino: CHF 5’265–9’080 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’765 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/frontalieri-ticino-architetto-stipendio',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un architetto frontaliere in Ticino",
-"description": "Gli stipendi degli architetti frontaliere in Ticino sono influenzati dalle imposte sulla fonte e dal regime transitorio.",
+"description": "Architetto in Ticino: CHF 5’265–9’080 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 6’765 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -56409,16 +56409,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-bizzarone-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Bizzarone da frontaliere: pro e contro',
-    description: 'I pro e i contro del trasferimento a Bizzarone per i frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Bizzarone: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, bizzarone, contro, trasferimento',
     ogTitle: 'Trasferirsi a Bizzarone da frontaliere: pro e contro',
-    ogDescription: 'I pro e i contro del trasferimento a Bizzarone per i frontalieri.',
+    ogDescription: 'Bizzarone: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-bizzarone-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Bizzarone da frontaliere: pro e contro",
-      "description": "I pro e i contro del trasferimento a Bizzarone per i frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Bizzarone: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -56487,16 +56487,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-claino-con-osteno-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Claino con Osteno da frontaliere: pro e contro',
-    description: 'Cosa deve considerare un frontaliere che lavora in Ticino e risiede in Italia prima di trasferirsi a Claino con Osteno.',
+    description: 'Claino con Osteno: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, claino, osteno, contro',
     ogTitle: 'Trasferirsi a Claino con Osteno da frontaliere: pro e contro',
-    ogDescription: 'Cosa deve considerare un frontaliere che lavora in Ticino e risiede in Italia prima di trasferirsi a Claino con Osteno.',
+    ogDescription: 'Claino con Osteno: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-claino-con-osteno-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Claino con Osteno da frontaliere: pro e contro",
-"description": "Cosa deve considerare un frontaliere che lavora in Ticino e risiede in Italia prima di trasferirsi a Claino con Osteno.",
+"description": "Claino con Osteno: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -56915,17 +56915,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontalieri-ristorni-da-record': {
-    title: 'Frontalieri, ristorni da record: all\'Italia ben 112 milioni',
-    description: 'La cifra dei ristorni versati dal Ticino all\'Italia è aumentata a 112 milioni di franchi, secondo la fonte. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Ristorni dei frontalieri: dal Ticino oltre 112 milioni per il 2024',
+    description: 'Nel 2024 il Ticino ha riversato all\'Italia più di 112 milioni di franchi di imposta alla fonte sui vecchi frontalieri. Con il nuovo accordo la cifra è destinata a calare.',
     keywords: 'frontalieri, ticino, svizzera, italia, ristorni, record, milioni, cifra',
-    ogTitle: 'Frontalieri, ristorni da record: all\'Italia ben 112 milioni',
-    ogDescription: 'La cifra dei ristorni versati dal Ticino all\'Italia è aumentata a 112 milioni di franchi, secondo la fonte.',
+    ogTitle: 'Ristorni dei frontalieri: dal Ticino oltre 112 milioni per il 2024',
+    ogDescription: 'Nel 2024 il Ticino ha riversato all\'Italia più di 112 milioni di franchi di imposta alla fonte sui vecchi frontalieri. Con il nuovo accordo la cifra è destinata a calare.',
     canonicalPath: '/articoli-frontaliere/frontalieri-ristorni-da-record',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri, ristorni da record: all'Italia ben 112 milioni",
-      "description": "La cifra dei ristorni versati dal Ticino all'Italia è aumentata a 112 milioni di franchi, secondo la fonte. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Ristorni dei frontalieri: dal Ticino oltre 112 milioni per il 2024",
+      "description": "Nel 2024 il Ticino ha riversato all'Italia più di 112 milioni di franchi di imposta alla fonte sui vecchi frontalieri. Con il nuovo accordo la cifra è destinata a calare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -56939,7 +56939,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista di Lugano, con i monti Ticini sullo sfondo."
       },
       "datePublished": "2026-07-27T14:35:26+00:00",
-      "dateModified": "2026-07-27T14:35:26+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -62176,16 +62176,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-saltrio-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Saltrio da frontaliere: pro e contro',
-    description: 'Imposte, doppie imposizioni e nuove regole per i frontalieri che intendono trasferirsi a Saltrio. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Saltrio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, saltrio, contro, imposte',
     ogTitle: 'Trasferirsi a Saltrio da frontaliere: pro e contro',
-    ogDescription: 'Imposte, doppie imposizioni e nuove regole per i frontalieri che intendono trasferirsi a Saltrio.',
+    ogDescription: 'Saltrio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-saltrio-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Saltrio da frontaliere: pro e contro",
-      "description": "Imposte, doppie imposizioni e nuove regole per i frontalieri che intendono trasferirsi a Saltrio. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Saltrio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63087,16 +63087,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-crevoladossola-lavorare-ticino-frontalieri': {
     title: 'Vivere a Crevoladossola e lavorare in Ticino da frontaliere',
-    description: 'Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, crevoladossola, lavorare, tutti',
     ogTitle: 'Vivere a Crevoladossola e lavorare in Ticino da frontaliere',
-    ogDescription: 'Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola.',
+    ogDescription: 'Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     canonicalPath: '/articoli-frontaliere/vivere-crevoladossola-lavorare-ticino-frontalieri',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Crevoladossola e lavorare in Ticino da frontaliere",
-      "description": "Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63110,7 +63110,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Un frontaliere che lavora a Lugano e risiede a Crevoladossola si affaccia sul lago di Lugano"
       },
       "datePublished": "2026-08-10T17:58:46+00:00",
-      "dateModified": "2026-08-10T17:58:46+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -63399,16 +63399,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-domodossola-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Domodossola da frontaliere: pro e contro',
-    description: 'Cosa cambia per i frontalieri che si trasferiscono a Domodossola?. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Vivere a Domodossola e lavorare in Svizzera: regime fiscale, permesso G, cassa malati e spostamenti per i frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, domodossola, contro, cosa',
     ogTitle: 'Trasferirsi a Domodossola da frontaliere: pro e contro',
-    ogDescription: 'Cosa cambia per i frontalieri che si trasferiscono a Domodossola?',
+    ogDescription: 'Vivere a Domodossola e lavorare in Svizzera: regime fiscale, permesso G, cassa malati e spostamenti per i frontalieri.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-domodossola-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Domodossola da frontaliere: pro e contro",
-      "description": "Cosa cambia per i frontalieri che si trasferiscono a Domodossola?. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Vivere a Domodossola e lavorare in Svizzera: regime fiscale, permesso G, cassa malati e spostamenti per i frontalieri.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63516,16 +63516,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-montegrino-valtravaglia-frontalieri-ticino': {
     title: 'Vivere a Montegrino Valtravaglia e lavorare in Ticino da frontaliere',
-    description: 'Il nuovo accordo frontalieri firmato il 23 dicembre 2020 prevede nuove regole per i frontalieri che lavorano in Ticino.',
+    description: 'Vivere a Montegrino Valtravaglia e lavorare in Ticino: permesso G, imposte per vecchi e nuovi frontalieri, contributi e cassa malati.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, montegrino, valtravaglia, lavorare',
     ogTitle: 'Vivere a Montegrino Valtravaglia e lavorare in Ticino da frontaliere',
-    ogDescription: 'Il nuovo accordo frontalieri firmato il 23 dicembre 2020 prevede nuove regole per i frontalieri che lavorano in Ticino.',
+    ogDescription: 'Vivere a Montegrino Valtravaglia e lavorare in Ticino: permesso G, imposte per vecchi e nuovi frontalieri, contributi e cassa malati.',
     canonicalPath: '/articoli-frontaliere/montegrino-valtravaglia-frontalieri-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Montegrino Valtravaglia e lavorare in Ticino da frontaliere",
-      "description": "Il nuovo accordo frontalieri firmato il 23 dicembre 2020 prevede nuove regole per i frontalieri che lavorano in Ticino.",
+      "description": "Vivere a Montegrino Valtravaglia e lavorare in Ticino: permesso G, imposte per vecchi e nuovi frontalieri, contributi e cassa malati.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/montegrino-valtravaglia-frontalieri-ticino.webp`,
@@ -63550,16 +63550,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-domaso-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Domaso da frontaliere: pro e contro',
-    description: 'Il Nuovo Accordo Frontalieri è stato firmato il 23 dicembre 2020 e prevede una serie di vantaggi per i frontalieri che si trasferiscono a Domaso.',
+    description: 'Domaso: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, domaso, contro, nuovo',
     ogTitle: 'Trasferirsi a Domaso da frontaliere: pro e contro | Frontaliere Ticino',
-    ogDescription: 'Il Nuovo Accordo Frontalieri è stato firmato il 23 dicembre 2020 e prevede una serie di vantaggi per i frontalieri che si trasferiscono a Domaso.',
+    ogDescription: 'Domaso: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-domaso-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Domaso da frontaliere: pro e contro",
-      "description": "Il Nuovo Accordo Frontalieri è stato firmato il 23 dicembre 2020 e prevede una serie di vantaggi per i frontalieri che si trasferiscono a Domaso.",
+      "description": "Domaso: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -64130,16 +64130,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-sondalo-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Sondalo da frontaliere: pro e contro',
-    description: 'Ecco i vantaggi e gli svantaggi di trasferirsi a Sondalo come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Trasferirsi a Sondalo e lavorare nei Grigioni: cosa controllare su permesso, imposte, cassa malati e tragitto.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, sondalo, contro, ecco',
     ogTitle: 'Trasferirsi a Sondalo da frontaliere: pro e contro',
-    ogDescription: 'Ecco i vantaggi e gli svantaggi di trasferirsi a Sondalo come frontaliere. Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera.',
+    ogDescription: 'Trasferirsi a Sondalo e lavorare nei Grigioni: cosa controllare su permesso, imposte, cassa malati e tragitto.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-sondalo-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Sondalo da frontaliere: pro e contro",
-      "description": "Ecco i vantaggi e gli svantaggi di trasferirsi a Sondalo come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Trasferirsi a Sondalo e lavorare nei Grigioni: cosa controllare su permesso, imposte, cassa malati e tragitto.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -65236,16 +65236,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-la-salle-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a La Salle da frontaliere: pro e contro',
-    description: 'Impostazione dell\'imposta alla fonte per i frontalieri: trattenuta in Svizzera e credito d\'imposta in Italia. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'La Salle: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, salle, contro, impostazione',
     ogTitle: 'Trasferirsi a La Salle da frontaliere: pro e contro',
-    ogDescription: 'Impostazione dell\'imposta alla fonte per i frontalieri: trattenuta in Svizzera e credito d\'imposta in Italia.',
+    ogDescription: 'La Salle: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-la-salle-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a La Salle da frontaliere: pro e contro",
-      "description": "Impostazione dell'imposta alla fonte per i frontalieri: trattenuta in Svizzera e credito d'imposta in Italia. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "La Salle: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -65621,16 +65621,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-tassazione-frontalieri-nuovo-accordo': {
     title: 'Tassazione frontalieri 2026: nuovo accordo tra Italia e Svizzera',
-    description: 'Nuovo accordo per la tassazione dei frontalieri, firmato il 23 dicembre 2020. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Nuovo accordo Italia-Svizzera: chi è vecchio o nuovo frontaliere e come si pagano le imposte nel 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, tassazione, nuovo, accordo, firmato',
     ogTitle: 'Tassazione frontalieri 2026: nuovo accordo tra Italia e Svizzera',
-    ogDescription: 'Nuovo accordo per la tassazione dei frontalieri, firmato il 23 dicembre 2020.',
+    ogDescription: 'Nuovo accordo Italia-Svizzera: chi è vecchio o nuovo frontaliere e come si pagano le imposte nel 2026.',
     canonicalPath: '/articoli-frontaliere/tassazione-frontalieri-nuovo-accordo',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Tassazione frontalieri 2026: nuovo accordo tra Italia e Svizzera",
-      "description": "Nuovo accordo per la tassazione dei frontalieri, firmato il 23 dicembre 2020. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Nuovo accordo Italia-Svizzera: chi è vecchio o nuovo frontaliere e come si pagano le imposte nel 2026.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -65972,16 +65972,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale': {
     title: 'Matrimonio frontaliere italiano cittadino svizzero: regime fiscale',
-    description: 'Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.',
     keywords: 'frontalieri, ticino, svizzera, italia, matrimonio, italiano, cittadino, svizzero',
     ogTitle: 'Matrimonio frontaliere italiano cittadino svizzero: regime fiscale',
-    ogDescription: 'Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero.',
+    ogDescription: 'Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.',
     canonicalPath: '/articoli-frontaliere/matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Matrimonio frontaliere italiano cittadino svizzero: regime fiscale",
-      "description": "Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale.webp`,
@@ -65990,7 +65990,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Un frontaliere italiano si sposa con un cittadino svizzero a Lugano."
       },
       "datePublished": "2026-08-12T06:04:30+00:00",
-      "dateModified": "2026-08-12T06:04:30+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -67866,17 +67866,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-como-gera-lario-nuoto-record': {
-    title: 'Nuoto da Como a Gera Lario: record storico per Hector Pardoe',
-    description: 'L\'atleta olimpico Hector Pardoe ha percorso 47,54 km a nuoto da Como a Gera Lario in 10 ore e 41 minuti, stabilendo un record storico sul lago. Dati aggiornati.',
+    title: 'Da Como a Gera Lario a nuoto: Hector Pardoe in 10 ore e 41 minuti',
+    description: 'Il nuotatore olimpico britannico Hector Pardoe ha percorso 47,54 km da un capo all\'altro del lago di Como in 10 ore, 41 minuti e 31 secondi.',
     keywords: 'frontalieri, ticino, svizzera, italia, nuoto, como, gera, lario',
-    ogTitle: 'Nuoto Como-Gera Lario: record storico di Hector Pardoe',
-    ogDescription: 'L\'atleta olimpico britannico Hector Pardoe ha nuotato per 47,54 km da Como a Gera Lario in 10 ore, 41 minuti e 31 secondi.',
+    ogTitle: 'Da Como a Gera Lario a nuoto: Hector Pardoe in 10 ore e 41 minuti',
+    ogDescription: 'Il nuotatore olimpico britannico Hector Pardoe ha percorso 47,54 km da un capo all\'altro del lago di Como in 10 ore, 41 minuti e 31 secondi.',
     canonicalPath: '/articoli-frontaliere/como-gera-lario-nuoto-record',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Nuoto da Como a Gera Lario: record storico per Hector Pardoe",
-      "description": "L'atleta olimpico Hector Pardoe ha percorso 47,54 km a nuoto da Como a Gera Lario in 10 ore e 41 minuti, stabilendo un record storico sul lago. Dati aggiornati.",
+      "headline": "Da Como a Gera Lario a nuoto: Hector Pardoe in 10 ore e 41 minuti",
+      "description": "Il nuotatore olimpico britannico Hector Pardoe ha percorso 47,54 km da un capo all'altro del lago di Como in 10 ore, 41 minuti e 31 secondi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -67890,7 +67890,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Panorama del Lago di Como con acque limpide e montagne"
       },
       "datePublished": "2026-08-14T02:19:33+00:00",
-      "dateModified": "2026-08-14T02:19:33+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -70104,16 +70104,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-lurate-caccivio-lavorare-ticino': {
     title: 'Lurate Caccivio: vivere e lavorare da frontaliere in Ticino',
-    description: 'Vivere a Lurate Caccivio e lavorare in Svizzera: guida a permessi G/B, imposta alla fonte, AVS/LPP, LAMal, costo vita e procedura per frontalieri italiani.',
+    description: 'Le regole per chi abita a Lurate Caccivio e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, lurate, caccivio, vivere, lavorare',
     ogTitle: 'Lurate Caccivio: vivere e lavorare da frontaliere in Ticino',
-    ogDescription: 'Trasferissi a Lurate Caccivio per lavorare in Ticino? Guida completa su permesso G, imposta alla fonte (solo Svizzera), AVS/LPP, LAMal, cambio CHF-EUR, ristorni fiscali. Checklist e scadenze per frontalieri italiani.',
+    ogDescription: 'Le regole per chi abita a Lurate Caccivio e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     canonicalPath: '/articoli-frontaliere/vivere-lurate-caccivio-lavorare-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lurate Caccivio: vivere e lavorare da frontaliere in Ticino",
-      "description": "Vivere a Lurate Caccivio e lavorare in Svizzera: guida a permessi G/B, imposta alla fonte, AVS/LPP, LAMal, costo vita e procedura per frontalieri italiani.",
+      "description": "Le regole per chi abita a Lurate Caccivio e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -70127,7 +70127,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Paesaggio di confine Ticino-Como all'alba: un frontaliere attraversa il valico svizzero-italiano durante la pendolarità quotidiana verso il lavoro."
       },
       "datePublished": "2026-08-19T12:11:42+00:00",
-      "dateModified": "2026-08-19T12:11:42+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -70688,17 +70688,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-gravidanza-controlli-frontaliera-lamal': {
-    title: 'Gravidanza e frontaliera: guida LAMal e controlli',
-    description: 'Frontaliera con Permesso G: diritto di scegliere tra LAMal svizzera e CMI italiana, franchigie CHF 300–2\'500, scelta ospedaliera e procedure di notifica.',
+    title: 'Frontaliera incinta: chi paga controlli e parto',
+    description: 'Frontaliera incinta: con la LAMal controlli e parto sono senza franchigia, con il servizio sanitario italiano ti curi in Italia. Che cosa fare, passo per passo.',
     keywords: 'frontalieri, ticino, svizzera, italia, gravidanza, frontaliera, lamal, controlli',
-    ogTitle: 'Gravidanza e frontaliera: guida LAMal e controlli',
-    ogDescription: 'Permesso G e gravidanza: scopri il diritto d\'opzione tra LAMal e CMI, le franchigie svizzere (CHF 300–2\'500), come scegliere l\'ospedale e notificare la gravidanza all\'assicuratore.',
+    ogTitle: 'Frontaliera incinta: chi paga controlli e parto',
+    ogDescription: 'Frontaliera incinta: con la LAMal controlli e parto sono senza franchigia, con il servizio sanitario italiano ti curi in Italia. Che cosa fare, passo per passo.',
     canonicalPath: '/articoli-frontaliere/gravidanza-controlli-frontaliera-lamal',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Gravidanza e frontaliera: guida LAMal e controlli",
-      "description": "Frontaliera con Permesso G: diritto di scegliere tra LAMal svizzera e CMI italiana, franchigie CHF 300–2'500, scelta ospedaliera e procedure di notifica.",
+      "headline": "Frontaliera incinta: chi paga controlli e parto",
+      "description": "Frontaliera incinta: con la LAMal controlli e parto sono senza franchigia, con il servizio sanitario italiano ti curi in Italia. Che cosa fare, passo per passo.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -70806,16 +70806,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-re-lavorare-ticino-frontaliere': {
     title: 'Vivere a Re e lavorare in Ticino da frontaliere',
-    description: 'Come si affronta la vita quotidiana come frontaliere a Re e lavorare in Ticino. Dati concreti e procedure per i frontalieri. Dati aggiornati 2026.',
+    description: 'Re: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, lavorare, affronta, vita',
     ogTitle: 'Vivere a Re e lavorare in Ticino da frontaliere',
-    ogDescription: 'Come si affronta la vita quotidiana come frontaliere a Re e lavorare in Ticino. Dati concreti e procedure per i frontalieri.',
+    ogDescription: 'Re: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/vivere-re-lavorare-ticino-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Re e lavorare in Ticino da frontaliere",
-      "description": "Come si affronta la vita quotidiana come frontaliere a Re e lavorare in Ticino. Dati concreti e procedure per i frontalieri. Dati aggiornati 2026.",
+      "description": "Re: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71147,16 +71147,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-credito-imposta-2026-calcolo-limiti': {
     title: 'Credito d\'imposta frontalieri 2026: guida al calcolo',
-    description: 'Credito d\'imposta 2026 per frontalieri Ticino-Italia: calcolo, franchigie €10.000, quadro CE modello 730, Nuovo Accordo vigore 1° gennaio 2024.',
+    description: 'Credito d\'imposta 2026 per frontalieri Ticino-Italia: calcolo, franchigie €10.000, quadro G (rigo G4) modello 730, Nuovo Accordo vigore 1° gennaio 2024.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, calcolo, ottenere',
     ogTitle: 'Credito d\'imposta frontalieri 2026: guida al calcolo',
-    ogDescription: 'Credito d\'imposta frontalieri 2026: calcolo, franchigie vecchi e nuovi frontalieri, compilazione modello 730 con quadro CE, rimborsi e scadenze. Guida pratica al Nuovo Accordo entrato in vigore il 1° gennaio 2024.',
+    ogDescription: 'Credito d\'imposta frontalieri 2026: calcolo, franchigie vecchi e nuovi frontalieri, compilazione modello 730 con quadro G (rigo G4), rimborsi e scadenze. Guida pratica al Nuovo Accordo entrato in vigore il 1° gennaio 2024.',
     canonicalPath: '/articoli-frontaliere/credito-imposta-2026-calcolo-limiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito d'imposta frontalieri 2026: guida al calcolo",
-      "description": "Credito d'imposta 2026 per frontalieri Ticino-Italia: calcolo, franchigie €10.000, quadro CE modello 730, Nuovo Accordo vigore 1° gennaio 2024.",
+      "description": "Credito d'imposta 2026 per frontalieri Ticino-Italia: calcolo, franchigie €10.000, quadro G (rigo G4) modello 730, Nuovo Accordo vigore 1° gennaio 2024.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71225,16 +71225,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-credito-dichiarazione-redditi-2026': {
     title: 'Credito d\'imposta 2026: la guida frontalieri oltre 20 km',
-    description: 'Credito d\'imposta 2026 per frontalieri: calcolo del quadro CE, franchigia €10.000 (nuovi), dichiarazione 730 e checklist operativa.',
+    description: 'Credito d\'imposta 2026 per frontalieri: calcolo del quadro G (rigo G4), franchigia €10.000 (nuovi), dichiarazione 730 e checklist operativa.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, oltre, gennaio',
     ogTitle: 'Credito d\'imposta 2026: la guida frontalieri oltre 20 km',
-    ogDescription: 'Credito d\'imposta 2026 per frontalieri oltre 20 km: quadro CE, franchigia e modello 730.',
+    ogDescription: 'Credito d\'imposta 2026 per frontalieri oltre 20 km: quadro G (rigo G4), franchigia e modello 730.',
     canonicalPath: '/articoli-frontaliere/credito-dichiarazione-redditi-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito d'imposta 2026: la guida frontalieri oltre 20 km",
-      "description": "Credito d'imposta 2026 per frontalieri: calcolo del quadro CE, franchigia €10.000 (nuovi), dichiarazione 730 e checklist operativa.",
+      "description": "Credito d'imposta 2026 per frontalieri: calcolo del quadro G (rigo G4), franchigia €10.000 (nuovi), dichiarazione 730 e checklist operativa.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71264,7 +71264,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-credito-imposta-2026-oltre-20km': {
     title: 'Credito d\'imposta 2026: oltre 20 km, calcolo e 730',
-    description: 'Guida al credito d\'imposta per frontalieri 2026. Come compilare il quadro CE, recuperare la trattenuta svizzera, differenze tra vecchi e nuovi frontalieri.',
+    description: 'Guida al credito d\'imposta per frontalieri 2026. Come compilare il quadro G (rigo G4), recuperare la trattenuta svizzera, differenze tra vecchi e nuovi frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, oltre, calcolo',
     ogTitle: 'Credito d\'imposta 2026: oltre 20 km, calcolo e 730',
     ogDescription: 'Frontaliere in Svizzera? Il credito d\'imposta nel 730 2026 recupera la trattenuta svizzera. Scopri la procedura, le franchigie per vecchi e nuovi frontalieri, scenari di calcolo e come massimizzare il recupero.',
@@ -71273,7 +71273,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito d'imposta 2026: oltre 20 km, calcolo e 730",
-      "description": "Guida al credito d'imposta per frontalieri 2026. Come compilare il quadro CE, recuperare la trattenuta svizzera, differenze tra vecchi e nuovi frontalieri.",
+      "description": "Guida al credito d'imposta per frontalieri 2026. Come compilare il quadro G (rigo G4), recuperare la trattenuta svizzera, differenze tra vecchi e nuovi frontalieri.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71303,16 +71303,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-credito-imposta-2026-single': {
     title: 'Credito imposta 2026: guida frontaliere single',
-    description: 'Frontalieri single: credito d\'imposta 2026, franchigia €10000, IRPEF 23–43%, quadro CE 730. Guida calcolo, ristorni e scadenze maggio 2026.',
+    description: 'Frontalieri single: credito d\'imposta 2026, franchigia €10000, IRPEF 23–43%, quadro G (rigo G4) del 730. Guida calcolo, ristorni e scadenze maggio 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, single, calcolare',
     ogTitle: 'Credito imposta 2026: frontalieri single',
-    ogDescription: 'Come calcolare il credito d\'imposta nel 2026 per frontalieri single? Franchigia €10000, aliquote IRPEF, compilazione quadro CE 730, ristorni e scadenze maggio: guida completa con scenari.',
+    ogDescription: 'Come calcolare il credito d\'imposta nel 2026 per frontalieri single? Franchigia €10000, aliquote IRPEF, compilazione quadro G (rigo G4) del 730, ristorni e scadenze maggio: guida completa con scenari.',
     canonicalPath: '/articoli-frontaliere/credito-imposta-2026-single',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito imposta 2026: guida frontaliere single",
-      "description": "Frontalieri single: credito d'imposta 2026, franchigia €10000, IRPEF 23–43%, quadro CE 730. Guida calcolo, ristorni e scadenze maggio 2026.",
+      "description": "Frontalieri single: credito d'imposta 2026, franchigia €10000, IRPEF 23–43%, quadro G (rigo G4) del 730. Guida calcolo, ristorni e scadenze maggio 2026.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71497,17 +71497,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-novita-frontalieri-legge-217-2025': {
-    title: 'Frontalieri Ticino: novità 2026 su telelavoro e rientro',
-    description: 'Legge 217/2025 introduce tolleranza 45 giorni rientro, telelavoro 25%, chiarimenti su Accordo IT-CH. Novità Protocollo modifica per frontalieri. Dati aggiornati.',
+    title: 'Frontalieri: telelavoro fino al 25% e 45 giorni senza rientro',
+    description: 'La legge 217/2025 ratifica il protocollo sul telelavoro dei frontalieri. Restano i 45 giorni l\'anno di mancato rientro per motivi professionali.',
     keywords: 'frontalieri, ticino, svizzera, italia, novità, telelavoro, rientro, legge',
-    ogTitle: 'Frontalieri 2026: telelavoro 25% e tolleranza 45 giorni',
-    ogDescription: 'La legge 217/2025 ratifica il Protocollo IT-CH con tolleranza di 45 giorni per mancato rientro, telelavoro fino al 25%, e chiarimenti su applicabilità dell\'Accordo per frontalieri Italia-Svizzera. Scopri come cambia il regime fiscale nel 2026.',
+    ogTitle: 'Frontalieri: telelavoro fino al 25% e 45 giorni senza rientro',
+    ogDescription: 'La legge 217/2025 ratifica il protocollo sul telelavoro dei frontalieri. Restano i 45 giorni l\'anno di mancato rientro per motivi professionali.',
     canonicalPath: '/articoli-frontaliere/novita-frontalieri-legge-217-2025',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri Ticino: novità 2026 su telelavoro e rientro",
-      "description": "Legge 217/2025 introduce tolleranza 45 giorni rientro, telelavoro 25%, chiarimenti su Accordo IT-CH. Novità Protocollo modifica per frontalieri. Dati aggiornati.",
+      "headline": "Frontalieri: telelavoro fino al 25% e 45 giorni senza rientro",
+      "description": "La legge 217/2025 ratifica il protocollo sul telelavoro dei frontalieri. Restano i 45 giorni l'anno di mancato rientro per motivi professionali.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71521,7 +71521,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Traffico mattutino al valico di confine Ticino-Italia con automobili in coda e paesaggio alpino"
       },
       "datePublished": "2026-08-20T09:20:03+00:00",
-      "dateModified": "2026-08-20T09:20:03+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -71883,16 +71883,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-carimate-lavorare-ticino-frontaliere': {
     title: 'Vivere a Carimate, lavorare in Ticino: vantaggi e svantaggi',
-    description: 'Vivere a Carimate e lavorare in Ticino: guida fiscale aggiornata 2026 per i frontalieri.',
+    description: 'Carimate: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, carimate, lavorare, vantaggi',
     ogTitle: 'Vivere a Carimate e lavorare in Ticino da frontaliere',
-    ogDescription: 'Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera.',
+    ogDescription: 'Carimate: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/vivere-carimate-lavorare-ticino-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Carimate, lavorare in Ticino: vantaggi e svantaggi",
-      "description": "Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera. Dati aggiornati 2026.",
+      "description": "Carimate: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71925,7 +71925,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Scopri come vivere a Castelmarte e lavorare in Ticino: Nuovo Accordo Frontalieri, franchigia €10.000, Permesso G, tassazione e ristorni fiscali. Dati aggiornati.',
     keywords: 'frontalieri, ticino, svizzera, italia, castelmarte, vivere, lavorare, nuovo',
     ogTitle: 'Castelmarte frontaliere: vivere e lavorare in Ticino',
-    ogDescription: 'Guida completa per frontalieri a Castelmarte: tassazione in Svizzera, franchigia €10.000, Permesso G, ristorni fiscali quadro CE, procedura step-by-step e calcolatore stipendio.',
+    ogDescription: 'Guida completa per frontalieri a Castelmarte: tassazione in Svizzera, franchigia €10.000, Permesso G, credito d\'imposta nel 730, procedura step-by-step e calcolatore stipendio.',
     canonicalPath: '/articoli-frontaliere/castelmarte-lavorare-ticino-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
@@ -73243,16 +73243,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-colverde-lavorare-ticino-frontaliere': {
     title: 'Vivere a Colverde e lavorare in Ticino da frontaliere: cosa sapere',
-    description: 'Imposte alla fonte, permesso G, ristorni e altri vantaggi per i frontaliere che lavorano in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Le regole per chi abita a Colverde e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, colverde, lavorare, cosa',
     ogTitle: 'Vivere a Colverde e lavorare in Ticino da frontaliere: cosa sapere',
-    ogDescription: 'Imposte alla fonte, permesso G, ristorni e altri vantaggi per i frontaliere che lavorano in Ticino.',
+    ogDescription: 'Le regole per chi abita a Colverde e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     canonicalPath: '/articoli-frontaliere/vivere-colverde-lavorare-ticino-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Colverde e lavorare in Ticino da frontaliere: cosa sapere",
-      "description": "Imposte alla fonte, permesso G, ristorni e altri vantaggi per i frontaliere che lavorano in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Le regole per chi abita a Colverde e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -73266,7 +73266,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Un frontaliere che si trasferisce a Colverde per lavorare in Ticino."
       },
       "datePublished": "2026-08-21T08:33:12+00:00",
-      "dateModified": "2026-08-21T08:33:12+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -73867,16 +73867,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-sernio-lavorare-grigioni-frontaliere': {
     title: 'Vivere a Sernio, lavorare in Grigioni: vantaggi e svantaggi',
-    description: 'Il Nuovo Accordo Frontalieri rappresenta un importante cambiamento per i frontalieri che lavorano in Svizzera e risiedono in Italia.',
+    description: 'Sernio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, sernio, lavorare, grigioni',
     ogTitle: 'Vivere a Sernio e lavorare in Grigioni da frontaliere: collegamenti, tempi di percorrenza, costo della vita, zone consigliate, vantaggi e svantaggi del trasferimento, cosa considerare prima di trasferirsi.',
-    ogDescription: 'Il Nuovo Accordo Frontalieri rappresenta un importante cambiamento per i frontalieri che lavorano in Svizzera e risiedono in Italia. L\'accordo prevede la creazione di un regime transitorio per i frontalieri già presenti prima del 17 luglio 2023.',
+    ogDescription: 'Sernio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/vivere-sernio-lavorare-grigioni-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Sernio, lavorare in Grigioni: vantaggi e svantaggi",
-"description": "Il Nuovo Accordo Frontalieri rappresenta un importante cambiamento per i frontalieri che lavorano in Svizzera e risiedono in Italia.",
+"description": "Sernio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -73984,16 +73984,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-caspoggio-grigioni-frontaliere': {
     title: 'Vivere Caspoggio, lavorare Grigioni: guida frontaliere',
-    description: 'Frontaliere Caspoggio-Grigioni: tassazione, AVS/LPP/LAMal, permesso G, doppia imposizione, Nuovo Accordo 2024 e procedura trasferimento. Dati aggiornati 2026.',
+    description: 'Caspoggio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, caspoggio, lavorare, grigioni',
     ogTitle: 'Vivere Caspoggio, lavorare Grigioni: frontaliere',
-    ogDescription: 'Caspoggio-Grigioni: tassazione doppia, imposta fonte svizzera, IRPEF Italia, AVS/LPP/LAMal, Nuovo Accordo 2024, permesso G, franchigia INPS, checklist trasferimento e scadenze fiscali annuali.',
+    ogDescription: 'Caspoggio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/caspoggio-grigioni-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere Caspoggio, lavorare Grigioni: guida frontaliere",
-      "description": "Frontaliere Caspoggio-Grigioni: tassazione, AVS/LPP/LAMal, permesso G, doppia imposizione, Nuovo Accordo 2024 e procedura trasferimento. Dati aggiornati 2026.",
+      "description": "Caspoggio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -74218,16 +74218,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-malonno-lavorare-grigioni-frontaliere': {
     title: 'Vivere a Malonno e lavorare in Grigioni da frontaliere: cosa sapere',
-    description: 'Informazioni sulla fiscalità, permessi e assicurazioni per i frontalieri Ticino. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Malonno: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, malonno, lavorare, grigioni',
     ogTitle: 'Vivere a Malonno e lavorare in Grigioni da frontaliere: cosa sapere',
-    ogDescription: 'Informazioni sulla fiscalità, permessi e assicurazioni per i frontalieri Ticino.',
+    ogDescription: 'Malonno: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/vivere-malonno-lavorare-grigioni-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Malonno e lavorare in Grigioni da frontaliere: cosa sapere",
-      "description": "Informazioni sulla fiscalità, permessi e assicurazioni per i frontalieri Ticino. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Malonno: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -74681,16 +74681,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-detrazioni-mediche-frontaliere': {
     title: 'Detrazioni mediche per frontalieri in Italia | Frontaliere Ticino',
-    description: 'Spese sanitarie Svizzera-Italia: franchiga LAMal, rimborso INPS, limiti detrazioni. Procedure pratiche per frontalieri con permesso G. Dati aggiornati 2026.',
+    description: 'Spese sanitarie tra Svizzera e Italia: franchigia LAMal di 300 franchi, rimborsi e detrazione IRPEF per i frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, detrazioni, mediche, spese, sanitarie',
     ogTitle: 'Spese sanitarie frontaliere: rimborsi e detrazioni',
-    ogDescription: 'Scopri come farsi rimborsare le spese mediche sostenute in Svizzera se sei frontaliere residente in Italia: LAMal, franchiga CHF 300–2\'500, detrazioni IRPEF e procedure INPS.',
+    ogDescription: 'Spese sanitarie tra Svizzera e Italia: franchigia LAMal di 300 franchi, rimborsi e detrazione IRPEF per i frontalieri.',
     canonicalPath: '/articoli-frontaliere/detrazioni-mediche-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Detrazioni mediche per frontalieri in Italia",
-      "description": "Spese sanitarie Svizzera-Italia: franchiga LAMal, rimborso INPS, limiti detrazioni. Procedure pratiche per frontalieri con permesso G. Dati aggiornati 2026.",
+      "description": "Spese sanitarie tra Svizzera e Italia: franchigia LAMal di 300 franchi, rimborsi e detrazione IRPEF per i frontalieri.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -75139,16 +75139,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-spesa-alimentare-frontaliere-2024': {
     title: 'Spesa alimentare frontaliere 2024: la franchigia doganale',
-    description: 'Guida ai limiti doganali e agli obblighi di dichiarazione per gli acquisti personali tra Svizzera e Italia.',
+    description: 'Limiti doganali per la spesa oltre confine: 50 euro per i frontalieri che rientrano in Italia, 150 franchi a persona entrando in Svizzera.',
     keywords: 'frontalieri, ticino, svizzera, italia, spesa, alimentare, franchigia, doganale',
     ogTitle: 'Spesa frontaliere 2024: franchigia doganale e convenienza',
-    ogDescription: 'Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera. Come massimizzare la franchigia e scegliere dove fare la spesa conviene.',
+    ogDescription: 'Limiti doganali per la spesa oltre confine: 50 euro per i frontalieri che rientrano in Italia, 150 franchi a persona entrando in Svizzera.',
     canonicalPath: '/articoli-frontaliere/spesa-alimentare-frontaliere-2024',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Spesa alimentare frontaliere 2024: la franchigia doganale",
-      "description": "Guida ai limiti doganali e agli obblighi di dichiarazione per gli acquisti personali tra Svizzera e Italia.",
+      "description": "Limiti doganali per la spesa oltre confine: 50 euro per i frontalieri che rientrano in Italia, 150 franchi a persona entrando in Svizzera.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/spesa-alimentare-frontaliere-2024.webp`,
@@ -75410,7 +75410,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Come trasferirsi a Blevio da frontaliere del Ticino: permesso G, fiscalita, AVS, costo della vita e scadenze amministrative. Dati aggiornati 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, blevio, lavorare, trasferirsi',
     ogTitle: 'Vivere a Blevio e lavorare in Ticino da frontaliere',
-    ogDescription: 'Trasferirsi a Blevio per lavorare in Ticino richiede permesso G, gestione fiscale con credito d\'imposta (quadro CE), AVS, LPP, LAMal. Scopri procedure, scadenze, vantaggi e svantaggi della scelta frontaliere Italia-Svizzera.',
+    ogDescription: 'Trasferirsi a Blevio per lavorare in Ticino richiede permesso G, gestione fiscale con credito d\'imposta (quadro G, rigo G4), AVS, LPP, LAMal. Scopri procedure, scadenze, vantaggi e svantaggi della scelta frontaliere Italia-Svizzera.',
     canonicalPath: '/articoli-frontaliere/blevio-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
@@ -77735,7 +77735,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Vivere a Solbiate Olona e lavorare in Ticino: Nuovo Accordo Frontalieri 2024, imposta alla fonte, AVS, LPP, LAMal, ristorni.',
     keywords: 'frontalieri, ticino, svizzera, italia, solbiate, olona-ticino, vivere, gennaio',
     ogTitle: 'Frontaliere Solbiate Olona: tasse, AVS, LPP 2024',
-    ogDescription: 'Guida pratica per frontalieri a Solbiate Olona che lavorano in Ticino. Nuovo Accordo 2024: imposta alla fonte solo Svizzera, credito d\'imposta Italia (quadro CE 730), AVS 5.3%, LPP 7–18%, LAMal con diritto opzione categoria G. Documenti, procedure.',
+    ogDescription: 'Guida pratica per frontalieri a Solbiate Olona che lavorano in Ticino. Nuovo Accordo 2024: imposta alla fonte solo Svizzera, credito d\'imposta Italia (quadro G, rigo G4 del 730), AVS 5.3%, LPP 7–18%, LAMal con diritto opzione categoria G. Documenti, procedure.',
     canonicalPath: '/articoli-frontaliere/solbiate-olona-vivere-lavorare',
     structuredData: {
       "@context": "https://schema.org",
@@ -78161,16 +78161,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-grosio-lavorare-grigioni-frontaliere': {
     title: 'Vivere a Grosio e lavorare in Grigioni da frontaliere',
-    description: 'Fatti e cifre sulla fiscalità, permessi e vita quotidiana dei frontalieri ticinesi. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Grosio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, grosio, lavorare, grigioni',
     ogTitle: 'Vivere a Grosio e lavorare in Grigioni da frontaliere',
-    ogDescription: 'Fatti e cifre sulla fiscalità, permessi e vita quotidiana dei frontalieri ticinesi.',
+    ogDescription: 'Grosio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.',
     canonicalPath: '/articoli-frontaliere/vivere-grosio-lavorare-grigioni-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Grosio e lavorare in Grigioni da frontaliere",
-      "description": "Fatti e cifre sulla fiscalità, permessi e vita quotidiana dei frontalieri ticinesi. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Grosio: permesso G, imposte per vecchi e nuovi frontalieri, cassa malati, contributi e tragitto da controllare.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -79202,7 +79202,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Guida pratica alle spese sanitarie sostenute in Svizzera e rimborsabili in Italia per i frontalieri: procedure, limiti, documenti e credito d\'imposta nel quadro.',
     keywords: 'frontalieri, ticino, svizzera, italia, spese, sanitarie, rimborsabili, quali',
     ogTitle: 'Spese sanitarie Svizzera rimborsabili in Italia',
-    ogDescription: 'Quali spese sanitarie sostenute in Svizzera sono rimborsabili in Italia per i frontalieri del Canton Ticino. Procedure, limiti, documenti necessari e credito d\'imposta nel quadro CE del 730. Franchigie LAMal da 300 a 2.500 franchi, aliquote IRPEF.',
+    ogDescription: 'Quali spese sanitarie sostenute in Svizzera sono rimborsabili in Italia per i frontalieri del Canton Ticino. Procedure, limiti, documenti necessari e credito d\'imposta nel rigo G4 del 730. Franchigie LAMal da 300 a 2.500 franchi, aliquote IRPEF.',
     canonicalPath: '/articoli-frontaliere/frontaliere-spese-sanitarie-italia-rimborso',
     structuredData: {
       "@context": "https://schema.org",
@@ -79237,17 +79237,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-consiglio-stato-deputazione-ticino-agosto': {
-    title: 'Ticino e Berna: la questione cruciale dei ristorni',
-    description: 'Il 27 agosto 2026, Consiglio di Stato e Deputazione ticinese hanno discusso la sospensione cautativa dei ristorni. Sessione parlamentare dal 14 settembre.',
+    title: 'Ticino e Berna: ristorni e oneri cantonali prima della sessione',
+    description: 'Il 26 agosto 2026 il Consiglio di Stato e la Deputazione ticinese alle Camere hanno preparato la sessione autunnale: tra i temi la sospensione cautelativa dei ristorni.',
     keywords: 'frontalieri, ticino, svizzera, italia, berna, questione, cruciale, ristorni',
-    ogTitle: 'Ticino e Berna: la questione cruciale dei ristorni',
-    ogDescription: 'Consiglio di Stato e Deputazione ticinese discutono la sospensione dei ristorni il 27 agosto. Negoziazione cruciale con Confederazione e Regione Lombardia. Sessione parlamentare dal 14 settembre. Scopri i dettagli e le scadenze.',
+    ogTitle: 'Ticino e Berna: ristorni e oneri cantonali prima della sessione',
+    ogDescription: 'Il 26 agosto 2026 il Consiglio di Stato e la Deputazione ticinese alle Camere hanno preparato la sessione autunnale: tra i temi la sospensione cautelativa dei ristorni.',
     canonicalPath: '/articoli-frontaliere/consiglio-stato-deputazione-ticino-agosto',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Ticino e Berna: la questione cruciale dei ristorni",
-      "description": "Il 27 agosto 2026, Consiglio di Stato e Deputazione ticinese hanno discusso la sospensione cautativa dei ristorni. Sessione parlamentare dal 14 settembre.",
+      "headline": "Ticino e Berna: ristorni e oneri cantonali prima della sessione",
+      "description": "Il 26 agosto 2026 il Consiglio di Stato e la Deputazione ticinese alle Camere hanno preparato la sessione autunnale: tra i temi la sospensione cautelativa dei ristorni.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -79261,7 +79261,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Bellinzona, sede del Consiglio di Stato ticinese, riunione con Deputazione il 27 agosto 2026"
       },
       "datePublished": "2026-08-27T00:25:28+00:00",
-      "dateModified": "2026-08-27T00:25:28+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -80879,7 +80879,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Credito d\'imposta 2026 per frontalieri con figli: calcolo, franchigia e dichiarazione italiana.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, calcolo, famiglia',
     ogTitle: 'Credito d\'imposta 2026: calcolo per famiglia con figli',
-    ogDescription: 'Credito d\'imposta 2026 per frontalieri con figli: calcolo nel quadro CE e regole della dichiarazione italiana.',
+    ogDescription: 'Credito d\'imposta 2026 per frontalieri con figli: calcolo nel quadro G (rigo G4) e regole della dichiarazione italiana.',
     canonicalPath: '/articoli-frontaliere/credito-2026-famiglia-calcolo-limiti',
     structuredData: {
       "@context": "https://schema.org",
@@ -80915,16 +80915,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-credito-imposta-frontalieri-2026-errori-comuni': {
     title: 'Credito imposta frontalieri 2026: errori comuni',
-    description: 'Quadro CE del 730, nuovo Accordo in vigore dal 2024 e regime transitorio: gli errori più frequenti dei frontalieri.',
+    description: 'Quadro G (rigo G4) del 730, nuovo Accordo in vigore dal 2024 e regime transitorio: gli errori più frequenti dei frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, errori, comuni',
     ogTitle: 'Credito imposta frontalieri 2026: errori comuni',
-    ogDescription: 'Quadro CE del 730, nuovo Accordo in vigore dal 2024 e regime transitorio: gli errori più frequenti dei frontalieri.',
+    ogDescription: 'Quadro G (rigo G4) del 730, nuovo Accordo in vigore dal 2024 e regime transitorio: gli errori più frequenti dei frontalieri.',
     canonicalPath: '/articoli-frontaliere/credito-imposta-frontalieri-2026-errori-comuni',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito imposta frontalieri 2026: errori comuni",
-      "description": "Quadro CE del 730, nuovo Accordo in vigore dal 2024 e regime transitorio: gli errori più frequenti dei frontalieri.",
+      "description": "Quadro G (rigo G4) del 730, nuovo Accordo in vigore dal 2024 e regime transitorio: gli errori più frequenti dei frontalieri.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -81337,7 +81337,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Frontaliere licenziato nel 2026: preavviso secondo il CO, indennità INPS, LAMal e credito d\'imposta per famiglie con figli in Ticino. Dati aggiornati 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, licenziato, preavviso, indennità, figli',
     ogTitle: 'Frontaliere licenziato 2026: preavviso, indennità e figli',
-    ogDescription: 'Scenario completo per il frontaliere con famiglia e figli: preavviso secondo il CO svizzero, Nuovo Accordo in vigore dal 2024, credito d\'imposta nel quadro CE, copertura LAMal e posizione contributiva INPS dopo la cessazione del rapporto di lavoro.',
+    ogDescription: 'Scenario completo per il frontaliere con famiglia e figli: preavviso secondo il CO svizzero, Nuovo Accordo in vigore dal 2024, credito d\'imposta nel quadro G (rigo G4), copertura LAMal e posizione contributiva INPS dopo la cessazione del rapporto di lavoro.',
     canonicalPath: '/articoli-frontaliere/frontaliere-licenziamento-famiglia-figli-2026',
     structuredData: {
       "@context": "https://schema.org",
@@ -83480,16 +83480,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-nuovo-accordo-frontalieri-2024': {
     title: 'Detrazioni frontalieri 2026: credito d\'imposta e franchigie',
-    description: 'Scopri come funzionano le detrazioni fiscali per frontalieri: imposta alla fonte, credito d\'imposta nel 730, franchigie nuovi accordi 2024-2033. Dati aggiornati.',
+    description: 'Imposta alla fonte svizzera, franchigia di 10.000 euro e credito d\'imposta: che cosa vale per vecchi e nuovi frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, detrazioni, credito, imposta, franchigie',
     ogTitle: 'Detrazioni frontalieri 2026: credito d\'imposta e franchigie',
-    ogDescription: 'Per frontalieri CH-Italia: come funziona il credito d\'imposta nel 730, franchigie €10.000, nuovo accordo dal 2024. Ristorni, documentazione, scadenze. Guida pratica.',
+    ogDescription: 'Imposta alla fonte svizzera, franchigia di 10.000 euro e credito d\'imposta: che cosa vale per vecchi e nuovi frontalieri.',
     canonicalPath: '/articoli-frontaliere/nuovo-accordo-frontalieri-2024',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Detrazioni frontalieri 2026: credito d'imposta e franchigie",
-      "description": "Scopri come funzionano le detrazioni fiscali per frontalieri: imposta alla fonte, credito d'imposta nel 730, franchigie nuovi accordi 2024-2033. Dati aggiornati.",
+      "description": "Imposta alla fonte svizzera, franchigia di 10.000 euro e credito d'imposta: che cosa vale per vecchi e nuovi frontalieri.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/nuovo-accordo-frontalieri-2024.webp`,
@@ -83592,16 +83592,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-730-ristorni-2026': {
     title: 'Detrazioni fiscali frontalieri Italia 2026 | Frontaliere Ticino',
-    description: 'Frontalieri e 730 2026: come recuperare le tasse, gestire ristorni e credito d\'imposta.',
+    description: 'Il 730 del frontaliere: quadri da compilare, cambio, franchigia e perché i ristorni non sono un rimborso.',
     keywords: 'frontalieri, ticino, svizzera, italia, detrazioni, fiscali, nuovo, accordo',
     ogTitle: 'Detrazioni fiscali frontalieri Italia 2026',
-    ogDescription: 'Frontalieri e 730 2026: guida a recupero delle tasse, ristorni e credito d\'imposta.',
+    ogDescription: 'Il 730 del frontaliere: quadri da compilare, cambio, franchigia e perché i ristorni non sono un rimborso.',
     canonicalPath: '/articoli-frontaliere/frontaliere-730-ristorni-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Detrazioni fiscali frontalieri Italia 2026",
-      "description": "Nuovo Accordo Frontalieri dal 2024: come recuperare le tasse con il 730. Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera. Ristorni e credito d'imposta spiegati.",
+      "description": "Il 730 del frontaliere: quadri da compilare, cambio, franchigia e perché i ristorni non sono un rimborso.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -83665,16 +83665,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-tassazione-crediti-detrazioni': {
     title: 'Detrazioni fiscali per frontalieri 2026 | Frontaliere Ticino',
-    description: 'Detrazioni e crediti d\'imposta per chi lavora in Svizzera e risiede in Italia: franchigie €10.000, quadro CE, dichiarazione redditi. Dati aggiornati 2026.',
+    description: 'Detrazioni e crediti d\'imposta per chi lavora in Svizzera e risiede in Italia: franchigie €10.000, quadro G (rigo G4), dichiarazione redditi. Dati aggiornati 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, detrazioni, fiscali, crediti, imposta',
     ogTitle: 'Detrazioni fiscali per frontalieri 2026',
-    ogDescription: 'Detrazioni e crediti d\'imposta per chi lavora in Svizzera e risiede in Italia: franchigie €10.000, quadro CE, dichiarazione redditi.',
+    ogDescription: 'Detrazioni e crediti d\'imposta per chi lavora in Svizzera e risiede in Italia: franchigie €10.000, quadro G (rigo G4), dichiarazione redditi.',
     canonicalPath: '/articoli-frontaliere/frontaliere-tassazione-crediti-detrazioni',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Detrazioni fiscali per frontalieri 2026",
-      "description": "Detrazioni e crediti d'imposta per chi lavora in Svizzera e risiede in Italia: franchigie €10.000, quadro CE, dichiarazione redditi. Dati aggiornati 2026.",
+      "description": "Detrazioni e crediti d'imposta per chi lavora in Svizzera e risiede in Italia: franchigie €10.000, quadro G (rigo G4), dichiarazione redditi. Dati aggiornati 2026.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -85579,16 +85579,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-busta-paga-2026-simulazione': {
     title: 'Busta paga frontalieri 2026: simulazione pratica',
-    description: 'Calcola il netto svizzero 2026: aliquote AVS 5.3%, imposta alla fonte, Nuovo Accordo, esenzioni €10.000, credito d\'imposta italiano. Dati aggiornati 2026.',
+    description: 'Busta paga 2026: contributi, imposta alla fonte, franchigia di 10.000 euro e un esempio di netto.',
     keywords: 'frontalieri, ticino, svizzera, italia, busta, paga, simulazione, pratica',
     ogTitle: 'Busta paga frontalieri 2026: simulazione pratica',
-    ogDescription: 'Scopri come si compone la busta paga svizzera 2026. Aliquote AVS 5.3%, imposta alla fonte, esenzione €10.000 (nuovi frontalieri), credito d\'imposta italiano, step-by-step.',
+    ogDescription: 'Busta paga 2026: contributi, imposta alla fonte, franchigia di 10.000 euro e un esempio di netto.',
     canonicalPath: '/articoli-frontaliere/frontalieri-busta-paga-2026-simulazione',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Busta paga frontalieri 2026: simulazione pratica",
-      "description": "Calcola il netto svizzero 2026: aliquote AVS 5.3%, imposta alla fonte, Nuovo Accordo, esenzioni €10.000, credito d'imposta italiano. Dati aggiornati 2026.",
+      "description": "Busta paga 2026: contributi, imposta alla fonte, franchigia di 10.000 euro e un esempio di netto.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -94115,7 +94115,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Merone-Ticino da frontaliere: regole dell\'Accordo 2024, franchigie di10.000 euro, imposta alla fonte svizzera, AVS, LPP, LAMal e doppia imposizione.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, merone, lavorare, cosa',
     ogTitle: 'Vivere a Merone e lavorare in Ticino da frontaliere',
-    ogDescription: 'Vivere a Merone e lavorare nel Canton Ticino richiede di distinguere vecchi e nuovi frontalieri, credito nel quadro CE del 730, trattenute svizzere, AVS, LPP e diritto d\'opzione LAMal. L\'Accordo è firmato nel 2020 e in vigore dal 2024.',
+    ogDescription: 'Vivere a Merone e lavorare nel Canton Ticino richiede di distinguere vecchi e nuovi frontalieri, credito nel quadro G (rigo G4) del 730, trattenute svizzere, AVS, LPP e diritto d\'opzione LAMal. L\'Accordo è firmato nel 2020 e in vigore dal 2024.',
     canonicalPath: '/articoli-frontaliere/merone-pendolare-frontiera-ch',
     structuredData: {
       "@context": "https://schema.org",
@@ -97663,7 +97663,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Vivere a Cairate e lavorare in Ticino: accordo dal 2024, franchigie, imposta alla fonte solo in Svizzera, AVS, LPP, LAMal e credito nel 730 per i frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, cairate, lavorare, nuovo',
     ogTitle: 'Vivere a Cairate e lavorare in Ticino da frontaliere',
-    ogDescription: 'Chi abita a Cairate e lavora in Canton Ticino deve distinguere vecchi e nuovi frontalieri, il credito d\'imposta nel quadro CE del 730, i contributi AVS e LPP e il diritto d\'opzione LAMal. Guida pratica alle regole dal 2024.',
+    ogDescription: 'Chi abita a Cairate e lavora in Canton Ticino deve distinguere vecchi e nuovi frontalieri, il credito d\'imposta nel quadro G (rigo G4) del 730, i contributi AVS e LPP e il diritto d\'opzione LAMal. Guida pratica alle regole dal 2024.',
     canonicalPath: '/articoli-frontaliere/cairate-fisco-confine',
     structuredData: {
       "@context": "https://schema.org",
@@ -110756,16 +110756,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-credito-imposta-famiglia-2026': {
     title: 'Credito d\'imposta 2026 per frontalieri con figli',
-    description: 'Guida al credito d\'imposta 2026 per frontalieri con figli: calcolo quadro CE, aliquote IRPEF 23%-43% e differenze tra vecchi e nuovi frontalieri.',
+    description: 'Guida al credito d\'imposta 2026 per frontalieri con figli: calcolo quadro G (rigo G4), aliquote IRPEF 23%-43% e differenze tra vecchi e nuovi frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, credito, imposta, figli, calcolo',
     ogTitle: 'Credito d\'imposta 2026 per frontalieri con figli',
-    ogDescription: 'Scopri come calcolare il credito d\'imposta nel 2026 per i frontalieri con figli. Analisi delle nuove aliquote IRPEF e guida alla compilazione del quadro CE.',
+    ogDescription: 'Scopri come calcolare il credito d\'imposta nel 2026 per i frontalieri con figli. Analisi delle nuove aliquote IRPEF e guida alla compilazione del quadro G (rigo G4).',
     canonicalPath: '/articoli-frontaliere/credito-imposta-famiglia-2026/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Credito d'imposta 2026 per frontalieri con figli",
-      "description": "Guida al credito d'imposta 2026 per frontalieri con figli: calcolo quadro CE, aliquote IRPEF 23%-43% e differenze tra vecchi e nuovi frontalieri.",
+      "description": "Guida al credito d'imposta 2026 per frontalieri con figli: calcolo quadro G (rigo G4), aliquote IRPEF 23%-43% e differenze tra vecchi e nuovi frontalieri.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
@@ -111575,16 +111575,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-checklist-neonato-ticino': {
     title: 'Nascita figlio e anagrafe: pratiche 2026 per frontalieri',
-    description: 'Checklist 2026 in Ticino per il frontaliere con un figlio: anagrafe, assegni e pratiche consolari, imposta alla fonte in Svizzera, quadro CE del 730 e LAMal.',
+    description: 'Checklist 2026 in Ticino per il frontaliere con un figlio: anagrafe, assegni e pratiche consolari, imposta alla fonte in Svizzera, quadro G (rigo G4) del 730 e LAMal.',
     keywords: 'frontalieri, ticino, svizzera, italia, nascita, figlio, anagrafe, pratiche',
     ogTitle: 'Nascita e pratiche 2026 per famiglie frontaliere',
-    ogDescription: 'Per le famiglie frontaliere, la nascita di un figlio riunisce iscrizione anagrafica, assegni familiari e pratiche consolari. Il quadro fiscale resta distinto: imposta alla fonte in Svizzera e credito d\'imposta nel quadro CE del 730.',
+    ogDescription: 'Per le famiglie frontaliere, la nascita di un figlio riunisce iscrizione anagrafica, assegni familiari e pratiche consolari. Il quadro fiscale resta distinto: imposta alla fonte in Svizzera e credito d\'imposta nel rigo G4 del 730.',
     canonicalPath: '/articoli-frontaliere/checklist-neonato-ticino/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Nascita figlio e anagrafe: pratiche 2026 per frontalieri",
-      "description": "Checklist 2026 in Ticino per il frontaliere con un figlio: anagrafe, assegni e pratiche consolari, imposta alla fonte in Svizzera, quadro CE del 730 e LAMal.",
+      "description": "Checklist 2026 in Ticino per il frontaliere con un figlio: anagrafe, assegni e pratiche consolari, imposta alla fonte in Svizzera, quadro G (rigo G4) del 730 e LAMal.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
@@ -111851,7 +111851,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Guida al licenziamento del frontaliere nel 2026: preavviso, indennità, accordo CH-IT, imposta alla fonte, franchigie, AVS, LPP, LAMal e fisco italiano.',
     keywords: 'frontalieri, ticino, svizzera, italia, licenziato, diritti, oltre, pratica',
     ogTitle: 'Frontaliere licenziato nel 2026: diritti e controlli',
-    ogDescription: 'Un licenziamento in Ticino va letto separando rapporto di lavoro, preavviso e indennità dal fisco: l\'accordo firmato nel 2020 è in vigore dal 2024, con franchigie diverse e credito d\'imposta nel quadro CE del 730.',
+    ogDescription: 'Un licenziamento in Ticino va letto separando rapporto di lavoro, preavviso e indennità dal fisco: l\'accordo firmato nel 2020 è in vigore dal 2024, con franchigie diverse e credito d\'imposta nel quadro G (rigo G4) del 730.',
     canonicalPath: '/articoli-frontaliere/tutele-frontaliero-uscita-ticino/',
     structuredData: {
       "@context": "https://schema.org",
@@ -112121,16 +112121,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-oss-ticino-stipendio': {
     title: 'OSS frontaliere in Ticino: stipendio e requisiti',
-    description: 'Stipendio, requisiti, permesso G e fiscalità: il quadro per l\'operatore socio sanitario frontaliere in Ticino, con accordo 2024 e contributi svizzeri.',
+    description: 'OSS in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).',
     keywords: 'frontalieri, ticino, svizzera, italia, stipendio, requisiti, permesso, accordo',
-    ogTitle: 'OSS frontaliere in Ticino: requisiti e fiscalità',
-    ogDescription: 'Dal 2024 la franchigia IRPEF di 10.000 € riguarda i redditi dei frontalieri tassati in Italia; i salari dei vecchi frontalieri art. 9 sono tassati solo in Svizzera.',
+    ogTitle: 'OSS frontaliere in Ticino: stipendio e requisiti',
+    ogDescription: 'OSS in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).',
     canonicalPath: '/articoli-frontaliere/oss-ticino-stipendio/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "OSS frontaliere in Ticino: stipendio e requisiti",
-      "description": "Stipendio, requisiti, permesso G e fiscalità: il quadro per l'operatore socio sanitario frontaliere in Ticino, con accordo 2024 e contributi svizzeri.",
+      "description": "OSS in Ticino: CHF 5’054–6’739 lordi al mese per la metà centrale del gruppo professionale, mediana CHF 5’724 (UST 2024).",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://openai.com/policies/terms-of-use/",

@@ -26029,6 +26029,63 @@
       ]
     },
     {
+      "slug": "derniers-3-jours",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/derniers-3-jours/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/derniers-3-jours/"
+      },
+      "queries": [
+        {
+          "query": "offre d'emploi tessin",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "offre d'emploi tessin",
+      "title": "Derniers 3 jours",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "derniers-3-jours",
+        "en": "derniers-3-jours",
+        "de": "derniers-3-jours",
+        "fr": "derniers-3-jours"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/derniers-3-jours",
+        "en": "/en/find-jobs-ticino/derniers-3-jours",
+        "de": "/de/jobs-im-tessin/derniers-3-jours",
+        "fr": "/fr/trouver-emploi-tessin/derniers-3-jours"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "designer-digitale-la-north-face-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
       "locale": "it",
       "path": "/cerca-lavoro-ticino/designer-digitale-la-north-face-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
@@ -75501,6 +75558,11 @@
           "impressions": 2
         },
         {
+          "query": "cerca altri annunci",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
           "query": "chef",
           "clicks": 0,
           "impressions": 2
@@ -75569,14 +75631,9 @@
           "query": "dove ?",
           "clicks": 0,
           "impressions": 1
-        },
-        {
-          "query": "en hosteleria",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 140,
+      "totalImpressions": 143,
       "totalClicks": 1,
       "topQuery": "i need jobs in italian speaking switzerland in a restaurant kitchen with split shifts and a seasonal or permanent contract.",
       "title": "Restaurants",
@@ -78961,10 +79018,10 @@
         "fr": "schreiner-in-gelernt-brefis-personal-ag-zh"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-soletta/schreiner-in-gelernt-brefis-personal-ag-zh",
-        "en": "/en/find-jobs-solothurn/schreiner-in-gelernt-brefis-personal-ag-zh",
+        "it": "/cerca-lavoro-zurigo/schreiner-in-gelernt-brefis-personal-ag-zh",
+        "en": "/en/find-jobs-zurich/schreiner-in-gelernt-brefis-personal-ag-zh",
         "de": "/de/jobs-im-solothurn/schreiner-in-gelernt-brefis-personal-ag-zh",
-        "fr": "/fr/trouver-emploi-soleure/schreiner-in-gelernt-brefis-personal-ag-zh"
+        "fr": "/fr/trouver-emploi-zurich/schreiner-in-gelernt-brefis-personal-ag-zh"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -79314,6 +79371,63 @@
         "en": "/en/find-jobs-basel/secteurs",
         "de": "/de/jobs-im-basel/secteurs",
         "fr": "/fr/trouver-emploi-bale/secteurs"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "securite",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-vaud/securite/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-vaud/securite/"
+      },
+      "queries": [
+        {
+          "query": "transsicura emploi",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "transsicura emploi",
+      "title": "Securite",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "securite",
+        "en": "securite",
+        "de": "securite",
+        "fr": "securite"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vaud/securite",
+        "en": "/en/find-jobs-vaud/securite",
+        "de": "/de/jobs-im-waadt/securite",
+        "fr": "/fr/trouver-emploi-vaud/securite"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -106636,6 +106750,83 @@
         "en": "/en/find-jobs-solothurn/zusteller-in-briefe-und-pakete-post-23",
         "de": "/de/jobs-im-bern/zusteller-in-briefe-und-pakete-post-23",
         "fr": "/fr/trouver-emploi-soleure/zusteller-in-briefe-und-pakete-post-23"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "zusteller-in-briefe-und-pakete-post-7ij9og",
+      "locale": "de",
+      "path": "/de/jobs-in-luzern/zusteller-in-briefe-und-pakete-post-7ij9og/",
+      "observedPaths": {
+        "de": "/de/jobs-in-luzern/zusteller-in-briefe-und-pakete-post-7ij9og/"
+      },
+      "queries": [
+        {
+          "query": "postbote jobs",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "nebenjob luzern",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "paketzusteller schweiz",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "post stellenangebote",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "post zusteller jobs",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 6,
+      "totalClicks": 0,
+      "topQuery": "postbote jobs",
+      "title": "Zusteller in briefe und pakete post 7ij9og",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "zusteller-in-briefe-und-pakete-post-7ij9og",
+        "en": "zusteller-in-briefe-und-pakete-post-7ij9og",
+        "de": "zusteller-in-briefe-und-pakete-post-7ij9og",
+        "fr": "zusteller-in-briefe-und-pakete-post-7ij9og"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-lucerna/zusteller-in-briefe-und-pakete-post-7ij9og",
+        "en": "/en/find-jobs-lucerne/zusteller-in-briefe-und-pakete-post-7ij9og",
+        "de": "/de/jobs-im-luzern/zusteller-in-briefe-und-pakete-post-7ij9og",
+        "fr": "/fr/trouver-emploi-lucerne/zusteller-in-briefe-und-pakete-post-7ij9og"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

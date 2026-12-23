@@ -71,7 +71,7 @@ const translations: Record<string, string> = {
  'faq.questions.pension.q8': 'Come viene tassato il prelievo del 2° pilastro?',
  'faq.questions.pension.a8': 'In Svizzera si trattiene un\'imposta alla fonte sul capitale. In Italia, per chi vi abita, si applica di norma un\'imposta sostitutiva del 5%. Il regime dei vecchi frontalieri riguarda solo lo stipendio, non il secondo pilastro.',
  'faq.questions.daily.q1': 'Quanto tempo si impiega per attraversare il confine?',
- 'faq.questions.daily.a1': 'Nelle ore di punta (7:00-8:30 e 17:00-18:30): 20-60 minuti ai valichi principali. Fuori punta: 5-10 minuti.',
+ 'faq.questions.daily.a1': 'Dipende dal valico e dall’ora: le attese più lunghe capitano quando i pendolari entrano in Ticino al mattino e rientrano nel tardo pomeriggio. Prima di partire guarda l’ultima attesa misurata nella pagina del traffico alle dogane.',
  'faq.questions.daily.q2': 'Qual è il valico più veloce?',
  'faq.questions.daily.a2': 'Dipende dalla destinazione. Brogeda/Chiasso per Lugano, Ponte Tresa per Luganese ovest, Stabio per Mendrisio. Controlla il traffico in tempo reale.',
  'faq.questions.daily.q3': 'Conviene il treno o l\'auto?',

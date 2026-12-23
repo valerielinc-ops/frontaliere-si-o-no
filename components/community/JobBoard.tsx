@@ -19,6 +19,7 @@ import { jobDescriptionPreview } from '@/services/jobs/descriptionPreview';
  */
 
 import { updateJobBoardListingMetadata } from '@/services/seo/jobBoardListingMetadata';
+import { staticHubAnswer, staticHubHead } from '@/services/staticHubAnswer';
 import { applyCanonicalHref, clearSpaNoindex } from '@/services/seo/staticHeadAuthority';
 import {
   INITIAL_LARGEST_CONTENTFUL_PAINT_TIMEOUT_MS,
@@ -5344,6 +5345,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return buildJobLocationLandingModel({
  jobs,
  locale,
+ countPending: jobsLoading || fullLoadPending,
+ served: staticHubHead(),
  location: editorialLandingDescriptor.location,
  now: new Date().toISOString(),
  localizedSlug: deriveLocalizedJobSlug,
@@ -5351,7 +5354,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  sectionSlug: getJobBoardSectionSlug(locale),
  localePrefix: locale === 'it' ? '' : `/${locale}`,
  });
- }, [editorialLandingDescriptor, jobs, locale]);
+ }, [editorialLandingDescriptor, jobs, jobsLoading, fullLoadPending, locale]);
 
  const editorialLocationTypeLanding = useMemo(() => {
  if (editorialLandingDescriptor?.kind !== 'location-type') return null;
@@ -10379,6 +10382,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // render-delay 97%). Painting it on first mount (~2s) makes it the LCP; the
  // later loaded re-render is the same element/size so LCP isn't pushed back,
  // and the matching position keeps the hero shift-free (CLS).
+ const hubAnswerHtml = staticHubAnswer();
  const listingHero = (
  <div className="text-center space-y-3">
  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent-subtle text-accent rounded-full text-xs font-medium">
@@ -10395,6 +10399,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  : t('jobBoard.title', cantonI18n)}
  </h1>
  <p className="text-sm sm:text-base text-subtle max-w-2xl mx-auto">{t('jobBoard.subtitle', cantonI18n)}</p>
+ {hubAnswerHtml && (
+ <p data-hub-answer className="text-sm leading-6 text-body max-w-2xl mx-auto [&_a]:text-accent [&_a]:underline" dangerouslySetInnerHTML={{ __html: hubAnswerHtml }} />
+ )}
  {activeSearchHeadingQuery && !resultsResolving && (
  <p data-testid="job-board-search-result-summary" className="text-sm font-semibold text-accent" aria-live="polite">
  {t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
@@ -10636,7 +10643,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.totalJobs}</span> {editorialOfficialGazetteLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.latestJobs.length}</span> {editorialOfficialGazetteLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.latestCount}</span> {editorialOfficialGazetteLanding.latestLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
  <span className="inline-flex items-baseline gap-1.5">{editorialOfficialGazetteLanding.officialSourceLabel} <a href={editorialOfficialGazetteLanding.officialSourceUrl} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-accent no-underline hover:underline">concorsi.ti.ch <ArrowUpRight className="w-3.5 h-3.5" /></a></span>
  </div>
@@ -10759,7 +10766,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.totalJobs}</span> {editorialNursesHubLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.latestJobs.length}</span> {editorialNursesHubLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.latestCount}</span> {editorialNursesHubLanding.latestLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.variants.length}</span> {editorialNursesHubLanding.variantTitle}</span>
  </div>
@@ -10882,7 +10889,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.totalJobs}</span> {editorialCareVariantLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.latestJobs.length}</span> {editorialCareVariantLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.latestCount}</span> {editorialCareVariantLanding.latestLabel}</span>
  </div>
 
  {editorialCareVariantLanding.siblingLinks.length > 0 && (
@@ -10961,15 +10968,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <p className="mt-4 max-w-4xl text-sm sm:text-base leading-7 text-body">
  {editorialLocationLanding.description}
  </p>
- <p className="mt-3 max-w-4xl text-sm leading-7 text-subtle">
- {editorialLocationLanding.intro}
- </p>
+ {hubAnswerHtml
+ ? <p data-hub-answer className="mt-3 max-w-4xl text-sm leading-7 text-subtle [&_a]:text-accent [&_a]:underline" dangerouslySetInnerHTML={{ __html: hubAnswerHtml }} />
+ : <p className="mt-3 max-w-4xl text-sm leading-7 text-subtle">{editorialLocationLanding.intro}</p>}
  </section>
 
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.totalJobs}</span> {editorialLocationLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.latestJobs.length}</span> {editorialLocationLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.latestCount}</span> {editorialLocationLanding.latestLabel}</span>
  </div>
 
  {editorialLocationLanding.relatedTypeLinks.length > 0 && (
@@ -11096,7 +11103,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.totalJobs}</span> {editorialLocationTypeLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.latestJobs.length}</span> {editorialLocationTypeLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.latestCount}</span> {editorialLocationTypeLanding.latestLabel}</span>
  </div>
 
  {editorialLocationTypeLanding.siblingTypeLinks.length > 0 && (
@@ -11195,7 +11202,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.totalJobs}</span> {editorialLocationSectorLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.latestJobs.length}</span> {editorialLocationSectorLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.latestCount}</span> {editorialLocationSectorLanding.latestLabel}</span>
  </div>
 
  {editorialLocationSectorLanding.siblingSectorLinks.length > 0 && (
@@ -11293,7 +11300,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.totalJobs}</span> {editorialSectorRegionLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.latestJobs.length}</span> {editorialSectorRegionLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.latestCount}</span> {editorialSectorRegionLanding.latestLabel}</span>
  </div>
 
  {editorialSectorRegionLanding.siblingSectorLinks.length > 0 && (

@@ -185,6 +185,13 @@ export type CantonInference<T> = {
    * that the row owns it, and never builds one from the slug itself.
    */
   keepsOtherSlug?: (locale: ExpiredArchiveRouteLocale, slug: string) => boolean;
+  /**
+   * The row publishes `slug` at `path`, in another section than the registry's:
+   * will the registry's address answer with one redirect to `path`?
+   */
+  redirectsTo?: (job: T, locale: ExpiredArchiveRouteLocale, slug: string, path: string, claims: readonly RouteClaim[]) => boolean;
+  /** Of `slugs`, those that another registry key also uses as an address: its page would stay there. */
+  contestedSlugs?: (slugs: ReadonlySet<string>) => ReadonlySet<string>;
 };
 const ROUTE_LOCALES: readonly ExpiredArchiveRouteLocale[] = ['it', 'en', 'de', 'fr'];
 // Overflow keys of the inferred rows until adoptInferred() renames or drops them.
@@ -195,6 +202,7 @@ type RouteClaim = ReturnType<typeof jobDetailOwnershipRouteClaimsFor>[number];
 const NO_ROUTE_CLAIMS: readonly RouteClaim[] = Object.freeze([]);
 // The current row and, on a collision, the prior owner it is compared with.
 const ROUTE_CLAIM_MEMO_SIZE = 2;
+type OwnSlug = { identity: number; named: boolean; ambiguous: boolean; moves: boolean };
 type PathScopedArchiveOwner<T> = {
   job: T;
   identity: number;
@@ -256,7 +264,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private readonly unpublishedInferred = new Set<string>();
 
   // Who carries a slug as its own without a confirmed place: see adoptOwnSlugs().
-  private readonly ownSlugs = new Map<string, { identity: number; named: boolean; ambiguous: boolean }>();
+  private readonly ownSlugs = new Map<string, OwnSlug>();
 
   constructor(
     private primary: Map<string, T>, private overflow: OverflowStore<T>,
@@ -289,24 +297,33 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   /**
    * Give a slug that no confirmed row holds to the one posting that carries it
    * as its own (ownSlugNamesPosting). Two postings that both carry it, or one
-   * already confirmed for it, leave it as it is. So does a slug the site serves
-   * in another section than the row's: with an owner the sweep would drop that
-   * page and write it at a new address. Call it once, after the last add() and
-   * before adoptInferred(): a recorded canton outranks an inferred one.
+   * already confirmed for it, leave it as it is. A slug the site serves in
+   * another section than the row's moves only when its old address redirects to
+   * the new one: with an owner the sweep drops the page the registry names.
+   * Call it once, after the last add() and before adoptInferred(): a recorded
+   * canton outranks an inferred one.
    */
-  adoptOwnSlugs(): number {
+  adoptOwnSlugs(): { adopted: number; moved: number } {
+    const free = (slug: string, own: OwnSlug): boolean => {
+      const claim = this.claims.get(slug);
+      return own.named && !own.ambiguous && Boolean(claim && !claim.verified && !claim.ambiguous) && !this.pathScopedSlugs.has(slug);
+    };
+    const moving = new Set<string>();
+    for (const [slug, own] of this.ownSlugs) if (own.moves && free(slug, own)) moving.add(slug);
+    const contested = moving.size > 0 ? this.inference?.contestedSlugs?.(moving) ?? moving : moving;
     let adopted = 0;
+    let moved = 0;
     for (const [slug, own] of this.ownSlugs) {
       const claim = this.claims.get(slug);
-      if (own.named && !own.ambiguous && claim && !claim.verified && !claim.ambiguous
-        && !this.pathScopedSlugs.has(slug) && this.overflow.retain(OWN_SLUG_KEY + slug, slug)) {
+      if (claim && free(slug, own) && !(own.moves && contested.has(slug)) && this.overflow.retain(OWN_SLUG_KEY + slug, slug)) {
         this.claims.set(slug, { ...claim, rank: 2, identity: own.identity, verified: true });
         adopted++;
+        if (own.moves) moved++;
       }
       this.overflow.delete(OWN_SLUG_KEY + slug);
     }
     this.ownSlugs.clear();
-    return adopted;
+    return { adopted, moved };
   }
 
   /** True when `job` is the first posting whose own slug this is: its payload is worth keeping. */
@@ -317,12 +334,12 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       return false;
     }
     if (prior?.named) return false;
-    const named = hasRecordedCanton(job) && hasRecordedJobIdentity(job)
-      && this.verifiedRouteClaims(job, slug).every((claim) => claim.resolved)
+    const claims = this.verifiedRouteClaims(job, slug);
+    const fate = hasRecordedCanton(job) && hasRecordedJobIdentity(job) && claims.every((claim) => claim.resolved)
       && ownSlugNamesPosting(job, slug)
-      && this.keepsPublishedRoutes(job, slug, this.verifiedRouteClaims(job, slug));
-    this.ownSlugs.set(slug, { identity, named, ambiguous: false });
-    return named;
+      ? this.publishedRoutesFate(job, slug, claims) : 'lost';
+    this.ownSlugs.set(slug, { identity, named: fate !== 'lost', ambiguous: false, moves: fate === 'redirected' });
+    return fate !== 'lost';
   }
 
   /**
@@ -503,16 +520,26 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     }
   }
 
-  /**
-   * Would the sweep write `job` under `slug` only at addresses the site already
-   * serves? Every locale it can emit counts, not only those the row claims.
-   */
+  /** Would the sweep write `job` under `slug` only at addresses the site already serves? */
   private keepsPublishedRoutes(job: T, slug: string, claims: readonly RouteClaim[]): boolean {
-    return ROUTE_LOCALES.every((locale) => {
-      if (this.inference?.keepsOtherSlug?.(locale, slug)) return true;
+    return this.publishedRoutesFate(job, slug, claims) === 'kept';
+  }
+
+  /**
+   * What happens to the addresses the site serves for `slug` once `job` owns it.
+   * Every locale the sweep can emit counts, not only those the row claims.
+   */
+  private publishedRoutesFate(job: T, slug: string, claims: readonly RouteClaim[]): 'kept' | 'redirected' | 'lost' {
+    let fate: 'kept' | 'redirected' = 'kept';
+    for (const locale of ROUTE_LOCALES) {
+      if (this.inference?.keepsOtherSlug?.(locale, slug)) continue;
       const route = resolveExpiredRouteForEmission(job, locale, slug, claims);
-      return this.inference?.isPublishedRoute(locale, slug, route.kind === 'resolved' ? route.path : undefined);
-    });
+      const path = route.kind === 'resolved' ? route.path : undefined;
+      if (this.inference?.isPublishedRoute(locale, slug, path)) continue;
+      if (!path || !this.inference?.redirectsTo?.(job, locale, slug, path, claims)) return 'lost';
+      fate = 'redirected';
+    }
+    return fate;
   }
 
   private identityOf(job: T): number {

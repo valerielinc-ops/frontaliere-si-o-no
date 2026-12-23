@@ -815,7 +815,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come funziona la dogana svizzera per i frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "I frontalieri attraversano i valichi doganali con il permesso G. I tempi di attesa variano: 5-15 minuti in orari normali, fino a 45-60 minuti nelle ore di punta (7:00-8:30 e 17:00-18:30). I valichi principali sono Chiasso, Ponte Chiasso, Brogeda, Gaggiolo e Stabio."
+ "text": "I frontalieri attraversano i valichi doganali con il permesso G. Le attese cambiano da un valico all'altro e da un'ora all'altra, soprattutto quando i pendolari entrano in Ticino al mattino e rientrano nel tardo pomeriggio: prima di partire guarda l'ultima attesa misurata nella pagina del valico. I valichi principali sono Chiasso, Ponte Chiasso, Brogeda, Gaggiolo e Stabio."
  }
  },
  {
@@ -2486,13 +2486,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quanti valichi di confine ci sono tra Ticino e Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Il Ticino ha 9 valichi stradali principali verso l'Italia: Chiasso-Brogeda A2 (autostradale, il più trafficato), Chiasso Centro (Ponte Chiasso, SS35), Chiasso-Strada (alternativa a Brogeda), Gaggiolo/Cantello-Stabio (SS344), Ponte Tresa (SS233), Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella (Lago Maggiore), Maslianico-Roggiana. Tutti sono aperti 24 ore su 24, con orari di punta mattino 06:00-09:00 e sera 16:30-19:30." } },
+ { "@type": "Question", "name": "Quanti valichi di confine ci sono tra Ticino e Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Il Ticino ha 9 valichi stradali principali verso l'Italia: Chiasso-Brogeda A2 (autostradale, il più trafficato), Chiasso Centro (Ponte Chiasso, SS35), Chiasso-Strada (alternativa a Brogeda), Gaggiolo/Cantello-Stabio (SS344), Ponte Tresa (SS233), Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella (Lago Maggiore), Maslianico-Roggiana. Tutti sono aperti 24 ore su 24, e il traffico dei pendolari si concentra al mattino verso il Ticino e nel tardo pomeriggio verso l'Italia." } },
  { "@type": "Question", "name": "Qual è la fascia di 20 km per il nuovo accordo frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il requisito riguarda il Comune di residenza fiscale incluso nell’elenco ufficiale concordato dai due Stati, non la distanza della singola casa dal confine. La residenza nella fascia non basta: servono attività in Ticino, Grigioni o Vallese e rientro in linea di principio quotidiano. La distinzione vecchi/nuovi dipende inoltre dall’attività qualificante nel periodo 31 dicembre 2018–17 luglio 2023. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "Quali valichi hanno meno coda al mattino?", "acceptedAnswer": { "@type": "Answer", "text": "I valichi con tempi medi d'attesa più bassi al mattino sono Zenna-Dirinella (2-5 min, Locarnese), Ponte Tresa (5-15 min, Luganese ovest), Luino-Fornasette (4-10 min, Malcantone) e Bizzarone-Novazzano (4-10 min, Mendrisiotto). Brogeda A2 e Chiasso Centro restano i più congestionati con 15-30 minuti di coda nelle fasce di punta. Verifica i tempi aggiornati sulle webcam BAZG/USTRA incorporate nelle schede di ogni valico." } },
+ { "@type": "Question", "name": "Quali valichi hanno meno coda al mattino?", "acceptedAnswer": { "@type": "Answer", "text": "Non c'è un valico sempre più veloce: dipende dal giorno e dall'ora. Nella pagina di ogni valico trovi l'ultima attesa misurata con la sua ora e, quando le misure bastano, l'attesa tipica al mattino: confronta due o tre valichi prima di partire. Zenna-Dirinella (Locarnese), Luino-Fornasette (Malcantone) e Bizzarone-Novazzano (Mendrisiotto) possono essere un'alternativa a Brogeda e a Chiasso Centro, se il percorso non si allunga troppo." } },
  { "@type": "Question", "name": "Come funzionano le addizionali IRPEF nei comuni di frontiera?", "acceptedAnswer": { "@type": "Answer", "text": "I comuni italiani entro la fascia 20 km applicano un'addizionale comunale IRPEF che va da 0% (comuni che azzerano grazie ai ristorni fiscali svizzeri) fino a 0,9%. Comuni con zero addizionale grazie ai ristorni: Maslianico, Bizzarone, Ronago, Cermenate. Comuni con addizionale massima: Como città (0,8%), Varese città (0,8%). Per un frontaliere con reddito CHF 80.000 la differenza tra 0% e 0,8% di addizionale è circa €570/anno di IRPEF in più. La scelta del comune di residenza ha quindi un impatto netto misurabile." } },
- { "@type": "Question", "name": "Le webcam dei valichi sono in diretta?", "acceptedAnswer": { "@type": "Answer", "text": "Sì: la mappa incorpora i feed live di BAZG (Ufficio federale della dogana e della sicurezza dei confini) e di USTRA (Ufficio federale delle strade) per i valichi autostradali Chiasso-Brogeda e Gaggiolo. I feed si aggiornano ogni 60-120 secondi. Per i valichi minori senza webcam ufficiale pubblichiamo i tempi medi calcolati dai dati storici BAZG delle ultime 12 settimane per ogni fascia oraria." } },
- { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2027?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2027 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche esatte, tempi medi di attesa per fascia oraria e webcam live BAZG/USTRA. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
- { "@type": "Question", "name": "Quali sono i valichi della mappa confine tra Lugano e l'Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Tra Lugano (centro urbano principale del Ticino) e il confine italiano la mappa mostra 5 valichi principali ordinati per distanza: Ponte Tresa (15 km, Malcantone), Gaggiolo-Stabio (18 km, Mendrisiotto nord), Bizzarone-Novazzano (20 km, Mendrisiotto), Chiasso Strada/Chiasso Centro (25 km, Mendrisiotto sud), Brogeda A2 autostradale (27 km). Tempi ottimali dal centro di Lugano: 25-35 min via autostrada A2 verso Como, 20-25 min verso Varese via Ponte Tresa in orari non di punta. Chiasso-Brogeda è il principale valico autostradale tra Ticino e Lombardia." } },
+ { "@type": "Question", "name": "Le webcam dei valichi sono in diretta?", "acceptedAnswer": { "@type": "Answer", "text": "Sono immagini pubbliche aggiornate di continuo dal gestore della webcam, per esempio il Canton Ticino per Chiasso, Brogeda e Gaggiolo. Il ritmo lo decide il gestore: guarda l'ora stampata sull'immagine, quando c'è. Non tutti i valichi hanno una webcam: per gli altri trovi l'ultima attesa misurata sul traffico stradale, con l'ora della misura." } },
+ { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2027?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2027 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche, ultima attesa misurata e webcam pubbliche dove disponibili. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
+ { "@type": "Question", "name": "Quali sono i valichi della mappa confine tra Lugano e l'Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Tra Lugano (centro urbano principale del Ticino) e il confine italiano la mappa mostra 5 valichi principali ordinati per distanza: Ponte Tresa (15 km, Malcantone), Gaggiolo-Stabio (18 km, Mendrisiotto nord), Bizzarone-Novazzano (20 km, Mendrisiotto), Chiasso Strada/Chiasso Centro (25 km, Mendrisiotto sud), Brogeda A2 autostradale (27 km). Le distanze sono indicative: per il tempo di viaggio contano il traffico sull'A2 e l'attesa al valico in quel momento. Chiasso-Brogeda è il principale valico autostradale tra Ticino e Lombardia." } },
  { "@type": "Question", "name": "La mappa confine Svizzera-Italia mostra anche le dogane secondarie?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. La nostra mappa confine Svizzera-Italia distingue i 4 valichi principali aperti 24/7 (Chiasso-Brogeda A2, Chiasso Strada, Gaggiolo, Ponte Tresa) dalle 5 dogane secondarie con orari ridotti (Bizzarone-Novazzano 06:00-23:00, Luino-Fornasette 06:00-21:00, Zenna-Dirinella 06:00-22:00, Maslianico-Roggiana 05:00-23:00, Chiasso Centro 05:00-01:00). Per ogni valico indichiamo orari, stato attuale (aperto/chiuso/coda), tipologia di merci ammesse e restrizioni (es. Pizzamiglio/Maslianico non ammette camion > 3,5 t). Dati ufficiali UDSC/BAZG aggiornati mensilmente." } }
  ],
  "speakable": SPEAKABLE_SECTION
@@ -2516,7 +2516,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Chiasso-Brogeda (A2)",
  "alternateName": ["Brogeda", "Chiasso Autostrada", "Brogeda Merci"],
- "description": "Principale valico autostradale A2 tra Como (Italia) e Ticino (Svizzera). Apertura 24h, dogana presente, copertura BAZG. Tempi medi attesa: 8-15 min mattina, 12-25 min sera.",
+ "description": "Principale valico autostradale A2 tra Como (Italia) e Ticino (Svizzera). Apertura 24h, dogana presente, copertura BAZG. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8409, "longitude": 9.0376 },
  "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "TI", "postalCode": "6830", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2527,7 +2527,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Chiasso Centro (Ponte Chiasso)",
  "alternateName": ["Ponte Chiasso", "Chiasso Strada"],
- "description": "Valico stradale SS35 Como-Chiasso, 24h con dogana. Tempi medi attesa: 15-30 min mattina, 20-40 min sera. Alternativa consigliata: Brogeda autostrada.",
+ "description": "Valico stradale SS35 Como-Chiasso, 24h con dogana. Ultima attesa misurata nella pagina del valico. Alternativa vicina: Brogeda, sull'autostrada.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8326, "longitude": 9.0340 },
  "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "TI", "postalCode": "6830", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2538,7 +2538,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Gaggiolo (Cantello-Stabio)",
  "alternateName": ["Gaggiolo", "Stabio Confine", "Cantello-Stabio"],
- "description": "Valico stradale SS344 Varese-Mendrisio, 24h con dogana. Traffico alto, seconda via d'accesso più importante al Mendrisiotto. Tempi medi attesa: 10-20 min mattina, 15-30 min sera.",
+ "description": "Valico stradale SS344 Varese-Mendrisio, 24h con dogana. Traffico alto, seconda via d'accesso più importante al Mendrisiotto. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8411, "longitude": 8.9134 },
  "address": { "@type": "PostalAddress", "addressLocality": "Stabio", "addressRegion": "TI", "postalCode": "6855", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2549,7 +2549,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Ponte Tresa",
  "alternateName": ["Ponte Tresa", "Lavena Ponte Tresa"],
- "description": "Valico stradale SS233 tra Lavena Ponte Tresa (Varese) e Ponte Tresa (Ticino), aperto 24h. Accesso a Luganese ovest e Malcantone. Tempi medi attesa: 5-15 min mattina.",
+ "description": "Valico stradale SS233 tra Lavena Ponte Tresa (Varese) e Ponte Tresa (Ticino), aperto 24h. Accesso a Luganese ovest e Malcantone. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.9670, "longitude": 8.8589 },
  "address": { "@type": "PostalAddress", "addressLocality": "Ponte Tresa", "addressRegion": "TI", "postalCode": "6988", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2560,7 +2560,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Chiasso-Strada",
  "alternateName": ["Chiasso Strada", "Strada Regina Brogeda"],
- "description": "Valico stradale parallelo all'autostrada Brogeda, 24h senza dogana permanente. Utile come alternativa quando Brogeda A2 è congestionato. Tempi medi attesa: 5-10 min.",
+ "description": "Valico stradale parallelo all'autostrada Brogeda, 24h senza dogana permanente. Utile come alternativa quando Brogeda A2 è congestionato. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8361, "longitude": 9.0300 },
  "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "TI", "postalCode": "6830", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2571,7 +2571,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Bizzarone-Novazzano",
  "alternateName": ["Bizzarone", "Novazzano"],
- "description": "Valico stradale tra Bizzarone (Como) e Novazzano (Ticino), 24h. Alternativa locale a Brogeda per accedere al Mendrisiotto. Tempi medi attesa: 4-10 min.",
+ "description": "Valico stradale tra Bizzarone (Como) e Novazzano (Ticino), 24h. Alternativa locale a Brogeda per accedere al Mendrisiotto. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8523, "longitude": 8.9748 },
  "address": { "@type": "PostalAddress", "addressLocality": "Novazzano", "addressRegion": "TI", "postalCode": "6883", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2582,7 +2582,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Luino-Fornasette",
  "alternateName": ["Luino", "Fornasette"],
- "description": "Valico stradale tra Luino (Varese) e Fornasette (Malcantone), aperto 24h. Accesso al Luganese nord-ovest e Valle del Vedeggio. Tempi medi attesa: 4-10 min.",
+ "description": "Valico stradale tra Luino (Varese) e Fornasette (Malcantone), aperto 24h. Accesso al Luganese nord-ovest e Valle del Vedeggio. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.9931, "longitude": 8.7878 },
  "address": { "@type": "PostalAddress", "addressLocality": "Fornasette", "addressRegion": "TI", "postalCode": "6989", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2593,7 +2593,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Zenna-Dirinella",
  "alternateName": ["Zenna", "Dirinella"],
- "description": "Valico stradale sul Lago Maggiore tra Zenna (Varese) e Dirinella (Gambarogno), aperto 24h. Accesso al Locarnese da sud. Tempi medi attesa: 2-5 min.",
+ "description": "Valico stradale sul Lago Maggiore tra Zenna (Varese) e Dirinella (Gambarogno), aperto 24h. Accesso al Locarnese da sud. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 46.1040, "longitude": 8.7579 },
  "address": { "@type": "PostalAddress", "addressLocality": "Dirinella", "addressRegion": "TI", "postalCode": "6573", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -4342,7 +4342,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  trafficHistory: {
  title: 'Storico Traffico Dogane Svizzera-Italia | Dati e Tendenze',
- description: 'Storico del traffico ai valichi di frontiera Svizzera-Italia: grafici, tendenze settimanali e mensili, confronto tra dogane. Dati per pianificare gli.',
+ description: 'Attese ai valichi tra Svizzera e Italia per giorno della settimana e ora svizzera: medie delle misure, valico per valico, per scegliere quando partire.',
  keywords: 'storico traffico dogane, traffico valichi svizzera italia, storico code frontiera, tendenze traffico chiasso, traffico gaggiolo stabio, dati traffico frontaliere, orari migliori frontiera',
  ogTitle: 'Storico Traffico Dogane | Dati e Tendenze Frontiera CH-IT',
  ogDescription: '📈 Storico traffico ai valichi Svizzera-Italia: grafici, tendenze e confronto tra dogane per pianificare gli spostamenti.',
@@ -4352,15 +4352,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Dataset",
  "name": "Storico Traffico Dogane Svizzera-Italia",
  "url": `${BASE_URL}/statistiche/storico-traffico-dogane/`,
- "description": "Dati storici del traffico ai valichi di frontiera tra Svizzera e Italia con tendenze e confronti",
+ "description": "Attese medie misurate ai valichi di frontiera tra Svizzera e Italia, per giorno della settimana e ora svizzera",
  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
- "temporalCoverage": "2020/2026",
+ "temporalCoverage": "2026/2026",
  "variableMeasured": [
- { "@type": "PropertyValue", "name": "Volume veicoli", "value": "Transiti giornalieri per valico" },
- { "@type": "PropertyValue", "name": "Tendenze settimanali", "value": "Distribuzione traffico per giorno della settimana" },
- { "@type": "PropertyValue", "name": "Tendenze mensili", "value": "Variazione stagionale del traffico" },
- { "@type": "PropertyValue", "name": "Confronto valichi", "value": "Ranking valichi per volume" }
+ { "@type": "PropertyValue", "name": "Attesa media", "value": "Minuti in più rispetto alla strada libera, per valico" },
+ { "@type": "PropertyValue", "name": "Giorno e ora", "value": "Media per giorno della settimana e ora svizzera" }
  ],
  "distribution": [{ "@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": `${BASE_URL}/statistiche/storico-traffico-dogane/` }]
  }

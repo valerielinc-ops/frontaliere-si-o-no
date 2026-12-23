@@ -6,7 +6,7 @@
  * range recommended by Google for SERP rendering. Patterns:
  *
  *   - Listing hub (home):    "Offerte di lavoro Ticino 2026 — {N} posti aggiornati oggi"
- *   - Per-city:              "Lavoro {City} 2026 — {N} offerte aggiornate ogni giorno"
+ *   - Per-city:              "Offerte di lavoro a {City} ({Canton}) 2026 — {N} annunci"
  *   - Per-role:              "{Role} Ticino 2026 — {N} offerte | Candidati oggi"
  *   - Employer hub:          "Lavorare da {Company} in Svizzera 2026 — {N} posizioni aperte"
  *                            (issue #4306: job-intent framing, never a canton
@@ -41,6 +41,7 @@
 
 import { cantonAtPhrase, cantonPlacePhrase } from '../cantonList';
 import { peelDanglingClauseTail } from '../../build-plugins/shared/clauseTail.mjs';
+import { cityAtPhrase, cityNamesItsCanton, townAtPhrase } from '../../build-plugins/shared/cityPhrases';
 import { buildTitleWithBrand, stableTitleToken } from '../../build-plugins/shared/titleSuffix';
 
 export type JobPageLocale = 'it' | 'en' | 'de' | 'fr';
@@ -55,6 +56,8 @@ export const TITLE_MIN_CHARS = 50;
  * including the " | Frontaliere Ticino" brand suffix when it fits).
  */
 export const TITLE_MAX_CHARS = 66;
+/** Town titles stay under the 60 characters Google shows on most screens when they can. */
+const CITY_TITLE_TARGET_CHARS = 60;
 
 /**
  * Count visible characters (code points), which is what Google displays
@@ -339,15 +342,16 @@ interface CityHubArgs {
   cityDisplay: string;
   count: number;
   year: number;
-  /**
-   * Optional canton display label (e.g. 'Basilea Città', 'Zurigo'). When set,
-   * the base title and pad-to-min use the actual canton instead of the legacy
-   * Ticino/Tessin fallback. Omit to preserve the legacy TI behavior — keeps
-   * existing TI city-hub titles byte-identical.
-   */
+  /** Localized canton name («Zurigo»). Omitted by the Ticino hubs. */
   cantonDisplay?: string;
 }
 
+/**
+ * «Offerte di lavoro a Lugano (Ticino) 2026 — 296 annunci». The canton keeps
+ * namesakes apart (Eschenbach LU and SG). A town that carries the name of its
+ * canton says it is the town instead («a Zurigo città»): the bare name is the
+ * title of the canton hub.
+ */
 export function buildCityHubTitle({
   locale,
   cityDisplay,
@@ -356,56 +360,90 @@ export function buildCityHubTitle({
   cantonDisplay,
 }: CityHubArgs): string {
   const n = safeCount(count);
-  const city = cityDisplay;
-  // When the caller passes a non-TI cantonDisplay, weave it into the base
-  // title (en/de/fr) and into the pad-to-min fallback. For TI callers the
-  // arg is undefined and the legacy "Ticino/Tessin" copy stays byte-identical.
-  const regionLabels = {
-    en: cantonDisplay ?? 'Ticino',
-    de: cantonDisplay ?? 'Tessin',
-    fr: cantonDisplay ?? 'Tessin',
-  };
-  let base: string;
+  const region = cantonDisplay ?? (locale === 'it' || locale === 'en' ? 'Ticino' : 'Tessin');
+  const place = cityNamesItsCanton(cityDisplay, region)
+    ? townAtPhrase(cityDisplay, locale)
+    : `${cityAtPhrase(cityDisplay, locale)} (${region})`;
+  let candidates: string[];
   switch (locale) {
-    case 'it':
-      // City slugs repeat across cantons. Per-canton callers pass the real
-      // canton so the title remains unique after the same city/count/year
-      // combination is rendered in more than one section.
-      {
-        const scopedCity = cantonDisplay ? `${city} — ${cantonDisplay}` : city;
-        base = n > 0
-          ? `Lavoro ${scopedCity} ${year} — ${n} offerte aggiornate oggi`
-          : `Lavoro ${scopedCity} ${year} — Offerte aggiornate ogni giorno`;
-      }
+    case 'it': {
+      const listings = `${n} ${n === 1 ? 'annuncio' : 'annunci'}`;
+      candidates = n > 0
+        ? [
+            `Offerte di lavoro ${place} ${year} — ${listings} ${n === 1 ? 'attivo' : 'attivi'}`,
+            `Offerte di lavoro ${place} ${year} — ${listings}`,
+            `Lavoro ${place} ${year} — ${listings}`,
+          ]
+        : [`Offerte di lavoro ${place}, aggiornate nel ${year}`, `Lavoro ${place}, aggiornato nel ${year}`];
+      candidates.push(`Lavoro ${place} ${year}`);
       break;
+    }
     case 'en':
-      base = n > 0
-        ? `Jobs in ${city} ${regionLabels.en} ${year} — ${n} open positions today`
-        : `Jobs in ${city} ${regionLabels.en} Switzerland ${year} — Updated Daily`;
+      candidates = n > 0
+        ? [
+            `Jobs ${place} ${year} — ${n} open ${n === 1 ? 'position' : 'positions'} today`,
+            `Jobs ${place} ${year} — ${n} open ${n === 1 ? 'position' : 'positions'}`,
+            `Jobs ${place} ${year} — ${n} open`,
+          ]
+        : [`Jobs ${place} ${year} — New listings every day`, `Jobs ${place} ${year} — Updated daily`];
+      candidates.push(`Jobs ${place} ${year}`);
       break;
     case 'de':
-      base = n > 0
-        ? `Jobs in ${city} ${regionLabels.de} ${year} — ${n} offene Stellen heute`
-        : `Jobs in ${city} ${regionLabels.de} Schweiz ${year} — Täglich aktuell`;
+      candidates = n > 0
+        ? [
+            `Jobs ${place} ${year} — ${n} offene ${n === 1 ? 'Stelle' : 'Stellen'} heute`,
+            `Jobs ${place} ${year} — ${n} offene ${n === 1 ? 'Stelle' : 'Stellen'}`,
+            `Jobs ${place} ${year} — ${n} ${n === 1 ? 'Stelle' : 'Stellen'}`,
+          ]
+        : [`Jobs ${place} ${year} — Täglich neue Stellen`];
+      candidates.push(`Jobs ${place} ${year}`);
       break;
     case 'fr':
-      base = n > 0
-        ? `Emploi à ${city} ${regionLabels.fr} ${year} — ${n} postes aujourd'hui`
-        : `Emploi à ${city} ${regionLabels.fr} Suisse ${year} — Mises à jour`;
+    default:
+      candidates = n > 0
+        ? [
+            `Emploi ${place} ${year} — ${n} ${n === 1 ? 'offre' : 'offres'} d'emploi`,
+            `Emploi ${place} ${year} — ${n} ${n === 1 ? "poste aujourd'hui" : "postes aujourd'hui"}`,
+            `Emploi ${place} ${year} — ${n} ${n === 1 ? 'offre' : 'offres'}`,
+          ]
+        : [`Emploi ${place} ${year} — Nouvelles offres chaque jour`, `Emploi ${place} ${year} — Offres chaque jour`];
+      candidates.push(`Emploi ${place} ${year}`);
       break;
   }
-  base = trimToMax(base);
-  if (visibleLength(base) < TITLE_MIN_CHARS) {
-    const padWord = locale === 'it'
-      ? (cantonDisplay ? cantonPlacePhrase(cantonDisplay, 'it') : 'in Ticino')
-      : locale === 'en'
-        ? 'Switzerland'
-        : locale === 'de'
-          ? 'Schweiz'
-          : 'Suisse';
-    base = padToMin(base, padWord);
+  const within = (min: number, max: number) => candidates.find((title) => {
+    const length = visibleLength(title);
+    return length >= min && length <= max;
+  });
+  const title = within(TITLE_MIN_CHARS, CITY_TITLE_TARGET_CHARS)
+    ?? within(TITLE_MIN_CHARS, TITLE_MAX_CHARS)
+    ?? within(0, TITLE_MAX_CHARS)
+    ?? trimToMax(candidates[candidates.length - 1]);
+  const country = { it: 'in Svizzera', en: 'Switzerland', de: 'Schweiz', fr: 'Suisse' }[locale];
+  return visibleLength(title) < TITLE_MIN_CHARS ? padToMin(title, country) : title;
+}
+
+/** On-page H1 of a town hub, same shape as {@link buildListingHubH1}. */
+export function buildCityHubH1({ locale, cityDisplay, count, cantonDisplay }: Omit<CityHubArgs, 'year'>): string {
+  const n = safeCount(count);
+  const c = formatHubCount(n);
+  const place = cantonDisplay && cityNamesItsCanton(cityDisplay, cantonDisplay)
+    ? townAtPhrase(cityDisplay, locale)
+    : cityAtPhrase(cityDisplay, locale);
+  switch (locale) {
+    case 'it': {
+      const head = `Offerte di lavoro ${place}`;
+      return n > 0 ? `${head}: ${c} ${n === 1 ? 'annuncio attivo' : 'annunci attivi'}` : head;
+    }
+    case 'en':
+      return n > 0 ? `Jobs ${place}: ${c} open ${n === 1 ? 'vacancy' : 'vacancies'}` : `Jobs ${place}`;
+    case 'de':
+      return n > 0 ? `Stellenangebote ${place}: ${c} offene ${n === 1 ? 'Stelle' : 'Stellen'}` : `Stellenangebote ${place}`;
+    case 'fr':
+    default:
+      return n > 0
+        ? `Offres d’emploi ${place} : ${c} ${n === 1 ? 'annonce active' : 'annonces actives'}`
+        : `Offres d’emploi ${place}`;
   }
-  return base;
 }
 
 // ────────────────────────────────────────────────────────────────

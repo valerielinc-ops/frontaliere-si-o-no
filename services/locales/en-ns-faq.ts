@@ -71,7 +71,7 @@ const enNsFaq: Record<string, string> = {
  'faq.questions.pension.q8': 'How is the 2nd pillar withdrawal taxed?',
  'faq.questions.pension.a8': 'Switzerland withholds tax at source on the lump sum. In Italy, people who live there generally pay a 5% substitute tax. The regime for old cross-border workers covers only their salary, not the second pillar.',
  'faq.questions.daily.q1': 'How long does it take to cross the border?',
- 'faq.questions.daily.a1': 'During peak hours (7:00-8:30 and 17:00-18:30): 20-60 minutes at main crossings. Off-peak: 5-10 minutes.',
+ 'faq.questions.daily.a1': 'It depends on the crossing and the hour: the longest waits tend to come when commuters enter Ticino in the morning and return in the late afternoon. Before leaving, check the latest measured wait on the border traffic page.',
  'faq.questions.daily.q2': 'Which border crossing is fastest?',
  'faq.questions.daily.a2': 'Depends on destination. Brogeda/Chiasso for Lugano, Ponte Tresa for western Lugano area, Stabio for Mendrisio. Check real-time traffic.',
  'faq.questions.daily.q3': 'Is the train or car better?',

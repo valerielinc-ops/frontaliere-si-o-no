@@ -210,6 +210,19 @@ describe.each([[Infinity], [0]])('adoptOwnSlugs(), memory limit %s', (memoryLimi
     expect(owners([row(slug, 'Biel', 'BE')], memoryLimit)).toEqual({ [slug]: `id-${slug}` });
   });
 
+  it('moves a slug to the section of its posting only where the old address redirects', () => {
+    const served = (locale: string, leaf: string, route?: string): boolean => route === buildCanonicalJobDetailPath(locale as 'de', 'ZH', leaf);
+    const move = (routing: Partial<CantonInference<Row>>) => owners([row(slug, 'Biel', 'BE')], memoryLimit, { isPublishedRoute: served, ...routing });
+    const redirected = { [slug]: `id-${slug}` };
+    expect(move({ redirectsTo: () => true, contestedSlugs: () => new Set() })).toEqual(redirected);
+    expect(move({ redirectsTo: () => false, contestedSlugs: () => new Set() })).toEqual({});
+    // One language without a redirect is enough to keep the page where it is.
+    expect(move({ redirectsTo: (_job, locale) => locale !== 'fr', contestedSlugs: () => new Set() })).toEqual({});
+    expect(move({ redirectsTo: () => true, contestedSlugs: (slugs) => slugs })).toEqual({});
+    // Nobody checked the other registry keys: no evidence, no move.
+    expect(move({ redirectsTo: () => true })).toEqual({});
+  });
+
   it('leaves a slug the site serves in another section where it is', () => {
     const servedIn = (canton: string): Partial<CantonInference<Row>> => ({
       isPublishedRoute: (locale, leaf, route) => route === buildCanonicalJobDetailPath(locale, canton, leaf),

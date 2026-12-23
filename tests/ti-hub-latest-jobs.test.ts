@@ -79,6 +79,12 @@ describe('renderTiHubLatestJobsBlock', () => {
     expect(renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs: [] })).toBe('');
   });
 
+  it('puts the short answer of the hub before everything else', () => {
+    const answerHtml = '<p data-hub-answer>In Ticino ci sono 2 offerte.</p>';
+    const html = renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs: [job(1)], answerHtml });
+    expect(html).toContain(`<section ${TI_HUB_LATEST_JOBS_MARKER}>${answerHtml}`);
+  });
+
   it('links every card to its active detail URL and caps the grid', () => {
     const jobs = Array.from({ length: TI_HUB_LATEST_JOBS_LIMIT + 5 }, (_, i) => job(i));
     const html = renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs });
