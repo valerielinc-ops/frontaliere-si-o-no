@@ -10113,8 +10113,10 @@ ${staticAnalyticsHtml}
  const knownCantonJobs = new Map<string, typeof validJobs>();
  for (const job of validJobs) {
   await collector.awaitDrainSlot(6); // bound flush backlog (#1290)
- const c = sharedResolveJobCanton(job as { canton?: string; location?: string });
- const knownCanton = resolveKnownJobCanton({ canton: job.canton ?? undefined, location: job.location ?? undefined });
+ // Same resolver as the job page's sector link: the page it links to lists the job.
+ const linkCanton = resolveJobLinkCanton({ canton: job.canton ?? undefined, location: job.location ?? undefined });
+ const knownCanton = linkCanton === AGGREGATE_KEY ? null : linkCanton;
+ const c = knownCanton ?? sharedResolveJobCanton(job as { canton?: string; location?: string });
  if (knownCanton) {
    if (!knownCantonJobs.has(knownCanton)) knownCantonJobs.set(knownCanton, []);
    knownCantonJobs.get(knownCanton)!.push(job);

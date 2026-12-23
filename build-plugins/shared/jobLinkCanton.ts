@@ -7,7 +7,7 @@ const CANTON_BY_NAME = new Map<string, string>([
   ...Object.entries(CANTON_DISPLAY).flatMap(([code, names]) =>
     Object.values(names).map((name) => [normalizeCitySlug(name), code] as const)),
   // The display names cover the Basel URL group, not its two half-cantons.
-  ...['basel-stadt', 'basel-landschaft', 'baselland', 'basilea-citta', 'basilea-campagna', 'bale-ville', 'bale-campagne']
+  ...['basel-stadt', 'basel-landschaft', 'basel-land', 'baselland', 'basilea-citta', 'basilea-campagna', 'bale-ville', 'bale-campagne']
     .map((name) => [name, 'BASILEA'] as const),
 ]);
 
