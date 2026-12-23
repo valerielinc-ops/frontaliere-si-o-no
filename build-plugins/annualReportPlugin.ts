@@ -168,6 +168,7 @@ interface Copy {
   salaryColumns: (year: number) => readonly [string, string, string];
   notPublished: string;
   limitedNote: string;
+  federalNote: string;
   estimateCell: (amount: string, ads: number) => string;
   methodH2: string;
   methodAds: string;
@@ -221,11 +222,12 @@ const COPY: Record<Locale, Copy> = {
     salaryColumns: (year) => ['Settore', `Mediana ufficiale UST/RSS ${year}, CHF al mese`, 'Stima del sito sugli annunci, CHF all’anno'],
     notPublished: 'non pubblicata',
     limitedNote: '* valore pubblicato con affidabilità limitata.',
+    federalNote: 'UST, settore pubblico e privato',
     estimateCell: (amount, ads) => `stima ${amount} (${ads} annunci)`,
     methodH2: 'Metodo',
     methodAds: 'Annunci: una lettura a settimana degli annunci con sede in Ticino; nuovi e chiusi sono il confronto con la lettura precedente.',
     methodBorder: 'Valichi: otto passaggi di raccolta nei giorni feriali e quattro nel fine settimana; media degli ultimi 30 giorni dei minuti di attesa, avvicinamento e coda al valico insieme.',
-    methodSalary: (year) => `Stipendi: la mediana ufficiale è del settore privato ticinese, a tempo pieno, anno ${year}, per divisione economica; la stima è la mediana degli intervalli che il sito calcola per gli annunci senza salario dichiarato.`,
+    methodSalary: (year) => `Stipendi: la mediana ufficiale è del settore privato ticinese, standardizzata a tempo pieno (tredicesima compresa), anno ${year}, per divisione economica NOGA; dove l’Ustat non la pubblica (assicurazioni) è quella dell’UST per il Ticino, settore pubblico e privato. La stima parte dalle stesse cifre ma non misura la stessa cosa: un annuncio senza livello nel titolo è trattato come quadro intermedio, nei cantoni di confine si applica il rapporto di paga dei frontalieri, il tempo parziale riduce l’importo e per ogni annuncio si prende il centro dell’intervallo.`,
     methodSourcesLabel: 'Fonte ufficiale:',
     csvAds: 'Scarica gli annunci (CSV)',
     csvBorder: 'Scarica le attese ai valichi (CSV)',
@@ -272,11 +274,12 @@ const COPY: Record<Locale, Copy> = {
     salaryColumns: (year) => ['Sector', `Official FSO/RSS median ${year}, CHF per month`, 'Site estimate from job ads, CHF per year'],
     notPublished: 'not published',
     limitedNote: '* published with limited statistical reliability.',
+    federalNote: 'FSO, public and private sector',
     estimateCell: (amount, ads) => `estimate ${amount} (${ads} ads)`,
     methodH2: 'Method',
     methodAds: 'Job ads: one reading a week of the ads located in Ticino; new and closed compare it with the previous reading.',
     methodBorder: 'Crossings: eight collection runs on working days and four at weekends; mean waiting minutes over the last 30 days, approach and checkpoint queue together.',
-    methodSalary: (year) => `Wages: the official median covers the private sector in Ticino, full time, ${year}, by economic division; the estimate is the median of the ranges the site computes for ads without a declared salary.`,
+    methodSalary: (year) => `Wages: the official median is for the private sector in Ticino, standardised to full time (13th month included), ${year}, by NOGA economic division; where Ustat does not publish it (insurance) it is the FSO figure for Ticino, public and private sector. The estimate starts from the same figures but measures something else: an ad with no level in its title is treated as middle management, the cross-border pay ratio applies in border cantons, part time reduces the amount and each ad counts at the centre of its range.`,
     methodSourcesLabel: 'Official source:',
     csvAds: 'Download the job ads (CSV)',
     csvBorder: 'Download the border waits (CSV)',
@@ -323,11 +326,12 @@ const COPY: Record<Locale, Copy> = {
     salaryColumns: (year) => ['Branche', `Amtlicher Median BFS/LSE ${year}, CHF pro Monat`, 'Schätzung der Website aus Anzeigen, CHF pro Jahr'],
     notPublished: 'nicht veröffentlicht',
     limitedNote: '* mit eingeschränkter statistischer Zuverlässigkeit veröffentlicht.',
+    federalNote: 'BFS, öffentlicher und privater Sektor',
     estimateCell: (amount, ads) => `Schätzung ${amount} (${ads} Anzeigen)`,
     methodH2: 'Methode',
     methodAds: 'Anzeigen: eine Messung pro Woche der Anzeigen mit Arbeitsort im Tessin; neu und geschlossen im Vergleich zur vorherigen Messung.',
     methodBorder: 'Grenzübergänge: acht Erhebungen an Werktagen und vier am Wochenende; mittlere Wartezeit der letzten 30 Tage in Minuten, Zufahrt und Schlange am Übergang zusammen.',
-    methodSalary: (year) => `Löhne: Der amtliche Median betrifft den privaten Sektor im Tessin, Vollzeit, Jahr ${year}, nach Wirtschaftsabteilung; die Schätzung ist der Median der Spannen, die die Website für Anzeigen ohne Lohnangabe berechnet.`,
+    methodSalary: (year) => `Löhne: Der amtliche Median betrifft den privaten Sektor im Tessin, auf Vollzeit standardisiert (inklusive 13. Monatslohn), Jahr ${year}, nach NOGA-Wirtschaftsabteilung; wo das Ustat ihn nicht ausweist (Versicherungen), ist es der Wert des BFS für das Tessin, öffentlicher und privater Sektor. Die Schätzung geht von denselben Zahlen aus, misst aber etwas anderes: Eine Anzeige ohne Stufe im Titel gilt als mittleres Kader, in den Grenzkantonen wird das Lohnverhältnis der Grenzgänger angewendet, Teilzeit senkt den Betrag, und jede Anzeige zählt mit der Mitte ihrer Spanne.`,
     methodSourcesLabel: 'Amtliche Quelle:',
     csvAds: 'Stellenanzeigen herunterladen (CSV)',
     csvBorder: 'Wartezeiten herunterladen (CSV)',
@@ -374,11 +378,12 @@ const COPY: Record<Locale, Copy> = {
     salaryColumns: (year) => ['Secteur', `Médiane officielle OFS/ESS ${year}, CHF par mois`, 'Estimation du site sur les annonces, CHF par an'],
     notPublished: 'non publiée',
     limitedNote: '* valeur publiée avec une fiabilité statistique limitée.',
+    federalNote: 'OFS, secteurs public et privé',
     estimateCell: (amount, ads) => `estimation ${amount} (${ads} annonces)`,
     methodH2: 'Méthode',
     methodAds: 'Annonces : un relevé par semaine des annonces situées au Tessin ; nouvelles et fermées par rapport au relevé précédent.',
     methodBorder: 'Douanes : huit collectes les jours ouvrables et quatre le week-end ; attente moyenne des 30 derniers jours en minutes, approche et file à la douane ensemble.',
-    methodSalary: (year) => `Salaires : la médiane officielle porte sur le secteur privé tessinois, à plein temps, année ${year}, par division économique ; l’estimation est la médiane des fourchettes que le site calcule pour les annonces sans salaire déclaré.`,
+    methodSalary: (year) => `Salaires : la médiane officielle porte sur le secteur privé tessinois, standardisée à plein temps (13e compris), année ${year}, par division économique NOGA ; là où l’Ustat ne la publie pas (assurances), c’est celle de l’OFS pour le Tessin, secteurs public et privé. L’estimation part des mêmes chiffres mais mesure autre chose : une annonce sans niveau dans son titre est traitée comme un cadre intermédiaire, le rapport salarial des frontaliers s’applique dans les cantons frontière, le temps partiel réduit le montant et chaque annonce compte au milieu de sa fourchette.`,
     methodSourcesLabel: 'Source officielle :',
     csvAds: 'Télécharger les annonces (CSV)',
     csvBorder: 'Télécharger les attentes aux douanes (CSV)',
@@ -481,7 +486,8 @@ function salarySection(data: ReportData, copy: Copy): string {
     const official = r.official.map((d) => {
       if (d.medianMonthlyChf === null) return `NOGA ${d.division}: ${copy.notPublished}`;
       if (d.reliability === 'limited') limited = true;
-      return `NOGA ${d.division}: ${formatCHF(d.medianMonthlyChf)}${d.reliability === 'limited' ? ' *' : ''}`;
+      const mark = d.reliability === 'limited' ? ' *' : d.reliability === 'fso-public-and-private' ? ` (${copy.federalNote})` : '';
+      return `NOGA ${d.division}: ${formatCHF(d.medianMonthlyChf)}${mark}`;
     });
     return [
       esc(copy.sectors[r.sector] ?? r.sector),
