@@ -276,7 +276,7 @@ const deFisco: Record<string, string> = {
  'calendar.hf5.description': 'Arbeitstag im Tessin (Feiertag in anderen Kantonen) — Arbeitgeber kann ihn gewähren',
  'calendar.hf6.title': 'Silvester (31. Dezember)',
  'calendar.hf6.description': 'Fakultativer Tag im Kanton Tessin — letzter Tag des Jahres',
- 'calendar.hf.notes': 'Fakultativer Tag: Der Arbeitgeber ist nicht verpflichtet ihn zu gewähren, aber viele Tessiner Unternehmen tun es.',
+ 'calendar.hf.notes': 'Kein offizieller Feiertag: Der Arbeitgeber muss ihn nicht gewähren.',
  'taxReturn.title': 'Leitfaden zur Steuererklärung',
  'taxReturn.subtitle': 'Alles, was ein Grenzgänger über die Steuererklärung in Italien und der Schweiz wissen muss.',
  'taxReturn.countryTab.italia': 'Italien',
