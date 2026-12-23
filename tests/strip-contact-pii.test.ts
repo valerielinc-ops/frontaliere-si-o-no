@@ -133,6 +133,34 @@ describe('stripContactPII', () => {
     expect(stripContactPII(once)).toBe(once);
   });
 
+  // A telephone label counts only as a whole word with a number behind it:
+  // words that merely start like it are part of the job text.
+  it.each([
+    ['German remote work', 'Flexible Arbeitsmodelle (Telearbeit möglich)'],
+    ['German remote work beside a date and a workload', 'Eintritt 1. März 2027 (Telearbeit, 80 %)'],
+    ['German «Telefon» as a duty', 'Sie beraten die Kundschaft (Telefon, Schalter, E-Mail).'],
+    ['German «Telefon:» without a number', 'Arbeitsort Stans (Telefon: 2 Tage Homeoffice)'],
+    ['German «mobile Arbeit»', 'Flexible Arbeitsmodelle (mobile Arbeit möglich)'],
+    ['Italian «telelavoro»', 'Orario Flessibile (telelavoro possibile)'],
+    ['French «télétravail»', 'Horaires Flexibles (télétravail possible, 80 %)'],
+    ['French «teletravail» without accents', 'Horaires Flexibles (Teletravail possible)'],
+  ])('keeps %s', (_case, text) => {
+    expect(stripContactPII(text)).toBe(text);
+  });
+
+  it.each([
+    'Tel. 058 123 00 00',
+    'tel: +41 (0)58 123 00 00',
+    'Telefon 058 123 00 00',
+    'telefonisch unter 058 123 00 00',
+    'telefono diretto 058 123 00 00',
+    'téléphone 058 123 00 00',
+    'Tél. 058 123 00 00',
+  ])('removes the name and number of «(%s)»', (label) => {
+    const out = stripContactPII(`Contattare Max Muster (${label}) per info.`);
+    expect(out).toBe("Contattare l'agenzia per info.");
+  });
+
   it('passes through empty / non-string input unchanged', () => {
     expect(stripContactPII('')).toBe('');
     expect(stripContactPII(undefined)).toBe(undefined);

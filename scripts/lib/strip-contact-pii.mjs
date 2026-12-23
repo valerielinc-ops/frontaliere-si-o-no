@@ -38,6 +38,12 @@
 const SWISS_PHONE_RX =
   /(?:\+41[\s./-]?|0)\d{1,2}[\s./-]?\d{3}[\s./-]?\d{2}[\s./-]?\d{2}\b/g;
 
+// A phone parenthetical: the label as a whole word, followed by an actual number
+// (seven digits or more). «(Telearbeit möglich)», «(telelavoro)» or «(Telefon,
+// Schalter)» start the same way and are job text.
+const PHONE_LABEL = '(?:[Tt](?:el|EL)(?:efon(?:o|nummer|isch|ico|icamente)?|ephone)?|[Tt][ée]l(?:éphone)?)(?!\\p{L})';
+const PHONE_PAREN = `\\(\\s*${PHONE_LABEL}[^)\\d+]{0,20}\\+?\\d(?:[\\s./()-]{0,3}\\d){6,}[^)]{0,40}\\)`;
+
 // A person name: 2–3 capitalized tokens. Each token is a single capital letter
 // followed by a run of LOWERCASE letters (plus apostrophe/hyphen/dot). Using a
 // lowercase-only continuation — disjoint from the capital that starts the NEXT
@@ -54,16 +60,16 @@ const NAME = "[A-ZÀ-Þ][a-zà-öø-ÿ'’.-]*(?:\\s+[A-ZÀ-Þ][a-zà-öø-ÿ'�
 // elsewhere). Case-insensitivity is scoped to the verb's leading letter only,
 // so a sentence-initial "Contattare" still matches.
 const CONTACT_VERB_RX = new RegExp(
-  `\\b([Cc]ontatt\\w+|[Rr]ivolgersi a|[Cc]hiamare|[Tt]elefonare a|[Ss]crivere a)\\s+(${NAME})\\s*\\(\\s*[Tt]el\\.?[^)]{0,40}\\)`,
+  `\\b([Cc]ontatt\\w+|[Rr]ivolgersi a|[Cc]hiamare|[Tt]elefonare a|[Ss]crivere a)\\s+(${NAME})\\s*${PHONE_PAREN}`,
   'gu',
 );
 
 // Bare "<Name> (tel. …)" not preceded by a contact verb. No `i` flag — NAME must
 // start uppercase (see CONTACT_VERB_RX note).
-const NAME_PHONE_RX = new RegExp(`(${NAME})\\s*\\(\\s*[Tt]el\\.?[^)]{0,40}\\)`, 'gu');
+const NAME_PHONE_RX = new RegExp(`(${NAME})\\s*${PHONE_PAREN}`, 'gu');
 
 // Any leftover phone parenthetical "(tel. …)" / "(Tel. …)".
-const PHONE_PAREN_RX = /\(\s*tel\.?[^)]{0,40}\)/giu;
+const PHONE_PAREN_RX = new RegExp(PHONE_PAREN, 'giu');
 
 // Italian street-prefix words that open the address line right after the agency
 // designation (the locale-translated variant collapses newlines to spaces, so
