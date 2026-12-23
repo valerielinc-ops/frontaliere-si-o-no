@@ -260,10 +260,10 @@ const IT_CONCORSI: CareerLandingCopy = {
       ],
     },
     {
-      title: 'I concorsi attualmente aperti (snapshot ufficiale)',
+      title: 'Come aggiorniamo l\'elenco dei concorsi aperti',
       paragraphs: [
-        'L\'elenco dei bandi aperti viene ricostruito a ogni pubblicazione a partire dallo snapshot ufficiale e mostra solo i record ancora presenti nella fonte. Per ogni posizione trovi titolo, ente, scadenza e collegamento alla scheda originale.',
-        'Le scadenze e i riferimenti possono cambiare: verifica sempre il bando prima di candidarti. La pagina ufficiale www4.ti.ch/index.php?id=147427 resta l\'unica fonte sempre aggiornata.',
+        'La tabella in alto è costruita dagli annunci che rileviamo ogni giorno sui portali degli enti pubblici (Cantone, OSC, EOC, Comuni, SUPSI, USI e altri). Un annuncio esce dall\'elenco dei bandi aperti e dal conteggio quando la scadenza è passata, quando la fonte lo ritira o dopo 7 giorni senza verifica. Se la fonte non è leggibile, resta in un elenco a parte, con la data dell\'ultima rilevazione, per al massimo 30 giorni.',
+        'Le scadenze possono cambiare e non tutti gli enti le indicano in modo leggibile: verifica sempre il bando originale prima di candidarti. L\'elenco non è completo: per i concorsi del Cantone fa fede il portale concorsi.ti.ch.',
       ],
     },
     {
@@ -722,10 +722,10 @@ const CONDENSED_SECTIONS: Record<
         ],
       },
       {
-        title: 'Currently open competitions (official snapshot)',
+        title: 'How the list of open competitions is updated',
         paragraphs: [
-          'The open-bid list is rebuilt at every publication from the official snapshot and includes only records still present in the source. Each row shows the title, employer, deadline and a link to the original notice.',
-          'Deadlines and references can change: check the notice before applying. The official page at www4.ti.ch/index.php?id=147427 remains the only always-current source.',
+          'The table above is built from the listings we read every day on the portals of public bodies (Canton, OSC, EOC, municipalities, SUPSI, USI and others). A listing leaves the open list and the count when its deadline has passed, when the source withdraws it or after 7 days without verification. If the source cannot be read, it stays in a separate list, with the date it was last seen, for at most 30 days.',
+          'Deadlines can change and not every body states them in a readable way: always check the original notice before applying. The list is not exhaustive: for cantonal competitions the concorsi.ti.ch portal is authoritative.',
         ],
       },
       {
@@ -846,10 +846,10 @@ const CONDENSED_SECTIONS: Record<
         ],
       },
       {
-        title: 'Aktuell offene Concorsi (offizielle Momentaufnahme)',
+        title: 'So wird die Liste der offenen Concorsi aktualisiert',
         paragraphs: [
-          'Die Liste der offenen Ausschreibungen wird bei jeder Veröffentlichung aus dem offiziellen Snapshot aufgebaut und enthält nur Datensätze, die in der Quelle noch vorhanden sind. Jede Zeile zeigt Titel, Arbeitgeber, Frist und den Link zur Originalausschreibung.',
-          'Fristen und Referenzen können sich ändern: Bitte vor der Bewerbung die Ausschreibung prüfen. Die offizielle Seite www4.ti.ch/index.php?id=147427 bleibt die einzige stets aktuelle Quelle.',
+          'Die Tabelle oben entsteht aus den Stellen, die wir täglich auf den Portalen öffentlicher Arbeitgeber erfassen (Kanton, OSC, EOC, Gemeinden, SUPSI, USI und weitere). Eine Stelle verschwindet aus der Liste der offenen Ausschreibungen und aus der Zählung, wenn die Frist abgelaufen ist, die Quelle sie zurückzieht oder sie 7 Tage lang nicht bestätigt wurde. Ist die Quelle nicht lesbar, bleibt sie mit dem Datum der letzten Erfassung höchstens 30 Tage in einer separaten Liste.',
+          'Fristen können sich ändern, und nicht jede Stelle nennt sie lesbar: Bitte vor der Bewerbung immer die Originalausschreibung prüfen. Die Liste ist nicht vollständig: Für kantonale Concorsi ist das Portal concorsi.ti.ch massgebend.',
         ],
       },
       {
@@ -969,10 +969,10 @@ const CONDENSED_SECTIONS: Record<
         ],
       },
       {
-        title: 'Concorsi actuellement ouverts (instantané officiel)',
+        title: 'Comment la liste des concours ouverts est mise à jour',
         paragraphs: [
-          "La liste des concours ouverts est reconstruite à chaque publication depuis l'instantané officiel et ne contient que les données encore présentes dans la source. Chaque ligne indique le titre, l'employeur, l'échéance et le lien vers l'avis original.",
-          "Les échéances et les références peuvent changer : vérifiez l'avis avant de postuler. La page officielle www4.ti.ch/index.php?id=147427 reste la seule source toujours à jour.",
+          "Le tableau ci-dessus est construit à partir des annonces que nous relevons chaque jour sur les portails des employeurs publics (Canton, OSC, EOC, communes, SUPSI, USI et autres). Une annonce quitte la liste des avis ouverts et le décompte lorsque son échéance est passée, lorsque la source la retire ou après 7 jours sans vérification. Si la source est illisible, elle reste dans une liste à part, avec la date du dernier relevé, pendant 30 jours au maximum.",
+          "Les échéances peuvent changer et tous les employeurs ne les indiquent pas de façon lisible : vérifiez toujours l'avis original avant de postuler. La liste n'est pas exhaustive : pour les concours cantonaux, le portail concorsi.ti.ch fait foi.",
         ],
       },
       {
