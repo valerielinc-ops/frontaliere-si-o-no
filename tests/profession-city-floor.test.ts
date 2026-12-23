@@ -692,6 +692,18 @@ describe('the canton total and the note under the list', () => {
     }
   });
 
+  it('links the canton page with the French article of the canton', () => {
+    const snapshot: ProfessionJobsSnapshot = {
+      liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [], jobs: [], topEmployers: [],
+    };
+    const link = (cityKey: string): string => renderProfessionCityPage({
+      locale: 'fr', cityKey, id: 'infermiere', snapshot, cantonCount: 12, cantonPageHref: '/fr/x/', distDir: '',
+    }).html;
+    expect(link('winterthur')).toContain('Emploi infirmier dans le canton de Zurich');
+    expect(link('aarau')).toMatch(/Emploi infirmier dans le canton d(?:'|&#39;)Argovie/);
+    expect(link('lugano')).toContain('Emploi infirmier au Tessin');
+  });
+
   it('names both Appenzell cantons, counted together', () => {
     const snapshot: ProfessionJobsSnapshot = {
       liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [], jobs: [], topEmployers: [],

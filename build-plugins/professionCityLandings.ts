@@ -35,6 +35,7 @@ import { renderHreflangTags, type HreflangPaths } from './shared/hreflang';
 import { buildDayStampIso } from './shared/buildDayStamp';
 import { cleanSitemapFiles } from './shared/distNamespaceCleanup';
 import { CITY_HUB_LOCALE_PREFIX } from './cityJobsHub';
+import { frenchTheCanton } from '../services/cantonList';
 import { getCantonDisplayName } from './shared/cantonDisplay';
 import { resolveCantonSection } from './shared/cantonSection';
 import { professionSalaryPresentation } from './shared/professionSalaryPresentation';
@@ -290,7 +291,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     },
     listNote: (r, c) => `La liste réunit les offres actives pour ${r} à ${c} : date de publication, contrat et salaire n’apparaissent que si l’annonce les indique, et un poste republié par le même employeur au même endroit n’est affiché qu’une fois. Chaque ligne ouvre l’annonce avec sa description et le moyen de postuler.`,
     fewOffers: 'Quand les offres sont rares, activez l’alerte pour savoir quand de nouvelles paraissent.',
-    cantonLink: (_r, s, c) => `Emploi ${s} ${c ? `dans le canton ${c}` : 'au Tessin'}`,
+    cantonLink: (_r, s, c) => `Emploi ${s} ${c ? `dans ${frenchTheCanton(c)}` : 'au Tessin'}`,
   },
 };
 
