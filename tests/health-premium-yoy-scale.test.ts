@@ -12,6 +12,7 @@ import {
   type HealthPremiumsDataset,
 } from '../build-plugins/healthPremiumsLandingPlugin';
 import { computePremiumLevers } from '../build-plugins/shared/healthPremiumGuides';
+import { OFFICIAL_MEAN_PREMIUM_CHANGE_PCT, officialMeanNote } from '../build-plugins/shared/officialPremiumChange';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const snapshot = (year: number) =>
@@ -101,6 +102,37 @@ describe('dati pubblicati', () => {
     expect(delta.byBracket['0-18']!.medianPct).toBeLessThan(10);
   });
 
+  it('i tre anni misurano la tariffa del primo figlio', () => {
+    // Aquilana in Ticino, 2025: K1 140.90, K3 70.50. Lo snapshot riportava 70.50.
+    for (const [dataset, firstChild] of [[d2024, 119.3], [d2025, 140.9], [d2026, 149.3]] as const) {
+      const id = dataset.insurers.find((insurer) => insurer.name === 'Aquilana')!.id;
+      const shown = Object.values(dataset.premiums)
+        .filter((block) => block.canton === 'TI')
+        .map((block) => block.insurers[id]?.byAgeClass?.KIN?.standard);
+      expect(shown).toContain(firstChild);
+    }
+  });
+
+  it('in ogni cantone la mediana dei bambini va nella direzione della media ufficiale', () => {
+    // Mediana fra le casse e media degli assicurati non coincidono: lo scarto piu'
+    // ampio e' Zugo (−8,4 contro −12,9). Con il terzo figlio era di 34 punti.
+    for (const [canton, official] of Object.entries(OFFICIAL_MEAN_PREMIUM_CHANGE_PCT[2026].KIN!)) {
+      const median = computeYoyDelta({ current: d2026, prior: d2025, cantonBagCode: canton })!.byBracket['0-18']!.medianPct!;
+      expect(Math.sign(median), canton).toBe(Math.sign(official));
+      expect(Math.abs(median - official), canton).toBeLessThan(5);
+    }
+    expect(Object.keys(OFFICIAL_MEAN_PREMIUM_CHANGE_PCT[2026].KIN!)).toHaveLength(26);
+    expect(Object.keys(OFFICIAL_MEAN_PREMIUM_CHANGE_PCT[2027].KIN!)).toHaveLength(26);
+  });
+
+  it('accanto alla mediana la pagina dice che l’UFSP pubblica la media', () => {
+    expect(officialMeanNote('it', 2026, 'TI', 'KIN')).toContain('+7,7 %');
+    expect(officialMeanNote('en', 2026, 'ZG', 'KIN')).toContain('−12.9%');
+    // Senza la cifra ufficiale non si inventa: resta solo la spiegazione.
+    expect(officialMeanNote('de', 2026, 'ZH', 'ERW')).not.toMatch(/\d/);
+    expect(officialMeanNote('fr', 2031, 'TI', 'KIN')).not.toMatch(/\d/);
+  });
+
   it('nessuna pagina dice che chi abita in Italia paga il premio cantonale', () => {
     const { pages } = generateHealthPremiumsPages({
       dataset: d2026,
@@ -132,6 +164,13 @@ describe('dati pubblicati', () => {
       expect(found, String(pathPattern)).toBeDefined();
       expect(visible(found![1]), found![0]).toMatch(claim);
     }
+    // Contributo sanitario: al 23.12.2026 nessuna Regione lo riscuote e la manovra non e' legge.
+    for (const [path, claim] of [
+      ['/premi-cassa-malati/', 'non è ancora riscosso'],
+      ['/en/health-insurance-premiums/', 'not yet being collected'],
+      ['/de/krankenkassenpraemien/', 'noch nicht erhoben'],
+      ['/fr/primes-assurance-maladie/', 'pas encore perçue'],
+    ]) expect(visible(pages[path]), path).toContain(claim);
     // Un aumento a doppia cifra dei minorenni era il sintomo del confronto sbagliato.
     for (const [path, html] of entries.filter(([p]) => p.endsWith('/bambini-0-18/'))) {
       const shown = [...visible(html).matchAll(/([+−-])(\d{1,3}),(\d{2}) ?%/g)].map((m) => Number(`${m[2]}.${m[3]}`));

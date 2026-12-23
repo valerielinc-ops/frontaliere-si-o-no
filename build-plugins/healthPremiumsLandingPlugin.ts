@@ -101,6 +101,7 @@ import {
   type PremiumTier,
   type RootGuideInput,
 } from './shared/healthPremiumGuides';
+import { officialMeanNote } from './shared/officialPremiumChange';
 
 // ── Feature-specific "Scopri di più" CTAs ─────────────────────
 // Three contextually relevant links per locale for the F2 health-premiums feature.
@@ -861,7 +862,7 @@ const LEAF_COPY: Record<HealthPremiumLocale, LeafCopy> = {
     yoy: {
       sectionTitle: (py) => `Veränderung gegenüber ${py}`,
       summary: (c, a, medPct, py, n) =>
-        `In ${c} beträgt die mittlere Prämienveränderung für die Gruppe ${a} gegenüber ${py} ${medPct}: Das ist der mittlere Wert der ${n} Kassen mit einem Tarif in beiden Jahren. Verglichen wird bei gleicher Prämienregion, ordentlicher Franchise, Standardmodell und ohne Unfall, bei Kindern ohne die Rabatte ab dem dritten Kind. Die neuen Tarife genehmigt das Bundesamt für Gesundheit, veröffentlicht werden sie Ende September. Die Tabelle zeigt die Veränderung jeder Kasse.`,
+        `In ${c} liegt der Median der Prämienveränderungen für die Gruppe ${a} gegenüber ${py} bei ${medPct}: Das ist der mittlere Wert in der Rangfolge der ${n} Kassen mit einem Tarif in beiden Jahren. Verglichen wird bei gleicher Prämienregion, ordentlicher Franchise, Standardmodell und ohne Unfall, bei Kindern ohne die Rabatte ab dem dritten Kind. Die neuen Tarife genehmigt das Bundesamt für Gesundheit, veröffentlicht werden sie Ende September. Die Tabelle zeigt die Veränderung jeder Kasse.`,
       tableCaption: (py) => `Top 20 Kassen nach prozentualer Veränderung vs ${py}, vom grössten Rückgang bis zur grössten Erhöhung`,
       tableHeaders: { rank: 'Rang', insurer: 'Krankenkasse', delta: `Δ vs Vorjahr` },
       emptyPriorNote: (py) =>
@@ -870,7 +871,7 @@ const LEAF_COPY: Record<HealthPremiumLocale, LeafCopy> = {
     triYear: {
       sectionTitle: (oy, cy) => `Dreijahres-Trend ${oy} → ${cy}`,
       summary: (c, a, oy, py, cy, yoyOlder, yoyRecent, cum) =>
-        `KVG-Prämien in ${c} für ${a}, ${oy} → ${py} → ${cy}: Die mittlere Veränderung pro Kasse betrug ${yoyOlder} im ersten und ${yoyRecent} im zweiten Jahr, insgesamt ${cum}. Die Grafik zeigt den Median aller im jeweiligen Jahr aktiven Kassen.`,
+        `KVG-Prämien in ${c} für ${a}, ${oy} → ${py} → ${cy}: Der Median der Veränderungen pro Kasse betrug ${yoyOlder} im ersten und ${yoyRecent} im zweiten Jahr, insgesamt ${cum}. Die Grafik zeigt den Median aller im jeweiligen Jahr aktiven Kassen.`,
       sparklineLabel: (c, a) => `Medianprämie pro Monat in ${c} für ${a} in den letzten drei Jahren (CHF/Monat)`,
     },
   },
@@ -1016,14 +1017,14 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     yoy: {
       sectionTitle: (py) => `Veränderung gegenüber ${py}`,
       cantonSummary: (c, adultPct, py) =>
-        `Für Erwachsene ab 26 Jahren beträgt die mittlere Prämienveränderung in ${c} gegenüber ${py} ${adultPct}. Die Tabelle zeigt dieselbe Grösse für jede Altersgruppe, berechnet aus den Kassen mit einem Tarif in beiden Jahren (Quelle: Prämienarchiv des BAG).`,
+        `Für Erwachsene ab 26 Jahren liegt der Median der Prämienveränderungen in ${c} gegenüber ${py} bei ${adultPct}. Die Tabelle zeigt dieselbe Grösse für jede Altersgruppe, berechnet aus den Kassen mit einem Tarif in beiden Jahren (Quelle: Prämienarchiv des BAG).`,
       gridCaption: (py) => `Mediane Veränderung nach Altersgruppe (${py} → laufendes Jahr)`,
       gridHeaders: { age: 'Gruppe', delta: 'Δ vs Vorjahr' },
     },
     triYear: {
       sectionTitle: (oy, cy) => `Dreijahres-Trend ${oy} → ${cy}`,
       cantonSummary: (c, oy, cy, cum) =>
-        `Zwischen ${oy} und ${cy} haben sich die Prämien für Erwachsene (26+) in ${c} insgesamt um ${cum} verändert: Das ist die Verkettung der mittleren Veränderungen pro Kasse beider Jahre. Die Grafik zeigt den Median aller im jeweiligen Jahr aktiven Kassen.`,
+        `Zwischen ${oy} und ${cy} haben sich die Prämien für Erwachsene (26+) in ${c} insgesamt um ${cum} verändert: Das ist die Verkettung der Medianveränderungen beider Jahre. Die Grafik zeigt den Median aller im jeweiligen Jahr aktiven Kassen.`,
     },
   },
   fr: {
@@ -1513,7 +1514,7 @@ function renderLeafPage(inp: LeafInputs): string {
     </table>`;
     return `<section class="s-ziawP1" aria-labelledby="yoy">
       <h2 id="yoy" style="${H2_STYLE}">${esc(copy.yoy.sectionTitle(yoy.priorYear))}</h2>
-      <p class="s-1j3K91">${esc(copy.yoy.summary(cantonLabel, ageLabel, medPctFmt, yoy.priorYear, bracketYoy.sourceInsurers))}</p>
+      <p class="s-1j3K91">${esc(copy.yoy.summary(cantonLabel, ageLabel, medPctFmt, yoy.priorYear, bracketYoy.sourceInsurers))} ${esc(officialMeanNote(locale, year, stats.cantonBagCode, HEALTH_PREMIUM_BRACKET_RISK_CLASS[age]))}</p>
       <p class="s-ubTE3b">${esc(copy.yoy.tableCaption(yoy.priorYear))}</p>
       ${table}
     </section>`;
@@ -1974,7 +1975,7 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
     </table>`;
     return `<section class="s-ziawP1" aria-labelledby="yoy">
       <h2 id="yoy" style="${H2_STYLE}">${esc(copy.yoy.sectionTitle(yoy.priorYear))}</h2>
-      <p class="s-1j3K91">${esc(copy.yoy.cantonSummary(cantonLabel, adultPctFmt, yoy.priorYear))}</p>
+      <p class="s-1j3K91">${esc(copy.yoy.cantonSummary(cantonLabel, adultPctFmt, yoy.priorYear))} ${esc(officialMeanNote(locale, year, stats.cantonBagCode, 'ERW'))}</p>
       <p class="s-ubTE3b">${esc(copy.yoy.gridCaption(yoy.priorYear))}</p>
       ${gridTable}
     </section>`;

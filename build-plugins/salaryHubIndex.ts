@@ -125,7 +125,7 @@ const LABELS: Record<Locale, IndexLabels> = {
     scenariosBreadcrumb: 'Tutti gli scenari',
     tierHeading: (salary) => `Stipendio lordo CHF ${fmtCHF(salary)}`,
     tierMethodology: (salary, tierCount, minPct, maxPct) =>
-      `Con CHF ${fmtCHF(salary)} lordi, nelle simulazioni di questa fascia l’imposta alla fonte svizzera va ${italianPercent(minPct, 'dal')} ${italianPercent(maxPct, 'al')} del lordo. Dipende dalla tariffa: A per i single, B per gli sposati con coniuge che non lavora, H per i genitori soli; i nuovi frontalieri entro 20 km usano le tariffe corrispondenti R, S e U. Le ${tierCount} simulazioni combinano stato civile, figli, tipo di frontaliere e distanza dal confine, con contributo AVS del 5,3 %, LPP del 5 % a 35 anni e un premio di cassa malati di CHF 350 al mese per il residente in Svizzera.`,
+      `Con CHF ${fmtCHF(salary)} lordi, nelle simulazioni di questa fascia l’imposta alla fonte svizzera va ${italianPercent(minPct, 'dal')} ${italianPercent(maxPct, 'al')} del lordo, assegni familiari compresi. Dipende dalla tabella: A per i single, B per gli sposati con coniuge che non lavora, H per i genitori soli; i nuovi frontalieri entro 20 km usano le tabelle corrispondenti R, S e U. Le ${tierCount} simulazioni combinano stato civile, figli, tipo di frontaliere e distanza dal confine, con contributo AVS del 5,3 %, LPP del 5 % a 35 anni e un premio di cassa malati di CHF 350 al mese per il residente in Svizzera.`,
     countLabel: (n) => `${n} scenari`,
     faqTitle: 'Domande frequenti su questo indice',
     faqs: [
@@ -179,7 +179,7 @@ const LABELS: Record<Locale, IndexLabels> = {
     scenariosBreadcrumb: 'All scenarios',
     tierHeading: (salary) => `Gross salary CHF ${fmtCHF(salary)}`,
     tierMethodology: (salary, tierCount, minPct, maxPct) =>
-      `At CHF ${fmtCHF(salary)} gross, Swiss withholding tax in this tier ranges from ${fmtPct(minPct, 'en')} to ${fmtPct(maxPct, 'en')} of gross pay. It depends on the tariff: A for single people, B for married people whose spouse does not work, H for single parents; new cross-border workers within 20 km use the matching tariffs R, S and U. The ${tierCount} simulations combine marital status, children, worker type and distance from the border, with a 5.3 % AVS contribution, 5 % LPP at age 35 and a health insurance premium of CHF 350 a month for the Swiss resident.`,
+      `At CHF ${fmtCHF(salary)} gross, Swiss tax at source in this tier ranges from ${fmtPct(minPct, 'en')} to ${fmtPct(maxPct, 'en')} of gross pay, family allowances included. It depends on the table: A for single people, B for married people whose spouse does not work, H for single parents; new cross-border workers within 20 km use the matching tables R, S and U. The ${tierCount} simulations combine marital status, children, worker type and distance from the border, with a 5.3 % AVS contribution, 5 % LPP at age 35 and a health insurance premium of CHF 350 a month for the Swiss resident.`,
     countLabel: (n) => `${n} scenarios`,
     faqTitle: 'About this index',
     faqs: [
@@ -233,7 +233,7 @@ const LABELS: Record<Locale, IndexLabels> = {
     scenariosBreadcrumb: 'Alle Szenarien',
     tierHeading: (salary) => `Bruttolohn CHF ${fmtCHF(salary)}`,
     tierMethodology: (salary, tierCount, minPct, maxPct) =>
-      `Bei CHF ${fmtCHF(salary)} brutto beträgt die Schweizer Quellensteuer in dieser Stufe ${fmtPct(minPct, 'de')} bis ${fmtPct(maxPct, 'de')} des Bruttolohns. Entscheidend ist der Tarif: A für Ledige, B für Verheiratete mit nicht erwerbstätigem Ehepartner, H für Alleinerziehende; neue Grenzgänger innerhalb von 20 km haben die entsprechenden Tarife R, S und U. Die ${tierCount} Simulationen kombinieren Zivilstand, Kinder, Grenzgängertyp und Entfernung zur Grenze, mit 5,3 % AHV/IV/EO, 5 % BVG mit 35 Jahren und einer Krankenkassenprämie von CHF 350 pro Monat für die in der Schweiz wohnhafte Person.`,
+      `Bei CHF ${fmtCHF(salary)} brutto beträgt die Schweizer Quellensteuer in dieser Stufe ${fmtPct(minPct, 'de')} bis ${fmtPct(maxPct, 'de')} des Bruttolohns inklusive Familienzulagen. Entscheidend ist der Tarif: A für Ledige, B für Verheiratete mit nicht erwerbstätigem Ehepartner, H für Alleinerziehende; neue Grenzgänger innerhalb von 20 km haben die entsprechenden Tarife R, S und U. Die ${tierCount} Simulationen kombinieren Zivilstand, Kinder, Grenzgängertyp und Entfernung zur Grenze, mit 5,3 % AHV/IV/EO, 5 % BVG mit 35 Jahren und einer Krankenkassenprämie von CHF 350 pro Monat für die in der Schweiz wohnhafte Person.`,
     countLabel: (n) => `${n} Szenarien`,
     faqTitle: 'H\u00e4ufige Fragen zu diesem Index',
     faqs: [
@@ -287,7 +287,7 @@ const LABELS: Record<Locale, IndexLabels> = {
     scenariosBreadcrumb: 'Tous les sc\u00e9narios',
     tierHeading: (salary) => `Salaire brut CHF ${fmtCHF(salary)}`,
     tierMethodology: (salary, tierCount, minPct, maxPct) =>
-      `Avec CHF ${fmtCHF(salary)} bruts, l’impôt à la source suisse va, dans ce palier, de ${fmtPct(minPct, 'fr')} à ${fmtPct(maxPct, 'fr')} du salaire brut. Tout dépend du barème : A pour les célibataires, B pour les personnes mariées dont le conjoint ne travaille pas, H pour les parents seuls ; les nouveaux frontaliers à moins de 20 km relèvent des barèmes correspondants R, S et U. Les ${tierCount} simulations combinent état civil, enfants, type de frontalier et distance de la frontière, avec 5,3 % d’AVS/AI/APG, 5 % de LPP à 35 ans et une prime d’assurance maladie de CHF 350 par mois pour le résident suisse.`,
+      `Avec CHF ${fmtCHF(salary)} bruts, l’impôt à la source suisse va, dans ce palier, de ${fmtPct(minPct, 'fr')} à ${fmtPct(maxPct, 'fr')} du salaire brut, allocations familiales comprises. Tout dépend du barème : A pour les célibataires, B pour les personnes mariées dont le conjoint ne travaille pas, H pour les parents seuls ; les nouveaux frontaliers à moins de 20 km relèvent des barèmes correspondants R, S et U. Les ${tierCount} simulations combinent état civil, enfants, type de frontalier et distance de la frontière, avec 5,3 % d’AVS/AI/APG, 5 % de LPP à 35 ans et une prime d’assurance maladie de CHF 350 par mois pour le résident suisse.`,
     countLabel: (n) => `${n} sc\u00e9narios`,
     faqTitle: 'Questions fr\u00e9quentes sur cet index',
     faqs: [
