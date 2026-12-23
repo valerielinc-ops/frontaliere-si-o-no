@@ -263,11 +263,11 @@ export function inferSeniorityTier(title, years = 0) {
  *
  * @param {object} job - Job object with category, title, and canton fields
  * @param {object} [options]
- * @param {boolean} [options.applyFrontialieriDiscount=true] - Apply border canton frontalieri adjustment (on, as on the site)
+ * @param {boolean} [options.applyFrontialieriDiscount=false] - Apply border canton frontalieri adjustment (default false for candidate negotiations)
  * @returns {{ minValue: number, maxValue: number, median: number, level: string, sectorName: string, frontialieriAdjusted: boolean, canton: string, cantonFactor: number }}
  */
 export function estimateSwissSalary(job, options = {}) {
-  const { applyFrontialieriDiscount = true } = options;
+  const { applyFrontialieriDiscount = false } = options;
   const canton = normalizeSalaryCantonCode(job?.canton);
   const factor = getCantonSalaryFactor(canton);
   const border = isBorderCanton(canton);

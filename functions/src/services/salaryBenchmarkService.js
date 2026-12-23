@@ -64,7 +64,7 @@ export function matchRoleKey(roleTitle) {
  * @param {string} [params.category]
  * @param {'junior'|'mid'|'senior'|'lead'} [params.seniority]
  * @param {number} [params.yearsExperience=0]
- * @param {boolean} [params.applyFrontialieriDiscount=true]
+ * @param {boolean} [params.applyFrontialieriDiscount=false]
  * @returns {object}
  */
 export function lookupSalaryBenchmark({
@@ -73,7 +73,7 @@ export function lookupSalaryBenchmark({
   category,
   seniority,
   yearsExperience = 0,
-  applyFrontialieriDiscount = true,
+  applyFrontialieriDiscount = false,
 }) {
   const normCanton = normalizeSalaryCantonCode(canton);
   const roleKey = category || matchRoleKey(roleTitle);

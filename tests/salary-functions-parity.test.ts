@@ -1,7 +1,9 @@
 /**
  * Cloud Functions are deployed on their own and carry a copy of the salary
  * engine (functions/src/lib/salaryEstimation.js, used by the interview
- * briefing). The same ad gets the same band there and on the site.
+ * briefing). The same ad gets the same band there and on the site. One
+ * difference is deliberate: a briefing for a negotiation does not lower the
+ * figure by the cross-border pay ratio unless asked to.
  */
 import { describe, expect, it } from 'vitest';
 import * as site from '../scripts/lib/salary-estimation.mjs';
@@ -33,7 +35,7 @@ describe('salary engine of the site and of Cloud Functions', () => {
         for (const title of TITLES) {
           const job = { title, category, canton };
           const a = site.estimateSwissSalary(job);
-          const b = functions.estimateSwissSalary(job);
+          const b = functions.estimateSwissSalary(job, { applyFrontialieriDiscount: true });
           if (a.minValue !== b.minValue || a.maxValue !== b.maxValue) {
             differences.push(`${canton} ${category} «${title}»: ${a.minValue}-${a.maxValue} / ${b.minValue}-${b.maxValue}`);
           }
