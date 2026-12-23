@@ -2,7 +2,9 @@
  * The two ad units of the no-account job views never stack: gate, unit under the gate,
  * page content, end multiplex. Both keep their distance from buttons and links.
  *
- * jsdom has no layout, so the distance is pinned on the unit's margin classes.
+ * jsdom has no layout, so the distance is pinned on the unit's margin classes. Under the gate
+ * of the active and vanished ads the unit ends the rail grid: below xl its bottom margin
+ * collapses with the parent's 20px `space-y-5`, from xl the two add up.
  */
 import React from 'react';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
@@ -70,6 +72,9 @@ import type { ExpiredJob } from '@/hooks/useExpiredJob';
 
 const GATE_UNIT = AD_SLOTS.JOBDETAIL_AUTH_GATE.slot;
 const END_UNIT = AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot;
+
+/** 32px below on both layouts of the rail grid. */
+const BELOW_RAIL_UNIT = ['mt-8', 'mb-8', 'xl:mb-3'];
 
 const precedes = (a: Element, b: Element) =>
   Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -148,7 +153,7 @@ describe('active job, no account', () => {
     }, { timeout: 8000 });
 
     const { first, second } = expectSeparated(root, [companyCard(root), related]);
-    expect(first).toHaveClass('mt-8');
+    expect(first).toHaveClass(...BELOW_RAIL_UNIT);
     expect(second).toHaveClass('mt-8');
   });
 
@@ -191,7 +196,7 @@ describe('orphan job, no account', () => {
     expect(cta?.tagName).toBe('A');
 
     const { first, second } = expectSeparated(container, [alert, cta]);
-    expect(first).toHaveClass('mt-8');
+    expect(first).toHaveClass(...BELOW_RAIL_UNIT);
     expect(second).toHaveClass('mt-8');
   });
 });

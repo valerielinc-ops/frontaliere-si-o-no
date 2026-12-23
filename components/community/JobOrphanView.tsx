@@ -1066,8 +1066,9 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  adSlot={AD_SLOTS.JOBDETAIL_AUTH_GATE.slot}
  adFormat={AD_SLOTS.JOBDETAIL_AUTH_GATE.format}
  fullWidthResponsive={AD_SLOTS.JOBDETAIL_AUTH_GATE.fullWidthResponsive}
- // mb-3 plus the grid's own 20px: 32px to what follows.
- className="mt-8 mb-3"
+ // 32px to what follows. Below xl this margin collapses with the 20px of the
+ // parent's space-y-5; from xl the column is a grid item and the two add up.
+ className="mt-8 mb-8 xl:mb-3"
  />
  )}
  </div>
