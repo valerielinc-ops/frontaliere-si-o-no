@@ -31,6 +31,7 @@ import {
   compareActiveRouteCoverage,
   compareSlugBridgeCoverage,
   createSlugRegenerationProof,
+  missingRouteReferences,
   snapshotSlugCorpus,
 } from './lib/slug-regeneration-proof.mjs';
 
@@ -47,6 +48,7 @@ import {
   replaceActiveLocaleSlug,
   replaceItalianMasterSlug,
   registryPinnedLocaleSlug,
+  restoreFlatOnlyRoute,
   slugifyLocalizedLabel,
 } from './lib/dedicated-crawler-common.mjs';
 import {
@@ -59,6 +61,7 @@ import {
 } from './lib/regenerate-slugs-helpers.mjs';
 import { applyDeclaredBrandRelabel, declaredBrandLabels } from './lib/crawler-brand-relabel.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
+import { GUARD_LEGACY_CAP, GUARD_LEGACY_HARD_CAP, denylistKey, flatHardCapEvictions, loadGuardDenylist } from './lib/slug-preservation-guard.mjs';
 import { hasUsableJobId } from './lib/job-match-key.mjs';
 import { decontaminateSliceDirectory } from './decontaminate-prev-slugs.mjs';
 import { localeTitleDropsSourceWords, losslessSlugTitle } from './lib/job-title-identity.mjs';
@@ -379,6 +382,87 @@ export function slugProofFailureDiagnostics({ before, after, slicePaths, limit =
     lines.push(`missing_active_route locale=${ref.locale ?? 'flat'} slug=${ref.slug} tipo=${ref.kind}`);
   }
   return lines.slice(0, limit);
+}
+
+/**
+ * How many lost routes one run may repair. Every failure on record lost
+ * exactly one: the runs of 2026-12-04 and the three of 2026-12-22/23, all with
+ * missing_bridge_count=1 (#20768). A job that loses its master can miss it in
+ * four locales, so one job always fits. More than this is a broken writer: the
+ * phase must fail on it, not commit around it.
+ */
+export const MAX_ROUTE_REPAIRS_PER_RUN = 5;
+
+/** One line on how far the flat lists are past their soft cap. */
+export function flatLengthReport({ flatLengths }) {
+  const over = flatLengths.filter(({ length }) => length > GUARD_LEGACY_CAP);
+  const longest = flatLengths.reduce((max, entry) => (entry.length > (max?.length ?? 0) ? entry : max), null);
+  return `📏 previousSlugs: ${over.length} job(s) above ${GUARD_LEGACY_CAP}, longest ${longest?.length ?? 0}${longest ? ` (${longest.jobId})` : ''}, hard cap ${GUARD_LEGACY_HARD_CAP}`;
+}
+
+/**
+ * Put every route this run lost back on the job that held it before the run.
+ *
+ * One job that loses a redirect used to fail the whole phase: no slug commit
+ * and no cache save for the entire fleet, on every run, until someone fixed
+ * the writer (#20768). The pre-run snapshot is the evidence, so the repair is
+ * additive and exact: a locale route returns to its locale history, a flat one
+ * to the flat history that serves it under every locale. No cap applies. The
+ * caller must run the unchanged proof again afterwards; a route whose job is
+ * gone, or has no usable id, is reported as unresolved and still fails it. So
+ * does a slug on the restore denylist, which the guard does not bring back
+ * either. Above MAX_ROUTE_REPAIRS_PER_RUN nothing is repaired or written.
+ */
+export function repairMissingRoutes({
+  before,
+  after,
+  read = readJson,
+  write = writeJson,
+  denylist = null,
+  declaredEvictions = [],
+}) {
+  const missing = missingRouteReferences(before, after, declaredEvictions);
+  if (missing.length === 0) return { repaired: [], unresolved: [], overLimit: false };
+  const distinct = new Set(missing.map((ref) => JSON.stringify([ref.filePath, ref.jobId, ref.locale ?? null, ref.slug])));
+  if (distinct.size > MAX_ROUTE_REPAIRS_PER_RUN) return { repaired: [], unresolved: missing, overLimit: true };
+  const denied = denylist ?? loadGuardDenylist(ROOT);
+  const byFile = new Map();
+  for (const ref of missing) {
+    if (!byFile.has(ref.filePath)) byFile.set(ref.filePath, []);
+    byFile.get(ref.filePath).push(ref);
+  }
+  const repaired = [];
+  const unresolved = [];
+  const source = 'regenerate-slugs-by-locale/post-run-route-repair';
+  for (const [filePath, refs] of byFile) {
+    const payload = read(filePath);
+    const jobs = Array.isArray(payload?.jobs) ? payload.jobs : [];
+    const holders = new Map();
+    for (const job of jobs) {
+      if (!hasUsableJobId(job)) continue;
+      holders.set(job.id, holders.has(job.id) ? null : job);
+    }
+    let changed = false;
+    // Locale routes first: a slug that had a bucket was served by it alone, so
+    // its flat copy needs no repair of its own.
+    for (const ref of [...refs].sort((a, b) => Number(a.kind === 'flat') - Number(b.kind === 'flat'))) {
+      const job = holders.get(ref.jobId);
+      if (!job || denied.has(denylistKey(path.basename(filePath), ref.slug))) {
+        unresolved.push(ref);
+        continue;
+      }
+      if (ref.kind === 'locale') {
+        addPreviousSlugForLocale(job, ref.locale, ref.slug, Number.MAX_SAFE_INTEGER, source, { syncLegacy: false });
+      } else {
+        if (LOCALES.some((locale) => job.previousSlugsByLocale?.[locale]?.includes(ref.slug))) continue;
+        restoreFlatOnlyRoute(job, ref.slug, source);
+      }
+      repaired.push(ref);
+      changed = true;
+    }
+    if (changed) write(filePath, payload);
+  }
+  return { repaired, unresolved, overLimit: false };
 }
 
 export function flatOnlyPreviousSlugs(job) {
@@ -844,14 +928,36 @@ async function main() {
     // The ownership pass is a writer too. A second dry-run is the convergence
     // proof: if it still finds a redirect or an empty bucket, the bytes that
     // would be committed are not canonical yet and the phase must fail closed.
-    const residualOwnership = decontaminateSliceDirectory(BY_CRAWLER_DIR, { apply: false });
-    const afterSnapshot = snapshotSlugCorpus(slicePaths, { root: ROOT });
+    let residualOwnership = decontaminateSliceDirectory(BY_CRAWLER_DIR, { apply: false });
+    let afterSnapshot = snapshotSlugCorpus(slicePaths, { root: ROOT });
+    const { repaired, unresolved, overLimit } = repairMissingRoutes({
+      before: beforeSnapshot,
+      after: afterSnapshot,
+      declaredEvictions: flatHardCapEvictions(),
+    });
+    if (overLimit) {
+      console.error(`[slug-proof] ${unresolved.length} missing route reference(s), more than ${MAX_ROUTE_REPAIRS_PER_RUN} distinct routes: no repair, the writer has to be fixed`);
+    }
+    for (const [label, refs] of [['repaired', repaired], ['unresolved', unresolved]]) {
+      for (const ref of refs.slice(0, SELF_BRIDGE_DIAGNOSTIC_LIMIT)) {
+        console.warn(`[slug-proof] ${label} slice=${path.basename(ref.filePath)} id=${ref.jobId} locale=${ref.locale ?? 'flat'} slug=${ref.slug}`);
+      }
+    }
+    if (repaired.length > 0) {
+      // Visible on the run page: a writer of this phase still drops routes.
+      console.log(`::warning title=Slug regeneration::${repaired.length} lost route(s) put back on their job before the post-run proof`);
+      residualOwnership = decontaminateSliceDirectory(BY_CRAWLER_DIR, { apply: false });
+      afterSnapshot = snapshotSlugCorpus(slicePaths, { root: ROOT });
+    }
+    console.log(flatLengthReport(afterSnapshot));
+    const declaredEvictions = flatHardCapEvictions();
     let verification;
     try {
       verification = assertSlugRegenerationPostRun({
         before: beforeSnapshot,
         after: afterSnapshot,
         ownership: residualOwnership,
+        declaredEvictions,
       });
     } catch (error) {
       try {

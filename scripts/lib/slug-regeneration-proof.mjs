@@ -57,6 +57,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
   let bridgeCount = 0;
   let selfBridgeCount = 0;
   let missingCanonicalCount = 0;
+  const flatLengths = [];
 
   for (const filePath of [...filePaths].sort()) {
     const payload = read(filePath);
@@ -70,6 +71,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
     for (const job of jobs) {
       if (!job || typeof job !== 'object') continue;
       jobCount++;
+      const holder = { jobId: job.id, filePath };
       const slugByLocale = job.slugByLocale && typeof job.slugByLocale === 'object'
         ? job.slugByLocale
         : {};
@@ -85,7 +87,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
         }
         ensureSet(activeByLocale, locale).add(activeSlug);
         activeRouteCount++;
-        activeRouteRefs.push({ kind: 'locale', locale, slug: activeSlug });
+        activeRouteRefs.push({ kind: 'locale', locale, slug: activeSlug, ...holder });
       }
       if (masterSlug && !normalizedSlug(slugByLocale.it)) {
         activeForJob.add(masterSlug);
@@ -101,7 +103,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
           bridgeCount++;
           jobBridgeCount++;
           ensureSet(bridgeByLocale, locale).add(slug);
-          bridgeRefs.push({ kind: 'locale', locale, slug });
+          bridgeRefs.push({ kind: 'locale', locale, slug, ...holder });
           // A locale-aware bridge is self-referential only when it points to
           // that locale's effective active route. When a locale has no
           // explicit slug, the active route falls back to the master slug;
@@ -114,6 +116,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
       }
 
       if (Array.isArray(job.previousSlugs)) {
+        flatLengths.push({ length: job.previousSlugs.length, ...holder });
         const localeAwareHistory = new Set(
           Object.values(job.previousSlugsByLocale || {})
             .flatMap((slugs) => (Array.isArray(slugs) ? slugs : []))
@@ -126,7 +129,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
           bridgeCount++;
           jobBridgeCount++;
           flatHistory.add(slug);
-          bridgeRefs.push({ kind: 'flat', slug });
+          bridgeRefs.push({ kind: 'flat', slug, ...holder });
           // The flat array is a legacy union of locale-aware history. A slug
           // that is active in another locale but still has locale provenance
           // is a valid cross-locale bridge; only a flat-only active slug is a
@@ -156,6 +159,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
     flatHistory,
     activeRouteRefs,
     bridgeRefs,
+    flatLengths,
   };
 }
 
@@ -170,10 +174,32 @@ function bridgeIsCovered(reference, after) {
     || after.flatHistory.has(reference.slug);
 }
 
-export function compareSlugBridgeCoverage(before, after) {
-  const missing = before.bridgeRefs.filter((reference) => !bridgeIsCovered(reference, after));
+/**
+ * A flat route the preservation guard evicted past its declared hard cap, on
+ * the very job that held it. Nothing else is exempt from the proof.
+ */
+function isDeclaredEviction(reference, declaredEvictions) {
+  return reference.kind === 'flat' && declaredEvictions.some((eviction) => (
+    eviction.jobId === reference.jobId && eviction.slug === reference.slug
+  ));
+}
+
+/**
+ * Every route the pre-run corpus held and the post-run one lost, each with the
+ * job (`jobId`, `filePath`) that held it. Same predicate as the proof.
+ */
+export function missingRouteReferences(before, after, declaredEvictions = []) {
+  return [...before.activeRouteRefs, ...before.bridgeRefs]
+    .filter((reference) => !bridgeIsCovered(reference, after)
+      && !isDeclaredEviction(reference, declaredEvictions));
+}
+
+export function compareSlugBridgeCoverage(before, after, declaredEvictions = []) {
+  const uncovered = before.bridgeRefs.filter((reference) => !bridgeIsCovered(reference, after));
+  const missing = uncovered.filter((reference) => !isDeclaredEviction(reference, declaredEvictions));
   return {
     beforeBridgeRefs: before.bridgeRefs.length,
+    declaredEvictionCount: uncovered.length - missing.length,
     missingBridgeCount: missing.length,
     missingBridgeSamples: missing.slice(0, 10),
   };
@@ -188,8 +214,8 @@ export function compareActiveRouteCoverage(before, after) {
   };
 }
 
-export function assertSlugRegenerationPostRun({ before, after, ownership }) {
-  const bridgeCoverage = compareSlugBridgeCoverage(before, after);
+export function assertSlugRegenerationPostRun({ before, after, ownership, declaredEvictions = [] }) {
+  const bridgeCoverage = compareSlugBridgeCoverage(before, after, declaredEvictions);
   const activeRouteCoverage = compareActiveRouteCoverage(before, after);
   const ownershipResiduals = {
     moved: Number(ownership?.moved || 0),

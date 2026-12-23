@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,6 +8,9 @@ import {
   isGuardedSlicePath,
   GUARD_PER_LOCALE_CAP,
   GUARD_LEGACY_CAP,
+  GUARD_LEGACY_HARD_CAP,
+  flatHardCapEvictions,
+  _resetFlatHardCapEvictions,
   loadGuardDenylist,
   _resetDenylistCache,
   _resetGscIndexedSlugsCache,
@@ -803,6 +806,82 @@ describe('slug-preservation-guard never narrows a flat-only route', () => {
       expect(next.jobs[0].previousSlugs).toContain(GONE);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  // #20768, manor-544554fc0556: the Italian master moved, the guard banked its
+  // en/de/fr master bridge, and the full mirror paid with its oldest entry: a
+  // route no bucket held. Every translation run then failed its post-run proof.
+  it('never evicts from the full mirror a route that only the mirror holds', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-flat-sole-holder-'));
+    try {
+      fs.mkdirSync(path.join(root, 'data'));
+      fs.writeFileSync(path.join(root, 'data', 'gsc-job-urls.json'), '[]');
+      fs.writeFileSync(path.join(root, 'data', 'gsc-orphan-job-slugs.json'), '[]');
+      const mirrored = 'rotta-con-bucket-acme-lugano';
+      const filler = Array.from({ length: GUARD_LEGACY_CAP - 1 }, (_, i) => `vecchio-ruolo-${i}`);
+      const guardWith = (flat: string[], buckets: Record<string, string[]>) => {
+        const build = (master: string) => ({
+          jobs: [{
+            id: 'company-flat3',
+            slug: master,
+            slugByLocale: { it: master, en: 'ruolo-en', de: 'ruolo-de', fr: 'ruolo-fr' },
+            previousSlugs: [...flat],
+            previousSlugsByLocale: structuredClone(buckets) as Record<string, string[]>,
+          }],
+        });
+        const next = build('master-nuovo-acme-lugano');
+        next.jobs[0].previousSlugsByLocale.it = [...(buckets.it ?? []), GONE];
+        preserveSlugHistory(
+          path.join('data', 'jobs', 'by-crawler', 'acme.json'),
+          next,
+          { previousValue: build(GONE), denylist: new Set<string>(), root },
+        );
+        return next.jobs[0];
+      };
+
+      // Only flat-only entries: the mirror overflows its soft cap.
+      const overflowed = guardWith([OLD, ...filler], {});
+      expect(overflowed.previousSlugs).toEqual(expect.arrayContaining([OLD, GONE, ...filler]));
+
+      // An entry a bucket also holds is the one that leaves the mirror.
+      const swapped = guardWith([OLD, mirrored, ...filler.slice(1)], { it: [mirrored] });
+      expect(swapped.previousSlugs).toEqual(expect.arrayContaining([OLD, GONE, ...filler.slice(1)]));
+      expect(swapped.previousSlugs).not.toContain(mirrored);
+      expect(swapped.previousSlugs).toHaveLength(GUARD_LEGACY_CAP);
+      expect(getPreviousSlugsForLocale(swapped, 'it')).toContain(mirrored);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+      _resetGscIndexedSlugsCache();
+    }
+  });
+
+  it('lets the flat list grow to the hard cap and evicts the oldest route, with a warning, only past it', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    _resetFlatHardCapEvictions();
+    try {
+      const mirrored = 'rotta-con-bucket-acme-lugano';
+      const flat = Array.from({ length: GUARD_LEGACY_HARD_CAP }, (_, i) => `vecchio-ruolo-${i}`);
+      const atCap = record({ previousSlugs: [...flat] });
+      guard(record({ previousSlugs: [...flat] }), atCap);
+      expect((atCap.jobs[0] as any).previousSlugs).toEqual(flat);
+      expect(warn).not.toHaveBeenCalled();
+
+      // A copy a bucket also holds leaves first: its route stays served.
+      const withCopy = record({ previousSlugs: [...flat, mirrored], previousSlugsByLocale: { it: [mirrored] } });
+      guard(structuredClone(withCopy), withCopy);
+      expect((withCopy.jobs[0] as any).previousSlugs).toEqual(flat);
+      expect(flatHardCapEvictions()).toEqual([]);
+
+      const past = record({ previousSlugs: [...flat, 'ultimo-ruolo'] });
+      guard(record({ previousSlugs: [...flat] }), past);
+      expect((past.jobs[0] as any).previousSlugs).toEqual([...flat.slice(1), 'ultimo-ruolo']);
+      expect(flatHardCapEvictions()).toEqual([{ jobId: 'company-flat1', file: 'acme.json', slug: 'vecchio-ruolo-0' }]);
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toMatch(/^::warning .*acme\.json company-flat1: evicted vecchio-ruolo-0 /);
+    } finally {
+      warn.mockRestore();
+      _resetFlatHardCapEvictions();
     }
   });
 
